@@ -145,6 +145,7 @@ def load_parts(root: Path = ROOT) -> list[dict]:
                 "seq": d["sequence"].upper(), "main": main, "features": feats,
                 "links": {x.strip().lower() for k in LINK_KEYS for x in q.get(k, [])},
                 "sourced": is_sourced(d),
+                "source": str((d.get("provenance") or {}).get("sequence_source") or ""),
             })
     return out
 
@@ -421,6 +422,21 @@ def check_status(parts: list[dict]) -> list[str]:
             and p["name"] not in GRANDFATHERED_UNSOURCED]
 
 
+# A sequence_source must name a public record anyone can re-fetch. A vendor or
+# lab map (a SnapGene or Benchling file, a local store) has no accession or
+# version, is often redrawn rather than sequenced, and verify_sources cannot check it.
+UNACCEPTABLE_SOURCE = re.compile(
+    r"snapgene|benchling|\.dna\b|local (?:sequence|file|plasmid) store|in-house|lab stock",
+    re.I)
+
+
+def check_sources(parts: list[dict]) -> list[str]:
+    return [f"[source] {p['name']}: sequence_source cites a vendor or local map "
+            f"({m.group(0)!r}), not a public record; source it to a deposit or leave it "
+            "unsourced with a closest_deposit"
+            for p in parts if (m := UNACCEPTABLE_SOURCE.search(p["source"]))]
+
+
 def check_retired(root: Path = ROOT) -> list[str]:
     """``retired.json`` keeps a retired part's IRI resolvable. A retired slug is
     never reused by an active part, ``replaced_by`` names an active part, and
@@ -448,7 +464,7 @@ def findings(root: Path = ROOT) -> list[str]:
     parts = load_parts(root)
     return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
-            + check_status(parts) + check_retired(root))
+            + check_status(parts) + check_sources(parts) + check_retired(root))
 
 
 def main() -> int:

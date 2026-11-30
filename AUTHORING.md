@@ -155,6 +155,11 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   consensus site) says so in `sequence_source`. A deposit that matches the part only
   nearly (a few substitutions, extra bases) goes in `provenance.closest_deposit`, with
   the differences: it documents the part without making it sourced.
+  A source is a **public record anyone can re-fetch**: a database deposit, a
+  paper (its text, figure or supplement) or a patent. A vendor or lab map (a
+  SnapGene or Benchling file, a local sequence store) is not one: it has no
+  accession or version, is often redrawn rather than sequenced, and
+  `verify_sources.py` cannot check it. `check_library.py` rejects such sources.
 - **Evidence for a sub-feature.** A sub-feature (a -35, a -10, a +1, an operator)
   carries `evidence="experimental"` when a primary source gives its position — and
   then cites it — or `evidence="predicted"` when it is the curator's reading of the

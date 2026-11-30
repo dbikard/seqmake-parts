@@ -183,3 +183,11 @@ def test_retired_entry_needs_a_reason_and_an_iso_date(tmp_path):
                                  "replaced_by": None, "reason": " "}})
     out = _catalog(tmp_path, _part("Pa", PROMOTER))
     assert len(out) == 2 and _kinds(out) == ["[retired]"]
+
+
+def test_a_vendor_map_is_not_a_sequence_source(tmp_path):
+    status, d = _part("Pa", PROMOTER, refs=True)  # refs: the fixture manifest says sourced
+    d["provenance"] = {"sequence_source": "pDONR221 (SnapGene map), positions 1-46"}
+    assert _kinds(_catalog(tmp_path, (status, d))) == ["[source]"]
+    d["provenance"] = {"sequence_source": "J01830 1546..1591"}
+    assert _catalog(tmp_path, (status, d)) == []
