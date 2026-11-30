@@ -41,6 +41,7 @@ NUC = re.compile(r"\b(?:[A-Z]{1}\d{5}|[A-Z]{2}\d{6}|[A-Z]{2}_\d{6,9}|[A-Z]{4}\d{
 PROT = re.compile(r"\b(?:(?:WP|NP|YP|XP|AP)_\d{6,9}|[A-Z]{3}\d{5,7})(?:\.\d+)?\b")
 UNIPROT = re.compile(r"\b(?:UniProt:)?([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})\b")
 IGEM = re.compile(r"\bBBa_[A-Za-z0-9]+\b")
+ADDGENE = re.compile(r"\bAddgene (?:plasmid )?#?(\d{4,7})\b")
 _COMP = str.maketrans("ACGTacgt", "TGCAtgca")
 
 
@@ -63,6 +64,25 @@ def _get(url: str, params: dict | None = None) -> str:
     return ""
 
 
+def _addgene_seq(pid: str) -> str:
+    """One Addgene plasmid's full sequence, through the Developers API
+    (tools/addgene.py); empty without an ADDGENE_TOKEN or on any API error."""
+    import os
+    from io import StringIO
+
+    from Bio import SeqIO
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import addgene
+    token = os.environ.get("ADDGENE_TOKEN", "").strip()
+    if not token:
+        return ""
+    try:
+        _, _, gb = addgene.fetch_genbank(int(pid), token)
+    except SystemExit:
+        return ""
+    return str(SeqIO.read(StringIO(gb), "genbank").seq)
+
+
 def fetch(kind: str, acc: str) -> str:
     """The sequence of one record (cached), as a bare uppercase string."""
     CACHE.mkdir(exist_ok=True)
@@ -72,6 +92,8 @@ def fetch(kind: str, acc: str) -> str:
     if kind == "uniprot":
         txt = _get(f"https://rest.uniprot.org/uniprotkb/{acc}.fasta")
         seq = "".join(txt.splitlines()[1:])
+    elif kind == "addgene":
+        seq = _addgene_seq(acc)
     elif kind == "igem":
         txt = _get(f"https://api.registry.igem.org/v1/parts/slugs/"
                    f"{acc.lower().replace('_', '-')}")
@@ -104,6 +126,8 @@ def accessions(data: dict) -> list[tuple[str, str]]:
     xrefs = " ".join(data["features"][0]["qualifiers"].get("db_xref", []))
     text = f"{src} {xrefs}"
     out: list[tuple[str, str]] = []
+    for m in ADDGENE.findall(src):
+        out.append(("addgene", m))
     for m in IGEM.findall(text):
         out.append(("igem", m))
     for m in PROT.findall(text):

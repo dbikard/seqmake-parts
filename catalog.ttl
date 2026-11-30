@@ -1718,6 +1718,26 @@ part:Pxyl_tet a sbol:Component ;
     cat:slug "Pxyl_tet" ;
     cat:sourceAccession "GenBank:JN635500.1" .
 
+part:Pxyl_tet_core_t24c a sbol:Component ;
+    rdfs:label "Pxyl/tet core (t24c)" ;
+    dcterms:description "The first 29 bp of Pxyl/tet (the pRAB promoter, JN635500 4096..4124) with one change, T24C, which makes the -10 CATAAT instead of TATAAT; it carries Pxyl/tet's -35 and its spacer tet operator (tetO1) but not the downstream operator tetO2. Deposited in the CRISPRi vectors of Depardieu & Bikard (Addgene 124769 and 125546), which call it Ptet. Distinct from the native Tn10 tetA promoter (PtetA), with which it shares only its first 23 bp." ;
+    dcterms:references pubmed:21921101,
+        pubmed:2835235,
+        pubmed:31377338 ;
+    dcterms:title "Pxyl/tet core (t24c)" ;
+    sbol:displayId "Pxyl_tet_core_t24c" ;
+    sbol:hasFeature part:Pxyl_tet_core_t24c_feature_0,
+        part:Pxyl_tet_core_t24c_feature_1,
+        part:Pxyl_tet_core_t24c_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Pxyl_tet_core_t24c_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "Pxyl/tet (t24c)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "Pxyl_tet_core_t24c" .
+
 part:R6Kgamma_ori a sbol:Component ;
     rdfs:label "R6Kgamma ori" ;
     dcterms:description "The R6K gamma origin of replication: the 389 bp segment from base 1 of the sequenced autonomously replicating R6K segment, carrying the seven 22-bp pi iterons; replicates only where the R6K pi protein (pir) is supplied in trans." ;
@@ -10792,6 +10812,46 @@ part:Pxyl_tet_claim_regulation_provenance a prov:Activity ;
     cat:fromDoc "Pxyl_tet.md" ;
     cat:method "transcribed-from-doc" .
 
+part:Pxyl_tet_core_t24c_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:21921101 ;
+    dcterms:title "-35" ;
+    sbol:displayId "Pxyl_tet_core_t24c_feature_0" ;
+    sbol:hasLocation part:Pxyl_tet_core_t24c_feature_0_range ;
+    sbol:role so:0000175 .
+
+part:Pxyl_tet_core_t24c_feature_0_range a sbol:Range ;
+    sbol:end 6 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pxyl_tet_core_t24c_sequence ;
+    sbol:start 1 .
+
+part:Pxyl_tet_core_t24c_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:21921101,
+        pubmed:2835235 ;
+    dcterms:title "tetO1" ;
+    sbol:displayId "Pxyl_tet_core_t24c_feature_1" ;
+    sbol:hasLocation part:Pxyl_tet_core_t24c_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:Pxyl_tet_core_t24c_feature_1_range a sbol:Range ;
+    sbol:end 23 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pxyl_tet_core_t24c_sequence ;
+    sbol:start 5 .
+
+part:Pxyl_tet_core_t24c_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:21921101 ;
+    dcterms:title "-10" ;
+    sbol:displayId "Pxyl_tet_core_t24c_feature_2" ;
+    sbol:hasLocation part:Pxyl_tet_core_t24c_feature_2_range ;
+    sbol:role so:0000176 .
+
+part:Pxyl_tet_core_t24c_feature_2_range a sbol:Range ;
+    sbol:end 29 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pxyl_tet_core_t24c_sequence ;
+    sbol:start 24 .
+
 part:Pxyl_tet_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:6298728 ;
     dcterms:title "-35" ;
@@ -19457,6 +19517,12 @@ part:PphlF_sequence a sbol:Sequence ;
 part:PtetA_sequence a sbol:Sequence ;
     sbol:displayId "PtetA_sequence" ;
     sbol:elements "TTGACACTCTATCATTGATAGAGTTATTTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Pxyl_tet_core_t24c_sequence a sbol:Sequence ;
+    sbol:displayId "Pxyl_tet_core_t24c_sequence" ;
+    sbol:elements "TTGACACTCTATCATTGATAGAGCATAAT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
