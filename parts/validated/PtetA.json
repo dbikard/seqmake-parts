@@ -3,13 +3,13 @@
   "slug": "PtetA",
   "locus": "PtetA",
   "id": "PtetA",
-  "description": "29 bp PtetA promoter: a sigma-70 -35/-10 promoter whose spacer holds the central 17 bp of a tet operator, making transcription TetR/anhydrotetracycline-controllable. Its first 23 bp are the Tn10 tetA promoter (J01830); its -10, CATAAT, is not (Tn10 reads TTATTT there).",
+  "description": "30 bp Tn10 tetA promoter (PtetA), from its -35 to its -10 as Bertrand et al. 1983 assign them: a sigma-70 promoter whose -35/-10 spacer holds the TetR operator O1, so transcription is repressed by TetR and induced by tetracycline or anhydrotetracycline.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
     "date": "01-JAN-1980"
   },
-  "sequence": "TTGACACTCTATCATTGATAGAGCATAAT",
+  "sequence": "TTGACACTCTATCATTGATAGAGTTATTTT",
   "references": [
     {
       "authors": "Bertrand KP, Postle K, Wray LV Jr, Reznikoff WS",
@@ -38,13 +38,20 @@
       "journal": "Nucleic Acids Research 1997;25(6):1203-1210",
       "pubmed_id": "9092630",
       "comment": "doi:10.1093/nar/25.6.1203"
+    },
+    {
+      "authors": "Daniels DW, Bertrand KP",
+      "title": "Promoter mutations affecting divergent transcription in the Tn10 tetracycline resistance determinant.",
+      "journal": "J Mol Biol. 1985;184(4):599-610",
+      "pubmed_id": "2995683",
+      "comment": "doi:10.1016/0022-2836(85)90306-7"
     }
   ],
   "features": [
     {
       "type": "promoter",
       "start": 0,
-      "end": 29,
+      "end": 30,
       "strand": 1,
       "qualifiers": {
         "label": [
@@ -54,13 +61,24 @@
           "ptet"
         ],
         "note": [
-          "29 bp PtetA promoter: a sigma-70 -35/-10 promoter whose spacer holds the central 17 bp of a tet operator, making transcription TetR/anhydrotetracycline-controllable. Its first 23 bp are the Tn10 tetA promoter (J01830); its -10, CATAAT, is not (Tn10 reads TTATTT there). The deposit this 29 bp was taken from is not established."
+          "30 bp Tn10 tetA promoter (PtetA), from its -35 to its -10 as Bertrand et al. 1983 assign them: a sigma-70 promoter whose -35/-10 spacer holds the TetR operator O1, so transcription is repressed by TetR and induced by tetracycline or anhydrotetracycline. The tetA transcript starts 6 bp after the -10 (J01830 1581, by S1 mapping), outside this span."
         ],
         "db_xref": [
-          "SO:0000167"
+          "SO:0000167",
+          "GenBank:J01830"
         ],
         "regulated_by": [
           "TetR"
+        ],
+        "sub_region_of": [
+          "tetR/tetA promoters"
+        ],
+        "citation": [
+          "[1]",
+          "[5]"
+        ],
+        "component": [
+          "tetO"
         ]
       }
     },
@@ -79,22 +97,25 @@
         "regulatory_class": [
           "minus_35_signal"
         ],
-        "note": [
-          "5' -35 hexamer of this promoter; perfect sigma-70 -35 consensus TTGACA, as in Tn10."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
+        "evidence": [
+          "experimental"
         ],
         "db_xref": [
           "SO:0000175"
+        ],
+        "citation": [
+          "[1]",
+          "[5]"
+        ],
+        "note": [
+          "TTGACA, identical to the sigma-70 -35 consensus: bp 88-93 of Bertrand et al. 1983, Fig. 2 (J01830 1546-1551). Confirmed by tetA promoter-down point mutations at -35, -34, -32 and -31 (Daniels & Bertrand 1985)."
         ]
       }
     },
     {
       "type": "protein_bind",
-      "start": 6,
-      "end": 23,
+      "start": 5,
+      "end": 24,
       "strand": 1,
       "qualifiers": {
         "label": [
@@ -103,23 +124,25 @@
         "parent": [
           "PtetA"
         ],
-        "note": [
-          "Tet operator (the Tn10 tetO1 sequence, inside the 23 bp this part shares with J01830) occupying the -35/-10 spacer and abutting the -10."
-        ],
-        "citation": [
-          "[1]",
-          "[3]",
-          "[4]"
+        "evidence": [
+          "experimental"
         ],
         "db_xref": [
           "SO:0000057"
+        ],
+        "citation": [
+          "[1]",
+          "[3]"
+        ],
+        "note": [
+          "The 19 bp region of dyad symmetry at bp 93-111 of Bertrand et al. 1983, Fig. 2 (J01830 1551-1569), the TetR operator O1, filling the -35/-10 spacer."
         ]
       }
     },
     {
       "type": "regulatory",
-      "start": 23,
-      "end": 29,
+      "start": 24,
+      "end": 30,
       "strand": 1,
       "qualifiers": {
         "label": [
@@ -131,21 +154,25 @@
         "regulatory_class": [
           "minus_10_signal"
         ],
-        "note": [
-          "3' -10 (Pribnow) hexamer of this promoter; non-consensus CATAAT, matching the sigma-70 -10 consensus TATAAT at 5/6 positions (C instead of ... Tn10 (J01830) reads TTATTT at this position."
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
+        "evidence": [
+          "experimental"
         ],
         "db_xref": [
           "SO:0000176"
+        ],
+        "citation": [
+          "[1]",
+          "[5]"
+        ],
+        "note": [
+          "TATTTT, the probable -10 that Bertrand et al. 1983 assign at bp 112-117 (J01830 1570-1575), 6 bp before the S1-mapped tetA start (bp 123). Confirmed by tetA promoter-down point mutations at -11 and -6 (Daniels & Bertrand 1985)."
         ]
       }
     }
   ],
   "provenance": {
-    "migrated_from": "genbank"
+    "migrated_from": "genbank",
+    "sequence_source": "J01830 (transposon Tn10 tetA/tetR region; Bertrand et al. 1983 sequenced bases 1458-1659) 1546..1575, identical over 30 bp: the tetA promoter from its -35 (TTGACA, Fig. 2 bp 88-93) to its -10 (TATTTT, bp 112-117) as that paper assigns them, with the tetA transcription start mapped by S1 nuclease at bp 123 (J01830 1581). Until 2026-11 this part held a 29 bp sequence found in no deposit: the first 29 bp of the staphylococcal Pxyl/tet promoter (pRAB11, see Pxyl/tet) with a T-to-C change at its position 24."
   },
   "functional_claims": [
     {
@@ -161,12 +188,99 @@
       },
       "source": {
         "pmid": "9092630",
-        "quote": "Bound by TetR; binding is relieved by tetracycline/anhydrotetracycline.",
+        "quote": "TetR bound at O1 blocks transcription and the inducer releases it",
         "quote_source": "catalog-doc"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "PtetA.md",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "induction_fold",
+      "type": "dynamic_range",
+      "label": "Anhydrotetracycline induces tetA mRNA 270- to 430-fold (Tn10 tet genes on a multicopy plasmid in E. coli).",
+      "value": {
+        "fold_change": "270-430",
+        "inducer": "anhydrotetracycline",
+        "readout": "pulse-labeled tetA mRNA",
+        "host": "Escherichia coli"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2995683",
+        "quote": "Addition of the inducer 5a,6-anhydrotetracycline results in a 270- to 430-fold increase in tetA mRNA",
+        "quote_source": "primary",
+        "page": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "relative_strength",
+      "type": "strength",
+      "label": "Under maximal induction, PtetA is 7 to 11 times more active than the two tetR promoters combined.",
+      "value": {
+        "relative_to": "tetPR1 + tetPR2",
+        "ratio": "7-11"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2995683",
+        "quote": "the tetA promoter (tetPA) is 7 to 11 times more active than the two tetR promoters (tetPR1 and tetPR2) combined",
+        "quote_source": "primary",
+        "page": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "box_mutations",
+      "type": "sequence_feature",
+      "label": "Point mutations at the conserved -35 (-35, -34, -32, -31) and -10 (-11, -6) positions reduce PtetA activity drastically; one at -13 only modestly.",
+      "value": {
+        "positions_drastic": [
+          "-35",
+          "-34",
+          "-32",
+          "-31",
+          "-11",
+          "-6"
+        ],
+        "positions_modest": [
+          "-13"
+        ],
+        "reduction": "200- to 600-fold"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2995683",
+        "quote": "Mutations in highly conserved nucleotides (positions -35, -34, -32, -31, -11 and -6; Fig. 2) result in drastic reductions in function, whereas a mutation in a moderately conserved nucleotide (position -13) results in only a modest reduction in function.",
+        "quote_source": "primary",
+        "figure": "Fig. 2"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
         "agent": "ai-assistant"
       },
       "confidence": "high",

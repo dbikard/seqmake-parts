@@ -15761,14 +15761,26 @@
       "@type": "sbol:Component",
       "cat:curationStatus": "validated",
       "cat:documented": true,
-      "cat:hasFunctionalClaim": {
-        "@id": "part:PtetA_claim_inducer"
-      },
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:PtetA_claim_inducer"
+        },
+        {
+          "@id": "part:PtetA_claim_induction_fold"
+        },
+        {
+          "@id": "part:PtetA_claim_relative_strength"
+        },
+        {
+          "@id": "part:PtetA_claim_box_mutations"
+        }
+      ],
       "cat:regulatedBy": {
         "@id": "part:tetR"
       },
       "cat:slug": "PtetA",
-      "dcterms:description": "29 bp PtetA promoter: a sigma-70 -35/-10 promoter whose spacer holds the central 17 bp of a tet operator, making transcription TetR/anhydrotetracycline-controllable. Its first 23 bp are the Tn10 tetA promoter (J01830); its -10, CATAAT, is not (Tn10 reads TTATTT there). The deposit this 29 bp was taken from is not established.",
+      "cat:sourceAccession": "GenBank:J01830",
+      "dcterms:description": "30 bp Tn10 tetA promoter (PtetA), from its -35 to its -10 as Bertrand et al. 1983 assign them: a sigma-70 promoter whose -35/-10 spacer holds the TetR operator O1, so transcription is repressed by TetR and induced by tetracycline or anhydrotetracycline. The tetA transcript starts 6 bp after the -10 (J01830 1581, by S1 mapping), outside this span.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6311683"
@@ -15781,10 +15793,16 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:9092630"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2995683"
         }
       ],
       "dcterms:title": "PtetA",
       "rdfs:label": "PtetA",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J01830"
+      },
       "sbol:displayId": "PtetA",
       "sbol:hasFeature": [
         {
@@ -15818,6 +15836,35 @@
       "skos:altLabel": "ptet"
     },
     {
+      "@id": "part:PtetA_claim_box_mutations",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"positions_drastic\": [\"-35\", \"-34\", \"-32\", \"-31\", \"-11\", \"-6\"], \"positions_modest\": [\"-13\"], \"reduction\": \"200- to 600-fold\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceFigure": "Fig. 2",
+      "cat:sourceQuote": "Mutations in highly conserved nucleotides (positions -35, -34, -32, -31, -11 and -6; Fig. 2) result in drastic reductions in function, whereas a mutation in a moderately conserved nucleotide (position -13) results in only a modest reduction in function.",
+      "cat:sourceQuoteFrom": "primary",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2995683"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2995683"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PtetA_claim_box_mutations_provenance"
+      },
+      "rdfs:label": "Point mutations at the conserved -35 (-35, -34, -32, -31) and -10 (-11, -6) positions reduce PtetA activity drastically; one at -13 only modestly."
+    },
+    {
+      "@id": "part:PtetA_claim_box_mutations_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
       "@id": "part:PtetA_claim_inducer",
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "pending",
@@ -15826,7 +15873,7 @@
       "cat:confidence": "high",
       "cat:crossChecked": false,
       "cat:inducer": "tetracycline / anhydrotetracycline (aTc)",
-      "cat:sourceQuote": "Bound by TetR; binding is relieved by tetracycline/anhydrotetracycline.",
+      "cat:sourceQuote": "TetR bound at O1 blocks transcription and the inducer releases it",
       "cat:sourceQuoteFrom": "catalog-doc",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:9092630"
@@ -15847,6 +15894,65 @@
       "cat:method": "transcribed-from-doc"
     },
     {
+      "@id": "part:PtetA_claim_induction_fold",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "dynamic_range",
+      "cat:claimValue": "{\"fold_change\": \"270-430\", \"host\": \"Escherichia coli\", \"inducer\": \"anhydrotetracycline\", \"readout\": \"pulse-labeled tetA mRNA\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:inducer": "anhydrotetracycline",
+      "cat:sourcePage": "abstract",
+      "cat:sourceQuote": "Addition of the inducer 5a,6-anhydrotetracycline results in a 270- to 430-fold increase in tetA mRNA",
+      "cat:sourceQuoteFrom": "primary",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2995683"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2995683"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PtetA_claim_induction_fold_provenance"
+      },
+      "rdfs:label": "Anhydrotetracycline induces tetA mRNA 270- to 430-fold (Tn10 tet genes on a multicopy plasmid in E. coli)."
+    },
+    {
+      "@id": "part:PtetA_claim_induction_fold_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PtetA_claim_relative_strength",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "strength",
+      "cat:claimValue": "{\"ratio\": \"7-11\", \"relative_to\": \"tetPR1 + tetPR2\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourcePage": "abstract",
+      "cat:sourceQuote": "the tetA promoter (tetPA) is 7 to 11 times more active than the two tetR promoters (tetPR1 and tetPR2) combined",
+      "cat:sourceQuoteFrom": "primary",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2995683"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2995683"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PtetA_claim_relative_strength_provenance"
+      },
+      "rdfs:label": "Under maximal induction, PtetA is 7 to 11 times more active than the two tetR promoters combined."
+    },
+    {
+      "@id": "part:PtetA_claim_relative_strength_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
       "@id": "part:PtetA_feature_0",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
@@ -15854,7 +15960,7 @@
           "@id": "https://identifiers.org/pubmed:6311683"
         },
         {
-          "@id": "https://identifiers.org/pubmed:21261817"
+          "@id": "https://identifiers.org/pubmed:2995683"
         }
       ],
       "dcterms:title": "-35",
@@ -15887,9 +15993,6 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:2835235"
-        },
-        {
-          "@id": "https://identifiers.org/pubmed:9092630"
         }
       ],
       "dcterms:title": "tetO1",
@@ -15904,14 +16007,14 @@
     {
       "@id": "part:PtetA_feature_1_range",
       "@type": "sbol:Range",
-      "sbol:end": 23,
+      "sbol:end": 24,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:PtetA_sequence"
       },
-      "sbol:start": 7
+      "sbol:start": 6
     },
     {
       "@id": "part:PtetA_feature_2",
@@ -15921,7 +16024,7 @@
           "@id": "https://identifiers.org/pubmed:6311683"
         },
         {
-          "@id": "https://identifiers.org/pubmed:21261817"
+          "@id": "https://identifiers.org/pubmed:2995683"
         }
       ],
       "dcterms:title": "-10",
@@ -15936,14 +16039,14 @@
     {
       "@id": "part:PtetA_feature_2_range",
       "@type": "sbol:Range",
-      "sbol:end": 29,
+      "sbol:end": 30,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:PtetA_sequence"
       },
-      "sbol:start": 24
+      "sbol:start": 25
     },
     {
       "@id": "part:PtetA_interaction_tetR",
@@ -15985,7 +16088,7 @@
       "@id": "part:PtetA_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "PtetA_sequence",
-      "sbol:elements": "TTGACACTCTATCATTGATAGAGCATAAT",
+      "sbol:elements": "TTGACACTCTATCATTGATAGAGTTATTTT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -33948,14 +34051,14 @@
     {
       "@id": "part:tetR_tetA_promoters_feature_1_range",
       "@type": "sbol:Range",
-      "sbol:end": 30,
+      "sbol:end": 31,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:tetR_tetA_promoters_sequence"
       },
-      "sbol:start": 25
+      "sbol:start": 26
     },
     {
       "@id": "part:tetR_tetA_promoters_feature_2",
@@ -33983,14 +34086,14 @@
     {
       "@id": "part:tetR_tetA_promoters_feature_2_range",
       "@type": "sbol:Range",
-      "sbol:end": 24,
+      "sbol:end": 25,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:tetR_tetA_promoters_sequence"
       },
-      "sbol:start": 6
+      "sbol:start": 7
     },
     {
       "@id": "part:tetR_tetA_promoters_feature_3",
