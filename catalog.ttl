@@ -644,12 +644,14 @@ part:ECK120033737 a sbol:Component ;
 part:EF1a a sbol:Component ;
     rdfs:label "EF1a" ;
     dcterms:description "Human elongation factor 1-alpha (EEF1A1) promoter, full intron-containing form (includes EF-1a intron A; strong constitutive in most cell types). Extracted from pCDH-EF1 lentiviral vector (Addgene 207805), EF-1-alpha promoter feature (1179 bp)." ;
+    dcterms:references pubmed:2564392 ;
     dcterms:title "EF1a" ;
     sbol:displayId "EF1a" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:EF1a_sequence ;
     sbol:role so:0000167 ;
     sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J04617> ;
     skos:altLabel "EEF1A1 promoter",
         "EF-1a promoter",
         "EF-1alpha promoter",
@@ -658,7 +660,8 @@ part:EF1a a sbol:Component ;
         "human elongation factor 1 alpha promoter" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:slug "EF1a" .
+    cat:slug "EF1a" ;
+    cat:sourceAccession "GenBank:J04617" .
 
 part:EGFP a sbol:Component ;
     rdfs:label "EGFP" ;
@@ -1224,12 +1227,14 @@ part:PD_E20 a sbol:Component ;
 
 part:PEM7 a sbol:Component ;
     rdfs:label "PEM7" ;
+    dcterms:references pubmed:15908923 ;
     dcterms:title "PEM7" ;
     sbol:displayId "PEM7" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:PEM7_sequence ;
     sbol:role so:0000167 ;
     sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/DQ124230> ;
     skos:altLabel "EM7 promoter",
         "PEM7",
         "PEM7 promoter",
@@ -1237,7 +1242,8 @@ part:PEM7 a sbol:Component ;
         "synthetic constitutive promoter" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:slug "PEM7" .
+    cat:slug "PEM7" ;
+    cat:sourceAccession "GenBank:DQ124230" .
 
 part:PL a sbol:Component ;
     rdfs:label "PL" ;
@@ -1261,20 +1267,24 @@ part:PL a sbol:Component ;
 part:PLlacO-1 a sbol:Component ;
     rdfs:label "PLlacO-1" ;
     dcterms:description "Sequence from Lutz & Bujard 1997 (Nucleic Acids Res 25:1203, PMID 9092630), Figure 1. Lambda PL scaffold (-35 TTGACA / -10 GATACT) with two natural lac operators (LacI-repressible, IPTG-inducible)." ;
+    dcterms:references pubmed:9092630 ;
     dcterms:title "PLlacO-1" ;
     sbol:displayId "PLlacO-1" ;
-    sbol:hasFeature part:PLlacO-1_feature_0 ;
+    sbol:hasFeature part:PLlacO-1_feature_0,
+        part:PLlacO-1_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:PLlacO-1_sequence ;
     sbol:role so:0000167 ;
     sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U66311> ;
     skos:altLabel "PLlacO-1 promoter",
         "PLlacO1",
         "PllacO-1",
         "lac/PL hybrid promoter" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:slug "PLlacO-1" .
+    cat:slug "PLlacO-1" ;
+    cat:sourceAccession "GenBank:U66311" .
 
 part:PSV40 a sbol:Component ;
     rdfs:label "PSV40" ;
@@ -1748,19 +1758,10 @@ part:RBS_23400 rdfs:label "RBS 23400" ;
     skos:historyNote "A redesigned ribosome-binding site (25 bp) that no published or deposited source defines. Its last 16 bp are the native Tn9 cat leader before the start codon (V00622 228..243); its first 9 bp are a redesign." ;
     cat:retired "2026-11-27"^^xsd:date .
 
-part:RBS_7300 a sbol:Component ;
-    rdfs:label "RBS 7300" ;
-    dcterms:title "RBS 7300" ;
-    sbol:displayId "RBS_7300" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:RBS_7300_sequence ;
-    sbol:role so:0000139 ;
-    sbol:type sbo:0000251 ;
-    skos:altLabel "RBS 7300",
-        "Synthetic RBS7 7300 TIR NEQ" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:slug "RBS_7300" .
+part:RBS_7300 rdfs:label "RBS 7300" ;
+    owl:deprecated true ;
+    skos:historyNote "A designed ribosome-binding site (25 bp) that no published or deposited source defines; its name ('Synthetic RBS7 7300 TIR') points to a designed translation-initiation rate. It occurs in no GenBank record." ;
+    cat:retired "2026-11-30"^^xsd:date .
 
 part:RK2_oriV a sbol:Component ;
     rdfs:label "RK2 oriV" ;
@@ -5936,7 +5937,7 @@ part:ECK120033737_sequence a sbol:Sequence ;
 
 part:EF1a_sequence a sbol:Sequence ;
     sbol:displayId "EF1a_sequence" ;
-    sbol:elements "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAGGTAAGTGCCGTGTGTGGTTCCCGCGGGCCTGGCCTCTTTACGGGTTATGGCCCTTGCGTGCCTTGAATTACTTCCACCTGGCTGCAGTACGTGATTCTTGATCCCGAGCTTCGGGTTGGAAGTGGGTGGGAGAGTTCGAGGCCTTGCGCTTAAGGAGCCCCTTCGCCTCGTGCTTGAGTTGAGGCCTGGCCTGGGCGCTGGGGCCGCCGCGTGCGAATCTGGTGGCACCTTCGCGCCTGTCTCGCTGCTTTCGATAAGTCTCTAGCCATTTAAAATTTTTGATGACCTGCTGCGACGCTTTTTTTCTGGCAAGATAGTCTTGTAAATGCGGGCCAAGATCTGCACACTGGTATTTCGGTTTTTGGGGCCGCGGGCGGCGACGGGGCCCGTGCGTCCCAGCGCACATGTTCGGCGAGGCGGGGCCTGCGAGCGCGGCCACCGAGAATCGGACGGGGGTAGTCTCAAGCTGGCCGGCCTGCTCTGGTGCCTGGCCTCGCGCCGCCGTGTATCGCCCCGCCCTGGGCGGCAAGGCTGGCCCGGTCGGCACCAGTTGCGTGAGCGGAAAGATGGCCGCTTCCCGGCCCTGCTGCAGGGAGCTCAAAATGGAGGACGCGGCGCTCGGGAGAGCGGGCGGGTGAGTCACCCACACAAAGGAAAAGGGCCTTTCCGTCCTCAGCCGTCGCTTCATGTGACTCCACGGAGTACCGGGCGCCGTCCAGGCACCTCGATTAGTTCTCGAGCTTTTGGAGTACGTCGTCTTTAGGTTGGGGGGAGGGGTTTTATGCGATGGAGTTTCCCCACACTGAGTGGGTGGAGACTGAAGTTAGGCCAGCTTGGCACTTGATGTAATTCTCCTTGGAATTTGCCCTTTTTGAGTTTGGATCTTGGTTCATTCTCAAGCCTCAGACAGTGGTTCAAAGTTTTTTTCTTCCATTTCAGGTGTCGTGA" ;
+    sbol:elements "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAGGTAAGTGCCGTGTGTGGTTCCCGCGGGCCTGGCCTCTTTACGGGTTATGGCCCTTGCGTGCCTTGAATTACTTCCACGCCCCTGGCTGCAGTACGTGATTCTTGATCCCGAGCTTCGGGTTGGAAGTGGGTGGGAGAGTTCGAGGCCTTGCGCTTAAGGAGCCCCTTCGCCTCGTGCTTGAGTTGAGGCCTGGCCTGGGCGCTGGGGCCGCCGCGTGCGAATCTGGTGGCACCTTCGCGCCTGTCTCGCTGCTTTCGATAAGTCTCTAGCCATTTAAAATTTTTGATGACCTGCTGCGACGCTTTTTTTCTGGCAAGATAGTCTTGTAAATGCGGGCCAAGATCTGCACACTGGTATTTCGGTTTTTGGGGCCGCGGGCGGCGACGGGGCCCGTGCGTCCCAGCGCACATGTTCGGCGAGGCGGGGCCTGCGAGCGCGGCCACCGAGAATCGGACGGGGGTAGTCTCAAGCTGGCCGGCCTGCTCTGGTGCCTGGCCTCGCGCCGCCGTGTATCGCCCCGCCCTGGGCGGCAAGGCTGGCCCGGTCGGCACCAGTTGCGTGAGCGGAAAGATGGCCGCTTCCCGGCCCTGCTGCAGGGAGCTCAAAATGGAGGACGCGGCGCTCGGGAGAGCGGGCGGGTGAGTCACCCACACAAAGGAAAAGGGCCTTTCCGTCCTCAGCCGTCGCTTCATGTGACTCCACGGAGTACCGGGCGCCGTCCAGGCACCTCGATTAGTTCTCGAGCTTTTGGAGTACGTCGTCTTTAGGTTGGGGGGAGGGGTTTTATGCGATGGAGTTTCCCCACACTGAGTGGGTGGAGACTGAAGTTAGGCCAGCTTGGCACTTGATGTAATTCTCCTTGGAATTTGCCCTTTTTGAGTTTGGATCTTGGTTCATTCTCAAGCCTCAGACAGTGGTTCAAAGTTTTTTTCTTCCATTTCAGGTGTCGTGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -9092,10 +9093,22 @@ part:PLlacO-1_feature_0 a sbol:SequenceFeature ;
     sbol:role so:0000057 .
 
 part:PLlacO-1_feature_0_range a sbol:Range ;
-    sbol:end 43 ;
+    sbol:end 19 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PLlacO-1_sequence ;
-    sbol:start 27 .
+    sbol:start 3 .
+
+part:PLlacO-1_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "lacO" ;
+    sbol:displayId "PLlacO-1_feature_1" ;
+    sbol:hasLocation part:PLlacO-1_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:PLlacO-1_feature_1_range a sbol:Range ;
+    sbol:end 42 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PLlacO-1_sequence ;
+    sbol:start 26 .
 
 part:PLtetO-1 a sbol:Component ;
     rdfs:label "PLtetO-1" ;
@@ -10776,12 +10789,6 @@ part:R6Kgamma_ori_claim_boundaries_provenance a prov:Activity ;
 part:R6Kgamma_ori_sequence a sbol:Sequence ;
     sbol:displayId "R6Kgamma_ori_sequence" ;
     sbol:elements "GATCTGAAGATCAGCAGTTCAACCTGTTGATAGTACGTACTAAGCTCTCATGTTTCACGTACTAAGCTCTCATGTTTAACGTACTAAGCTCTCATGTTTAACGAACTAAACCCTCATGGCTAACGTACTAAGCTCTCATGGCTAACGTACTAAGCTCTCATGTTTCACGTACTAAGCTCTCATGTTTGAACAATAAAATTAATATAAATCAGCAACTTAAATAGCCTCTAAGGTTTTAAGTTTTATAAGAAAAAAAAGAATATATAAGGCTTTTAAAGCTTTTAAGGTTTAACGGTTGTGGACAACAAGCCAGGGATGTAACGCACTGAGAAGCCCTTAGAGCCTCTCAAAGCAATTTTGAGTGACACAGGAACACTTAACGGCTGACA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:RBS_7300_sequence a sbol:Sequence ;
-    sbol:displayId "RBS_7300_sequence" ;
-    sbol:elements "GGAGCTTAAAAAGGAGAAAGTTTCT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -18878,12 +18885,6 @@ part:MBP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:PLlacO-1_sequence a sbol:Sequence ;
-    sbol:displayId "PLlacO-1_sequence" ;
-    sbol:elements "ATAAATGTGAGCGGATAACATTGACATTGTGAGCGGATAACAAGATACTGAGCACATCAGCAGGACGCACTGACC" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:PLtetO-1_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:2835082,
         pubmed:8153629,
@@ -19285,6 +19286,12 @@ part:P2_sequence a sbol:Sequence ;
 part:PA1lacO-1_sequence a sbol:Sequence ;
     sbol:displayId "PA1lacO-1_sequence" ;
     sbol:elements "AAAATTTATCAAAAAGAGTGTTGACTTGTGAGCGGATAACAATGATACTTAGATTCAATTGTGAGCGGATAACAATTTCACACA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PLlacO-1_sequence a sbol:Sequence ;
+    sbol:displayId "PLlacO-1_sequence" ;
+    sbol:elements "AATTGTGAGCGGATAACAATTGACATTGTGAGCGGATAACAAGATACTGAGCACATCAGCAGGACGCACTGACC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
