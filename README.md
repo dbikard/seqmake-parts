@@ -10,9 +10,10 @@
 terminators, RBSs, operators, origins, markers, tags, regulators), each an
 annotated record with Sequence Ontology typing and located sub-features.
 
-- **261 of 269 sequences are traced to a named public deposit** (a GenBank or
-  UniProt record, an iGEM part, an FPbase entry), with the record and coordinates
-  written on the part, and `tools/verify_sources.py` re-fetches the cited records
+- **261 of 269 sequences are traced to a named public source**, with the record
+  and coordinates written on the part: for 252 a database deposit (a GenBank or
+  UniProt record, an iGEM part, an FPbase entry), for the others a paper's
+  supplement, a patent or a vendor map, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
 - **365 functional claims** (inducer, repressor, strength, host range, …), each

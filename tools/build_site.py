@@ -189,17 +189,17 @@ def _source_html(part: dict) -> str:
     if part.get("sourced"):
         return ('<div class="dsec">Sequence source</div>'
                 '<div class="srcbox ok"><div class="srchead">'
-                '<span class="srcbadge ok">≡ Traced to a deposit</span></div>'
+                '<span class="srcbadge ok">≡ Traced to its source</span></div>'
                 f'<p>{linkify_source(part.get("sequence_source", ""))}</p></div>')
     closest = part.get("closest_deposit")
     near = (f'<p><span class="dk">Closest deposit</span> {linkify_source(closest)}</p>'
             if closest else "")
     return ('<div class="dsec">Sequence source</div>'
             '<div class="srcbox no"><div class="srchead">'
-            '<span class="srcbadge no">○ Not yet traced to a deposit</span></div>'
+            '<span class="srcbadge no">○ Not yet traced to a source</span></div>'
             '<p>No public record found so far carries this exact sequence. Use it to find '
             'the element in a map, and check it against your own source before relying on it.</p>'
-            f'{near}<p>Know the deposit it comes from? '
+            f'{near}<p>Know where it comes from? '
             f'<a href="{E(report_url(part))}" target="_blank" rel="noopener">Tell us</a>.</p></div>')
 
 
@@ -220,9 +220,9 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     validated = part.get("status") == "validated"
     status = ('<span class="badge val"><span class="seal">✓</span>Validated</span>' if validated
               else '<span class="badge cand"><span class="seal"></span>Candidate</span>')
-    srcbadge = ('<span class="badge val" title="Sequence taken from a named public deposit and re-verified">'
+    srcbadge = ('<span class="badge val" title="Sequence taken from a named public source">'
                 '<span class="seal">≡</span>Sourced</span>' if part.get("sourced") else
-                '<span class="badge cand" title="No deposit yet known to carry this exact sequence">'
+                '<span class="badge cand" title="No public source yet known to carry this exact sequence">'
                 '<span class="seal"></span>Unsourced</span>')
     meta = "".join(f"<span>{E(x)}</span>" for x in (
         tlabel(part.get("feature_type")), part.get("so_term") or "", length_lbl,

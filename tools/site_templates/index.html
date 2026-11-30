@@ -486,10 +486,10 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
     </svg>
   </div>
   <div class="inner">
-    <p class="eyebrow">AI-authored · traced to public deposits · for synthetic biology</p>
+    <p class="eyebrow">AI-authored · sourced · for synthetic biology</p>
     <h1 class="title">Knowledge&nbsp;Base&nbsp;of<br><em>Biological&nbsp;parts</em></h1>
     <p class="lede">Promoters, coding sequences, terminators, origins, tags and regulators,
-      each <b>traced to the public deposit its sequence comes from</b>, typed with the
+      each <b>traced to the public record its sequence comes from</b>, typed with the
       Sequence&nbsp;Ontology, and annotated with functional claims <b>cited to the primary
       literature</b>, each with its confidence and whether it has been cross-checked.
       Download any part as GenBank, FASTA, JSON or RDF.</p>
@@ -810,7 +810,7 @@ function cardHTML(p,i){
   const status=p.status==="validated"
     ?`<span class="badge val"><span class="seal">✓</span>Validated</span>`
     :`<span class="badge cand"><span class="seal"></span>Candidate</span>`;
-  const src=p.src?"":`<span class="srcmark" title="No public deposit is yet known to carry this exact sequence">○ unsourced</span>`;
+  const src=p.src?"":`<span class="srcmark" title="No public source is yet known to carry this exact sequence">○ unsourced</span>`;
   const claim=p.nclaims?`<span class="claimpill" title="Functional claims, each with source, confidence + usefulness">◆ ${p.nclaims} sourced</span>`:"";
   return `<a class="card" href="#" data-slug="${p.slug}" style="--type:${cvar(p.type)};animation-delay:${Math.min(i*22,360)}ms">
     <div class="tape"></div>
@@ -909,7 +909,7 @@ function buildRail(){
         cReg=PARTS.filter(p=>p.tf&&p.tf.length).length,
         cUni=PARTS.filter(p=>p.uniprot).length,
         cDoc=PARTS.filter(p=>p.documented).length;
-  [["sourced","Traced to a deposit",cSrc],["claims","Has functional claims",cClaims],["regulated","TF-regulated",cReg],
+  [["sourced","Traced to its source",cSrc],["claims","Has functional claims",cClaims],["regulated","TF-regulated",cReg],
    ["uniprot","Linked to UniProt",cUni],["documented","Has curated page",cDoc]].forEach(([v,l,c])=>
     knf.appendChild(facetRow({checkbox:true,name:l,count:c,active:state.knowledge.has(v),onclick:()=>toggle(state.knowledge,v)})));
   // size
@@ -932,7 +932,7 @@ function toggle(set,v){set.has(v)?set.delete(v):set.add(v);buildRail();renderRes
 /* ===================================================== ribbon + helix */
 function buildRibbon(){
   const m=DATA.meta;
-  const stats=[[m.n_parts,"parts"],[m.n_sourced,"sequences traced to a deposit"],
+  const stats=[[m.n_parts,"parts"],[m.n_sourced,"sequences traced to a source"],
     [m.n_validated,"curated · validated"],[m.n_claims,"sourced claims"],[TYPES.length,"part types"]];
   document.getElementById("ribbon").innerHTML=stats.map(([n,l])=>
     `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
