@@ -230,18 +230,30 @@ part:ADH1_terminator a sbol:Component ;
 
 part:AID a sbol:Component ;
     rdfs:label "AID" ;
+    dcterms:references pubmed:10950930 ;
     dcterms:title "AID" ;
     sbol:displayId "AID" ;
+    sbol:hasFeature part:AID_feature_0,
+        part:AID_feature_1,
+        part:AID_feature_2,
+        part:AID_feature_3,
+        part:AID_feature_4,
+        part:AID_feature_5,
+        part:AID_feature_6,
+        part:AID_feature_7,
+        part:AID_feature_8 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:AID_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9GZX7> ;
     skos:altLabel "AICDA",
         "AID",
         "activation-induced cytidine deaminase" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:slug "AID" .
+    cat:slug "AID" ;
+    cat:sourceAccession "UniProt:Q9GZX7" .
 
 part:APH-3 a sbol:Component ;
     rdfs:label "APH-3" ;
@@ -268,19 +280,23 @@ part:Acc3 rdfs:label "Acc3" ;
 
 part:AlkS a sbol:Component ;
     rdfs:label "AlkS" ;
+    dcterms:references pubmed:11207749 ;
     dcterms:title "AlkS" ;
     sbol:displayId "AlkS" ;
+    sbol:hasFeature part:AlkS_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:AlkS_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9L4M7> ;
     skos:altLabel "AlkS",
         "alkS",
         "alkS crc-mut",
         "alkane-responsive regulator" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:slug "AlkS" .
+    cat:slug "AlkS" ;
+    cat:sourceAccession "UniProt:Q9L4M7" .
 
 part:B0015_terminator a sbol:Component ;
     rdfs:label "B0015 terminator" ;
@@ -1089,20 +1105,10 @@ part:NLS_nucleoplasmin a sbol:Component ;
     cat:slug "NLS_nucleoplasmin" ;
     cat:sourceAccession "UniProt:P05221" .
 
-part:Nme2Cas9 a sbol:Component ;
-    rdfs:label "Nme2Cas9" ;
-    dcterms:title "Nme2Cas9" ;
-    sbol:displayId "Nme2Cas9" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:Nme2Cas9_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    skos:altLabel "Nme2Cas9",
-        "NmeCas9",
-        "cas9 NMV_RS09835" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:slug "Nme2Cas9" .
+part:Nme2Cas9 rdfs:label "Nme2Cas9" ;
+    owl:deprecated true ;
+    skos:historyNote "Misnamed: its 1082 aa are the Cas9 of Neisseria meningitidis strain 8013 (FM999788, protein CAX50779.1), the enzyme usually called Nme1Cas9, not Nme2Cas9." ;
+    cat:retired "2026-11-30"^^xsd:date .
 
 part:P2 a sbol:Component ;
     rdfs:label "Ptet (pBR322)" ;
@@ -3454,29 +3460,15 @@ part:repA101ts a sbol:Component ;
     cat:slug "repA101ts" ;
     cat:sourceAccession "NCBI:AAL02049.1" .
 
-part:repA_IncFII a sbol:Component ;
-    rdfs:label "repA (IncFII)" ;
-    dcterms:title "repA (IncFII)" ;
-    sbol:displayId "repA_IncFII" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:repA_IncFII_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:slug "repA_IncFII" .
+part:repA_IncFII rdfs:label "repA_IncFII" ;
+    owl:deprecated true ;
+    skos:historyNote "Misnamed: its 545 aa are the RepA of Clostridium difficile plasmid pCD6 (AY350745, protein AAR13707.1), not an IncFII replication protein." ;
+    cat:retired "2026-11-30"^^xsd:date .
 
-part:repA_R6K a sbol:Component ;
-    rdfs:label "repA (R6K)" ;
-    dcterms:title "repA (R6K)" ;
-    sbol:displayId "repA_R6K" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:repA_R6K_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:slug "repA_R6K" .
+part:repA_R6K rdfs:label "repA_R6K" ;
+    owl:deprecated true ;
+    skos:historyNote "Misnamed: its 351 aa match only a protein of a Clostridium botulinum draft genome (protein EDT79951.1), not the R6K pi replication protein." ;
+    cat:retired "2026-11-30"^^xsd:date .
 
 part:repE a sbol:Component ;
     rdfs:label "repE" ;
@@ -4339,11 +4331,113 @@ part:ADH1_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:AID_sequence a sbol:Sequence ;
-    sbol:displayId "AID_sequence" ;
-    sbol:elements "MGDSLLMNRRKFLYQFKNVRWAKGRRETYLCYVVKRRDSATSFSLDFGYLRNKNGCHVELLFLRYISDWDLDPGRCYRVTWFTSWSPCYDCARHVADFLRGNPNLSLRIFTARLYFCEDRKAEPEGLRRLHRAGVQIAIMTFKDYFYCWNTFVENHERTFKAWEGLHENSVRLSRQLRRILLPLYEVDDLRDAFRTLGL" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:AID_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "CMP/dCMP-type deaminase" ;
+    sbol:displayId "AID_feature_0" ;
+    sbol:hasLocation part:AID_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:AID_feature_0_range a sbol:Range ;
+    sbol:end 129 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 23 .
+
+part:AID_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Motif: Bipartite nuclear localization signal" ;
+    sbol:displayId "AID_feature_1" ;
+    sbol:hasLocation part:AID_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:AID_feature_1_range a sbol:Range ;
+    sbol:end 30 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 1 .
+
+part:AID_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Motif: Nuclear export signal" ;
+    sbol:displayId "AID_feature_2" ;
+    sbol:hasLocation part:AID_feature_2_range ;
+    sbol:role so:0000417 .
+
+part:AID_feature_2_range a sbol:Range ;
+    sbol:end 198 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 183 .
+
+part:AID_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Active site: Proton donor" ;
+    sbol:displayId "AID_feature_3" ;
+    sbol:hasLocation part:AID_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:AID_feature_3_range a sbol:Range ;
+    sbol:end 58 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 58 .
+
+part:AID_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "AID_feature_4" ;
+    sbol:hasLocation part:AID_feature_4_range ;
+    sbol:role so:0000409 .
+
+part:AID_feature_4_range a sbol:Range ;
+    sbol:end 56 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 56 .
+
+part:AID_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "AID_feature_5" ;
+    sbol:hasLocation part:AID_feature_5_range ;
+    sbol:role so:0000409 .
+
+part:AID_feature_5_range a sbol:Range ;
+    sbol:end 87 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 87 .
+
+part:AID_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "AID_feature_6" ;
+    sbol:hasLocation part:AID_feature_6_range ;
+    sbol:role so:0000409 .
+
+part:AID_feature_6_range a sbol:Range ;
+    sbol:end 90 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 90 .
+
+part:AID_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphothreonine; by PKA" ;
+    sbol:displayId "AID_feature_7" ;
+    sbol:hasLocation part:AID_feature_7_range ;
+    sbol:role so:0001089 .
+
+part:AID_feature_7_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 27 .
+
+part:AID_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine; by PKA" ;
+    sbol:displayId "AID_feature_8" ;
+    sbol:hasLocation part:AID_feature_8_range ;
+    sbol:role so:0001089 .
+
+part:AID_feature_8_range a sbol:Range ;
+    sbol:end 38 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AID_sequence ;
+    sbol:start 38 .
 
 part:ALFA_tag a sbol:Component ;
     rdfs:label "ALFA tag" ;
@@ -4547,11 +4641,17 @@ part:APH-3_feature_0_range a sbol:Range ;
     sbol:sequence part:APH-3_sequence ;
     sbol:start 190 .
 
-part:AlkS_sequence a sbol:Sequence ;
-    sbol:displayId "AlkS_sequence" ;
-    sbol:elements "MGMKIKIINNDFPVAKIGLDRITTLVSAKVHNCIYRPRLSIADGTAPRVCLYRAPPGYGKTVALAFEWLRHRTTGRPAVWISLRASSYSEFDICAEIIEQLEAFELVTFSHVREGVSKPTLLRDLASSLWQSTSSNEIETLICLDNINQGLGLPLLHALMEFMLETPKSIRFAVAGNTIKGFSRLKLAGAMQEHTEKDLAFSADEAVALVEAEAVLGVSEVQIEALVQEMEGWPVLIGFLLKCELPAKSISTVVEIDNYFNDEIFEALPERYRVFLVNSSLLDVVTPDGYNYVFKCVNAASCIKYLSTNYMLLRHVEGEPAQFTLHPVLRDFLQGIAWAENPAKRSYLLKRAAFWHWRRGEYQYAIRIALRANDCRWAVGMSEGIILDLSFRQGEIDTLRHWLSELPVKDLHKNPIVLICFAWVLYFSQQSARAEKLLKDLITPPDKKNKWQEKGWPQLVFAIGKATNDEMLLSEELCNKWISLFGDSNAVGKGAALTCLAFIFASEYRFAELEKVLAQAQAVNKFAKQDFAFGWLYVAKLQQALASGKMSWARQLITQARTDSGAQIMETAFTSKMLDALELESNYELCRLDTSEEKFSEILEFIANHGVTDVFFSVCRVVSAWRLGRNDLNGSIEILEWAKAYAAEKNLPRLEVMSQIEIYQRLLFQGVTYINTLQAFEDRKIFSGPHSAPLKARLLLVQSLALSRDQNFHLAAHRALLAIQQARKISAGQLEVRGLLYLAGAQAGGGTLKKAQHNIAYALEMAKQLQCFQTVLDEIRLIKRLIPTSCEVFAAVNLDQAIGAFSLPQMVEIRKSAENKAGDFLTLKQVSVLKLVKEGCSNKQIATKMYVTEDAIKWHMRKIFTILNVKSRTQAIIEAERQGVI" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:AlkS_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "HTH luxR-type" ;
+    sbol:displayId "AlkS_feature_0" ;
+    sbol:hasLocation part:AlkS_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:AlkS_feature_0_range a sbol:Range ;
+    sbol:end 881 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AlkS_sequence ;
+    sbol:start 816 .
 
 part:AviTag a sbol:Component ;
     rdfs:label "AviTag" ;
@@ -8604,12 +8704,6 @@ part:Myc_sequence a sbol:Sequence ;
 part:NLS_nucleoplasmin_sequence a sbol:Sequence ;
     sbol:displayId "NLS_nucleoplasmin_sequence" ;
     sbol:elements "KRPAATKKAGQAKKKK" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:Nme2Cas9_sequence a sbol:Sequence ;
-    sbol:displayId "Nme2Cas9_sequence" ;
-    sbol:elements "MAAFKPNSINYILGLDIGIASVGWAMVEIDEEENPIRLIDLGVRVFERAEVPKTGDSLAMARRLARSVRRLTRRRAHRLLRTRRLLKREGVLQAANFDENGLIKSLPNTPWQLRAAALDRKLTPLEWSAVLLHLIKHRGYLSQRKNEGETADKELGALLKGVAGNAHALQTGDFRTPAELALNKFEKESGHIRNQRSDYSHTFSRKDLQAELILLFEKQKEFGNPHVSGGLKEGIETLLMTQRPALSGDAVQKMLGHCTFEPAEPKAAKNTYTAERFIWLTKLNNLRILEQGSERPLTDTERATLMDEPYRKSKLTYAQARKLLGLEDTAFFKGLRYGKDNAEASTLMEMKAYHAISRALEKEGLKDKKSPLNLSPELQDEIGTAFSLFKTDEDITGRLKDRIQPEILEALLKHISFDKFVQISLKALRRIVPLMEQGKRYDEACAEIYGDHYGKKNTEEKIYLPPIPADEIRNPVVLRALSQARKVINGVVRRYGSPARIHIETAREVGKSFKDRKEIEKRQEENRKDREKAAAKFREYFPNFVGEPKSKDILKLRLYEQQHGKCLYSGKEINLGRLNEKGYVEIDHALPFSRTWDDSFNNKVLVLGSENQNKGNQTPYEYFNGKDNSREWQEFKARVETSRFPRSKKQRILLQKFDEDGFKERNLNDTRYVNRFLCQFVADRMRLTGKGKKRVFASNGQITNLLRGFWGLRKVRAENDRHHALDAVVVACSTVAMQQKITRFVRYKEMNAFDGKTIDKETGEVLHQKTHFPQPWEFFAQEVMIRVFGKPDGKPEFEEADTLEKLRTLLAEKLSSRPEAVHEYVTPLFVSRAPNRKMSGQGHMETVKSAKRLDEGVSVLRVPLTQLKLKDLEKMVNREREPKLYEALKARLEAHKDDPAKAFAEPFYKYDKAGNRTQQVKAVRVEQVQKTGVWVRNHNGIADNATMVRVDVFEKGDKYYLVPIYSWQVAKGILPDRAVVQGKDEEDWQLIDDSFNFKFSLHPNDLVEVITKKARMFGYFASCHRGTGNINIRIHDLDHKIGKNGILEGIGVKTALSFQKYQIDELGKEIRPCRLKKRPPVR" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -17871,18 +17965,6 @@ part:repA101ts_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:repA_IncFII_sequence a sbol:Sequence ;
-    sbol:displayId "repA_IncFII_sequence" ;
-    sbol:elements "MEQLDSKYKLKKFLMAVFRDGIGQGNNLIDNEYVRVFQNNKSNSKQLELGEEFKEYSKTTFFKNIDDIVEFTFAKNIYYENTFFNLCTTDGKAGTNENLINRYALGFDFDKKELGQGFNYKDIINLFTKIGLHYHILVDSGNGFHVYVLINKTNNIKLVSEVTNTLINKLGADKQANLSTQVLRVPYTYNIKNTTKQVKIIHQDKNIYRYDIEKLAKKYCKDVKTVGNTNTKYILDSKLPNCIVDILKNGSKDGHKNLDLQKIVVTLRLRNKSLSQVISVAREWNYISQNSLSNSELEYQVKYMYEKLKTVNFGCTGCEFNSDCWNKIESDFIYSDEDTLFNMPHKHSKDLKYKNRKGVKIMTGNQLFIYNVLLNNKDRELNIDDIMELITYKRKKKVKNIVMSEKTLRETLKELQHNDYITKTKGVTKLGIKDTYNVKEVRCNIDKQYTISYFVTMAVIWGIISTEELRLYTHMRYKQDLLVKDDKIKGNILRINQEELAKDLGVTQQRISNMIESLLDTKILDVWETKINDRGFMYYTYRLNK" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:repA_R6K_sequence a sbol:Sequence ;
-    sbol:displayId "repA_R6K_sequence" ;
-    sbol:elements "MTNYNQKNENKQEVKTALEKCTDKKRKNPRFTSYIAPLTTKKNIERTSTCGDYLFMLSDADLEHFKLHKGNFCGNRFCPMCSWRLACKDSLEISILMEHLRKEENKEFIFLTLTTPNVKSYDLNYSIKQYNKSFKKLMERKEVKDITKGYIRKLEVTYQKEKYITKDLWKIKKDYYQKKGLEIGDLEPNFDTYNPHFHVVIAVNKSYFTDKNYYINRERWLELWKFATKDDSITQVDVRKAKINDYKEVYELAKYSAKDTDYLISRPVFEIFYKALKGKQVLVFSGFFKDAHKLYKQGKLDVYKKKDEIKYVYIVYYNWCKKQYEKTRIRELTEDEKEELNQDLIDEIEID" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:repA_sequence a sbol:Sequence ;
     sbol:displayId "repA_sequence" ;
     sbol:elements "MAIKNTKARNFGFLLYPDSIPNDWKEKLESLGVSMAVSPLHDMDEKKDKDTWNSSDVIRNGKHYKKPHYHVIYIARNPVTIESVRNKIKRKLGNSSVAHVEILDYIKGSYEYLTHESKDAIAKNKHIYDKKDILNINDFDIDRYITLDESQKRKLKNLLLDIVDDYNLVNTKDLMAFIRLRGAEFGILNTNDVKDIVSTNSSAFRLWFEGNYQCGYRASYAKVLDAETGEIK" ;
@@ -18625,6 +18707,12 @@ part:trfA_sequence a sbol:Sequence ;
 part:APH-3_sequence a sbol:Sequence ;
     sbol:displayId "APH-3_sequence" ;
     sbol:elements "MAKMRISPELKKLIEKYRCVKDTEGMSPAKVYKLVGENENLYLKMTDSRYKGTTYDVEREKDMMLWLEGKLPVPKVLHFERHDGWSNLLMSEADGVLCSEEYEDEQSPEKIIELYAECIRLFHSIDISDCPYTNSLDSRLAELDYLLNNDLADVDCENWEEDTPFKDPRELYDFLKTEKPEEELVFSHGDLGDSNIFVKDGKVSGFIDLGRSGRADKWYDIAFCVRSIREDIGEEQYVELFFDLLGIKPDWEKIKYYILLDELF" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:AlkS_sequence a sbol:Sequence ;
+    sbol:displayId "AlkS_sequence" ;
+    sbol:elements "MKIKIINNDFPVAKIGLDRITTLVSAKVHNCIYRPRLSIADGTAPRVCLYRAPPGYGKTVALAFEWLRHRTTGRPAVWISLRASSYSEFDICAEIIEQLEAFELVTFSHVREGVSKPTLLRDLASSLWQSTSSNEIETLICLDNINQGLGLPLLHALMEFMLETPKSIRFAVAGNTIKGFSRLKLAGAMQEHTEKDLAFSADEAVALVEAEAVLGVSEVQIEALVQEMEGWPVLIGFLLKCELPAKSISTVVEIDNYFNDEIFEALPERYRVFLVNSSLLDVVTPDGYNYVFKCVNAASCIKYLSTNYMLLRHVEGEPAQFTLHPVLRDFLQGIAWAENPAKRSYLLKRAAFWHWRRGEYQYAIRIALRANDCRWAVGMSEGIILDLSFRQGEIDTLRHWLSELPVKDLHKNPIVLICFAWVLYFSQQSARAEKLLKDLITPPDKKNKWQEKGWPQLVFAIGKATNDEMLLSEELCNKWISLFGDSNAVGKGAALTCLAFIFASEYRFAELEKVLAQAQAVNKFAKQDFAFGWLYVAKLQQALASGKMSWARQLITQARTDSGAQIMETAFTSKMLDALELESNYELCRLDTSEEKFSEILEFIANHGVTDVFFSVCRVVSAWRLGRNDLNGSIEILEWAKAYAAEKNLPRLEVMSQIEIYQRLLFQGVTYINTLQAFEDRKIFSGPHSAPLKARLLLVQSLALSRDQNFHLAAHRALLAIQQARKISAGQLEVRGLLYLAGAQAGGGTLKKAQHNIAYALEMAKQLQCFQTVLDEIRLIKRLIPTSCEVFAAVNLDQAIGAFSLPQMVEIRKSAENKAGDFLTLKQVSVLKLVKEGCSNKQIATKMYVTEDAIKWHMRKIFTILNVKSRTQAIIEAERQGVI" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -19642,6 +19730,12 @@ part:Trx_tag_sequence a sbol:Sequence ;
 part:lambda_integrase_sequence a sbol:Sequence ;
     sbol:displayId "lambda_integrase_sequence" ;
     sbol:elements "MGRRRSHERRDLPPNLYIRNNGYYCYRDPRTGKEFGLGRDRRIAITEAIQANIELFSGHKHKPLTARINSDNSVTLHSWLDRYEKILASRGIKQKTLINYMSKIKAIRRGLPDAPLEDITTKEIAAMLNGYIDEGKAASAKLIRSTLSDAFREAIAEGHITTNHVAATRAAKSEVRRSRLTADEYLKIYQAAESSPCWLRLAMELAVVTGQRVGDLCEMKWSDIVDGYLYVEQSKTGVKIAIPTALHIDALGISMKETLDKCKEILGGETIIASTRREPLSSGTVSRYFMRARKASGLSFEGDPPTFHELRSLSARLYEKQISDKFAQHLLGHKSDTMASQYRDDRGREWDKIEIK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:AID_sequence a sbol:Sequence ;
+    sbol:displayId "AID_sequence" ;
+    sbol:elements "MDSLLMNRRKFLYQFKNVRWAKGRRETYLCYVVKRRDSATSFSLDFGYLRNKNGCHVELLFLRYISDWDLDPGRCYRVTWFTSWSPCYDCARHVADFLRGNPNLSLRIFTARLYFCEDRKAEPEGLRRLHRAGVQIAIMTFKDYFYCWNTFVENHERTFKAWEGLHENSVRLSRQLRRILLPLYEVDDLRDAFRTLGL" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
