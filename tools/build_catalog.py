@@ -1110,7 +1110,15 @@ def main() -> None:
     # programmatic consumers.
     for p in parts:
         json_path = PARTS_DIR / p["status"] / f"{p['slug']}.json"
-        p["sourced"] = is_sourced(json.loads(json_path.read_text(encoding="utf-8")))
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+        p["sourced"] = is_sourced(data)
+        # Where the sequence came from, as the part record states it: the deposit
+        # it was taken from, or (unsourced) the nearest deposit found.
+        prov = data.get("provenance") or {}
+        if p["sourced"]:
+            p["sequence_source"] = prov["sequence_source"]
+        if prov.get("closest_deposit"):
+            p["closest_deposit"] = prov["closest_deposit"]
         p["functional_claims"] = _load_claims(p)
         imp = _load_uniprot_import(p)
         if imp:
@@ -1124,6 +1132,7 @@ def main() -> None:
         "n_validated": sum(p["status"] == "validated" for p in parts),
         "n_candidate": sum(p["status"] == "candidate" for p in parts),
         "n_documented": sum(p["documented"] for p in parts),
+        "n_sourced": sum(p["sourced"] for p in parts),
         "n_functional_claims": sum(len(p["functional_claims"]) for p in parts),
         "parts": [{k: v for k, v in p.items() if k not in _internal}
                   for p in sorted(parts, key=lambda x: x["name"].lower())],

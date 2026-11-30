@@ -28,6 +28,7 @@ import html
 import json
 import re
 import shutil
+from urllib.parse import urlencode
 from pathlib import Path
 
 from build_catalog import build_molecule_json  # the real widget contract
@@ -110,6 +111,98 @@ def _ref_html(r: dict) -> str:
     return f'<div class="refitem"><span class="rt">{E(r.get("title",""))}</span>{bits}{link}</div>'
 
 
+# Accessions and identifiers inside a free-text sequence_source, linked to their
+# record. Order matters: a "UniProt <acc>" prefix wins over the GenBank pattern a
+# one-letter-five-digit UniProt accession (P16455) would also match.
+_ACC_RE = re.compile(
+    r"(?P<uni_pre>UniProt(?:KB)?[: ]\s*)(?P<uni>[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})\b"
+    r"|(?P<pdb_pre>PDB )(?P<pdb>[0-9][A-Za-z0-9]{3})\b"
+    r"|(?P<pmid_pre>PMID:?\s*)(?P<pmid>\d{5,9})\b"
+    r"|(?P<igem>\bBBa_[A-Za-z0-9_]+)"
+    r"|(?P<fpbase>\bfpbase\.org/protein/[a-z0-9-]+/?)"
+    r"|(?P<addgene_pre>Addgene (?:plasmid )?#?)(?P<addgene>\d{4,6})\b"
+    r"|(?P<patent>\b(?:US|EP|WO)\d{6,}[A-Z]\d?\b)"
+    r"|(?P<prot>\b(?:[A-Z]{3}\d{5}|(?:WP|NP|YP|XP)_\d{6,9})(?:\.\d+)?\b)"
+    r"|(?P<nuc>\b(?:[A-Z]\d{5}|[A-Z]{2}\d{6}|[A-Z]{2}\d{8}|[A-Z]{4}\d{8,10}|(?:NC|NZ|NG|NM|NR|NT|NW|AC)_\d{6,9})(?:\.\d+)?\b)")
+
+
+def _a(href: str, text: str) -> str:
+    return f'<a href="{E(href)}" target="_blank" rel="noopener">{text}</a>'
+
+
+def linkify_source(text: str) -> str:
+    """HTML for a provenance sentence, with each accession linked to its record."""
+    out, pos = [], 0
+    for m in _ACC_RE.finditer(text):
+        out.append(E(text[pos:m.start()]))
+        g = m.groupdict()
+        if g["uni"]:
+            out.append(E(g["uni_pre"]) + _a(f"https://www.uniprot.org/uniprotkb/{g['uni']}", E(g["uni"])))
+        elif g["pdb"]:
+            out.append(E(g["pdb_pre"]) + _a(f"https://www.rcsb.org/structure/{g['pdb']}", E(g["pdb"])))
+        elif g["pmid"]:
+            out.append(E(g["pmid_pre"]) + _a(f"https://pubmed.ncbi.nlm.nih.gov/{g['pmid']}/", g["pmid"]))
+        elif g["igem"]:
+            out.append(_a(f"https://parts.igem.org/Part:{g['igem']}", E(g["igem"])))
+        elif g["fpbase"]:
+            out.append(_a(f"https://www.{g['fpbase']}", E(g["fpbase"])))
+        elif g["addgene"]:
+            out.append(E(g["addgene_pre"]) + _a(f"https://www.addgene.org/{g['addgene']}/", g["addgene"]))
+        elif g["patent"]:
+            out.append(_a(f"https://patents.google.com/patent/{g['patent']}", E(g["patent"])))
+        elif g["prot"]:
+            out.append(_a(f"https://www.ncbi.nlm.nih.gov/protein/{g['prot']}", E(g["prot"])))
+        else:
+            out.append(_a(f"https://www.ncbi.nlm.nih.gov/nuccore/{g['nuc']}", E(g["nuc"])))
+        pos = m.end()
+    out.append(E(text[pos:]))
+    return "".join(out)
+
+
+REPO = "https://github.com/dbikard/seqmake-parts"
+
+
+def _masthead(toggle: bool = False) -> str:
+    """The index page's masthead, for pages two levels down (parts/<slug>/)."""
+    btn = ('<button class="iconbtn" id="themeToggle" aria-label="Toggle dark mode" '
+           'title="Toggle theme">◑</button>') if toggle else ""
+    return ('<header class="masthead"><div class="row">'
+            '<a class="wordmark" href="../../"><b>SeqMake</b><span class="div"></span>'
+            '<small>Parts&nbsp;·&nbsp;Knowledge&nbsp;Base</small></a><div class="spacer"></div>'
+            '<a class="navlink" href="../../">Browse</a>'
+            f'<a class="navlink" href="{REPO}">GitHub</a>{btn}'
+            '</div><div class="ladder"></div></header>')
+
+
+def report_url(part: dict) -> str:
+    """A new-issue link on the part-problem form, pre-filled with the part."""
+    return f"{REPO}/issues/new?" + urlencode({
+        "template": "part-problem.yml",
+        "title": f"[{part['slug']}] ",
+        "part": part["slug"],
+    })
+
+
+def _source_html(part: dict) -> str:
+    """The 'Sequence source' section: the deposit the sequence was taken from, or,
+    for an unsourced part, what is known and an invitation to name the deposit."""
+    if part.get("sourced"):
+        return ('<div class="dsec">Sequence source</div>'
+                '<div class="srcbox ok"><div class="srchead">'
+                '<span class="srcbadge ok">≡ Traced to a deposit</span></div>'
+                f'<p>{linkify_source(part.get("sequence_source", ""))}</p></div>')
+    closest = part.get("closest_deposit")
+    near = (f'<p><span class="dk">Closest deposit</span> {linkify_source(closest)}</p>'
+            if closest else "")
+    return ('<div class="dsec">Sequence source</div>'
+            '<div class="srcbox no"><div class="srchead">'
+            '<span class="srcbadge no">○ Not yet traced to a deposit</span></div>'
+            '<p>No public record found so far carries this exact sequence. Use it to find '
+            'the element in a map, and check it against your own source before relying on it.</p>'
+            f'{near}<p>Know the deposit it comes from? '
+            f'<a href="{E(report_url(part))}" target="_blank" rel="noopener">Tell us</a>.</p></div>')
+
+
 def _mol_mount(mol: dict | None) -> str:
     if not mol:
         return ""
@@ -127,6 +220,10 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     validated = part.get("status") == "validated"
     status = ('<span class="badge val"><span class="seal">✓</span>Validated</span>' if validated
               else '<span class="badge cand"><span class="seal"></span>Candidate</span>')
+    srcbadge = ('<span class="badge val" title="Sequence taken from a named public deposit and re-verified">'
+                '<span class="seal">≡</span>Sourced</span>' if part.get("sourced") else
+                '<span class="badge cand" title="No deposit yet known to carry this exact sequence">'
+                '<span class="seal"></span>Unsourced</span>')
     meta = "".join(f"<span>{E(x)}</span>" for x in (
         tlabel(part.get("feature_type")), part.get("so_term") or "", length_lbl,
         "protein" if kind == "protein" else "dsDNA", part.get("source_accession") or "",
@@ -165,17 +262,17 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
 <link rel="stylesheet" href="{css_href}">
 </head>
 <body>
-<header class="masthead"><div class="mhinner"><a class="brand" href="../../">SeqMake&nbsp;Parts</a>
-<button class="iconbtn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">◑</button></div></header>
+{_masthead(toggle=True)}
 <section class="detail" id="detail">
   <div class="dwrap" style="--type:{cvar}">
     <a class="backbtn" href="../../">← Back to catalog</a>
-    <div class="dtop"><span class="typechip">{E(tlabel(part.get('feature_type')))}</span>{status}</div>
+    <div class="dtop"><span class="typechip">{E(tlabel(part.get('feature_type')))}</span>{status}{srcbadge}</div>
     <h1 class="dt">{E(name)}</h1>
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
     {_mol_mount(mol)}
     {syn}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
+    {_source_html(part)}
     {claims_html}{refs_html}
     <div class="dsec">Get this part</div>
     <div class="dlbtns">
@@ -185,6 +282,10 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
       <a class="dlbtn" href="../files/{slug}.json">↗ JSON record</a>
       {f'<a class="dlbtn" href="https://www.uniprot.org/uniprotkb/{E(uni)}" target="_blank" rel="noopener">↗ UniProt</a>' if uni else ''}
     </div>
+    <div class="dsec">Something wrong?</div>
+    <p class="reportline">A wrong sequence, coordinate, name or citation? Reports are reviewed,
+      and a fix is checked against its source before it is merged.</p>
+    <div class="dlbtns"><a class="dlbtn" href="{E(report_url(part))}" target="_blank" rel="noopener">⚑ Report a problem with this part</a></div>
   </div>
 </section>
 <script src="{asset_dir}/seqmake-part-view.js"></script>
@@ -215,6 +316,7 @@ def index_data(parts: list[dict]) -> dict:
             "syn": p.get("synonyms", []) or [], "desc": p.get("description") or "",
             "cols": [c.get("name") if isinstance(c, dict) else c for c in (p.get("collections_resolved") or p.get("collections") or [])],
             "acc": p.get("source_accession") or "",
+            "src": bool(p.get("sourced")),
             "tf": [x for x in tf(p) if x],
             "regs": [r.get("name") if isinstance(r, dict) else r for r in (p.get("regulates") or [])],
             "nclaims": len(fcs), "claim_types": sorted({c.get("type") for c in fcs if c.get("type")}),
@@ -235,13 +337,16 @@ def build_index_html(template_html: str, manifest: dict, css_href: str) -> tuple
     data = {
         "meta": {k: manifest.get(v) for k, v in {
             "n_parts": "n_parts", "n_validated": "n_validated", "n_candidate": "n_candidate",
-            "n_documented": "n_documented", "n_claims": "n_functional_claims"}.items()},
+            "n_documented": "n_documented", "n_sourced": "n_sourced",
+            "n_claims": "n_functional_claims"}.items()},
         "types": _types_list(manifest),
         "collections": manifest.get("collections", []),
         "parts": index_data(manifest["parts"]),
     }
     payload = "window.CATALOG = " + json.dumps(data, separators=(",", ":")) + ";"
 
+    # the search button names the live part count
+    html_src = html_src.replace("Search parts, synonyms", f"Search {manifest['n_parts']} parts, synonyms")
     # external stylesheet
     html_src = re.sub(r"<style>.*?</style>",
                       f'<link rel="stylesheet" href="{css_href}">', html_src, flags=re.S)
@@ -294,7 +399,7 @@ def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
 <link rel="stylesheet" href="{css_href}">
 </head>
 <body>
-<header class="masthead"><div class="mhinner"><a class="brand" href="../../">SeqMake&nbsp;Parts</a></div></header>
+{_masthead()}
 <section class="detail" id="detail" data-slug="{E(slug)}">
   <div class="dwrap" style="--type:var(--c-misc_feature)">
     <a class="backbtn" href="../../">← Back to catalog</a>

@@ -6,20 +6,32 @@
 > [BioParts](https://bioparts.org) search portal — see
 > [`LANDSCAPE.md`](LANDSCAPE.md) for how the two differ.
 
-> [!WARNING]
-> **Work in progress — use at your own risk.** This is an experimental,
-> **AI-generated** knowledge base under active development and it may contain
-> errors. What we offer instead of guarantees is transparency: every claim carries
-> its source, confidence, usefulness, and a verification status (`pending` →
-> `verified`) — check those, and verify against the cited primary literature,
-> before relying on anything.
+**269 parts** for molecular cloning and synthetic biology (promoters, CDSs,
+terminators, RBSs, operators, origins, markers, tags, regulators), each an
+annotated record with Sequence Ontology typing and located sub-features.
 
-A machine-readable, provenance-tracked **knowledge base of standard biological
-parts** for molecular cloning and synthetic biology — promoters, CDSs,
-terminators, RBSs, operators, origins, selection markers, regulators, and more.
-Each part is an annotated record with **Sequence Ontology** typing, hierarchical
-sub-features, literature references, and **prose-derived functional claims** that
-carry their own source, confidence, and review status.
+- **261 of 269 sequences are traced to a named public deposit** (a GenBank or
+  UniProt record, an iGEM part, an FPbase entry), with the record and coordinates
+  written on the part, and `tools/verify_sources.py` re-fetches the cited records
+  to check they carry the part's sequence. Where a lab variant drifted from the
+  published form, the catalog carries the published form.
+- **365 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 350 of them with the supporting passage quoted. A second agent
+  re-reads the cited source to cross-check a claim; 30 have been cross-checked so
+  far (21 confirmed, 9 flagged).
+- **Parts that were wrong are retired, not deleted**: 16 retired parts keep a page
+  at their permanent IRI saying why, and what replaced them.
+- **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
+
+**Browse:** https://dbikard.github.io/seqmake-parts/ · **Found a problem?** Use
+the *Report a problem* button on any part page.
+
+> [!WARNING]
+> **AI-generated, under active development.** The records were written by AI
+> agents and checked by tools; no human has curated them line by line. Each part page states where
+> its sequence came from, and each claim states its source, confidence and whether
+> it has been cross-checked. Check those, and the cited literature, before relying
+> on anything.
 
 The data is published three ways from one canonical source: an **annotated
 GenBank file**, the **`catalog.json`** manifest, and an **RDF graph**
@@ -27,8 +39,8 @@ GenBank file**, the **`catalog.json`** manifest, and an **RDF graph**
 SPARQL-queryable and federates with UniProt. Protein parts **link out to UniProt**
 rather than duplicating its annotation.
 
-**Browse:** https://dbikard.github.io/seqmake-parts/ · **Query:** see
-[`QUERIES.md`](QUERIES.md) and [`RDF.md`](RDF.md)
+**Query:** see [`QUERIES.md`](QUERIES.md) and [`RDF.md`](RDF.md). **Cite:** see
+[`CITATION.cff`](CITATION.cff).
 
 ## What's here
 
