@@ -90,9 +90,14 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   **UniParc** whether the exact sequence exists under a *different* UniProt
   accession and, if so, **re-points** the part to that accession (it's a real
   protein, just mis-accessioned); else (3) for a close same-length variant,
-  **normalizes** to the assigned accession's canonical sequence (UniProt is the
-  reference); else (4) records it as **wrong accession** / divergent / isoform and
-  does not import. So normalization is a last resort, not the default.
+  **keeps the sequence and flags it** (`uniprot_import.status:
+  variant_unreviewed`, with the substitutions; features are imported, since
+  positions hold): whether it is an intentional variant (then set
+  `variant_rationale`) or an error (then correct the sequence from its deposit)
+  is a curator's decision. Replacing it with the accession's canonical sequence
+  happens only when asked, with `--allow-normalize`; else (4) records it as
+  **wrong accession** / divergent / isoform and does not import. The importer
+  never changes a part's sequence on its own.
 - **Lab- and tool-agnostic prose.** Describe what the part *is*; never name a
   consuming tool, a using lab, or an internal plasmid. `tools/check_content.py`
   enforces this.
@@ -182,6 +187,17 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   the same two fields as `status` and `sourced`; the `.gb` is the only one of the
   three that a consumer copying part files alone receives, so keep the wording
   stable.
+- **Retire a part; never just delete it.** A part's IRI
+  (`w3id.org/seqmake/parts/part/<slug>`) is permanent, so a part taken out of the
+  catalog (merged into another, superseded, or found to have no source) gets an
+  entry in the top-level `retired.json`, keyed by its slug: `name`, `retired`
+  (ISO date), `replaced_by` (the active part that replaces it, or `null`) and
+  `reason`. Delete its files in the same commit, and fold its names into the
+  replacement as synonyms where they still apply. The build serves a page at its old
+  address saying why it went and what replaced it, lists it under `retired` in
+  `catalog.json` and `index.json`, and keeps its IRI in the RDF as an
+  `owl:deprecated` resource with `dcterms:isReplacedBy`. A retired slug is never
+  reused; `tools/check_library.py` checks all of this.
 - **Declare collection membership on the part.** A part joins a family (a vector
   series, a promoter set, an inducible-sensor kit) with a repeatable
   `collection="<id>"` qualifier on its main feature — membership always lives on

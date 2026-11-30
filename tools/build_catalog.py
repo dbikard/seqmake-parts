@@ -66,6 +66,9 @@ TAGS_FILE = DOCS_DIR / "tags.md"
 # membership, which always lives with the parts).
 COLLECTIONS_PAGES = DOCS_DIR / "collections"
 COLLECTIONS_FILE = ROOT / "collections.json"
+# Retired parts: a part's IRI is permanent, so a part taken out of the catalog
+# is listed here, and tools/build_site.py serves a page at its old address.
+RETIRED_FILE = ROOT / "retired.json"
 REPO_URL = "https://github.com/dbikard/seqmake-parts"
 SITE_URL = "https://dbikard.github.io/seqmake-parts"   # GitHub Pages: bytes served here
 BASE_IRI = "https://w3id.org/seqmake/parts"            # stable, host-independent IRIs
@@ -336,6 +339,17 @@ def _protein_defer_note(part: dict) -> str:
                 f"    This part's sequence was set to the {acc} canonical sequence "
                 f"(an incidental close variant, {n} residue(s) differed); domains / "
                 "sites below are imported from that entry.\n")
+    if status == "variant_unreviewed":
+        vs = imp.get("variants") or []
+        subs = ", ".join(f"{v['uniprot']}{v['pos']}{v['part']}" for v in vs[:6])
+        more = "…" if len(vs) > 6 else ""
+        return ('!!! warning "Differs from UniProt (not reviewed)"\n\n'
+                f"    This part differs from {acc} at {len(vs)} residue(s) ({idpct}; "
+                f"substitutions: {subs}{more}) and no UniProt entry holds its exact "
+                "sequence. Its sequence was kept as authored; whether it is an "
+                "intentional variant or an error is still to be decided. Domains / "
+                "sites below are imported from that entry (same length, so positions "
+                "hold).\n")
     if status == "variant":
         vs = imp.get("variants") or []
         subs = ", ".join(f"{v['uniprot']}{v['pos']}{v['part']}" for v in vs[:6])
@@ -838,6 +852,23 @@ def render_collections_index(summary: list[dict], coll_meta: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def load_retired() -> dict:
+    """``retired.json``: slug -> {name, retired (ISO date), replaced_by (an
+    active slug or null), reason}. Empty if the file is absent."""
+    if not RETIRED_FILE.exists():
+        return {}
+    return json.loads(RETIRED_FILE.read_text(encoding="utf-8"))
+
+
+def retired_entries(retired: dict) -> list[dict]:
+    """The manifest's ``retired`` list: one entry per retired slug, sorted, with
+    its permanent IRI."""
+    return [{"slug": slug, "name": m["name"], "retired": m["retired"],
+             "replaced_by": m.get("replaced_by"), "reason": m["reason"],
+             "iri": f"{BASE_IRI}/part/{slug}"}
+            for slug, m in sorted(retired.items())]
+
+
 def build_agent_index(manifest: dict) -> dict:
     """A compact, one-line-per-part discovery index for agents -- enough to FIND
     and filter (slug, name, synonyms, type, SO role, status, claim count,
@@ -896,6 +927,8 @@ def build_agent_index(manifest: dict) -> dict:
         "collections": [
             {"id": c["id"], "name": c["name"], "n_parts": c["n_parts"]}
             for c in manifest["collections"]],
+        "retired": [{"slug": r["slug"], "name": r["name"], "replaced_by": r["replaced_by"]}
+                    for r in manifest.get("retired", [])],
     }
 
 
@@ -1103,6 +1136,7 @@ def main() -> None:
              "n_validated": sum(p["status"] == "validated" for p in ms),
              "members": [p["slug"] for p in sorted(ms, key=lambda x: x["name"].lower())]}
             for cid, ms in sorted(collections.items())],
+        "retired": retired_entries(load_retired()),
     }
     (ROOT / "catalog.json").write_text(json.dumps(manifest, indent=2) + "\n",
                                        encoding="utf-8")

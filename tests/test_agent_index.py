@@ -61,3 +61,9 @@ def test_llms_txt_carries_live_counts_and_entry_urls():
         assert url in LLMS, url
     # The trust caveat is the contract with consumers -- it must stay present.
     assert "pending" in LLMS and "VERIFY" in LLMS
+
+
+def test_index_retired_mirrors_manifest():
+    # agents (and annotators) can tell a retired identifier from an unknown one
+    assert [r["slug"] for r in INDEX["retired"]] == [r["slug"] for r in MANIFEST["retired"]]
+    assert all({"slug", "name", "replaced_by"} <= set(r) for r in INDEX["retired"])

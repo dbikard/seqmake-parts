@@ -87,3 +87,20 @@ def test_committed_rdf_is_up_to_date():
     g, _ = load_graph()
     on_disk = (ROOT / "catalog.ttl").read_text(encoding="utf-8")
     assert g.serialize(format="turtle") == on_disk
+
+
+def test_retired_parts_stay_as_deprecated_resources():
+    # a retired part's permanent IRI keeps resolving in the graph: deprecated,
+    # with its reason, and pointing at what replaced it; never an sbol:Component
+    import json
+    retired = json.loads((ROOT / "retired.json").read_text())
+    g, parts = load_graph()
+    active = {p["slug"] for p in parts}
+    for slug, m in retired.items():
+        r = PART[slug]
+        assert slug not in active
+        assert (r, rdflib.OWL.deprecated, rdflib.Literal(True)) in g
+        assert (r, rdflib.RDF.type, SBOL.Component) not in g
+        assert (r, rdflib.namespace.SKOS.historyNote, None) in g
+        if m["replaced_by"]:
+            assert (r, rdflib.namespace.DCTERMS.isReplacedBy, PART[m["replaced_by"]]) in g

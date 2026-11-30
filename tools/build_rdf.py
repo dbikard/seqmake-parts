@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS, XSD
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_catalog import (  # noqa: E402
@@ -36,6 +36,7 @@ from build_catalog import (  # noqa: E402
     ROOT,
     VALIDATED_DIR,
     _crosslink_parts,
+    load_retired,
     parse_part,
 )
 
@@ -371,6 +372,21 @@ def add_collections(g: Graph, parts: list[dict], coll_meta: dict) -> None:
             g.add((c, SBOL.member, PART[m["slug"]]))
 
 
+def add_retired(g: Graph, retired: dict) -> None:
+    """A retired part's permanent IRI stays in the graph as a deprecated
+    resource: its old name, owl:deprecated, the date, why (skos:historyNote) and
+    what replaced it (dcterms:isReplacedBy). Not an sbol:Component, so the part
+    shapes do not apply."""
+    for slug, m in retired.items():
+        r = PART[slug]
+        g.add((r, RDFS.label, Literal(m["name"])))
+        g.add((r, OWL.deprecated, Literal(True)))
+        g.add((r, CAT.retired, Literal(m["retired"], datatype=XSD.date)))
+        g.add((r, SKOS.historyNote, Literal(m["reason"])))
+        if m.get("replaced_by"):
+            g.add((r, DCTERMS.isReplacedBy, PART[m["replaced_by"]]))
+
+
 def _bind(g: Graph) -> None:
     g.bind("sbol", SBOL)
     g.bind("so", SO_NS)
@@ -382,6 +398,7 @@ def _bind(g: Graph) -> None:
     g.bind("part", PART)
     g.bind("collection", COLL)
     g.bind("pubmed", PUBMED)
+    g.bind("owl", OWL)
 
 
 def part_turtle(part: dict, by_slug: dict[str, dict]) -> str:
@@ -407,6 +424,7 @@ def build_graph(parts: list[dict], coll_meta: dict) -> Graph:
         add_regulation(g, p, by_slug, log)
     n_claims = sum(add_functional_claims(g, p) for p in parts)
     add_collections(g, parts, coll_meta)
+    add_retired(g, load_retired())
     if n_claims:
         print(f"functional claims projected: {n_claims}")
     if log:
@@ -431,6 +449,7 @@ JSONLD_CONTEXT = {
     "collection": str(COLL),
     "pubmed": str(PUBMED),
     "rdfs": str(RDFS),
+    "owl": str(OWL),
 }
 
 

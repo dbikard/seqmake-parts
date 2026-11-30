@@ -1,6 +1,7 @@
 @prefix cat: <https://w3id.org/seqmake/parts/ns#> .
 @prefix collection: <https://w3id.org/seqmake/parts/collection/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix part: <https://w3id.org/seqmake/parts/part/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix pubmed: <https://identifiers.org/pubmed:> .
@@ -238,6 +239,12 @@ part:APH-3 a sbol:Component ;
     cat:documented false ;
     cat:slug "APH-3" .
 
+part:Acc3 rdfs:label "Acc3" ;
+    dcterms:isReplacedBy part:GmR ;
+    owl:deprecated true ;
+    skos:historyNote "A second record of the gentamicin 3-N-acetyltransferase; merged into GmR, which carries the name Acc3 as a synonym." ;
+    cat:retired "2026-11-17"^^xsd:date .
+
 part:AlkS a sbol:Component ;
     rdfs:label "AlkS" ;
     dcterms:title "AlkS" ;
@@ -462,39 +469,6 @@ part:CmR a sbol:Component ;
     cat:hasFunctionalClaim part:CmR_claim_function ;
     cat:slug "CmR" ;
     cat:sourceAccession "UniProt:P62577" .
-
-part:ColE1 a sbol:Component ;
-    rdfs:label "ColE1" ;
-    dcterms:description "The ColE1/pMB1-family origin of replication: the 589 bp region from the RNA II promoter -35 to the DNA replication start, carrying the convergent RNA I / RNA II promoter pair that sets plasmid copy number." ;
-    dcterms:references pubmed:2434459,
-        pubmed:325558,
-        pubmed:6156450,
-        pubmed:6165011,
-        pubmed:6279609 ;
-    dcterms:title "ColE1" ;
-    sbol:displayId "ColE1" ;
-    sbol:hasFeature part:ColE1_feature_0,
-        part:ColE1_feature_1,
-        part:ColE1_feature_2,
-        part:ColE1_feature_3 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:ColE1_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01749> ;
-    skos:altLabel "ColE1",
-        "ColE1 ori",
-        "ColE1-derived ori",
-        "pBR322 ori",
-        "pMB1",
-        "pMB1 ori",
-        "pUC ori" ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:ColE1_claim_boundaries,
-        part:ColE1_claim_copy_number ;
-    cat:slug "ColE1" ;
-    cat:sourceAccession "GenBank:J01749" .
 
 part:ColE1_AT a sbol:Component ;
     rdfs:label "ColE1 (vector form)" ;
@@ -728,34 +702,6 @@ part:GFP a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "GFP" .
-
-part:GmR a sbol:Component ;
-    rdfs:label "GmR" ;
-    dcterms:description "GmR (aacC1 / AAC(3)-Ia) — gentamicin 3-N-acetyltransferase that confers gentamicin resistance by acetyl-CoA-dependent N-acetylation of aminoglycosides; full-length 177-aa match to UniProt P23181." ;
-    dcterms:references pubmed:15581578,
-        pubmed:2549372,
-        pubmed:668926,
-        pubmed:9727487 ;
-    dcterms:title "GmR" ;
-    sbol:displayId "GmR" ;
-    sbol:hasFeature part:GmR_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:GmR_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P23181> ;
-    skos:altLabel "Acc3",
-        "GentR",
-        "Gentamicin R",
-        "GmR (SEVA)",
-        "aacC1",
-        "gentamicin 3-N-acetyltransferase",
-        "gentamicin acetyltransferase" ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:GmR_claim_function ;
-    cat:slug "GmR" ;
-    cat:sourceAccession "UniProt:P23181" .
 
 part:HIS3 a sbol:Component ;
     rdfs:label "HIS3" ;
@@ -1704,6 +1650,11 @@ part:R6Kgamma_ori a sbol:Component ;
     cat:slug "R6Kgamma_ori" ;
     cat:sourceAccession "GenBank:LT827129" .
 
+part:RBS_23400 rdfs:label "RBS 23400" ;
+    owl:deprecated true ;
+    skos:historyNote "A redesigned ribosome-binding site (25 bp) that no published or deposited source defines. Its last 16 bp are the native Tn9 cat leader before the start codon (V00622 228..243); its first 9 bp are a redesign." ;
+    cat:retired "2026-11-27"^^xsd:date .
+
 part:RBS_7300 a sbol:Component ;
     rdfs:label "RBS 7300" ;
     dcterms:title "RBS 7300" ;
@@ -1734,27 +1685,6 @@ part:RK2_oriV a sbol:Component ;
     cat:documented false ;
     cat:slug "RK2_oriV" ;
     cat:sourceAccession "GenBank:AJ606312" .
-
-part:RP4_oriT a sbol:Component ;
-    rdfs:label "RP4 oriT" ;
-    dcterms:description "RP4 oriT: the origin of conjugative transfer of the IncP-alpha plasmid RP4 (210 bp). The bases are the region two deposited oriT windows agree on (X54459 4636-4845); the element's own ends are unverified, as no accessible source maps them. The catalog carried two overlapping windows of this locus, under the names 'oriT' (228 bp) and 'RP4 oriT' (257 bp, with 6 bases of a cloning junction); both names now belong to this part." ;
-    dcterms:references pubmed:1665997 ;
-    dcterms:title "RP4 oriT" ;
-    sbol:displayId "RP4_oriT" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:RP4_oriT_sequence ;
-    sbol:role so:0000724 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X54459> ;
-    skos:altLabel "OriT",
-        "RP4 oriT",
-        "RP4 transfer origin",
-        "oriT",
-        "oriT RP4" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:slug "RP4_oriT" ;
-    cat:sourceAccession "GenBank:X54459" .
 
 part:RSF1010_RepA a sbol:Component ;
     rdfs:label "RSF1010 RepA" ;
@@ -2123,32 +2053,6 @@ part:TRP1 a sbol:Component ;
     cat:slug "TRP1" ;
     cat:sourceAccession "UniProt:P00912" .
 
-part:TetA a sbol:Component ;
-    rdfs:label "TetA" ;
-    dcterms:description "TetA is the pBR322 class C tetracycline efflux pump, a 396-aa, 12-helix MFS antiporter that confers tetracycline resistance by exporting a tetracycline-divalent-cation complex in exchange for a pro..." ;
-    dcterms:references <https://doi.org/10.1093/nar/gkac1052>,
-        pubmed:10049405,
-        pubmed:14702405,
-        pubmed:1517220,
-        pubmed:2545678,
-        pubmed:6307828 ;
-    dcterms:title "TetA" ;
-    sbol:displayId "TetA" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:TetA_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P02981> ;
-    skos:altLabel "tetA",
-        "tetAC",
-        "tetracycline efflux pump",
-        "tetracycline resistance protein" ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:TetA_claim_function ;
-    cat:slug "TetA" ;
-    cat:sourceAccession "UniProt:P02981" .
-
 part:UGI a sbol:Component ;
     rdfs:label "UGI" ;
     dcterms:title "UGI" ;
@@ -2280,6 +2184,24 @@ part:acrII4A a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "acrII4A" .
+
+part:attP rdfs:label "attP" ;
+    dcterms:isReplacedBy part:lambda_attP ;
+    owl:deprecated true ;
+    skos:historyNote "A chimera: about 280 bp of the phage lambda attP joined to a linker, the rrnB T1 terminator and a cloning site. Superseded by lambda attP, the phage site alone." ;
+    cat:retired "2026-06-18"^^xsd:date .
+
+part:attP1 rdfs:label "attP1" ;
+    dcterms:isReplacedBy part:Gateway_attP1 ;
+    owl:deprecated true ;
+    skos:historyNote "A 25 bp core fragment of the Gateway attP1 site. Replaced by the full 232 bp Gateway attP1, which carries the name attP1 as a synonym." ;
+    cat:retired "2026-06-22"^^xsd:date .
+
+part:attP2 rdfs:label "attP2" ;
+    dcterms:isReplacedBy part:Gateway_attP2 ;
+    owl:deprecated true ;
+    skos:historyNote "A 25 bp core fragment of the Gateway attP2 site. Replaced by the full 232 bp Gateway attP2, which carries the name attP2 as a synonym." ;
+    cat:retired "2026-06-22"^^xsd:date .
 
 part:bet a sbol:Component ;
     rdfs:label "bet" ;
@@ -2931,35 +2853,23 @@ part:ori2 a sbol:Component ;
     cat:documented false ;
     cat:slug "ori2" .
 
-part:p15A a sbol:Component ;
-    rdfs:label "p15A" ;
-    dcterms:description "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Open question: base 69 is C here, as in the p15A and pACYC184 deposits (V00309 / X06403 base 695 = G), but T in most pACYC-type plasmids of a 1,390-plasmid lab collection; which one the vectors really carry is not settled." ;
-    dcterms:references pubmed:1840539,
-        pubmed:325558,
-        pubmed:6165011,
-        pubmed:6186390 ;
-    dcterms:title "p15A" ;
-    sbol:displayId "p15A" ;
-    sbol:hasFeature part:p15A_feature_0,
-        part:p15A_feature_1,
-        part:p15A_feature_2 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:p15A_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/V00309> ;
-    skos:altLabel "P15A rep",
-        "p15A",
-        "p15A ori (pSU38)",
-        "p15A origin",
-        "p15A origin (pSU38)" ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:p15A_claim_boundaries,
-        part:p15A_claim_copy_number,
-        part:p15A_claim_sequence_variant ;
-    cat:slug "p15A" ;
-    cat:sourceAccession "GenBank:V00309" .
+part:oriT rdfs:label "oriT" ;
+    dcterms:isReplacedBy part:RP4_oriT ;
+    owl:deprecated true ;
+    skos:historyNote "One of two overlapping windows (228 bp) of the RP4 transfer origin; the two were merged into the 210 bp RP4 oriT, which carries the name oriT as a synonym." ;
+    cat:retired "2026-11-17"^^xsd:date .
+
+part:p15A_ori rdfs:label "p15A ori" ;
+    dcterms:isReplacedBy part:p15A ;
+    owl:deprecated true ;
+    skos:historyNote "The 546 bp p15A origin with T at base 69 (V00309 base 695), the form common cloning vectors carry. Retired into p15A, which records the base-69 difference as a sequence variant." ;
+    cat:retired "2026-11-14"^^xsd:date .
+
+part:p15A_ori_pSU38 rdfs:label "p15A ori (pSU38)" ;
+    dcterms:isReplacedBy part:p15A ;
+    owl:deprecated true ;
+    skos:historyNote "p15A bases 1-525 without the base that conflicts with V00309 at 662. Retired into p15A, which carries the name p15A ori (pSU38) as a synonym." ;
+    cat:retired "2026-11-14"^^xsd:date .
 
 part:pBBR1_Rep a sbol:Component ;
     rdfs:label "pBBR1 Rep" ;
@@ -3037,6 +2947,12 @@ part:pIJ101_ori a sbol:Component ;
     cat:documented false ;
     cat:slug "pIJ101_ori" .
 
+part:pMB1 rdfs:label "pMB1" ;
+    dcterms:isReplacedBy part:ColE1 ;
+    owl:deprecated true ;
+    skos:historyNote "The same 589 bp as the ColE1 origin, with no source, references or claims; deduplicated into ColE1, which carries the name pMB1 as a synonym." ;
+    cat:retired "2026-06-15"^^xsd:date .
+
 part:pR a sbol:Component ;
     rdfs:label "pR" ;
     dcterms:references pubmed:6221115 ;
@@ -3081,34 +2997,10 @@ part:pRO1600_oriV a sbol:Component ;
     cat:documented false ;
     cat:slug "pRO1600_oriV" .
 
-part:pSC101_ori a sbol:Component ;
-    rdfs:label "pSC101 ori" ;
-    dcterms:description "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101. Temperature sensitivity of pSC101 replication maps to the rep101 gene, not to this origin (Armstrong et al. 1984), so no form of this origin carries a 'ts' claim." ;
-    dcterms:references pubmed:12501319,
-        pubmed:2041467,
-        pubmed:6096829,
-        pubmed:6327996,
-        pubmed:8376344 ;
-    dcterms:title "pSC101 ori" ;
-    sbol:displayId "pSC101_ori" ;
-    sbol:hasFeature part:pSC101_ori_feature_0,
-        part:pSC101_ori_feature_1,
-        part:pSC101_ori_feature_2,
-        part:pSC101_ori_feature_3,
-        part:pSC101_ori_feature_4 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:pSC101_ori_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/NC_002056> ;
-    skos:altLabel "oriV pSC101",
-        "pSC101 ori",
-        "pSC101 origin" ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:pSC101_ori_claim_copy_number ;
-    cat:slug "pSC101_ori" ;
-    cat:sourceAccession "GenBank:NC_002056" .
+part:pSC101_ori_SEVA rdfs:label "pSC101 ori (SEVA)" ;
+    owl:deprecated true ;
+    skos:historyNote "Not an origin: its 951 bp are the pSC101 rep open reading frame, typed as an origin. The protein it encodes reads H257 and Y289 where rep pSC101 reads R257 and H289 (repA101ts differs from it only at 257); see those parts and pSC101 ori." ;
+    cat:retired "2026-11-17"^^xsd:date .
 
 part:pSC101_ori_biobrick a sbol:Component ;
     rdfs:label "pSC101 ori (SpeI-free BioBrick form)" ;
@@ -3544,6 +3436,12 @@ part:tL3 a sbol:Component ;
     cat:slug "tL3" ;
     cat:sourceAccession "GenBank:J02459" .
 
+part:tetAC rdfs:label "tetAC" ;
+    dcterms:isReplacedBy part:TetA ;
+    owl:deprecated true ;
+    skos:historyNote "A second record of the tetracycline efflux pump TetA; merged into TetA, which carries the name tetAC as a synonym." ;
+    cat:retired "2026-11-17"^^xsd:date .
+
 part:tetO a sbol:Component ;
     rdfs:label "tetO" ;
     dcterms:description "tetO: the 19 bp tet operator of the pRAB expression vectors, the TetR binding site that makes Pxyl/tet anhydrotetracycline-inducible. Sequence of record: pRAB11 (JN635500) 4135..4153, which is the downstream operator (tetO2) of the catalog's Pxyl/tet. It is not a Tn10 operator window: compared base for base with the Tn10 control region (J01830), it differs at one position from J01830 1551-1569 (ACTCTATCATTGATAGAGT, around tetO1) and at three from 1581-1599 (TCCCTATCAGTGATAGAGA, tetO2)." ;
@@ -3622,6 +3520,12 @@ part:trfA a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "trfA" .
+
+part:ts_ori101 rdfs:label "ts ori101" ;
+    dcterms:isReplacedBy part:pSC101_ori ;
+    owl:deprecated true ;
+    skos:historyNote "The 223 bp pSC101 origin plus a 518 bp flank, with a temperature-sensitivity claim no source supported. Replaced by pSC101 ori, the origin alone." ;
+    cat:retired "2026-11-17"^^xsd:date .
 
 part:186_attB a sbol:Component ;
     rdfs:label "186 attB" ;
@@ -5269,6 +5173,39 @@ part:CmR_feature_0_range a sbol:Range ;
     sbol:sequence part:CmR_sequence ;
     sbol:start 193 .
 
+part:ColE1 a sbol:Component ;
+    rdfs:label "ColE1" ;
+    dcterms:description "The ColE1/pMB1-family origin of replication: the 589 bp region from the RNA II promoter -35 to the DNA replication start, carrying the convergent RNA I / RNA II promoter pair that sets plasmid copy number." ;
+    dcterms:references pubmed:2434459,
+        pubmed:325558,
+        pubmed:6156450,
+        pubmed:6165011,
+        pubmed:6279609 ;
+    dcterms:title "ColE1" ;
+    sbol:displayId "ColE1" ;
+    sbol:hasFeature part:ColE1_feature_0,
+        part:ColE1_feature_1,
+        part:ColE1_feature_2,
+        part:ColE1_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ColE1_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01749> ;
+    skos:altLabel "ColE1",
+        "ColE1 ori",
+        "ColE1-derived ori",
+        "pBR322 ori",
+        "pMB1",
+        "pMB1 ori",
+        "pUC ori" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:ColE1_claim_boundaries,
+        part:ColE1_claim_copy_number ;
+    cat:slug "ColE1" ;
+    cat:sourceAccession "GenBank:J01749" .
+
 part:ColE1_AT_claim_boundaries a cat:FunctionalClaim ;
     rdfs:label "Spans pBR322 2534-3122 (minus strand): from the RNA II promoter -35 to the RNA-to-DNA transition. The part ends at pBR322 2534, inside the run of five A residues where the primer RNA turns into DNA, one base before the three consecutive nucleotides (dA, dA, dC; pBR322 2533-2531) at which DNA synthesis starts. The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream." ;
     dcterms:references pubmed:325558 ;
@@ -6216,30 +6153,6 @@ part:Gateway_attB2_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:Gateway_attP1 a sbol:Component ;
-    rdfs:label "Gateway attP1" ;
-    dcterms:description "Gateway recombinational-cloning attP site, specificity 1; 232 bp donor-vector attachment site. Engineered, lambda-derived attP site: it keeps the bacteriophage lambda attP architecture (P and P' arm Int-binding sites and IHF sites flanking the common core) with a central 7 bp overlap modified to set its recombination specificity. The BP reaction (lambda Int + IHF) recombines attB1 with attP1 to give attL1 + attR1. Source: pDONR221 positions 570-801 (+ strand)." ;
-    dcterms:references pubmed:11076863,
-        pubmed:2528323 ;
-    dcterms:title "Gateway attP1" ;
-    sbol:displayId "Gateway_attP1" ;
-    sbol:hasFeature part:Gateway_attP1_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:Gateway_attP1_sequence ;
-    sbol:role so:0000057 ;
-    sbol:type sbo:0000251 ;
-    skos:altLabel "Gateway attP1",
-        "Gateway_attP1",
-        "attP1",
-        "lambda-derived attP (specificity 1)" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:Gateway_attP1_claim_application,
-        part:Gateway_attP1_claim_derivation,
-        part:Gateway_attP1_claim_mechanism,
-        part:Gateway_attP1_claim_specificity ;
-    cat:slug "Gateway_attP1" .
-
 part:Gateway_attP1_claim_application a cat:FunctionalClaim ;
     rdfs:label "Used as the donor (pDONR) site in Gateway cloning: a gene amplified with attB primer tails is captured by BP recombination into a pDONR vector (which carries attP1 and attP2) to make a reusable entry clone." ;
     dcterms:references pubmed:11076863 ;
@@ -6321,30 +6234,6 @@ part:Gateway_attP1_feature_0_range a sbol:Range ;
     sbol:sequence part:Gateway_attP1_sequence ;
     sbol:start 80 .
 
-part:Gateway_attP2 a sbol:Component ;
-    rdfs:label "Gateway attP2" ;
-    dcterms:description "Gateway recombinational-cloning attP site, specificity 2; 232 bp donor-vector attachment site. Engineered, lambda-derived attP site: it keeps the bacteriophage lambda attP architecture (P and P' arm Int-binding sites and IHF sites flanking the common core) with a central 7 bp overlap modified to set its recombination specificity. The BP reaction (lambda Int + IHF) recombines attB2 with attP2 to give attL2 + attR2. Source: pDONR221 positions 2753-2984 (- strand)." ;
-    dcterms:references pubmed:11076863,
-        pubmed:2528323 ;
-    dcterms:title "Gateway attP2" ;
-    sbol:displayId "Gateway_attP2" ;
-    sbol:hasFeature part:Gateway_attP2_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:Gateway_attP2_sequence ;
-    sbol:role so:0000057 ;
-    sbol:type sbo:0000251 ;
-    skos:altLabel "Gateway attP2",
-        "Gateway_attP2",
-        "attP2",
-        "lambda-derived attP (specificity 2)" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:Gateway_attP2_claim_application,
-        part:Gateway_attP2_claim_derivation,
-        part:Gateway_attP2_claim_mechanism,
-        part:Gateway_attP2_claim_specificity ;
-    cat:slug "Gateway_attP2" .
-
 part:Gateway_attP2_claim_application a cat:FunctionalClaim ;
     rdfs:label "Used as the donor (pDONR) site in Gateway cloning: a gene amplified with attB primer tails is captured by BP recombination into a pDONR vector (which carries attP1 and attP2) to make a reusable entry clone." ;
     dcterms:references pubmed:11076863 ;
@@ -6425,6 +6314,34 @@ part:Gateway_attP2_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:Gateway_attP2_sequence ;
     sbol:start 80 .
+
+part:GmR a sbol:Component ;
+    rdfs:label "GmR" ;
+    dcterms:description "GmR (aacC1 / AAC(3)-Ia) — gentamicin 3-N-acetyltransferase that confers gentamicin resistance by acetyl-CoA-dependent N-acetylation of aminoglycosides; full-length 177-aa match to UniProt P23181." ;
+    dcterms:references pubmed:15581578,
+        pubmed:2549372,
+        pubmed:668926,
+        pubmed:9727487 ;
+    dcterms:title "GmR" ;
+    sbol:displayId "GmR" ;
+    sbol:hasFeature part:GmR_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:GmR_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P23181> ;
+    skos:altLabel "Acc3",
+        "GentR",
+        "Gentamicin R",
+        "GmR (SEVA)",
+        "aacC1",
+        "gentamicin 3-N-acetyltransferase",
+        "gentamicin acetyltransferase" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:GmR_claim_function ;
+    cat:slug "GmR" ;
+    cat:sourceAccession "UniProt:P23181" .
 
 part:GmR_claim_function a cat:FunctionalClaim ;
     rdfs:label "Confers gentamicin resistance by N-acetylation (AAC(3)-Ia)." ;
@@ -10325,6 +10242,27 @@ part:RK2_oriV_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:RP4_oriT a sbol:Component ;
+    rdfs:label "RP4 oriT" ;
+    dcterms:description "RP4 oriT: the origin of conjugative transfer of the IncP-alpha plasmid RP4 (210 bp). The bases are the region two deposited oriT windows agree on (X54459 4636-4845); the element's own ends are unverified, as no accessible source maps them. The catalog carried two overlapping windows of this locus, under the names 'oriT' (228 bp) and 'RP4 oriT' (257 bp, with 6 bases of a cloning junction); both names now belong to this part." ;
+    dcterms:references pubmed:1665997 ;
+    dcterms:title "RP4 oriT" ;
+    sbol:displayId "RP4_oriT" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:RP4_oriT_sequence ;
+    sbol:role so:0000724 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X54459> ;
+    skos:altLabel "OriT",
+        "RP4 oriT",
+        "RP4 transfer origin",
+        "oriT",
+        "oriT RP4" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "RP4_oriT" ;
+    cat:sourceAccession "GenBank:X54459" .
+
 part:RP4_oriT_sequence a sbol:Sequence ;
     sbol:displayId "RP4_oriT_sequence" ;
     sbol:elements "AGCGATTTTTTCGGTATATCCATCCTTTTTCGCACGATATACAGGATTTTGCCAAAGGGTTCGTGTAGACTTTCCTTGGTGTATCCAACGGCGTCAGCCGGGCAGGATAGGTGAAGTAGGCCCACCCGCGAGCGGGTGTTCCTTCTTCACTGTCCCTTATTCGCACCTGGCGGTGCTCAACGGGAATCCTGCTCTGCGAGGCTGGCCGGC" ;
@@ -13066,6 +13004,32 @@ part:TRP1_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TetA a sbol:Component ;
+    rdfs:label "TetA" ;
+    dcterms:description "TetA is the pBR322 class C tetracycline efflux pump, a 396-aa, 12-helix MFS antiporter that confers tetracycline resistance by exporting a tetracycline-divalent-cation complex in exchange for a pro..." ;
+    dcterms:references <https://doi.org/10.1093/nar/gkac1052>,
+        pubmed:10049405,
+        pubmed:14702405,
+        pubmed:1517220,
+        pubmed:2545678,
+        pubmed:6307828 ;
+    dcterms:title "TetA" ;
+    sbol:displayId "TetA" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TetA_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P02981> ;
+    skos:altLabel "tetA",
+        "tetAC",
+        "tetracycline efflux pump",
+        "tetracycline resistance protein" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:TetA_claim_function ;
+    cat:slug "TetA" ;
+    cat:sourceAccession "UniProt:P02981" .
+
 part:TetA_claim_function a cat:FunctionalClaim ;
     rdfs:label "Confers tetracycline resistance by active efflux (class C MFS antiporter)." ;
     dcterms:references pubmed:6307828 ;
@@ -15291,47 +15255,6 @@ part:lambda_attB_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:lambda_attP a sbol:Component ;
-    rdfs:label "lambda attP" ;
-    dcterms:description "Bacteriophage lambda phage attachment site (attP, P-O-P'): the Int/IHF recombination substrate that carries the P and P' arms (arm-type and core-type Int-binding sites, three IHF sites, Xis and Fis sites) flanking the 15 bp common core. Recombines with the bacterial attB by lambda Int + IHF to integrate the phage (or a CRIM plasmid) into the host chromosome. 387 bp as cloned in AY048716.1; the functional minimal attP is ~240-250 bp around the core." ;
-    dcterms:references pubmed:11591683,
-        pubmed:11904406,
-        pubmed:19324050,
-        pubmed:2528323,
-        pubmed:26104711,
-        pubmed:2949082,
-        pubmed:2984205,
-        pubmed:331474,
-        pubmed:38372210,
-        pubmed:6096022,
-        pubmed:6218502,
-        pubmed:6235918,
-        pubmed:6251450,
-        pubmed:8188600,
-        pubmed:8980235 ;
-    dcterms:title "lambda attP" ;
-    sbol:displayId "lambda_attP" ;
-    sbol:hasFeature part:lambda_attP_feature_0,
-        part:lambda_attP_feature_1,
-        part:lambda_attP_feature_2,
-        part:lambda_attP_feature_3,
-        part:lambda_attP_feature_4,
-        part:lambda_attP_feature_5 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:lambda_attP_sequence ;
-    sbol:role so:0000057 ;
-    sbol:type sbo:0000251 ;
-    skos:altLabel "lambda POP'",
-        "lambda_attP",
-        "phage lambda attP" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:lambda_attP_claim_host_range,
-        part:lambda_attP_claim_mechanism,
-        part:lambda_attP_claim_mechanism_ihf_bend,
-        part:lambda_attP_claim_sequence_feature ;
-    cat:slug "lambda_attP" .
-
 part:lambda_attP_claim_host_range a cat:FunctionalClaim ;
     rdfs:label "Functions as a single-copy chromosomal integration site in Escherichia coli and related bacteria when supplied with lambda Int: a CRIM plasmid carrying this attP integrates at the chromosomal lambda attB by site-specific recombination and is stably maintained without selection; Xis-mediated excision is reversible." ;
     dcterms:references pubmed:11591683 ;
@@ -15843,6 +15766,35 @@ part:pR_sequence a sbol:Sequence ;
     sbol:elements "TTGACTATTTTACCTCTGGCGGTGATAAT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pSC101_ori a sbol:Component ;
+    rdfs:label "pSC101 ori" ;
+    dcterms:description "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101. Temperature sensitivity of pSC101 replication maps to the rep101 gene, not to this origin (Armstrong et al. 1984), so no form of this origin carries a 'ts' claim." ;
+    dcterms:references pubmed:12501319,
+        pubmed:2041467,
+        pubmed:6096829,
+        pubmed:6327996,
+        pubmed:8376344 ;
+    dcterms:title "pSC101 ori" ;
+    sbol:displayId "pSC101_ori" ;
+    sbol:hasFeature part:pSC101_ori_feature_0,
+        part:pSC101_ori_feature_1,
+        part:pSC101_ori_feature_2,
+        part:pSC101_ori_feature_3,
+        part:pSC101_ori_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pSC101_ori_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/NC_002056> ;
+    skos:altLabel "oriV pSC101",
+        "pSC101 ori",
+        "pSC101 origin" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:pSC101_ori_claim_copy_number ;
+    cat:slug "pSC101_ori" ;
+    cat:sourceAccession "GenBank:NC_002056" .
 
 part:pSC101_ori_biobrick_claim_copy_number a cat:FunctionalClaim ;
     rdfs:label "Low-copy origin; RepA/iteron-controlled replication." ;
@@ -17409,11 +17361,59 @@ part:GST a sbol:Component ;
     cat:slug "GST" ;
     cat:sourceAccession "UniProt:P08515" .
 
+part:Gateway_attP1 a sbol:Component ;
+    rdfs:label "Gateway attP1" ;
+    dcterms:description "Gateway recombinational-cloning attP site, specificity 1; 232 bp donor-vector attachment site. Engineered, lambda-derived attP site: it keeps the bacteriophage lambda attP architecture (P and P' arm Int-binding sites and IHF sites flanking the common core) with a central 7 bp overlap modified to set its recombination specificity. The BP reaction (lambda Int + IHF) recombines attB1 with attP1 to give attL1 + attR1. Source: pDONR221 positions 570-801 (+ strand)." ;
+    dcterms:references pubmed:11076863,
+        pubmed:2528323 ;
+    dcterms:title "Gateway attP1" ;
+    sbol:displayId "Gateway_attP1" ;
+    sbol:hasFeature part:Gateway_attP1_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attP1_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "Gateway attP1",
+        "Gateway_attP1",
+        "attP1",
+        "lambda-derived attP (specificity 1)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Gateway_attP1_claim_application,
+        part:Gateway_attP1_claim_derivation,
+        part:Gateway_attP1_claim_mechanism,
+        part:Gateway_attP1_claim_specificity ;
+    cat:slug "Gateway_attP1" .
+
 part:Gateway_attP1_sequence a sbol:Sequence ;
     sbol:displayId "Gateway_attP1_sequence" ;
     sbol:elements "AAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Gateway_attP2 a sbol:Component ;
+    rdfs:label "Gateway attP2" ;
+    dcterms:description "Gateway recombinational-cloning attP site, specificity 2; 232 bp donor-vector attachment site. Engineered, lambda-derived attP site: it keeps the bacteriophage lambda attP architecture (P and P' arm Int-binding sites and IHF sites flanking the common core) with a central 7 bp overlap modified to set its recombination specificity. The BP reaction (lambda Int + IHF) recombines attB2 with attP2 to give attL2 + attR2. Source: pDONR221 positions 2753-2984 (- strand)." ;
+    dcterms:references pubmed:11076863,
+        pubmed:2528323 ;
+    dcterms:title "Gateway attP2" ;
+    sbol:displayId "Gateway_attP2" ;
+    sbol:hasFeature part:Gateway_attP2_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attP2_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "Gateway attP2",
+        "Gateway_attP2",
+        "attP2",
+        "lambda-derived attP (specificity 2)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Gateway_attP2_claim_application,
+        part:Gateway_attP2_claim_derivation,
+        part:Gateway_attP2_claim_mechanism,
+        part:Gateway_attP2_claim_specificity ;
+    cat:slug "Gateway_attP2" .
 
 part:Gateway_attP2_sequence a sbol:Sequence ;
     sbol:displayId "Gateway_attP2_sequence" ;
@@ -17744,11 +17744,82 @@ part:araC a sbol:Component ;
     cat:slug "araC" ;
     cat:sourceAccession "UniProt:P0A9E0" .
 
+part:lambda_attP a sbol:Component ;
+    rdfs:label "lambda attP" ;
+    dcterms:description "Bacteriophage lambda phage attachment site (attP, P-O-P'): the Int/IHF recombination substrate that carries the P and P' arms (arm-type and core-type Int-binding sites, three IHF sites, Xis and Fis sites) flanking the 15 bp common core. Recombines with the bacterial attB by lambda Int + IHF to integrate the phage (or a CRIM plasmid) into the host chromosome. 387 bp as cloned in AY048716.1; the functional minimal attP is ~240-250 bp around the core." ;
+    dcterms:references pubmed:11591683,
+        pubmed:11904406,
+        pubmed:19324050,
+        pubmed:2528323,
+        pubmed:26104711,
+        pubmed:2949082,
+        pubmed:2984205,
+        pubmed:331474,
+        pubmed:38372210,
+        pubmed:6096022,
+        pubmed:6218502,
+        pubmed:6235918,
+        pubmed:6251450,
+        pubmed:8188600,
+        pubmed:8980235 ;
+    dcterms:title "lambda attP" ;
+    sbol:displayId "lambda_attP" ;
+    sbol:hasFeature part:lambda_attP_feature_0,
+        part:lambda_attP_feature_1,
+        part:lambda_attP_feature_2,
+        part:lambda_attP_feature_3,
+        part:lambda_attP_feature_4,
+        part:lambda_attP_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lambda_attP_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "lambda POP'",
+        "lambda_attP",
+        "phage lambda attP" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:lambda_attP_claim_host_range,
+        part:lambda_attP_claim_mechanism,
+        part:lambda_attP_claim_mechanism_ihf_bend,
+        part:lambda_attP_claim_sequence_feature ;
+    cat:slug "lambda_attP" .
+
 part:lambda_cos_1_sequence a sbol:Sequence ;
     sbol:displayId "lambda_cos_1_sequence" ;
     sbol:elements "GACATGAGGTTGCCCCGTATTCAGTGTCGCTGATTTGTATTGTCTGAAGTTGTTTTTACGTTAAGTTGATGCAGATCAATTAATACGATACCTGCGTCATAATTGATTATTTGACGTGGTTTGATGGCCTCCACGCACGTTGTGATATGTAGATGATAATCATTATCACTTTACGGGTCCTTTCCGGTGATCCGACAGGTTACGGGGCGGCGACCTCGCGGGTTTTCGCTATTTATGAAAATTTTCCGGTTTAAGGCGTTTCCGTTCTTCTTCGTCATAACTTAATGTTTTTATTTAAAATACCCTCTGAAAAGAAAGGAAACGACAGGTGCTGAAAGCGAGGCTTTTTGGCCTCTGTCGTTTCCTTTCTCTGTTTTTGTCCGTGGAATGAACAATGGAAGTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:p15A a sbol:Component ;
+    rdfs:label "p15A" ;
+    dcterms:description "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Open question: base 69 is C here, as in the p15A and pACYC184 deposits (V00309 / X06403 base 695 = G), but T in most pACYC-type plasmids of a 1,390-plasmid lab collection; which one the vectors really carry is not settled." ;
+    dcterms:references pubmed:1840539,
+        pubmed:325558,
+        pubmed:6165011,
+        pubmed:6186390 ;
+    dcterms:title "p15A" ;
+    sbol:displayId "p15A" ;
+    sbol:hasFeature part:p15A_feature_0,
+        part:p15A_feature_1,
+        part:p15A_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:p15A_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/V00309> ;
+    skos:altLabel "P15A rep",
+        "p15A",
+        "p15A ori (pSU38)",
+        "p15A origin",
+        "p15A origin (pSU38)" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:p15A_claim_boundaries,
+        part:p15A_claim_copy_number,
+        part:p15A_claim_sequence_variant ;
+    cat:slug "p15A" ;
+    cat:sourceAccession "GenBank:V00309" .
 
 part:pIJ101_ori_sequence a sbol:Sequence ;
     sbol:displayId "pIJ101_ori_sequence" ;

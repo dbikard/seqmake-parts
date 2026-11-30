@@ -153,3 +153,33 @@ def test_predicted_boxes_must_be_what_the_criteria_give(tmp_path):
     status, d = promoter(good)
     d["sequence"] = weak
     assert _kinds(_catalog(tmp_path / "d", (status, d))) == ["[evidence]"]
+
+
+def _retired(tmp_path, entries):
+    (tmp_path / "retired.json").write_text(json.dumps(entries))
+
+
+def test_retired_entry_with_an_active_successor_passes(tmp_path):
+    _retired(tmp_path, {"Pold": {"name": "Pold", "retired": "2026-11-30",
+                                 "replaced_by": "Pa", "reason": "merged into Pa"}})
+    assert _catalog(tmp_path, _part("Pa", PROMOTER)) == []
+
+
+def test_retired_slug_reused_by_an_active_part_fails(tmp_path):
+    _retired(tmp_path, {"Pa": {"name": "Pa", "retired": "2026-11-30",
+                               "replaced_by": None, "reason": "gone"}})
+    assert _kinds(_catalog(tmp_path, _part("Pa", PROMOTER))) == ["[retired]"]
+
+
+def test_retired_successor_must_be_active(tmp_path):
+    _retired(tmp_path, {"Pold": {"name": "Pold", "retired": "2026-11-30",
+                                 "replaced_by": "Pmissing", "reason": "merged"}})
+    out = _catalog(tmp_path, _part("Pa", PROMOTER))
+    assert _kinds(out) == ["[retired]"] and "Pmissing" in out[0]
+
+
+def test_retired_entry_needs_a_reason_and_an_iso_date(tmp_path):
+    _retired(tmp_path, {"Pold": {"name": "Pold", "retired": "30/11/2026",
+                                 "replaced_by": None, "reason": " "}})
+    out = _catalog(tmp_path, _part("Pa", PROMOTER))
+    assert len(out) == 2 and _kinds(out) == ["[retired]"]

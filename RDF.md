@@ -85,6 +85,12 @@ time**.
 | A publication | `https://identifiers.org/pubmed:<pmid>` (or the DOI URL) |
 | An SO / SBO term | `https://identifiers.org/SO:<id>` / `…/SBO:<id>` |
 
+A retired part keeps its `…/part/<slug>` IRI (listed in `retired.json`). In the
+graph it is not an `sbol:Component` but a deprecated resource:
+`rdfs:label` (its old name), `owl:deprecated true`, `cat:retired` (the date),
+`skos:historyNote` (why), and `dcterms:isReplacedBy` the part that replaced it,
+when there is one. Its IRI resolves to a page saying the same.
+
 ## Layer 1 — structural graph (SBOL3 + SO + SBO)
 
 | Catalog concept | RDF |

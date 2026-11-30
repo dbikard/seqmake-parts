@@ -274,6 +274,43 @@ def _types_list(manifest: dict) -> list[dict]:
     return sorted(types.values(), key=lambda e: -e["total"])
 
 
+def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
+    """The page served at a retired part's permanent IRI (``…/parts/<slug>/``):
+    what it was, when and why it was retired, and the part that replaced it."""
+    slug, name = entry["slug"], entry["name"]
+    new = entry.get("replaced_by")
+    repl = (f'<p class="dlede"><strong>Replaced by:</strong> '
+            f'<a href="../{E(new)}/">{E(names.get(new, new))}</a></p>') if new else ""
+    return f"""<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(name)} (retired) — SeqMake Parts</title>
+<meta name="description" content="{E(entry['reason'][:180])}">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{css_href}">
+</head>
+<body>
+<header class="masthead"><div class="mhinner"><a class="brand" href="../../">SeqMake&nbsp;Parts</a></div></header>
+<section class="detail" id="detail" data-slug="{E(slug)}">
+  <div class="dwrap" style="--type:var(--c-misc_feature)">
+    <a class="backbtn" href="../../">← Back to catalog</a>
+    <div class="dtop"><span class="badge cand"><span class="seal"></span>Retired {E(entry['retired'])}</span></div>
+    <h1 class="dt">{E(name)}</h1>
+    <p class="dlede">This part is no longer in the catalog. {E(entry['reason'])}</p>
+    {repl}
+    <div class="dsec">Permanent identifier</div>
+    <p><code>{E(entry['iri'])}</code> stays resolvable and is not reused for another part.</p>
+  </div>
+</section>
+</body>
+</html>
+"""
+
+
 # ---------------------------------------------------------------- assemble
 
 def main() -> int:
@@ -319,7 +356,16 @@ def main() -> int:
         (d / "index.html").write_text(page, encoding="utf-8")
         n += 1
 
-    print(f"site: index + {n} part pages -> {out.relative_to(ROOT)}/")
+    # a retired part's permanent IRI still resolves: a page saying why it went
+    names = {p["slug"]: p["name"] for p in manifest["parts"]}
+    retired = manifest.get("retired", [])
+    for r in retired:
+        d = out / "parts" / r["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(retired_page(r, names, "../../assets/site.css"),
+                                      encoding="utf-8")
+
+    print(f"site: index + {n} part pages + {len(retired)} retired -> {out.relative_to(ROOT)}/")
     return 0
 
 
