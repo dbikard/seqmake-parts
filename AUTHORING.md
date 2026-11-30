@@ -124,6 +124,64 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   the inverse ("regulates") on the TF's page, so the link is authored once and
   shown both ways. Composition cross-links (`component` ↔ `sub_region_of`, step 4)
   work the same way.
+- **One name, one part; declare every overlap.** Parts are matched against
+  plasmids, so a library defect becomes a wrong name on every plasmid that
+  carries the span. A name or synonym belongs to one part only. A part that
+  holds another part's whole sequence declares it: a sub-feature labelled with
+  that part's name (or a synonym) over the copy, or a `component` /
+  `sub_region_of` link. Two parts at >= 98% identity over the shorter are one
+  part, or one declares the other a variant with `variant_of="<name>"` on its
+  main feature (`ColE1_AT` is a `variant_of` `ColE1`). A non-coding part holds
+  no gene (no >= 300 bp ORF over 80% of it), a DNA part is >= 20 bp unless it is
+  a real short element (an RBS, an operator), and a part holds only its element.
+  `tools/check_library.py` checks all of this; a part kept on purpose despite a
+  finding goes in its allow-list with the reason. Declare a contained part by a
+  link on the main feature (`component="<name>"`, or `variant_of` / `sub_region_of`)
+  or by a sub-feature labelled with that part's name over the copy — use the link
+  when the sub-feature's label carries position information worth keeping
+  (`lac operator O4`, `tetO2`).
+- **Sourced means the record names where the bases came from.** A part is
+  **sourced** when `provenance.sequence_source` names the deposit its sequence
+  was taken from; references alone are not enough (three papers about the native
+  pSC101 origin sat under a cloning-vector variant of it). `tools/verify_sources.py`
+  re-fetches each cited accession and checks it really contains the part's
+  sequence — run it when you source a part; it needs the network, so CI does not.
+  An engineered part that its cited record cannot contain (a designed tag, a
+  consensus site) says so in `sequence_source`. A deposit that matches the part only
+  nearly (a few substitutions, extra bases) goes in `provenance.closest_deposit`, with
+  the differences: it documents the part without making it sourced.
+- **Evidence for a sub-feature.** A sub-feature (a -35, a -10, a +1, an operator)
+  carries `evidence="experimental"` when a primary source gives its position — and
+  then cites it — or `evidence="predicted"` when it is the curator's reading of the
+  sequence with no positional source. A predicted box is allowed only when these
+  criteria pick exactly one reading, applied mechanically by
+  `tools/promoter_boxes.py` (owner's rule, 2026-11-17; spacing and start distance
+  after Harley & Reynolds 1987, where 92% of 263 *E. coli* promoters had a
+  17 ± 1 bp spacer and 75% of starts lay 7 ± 1 bases after the -10):
+  1. a -35 and a -10 hexamer with a 16-18 bp spacer;
+  2. at least 4 of 6 consensus bases in each (TTGACA, TATAAT) and 9 of 12 together;
+  3. the -10's A at position 2 and T at position 6 (TAtaaT);
+  4. if a transcription start is mapped, it lies 5-9 bases after the -10's last base;
+  5. no other reading on the same strand of the part scores as well or better;
+  6. no positional source contradicts it (say so in the part's note).
+
+  If any criterion fails, declare no box: the candidate readings go in the part's
+  note as an open question. A predicted box ends its label in `(predicted)`
+  (`-10 (predicted)`), because a sub-feature's qualifiers do not yet reach the
+  annotated feature; `check_library.py` re-derives every predicted box and fails
+  when it differs from what the criteria give. `python tools/promoter_boxes.py
+  --scan` lists the promoter parts that would gain predicted boxes.
+- **The curation status travels with the `.gb`.** Every generated `.gb` carries,
+  in its `COMMENT`, a line of exactly this shape, which consumers parse:
+
+  ```
+  Catalog status: <validated|candidate>, <sourced|unsourced>
+  ```
+
+  It follows the permanent-identifier line. `catalog.json` and `index.json` carry
+  the same two fields as `status` and `sourced`; the `.gb` is the only one of the
+  three that a consumer copying part files alone receives, so keep the wording
+  stable.
 - **Declare collection membership on the part.** A part joins a family (a vector
   series, a promoter set, an inducible-sensor kit) with a repeatable
   `collection="<id>"` qualifier on its main feature — membership always lives on
@@ -254,7 +312,8 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    It runs, in order: the content / requests / link guards, JSON-schema
    validation (`validate_parts.py`), regeneration of every generated artifact
    (`build_gb.py` → `build_catalog.py` → `build_rdf.py`) with a staleness check,
-   the SHACL shapes (`pyshacl`), and the tests (`pytest`). Run any one directly
+   the library quality gate (`check_library.py`), the SHACL shapes (`pyshacl`),
+   and the tests (`pytest`). Run any one directly
    while iterating; run `check_all.py` before you commit.
 8. **Promote to validated.** When the record clears the completeness bar (sourced
    provenance, SO-typed main feature, located sub-features where the part has
