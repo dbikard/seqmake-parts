@@ -131,7 +131,11 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   work the same way.
 - **One name, one part; declare every overlap.** Parts are matched against
   plasmids, so a library defect becomes a wrong name on every plasmid that
-  carries the span. A name or synonym belongs to one part only. A part that
+  carries the span. A name or synonym belongs to one part only. A name is
+  written as a feature label on every plasmid that carries the part, so it must
+  not end in a group a label reader takes for a change to the part: `(t24c)`,
+  `(1-280)`, `(modified)`, `(Δ...)`, any `[...]`, `% len` or `+12aa`. A
+  qualifier such as `(pBR322)` or `(Tn903)` is fine. A part that
   holds another part's whole sequence declares it: a sub-feature labelled with
   that part's name (or a synonym) over the copy, or a `component` /
   `sub_region_of` link. Two parts at >= 98% identity over the shorter are one
