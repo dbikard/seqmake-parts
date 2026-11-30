@@ -1,0 +1,47 @@
+name: Problem with a part
+description: Report a wrong sequence, coordinate, name, citation or claim on an existing part
+title: "[part] "
+labels: ["part-problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking a part against your own data. Every report is read, and a
+        fix is checked against the cited source before it is merged. A source we can
+        re-fetch (a GenBank or UniProt accession with coordinates, a PMID, a DOI)
+        makes the fix fast.
+  - type: input
+    id: part
+    attributes:
+      label: Part
+      description: The part's slug, the last segment of its page URL (…/parts/<slug>/).
+      placeholder: e.g. J23119
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Sequence is wrong or differs from the published form
+        - Sequence source is wrong, or I know the deposit for an unsourced part
+        - Sub-feature coordinates (−35, −10, operator, RBS, domain…) are wrong
+        - Name or synonym is wrong, ambiguous or duplicated
+        - A functional claim is wrong or not supported by its citation
+        - A reference is wrong or missing
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What's wrong
+      description: What the page says, and what it should say.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: An accession with coordinates, a PMID or DOI, or a sequence (plain or FASTA). Please don't paste unpublished sequences you can't share.
+      render: text
