@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from check_library import findings, longest_orf  # noqa: E402
+from check_library import change_token, findings, longest_orf  # noqa: E402
 
 PROMOTER = "TTGACAATTAATCATCGGCTCGTATAATGTGTGGAATTGTGAGCGG"  # 46 bp, no long ORF
 OPERATOR = "AATTGTGAGCGGATAACAATT"                             # 21 bp
@@ -191,3 +191,12 @@ def test_a_vendor_map_is_not_a_sequence_source(tmp_path):
     assert _kinds(_catalog(tmp_path, (status, d))) == ["[source]"]
     d["provenance"] = {"sequence_source": "J01830 1546..1591"}
     assert _catalog(tmp_path, (status, d)) == []
+
+
+def test_a_name_must_not_read_as_a_change_token():
+    for bad in ("Pxyl/tet core (t24c)", "dCas9 (1-280)", "lacI (modified)", "X [V82I]",
+                "rep (ts) [ts]", "gfp (64% len)", "tag +12aa"):
+        assert change_token(bad), bad
+    for ok in ("Ptet (pBR322)", "kanR (Tn903)", "Pxyl/tet-CATAAT core", "cat (Gram+)",
+               "pSC101 ori (SmaI/BglII vector form)", "ANT(3'')(9)"):
+        assert change_token(ok) is None, ok

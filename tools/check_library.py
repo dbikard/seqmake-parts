@@ -429,6 +429,33 @@ def check_sources(parts: list[dict]) -> list[str]:
             for p in parts if (m := UNACCEPTABLE_SOURCE.search(p["source"]))]
 
 
+# seqmake reads a trailing bracketed group in a feature label as a change to the
+# part (seqmake analysis/label_format.py: label_name). A part's name is written
+# as a label, so a name ending in such a group would claim, on every plasmid
+# carrying the part, a change the bases do not have: "(t24c)" a substitution,
+# "(1-280)" a range, "(modified)", "(Δ...)", any "[...]".
+_TRAILING_GROUP = re.compile(r"\s*(?:\(([^()]*)\)|(\[[^\[\]]*\]))\s*$")
+_CHANGE_SHAPE = re.compile(r"^(?:\d+-\d+|[acgt]-?\d+[acgt]|modified|fusion|Δ.*|\d+ins .*)$")
+_CHANGE_ANYWHERE = re.compile(r"%\s*len|\+\d+aa\b")
+
+
+def change_token(name: str) -> str | None:
+    """The part of ``name`` seqmake would read as a change token, if any."""
+    if m := _CHANGE_ANYWHERE.search(name):
+        return m.group(0)
+    while m := _TRAILING_GROUP.search(name):
+        if m.group(2) is not None or _CHANGE_SHAPE.match(m.group(1).strip()):
+            return m.group(0).strip()
+        name = name[:m.start()]
+    return None
+
+
+def check_name_tokens(parts: list[dict]) -> list[str]:
+    return [f"[names] {p['name']!r}: {tok!r} reads as a change token in a feature label; "
+            "rename so no bracketed group looks like a change"
+            for p in parts if (tok := change_token(p["name"]))]
+
+
 def check_retired(root: Path = ROOT) -> list[str]:
     """``retired.json`` keeps a retired part's IRI resolvable. A retired slug is
     never reused by an active part, ``replaced_by`` names an active part, and
@@ -456,7 +483,8 @@ def findings(root: Path = ROOT) -> list[str]:
     parts = load_parts(root)
     return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
-            + check_status(parts) + check_sources(parts) + check_retired(root))
+            + check_status(parts) + check_sources(parts) + check_name_tokens(parts)
+            + check_retired(root))
 
 
 def main() -> int:
