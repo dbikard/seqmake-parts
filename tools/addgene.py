@@ -101,12 +101,9 @@ def cmd_search(a) -> None:
     print()
 
 
-def cmd_fetch(a) -> None:
-    token = _token()
-    try:
-        pid = int(a.id)
-    except ValueError:
-        sys.exit(f"Invalid Addgene id: {a.id!r}")
+def fetch_genbank(pid: int, token: str) -> tuple[dict, dict, str]:
+    """(plasmid record, sequence entry, GenBank text) of one plasmid's full
+    sequence: Addgene's own full sequence if there is one, else the depositor's."""
     data = _get(f"{API_BASE}/catalog/plasmid-with-sequences/{pid}/", token).json()
     seqs = data.get("sequences") or {}
     entry = None
@@ -118,7 +115,16 @@ def cmd_fetch(a) -> None:
     if not entry or not entry.get("genbank_url"):
         sys.exit(f"Addgene {pid} has no downloadable full sequence "
                  "(only partial sequences, or none, are public).")
-    gb_text = _get(entry["genbank_url"], token).text
+    return data, entry, _get(entry["genbank_url"], token).text
+
+
+def cmd_fetch(a) -> None:
+    token = _token()
+    try:
+        pid = int(a.id)
+    except ValueError:
+        sys.exit(f"Invalid Addgene id: {a.id!r}")
+    data, entry, gb_text = fetch_genbank(pid, token)
     out = a.out or f"addgene_{pid}.gb"
     with open(out, "w", encoding="utf-8") as f:
         f.write(gb_text)
