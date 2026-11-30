@@ -14,6 +14,14 @@ The full SOP — sourcing, Sequence-Ontology typing, functional claims, the clai
 
 - **Sequence from a cited source, never memory.** Source-verify it (independent re-fetch + byte/
   alignment compare) and record `provenance.sequence_source`.
+- **Sourced means the record names the deposit the bases came from.** References alone do not make
+  a part sourced. `tools/verify_sources.py` re-fetches every accession a part cites and checks it
+  really contains the part's sequence (it needs the network, so run it yourself: CI does not). A
+  deposit that matches only nearly goes in `provenance.closest_deposit` with the differences, and the
+  part stays unsourced.
+- **One name, one part; declare every overlap.** A name or synonym belongs to one part only, and a
+  part that holds another's sequence (or is >= 98% identical to it) declares the link
+  (`variant_of`, `component`, `sub_region_of`). `tools/check_library.py` enforces this.
 - **Every feature is SO-typed**; every claim `type` is from the controlled vocabulary
   (`schema/claim_types.json`).
 - **Claims are sourced + cross-checked.** Each carries `confidence`, `usefulness`, and a verification
@@ -23,11 +31,13 @@ The full SOP — sourcing, Sequence-Ontology typing, functional claims, the clai
 ## The gates (agent-agnostic CLIs — run these before opening a PR)
 
 ```bash
+python tools/check_content.py && python tools/check_requests.py && python tools/check_links.py
 python tools/validate_parts.py     # schema + SO coverage + claim model/vocab
+python tools/build_gb.py           # regenerate each part's .gb from its JSON
 python tools/build_catalog.py      # regenerate catalog.json / index.json / llms.txt / downloads
+python tools/check_library.py      # library quality gate: unique names, declared overlaps, sizes
 python tools/build_rdf.py          # catalog.ttl / catalog.jsonld
 pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl
-python tools/check_content.py && python tools/check_requests.py && python tools/check_links.py
 pytest tests/ -q
 ```
 
@@ -38,6 +48,8 @@ pytest tests/ -q
 
 - `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand.
 - `tools/source_finder.py` — independent re-fetch + compare to source-verify a sequence.
+- `tools/verify_sources.py` — re-fetch each sourced part's cited records and check they contain it.
+- `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
 - `tools/papers.py` — local full-text paper store (`add`/`resolve`/`render`/`coverage`/`request`) for
   verifying claims against paywalled PDFs and figures.
 - `tools/completeness.py` — datasheet-gap audit (which parts are missing claims their peers have).
