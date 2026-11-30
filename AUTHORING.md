@@ -187,6 +187,17 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   the same two fields as `status` and `sourced`; the `.gb` is the only one of the
   three that a consumer copying part files alone receives, so keep the wording
   stable.
+- **Retire a part; never just delete it.** A part's IRI
+  (`w3id.org/seqmake/parts/part/<slug>`) is permanent, so a part taken out of the
+  catalog (merged into another, superseded, or found to have no source) gets an
+  entry in the top-level `retired.json`, keyed by its slug: `name`, `retired`
+  (ISO date), `replaced_by` (the active part that replaces it, or `null`) and
+  `reason`. Delete its files in the same commit, and fold its names into the
+  replacement as synonyms where they still apply. The build serves a page at its old
+  address saying why it went and what replaced it, lists it under `retired` in
+  `catalog.json` and `index.json`, and keeps its IRI in the RDF as an
+  `owl:deprecated` resource with `dcterms:isReplacedBy`. A retired slug is never
+  reused; `tools/check_library.py` checks all of this.
 - **Declare collection membership on the part.** A part joins a family (a vector
   series, a promoter set, an inducible-sensor kit) with a repeatable
   `collection="<id>"` qualifier on its main feature — membership always lives on

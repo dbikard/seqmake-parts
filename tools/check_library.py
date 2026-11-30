@@ -47,6 +47,7 @@ Run::
 from __future__ import annotations
 
 import json
+import re
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -425,11 +426,34 @@ def check_status(parts: list[dict]) -> list[str]:
             and p["name"] not in GRANDFATHERED_UNSOURCED]
 
 
+def check_retired(root: Path = ROOT) -> list[str]:
+    """``retired.json`` keeps a retired part's IRI resolvable. A retired slug is
+    never reused by an active part, ``replaced_by`` names an active part, and
+    each entry says when and why."""
+    path = root / "retired.json"
+    if not path.exists():
+        return []
+    active = {jf.stem for jf in (root / "parts").glob("*/*.json")}
+    out = []
+    for slug, m in json.loads(path.read_text(encoding="utf-8")).items():
+        if slug in active:
+            out.append(f"[retired] {slug} is retired but is also an active part: "
+                       "a retired slug is never reused")
+        new = m.get("replaced_by")
+        if new and new not in active:
+            out.append(f"[retired] {slug}: replaced_by {new!r} is not an active part")
+        if not (m.get("name") or "").strip() or not (m.get("reason") or "").strip():
+            out.append(f"[retired] {slug}: needs a name and a reason")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(m.get("retired", ""))):
+            out.append(f"[retired] {slug}: 'retired' must be an ISO date (YYYY-MM-DD)")
+    return out
+
+
 def findings(root: Path = ROOT) -> list[str]:
     parts = load_parts(root)
     return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
-            + check_status(parts))
+            + check_status(parts) + check_retired(root))
 
 
 def main() -> int:
