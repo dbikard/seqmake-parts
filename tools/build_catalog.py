@@ -25,7 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from part_json import is_sourced  # noqa: E402
 from so_terms import SO_NAMES, so_for  # noqa: E402
 
-SCHEMA_VERSION = "1.0"
+# catalog.json / index.json format. 1.1: a synonym may name several parts
+# (listed in "shared_synonyms"); a consumer that assumes one synonym is one part
+# must not read a 1.1 catalog, so it refuses the version instead.
+SCHEMA_VERSION = "1.1"
 
 # Shown at the top of the site index and every part page. Own it plainly: this
 # is an experimental, AI-generated WIP — use at your own risk. What we offer in
@@ -472,11 +475,16 @@ def _crosslink_parts(parts: list[dict]) -> None:
     """Resolve each part's /regulated_by names to catalog parts and derive the
     inverse ("regulates") on the named regulator. Modifies parts in place; an
     unresolved name is kept (rendered as plain text, not a link)."""
-    by_name: dict[str, dict] = {}
+    # A name resolves to its part; a synonym only when one part carries it (a
+    # synonym may be shared, e.g. "ptet"): an ambiguous name stays unresolved.
+    by_syn: dict[str, set[str]] = {}
+    slug_of = {p["slug"]: p for p in parts}
     for p in parts:
-        by_name.setdefault(p["name"].lower(), p)
         for s in p["synonyms"]:
-            by_name.setdefault(s.lower(), p)
+            by_syn.setdefault(s.lower(), set()).add(p["slug"])
+    by_name: dict[str, dict] = {k: slug_of[next(iter(v))] for k, v in by_syn.items() if len(v) == 1}
+    for p in parts:
+        by_name[p["name"].lower()] = p
     for p in parts:
         resolved = []
         for tf in p["regulated_by"]:
@@ -901,6 +909,7 @@ def build_agent_index(manifest: dict) -> dict:
         "schema_version": manifest["schema_version"],
         "release": manifest.get("release"),
         "title": "SeqMake Parts -- agent discovery index",
+        "shared_synonyms": manifest.get("shared_synonyms", {}),
         "description": (
             "One compact line per part: enough to find and filter. Fetch full "
             "detail from each part's `record` URL (canonical JSON: sequence, "
@@ -1006,6 +1015,16 @@ def build_parts_index(manifest: dict) -> dict:
     }
 
 
+def load_shared_synonyms() -> dict[str, list[str]]:
+    """{synonym: [slug, ...]} from shared_synonyms.json: the synonyms several
+    parts carry on purpose (check_library.py gates that the list is complete)."""
+    path = ROOT / "shared_synonyms.json"
+    if not path.exists():
+        return {}
+    syns = json.loads(path.read_text(encoding="utf-8")).get("synonyms", {})
+    return {k: sorted(v.get("parts") or []) for k, v in sorted(syns.items())}
+
+
 def render_llms_txt(manifest: dict) -> str:
     """The /llms.txt entry point (an emerging convention): a short, plain-text
     orientation for LLM agents -- what this is, the trust caveat, and the few
@@ -1062,6 +1081,13 @@ structured `value`, a `source` (pmid/doi + a verbatim quote and/or figure), a
 `analysis_status` (pending | verified | sources-pending | flagged) with a
 `cross_checked` flag. Prefer verified, higher-confidence claims, and surface the
 source + status whenever you use a claim.
+
+## Names
+
+A part's name is its own: no other part carries it as a name or synonym. A few
+synonyms are shared on purpose, because people use one word for several
+variants (`shared_synonyms` in index.json and catalog.json lists each with its
+parts). When you meet one, choose among its parts by sequence, never by order.
 
 Repository: {REPO_URL}
 """
@@ -1153,6 +1179,7 @@ def main() -> None:
              "members": [p["slug"] for p in sorted(ms, key=lambda x: x["name"].lower())]}
             for cid, ms in sorted(collections.items())],
         "retired": retired_entries(load_retired()),
+        "shared_synonyms": load_shared_synonyms(),
     }
     (ROOT / "catalog.json").write_text(json.dumps(manifest, indent=2) + "\n",
                                        encoding="utf-8")

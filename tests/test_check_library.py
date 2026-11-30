@@ -23,7 +23,10 @@ def _part(slug, seq, ftype="promoter", status="candidate", synonyms=(), children
                     "references": [{"title": "t"}] if refs else []}
 
 
-def _catalog(tmp_path, *parts, manifest=True):
+def _catalog(tmp_path, *parts, manifest=True, shared=None):
+    if shared is not None:
+        tmp_path.mkdir(parents=True, exist_ok=True)
+        (tmp_path / "shared_synonyms.json").write_text(json.dumps({"synonyms": shared}))
     for status, d in parts:
         (tmp_path / "parts" / status).mkdir(parents=True, exist_ok=True)
         (tmp_path / "parts" / status / f"{d['slug']}.json").write_text(json.dumps(d))
@@ -43,10 +46,58 @@ def test_clean_catalog_passes(tmp_path):
     assert _catalog(tmp_path, _part("Pa", PROMOTER), _part("Pb", OPERATOR + "GGCC")) == []
 
 
-def test_shared_synonym_fails(tmp_path):
+SHARED = {"tet promoter": {"parts": ["Pa", "Pb"], "why": "one word for two variants"}}
+
+
+def test_a_declared_synonym_may_be_shared(tmp_path):
+    assert _catalog(tmp_path, _part("Pa", PROMOTER, synonyms=["tet promoter"]),
+                    _part("Pb", OPERATOR + "GGCC", synonyms=["TET promoter"]),
+                    shared=SHARED) == []
+
+
+def test_an_undeclared_shared_synonym_fails(tmp_path):
     out = _catalog(tmp_path, _part("Pa", PROMOTER, synonyms=["tet promoter"]),
                    _part("Pb", OPERATOR + "GGCC", synonyms=["TET promoter"]))
+    assert _kinds(out) == ["[shared-synonyms]"]
+    assert "not declared" in out[0]
+
+
+def test_the_declaration_lists_exactly_the_carriers(tmp_path):
+    three = {"tet promoter": {"parts": ["Pa", "Pb", "Pc"], "why": "w"}}
+    out = _catalog(tmp_path, _part("Pa", PROMOTER, synonyms=["tet promoter"]),
+                   _part("Pb", OPERATOR + "GGCC", synonyms=["tet promoter"]),
+                   _part("Pc", "ACGT" * 6), shared=three)
+    assert _kinds(out) == ["[shared-synonyms]"]
+    assert "carried by ['Pa', 'Pb']" in out[0]
+
+
+def test_a_shared_synonym_names_parts_of_one_kind(tmp_path):
+    out = _catalog(tmp_path, _part("Pa", PROMOTER, synonyms=["tet promoter"]),
+                   _part("Pb", OPERATOR + "GGCC", ftype="protein_bind", synonyms=["tet promoter"]),
+                   shared=SHARED)
+    assert any("different kinds" in line for line in out)
+
+
+def test_a_declaration_needs_a_reason(tmp_path):
+    out = _catalog(tmp_path, _part("Pa", PROMOTER, synonyms=["tet promoter"]),
+                   _part("Pb", OPERATOR + "GGCC", synonyms=["tet promoter"]),
+                   shared={"tet promoter": {"parts": ["Pa", "Pb"], "why": ""}})
+    assert any("say why" in line for line in out)
+
+
+def test_a_name_belongs_to_one_part(tmp_path):
+    out = _catalog(tmp_path, _part("Pa", PROMOTER),
+                   _part("Pb", OPERATOR + "GGCC", synonyms=["PA"]))
     assert _kinds(out) == ["[names]"]
+
+
+def test_a_link_cannot_use_a_shared_synonym(tmp_path):
+    out = _catalog(tmp_path, _part("Pa", PROMOTER, synonyms=["ptet"]),
+                   _part("Pb", OPERATOR + "GGCC", synonyms=["ptet"]),
+                   _part("Pc", "ACGT" * 6, variant_of="ptet"),
+                   shared={"ptet": {"parts": ["Pa", "Pb"], "why": "w"}})
+    assert _kinds(out) == ["[names]"]
+    assert any("link by name" in line for line in out)
 
 
 def test_near_duplicate_fails_unless_linked(tmp_path):
