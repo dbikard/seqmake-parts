@@ -220,6 +220,7 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
 .badge.val{color:var(--moss)}
 .badge.val .seal{background:color-mix(in srgb,var(--moss) 16%,transparent);color:var(--moss);font-weight:700}
 .badge.cand .seal{background:transparent;border:1.5px solid var(--ink-faint);width:11px;height:11px}
+.srcmark{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 .claimpill{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--moss);
   border:1px solid color-mix(in srgb,var(--moss) 40%,var(--line));border-radius:20px;padding:1px 8px}
 
@@ -330,6 +331,7 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
   line-height:1;letter-spacing:-.02em;margin:0;max-width:18ch}
 .contribute h2 em{font-style:italic;color:var(--madder)}
 .csub{max-width:66ch;margin:20px 0 0;font-size:16px;line-height:1.6;color:var(--ink-soft)}
+.csub a{color:var(--madder)}
 .csub b{color:var(--fg);font-weight:600}
 .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:40px 0 0}
 @media(max-width:820px){.steps{grid-template-columns:1fr}}
@@ -422,6 +424,17 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 .dsec{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-faint);margin:36px 0 15px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .drow2{margin:15px 0}
+.srcbox{border:1px solid var(--line-2);border-left:3px solid var(--moss);border-radius:9px;padding:13px 17px;background:var(--card)}
+.srcbox.no{border-left-color:var(--gold)}
+.srcbox p{font-size:14px;line-height:1.55;color:var(--ink-soft);margin:9px 0 0;overflow-wrap:anywhere}
+.srcbox a{color:var(--madder);text-decoration:none}
+.srcbox a:hover{text-decoration:underline}
+.srcbox .dk{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-right:6px}
+.srchead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.srcbadge{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;border-radius:999px;padding:2px 10px;border:1px solid var(--line)}
+.srcbadge.ok{color:var(--moss);border-color:color-mix(in srgb,var(--moss) 42%,var(--line))}
+.srcbadge.no{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 42%,var(--line))}
+.reportline{font-size:14px;line-height:1.55;color:var(--ink-soft);margin:0 0 10px;max-width:72ch}
 .drow2 .dk{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
 .claimcard{border:1px solid var(--line-2);border-left:3px solid var(--type,var(--moss));border-radius:9px;
   padding:15px 17px;margin-bottom:12px;background:var(--card)}
@@ -454,7 +467,7 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
     </a>
     <div class="spacer"></div>
     <button class="searchbtn" id="openPalette" aria-label="Search the catalog">
-      <span class="mag">⌕</span><span class="txt">Search 246 parts, synonyms, claims…</span>
+      <span class="mag">⌕</span><span class="txt">Search parts, synonyms, claims…</span>
       <span class="kbd">⌘K</span>
     </button>
     <a class="navlink" href="#contribute">Contribute</a>
@@ -473,13 +486,13 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
     </svg>
   </div>
   <div class="inner">
-    <p class="eyebrow">AI-authored · independently cross-checked · for synthetic biology</p>
+    <p class="eyebrow">AI-authored · sourced · for synthetic biology</p>
     <h1 class="title">Knowledge&nbsp;Base&nbsp;of<br><em>Biological&nbsp;parts</em></h1>
-    <p class="lede">Promoters, coding sequences, terminators, origins and regulators —
-      each with its <b>sequence source</b> recorded and functional claims cited to the
-      primary literature, then <b>independently cross-checked against that source</b> and scored
-      for confidence and usefulness. One canonical,
-      Sequence&nbsp;Ontology-typed record; three machine-readable forms, linked into UniProt.</p>
+    <p class="lede">Promoters, coding sequences, terminators, origins, tags and regulators,
+      each <b>traced to the public record its sequence comes from</b>, typed with the
+      Sequence&nbsp;Ontology, and annotated with functional claims <b>cited to the primary
+      literature</b>, each with its confidence and whether it has been cross-checked.
+      Download any part as GenBank, FASTA, JSON or RDF.</p>
     <div class="prov">
       <div class="pipeline">
         <span class="stage s1"><span class="pip"></span>AI-authored, sourced</span>
@@ -581,6 +594,9 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
       independently cross-checked against the cited paper. Every pull request runs the <b>same
       validation gates</b>, whoever (or whatever) authored it, and it's <b>proposal-only</b> — nothing
       lands until it's reviewed.</p>
+    <p class="csub">Spotted a mistake but no time for a pull request? Every part page has a
+      <b>Report a problem</b> button, or
+      <a href="https://github.com/dbikard/seqmake-parts/issues/new/choose">open an issue</a>.</p>
 
     <div class="steps">
       <div class="step">
@@ -760,6 +776,7 @@ function passFacets(p){
   if(state.cols.size && !(p.cols||[]).some(c=>state.cols.has(c))) return false;
   if(state.knowledge.size){
     for(const k of state.knowledge){
+      if(k==="sourced" && !p.src) return false;
       if(k==="claims" && !p.nclaims) return false;
       if(k==="regulated" && !(p.tf&&p.tf.length)) return false;
       if(k==="uniprot" && !p.uniprot) return false;
@@ -793,6 +810,7 @@ function cardHTML(p,i){
   const status=p.status==="validated"
     ?`<span class="badge val"><span class="seal">✓</span>Validated</span>`
     :`<span class="badge cand"><span class="seal"></span>Candidate</span>`;
+  const src=p.src?"":`<span class="srcmark" title="No public source is yet known to carry this exact sequence">○ unsourced</span>`;
   const claim=p.nclaims?`<span class="claimpill" title="Functional claims, each with source, confidence + usefulness">◆ ${p.nclaims} sourced</span>`:"";
   return `<a class="card" href="#" data-slug="${p.slug}" style="--type:${cvar(p.type)};animation-delay:${Math.min(i*22,360)}ms">
     <div class="tape"></div>
@@ -806,7 +824,7 @@ function cardHTML(p,i){
       <p class="desc${p.desc?"":" empty"}">${desc}</p>
     </div>
     <div class="cardfoot">
-      <span class="len">${len}</span>${status}${claim}
+      <span class="len">${len}</span>${status}${src}${claim}
     </div>
   </a>`;
 }
@@ -850,7 +868,7 @@ function renderChips(){
   add("status",state.status,"status");
   add("molecule",state.kind,"kind");
   add("size",state.size,"size",id=>(SIZE_BUCKETS.find(b=>b.id===id)||{}).label||id);
-  add("knowledge",state.knowledge,"k",v=>({claims:"Has claims",regulated:"TF-regulated",uniprot:"In UniProt",documented:"Curated page"}[v]||v));
+  add("knowledge",state.knowledge,"k",v=>({sourced:"Sourced sequence",claims:"Has claims",regulated:"TF-regulated",uniprot:"In UniProt",documented:"Curated page"}[v]||v));
   add("collection",state.cols,"col");
   const box=document.getElementById("chips");
   box.innerHTML=out.length?out.join("")+`<button class="clearbtn" id="clearAll">clear all</button>`:"";
@@ -886,11 +904,12 @@ function buildRail(){
     kf.appendChild(facetRow({checkbox:true,name:l,count:c,active:state.kind.has(v),onclick:()=>toggle(state.kind,v)})));
   // knowledge
   const knf=document.getElementById("knowledgeFacets");knf.innerHTML="";
-  const cClaims=PARTS.filter(p=>p.nclaims).length,
+  const cSrc=PARTS.filter(p=>p.src).length,
+        cClaims=PARTS.filter(p=>p.nclaims).length,
         cReg=PARTS.filter(p=>p.tf&&p.tf.length).length,
         cUni=PARTS.filter(p=>p.uniprot).length,
         cDoc=PARTS.filter(p=>p.documented).length;
-  [["claims","Has functional claims",cClaims],["regulated","TF-regulated",cReg],
+  [["sourced","Traced to its source",cSrc],["claims","Has functional claims",cClaims],["regulated","TF-regulated",cReg],
    ["uniprot","Linked to UniProt",cUni],["documented","Has curated page",cDoc]].forEach(([v,l,c])=>
     knf.appendChild(facetRow({checkbox:true,name:l,count:c,active:state.knowledge.has(v),onclick:()=>toggle(state.knowledge,v)})));
   // size
@@ -913,8 +932,8 @@ function toggle(set,v){set.has(v)?set.delete(v):set.add(v);buildRail();renderRes
 /* ===================================================== ribbon + helix */
 function buildRibbon(){
   const m=DATA.meta;
-  const stats=[[m.n_parts,"parts"],[m.n_validated,"curated · validated"],
-    [m.n_claims,"sourced claims"],[TYPES.length,"part types"]];
+  const stats=[[m.n_parts,"parts"],[m.n_sourced,"sequences traced to a source"],
+    [m.n_validated,"curated · validated"],[m.n_claims,"sourced claims"],[TYPES.length,"part types"]];
   document.getElementById("ribbon").innerHTML=stats.map(([n,l])=>
     `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 }
