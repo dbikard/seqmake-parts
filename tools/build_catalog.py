@@ -336,6 +336,17 @@ def _protein_defer_note(part: dict) -> str:
                 f"    This part's sequence was set to the {acc} canonical sequence "
                 f"(an incidental close variant, {n} residue(s) differed); domains / "
                 "sites below are imported from that entry.\n")
+    if status == "variant_unreviewed":
+        vs = imp.get("variants") or []
+        subs = ", ".join(f"{v['uniprot']}{v['pos']}{v['part']}" for v in vs[:6])
+        more = "…" if len(vs) > 6 else ""
+        return ('!!! warning "Differs from UniProt (not reviewed)"\n\n'
+                f"    This part differs from {acc} at {len(vs)} residue(s) ({idpct}; "
+                f"substitutions: {subs}{more}) and no UniProt entry holds its exact "
+                "sequence. Its sequence was kept as authored; whether it is an "
+                "intentional variant or an error is still to be decided. Domains / "
+                "sites below are imported from that entry (same length, so positions "
+                "hold).\n")
     if status == "variant":
         vs = imp.get("variants") or []
         subs = ", ".join(f"{v['uniprot']}{v['pos']}{v['part']}" for v in vs[:6])

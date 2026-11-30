@@ -90,9 +90,14 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   **UniParc** whether the exact sequence exists under a *different* UniProt
   accession and, if so, **re-points** the part to that accession (it's a real
   protein, just mis-accessioned); else (3) for a close same-length variant,
-  **normalizes** to the assigned accession's canonical sequence (UniProt is the
-  reference); else (4) records it as **wrong accession** / divergent / isoform and
-  does not import. So normalization is a last resort, not the default.
+  **keeps the sequence and flags it** (`uniprot_import.status:
+  variant_unreviewed`, with the substitutions; features are imported, since
+  positions hold): whether it is an intentional variant (then set
+  `variant_rationale`) or an error (then correct the sequence from its deposit)
+  is a curator's decision. Replacing it with the accession's canonical sequence
+  happens only when asked, with `--allow-normalize`; else (4) records it as
+  **wrong accession** / divergent / isoform and does not import. The importer
+  never changes a part's sequence on its own.
 - **Lab- and tool-agnostic prose.** Describe what the part *is*; never name a
   consuming tool, a using lab, or an internal plasmid. `tools/check_content.py`
   enforces this.

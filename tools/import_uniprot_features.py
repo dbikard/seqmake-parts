@@ -14,6 +14,9 @@ the catalog build itself stays offline (it reads the committed cache).
 Usage:
     python tools/import_uniprot_features.py            # all protein parts
     python tools/import_uniprot_features.py bla CmR    # specific slugs
+    python tools/import_uniprot_features.py --allow-normalize CmR
+        # also let a close variant with no exact UniProt match be replaced by the
+        # entry's canonical residues (never done without this flag)
 """
 from __future__ import annotations
 
@@ -258,14 +261,20 @@ def classify_sequences(part: str, up: str) -> dict:
     return {"status": "wrong_accession", **base}
 
 
-def variant_disposition(data: dict) -> str:
-    """For a close-variant part: 'keep' it when it declares a variant_rationale
-    (an intentional/functional variant like dCas9), else 'normalize' it to the
-    UniProt canonical sequence."""
-    return "keep" if (data.get("variant_rationale") or "").strip() else "normalize"
+def variant_disposition(data: dict, allow_normalize: bool = False) -> str:
+    """For a close-variant part with no exact UniProt match: 'keep' it when it
+    declares a variant_rationale (an intentional/functional variant like dCas9);
+    'normalize' it to the UniProt canonical sequence only when the caller passed
+    ``allow_normalize``; else 'report' -- keep the sequence, import the features
+    (same length, so coordinates hold) and flag the substitutions for review.
+    A part's sequence is an annotation decision: the importer never changes it
+    unless asked."""
+    if (data.get("variant_rationale") or "").strip():
+        return "keep"
+    return "normalize" if allow_normalize else "report"
 
 
-def import_part(path: Path) -> str:
+def import_part(path: Path, allow_normalize: bool = False) -> str:
     data = json.loads(path.read_text(encoding="utf-8"))
     if data["molecule_type"] != "protein":
         return "skip (not protein)"
@@ -317,7 +326,17 @@ def import_part(path: Path) -> str:
                                   "uniprot_entry_version": entry2.get("entryAudit", {}).get("entryVersion")},
                          f"RE-ACCESSIONED {acc} -> {new_acc} (exact UniProt match{tag})")
 
-    # 4a) No exact match anywhere, but a close same-length variant -> normalize.
+    # 4a) No exact match anywhere, but a close same-length variant: keep the
+    #     sequence and flag it, unless the caller asked to normalize.
+    if cmp["status"] == "variant" and variant_disposition(data, allow_normalize) == "report":
+        return do_import(entry, {"accession": f"UniProt:{acc}", "status": "variant_unreviewed",
+                                 "identity": cmp["identity"], "sequence_match": False,
+                                 "variants": cmp["variants"],
+                                 "uniprot_entry_version": entry.get("entryAudit", {}).get("entryVersion")},
+                         f"VARIANT (not normalized) vs {acc}: {len(cmp['variants'])} "
+                         f"substitution(s), {cmp['identity']*100:.1f}% id, sequence kept; "
+                         "set variant_rationale to keep it as intentional, or rerun with "
+                         "--allow-normalize to replace it")
     if cmp["status"] == "variant":
         data["sequence"] = up_seq
         return do_import(entry, {"accession": f"UniProt:{acc}", "status": "normalized_to_canonical",
@@ -346,18 +365,21 @@ def import_part(path: Path) -> str:
 
 
 def main() -> None:
-    slugs = set(sys.argv[1:])
+    args = sys.argv[1:]
+    allow_normalize = "--allow-normalize" in args
+    slugs = {a for a in args if not a.startswith("--")}
     paths = []
     for d in (ROOT / "parts" / "validated", ROOT / "parts" / "candidate"):
         for jf in sorted(d.glob("*.json")):
             if not slugs or jf.stem in slugs:
                 paths.append(jf)
-    counts = {"imported": 0, "normalized": 0, "variant_kept": 0, "reaccessioned": 0,
+    counts = {"imported": 0, "normalized": 0, "variant_kept": 0, "variant_unreviewed": 0,
+              "reaccessioned": 0,
               "length_variant": 0, "divergent": 0, "wrong_accession": 0, "error": 0}
     wrong: list[str] = []
     for jf in paths:
         try:
-            msg = import_part(jf)
+            msg = import_part(jf, allow_normalize=allow_normalize)
         except Exception as exc:  # noqa: BLE001 - report and continue
             msg = f"ERROR: {exc}"
         if msg.startswith("imported"):
@@ -368,6 +390,8 @@ def main() -> None:
                 counts["variant_kept"] += 1
             elif "RE-ACCESSIONED" in msg:
                 counts["reaccessioned"] += 1
+            elif "VARIANT (not normalized)" in msg:
+                counts["variant_unreviewed"] += 1
         elif msg.startswith("WRONG-ACCESSION"):
             counts["wrong_accession"] += 1
             wrong.append(jf.stem)
@@ -381,6 +405,7 @@ def main() -> None:
             print(f"{jf.stem:18s} {msg}")
     print(f"\ndone -- imported {counts['imported']} "
           f"(normalized {counts['normalized']}, variant-kept {counts['variant_kept']}, "
+          f"variant-unreviewed {counts['variant_unreviewed']}, "
           f"re-accessioned {counts['reaccessioned']}), "
           f"length-variant {counts['length_variant']}, divergent {counts['divergent']}, "
           f"WRONG-ACCESSION {counts['wrong_accession']}, errors {counts['error']}.")

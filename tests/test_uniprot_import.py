@@ -66,13 +66,63 @@ def test_next_link_reads_the_rel_next_url():
     assert _next_link("") is None
 
 
-def test_incidental_variant_is_normalized():
-    assert variant_disposition({}) == "normalize"
-    assert variant_disposition({"variant_rationale": "  "}) == "normalize"
+def test_incidental_variant_is_reported_not_normalized_by_default():
+    # a part's sequence is an annotation decision: never rewritten unless asked
+    assert variant_disposition({}) == "report"
+    assert variant_disposition({"variant_rationale": "  "}) == "report"
+
+
+def test_incidental_variant_is_normalized_only_when_allowed():
+    assert variant_disposition({}, allow_normalize=True) == "normalize"
 
 
 def test_intentional_variant_is_kept():
     assert variant_disposition({"variant_rationale": "dCas9 D10A/H840A"}) == "keep"
+    assert variant_disposition({"variant_rationale": "dCas9 D10A/H840A"},
+                               allow_normalize=True) == "keep"
+
+
+def _variant_part(tmp_path):
+    import json
+    canon = "MKVLAT" * 30                      # 180 aa "UniProt" sequence
+    part = list(canon)
+    part[10], part[50] = "D", "E"              # a 2-substitution variant
+    data = {"slug": "x", "molecule_type": "protein", "sequence": "".join(part),
+            "features": [{"type": "CDS", "start": 0, "end": 180, "strand": 1,
+                          "qualifiers": {"label": ["x"], "db_xref": ["UniProt:P99999"]}}]}
+    path = tmp_path / "x.json"
+    path.write_text(json.dumps(data))
+    entry = {"sequence": {"value": canon}, "features": [], "entryAudit": {"entryVersion": 1}}
+    return path, canon, "".join(part), entry
+
+
+def test_import_part_keeps_a_variant_sequence_by_default(tmp_path, monkeypatch):
+    import json
+
+    import import_uniprot_features as iuf
+    path, canon, part, entry = _variant_part(tmp_path)
+    monkeypatch.setattr(iuf, "_fetch", lambda acc: entry)
+    monkeypatch.setattr(iuf, "uniparc_exact_accessions", lambda seq: [])
+    msg = iuf.import_part(path)
+    data = json.loads(path.read_text())
+    assert "VARIANT (not normalized)" in msg
+    assert data["sequence"] == part                      # untouched
+    assert data["uniprot_import"]["status"] == "variant_unreviewed"
+    assert data["uniprot_import"]["sequence_match"] is False
+    assert len(data["uniprot_import"]["variants"]) == 2
+
+
+def test_import_part_normalizes_only_with_the_flag(tmp_path, monkeypatch):
+    import json
+
+    import import_uniprot_features as iuf
+    path, canon, part, entry = _variant_part(tmp_path)
+    monkeypatch.setattr(iuf, "_fetch", lambda acc: entry)
+    monkeypatch.setattr(iuf, "uniparc_exact_accessions", lambda seq: [])
+    iuf.import_part(path, allow_normalize=True)
+    data = json.loads(path.read_text())
+    assert data["sequence"] == canon
+    assert data["uniprot_import"]["status"] == "normalized_to_canonical"
 
 # A realistic-length base protein so identities are meaningful.
 BASE = ("MKVLAT" * 30)            # 180 aa
