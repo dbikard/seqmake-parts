@@ -87,7 +87,6 @@ ALLOW_ORF = {
 # was required: it cites the literature for its element but names no deposit that
 # contains its bases. Each entry says what it needs; source it and delete the line.
 GRANDFATHERED_UNSOURCED = {
-    "PA1/O4/O3": "a deposit containing its 56 bp (Lanzer & Bujard 1988 give the promoter, no accession)",
     "PLtetO-1": "a deposit containing its 74 bp (a pZ vector record from Lutz & Bujard 1997)",
     "PT5/lacO": "a deposit containing its 81 bp (a pQE / T5 promoter vector record)",
     "PchnB": "a deposit containing its 396 bp (the Acinetobacter chn cluster record of Iwaki et al.)",
@@ -98,13 +97,6 @@ GRANDFATHERED_UNSOURCED = {
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
-    frozenset(("PA1lacO-1", "PA1/O4/O3")):
-        "PA1lacO-1 (an unsourced stub) holds all 56 bp of PA1/O4/O3; whether the "
-        "Lutz & Bujard 1997 promoter is built on the Lanzer & Bujard 1988 one, or "
-        "the stub is mis-sourced, needs both papers' sequence figures",
-    frozenset(("PA1/O4/O3", "lacO")):
-        "PA1/O4/O3 names its operators by position ('lac operator O4', 'O3'); its "
-        "O4 child sits 1 bp off the exact 17 bp lacO copy: needs Lanzer & Bujard 1988",
     frozenset(("B0030 RBS", "B0034 RBS")):
         "B0034's 12 bp are the 3' end of B0030 (both iGEM RBSs). Declared as a child, "
         "the annotator replaced whole B0030 matches with B0034 on 72 plasmids and "
