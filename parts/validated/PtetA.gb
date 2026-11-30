@@ -1,9 +1,8 @@
-LOCUS       PtetA                     29 bp    DNA              UNK 01-JAN-1980
-DEFINITION  29 bp PtetA promoter: a sigma-70 -35/-10 promoter whose spacer holds
-            the central 17 bp of a tet operator, making transcription
-            TetR/anhydrotetracycline-controllable. Its first 23 bp are the Tn10
-            tetA promoter (J01830); its -10, CATAAT, is not (Tn10 reads TTATTT
-            there)..
+LOCUS       PtetA                     30 bp    DNA              UNK 01-JAN-1980
+DEFINITION  30 bp Tn10 tetA promoter (PtetA), from its -35 to its -10 as
+            Bertrand et al. 1983 assign them: a sigma-70 promoter whose -35/-10
+            spacer holds the TetR operator O1, so transcription is repressed by
+            TetR and induced by tetracycline or anhydrotetracycline..
 ACCESSION   PtetA
 VERSION     PtetA
 KEYWORDS    .
@@ -39,51 +38,69 @@ REFERENCE   4
   JOURNAL   Nucleic Acids Research 1997;25(6):1203-1210
    PUBMED   9092630
   REMARK    doi:10.1093/nar/25.6.1203
+REFERENCE   5
+  AUTHORS   Daniels DW, Bertrand KP
+  TITLE     Promoter mutations affecting divergent transcription in the Tn10
+            tetracycline resistance determinant.
+  JOURNAL   J Mol Biol. 1985;184(4):599-610
+   PUBMED   2995683
+  REMARK    doi:10.1016/0022-2836(85)90306-7
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/PtetA
-            Catalog status: validated, unsourced
+            Catalog status: validated, sourced
 FEATURES             Location/Qualifiers
-     promoter        1..29
+     promoter        1..30
                      /label="PtetA"
                      /synonym="ptet"
-                     /note="29 bp PtetA promoter: a sigma-70 -35/-10 promoter
-                     whose spacer holds the central 17 bp of a tet operator,
-                     making transcription TetR/anhydrotetracycline-controllable.
-                     Its first 23 bp are the Tn10 tetA promoter (J01830); its
-                     -10, CATAAT, is not (Tn10 reads TTATTT there). The deposit
-                     this 29 bp was taken from is not established."
+                     /note="30 bp Tn10 tetA promoter (PtetA), from its -35 to
+                     its -10 as Bertrand et al. 1983 assign them: a sigma-70
+                     promoter whose -35/-10 spacer holds the TetR operator O1,
+                     so transcription is repressed by TetR and induced by
+                     tetracycline or anhydrotetracycline. The tetA transcript
+                     starts 6 bp after the -10 (J01830 1581, by S1 mapping),
+                     outside this span."
                      /db_xref="SO:0000167"
+                     /db_xref="GenBank:J01830"
                      /regulated_by="TetR"
+                     /sub_region_of="tetR/tetA promoters"
+                     /citation=[1]
+                     /citation=[5]
+                     /component="tetO"
      regulatory      1..6
                      /label="-35"
                      /parent="PtetA"
                      /regulatory_class="minus_35_signal"
-                     /note="5' -35 hexamer of this promoter; perfect sigma-70
-                     -35 consensus TTGACA, as in Tn10."
-                     /citation=[1]
-                     /citation=[2]
+                     /evidence="experimental"
                      /db_xref="SO:0000175"
-     protein_bind    7..23
+                     /citation=[1]
+                     /citation=[5]
+                     /note="TTGACA, identical to the sigma-70 -35 consensus: bp
+                     88-93 of Bertrand et al. 1983, Fig. 2 (J01830 1546-1551).
+                     Confirmed by tetA promoter-down point mutations at -35,
+                     -34, -32 and -31 (Daniels & Bertrand 1985)."
+     protein_bind    6..24
                      /label="tetO1"
                      /parent="PtetA"
-                     /note="Tet operator (the Tn10 tetO1 sequence, inside the 23
-                     bp this part shares with J01830) occupying the -35/-10
-                     spacer and abutting the -10."
+                     /evidence="experimental"
+                     /db_xref="SO:0000057"
                      /citation=[1]
                      /citation=[3]
-                     /citation=[4]
-                     /db_xref="SO:0000057"
-     regulatory      24..29
+                     /note="The 19 bp region of dyad symmetry at bp 93-111 of
+                     Bertrand et al. 1983, Fig. 2 (J01830 1551-1569), the TetR
+                     operator O1, filling the -35/-10 spacer."
+     regulatory      25..30
                      /label="-10"
                      /parent="PtetA"
                      /regulatory_class="minus_10_signal"
-                     /note="3' -10 (Pribnow) hexamer of this promoter;
-                     non-consensus CATAAT, matching the sigma-70 -10 consensus
-                     TATAAT at 5/6 positions (C instead of ... Tn10 (J01830)
-                     reads TTATTT at this position."
-                     /citation=[1]
-                     /citation=[2]
+                     /evidence="experimental"
                      /db_xref="SO:0000176"
+                     /citation=[1]
+                     /citation=[5]
+                     /note="TATTTT, the probable -10 that Bertrand et al. 1983
+                     assign at bp 112-117 (J01830 1570-1575), 6 bp before the
+                     S1-mapped tetA start (bp 123). Confirmed by tetA
+                     promoter-down point mutations at -11 and -6 (Daniels &
+                     Bertrand 1985)."
 ORIGIN
-        1 ttgacactct atcattgata gagcataat
+        1 ttgacactct atcattgata gagttatttt
 //

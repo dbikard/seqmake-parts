@@ -7,10 +7,10 @@ This fragment is the intergenic regulatory region of the Tn10 (class B) tetracyc
 All positions are 1-based on the 56-bp part.
 
 - **PtetA -35** (TTGACA, 2-7): canonical sigma70 -35 hexamer driving *tetA*.
-- **PtetA -10** (TTATTT, 25-30): degenerate -10 hexamer, 17 bp downstream of the -35; it reads degenerate because tetO1 is superimposed on the -10/spacer.
+- **PtetA -10** (TATTTT, 26-31): the -10 Bertrand et al. 1983 assign at bp 112-117 of their Fig. 2, 6 bp before the S1-mapped *tetA* start; it reads degenerate because tetO1 fills the spacer.
 - **PtetA +1** (37, J01830 1581): the *tetA* transcription start, 7 nt 3' of the PtetA -10, as in the record's tetA mRNA.
 - **tetR promoters** (bottom strand): not declared. Daniels & Bertrand 1985 describe two (tetPR1, tetPR2); P_R2 starts at the run of five A's at J01830 1540-1544, just outside this window. The reading consistent with that start (-35 TGGTAA, -10 TAGAGT, 17 bp spacer) has 7 of 12 consensus bases, too few to predict by the catalog's criteria. Earlier sub-features put the tetR +1 at J01830 1564, inside tetO1, which the record and the five-A start contradict for P_R2. The pRAB vectors carry a modified form of this region whose tetR promoter is the candidate part `PtetR* (pRAB)`.
-- **tetO1** (CACTCTATCATTGATAGAG, 6-24): 19 bp TetR operator overlapping the PtetA -10/spacer; chiefly controls PtetR; ~2x lower TetR affinity than O2.
+- **tetO1** (ACTCTATCATTGATAGAGT, 7-25): the 19 bp region of dyad symmetry at bp 93-111 of Bertrand et al. 1983, Fig. 2, filling the PtetA spacer; chiefly controls PtetR; ~2x lower TetR affinity than O2.
 - **tetO2** (TCCCTATCAGTGATAGAGA, 37-55): 19 bp non-palindromic, higher-affinity wild-type operator overlapping the divergent PtetR -10/-35; mainly controls PtetA.
 
 Both operators share the TGATAGAG core and bind TetR via its HTH domain; the TetR-operator interaction was solved structurally by Hinrichs et al. 1994 ([PMID 8153629](https://pubmed.ncbi.nlm.nih.gov/8153629/)). Differential O1/O2 regulation, with little cooperativity, was shown by Meier et al. 1988 ([PMID 2835235](https://pubmed.ncbi.nlm.nih.gov/2835235/)); operator base pairs contacting TetR were mapped by Wissmann et al. 1986 ([PMID 3086838](https://pubmed.ncbi.nlm.nih.gov/3086838/)).

@@ -92,12 +92,7 @@ GRANDFATHERED_UNSOURCED = {
     "PT5/lacO": "a deposit containing its 81 bp (a pQE / T5 promoter vector record)",
     "PchnB": "a deposit containing its 396 bp (the Acinetobacter chn cluster record of Iwaki et al.)",
     "PlacUV5": "a deposit containing its 30 bp lacUV5 core (a lacUV5 vector or strain record)",
-    "Pm": "a deposit containing its 81 bp (a TOL plasmid xylS/Pm or pJB vector record)",
-    "PphlF": "a deposit containing its 51 bp (a Stanton et al. 2014 / Marionette plasmid record)",
-    "PtetA": "the deposit its 29 bp come from: they match Tn10 (J01830) over the first 23 bp only",
-    "Ptac": "a deposit containing its 55 bp (a pKK223-3 / tac vector record)",
     "Ptrc": "a deposit containing its 30 bp (a pTrc99A vector record)",
-    "T7lac": "a deposit containing its 67 bp (a pET T7lac vector record)",
     "SNAP tag": "a record of the M-start 179 aa form: UniProt E5BBQ0 / PDB 3KZY hold residues 2-179 only",
 }
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,

@@ -9732,9 +9732,10 @@ part:Ptac_interaction_lacI_p_target a sbol:Participation ;
 
 part:PtetA a sbol:Component ;
     rdfs:label "PtetA" ;
-    dcterms:description "29 bp PtetA promoter: a sigma-70 -35/-10 promoter whose spacer holds the central 17 bp of a tet operator, making transcription TetR/anhydrotetracycline-controllable. Its first 23 bp are the Tn10 tetA promoter (J01830); its -10, CATAAT, is not (Tn10 reads TTATTT there). The deposit this 29 bp was taken from is not established." ;
+    dcterms:description "30 bp Tn10 tetA promoter (PtetA), from its -35 to its -10 as Bertrand et al. 1983 assign them: a sigma-70 promoter whose -35/-10 spacer holds the TetR operator O1, so transcription is repressed by TetR and induced by tetracycline or anhydrotetracycline. The tetA transcript starts 6 bp after the -10 (J01830 1581, by S1 mapping), outside this span." ;
     dcterms:references pubmed:21261817,
         pubmed:2835235,
+        pubmed:2995683,
         pubmed:6311683,
         pubmed:9092630 ;
     dcterms:title "PtetA" ;
@@ -9748,12 +9749,36 @@ part:PtetA a sbol:Component ;
     sbol:hasSequence part:PtetA_sequence ;
     sbol:role so:0000167 ;
     sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01830> ;
     skos:altLabel "ptet" ;
     cat:curationStatus "validated" ;
     cat:documented true ;
-    cat:hasFunctionalClaim part:PtetA_claim_inducer ;
+    cat:hasFunctionalClaim part:PtetA_claim_box_mutations,
+        part:PtetA_claim_inducer,
+        part:PtetA_claim_induction_fold,
+        part:PtetA_claim_relative_strength ;
     cat:regulatedBy part:tetR ;
-    cat:slug "PtetA" .
+    cat:slug "PtetA" ;
+    cat:sourceAccession "GenBank:J01830" .
+
+part:PtetA_claim_box_mutations a cat:FunctionalClaim ;
+    rdfs:label "Point mutations at the conserved -35 (-35, -34, -32, -31) and -10 (-11, -6) positions reduce PtetA activity drastically; one at -13 only modestly." ;
+    dcterms:references pubmed:2995683 ;
+    prov:wasDerivedFrom pubmed:2995683 ;
+    prov:wasGeneratedBy part:PtetA_claim_box_mutations_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"positions_drastic\": [\"-35\", \"-34\", \"-32\", \"-31\", \"-11\", \"-6\"], \"positions_modest\": [\"-13\"], \"reduction\": \"200- to 600-fold\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceFigure "Fig. 2" ;
+    cat:sourceQuote "Mutations in highly conserved nucleotides (positions -35, -34, -32, -31, -11 and -6; Fig. 2) result in drastic reductions in function, whereas a mutation in a moderately conserved nucleotide (position -13) results in only a modest reduction in function." ;
+    cat:sourceQuoteFrom "primary" .
+
+part:PtetA_claim_box_mutations_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
 
 part:PtetA_claim_inducer a cat:FunctionalClaim ;
     rdfs:label "TetR repression at the tetO1 operator is relieved by tetracycline / anhydrotetracycline (aTc)." ;
@@ -9766,7 +9791,7 @@ part:PtetA_claim_inducer a cat:FunctionalClaim ;
     cat:confidence "high" ;
     cat:crossChecked false ;
     cat:inducer "tetracycline / anhydrotetracycline (aTc)" ;
-    cat:sourceQuote "Bound by TetR; binding is relieved by tetracycline/anhydrotetracycline." ;
+    cat:sourceQuote "TetR bound at O1 blocks transcription and the inducer releases it" ;
     cat:sourceQuoteFrom "catalog-doc" .
 
 part:PtetA_claim_inducer_provenance a prov:Activity ;
@@ -9774,8 +9799,47 @@ part:PtetA_claim_inducer_provenance a prov:Activity ;
     cat:fromDoc "PtetA.md" ;
     cat:method "transcribed-from-doc" .
 
+part:PtetA_claim_induction_fold a cat:FunctionalClaim ;
+    rdfs:label "Anhydrotetracycline induces tetA mRNA 270- to 430-fold (Tn10 tet genes on a multicopy plasmid in E. coli)." ;
+    dcterms:references pubmed:2995683 ;
+    prov:wasDerivedFrom pubmed:2995683 ;
+    prov:wasGeneratedBy part:PtetA_claim_induction_fold_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "dynamic_range" ;
+    cat:claimValue "{\"fold_change\": \"270-430\", \"host\": \"Escherichia coli\", \"inducer\": \"anhydrotetracycline\", \"readout\": \"pulse-labeled tetA mRNA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:inducer "anhydrotetracycline" ;
+    cat:sourcePage "abstract" ;
+    cat:sourceQuote "Addition of the inducer 5a,6-anhydrotetracycline results in a 270- to 430-fold increase in tetA mRNA" ;
+    cat:sourceQuoteFrom "primary" .
+
+part:PtetA_claim_induction_fold_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:PtetA_claim_relative_strength a cat:FunctionalClaim ;
+    rdfs:label "Under maximal induction, PtetA is 7 to 11 times more active than the two tetR promoters combined." ;
+    dcterms:references pubmed:2995683 ;
+    prov:wasDerivedFrom pubmed:2995683 ;
+    prov:wasGeneratedBy part:PtetA_claim_relative_strength_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"ratio\": \"7-11\", \"relative_to\": \"tetPR1 + tetPR2\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourcePage "abstract" ;
+    cat:sourceQuote "the tetA promoter (tetPA) is 7 to 11 times more active than the two tetR promoters (tetPR1 and tetPR2) combined" ;
+    cat:sourceQuoteFrom "primary" .
+
+part:PtetA_claim_relative_strength_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:PtetA_feature_0 a sbol:SequenceFeature ;
-    dcterms:references pubmed:21261817,
+    dcterms:references pubmed:2995683,
         pubmed:6311683 ;
     dcterms:title "-35" ;
     sbol:displayId "PtetA_feature_0" ;
@@ -9789,13 +9853,13 @@ part:PtetA_feature_0_range a sbol:Range ;
     sbol:start 1 .
 
 part:PtetA_feature_1_range a sbol:Range ;
-    sbol:end 23 ;
+    sbol:end 24 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PtetA_sequence ;
-    sbol:start 7 .
+    sbol:start 6 .
 
 part:PtetA_feature_2 a sbol:SequenceFeature ;
-    dcterms:references pubmed:21261817,
+    dcterms:references pubmed:2995683,
         pubmed:6311683 ;
     dcterms:title "-10" ;
     sbol:displayId "PtetA_feature_2" ;
@@ -9803,10 +9867,10 @@ part:PtetA_feature_2 a sbol:SequenceFeature ;
     sbol:role so:0000176 .
 
 part:PtetA_feature_2_range a sbol:Range ;
-    sbol:end 29 ;
+    sbol:end 30 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PtetA_sequence ;
-    sbol:start 24 .
+    sbol:start 25 .
 
 part:PtetA_interaction_tetR a sbol:Interaction ;
     sbol:displayId "PtetA_interaction_tetR" ;
@@ -16999,10 +17063,10 @@ part:tetR_tetA_promoters_feature_1 a sbol:SequenceFeature ;
     sbol:role so:0005836 .
 
 part:tetR_tetA_promoters_feature_1_range a sbol:Range ;
-    sbol:end 30 ;
+    sbol:end 31 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:tetR_tetA_promoters_sequence ;
-    sbol:start 25 .
+    sbol:start 26 .
 
 part:tetR_tetA_promoters_feature_2 a sbol:SequenceFeature ;
     dcterms:references pubmed:2835235,
@@ -17014,10 +17078,10 @@ part:tetR_tetA_promoters_feature_2 a sbol:SequenceFeature ;
     sbol:role so:0000057 .
 
 part:tetR_tetA_promoters_feature_2_range a sbol:Range ;
-    sbol:end 24 ;
+    sbol:end 25 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:tetR_tetA_promoters_sequence ;
-    sbol:start 6 .
+    sbol:start 7 .
 
 part:tetR_tetA_promoters_feature_3 a sbol:SequenceFeature ;
     dcterms:references pubmed:2835235,
@@ -17631,8 +17695,7 @@ part:Ptac_sub_lacI a sbol:SubComponent ;
 
 part:PtetA_feature_1 a sbol:SequenceFeature ;
     dcterms:references pubmed:2835235,
-        pubmed:6311683,
-        pubmed:9092630 ;
+        pubmed:6311683 ;
     dcterms:title "tetO1" ;
     sbol:displayId "PtetA_feature_1" ;
     sbol:hasLocation part:PtetA_feature_1_range ;
@@ -17920,7 +17983,7 @@ part:PphlF_sequence a sbol:Sequence ;
 
 part:PtetA_sequence a sbol:Sequence ;
     sbol:displayId "PtetA_sequence" ;
-    sbol:elements "TTGACACTCTATCATTGATAGAGCATAAT" ;
+    sbol:elements "TTGACACTCTATCATTGATAGAGTTATTTT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
