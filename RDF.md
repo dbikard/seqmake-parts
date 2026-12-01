@@ -154,12 +154,12 @@ claim.
 
 :PphlF_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:elements "tctgattcgttaccaattgacatgatacgaaacgtaccgtatcgttaaggt" .
+    sbol:elements "ttgacatgatacgaaacgtaccgtatcgttaaggt" .
 
 :PphlF_feature_2 a sbol:SequenceFeature ;          # the phO operator
     dcterms:title "phO" ; sbol:role so:0000057 ;
     sbol:hasLocation [ a sbol:Range ; sbol:sequence :PphlF_sequence ;
-        sbol:start 22 ; sbol:end 51 ; sbol:orientation sbol:inline ] .
+        sbol:start 6 ; sbol:end 35 ; sbol:orientation sbol:inline ] .
 
 :PphlF_sub_PhlF a sbol:SubComponent ; sbol:instanceOf :PhlF .
 :PphlF_interaction_PhlF a sbol:Interaction ; sbol:type sbo:0000169 ;

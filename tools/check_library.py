@@ -328,6 +328,46 @@ def check_dna_shape(parts: list[dict]) -> list[str]:
     return out
 
 
+_PAIRS = {("G", "C"), ("C", "G"), ("A", "T"), ("T", "A"), ("G", "T"), ("T", "G")}
+_COMP = str.maketrans("ACGT", "TGCA")
+
+# Terminators exempt from the U-tract orientation check, with why.
+ALLOW_STRAND: dict[str, str] = {}
+
+
+def u_tract_terminator(seq: str) -> bool:
+    """True when ``seq`` reads like an intrinsic terminator on this strand: a
+    stem-loop (stem 5-13 bp, at most one unpaired position, at least 3 G-C
+    pairs, loop 3-9 nt) ending at most 3 nt before a run of 4 or more T."""
+    for m in re.finditer(r"T{4,}", seq):
+        for end in range(max(0, m.start() - 3), m.start() + 1):
+            for loop in range(3, 10):
+                for stem in range(5, 14):
+                    i5 = end - 2 * stem - loop
+                    if i5 < 0:
+                        break
+                    s5, s3 = seq[i5:i5 + stem], seq[end - stem:end][::-1]
+                    paired = sum((a, b) in _PAIRS for a, b in zip(s5, s3))
+                    gc = sum({a, b} == {"G", "C"} for a, b in zip(s5, s3))
+                    if paired >= stem - 1 and gc >= 3:
+                        return True
+    return False
+
+
+def check_terminator_strand(parts: list[dict]) -> list[str]:
+    """A terminator part is stored on its transcribed strand: when only the
+    reverse complement has the stem-loop and U-tract, the part is flipped."""
+    out = []
+    for p in parts:
+        if p["protein"] or p["type"] != "terminator" or p["name"] in ALLOW_STRAND:
+            continue
+        seq = p["seq"]
+        if not u_tract_terminator(seq) and u_tract_terminator(seq.translate(_COMP)[::-1]):
+            out.append(f"[strand] {p['name']} [terminator]: only its reverse complement has a "
+                       "stem-loop followed by a T-run; store the transcribed strand")
+    return out
+
+
 def check_subfeatures(parts: list[dict]) -> list[str]:
     out = []
     for p in parts:
@@ -484,7 +524,7 @@ def findings(root: Path = ROOT) -> list[str]:
     return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
             + check_status(parts) + check_sources(parts) + check_name_tokens(parts)
-            + check_retired(root))
+            + check_terminator_strand(parts) + check_retired(root))
 
 
 def main() -> int:
