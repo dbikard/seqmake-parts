@@ -13,13 +13,14 @@ scaffold — the Anderson promoter **J23119** (−35 `TTGACA`) — carries the n
 **phO** operator overlaid across its −10, so that PhlF-dimer binding occludes
 σ70 recognition. The 30-bp operator (the inverted repeat
 `ATGATACG…CGTATCGT`) was first characterised at the *phlA* promoter of
-*Pseudomonas fluorescens* F113 by **Abbas et al. (2002)**. The exact part
-sequence used here is the one pinned by the Cello design-automation toolkit
-(**Nielsen et al. 2016**).
+*Pseudomonas fluorescens* F113 by **Abbas et al. (2002)**. The part
+sequence is the one pinned by the Cello design-automation toolkit
+(**Nielsen et al. 2016**), starting at the −35: the deposits carry 16 bp more
+upstream, sequence that sits next to *araC* in pBAD vectors rather than promoter.
 
 ## Properties
 
-- 51 bp, σ70-type promoter.
+- 35 bp, σ70-type promoter, from the −35 to the end of the operator.
 - **−35** `TTGACA` (J23119-derived), 17-bp spacer.
 - **−10** `TATCGT` — degenerate, overlapped by the operator (the basis of repression).
 - **phO operator** — 30-bp PhlF inverted repeat at the 3′ end; PhlF binds as a dimer.

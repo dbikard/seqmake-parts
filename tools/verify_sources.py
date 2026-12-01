@@ -146,6 +146,27 @@ def accessions(data: dict) -> list[tuple[str, str]]:
     return uniq
 
 
+_SAYS_REVERSE = re.compile(r"complement\(|reverse(?:[- ]complement(?:ed)?)? strand|minus strand|"
+                           r"bottom strand|reverse[- ]complement", re.I)
+_SAYS_FORWARD = re.compile(r"forward strand|plus strand|top strand|\+ strand", re.I)
+
+
+def stated_strand(src: str, acc: str) -> str | None:
+    """The strand the source text gives for ``acc`` ("forward"/"reverse"), read
+    from the text after the accession up to the next accession; None if unstated."""
+    i = src.find(acc)
+    if i < 0:
+        return None
+    rest = src[i + len(acc):]
+    nxt = [m.start() for m in NUC.finditer(rest)] + [m.start() for m in ADDGENE.finditer(rest)]
+    seg = rest[:min(nxt)] if nxt else rest
+    if _SAYS_REVERSE.search(seg):
+        return "reverse"
+    if _SAYS_FORWARD.search(seg):
+        return "forward"
+    return None
+
+
 def verify(data: dict) -> tuple[str, str]:
     """(verdict, detail) for one part: ok / FAIL / skipped."""
     seq = data["sequence"].upper()
@@ -166,8 +187,17 @@ def verify(data: dict) -> tuple[str, str]:
                 return "ok", f"{acc} encodes the {len(seq)} aa"
         else:
             circ = rec + rec[:len(seq)]
-            if seq in circ or _rc(seq) in circ:
-                return "ok", f"{acc} contains the {len(seq)} bp"
+            fwd, rev = seq in circ, _rc(seq) in circ
+            if fwd or rev:
+                found = "forward" if fwd and not rev else "reverse" if rev and not fwd else None
+                src = str((data.get("provenance") or {}).get("sequence_source") or "")
+                said = stated_strand(src, acc)
+                where = f"{acc} contains the {len(seq)} bp" + (f" ({found} strand)" if found else "")
+                if found and said and found != said:
+                    return "FAIL", f"{where}, but the source text says {said} strand"
+                if found == "reverse" and not said:
+                    return "warn", f"{where}; the source text doesn't say so"
+                return "ok", where
         tried.append(acc)
     return "FAIL", "not contained in " + ", ".join(tried)
 
@@ -180,7 +210,7 @@ def main() -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from part_json import is_sourced  # noqa: E402
 
-    n = fails = 0
+    n = fails = warns = 0
     for jf in sorted(ROOT.glob("parts/*/*.json")):
         data = json.loads(jf.read_text(encoding="utf-8"))
         if a.slug and data["slug"] not in a.slug:
@@ -190,9 +220,10 @@ def main() -> int:
         n += 1
         verdict, detail = verify(data)
         fails += verdict == "FAIL"
+        warns += verdict == "warn"
         if verdict != "ok" or not a.quiet:
             print(f"{verdict:8} {data['slug']}: {detail}")
-    print(f"\n{n} sourced part(s) checked, {fails} failure(s)")
+    print(f"\n{n} sourced part(s) checked, {fails} failure(s), {warns} warning(s)")
     return 1 if fails else 0
 
 

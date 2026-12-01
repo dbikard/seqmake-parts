@@ -121,12 +121,12 @@ viewer ships as an npm package this becomes a CDN/package reference instead.)
       "name": "PphlF", "slug": "PphlF",
       "feature_type": "promoter", "so_term": "SO:0000167", "so_name": "promoter",
       "synonyms": ["PhlF promoter"], "collections": [],
-      "description": "…", "length": 51,
+      "description": "…", "length": 35,
       "documented": true, "status": "validated", "sourced": true,
       "children": [
         {"label": "-35", "feature_type": "regulatory",
          "so_term": "SO:0000175", "so_name": "minus_35_signal",
-         "start": 16, "end": 22, "strand": 1, "citations": [1]}
+         "start": 0, "end": 6, "strand": 1, "citations": [1]}
       ],
       "references": [
         {"authors": "…", "title": "…", "journal": "…",

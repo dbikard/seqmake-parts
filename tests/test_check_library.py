@@ -200,3 +200,25 @@ def test_a_name_must_not_read_as_a_change_token():
     for ok in ("Ptet (pBR322)", "kanR (Tn903)", "Pxyl/tet-CATAAT core", "cat (Gram+)",
                "pSC101 ori (SmaI/BglII vector form)", "ANT(3'')(9)"):
         assert change_token(ok) is None, ok
+
+
+LAMBDA_T0 = ("GACTCCTGTTGATAGATCCAGTAATGACCTCAGAACTCCATCTGGATTTGTTCAGAACGCTCGG"
+             "TTGCCGCCGGGCGTTTTTTATTGGTGAGAAT")      # transcribed strand: stem-loop, then TTTTTT
+HIS_ATT = "ACGCATGAGAAAGCCCCCGGAAGATCACCTTCCGGGGGCTTTTTTATTGCGC"
+_RC = str.maketrans("ACGT", "TGCA")
+
+
+def test_u_tract_terminator_reads_the_strand():
+    from check_library import u_tract_terminator
+    for seq in (LAMBDA_T0, HIS_ATT):
+        assert u_tract_terminator(seq)
+        assert not u_tract_terminator(seq.translate(_RC)[::-1])
+    assert not u_tract_terminator(PROMOTER)
+
+
+def test_a_terminator_stored_on_its_template_strand_fails(tmp_path):
+    flipped = HIS_ATT.translate(_RC)[::-1]
+    found = _catalog(tmp_path / "a", _part("tFlip", flipped, ftype="terminator"))
+    assert any(f.startswith("[strand] tFlip") for f in found)
+    found = _catalog(tmp_path / "b", _part("tOk", HIS_ATT, ftype="terminator"))
+    assert not any(f.startswith("[strand]") for f in found)
