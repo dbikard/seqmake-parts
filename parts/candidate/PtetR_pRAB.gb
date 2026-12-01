@@ -1,4 +1,4 @@
-LOCUS       PtetR_pRAB                56 bp    DNA     linear   UNK 01-JAN-1980
+LOCUS       PtetR_pRAB                50 bp    DNA     linear   UNK 01-JAN-1980
 DEFINITION  PtetR* (pRAB): the tetR promoter of the pRAB Tet vectors, annotated
             in pRAB11 (JN635500) as 'pR* w/o tetO'..
 ACCESSION   PtetR_pRAB
@@ -19,7 +19,7 @@ COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/PtetR_pRAB
             Catalog status: candidate, sourced
 FEATURES             Location/Qualifiers
-     promoter        1..56
+     promoter        1..50
                      /label="PtetR* (pRAB)"
                      /synonym="pR* w/o tetO"
                      /synonym="tetR promoter (pRAB)"
@@ -35,14 +35,19 @@ FEATURES             Location/Qualifiers
                      overlaps, which the record marks 'w/o tetO'. The -35 and
                      -10 below are predicted by the catalog's criteria
                      (tools/promoter_boxes.py), not mapped; no transcription
-                     start is mapped for this promoter. On the opposite strand
-                     the same bases read as the -35 and operator of a tetA-type
-                     promoter with two changes, which is why partial
-                     tet-promoter hits used to land here."
+                     start is mapped for this promoter. The record's feature
+                     (complement(4010..4065)) starts with the vector's BamHI
+                     site, GGATCC, 15 bp upstream of the -35; the part leaves
+                     those 6 bp out because they are a cloning junction, not
+                     promoter, and vectors that carry this promoter behind a
+                     different junction would otherwise never match it whole. On
+                     the opposite strand the same bases read as the -35 and
+                     operator of a tetA-type promoter with two changes, which is
+                     why partial tet-promoter hits used to land here."
                      /db_xref="SO:0000167"
                      /db_xref="GenBank:JN635500"
                      /citation=[1]
-     regulatory      22..27
+     regulatory      16..21
                      /label="-35 (predicted)"
                      /parent="PtetR* (pRAB)"
                      /regulatory_class="minus_35_signal"
@@ -53,7 +58,7 @@ FEATURES             Location/Qualifiers
                      part (the next best scores 8 of 12), no positional source.
                      Criteria: AUTHORING.md, 'Evidence for a sub-feature'."
                      /db_xref="SO:0000175"
-     regulatory      45..50
+     regulatory      39..44
                      /label="-10 (predicted)"
                      /parent="PtetR* (pRAB)"
                      /regulatory_class="minus_10_signal"
@@ -65,5 +70,5 @@ FEATURES             Location/Qualifiers
                      Criteria: AUTHORING.md, 'Evidence for a sub-feature'."
                      /db_xref="SO:0000176"
 ORIGIN
-        1 ggatccaaat aaaaaactag tttgacaaat aactctatca atgatataat gtcaac
+        1 aaataaaaaa ctagtttgac aaataactct atcaatgata taatgtcaac
 //
