@@ -36,15 +36,21 @@ collection:anderson-promoters a sbol:Collection ;
     sbol:member part:J23100,
         part:J23101,
         part:J23102,
+        part:J23103,
         part:J23104,
+        part:J23105,
         part:J23106,
         part:J23107,
         part:J23108,
         part:J23109,
         part:J23110,
+        part:J23111,
+        part:J23113,
         part:J23114,
+        part:J23115,
         part:J23116,
         part:J23117,
+        part:J23118,
         part:J23119 .
 
 collection:conjugation-tags a sbol:Collection ;
@@ -382,23 +388,11 @@ part:BlastR a sbol:Component ;
     cat:slug "BlastR" ;
     cat:sourceAccession "UniProt:P0C2P0" .
 
-part:CAG a sbol:Component ;
-    rdfs:label "CAG" ;
-    dcterms:references pubmed:6324080 ;
-    dcterms:title "CAG" ;
-    sbol:displayId "CAG" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:CAG_sequence ;
-    sbol:role so:0000167 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X00182> ;
-    skos:altLabel "CAG",
-        "chicken beta-actin promoter",
-        "chicken β-actin promoter" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:slug "CAG" ;
-    cat:sourceAccession "GenBank:X00182" .
+part:CAG rdfs:label "CAG" ;
+    dcterms:isReplacedBy part:CBA_promoter ;
+    owl:deprecated true ;
+    skos:historyNote "Misnamed: its 276 bp are the chicken beta-actin promoter alone (X00182 268..543), while CAG names the composite of the CMV enhancer, that promoter and a chimeric intron. The part continues as CBA promoter; 'CAG' is no longer one of its names." ;
+    cat:retired "2026-12-01"^^xsd:date .
 
 part:CEN6-ARS209 a sbol:Component ;
     rdfs:label "CEN6-ARS209" ;
@@ -925,6 +919,20 @@ part:L3S1P13 a sbol:Component ;
     cat:slug "L3S1P13" ;
     cat:sourceAccession "GenBank:KX353595" .
 
+part:L3S1P22 a sbol:Component ;
+    rdfs:label "L3S1P22" ;
+    dcterms:description "Synthetic terminator L3S1P22 of Chen et al. 2013." ;
+    dcterms:references pubmed:23727987 ;
+    dcterms:title "L3S1P22" ;
+    sbol:displayId "L3S1P22" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:L3S1P22_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "L3S1P22" .
+
 part:L3S2P11 a sbol:Component ;
     rdfs:label "L3S2P11" ;
     dcterms:references pubmed:23727987 ;
@@ -938,6 +946,20 @@ part:L3S2P11 a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "L3S2P11" .
+
+part:L3S2P21 a sbol:Component ;
+    rdfs:label "L3S2P21" ;
+    dcterms:description "Synthetic terminator L3S2P21 of Chen et al. 2013." ;
+    dcterms:references pubmed:23727987 ;
+    dcterms:title "L3S2P21" ;
+    sbol:displayId "L3S2P21" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:L3S2P21_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "L3S2P21" .
 
 part:L3S3P22_sTerminator a sbol:Component ;
     rdfs:label "L3S3P22 sTerminator" ;
@@ -2434,6 +2456,25 @@ part:bla a sbol:Component ;
     cat:slug "bla" ;
     cat:sourceAccession "UniProt:P62593" .
 
+part:blaTEM-116 a sbol:Component ;
+    rdfs:label "blaTEM-116" ;
+    dcterms:description "TEM-116 beta-lactamase, the ampicillin-resistance protein of the pUC and pBluescript vectors (286 aa): TEM-1 (catalog AmpR, as in pBR322) with V82I and A182V. NCBI names this protein class A broad-spectrum beta-lactamase TEM-116 (QGF22319.1, identical)." ;
+    dcterms:references pubmed:2985470 ;
+    dcterms:title "blaTEM-116" ;
+    sbol:displayId "blaTEM-116" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:blaTEM-116_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/QGF22319.1> ;
+    skos:altLabel "AmpR TEM-116",
+        "TEM-116",
+        "TEM-116 beta-lactamase" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "blaTEM-116" ;
+    cat:sourceAccession "NCBI:QGF22319.1" .
+
 part:bom a sbol:Component ;
     rdfs:label "bom" ;
     dcterms:references pubmed:8112591 ;
@@ -2449,6 +2490,25 @@ part:bom a sbol:Component ;
     cat:documented false ;
     cat:slug "bom" ;
     cat:sourceAccession "GenBank:L20318" .
+
+part:cI a sbol:Component ;
+    rdfs:label "cI" ;
+    dcterms:description "Wild-type bacteriophage lambda repressor cI (237 aa). cI857 differs from it at A67T, the temperature-sensitive allele, and E118K." ;
+    dcterms:references pubmed:6221115 ;
+    dcterms:title "cI" ;
+    sbol:displayId "cI" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cI_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03034> ;
+    skos:altLabel "cI repressor",
+        "lambda cI",
+        "lambda repressor" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "cI" ;
+    cat:sourceAccession "UniProt:P03034" .
 
 part:cI857 a sbol:Component ;
     rdfs:label "cI857" ;
@@ -5303,8 +5363,26 @@ part:BlastR_feature_8_range a sbol:Range ;
     sbol:sequence part:BlastR_sequence ;
     sbol:start 128 .
 
-part:CAG_sequence a sbol:Sequence ;
-    sbol:displayId "CAG_sequence" ;
+part:CBA_promoter a sbol:Component ;
+    rdfs:label "CBA promoter" ;
+    dcterms:description "The chicken cytoplasmic beta-actin promoter, X00182 268..543. Catalogued as 'CAG' until 2026-12-01: CAG names the composite of the CMV enhancer, this promoter and a chimeric intron, of which this part is only the promoter." ;
+    dcterms:references pubmed:6324080 ;
+    dcterms:title "CBA promoter" ;
+    sbol:displayId "CBA_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CBA_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X00182> ;
+    skos:altLabel "chicken beta-actin promoter",
+        "chicken β-actin promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "CBA_promoter" ;
+    cat:sourceAccession "GenBank:X00182" .
+
+part:CBA_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "CBA_promoter_sequence" ;
     sbol:elements "TCGAGGTGAGCCCCACGTTCTGCTTCACTCTCCCCATCTCCCCCCCCTCCCCACCCCCAATTTTGTATTTATTTATTTTTTAATTATTTTGTGCAGCGATGGGGGCGGGGGGGGGGGGGGCGCGCGCCAGGCGGGGCGGGGCGGGGCGAGGGGCGGGGCGGGGCGAGGCGGAGAGGTGCGGCGGCAGCCAATCAGAGCGGCGCGCTCCGAAAGTTTCCTTTTATGGCGAGGCGGCGGCGGCGGCGGCCCTATAAAAAGCGAAGCGCGCGGCGGGCG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
@@ -7781,6 +7859,29 @@ part:J23102_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:J23103 a sbol:Component ;
+    rdfs:label "J23103" ;
+    dcterms:description "The iGEM Registry lists BBa_J23103 and BBa_J23112 with the same 35 bp; one part, both names." ;
+    dcterms:title "J23103" ;
+    sbol:displayId "J23103" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:J23103_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "BBa_J23103",
+        "BBa_J23112",
+        "J23103 promoter",
+        "J23112" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "J23103" .
+
+part:J23103_sequence a sbol:Sequence ;
+    sbol:displayId "J23103_sequence" ;
+    sbol:elements "CTGATAGCTAGCTCAGTCCTAGGGATTATGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:J23104 a sbol:Component ;
     rdfs:label "J23104" ;
     dcterms:title "J23104" ;
@@ -7800,6 +7901,26 @@ part:J23104 a sbol:Component ;
 part:J23104_sequence a sbol:Sequence ;
     sbol:displayId "J23104_sequence" ;
     sbol:elements "TTGACAGCTAGCTCAGTCCTAGGTATTGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:J23105 a sbol:Component ;
+    rdfs:label "J23105" ;
+    dcterms:title "J23105" ;
+    sbol:displayId "J23105" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:J23105_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "BBa_J23105",
+        "J23105 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "J23105" .
+
+part:J23105_sequence a sbol:Sequence ;
+    sbol:displayId "J23105_sequence" ;
+    sbol:elements "TTTACGGCTAGCTCAGTCCTAGGTACTATGCTAGC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -7905,6 +8026,46 @@ part:J23110_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:J23111 a sbol:Component ;
+    rdfs:label "J23111" ;
+    dcterms:title "J23111" ;
+    sbol:displayId "J23111" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:J23111_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "BBa_J23111",
+        "J23111 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "J23111" .
+
+part:J23111_sequence a sbol:Sequence ;
+    sbol:displayId "J23111_sequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTATAGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:J23113 a sbol:Component ;
+    rdfs:label "J23113" ;
+    dcterms:title "J23113" ;
+    sbol:displayId "J23113" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:J23113_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "BBa_J23113",
+        "J23113 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "J23113" .
+
+part:J23113_sequence a sbol:Sequence ;
+    sbol:displayId "J23113_sequence" ;
+    sbol:elements "CTGATGGCTAGCTCAGTCCTAGGGATTATGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:J23114 a sbol:Component ;
     rdfs:label "J23114" ;
     dcterms:title "J23114" ;
@@ -7922,6 +8083,26 @@ part:J23114 a sbol:Component ;
 part:J23114_sequence a sbol:Sequence ;
     sbol:displayId "J23114_sequence" ;
     sbol:elements "TTTATGGCTAGCTCAGTCCTAGGTACAATGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:J23115 a sbol:Component ;
+    rdfs:label "J23115" ;
+    dcterms:title "J23115" ;
+    sbol:displayId "J23115" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:J23115_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "BBa_J23115",
+        "J23115 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "J23115" .
+
+part:J23115_sequence a sbol:Sequence ;
+    sbol:displayId "J23115_sequence" ;
+    sbol:elements "TTTATAGCTAGCTCAGCCCTTGGTACAATGCTAGC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -7965,6 +8146,26 @@ part:J23117_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:J23118 a sbol:Component ;
+    rdfs:label "J23118" ;
+    dcterms:title "J23118" ;
+    sbol:displayId "J23118" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:J23118_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "BBa_J23118",
+        "J23118 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "J23118" .
+
+part:J23118_sequence a sbol:Sequence ;
+    sbol:displayId "J23118_sequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTATTGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:J23119 a sbol:Component ;
     rdfs:label "J23119" ;
     dcterms:title "J23119" ;
@@ -7994,9 +8195,21 @@ part:L3S1P13_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:L3S1P22_sequence a sbol:Sequence ;
+    sbol:displayId "L3S1P22_sequence" ;
+    sbol:elements "GACGAACAATAAGGCCGCAAATCGCGGCCTTTTTTATTGATAACAAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:L3S2P11_sequence a sbol:Sequence ;
     sbol:displayId "L3S2P11_sequence" ;
     sbol:elements "CTCGGTACCAAATTCCAGAAAAGAGACGCTTTCGAGCGTCTTTTTTCGTTTTGGTCC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:L3S2P21_sequence a sbol:Sequence ;
+    sbol:displayId "L3S2P21_sequence" ;
+    sbol:elements "CTCGGTACCAAATTCCAGAAAAGAGGCCTCCCGAAAGGGGGGCCTTTTTTCGTTTTGGTCC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -10498,6 +10711,71 @@ part:PtetA_interaction_tetR_p_target a sbol:Participation ;
     sbol:participant part:PtetA_feature_1 ;
     sbol:role sbo:0000642 .
 
+part:PtetR_pIMAY a sbol:Component ;
+    rdfs:label "PtetR (pIMAY)" ;
+    dcterms:description "The tetR promoter of the staphylococcal allelic-exchange vector pIMAY, upstream of its tetR (which the record says is derived from pKOR1). Same 50 bp window as PtetR* (pRAB), which differs from it at two positions (G41T, G43A) that make PtetR*'s -10 the consensus TATAAT and disrupt the tet operator O1; here O1 is intact, so TetR represses its own promoter. Its 3' part is the Tn10 tet control region read on the tetR strand; the -35 lies in vector sequence." ;
+    dcterms:references pubmed:22434850,
+        pubmed:2835235 ;
+    dcterms:title "PtetR (pIMAY)" ;
+    sbol:displayId "PtetR_pIMAY" ;
+    sbol:hasFeature part:PtetR_pIMAY_feature_0,
+        part:PtetR_pIMAY_feature_1,
+        part:PtetR_pIMAY_feature_2,
+        part:PtetR_pIMAY_sub_tetR ;
+    sbol:hasInteraction part:PtetR_pIMAY_interaction_tetR ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PtetR_pIMAY_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:tetR ;
+    cat:slug "PtetR_pIMAY" .
+
+part:PtetR_pIMAY_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "-35 (predicted)" ;
+    sbol:displayId "PtetR_pIMAY_feature_0" ;
+    sbol:hasLocation part:PtetR_pIMAY_feature_0_range ;
+    sbol:role so:0000175 .
+
+part:PtetR_pIMAY_feature_0_range a sbol:Range ;
+    sbol:end 21 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PtetR_pIMAY_sequence ;
+    sbol:start 16 .
+
+part:PtetR_pIMAY_feature_1_range a sbol:Range ;
+    sbol:end 44 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PtetR_pIMAY_sequence ;
+    sbol:start 26 .
+
+part:PtetR_pIMAY_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "-10 (predicted)" ;
+    sbol:displayId "PtetR_pIMAY_feature_2" ;
+    sbol:hasLocation part:PtetR_pIMAY_feature_2_range ;
+    sbol:role so:0000176 .
+
+part:PtetR_pIMAY_feature_2_range a sbol:Range ;
+    sbol:end 44 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PtetR_pIMAY_sequence ;
+    sbol:start 39 .
+
+part:PtetR_pIMAY_interaction_tetR a sbol:Interaction ;
+    sbol:displayId "PtetR_pIMAY_interaction_tetR" ;
+    sbol:hasParticipation part:PtetR_pIMAY_interaction_tetR_p_agent,
+        part:PtetR_pIMAY_interaction_tetR_p_target ;
+    sbol:type sbo:0000169 .
+
+part:PtetR_pIMAY_interaction_tetR_p_agent a sbol:Participation ;
+    sbol:participant part:PtetR_pIMAY_sub_tetR ;
+    sbol:role sbo:0000020 .
+
+part:PtetR_pIMAY_interaction_tetR_p_target a sbol:Participation ;
+    sbol:participant part:PtetR_pIMAY_feature_1 ;
+    sbol:role sbo:0000642 .
+
 part:PtetR_pRAB_feature_0 a sbol:SequenceFeature ;
     dcterms:title "-35 (predicted)" ;
     sbol:displayId "PtetR_pRAB_feature_0" ;
@@ -10814,6 +11092,73 @@ part:Pxyl_tet_claim_regulation_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "Pxyl_tet.md" ;
     cat:method "transcribed-from-doc" .
+
+part:Pxyl_tet_core a sbol:Component ;
+    rdfs:label "Pxyl/tet core" ;
+    dcterms:description "The first 29 bp of Pxyl/tet (the pRAB promoter, JN635500 4096..4124): its -35, the tet operator tetO1 in the -35/-10 spacer and its consensus -10 TATAAT, without the downstream operator tetO2. TetR-repressible through tetO1. Pxyl/tet-CATAAT core is this sequence with T24C." ;
+    dcterms:references pubmed:21921101,
+        pubmed:2835235 ;
+    dcterms:title "Pxyl/tet core" ;
+    sbol:displayId "Pxyl_tet_core" ;
+    sbol:hasFeature part:Pxyl_tet_core_feature_0,
+        part:Pxyl_tet_core_feature_1,
+        part:Pxyl_tet_core_feature_2,
+        part:Pxyl_tet_core_sub_tetR ;
+    sbol:hasInteraction part:Pxyl_tet_core_interaction_tetR ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Pxyl_tet_core_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:tetR ;
+    cat:slug "Pxyl_tet_core" .
+
+part:Pxyl_tet_core_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:21921101 ;
+    dcterms:title "-35" ;
+    sbol:displayId "Pxyl_tet_core_feature_0" ;
+    sbol:hasLocation part:Pxyl_tet_core_feature_0_range ;
+    sbol:role so:0000175 .
+
+part:Pxyl_tet_core_feature_0_range a sbol:Range ;
+    sbol:end 6 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pxyl_tet_core_sequence ;
+    sbol:start 1 .
+
+part:Pxyl_tet_core_feature_1_range a sbol:Range ;
+    sbol:end 23 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pxyl_tet_core_sequence ;
+    sbol:start 5 .
+
+part:Pxyl_tet_core_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:21921101 ;
+    dcterms:title "-10" ;
+    sbol:displayId "Pxyl_tet_core_feature_2" ;
+    sbol:hasLocation part:Pxyl_tet_core_feature_2_range ;
+    sbol:role so:0000176 .
+
+part:Pxyl_tet_core_feature_2_range a sbol:Range ;
+    sbol:end 29 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pxyl_tet_core_sequence ;
+    sbol:start 24 .
+
+part:Pxyl_tet_core_interaction_tetR a sbol:Interaction ;
+    sbol:displayId "Pxyl_tet_core_interaction_tetR" ;
+    sbol:hasParticipation part:Pxyl_tet_core_interaction_tetR_p_agent,
+        part:Pxyl_tet_core_interaction_tetR_p_target ;
+    sbol:type sbo:0000169 .
+
+part:Pxyl_tet_core_interaction_tetR_p_agent a sbol:Participation ;
+    sbol:participant part:Pxyl_tet_core_sub_tetR ;
+    sbol:role sbo:0000020 .
+
+part:Pxyl_tet_core_interaction_tetR_p_target a sbol:Participation ;
+    sbol:participant part:Pxyl_tet_core_feature_1 ;
+    sbol:role sbo:0000642 .
 
 part:Pxyl_tet_core_t24c_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:21921101 ;
@@ -15438,6 +15783,12 @@ part:birA_feature_4_range a sbol:Range ;
     sbol:sequence part:birA_sequence ;
     sbol:start 183 .
 
+part:blaTEM-116_sequence a sbol:Sequence ;
+    sbol:displayId "blaTEM-116_sequence" ;
+    sbol:elements "MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRIDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:bla_claim_function a cat:FunctionalClaim ;
     rdfs:label "Confers ampicillin (beta-lactam) resistance (TEM-1 class A serine beta-lactamase)." ;
     dcterms:references pubmed:383387 ;
@@ -15557,6 +15908,12 @@ part:cI857_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:cI857_sequence ;
     sbol:start 19 .
+
+part:cI_sequence a sbol:Sequence ;
+    sbol:displayId "cI_sequence" ;
+    sbol:elements "MSTKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLAKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPELRTFTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGDEFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:cas1_Nme_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Binding site" ;
@@ -19181,6 +19538,17 @@ part:PtetA_sub_tetR a sbol:SubComponent ;
     sbol:displayId "PtetA_sub_tetR" ;
     sbol:instanceOf part:tetR .
 
+part:PtetR_pIMAY_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2835235 ;
+    dcterms:title "tetO1" ;
+    sbol:displayId "PtetR_pIMAY_feature_1" ;
+    sbol:hasLocation part:PtetR_pIMAY_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:PtetR_pIMAY_sub_tetR a sbol:SubComponent ;
+    sbol:displayId "PtetR_pIMAY_sub_tetR" ;
+    sbol:instanceOf part:tetR .
+
 part:Ptrc_regulated_region a sbol:SequenceFeature ;
     sbol:displayId "Ptrc_regulated_region" ;
     sbol:role so:0000167 .
@@ -19188,6 +19556,18 @@ part:Ptrc_regulated_region a sbol:SequenceFeature ;
 part:Ptrc_sub_lacI a sbol:SubComponent ;
     sbol:displayId "Ptrc_sub_lacI" ;
     sbol:instanceOf part:lacI .
+
+part:Pxyl_tet_core_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:21921101,
+        pubmed:2835235 ;
+    dcterms:title "tetO1" ;
+    sbol:displayId "Pxyl_tet_core_feature_1" ;
+    sbol:hasLocation part:Pxyl_tet_core_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:Pxyl_tet_core_sub_tetR a sbol:SubComponent ;
+    sbol:displayId "Pxyl_tet_core_sub_tetR" ;
+    sbol:instanceOf part:tetR .
 
 part:SnoopTag_claim_performance_yield a cat:FunctionalClaim ;
     rdfs:label "SnoopTag + SnoopCatcher react to >99% yield" ;
@@ -19523,6 +19903,18 @@ part:PtetA_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:PtetR_pIMAY_sequence a sbol:Sequence ;
+    sbol:displayId "PtetR_pIMAY_sequence" ;
+    sbol:elements "AAATAAAAAACTAGTTTGACAAATAACTCTATCAATGATAGAGTGTCAAC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Pxyl_tet_core_sequence a sbol:Sequence ;
+    sbol:displayId "Pxyl_tet_core_sequence" ;
+    sbol:elements "TTGACACTCTATCATTGATAGAGTATAAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Pxyl_tet_core_t24c_sequence a sbol:Sequence ;
     sbol:displayId "Pxyl_tet_core_t24c_sequence" ;
     sbol:elements "TTGACACTCTATCATTGATAGAGCATAAT" ;
@@ -19564,28 +19956,6 @@ part:rrnBT1_sequence a sbol:Sequence ;
     sbol:elements "CAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:tetR a sbol:Component ;
-    rdfs:label "tetR" ;
-    dcterms:references pubmed:10783303 ;
-    dcterms:title "tetR" ;
-    sbol:displayId "tetR" ;
-    sbol:hasFeature part:tetR_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:tetR_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9S455> ;
-    skos:altLabel "TetR",
-        "tet repressor",
-        "tetR",
-        "tetracycline repressor" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:regulates part:PLtetO-1,
-        part:PtetA ;
-    cat:slug "tetR" ;
-    cat:sourceAccession "UniProt:Q9S455" .
 
 part:ColE1_AT_sequence a sbol:Sequence ;
     sbol:displayId "ColE1_AT_sequence" ;
@@ -19748,6 +20118,30 @@ part:rrnBT1T2_sequence a sbol:Sequence ;
     sbol:elements "CAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTGAGTAGGACAAATCCGCCGGGAGCGGATTTGAACGTTGCGAAGCAACGGCCCGGAGGGTGGCGGGCAGGACGCCCGCCATAAACTGCCAGGCATCAAATTAAGCAGAAGGCCATCCTGACGGATGGCCTTTTTGCGT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:tetR a sbol:Component ;
+    rdfs:label "tetR" ;
+    dcterms:references pubmed:10783303 ;
+    dcterms:title "tetR" ;
+    sbol:displayId "tetR" ;
+    sbol:hasFeature part:tetR_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tetR_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9S455> ;
+    skos:altLabel "TetR",
+        "tet repressor",
+        "tetR",
+        "tetracycline repressor" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulates part:PLtetO-1,
+        part:PtetA,
+        part:PtetR_pIMAY,
+        part:Pxyl_tet_core ;
+    cat:slug "tetR" ;
+    cat:sourceAccession "UniProt:Q9S455" .
 
 part:186_integrase_sequence a sbol:Sequence ;
     sbol:displayId "186_integrase_sequence" ;
