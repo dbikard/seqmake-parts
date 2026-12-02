@@ -560,6 +560,28 @@ part:CspRecT a sbol:Component ;
     cat:slug "CspRecT" ;
     cat:sourceAccession "UniProt:B6GAM9" .
 
+part:CuO a sbol:Component ;
+    rdfs:label "CuO" ;
+    dcterms:description "CuO: the cumate operator, the CymR binding site of the Pseudomonas putida F1 cmt operon, a 26 bp perfect inverted repeat (ACAAACAGAC AATCTG GTCTGTTTGT). Choi et al. 2006 and 2010 use 'an operator fragment (26 nucleotides) of the cmt operon'; Mullick et al. 2006 print it with one more base on each side (P2-CuO, AACAAACAGACAATCTGGTCTGTTTGTA), which do not pair. Defined from the sequence as a helix-turn-helix binding site; no footprint sets its limits. The cumate switches and the Marionette promoter PCymRC carry it." ;
+    dcterms:references pubmed:17041156,
+        pubmed:17083727,
+        pubmed:20562288 ;
+    dcterms:title "CuO" ;
+    sbol:displayId "CuO" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CuO_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U24215> ;
+    skos:altLabel "CymO",
+        "cmt operator",
+        "cumate operator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedByName "CymR" ;
+    cat:slug "CuO" ;
+    cat:sourceAccession "GenBank:U24215" .
+
 part:DhfR a sbol:Component ;
     rdfs:label "DhfR" ;
     dcterms:description "Type I (DfrA1) trimethoprim-resistant dihydrofolate reductase from transposon Tn7 - a 157-aa FolA-fold enzyme (EC 1.5.1.3); the catalogued sequence is the UniProt P00382 canonical." ;
@@ -6012,6 +6034,12 @@ part:CspRecT_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:CuO_sequence a sbol:Sequence ;
+    sbol:displayId "CuO_sequence" ;
+    sbol:elements "ACAAACAGACAATCTGGTCTGTTTGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:DhfR_claim_function a cat:FunctionalClaim ;
     rdfs:label "Confers trimethoprim resistance (Tn7 type I dihydrofolate reductase, DfrA1)." ;
     dcterms:references pubmed:35562546 ;
@@ -9391,16 +9419,16 @@ part:PCymRC_claim_induction_dynamic_range_provenance a prov:Activity ;
 part:PCymRC_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:30478458,
         pubmed:9150211 ;
-    dcterms:title "CuO_1" ;
+    dcterms:title "CuO" ;
     sbol:displayId "PCymRC_feature_0" ;
     sbol:hasLocation part:PCymRC_feature_0_range ;
     sbol:role so:0000057 .
 
 part:PCymRC_feature_0_range a sbol:Range ;
-    sbol:end 32 ;
+    sbol:end 27 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PCymRC_sequence ;
-    sbol:start 1 .
+    sbol:start 2 .
 
 part:PCymRC_feature_1 a sbol:SequenceFeature ;
     dcterms:references pubmed:30478458 ;
@@ -9444,16 +9472,16 @@ part:PCymRC_feature_3_range a sbol:Range ;
 part:PCymRC_feature_4 a sbol:SequenceFeature ;
     dcterms:references pubmed:30478458,
         pubmed:9150211 ;
-    dcterms:title "CuO_2" ;
+    dcterms:title "CuO" ;
     sbol:displayId "PCymRC_feature_4" ;
     sbol:hasLocation part:PCymRC_feature_4_range ;
     sbol:role so:0000057 .
 
 part:PCymRC_feature_4_range a sbol:Range ;
-    sbol:end 90 ;
+    sbol:end 85 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PCymRC_sequence ;
-    sbol:start 59 .
+    sbol:start 60 .
 
 part:PD_E20_sequence a sbol:Sequence ;
     sbol:displayId "PD_E20_sequence" ;
@@ -9968,12 +9996,11 @@ part:PchnB_claim_regulation_provenance a prov:Activity ;
     cat:method "transcribed-from-doc" .
 
 part:PchnB_feature_0 a sbol:SequenceFeature ;
-    dcterms:references pubmed:10940013,
-        pubmed:17950643 ;
-    dcterms:title "ChnR-responsive element" ;
+    dcterms:references pubmed:10940013 ;
+    dcterms:title "chnA/chnB conserved 11-mer" ;
     sbol:displayId "PchnB_feature_0" ;
     sbol:hasLocation part:PchnB_feature_0_range ;
-    sbol:role so:0000410 .
+    sbol:role so:0000110 .
 
 part:PchnB_feature_0_range a sbol:Range ;
     sbol:end 25 ;
@@ -10271,7 +10298,7 @@ part:Pm a sbol:Component ;
     dcterms:references pubmed:10096078,
         pubmed:12023029,
         pubmed:19201967,
-        pubmed:20382764,
+        pubmed:20363935,
         pubmed:23180763,
         pubmed:28276630,
         pubmed:7969028,
@@ -10326,9 +10353,9 @@ part:Pm_feature_0_range a sbol:Range ;
 
 part:Pm_feature_1 a sbol:SequenceFeature ;
     dcterms:references pubmed:12023029,
-        pubmed:20382764,
+        pubmed:20363935,
         pubmed:7969028 ;
-    dcterms:title "XylS operator (proximal)" ;
+    dcterms:title "XylS proximal site" ;
     sbol:displayId "Pm_feature_1" ;
     sbol:hasLocation part:Pm_feature_1_range ;
     sbol:role so:0000057 .
@@ -15508,6 +15535,51 @@ part:WPRE_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:XylS_distal_site a sbol:Component ;
+    rdfs:label "XylS distal site" ;
+    dcterms:description "XylS distal site: the upstream of the two 15 bp XylS binding sites of the TOL plasmid Pm promoter, at -70/-56: box A (TGCA) and box B (GGATA) separated by 6 bp, the 5'-TGCA-N6-GGNTA-3' repeat that one XylS monomer binds. It lies 6 bp upstream of the proximal site; XylS binds the proximal site first (Domínguez-Cuevas et al. 2010)." ;
+    dcterms:references pubmed:12023029,
+        pubmed:20363935,
+        pubmed:6096122,
+        pubmed:8736536 ;
+    dcterms:title "XylS distal site" ;
+    sbol:displayId "XylS_distal_site" ;
+    sbol:hasFeature part:XylS_distal_site_regulated_region,
+        part:XylS_distal_site_sub_XylS ;
+    sbol:hasInteraction part:XylS_distal_site_interaction_XylS ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:XylS_distal_site_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X01103> ;
+    skos:altLabel "Pm XylS distal site",
+        "XylS site A1B1" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:XylS ;
+    cat:slug "XylS_distal_site" ;
+    cat:sourceAccession "GenBank:X01103" .
+
+part:XylS_distal_site_interaction_XylS a sbol:Interaction ;
+    sbol:displayId "XylS_distal_site_interaction_XylS" ;
+    sbol:hasParticipation part:XylS_distal_site_interaction_XylS_p_agent,
+        part:XylS_distal_site_interaction_XylS_p_target ;
+    sbol:type sbo:0000170 .
+
+part:XylS_distal_site_interaction_XylS_p_agent a sbol:Participation ;
+    sbol:participant part:XylS_distal_site_sub_XylS ;
+    sbol:role sbo:0000459 .
+
+part:XylS_distal_site_interaction_XylS_p_target a sbol:Participation ;
+    sbol:participant part:XylS_distal_site_regulated_region ;
+    sbol:role sbo:0000643 .
+
+part:XylS_distal_site_sequence a sbol:Sequence ;
+    sbol:displayId "XylS_distal_site_sequence" ;
+    sbol:elements "TGCAAGAAGCGGATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:XylS_feature_0 a sbol:SequenceFeature ;
     dcterms:title "HTH araC/xylS-type" ;
     sbol:displayId "XylS_feature_0" ;
@@ -15519,6 +15591,51 @@ part:XylS_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:XylS_sequence ;
     sbol:start 214 .
+
+part:XylS_proximal_site a sbol:Component ;
+    rdfs:label "XylS proximal site" ;
+    dcterms:description "XylS proximal site: the downstream of the two 15 bp XylS binding sites of the TOL plasmid Pm promoter, at -49/-35, overlapping the -35: box A (TGCA) and box B (GGCTA) separated by 6 bp. Its overlap with the RNA polymerase site at -35/-36 is critical for transcription (González-Pérez et al. 2002); XylS binds it first (Domínguez-Cuevas et al. 2010)." ;
+    dcterms:references pubmed:12023029,
+        pubmed:20363935,
+        pubmed:6096122,
+        pubmed:8736536 ;
+    dcterms:title "XylS proximal site" ;
+    sbol:displayId "XylS_proximal_site" ;
+    sbol:hasFeature part:XylS_proximal_site_regulated_region,
+        part:XylS_proximal_site_sub_XylS ;
+    sbol:hasInteraction part:XylS_proximal_site_interaction_XylS ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:XylS_proximal_site_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X01103> ;
+    skos:altLabel "Pm XylS proximal site",
+        "XylS site A2B2" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:XylS ;
+    cat:slug "XylS_proximal_site" ;
+    cat:sourceAccession "GenBank:X01103" .
+
+part:XylS_proximal_site_interaction_XylS a sbol:Interaction ;
+    sbol:displayId "XylS_proximal_site_interaction_XylS" ;
+    sbol:hasParticipation part:XylS_proximal_site_interaction_XylS_p_agent,
+        part:XylS_proximal_site_interaction_XylS_p_target ;
+    sbol:type sbo:0000170 .
+
+part:XylS_proximal_site_interaction_XylS_p_agent a sbol:Participation ;
+    sbol:participant part:XylS_proximal_site_sub_XylS ;
+    sbol:role sbo:0000459 .
+
+part:XylS_proximal_site_interaction_XylS_p_target a sbol:Participation ;
+    sbol:participant part:XylS_proximal_site_regulated_region ;
+    sbol:role sbo:0000643 .
+
+part:XylS_proximal_site_sequence a sbol:Sequence ;
+    sbol:displayId "XylS_proximal_site_sequence" ;
+    sbol:elements "TGCAAAAAATGGCTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:YFP_sequence a sbol:Sequence ;
     sbol:displayId "YFP_sequence" ;
@@ -19749,9 +19866,9 @@ part:Plac_sub_lacI a sbol:SubComponent ;
 
 part:Pm_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:12023029,
-        pubmed:20382764,
+        pubmed:20363935,
         pubmed:7969028 ;
-    dcterms:title "XylS operator" ;
+    dcterms:title "XylS distal site" ;
     sbol:displayId "Pm_feature_0" ;
     sbol:hasLocation part:Pm_feature_0_range ;
     sbol:role so:0000057 .
@@ -19882,22 +19999,21 @@ part:UnaG_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:XylS a sbol:Component ;
-    rdfs:label "XylS" ;
-    dcterms:title "XylS" ;
-    sbol:displayId "XylS" ;
-    sbol:hasFeature part:XylS_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:XylS_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P07859> ;
-    skos:altLabel "XylS" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:regulates part:Pm ;
-    cat:slug "XylS" ;
-    cat:sourceAccession "UniProt:P07859" .
+part:XylS_distal_site_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "XylS_distal_site_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:XylS_distal_site_sub_XylS a sbol:SubComponent ;
+    sbol:displayId "XylS_distal_site_sub_XylS" ;
+    sbol:instanceOf part:XylS .
+
+part:XylS_proximal_site_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "XylS_proximal_site_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:XylS_proximal_site_sub_XylS a sbol:SubComponent ;
+    sbol:displayId "XylS_proximal_site_sub_XylS" ;
+    sbol:instanceOf part:XylS .
 
 part:XylS_sequence a sbol:Sequence ;
     sbol:displayId "XylS_sequence" ;
@@ -20348,6 +20464,25 @@ part:Pxyl_tet_sequence a sbol:Sequence ;
     sbol:elements "TTGACACTCTATCATTGATAGAGTATAATTAAAATAAGCTCTCTATCATTGATAGAGT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:XylS a sbol:Component ;
+    rdfs:label "XylS" ;
+    dcterms:title "XylS" ;
+    sbol:displayId "XylS" ;
+    sbol:hasFeature part:XylS_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:XylS_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P07859> ;
+    skos:altLabel "XylS" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulates part:Pm,
+        part:XylS_distal_site,
+        part:XylS_proximal_site ;
+    cat:slug "XylS" ;
+    cat:sourceAccession "UniProt:P07859" .
 
 part:birA_sequence a sbol:Sequence ;
     sbol:displayId "birA_sequence" ;

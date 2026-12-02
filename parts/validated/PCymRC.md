@@ -21,9 +21,10 @@ annotation.
 
 - **Regulation:** repressed by CymR; **induced (de-repressed) by p-cumate**
   (p-isopropylbenzoate).
-- **Architecture:** two 32-bp cumate operators (CuO) flank a σ70 core; the upstream
-  operator overlaps the −35 and the downstream operator spans the +1, so repressor
-  binding occludes initiation.
+- **Architecture:** two cumate operators (CuO, the 26-bp inverted repeat of the *cmt*
+  operon; the deposit marks 32 bp each) flank a σ70 core; the upstream operator overlaps
+  the −35 and the downstream one starts just after the +1, so repressor binding
+  occludes initiation.
 - **Dynamic range:** the sensor panel it belongs to was engineered for >100-fold
   induction with low background; a PCymRC-specific value is not broken out in the
   source.

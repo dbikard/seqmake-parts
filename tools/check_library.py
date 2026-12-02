@@ -78,6 +78,8 @@ ALLOW_SHORT = {
     "tetO": "19 bp tet operator of the pRAB vectors (JN635500); an operator is this short",
     "tetO1": "19 bp Tn10 tet operator O1 (J01830 1551-1569); an operator is this short",
     "tetO2": "19 bp Tn10 tet operator O2 (J01830 1581-1599); an operator is this short",
+    "XylS distal site": "15 bp XylS binding site (TGCA-N6-GGNTA, Pm -70/-56); a regulator site is this short",
+    "XylS proximal site": "15 bp XylS binding site (TGCA-N6-GGNTA, Pm -49/-35); a regulator site is this short",
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
