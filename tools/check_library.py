@@ -103,11 +103,6 @@ GRANDFATHERED_UNSOURCED = {
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
-    frozenset(("B0030 RBS", "B0034 RBS")):
-        "B0034's 12 bp are the 3' end of B0030 (both iGEM RBSs). Declared as a child, "
-        "the annotator replaced whole B0030 matches with B0034 on 72 plasmids and "
-        "renamed 200 more (measured on a 1,390-plasmid collection), so it stays "
-        "undeclared until the annotator ranks a whole parent above its child",
     frozenset(("Pxyl/tet", "PtetA")):
         "the 58 bp synthetic pRAB promoter (Helle et al. 2011) carries a one-base variant of "
         "the 29 bp PtetA at its 5' end; both are attested promoters and neither is composed "

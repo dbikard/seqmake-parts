@@ -331,6 +331,7 @@ part:B0030_RBS a sbol:Component ;
     rdfs:label "B0030 RBS" ;
     dcterms:title "B0030 RBS" ;
     sbol:displayId "B0030_RBS" ;
+    sbol:hasFeature part:B0030_RBS_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:B0030_RBS_sequence ;
     sbol:role so:0000139 ;
@@ -5034,11 +5035,17 @@ part:B0015_terminator_feature_1_range a sbol:Range ;
     sbol:sequence part:B0015_terminator_sequence ;
     sbol:start 9 .
 
-part:B0030_RBS_sequence a sbol:Sequence ;
-    sbol:displayId "B0030_RBS_sequence" ;
-    sbol:elements "ATTAAAGAGGAGAAA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:B0030_RBS_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "B0034 RBS" ;
+    sbol:displayId "B0030_RBS_feature_0" ;
+    sbol:hasLocation part:B0030_RBS_feature_0_range ;
+    sbol:role so:0000139 .
+
+part:B0030_RBS_feature_0_range a sbol:Range ;
+    sbol:end 15 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:B0030_RBS_sequence ;
+    sbol:start 4 .
 
 part:B0034_RBS_sequence a sbol:Sequence ;
     sbol:displayId "B0034_RBS_sequence" ;
@@ -19725,6 +19732,12 @@ part:AviTag_claim_binding_affinity a cat:FunctionalClaim ;
     cat:sourceSection "Title" ;
     cat:usefulness "high" ;
     cat:usefulnessRationale "Discriminates AviTag via femtomolar biotin-streptavidin affinity; specifies actionable monovalent streptavidin partner to prevent receptor crosslinking in live-cell applications; quantitative and risk-reducing (addresses failure mode)" .
+
+part:B0030_RBS_sequence a sbol:Sequence ;
+    sbol:displayId "B0030_RBS_sequence" ;
+    sbol:elements "ATTAAAGAGGAGAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:ChnR a sbol:Component ;
     rdfs:label "ChnR" ;
