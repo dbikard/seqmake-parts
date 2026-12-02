@@ -15187,9 +15187,14 @@
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
       "cat:documented": false,
-      "cat:regulates": {
-        "@id": "part:PphlF"
-      },
+      "cat:regulates": [
+        {
+          "@id": "part:PphlF"
+        },
+        {
+          "@id": "part:phO"
+        }
+      ],
       "cat:slug": "PhlF",
       "cat:sourceAccession": "UniProt:Q9RF02",
       "dcterms:references": {
@@ -16790,7 +16795,7 @@
     {
       "@id": "part:PphlF_feature_2_range",
       "@type": "sbol:Range",
-      "sbol:end": 35,
+      "sbol:end": 29,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
@@ -35676,6 +35681,118 @@
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:phO",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:regulatedBy": {
+        "@id": "part:PhlF"
+      },
+      "cat:slug": "phO",
+      "cat:sourceAccession": "GenBank:AF497760",
+      "dcterms:description": "phO: the PhlF operator, the binding site of the TetR-family repressor PhlF at the phlA promoter of Pseudomonas fluorescens F113. Abbas et al. 2002 define it as an inverted repeat of eight bases separated by eight bases (ATGATACG AAACGTAC CGTATCGT; Fig. 3, where arrows mark the two half-sites) and show that changes between the half-sites abolish PhlF binding. Their footprint 'Box 1' (1,10-phenanthroline-copper) is 30 bp, this repeat plus TAAGGT; the part is the repeat, not the footprint. The two half-sites differ at one position from a perfect palindrome. Carried, with the footprint's TAAGGT, by the synthetic PhlF-repressible promoter PphlF.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:12003942"
+      },
+      "dcterms:title": "phO",
+      "rdfs:label": "phO",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AF497760"
+      },
+      "sbol:displayId": "phO",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:phO_regulated_region"
+        },
+        {
+          "@id": "part:phO_sub_PhlF"
+        }
+      ],
+      "sbol:hasInteraction": {
+        "@id": "part:phO_interaction_PhlF"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:phO_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "PhlF operator",
+        "phl operator"
+      ]
+    },
+    {
+      "@id": "part:phO_interaction_PhlF",
+      "@type": "sbol:Interaction",
+      "sbol:displayId": "phO_interaction_PhlF",
+      "sbol:hasParticipation": [
+        {
+          "@id": "part:phO_interaction_PhlF_p_agent"
+        },
+        {
+          "@id": "part:phO_interaction_PhlF_p_target"
+        }
+      ],
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000169"
+      }
+    },
+    {
+      "@id": "part:phO_interaction_PhlF_p_agent",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:phO_sub_PhlF"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000020"
+      }
+    },
+    {
+      "@id": "part:phO_interaction_PhlF_p_target",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:phO_regulated_region"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000642"
+      }
+    },
+    {
+      "@id": "part:phO_regulated_region",
+      "@type": "sbol:SequenceFeature",
+      "sbol:displayId": "phO_regulated_region",
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:phO_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "phO_sequence",
+      "sbol:elements": "ATGATACGAAACGTACCGTATCGT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:phO_sub_PhlF",
+      "@type": "sbol:SubComponent",
+      "sbol:displayId": "phO_sub_PhlF",
+      "sbol:instanceOf": {
+        "@id": "part:PhlF"
       }
     },
     {

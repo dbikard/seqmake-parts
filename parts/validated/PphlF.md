@@ -11,8 +11,8 @@ PphlF was built by **Stanton et al. (2014)** while mining *Pseudomonas* PhlF
 repressor–operator pairs for orthogonal logic gates. A strong constitutive
 scaffold — the Anderson promoter **J23119** (−35 `TTGACA`) — carries the natural
 **phO** operator overlaid across its −10, so that PhlF-dimer binding occludes
-σ70 recognition. The 30-bp operator (the inverted repeat
-`ATGATACG…CGTATCGT`) was first characterised at the *phlA* promoter of
+σ70 recognition. The operator, a 24-bp inverted repeat of two
+8-base half-sites (`ATGATACG…CGTATCGT`, the catalog part `phO`), was first characterised at the *phlA* promoter of
 *Pseudomonas fluorescens* F113 by **Abbas et al. (2002)**. The part
 sequence is the one pinned by the Cello design-automation toolkit
 (**Nielsen et al. 2016**), starting at the −35: the deposits carry 16 bp more
@@ -23,7 +23,7 @@ upstream, sequence that sits next to *araC* in pBAD vectors rather than promoter
 - 35 bp, σ70-type promoter, from the −35 to the end of the operator.
 - **−35** `TTGACA` (J23119-derived), 17-bp spacer.
 - **−10** `TATCGT` — degenerate, overlapped by the operator (the basis of repression).
-- **phO operator** — 30-bp PhlF inverted repeat at the 3′ end; PhlF binds as a dimer.
+- **phO operator** — 24-bp PhlF inverted repeat (8 + 8 + 8) near the 3′ end, overlapping the −10; the 6 bp after it complete the 30-bp footprint (Box 1) of Abbas et al. 2002. PhlF binds as a dimer.
 - Strong when de-repressed; PhlF gives high-fold repression (~80× in the source
   work), induced by DAPG.
 

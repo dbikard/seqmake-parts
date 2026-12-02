@@ -10477,7 +10477,7 @@ part:PphlF_feature_1_range a sbol:Range ;
     sbol:start 24 .
 
 part:PphlF_feature_2_range a sbol:Range ;
-    sbol:end 35 ;
+    sbol:end 29 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PphlF_sequence ;
     sbol:start 6 .
@@ -18021,6 +18021,48 @@ part:pSH71_ori_feature_0_range a sbol:Range ;
     sbol:sequence part:pSH71_ori_sequence ;
     sbol:start 301 .
 
+part:phO a sbol:Component ;
+    rdfs:label "phO" ;
+    dcterms:description "phO: the PhlF operator, the binding site of the TetR-family repressor PhlF at the phlA promoter of Pseudomonas fluorescens F113. Abbas et al. 2002 define it as an inverted repeat of eight bases separated by eight bases (ATGATACG AAACGTAC CGTATCGT; Fig. 3, where arrows mark the two half-sites) and show that changes between the half-sites abolish PhlF binding. Their footprint 'Box 1' (1,10-phenanthroline-copper) is 30 bp, this repeat plus TAAGGT; the part is the repeat, not the footprint. The two half-sites differ at one position from a perfect palindrome. Carried, with the footprint's TAAGGT, by the synthetic PhlF-repressible promoter PphlF." ;
+    dcterms:references pubmed:12003942 ;
+    dcterms:title "phO" ;
+    sbol:displayId "phO" ;
+    sbol:hasFeature part:phO_regulated_region,
+        part:phO_sub_PhlF ;
+    sbol:hasInteraction part:phO_interaction_PhlF ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:phO_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF497760> ;
+    skos:altLabel "PhlF operator",
+        "phl operator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:PhlF ;
+    cat:slug "phO" ;
+    cat:sourceAccession "GenBank:AF497760" .
+
+part:phO_interaction_PhlF a sbol:Interaction ;
+    sbol:displayId "phO_interaction_PhlF" ;
+    sbol:hasParticipation part:phO_interaction_PhlF_p_agent,
+        part:phO_interaction_PhlF_p_target ;
+    sbol:type sbo:0000169 .
+
+part:phO_interaction_PhlF_p_agent a sbol:Participation ;
+    sbol:participant part:phO_sub_PhlF ;
+    sbol:role sbo:0000020 .
+
+part:phO_interaction_PhlF_p_target a sbol:Participation ;
+    sbol:participant part:phO_regulated_region ;
+    sbol:role sbo:0000642 .
+
+part:phO_sequence a sbol:Sequence ;
+    sbol:displayId "phO_sequence" ;
+    sbol:elements "ATGATACGAAACGTACCGTATCGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:phi80_attB a sbol:Component ;
     rdfs:label "phi80 attB" ;
     dcterms:description "Phage phi80 bacterial attachment site attB, within the 3′ end of gene yciI (b1251), divergent from and adjacent to tonB — reconciling the historical 'tonB region / ~28 min' lore (beside tonB, not in it; not a tRNA gene). 54 bp window from NC_000913.3 containing the 15 bp core consensus AACACTTTCTTAAAT; the exact 17 bp common core and crossover (Leong et al. 1985) are behind paywalls and the precise boundaries are PROVISIONAL. Cognate phage site: phi80_attP." ;
@@ -19497,24 +19539,6 @@ part:PchnB_sub_ChnR a sbol:SubComponent ;
     sbol:displayId "PchnB_sub_ChnR" ;
     sbol:instanceOf part:ChnR .
 
-part:PhlF a sbol:Component ;
-    rdfs:label "PhlF" ;
-    dcterms:references pubmed:10671440 ;
-    dcterms:title "PhlF" ;
-    sbol:displayId "PhlF" ;
-    sbol:hasFeature part:PhlF_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:PhlF_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9RF02> ;
-    skos:altLabel "PhlF" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:regulates part:PphlF ;
-    cat:slug "PhlF" ;
-    cat:sourceAccession "UniProt:Q9RF02" .
-
 part:PhlF_sequence a sbol:Sequence ;
     sbol:displayId "PhlF_sequence" ;
     sbol:elements "MARTPSRSSIGSLRSPHTHKAILTSTIEILKECGYSGLSIESVARRAGASKPTIYRWWTNKAALIAEVYENESEQVRKFPDLGSFKADLDFLLRNLWKVWRETICGEAFRCVIAEAQLDPATLTQLKDQFMERRREMPKKLVENAISNGELPKDTNRELLLDMIFGFCWYRLLTEQLTVEQDIEEFTFLLINGVCPGTQR" ;
@@ -19860,6 +19884,14 @@ part:pSH71_ori_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:phO_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "phO_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:phO_sub_PhlF a sbol:SubComponent ;
+    sbol:displayId "phO_sub_PhlF" ;
+    sbol:instanceOf part:PhlF .
+
 part:sopA_sequence a sbol:Sequence ;
     sbol:displayId "sopA_sequence" ;
     sbol:elements "MFRMKLMETLNQCINAGHEMTKAIAIAQFNDDSPEARKITRRWRIGEAADLVGVSSQAIRDAEKAGRLPHPDMEIRGRVEQRVGYTIEQINHMRDVFGTRLRRAEDVFPPVIGVAAHKGGVYKTSVSVHLAQDLALKGLRVLLVEGNDPQGTASMYHGWVPDLHIHAEDTLLPFYLGEKDDVTYAIKPTCWPGLDIIPSCLALHRIETELMGKFDEGKLPTDPHLMLRLAIETVAHDYDVIVIDSAPNLGIGTINVVCAADVLIVPTPAELFDYTSALQFFDMLRDLLKNVDLKGFEPDVRILLTKYSNSNGSQSPWMEEQIRDAWGSMVLKNVVRETDEVGKGQIRMRTVFEQAIDQRSSTGAWRNALSIWEPVCNEIFDRLIKPRWEIR" ;
@@ -19955,6 +19987,25 @@ part:NusA_sequence a sbol:Sequence ;
     sbol:elements "MNKEILAVVEAVSNEKALPREKIFEALESALATATKKKYEQEIDVRVQIDRKSGDFDTFRRWLVVDEVTQPTKEITLEAARYEDESLNLGDYVEDQIESVTFDRITTQTAKQVIVQKVREAERAMVVDQFREHEGEIITGVVKKVNRDNISLDLGNNAEAVILREDMLPRENFRPGDRVRGVLYSVRPEARGAQLFVTRSKPEMLIELFRIEVPEIGEEVIEIKAAARDPGSRAKIAVKTNDKRIDPVGACVGMRGARVQAVSTELGGERIDIVLWDDNPAQFVINAMAPADVASIVVDEDKHTMDIAVEAGNLAQAIGRNGQNVRLASQLSGWELNVMTVDDLQAKHQAEAHAAIDTFTKYLDIDEDFATVLVEEGFSTLEELAYVPMKELLEIEGLDEPTVEALRERAKNALATIAQAQEESLGDNKPADDLLNLEGVDRDLAFKLAARGVCTLEDLAEQGIDDLADIEGLTDEKAGALIMAARNICWFGDEA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PhlF a sbol:Component ;
+    rdfs:label "PhlF" ;
+    dcterms:references pubmed:10671440 ;
+    dcterms:title "PhlF" ;
+    sbol:displayId "PhlF" ;
+    sbol:hasFeature part:PhlF_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PhlF_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9RF02> ;
+    skos:altLabel "PhlF" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulates part:PphlF,
+        part:phO ;
+    cat:slug "PhlF" ;
+    cat:sourceAccession "UniProt:Q9RF02" .
 
 part:PphlF_sequence a sbol:Sequence ;
     sbol:displayId "PphlF_sequence" ;
