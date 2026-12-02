@@ -80,6 +80,9 @@ ALLOW_SHORT = {
     "tetO2": "19 bp Tn10 tet operator O2 (J01830 1581-1599); an operator is this short",
     "XylS distal site": "15 bp XylS binding site (TGCA-N6-GGNTA, Pm -70/-56); a regulator site is this short",
     "XylS proximal site": "15 bp XylS binding site (TGCA-N6-GGNTA, Pm -49/-35); a regulator site is this short",
+    "araI1": "17 bp AraC half-site I1 (Niland et al. 1996); a half-site is this short",
+    "araI2": "17 bp AraC half-site I2 (Dhiman & Schleif 2000); a half-site is this short",
+    "araO2": "17 bp AraC operator O2, a single half-site (Schleif 2010); a half-site is this short",
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {

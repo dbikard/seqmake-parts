@@ -13,6 +13,40 @@ REFERENCE   1
   JOURNAL   J Biol Chem. 1978;253(19):6931-6933
    PUBMED   357433
   REMARK    doi:10.1016/s0021-9258(17)38009-2
+REFERENCE   2
+  AUTHORS   Ogden S, Haggerty D, Stoner CM, Kolodrubetz D, Schleif R
+  TITLE     The Escherichia coli L-arabinose operon: binding sites of the
+            regulatory proteins and a mechanism of positive and negative
+            regulation.
+  JOURNAL   Proc Natl Acad Sci USA. 1980;77(6):3346-3350
+   PUBMED   6251457
+  REMARK    doi:10.1073/pnas.77.6.3346
+REFERENCE   3
+  AUTHORS   Saviola B, Seabold RR, Schleif RF
+  TITLE     DNA bending by AraC: a negative mutant.
+  JOURNAL   J Bacteriol. 1998;180(16):4227-4232
+   PUBMED   9696773
+  REMARK    doi:10.1128/JB.180.16.4227-4232.1998
+REFERENCE   4
+  AUTHORS   Niland P, Hühne R, Müller-Hill B
+  TITLE     How AraC interacts specifically with its target DNAs.
+  JOURNAL   J Mol Biol. 1996;264(4):667-674
+   PUBMED   8980677
+  REMARK    doi:10.1006/jmbi.1996.0668
+REFERENCE   5
+  AUTHORS   Dhiman A, Schleif R
+  TITLE     Recognition of overlapping nucleotides by AraC and the sigma subunit
+            of RNA polymerase.
+  JOURNAL   J Bacteriol. 2000;182(18):5076-5081
+   PUBMED   10960090
+  REMARK    doi:10.1128/JB.182.18.5076-5081.2000
+REFERENCE   6
+  AUTHORS   Hendrickson W, Schleif R
+  TITLE     A dimer of AraC protein contacts three adjacent major groove regions
+            of the araI DNA site.
+  JOURNAL   Proc Natl Acad Sci USA. 1985;82(10):3129-3133
+   PUBMED   3858809
+  REMARK    doi:10.1073/pnas.82.10.3129
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/ParaBAD
             Catalog status: candidate, sourced
@@ -24,31 +58,57 @@ FEATURES             Location/Qualifiers
                      /citation=[1]
                      /db_xref="SO:0000167"
                      /db_xref="GenBank:J01641"
-     protein_bind    3..20
-                     /label="O2"
+                     /component="araO2"
+                     /component="araI1"
+                     /component="araI2"
+     protein_bind    3..19
+                     /label="araO2"
                      /parent="ParaBAD"
-                     /note="AraC operator (upstream loop partner)"
-                     /db_xref="SO:0000410"
+                     /note="AraC operator O2, as the catalog part araO2 (17 bp
+                     single half-site)."
+                     /citation=[3]
+                     /db_xref="SO:0000057"
      promoter        125..153
                      /label="Pc"
                      /parent="ParaBAD"
                      /note="divergent promoter for araC"
                      /db_xref="SO:0000167"
-     protein_bind    161..182
-                     /label="O1"
+     protein_bind    142..180
+                     /label="araO1 (footprint)"
                      /parent="ParaBAD"
-                     /note="AraC operator (loop partner of O2)"
+                     /note="The araC protein-fucose binding site araO1 as
+                     footprinted by Ogden et al. 1980 (DNase I, -106 to -144
+                     from the pBAD start); no open source gives its two
+                     half-sites, so the footprint is drawn, not the operator.
+                     Positions assume the pBAD start one base after the part
+                     (read from Ogden et al. Fig. 1, about one base)."
+                     /citation=[2]
                      /db_xref="SO:0000410"
-     protein_bind    204..217
-                     /label="CAP"
+     protein_bind    179..208
+                     /label="CAP (footprint)"
                      /parent="ParaBAD"
-                     /note="cAMP receptor protein binding site"
+                     /note="The cyclic AMP receptor protein site for pBAD as
+                     footprinted by Ogden et al. 1980 (DNase I, -78 to -107 from
+                     the pBAD start); no source gives its exact recognised
+                     sequence. Positions assume the pBAD start one base after
+                     the part (about one base)."
+                     /citation=[2]
                      /db_xref="SO:0000410"
-     protein_bind    213..251
-                     /label="I1+I2"
+     protein_bind    214..230
+                     /label="araI1"
                      /parent="ParaBAD"
-                     /note="AraC activation half-sites"
-                     /db_xref="SO:0000410"
+                     /note="AraC half-site I1, as the catalog part araI1 (17 bp;
+                     Niland et al. 1996)."
+                     /citation=[4]
+                     /db_xref="SO:0000057"
+     protein_bind    235..251
+                     /label="araI2"
+                     /parent="ParaBAD"
+                     /note="AraC half-site I2, as the catalog part araI2 (17 bp;
+                     Dhiman & Schleif 2000), 4 bp after araI1; it overlaps the
+                     pBAD -35 region."
+                     /citation=[5]
+                     /db_xref="SO:0000057"
      regulatory      250..277
                      /label="pBAD"
                      /parent="ParaBAD"

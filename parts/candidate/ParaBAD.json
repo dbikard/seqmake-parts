@@ -18,6 +18,41 @@
       "journal": "J Biol Chem. 1978;253(19):6931-6933",
       "pubmed_id": "357433",
       "comment": "doi:10.1016/s0021-9258(17)38009-2"
+    },
+    {
+      "authors": "Ogden S, Haggerty D, Stoner CM, Kolodrubetz D, Schleif R",
+      "title": "The Escherichia coli L-arabinose operon: binding sites of the regulatory proteins and a mechanism of positive and negative regulation.",
+      "journal": "Proc Natl Acad Sci USA. 1980;77(6):3346-3350",
+      "pubmed_id": "6251457",
+      "comment": "doi:10.1073/pnas.77.6.3346"
+    },
+    {
+      "authors": "Saviola B, Seabold RR, Schleif RF",
+      "title": "DNA bending by AraC: a negative mutant.",
+      "journal": "J Bacteriol. 1998;180(16):4227-4232",
+      "pubmed_id": "9696773",
+      "comment": "doi:10.1128/JB.180.16.4227-4232.1998"
+    },
+    {
+      "authors": "Niland P, Hühne R, Müller-Hill B",
+      "title": "How AraC interacts specifically with its target DNAs.",
+      "journal": "J Mol Biol. 1996;264(4):667-674",
+      "pubmed_id": "8980677",
+      "comment": "doi:10.1006/jmbi.1996.0668"
+    },
+    {
+      "authors": "Dhiman A, Schleif R",
+      "title": "Recognition of overlapping nucleotides by AraC and the sigma subunit of RNA polymerase.",
+      "journal": "J Bacteriol. 2000;182(18):5076-5081",
+      "pubmed_id": "10960090",
+      "comment": "doi:10.1128/JB.182.18.5076-5081.2000"
+    },
+    {
+      "authors": "Hendrickson W, Schleif R",
+      "title": "A dimer of AraC protein contacts three adjacent major groove regions of the araI DNA site.",
+      "journal": "Proc Natl Acad Sci USA. 1985;82(10):3129-3133",
+      "pubmed_id": "3858809",
+      "comment": "doi:10.1073/pnas.82.10.3129"
     }
   ],
   "features": [
@@ -41,23 +76,34 @@
         ],
         "db_xref": [
           "GenBank:J01641"
+        ],
+        "component": [
+          "araO2",
+          "araI1",
+          "araI2"
         ]
       }
     },
     {
       "type": "protein_bind",
       "start": 2,
-      "end": 20,
+      "end": 19,
       "strand": 1,
       "qualifiers": {
         "label": [
-          "O2"
+          "araO2"
         ],
         "parent": [
           "ParaBAD"
         ],
         "note": [
-          "AraC operator (upstream loop partner)"
+          "AraC operator O2, as the catalog part araO2 (17 bp single half-site)."
+        ],
+        "citation": [
+          "[3]"
+        ],
+        "db_xref": [
+          "SO:0000057"
         ]
       }
     },
@@ -80,52 +126,93 @@
     },
     {
       "type": "protein_bind",
-      "start": 160,
-      "end": 182,
+      "start": 141,
+      "end": 180,
       "strand": 1,
       "qualifiers": {
         "label": [
-          "O1"
+          "araO1 (footprint)"
         ],
         "parent": [
           "ParaBAD"
         ],
         "note": [
-          "AraC operator (loop partner of O2)"
+          "The araC protein-fucose binding site araO1 as footprinted by Ogden et al. 1980 (DNase I, -106 to -144 from the pBAD start); no open source gives its two half-sites, so the footprint is drawn, not the operator. Positions assume the pBAD start one base after the part (read from Ogden et al. Fig. 1, about one base)."
+        ],
+        "citation": [
+          "[2]"
+        ],
+        "db_xref": [
+          "SO:0000410"
         ]
       }
     },
     {
       "type": "protein_bind",
-      "start": 203,
-      "end": 217,
+      "start": 178,
+      "end": 208,
       "strand": 1,
       "qualifiers": {
         "label": [
-          "CAP"
+          "CAP (footprint)"
         ],
         "parent": [
           "ParaBAD"
         ],
         "note": [
-          "cAMP receptor protein binding site"
+          "The cyclic AMP receptor protein site for pBAD as footprinted by Ogden et al. 1980 (DNase I, -78 to -107 from the pBAD start); no source gives its exact recognised sequence. Positions assume the pBAD start one base after the part (about one base)."
+        ],
+        "citation": [
+          "[2]"
+        ],
+        "db_xref": [
+          "SO:0000410"
         ]
       }
     },
     {
       "type": "protein_bind",
-      "start": 212,
+      "start": 213,
+      "end": 230,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "araI1"
+        ],
+        "parent": [
+          "ParaBAD"
+        ],
+        "note": [
+          "AraC half-site I1, as the catalog part araI1 (17 bp; Niland et al. 1996)."
+        ],
+        "citation": [
+          "[4]"
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 234,
       "end": 251,
       "strand": 1,
       "qualifiers": {
         "label": [
-          "I1+I2"
+          "araI2"
         ],
         "parent": [
           "ParaBAD"
         ],
         "note": [
-          "AraC activation half-sites"
+          "AraC half-site I2, as the catalog part araI2 (17 bp; Dhiman & Schleif 2000), 4 bp after araI1; it overlaps the pBAD -35 region."
+        ],
+        "citation": [
+          "[5]"
+        ],
+        "db_xref": [
+          "SO:0000057"
         ]
       }
     },
