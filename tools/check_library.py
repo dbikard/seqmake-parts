@@ -75,7 +75,7 @@ ALLOW_SHORT = {
     "B0034 RBS": "12 bp iGEM RBS (BBa_B0034); an RBS is this short",
     "B0030 RBS": "15 bp iGEM RBS (BBa_B0030); an RBS is this short",
     "I-SceI site": "18 bp homing-endonuclease recognition site",
-    "tetO": "19 bp tet operator of the pRAB vectors (JN635500); an operator is this short",
+    "tetO (pRAB)": "19 bp tet operator of the pRAB vectors (JN635500); an operator is this short",
     "tetO1": "19 bp Tn10 tet operator O1 (J01830 1551-1569); an operator is this short",
     "tetO2": "19 bp Tn10 tet operator O2 (J01830 1581-1599); an operator is this short",
     "XylS distal site": "15 bp XylS binding site (TGCA-N6-GGNTA, Pm -70/-56); a regulator site is this short",
@@ -113,7 +113,7 @@ ALLOW_PAIRS: dict[frozenset, str] = {
         "divergent promoters on the two strands of the Tn10 control region: PtetR (pIMAY) "
         "reads the tetR strand, where the other strand carries a one-base variant of PtetA; "
         "neither is composed of the other (as for Pxyl/tet and PtetA)",
-    frozenset(("tetR/tetA promoters", "tetO")):
+    frozenset(("tetR/tetA promoters", "tetO (pRAB)")):
         "two operator forms, neither composed of the other: tetO is the pRAB vectors' "
         "operator (JN635500 4135-4153); base for base it differs from J01830 1551-1569 "
         "(around Tn10 tetO1) at one position and from 1581-1599 (tetO2) at three",

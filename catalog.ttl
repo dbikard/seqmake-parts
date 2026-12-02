@@ -51,7 +51,8 @@ collection:anderson-promoters a sbol:Collection ;
         part:J23116,
         part:J23117,
         part:J23118,
-        part:J23119 .
+        part:J23119,
+        part:J23119_SpeI .
 
 collection:conjugation-tags a sbol:Collection ;
     dcterms:description "Tags that form a covalent or enzyme-mediated link to a partner, for irreversible bioconjugation, site-specific labelling, or modular protein assembly. The collection covers the spontaneous isopeptide 'superglue' pairs SpyTag/SpyCatcher (and the faster SpyTag002/003) and the orthogonal SnoopTag/SnoopCatcher; the enzymatic systems AviTag (site-specifically biotinylated by the biotin ligase BirA) and the sortase-A LPETG motif (transpeptidation onto an N-terminal oligoglycine); and the self-labeling protein tag SNAP-tag, which covalently captures O6-benzylguanine–linked probes. These parts are deployed as cognate pairs (tag + catcher/enzyme/substrate)." ;
@@ -4485,18 +4486,18 @@ part:tetAC rdfs:label "tetAC" ;
     cat:retired "2026-11-17"^^xsd:date .
 
 part:tetO a sbol:Component ;
-    rdfs:label "tetO" ;
-    dcterms:description "tetO: the 19 bp tet operator of the pRAB expression vectors, the TetR binding site that makes Pxyl/tet anhydrotetracycline-inducible. Sequence of record: pRAB11 (JN635500) 4135..4153, which is the downstream operator (tetO2) of the catalog's Pxyl/tet. It is not a Tn10 operator window: compared base for base with the Tn10 control region (J01830), it differs at one position from J01830 1551-1569 (ACTCTATCATTGATAGAGT, around tetO1) and at three from 1581-1599 (TCCCTATCAGTGATAGAGA, tetO2)." ;
+    rdfs:label "tetO (pRAB)" ;
+    dcterms:description "tetO (pRAB): the 19 bp tet operator of the pRAB expression vectors, the TetR binding site that makes Pxyl/tet anhydrotetracycline-inducible. Sequence of record: pRAB11 (JN635500) 4135..4153, which is the downstream operator (tetO2) of the catalog's Pxyl/tet. It is not a Tn10 operator window: compared base for base with the Tn10 control region (J01830), it differs at one position from J01830 1551-1569 (ACTCTATCATTGATAGAGT, around tetO1) and at three from 1581-1599 (TCCCTATCAGTGATAGAGA, tetO2). Named after its vectors since 2026-12: the bare names 'tetO' and 'tet operator' are used for any tet operator, so no part carries them." ;
     dcterms:references pubmed:21921101 ;
-    dcterms:title "tetO" ;
+    dcterms:title "tetO (pRAB)" ;
     sbol:displayId "tetO" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:tetO_sequence ;
     sbol:role so:0000057 ;
     sbol:type sbo:0000251 ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JN635500> ;
-    skos:altLabel "tet operator",
-        "tetO" ;
+    skos:altLabel "pRAB tetO",
+        "tetO pRAB form" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "tetO" ;
@@ -9113,6 +9114,7 @@ part:J23118_sequence a sbol:Sequence ;
 
 part:J23119 a sbol:Component ;
     rdfs:label "J23119" ;
+    dcterms:description "J23119: the strongest member of the Anderson constitutive promoter family, as the iGEM Registry gives it (BBa_J23119), ending in the family's shared ...GCTAGC. A form ending ...ACTAGT (an SpeI site) is common in vectors: the part J23119 (SpeI). Until 2026-12 the catalog's J23119 was that SpeI form." ;
     dcterms:title "J23119" ;
     sbol:displayId "J23119" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -9120,17 +9122,39 @@ part:J23119 a sbol:Component ;
     sbol:role so:0000167 ;
     sbol:type sbo:0000251 ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MH319949> ;
-    skos:altLabel "J23119",
-        "J23119 promoter",
-        "J23119(SpeI) promoter" ;
+    skos:altLabel "BBa_J23119",
+        "J23119 promoter" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "J23119" ;
     cat:sourceAccession "GenBank:MH319949" .
 
+part:J23119_SpeI a sbol:Component ;
+    rdfs:label "J23119 (SpeI)" ;
+    dcterms:description "J23119 (SpeI): J23119 with its last six bases GCTAGC read as ACTAGT (an SpeI site), two changes (G30A, C35T) from iGEM BBa_J23119; common in vectors (over 160 GenBank deposits). Until 2026-12 it was the catalog's J23119." ;
+    dcterms:title "J23119 (SpeI)" ;
+    sbol:displayId "J23119_SpeI" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:J23119_SpeI_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MH319949> ;
+    skos:altLabel "J23119 SpeI form",
+        "J23119(SpeI) promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "J23119_SpeI" ;
+    cat:sourceAccession "GenBank:MH319949" .
+
+part:J23119_SpeI_sequence a sbol:Sequence ;
+    sbol:displayId "J23119_SpeI_sequence" ;
+    sbol:elements "TTGACAGCTAGCTCAGTCCTAGGTATAATACTAGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:J23119_sequence a sbol:Sequence ;
     sbol:displayId "J23119_sequence" ;
-    sbol:elements "TTGACAGCTAGCTCAGTCCTAGGTATAATACTAGT" ;
+    sbol:elements "TTGACAGCTAGCTCAGTCCTAGGTATAATGCTAGC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -12313,7 +12337,7 @@ part:Pxyl_tet_feature_5 a sbol:SequenceFeature ;
     dcterms:references pubmed:21921101,
         pubmed:2835235,
         pubmed:3086838 ;
-    dcterms:title "tetO" ;
+    dcterms:title "tetO (pRAB)" ;
     sbol:displayId "Pxyl_tet_feature_5" ;
     sbol:hasLocation part:Pxyl_tet_feature_5_range ;
     sbol:role so:0000057 .
