@@ -83,9 +83,11 @@ ALLOW_SHORT = {
     "araI1": "17 bp AraC half-site I1 (Niland et al. 1996); a half-site is this short",
     "araI2": "17 bp AraC half-site I2 (Dhiman & Schleif 2000); a half-site is this short",
     "araO2": "17 bp AraC operator O2, a single half-site (Schleif 2010); a half-site is this short",
+    "SP6 promoter": "19 bp SP6 RNA polymerase promoter (Brown et al. 1986); a phage promoter is this short",
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",
     "WPRE": "post-transcriptional RNA element whose sequence spans part of the "
             "woodchuck hepatitis virus X gene; used and typed as an RNA element",
 }
