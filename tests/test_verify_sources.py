@@ -30,3 +30,17 @@ def test_stated_strand_reads_each_accessions_own_text():
     src = "JN635500 complement(4010..4059); also KX353595 2805..2839"
     assert stated_strand(src, "JN635500") == "reverse"
     assert stated_strand(src, "KX353595") is None
+
+
+def test_stated_strand_reads_complement_wording_and_each_mention():
+    from verify_sources import stated_strand
+    assert stated_strand("X51962 (HK022), complement strand positions 229..486", "X51962") == "reverse"
+    assert stated_strand("identical to LT827129 (complement of 26034-26422)", "LT827129") == "reverse"
+    src = "NC_001139.9 (chr VII, identical to BK006941) 883811..884477, reverse strand"
+    assert stated_strand(src, "NC_001139.9") == "reverse"
+    mixed = "A00001 1..10, forward strand; B00002 complement(5..14)"
+    assert stated_strand(mixed, "A00001") == "forward"
+    other = "J01636 (E. coli lac operon) 1154..1174, identical; also in MG1655 (U00096), reverse strand."
+    assert stated_strand(other, "J01636") is None
+    second = "identical to J01749 (pBR322) and L08752. Re-delimited to pBR322 (J01749) 2534-3122, minus strand"
+    assert stated_strand(second, "J01749") == "reverse"

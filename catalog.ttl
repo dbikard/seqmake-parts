@@ -560,6 +560,28 @@ part:CspRecT a sbol:Component ;
     cat:slug "CspRecT" ;
     cat:sourceAccession "UniProt:B6GAM9" .
 
+part:CuO a sbol:Component ;
+    rdfs:label "CuO" ;
+    dcterms:description "CuO: the cumate operator, the CymR binding site of the Pseudomonas putida F1 cmt operon, a 26 bp perfect inverted repeat (ACAAACAGAC AATCTG GTCTGTTTGT). Choi et al. 2006 and 2010 use 'an operator fragment (26 nucleotides) of the cmt operon'; Mullick et al. 2006 print it with one more base on each side (P2-CuO, AACAAACAGACAATCTGGTCTGTTTGTA), which do not pair. Defined from the sequence as a helix-turn-helix binding site; no footprint sets its limits. The cumate switches and the Marionette promoter PCymRC carry it." ;
+    dcterms:references pubmed:17041156,
+        pubmed:17083727,
+        pubmed:20562288 ;
+    dcterms:title "CuO" ;
+    sbol:displayId "CuO" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CuO_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U24215> ;
+    skos:altLabel "CymO",
+        "cmt operator",
+        "cumate operator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedByName "CymR" ;
+    cat:slug "CuO" ;
+    cat:sourceAccession "GenBank:U24215" .
+
 part:DhfR a sbol:Component ;
     rdfs:label "DhfR" ;
     dcterms:description "Type I (DfrA1) trimethoprim-resistant dihydrofolate reductase from transposon Tn7 - a 157-aa FolA-fold enzyme (EC 1.5.1.3); the catalogued sequence is the UniProt P00382 canonical." ;
@@ -722,7 +744,7 @@ part:FRT a sbol:Component ;
     sbol:displayId "FRT" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:FRT_sequence ;
-    sbol:role so:0000410 ;
+    sbol:role so:0000350 ;
     sbol:type sbo:0000251 ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01347> ;
     skos:altLabel "FRT",
@@ -1515,7 +1537,8 @@ part:Plac_ara-1 a sbol:Component ;
     dcterms:references pubmed:9092630 ;
     dcterms:title "Plac/ara-1" ;
     sbol:displayId "Plac_ara-1" ;
-    sbol:hasFeature part:Plac_ara-1_feature_0 ;
+    sbol:hasFeature part:Plac_ara-1_feature_0,
+        part:Plac_ara-1_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:Plac_ara-1_sequence ;
     sbol:role so:0000167 ;
@@ -3042,6 +3065,26 @@ part:lacZ_alpha a sbol:Component ;
     cat:slug "lacZ_alpha" ;
     cat:sourceAccession "GenBank:FJ797651" .
 
+part:lac_CAP_site a sbol:Component ;
+    rdfs:label "lac CAP site" ;
+    dcterms:description "lac CAP site: the 22 bp catabolite gene activator protein (CAP/CRP) binding site of the E. coli lac promoter, upstream of the -35, as Ebright et al. 1989 mark it in their 40 bp lac DNA fragment 'LCAP' (Fig. 1). CAP binds it about 450-fold less tightly than the consensus site." ;
+    dcterms:references pubmed:2557589 ;
+    dcterms:title "lac CAP site" ;
+    sbol:displayId "lac_CAP_site" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lac_CAP_site_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01636> ;
+    skos:altLabel "CAP site (lac)",
+        "LCAP",
+        "lac CRP site" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedByName "CRP" ;
+    cat:slug "lac_CAP_site" ;
+    cat:sourceAccession "GenBank:J01636" .
+
 part:lambda_cos a sbol:Component ;
     rdfs:label "lambda cos" ;
     dcterms:references pubmed:6221115,
@@ -3913,7 +3956,7 @@ part:186_attB a sbol:Component ;
     sbol:displayId "186_attB" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:186_attB_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000943 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "186_attB" ;
     cat:curationStatus "candidate" ;
@@ -3949,7 +3992,7 @@ part:186_attP a sbol:Component ;
         part:186_attP_feature_9 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:186_attP_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000942 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "186 attachment site",
         "186_attP",
@@ -4024,7 +4067,7 @@ part:186_attP_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Int arm-type site 1 (P arm)" ;
     sbol:displayId "186_attP_feature_0" ;
     sbol:hasLocation part:186_attP_feature_0_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:186_attP_feature_0_range a sbol:Range ;
     sbol:end 23 ;
@@ -4038,7 +4081,7 @@ part:186_attP_feature_1 a sbol:SequenceFeature ;
     dcterms:title "Int arm-type site 2 (P arm)" ;
     sbol:displayId "186_attP_feature_1" ;
     sbol:hasLocation part:186_attP_feature_1_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:186_attP_feature_1_range a sbol:Range ;
     sbol:end 41 ;
@@ -4052,7 +4095,7 @@ part:186_attP_feature_2 a sbol:SequenceFeature ;
     dcterms:title "Int arm-type site 3 (P arm)" ;
     sbol:displayId "186_attP_feature_2" ;
     sbol:hasLocation part:186_attP_feature_2_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:186_attP_feature_2_range a sbol:Range ;
     sbol:end 52 ;
@@ -4066,7 +4109,7 @@ part:186_attP_feature_3 a sbol:SequenceFeature ;
     dcterms:title "IHF site H1 (P arm)" ;
     sbol:displayId "186_attP_feature_3" ;
     sbol:hasLocation part:186_attP_feature_3_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:186_attP_feature_3_range a sbol:Range ;
     sbol:end 119 ;
@@ -4080,7 +4123,7 @@ part:186_attP_feature_4 a sbol:SequenceFeature ;
     dcterms:title "tRNA-Ile / attB common core (BOB')" ;
     sbol:displayId "186_attP_feature_4" ;
     sbol:hasLocation part:186_attP_feature_4_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:186_attP_feature_4_range a sbol:Range ;
     sbol:end 164 ;
@@ -4094,7 +4137,7 @@ part:186_attP_feature_5 a sbol:SequenceFeature ;
     dcterms:title "attP crossover (O region, 7-bp overlap)" ;
     sbol:displayId "186_attP_feature_5" ;
     sbol:hasLocation part:186_attP_feature_5_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:186_attP_feature_5_range a sbol:Range ;
     sbol:end 163 ;
@@ -4108,7 +4151,7 @@ part:186_attP_feature_6 a sbol:SequenceFeature ;
     dcterms:title "IHF site H2 (P' arm)" ;
     sbol:displayId "186_attP_feature_6" ;
     sbol:hasLocation part:186_attP_feature_6_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:186_attP_feature_6_range a sbol:Range ;
     sbol:end 220 ;
@@ -4136,7 +4179,7 @@ part:186_attP_feature_8 a sbol:SequenceFeature ;
     dcterms:title "Int arm-type site 4 (P' arm)" ;
     sbol:displayId "186_attP_feature_8" ;
     sbol:hasLocation part:186_attP_feature_8_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:186_attP_feature_8_range a sbol:Range ;
     sbol:end 270 ;
@@ -4150,7 +4193,7 @@ part:186_attP_feature_9 a sbol:SequenceFeature ;
     dcterms:title "Int arm-type site 5 (P' arm)" ;
     sbol:displayId "186_attP_feature_9" ;
     sbol:hasLocation part:186_attP_feature_9_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:186_attP_feature_9_range a sbol:Range ;
     sbol:end 281 ;
@@ -6012,6 +6055,12 @@ part:CspRecT_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:CuO_sequence a sbol:Sequence ;
+    sbol:displayId "CuO_sequence" ;
+    sbol:elements "ACAAACAGACAATCTGGTCTGTTTGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:DhfR_claim_function a cat:FunctionalClaim ;
     rdfs:label "Confers trimethoprim resistance (Tn7 type I dihydrofolate reductase, DfrA1)." ;
     dcterms:references pubmed:35562546 ;
@@ -6653,7 +6702,7 @@ part:Gateway_attB1 a sbol:Component ;
     sbol:displayId "Gateway_attB1" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:Gateway_attB1_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000943 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "Gateway attB1",
         "Gateway_attB1",
@@ -6730,7 +6779,7 @@ part:Gateway_attB2 a sbol:Component ;
     sbol:displayId "Gateway_attB2" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:Gateway_attB2_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000943 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "Gateway attB2",
         "Gateway_attB2",
@@ -6872,7 +6921,7 @@ part:Gateway_attP1_feature_0 a sbol:SequenceFeature ;
     dcterms:title "att core / 7 bp overlap (specificity 1)" ;
     sbol:displayId "Gateway_attP1_feature_0" ;
     sbol:hasLocation part:Gateway_attP1_feature_0_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:Gateway_attP1_feature_0_range a sbol:Range ;
     sbol:end 94 ;
@@ -6953,7 +7002,7 @@ part:Gateway_attP2_feature_0 a sbol:SequenceFeature ;
     dcterms:title "att core / 7 bp overlap (specificity 2)" ;
     sbol:displayId "Gateway_attP2_feature_0" ;
     sbol:hasLocation part:Gateway_attP2_feature_0_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:Gateway_attP2_feature_0_range a sbol:Range ;
     sbol:end 94 ;
@@ -7295,7 +7344,7 @@ part:HK022_attB a sbol:Component ;
     sbol:displayId "HK022_attB" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:HK022_attB_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000943 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "HK022_attB" ;
     cat:curationStatus "candidate" ;
@@ -7319,7 +7368,7 @@ part:HK022_attP a sbol:Component ;
     sbol:displayId "HK022_attP" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:HK022_attP_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000942 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "HK022 attachment site (phage)",
         "HK022_attP",
@@ -9391,16 +9440,16 @@ part:PCymRC_claim_induction_dynamic_range_provenance a prov:Activity ;
 part:PCymRC_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:30478458,
         pubmed:9150211 ;
-    dcterms:title "CuO_1" ;
+    dcterms:title "CuO" ;
     sbol:displayId "PCymRC_feature_0" ;
     sbol:hasLocation part:PCymRC_feature_0_range ;
     sbol:role so:0000057 .
 
 part:PCymRC_feature_0_range a sbol:Range ;
-    sbol:end 32 ;
+    sbol:end 27 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PCymRC_sequence ;
-    sbol:start 1 .
+    sbol:start 2 .
 
 part:PCymRC_feature_1 a sbol:SequenceFeature ;
     dcterms:references pubmed:30478458 ;
@@ -9444,16 +9493,16 @@ part:PCymRC_feature_3_range a sbol:Range ;
 part:PCymRC_feature_4 a sbol:SequenceFeature ;
     dcterms:references pubmed:30478458,
         pubmed:9150211 ;
-    dcterms:title "CuO_2" ;
+    dcterms:title "CuO" ;
     sbol:displayId "PCymRC_feature_4" ;
     sbol:hasLocation part:PCymRC_feature_4_range ;
     sbol:role so:0000057 .
 
 part:PCymRC_feature_4_range a sbol:Range ;
-    sbol:end 90 ;
+    sbol:end 85 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PCymRC_sequence ;
-    sbol:start 59 .
+    sbol:start 60 .
 
 part:PD_E20_sequence a sbol:Sequence ;
     sbol:displayId "PD_E20_sequence" ;
@@ -9719,7 +9768,12 @@ part:PVeg_sequence a sbol:Sequence ;
 
 part:ParaBAD a sbol:Component ;
     rdfs:label "ParaBAD" ;
-    dcterms:references pubmed:357433 ;
+    dcterms:references pubmed:10960090,
+        pubmed:357433,
+        pubmed:3858809,
+        pubmed:6251457,
+        pubmed:8980677,
+        pubmed:9696773 ;
     dcterms:title "ParaBAD" ;
     sbol:displayId "ParaBAD" ;
     sbol:hasFeature part:ParaBAD_feature_0,
@@ -9728,7 +9782,7 @@ part:ParaBAD a sbol:Component ;
         part:ParaBAD_feature_3,
         part:ParaBAD_feature_4,
         part:ParaBAD_feature_5,
-        part:ParaBAD_regulated_region,
+        part:ParaBAD_feature_6,
         part:ParaBAD_sub_araC ;
     sbol:hasInteraction part:ParaBAD_interaction_araC ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -9743,14 +9797,8 @@ part:ParaBAD a sbol:Component ;
     cat:slug "ParaBAD" ;
     cat:sourceAccession "GenBank:J01641" .
 
-part:ParaBAD_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "O2" ;
-    sbol:displayId "ParaBAD_feature_0" ;
-    sbol:hasLocation part:ParaBAD_feature_0_range ;
-    sbol:role so:0000410 .
-
 part:ParaBAD_feature_0_range a sbol:Range ;
-    sbol:end 20 ;
+    sbol:end 19 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:ParaBAD_sequence ;
     sbol:start 3 .
@@ -9768,48 +9816,64 @@ part:ParaBAD_feature_1_range a sbol:Range ;
     sbol:start 125 .
 
 part:ParaBAD_feature_2 a sbol:SequenceFeature ;
-    dcterms:title "O1" ;
+    dcterms:references pubmed:6251457 ;
+    dcterms:title "araO1 (footprint)" ;
     sbol:displayId "ParaBAD_feature_2" ;
     sbol:hasLocation part:ParaBAD_feature_2_range ;
     sbol:role so:0000410 .
 
 part:ParaBAD_feature_2_range a sbol:Range ;
-    sbol:end 182 ;
+    sbol:end 180 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:ParaBAD_sequence ;
-    sbol:start 161 .
+    sbol:start 142 .
 
 part:ParaBAD_feature_3 a sbol:SequenceFeature ;
-    dcterms:title "CAP" ;
+    dcterms:references pubmed:6251457 ;
+    dcterms:title "CAP (footprint)" ;
     sbol:displayId "ParaBAD_feature_3" ;
     sbol:hasLocation part:ParaBAD_feature_3_range ;
     sbol:role so:0000410 .
 
 part:ParaBAD_feature_3_range a sbol:Range ;
-    sbol:end 217 ;
+    sbol:end 208 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:ParaBAD_sequence ;
-    sbol:start 204 .
+    sbol:start 179 .
 
 part:ParaBAD_feature_4 a sbol:SequenceFeature ;
-    dcterms:title "I1+I2" ;
+    dcterms:references pubmed:8980677 ;
+    dcterms:title "araI1" ;
     sbol:displayId "ParaBAD_feature_4" ;
     sbol:hasLocation part:ParaBAD_feature_4_range ;
-    sbol:role so:0000410 .
+    sbol:role so:0000057 .
 
 part:ParaBAD_feature_4_range a sbol:Range ;
+    sbol:end 230 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ParaBAD_sequence ;
+    sbol:start 214 .
+
+part:ParaBAD_feature_5 a sbol:SequenceFeature ;
+    dcterms:references pubmed:10960090 ;
+    dcterms:title "araI2" ;
+    sbol:displayId "ParaBAD_feature_5" ;
+    sbol:hasLocation part:ParaBAD_feature_5_range ;
+    sbol:role so:0000057 .
+
+part:ParaBAD_feature_5_range a sbol:Range ;
     sbol:end 251 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:ParaBAD_sequence ;
-    sbol:start 213 .
+    sbol:start 235 .
 
-part:ParaBAD_feature_5 a sbol:SequenceFeature ;
+part:ParaBAD_feature_6 a sbol:SequenceFeature ;
     dcterms:title "pBAD" ;
-    sbol:displayId "ParaBAD_feature_5" ;
-    sbol:hasLocation part:ParaBAD_feature_5_range ;
+    sbol:displayId "ParaBAD_feature_6" ;
+    sbol:hasLocation part:ParaBAD_feature_6_range ;
     sbol:role so:0000167 .
 
-part:ParaBAD_feature_5_range a sbol:Range ;
+part:ParaBAD_feature_6_range a sbol:Range ;
     sbol:end 277 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:ParaBAD_sequence ;
@@ -9826,7 +9890,7 @@ part:ParaBAD_interaction_araC_p_agent a sbol:Participation ;
     sbol:role sbo:0000459 .
 
 part:ParaBAD_interaction_araC_p_target a sbol:Participation ;
-    sbol:participant part:ParaBAD_regulated_region ;
+    sbol:participant part:ParaBAD_feature_0 ;
     sbol:role sbo:0000643 .
 
 part:Pbla_claim_regulation a cat:FunctionalClaim ;
@@ -9968,12 +10032,11 @@ part:PchnB_claim_regulation_provenance a prov:Activity ;
     cat:method "transcribed-from-doc" .
 
 part:PchnB_feature_0 a sbol:SequenceFeature ;
-    dcterms:references pubmed:10940013,
-        pubmed:17950643 ;
-    dcterms:title "ChnR-responsive element" ;
+    dcterms:references pubmed:10940013 ;
+    dcterms:title "chnA/chnB conserved 11-mer" ;
     sbol:displayId "PchnB_feature_0" ;
     sbol:hasLocation part:PchnB_feature_0_range ;
-    sbol:role so:0000410 .
+    sbol:role so:0000110 .
 
 part:PchnB_feature_0_range a sbol:Range ;
     sbol:end 25 ;
@@ -10139,12 +10202,24 @@ part:PlacUV5_interaction_lacI_p_target a sbol:Participation ;
     sbol:role sbo:0000642 .
 
 part:Plac_ara-1_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "lacO" ;
+    dcterms:title "araI1" ;
     sbol:displayId "Plac_ara-1_feature_0" ;
     sbol:hasLocation part:Plac_ara-1_feature_0_range ;
     sbol:role so:0000057 .
 
 part:Plac_ara-1_feature_0_range a sbol:Range ;
+    sbol:end 19 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Plac_ara-1_sequence ;
+    sbol:start 3 .
+
+part:Plac_ara-1_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "lacO" ;
+    sbol:displayId "Plac_ara-1_feature_1" ;
+    sbol:hasLocation part:Plac_ara-1_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:Plac_ara-1_feature_1_range a sbol:Range ;
     sbol:end 95 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:Plac_ara-1_sequence ;
@@ -10271,7 +10346,7 @@ part:Pm a sbol:Component ;
     dcterms:references pubmed:10096078,
         pubmed:12023029,
         pubmed:19201967,
-        pubmed:20382764,
+        pubmed:20363935,
         pubmed:23180763,
         pubmed:28276630,
         pubmed:7969028,
@@ -10326,9 +10401,9 @@ part:Pm_feature_0_range a sbol:Range ;
 
 part:Pm_feature_1 a sbol:SequenceFeature ;
     dcterms:references pubmed:12023029,
-        pubmed:20382764,
+        pubmed:20363935,
         pubmed:7969028 ;
-    dcterms:title "XylS operator (proximal)" ;
+    dcterms:title "XylS proximal site" ;
     sbol:displayId "Pm_feature_1" ;
     sbol:hasLocation part:Pm_feature_1_range ;
     sbol:role so:0000057 .
@@ -15508,6 +15583,51 @@ part:WPRE_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:XylS_distal_site a sbol:Component ;
+    rdfs:label "XylS distal site" ;
+    dcterms:description "XylS distal site: the upstream of the two 15 bp XylS binding sites of the TOL plasmid Pm promoter, at -70/-56: box A (TGCA) and box B (GGATA) separated by 6 bp, the 5'-TGCA-N6-GGNTA-3' repeat that one XylS monomer binds. It lies 6 bp upstream of the proximal site; XylS binds the proximal site first (Domínguez-Cuevas et al. 2010)." ;
+    dcterms:references pubmed:12023029,
+        pubmed:20363935,
+        pubmed:6096122,
+        pubmed:8736536 ;
+    dcterms:title "XylS distal site" ;
+    sbol:displayId "XylS_distal_site" ;
+    sbol:hasFeature part:XylS_distal_site_regulated_region,
+        part:XylS_distal_site_sub_XylS ;
+    sbol:hasInteraction part:XylS_distal_site_interaction_XylS ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:XylS_distal_site_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X01103> ;
+    skos:altLabel "Pm XylS distal site",
+        "XylS site A1B1" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:XylS ;
+    cat:slug "XylS_distal_site" ;
+    cat:sourceAccession "GenBank:X01103" .
+
+part:XylS_distal_site_interaction_XylS a sbol:Interaction ;
+    sbol:displayId "XylS_distal_site_interaction_XylS" ;
+    sbol:hasParticipation part:XylS_distal_site_interaction_XylS_p_agent,
+        part:XylS_distal_site_interaction_XylS_p_target ;
+    sbol:type sbo:0000170 .
+
+part:XylS_distal_site_interaction_XylS_p_agent a sbol:Participation ;
+    sbol:participant part:XylS_distal_site_sub_XylS ;
+    sbol:role sbo:0000459 .
+
+part:XylS_distal_site_interaction_XylS_p_target a sbol:Participation ;
+    sbol:participant part:XylS_distal_site_regulated_region ;
+    sbol:role sbo:0000643 .
+
+part:XylS_distal_site_sequence a sbol:Sequence ;
+    sbol:displayId "XylS_distal_site_sequence" ;
+    sbol:elements "TGCAAGAAGCGGATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:XylS_feature_0 a sbol:SequenceFeature ;
     dcterms:title "HTH araC/xylS-type" ;
     sbol:displayId "XylS_feature_0" ;
@@ -15519,6 +15639,51 @@ part:XylS_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:XylS_sequence ;
     sbol:start 214 .
+
+part:XylS_proximal_site a sbol:Component ;
+    rdfs:label "XylS proximal site" ;
+    dcterms:description "XylS proximal site: the downstream of the two 15 bp XylS binding sites of the TOL plasmid Pm promoter, at -49/-35, overlapping the -35: box A (TGCA) and box B (GGCTA) separated by 6 bp. Its overlap with the RNA polymerase site at -35/-36 is critical for transcription (González-Pérez et al. 2002); XylS binds it first (Domínguez-Cuevas et al. 2010)." ;
+    dcterms:references pubmed:12023029,
+        pubmed:20363935,
+        pubmed:6096122,
+        pubmed:8736536 ;
+    dcterms:title "XylS proximal site" ;
+    sbol:displayId "XylS_proximal_site" ;
+    sbol:hasFeature part:XylS_proximal_site_regulated_region,
+        part:XylS_proximal_site_sub_XylS ;
+    sbol:hasInteraction part:XylS_proximal_site_interaction_XylS ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:XylS_proximal_site_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X01103> ;
+    skos:altLabel "Pm XylS proximal site",
+        "XylS site A2B2" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:XylS ;
+    cat:slug "XylS_proximal_site" ;
+    cat:sourceAccession "GenBank:X01103" .
+
+part:XylS_proximal_site_interaction_XylS a sbol:Interaction ;
+    sbol:displayId "XylS_proximal_site_interaction_XylS" ;
+    sbol:hasParticipation part:XylS_proximal_site_interaction_XylS_p_agent,
+        part:XylS_proximal_site_interaction_XylS_p_target ;
+    sbol:type sbo:0000170 .
+
+part:XylS_proximal_site_interaction_XylS_p_agent a sbol:Participation ;
+    sbol:participant part:XylS_proximal_site_sub_XylS ;
+    sbol:role sbo:0000459 .
+
+part:XylS_proximal_site_interaction_XylS_p_target a sbol:Participation ;
+    sbol:participant part:XylS_proximal_site_regulated_region ;
+    sbol:role sbo:0000643 .
+
+part:XylS_proximal_site_sequence a sbol:Sequence ;
+    sbol:displayId "XylS_proximal_site_sequence" ;
+    sbol:elements "TGCAAAAAATGGCTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:YFP_sequence a sbol:Sequence ;
     sbol:displayId "YFP_sequence" ;
@@ -15657,6 +15822,138 @@ part:araC_feature_5_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:araC_sequence ;
     sbol:start 93 .
+
+part:araI1 a sbol:Component ;
+    rdfs:label "araI1" ;
+    dcterms:description "araI1: the 17 bp AraC half-site I1 of the E. coli araBAD promoter, bound by one subunit of the AraC dimer (Niland et al. 1996, who tested every base substitution in it: 5' TAGCATTTTTATCCATA 3'). With araI2, 4 bp downstream, it forms araI, where arabinose-bound AraC activates pBAD." ;
+    dcterms:references pubmed:10960090,
+        pubmed:20491933,
+        pubmed:8428590,
+        pubmed:8980677 ;
+    dcterms:title "araI1" ;
+    sbol:displayId "araI1" ;
+    sbol:hasFeature part:araI1_regulated_region,
+        part:araI1_sub_araC ;
+    sbol:hasInteraction part:araI1_interaction_araC ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:araI1_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01641> ;
+    skos:altLabel "AraC I1 half-site",
+        "araI1 half-site" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:araC ;
+    cat:slug "araI1" ;
+    cat:sourceAccession "GenBank:J01641" .
+
+part:araI1_interaction_araC a sbol:Interaction ;
+    sbol:displayId "araI1_interaction_araC" ;
+    sbol:hasParticipation part:araI1_interaction_araC_p_agent,
+        part:araI1_interaction_araC_p_target ;
+    sbol:type sbo:0000170 .
+
+part:araI1_interaction_araC_p_agent a sbol:Participation ;
+    sbol:participant part:araI1_sub_araC ;
+    sbol:role sbo:0000459 .
+
+part:araI1_interaction_araC_p_target a sbol:Participation ;
+    sbol:participant part:araI1_regulated_region ;
+    sbol:role sbo:0000643 .
+
+part:araI1_sequence a sbol:Sequence ;
+    sbol:displayId "araI1_sequence" ;
+    sbol:elements "TAGCATTTTTATCCATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:araI2 a sbol:Component ;
+    rdfs:label "araI2" ;
+    dcterms:description "araI2: the 17 bp AraC half-site I2 of the E. coli araBAD promoter (Dhiman & Schleif 2000: 'the I2 half-site (TAGCGGATCCTACCTGA)'), 4 bp downstream of araI1 in direct repeat; it overlaps the pBAD -35 region by 4 bases." ;
+    dcterms:references pubmed:10960090,
+        pubmed:20491933,
+        pubmed:8428590 ;
+    dcterms:title "araI2" ;
+    sbol:displayId "araI2" ;
+    sbol:hasFeature part:araI2_regulated_region,
+        part:araI2_sub_araC ;
+    sbol:hasInteraction part:araI2_interaction_araC ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:araI2_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01641> ;
+    skos:altLabel "AraC I2 half-site",
+        "araI2 half-site" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:araC ;
+    cat:slug "araI2" ;
+    cat:sourceAccession "GenBank:J01641" .
+
+part:araI2_interaction_araC a sbol:Interaction ;
+    sbol:displayId "araI2_interaction_araC" ;
+    sbol:hasParticipation part:araI2_interaction_araC_p_agent,
+        part:araI2_interaction_araC_p_target ;
+    sbol:type sbo:0000170 .
+
+part:araI2_interaction_araC_p_agent a sbol:Participation ;
+    sbol:participant part:araI2_sub_araC ;
+    sbol:role sbo:0000459 .
+
+part:araI2_interaction_araC_p_target a sbol:Participation ;
+    sbol:participant part:araI2_regulated_region ;
+    sbol:role sbo:0000643 .
+
+part:araI2_sequence a sbol:Sequence ;
+    sbol:displayId "araI2_sequence" ;
+    sbol:elements "TAGCGGATCCTACCTGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:araO2 a sbol:Component ;
+    rdfs:label "araO2" ;
+    dcterms:description "araO2: the AraC operator O2 of the E. coli ara control region, a single 17 bp half-site (Schleif 2010: 'O1 consists of two half-sites whereas O2 is a single half-site'), about 210 bp upstream of araI1. Without arabinose AraC bridges O2 and araI1, looping the DNA and repressing pBAD. Saviola et al. 1998 underline these 17 bases as the O2 half-site." ;
+    dcterms:references pubmed:20491933,
+        pubmed:9696773 ;
+    dcterms:title "araO2" ;
+    sbol:displayId "araO2" ;
+    sbol:hasFeature part:araO2_regulated_region,
+        part:araO2_sub_araC ;
+    sbol:hasInteraction part:araO2_interaction_araC ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:araO2_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01641> ;
+    skos:altLabel "AraC O2 half-site",
+        "araO2 half-site" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:araC ;
+    cat:slug "araO2" ;
+    cat:sourceAccession "GenBank:J01641" .
+
+part:araO2_interaction_araC a sbol:Interaction ;
+    sbol:displayId "araO2_interaction_araC" ;
+    sbol:hasParticipation part:araO2_interaction_araC_p_agent,
+        part:araO2_interaction_araC_p_target ;
+    sbol:type sbo:0000170 .
+
+part:araO2_interaction_araC_p_agent a sbol:Participation ;
+    sbol:participant part:araO2_sub_araC ;
+    sbol:role sbo:0000459 .
+
+part:araO2_interaction_araC_p_target a sbol:Participation ;
+    sbol:participant part:araO2_regulated_region ;
+    sbol:role sbo:0000643 .
+
+part:araO2_sequence a sbol:Sequence ;
+    sbol:displayId "araO2_sequence" ;
+    sbol:elements "GAAACCAATTGTCCATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:bet_sequence a sbol:Sequence ;
     sbol:displayId "bet_sequence" ;
@@ -17171,6 +17468,12 @@ part:lacZ_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:lac_CAP_site_sequence a sbol:Sequence ;
+    sbol:displayId "lac_CAP_site_sequence" ;
+    sbol:elements "TAATGTGAGTTAGCTCACTCAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:lambda_attB a sbol:Component ;
     rdfs:label "lambda attB" ;
     dcterms:description "Lambda bacterial attachment site attB (B-O-B′), the chromosomal target recombined with phage attP (lambda_attP) by lambda tyrosine integrase + IHF (Xis/Fis for excision). 21 bp minimal attB from NC_000913.3 (attλ, between gal and bio); 15 bp common core O = GCTTTTTTATACTAA, with the 7 bp crossover overlap TTTATAC at which Int makes the staggered cut. Source-verified 100%. Cognate phage site: lambda_attP." ;
@@ -17180,7 +17483,7 @@ part:lambda_attB a sbol:Component ;
     sbol:displayId "lambda_attB" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lambda_attB_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000943 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "lambda_attB" ;
     cat:curationStatus "candidate" ;
@@ -17277,7 +17580,7 @@ part:lambda_attP_feature_0 a sbol:SequenceFeature ;
     dcterms:title "P'2 arm-type Int binding site" ;
     sbol:displayId "lambda_attP_feature_0" ;
     sbol:hasLocation part:lambda_attP_feature_0_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:lambda_attP_feature_0_range a sbol:Range ;
     sbol:end 73 ;
@@ -17290,10 +17593,10 @@ part:lambda_attP_feature_1 a sbol:SequenceFeature ;
         pubmed:6096022,
         pubmed:8188600,
         pubmed:8980235 ;
-    dcterms:title "IHF H' binding site" ;
+    dcterms:title "IHF H' site (IHF-DNA duplex)" ;
     sbol:displayId "lambda_attP_feature_1" ;
     sbol:hasLocation part:lambda_attP_feature_1_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:lambda_attP_feature_1_range a sbol:Range ;
     sbol:end 118 ;
@@ -17308,7 +17611,7 @@ part:lambda_attP_feature_2 a sbol:SequenceFeature ;
     dcterms:title "common core O (15 bp crossover)" ;
     sbol:displayId "lambda_attP_feature_2" ;
     sbol:hasLocation part:lambda_attP_feature_2_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:lambda_attP_feature_2_range a sbol:Range ;
     sbol:end 144 ;
@@ -17323,7 +17626,7 @@ part:lambda_attP_feature_3 a sbol:SequenceFeature ;
     dcterms:title "O region (7 bp crossover overlap)" ;
     sbol:displayId "lambda_attP_feature_3" ;
     sbol:hasLocation part:lambda_attP_feature_3_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:lambda_attP_feature_3_range a sbol:Range ;
     sbol:end 139 ;
@@ -17339,13 +17642,13 @@ part:lambda_attP_feature_4 a sbol:SequenceFeature ;
     dcterms:title "IHF H1 binding site" ;
     sbol:displayId "lambda_attP_feature_4" ;
     sbol:hasLocation part:lambda_attP_feature_4_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:lambda_attP_feature_4_range a sbol:Range ;
     sbol:end 184 ;
-    sbol:orientation sbol:reverseComplement ;
+    sbol:orientation sbol:inline ;
     sbol:sequence part:lambda_attP_sequence ;
-    sbol:start 171 .
+    sbol:start 172 .
 
 part:lambda_attP_feature_5 a sbol:SequenceFeature ;
     dcterms:references pubmed:2949082,
@@ -17354,7 +17657,7 @@ part:lambda_attP_feature_5 a sbol:SequenceFeature ;
     dcterms:title "IHF H2 binding site" ;
     sbol:displayId "lambda_attP_feature_5" ;
     sbol:hasLocation part:lambda_attP_feature_5_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:lambda_attP_feature_5_range a sbol:Range ;
     sbol:end 264 ;
@@ -18161,7 +18464,7 @@ part:phi80_attB a sbol:Component ;
     sbol:displayId "phi80_attB" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:phi80_attB_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000943 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "phi80_attB" ;
     cat:curationStatus "candidate" ;
@@ -18197,7 +18500,7 @@ part:phi80_attP a sbol:Component ;
         part:phi80_attP_feature_3 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:phi80_attP_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000942 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "phage phi80 attP",
         "phi-80 attP",
@@ -18292,7 +18595,7 @@ part:phi80_attP_feature_0 a sbol:SequenceFeature ;
     dcterms:title "phi80 crossover (common core)" ;
     sbol:displayId "phi80_attP_feature_0" ;
     sbol:hasLocation part:phi80_attP_feature_0_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:phi80_attP_feature_0_range a sbol:Range ;
     sbol:end 279 ;
@@ -18306,7 +18609,7 @@ part:phi80_attP_feature_1 a sbol:SequenceFeature ;
     dcterms:title "phi80 Int arm-binding site P'1 (candidate)" ;
     sbol:displayId "phi80_attP_feature_1" ;
     sbol:hasLocation part:phi80_attP_feature_1_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:phi80_attP_feature_1_range a sbol:Range ;
     sbol:end 92 ;
@@ -18321,7 +18624,7 @@ part:phi80_attP_feature_2 a sbol:SequenceFeature ;
     dcterms:title "phi80 Int arm-binding site P'2 (candidate)" ;
     sbol:displayId "phi80_attP_feature_2" ;
     sbol:hasLocation part:phi80_attP_feature_2_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:phi80_attP_feature_2_range a sbol:Range ;
     sbol:end 112 ;
@@ -18337,7 +18640,7 @@ part:phi80_attP_feature_3 a sbol:SequenceFeature ;
     dcterms:title "IHF binding site (H2 analog)" ;
     sbol:displayId "phi80_attP_feature_3" ;
     sbol:hasLocation part:phi80_attP_feature_3_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:phi80_attP_feature_3_range a sbol:Range ;
     sbol:end 318 ;
@@ -18354,7 +18657,7 @@ part:phiC31_attB a sbol:Component ;
     sbol:displayId "phiC31_attB" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:phiC31_attB_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000943 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "phiC31_attB" ;
     cat:curationStatus "candidate" ;
@@ -18383,7 +18686,7 @@ part:phiC31_attP a sbol:Component ;
         part:phiC31_attP_feature_3 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:phiC31_attP_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000942 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "phi-C31 attP",
         "phiC31 attachment site",
@@ -18456,7 +18759,7 @@ part:phiC31_attP_feature_0 a sbol:SequenceFeature ;
     dcterms:title "phiC31 attP minimal core (39 bp)" ;
     sbol:displayId "phiC31_attP_feature_0" ;
     sbol:hasLocation part:phiC31_attP_feature_0_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:phiC31_attP_feature_0_range a sbol:Range ;
     sbol:end 70 ;
@@ -18469,7 +18772,7 @@ part:phiC31_attP_feature_1 a sbol:SequenceFeature ;
     dcterms:title "phiC31 Int binding -- left half-site" ;
     sbol:displayId "phiC31_attP_feature_1" ;
     sbol:hasLocation part:phiC31_attP_feature_1_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:phiC31_attP_feature_1_range a sbol:Range ;
     sbol:end 40 ;
@@ -18482,7 +18785,7 @@ part:phiC31_attP_feature_2 a sbol:SequenceFeature ;
     dcterms:title "phiC31 Int binding -- right half-site" ;
     sbol:displayId "phiC31_attP_feature_2" ;
     sbol:hasLocation part:phiC31_attP_feature_2_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000410 .
 
 part:phiC31_attP_feature_2_range a sbol:Range ;
     sbol:end 69 ;
@@ -18496,7 +18799,7 @@ part:phiC31_attP_feature_3 a sbol:SequenceFeature ;
     dcterms:title "TT crossover dinucleotide" ;
     sbol:displayId "phiC31_attP_feature_3" ;
     sbol:hasLocation part:phiC31_attP_feature_3_range ;
-    sbol:role so:0000057 .
+    sbol:role so:0000342 .
 
 part:phiC31_attP_feature_3_range a sbol:Range ;
     sbol:end 56 ;
@@ -19546,7 +19849,7 @@ part:Gateway_attP1 a sbol:Component ;
     sbol:hasFeature part:Gateway_attP1_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:Gateway_attP1_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000942 ;
     sbol:type sbo:0000251 ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AJ311874> ;
     skos:altLabel "Gateway attP1",
@@ -19579,7 +19882,7 @@ part:Gateway_attP2 a sbol:Component ;
     sbol:hasFeature part:Gateway_attP2_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:Gateway_attP2_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000942 ;
     sbol:type sbo:0000251 ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AJ311874> ;
     skos:altLabel "Gateway attP2",
@@ -19693,9 +19996,12 @@ part:PT7_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:ParaBAD_regulated_region a sbol:SequenceFeature ;
-    sbol:displayId "ParaBAD_regulated_region" ;
-    sbol:role so:0000167 .
+part:ParaBAD_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:9696773 ;
+    dcterms:title "araO2" ;
+    sbol:displayId "ParaBAD_feature_0" ;
+    sbol:hasLocation part:ParaBAD_feature_0_range ;
+    sbol:role so:0000057 .
 
 part:ParaBAD_sub_araC a sbol:SubComponent ;
     sbol:displayId "ParaBAD_sub_araC" ;
@@ -19729,12 +20035,6 @@ part:PlacUV5_sub_lacI a sbol:SubComponent ;
     sbol:displayId "PlacUV5_sub_lacI" ;
     sbol:instanceOf part:lacI .
 
-part:Plac_ara-1_sequence a sbol:Sequence ;
-    sbol:displayId "Plac_ara-1_sequence" ;
-    sbol:elements "CATAGCATTTTTATCCATAAGATTAGCGGATCCTAAGCTTTACAATTGTGAGCGCTCACAATTATGATAGATTCAATTGTGAGCGGATAACAATTTCACACA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:Plac_feature_3 a sbol:SequenceFeature ;
     dcterms:references pubmed:1088926,
         pubmed:4587255 ;
@@ -19749,9 +20049,9 @@ part:Plac_sub_lacI a sbol:SubComponent ;
 
 part:Pm_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:12023029,
-        pubmed:20382764,
+        pubmed:20363935,
         pubmed:7969028 ;
-    dcterms:title "XylS operator" ;
+    dcterms:title "XylS distal site" ;
     sbol:displayId "Pm_feature_0" ;
     sbol:hasLocation part:Pm_feature_0_range ;
     sbol:role so:0000057 .
@@ -19882,22 +20182,21 @@ part:UnaG_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:XylS a sbol:Component ;
-    rdfs:label "XylS" ;
-    dcterms:title "XylS" ;
-    sbol:displayId "XylS" ;
-    sbol:hasFeature part:XylS_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:XylS_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P07859> ;
-    skos:altLabel "XylS" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:regulates part:Pm ;
-    cat:slug "XylS" ;
-    cat:sourceAccession "UniProt:P07859" .
+part:XylS_distal_site_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "XylS_distal_site_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:XylS_distal_site_sub_XylS a sbol:SubComponent ;
+    sbol:displayId "XylS_distal_site_sub_XylS" ;
+    sbol:instanceOf part:XylS .
+
+part:XylS_proximal_site_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "XylS_proximal_site_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:XylS_proximal_site_sub_XylS a sbol:SubComponent ;
+    sbol:displayId "XylS_proximal_site_sub_XylS" ;
+    sbol:instanceOf part:XylS .
 
 part:XylS_sequence a sbol:Sequence ;
     sbol:displayId "XylS_sequence" ;
@@ -19911,29 +20210,29 @@ part:ZeoR_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:araC a sbol:Component ;
-    rdfs:label "araC" ;
-    dcterms:references pubmed:7019009 ;
-    dcterms:title "araC" ;
-    sbol:displayId "araC" ;
-    sbol:hasFeature part:araC_feature_0,
-        part:araC_feature_1,
-        part:araC_feature_2,
-        part:araC_feature_3,
-        part:araC_feature_4,
-        part:araC_feature_5 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:araC_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0A9E0> ;
-    skos:altLabel "araC",
-        "arabinose operon regulatory protein" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:regulates part:ParaBAD ;
-    cat:slug "araC" ;
-    cat:sourceAccession "UniProt:P0A9E0" .
+part:araI1_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "araI1_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:araI1_sub_araC a sbol:SubComponent ;
+    sbol:displayId "araI1_sub_araC" ;
+    sbol:instanceOf part:araC .
+
+part:araI2_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "araI2_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:araI2_sub_araC a sbol:SubComponent ;
+    sbol:displayId "araI2_sub_araC" ;
+    sbol:instanceOf part:araC .
+
+part:araO2_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "araO2_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:araO2_sub_araC a sbol:SubComponent ;
+    sbol:displayId "araO2_sub_araC" ;
+    sbol:instanceOf part:araC .
 
 part:cI857_sequence a sbol:Sequence ;
     sbol:displayId "cI857_sequence" ;
@@ -19993,7 +20292,7 @@ part:lambda_attP a sbol:Component ;
         part:lambda_attP_feature_5 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lambda_attP_sequence ;
-    sbol:role so:0000057 ;
+    sbol:role so:0000942 ;
     sbol:type sbo:0000251 ;
     skos:altLabel "lambda POP'",
         "lambda_attP",
@@ -20123,6 +20422,12 @@ part:Pbla_sequence a sbol:Sequence ;
 part:PlacUV5_sequence a sbol:Sequence ;
     sbol:displayId "PlacUV5_sequence" ;
     sbol:elements "TTTACACTTTATGCTTCCGGCTCGTATAAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Plac_ara-1_sequence a sbol:Sequence ;
+    sbol:displayId "Plac_ara-1_sequence" ;
+    sbol:elements "CATAGCATTTTTATCCATAAGATTAGCGGATCCTAAGCTTTACAATTGTGAGCGCTCACAATTATGATAGATTCAATTGTGAGCGGATAACAATTTCACACA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -20349,6 +20654,25 @@ part:Pxyl_tet_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:XylS a sbol:Component ;
+    rdfs:label "XylS" ;
+    dcterms:title "XylS" ;
+    sbol:displayId "XylS" ;
+    sbol:hasFeature part:XylS_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:XylS_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P07859> ;
+    skos:altLabel "XylS" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulates part:Pm,
+        part:XylS_distal_site,
+        part:XylS_proximal_site ;
+    cat:slug "XylS" ;
+    cat:sourceAccession "UniProt:P07859" .
+
 part:birA_sequence a sbol:Sequence ;
     sbol:displayId "birA_sequence" ;
     sbol:elements "MKDNTVPLKLIALLANGEFHSGEQLGETLGMSRAAINKHIQTLRDWGVDVFTVPGKGYSLPEPIQLLNAKQILGQLDGGSVAVLPVIDSTNQYLLDRIGELKSGDACIAEYQQAGRGRRGRKWFSPFGANLYLSMFWRLEQGPAAAIGLSLVIGIVMAEVLRKLGADKVRVKWPNDLYLQDRKLAGILVELTGKTGDAAQIVIGAGINMAMRRVEESVVNQGWITLQEAGINLDRNTLAAMLIRELRAALELFEQEGLAPYLSRWEKLDNFINRPVKLIIGDKEIFGISRGIDKQGALLLEQDGIIKPWMGGEISLRSAEK" ;
@@ -20379,12 +20703,6 @@ part:tetR_tetA_promoters_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:ParaBAD_sequence a sbol:Sequence ;
-    sbol:displayId "ParaBAD_sequence" ;
-    sbol:elements "AAGAAACCAATTGTCCATATTGCATCAGACATTGCCGTCACTGCGTCTTTTACTGGCTCTTCTCGCTAACCAAACCGGTAACCCCGCTTATTAAAAGCATTCTGTAACAAAGCGGGACCAAAGCCATGACAAAAACGCGTAACAAAAGTGTCTATAATCACGGCAGAAAAGTCCACATTGATTATTTGCACGGCGTCACACTTTGCTATGCCATAGCATTTTTATCCATAAGATTAGCGGATCCTACCTGACGCTTTTTATCGCAACTCTCTACTGTTTCTCCAT" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:araC_sequence a sbol:Sequence ;
     sbol:displayId "araC_sequence" ;
     sbol:elements "MAEAQNDPLLPGYSFNAHLVAGLTPIEANGYLDFFIDRPLGMKGYILNLTIRGQGVVKNQGREFVCRPGDILLFPPGEIHHYGRHPEAREWYHQWVYFRPRAYWHEWLNWPSIFANTGFFRPDEAHQPHFSDLFGQIINAGQGEGRYSELLAINLLEQLLLRRMEAINESLHPPMDNRVREACQYISDHLADSNFDIASVAQHVCLSPSRLSHLFRQQLGISVLSWREDQRISQAKLLLSTTRMPIATVGRNVGFDDQLYFSRVFKKCTGASPSEFRAGCEEKVNDVAVKLS" ;
@@ -20409,11 +20727,44 @@ part:lambda_attP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ParaBAD_sequence a sbol:Sequence ;
+    sbol:displayId "ParaBAD_sequence" ;
+    sbol:elements "AAGAAACCAATTGTCCATATTGCATCAGACATTGCCGTCACTGCGTCTTTTACTGGCTCTTCTCGCTAACCAAACCGGTAACCCCGCTTATTAAAAGCATTCTGTAACAAAGCGGGACCAAAGCCATGACAAAAACGCGTAACAAAAGTGTCTATAATCACGGCAGAAAAGTCCACATTGATTATTTGCACGGCGTCACACTTTGCTATGCCATAGCATTTTTATCCATAAGATTAGCGGATCCTACCTGACGCTTTTTATCGCAACTCTCTACTGTTTCTCCAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:TRE3GV_sequence a sbol:Sequence ;
     sbol:displayId "TRE3GV_sequence" ;
     sbol:elements "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGAAGAGTTTACTCCCTATCAGTGATAGAGAACGTATGCAGACTTTACTCCCTATCAGTGATAGAGAACGTATAAGGAGTTTACTCCCTATCAGTGATAGAGAACGTATGACCAGTTTACTCCCTATCAGTGATAGAGAACGTATCTACAGTTTACTCCCTATCAGTGATAGAGAACGTATATCCAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGCGCCTATAAAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCCTGGAGCAATTCCACAACACTTTTGTCTTATACTT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:araC a sbol:Component ;
+    rdfs:label "araC" ;
+    dcterms:references pubmed:7019009 ;
+    dcterms:title "araC" ;
+    sbol:displayId "araC" ;
+    sbol:hasFeature part:araC_feature_0,
+        part:araC_feature_1,
+        part:araC_feature_2,
+        part:araC_feature_3,
+        part:araC_feature_4,
+        part:araC_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:araC_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0A9E0> ;
+    skos:altLabel "araC",
+        "arabinose operon regulatory protein" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulates part:ParaBAD,
+        part:araI1,
+        part:araI2,
+        part:araO2 ;
+    cat:slug "araC" ;
+    cat:sourceAccession "UniProt:P0A9E0" .
 
 part:bla_sequence a sbol:Sequence ;
     sbol:displayId "bla_sequence" ;

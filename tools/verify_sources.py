@@ -146,25 +146,46 @@ def accessions(data: dict) -> list[tuple[str, str]]:
     return uniq
 
 
-_SAYS_REVERSE = re.compile(r"complement\(|reverse(?:[- ]complement(?:ed)?)? strand|minus strand|"
+_SAYS_REVERSE = re.compile(r"complement\(|complement(?:ary)? strand|complement of|"
+                           r"reverse(?:[- ]complement(?:ed)?)? strand|minus strand|"
                            r"bottom strand|reverse[- ]complement", re.I)
 _SAYS_FORWARD = re.compile(r"forward strand|plus strand|top strand|\+ strand", re.I)
 
 
+def _own_text(rest: str) -> str:
+    """The text that belongs to the accession just before ``rest``: up to a
+    semicolon, or to the next accession named outside parentheses."""
+    depth, out = 0, []
+    i = 0
+    while i < len(rest):
+        c = rest[i]
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth = max(0, depth - 1)
+        elif c == ";" and depth == 0:
+            break
+        elif depth == 0:
+            m = NUC.match(rest, i) or ADDGENE.match(rest, i)
+            if m and (i == 0 or not rest[i - 1].isalnum()):
+                break
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def stated_strand(src: str, acc: str) -> str | None:
     """The strand the source text gives for ``acc`` ("forward"/"reverse"), read
-    from the text after the accession up to the next accession; None if unstated."""
-    i = src.find(acc)
-    if i < 0:
-        return None
-    rest = src[i + len(acc):]
-    nxt = [m.start() for m in NUC.finditer(rest)] + [m.start() for m in ADDGENE.finditer(rest)]
-    seg = rest[:min(nxt)] if nxt else rest
-    if _SAYS_REVERSE.search(seg):
-        return "reverse"
-    if _SAYS_FORWARD.search(seg):
-        return "forward"
-    return None
+    from the text that belongs to each mention of it (up to a semicolon or the
+    next accession outside parentheses); None if unstated or contradictory."""
+    said = set()
+    for m in re.finditer(re.escape(acc), src):
+        seg = _own_text(src[m.end():])
+        if _SAYS_REVERSE.search(seg):
+            said.add("reverse")
+        elif _SAYS_FORWARD.search(seg):
+            said.add("forward")
+    return said.pop() if len(said) == 1 else None
 
 
 def verify(data: dict) -> tuple[str, str]:
