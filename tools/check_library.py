@@ -106,6 +106,10 @@ ALLOW_PAIRS: dict[frozenset, str] = {
         "the 58 bp synthetic pRAB promoter (Helle et al. 2011) carries a one-base variant of "
         "the 29 bp PtetA at its 5' end; both are attested promoters and neither is composed "
         "of the other, so there is no true component/variant link to declare",
+    frozenset(("PtetR (pIMAY)", "PtetA")):
+        "divergent promoters on the two strands of the Tn10 control region: PtetR (pIMAY) "
+        "reads the tetR strand, where the other strand carries a one-base variant of PtetA; "
+        "neither is composed of the other (as for Pxyl/tet and PtetA)",
     frozenset(("tetR/tetA promoters", "tetO")):
         "two operator forms, neither composed of the other: tetO is the pRAB vectors' "
         "operator (JN635500 4135-4153); base for base it differs from J01830 1551-1569 "
