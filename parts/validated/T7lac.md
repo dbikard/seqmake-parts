@@ -6,7 +6,7 @@ This is the canonical **T7lac** promoter described by Dubendorff & Studier ([PMI
 ## Properties
 - **T7 promoter (idx 24-42, +):** 18 bp phi10 class III consensus, recognized by single-subunit T7 RNA polymerase, not by host sigma-70 holoenzyme. The upstream ~13 bp (TAATACGACTCAC, idx 24-37) form the polymerase recognition/binding domain.
 - **+1 start (idx 41-44, +):** transcription initiates at the 3' G of the consensus; class III promoters favor a G/poly(G) run with a purine/GTP preference (here the GGGG run at idx 41-44). See [PMID 10956032](https://pubmed.ncbi.nlm.nih.gov/10956032/).
-- **lac operator O1 (idx 45-66, +):** natural 21 bp operator; its central GCGG is contacted by the LacI hinge helices in the minor groove ([PMID 8638105](https://pubmed.ncbi.nlm.nih.gov/8638105/)). Bound LacI blocks the adjacent T7 promoter, suppressing basal transcription.
+- **lacO (idx 45-66, +):** the natural 21 bp lac operator O1 (catalog part `lacO`); its central GCGG is contacted by the LacI hinge helices in the minor groove ([PMID 8638105](https://pubmed.ncbi.nlm.nih.gov/8638105/)). Bound LacI blocks the adjacent T7 promoter, suppressing basal transcription.
 
 ## Use
 Drives tightly regulated T7-polymerase transcription in expression hosts that supply T7 RNAP in trans (e.g. lambdaDE3 lysogens). LacI bound at the operator lowers leaky basal expression; adding IPTG relieves repression and allows full T7-driven transcription. Requires a LacI source (host or lacIq on the plasmid) to function as a regulated promoter.

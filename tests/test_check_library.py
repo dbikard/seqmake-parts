@@ -222,3 +222,41 @@ def test_a_terminator_stored_on_its_template_strand_fails(tmp_path):
     assert any(f.startswith("[strand] tFlip") for f in found)
     found = _catalog(tmp_path / "b", _part("tOk", HIS_ATT, ftype="terminator"))
     assert not any(f.startswith("[strand]") for f in found)
+
+
+O1 = "ACTCTATCATTGATAGAGT"
+
+
+def _operator_part(slug="tetO1", seq=O1):
+    status, d = _part(slug, seq, ftype="protein_bind")
+    d["features"][0]["qualifiers"]["db_xref"] = ["SO:0000057"]
+    return status, d
+
+
+def _promoter_with(label, start, seq, component=True, strand=1, ftype="protein_bind"):
+    status, d = _part("Pop", seq)
+    d["features"].append({"type": ftype, "start": start, "end": start + 19, "strand": strand,
+                          "qualifiers": {"label": [label], "parent": ["Pop"]}})
+    if component:
+        d["features"][0]["qualifiers"]["component"] = ["tetO1"]
+    return status, d
+
+
+def test_an_operator_subfeature_must_copy_its_canonical_part(tmp_path):
+    good = "TTGACA" + O1 + "TATAATGG"
+    assert not [f for f in _catalog(tmp_path / "a", _operator_part(), _promoter_with("tetO1", 6, good))
+                if f.startswith("[operator]")]
+    shifted = _catalog(tmp_path / "b", _operator_part(), _promoter_with("tetO1", 5, good))
+    assert any("not a copy" in f for f in shifted)
+    undeclared = _catalog(tmp_path / "c", _operator_part(), _promoter_with("tetO1", 6, good, component=False))
+    assert any("does not declare tetO1" in f for f in undeclared)
+    retyped = _catalog(tmp_path / "d", _operator_part(), _promoter_with("tetO1", 6, good, ftype="misc_feature"))
+    assert any("is typed misc_feature" in f for f in retyped)
+
+
+def test_an_operator_variant_is_named_with_its_changes(tmp_path):
+    var = "TTGACA" + O1[:18] + "C" + "TATAATGG"
+    plain = _catalog(tmp_path / "a", _operator_part(), _promoter_with("tetO1", 6, var))
+    assert any("not a copy" in f for f in plain)
+    named = _catalog(tmp_path / "b", _operator_part(), _promoter_with("tetO1 (t19c)", 6, var))
+    assert not [f for f in named if f.startswith("[operator]")]

@@ -6,12 +6,12 @@
 > [BioParts](https://bioparts.org) search portal — see
 > [`LANDSCAPE.md`](LANDSCAPE.md) for how the two differ.
 
-**282 parts** for molecular cloning and synthetic biology (promoters, CDSs,
+**284 parts** for molecular cloning and synthetic biology (promoters, CDSs,
 terminators, RBSs, operators, origins, markers, tags, regulators), each an
 annotated record with Sequence Ontology typing and located sub-features.
 
-- **275 of 282 sequences are traced to a named public source**, with the record
-  and coordinates written on the part: for 266 a database deposit (a GenBank or
+- **277 of 284 sequences are traced to a named public source**, with the record
+  and coordinates written on the part: for 268 a database deposit (a GenBank or
   UniProt record, an Addgene plasmid, an iGEM part, an FPbase entry), for the others a paper's
   supplement or a patent, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the

@@ -149,6 +149,17 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   or by a sub-feature labelled with that part's name over the copy — use the link
   when the sub-feature's label carries position information worth keeping
   (`lac operator O4`, `tetO2`).
+- **Operators are parts; inside a larger part they are derived from them.**
+  Every operator is its own part, spanning the sequence its regulator recognises
+  (a repeat, not a footprint: `phO` is Abbas et al.'s 24 bp inverted repeat, not
+  their 30 bp footprint). An operator sub-feature inside a promoter takes the
+  operator part's name, feature type and bases on its strand, and the promoter
+  declares it with `component` (owner's rule, 2026-12-02). A copy with changes is
+  named with them in the part's own numbering (`tetO1 (t19c)`). Never draw an
+  operator's extent by hand. The feature type matters to seqmake: an engine keeps
+  the promoter's child and drops a standalone operator match only when the two
+  have the same type and the child covers the match. `check_library.py`
+  (`[operator]`) checks the name, type, bases and component.
 - **Sourced means the record names where the bases came from.** A part is
   **sourced** when `provenance.sequence_source` names the deposit its sequence
   was taken from; references alone are not enough (three papers about the native

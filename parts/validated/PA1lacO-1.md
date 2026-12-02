@@ -7,8 +7,8 @@ The same 84 bp also circulates as **PA1/04/03** (PA1-04/03), the name the Molin 
 
 ## Properties
 - **-35 (20-26, TTGACT)** and **-10 (43-49, GATACT):** the T7 A1 promoter hexamers.
-- **Spacer operator (25-42):** a 17 bp lac O1 core (TTGTGAGCGGATAACAA, the catalog part lacO) filling the -35/-10 spacer.
-- **Downstream operator (58-75):** a second copy of the same core, downstream of the -10.
+- **Spacer operator (23-44):** the lac operator O1 (catalog part `lacO`, 21 bp) with two outer bases changed, a2c and t21g, filling the -35/-10 spacer; its 17 bp core is intact.
+- **Downstream operator (56-77):** the lac operator O1 itself (`lacO`), downstream of the -10.
 
 LacI bound at the operators blocks transcription; IPTG releases it. The promoter stays strong when derepressed, which makes it a common choice for tunable, high-level expression in E. coli and, as PA1/04/03, for gfp tagging and conditional expression in Pseudomonas.
 
