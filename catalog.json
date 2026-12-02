@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "n_parts": 291,
+  "n_parts": 292,
   "n_validated": 76,
-  "n_candidate": 215,
+  "n_candidate": 216,
   "n_documented": 76,
-  "n_sourced": 284,
+  "n_sourced": 285,
   "n_functional_claims": 365,
   "parts": [
     {
@@ -5298,7 +5298,6 @@
         "pMB1",
         "pMB1 ori",
         "pBR322 ori",
-        "pUC ori",
         "ColE1-derived ori"
       ],
       "collections": [],
@@ -11545,7 +11544,7 @@
       "slug": "lacI",
       "feature_type": "CDS",
       "kind": "protein",
-      "source_accession": "NCBI:AAA24052.1",
+      "source_accession": "UniProt:P03023",
       "so_term": "SO:0000316",
       "so_name": "CDS",
       "synonyms": [
@@ -11553,7 +11552,7 @@
         "lac repressor"
       ],
       "collections": [],
-      "description": "",
+      "description": "The E. coli K-12 lac repressor LacI, as UniProt P03023 and the MG1655 genome (U00096, AAC73448.1) give it. Until 2026-12 the part was the 1978 J01636 deposit (Farabaugh), which reads S at residue 286 where these, and nearly every vector copy, read L (18 of 19 lacI genes in 200 random Addgene plasmids).",
       "length": 360,
       "protein_length_aa": 360,
       "regulated_by": [],
@@ -11601,7 +11600,7 @@
         1
       ],
       "sourced": true,
-      "sequence_source": "J01636 (E. coli lac operon) CDS 79..1161, protein AAA24052.1 (Farabaugh 1978), identical over 360 aa. No UniProt entry holds this exact sequence: the reviewed K-12 entry P03023 and the MG1655 genome (U00096, protein AAC73448.1) read L at residue 286 where this deposit reads S.",
+      "sequence_source": "UniProt P03023 (LACI_ECOLI, reviewed canonical sequence), identical over 360 aa; = U00096 (E. coli K-12 MG1655) lacI, protein AAC73448.1. The J01636 deposit (Farabaugh 1978, AAA24052.1) reads S286 instead of L286.",
       "functional_claims": []
     },
     {
@@ -19837,6 +19836,158 @@
           "supersedes": null
         }
       ]
+    },
+    {
+      "name": "pUC ori",
+      "slug": "pUC_ori",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": "GenBank:J01749",
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "synonyms": [
+        "pUC origin",
+        "pUC19 ori"
+      ],
+      "collections": [],
+      "description": "pUC ori: the high-copy ColE1/pMB1-type origin of the pUC vectors, the catalog part ColE1 (pBR322's origin) with one change, C148T in the part's numbering (G2975A on pBR322's top strand). It is pUC19's origin (M77789, L09137), and the most common origin form across labs (143 of 188 origins in 200 random Addgene plasmids, against 28 for the pBR322 form). Lin-Chao et al. 1992 trace pUC's high copy number to a single point mutation in RNA II; that this base is that mutation is inferred, since pUC19 and pBR322 differ only here across the origin, and is not read in the paper itself (its full text was not accessible). The mutation is suppressed by Rom/Rop and by growth at 30 C (Lin-Chao et al. 1992).",
+      "length": 589,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "RNA II promoter -35",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000175",
+          "so_name": "minus_35_signal",
+          "start": 0,
+          "end": 6,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "RNA II promoter -10",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000176",
+          "so_name": "minus_10_signal",
+          "start": 21,
+          "end": 27,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "RNA I promoter -35",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000175",
+          "so_name": "minus_35_signal",
+          "start": 177,
+          "end": 183,
+          "strand": -1,
+          "citations": [
+            3,
+            2
+          ]
+        },
+        {
+          "label": "RNA I promoter -10",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000176",
+          "so_name": "minus_10_signal",
+          "start": 155,
+          "end": 161,
+          "strand": -1,
+          "citations": [
+            3,
+            2
+          ]
+        },
+        {
+          "label": "c148t",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 147,
+          "end": 148,
+          "strand": 1,
+          "citations": [
+            6
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Itoh T, Tomizawa J",
+          "title": "Formation of an RNA primer for initiation of replication of ColE1 DNA by ribonuclease H.",
+          "journal": "Proc Natl Acad Sci U S A. 1980;77(5):2450-4",
+          "pmid": "6156450",
+          "doi": "10.1073/pnas.77.5.2450",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6156450/"
+        },
+        {
+          "authors": "Lin-Chao S, Bremer H",
+          "title": "Activities of the RNAI and RNAII promoters of plasmid pBR322.",
+          "journal": "J Bacteriol. 1987;169(3):1217-22",
+          "pmid": "2434459",
+          "doi": "10.1128/jb.169.3.1217-1222.1987",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2434459/"
+        },
+        {
+          "authors": "Tomizawa J, Itoh T, Selzer G, Som T",
+          "title": "Inhibition of ColE1 RNA primer formation by a plasmid-specified small RNA.",
+          "journal": "Proc Natl Acad Sci U S A. 1981;78(3):1421-5",
+          "pmid": "6165011",
+          "doi": "10.1073/pnas.78.3.1421",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6165011/"
+        },
+        {
+          "authors": "Marians KJ, Soeller W, Zipursky SL",
+          "title": "Maximal limits of the Escherichia coli replication factor Y effector site sequences in pBR322 DNA.",
+          "journal": "J Biol Chem. 1982;257(10):5656-62",
+          "pmid": "6279609",
+          "doi": "10.1016/S0021-9258(19)83828-0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6279609/"
+        },
+        {
+          "authors": "Tomizawa JI, Ohmori H, Bird RE",
+          "title": "Origin of replication of colicin E1 plasmid DNA.",
+          "journal": "Proc Natl Acad Sci U S A. 1977;74(5):1865-9",
+          "pmid": "325558",
+          "doi": "10.1073/pnas.74.5.1865",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/325558/"
+        },
+        {
+          "authors": "Lin-Chao S, Chen WT, Wong TT",
+          "title": "High copy number of the pUC plasmid results from a Rom/Rop-suppressible point mutation in RNA II.",
+          "journal": "Mol Microbiol. 1992;6(22):3385-3393",
+          "pmid": "1283002",
+          "doi": "10.1111/j.1365-2958.1992.tb02206.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1283002/"
+        },
+        {
+          "authors": "Yanisch-Perron C, Vieira J, Messing J",
+          "title": "Improved M13 phage cloning vectors and host strains: nucleotide sequences of the M13mp18 and pUC19 vectors.",
+          "journal": "Gene. 1985;33(1):103-119",
+          "pmid": "2985470",
+          "doi": "10.1016/0378-1119(85)90120-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2985470/"
+        }
+      ],
+      "main_citations": [
+        6,
+        7
+      ],
+      "sourced": true,
+      "sequence_source": "M77789 (cloning vector pUC19; Yanisch-Perron et al. 1985) 1916..2504, identical over 589 bp; also L09137 (pUC19c) complement(867..1455). It is J01749 (pBR322) complement(2534..3122) with one change, G2975A.",
+      "functional_claims": []
     },
     {
       "name": "PURA3",

@@ -3514,6 +3514,35 @@ part:pSH71_ori_core a sbol:Component ;
     cat:slug "pSH71_ori_core" ;
     cat:sourceAccession "GenBank:MF948287" .
 
+part:pUC_ori a sbol:Component ;
+    rdfs:label "pUC ori" ;
+    dcterms:description "pUC ori: the high-copy ColE1/pMB1-type origin of the pUC vectors, the catalog part ColE1 (pBR322's origin) with one change, C148T in the part's numbering (G2975A on pBR322's top strand). It is pUC19's origin (M77789, L09137), and the most common origin form across labs (143 of 188 origins in 200 random Addgene plasmids, against 28 for the pBR322 form). Lin-Chao et al. 1992 trace pUC's high copy number to a single point mutation in RNA II; that this base is that mutation is inferred, since pUC19 and pBR322 differ only here across the origin, and is not read in the paper itself (its full text was not accessible). The mutation is suppressed by Rom/Rop and by growth at 30 C (Lin-Chao et al. 1992)." ;
+    dcterms:references pubmed:1283002,
+        pubmed:2434459,
+        pubmed:2985470,
+        pubmed:325558,
+        pubmed:6156450,
+        pubmed:6165011,
+        pubmed:6279609 ;
+    dcterms:title "pUC ori" ;
+    sbol:displayId "pUC_ori" ;
+    sbol:hasFeature part:pUC_ori_feature_0,
+        part:pUC_ori_feature_1,
+        part:pUC_ori_feature_2,
+        part:pUC_ori_feature_3,
+        part:pUC_ori_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pUC_ori_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01749> ;
+    skos:altLabel "pUC origin",
+        "pUC19 ori" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "pUC_ori" ;
+    cat:sourceAccession "GenBank:J01749" .
+
 part:recE a sbol:Component ;
     rdfs:label "recE" ;
     dcterms:title "recE" ;
@@ -5852,8 +5881,7 @@ part:ColE1 a sbol:Component ;
         "ColE1-derived ori",
         "pBR322 ori",
         "pMB1",
-        "pMB1 ori",
-        "pUC ori" ;
+        "pMB1 ori" ;
     cat:curationStatus "validated" ;
     cat:documented true ;
     cat:hasFunctionalClaim part:ColE1_claim_boundaries,
@@ -17389,7 +17417,7 @@ part:kanR_Tn903_feature_3_range a sbol:Range ;
 
 part:lacI_sequence a sbol:Sequence ;
     sbol:displayId "lacI_sequence" ;
-    sbol:elements "MKPVTLYDVAEYAGVSYQTVSRVVNQASHVSAKTREKVEAAMAELNYIPNRVAQQLAGKQSLLIGVATSSLALHAPSQIVAAIKSRADQLGASVVVSMVERSGVEACKAAVHNLLAQRVSGLIINYPLDDQDAIAVEAACTNVPALFLDVSDQTPINSIIFSHEDGTRLGVEHLVALGHQQIALLAGPLSSVSARLRLAGWHKYLTRNQIQPIAEREGDWSAMSGFQQTMQMLNEGIVPTAMLVANDQMALGAMRAITESGLRVGADISVVGYDDTEDSSCYIPPSTTIKQDFRLLGQTSVDRLLQLSQGQAVKGNQLLPVSLVKRKTTLAPNTQTASPRALADSLMQLARQVSRLESGQ" ;
+    sbol:elements "MKPVTLYDVAEYAGVSYQTVSRVVNQASHVSAKTREKVEAAMAELNYIPNRVAQQLAGKQSLLIGVATSSLALHAPSQIVAAIKSRADQLGASVVVSMVERSGVEACKAAVHNLLAQRVSGLIINYPLDDQDAIAVEAACTNVPALFLDVSDQTPINSIIFSHEDGTRLGVEHLVALGHQQIALLAGPLSSVSARLRLAGWHKYLTRNQIQPIAEREGDWSAMSGFQQTMQMLNEGIVPTAMLVANDQMALGAMRAITESGLRVGADISVVGYDDTEDSSCYIPPLTTIKQDFRLLGQTSVDRLLQLSQGQAVKGNQLLPVSLVKRKTTLAPNTQTASPRALADSLMQLARQVSRLESGQ" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -18576,6 +18604,75 @@ part:pSH71_ori_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:pSH71_ori_sequence ;
     sbol:start 301 .
+
+part:pUC_ori_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6156450 ;
+    dcterms:title "RNA II promoter -35" ;
+    sbol:displayId "pUC_ori_feature_0" ;
+    sbol:hasLocation part:pUC_ori_feature_0_range ;
+    sbol:role so:0000175 .
+
+part:pUC_ori_feature_0_range a sbol:Range ;
+    sbol:end 6 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 1 .
+
+part:pUC_ori_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6156450 ;
+    dcterms:title "RNA II promoter -10" ;
+    sbol:displayId "pUC_ori_feature_1" ;
+    sbol:hasLocation part:pUC_ori_feature_1_range ;
+    sbol:role so:0000176 .
+
+part:pUC_ori_feature_1_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 22 .
+
+part:pUC_ori_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6165011 ;
+    dcterms:title "RNA I promoter -35" ;
+    sbol:displayId "pUC_ori_feature_2" ;
+    sbol:hasLocation part:pUC_ori_feature_2_range ;
+    sbol:role so:0000175 .
+
+part:pUC_ori_feature_2_range a sbol:Range ;
+    sbol:end 183 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 178 .
+
+part:pUC_ori_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6165011 ;
+    dcterms:title "RNA I promoter -10" ;
+    sbol:displayId "pUC_ori_feature_3" ;
+    sbol:hasLocation part:pUC_ori_feature_3_range ;
+    sbol:role so:0000176 .
+
+part:pUC_ori_feature_3_range a sbol:Range ;
+    sbol:end 161 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 156 .
+
+part:pUC_ori_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1283002 ;
+    dcterms:title "c148t" ;
+    sbol:displayId "pUC_ori_feature_4" ;
+    sbol:hasLocation part:pUC_ori_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:pUC_ori_feature_4_range a sbol:Range ;
+    sbol:end 148 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 148 .
 
 part:phO a sbol:Component ;
     rdfs:label "phO" ;
@@ -20862,6 +20959,12 @@ part:pSC101_ori_vector_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pUC_ori_sequence a sbol:Sequence ;
+    sbol:displayId "pUC_ori_sequence" ;
+    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:tetR_tetA_promoters_sequence a sbol:Sequence ;
     sbol:displayId "tetR_tetA_promoters_sequence" ;
     sbol:elements "GTTGACACTCTATCATTGATAGAGTTATTTTACCACTCCCTATCAGTGATAGAGAA" ;
@@ -20987,6 +21090,7 @@ part:St1Cas9_sequence a sbol:Sequence ;
 
 part:lacI a sbol:Component ;
     rdfs:label "lacI" ;
+    dcterms:description "The E. coli K-12 lac repressor LacI, as UniProt P03023 and the MG1655 genome (U00096, AAC73448.1) give it. Until 2026-12 the part was the 1978 J01636 deposit (Farabaugh), which reads S at residue 286 where these, and nearly every vector copy, read L (18 of 19 lacI genes in 200 random Addgene plasmids)." ;
     dcterms:references pubmed:355891 ;
     dcterms:title "lacI" ;
     sbol:displayId "lacI" ;
@@ -20994,7 +21098,7 @@ part:lacI a sbol:Component ;
     sbol:hasSequence part:lacI_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAA24052.1> ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03023> ;
     skos:altLabel "lac repressor",
         "lacI" ;
     cat:curationStatus "candidate" ;
@@ -21005,7 +21109,7 @@ part:lacI a sbol:Component ;
         part:Ptrc,
         part:T7lac ;
     cat:slug "lacI" ;
-    cat:sourceAccession "NCBI:AAA24052.1" .
+    cat:sourceAccession "UniProt:P03023" .
 
 part:186_attP_sequence a sbol:Sequence ;
     sbol:displayId "186_attP_sequence" ;
