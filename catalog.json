@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "n_parts": 320,
+  "n_parts": 326,
   "n_validated": 76,
-  "n_candidate": 244,
+  "n_candidate": 250,
   "n_documented": 76,
-  "n_sourced": 313,
+  "n_sourced": 319,
   "n_functional_claims": 365,
   "parts": [
     {
@@ -3902,14 +3902,49 @@
       "slug": "bom",
       "feature_type": "misc_feature",
       "kind": "dna",
-      "source_accession": "GenBank:L20318",
+      "source_accession": "GenBank:J01749",
       "so_term": "SO:0000110",
       "so_name": "sequence_feature",
       "synonyms": [
         "bom"
       ],
       "collections": [],
-      "description": "",
+      "description": "bom: the basis-of-mobility region of pBR322, the 141 bp HhaI fragment that carries the ColE1-type nic site, needed in cis for mobilisation. Finnegan & Sherratt 1982: 'pBR322 contains a functional bom sequence located within a 141 bp HhaI fragment', which 'contains nic the putative origin of transfer'. Vectors carry two shortened forms that destroy its NdeI site: bom (pET), 140 bp, and bom (143 bp form).",
+      "length": 141,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Finnegan J, Sherratt D",
+          "title": "Plasmid ColE1 conjugal mobility: the nature of bom, a region required in cis for transfer.",
+          "journal": "Mol Gen Genet. 1982;185:344-51",
+          "pmid": "7045589",
+          "doi": "10.1007/BF00330810",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7045589/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "J01749 (pBR322) complement(2208..2348), identical over 141 bp: the HhaI fragment between the GCGC sites at 2207..2210 and 2348..2351 (Finnegan & Sherratt 1982). 7 of 200 random Addgene plasmids carry it exactly.",
+      "functional_claims": []
+    },
+    {
+      "name": "bom (143 bp form)",
+      "slug": "bom_143",
+      "feature_type": "misc_feature",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000110",
+      "so_name": "sequence_feature",
+      "synonyms": [],
+      "collections": [],
+      "description": "bom (143 bp form): bom with 2 bp more than pBR322's (CATATG to CATATATG, removing the NdeI site), the form of the pET-HisK-type vectors; until 2026-12 it was the catalog's bom.",
       "length": 143,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -3921,7 +3956,7 @@
         {
           "authors": "Chen BP, Hai T",
           "title": "Expression vectors for affinity purification and radiolabeling of proteins using Escherichia coli as host.",
-          "journal": "Gene. 1994;139(1):73-5",
+          "journal": "Gene. 1994;139:73-5",
           "pmid": "8112591",
           "doi": "10.1016/0378-1119(94)90525-8",
           "url": "https://pubmed.ncbi.nlm.nih.gov/8112591/"
@@ -3931,7 +3966,42 @@
         1
       ],
       "sourced": true,
-      "sequence_source": "L20318 (pET-HisK expression vector; Chen & Hai 1994) 2014..2156, identical over 143 bp; the oldest of 412 exact deposits, all pBR322-derived vectors. The pBR322 record J01749 (2208..2348, reverse strand) lacks 2 bp (AT) of it.",
+      "sequence_source": "L20318 (pET-HisK expression vector; Chen & Hai 1994) 2014..2156, identical over 143 bp; the oldest of 412 exact deposits, all pBR322-derived vectors.",
+      "functional_claims": []
+    },
+    {
+      "name": "bom (pET)",
+      "slug": "bom_pET",
+      "feature_type": "misc_feature",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000110",
+      "so_name": "sequence_feature",
+      "synonyms": [],
+      "collections": [],
+      "description": "bom (pET): bom as pET expression vectors carry it, pBR322's 141 bp with one base deleted (J01749 2298), which removes the NdeI site.",
+      "length": 140,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Finnegan J, Sherratt D",
+          "title": "Plasmid ColE1 conjugal mobility: the nature of bom, a region required in cis for transfer.",
+          "journal": "Mol Gen Genet. 1982;185:344-51",
+          "pmid": "7045589",
+          "doi": "10.1007/BF00330810",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7045589/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "JN792439.2 (pNIC-Bio3, 2011, the oldest of 61 exact GenBank deposits) 4622..4761, identical over 140 bp; 14 of 200 random Addgene plasmids carry it, all pET-type vectors.",
       "functional_claims": []
     },
     {
@@ -6713,7 +6783,57 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "TATA box",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000174",
+          "so_name": "TATA_box",
+          "start": 168,
+          "end": 175,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "+1",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000315",
+          "so_name": "TSS",
+          "start": 198,
+          "end": 199,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "exon 1",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000147",
+          "so_name": "",
+          "start": 198,
+          "end": 231,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "intron A",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000188",
+          "so_name": "",
+          "start": 231,
+          "end": 1174,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        }
+      ],
       "references": [
         {
           "authors": "Uetsuki T, Naito A, Nagata S, Kaziro Y",
@@ -6722,13 +6842,65 @@
           "pmid": "2564392",
           "doi": "",
           "url": "https://pubmed.ncbi.nlm.nih.gov/2564392/"
+        },
+        {
+          "authors": "Kim DW, Uetsuki T, Kaziro Y, Yamaguchi N, Sugano S",
+          "title": "Use of the human elongation factor 1 alpha promoter as a versatile and efficient expression system.",
+          "journal": "Gene. 1990;91:217-23",
+          "pmid": "2210382",
+          "doi": "10.1016/0378-1119(90)90091-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2210382/"
         }
       ],
       "main_citations": [
         1
       ],
       "sourced": true,
-      "sequence_source": "J04617 (human EF-1-alpha gene; Uetsuki et al. 1989) 378..1560, identical over 1183 bp: the EF1a promoter region as the native gene and the common EF1a expression vectors carry it. Until 2026-11 the part lacked 4 of these bases (CGCC, J04617 685-688), a form deposited only in one 2011 vector.",
+      "sequence_source": "J04617 (human EF-1-alpha gene; Uetsuki et al. 1989) 378..1560, identical over 1183 bp: the defining deposit. GRCh38 (NC_000006.12) differs at one base (part position 426). The commoner vector form lacks 4 bp in intron A: the part EF1a (pEF).",
+      "functional_claims": []
+    },
+    {
+      "name": "EF1a (pEF)",
+      "slug": "EF1a_pEF",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "synonyms": [],
+      "collections": [],
+      "description": "EF1a (pEF): the human EF1a promoter as the common pEF-type expression vectors carry it, the J04617 region with 4 bp fewer in intron A (CACGCCCC to CACC).",
+      "length": 1179,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Uetsuki T, Naito A, Nagata S, Kaziro Y",
+          "title": "Isolation and characterization of the human chromosomal gene for polypeptide chain elongation factor-1 alpha.",
+          "journal": "J Biol Chem. 1989;264:5791-8",
+          "pmid": "2564392",
+          "doi": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2564392/"
+        },
+        {
+          "authors": "Kim DW, Uetsuki T, Kaziro Y, Yamaguchi N, Sugano S",
+          "title": "Use of the human elongation factor 1 alpha promoter as a versatile and efficient expression system.",
+          "journal": "Gene. 1990;91:217-23",
+          "pmid": "2210382",
+          "doi": "10.1016/0378-1119(90)90091-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2210382/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "HQ644134 (vector pCK25, 2011, the oldest of over 100 exact GenBank deposits) 475..1653, identical over 1179 bp; 16 of 200 random Addgene plasmids carry it exactly (4 more with one substitution).",
       "functional_claims": []
     },
     {
@@ -7386,7 +7558,7 @@
       "slug": "f1_ori",
       "feature_type": "rep_origin",
       "kind": "dna",
-      "source_accession": "GenBank:KT033769",
+      "source_accession": "GenBank:V00606",
       "so_term": "SO:0000296",
       "so_name": "origin_of_replication",
       "synonyms": [
@@ -7395,7 +7567,95 @@
         "f1 ori"
       ],
       "collections": [],
-      "description": "",
+      "description": "f1 ori: the origin of replication of filamentous phage f1, as vectors carry it: the last 13 bp of gene IV and 443 bp of the 508 nt intergenic region, holding the morphogenetic (packaging) signal and the functional origin for plus- and minus-strand synthesis. Dotto & Zinder 1983 localise the packaging signal 'within a sequence of less than 60 nucleotides of almost perfect palindromic symmetry at the gene IV/IG border'; Dotto et al. 1984 define the functional origin as a ~40 nt core and a 100 nt secondary region needed for plus-strand initiation. Until 2026-12 the part held the pW1336 vector form (five differences); the commonest vector form is the pBluescript one (one difference), now the parts f1 ori (pW1336) and f1 ori (pBluescript).",
+      "length": 456,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Dotto GP, Zinder ND",
+          "title": "The morphogenetic signal of bacteriophage f1.",
+          "journal": "Virology. 1983;130:252-6",
+          "pmid": "6636540",
+          "doi": "10.1016/0042-6822(83)90136-8",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6636540/"
+        },
+        {
+          "authors": "Dotto GP, Horiuchi K, Zinder ND",
+          "title": "The functional origin of bacteriophage f1 DNA replication. Its signals and domains.",
+          "journal": "J Mol Biol. 1984;172:507-21",
+          "pmid": "6607361",
+          "doi": "10.1016/s0022-2836(84)80020-0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6607361/"
+        },
+        {
+          "authors": "Dotto GP, Zinder ND",
+          "title": "Increased intracellular concentration of an initiator protein markedly reduces the minimal sequence required for initiation of DNA synthesis.",
+          "journal": "Proc Natl Acad Sci U S A. 1984;81:1336-40",
+          "pmid": "6324185",
+          "doi": "10.1073/pnas.81.5.1336",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6324185/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "V00606 (bacteriophage f1 genome) 5488..5943, identical over 456 bp; also J02448. Every vector copy in 200 random Addgene plasmids starts at f1 5488.",
+      "functional_claims": []
+    },
+    {
+      "name": "f1 ori (pBluescript)",
+      "slug": "f1_ori_pBluescript",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "synonyms": [],
+      "collections": [],
+      "description": "f1 ori (pBluescript): the f1 origin of the pBluescript phagemids (Short et al. 1988), phage f1 5488..5943 with one change (5934 T>C); the commonest f1 origin form across labs.",
+      "length": 456,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Short JM, Fernandez JM, Sorge JA, Huse WD",
+          "title": "Lambda ZAP: a bacteriophage lambda expression vector with in vivo excision properties.",
+          "journal": "Nucleic Acids Res. 1988;16:7583-600",
+          "pmid": "2970625",
+          "doi": "10.1093/nar/16.15.7583",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2970625/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "X52328 (pBluescript II SK(+)) complement(3..458), identical over 456 bp; also X52327 (KS+). 57 of 200 random Addgene plasmids carry it exactly.",
+      "functional_claims": []
+    },
+    {
+      "name": "f1 ori (pW1336)",
+      "slug": "f1_ori_pW1336",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "synonyms": [],
+      "collections": [],
+      "description": "f1 ori (pW1336): the f1 origin form of the pW1336-type vectors, which differs from phage f1 (V00606 5488..5943) at five positions, two of them (V00606 5704, 5830) M13's bases; 14 of 200 random Addgene plasmids carry it. Until 2026-12 it was the catalog's f1 ori.",
       "length": 456,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -7417,7 +7677,7 @@
         1
       ],
       "sourced": true,
-      "sequence_source": "KT033769 (cloning vector pW1336; Barrett et al. 2015) 1509..1964, identical over 456 bp; the oldest of 39 exact deposits. The part read A at position 312 until 2026-11, a form no deposit carries; it now reads C as these deposits do. It differs from the M13 genome (V00604 5488..5943) at part positions 78, 333 and 382, and from pBluescript II SK(+) (X52328) at six positions.",
+      "sequence_source": "KT033769 (cloning vector pW1336; Barrett et al. 2015) 1509..1964, identical over 456 bp; the oldest of 39 exact deposits.",
       "functional_claims": []
     },
     {
@@ -10987,8 +11247,89 @@
         "U6 promoter"
       ],
       "collections": [],
-      "description": "",
-      "length": 257,
+      "description": "hU6: the human U6 snRNA (RNU6-1) gene promoter, the 249 bp up to the transcription start (-249 to -1), an RNA polymerase III promoter with the distal element (octamer), the proximal sequence element and a TATA box. Kunkel & Pederson 1988 map 'a control element lying between 67 and 43 bp upstream' and 'a dominant control element between 245 and 149 bp upstream of the transcription start site'; Kunkel et al. 1986 place the TATA box 26-29 nt upstream. Until 2026-12 the part was M14486 65..321, which stops 7 bp short of the start; the pX330 CRISPR vectors carry a one-base variant, the part hU6 (pX330).",
+      "length": 249,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "octamer motif",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000165",
+          "so_name": "enhancer",
+          "start": 28,
+          "end": 36,
+          "strand": 1,
+          "citations": [
+            2
+          ]
+        },
+        {
+          "label": "PSE",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000167",
+          "so_name": "promoter",
+          "start": 183,
+          "end": 203,
+          "strand": 1,
+          "citations": [
+            2
+          ]
+        },
+        {
+          "label": "TATA box",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000174",
+          "so_name": "TATA_box",
+          "start": 218,
+          "end": 227,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Kunkel GR, Maser RL, Calvet JP, Pederson T",
+          "title": "U6 small nuclear RNA is transcribed by RNA polymerase III.",
+          "journal": "Proc Natl Acad Sci U S A. 1986;83:8575-9",
+          "pmid": "3464970",
+          "doi": "10.1073/pnas.83.22.8575",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3464970/"
+        },
+        {
+          "authors": "Kunkel GR, Pederson T",
+          "title": "Upstream elements required for efficient transcription of a human U6 RNA gene resemble those of U1 and U2 genes even though a different polymerase is used.",
+          "journal": "Genes Dev. 1988;2:196-204",
+          "pmid": "3360322",
+          "doi": "10.1101/gad.2.2.196",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3360322/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "M14486 (human U6 snRNA gene; Kunkel et al. 1988) 80..328, identical over 249 bp, ending one base before the snRNA start (329); also human genomic clone AC009292. 8 of 200 random Addgene plasmids carry it exactly.",
+      "functional_claims": []
+    },
+    {
+      "name": "hU6 (pX330)",
+      "slug": "hU6_pX330",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "synonyms": [],
+      "collections": [],
+      "description": "hU6 (pX330): the human U6 promoter as pX330 and its derivative CRISPR vectors carry it, M14486 80..328 with one change (A to G at -183).",
+      "length": 249,
       "protein_length_aa": null,
       "regulated_by": [],
       "regulates": [],
@@ -10999,7 +11340,7 @@
         {
           "authors": "Kunkel GR, Pederson T",
           "title": "Upstream elements required for efficient transcription of a human U6 RNA gene resemble those of U1 and U2 genes even though a different polymerase is used.",
-          "journal": "Genes Dev. 1988;2(2):196-204",
+          "journal": "Genes Dev. 1988;2:196-204",
           "pmid": "3360322",
           "doi": "10.1101/gad.2.2.196",
           "url": "https://pubmed.ncbi.nlm.nih.gov/3360322/"
@@ -11009,7 +11350,7 @@
         1
       ],
       "sourced": true,
-      "sequence_source": "M14486 (Human small nuclear RNA gene sequence; Kunkel et al. 1988) 65..321, identical over 257 bp. X07425 (Kunkel et al. 1988), the older U6 record, holds one base more within this span.",
+      "sequence_source": "Addgene 42230 (pX330) 7..255, identical over 249 bp; the oldest exact GenBank deposit is KJ175229 72..320 (2014). 6 of 200 random Addgene plasmids carry it exactly (pX330/pX458-type CRISPR vectors).",
       "functional_claims": []
     },
     {
