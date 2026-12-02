@@ -1,5 +1,8 @@
-LOCUS       hU6                      257 bp    DNA              UNK 01-JAN-1980
-DEFINITION  hU6.
+LOCUS       hU6                      249 bp    DNA              UNK 01-JAN-1980
+DEFINITION  hU6: the human U6 snRNA (RNU6-1) gene promoter, the 249 bp up to the
+            transcription start (-249 to -1), an RNA polymerase III promoter
+            with the distal element (octamer), the proximal sequence element and
+            a TATA box..
 ACCESSION   hU6
 VERSION     hU6
 KEYWORDS    .
@@ -7,18 +10,24 @@ SOURCE      .
   ORGANISM  .
             .
 REFERENCE   1
+  AUTHORS   Kunkel GR, Maser RL, Calvet JP, Pederson T
+  TITLE     U6 small nuclear RNA is transcribed by RNA polymerase III.
+  JOURNAL   Proc Natl Acad Sci U S A. 1986;83:8575-9
+   PUBMED   3464970
+  REMARK    doi:10.1073/pnas.83.22.8575
+REFERENCE   2
   AUTHORS   Kunkel GR, Pederson T
   TITLE     Upstream elements required for efficient transcription of a human U6
             RNA gene resemble those of U1 and U2 genes even though a different
             polymerase is used.
-  JOURNAL   Genes Dev. 1988;2(2):196-204
+  JOURNAL   Genes Dev. 1988;2:196-204
    PUBMED   3360322
   REMARK    doi:10.1101/gad.2.2.196
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/hU6
             Catalog status: candidate, sourced
 FEATURES             Location/Qualifiers
-     promoter        1..257
+     promoter        1..249
                      /label="hU6"
                      /synonym="hU6"
                      /synonym="hU6_promoter"
@@ -26,10 +35,47 @@ FEATURES             Location/Qualifiers
                      /db_xref="SO:0000167"
                      /db_xref="GenBank:M14486"
                      /citation=[1]
+                     /citation=[2]
+                     /note="hU6: the human U6 snRNA (RNU6-1) gene promoter, the
+                     249 bp up to the transcription start (-249 to -1), an RNA
+                     polymerase III promoter with the distal element (octamer),
+                     the proximal sequence element and a TATA box. Kunkel &
+                     Pederson 1988 map 'a control element lying between 67 and
+                     43 bp upstream' and 'a dominant control element between 245
+                     and 149 bp upstream of the transcription start site';
+                     Kunkel et al. 1986 place the TATA box 26-29 nt upstream.
+                     Until 2026-12 the part was M14486 65..321, which stops 7 bp
+                     short of the start; the pX330 CRISPR vectors carry a
+                     one-base variant, the part hU6 (pX330)."
+     regulatory      29..36
+                     /label="octamer motif"
+                     /parent="hU6"
+                     /regulatory_class="enhancer"
+                     /note="Octamer motif of the distal sequence element (M14486
+                     108..115, as the record annotates it)."
+                     /citation=[2]
+                     /db_xref="SO:0000165"
+     regulatory      184..203
+                     /label="PSE"
+                     /parent="hU6"
+                     /regulatory_class="promoter"
+                     /note="Proximal sequence element (M14486 263..282, as the
+                     record annotates it)."
+                     /citation=[2]
+                     /db_xref="SO:0000167"
+     regulatory      219..227
+                     /label="TATA box"
+                     /parent="hU6"
+                     /regulatory_class="TATA_box"
+                     /note="TATA box (M14486 298..306, as the record annotates
+                     it), 26-29 nt upstream of the transcription start (Kunkel
+                     et al. 1986)."
+                     /citation=[1]
+                     /db_xref="SO:0000174"
 ORIGIN
-        1 aaggtcgggc aggaagaggg cctatttccc atgattcctt catatttgca tatacgatac
-       61 aaggctgtta gagagataat tagaattaat ttgactgtaa acacaaagat attagtacaa
-      121 aatacgtgac gtagaaagta ataatttctt gggtagtttg cagttttaaa attatgtttt
-      181 aaaatggact atcatatgct taccgtaact tgaaagtatt tcgatttctt ggctttatat
-      241 atcttgtgga aaggacg
+        1 gagggcctat ttcccatgat tccttcatat ttgcatatac gatacaaggc tgttagagag
+       61 ataattagaa ttaatttgac tgtaaacaca aagatattag tacaaaatac gtgacgtaga
+      121 aagtaataat ttcttgggta gtttgcagtt ttaaaattat gttttaaaat ggactatcat
+      181 atgcttaccg taacttgaaa gtatttcgat ttcttggctt tatatatctt gtggaaagga
+      241 cgaaacacc
 //
