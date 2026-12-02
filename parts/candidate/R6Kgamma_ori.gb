@@ -1,8 +1,9 @@
 LOCUS       R6Kgamma_ori             389 bp    DNA              UNK 01-JAN-1980
-DEFINITION  The R6K gamma origin of replication: the 389 bp segment from base 1
-            of the sequenced autonomously replicating R6K segment, carrying the
-            seven 22-bp pi iterons; replicates only where the R6K pi protein
-            (pir) is supplied in trans..
+DEFINITION  The R6K gamma origin of replication, complete: the 106-bp origin
+            enhancer, which carries DnaA box 1, and the 277-bp HindIII-BglII
+            core, which carries the A+T-rich region, the seven 22-bp pi-binding
+            iterons and DnaA box 2 (Wu et al. 1992). Replicates only where the
+            R6K pi protein (pir) is supplied in trans..
 ACCESSION   R6Kgamma_ori
 VERSION     R6Kgamma_ori
 KEYWORDS    .
@@ -24,6 +25,22 @@ REFERENCE   2
   JOURNAL   Proc Natl Acad Sci U S A. 1985;82(5):1480-4
    PUBMED   3883361
   REMARK    doi:10.1073/pnas.82.5.1480
+REFERENCE   3
+  AUTHORS   Wu F, Goldberg I, Filutowicz M
+  TITLE     Roles of a 106-bp origin enhancer and Escherichia coli DnaA protein
+            in replication of plasmid R6K.
+  JOURNAL   Nucleic Acids Res. 1992;20(4):811-817
+   PUBMED   1627205
+  REMARK    doi:10.1093/nar/20.4.811
+REFERENCE   4
+  AUTHORS   Kelley WL, Patel I, Bastia D
+  TITLE     Structural and functional analysis of a replication enhancer:
+            separation of the enhancer activity from origin function by
+            mutational dissection of the replication origin gamma of plasmid
+            R6K.
+  JOURNAL   Proc Natl Acad Sci USA. 1992;89(11):5078-5082
+   PUBMED   1594615
+  REMARK    doi:10.1073/pnas.89.11.5078
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/R6Kgamma_ori
             Catalog status: candidate, sourced
@@ -33,16 +50,121 @@ FEATURES             Location/Qualifiers
                      /synonym="R6Kgamma ori"
                      /synonym="R6K gamma ori"
                      /synonym="R6K γ ori"
-                     /note="The R6K gamma origin of replication: the 389 bp
-                     segment from base 1 of the sequenced autonomously
-                     replicating R6K segment, carrying the seven 22-bp pi
-                     iterons; replicates only where the R6K pi protein (pir) is
-                     supplied in trans."
+                     /note="The R6K gamma origin of replication, complete: the
+                     106-bp origin enhancer, which carries DnaA box 1, and the
+                     277-bp HindIII-BglII core, which carries the A+T-rich
+                     region, the seven 22-bp pi-binding iterons and DnaA box 2
+                     (Wu et al. 1992). Replicates only where the R6K pi protein
+                     (pir) is supplied in trans. The core alone can replicate
+                     only when wild-type pi is low or a copy-up pi mutant is
+                     supplied, and it is not stably maintained; the enhancer is
+                     part of the working origin. The part is the reverse
+                     complement of V00320 1..389; the core is M11000 1..277."
                      /db_xref="SO:0000296"
                      /db_xref="GenBank:LT827129"
                      /db_xref="GenBank:V00320"
                      /citation=[1]
                      /citation=[2]
+     rep_origin      complement(5..281)
+                     /label="core origin"
+                     /parent="R6Kgamma ori"
+                     /note="The 277-bp HindIII-BglII core segment (M11000
+                     1..277), common to the R6K alpha, gamma and beta origins;
+                     it carries DnaA box 2, which cannot be deleted without
+                     preventing replication (Wu et al. 1992)."
+                     /citation=[3]
+                     /citation=[2]
+                     /db_xref="SO:0000296"
+     protein_bind    complement(25..33)
+                     /label="DnaA box 2"
+                     /parent="R6Kgamma ori"
+                     /note="DnaA box 2, CTATCAACA, just after the seventh iteron
+                     (M11000 249..257); required for replication (Wu et al.
+                     1992)."
+                     /citation=[3]
+                     /db_xref="SO:0000410"
+     protein_bind    complement(34..55)
+                     /label="pi iteron 7"
+                     /parent="R6Kgamma ori"
+                     /note="22-bp direct repeat 7 of 7, bound by the R6K
+                     initiator protein pi (McEachern et al. 1985, M11000
+                     227..248)."
+                     /citation=[2]
+                     /db_xref="SO:0000410"
+     protein_bind    complement(56..77)
+                     /label="pi iteron 6"
+                     /parent="R6Kgamma ori"
+                     /note="22-bp direct repeat 6 of 7, bound by the R6K
+                     initiator protein pi (McEachern et al. 1985, M11000
+                     205..226)."
+                     /citation=[2]
+                     /db_xref="SO:0000410"
+     protein_bind    complement(78..99)
+                     /label="pi iteron 5"
+                     /parent="R6Kgamma ori"
+                     /note="22-bp direct repeat 5 of 7, bound by the R6K
+                     initiator protein pi (McEachern et al. 1985, M11000
+                     183..204)."
+                     /citation=[2]
+                     /db_xref="SO:0000410"
+     protein_bind    complement(100..121)
+                     /label="pi iteron 4"
+                     /parent="R6Kgamma ori"
+                     /note="22-bp direct repeat 4 of 7, bound by the R6K
+                     initiator protein pi (McEachern et al. 1985, M11000
+                     161..182)."
+                     /citation=[2]
+                     /db_xref="SO:0000410"
+     protein_bind    complement(122..143)
+                     /label="pi iteron 3"
+                     /parent="R6Kgamma ori"
+                     /note="22-bp direct repeat 3 of 7, bound by the R6K
+                     initiator protein pi (McEachern et al. 1985, M11000
+                     139..160)."
+                     /citation=[2]
+                     /db_xref="SO:0000410"
+     protein_bind    complement(144..165)
+                     /label="pi iteron 2"
+                     /parent="R6Kgamma ori"
+                     /note="22-bp direct repeat 2 of 7, bound by the R6K
+                     initiator protein pi (McEachern et al. 1985, M11000
+                     117..138)."
+                     /citation=[2]
+                     /db_xref="SO:0000410"
+     protein_bind    complement(166..187)
+                     /label="pi iteron 1"
+                     /parent="R6Kgamma ori"
+                     /note="22-bp direct repeat 1 of 7, bound by the R6K
+                     initiator protein pi (McEachern et al. 1985, M11000
+                     95..116)."
+                     /citation=[2]
+                     /db_xref="SO:0000410"
+     misc_feature    complement(189..281)
+                     /label="A+T-rich region"
+                     /parent="R6Kgamma ori"
+                     /note="The A+T-rich region at the core's left end
+                     (coordinates 1 to 93), adjacent to the iterons; deleting it
+                     abolishes origin and enhancer function (Kelley et al.
+                     1992)."
+                     /citation=[4]
+                     /db_xref="SO:0000110"
+     regulatory      complement(282..387)
+                     /label="origin enhancer"
+                     /parent="R6Kgamma ori"
+                     /note="The 106-bp origin enhancer immediately to the left
+                     of the core, carrying DnaA box 1 (Wu et al. 1992). Its
+                     outer end is certain to a few bases only: the EcoRI site Wu
+                     et al. number -106 is artificial."
+                     /citation=[3]
+                     /db_xref="SO:0000165"
+                     /regulatory_class="enhancer"
+     protein_bind    complement(297..305)
+                     /label="DnaA box 1"
+                     /parent="R6Kgamma ori"
+                     /note="DnaA box 1, TTGTCCACA, in the origin enhancer (Wu et
+                     al. 1992, -24 to -16 of the core)."
+                     /citation=[3]
+                     /db_xref="SO:0000410"
 ORIGIN
         1 gatctgaaga tcagcagttc aacctgttga tagtacgtac taagctctca tgtttcacgt
        61 actaagctct catgtttaac gtactaagct ctcatgttta acgaactaaa ccctcatggc
