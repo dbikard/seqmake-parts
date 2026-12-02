@@ -74,7 +74,6 @@ MIN_DNA_BP = 20
 ALLOW_SHORT = {
     "B0034 RBS": "12 bp iGEM RBS (BBa_B0034); an RBS is this short",
     "B0030 RBS": "15 bp iGEM RBS (BBa_B0030); an RBS is this short",
-    "lacO": "17 bp core of the lac operator O1 (Gilbert & Maxam 1973 publish 24 bp); an operator is this short",
     "I-SceI site": "18 bp homing-endonuclease recognition site",
     "tetO": "19 bp tet operator of the pRAB vectors (JN635500); an operator is this short",
     "tetO1": "19 bp Tn10 tet operator O1 (J01830 1551-1569); an operator is this short",
@@ -378,10 +377,7 @@ def check_terminator_strand(parts: list[dict]) -> list[str]:
 
 
 # Operator sub-features not yet derived from their canonical part, with why.
-ALLOW_OPERATOR: dict[tuple[str, str], str] = {
-    ("PT5/lacO", "lac operator"): "pending the canonical lac operator definition (David, 2026-12-02)",
-    ("Ptac", "lac operator"): "pending the canonical lac operator definition (David, 2026-12-02)",
-}
+ALLOW_OPERATOR: dict[tuple[str, str], str] = {}
 _TOKENS = re.compile(r"\s*\(([^()]*)\)\s*$")
 
 
