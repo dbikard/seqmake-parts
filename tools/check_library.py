@@ -77,6 +77,8 @@ ALLOW_SHORT = {
     "lacO": "17 bp core of the lac operator O1 (Gilbert & Maxam 1973 publish 24 bp); an operator is this short",
     "I-SceI site": "18 bp homing-endonuclease recognition site",
     "tetO": "19 bp tet operator of the pRAB vectors (JN635500); an operator is this short",
+    "tetO1": "19 bp Tn10 tet operator O1 (J01830 1551-1569); an operator is this short",
+    "tetO2": "19 bp Tn10 tet operator O2 (J01830 1581-1599); an operator is this short",
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
@@ -171,10 +173,13 @@ def check_names(parts: list[dict]) -> list[str]:
 
 def _declared(a: dict, b: dict) -> bool:
     """Either part's main feature links the other by name, synonym or slug,
-    or both are declared variants of the same part."""
+    both are declared variants of the same part, or one links the part the
+    other is a declared variant of (a promoter declaring tetO1 accounts for
+    tetO, a variant of tetO1)."""
     return bool(a["links"] & (b["names"] | {b["slug"].lower()})) \
         or bool(b["links"] & (a["names"] | {a["slug"].lower()})) \
-        or bool(a["variant_of"] & b["variant_of"])
+        or bool(a["variant_of"] & b["variant_of"]) \
+        or bool(a["links"] & b["variant_of"]) or bool(b["links"] & a["variant_of"])
 
 
 def _copies(outer: dict, inner: dict) -> list[int]:
@@ -372,6 +377,54 @@ def check_terminator_strand(parts: list[dict]) -> list[str]:
     return out
 
 
+# Operator sub-features not yet derived from their canonical part, with why.
+ALLOW_OPERATOR: dict[tuple[str, str], str] = {
+    ("PT5/lacO", "lac operator"): "pending the canonical lac operator definition (David, 2026-12-02)",
+    ("Ptac", "lac operator"): "pending the canonical lac operator definition (David, 2026-12-02)",
+}
+_TOKENS = re.compile(r"\s*\(([^()]*)\)\s*$")
+
+
+def _is_operator(p: dict) -> bool:
+    q = p["main"]["qualifiers"]
+    if p["type"] != "protein_bind" or re.search(r"att[BPLR]\d?\b", p["name"]):
+        return False   # att sites carry SO:0000057 today; they are not operators
+    return "SO:0000057" in q.get("db_xref", []) or any("operator" in n for n in p["names"])
+
+
+def check_operators(parts: list[dict]) -> list[str]:
+    """An operator inside a larger part is derived from the canonical operator
+    part (David, 2026-12-02): a sub-feature named after an operator part has
+    that part's feature type and bases (either strand), or, when its name
+    carries change tokens, its length; and the parent declares it a component."""
+    ops = {n: p for p in parts if _is_operator(p) for n in p["names"]}
+    out = []
+    for p in parts:
+        for f in p["features"]:
+            q = f["qualifiers"]
+            if "parent" not in q:
+                continue
+            label = (q.get("label") or [""])[0].strip()
+            m = _TOKENS.search(label)
+            base = label[:m.start()] if m else label
+            op = ops.get(base.lower())
+            if op is None or op is p or (p["name"], label) in ALLOW_OPERATOR:
+                continue
+            got = p["seq"][f["start"]:f["end"]]
+            if f.get("strand") == -1:
+                got = got.translate(_COMP)[::-1]
+            where = f"[operator] {p['name']}: '{label}' [{f['start']},{f['end']})"
+            if f["type"] != op["type"]:
+                out.append(f"{where} is typed {f['type']}, its operator part {op['name']} {op['type']}")
+            if m is None and got != op["seq"]:
+                out.append(f"{where} is not a copy of the part {op['name']} ({op['seq']}) on its strand")
+            if m is not None and (len(got) != len(op["seq"]) or got == op["seq"]):
+                out.append(f"{where} names changes but is not a same-length variant of {op['name']}")
+            if not ({n for n in op["names"]} & p["links"]):
+                out.append(f"{where}: {p['name']} does not declare {op['name']} as a component")
+    return out
+
+
 def check_subfeatures(parts: list[dict]) -> list[str]:
     out = []
     for p in parts:
@@ -528,7 +581,7 @@ def findings(root: Path = ROOT) -> list[str]:
     return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
             + check_status(parts) + check_sources(parts) + check_name_tokens(parts)
-            + check_terminator_strand(parts) + check_retired(root))
+            + check_terminator_strand(parts) + check_operators(parts) + check_retired(root))
 
 
 def main() -> int:

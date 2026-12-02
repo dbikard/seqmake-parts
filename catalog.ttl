@@ -1714,7 +1714,7 @@ part:PuroR a sbol:Component ;
 
 part:Pxyl_tet a sbol:Component ;
     rdfs:label "Pxyl/tet" ;
-    dcterms:description "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two Tn10 tet operators (the O2/O1 tandem) - one in the -35/-10 spacer and one downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1)." ;
+    dcterms:description "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1)." ;
     dcterms:references pubmed:21921101,
         pubmed:2835235,
         pubmed:3086838,
@@ -2210,6 +2210,13 @@ part:TRE3GV a sbol:Component ;
     dcterms:references pubmed:30427676 ;
     dcterms:title "TRE3GV" ;
     sbol:displayId "TRE3GV" ;
+    sbol:hasFeature part:TRE3GV_feature_0,
+        part:TRE3GV_feature_1,
+        part:TRE3GV_feature_2,
+        part:TRE3GV_feature_3,
+        part:TRE3GV_feature_4,
+        part:TRE3GV_feature_5,
+        part:TRE3GV_feature_6 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:TRE3GV_sequence ;
     sbol:role so:0000167 ;
@@ -9558,7 +9565,7 @@ part:PLtetO-1_feature_2 a sbol:SequenceFeature ;
     dcterms:references pubmed:2835082,
         pubmed:8153629,
         pubmed:9092630 ;
-    dcterms:title "tetO2 operator (proximal)" ;
+    dcterms:title "tetO2" ;
     sbol:displayId "PLtetO-1_feature_2" ;
     sbol:hasLocation part:PLtetO-1_feature_2_range ;
     sbol:role so:0000057 .
@@ -10794,7 +10801,7 @@ part:PtetR_pIMAY_feature_0_range a sbol:Range ;
 
 part:PtetR_pIMAY_feature_1_range a sbol:Range ;
     sbol:end 44 ;
-    sbol:orientation sbol:inline ;
+    sbol:orientation sbol:reverseComplement ;
     sbol:sequence part:PtetR_pIMAY_sequence ;
     sbol:start 26 .
 
@@ -11133,7 +11140,7 @@ part:Pxyl_tet_claim_regulation a cat:FunctionalClaim ;
     cat:crossChecked false ;
     cat:inducer "anhydrotetracycline (aTc)" ;
     cat:regulation "inducible" ;
-    cat:sourceQuote "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two Tn10 tet operators (the O2/O1 tandem) - one in the -35/-10 spacer and one downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1)." ;
+    cat:sourceQuote "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1)." ;
     cat:sourceQuoteFrom "catalog-doc" .
 
 part:Pxyl_tet_claim_regulation_provenance a prov:Activity ;
@@ -11176,10 +11183,10 @@ part:Pxyl_tet_core_feature_0_range a sbol:Range ;
     sbol:start 1 .
 
 part:Pxyl_tet_core_feature_1_range a sbol:Range ;
-    sbol:end 23 ;
+    sbol:end 24 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:Pxyl_tet_core_sequence ;
-    sbol:start 5 .
+    sbol:start 6 .
 
 part:Pxyl_tet_core_feature_2 a sbol:SequenceFeature ;
     dcterms:references pubmed:21921101 ;
@@ -11224,16 +11231,16 @@ part:Pxyl_tet_core_t24c_feature_0_range a sbol:Range ;
 part:Pxyl_tet_core_t24c_feature_1 a sbol:SequenceFeature ;
     dcterms:references pubmed:21921101,
         pubmed:2835235 ;
-    dcterms:title "tetO1" ;
+    dcterms:title "tetO1 (t19c)" ;
     sbol:displayId "Pxyl_tet_core_t24c_feature_1" ;
     sbol:hasLocation part:Pxyl_tet_core_t24c_feature_1_range ;
     sbol:role so:0000057 .
 
 part:Pxyl_tet_core_t24c_feature_1_range a sbol:Range ;
-    sbol:end 23 ;
+    sbol:end 24 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:Pxyl_tet_core_t24c_sequence ;
-    sbol:start 5 .
+    sbol:start 6 .
 
 part:Pxyl_tet_core_t24c_feature_2 a sbol:SequenceFeature ;
     dcterms:references pubmed:21921101 ;
@@ -11271,10 +11278,10 @@ part:Pxyl_tet_feature_1 a sbol:SequenceFeature ;
     sbol:role so:0000057 .
 
 part:Pxyl_tet_feature_1_range a sbol:Range ;
-    sbol:end 23 ;
+    sbol:end 24 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:Pxyl_tet_sequence ;
-    sbol:start 5 .
+    sbol:start 6 .
 
 part:Pxyl_tet_feature_2 a sbol:SequenceFeature ;
     dcterms:references pubmed:21921101 ;
@@ -11306,7 +11313,7 @@ part:Pxyl_tet_feature_4 a sbol:SequenceFeature ;
     dcterms:references pubmed:21921101,
         pubmed:2835235,
         pubmed:3086838 ;
-    dcterms:title "tetO2" ;
+    dcterms:title "tetO" ;
     sbol:displayId "Pxyl_tet_feature_4" ;
     sbol:hasLocation part:Pxyl_tet_feature_4_range ;
     sbol:role so:0000057 .
@@ -14433,11 +14440,89 @@ part:TEV_site_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:TRE3GV_sequence a sbol:Sequence ;
-    sbol:displayId "TRE3GV_sequence" ;
-    sbol:elements "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGAAGAGTTTACTCCCTATCAGTGATAGAGAACGTATGCAGACTTTACTCCCTATCAGTGATAGAGAACGTATAAGGAGTTTACTCCCTATCAGTGATAGAGAACGTATGACCAGTTTACTCCCTATCAGTGATAGAGAACGTATCTACAGTTTACTCCCTATCAGTGATAGAGAACGTATATCCAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGCGCCTATAAAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCCTGGAGCAATTCCACAACACTTTTGTCTTATACTT" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:TRE3GV_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3GV_feature_0" ;
+    sbol:hasLocation part:TRE3GV_feature_0_range ;
+    sbol:role so:0000057 .
+
+part:TRE3GV_feature_0_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3GV_sequence ;
+    sbol:start 9 .
+
+part:TRE3GV_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3GV_feature_1" ;
+    sbol:hasLocation part:TRE3GV_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:TRE3GV_feature_1_range a sbol:Range ;
+    sbol:end 63 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3GV_sequence ;
+    sbol:start 45 .
+
+part:TRE3GV_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3GV_feature_2" ;
+    sbol:hasLocation part:TRE3GV_feature_2_range ;
+    sbol:role so:0000057 .
+
+part:TRE3GV_feature_2_range a sbol:Range ;
+    sbol:end 99 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3GV_sequence ;
+    sbol:start 81 .
+
+part:TRE3GV_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3GV_feature_3" ;
+    sbol:hasLocation part:TRE3GV_feature_3_range ;
+    sbol:role so:0000057 .
+
+part:TRE3GV_feature_3_range a sbol:Range ;
+    sbol:end 135 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3GV_sequence ;
+    sbol:start 117 .
+
+part:TRE3GV_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3GV_feature_4" ;
+    sbol:hasLocation part:TRE3GV_feature_4_range ;
+    sbol:role so:0000057 .
+
+part:TRE3GV_feature_4_range a sbol:Range ;
+    sbol:end 171 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3GV_sequence ;
+    sbol:start 153 .
+
+part:TRE3GV_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3GV_feature_5" ;
+    sbol:hasLocation part:TRE3GV_feature_5_range ;
+    sbol:role so:0000057 .
+
+part:TRE3GV_feature_5_range a sbol:Range ;
+    sbol:end 207 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3GV_sequence ;
+    sbol:start 189 .
+
+part:TRE3GV_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3GV_feature_6" ;
+    sbol:hasLocation part:TRE3GV_feature_6_range ;
+    sbol:role so:0000057 .
+
+part:TRE3GV_feature_6_range a sbol:Range ;
+    sbol:end 243 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3GV_sequence ;
+    sbol:start 225 .
 
 part:TRP1_sequence a sbol:Sequence ;
     sbol:displayId "TRP1_sequence" ;
@@ -18919,6 +19004,94 @@ part:tL3_feature_1_range a sbol:Range ;
     sbol:sequence part:tL3_sequence ;
     sbol:start 82 .
 
+part:tetO1 a sbol:Component ;
+    rdfs:label "tetO1" ;
+    dcterms:description "tetO1: the Tn10 tet operator O1, a 19 bp TetR binding site, the region of dyad symmetry at bp 93-111 of Bertrand et al. 1983 (Fig. 2), which fills the -35/-10 spacer of the tetA promoter. Bound TetR represses PtetA and, from O1, turns off the divergent PR completely (Meier et al. 1988). Recognised by TetR about two-fold less tightly than O2 (Wissmann et al. 1986)." ;
+    dcterms:references pubmed:2835235,
+        pubmed:3086838,
+        pubmed:6311683 ;
+    dcterms:title "tetO1" ;
+    sbol:displayId "tetO1" ;
+    sbol:hasFeature part:tetO1_regulated_region,
+        part:tetO1_sub_tetR ;
+    sbol:hasInteraction part:tetO1_interaction_tetR ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tetO1_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01830> ;
+    skos:altLabel "Tn10 tet operator O1",
+        "tet operator O1" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:tetR ;
+    cat:slug "tetO1" ;
+    cat:sourceAccession "GenBank:J01830" .
+
+part:tetO1_interaction_tetR a sbol:Interaction ;
+    sbol:displayId "tetO1_interaction_tetR" ;
+    sbol:hasParticipation part:tetO1_interaction_tetR_p_agent,
+        part:tetO1_interaction_tetR_p_target ;
+    sbol:type sbo:0000169 .
+
+part:tetO1_interaction_tetR_p_agent a sbol:Participation ;
+    sbol:participant part:tetO1_sub_tetR ;
+    sbol:role sbo:0000020 .
+
+part:tetO1_interaction_tetR_p_target a sbol:Participation ;
+    sbol:participant part:tetO1_regulated_region ;
+    sbol:role sbo:0000642 .
+
+part:tetO1_sequence a sbol:Sequence ;
+    sbol:displayId "tetO1_sequence" ;
+    sbol:elements "ACTCTATCATTGATAGAGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:tetO2 a sbol:Component ;
+    rdfs:label "tetO2" ;
+    dcterms:description "tetO2: the Tn10 tet operator O2, a 19 bp non-palindromic TetR binding site, the second region of dyad symmetry of the Tn10 tet control region (Bertrand et al. 1983), over the divergent tetR promoter. TetR binds it about two-fold more tightly than O1 (Wissmann et al. 1986); bound at O2 it represses tetA but barely reduces tetR expression (Meier et al. 1988). Two copies of it make PLtetO-1 TetR-repressible." ;
+    dcterms:references pubmed:2835235,
+        pubmed:3086838,
+        pubmed:6311683 ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "tetO2" ;
+    sbol:hasFeature part:tetO2_regulated_region,
+        part:tetO2_sub_tetR ;
+    sbol:hasInteraction part:tetO2_interaction_tetR ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tetO2_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01830> ;
+    skos:altLabel "Tn10 tet operator O2",
+        "tet operator O2" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulatedBy part:tetR ;
+    cat:slug "tetO2" ;
+    cat:sourceAccession "GenBank:J01830" .
+
+part:tetO2_interaction_tetR a sbol:Interaction ;
+    sbol:displayId "tetO2_interaction_tetR" ;
+    sbol:hasParticipation part:tetO2_interaction_tetR_p_agent,
+        part:tetO2_interaction_tetR_p_target ;
+    sbol:type sbo:0000169 .
+
+part:tetO2_interaction_tetR_p_agent a sbol:Participation ;
+    sbol:participant part:tetO2_sub_tetR ;
+    sbol:role sbo:0000020 .
+
+part:tetO2_interaction_tetR_p_target a sbol:Participation ;
+    sbol:participant part:tetO2_regulated_region ;
+    sbol:role sbo:0000642 .
+
+part:tetO2_sequence a sbol:Sequence ;
+    sbol:displayId "tetO2_sequence" ;
+    sbol:elements "TCCCTATCAGTGATAGAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:tetO_sequence a sbol:Sequence ;
     sbol:displayId "tetO_sequence" ;
     sbol:elements "TCTCTATCATTGATAGAGT" ;
@@ -19502,7 +19675,7 @@ part:PLtetO-1_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:2835082,
         pubmed:8153629,
         pubmed:9092630 ;
-    dcterms:title "tetO2 operator" ;
+    dcterms:title "tetO2" ;
     sbol:displayId "PLtetO-1_feature_0" ;
     sbol:hasLocation part:PLtetO-1_feature_0_range ;
     sbol:role so:0000057 .
@@ -19898,6 +20071,22 @@ part:sopA_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:tetO1_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "tetO1_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:tetO1_sub_tetR a sbol:SubComponent ;
+    sbol:displayId "tetO1_sub_tetR" ;
+    sbol:instanceOf part:tetR .
+
+part:tetO2_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "tetO2_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:tetO2_sub_tetR a sbol:SubComponent ;
+    sbol:displayId "tetO2_sub_tetR" ;
+    sbol:instanceOf part:tetR .
+
 part:tetR_sequence a sbol:Sequence ;
     sbol:displayId "tetR_sequence" ;
     sbol:elements "MMSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGS" ;
@@ -20217,6 +20406,12 @@ part:lambda_attP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TRE3GV_sequence a sbol:Sequence ;
+    sbol:displayId "TRE3GV_sequence" ;
+    sbol:elements "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGAAGAGTTTACTCCCTATCAGTGATAGAGAACGTATGCAGACTTTACTCCCTATCAGTGATAGAGAACGTATAAGGAGTTTACTCCCTATCAGTGATAGAGAACGTATGACCAGTTTACTCCCTATCAGTGATAGAGAACGTATCTACAGTTTACTCCCTATCAGTGATAGAGAACGTATATCCAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGCGCCTATAAAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCCTGGAGCAATTCCACAACACTTTTGTCTTATACTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:bla_sequence a sbol:Sequence ;
     sbol:displayId "bla_sequence" ;
     sbol:elements "MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRVDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPAAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW" ;
@@ -20228,30 +20423,6 @@ part:rrnBT1T2_sequence a sbol:Sequence ;
     sbol:elements "CAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTGAGTAGGACAAATCCGCCGGGAGCGGATTTGAACGTTGCGAAGCAACGGCCCGGAGGGTGGCGGGCAGGACGCCCGCCATAAACTGCCAGGCATCAAATTAAGCAGAAGGCCATCCTGACGGATGGCCTTTTTGCGT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:tetR a sbol:Component ;
-    rdfs:label "tetR" ;
-    dcterms:references pubmed:10783303 ;
-    dcterms:title "tetR" ;
-    sbol:displayId "tetR" ;
-    sbol:hasFeature part:tetR_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:tetR_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9S455> ;
-    skos:altLabel "TetR",
-        "tet repressor",
-        "tetR",
-        "tetracycline repressor" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:regulates part:PLtetO-1,
-        part:PtetA,
-        part:PtetR_pIMAY,
-        part:Pxyl_tet_core ;
-    cat:slug "tetR" ;
-    cat:sourceAccession "UniProt:Q9S455" .
 
 part:186_integrase_sequence a sbol:Sequence ;
     sbol:displayId "186_integrase_sequence" ;
@@ -20334,6 +20505,32 @@ part:LEU2_sequence a sbol:Sequence ;
     sbol:elements "MSAPKKIVVLPGDHVGQEITAEAIKVLKAISDVRSNVKFDFENHLIGGAAIDATGVPLPDEALEASKKADAVLLGAVGGPKWGTGSVRPEQGLLKIRKELQLYANLRPCNFASDSLLDLSPIKPQFAKGTDFVVVRELVGGIYFGKRKEDDGDGVAWDSEQYTVPEVQRITRMAAFMALQHEPPLPIWSLDKANVLASSRLWRKTVEETIKNEFPTLKVQHQLIDSAAMILVKNPTHLNGIIITSNMFGDIISDEASVIPGSLGLLPSASLASLPDKNTAFGLYEPCHGSAPDLPKNKVNPIATILSAAMMLKLSLNLPEEGKAIEDAVKKVLDAGIRTGDLGGSNSTTEVGDAVAEEVKKILA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:tetR a sbol:Component ;
+    rdfs:label "tetR" ;
+    dcterms:references pubmed:10783303 ;
+    dcterms:title "tetR" ;
+    sbol:displayId "tetR" ;
+    sbol:hasFeature part:tetR_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tetR_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9S455> ;
+    skos:altLabel "TetR",
+        "tet repressor",
+        "tetR",
+        "tetracycline repressor" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:regulates part:PLtetO-1,
+        part:PtetA,
+        part:PtetR_pIMAY,
+        part:Pxyl_tet_core,
+        part:tetO1,
+        part:tetO2 ;
+    cat:slug "tetR" ;
+    cat:sourceAccession "UniProt:Q9S455" .
 
 part:cas9_sequence a sbol:Sequence ;
     sbol:displayId "cas9_sequence" ;
