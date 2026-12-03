@@ -146,11 +146,14 @@ CURATION = [re.compile(p, _I) for p in (
     r"\befetch\b",
 )]
 ACCESSION = re.compile(
-    r"\b(?:[A-Z]{1,2}_?\d{5,8}(?:\.\d+)?|[A-Z]{4}\d{8,}(?:\.\d+)?|"
+    r"\b(?:[A-Z]{1,2}_?\d{5,8}(?:\.\d+)?|[A-Z]{3}\d{5,7}(?:\.\d+)?|[A-Z]{4}\d{8,}(?:\.\d+)?|"
     r"[OPQ]\d[A-Z0-9]{3}\d|[A-NR-Z]\d[A-Z][A-Z0-9]{2}\d|\d[A-Z0-9]{3}_[A-Z]|"
     r"BBa_\w+|US\d{6,}\w*|WO\d{6,}\w*)\b")
-SOURCE_WORDS = re.compile(r"PMID|doi|Addgene|SEVA|iGEM|patent|Supplementary|Table|Fig", _I)
+SOURCE_WORDS = re.compile(r"PMID|doi|Addgene|SEVA|iGEM|FPbase|patent|Supplementary|Table|Fig", _I)
 SPAN = re.compile(r"\d+\s*(?:\.\.|-|–)\s*\d+")
+NUC_ACCESSION = re.compile(r"\b[A-Z]{1,2}_?\d{5,8}(?:\.\d+)?\b")
+WHOLE_RECORD = re.compile(r"BBa_|Table|Supplementary|Fig|SEQ ID|canonical|full[- ]length|"
+                          r"over (?:its |the )?full|entire", re.IGNORECASE)
 PMID = re.compile(r"PMID[:\s]*(\d{6,9})|pubmed\.ncbi\.nlm\.nih\.gov/(\d{6,9})")
 NOTE_MAX = 600
 
@@ -210,7 +213,9 @@ def check_part(rec: dict, md_text: str | None, status: str) -> list[dict]:
     if not (ACCESSION.search(src) or SOURCE_WORDS.search(src)):
         out.append(_f(slug, "sequence-source-complete", "provenance.sequence_source",
                       src or "(empty)", "names no accession, paper or registry entry"))
-    elif not SPAN.search(src) and len(rec.get("sequence") or "") > 60:
+    elif (rec.get("molecule_type") == "DNA" and len(rec.get("sequence") or "") > 60
+          and NUC_ACCESSION.search(src) and not WHOLE_RECORD.search(src)
+          and not SPAN.search(src)):
         out.append(_f(slug, "sequence-source-complete", "provenance.sequence_source",
                       src, "gives no span (coordinates) in the cited deposit"))
 

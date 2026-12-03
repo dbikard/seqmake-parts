@@ -1,0 +1,215 @@
+{
+  "criteria_version": "1.0.0",
+  "reviewer": "Claude Opus 5.5, two read-only reviewers following the REVIEW.md prompt (pilot; not applied)",
+  "date": "2026-12-03",
+  "parts_reviewed": [
+    "PCymRC",
+    "rrnBT1",
+    "6xHis",
+    "p15A",
+    "CMV",
+    "tL3",
+    "hU6",
+    "cI857"
+  ],
+  "findings": [
+    {
+      "part": "PCymRC",
+      "criterion": "no-curation-log",
+      "field": "provenance.sequence_source",
+      "current": ", fetched via tools/addgene.py",
+      "proposed": "",
+      "rationale": "Names the tool used to fetch the Addgene record, a curation step. The fact that pAJM.712 (#108513) holds the identical 90 bp stays.",
+      "severity": "minor"
+    },
+    {
+      "part": "PCymRC",
+      "criterion": "description-one-sentence",
+      "field": "description",
+      "current": "CymR-repressible synthetic promoter: a sigma70",
+      "proposed": "PCymRC, the CymR-repressible synthetic promoter of the E. coli Marionette sensor set: a sigma70",
+      "rationale": "The description gives the functional class but not the part's name or where it comes from. The rewrite adds both, taken from the record: the label PCymRC and reference [1], Meyer et al. 2018, 'Escherichia coli \"Marionette\" strains'.",
+      "severity": "minor"
+    },
+    {
+      "part": "rrnBT1",
+      "criterion": "note-concise",
+      "field": "features[0].note",
+      "current": "rrnB T1, the strong intrinsic (Rho-independent) transcription terminator from the T1-T2 terminator cluster downstream of the 5S rRNA gene in the E. coli rrnB ribosomal RNA operon; 72 bp from the canonical rrnB operon sequence J01695 (6366-6437; Brosius et al. 1981): from the base after the 5S rRNA, which the record ends at 6365, to the 3' end of the iGEM registry's T1 (BBa_B0010, 'T1 from E. coli rrnB', J01695 6358-6437 plus two cloning bases). It holds the A-rich stretch, the GC-rich hairpin, the U-tract and the class II sequence. Cambray et al. 2013 (Suppl. Table 1) measured T1 twice: the 31 bp hairpin and U-tract alone ('rrnB T1 [min]', NC_000913.2 4169794-4169824, here bases 15-45) at 74.3% termination, and T1 with its native flanks ('rrnB T1', NC_000913.2 4169764-4169854, which holds all of this part plus 16 bp of the 5S rRNA and 3 bp downstream) at 97.3%. Terminates host (E. coli sigma-70) RNA polymerase via a GC-rich hairpin followed by a short U-tract; >97% termination efficiency (Cambray et al. 2013). The element additionally carries a class II conserved sequence (TATCTGTT) that triggers termination by phage (T7/SP6) RNA polymerases independently of the hairpin.",
+      "proposed": "rrnB T1, the strong intrinsic (Rho-independent) transcription terminator from the T1-T2 terminator cluster downstream of the 5S rRNA gene in the E. coli rrnB ribosomal RNA operon; 72 bp from J01695 (6366-6437; Brosius et al. 1981), from the base after the 5S rRNA to the 3' end of the iGEM registry's T1 (BBa_B0010). It holds the A-rich stretch, the GC-rich hairpin, the U-tract and the class II sequence (TATCTGTT) that also terminates phage T7/SP6 RNA polymerases; >97% termination in its native context (Cambray et al. 2013).",
+      "rationale": "The main note is about 1,500 characters and repeats the .md Origin paragraph, including the Cambray measurements in full. The shorter note keeps the part's identity, its extent (J01695 6366-6437; the 5S rRNA ends at 6365 in J01695) and its key property. The details are already in the .md.",
+      "severity": "minor"
+    },
+    {
+      "part": "rrnBT1",
+      "criterion": "no-curation-log",
+      "field": "features[1].note",
+      "current": " Coordinates confirmed by exact sequence match at 18-41.",
+      "proposed": "",
+      "rationale": "Records a curation check rather than a fact about the part. It also gives the 0-based start (the hairpin is bases 19-41 1-based; the part's bases 19-41 read CAGTCGAAAGACTGGGCCTTTCG, as I checked).",
+      "severity": "minor"
+    },
+    {
+      "part": "rrnBT1",
+      "criterion": "no-curation-log",
+      "field": "features[2].note",
+      "current": " TTTT confirmed at 41-45.",
+      "proposed": "",
+      "rationale": "A curation check, stated with a 0-based start (the U-tract is bases 42-45 1-based, TTTT, as I checked).",
+      "severity": "minor"
+    },
+    {
+      "part": "rrnBT1",
+      "criterion": "no-curation-log",
+      "field": "features[3].note",
+      "current": " TATCTGTT confirmed at 44-52.",
+      "proposed": "",
+      "rationale": "A curation check, stated with a 0-based start (the class II sequence is bases 45-52 1-based, TATCTGTT, as I checked).",
+      "severity": "minor"
+    },
+    {
+      "part": "rrnBT1",
+      "criterion": "claims-sourced",
+      "field": "md#Use",
+      "current": " for stronger, more directional insulation",
+      "proposed": " (the part rrnBT1T2)",
+      "rationale": "No reference or claim on the page supports 'stronger, more directional insulation' for the T1+T2 pair. The rewrite instead names the existing sibling part rrnBT1T2, which this part's sub_region_of points to and which covers J01695 6366-6576.",
+      "severity": "minor"
+    },
+    {
+      "part": "6xHis",
+      "criterion": "no-curation-log",
+      "field": "provenance.sequence_source",
+      "current": "; independently fetched via RCSB FASTA API and compared byte-for-byte to the stored sequence.",
+      "proposed": ".",
+      "rationale": "Describes the fetch-and-compare step, not the source. The source facts stay: PDB 1KTR chain B, HHHHHH, 100% over 6 aa. I re-fetched the RCSB FASTA: chain B 'Oligohistidine peptide Antigen' is HHHHHH.",
+      "severity": "minor"
+    },
+    {
+      "part": "6xHis",
+      "criterion": "claims-sourced",
+      "field": "md#Properties",
+      "current": "Small and minimally perturbing; functions",
+      "proposed": "Small; functions",
+      "rationale": "No claim or citation supports 'minimally perturbing'. The host_range claim (Terpe 2003) sources only small size and function under denaturing conditions.",
+      "severity": "minor"
+    },
+    {
+      "part": "p15A",
+      "criterion": "no-lab-or-person",
+      "field": "description",
+      "current": " Open question: base 69 is C here, as in the p15A and pACYC184 deposits (V00309 / X06403 base 695 = G), but T in most pACYC-type plasmids of a 1,390-plasmid lab collection; which one the vectors really carry is not settled.",
+      "proposed": "",
+      "rationale": "Points to a lab plasmid collection. Deleting the sentence also leaves the description as one sentence, which fixes description-one-sentence. The sentence's 'X06403 base 695' is wrong anyway: the part is X06403 848-1393 forward, so base 69 is X06403 916, which reads C. The variant is still described in the .md Variants section.",
+      "severity": "major"
+    },
+    {
+      "part": "p15A",
+      "criterion": "no-lab-or-person",
+      "field": "features[0].note",
+      "current": " Open question: base 69 is C here, as in the p15A and pACYC184 deposits (V00309 / X06403 base 695 = G), but T in most pACYC-type plasmids of a 1,390-plasmid lab collection; which one the vectors really carry is not settled.",
+      "proposed": "",
+      "rationale": "Same lab-collection sentence as in the description, with the same wrong 'X06403 base 695' coordinate. The remaining note describes the part and its extent, and the variant is covered in the .md.",
+      "severity": "major"
+    },
+    {
+      "part": "p15A",
+      "criterion": "no-lab-or-person",
+      "field": "md",
+      "current": " Open question: base 69 is C here, as in the p15A and pACYC184 deposits (V00309 / X06403 base 695 = G), but T in most pACYC-type plasmids of a 1,390-plasmid lab collection; which one the vectors really carry is not settled.",
+      "proposed": "",
+      "rationale": "The .md's opening paragraph repeats the lab-collection sentence. The open question about base 69 is kept, without the lab, in the Variants section.",
+      "severity": "major"
+    },
+    {
+      "part": "p15A",
+      "criterion": "no-lab-or-person",
+      "field": "md#Variants",
+      "current": "Most pACYC-type plasmids of a 1,390-plasmid lab collection carry that form; it annotates as",
+      "proposed": "It annotates as",
+      "rationale": "Points to a lab plasmid collection. The variant's definition (V00309 695 A), its annotation token and the open-question sentence stay.",
+      "severity": "major"
+    },
+    {
+      "part": "p15A",
+      "criterion": "text-matches-record",
+      "field": "provenance.sequence_source",
+      "current": " except the base at V00309 662, which the deposit itself flags as a conflict.",
+      "proposed": ", identical over 546 bp; V00309 itself flags its base 662 as a conflict.",
+      "rationale": "Re-fetched X06403: bases 848-1393 equal the part exactly, forward strand, 0 mismatches, a single occurrence. There is no exception. The conflict is only V00309's own misc_difference 661..663 (replace 'ag'), a deletion that the pSU form carries.",
+      "severity": "major"
+    },
+    {
+      "part": "p15A",
+      "criterion": "text-matches-record",
+      "field": "md#Boundaries",
+      "current": "it equals pACYC184, X06403 848-1393, except one base V00309 flags as a sequencing conflict",
+      "proposed": "it is identical to pACYC184, X06403 848-1393; V00309 flags one base as a sequencing conflict",
+      "rationale": "X06403 848-1393 is identical to the part over all 546 bp (re-fetched and compared). The base that V00309 flags (misc_difference 661..663) is not a difference from pACYC184.",
+      "severity": "major"
+    },
+    {
+      "part": "p15A",
+      "criterion": "text-matches-record",
+      "field": "features[3].note",
+      "current": "(TTT...",
+      "proposed": "(TTTTTT).",
+      "rationale": "The RNA I terminator note is cut off mid-word. The feature's bases 481-502 read CCGCCCTGCAAGGCGG followed by TTTTTT, so the tract is six T.",
+      "severity": "major"
+    },
+    {
+      "part": "p15A",
+      "criterion": "claims-sourced",
+      "field": "md#Use",
+      "current": "Standard medium-copy origin",
+      "proposed": "Medium-copy origin",
+      "rationale": "'Standard' is an unsourced evaluative word. 'Medium-copy' repeats the copy_number claim.",
+      "severity": "minor"
+    },
+    {
+      "part": "CMV",
+      "criterion": "description-one-sentence",
+      "field": "description",
+      "current": "CMV.",
+      "proposed": "The human cytomegalovirus (hCMV) major immediate-early enhancer and promoter, 584 bp from strain AD169.",
+      "rationale": "The description is the bare name. The rewrite uses only the main-feature note and the cited deposit K03104 (DEFINITION 'Human cytomegalovirus major immediate-early gene, enhancer', COMMENT 'HCMV strain AD169'; part = K03104 140..723, 584 bp, verified).",
+      "severity": "minor"
+    },
+    {
+      "part": "CMV",
+      "criterion": "claims-sourced",
+      "field": "features[0].note",
+      "current": ", the default strong constitutive mammalian promoter.",
+      "proposed": ", whose enhancer Boshart et al. 1985 found to be very strong.",
+      "rationale": "'the default strong constitutive mammalian promoter' is the criterion's own fail example: unsourced, with no functional_claims. The replacement states only what the cited reference supports (its title: 'A very strong enhancer is located upstream of an immediate early gene of human cytomegalovirus').",
+      "severity": "minor"
+    },
+    {
+      "part": "tL3",
+      "criterion": "no-lab-or-person",
+      "field": "provenance.closest_deposit",
+      "current": "present in the lab's tL3-carrying plasmids",
+      "proposed": "present in pKD13 (AY048744)",
+      "rationale": "Points to a lab's plasmid collection. I checked that the 2 extra bases (part 43-44, TC) are in AY048744 1386..1473, which holds the part exactly and is the deposit sequence_source cites, and that lambda NC_001416 31262-31347 (complement) matches the rest.",
+      "severity": "major"
+    },
+    {
+      "part": "hU6",
+      "criterion": "no-curation-log",
+      "field": "provenance.sequence_source",
+      "current": " 8 of 200 random Addgene plasmids carry it exactly.",
+      "proposed": "",
+      "rationale": "This is a count from an internal benchmark sample ('200 random Addgene plasmids') that a reader cannot reproduce, so it records the curation step, not the source. Deleting it keeps the accession, span (M14486 80..328, verified) and the identity statement.",
+      "severity": "minor"
+    },
+    {
+      "part": "cI857",
+      "criterion": "claims-sourced",
+      "field": "description",
+      "current": "it represses at 30 C and is inactivated at 42 C, the basis of thermally induced lambda pL/pR expression",
+      "proposed": null,
+      "rationale": "These are functional statements with measured temperatures, but the part has no functional_claims and its only reference is the lambda genome sequence (Sanger et al. 1982), which does not support them. A reference or claim for cI857 thermolability needs to be added; no text edit drawn from the page can source it.",
+      "severity": "minor"
+    }
+  ]
+}
