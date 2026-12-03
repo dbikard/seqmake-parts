@@ -12,6 +12,15 @@ Usage:
     python tools/new_part.py --name PphlF --type promoter --sequence tctga...
     python tools/new_part.py --name bla --type CDS --sequence-file bla.txt \
         --source-accession UniProt:P62593
+    python tools/new_part.py --name "pBR322 pas/DnaA" --type regulatory \
+        --from J01749:2352..2447:- --pmid 6279609
+
+``--from ACC:start..end[:-]`` fetches the bases from the deposit itself
+(GenBank 1-based inclusive coordinates; ``:-`` for the reverse complement;
+start > end wraps a circular record) and writes the accession and span into
+``provenance.sequence_source``, so the part starts sourced to a real record.
+``UniProt:P12345`` (no span) takes a whole protein. ``--pmid`` (repeatable)
+adds a reference built from PubMed's own record.
 """
 from __future__ import annotations
 
@@ -24,6 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from part_json import SCHEMA_VERSION  # noqa: E402
 from so_terms import so_for  # noqa: E402
+from env import load_env, ncbi_params  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -31,6 +41,72 @@ ROOT = Path(__file__).resolve().parent.parent
 def slugify(name: str) -> str:
     slug = re.sub(r"[^A-Za-z0-9.\-]+", "_", name).strip("_")
     return slug or "part"
+
+
+_SPAN = re.compile(r"^(?P<acc>[A-Za-z0-9_.]+):(?P<s>\d+)\.\.(?P<e>\d+)(?::(?P<strand>[-+]))?$")
+_RC = str.maketrans("ACGTNacgtn", "TGCANtgcan")
+
+
+def parse_from(spec: str) -> tuple[str, str, int | None, int | None, int]:
+    """``J01749:2352..2447:-`` -> ("nuccore", "J01749", 2352, 2447, -1);
+    ``UniProt:P0A9F3`` -> ("uniprot", "P0A9F3", None, None, 1)."""
+    spec = spec.strip()
+    if spec.lower().startswith("uniprot:"):
+        return "uniprot", spec.split(":", 1)[1], None, None, 1
+    m = _SPAN.match(spec)
+    if not m:
+        raise ValueError(f"--from wants ACC:start..end[:-] or UniProt:ACC, got {spec!r}")
+    return ("nuccore", m["acc"], int(m["s"]), int(m["e"]), -1 if m["strand"] == "-" else 1)
+
+
+def slice_record(record: str, start: int, end: int, strand: int) -> str:
+    """Bases ``start..end`` (1-based, inclusive) of a record; start > end wraps
+    the origin of a circular record; strand -1 reverse-complements."""
+    if not (1 <= start <= len(record) and 1 <= end <= len(record)):
+        raise ValueError(f"span {start}..{end} lies outside the {len(record)} bp record")
+    seq = record[start - 1:end] if start <= end else record[start - 1:] + record[:end]
+    return seq.translate(_RC)[::-1] if strand == -1 else seq
+
+
+def source_text(acc: str, start: int | None, end: int | None, strand: int, n: int) -> str:
+    if start is None:
+        return f"UniProt {acc}, the whole {n} aa sequence."
+    rc = ", reverse complement" if strand == -1 else ""
+    return (f"GenBank {acc}, bases {start}-{end}{rc}, {n} bp, fetched from the record by "
+            f"tools/new_part.py --from. FILL IN: what this span is and why these ends.")
+
+
+def reference_from_summary(pmid: str, rec: dict) -> dict:
+    """A catalog reference from a PubMed esummary record, in the house style
+    ("Marians KJ, Soeller W, Zipursky SL" / "J Biol Chem. 1982;257(10):5656-62")."""
+    authors = ", ".join(a["name"] for a in rec.get("authors", []) if a.get("authtype", "Author") == "Author")
+    year = (rec.get("pubdate") or "").split(" ")[0]
+    journal = f"{rec.get('source', '')}. {year}"
+    if rec.get("volume"):
+        journal += f";{rec['volume']}" + (f"({rec['issue']})" if rec.get("issue") else "")
+    if rec.get("pages"):
+        journal += f":{rec['pages']}"
+    ref = {"authors": authors, "title": rec.get("title", ""), "journal": journal, "pubmed_id": str(pmid)}
+    doi = [a["value"] for a in rec.get("articleids", []) if a.get("idtype") == "doi"]
+    if doi:
+        ref["comment"] = f"doi:{doi[0]}"
+    return ref
+
+
+def fetch_references(pmids: list[str]) -> list[dict]:
+    import requests
+    r = requests.get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+                     params=ncbi_params({"db": "pubmed", "retmode": "json", "id": ",".join(pmids)}),
+                     timeout=60)
+    r.raise_for_status()
+    res = r.json().get("result", {})
+    out = []
+    for p in pmids:
+        rec = res.get(p) or {}
+        if not rec.get("title") or rec.get("error"):
+            raise ValueError(f"PMID {p} not found in PubMed")
+        out.append(reference_from_summary(p, rec))
+    return out
 
 
 def build_skeleton(name: str, feature_type: str, sequence: str, *,
@@ -98,6 +174,11 @@ def main() -> None:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--sequence", help="the part sequence (DNA, or protein aa)")
     g.add_argument("--sequence-file", help="read the sequence from this file")
+    g.add_argument("--from", dest="from_", metavar="ACC:START..END[:-]",
+                   help="fetch the bases from a GenBank record (1-based, inclusive; :- reverse "
+                        "complement), or UniProt:ACC for a whole protein")
+    ap.add_argument("--pmid", action="append", default=[],
+                    help="add a reference built from this PubMed record (repeatable)")
     ap.add_argument("--status", choices=["candidate", "validated"], default="candidate")
     ap.add_argument("--synonym", action="append", default=[])
     ap.add_argument("--note", default="")
@@ -107,13 +188,30 @@ def main() -> None:
     ap.add_argument("--collection", action="append", default=[])
     args = ap.parse_args()
 
-    seq = (Path(args.sequence_file).read_text(encoding="utf-8")
-           if args.sequence_file else args.sequence)
+    load_env()
+    source = None
+    if args.from_:
+        from verify_sources import fetch
+        kind, acc, start, end, strand = parse_from(args.from_)
+        record = fetch(kind, acc)
+        if not record:
+            sys.exit(f"could not fetch {acc}")
+        seq = record if start is None else slice_record(record, start, end, strand)
+        source = source_text(acc, start, end, strand, len(seq))
+        if kind == "uniprot" and not args.source_accession:
+            args.source_accession = f"UniProt:{acc}"
+    else:
+        seq = (Path(args.sequence_file).read_text(encoding="utf-8")
+               if args.sequence_file else args.sequence)
     seq = "".join(seq.split())  # tolerate wrapped/whitespaced input
     data = build_skeleton(
         args.name, args.type, seq, synonyms=args.synonym, note=args.note,
         source_accession=args.source_accession, regulated_by=args.regulated_by,
         collections=args.collection)
+    if source:
+        data["provenance"]["sequence_source"] = source
+    if args.pmid:
+        data["references"] = fetch_references(args.pmid)
     if data["molecule_type"] == "protein" and not args.source_accession:
         print("WARNING: protein parts must defer biology to UniProt — re-run with "
               "--source-accession UniProt:Pxxxxx (or NCBI:...). Do NOT annotate "

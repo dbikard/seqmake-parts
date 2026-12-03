@@ -46,7 +46,7 @@ pytest tests/ -q
 
 ## Useful tools (plain CLIs, any agent)
 
-- `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand.
+- `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand; `--from ACC:start..end[:-]` takes the bases from the deposit and records the span, `--pmid` adds PubMed-built references.
 - `tools/source_finder.py` — independent re-fetch + compare to source-verify a sequence.
 - `tools/verify_sources.py` — re-fetch each sourced part's cited records and check they contain it.
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
