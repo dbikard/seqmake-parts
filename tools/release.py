@@ -104,8 +104,15 @@ def prepare(version: str | None = None, today: str | None = None) -> str:
     return v
 
 
+def _vkey(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in v.split("."))
+
+
 def record(version: str, commit: str, date: str | None = None) -> None:
-    """List a release cut before releases.json existed (its tree lacks the file)."""
+    """List a release cut at an earlier commit (one made before releases.json
+    existed, or a snapshot a downstream tool pinned). Releases stay in version
+    order, and every change merged at or before that commit is stamped as
+    shipping in it, even if a later release had claimed it."""
     rel = load()
     if version in {r["version"] for r in rel}:
         sys.exit(f"release {version} already listed")
@@ -116,13 +123,23 @@ def record(version: str, commit: str, date: str | None = None) -> None:
     log = changes.load()
     n = 0
     for e in log:   # changes merged at or before that commit shipped in it
-        if not e.get("release") and e.get("commit") and subprocess.run(
-                ["git", "merge-base", "--is-ancestor", e["commit"], sha], cwd=ROOT).returncode == 0:
+        if not e.get("commit") or (e.get("release") and _vkey(e["release"]) < _vkey(version)):
+            continue
+        if subprocess.run(["git", "merge-base", "--is-ancestor", e["commit"], sha],
+                          cwd=ROOT).returncode == 0:
             e["release"] = version
             n += 1
     changes.save(log)
-    rel.append({"version": version, "date": day, "previous": rel[-1]["version"] if rel else None,
+    rel.append({"version": version, "date": day, "previous": None,
                 "n_parts": n_parts, "n_changes": n, "commit": sha[:10]})
+    rel.sort(key=lambda r: _vkey(r["version"]))
+    counts: dict[str, int] = {}
+    for e in log:
+        if e.get("release"):
+            counts[e["release"]] = counts.get(e["release"], 0) + 1
+    for i, r in enumerate(rel):
+        r["previous"] = rel[i - 1]["version"] if i else None
+        r["n_changes"] = counts.get(r["version"], 0)
     save(rel)
 
 
