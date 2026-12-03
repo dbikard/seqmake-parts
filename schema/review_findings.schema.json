@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/seqmake/parts/schema/review_findings.schema.json",
+  "title": "Part-page review findings",
+  "description": "What a reviewer (any coding agent, a human, or tools/review_text.py) emits after reviewing part pages against schema/review_criteria.json. tools/apply_review.py reads it. See REVIEW.md.",
+  "type": "object",
+  "required": ["criteria_version", "findings"],
+  "properties": {
+    "criteria_version": {"type": "string", "description": "the 'version' of schema/review_criteria.json the review used"},
+    "reviewer": {"type": "string", "description": "who or what reviewed (agent and model, a person, or review_text.py)"},
+    "date": {"type": "string", "description": "ISO date of the review"},
+    "parts_reviewed": {
+      "type": "array", "items": {"type": "string"},
+      "description": "every slug reviewed, including those with no finding, so a clean review is recorded"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["part", "criterion", "field", "current", "rationale"],
+        "additionalProperties": false,
+        "properties": {
+          "part": {"type": "string", "description": "the part's slug"},
+          "criterion": {"type": "string", "description": "a criterion id from schema/review_criteria.json"},
+          "field": {
+            "type": "string",
+            "pattern": "^(description|provenance\\.(sequence_source|closest_deposit)|features\\[[0-9]+\\]\\.note|md(#.+)?)$",
+            "description": "where the text is: description, provenance.sequence_source, provenance.closest_deposit, features[i].note, md, or md#<Heading> for one .md section"
+          },
+          "current": {
+            "type": "string", "minLength": 1,
+            "description": "the exact text to replace, copied verbatim; it must occur exactly once in the field (or section)"
+          },
+          "proposed": {
+            "type": ["string", "null"],
+            "description": "the replacement text; \"\" deletes 'current'; null when the finding is report-only (no text fix)"
+          },
+          "rationale": {"type": "string", "description": "one or two sentences: why it fails the criterion and, for a fix, why the new text is right (cite the source checked)"},
+          "severity": {"type": "string", "enum": ["major", "minor"]},
+          "apply": {"type": "boolean", "description": "false keeps a finding in the file without applying it (default true)"}
+        }
+      }
+    }
+  }
+}
