@@ -197,7 +197,7 @@ def _child_declares(outer: dict, inner: dict, at: int) -> bool:
     (change tokens such as "(t24c)" allowed after it) over at least 80% of the copy of ``inner`` that starts at ``at``."""
     n = len(inner["seq"])
     return any("parent" in f["qualifiers"]
-               and _label_base((f["qualifiers"].get("label") or [""])[0]).lower() in inner["names"]
+               and _label_names((f["qualifiers"].get("label") or [""])[0]) & inner["names"]
                and min(f["end"], at + n) - max(f["start"], at) >= 0.8 * n
                for f in outer["features"])
 
@@ -403,6 +403,12 @@ ALLOW_OPERATOR: dict[tuple[str, str], str] = {}
 _TOKENS = re.compile(r"\s*\(([^()]*)\)\s*$")
 
 
+def _label_names(label: str) -> set[str]:
+    """The names a feature label can mean: as written, and without change tokens
+    ("pSH71 ori (core)" is itself a part name; "lacO (g5a)" means lacO)."""
+    return {label.strip().lower(), _label_base(label).lower()}
+
+
 def _label_base(label: str) -> str:
     """A feature label without its trailing change-token group: "lacO (g5a)" -> "lacO"."""
     label = label.strip()
@@ -432,6 +438,8 @@ def check_operators(parts: list[dict]) -> list[str]:
                 continue
             label = (q.get("label") or [""])[0].strip()
             m = _TOKENS.search(label)
+            if label.lower() in ops:          # the label is a part name as written
+                m = None
             base = label[:m.start()] if m else label
             op = ops.get(base.lower())
             if op is None or op is p or (p["name"], label) in ALLOW_OPERATOR:
