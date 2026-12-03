@@ -1,0 +1,188 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-03",
+  "about": "Criteria for reviewing a part's page: its JSON text fields and its .md. A reviewer decides each one from the page and the sources it cites. 'agreed' criteria are the catalog owner's rules: review_text.py flags them and apply_review.py applies fixes for them. 'proposed' criteria await the owner's decision: reviewers may report them, but apply_review.py refuses their fixes unless --include-proposed is passed. See REVIEW.md.",
+  "fields": {
+    "description": "the record's one-line 'description'",
+    "features[i].note": "a 'note' qualifier of feature i (features[0] is the main feature)",
+    "provenance.sequence_source": "where the part's bases come from",
+    "provenance.closest_deposit": "the nearest deposit of an unsourced part, with its differences",
+    "md": "the curated parts/validated/<slug>.md; 'md#<Heading>' narrows to one section"
+  },
+  "severities": {
+    "major": "misleads a reader or breaks an AUTHORING.md rule",
+    "minor": "a quality or style problem; the page is still correct"
+  },
+  "fix_modes": {
+    "auto": "a text edit a reviewer proposes may be applied by apply_review.py without further human review",
+    "review": "a human approves each proposed edit before it is applied (apply_review.py --accept-review)",
+    "report": "no text edit can fix it from the page (it needs a record change, new research or a sourcing decision): report only"
+  },
+  "criteria": [
+    {
+      "id": "no-change-history",
+      "status": "agreed",
+      "since": "1.0.0",
+      "agreed": "2026-12-03, catalog owner",
+      "fields": ["description", "features[i].note", "provenance.sequence_source", "provenance.closest_deposit", "md"],
+      "rule": "A part's text describes what the part is and where its bases come from, as of now. It never states how the part or its record changed: earlier lengths, bases, names, boundaries, strands, which parts were split off, merged in or retired, or when. That history lives in git and changes.json. A still-true fact carried by a history sentence is kept, rewritten in the present tense (another part that exists now is named as such).",
+      "fail_examples": [
+        "Re-delimited (2026-11) from a 792 bp fragment to pBR322 (J01749) 2534-3122",
+        "Refined 2 bp (positions 393-394) to these canonical deposits.",
+        "the old fragment also carried pBR322 2351-2533 ..., now the separate part pBR322_pas_DnaA.",
+        "... carry no mapped element and are no longer part of it.",
+        "The part read T at position 23 until 2026-11, a form in neither source.",
+        "Until 2026-12 it was the catalog's J23119.",
+        "Two candidate parts were retired into this one in 2026-11.",
+        "the part was extended 2 bp at the 3' end to include the operator's terminal TT"
+      ],
+      "pass_examples": [
+        "X04466 284-913, reverse complement, identical over 630 bp.",
+        "A form ending ...ACTAGT (an SpeI site) is common in vectors: the part J23119 (SpeI).",
+        "The pBR322 region upstream of this origin (2351-2533), with the primosome assembly site and a DnaA box, is the part pBR322_pas_DnaA.",
+        "deposited 2018-11-01 (a fact about the source, not about the part's history)"
+      ],
+      "severity": "major",
+      "fix": "auto",
+      "detect": "review_text.py"
+    },
+    {
+      "id": "provenance-in-sequence-source",
+      "status": "agreed",
+      "since": "1.0.0",
+      "agreed": "2026-12-03, catalog owner",
+      "fields": ["description", "features[i].note", "md"],
+      "rule": "Where the bases were taken from ('extracted from', 'taken from', 'excised from' a plasmid or record) is stated in provenance.sequence_source, and only when it is true. The description and the notes do not say it. If the part is sourced from another deposit, the phrase is dropped; a plasmid worth naming as context is an example carrier, which the .md Use section may name without implying the bases came from it. An .md Origin section may restate the deposit that sequence_source names, never another one. Public Addgene and GenBank plasmids may be named; a lab, a person or a lab-internal plasmid never.",
+      "fail_examples": [
+        "note: 'Extracted from pYES2 (Addgene 244550), GAL1 promoter feature (442 bp).' while sequence_source cites K02115",
+        "note: 'Extracted from pcDNA3.1(+) (Addgene 255272): CMV enhancer (1-380) + CMV core promoter (381-584).'"
+      ],
+      "pass_examples": [
+        "md Origin restating the sequence_source deposit: 'The 90-bp sequence here is taken from that work (... GenBank MH101728 ...)'",
+        "sequence_source: 'K02115 (... Johnston et al. 1984) 368..809, identical over 442 bp'",
+        "md Use: 'Carried by yeast expression vectors such as pYES2 (Addgene 244550).'"
+      ],
+      "severity": "major",
+      "fix": "auto",
+      "fix_note": "Deleting the phrase is 'auto'. Moving a carrier into sequence_source is allowed only after tools/verify_sources.py confirms the carrier holds the part's exact sequence; reviewers propose that as a separate finding.",
+      "detect": "review_text.py"
+    },
+    {
+      "id": "description-one-sentence",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["description"],
+      "rule": "The description is one sentence saying what the part is: its name, its functional class and where it comes from (organism, plasmid or system), with what sets it apart from its siblings if it has any. It is not the bare name, a list of facts or several sentences.",
+      "basis": "AUTHORING.md minimal record shape ('description': 'one-line summary'); 156 of 329 descriptions are the part's bare name.",
+      "fail_examples": ["CMV.", "2micron ori.", "bom (143 bp form): ... until 2026-12 it was the catalog's bom.."],
+      "pass_examples": ["The human cytomegalovirus immediate-early enhancer and promoter, a strong constitutive promoter in mammalian cells."],
+      "severity": "minor",
+      "fix": "auto",
+      "detect": "review_text.py (bare name, under four words, '..' ending, several sentences)"
+    },
+    {
+      "id": "text-matches-record",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["description", "features[i].note", "provenance.sequence_source", "provenance.closest_deposit", "md"],
+      "rule": "Every length, coordinate, base, name and accession the text states agrees with the record: the sequence length, the features' spans and labels, the synonyms and the deposit cited in sequence_source. Where they disagree, the reviewer says which is wrong; only a wrong text is fixed here.",
+      "basis": "AUTHORING.md step 4 (reconcile coordinates to the deposit); seen in CMV, whose note splits the part 1-380 / 381-584 while its enhancer sub-feature spans 75..481 and says no source gives that split.",
+      "fail_examples": ["note: 'GAP promoter feature (668 bp)' on a 667 bp part", "note: 'CMV enhancer (1-380)' while the enhancer feature is 75..481"],
+      "pass_examples": ["note: 'the 249 bp up to the transcription start' on a 249 bp part"],
+      "severity": "major",
+      "fix": "review",
+      "detect": "agent"
+    },
+    {
+      "id": "sequence-source-complete",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["provenance.sequence_source"],
+      "rule": "sequence_source names the deposit the bases come from (accession, or paper with figure/table/supplement), the span in its coordinates, the strand when it is the reverse one, and how well the part matches it ('identical over N bp'). An engineered part its record cannot contain says so and names where its sequence is defined.",
+      "basis": "AUTHORING.md hard rule 'Sourced means the record names where the bases came from'.",
+      "fail_examples": ["'pBR322'", "'from Addgene'"],
+      "pass_examples": ["'J01347 (... Hartley & Donelson 1980) 2967..3844, reverse strand, identical over 878 bp'"],
+      "severity": "major",
+      "fix": "report",
+      "detect": "review_text.py (no accession-like token, no coordinates)"
+    },
+    {
+      "id": "no-lab-or-person",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["description", "features[i].note", "provenance.sequence_source", "provenance.closest_deposit", "md"],
+      "rule": "The text never names or points to a lab, a person (other than as the authors of a cited work), a lab's plasmid collection or a lab-internal plasmid.",
+      "basis": "AUTHORING.md hard rule 'Lab- and tool-agnostic prose'; check_content.py catches 'our lab' and similar but not 'the lab's plasmids' or 'a lab collection'.",
+      "fail_examples": ["'present in the lab's tL3-carrying plasmids'", "'most pACYC-type plasmids of a 1,390-plasmid lab collection'"],
+      "pass_examples": ["'present in several deposited vectors (e.g. GenBank X)'", "'Lutz & Bujard 1997 (PMID 9092630)'"],
+      "severity": "major",
+      "fix": "auto",
+      "detect": "review_text.py (partial) + check_content.py"
+    },
+    {
+      "id": "no-curation-log",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["description", "features[i].note", "provenance.sequence_source", "provenance.closest_deposit", "md"],
+      "rule": "The text states facts about the part and its sources, not the steps of curating it: no fetch or check dates, tool or script names, query engines or 'independently fetched and compared'. Facts that came out of those steps stay ('the oldest of 495 exact deposits').",
+      "basis": "Same reason as no-change-history: process belongs in git and in the claims' provenance, not in the description of the part.",
+      "fail_examples": ["'independently fetched and compared 2026-06-22'", "'BLAST vs NCBI nt (tools/blast.py): 142 perfect full-length carriers'"],
+      "pass_examples": ["'present in 140+ deposited vectors; the earliest is X03174 (1986)'"],
+      "severity": "minor",
+      "fix": "auto",
+      "detect": "review_text.py"
+    },
+    {
+      "id": "md-sections",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["md"],
+      "rule": "A validated part's .md opens with a short paragraph saying what the part is, then has the sections Origin, Properties, Use and References; other sections (Boundaries, Variants) may be added between them.",
+      "basis": "AUTHORING.md step 8 ('sections: Origin, Properties, Use, References').",
+      "fail_examples": ["an .md with no '## Use' section"],
+      "pass_examples": ["parts/validated/Plac.md"],
+      "severity": "minor",
+      "fix": "report",
+      "detect": "review_text.py"
+    },
+    {
+      "id": "cited-in-references",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["features[i].note", "md"],
+      "rule": "Every PMID the text cites is in the record's references or in one of its functional_claims' sources, so the page's bibliography is complete.",
+      "basis": "AUTHORING.md 'Claims cite their evidence'; references[] is what the .gb, RDF and site show.",
+      "fail_examples": ["md cites PMID 4587255, which is in no reference or claim"],
+      "pass_examples": ["every PMID in the .md appears in references[].pubmed_id"],
+      "severity": "minor",
+      "fix": "report",
+      "detect": "review_text.py"
+    },
+    {
+      "id": "claims-sourced",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["description", "features[i].note", "md"],
+      "rule": "A statement about what the part does (strength, inducibility, host range, a measured value, 'the strongest', 'the standard') cites its source inline or repeats a functional_claim that does; an unsourced evaluative word is removed or sourced.",
+      "basis": "AUTHORING.md 'Claims cite their evidence' and the claim model (functional_claims carry the evidence).",
+      "fail_examples": ["'the default strong constitutive mammalian promoter' with no citation"],
+      "pass_examples": ["'strong constitutive expression in mammalian cells (Boshart et al. 1985)'"],
+      "severity": "minor",
+      "fix": "review",
+      "detect": "agent"
+    },
+    {
+      "id": "note-concise",
+      "status": "proposed",
+      "since": "1.0.0",
+      "fields": ["features[i].note"],
+      "rule": "The main feature's note is what a plasmid map shows on hover: one to three sentences on what the part is and its extent. Extended discussion (variants, open questions, mechanism) goes in the .md of a validated part.",
+      "basis": "The note travels into every generated .gb and onto every plasmid annotated with the part.",
+      "fail_examples": ["a 900-character main-feature note that repeats the .md"],
+      "pass_examples": ["'S. cerevisiae CYC1 (iso-1-cytochrome c) transcription terminator.'"],
+      "severity": "minor",
+      "fix": "review",
+      "detect": "review_text.py (main-feature note over 600 characters)"
+    }
+  ]
+}

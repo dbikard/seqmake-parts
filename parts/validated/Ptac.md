@@ -8,10 +8,10 @@ Ptac (the tac promoter) is a functional hybrid first built by de Boer, Comstock 
 - **16-bp −35/−10 spacing**: the canonical *tac* spacing — 1 bp shorter than the 17-bp consensus; inserting that bp yields the related *trc* promoter ([PMID 2579077](https://pubmed.ncbi.nlm.nih.gov/2579077/)).
 - **-10**: TATAAT (consensus Pribnow box), positions 22-28 — lacUV5-derived.
 - **+1 (TSS)**: the transcription start is at the first A of the lac operator (position 34).
-- **lacO**: positions 34-55, AATTGTGAGCGGATAACAATT — the lac operator O1 (catalog part `lacO`), the complete natural 21 bp O1 (the part was extended 2 bp to restore the terminal TT). It binds LacI to give IPTG-inducible repression ([PMID 3069586](https://pubmed.ncbi.nlm.nih.gov/3069586/)).
+- **lacO**: positions 34-55, AATTGTGAGCGGATAACAATT — the lac operator O1 (catalog part `lacO`), the complete natural 21 bp O1. It binds LacI to give IPTG-inducible repression ([PMID 3069586](https://pubmed.ncbi.nlm.nih.gov/3069586/)).
 
 ## Use
-Ptac drives strong, tunable transcription in E. coli that is repressed by LacI and de-repressed (induced) by IPTG, making it a standard choice for inducible recombinant protein expression on tac/lacIq vectors ([PMID 3069586](https://pubmed.ncbi.nlm.nih.gov/3069586/)). The operator is the complete O1 (the 55 bp part was extended 2 bp to include the terminal TT, which all 4 Ptac copies in 200 random Addgene plasmids carry). Pair with a LacI source for IPTG control.
+Ptac drives strong, tunable transcription in E. coli that is repressed by LacI and de-repressed (induced) by IPTG, making it a standard choice for inducible recombinant protein expression on tac/lacIq vectors ([PMID 3069586](https://pubmed.ncbi.nlm.nih.gov/3069586/)). The operator is the complete O1, including its terminal TT, which all 4 Ptac copies in 200 random Addgene plasmids carry. Pair with a LacI source for IPTG control.
 
 ## References
 - [PMID 6337371](https://pubmed.ncbi.nlm.nih.gov/6337371/) — de Boer, Comstock, Vasser (1983) *Proc Natl Acad Sci U S A* 80(1):21-25. The tac promoter: a functional hybrid derived from the trp and lac promoters.

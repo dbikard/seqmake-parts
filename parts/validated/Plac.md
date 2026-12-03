@@ -7,7 +7,7 @@ Plac is the natural *E. coli* lac control region. This 57-bp part (E. coli MG165
 - **-35** TTTACA (seq[0:6]), wild-type lac hexamer.
 - **-10** TATGTT (seq[24:30]), weak/non-consensus Pribnow box; the WT-vs-lacUV5 diagnostic.
 - **+1 TSS** A at index 36, 7 bp downstream of the -10 box (within the documented 6-8 bp window).
-- **lacO** AATTGTGAGCGGATAACAATT (seq[36:57]) — the lac operator O1, the catalog part `lacO`: the 21 bp LacI binding site as the lac operon record J01636 delimits it. Gilbert & Maxam 1973 published 24 bp of the protected region, these 21 bp plus TGG upstream ([PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/)); the part was extended 2 bp at the 3' end to include the operator's terminal TT. O1 overlaps the +1, as expected.
+- **lacO** AATTGTGAGCGGATAACAATT (seq[36:57]) — the lac operator O1, the catalog part `lacO`: the 21 bp LacI binding site as the lac operon record J01636 delimits it. Gilbert & Maxam 1973 published 24 bp of the protected region, these 21 bp plus TGG upstream ([PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/)). O1 overlaps the +1, as expected.
 
 The upstream CAP/CRP activator site lies upstream of the -35 and is **not** included in this part.
 

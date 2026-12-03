@@ -101,6 +101,14 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 - **Lab- and tool-agnostic prose.** Describe what the part *is*; never name a
   consuming tool, a using lab, or an internal plasmid. `tools/check_content.py`
   enforces this.
+- **Text describes the part as it is now.** A description, note, `sequence_source` or
+  `.md` says what the part is and where its bases come from today; it never recounts how
+  the part changed (earlier lengths, bases, names, boundaries, retired or split-off
+  parts): that history is in git and `changes.json`. Where the bases were taken from is
+  stated in `provenance.sequence_source` only, and only when true; a plasmid that merely
+  carries the part is named, if at all, as an example carrier in the `.md` Use section.
+  These are the agreed criteria of [`REVIEW.md`](REVIEW.md); `tools/review_text.py` flags
+  them.
 - **Sequence Ontology typing.** Type the part and each sub-feature at the
   **functional-class** level — promoter `SO:0000167`, ribosome_entry_site
   `SO:0000139`, terminator `SO:0000141`, CDS `SO:0000316`, operator `SO:0000057`,
