@@ -43,3 +43,9 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6759660 --doi 10.1016/0022-2836(82)90276-5`
 - [ ] **PMID 6279609 / doi:10.1016/s0021-9258(19)83828-0** — Maximal limits of the Escherichia coli replication factor Y effector site sequences in pBR322 DNA — unblocks: ColE1/boundaries (confirm the pBR322 numbering of the 2353-2416 pas limits) — barrier: not-in-pmc
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6279609 --doi 10.1016/s0021-9258(19)83828-0`
+- [ ] **PMID 1660837 / doi:10.1016/0378-1119(91)90434-d** — Efficient selection for high-expression transfectants with a novel eukaryotic vector — unblocks: CAG_promoter/claim:composition — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 1660837 --doi 10.1016/0378-1119(91)90434-d`
+- [ ] **PMID 14513553 / doi:10.2144/03353st01** — Epitope tagging: a monoclonal antibody specific for recombinant fusion proteins in plants — unblocks: AcV5_tag/claim:origin_gp64 — barrier: 403
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 14513553 --doi 10.2144/03353st01`
+- [ ] **PMID 21131970 / doi:10.1038/nmeth.1539** — Enhancing zinc-finger-nuclease activity with improved obligate heterodimeric architectures — unblocks: FokI_cleavage_domain/claim:improved_heterodimers — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 21131970 --doi 10.1038/nmeth.1539`
