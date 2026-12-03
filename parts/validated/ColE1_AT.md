@@ -18,7 +18,14 @@ in **142 vectors deposited from 1985 to 1996**, among them the cloning vector
 ## Properties
 
 - **Relationship to canonical:** a 2-bp difference from the canonical 589 bp origin, within
-  the RNA I/RNA II control region.
+  the RNA I/RNA II control region: inside RNA II, downstream of RNA I.
+- **RNA II and RNA I:** as in `ColE1 (589 bp form)`, RNA II, the replication primer, runs on
+  the top strand from its transcription start at 37 to the RNA-to-DNA transition at the
+  part's 3' end, and the antisense RNA I on the bottom strand from 147 (5' end) to 41, within
+  the 5' region of RNA II. Both sets of ends are the ones the ColE1 deposit J01566 annotates
+  (RNA II start at its base 641; RNA I complement(645..751), 3' end ±1 bp), mapped by
+  alignment; that RNA I is 107 nt, against about 108 nt in Tomizawa et al. (ref. 3) and
+  about 110 in Morita & Oka (ref. 6).
 - **Benign:** its ubiquity across decades of widely-used cloning vectors shows the
   difference does not impair replication — encountering these two positions in a vector is
   expected, not a cause for concern.
@@ -52,3 +59,7 @@ expected rather than flagged.
 4. Marians KJ, Soeller W, Zipursky SL. *Maximal limits of the Escherichia coli replication
    factor Y effector site sequences in pBR322 DNA.* J Biol Chem 257(10):5656–5662 (1982).
    doi:10.1016/S0021-9258(19)83828-0
+5. Tomizawa JI, Ohmori H, Bird RE. *Origin of replication of colicin E1 plasmid DNA.*
+   Proc Natl Acad Sci U S A 74(5):1865–1869 (1977). doi:10.1073/pnas.74.5.1865
+6. Morita M, Oka A. *The structure of a transcriptional unit on colicin E1 plasmid.*
+   Eur J Biochem 97(2):435–443 (1979). doi:10.1111/j.1432-1033.1979.tb13131.x
