@@ -1,4 +1,4 @@
-The ColE1/pMB1-family origin of replication as one unit: the 771 bp from the RNA II promoter -35, through the DNA replication start, to the end of the lagging-strand primosome assembly site (pas), carrying the convergent RNA I / RNA II promoter pair that sets copy number and a DnaA box.
+ColE1: the canonical ColE1/pMB1 origin of pBR322; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by pBR322, pBluescript II, pGEX-4T-1, pTrc99A, pKK223-3, pMAL-p2 and pBAD18.
 
 ## Origin
 This is the classic ColE1(pMB1) origin region used in the pUC/pBR322 plasmid families. DNA replication initiates from an RNA primer: the RNA II transcript is synthesized from a promoter several hundred bp upstream of the origin and is matured by RNase H into the DNA-replication primer ([PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/)). A second, convergent promoter produces the ~108 nt antisense small RNA RNA I, which inhibits RNA II primer formation and thereby controls copy number ([PMID 6165011](https://pubmed.ncbi.nlm.nih.gov/6165011/)). Replication then runs one way: the primer is extended into the leading strand, and the displaced parental strand (the L strand of pBR322) becomes the lagging-strand template, primed at signals just past the replication start. Zipursky & Marians found two sites near the pBR322 and ColE1 origins, on opposite strands, that activate the ATPase of replication factor Y (PriA) when single-stranded ([PMID 6109282](https://pubmed.ncbi.nlm.nih.gov/6109282/)). The one on the L strand lies at this part's 3' end, and cloned into an f1 phage vector it directs dnaB-, dnaC- and dnaG-dependent complementary-strand synthesis: a primosome assembly site ([PMID 6279609](https://pubmed.ncbi.nlm.nih.gov/6279609/); deletions abolish both activities, [PMID 6130524](https://pubmed.ncbi.nlm.nih.gov/6130524/)). DnaA also binds the pBR322 origin region ([PMID 6091903](https://pubmed.ncbi.nlm.nih.gov/6091903/)), at a DnaA box between the replication start and the pas.
@@ -19,8 +19,8 @@ The pas and DnaA box belong to the same functional unit as the origin, so the pa
 
 ## Variants
 - [`ColE1 (589 bp form)`](ColE1_589.md): the first 589 bp, without the DnaA box and pas.
-- `pUC ori`: this part with one change at 148 (C to T), the origin of pUC19 and the most common form in vectors; `pUC ori (589 bp form)` is its 589 bp form.
-- [`ColE1 (vector form)`](ColE1_AT.md): the 589 bp form with a 2-bp difference at 393-394, common in older cloning vectors.
+- `pUC ori`: this part with one change in RNA II, c148t, the origin of pUC19 and the most common form in vectors; `pUC ori (589 bp form)` is its 589 bp form.
+- [`ColE1 (vector form)`](ColE1_AT.md): this part with two changes in RNA II, t393a and a394t, carried by early cloning vectors such as pEX2 and the human ORFeome pENTR223 clones; [`ColE1 (vector form, 589 bp)`](ColE1_AT_589.md) is its 589 bp form.
 
 ## Use
 Standard high-copy origin for E. coli cloning and expression plasmids. Drop-in replaceable with other compatibility-group origins (p15A, pSC101) when co-maintenance is needed; ColE1-type origins are incompatible with each other.

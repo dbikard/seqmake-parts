@@ -1,65 +1,24 @@
-# ColE1 (vector form)
-
-The common **cloning-vector form** of the ColE1/pMB1 origin: identical to the 589 bp
-[`ColE1 (589 bp form)`](ColE1_589.md) except for a benign 2-bp difference (positions 393–394) in the
-RNA I / RNA II control region. Many older cloning vectors carry this version, so it is
-documented in its own right rather than treated as an error in the canonical sequence.
+ColE1 (vector form): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by early cloning vectors such as pEX2 and by the human ORFeome pENTR223 entry clones.
 
 ## Origin
-
-ColE1/pMB1-family origins set plasmid copy number through a pair of convergent transcripts
-— the RNA II pre-primer and the antisense RNA I (see the [`ColE1`](ColE1.md) part for the
-canonical sequence and the control mechanism). The `AT` form here differs from the
-canonical pBR322 (GenBank J01749, 1981) / pUC18 (L08752, 1985) origin by 2 bp at
-positions 393–394. A date-bracketed search of deposited sequences finds this exact 589 bp form
-in **142 vectors deposited from 1985 to 1996**, among them the cloning vector
-**pEX2** (X03174, 1986).
+The part is [`ColE1`](ColE1.md), the origin region of pBR322, with two adjacent changes, t393a and a394t in the part's numbering (A2730T and T2729A on pBR322's top strand). It is the cloning vector pEX2's origin (X03174) and occurs as early as X01803 (1985). About 1,200 GenBank deposits from some 365 submitters, 1985 to 2025, carry exactly this 771 bp, besides 12,678 human ORFeome pENTR223 entry clones from one submitter. None of 200 random Addgene plasmids carries it: current vectors carry the canonical or the pUC form.
 
 ## Properties
-
-- **Relationship to canonical:** a 2-bp difference from the canonical 589 bp origin, within
-  the RNA I/RNA II control region: inside RNA II, downstream of RNA I.
-- **RNA II and RNA I:** as in `ColE1 (589 bp form)`, RNA II, the replication primer, runs on
-  the top strand from its transcription start at 37 to the RNA-to-DNA transition at the
-  part's 3' end, and the antisense RNA I on the bottom strand from 147 (5' end) to 41, within
-  the 5' region of RNA II. Both sets of ends are the ones the ColE1 deposit J01566 annotates
-  (RNA II start at its base 641; RNA I complement(645..751), 3' end ±1 bp), mapped by
-  alignment; that RNA I is 107 nt, against about 108 nt in Tomizawa et al. (ref. 3) and
-  about 110 in Morita & Oka (ref. 6).
-- **Benign:** its ubiquity across decades of widely-used cloning vectors shows the
-  difference does not impair replication — encountering these two positions in a vector is
-  expected, not a cause for concern.
-- **Copy number:** high, like the canonical origin (set by the RNA I/RNA II antisense
-  system); lowered by the separate [`rop`](rop.md) protein when present.
+- **Replication and copy number, as ColE1.** Copy number is set by the RNA I:RNA II antisense system. RNA II, the replication primer, runs on the top strand from its transcription start at 37 to the RNA-to-DNA transition at 589, where RNase H cleaves the longer transcript ([PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/)); the antisense RNA I runs on the bottom strand from 147 (5' end) to 41 and inhibits primer formation ([PMID 6165011](https://pubmed.ncbi.nlm.nih.gov/6165011/)). Both sets of ends are the ones the ColE1 deposit J01566 annotates, mapped by alignment. The RNA II promoter (-35 TTGAGA at 1-6, -10 CGTAAT at 22-27) and the convergent RNA I promoter are the same as in `ColE1` ([PMID 2434459](https://pubmed.ncbi.nlm.nih.gov/2434459/)).
+- **The two changes, 393-394:** inside RNA II, downstream of RNA I and its promoter. A form carried by so many deposits over four decades replicates normally, so the change is benign: meeting these two bases in a vector is expected.
+- **Replication start, 590-592:** DNA synthesis starts at one of three consecutive nucleotides (dA, dA, dC) at the end of a run of five A residues ([PMID 325558](https://pubmed.ncbi.nlm.nih.gov/325558/)).
+- **DnaA box, 676-684 (bottom strand), and pas (L strand), 708-771:** as in `ColE1`, where their roles in vitro and their dispensability for copy number in vivo are described ([PMID 6279609](https://pubmed.ncbi.nlm.nih.gov/6279609/), [PMID 1708087](https://pubmed.ncbi.nlm.nih.gov/1708087/)).
 
 ## Boundaries
-
-Like [`ColE1 (589 bp form)`](ColE1_589.md), the part runs from the RNA II promoter -35 to the base
-before the DNA replication start: X03174 complement(3954..4542), the span of pBR322 2534-3122. The
-DnaA box and lagging-strand primosome assembly site that [`ColE1`](ColE1.md) carries past the
-replication start are not part of it. It was not seen among 188 ColE1-type origins in 200 random
-Addgene plasmids, which carry the canonical or the pUC form.
+The part is X03174 bases 3772-4542 on the minus strand (identical in X01803, 970-1740), the span of pBR322 2352-3122: from the RNA II promoter -35 to the far end of the lagging-strand primosome assembly site, as `ColE1`. Its first 589 bp, to the base before the replication start, are [`ColE1 (vector form, 589 bp)`](ColE1_AT_589.md). Vector-form copies cut short past the replication start are about half as frequent as whole ones and end at varied positions.
 
 ## Use
-
-Use interchangeably with the canonical `ColE1` origin for high-copy propagation in
-*E. coli*. It is kept as a distinct part so the common 2-bp difference is explained and
-expected rather than flagged.
+High-copy propagation in *E. coli*, interchangeably with `ColE1`. It is a part of its own so the two-base difference is named and expected rather than flagged.
 
 ## References
-
-1. Itoh T, Tomizawa J. *Formation of an RNA primer for initiation of replication of ColE1
-   DNA by ribonuclease H.* Proc Natl Acad Sci U S A 77(5):2450–2454 (1980).
-   doi:10.1073/pnas.77.5.2450
-2. Lin-Chao S, Bremer H. *Activities of the RNAI and RNAII promoters of plasmid pBR322.*
-   J Bacteriol 169(3):1217–1222 (1987). doi:10.1128/jb.169.3.1217-1222.1987
-3. Tomizawa J, Itoh T, Selzer G, Som T. *Inhibition of ColE1 RNA primer formation by a
-   plasmid-specified small RNA.* Proc Natl Acad Sci U S A 78(3):1421–1425 (1981).
-   doi:10.1073/pnas.78.3.1421
-4. Marians KJ, Soeller W, Zipursky SL. *Maximal limits of the Escherichia coli replication
-   factor Y effector site sequences in pBR322 DNA.* J Biol Chem 257(10):5656–5662 (1982).
-   doi:10.1016/S0021-9258(19)83828-0
-5. Tomizawa JI, Ohmori H, Bird RE. *Origin of replication of colicin E1 plasmid DNA.*
-   Proc Natl Acad Sci U S A 74(5):1865–1869 (1977). doi:10.1073/pnas.74.5.1865
-6. Morita M, Oka A. *The structure of a transcriptional unit on colicin E1 plasmid.*
-   Eur J Biochem 97(2):435–443 (1979). doi:10.1111/j.1432-1033.1979.tb13131.x
+- [PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/) — Itoh & Tomizawa 1980, RNA primer formation by RNase H (RNA II mechanism).
+- [PMID 325558](https://pubmed.ncbi.nlm.nih.gov/325558/) — Tomizawa et al. 1977, the replication start site (dA, dA or dC after a run of five A residues).
+- [PMID 6165011](https://pubmed.ncbi.nlm.nih.gov/6165011/) — Tomizawa et al. 1981, RNA I antisense inhibition of primer formation.
+- [PMID 2434459](https://pubmed.ncbi.nlm.nih.gov/2434459/) — Lin-Chao & Bremer 1987, relative activities of the RNA I and RNA II promoters.
+- [PMID 6279609](https://pubmed.ncbi.nlm.nih.gov/6279609/) — Marians et al. 1982, the maximal limits of the pBR322 factor Y effector sites.
+- [PMID 1708087](https://pubmed.ncbi.nlm.nih.gov/1708087/) — Chiang et al. 1991, deleting the DnaA site and pas does not change pBR322 copy number in vivo.
