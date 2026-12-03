@@ -15,9 +15,9 @@ def _part(slug, seq, ftype="promoter", status="candidate", synonyms=(), children
           protein=False, refs=False, **links):
     q = {"label": [slug], "synonym": list(synonyms), **{k: [v] for k, v in links.items()}}
     feats = [{"type": ftype, "start": 0, "end": len(seq), "strand": 1, "qualifiers": q}]
-    feats += [{"type": "protein_bind", "start": s, "end": e, "strand": 1,
-               "qualifiers": {"label": [lab], "parent": [par or slug]}}
-              for lab, s, e, par in children]
+    feats += [{"type": (c[4] if len(c) > 4 else "protein_bind"), "start": c[1], "end": c[2], "strand": 1,
+               "qualifiers": {"label": [c[0]], "parent": [c[3] or slug]}}
+              for c in children]
     return status, {"slug": slug, "molecule_type": "protein" if protein else "DNA",
                     "sequence": seq, "features": feats,
                     "references": [{"title": "t"}] if refs else []}
@@ -94,7 +94,7 @@ def test_near_containment_fails_unless_declared(tmp_path):
     assert out == []
     out = _catalog(tmp_path / "y",
                    _part("ori", flank + mutated + flank, ftype="rep_origin",
-                         children=[("core", len(flank), len(flank) + len(inner), None)]),
+                         children=[("core (modified)", len(flank), len(flank) + len(inner), None, "rep_origin")]),
                    _part("core", inner, ftype="rep_origin"))
     assert out == []
     # half of the part inside the longer one is neither a near-containment nor a duplicate
@@ -245,11 +245,11 @@ def _promoter_with(label, start, seq, component=True, strand=1, ftype="protein_b
 def test_an_operator_subfeature_must_copy_its_canonical_part(tmp_path):
     good = "TTGACA" + O1 + "TATAATGG"
     assert not [f for f in _catalog(tmp_path / "a", _operator_part(), _promoter_with("tetO1", 6, good))
-                if f.startswith("[operator]")]
+                if f.startswith("[child]")]
     shifted = _catalog(tmp_path / "b", _operator_part(), _promoter_with("tetO1", 5, good))
     assert any("not a copy" in f for f in shifted)
-    undeclared = _catalog(tmp_path / "c", _operator_part(), _promoter_with("tetO1", 6, good, component=False))
-    assert any("does not declare tetO1" in f for f in undeclared)
+    named_child = _catalog(tmp_path / "c", _operator_part(), _promoter_with("tetO1", 6, good, component=False))
+    assert not [f for f in named_child if f.startswith("[child]")]   # the named child declares it
     retyped = _catalog(tmp_path / "d", _operator_part(), _promoter_with("tetO1", 6, good, ftype="misc_feature"))
     assert any("is typed misc_feature" in f for f in retyped)
 
@@ -259,4 +259,15 @@ def test_an_operator_variant_is_named_with_its_changes(tmp_path):
     plain = _catalog(tmp_path / "a", _operator_part(), _promoter_with("tetO1", 6, var))
     assert any("not a copy" in f for f in plain)
     named = _catalog(tmp_path / "b", _operator_part(), _promoter_with("tetO1 (t19c)", 6, var))
-    assert not [f for f in named if f.startswith("[operator]")]
+    assert not [f for f in named if f.startswith("[child]")]
+
+
+def test_variant_links_are_followed_transitively(tmp_path):
+    base = "TTGACAATTAATCATCGGCTCGTATAATGTGTGGAATTGTGAGCGG"
+    v1 = base[:20] + ("A" if base[20] != "A" else "C") + base[21:]
+    v2 = v1[:30] + ("A" if v1[30] != "A" else "C") + v1[31:]
+    s1, d1 = _part("P0", base)
+    s2, d2 = _part("P1", v1, variant_of="P0")
+    s3, d3 = _part("P2", v2, variant_of="P1")
+    found = _catalog(tmp_path, (s1, d1), (s2, d2), (s3, d3))
+    assert not [f for f in found if f.startswith("[duplicate]")]

@@ -159,7 +159,8 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   operator's extent by hand. The feature type matters to seqmake: an engine keeps
   the promoter's child and drops a standalone operator match only when the two
   have the same type and the child covers the match. `check_library.py`
-  (`[operator]`) checks the name, type, bases and component.
+  (`[child]`, for every sub-feature named after a catalog part) checks the name, type,
+  bases and component.
 - **Sourced means the record names where the bases came from.** A part is
   **sourced** when `provenance.sequence_source` names the deposit its sequence
   was taken from; references alone are not enough (three papers about the native
