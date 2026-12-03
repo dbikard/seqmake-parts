@@ -25269,10 +25269,15 @@
       "cat:documented": false,
       "cat:slug": "SpecR",
       "cat:sourceAccession": "UniProt:Q07448",
-      "dcterms:description": "Full-length AAD(9) as deposited: translated from a GTG start (as Met) 31 codons upstream of the internal Met32 that many vector maps annotate as the start, giving a 224 aa CDS. UniProt's structure-derived secondary structure places a helix at residues 8-23 and a beta strand at 27-34, so the first 31 residues are part of the fold.",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:1659306"
-      },
+      "dcterms:description": "Full-length AAD(9) (ANT(9)-Ib) from the GTG start, translated as Met: the form of UniProt Q07448, of the NCBI Reference Gene Catalog entry NG_047398 (WP_063840673.1, ant(9)-Ib) and of the crystallised constructs (PDB 6SXJ, 6XXQ, 6XZ0; residues 1-255, chains ordered from residue 5, 6 or 7). UniProt places a helix at residues 8-23 and a beta strand at 27-34, so the N-terminal residues are part of the fold. Alternative start: a TTG at codon 6 gives a 250 aa protein (residues 6-255), the size of the 250 amino acid open reading frame reported by LeBlanc et al. 1991; the ribosome-binding site annotated in M69221 (275..280, GGAGGA) lies 5 nt upstream of that TTG and inside the GTG frame. Of the GenBank records that carry the 768 bp CDS, 60 annotate the TTG start, 31 the GTG start and 19 the internal ATG at codon 32. The catalog follows the GTG, as UniProt, the Reference Gene Catalog and the crystallised constructs do. The 224 aa form from the internal ATG (residues 32-255) is the part SpecR (224 aa form). 17 of the 19 records annotated as 224 aa carry this full frame intact; the exceptions are pLZ12spec (KC112384) and pRecT_2 (MW718985), where a 1 bp deletion in the A7 run at DNA bases 46-52 breaks it.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1659306"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32253216"
+        }
+      ],
       "dcterms:title": "SpecR",
       "rdfs:label": "SpecR",
       "rdfs:seeAlso": {
@@ -25297,6 +25302,130 @@
         "aad9",
         "spectinomycin adenyltransferase"
       ]
+    },
+    {
+      "@id": "part:SpecR_224",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:SpecR_224_claim_sequence_variant"
+        },
+        {
+          "@id": "part:SpecR_224_claim_selection_marker"
+        }
+      ],
+      "cat:slug": "SpecR_224",
+      "cat:sourceAccession": "NCBI:AGC01535.1",
+      "dcterms:description": "Residues 32-255 of SpecR (UniProt Q07448), from the internal ATG at codon 32; the catalytic base Glu-86 of the full-length enzyme is Glu-55 here. In KC112384 and MW718985 the A7 run at SpecR DNA bases 46-52 is A6, which puts stop codons in the full-length frame upstream of this ATG. In the other 17 records annotated as 224 aa, among them AY763107 (protein AAX15693.1, identical), the GTG start of SpecR and the TTG at codon 6 are in frame with no stop. Residues 8-23 form a helix and 27-34 a beta strand in full-length SpecR.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1659306"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23360965"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:37642481"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32253216"
+        }
+      ],
+      "dcterms:title": "SpecR (224 aa form)",
+      "rdfs:label": "SpecR (224 aa form)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AGC01535.1"
+      },
+      "sbol:displayId": "SpecR_224",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:SpecR_224_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "SpecR_224",
+        "aad9 (224 aa form)"
+      ]
+    },
+    {
+      "@id": "part:SpecR_224_claim_selection_marker",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "selection_marker",
+      "cat:claimValue": "{\"antibiotic\": \"spectinomycin\", \"concentration\": \"200 ug/mL\", \"host\": \"Photobacterium damselae subsp. piscicida\", \"plasmid\": \"pLZ12spec\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Competent cells were defrosted on ice, mixed with 100 ng of a plasmid carrying antibiotic resistance marker, pET\u201028a(+), pLZ12spec, or pUC19, in 10 \u03bcL H2O, transferred to chilled 0.1 cm gap electro cuvettes (Sigma), and electroporated at the default P1 in Eppendorf Eporator (1250 V, 5 ms, 600 \u03a9). Cells were recovered in 0.5\u20131 mL of 0.25 M sucrose TSB for 2.5 h, 50 \u03bcL aliquots were spread on 75 \u03bcg/mL kanamycin (Km), 200 \u03bcg/mL spectinomycin, or 1 \u03bcg/mL ampicillin plates, and transformants were counted after 48 h.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "2.3 Transformation efficiency estimation",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:37642481"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:37642481"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:SpecR_224_claim_selection_marker_provenance"
+      },
+      "rdfs:comment": "The paper does not sequence its pLZ12spec; that it carries the deletion seen in KC112384 is assumed from the plasmid name.",
+      "rdfs:label": "pLZ12spec, whose deposited sequence (KC112384) encodes only this form of SpecR, gives transformants selected on 200 ug/mL spectinomycin (Photobacterium damselae subsp. piscicida, 10^5-10^6 CFU/ug DNA)."
+    },
+    {
+      "@id": "part:SpecR_224_claim_selection_marker_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:SpecR_224_claim_sequence_variant",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_variant",
+      "cat:claimValue": "{\"changes\": [\"lacks residues 1-31\"], \"differs_from\": \"SpecR\", \"residues\": \"32-255\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We fully sequenced pLZ12spec and deposited its sequence in genebank (accession: KC112384 ).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Methods, Plasmid construction; KC112384 CDS complement(1116..1790), protein AGC01535.1, compared with M69221 CDS 271..1038",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23360965"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23360965"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:SpecR_224_claim_sequence_variant_provenance"
+      },
+      "rdfs:label": "N-terminally truncated SpecR: residues 32-255 of the 255 aa enzyme (UniProt Q07448), from the internal ATG at codon 32. In pLZ12spec (KC112384) a 1 bp deletion in the A7 run at SpecR DNA bases 46-52 puts stop codons in the full-length frame upstream of this ATG."
+    },
+    {
+      "@id": "part:SpecR_224_claim_sequence_variant_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "record comparison"
+    },
+    {
+      "@id": "part:SpecR_224_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "SpecR_224_sequence",
+      "sbol:elements": "MFGSGVESGLKPNSDLDFLVVVSEPLTDQSKEILIQKIRPISKKIGDKSNLRYIELTIIIQQEMVPWNHPPKQEFIYGEWLQELYEQGYIPQKELNSDLTIMLYQAKRKNKRIYGNYDLEELLPDIPFSDVRRAIMDSSEELIDNYQDDETNSILTLCRMILTMDTGKIIPKDIAGNAVAESSPLEHRERILLAVRSYLGENIEWTNENVNLTINYLNNRLKKL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:SpecR_sequence",
