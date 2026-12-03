@@ -70,6 +70,16 @@ pytest tests/ -q
 3. Run the gates. Commit the JSON **and** the regenerated artifacts.
 4. Open a PR.
 
+## Releases (pin one to build on a fixed catalog)
+
+A release is a calendar version (`2026.12.03`) listed in `releases.json` and tagged `v<version>`
+on main. Pin the tag (`git checkout v2026.12.03`, or the
+`archive/refs/tags/v2026.12.03.tar.gz` download); `catalog.json` and `index.json` name the release
+they were built from, and `changes.json` says what each release renamed, re-sequenced or retired.
+Maintainers cut one with `python tools/release.py prepare` (on a branch, then PR and merge) and
+`python tools/release.py tag` (on main). Tags only: no GitHub Release, which would trigger a Zenodo
+deposit.
+
 ## Claude Code shortcut (optional)
 
 If you happen to use **Claude Code**, this repo ships turnkey packaging that automates the above:

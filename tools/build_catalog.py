@@ -852,6 +852,13 @@ def render_collections_index(summary: list[dict], coll_meta: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _latest_release() -> dict | None:
+    """{version, date} of the last entry of releases.json, or None."""
+    f = ROOT / "releases.json"
+    rel = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    return {"version": rel[-1]["version"], "date": rel[-1]["date"]} if rel else None
+
+
 def load_retired() -> dict:
     """``retired.json``: slug -> {name, retired (ISO date), replaced_by (an
     active slug or null), reason}. Empty if the file is absent."""
@@ -896,6 +903,7 @@ def build_agent_index(manifest: dict) -> dict:
         parts.append(entry)
     return {
         "schema_version": manifest["schema_version"],
+        "release": manifest.get("release"),
         "title": "SeqMake Parts -- agent discovery index",
         "description": (
             "One compact line per part: enough to find and filter. Fetch full "
@@ -1128,6 +1136,9 @@ def main() -> None:
     _internal = {"_seq", "collections_resolved"}
     manifest = {
         "schema_version": SCHEMA_VERSION,
+        # The last release prepared in this tree (releases.json); a tree past its
+        # v<version> tag is a development build of the next release.
+        "release": _latest_release(),
         "n_parts": len(parts),
         "n_validated": sum(p["status"] == "validated" for p in parts),
         "n_candidate": sum(p["status"] == "candidate" for p in parts),
