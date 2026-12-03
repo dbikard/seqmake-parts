@@ -3,13 +3,13 @@
   "slug": "pUC_ori",
   "locus": "pUC_ori",
   "id": "pUC_ori",
-  "description": "pUC ori: the high-copy ColE1/pMB1-type origin of the pUC vectors, the catalog part ColE1 (pBR322's origin) with one change, C148T in the part's numbering (G2975A on pBR322's top strand).",
+  "description": "pUC ori: the high-copy ColE1/pMB1-type origin of the pUC vectors, the catalog part ColE1 (pBR322's origin, 771 bp with the DnaA box and lagging-strand pas) with one change, C148T in the part's numbering (G2975A on pBR322's top strand).",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
     "date": "01-JAN-1980"
   },
-  "sequence": "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA",
+  "sequence": "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAAAACGCCAGCAACGCGGCCTTTTTACGGTTCCTGGCCTTTTGCTGGCCTTTTGCTCACATGTTCTTTCCTGCGTTATCCCCTGATTCTGTGGATAACCGTATTACCGCCTTTGAGTGAGCTGATACCGCTCGCCGCAGCCGAACGACCGAGCGCAGCGAGTCAGTGAGCGAGGAAGCGGAAGA",
   "references": [
     {
       "authors": "Itoh T, Tomizawa J",
@@ -65,7 +65,7 @@
     {
       "type": "rep_origin",
       "start": 0,
-      "end": 589,
+      "end": 771,
       "strand": 1,
       "qualifiers": {
         "label": [
@@ -76,7 +76,7 @@
           "pUC19 ori"
         ],
         "note": [
-          "pUC ori: the high-copy ColE1/pMB1-type origin of the pUC vectors, the catalog part ColE1 (pBR322's origin) with one change, C148T in the part's numbering (G2975A on pBR322's top strand). It is pUC19's origin (M77789, L09137), and the most common origin form across labs (143 of 188 origins in 200 random Addgene plasmids, against 28 for the pBR322 form). Lin-Chao et al. 1992 trace pUC's high copy number to a single point mutation in RNA II; that this base is that mutation is inferred, since pUC19 and pBR322 differ only here across the origin, and is not read in the paper itself (its full text was not accessible). The mutation is suppressed by Rom/Rop and by growth at 30 C (Lin-Chao et al. 1992)."
+          "pUC ori: the high-copy ColE1/pMB1-type origin of the pUC vectors, the catalog part ColE1 (pBR322's origin, 771 bp with the DnaA box and lagging-strand pas) with one change, C148T in the part's numbering (G2975A on pBR322's top strand). It is pUC19's origin (M77789, L09137), and the most common origin form across labs (143 of 188 origins in 200 random Addgene plasmids, against 28 for the pBR322 form). Lin-Chao et al. 1992 trace pUC's high copy number to a single point mutation in RNA II; that this base is that mutation is inferred, since pUC19 and pBR322 differ only here across the origin, and is not read in the paper itself (its full text was not accessible). The mutation is suppressed by Rom/Rop and by growth at 30 C (Lin-Chao et al. 1992). Its first 589 bp, without the pas and DnaA box, are the part pUC ori (589 bp form); 117 of the 155 pUC-type origins in 200 random Addgene plasmids carry the whole 771 bp."
         ],
         "db_xref": [
           "SO:0000296",
@@ -218,11 +218,54 @@
           "[6]"
         ]
       }
+    },
+    {
+      "type": "protein_bind",
+      "start": 675,
+      "end": 684,
+      "strand": -1,
+      "qualifiers": {
+        "label": [
+          "DnaA box"
+        ],
+        "parent": [
+          "pUC ori"
+        ],
+        "note": [
+          "9 bp DnaA box TTATCCACA (pBR322 2439-2447, top strand), a perfect match to the DnaA-box consensus TTAT(C/A)CA(C/A)A; DnaA binds the pBR322 origin region here."
+        ],
+        "db_xref": [
+          "SO:0000410"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 707,
+      "end": 771,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "pas (L strand)"
+        ],
+        "parent": [
+          "pUC ori"
+        ],
+        "note": [
+          "Primosome assembly site on the L strand (factor Y / PriA effector site, n' site), active in single-stranded form on the lagging-strand template: pBR322 2352-2415, the maximal limits mapped by Marians et al. (their 2353-2416, on the 1979 numbering)."
+        ],
+        "db_xref": [
+          "SO:0000410"
+        ],
+        "citation": [
+          "[4]"
+        ]
+      }
     }
   ],
   "provenance": {
     "created_by": "add-part",
-    "sequence_source": "M77789 (cloning vector pUC19; Yanisch-Perron et al. 1985) 1916..2504, identical over 589 bp; also L09137 (pUC19c) complement(867..1455). It is J01749 (pBR322) complement(2534..3122) with one change, G2975A."
+    "sequence_source": "M77789 (cloning vector pUC19; Yanisch-Perron et al. 1985) 1916..2686, identical over 771 bp; also L09137 (pUC19c) complement(685..1455). It is J01749 (pBR322) complement(2352..3122) with one change, G2975A. Without the DnaA box and the lagging-strand pas, the 589 bp span (M77789 1916..2504) is the part pUC ori (589 bp form)."
   },
   "functional_claims": []
 }
