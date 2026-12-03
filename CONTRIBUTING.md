@@ -125,7 +125,7 @@ viewer ships as an npm package this becomes a CDN/package reference instead.)
       "documented": true, "status": "validated", "sourced": true,
       "children": [
         {"label": "-35", "feature_type": "regulatory",
-         "so_term": "SO:0000175", "so_name": "minus_35_signal",
+         "so_term": "SO:0000176", "so_name": "minus_35_signal",
          "start": 0, "end": 6, "strand": 1, "citations": [1]}
       ],
       "references": [

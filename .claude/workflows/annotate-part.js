@@ -71,8 +71,8 @@ const CHEAP_MODEL = 'haiku' // mechanical agents only (Resolve = run a command +
 // SO terms for the common cis-elements, so the synthesizer tags db_xref
 // consistently (the command also normalizes via tools/so_terms.py on write).
 const SO_HINTS = [
-  'promoter -> SO:0000167', '-35 box (minus_35_signal) -> SO:0000175',
-  '-10 box (minus_10_signal) -> SO:0000176', '+1 / TSS -> SO:0000315',
+  'promoter -> SO:0000167', '-35 box (minus_35_signal) -> SO:0000176',
+  '-10 box (minus_10_signal) -> SO:0000175', '+1 / TSS -> SO:0000315',
   'operator / protein-binding site -> SO:0000057', 'RBS / Shine-Dalgarno -> SO:0000139',
   'terminator -> SO:0000141', 'CDS -> SO:0000316', 'rep_origin -> SO:0000296',
 ].join('; ')

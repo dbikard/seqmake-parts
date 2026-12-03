@@ -31,7 +31,7 @@ def _sample(slug="Ptest"):
              "qualifiers": {"label": [slug], "db_xref": ["SO:0000167"]}},
             {"type": "regulatory", "start": 16, "end": 22, "strand": 1,
              "qualifiers": {"label": ["-35"], "parent": [slug],
-                            "db_xref": ["SO:0000175"]}},
+                            "db_xref": ["SO:0000176"]}},
         ],
     }
 

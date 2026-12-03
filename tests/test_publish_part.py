@@ -64,8 +64,8 @@ def test_build_part_record_normalises_and_cites():
     assert main.qualifiers.get("citation") and kids[0].qualifiers.get("citation")
     # Sequence Ontology /db_xref stamped on the part + each sub-feature
     assert main.qualifiers["db_xref"] == ["SO:0000167"]           # promoter
-    assert kids[0].qualifiers["db_xref"] == ["SO:0000175"]        # -35
-    assert kids[1].qualifiers["db_xref"] == ["SO:0000176"]        # -10
+    assert kids[0].qualifiers["db_xref"] == ["SO:0000176"]        # -35
+    assert kids[1].qualifiers["db_xref"] == ["SO:0000175"]        # -10
     # cognate regulator stamped for the catalog cross-link
     assert main.qualifiers.get("regulated_by") == ["LacI"]
 
@@ -76,7 +76,7 @@ def test_so_for_mapping():
     assert so_for("CDS") == ("SO:0000316", "CDS")
     assert so_for("RBS") == ("SO:0000139", "ribosome_entry_site")
     # regulatory_class is the most specific signal
-    assert so_for("regulatory", "minus_10_signal") == ("SO:0000176", "minus_10_signal")
+    assert so_for("regulatory", "minus_10_signal") == ("SO:0000175", "minus_10_signal")
     # label refinements: operator, +1/TSS (genuine sub-elements)
     assert so_for("protein_bind", None, "lac operator O1")[0] == "SO:0000057"
     assert so_for("misc_feature", None, "+1 TSS")[0] == "SO:0000315"
