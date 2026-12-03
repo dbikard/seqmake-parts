@@ -52,6 +52,11 @@ pytest tests/ -q
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
 - `tools/papers.py` — local full-text paper store (`add`/`resolve`/`render`/`coverage`/`request`) for
   verifying claims against paywalled PDFs and figures.
+- `tools/retire_part.py` — retire a part per the SOP (retired.json entry, names folded into the
+  replacement, files removed, changelog entry, leftover links listed).
+- `tools/changes.py` — `changes.json`, the machine-readable log of renames, slug changes, sequence
+  changes and retirements that downstream tools sync from; `record` adds your branch's changes, and
+  CI checks every PR records its own.
 - `tools/completeness.py` — datasheet-gap audit (which parts are missing claims their peers have).
 - `tools/build_site.py` — regenerate the static site locally.
 

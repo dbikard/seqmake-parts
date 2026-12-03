@@ -50,6 +50,9 @@ def main() -> int:
         ok = False
 
     ok &= run("library quality gate", [PY, "tools/check_library.py"])
+    if subprocess.run(["git", "rev-parse", "--verify", "-q", "main"], cwd=ROOT,
+                      capture_output=True).returncode == 0:
+        ok &= run("changelog records this branch's changes", [PY, "tools/changes.py", "check"])
     ok &= run("SHACL shapes", ["pyshacl", "-s", "tools/shapes.ttl", "-i", "rdfs", "catalog.ttl"])
     ok &= run("tests", [PY, "-m", "pytest", "tests/", "-q"])
 

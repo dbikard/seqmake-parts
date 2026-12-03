@@ -49,5 +49,10 @@ jobs:
             echo "::error::catalog RDF is stale. Run 'python tools/build_rdf.py' and commit catalog.ttl + catalog.jsonld."
             exit 1
           fi
+      - name: changes.json records every rename, sequence change and retirement in the PR
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin ${{ github.base_ref }}
+          python tools/changes.py check FETCH_HEAD
       - name: Validate RDF against SHACL shapes
         run: pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl

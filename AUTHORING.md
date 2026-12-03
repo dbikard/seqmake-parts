@@ -218,7 +218,12 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   address saying why it went and what replaced it, lists it under `retired` in
   `catalog.json` and `index.json`, and keeps its IRI in the RDF as an
   `owl:deprecated` resource with `dcterms:isReplacedBy`. A retired slug is never
-  reused; `tools/check_library.py` checks all of this.
+  reused; `tools/check_library.py` checks all of this. `tools/retire_part.py` does
+  the whole step and lists what still points at the part.
+- **Record renames, sequence changes and retirements in `changes.json`.** Tools that
+  store part names and bases on plasmids sync from it. Run
+  `python tools/changes.py record` before opening the PR; CI fails a PR whose
+  changes are not recorded.
 - **Declare collection membership on the part.** A part joins a family (a vector
   series, a promoter set, an inducible-sensor kit) with a repeatable
   `collection="<id>"` qualifier on its main feature — membership always lives on
