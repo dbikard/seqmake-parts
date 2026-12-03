@@ -1,7 +1,7 @@
 # ColE1 (vector form)
 
-The common **cloning-vector form** of the ColE1/pMB1 origin: identical to the canonical
-771 bp [`ColE1`](ColE1.md) origin except for a benign 2-bp difference (positions 393–394) in the
+The common **cloning-vector form** of the ColE1/pMB1 origin: identical to the 589 bp
+[`ColE1 (589 bp form)`](ColE1_589.md) except for a benign 2-bp difference (positions 393–394) in the
 RNA I / RNA II control region. Many older cloning vectors carry this version, so it is
 documented in its own right rather than treated as an error in the canonical sequence.
 
@@ -11,15 +11,14 @@ ColE1/pMB1-family origins set plasmid copy number through a pair of convergent t
 — the RNA II pre-primer and the antisense RNA I (see the [`ColE1`](ColE1.md) part for the
 canonical sequence and the control mechanism). The `AT` form here differs from the
 canonical pBR322 (GenBank J01749, 1981) / pUC18 (L08752, 1985) origin by 2 bp at
-positions 393–394. A date-bracketed search of deposited sequences finds this exact 771 bp form
-in **N_LONG vectors deposited from 1985 to 1992**, the oldest being the cloning vector
+positions 393–394. A date-bracketed search of deposited sequences finds this exact 589 bp form
+in **142 vectors deposited from 1985 to 1996**, among them the cloning vector
 **pEX2** (X03174, 1986).
 
 ## Properties
 
-- **Relationship to canonical:** a 2-bp difference from the canonical ColE1 origin, within
-  the RNA I/RNA II control region; the DnaA box and the lagging-strand primosome assembly
-  site past the replication start are the same as in `ColE1`.
+- **Relationship to canonical:** a 2-bp difference from the canonical 589 bp origin, within
+  the RNA I/RNA II control region.
 - **Benign:** its ubiquity across decades of widely-used cloning vectors shows the
   difference does not impair replication — encountering these two positions in a vector is
   expected, not a cause for concern.
@@ -28,14 +27,11 @@ in **N_LONG vectors deposited from 1985 to 1992**, the oldest being the cloning 
 
 ## Boundaries
 
-Like `ColE1`, the part runs from the RNA II promoter -35, through the DNA replication start
-(590–592) and a DnaA box, to the end of the lagging-strand primosome assembly site: X03174
-complement(3772..4542), the span of pBR322 2352-3122. From 2026-11 to 2026-12-03 it was only the
-first 589 bp, ending at the replication start. The deposits that carry the 2-bp difference
-carry the whole 771 bp: N_LONG perfect full-length deposits of the 771 bp form from 1985–1992,
-against N_SHORT of its first 589 bp. So, unlike `ColE1`, it has no separate 589 bp form. It was
-not seen among 188 ColE1-type origins in 200 random Addgene plasmids, which carry the canonical
-or the pUC form.
+Like [`ColE1 (589 bp form)`](ColE1_589.md), the part runs from the RNA II promoter -35 to the base
+before the DNA replication start: X03174 complement(3954..4542), the span of pBR322 2534-3122. The
+DnaA box and lagging-strand primosome assembly site that [`ColE1`](ColE1.md) carries past the
+replication start are not part of it. It was not seen among 188 ColE1-type origins in 200 random
+Addgene plasmids, which carry the canonical or the pUC form.
 
 ## Use
 
