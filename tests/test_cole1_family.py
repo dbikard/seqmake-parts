@@ -96,11 +96,15 @@ def test_promoter_box_so_terms(slug):
             assert f[5] == ("SO:0000175",) and f[6] == ("minus_10_signal",)
 
 
-def test_variant_of_links():
-    def links(slug):
-        main = load(slug)["features"][0]["qualifiers"]
-        return set(main.get("variant_of", []))
-    assert links("ColE1") == set() and links("ColE1_589") == {"ColE1"}
-    assert links("pUC_ori") == {"ColE1"} and links("ColE1_AT") == {"ColE1"}
-    assert links("pUC_ori_589") == {"pUC ori", "ColE1"}
-    assert links("ColE1_AT_589") == {"ColE1 (589 bp form)", "ColE1 (vector form)", "ColE1"}
+def test_variant_and_sub_region_links():
+    """A 589 bp form is a sub-region of its family's 771 bp part (same bases);
+    the pUC and vector-form parts are variants of their canonical counterpart."""
+    def links(slug, key):
+        return set(load(slug)["features"][0]["qualifiers"].get(key, []))
+    assert links("ColE1", "variant_of") == set()
+    assert links("pUC_ori", "variant_of") == {"ColE1"} and links("ColE1_AT", "variant_of") == {"ColE1"}
+    assert links("ColE1_589", "sub_region_of") == {"ColE1"} and links("ColE1_589", "variant_of") == set()
+    assert links("pUC_ori_589", "sub_region_of") == {"pUC ori"}
+    assert links("pUC_ori_589", "variant_of") == {"ColE1 (589 bp form)"}
+    assert links("ColE1_AT_589", "sub_region_of") == {"ColE1 (vector form)"}
+    assert links("ColE1_AT_589", "variant_of") == {"ColE1 (589 bp form)"}
