@@ -192,12 +192,7 @@ def test_new_part_stamps_typing_qualifier():
 # --- the catalog is consistent ---------------------------------------------
 
 def test_catalog_regulatory_db_xref_agrees_with_class():
-    """An explicit SO db_xref on a regulatory feature names its class's term.
-
-    ColE1, ColE1_AT and pUC_ori still carry the pre-2026-12-03 swapped -35/-10
-    accessions (another branch owns those files); they are listed, not failed,
-    until that branch lands."""
-    pending = {"ColE1", "ColE1_AT", "pUC_ori"}
+    """An explicit SO db_xref on a regulatory feature names its class's term."""
     bad = []
     for p in sorted(ROOT.glob("parts/*/*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -208,4 +203,4 @@ def test_catalog_regulatory_db_xref_agrees_with_class():
             if f["type"] == "regulatory" and cls not in (None, "other") and so \
                     and so[0] != SO_BY_REG[cls][0]:
                 bad.append(f"{d['slug']}: {q.get('label')} {cls} has {so[0]}")
-    assert not [b for b in bad if b.split(":")[0] not in pending], bad
+    assert not bad, bad

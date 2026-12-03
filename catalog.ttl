@@ -551,20 +551,69 @@ part:CmR a sbol:Component ;
     cat:slug "CmR" ;
     cat:sourceAccession "UniProt:P62577" .
 
+part:ColE1_589 a sbol:Component ;
+    rdfs:label "ColE1 (589 bp form)" ;
+    dcterms:description "ColE1 (589 bp form): the canonical ColE1/pMB1 origin of pBR322; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1, and the shared span of canonical origins cut short past the replication start. About a quarter of vectors with a ColE1-type origin carry it without the pas: 46 of 188 ColE1-type origins in 200 random Addgene plasmids (8 of the 33 with this base at position 148, 38 of the 155 with the pUC base, which are the part pUC ori (589 bp form)), in AAV, lentiviral and other mammalian backbones, Golden Gate level-0 plasmids and shuttle vectors; 29 of them lack the DnaA box too. Most end a little past the replication start, not at 589. It replicates at normal copy number without the DnaA box and pas (Chiang et al. 1991)." ;
+    dcterms:references pubmed:1708087,
+        pubmed:2434459,
+        pubmed:325558,
+        pubmed:380993,
+        pubmed:6156450,
+        pubmed:6165011 ;
+    dcterms:title "ColE1 (589 bp form)" ;
+    sbol:displayId "ColE1_589" ;
+    sbol:hasFeature part:ColE1_589_feature_0,
+        part:ColE1_589_feature_1,
+        part:ColE1_589_feature_2,
+        part:ColE1_589_feature_3,
+        part:ColE1_589_feature_4,
+        part:ColE1_589_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ColE1_589_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01749> ;
+    skos:altLabel "ColE1 ori (589 bp form)",
+        "ColE1_589",
+        "pMB1 (589 bp form)" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:ColE1_589_claim_boundaries,
+        part:ColE1_589_claim_copy_number,
+        part:ColE1_589_claim_in_vivo_without_pas ;
+    cat:slug "ColE1_589" ;
+    cat:sourceAccession "GenBank:J01749" .
+
 part:ColE1_AT a sbol:Component ;
     rdfs:label "ColE1 (vector form)" ;
-    dcterms:description "ColE1/pMB1 origin, common cloning-vector form: identical to the canonical 589 bp pMB1 origin except a benign 2-bp difference (positions 393-394 (1-based)) in the RNA I/RNA II control region; carried by 140+ deposited vectors since 1985." ;
-    dcterms:references pubmed:2434459,
+    dcterms:description "ColE1 (vector form): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by early cloning vectors such as pEX2 and by the human ORFeome pENTR223 entry clones. About 1,200 GenBank deposits from some 365 submitters (1985-2025) carry exactly this 771 bp, the earliest X01803 (1985), besides 12,678 human ORFeome pENTR223 entry clones from one submitter; none of 200 random Addgene plasmids carries it. Copies cut short are about half as frequent and end at varied positions. The first 589 bp are the part ColE1 (vector form, 589 bp)." ;
+    dcterms:references pubmed:1708087,
+        pubmed:2434459,
+        pubmed:2844794,
+        pubmed:2844795,
+        pubmed:3063608,
         pubmed:325558,
+        pubmed:3791416,
+        pubmed:380993,
+        pubmed:6091903,
+        pubmed:6109282,
+        pubmed:6130524,
         pubmed:6156450,
         pubmed:6165011,
-        pubmed:6279609 ;
+        pubmed:6279609,
+        pubmed:6307828 ;
     dcterms:title "ColE1 (vector form)" ;
     sbol:displayId "ColE1_AT" ;
     sbol:hasFeature part:ColE1_AT_feature_0,
         part:ColE1_AT_feature_1,
         part:ColE1_AT_feature_2,
-        part:ColE1_AT_feature_3 ;
+        part:ColE1_AT_feature_3,
+        part:ColE1_AT_feature_4,
+        part:ColE1_AT_feature_5,
+        part:ColE1_AT_feature_6,
+        part:ColE1_AT_feature_7,
+        part:ColE1_AT_feature_8,
+        part:ColE1_AT_feature_9 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:ColE1_AT_sequence ;
     sbol:role so:0000296 ;
@@ -577,8 +626,44 @@ part:ColE1_AT a sbol:Component ;
     cat:documented true ;
     cat:hasFunctionalClaim part:ColE1_AT_claim_boundaries,
         part:ColE1_AT_claim_copy_number,
+        part:ColE1_AT_claim_replication_start,
         part:ColE1_AT_claim_sequence_variant ;
     cat:slug "ColE1_AT" ;
+    cat:sourceAccession "GenBank:X03174" .
+
+part:ColE1_AT_589 a sbol:Component ;
+    rdfs:label "ColE1 (vector form, 589 bp)" ;
+    dcterms:description "ColE1 (vector form, 589 bp): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start. Those copies end at varied positions (596, 605 and others), not at 589. It replicates at normal copy number without the DnaA box and pas (Chiang et al. 1991)." ;
+    dcterms:references pubmed:1708087,
+        pubmed:2434459,
+        pubmed:325558,
+        pubmed:380993,
+        pubmed:6156450,
+        pubmed:6165011 ;
+    dcterms:title "ColE1 (vector form, 589 bp)" ;
+    sbol:displayId "ColE1_AT_589" ;
+    sbol:hasFeature part:ColE1_AT_589_feature_0,
+        part:ColE1_AT_589_feature_1,
+        part:ColE1_AT_589_feature_2,
+        part:ColE1_AT_589_feature_3,
+        part:ColE1_AT_589_feature_4,
+        part:ColE1_AT_589_feature_5,
+        part:ColE1_AT_589_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ColE1_AT_589_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X03174> ;
+    skos:altLabel "ColE1 ori (vector form, 589 bp)",
+        "ColE1_AT_589",
+        "pMB1 (vector form, 589 bp)" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:ColE1_AT_589_claim_boundaries,
+        part:ColE1_AT_589_claim_copy_number,
+        part:ColE1_AT_589_claim_in_vivo_without_pas,
+        part:ColE1_AT_589_claim_sequence_variant ;
+    cat:slug "ColE1_AT_589" ;
     cat:sourceAccession "GenBank:X03174" .
 
 part:CspRecT a sbol:Component ;
@@ -3851,38 +3936,11 @@ part:pBBR1_oriV a sbol:Component ;
     cat:documented false ;
     cat:slug "pBBR1_oriV" .
 
-part:pBR322_pas_DnaA a sbol:Component ;
-    rdfs:label "pBR322 pas/DnaA" ;
-    dcterms:description "The pBR322 region just past the ColE1-family DNA replication start (pBR322 2352-2447), carrying the lagging-strand primosome assembly site (pas) and a DnaA box; it lies directly 3' of the ColE1 origin in pBR322 and pUC vectors." ;
-    dcterms:references pubmed:1708087,
-        pubmed:2844794,
-        pubmed:2844795,
-        pubmed:3063608,
-        pubmed:3791416,
-        pubmed:6091903,
-        pubmed:6109282,
-        pubmed:6130524,
-        pubmed:6279609,
-        pubmed:6307828 ;
-    dcterms:title "pBR322 pas/DnaA" ;
-    sbol:displayId "pBR322_pas_DnaA" ;
-    sbol:hasFeature part:pBR322_pas_DnaA_feature_0,
-        part:pBR322_pas_DnaA_feature_1 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:pBR322_pas_DnaA_sequence ;
-    sbol:role so:0001682 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01749> ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:pBR322_pas_DnaA_claim_boundaries,
-        part:pBR322_pas_DnaA_claim_dnaA_substitutes,
-        part:pBR322_pas_DnaA_claim_in_vivo_dispensable,
-        part:pBR322_pas_DnaA_claim_lagging_strand_in_vitro,
-        part:pBR322_pas_DnaA_claim_pas_deletion_in_vitro,
-        part:pBR322_pas_DnaA_claim_pas_factor_y ;
-    cat:slug "pBR322_pas_DnaA" ;
-    cat:sourceAccession "GenBank:J01749" .
+part:pBR322_pas_DnaA rdfs:label "pBR322 pas/DnaA" ;
+    dcterms:isReplacedBy part:ColE1 ;
+    owl:deprecated true ;
+    skos:historyNote "The lagging-strand primosome assembly site and DnaA box just past the ColE1 replication start (pBR322 J01749 2352-2447) belong to the same functional unit as the origin and are not used apart from it. Folded back into ColE1, which now runs from the RNA II promoter -35 to the end of the pas (771 bp) and carries them as sub-features, with their claims and references." ;
+    cat:retired "2026-12-03"^^xsd:date .
 
 part:pCI_chimeric_intron a sbol:Component ;
     rdfs:label "pCI chimeric intron" ;
@@ -4004,7 +4062,7 @@ part:pSC101_ori_biobrick a sbol:Component ;
 
 part:pSC101_ori_vector a sbol:Component ;
     rdfs:label "pSC101 ori (SmaI/BglII vector form)" ;
-    dcterms:description "The SmaI/BglII cloning-vector form of the pSC101 origin: the native origin with CCCGGGAGATCT (SmaI + BglII) in place of its bases 32-43. Carried by the pZ expression vectors (Lutz & Bujard 1997) and by many later pSC101 vectors; 224 of a 1,390-plasmid collection carry this form and 44 the native one. The two differ only over bases 32-43, outside every annotated sub-element of the origin. Like the native form, it carries no temperature-sensitivity claim: that phenotype maps to the rep101 gene (Armstrong et al. 1984)." ;
+    dcterms:description "The SmaI/BglII cloning-vector form of the pSC101 origin: the native origin with CCCGGGAGATCT (SmaI + BglII) in place of its bases 32-43. Carried by the pZ expression vectors (Lutz & Bujard 1997) and by many later pSC101 vectors; in GenBank (core_nt, megablast, 2026-12-03) 299 records carry this form exactly and at least 283 the native one. The two differ only over bases 32-43, outside every annotated sub-element of the origin. Like the native form, it carries no temperature-sensitivity claim: that phenotype maps to the rep101 gene (Armstrong et al. 1984)." ;
     dcterms:references pubmed:12501319,
         pubmed:2041467,
         pubmed:6096829,
@@ -4069,11 +4127,16 @@ part:pSH71_ori_core a sbol:Component ;
 
 part:pUC_ori a sbol:Component ;
     rdfs:label "pUC ori" ;
-    dcterms:description "pUC ori: the high-copy ColE1/pMB1-type origin of the pUC vectors, the catalog part ColE1 (pBR322's origin) with one change, C148T in the part's numbering (G2975A on pBR322's top strand). It is pUC19's origin (M77789, L09137), and the most common origin form across labs (143 of 188 origins in 200 random Addgene plasmids, against 28 for the pBR322 form). Lin-Chao et al. 1992 trace pUC's high copy number to a single point mutation in RNA II; that this base is that mutation is inferred, since pUC19 and pBR322 differ only here across the origin, and is not read in the paper itself (its full text was not accessible). The mutation is suppressed by Rom/Rop and by growth at 30 C (Lin-Chao et al. 1992)." ;
+    dcterms:description "pUC ori: the pUC form of the ColE1/pMB1 origin, ColE1 with C148T in RNA II, the point mutation that raises pUC's copy number several-fold above pBR322's at 37 °C; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by pUC19, pUC57, pGEM-3Z and most current mammalian, lentiviral and AAV vectors (pcDNA3-EGFP, lentiCRISPRv2, pLKO.1, psPAX2, pCMV-VSV-G, pAAV-CAG-GFP). Lin-Chao et al. 1992 trace pUC's high copy number to a single point mutation in RNA II; that this base is that mutation is inferred, since pUC19 and pBR322 differ only here across the origin, and is not read in the paper itself. The mutation is suppressed by Rom/Rop and by growth at 30 °C (Lin-Chao et al. 1992). It is the most common ColE1-type origin in vectors: 155 of 188 ColE1-type origins in 200 random Addgene plasmids carry the pUC base, 117 of them the whole 771 bp. The first 589 bp are the part pUC ori (589 bp form)." ;
     dcterms:references pubmed:1283002,
         pubmed:2434459,
         pubmed:2985470,
         pubmed:325558,
+        pubmed:3791416,
+        pubmed:380993,
+        pubmed:6091903,
+        pubmed:6109282,
+        pubmed:6130524,
         pubmed:6156450,
         pubmed:6165011,
         pubmed:6279609 ;
@@ -4083,18 +4146,55 @@ part:pUC_ori a sbol:Component ;
         part:pUC_ori_feature_1,
         part:pUC_ori_feature_2,
         part:pUC_ori_feature_3,
-        part:pUC_ori_feature_4 ;
+        part:pUC_ori_feature_4,
+        part:pUC_ori_feature_5,
+        part:pUC_ori_feature_6,
+        part:pUC_ori_feature_7,
+        part:pUC_ori_feature_8,
+        part:pUC_ori_feature_9 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:pUC_ori_sequence ;
     sbol:role so:0000296 ;
     sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01749> ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M77789> ;
     skos:altLabel "pUC origin",
         "pUC19 ori" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "pUC_ori" ;
-    cat:sourceAccession "GenBank:J01749" .
+    cat:sourceAccession "GenBank:M77789" .
+
+part:pUC_ori_589 a sbol:Component ;
+    rdfs:label "pUC ori (589 bp form)" ;
+    dcterms:description "pUC ori (589 bp form): the pUC form of the ColE1/pMB1 origin, ColE1 with C148T in RNA II, the point mutation that raises pUC's copy number several-fold above pBR322's at 37 °C; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries pUC ori, and the shared span of pUC origins cut short past the replication start, as in pX330, PX459, pAAV-hSyn-EGFP and pMD2.G. The commonest form without the pas: 38 of the 155 pUC-type origins in 200 random Addgene plasmids lack the whole pas (25 lack the DnaA box too), many in AAV and lentiviral backbones and Golden Gate level-0 plasmids. Most end a little past the replication start, not at 589 (pX330, PX459 and pAAV-hSyn-EGFP at base 650, pMD2.G at 765)." ;
+    dcterms:references pubmed:1283002,
+        pubmed:2434459,
+        pubmed:2985470,
+        pubmed:325558,
+        pubmed:380993,
+        pubmed:6156450,
+        pubmed:6165011,
+        pubmed:6279609 ;
+    dcterms:title "pUC ori (589 bp form)" ;
+    sbol:displayId "pUC_ori_589" ;
+    sbol:hasFeature part:pUC_ori_589_feature_0,
+        part:pUC_ori_589_feature_1,
+        part:pUC_ori_589_feature_2,
+        part:pUC_ori_589_feature_3,
+        part:pUC_ori_589_feature_4,
+        part:pUC_ori_589_feature_5,
+        part:pUC_ori_589_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pUC_ori_589_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M77789> ;
+    skos:altLabel "pUC origin (589 bp form)",
+        "pUC_ori_589" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "pUC_ori_589" ;
+    cat:sourceAccession "GenBank:M77789" .
 
 part:piggyBac_left_end a sbol:Component ;
     rdfs:label "piggyBac left end" ;
@@ -6485,7 +6585,7 @@ part:ChnR_sequence a sbol:Sequence ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:CloDF13_ori_claim_boundaries a cat:FunctionalClaim ;
-    rdfs:label "Spans CloDF13 X04466 284-913 (minus strand): from the RNA II promoter -35, annotated in the CloDF13 deposit at complement(908..913), to the RNA-to-DNA transition. The origin sequence is conserved with ColE1 (Stuitje et al. 1980) and X04466 marks the origin at 282 (= pBR322 2532, one of the three ColE1 start nucleotides); the part ends at the ColE1 part's end by alignment (X04466 284 = pBR322 2534)." ;
+    rdfs:label "Spans CloDF13 X04466 284-913 (minus strand): from the RNA II promoter -35, annotated in the CloDF13 deposit at complement(908..913), to the RNA-to-DNA transition. The origin sequence is conserved with ColE1 (Stuitje et al. 1980) and X04466 marks the origin at 282 (= pBR322 2532, one of the three ColE1 start nucleotides); the part ends at the end of the ColE1 (589 bp form) part by alignment (X04466 284 = pBR322 2534)." ;
     dcterms:references pubmed:6253936 ;
     prov:wasDerivedFrom pubmed:6253936 ;
     prov:wasGeneratedBy part:CloDF13_ori_claim_boundaries_provenance ;
@@ -6538,43 +6638,11 @@ part:CmR_feature_0_range a sbol:Range ;
     sbol:sequence part:CmR_sequence ;
     sbol:start 193 .
 
-part:ColE1 a sbol:Component ;
-    rdfs:label "ColE1" ;
-    dcterms:description "The ColE1/pMB1-family origin of replication: the 589 bp region from the RNA II promoter -35 to the DNA replication start, carrying the convergent RNA I / RNA II promoter pair that sets plasmid copy number." ;
-    dcterms:references pubmed:2434459,
-        pubmed:325558,
-        pubmed:6156450,
-        pubmed:6165011,
-        pubmed:6279609 ;
-    dcterms:title "ColE1" ;
-    sbol:displayId "ColE1" ;
-    sbol:hasFeature part:ColE1_feature_0,
-        part:ColE1_feature_1,
-        part:ColE1_feature_2,
-        part:ColE1_feature_3 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:ColE1_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01749> ;
-    skos:altLabel "ColE1",
-        "ColE1 ori",
-        "ColE1-derived ori",
-        "pBR322 ori",
-        "pMB1",
-        "pMB1 ori" ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:ColE1_claim_boundaries,
-        part:ColE1_claim_copy_number ;
-    cat:slug "ColE1" ;
-    cat:sourceAccession "GenBank:J01749" .
-
-part:ColE1_AT_claim_boundaries a cat:FunctionalClaim ;
+part:ColE1_589_claim_boundaries a cat:FunctionalClaim ;
     rdfs:label "Spans pBR322 2534-3122 (minus strand): from the RNA II promoter -35 to the RNA-to-DNA transition. The part ends at pBR322 2534, inside the run of five A residues where the primer RNA turns into DNA, one base before the three consecutive nucleotides (dA, dA, dC; pBR322 2533-2531) at which DNA synthesis starts. The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream." ;
     dcterms:references pubmed:325558 ;
     prov:wasDerivedFrom pubmed:325558 ;
-    prov:wasGeneratedBy part:ColE1_AT_claim_boundaries_provenance ;
+    prov:wasGeneratedBy part:ColE1_589_claim_boundaries_provenance ;
     cat:analysisStatus "pending" ;
     cat:claimType "origin" ;
     cat:claimValue "{\"end\": \"RNA-to-DNA transition: the base before the DNA start nucleotides (pBR322 2533-2531)\", \"length_bp\": 589, \"reference\": \"GenBank J01749\", \"span\": \"2534-3122 (complement)\", \"start\": \"RNA II promoter -35\"}" ;
@@ -6583,9 +6651,321 @@ part:ColE1_AT_claim_boundaries a cat:FunctionalClaim ;
     cat:sourceQuote "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues." ;
     cat:sourceQuoteFrom "primary" .
 
-part:ColE1_AT_claim_boundaries_provenance a prov:Activity ;
+part:ColE1_589_claim_boundaries_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "pairwise alignment to GenBank J01749 and J01566 (rep_origin 1197) + PMID 325558 and 6156450 abstracts" ;
+    cat:method "bioinformatic-alignment" .
+
+part:ColE1_589_claim_copy_number a cat:FunctionalClaim ;
+    rdfs:label "High-copy ColE1/pMB1 origin; copy number set by the RNA I/RNA II antisense system." ;
+    dcterms:references pubmed:6156450 ;
+    prov:wasDerivedFrom pubmed:6156450 ;
+    prov:wasGeneratedBy part:ColE1_589_claim_copy_number_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"control\": \"RNA I / RNA II antisense\", \"copy_number\": \"high\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the RNA II promoter on the top strand (-35 TTGAGA at 1-6, -10 CGTAAT at 22-27) and the convergent RNA I promoter on the bottom strand (-35 TTGAAG, -10 GCTACA), whose RNA I:RNA II ratio sets copy number" ;
+    cat:sourceQuoteFrom "catalog-doc" .
+
+part:ColE1_589_claim_copy_number_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "ColE1_589.md" ;
+    cat:method "transcribed-from-doc" .
+
+part:ColE1_589_claim_in_vivo_without_pas a cat:FunctionalClaim ;
+    rdfs:label "Works without the pas and DnaA box in vivo: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli." ;
+    dcterms:references pubmed:1708087 ;
+    rdfs:comment "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth." ;
+    prov:wasDerivedFrom pubmed:1708087 ;
+    prov:wasGeneratedBy part:ColE1_589_claim_in_vivo_without_pas_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"effect_on_copy_number\": \"none detected\", \"host\": \"Escherichia coli\", \"requirement\": \"in vivo\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C, or after inactivation of DnaA by a shift to 42 degrees C in a dnaA46 host, or after oversupply of DnaA, indicating that these sites are not involved in a rate-limiting step for replication in vivo." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:ColE1_589_claim_in_vivo_without_pas_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ColE1_589_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6156450 ;
+    dcterms:title "RNA II promoter -35" ;
+    sbol:displayId "ColE1_589_feature_0" ;
+    sbol:hasLocation part:ColE1_589_feature_0_range ;
+    sbol:role so:0000176 .
+
+part:ColE1_589_feature_0_range a sbol:Range ;
+    sbol:end 6 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_589_sequence ;
+    sbol:start 1 .
+
+part:ColE1_589_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6156450 ;
+    dcterms:title "RNA II promoter -10" ;
+    sbol:displayId "ColE1_589_feature_1" ;
+    sbol:hasLocation part:ColE1_589_feature_1_range ;
+    sbol:role so:0000175 .
+
+part:ColE1_589_feature_1_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_589_sequence ;
+    sbol:start 22 .
+
+part:ColE1_589_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6165011 ;
+    dcterms:title "RNA I promoter -35" ;
+    sbol:displayId "ColE1_589_feature_2" ;
+    sbol:hasLocation part:ColE1_589_feature_2_range ;
+    sbol:role so:0000176 .
+
+part:ColE1_589_feature_2_range a sbol:Range ;
+    sbol:end 183 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_589_sequence ;
+    sbol:start 178 .
+
+part:ColE1_589_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6165011 ;
+    dcterms:title "RNA I promoter -10" ;
+    sbol:displayId "ColE1_589_feature_3" ;
+    sbol:hasLocation part:ColE1_589_feature_3_range ;
+    sbol:role so:0000175 .
+
+part:ColE1_589_feature_3_range a sbol:Range ;
+    sbol:end 161 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_589_sequence ;
+    sbol:start 156 .
+
+part:ColE1_589_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "RNA II" ;
+    sbol:displayId "ColE1_589_feature_4" ;
+    sbol:hasLocation part:ColE1_589_feature_4_range ;
+    sbol:role so:0000655 .
+
+part:ColE1_589_feature_4_range a sbol:Range ;
+    sbol:end 589 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_589_sequence ;
+    sbol:start 37 .
+
+part:ColE1_589_feature_5 a sbol:SequenceFeature ;
+    dcterms:references pubmed:380993,
+        pubmed:6165011 ;
+    dcterms:title "RNA I" ;
+    sbol:displayId "ColE1_589_feature_5" ;
+    sbol:hasLocation part:ColE1_589_feature_5_range ;
+    sbol:role so:0000644 .
+
+part:ColE1_589_feature_5_range a sbol:Range ;
+    sbol:end 147 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_589_sequence ;
+    sbol:start 41 .
+
+part:ColE1_AT_589_claim_boundaries a cat:FunctionalClaim ;
+    rdfs:label "Spans X03174 3954-4542 (minus strand), the span of pBR322 (J01749) 2534-3122: from the RNA II promoter -35 to the RNA-to-DNA transition, ending one base before the three consecutive nucleotides (dA, dA, dC; pBR322 2533-2531) at which DNA synthesis starts, as ColE1 (589 bp form)." ;
+    dcterms:references pubmed:325558 ;
+    prov:wasDerivedFrom pubmed:325558 ;
+    prov:wasGeneratedBy part:ColE1_AT_589_claim_boundaries_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"end\": \"RNA-to-DNA transition: the base before the DNA start nucleotides (pBR322 2533-2531)\", \"length_bp\": 589, \"reference\": \"GenBank X03174; pBR322 J01749\", \"span\": \"X03174 3954-4542 (complement); pBR322 2534-3122 (complement)\", \"start\": \"RNA II promoter -35\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues." ;
+    cat:sourceQuoteFrom "primary" .
+
+part:ColE1_AT_589_claim_boundaries_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "pairwise alignment to GenBank J01749 and J01566 (rep_origin 1197) + PMID 325558 and 6156450 abstracts" ;
+    cat:method "bioinformatic-alignment" .
+
+part:ColE1_AT_589_claim_copy_number a cat:FunctionalClaim ;
+    rdfs:label "High-copy ColE1/pMB1 origin; copy number set by the RNA I/RNA II antisense system." ;
+    dcterms:references pubmed:6156450 ;
+    prov:wasDerivedFrom pubmed:6156450 ;
+    prov:wasGeneratedBy part:ColE1_AT_589_claim_copy_number_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"control\": \"RNA I / RNA II antisense\", \"copy_number\": \"high\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Copy number is set by the RNA I:RNA II antisense system." ;
+    cat:sourceQuoteFrom "catalog-doc" .
+
+part:ColE1_AT_589_claim_copy_number_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "ColE1_AT_589.md" ;
+    cat:method "transcribed-from-doc" .
+
+part:ColE1_AT_589_claim_in_vivo_without_pas a cat:FunctionalClaim ;
+    rdfs:label "Works without the pas and DnaA box in vivo: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli." ;
+    dcterms:references pubmed:1708087 ;
+    rdfs:comment "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth." ;
+    prov:wasDerivedFrom pubmed:1708087 ;
+    prov:wasGeneratedBy part:ColE1_AT_589_claim_in_vivo_without_pas_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"effect_on_copy_number\": \"none detected\", \"host\": \"Escherichia coli\", \"requirement\": \"in vivo\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C, or after inactivation of DnaA by a shift to 42 degrees C in a dnaA46 host, or after oversupply of DnaA, indicating that these sites are not involved in a rate-limiting step for replication in vivo." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:ColE1_AT_589_claim_in_vivo_without_pas_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ColE1_AT_589_claim_sequence_variant a cat:FunctionalClaim ;
+    rdfs:label "Differs from ColE1 (589 bp form) at two adjacent bases, t393a and a394t (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I: the change that defines ColE1 (vector form), whose first 589 bp this is. That form is carried by about 1,200 GenBank deposits (1985-2025), the earliest X01803 (1985), so the change is benign." ;
+    dcterms:references <https://www.ncbi.nlm.nih.gov/nuccore/X03174> ;
+    prov:wasDerivedFrom <https://www.ncbi.nlm.nih.gov/nuccore/X03174> ;
+    prov:wasGeneratedBy part:ColE1_AT_589_claim_sequence_variant_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"differences_bp\": 2, \"earliest_deposit\": \"X01803 (1985)\", \"interpretation\": \"benign (widespread in cloning vectors)\", \"positions\": \"393-394 (1-based): t393a, a394t\", \"vs_canonical\": \"ColE1 (589 bp form) (pBR322 J01749 complement(2534..3122))\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "X03174 complement(3772..4542) and X01803 complement(970..1740) are ColE1 (771 bp) except t393a/a394t; about 1,200 GenBank deposits (about 365 submitters, 1985-2025) carry exactly this 771 bp form, plus 12,678 ORFeome pENTR223 entry clones." ;
+    cat:sourceQuoteFrom "catalog-doc" .
+
+part:ColE1_AT_589_claim_sequence_variant_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "NCBI nt search for the exact 771 bp sequence (2026-12-03)" ;
+    cat:method "bioinformatic-blast" .
+
+part:ColE1_AT_589_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6156450 ;
+    dcterms:title "RNA II promoter -35" ;
+    sbol:displayId "ColE1_AT_589_feature_0" ;
+    sbol:hasLocation part:ColE1_AT_589_feature_0_range ;
+    sbol:role so:0000176 .
+
+part:ColE1_AT_589_feature_0_range a sbol:Range ;
+    sbol:end 6 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_AT_589_sequence ;
+    sbol:start 1 .
+
+part:ColE1_AT_589_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6156450 ;
+    dcterms:title "RNA II promoter -10" ;
+    sbol:displayId "ColE1_AT_589_feature_1" ;
+    sbol:hasLocation part:ColE1_AT_589_feature_1_range ;
+    sbol:role so:0000175 .
+
+part:ColE1_AT_589_feature_1_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_AT_589_sequence ;
+    sbol:start 22 .
+
+part:ColE1_AT_589_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6165011 ;
+    dcterms:title "RNA I promoter -35" ;
+    sbol:displayId "ColE1_AT_589_feature_2" ;
+    sbol:hasLocation part:ColE1_AT_589_feature_2_range ;
+    sbol:role so:0000176 .
+
+part:ColE1_AT_589_feature_2_range a sbol:Range ;
+    sbol:end 183 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_AT_589_sequence ;
+    sbol:start 178 .
+
+part:ColE1_AT_589_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6165011 ;
+    dcterms:title "RNA I promoter -10" ;
+    sbol:displayId "ColE1_AT_589_feature_3" ;
+    sbol:hasLocation part:ColE1_AT_589_feature_3_range ;
+    sbol:role so:0000175 .
+
+part:ColE1_AT_589_feature_3_range a sbol:Range ;
+    sbol:end 161 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_AT_589_sequence ;
+    sbol:start 156 .
+
+part:ColE1_AT_589_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "RNA II" ;
+    sbol:displayId "ColE1_AT_589_feature_4" ;
+    sbol:hasLocation part:ColE1_AT_589_feature_4_range ;
+    sbol:role so:0000655 .
+
+part:ColE1_AT_589_feature_4_range a sbol:Range ;
+    sbol:end 589 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_AT_589_sequence ;
+    sbol:start 37 .
+
+part:ColE1_AT_589_feature_5 a sbol:SequenceFeature ;
+    dcterms:references pubmed:380993,
+        pubmed:6165011 ;
+    dcterms:title "RNA I" ;
+    sbol:displayId "ColE1_AT_589_feature_5" ;
+    sbol:hasLocation part:ColE1_AT_589_feature_5_range ;
+    sbol:role so:0000644 .
+
+part:ColE1_AT_589_feature_5_range a sbol:Range ;
+    sbol:end 147 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_AT_589_sequence ;
+    sbol:start 41 .
+
+part:ColE1_AT_589_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "t393a, a394t" ;
+    sbol:displayId "ColE1_AT_589_feature_6" ;
+    sbol:hasLocation part:ColE1_AT_589_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:ColE1_AT_589_feature_6_range a sbol:Range ;
+    sbol:end 394 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_AT_589_sequence ;
+    sbol:start 393 .
+
+part:ColE1_AT_claim_boundaries a cat:FunctionalClaim ;
+    rdfs:label "Spans X03174 3772-4542 (minus strand), the span of pBR322 (J01749) 2352-3122: from the RNA II promoter -35 to the far end of the lagging-strand pas (Marians et al. maximal limits), through the replication start and a DnaA box, as ColE1." ;
+    dcterms:references pubmed:6279609 ;
+    rdfs:comment "The pas limits are maximal (outer) limits, not a minimal site. The J01749 record annotates the L-strand site at complement(2351..2414), 1 bp off: it applies the -2 shift of the 4363 bp (1983) numbering to a 1982 coordinate. The numbering the paper used is inferred from its date and the restriction-fragment match, not read from its figures." ;
+    prov:wasDerivedFrom pubmed:6279609 ;
+    prov:wasGeneratedBy part:ColE1_AT_claim_boundaries_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"dnaA_box\": \"2439-2447\", \"length_bp\": 771, \"pas\": \"2352-2415\", \"reference\": \"GenBank X03174; pBR322 J01749\", \"replication_start\": \"2533-2531\", \"span\": \"X03174 3772-4542 (complement); pBR322 2352-3122 (complement)\", \"start\": \"RNA II promoter -35\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The H and L strand sites lie within nucleotides 2144-2185 and 2353-2416, respectively, of pBR322 DNA." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:ColE1_AT_claim_boundaries_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "alignment of X03174 and X01803 to J01749; PMID 6279609 abstract" ;
     cat:method "bioinformatic-alignment" .
 
 part:ColE1_AT_claim_copy_number a cat:FunctionalClaim ;
@@ -6598,7 +6978,7 @@ part:ColE1_AT_claim_copy_number a cat:FunctionalClaim ;
     cat:claimValue "{\"control\": \"RNA I / RNA II antisense\", \"copy_number\": \"high\"}" ;
     cat:confidence "high" ;
     cat:crossChecked false ;
-    cat:sourceQuote "The ColE1/pMB1-family origin of replication: the 589 bp region from the RNA II promoter -35 to the DNA replication start, carrying the convergent RNA I / RNA II promoter pair that sets plasmid copy number." ;
+    cat:sourceQuote "Copy number is set by the RNA I:RNA II antisense system." ;
     cat:sourceQuoteFrom "catalog-doc" .
 
 part:ColE1_AT_claim_copy_number_provenance a prov:Activity ;
@@ -6606,22 +6986,40 @@ part:ColE1_AT_claim_copy_number_provenance a prov:Activity ;
     cat:fromDoc "ColE1_AT.md" ;
     cat:method "transcribed-from-doc" .
 
+part:ColE1_AT_claim_replication_start a cat:FunctionalClaim ;
+    rdfs:label "DNA replication starts inside the part, at bases 590-592 (pBR322 2533-2531): the RNA II primer turns into DNA in a run of five A residues, and DNA synthesis starts at one of three consecutive nucleotides (dA, dA, dC). The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream." ;
+    dcterms:references pubmed:325558 ;
+    prov:wasDerivedFrom pubmed:325558 ;
+    prov:wasGeneratedBy part:ColE1_AT_claim_replication_start_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"part_positions\": \"590-592\", \"reference\": \"GenBank J01749\", \"replication_start\": \"2533-2531 (complement)\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues." ;
+    cat:sourceQuoteFrom "primary" .
+
+part:ColE1_AT_claim_replication_start_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "pairwise alignment to GenBank J01749 and J01566 (rep_origin 1197) + PMID 325558 and 6156450 abstracts" ;
+    cat:method "bioinformatic-alignment" .
+
 part:ColE1_AT_claim_sequence_variant a cat:FunctionalClaim ;
-    rdfs:label "Differs from the canonical pMB1 origin (pBR322/pUC) by 2 bp at positions 393-394 (1-based) in the RNA I/RNA II control region; a long-established, benign cloning-vector form present in 140+ deposited vectors since 1985, so the difference does not impair replication." ;
+    rdfs:label "Differs from ColE1 (pBR322) at two adjacent bases, t393a and a394t in the part's numbering (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I. About 1,200 GenBank deposits from some 365 submitters (1985-2025) carry exactly this 771 bp form, the earliest X01803 (1985), besides 12,678 human ORFeome pENTR223 entry clones; a form that widespread replicates normally, so the change is benign." ;
     dcterms:references <https://www.ncbi.nlm.nih.gov/nuccore/X03174> ;
     prov:wasDerivedFrom <https://www.ncbi.nlm.nih.gov/nuccore/X03174> ;
     prov:wasGeneratedBy part:ColE1_AT_claim_sequence_variant_provenance ;
     cat:analysisStatus "pending" ;
     cat:claimType "sequence_variant" ;
-    cat:claimValue "{\"differences_bp\": 2, \"earliest_deposit\": \"X01803 (1985)\", \"interpretation\": \"benign (ubiquitous in widely-used vectors)\", \"n_carriers_pre1997\": 142, \"positions\": \"393-394 (1-based)\", \"vs_canonical\": \"ColE1 (pBR322 J01749 / pUC18 L08752)\"}" ;
+    cat:claimValue "{\"addgene_sample\": \"0 of 200 random Addgene plasmids\", \"differences_bp\": 2, \"earliest_deposit\": \"X01803 (1985)\", \"interpretation\": \"benign (widespread in cloning vectors)\", \"n_deposits_exact_771\": \"about 1,200 (about 365 submitters, 1985-2025)\", \"n_orfeome_pentr223_clones\": 12678, \"positions\": \"393-394 (1-based): t393a, a394t\", \"vs_canonical\": \"ColE1 (pBR322 J01749 complement(2352..3122))\"}" ;
     cat:confidence "high" ;
     cat:crossChecked false ;
-    cat:sourceQuote "100% identity to GenBank X03174 (cloning vector pEX2, 1986) and 142 pre-1997 deposited vectors; earliest X01803 (Nov 1985)" ;
+    cat:sourceQuote "X03174 complement(3772..4542) and X01803 complement(970..1740) are ColE1 (771 bp) except t393a/a394t; about 1,200 GenBank deposits (about 365 submitters, 1985-2025) carry exactly this 771 bp form, plus 12,678 ORFeome pENTR223 entry clones." ;
     cat:sourceQuoteFrom "catalog-doc" .
 
 part:ColE1_AT_claim_sequence_variant_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
-    cat:fromDoc "tools/blast.py vs NCBI nt" ;
+    cat:fromDoc "NCBI nt search for the exact 771 bp sequence (2026-12-03)" ;
     cat:method "bioinformatic-blast" .
 
 part:ColE1_AT_feature_0 a sbol:SequenceFeature ;
@@ -6630,7 +7028,7 @@ part:ColE1_AT_feature_0 a sbol:SequenceFeature ;
     dcterms:title "RNA II promoter -35" ;
     sbol:displayId "ColE1_AT_feature_0" ;
     sbol:hasLocation part:ColE1_AT_feature_0_range ;
-    sbol:role so:0000175 .
+    sbol:role so:0000176 .
 
 part:ColE1_AT_feature_0_range a sbol:Range ;
     sbol:end 6 ;
@@ -6644,7 +7042,7 @@ part:ColE1_AT_feature_1 a sbol:SequenceFeature ;
     dcterms:title "RNA II promoter -10" ;
     sbol:displayId "ColE1_AT_feature_1" ;
     sbol:hasLocation part:ColE1_AT_feature_1_range ;
-    sbol:role so:0000176 .
+    sbol:role so:0000175 .
 
 part:ColE1_AT_feature_1_range a sbol:Range ;
     sbol:end 27 ;
@@ -6658,7 +7056,7 @@ part:ColE1_AT_feature_2 a sbol:SequenceFeature ;
     dcterms:title "RNA I promoter -35" ;
     sbol:displayId "ColE1_AT_feature_2" ;
     sbol:hasLocation part:ColE1_AT_feature_2_range ;
-    sbol:role so:0000175 .
+    sbol:role so:0000176 .
 
 part:ColE1_AT_feature_2_range a sbol:Range ;
     sbol:end 183 ;
@@ -6672,7 +7070,7 @@ part:ColE1_AT_feature_3 a sbol:SequenceFeature ;
     dcterms:title "RNA I promoter -10" ;
     sbol:displayId "ColE1_AT_feature_3" ;
     sbol:hasLocation part:ColE1_AT_feature_3_range ;
-    sbol:role so:0000176 .
+    sbol:role so:0000175 .
 
 part:ColE1_AT_feature_3_range a sbol:Range ;
     sbol:end 161 ;
@@ -6680,22 +7078,107 @@ part:ColE1_AT_feature_3_range a sbol:Range ;
     sbol:sequence part:ColE1_AT_sequence ;
     sbol:start 156 .
 
+part:ColE1_AT_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "RNA II" ;
+    sbol:displayId "ColE1_AT_feature_4" ;
+    sbol:hasLocation part:ColE1_AT_feature_4_range ;
+    sbol:role so:0000655 .
+
+part:ColE1_AT_feature_4_range a sbol:Range ;
+    sbol:end 589 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_AT_sequence ;
+    sbol:start 37 .
+
+part:ColE1_AT_feature_5 a sbol:SequenceFeature ;
+    dcterms:references pubmed:380993,
+        pubmed:6165011 ;
+    dcterms:title "RNA I" ;
+    sbol:displayId "ColE1_AT_feature_5" ;
+    sbol:hasLocation part:ColE1_AT_feature_5_range ;
+    sbol:role so:0000644 .
+
+part:ColE1_AT_feature_5_range a sbol:Range ;
+    sbol:end 147 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_AT_sequence ;
+    sbol:start 41 .
+
+part:ColE1_AT_feature_6 a sbol:SequenceFeature ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "replication start" ;
+    sbol:displayId "ColE1_AT_feature_6" ;
+    sbol:hasLocation part:ColE1_AT_feature_6_range ;
+    sbol:role so:0002203 .
+
+part:ColE1_AT_feature_6_range a sbol:Range ;
+    sbol:end 592 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_AT_sequence ;
+    sbol:start 590 .
+
+part:ColE1_AT_feature_7 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3791416,
+        pubmed:6091903 ;
+    dcterms:title "DnaA box" ;
+    sbol:displayId "ColE1_AT_feature_7" ;
+    sbol:hasLocation part:ColE1_AT_feature_7_range ;
+    sbol:role so:0000410 .
+
+part:ColE1_AT_feature_7_range a sbol:Range ;
+    sbol:end 684 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_AT_sequence ;
+    sbol:start 676 .
+
+part:ColE1_AT_feature_8 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6109282,
+        pubmed:6130524,
+        pubmed:6279609 ;
+    dcterms:title "pas (L strand)" ;
+    sbol:displayId "ColE1_AT_feature_8" ;
+    sbol:hasLocation part:ColE1_AT_feature_8_range ;
+    sbol:role so:0000410 .
+
+part:ColE1_AT_feature_8_range a sbol:Range ;
+    sbol:end 771 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_AT_sequence ;
+    sbol:start 708 .
+
+part:ColE1_AT_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "t393a, a394t" ;
+    sbol:displayId "ColE1_AT_feature_9" ;
+    sbol:hasLocation part:ColE1_AT_feature_9_range ;
+    sbol:role so:0000110 .
+
+part:ColE1_AT_feature_9_range a sbol:Range ;
+    sbol:end 394 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_AT_sequence ;
+    sbol:start 393 .
+
 part:ColE1_claim_boundaries a cat:FunctionalClaim ;
-    rdfs:label "Spans pBR322 2534-3122 (minus strand): from the RNA II promoter -35 to the RNA-to-DNA transition. The part ends at pBR322 2534, inside the run of five A residues where the primer RNA turns into DNA, one base before the three consecutive nucleotides (dA, dA, dC; pBR322 2533-2531) at which DNA synthesis starts. The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream." ;
-    dcterms:references pubmed:325558 ;
-    prov:wasDerivedFrom pubmed:325558 ;
+    rdfs:label "Spans pBR322 (J01749) 2352-3122, minus strand: from the RNA II promoter -35 to the far end of the lagging-strand pas (Marians et al. maximal limits), through the replication start and a DnaA box." ;
+    dcterms:references pubmed:6279609 ;
+    rdfs:comment "The pas limits are maximal (outer) limits, not a minimal site. The J01749 record annotates the L-strand site at complement(2351..2414), 1 bp off: it applies the -2 shift of the 4363 bp (1983) numbering to a 1982 coordinate. The numbering the paper used is inferred from its date and the restriction-fragment match, not read from its figures." ;
+    prov:wasDerivedFrom pubmed:6279609 ;
     prov:wasGeneratedBy part:ColE1_claim_boundaries_provenance ;
     cat:analysisStatus "pending" ;
     cat:claimType "origin" ;
-    cat:claimValue "{\"end\": \"RNA-to-DNA transition: the base before the DNA start nucleotides (pBR322 2533-2531)\", \"length_bp\": 589, \"reference\": \"GenBank J01749\", \"span\": \"2534-3122 (complement)\", \"start\": \"RNA II promoter -35\"}" ;
+    cat:claimValue "{\"dnaA_box\": \"2439-2447\", \"length_bp\": 771, \"pas\": \"2352-2415\", \"reference\": \"GenBank J01749\", \"replication_start\": \"2533-2531\", \"span\": \"2352-3122 (complement)\", \"start\": \"RNA II promoter -35\"}" ;
     cat:confidence "medium" ;
     cat:crossChecked false ;
-    cat:sourceQuote "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues." ;
-    cat:sourceQuoteFrom "primary" .
+    cat:sourceQuote "The H and L strand sites lie within nucleotides 2144-2185 and 2353-2416, respectively, of pBR322 DNA." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
 
 part:ColE1_claim_boundaries_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
-    cat:fromDoc "pairwise alignment to GenBank J01749 and J01566 (rep_origin 1197) + PMID 325558 and 6156450 abstracts" ;
+    cat:fromDoc "J01749 sequence and annotation; PMID 6279609, 3063608 and 6307828 abstracts; pUC18 L08752 and L09136" ;
     cat:method "bioinformatic-alignment" .
 
 part:ColE1_claim_copy_number a cat:FunctionalClaim ;
@@ -6708,7 +7191,7 @@ part:ColE1_claim_copy_number a cat:FunctionalClaim ;
     cat:claimValue "{\"control\": \"RNA I / RNA II antisense\", \"copy_number\": \"high\"}" ;
     cat:confidence "high" ;
     cat:crossChecked false ;
-    cat:sourceQuote "The ColE1/pMB1-family origin of replication: the 589 bp region from the RNA II promoter -35 to the DNA replication start, carrying the convergent RNA I / RNA II promoter pair that sets plasmid copy number." ;
+    cat:sourceQuote "A second, convergent promoter produces the ~108 nt antisense small RNA RNA I, which inhibits RNA II primer formation and thereby controls copy number" ;
     cat:sourceQuoteFrom "catalog-doc" .
 
 part:ColE1_claim_copy_number_provenance a prov:Activity ;
@@ -6716,13 +7199,127 @@ part:ColE1_claim_copy_number_provenance a prov:Activity ;
     cat:fromDoc "ColE1.md" ;
     cat:method "transcribed-from-doc" .
 
+part:ColE1_claim_dnaA_substitutes a cat:FunctionalClaim ;
+    rdfs:label "In vitro, DnaA bound to its site in this region can stand in for the primosome assembly site: pBR322 lacking the pas sites replicates efficiently when DnaA and its binding site are present." ;
+    dcterms:references pubmed:3791416 ;
+    prov:wasDerivedFrom pubmed:3791416 ;
+    prov:wasGeneratedBy part:ColE1_claim_dnaA_substitutes_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"element\": \"DnaA box\", \"requirement\": \"in vitro\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We constructed pBR322 deletion derivatives missing the primosome assembly sites. Efficient replication of these deletion plasmids was dependent on the presence of DnaA protein and its binding site, but independent of protein i activity." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:ColE1_claim_dnaA_substitutes_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ColE1_claim_in_vivo_dispensable a cat:FunctionalClaim ;
+    rdfs:label "In vivo the region is dispensable for copy number: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli, so its in vitro requirement does not translate into a copy-number effect." ;
+    dcterms:references pubmed:1708087 ;
+    rdfs:comment "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth." ;
+    prov:wasDerivedFrom pubmed:1708087 ;
+    prov:wasGeneratedBy part:ColE1_claim_in_vivo_dispensable_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"effect_on_copy_number\": \"none detected\", \"host\": \"Escherichia coli\", \"requirement\": \"in vivo\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C, or after inactivation of DnaA by a shift to 42 degrees C in a dnaA46 host, or after oversupply of DnaA, indicating that these sites are not involved in a rate-limiting step for replication in vivo." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:ColE1_claim_in_vivo_dispensable_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ColE1_claim_lagging_strand_in_vitro a cat:FunctionalClaim ;
+    rdfs:label "In vitro, efficient pBR322 replication needs a primosome assembly (n') site on the lagging strand, not on the leading strand; plasmids lacking it accumulate early intermediates with only the leading strand made, and the phiX174 n' site restores replication." ;
+    dcterms:references pubmed:2844795 ;
+    prov:wasDerivedFrom pubmed:2844795 ;
+    prov:wasGeneratedBy part:ColE1_claim_lagging_strand_in_vitro_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"requirement\": \"in vitro\", \"strand\": \"lagging\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "an n' site on the lagging strand, but not on the leading strand, is required for efficient replication of the plasmid in vitro." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:ColE1_claim_lagging_strand_in_vitro_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ColE1_claim_pas_deletion_in_vitro a cat:FunctionalClaim ;
+    rdfs:label "Deleting the lagging-strand n' site of pBR322 (together with the DnaA site) cuts in vitro synthesis to under 10% of the intact template." ;
+    dcterms:references pubmed:2844794 ;
+    prov:wasDerivedFrom pubmed:2844794 ;
+    prov:wasGeneratedBy part:ColE1_claim_pas_deletion_in_vitro_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"effect\": \"<10% synthesis without the lagging-strand n' site and DnaA site\", \"requirement\": \"in vitro\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "When the n' site on the lagging strand of pBR322 was deleted, synthesis in the in vitro replication system was reduced to less than 10% of levels seen with intact templates. dnaA-overproducing extract did not restore activity since the dnaA site was also deleted on these plasmids." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:ColE1_claim_pas_deletion_in_vitro_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ColE1_claim_pas_factor_y a cat:FunctionalClaim ;
+    rdfs:label "The L-strand site is a primosome assembly site: in single-stranded form it is an effector for the ATPase of replication factor Y (PriA) and, cloned into an f1 phage vector, a dnaB-, dnaC- and dnaG-dependent origin of complementary-strand synthesis." ;
+    dcterms:references pubmed:6279609 ;
+    prov:wasDerivedFrom pubmed:6279609 ;
+    prov:wasGeneratedBy part:ColE1_claim_pas_factor_y_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"element\": \"pas\", \"protein\": \"factor Y (PriA)\", \"strand\": \"L (lagging-strand template)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "pBR322 DNA contains two separate regions on opposite strands and close to the origin of replication which, when in single-stranded form, can act as effectors for the ATPase activity of Escherichia coli replication factor Y. Small fragments of DNA containing these sites when cloned into an fl phage vector act as origins of DNA replication allowing the formation of complementary double-stranded DNA in a rifampicin-resistant, dnaB-, dnaG-, and dnaC-dependent fashion in vitro." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:ColE1_claim_pas_factor_y_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ColE1_claim_replication_start a cat:FunctionalClaim ;
+    rdfs:label "DNA replication starts inside the part, at bases 590-592 (pBR322 2533-2531): the RNA II primer turns into DNA in a run of five A residues, and DNA synthesis starts at one of three consecutive nucleotides (dA, dA, dC). The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream." ;
+    dcterms:references pubmed:325558 ;
+    prov:wasDerivedFrom pubmed:325558 ;
+    prov:wasGeneratedBy part:ColE1_claim_replication_start_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"part_positions\": \"590-592\", \"reference\": \"GenBank J01749\", \"replication_start\": \"2533-2531 (complement)\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues." ;
+    cat:sourceQuoteFrom "primary" .
+
+part:ColE1_claim_replication_start_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "pairwise alignment to GenBank J01749 and J01566 (rep_origin 1197) + PMID 325558 and 6156450 abstracts" ;
+    cat:method "bioinformatic-alignment" .
+
 part:ColE1_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:2434459,
         pubmed:6156450 ;
     dcterms:title "RNA II promoter -35" ;
     sbol:displayId "ColE1_feature_0" ;
     sbol:hasLocation part:ColE1_feature_0_range ;
-    sbol:role so:0000175 .
+    sbol:role so:0000176 .
 
 part:ColE1_feature_0_range a sbol:Range ;
     sbol:end 6 ;
@@ -6736,7 +7333,7 @@ part:ColE1_feature_1 a sbol:SequenceFeature ;
     dcterms:title "RNA II promoter -10" ;
     sbol:displayId "ColE1_feature_1" ;
     sbol:hasLocation part:ColE1_feature_1_range ;
-    sbol:role so:0000176 .
+    sbol:role so:0000175 .
 
 part:ColE1_feature_1_range a sbol:Range ;
     sbol:end 27 ;
@@ -6750,7 +7347,7 @@ part:ColE1_feature_2 a sbol:SequenceFeature ;
     dcterms:title "RNA I promoter -35" ;
     sbol:displayId "ColE1_feature_2" ;
     sbol:hasLocation part:ColE1_feature_2_range ;
-    sbol:role so:0000175 .
+    sbol:role so:0000176 .
 
 part:ColE1_feature_2_range a sbol:Range ;
     sbol:end 183 ;
@@ -6764,13 +7361,84 @@ part:ColE1_feature_3 a sbol:SequenceFeature ;
     dcterms:title "RNA I promoter -10" ;
     sbol:displayId "ColE1_feature_3" ;
     sbol:hasLocation part:ColE1_feature_3_range ;
-    sbol:role so:0000176 .
+    sbol:role so:0000175 .
 
 part:ColE1_feature_3_range a sbol:Range ;
     sbol:end 161 ;
     sbol:orientation sbol:reverseComplement ;
     sbol:sequence part:ColE1_sequence ;
     sbol:start 156 .
+
+part:ColE1_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "RNA II" ;
+    sbol:displayId "ColE1_feature_4" ;
+    sbol:hasLocation part:ColE1_feature_4_range ;
+    sbol:role so:0000655 .
+
+part:ColE1_feature_4_range a sbol:Range ;
+    sbol:end 589 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_sequence ;
+    sbol:start 37 .
+
+part:ColE1_feature_5 a sbol:SequenceFeature ;
+    dcterms:references pubmed:380993,
+        pubmed:6165011 ;
+    dcterms:title "RNA I" ;
+    sbol:displayId "ColE1_feature_5" ;
+    sbol:hasLocation part:ColE1_feature_5_range ;
+    sbol:role so:0000644 .
+
+part:ColE1_feature_5_range a sbol:Range ;
+    sbol:end 147 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_sequence ;
+    sbol:start 41 .
+
+part:ColE1_feature_6 a sbol:SequenceFeature ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "replication start" ;
+    sbol:displayId "ColE1_feature_6" ;
+    sbol:hasLocation part:ColE1_feature_6_range ;
+    sbol:role so:0002203 .
+
+part:ColE1_feature_6_range a sbol:Range ;
+    sbol:end 592 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_sequence ;
+    sbol:start 590 .
+
+part:ColE1_feature_7 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3791416,
+        pubmed:6091903 ;
+    dcterms:title "DnaA box" ;
+    sbol:displayId "ColE1_feature_7" ;
+    sbol:hasLocation part:ColE1_feature_7_range ;
+    sbol:role so:0000410 .
+
+part:ColE1_feature_7_range a sbol:Range ;
+    sbol:end 684 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:ColE1_sequence ;
+    sbol:start 676 .
+
+part:ColE1_feature_8 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6109282,
+        pubmed:6130524,
+        pubmed:6279609 ;
+    dcterms:title "pas (L strand)" ;
+    sbol:displayId "ColE1_feature_8" ;
+    sbol:hasLocation part:ColE1_feature_8_range ;
+    sbol:role so:0000410 .
+
+part:ColE1_feature_8_range a sbol:Range ;
+    sbol:end 771 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ColE1_sequence ;
+    sbol:start 708 .
 
 part:CspRecT_sequence a sbol:Sequence ;
     sbol:displayId "CspRecT_sequence" ;
@@ -12640,7 +13308,7 @@ part:RSF1010_oriV_sequence a sbol:Sequence ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:RSF_ori_claim_boundaries a cat:FunctionalClaim ;
-    rdfs:label "Spans RSF1030 J01784 121-683: from the RNA II promoter -35 to the RNA-to-DNA transition. End: replication starts in a stretch identical to the ColE1 origin (Som & Tomizawa 1982), so the part ends at the ColE1 part's end by alignment (J01784 683 = pBR322 2534); the primer is about 530 nt and J01784 maps its precursor's 5' end at 155, which places the transition near 684. Start: the RNA II -35 is not mapped; the part starts at TTGACT (J01784 121-126), the hexamer 34 bp upstream of the mapped RNA II 5' end, the same distance as ColE1's -35 (alignment and promoter geometry only)." ;
+    rdfs:label "Spans RSF1030 J01784 121-683: from the RNA II promoter -35 to the RNA-to-DNA transition. End: replication starts in a stretch identical to the ColE1 origin (Som & Tomizawa 1982), so the part ends at the end of the ColE1 (589 bp form) part by alignment (J01784 683 = pBR322 2534); the primer is about 530 nt and J01784 maps its precursor's 5' end at 155, which places the transition near 684. Start: the RNA II -35 is not mapped; the part starts at TTGACT (J01784 121-126), the hexamer 34 bp upstream of the mapped RNA II 5' end, the same distance as ColE1's -35 (alignment and promoter geometry only)." ;
     dcterms:references pubmed:6294468 ;
     prov:wasDerivedFrom pubmed:6294468 ;
     prov:wasGeneratedBy part:RSF_ori_claim_boundaries_provenance ;
@@ -19233,7 +19901,7 @@ part:ori2_sequence a sbol:Sequence ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:p15A_claim_boundaries a cat:FunctionalClaim ;
-    rdfs:label "Spans p15A V00309 218-763 (minus strand): from the RNA II promoter -35 (TTGAGA, the ColE1 -35 conserved) to the RNA-to-DNA transition. Selzer et al. map the replication start to three consecutive nucleotides, deposited as V00309 rep_origin 764..766; the part ends at the base before them, the ColE1 part's end by alignment (pBR322 2534). This is the 546 bp span conventionally annotated as \"p15A ori\"." ;
+    rdfs:label "Spans p15A V00309 218-763 (minus strand): from the RNA II promoter -35 (TTGAGA, the ColE1 -35 conserved) to the RNA-to-DNA transition. Selzer et al. map the replication start to three consecutive nucleotides, deposited as V00309 rep_origin 764..766; the part ends at the base before them, the end of the ColE1 (589 bp form) part by alignment (pBR322 2534). This is the 546 bp span conventionally annotated as \"p15A ori\"." ;
     dcterms:references pubmed:6186390 ;
     prov:wasDerivedFrom pubmed:6186390 ;
     prov:wasGeneratedBy part:p15A_claim_boundaries_provenance ;
@@ -19260,7 +19928,7 @@ part:p15A_claim_copy_number a cat:FunctionalClaim ;
     cat:claimValue "{\"control\": \"RNA I / RNA II antisense\", \"copy_number\": \"medium\"}" ;
     cat:confidence "high" ;
     cat:crossChecked false ;
-    cat:sourceQuote "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Open question: base 69 is C here, as in the p15A and pACYC184 deposits (V00309 / X06403 base 695 = G), but T in most pACYC-type plasmids of a 1,390-plasmid lab collection; which one the vectors really carry is not settled." ;
+    cat:sourceQuote "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the p15A, pACYC177 and pACYC184 deposits (V00309 / X06402 / X06403; V00309 base 695 = G) and in all 7 p15A copies among 200 random Addgene plasmids; the retired p15A_ori record had T there." ;
     cat:sourceQuoteFrom "catalog-doc" .
 
 part:p15A_claim_copy_number_provenance a prov:Activity ;
@@ -19269,21 +19937,21 @@ part:p15A_claim_copy_number_provenance a prov:Activity ;
     cat:method "transcribed-from-doc" .
 
 part:p15A_claim_sequence_variant a cat:FunctionalClaim ;
-    rdfs:label "Base 69 (V00309 695) is C/G in the p15A and pACYC184 deposits but T/A in most pACYC-type plasmids of a 1,390-plasmid lab collection (about 170, 2026-11); the pSU-vector form lacks base 102 (V00309 662, flagged as a conflict in V00309). Which base 69 the common vectors carry is an open question." ;
+    rdfs:label "Base 69 (V00309 695) is C/G in the p15A, pACYC177 and pACYC184 deposits (V00309, X06402, X06403) and in all 7 p15A copies among 200 random Addgene plasmids with full sequences (2026-12); the retired p15A_ori record had T/A there (annotates as p15A (c69t)). The pSU-vector form lacks base 102 (V00309 662, flagged as a conflict in V00309)." ;
     dcterms:references <https://www.ncbi.nlm.nih.gov/nuccore/V00309> ;
     prov:wasDerivedFrom <https://www.ncbi.nlm.nih.gov/nuccore/V00309> ;
     prov:wasGeneratedBy part:p15A_claim_sequence_variant_provenance ;
     cat:analysisStatus "pending" ;
     cat:claimType "sequence_variant" ;
-    cat:claimValue "{\"deposit\": \"C (V00309/X06403 695 G)\", \"lab_plasmids\": \"T\", \"open_question\": true, \"positions\": \"69\"}" ;
+    cat:claimValue "{\"addgene_sample\": \"C in 7 of 7 p15A copies (200 random Addgene plasmids)\", \"deposit\": \"C (V00309/X06402/X06403 695 G)\", \"positions\": \"69\", \"variant\": \"T (retired p15A_ori record; p15A (c69t))\"}" ;
     cat:confidence "low" ;
     cat:crossChecked false ;
-    cat:sourceQuote "V00309 and X06403 read G at V00309 695; the retired p15A_ori record and most pACYC-type plasmids of a 1,390-plasmid lab collection read A there" ;
+    cat:sourceQuote "V00309, X06402 and X06403 read G at V00309 695, as do all 7 p15A copies in 200 random Addgene plasmids; the retired p15A_ori record read A there" ;
     cat:sourceQuoteFrom "catalog-doc" .
 
 part:p15A_claim_sequence_variant_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
-    cat:fromDoc "pairwise alignment of the retired p15A_ori record and a lab plasmid collection to GenBank V00309 and X06403" ;
+    cat:fromDoc "pairwise alignment of the retired p15A_ori record, GenBank V00309, X06402 and X06403, and the full sequences of 200 random Addgene plasmids (p15A in Addgene 60729, 124217, 127413, 162691, 167620, 204398, 212835) to the part" ;
     cat:method "bioinformatic-alignment" .
 
 part:p15A_feature_0 a sbol:SequenceFeature ;
@@ -19339,151 +20007,6 @@ part:pBBR1_oriV_sequence a sbol:Sequence ;
     sbol:elements "GCTTATCTCCATGCGGTAGGGGTGCCGCACGGTTGCGGCACCATGCGCAATCAGCTGCAACTTTTCGGCAGCGCGACAACAATTATGCGTTGCGTAAAAGTGGCAGTCAATTACAGATTTTCTTTAACCTACGCAATGAGCTATTGCGGGGGGTGCCGCAATGAGCTGTTGCGTACCCCCCTTTTTTAAGTTGTTGATTTTTAAGTCTTTCGCATTTCGCCCTATATCTAGTTCTTTGGTGCCCAAAGAAGGGCACCCCTGCGGGGTTCCCCCACGCCTTCGGCGCGGCTCCCCCTCCGGCAAAAAGTGGCCCCTCCGGGGCTTGTTGATCGACTGCGCGGCCTTCGGCCTTGCCCAAGGTGGCGCTGCCCCCTTGGAACCCCCGCACTCGCCGCCGTGAGGCTCGGGGGGCAGGCGGGCGGGCTTCGCCCTTCGACTGCCCCCACTCGCATAGGCTTGGGTCGTTCCAGGCGCGTCAAGGCCAAGCCGCTGCGCGGTCGCTGCGCGAGCCTTGACCCGCCTTCCACTTGGTGTCCAACCGGCAAGCGAAGCGCGCAGGCCGCAGGCCGGAGGCTTTTCCCCAGAGAAAATTAAAAAAATTGATGGGGCAAGGCCGCAGGCCGCGCAGTTGGAGCCGGTGGGTATGTGGTCGAAGGCTGGGTAGCCGGTGGGCAATCCCTGTGGTCAAGCTCGTGGGCAGGCGCAGCCTGTCCATCAGCTTGTCCAGCAGGGTTGTCCACGGGCCGAGCGAAGCGAGCCAGCCGGTGGCCGC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:pBR322_pas_DnaA_claim_boundaries a cat:FunctionalClaim ;
-    rdfs:label "Spans pBR322 (J01749) 2352-2447, minus strand: from the DnaA box to the far end of the lagging-strand pas (Marians et al. maximal limits)." ;
-    dcterms:references pubmed:6279609 ;
-    rdfs:comment "The pas limits are maximal (outer) limits, not a minimal site. The J01749 record annotates the L-strand site at complement(2351..2414), 1 bp off: it applies the -2 shift of the 4363 bp (1983) numbering to a 1982 coordinate. The numbering the paper used is inferred from its date and the restriction-fragment match, not read from its figures." ;
-    prov:wasDerivedFrom pubmed:6279609 ;
-    prov:wasGeneratedBy part:pBR322_pas_DnaA_claim_boundaries_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "origin" ;
-    cat:claimValue "{\"dnaA_box\": \"2439-2447\", \"length_bp\": 183, \"pas\": \"2352-2415\", \"reference\": \"GenBank J01749\", \"span\": \"2351-2533 (complement)\"}" ;
-    cat:confidence "medium" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "The H and L strand sites lie within nucleotides 2144-2185 and 2353-2416, respectively, of pBR322 DNA." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Abstract" .
-
-part:pBR322_pas_DnaA_claim_boundaries_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "J01749 sequence and annotation; PMID 6279609, 3063608 and 6307828 abstracts" ;
-    cat:method "bioinformatic-alignment" .
-
-part:pBR322_pas_DnaA_claim_dnaA_substitutes a cat:FunctionalClaim ;
-    rdfs:label "In vitro, DnaA bound to its site in this region can stand in for the primosome assembly site: pBR322 lacking the pas sites replicates efficiently when DnaA and its binding site are present." ;
-    dcterms:references pubmed:3791416 ;
-    prov:wasDerivedFrom pubmed:3791416 ;
-    prov:wasGeneratedBy part:pBR322_pas_DnaA_claim_dnaA_substitutes_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "mechanism" ;
-    cat:claimValue "{\"element\": \"DnaA box\", \"requirement\": \"in vitro\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "We constructed pBR322 deletion derivatives missing the primosome assembly sites. Efficient replication of these deletion plasmids was dependent on the presence of DnaA protein and its binding site, but independent of protein i activity." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Abstract" .
-
-part:pBR322_pas_DnaA_claim_dnaA_substitutes_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
-part:pBR322_pas_DnaA_claim_in_vivo_dispensable a cat:FunctionalClaim ;
-    rdfs:label "In vivo the region is dispensable for copy number: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli, so its in vitro requirement does not translate into a copy-number effect." ;
-    dcterms:references pubmed:1708087 ;
-    rdfs:comment "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth." ;
-    prov:wasDerivedFrom pubmed:1708087 ;
-    prov:wasGeneratedBy part:pBR322_pas_DnaA_claim_in_vivo_dispensable_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "caveat" ;
-    cat:claimValue "{\"effect_on_copy_number\": \"none detected\", \"host\": \"Escherichia coli\", \"requirement\": \"in vivo\"}" ;
-    cat:confidence "medium" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C, or after inactivation of DnaA by a shift to 42 degrees C in a dnaA46 host, or after oversupply of DnaA, indicating that these sites are not involved in a rate-limiting step for replication in vivo." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Abstract" .
-
-part:pBR322_pas_DnaA_claim_in_vivo_dispensable_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
-part:pBR322_pas_DnaA_claim_lagging_strand_in_vitro a cat:FunctionalClaim ;
-    rdfs:label "In vitro, efficient pBR322 replication needs a primosome assembly (n') site on the lagging strand, not on the leading strand; plasmids lacking it accumulate early intermediates with only the leading strand made, and the phiX174 n' site restores replication." ;
-    dcterms:references pubmed:2844795 ;
-    prov:wasDerivedFrom pubmed:2844795 ;
-    prov:wasGeneratedBy part:pBR322_pas_DnaA_claim_lagging_strand_in_vitro_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "mechanism" ;
-    cat:claimValue "{\"requirement\": \"in vitro\", \"strand\": \"lagging\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "an n' site on the lagging strand, but not on the leading strand, is required for efficient replication of the plasmid in vitro." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Abstract" .
-
-part:pBR322_pas_DnaA_claim_lagging_strand_in_vitro_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
-part:pBR322_pas_DnaA_claim_pas_deletion_in_vitro a cat:FunctionalClaim ;
-    rdfs:label "Deleting the lagging-strand n' site of pBR322 (together with the DnaA site) cuts in vitro synthesis to under 10% of the intact template." ;
-    dcterms:references pubmed:2844794 ;
-    prov:wasDerivedFrom pubmed:2844794 ;
-    prov:wasGeneratedBy part:pBR322_pas_DnaA_claim_pas_deletion_in_vitro_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "mechanism" ;
-    cat:claimValue "{\"effect\": \"<10% synthesis without the lagging-strand n' site and DnaA site\", \"requirement\": \"in vitro\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "When the n' site on the lagging strand of pBR322 was deleted, synthesis in the in vitro replication system was reduced to less than 10% of levels seen with intact templates. dnaA-overproducing extract did not restore activity since the dnaA site was also deleted on these plasmids." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Abstract" .
-
-part:pBR322_pas_DnaA_claim_pas_deletion_in_vitro_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
-part:pBR322_pas_DnaA_claim_pas_factor_y a cat:FunctionalClaim ;
-    rdfs:label "The L-strand site is a primosome assembly site: in single-stranded form it is an effector for the ATPase of replication factor Y (PriA) and, cloned into an f1 phage vector, a dnaB-, dnaC- and dnaG-dependent origin of complementary-strand synthesis." ;
-    dcterms:references pubmed:6279609 ;
-    prov:wasDerivedFrom pubmed:6279609 ;
-    prov:wasGeneratedBy part:pBR322_pas_DnaA_claim_pas_factor_y_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "mechanism" ;
-    cat:claimValue "{\"element\": \"pas\", \"protein\": \"factor Y (PriA)\", \"strand\": \"L (lagging-strand template)\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "pBR322 DNA contains two separate regions on opposite strands and close to the origin of replication which, when in single-stranded form, can act as effectors for the ATPase activity of Escherichia coli replication factor Y. Small fragments of DNA containing these sites when cloned into an fl phage vector act as origins of DNA replication allowing the formation of complementary double-stranded DNA in a rifampicin-resistant, dnaB-, dnaG-, and dnaC-dependent fashion in vitro." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Abstract" .
-
-part:pBR322_pas_DnaA_claim_pas_factor_y_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
-part:pBR322_pas_DnaA_feature_0 a sbol:SequenceFeature ;
-    dcterms:references pubmed:3791416,
-        pubmed:6091903 ;
-    dcterms:title "DnaA box" ;
-    sbol:displayId "pBR322_pas_DnaA_feature_0" ;
-    sbol:hasLocation part:pBR322_pas_DnaA_feature_0_range ;
-    sbol:role so:0000410 .
-
-part:pBR322_pas_DnaA_feature_0_range a sbol:Range ;
-    sbol:end 9 ;
-    sbol:orientation sbol:reverseComplement ;
-    sbol:sequence part:pBR322_pas_DnaA_sequence ;
-    sbol:start 1 .
-
-part:pBR322_pas_DnaA_feature_1 a sbol:SequenceFeature ;
-    dcterms:references pubmed:6109282,
-        pubmed:6130524,
-        pubmed:6279609 ;
-    dcterms:title "pas (L strand)" ;
-    sbol:displayId "pBR322_pas_DnaA_feature_1" ;
-    sbol:hasLocation part:pBR322_pas_DnaA_feature_1_range ;
-    sbol:role so:0000410 .
-
-part:pBR322_pas_DnaA_feature_1_range a sbol:Range ;
-    sbol:end 96 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pBR322_pas_DnaA_sequence ;
-    sbol:start 33 .
 
 part:pCI_chimeric_intron_sequence a sbol:Sequence ;
     sbol:displayId "pCI_chimeric_intron_sequence" ;
@@ -19829,13 +20352,110 @@ part:pSH71_ori_feature_0_range a sbol:Range ;
     sbol:sequence part:pSH71_ori_sequence ;
     sbol:start 301 .
 
+part:pUC_ori_589_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6156450 ;
+    dcterms:title "RNA II promoter -35" ;
+    sbol:displayId "pUC_ori_589_feature_0" ;
+    sbol:hasLocation part:pUC_ori_589_feature_0_range ;
+    sbol:role so:0000176 .
+
+part:pUC_ori_589_feature_0_range a sbol:Range ;
+    sbol:end 6 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_589_sequence ;
+    sbol:start 1 .
+
+part:pUC_ori_589_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6156450 ;
+    dcterms:title "RNA II promoter -10" ;
+    sbol:displayId "pUC_ori_589_feature_1" ;
+    sbol:hasLocation part:pUC_ori_589_feature_1_range ;
+    sbol:role so:0000175 .
+
+part:pUC_ori_589_feature_1_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_589_sequence ;
+    sbol:start 22 .
+
+part:pUC_ori_589_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6165011 ;
+    dcterms:title "RNA I promoter -35" ;
+    sbol:displayId "pUC_ori_589_feature_2" ;
+    sbol:hasLocation part:pUC_ori_589_feature_2_range ;
+    sbol:role so:0000176 .
+
+part:pUC_ori_589_feature_2_range a sbol:Range ;
+    sbol:end 183 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:pUC_ori_589_sequence ;
+    sbol:start 178 .
+
+part:pUC_ori_589_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2434459,
+        pubmed:6165011 ;
+    dcterms:title "RNA I promoter -10" ;
+    sbol:displayId "pUC_ori_589_feature_3" ;
+    sbol:hasLocation part:pUC_ori_589_feature_3_range ;
+    sbol:role so:0000175 .
+
+part:pUC_ori_589_feature_3_range a sbol:Range ;
+    sbol:end 161 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:pUC_ori_589_sequence ;
+    sbol:start 156 .
+
+part:pUC_ori_589_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "RNA II" ;
+    sbol:displayId "pUC_ori_589_feature_4" ;
+    sbol:hasLocation part:pUC_ori_589_feature_4_range ;
+    sbol:role so:0000655 .
+
+part:pUC_ori_589_feature_4_range a sbol:Range ;
+    sbol:end 589 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_589_sequence ;
+    sbol:start 37 .
+
+part:pUC_ori_589_feature_5 a sbol:SequenceFeature ;
+    dcterms:references pubmed:380993,
+        pubmed:6165011 ;
+    dcterms:title "RNA I" ;
+    sbol:displayId "pUC_ori_589_feature_5" ;
+    sbol:hasLocation part:pUC_ori_589_feature_5_range ;
+    sbol:role so:0000644 .
+
+part:pUC_ori_589_feature_5_range a sbol:Range ;
+    sbol:end 147 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:pUC_ori_589_sequence ;
+    sbol:start 41 .
+
+part:pUC_ori_589_feature_6 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1283002 ;
+    dcterms:title "c148t" ;
+    sbol:displayId "pUC_ori_589_feature_6" ;
+    sbol:hasLocation part:pUC_ori_589_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:pUC_ori_589_feature_6_range a sbol:Range ;
+    sbol:end 148 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_589_sequence ;
+    sbol:start 148 .
+
 part:pUC_ori_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:2434459,
         pubmed:6156450 ;
     dcterms:title "RNA II promoter -35" ;
     sbol:displayId "pUC_ori_feature_0" ;
     sbol:hasLocation part:pUC_ori_feature_0_range ;
-    sbol:role so:0000175 .
+    sbol:role so:0000176 .
 
 part:pUC_ori_feature_0_range a sbol:Range ;
     sbol:end 6 ;
@@ -19849,7 +20469,7 @@ part:pUC_ori_feature_1 a sbol:SequenceFeature ;
     dcterms:title "RNA II promoter -10" ;
     sbol:displayId "pUC_ori_feature_1" ;
     sbol:hasLocation part:pUC_ori_feature_1_range ;
-    sbol:role so:0000176 .
+    sbol:role so:0000175 .
 
 part:pUC_ori_feature_1_range a sbol:Range ;
     sbol:end 27 ;
@@ -19863,7 +20483,7 @@ part:pUC_ori_feature_2 a sbol:SequenceFeature ;
     dcterms:title "RNA I promoter -35" ;
     sbol:displayId "pUC_ori_feature_2" ;
     sbol:hasLocation part:pUC_ori_feature_2_range ;
-    sbol:role so:0000175 .
+    sbol:role so:0000176 .
 
 part:pUC_ori_feature_2_range a sbol:Range ;
     sbol:end 183 ;
@@ -19877,7 +20497,7 @@ part:pUC_ori_feature_3 a sbol:SequenceFeature ;
     dcterms:title "RNA I promoter -10" ;
     sbol:displayId "pUC_ori_feature_3" ;
     sbol:hasLocation part:pUC_ori_feature_3_range ;
-    sbol:role so:0000176 .
+    sbol:role so:0000175 .
 
 part:pUC_ori_feature_3_range a sbol:Range ;
     sbol:end 161 ;
@@ -19886,13 +20506,84 @@ part:pUC_ori_feature_3_range a sbol:Range ;
     sbol:start 156 .
 
 part:pUC_ori_feature_4 a sbol:SequenceFeature ;
-    dcterms:references pubmed:1283002 ;
-    dcterms:title "c148t" ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "RNA II" ;
     sbol:displayId "pUC_ori_feature_4" ;
     sbol:hasLocation part:pUC_ori_feature_4_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000655 .
 
 part:pUC_ori_feature_4_range a sbol:Range ;
+    sbol:end 589 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 37 .
+
+part:pUC_ori_feature_5 a sbol:SequenceFeature ;
+    dcterms:references pubmed:380993,
+        pubmed:6165011 ;
+    dcterms:title "RNA I" ;
+    sbol:displayId "pUC_ori_feature_5" ;
+    sbol:hasLocation part:pUC_ori_feature_5_range ;
+    sbol:role so:0000644 .
+
+part:pUC_ori_feature_5_range a sbol:Range ;
+    sbol:end 147 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 41 .
+
+part:pUC_ori_feature_6 a sbol:SequenceFeature ;
+    dcterms:references pubmed:325558,
+        pubmed:6156450 ;
+    dcterms:title "replication start" ;
+    sbol:displayId "pUC_ori_feature_6" ;
+    sbol:hasLocation part:pUC_ori_feature_6_range ;
+    sbol:role so:0002203 .
+
+part:pUC_ori_feature_6_range a sbol:Range ;
+    sbol:end 592 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 590 .
+
+part:pUC_ori_feature_7 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3791416,
+        pubmed:6091903 ;
+    dcterms:title "DnaA box" ;
+    sbol:displayId "pUC_ori_feature_7" ;
+    sbol:hasLocation part:pUC_ori_feature_7_range ;
+    sbol:role so:0000410 .
+
+part:pUC_ori_feature_7_range a sbol:Range ;
+    sbol:end 684 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 676 .
+
+part:pUC_ori_feature_8 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6109282,
+        pubmed:6130524,
+        pubmed:6279609 ;
+    dcterms:title "pas (L strand)" ;
+    sbol:displayId "pUC_ori_feature_8" ;
+    sbol:hasLocation part:pUC_ori_feature_8_range ;
+    sbol:role so:0000410 .
+
+part:pUC_ori_feature_8_range a sbol:Range ;
+    sbol:end 771 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pUC_ori_sequence ;
+    sbol:start 708 .
+
+part:pUC_ori_feature_9 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1283002 ;
+    dcterms:title "c148t" ;
+    sbol:displayId "pUC_ori_feature_9" ;
+    sbol:hasLocation part:pUC_ori_feature_9_range ;
+    sbol:role so:0000110 .
+
+part:pUC_ori_feature_9_range a sbol:Range ;
     sbol:end 148 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:pUC_ori_sequence ;
@@ -21322,6 +22013,59 @@ part:CmR_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ColE1 a sbol:Component ;
+    rdfs:label "ColE1" ;
+    dcterms:description "ColE1: the canonical ColE1/pMB1 origin of pBR322; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by pBR322, pBluescript II, pGEX-4T-1, pTrc99A, pKK223-3, pMAL-p2 and pBAD18. The replication start lies at bases 590-592 (pBR322 2533-2531). The first 589 bp are the part ColE1 (589 bp form), carried without the rest by about a quarter of ColE1-type vectors. pUC ori and ColE1 (vector form) are this region with one and two base changes." ;
+    dcterms:references pubmed:1708087,
+        pubmed:2434459,
+        pubmed:2844794,
+        pubmed:2844795,
+        pubmed:3063608,
+        pubmed:325558,
+        pubmed:3791416,
+        pubmed:380993,
+        pubmed:6091903,
+        pubmed:6109282,
+        pubmed:6130524,
+        pubmed:6156450,
+        pubmed:6165011,
+        pubmed:6279609,
+        pubmed:6307828 ;
+    dcterms:title "ColE1" ;
+    sbol:displayId "ColE1" ;
+    sbol:hasFeature part:ColE1_feature_0,
+        part:ColE1_feature_1,
+        part:ColE1_feature_2,
+        part:ColE1_feature_3,
+        part:ColE1_feature_4,
+        part:ColE1_feature_5,
+        part:ColE1_feature_6,
+        part:ColE1_feature_7,
+        part:ColE1_feature_8 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ColE1_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01749> ;
+    skos:altLabel "ColE1",
+        "ColE1 ori",
+        "ColE1-derived ori",
+        "pBR322 ori",
+        "pMB1",
+        "pMB1 ori" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:ColE1_claim_boundaries,
+        part:ColE1_claim_copy_number,
+        part:ColE1_claim_dnaA_substitutes,
+        part:ColE1_claim_in_vivo_dispensable,
+        part:ColE1_claim_lagging_strand_in_vitro,
+        part:ColE1_claim_pas_deletion_in_vitro,
+        part:ColE1_claim_pas_factor_y,
+        part:ColE1_claim_replication_start ;
+    cat:slug "ColE1" ;
+    cat:sourceAccession "GenBank:J01749" .
+
 part:DhfR_sequence a sbol:Sequence ;
     sbol:displayId "DhfR_sequence" ;
     sbol:elements "MKLSLMVAISKNGVIGNGPDIPWSAKGEQLLFKAITYNQWLLVGRKTFESMGALPNRKYAVVTRSSFTSDNENVLIFPSIKDALTNLKKITDHVIVSGGGEIYKSLIDQVDTLHISTIDIEPEGDVYFPEIPSNFRPVFTQDFASNINYSYQIWQKG" ;
@@ -21933,7 +22677,7 @@ part:mRFP1_sequence a sbol:Sequence ;
 
 part:p15A a sbol:Component ;
     rdfs:label "p15A" ;
-    dcterms:description "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Open question: base 69 is C here, as in the p15A and pACYC184 deposits (V00309 / X06403 base 695 = G), but T in most pACYC-type plasmids of a 1,390-plasmid lab collection; which one the vectors really carry is not settled." ;
+    dcterms:description "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the p15A, pACYC177 and pACYC184 deposits (V00309 / X06402 / X06403; V00309 base 695 = G) and in all 7 p15A copies among 200 random Addgene plasmids; the retired p15A_ori record had T there." ;
     dcterms:references pubmed:1840539,
         pubmed:325558,
         pubmed:6165011,
@@ -22099,12 +22843,6 @@ part:exo_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:pBR322_pas_DnaA_sequence a sbol:Sequence ;
-    sbol:displayId "pBR322_pas_DnaA_sequence" ;
-    sbol:elements "TGTGGATAACCGTATTACCGCCTTTGAGTGAGCTGATACCGCTCGCCGCAGCCGAACGACCGAGCGCAGCGAGTCAGTGAGCGAGGAAGCGGAAGA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:piggyBac_left_end_sequence a sbol:Sequence ;
     sbol:displayId "piggyBac_left_end_sequence" ;
     sbol:elements "CCCTAGAAAGATAGTCTGCGTAAAATTGACGCATG" ;
@@ -22250,18 +22988,6 @@ part:rrnBT1_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:ColE1_AT_sequence a sbol:Sequence ;
-    sbol:displayId "ColE1_AT_sequence" ;
-    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCATTGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:ColE1_sequence a sbol:Sequence ;
-    sbol:displayId "ColE1_sequence" ;
-    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:EF1a_sequence a sbol:Sequence ;
     sbol:displayId "EF1a_sequence" ;
     sbol:elements "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAGGTAAGTGCCGTGTGTGGTTCCCGCGGGCCTGGCCTCTTTACGGGTTATGGCCCTTGCGTGCCTTGAATTACTTCCACGCCCCTGGCTGCAGTACGTGATTCTTGATCCCGAGCTTCGGGTTGGAAGTGGGTGGGAGAGTTCGAGGCCTTGCGCTTAAGGAGCCCCTTCGCCTCGTGCTTGAGTTGAGGCCTGGCCTGGGCGCTGGGGCCGCCGCGTGCGAATCTGGTGGCACCTTCGCGCCTGTCTCGCTGCTTTCGATAAGTCTCTAGCCATTTAAAATTTTTGATGACCTGCTGCGACGCTTTTTTTCTGGCAAGATAGTCTTGTAAATGCGGGCCAAGATCTGCACACTGGTATTTCGGTTTTTGGGGCCGCGGGCGGCGACGGGGCCCGTGCGTCCCAGCGCACATGTTCGGCGAGGCGGGGCCTGCGAGCGCGGCCACCGAGAATCGGACGGGGGTAGTCTCAAGCTGGCCGGCCTGCTCTGGTGCCTGGCCTCGCGCCGCCGTGTATCGCCCCGCCCTGGGCGGCAAGGCTGGCCCGGTCGGCACCAGTTGCGTGAGCGGAAAGATGGCCGCTTCCCGGCCCTGCTGCAGGGAGCTCAAAATGGAGGACGCGGCGCTCGGGAGAGCGGGCGGGTGAGTCACCCACACAAAGGAAAAGGGCCTTTCCGTCCTCAGCCGTCGCTTCATGTGACTCCACGGAGTACCGGGCGCCGTCCAGGCACCTCGATTAGTTCTCGAGCTTTTGGAGTACGTCGTCTTTAGGTTGGGGGGAGGGGTTTTATGCGATGGAGTTTCCCCACACTGAGTGGGTGGAGACTGAAGTTAGGCCAGCTTGGCACTTGATGTAATTCTCCTTGGAATTTGCCCTTTTTGAGTTTGGATCTTGGTTCATTCTCAAGCCTCAGACAGTGGTTCAAAGTTTTTTTCTTCCATTTCAGGTGTCGTGA" ;
@@ -22377,9 +23103,9 @@ part:pSC101_ori_vector_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:pUC_ori_sequence a sbol:Sequence ;
-    sbol:displayId "pUC_ori_sequence" ;
-    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA" ;
+part:ColE1_589_sequence a sbol:Sequence ;
+    sbol:displayId "ColE1_589_sequence" ;
+    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -22422,6 +23148,12 @@ part:lambda_attP_sequence a sbol:Sequence ;
 part:tetR_tetA_promoters_sequence a sbol:Sequence ;
     sbol:displayId "tetR_tetA_promoters_sequence" ;
     sbol:elements "GTTGACACTCTATCATTGATAGAGTTATTTTACCACTCCCTATCAGTGATAGAGAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:ColE1_AT_589_sequence a sbol:Sequence ;
+    sbol:displayId "ColE1_AT_589_sequence" ;
+    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCATTGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -22470,6 +23202,12 @@ part:bla_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pUC_ori_589_sequence a sbol:Sequence ;
+    sbol:displayId "pUC_ori_589_sequence" ;
+    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:rrnBT1T2_sequence a sbol:Sequence ;
     sbol:displayId "rrnBT1T2_sequence" ;
     sbol:elements "CAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTGAGTAGGACAAATCCGCCGGGAGCGGATTTGAACGTTGCGAAGCAACGGCCCGGAGGGTGGCGGGCAGGACGCCCGCCATAAACTGCCAGGCATCAAATTAAGCAGAAGGCCATCCTGACGGATGGCCTTTTTGCGT" ;
@@ -22512,6 +23250,12 @@ part:BlastR_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ColE1_sequence a sbol:Sequence ;
+    sbol:displayId "ColE1_sequence" ;
+    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAAAACGCCAGCAACGCGGCCTTTTTACGGTTCCTGGCCTTTTGCTGGCCTTTTGCTCACATGTTCTTTCCTGCGTTATCCCCTGATTCTGTGGATAACCGTATTACCGCCTTTGAGTGAGCTGATACCGCTCGCCGCAGCCGAACGACCGAGCGCAGCGAGTCAGTGAGCGAGGAAGCGGAAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:St1Cas9_sequence a sbol:Sequence ;
     sbol:displayId "St1Cas9_sequence" ;
     sbol:elements "MTKPYSIGLDIGTNSVGWAVTTDNYKVPSKKMKVLGNTSKKYIKKNLLGVLLFDSGITAEGRRLKRTARRRYTRRRNRILYLQEIFSTEMATLDDAFFQRLDDSFLVPDDKRDSKYPIFGNLVEEKAYHDEFPTIYHLRKYLADSTKKADLRLVYLALAHMIKYRGHFLIEGEFNSKNNDIQKNFQDFLDTYNAIFESDLSLENSKQLEEIVKDKISKLEKKDRILKLFPGEKNSGIFSEFLKLIVGNQADFRKCFNLDEKASLHFSKESYDEDLETLLGYIGDDYSDVFLKAKKLYDAILLSGFLTVTDNETEAPLSSAMIKRYNEHKEDLALLKEYIRNISLKTYNEVFKDDTKNGYAGYIDGKTNQEDFYVYLKKLLAEFEGADYFLEKIDREDFLRKQRTFDNGSIPYQIHLQEMRAILDKQAKFYPFLAKNKERIEKILTFRIPYYVGPLARGNSDFAWSIRKRNEKITPWNFEDVIDKESSAEAFINRMTSFDLYLPEEKVLPKHSLLYETFNVYNELTKVRFIAESMRDYQFLDSKQKKDIVRLYFKDKRKVTDKDIIEYLHAIYGYDGIELKGIEKQFNSSLSTYHDLLNIINDKEFLDDSSNEAIIEEIIHTLTIFEDREMIKQRLSKFENIFDKSVLKKLSRRHYTGWGKLSAKLINGIRDEKSGNTILDYLIDDGISNRNFMQLIHDDALSFKKKIQKAQIIGDEDKGNIKEVVKSLPGSPAIKKGILQSIKIVDELVKVMGGRKPESIVVEMARENQYTNQGKSNSQQRLKRLEKSLKELGSKILKENIPAKLSKIDNNALQNDRLYLYYLQNGKDMYTGDDLDIDRLSNYDIDHIIPQAFLKDNSIDNKVLVSSASNRGKSDDVPSLEVVKKRKTFWYQLLKSKLISQRKFDNLTKAERGGLSPEDKAGFIQRQLVETRQITKHVARLLDEKFNNKKDENNRAVRTVKIITLKSTLVSQFRKDFELYKVREINDFHHAHDAYLNAVVASALLKKYPKLEPEFVYGDYPKYNSFRERKSATEKVYFYSNIMNIFKKSISLADGRVIERPLIEVNEETGESVWNKESDLATVRRVLSYPQVNVVKKVEEQNHGLDRGKPKGLFNANLSSKPKPNSNENLVGAKEYLDPKKYGGYAGISNSFTVLVKGTIEKGAKKKITNVLEFQGISILDRINYRKDKLNFLLEKGYKDIELIIELPKYSLFELSDGSRRMLASILSTNNKRGEIHKGNQIFLSQKFVKLLYHAKRISNTINENHRKYVENHKKEFEELFYYILEFNENYVGAKKNGKLLNSAFQSWQNHSIDELCSSFIGPTGSERKGLFELTSRGSAADFEFLGVKIPRYRDYTPSSLLKDATLIHQSVTGLYETRIDLAKLGEG" ;
@@ -22544,6 +23288,18 @@ part:lacI a sbol:Component ;
 part:186_attP_sequence a sbol:Sequence ;
     sbol:displayId "186_attP_sequence" ;
     sbol:elements "ATGCACTCAGGAAAGTGGCGGTAAAAAATCCACCGCCATTCTATCGCCACTCGAAAACGAGGCAACAAAAAGGCCACTCGAGAGAGTGGCCTAACTGTATGTATTTACTACTTAAATTTGGTGGCCCCTGCTGGACTTGAACCAGCGACCAAGCGATTATGAGTTCCTACAAGAACAACCGAAAATCAATAGTATGCGTTATTTATCATTGACATAGATTGCCATTGTTTGCCAATAATTACCTATTATTCGCCATTTCTACCGCCACTTTATCGCCATTCTATTATCTGTTACTCAGAACCATCGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:ColE1_AT_sequence a sbol:Sequence ;
+    sbol:displayId "ColE1_AT_sequence" ;
+    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCATTGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAAAACGCCAGCAACGCGGCCTTTTTACGGTTCCTGGCCTTTTGCTGGCCTTTTGCTCACATGTTCTTTCCTGCGTTATCCCCTGATTCTGTGGATAACCGTATTACCGCCTTTGAGTGAGCTGATACCGCTCGCCGCAGCCGAACGACCGAGCGCAGCGAGTCAGTGAGCGAGGAAGCGGAAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pUC_ori_sequence a sbol:Sequence ;
+    sbol:displayId "pUC_ori_sequence" ;
+    sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAAAACGCCAGCAACGCGGCCTTTTTACGGTTCCTGGCCTTTTGCTGGCCTTTTGCTCACATGTTCTTTCCTGCGTTATCCCCTGATTCTGTGGATAACCGTATTACCGCCTTTGAGTGAGCTGATACCGCTCGCCGCAGCCGAACGACCGAGCGCAGCGAGTCAGTGAGCGAGGAAGCGGAAGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
