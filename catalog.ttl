@@ -2890,7 +2890,7 @@ part:bom_pET a sbol:Component ;
 
 part:cI a sbol:Component ;
     rdfs:label "cI" ;
-    dcterms:description "Wild-type bacteriophage lambda repressor cI (237 aa). cI857 differs from it at A67T, the temperature-sensitive allele, and E118K." ;
+    dcterms:description "Wild-type bacteriophage lambda repressor cI (237 aa). Its two classic alleles, each a part: cI857, temperature-sensitive (A67T); cI ind1, not induced by DNA damage (E118K); and both together, cI857 ind1. (Residues counted from Met1; subtract one for the numbering without it: A66T, E117K.)" ;
     dcterms:references pubmed:6221115 ;
     dcterms:title "cI" ;
     sbol:displayId "cI" ;
@@ -2909,6 +2909,8 @@ part:cI a sbol:Component ;
 
 part:cI857 a sbol:Component ;
     rdfs:label "cI857" ;
+    dcterms:description "cI857: the lambda repressor's temperature-sensitive allele, wild-type cI with the single change A67T (A66T without Met1), the base change J02459 annotates for the ci857 strain. Many vectors carry it together with ind1 (E118K): the part cI857 ind1, which the catalog called cI857 until 2026-12. 5 of 7 Addgene plasmids listed with cI857 carry this form." ;
+    dcterms:references pubmed:6221115 ;
     dcterms:title "cI857" ;
     sbol:displayId "cI857" ;
     sbol:hasFeature part:cI857_feature_0 ;
@@ -2916,15 +2918,60 @@ part:cI857 a sbol:Component ;
     sbol:hasSequence part:cI857_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/A0A1S1V4N2> ;
-    skos:altLabel "cI857",
-        "cI857 repressor",
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/XVF93169.1> ;
+    skos:altLabel "cI857 repressor",
+        "cIts857",
         "lambda cI857",
         "temperature-sensitive lambda repressor" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "cI857" ;
+    cat:sourceAccession "NCBI:XVF93169.1" .
+
+part:cI857_ind1 a sbol:Component ;
+    rdfs:label "cI857 ind1" ;
+    dcterms:description "cI857 ind1: lambda repressor with both the cI857 temperature-sensitive change (A67T) and the ind1 change (E118K), thermally inducible but not induced by DNA damage. Until 2026-12 the catalog called this form cI857; 2 of 7 Addgene plasmids listed with cI857 carry it." ;
+    dcterms:references pubmed:3156848,
+        pubmed:6221115 ;
+    dcterms:title "cI857 ind1" ;
+    sbol:displayId "cI857_ind1" ;
+    sbol:hasFeature part:cI857_ind1_feature_0,
+        part:cI857_ind1_feature_1,
+        part:cI857_ind1_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cI857_ind1_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/A0A1S1V4N2> ;
+    skos:altLabel "cI857 ind-",
+        "cI857ind1",
+        "lambda cI857 ind1" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "cI857_ind1" ;
     cat:sourceAccession "UniProt:A0A1S1V4N2" .
+
+part:cI_ind1 a sbol:Component ;
+    rdfs:label "cI ind1" ;
+    dcterms:description "cI ind1: the lambda repressor's ind1 allele, wild-type cI with E118K (E117K without Met1): not temperature-sensitive, and not induced by DNA damage. The pPL450 lambda-promoter vector deposit (AB248918) carries this protein although it annotates it as the temperature-sensitive CI857, and Love et al. 1996 describe those vectors as expressing cIts857; by sequence it lacks the cI857 change (A67)." ;
+    dcterms:references pubmed:3156848,
+        pubmed:6221115,
+        pubmed:8918231 ;
+    dcterms:title "cI ind1" ;
+    sbol:displayId "cI_ind1" ;
+    sbol:hasFeature part:cI_ind1_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cI_ind1_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/BAE79430.1> ;
+    skos:altLabel "cI ind-",
+        "lambda cI ind1",
+        "lambda repressor ind1" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:slug "cI_ind1" ;
+    cat:sourceAccession "NCBI:BAE79430.1" .
 
 part:cas1 a sbol:Component ;
     rdfs:label "cas1" ;
@@ -17500,16 +17547,70 @@ part:bom_sequence a sbol:Sequence ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:cI857_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "HTH cro/C1-type" ;
+    dcterms:references pubmed:6221115 ;
+    dcterms:title "A67T" ;
     sbol:displayId "cI857_feature_0" ;
     sbol:hasLocation part:cI857_feature_0_range ;
-    sbol:role so:0000417 .
+    sbol:role so:0000110 .
 
 part:cI857_feature_0_range a sbol:Range ;
-    sbol:end 77 ;
+    sbol:end 67 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:cI857_sequence ;
+    sbol:start 67 .
+
+part:cI857_ind1_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6221115 ;
+    dcterms:title "A67T" ;
+    sbol:displayId "cI857_ind1_feature_0" ;
+    sbol:hasLocation part:cI857_ind1_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:cI857_ind1_feature_0_range a sbol:Range ;
+    sbol:end 67 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cI857_ind1_sequence ;
+    sbol:start 67 .
+
+part:cI857_ind1_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3156848,
+        pubmed:6221115 ;
+    dcterms:title "E118K" ;
+    sbol:displayId "cI857_ind1_feature_1" ;
+    sbol:hasLocation part:cI857_ind1_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:cI857_ind1_feature_1_range a sbol:Range ;
+    sbol:end 118 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cI857_ind1_sequence ;
+    sbol:start 118 .
+
+part:cI857_ind1_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "HTH cro/C1-type" ;
+    sbol:displayId "cI857_ind1_feature_2" ;
+    sbol:hasLocation part:cI857_ind1_feature_2_range ;
+    sbol:role so:0000417 .
+
+part:cI857_ind1_feature_2_range a sbol:Range ;
+    sbol:end 77 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cI857_ind1_sequence ;
     sbol:start 19 .
+
+part:cI_ind1_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3156848,
+        pubmed:6221115 ;
+    dcterms:title "E118K" ;
+    sbol:displayId "cI_ind1_feature_0" ;
+    sbol:hasLocation part:cI_ind1_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:cI_ind1_feature_0_range a sbol:Range ;
+    sbol:end 118 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cI_ind1_sequence ;
+    sbol:start 118 .
 
 part:cI_sequence a sbol:Sequence ;
     sbol:displayId "cI_sequence" ;
@@ -21737,7 +21838,13 @@ part:bGH_polyA_sequence a sbol:Sequence ;
 
 part:cI857_sequence a sbol:Sequence ;
     sbol:displayId "cI857_sequence" ;
-    sbol:elements "MSTKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLTKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPKLRTFTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGDEFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG" ;
+    sbol:elements "MSTKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLTKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPELRTFTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGDEFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:cI_ind1_sequence a sbol:Sequence ;
+    sbol:displayId "cI_ind1_sequence" ;
+    sbol:elements "MSTKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLAKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPKLRTFTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGDEFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -22086,6 +22193,12 @@ part:Pxyl_tet_core_t24c_sequence a sbol:Sequence ;
 part:T7_RNAP_sequence a sbol:Sequence ;
     sbol:displayId "T7_RNAP_sequence" ;
     sbol:elements "MNTINIAKNDFSDIELAAIPFNTLADHYGERLAREQLALEHESYEMGEARFRKMFERQLKAGEVADNAAAKPLITTLLPKMIARINDWFEEVKAKRGKRPTAFQFLQEIKPEAVAYITIKTTLACLTSADNTTVQAVASAIGRAIEDEARFGRIRDLEAKHFKKNVEEQLNKRVGHVYKKAFMQVVEADMLSKGLLGGEAWSSWHKEDSIHVGVRCIEMLIESTGMVSLHRQNAGVVGQDSETIELAPEYAEAIATRAGALAGISPMFQPCVVPPKPWTGITGGGYWANGRRPLALVRTHSKKALMRYEDVYMPEVYKAINIAQNTAWKINKKVLAVANVITKWKHCPVEDIPAIEREELPMKPEDIDMNPEALTAWKRAAAAVYRKDKARKSRRISLEFMLEQANKFANHKAIWFPYNMDWRGRVYAVSMFNPQGNDMTKGLLTLAKGKPIGKEGYYWLKIHGANCAGVDKVPFPERIKFIEENHENIMACAKSPLENTWWAEQDSPFCFLAFCFEYAGVQHHGLSYNCSLPLAFDGSCSGIQHFSAMLRDEVGGRAVNLLPSETVQDIYGIVAKKVNEILQADAINGTDNEVVTVTDENTGEISEKVKLGTKALAGQWLAYGVTRSVTKRSVMTLAYGSKEFGFRQQVLEDTIQPAIDSGKGLMFTQPNQAAGYMAKLIWESVSVTVVAAVEAMNWLKSAAKLLAAEVKDKKTGEILRKRCAVHWVTPDGFPVWQEYKKPIQTRLNLMFLGQFRLQPTINTNKDSEIDAHKQESGIAPNFVHSQDGSHLRKTVVWAHEKYGIESFALIHDSFGTIPADAANLFKAVRETMVDTYESCDVLADFYDQFADQLHESQLDKMPALPAKGNLNLRDILESDFAFA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:cI857_ind1_sequence a sbol:Sequence ;
+    sbol:displayId "cI857_ind1_sequence" ;
+    sbol:elements "MSTKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLTKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPKLRTFTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGDEFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
