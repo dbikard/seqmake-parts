@@ -104,7 +104,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 - **Sequence Ontology typing.** Type the part and each sub-feature at the
   **functional-class** level — promoter `SO:0000167`, ribosome_entry_site
   `SO:0000139`, terminator `SO:0000141`, CDS `SO:0000316`, operator `SO:0000057`,
-  origin_of_replication `SO:0000296`, `-35` `SO:0000175`, `-10` `SO:0000176`. Use
+  origin_of_replication `SO:0000296`, `-35` `SO:0000176`, `-10` `SO:0000175`. Use
   the class, not a more specific term (an RBS is `SO:0000139`, not
   `bacterial_RNApol_promoter`); a finer term like `Shine_Dalgarno_sequence`
   `SO:0000552` is used only as an explicit `db_xref` on a dedicated sub-feature,
@@ -435,7 +435,7 @@ failures need a human.
     { "type": "regulatory", "start": 16, "end": 22, "strand": 1,
       "qualifiers": { "label": ["-35"], "parent": ["Pxyz"],
                       "regulatory_class": ["minus_35_signal"],
-                      "db_xref": ["SO:0000175"], "citation": ["[1]"] } }
+                      "db_xref": ["SO:0000176"], "citation": ["[1]"] } }
   ],
   "provenance": { "sequence_source": "Doe 2020, Fig 1 (PMID 12345)" },
   "functional_claims": [

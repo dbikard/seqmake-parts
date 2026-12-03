@@ -12,15 +12,15 @@ Shared by ``build_catalog.py`` (read: derive a feature's so_term) and
 ``publish_part.py`` (write: stamp the main feature's ``/db_xref``), so the two
 sides cannot drift. Pure-Python (no BioPython) so either can import it cheaply.
 
-Accessions verified against OLS4 (SO, 2024-11).
+Accessions verified against OLS4 (SO, 2024-11; minus_35/minus_10 re-checked 2026-12-03).
 """
 from __future__ import annotations
 
 # regulatory_class -> (SO accession, SO name). The INSDC regulatory_class
 # vocabulary is itself derived from SO, so this is a 1:1 mapping.
 SO_BY_REG: dict[str, tuple[str, str]] = {
-    "minus_35_signal": ("SO:0000175", "minus_35_signal"),
-    "minus_10_signal": ("SO:0000176", "minus_10_signal"),
+    "minus_35_signal": ("SO:0000176", "minus_35_signal"),
+    "minus_10_signal": ("SO:0000175", "minus_10_signal"),
     "ribosome_binding_site": ("SO:0000139", "ribosome_entry_site"),
     "promoter": ("SO:0000167", "promoter"),
     "terminator": ("SO:0000141", "terminator"),
@@ -45,8 +45,8 @@ SO_BY_TYPE: dict[str, tuple[str, str]] = {
     "protein_domain": ("SO:0000417", "polypeptide_domain"),
     "misc_RNA": ("SO:0000655", "ncRNA"),
     "regulatory": ("SO:0005836", "regulatory_region"),
-    "minus_35_signal": ("SO:0000175", "minus_35_signal"),
-    "minus_10_signal": ("SO:0000176", "minus_10_signal"),
+    "minus_35_signal": ("SO:0000176", "minus_35_signal"),
+    "minus_10_signal": ("SO:0000175", "minus_10_signal"),
     "sig_peptide": ("SO:0000418", "signal_peptide"),
     "transit_peptide": ("SO:0000725", "transit_peptide"),
     "propeptide": ("SO:0001062", "propeptide"),
@@ -73,7 +73,7 @@ def so_for(feature_type: str, regulatory_class: str | None = None,
 
     Example:
         >>> so_for("regulatory", regulatory_class="minus_35_signal")
-        ('SO:0000175', 'minus_35_signal')
+        ('SO:0000176', 'minus_35_signal')
         >>> so_for("RBS")
         ('SO:0000139', 'ribosome_entry_site')
     """
