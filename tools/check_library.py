@@ -176,11 +176,13 @@ def _declared(a: dict, b: dict) -> bool:
     """Either part's main feature links the other by name, synonym or slug,
     both are declared variants of the same part, or one links the part the
     other is a declared variant of (a promoter declaring tetO1 accounts for
-    tetO, a variant of tetO1)."""
+    tetO, a variant of tetO1). Variant links are followed transitively: a
+    variant of a variant of X is declared against X."""
+    aa, ab = a.get("anc", a["variant_of"]), b.get("anc", b["variant_of"])
     return bool(a["links"] & (b["names"] | {b["slug"].lower()})) \
         or bool(b["links"] & (a["names"] | {a["slug"].lower()})) \
-        or bool(a["variant_of"] & b["variant_of"]) \
-        or bool(a["links"] & b["variant_of"]) or bool(b["links"] & a["variant_of"])
+        or bool(aa & ab) or bool(aa & b["names"]) or bool(ab & a["names"]) \
+        or bool(a["links"] & ab) or bool(b["links"] & aa)
 
 
 def _copies(outer: dict, inner: dict) -> list[int]:
@@ -192,10 +194,10 @@ def _copies(outer: dict, inner: dict) -> list[int]:
 
 def _child_declares(outer: dict, inner: dict, at: int) -> bool:
     """``outer`` has a sub-feature labelled with ``inner``'s name or synonym
-    over at least 80% of the copy of ``inner`` that starts at ``at``."""
+    (change tokens such as "(t24c)" allowed after it) over at least 80% of the copy of ``inner`` that starts at ``at``."""
     n = len(inner["seq"])
     return any("parent" in f["qualifiers"]
-               and (f["qualifiers"].get("label") or [""])[0].strip().lower() in inner["names"]
+               and _label_names((f["qualifiers"].get("label") or [""])[0]) & inner["names"]
                and min(f["end"], at + n) - max(f["start"], at) >= 0.8 * n
                for f in outer["features"])
 
@@ -255,9 +257,27 @@ def _best_local(short: str, long_: str, protein: bool) -> tuple[float, float, fl
     return best
 
 
+def variant_ancestry(parts: list[dict]) -> None:
+    """Give each part ``anc``: every name reachable through variant_of chains."""
+    by_name = {n: p for p in parts for n in p["names"]}
+    for p in parts:
+        seen, todo = set(), list(p["variant_of"])
+        while todo:
+            n = todo.pop()
+            if n in seen:
+                continue
+            seen.add(n)
+            q = by_name.get(n)
+            if q is not None:
+                seen |= q["names"]
+                todo += [m for m in q["variant_of"] if m not in seen]
+        p["anc"] = seen
+
+
 def check_overlaps(parts: list[dict]) -> list[str]:
     """`duplicate` (identical or >= 98% over the shorter) and `contains`
     (a part's whole sequence inside another) without a declaration."""
+    variant_ancestry(parts)
     out = []
     k = {False: 12, True: 5}
     kms = {id(p): _kmers(p["seq"], k[p["protein"]]) | (set() if p["protein"]
@@ -383,6 +403,19 @@ ALLOW_OPERATOR: dict[tuple[str, str], str] = {}
 _TOKENS = re.compile(r"\s*\(([^()]*)\)\s*$")
 
 
+def _label_names(label: str) -> set[str]:
+    """The names a feature label can mean: as written, and without change tokens
+    ("pSH71 ori (core)" is itself a part name; "lacO (g5a)" means lacO)."""
+    return {label.strip().lower(), _label_base(label).lower()}
+
+
+def _label_base(label: str) -> str:
+    """A feature label without its trailing change-token group: "lacO (g5a)" -> "lacO"."""
+    label = label.strip()
+    m = _TOKENS.search(label)
+    return label[:m.start()] if m else label
+
+
 def _is_operator(p: dict) -> bool:
     q = p["main"]["qualifiers"]
     if p["type"] != "protein_bind" or re.search(r"att[BPLR]\d?\b", p["name"]):
@@ -391,11 +424,12 @@ def _is_operator(p: dict) -> bool:
 
 
 def check_operators(parts: list[dict]) -> list[str]:
-    """An operator inside a larger part is derived from the canonical operator
-    part (David, 2026-12-02): a sub-feature named after an operator part has
-    that part's feature type and bases (either strand), or, when its name
-    carries change tokens, its length; and the parent declares it a component."""
-    ops = {n: p for p in parts if _is_operator(p) for n in p["names"]}
+    """A sub-feature named after a catalog part is derived from that part
+    (operators first, David 2026-12-02; every named child since): it has the
+    part's feature type and bases (either strand), or, when its name carries
+    change tokens, its length. A child under the part's name is itself a
+    declaration (as for [contains]); a component link is welcome but optional."""
+    ops = {n: p for p in parts for n in p["names"]}
     out = []
     for p in parts:
         for f in p["features"]:
@@ -404,6 +438,8 @@ def check_operators(parts: list[dict]) -> list[str]:
                 continue
             label = (q.get("label") or [""])[0].strip()
             m = _TOKENS.search(label)
+            if label.lower() in ops:          # the label is a part name as written
+                m = None
             base = label[:m.start()] if m else label
             op = ops.get(base.lower())
             if op is None or op is p or (p["name"], label) in ALLOW_OPERATOR:
@@ -411,15 +447,13 @@ def check_operators(parts: list[dict]) -> list[str]:
             got = p["seq"][f["start"]:f["end"]]
             if f.get("strand") == -1:
                 got = got.translate(_COMP)[::-1]
-            where = f"[operator] {p['name']}: '{label}' [{f['start']},{f['end']})"
+            where = f"[child] {p['name']}: '{label}' [{f['start']},{f['end']})"
             if f["type"] != op["type"]:
-                out.append(f"{where} is typed {f['type']}, its operator part {op['name']} {op['type']}")
+                out.append(f"{where} is typed {f['type']}, its part {op['name']} {op['type']}")
             if m is None and got != op["seq"]:
                 out.append(f"{where} is not a copy of the part {op['name']} ({op['seq']}) on its strand")
             if m is not None and (len(got) != len(op["seq"]) or got == op["seq"]):
                 out.append(f"{where} names changes but is not a same-length variant of {op['name']}")
-            if not ({n for n in op["names"]} & p["links"]):
-                out.append(f"{where}: {p['name']} does not declare {op['name']} as a component")
     return out
 
 

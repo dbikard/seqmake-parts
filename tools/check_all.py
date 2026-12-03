@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PY = sys.executable
 GENERATED = ["parts", "catalog.json", "index.json", "llms.txt",
-             "catalog.ttl", "catalog.jsonld", "tools/catalog_context.jsonld"]
+             "catalog.ttl", "catalog.jsonld", "tools/catalog_context.jsonld", "README.md"]
 
 
 def run(label: str, cmd: list[str]) -> bool:
@@ -40,6 +40,7 @@ def main() -> int:
     run("regenerate .gb", [PY, "tools/build_gb.py"])
     run("rebuild catalog.json + site", [PY, "tools/build_catalog.py"])
     run("rebuild RDF", [PY, "tools/build_rdf.py"])
+    run("README counts", [PY, "tools/readme_counts.py"])
     print("\n=== generated artifacts up to date ===", flush=True)
     if subprocess.run(["git", "diff", "--quiet", "--", *GENERATED], cwd=ROOT).returncode == 0:
         print("OK")
@@ -49,6 +50,9 @@ def main() -> int:
         ok = False
 
     ok &= run("library quality gate", [PY, "tools/check_library.py"])
+    if subprocess.run(["git", "rev-parse", "--verify", "-q", "main"], cwd=ROOT,
+                      capture_output=True).returncode == 0:
+        ok &= run("changelog records this branch's changes", [PY, "tools/changes.py", "check"])
     ok &= run("SHACL shapes", ["pyshacl", "-s", "tools/shapes.ttl", "-i", "rdfs", "catalog.ttl"])
     ok &= run("tests", [PY, "-m", "pytest", "tests/", "-q"])
 

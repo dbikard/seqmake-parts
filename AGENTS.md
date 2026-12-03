@@ -46,22 +46,39 @@ pytest tests/ -q
 
 ## Useful tools (plain CLIs, any agent)
 
-- `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand.
+- `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand; `--from ACC:start..end[:-]` takes the bases from the deposit and records the span, `--pmid` adds PubMed-built references.
 - `tools/source_finder.py` — independent re-fetch + compare to source-verify a sequence.
 - `tools/verify_sources.py` — re-fetch each sourced part's cited records and check they contain it.
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
 - `tools/papers.py` — local full-text paper store (`add`/`resolve`/`render`/`coverage`/`request`) for
   verifying claims against paywalled PDFs and figures.
+- `tools/retire_part.py` — retire a part per the SOP (retired.json entry, names folded into the
+  replacement, files removed, changelog entry, leftover links listed).
+- `tools/changes.py` — `changes.json`, the machine-readable log of renames, slug changes, sequence
+  changes and retirements that downstream tools sync from; `record` adds your branch's changes, and
+  CI checks every PR records its own.
 - `tools/completeness.py` — datasheet-gap audit (which parts are missing claims their peers have).
 - `tools/build_site.py` — regenerate the static site locally.
 
 ## Contribution loop
 
-1. Fork + clone (`gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`), branch.
+1. Fork + clone (`gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`), branch, and
+   run `python tools/setup_git.py` once (generated files then never conflict on a local merge;
+   `tools/check_all.py` rebuilds them).
 2. Author/edit `parts/<status>/<slug>.json` per [`AUTHORING.md`](AUTHORING.md) (and the `.md` prose for
    a validated part). Use the tools above.
 3. Run the gates. Commit the JSON **and** the regenerated artifacts.
 4. Open a PR.
+
+## Releases (pin one to build on a fixed catalog)
+
+A release is a calendar version (`2026.12.03`) listed in `releases.json` and tagged `v<version>`
+on main. Pin the tag (`git checkout v2026.12.03`, or the
+`archive/refs/tags/v2026.12.03.tar.gz` download); `catalog.json` and `index.json` name the release
+they were built from, and `changes.json` says what each release renamed, re-sequenced or retired.
+Maintainers cut one with `python tools/release.py prepare` (on a branch, then PR and merge) and
+`python tools/release.py tag` (on main). Tags only: no GitHub Release, which would trigger a Zenodo
+deposit.
 
 ## Claude Code shortcut (optional)
 
