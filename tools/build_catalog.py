@@ -23,7 +23,7 @@ from Bio import SeqIO
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from part_json import is_sourced  # noqa: E402
-from so_terms import SO_BY_REG, SO_BY_TYPE, so_for  # noqa: E402
+from so_terms import SO_NAMES, so_for  # noqa: E402
 
 SCHEMA_VERSION = "1.0"
 
@@ -74,12 +74,10 @@ SITE_URL = "https://dbikard.github.io/seqmake-parts"   # GitHub Pages: bytes ser
 BASE_IRI = "https://w3id.org/seqmake/parts"            # stable, host-independent IRIs
 
 # SO accession -> name, for reverse lookup when a feature carries an explicit
-# /db_xref="SO:...". The type/regulatory_class -> SO mapping itself lives in
-# so_terms (shared with publish_part so the read and write sides can't drift);
-# +1/TSS and Shine-Dalgarno are derive-only / explicit-only and added here only
-# for the reverse lookup.
-_SO_NAMES = {acc: name for d in (SO_BY_REG, SO_BY_TYPE) for acc, name in d.values()}
-_SO_NAMES.update({"SO:0000315": "TSS", "SO:0000552": "Shine_Dalgarno_sequence"})
+# /db_xref="SO:...". The type/qualifier -> SO mapping itself lives in so_terms
+# (shared with publish_part so the read and write sides can't drift), which
+# also names the explicit-only terms (TSS, Shine-Dalgarno, att/lox/FRT sites).
+_SO_NAMES = SO_NAMES
 
 
 def _so_term(feature):
@@ -88,9 +86,7 @@ def _so_term(feature):
     for x in feature.qualifiers.get("db_xref", []):
         if str(x).startswith("SO:"):
             return str(x), _SO_NAMES.get(str(x), "")
-    rc = (feature.qualifiers.get("regulatory_class") or [None])[0]
-    label = (feature.qualifiers.get("label") or [""])[0]
-    return so_for(feature.type, rc, label) or (None, None)
+    return so_for(feature.type, qualifiers=feature.qualifiers) or (None, None)
 
 
 def _pmid_url(pmid: str) -> str:
@@ -852,6 +848,13 @@ def render_collections_index(summary: list[dict], coll_meta: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _latest_release() -> dict | None:
+    """{version, date} of the last entry of releases.json, or None."""
+    f = ROOT / "releases.json"
+    rel = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    return {"version": rel[-1]["version"], "date": rel[-1]["date"]} if rel else None
+
+
 def load_retired() -> dict:
     """``retired.json``: slug -> {name, retired (ISO date), replaced_by (an
     active slug or null), reason}. Empty if the file is absent."""
@@ -896,6 +899,7 @@ def build_agent_index(manifest: dict) -> dict:
         parts.append(entry)
     return {
         "schema_version": manifest["schema_version"],
+        "release": manifest.get("release"),
         "title": "SeqMake Parts -- agent discovery index",
         "description": (
             "One compact line per part: enough to find and filter. Fetch full "
@@ -1128,6 +1132,9 @@ def main() -> None:
     _internal = {"_seq", "collections_resolved"}
     manifest = {
         "schema_version": SCHEMA_VERSION,
+        # The last release prepared in this tree (releases.json); a tree past its
+        # v<version> tag is a development build of the next release.
+        "release": _latest_release(),
         "n_parts": len(parts),
         "n_validated": sum(p["status"] == "validated" for p in parts),
         "n_candidate": sum(p["status"] == "candidate" for p in parts),

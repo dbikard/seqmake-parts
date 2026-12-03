@@ -65,14 +65,14 @@ def test_relation_none_when_unrelated():
 
 
 def test_relation_near_identical_real_data():
-    cole1 = json.loads((ROOT / "parts/validated/ColE1.json").read_text())["sequence"]
-    cole1_at = json.loads((ROOT / "parts/validated/ColE1_AT.json").read_text())["sequence"]
+    cole1 = json.loads((ROOT / "parts/validated/ColE1_589.json").read_text())["sequence"]   # same 589 bp span
+    cole1_at = json.loads((ROOT / "parts/validated/ColE1_AT_589.json").read_text())["sequence"]
     r = relation(cole1_at, cole1, k=16)
     assert r and r["relation"] == "near_identical" and r["q_frac"] > 0.9
 
 
 def test_scan_surfaces_sibling_in_real_catalog():
-    cole1_at = json.loads((ROOT / "parts/validated/ColE1_AT.json").read_text())["sequence"]
-    hits = scan(cole1_at, exclude="ColE1_AT")
-    cole1 = next((h for h in hits if h["slug"] == "ColE1"), None)
+    cole1_at = json.loads((ROOT / "parts/validated/ColE1_AT_589.json").read_text())["sequence"]
+    hits = scan(cole1_at, exclude="ColE1_AT_589")
+    cole1 = next((h for h in hits if h["slug"] == "ColE1_589"), None)
     assert cole1 is not None and cole1["relation"] == "near_identical"

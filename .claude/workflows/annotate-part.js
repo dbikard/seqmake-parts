@@ -71,10 +71,16 @@ const CHEAP_MODEL = 'haiku' // mechanical agents only (Resolve = run a command +
 // SO terms for the common cis-elements, so the synthesizer tags db_xref
 // consistently (the command also normalizes via tools/so_terms.py on write).
 const SO_HINTS = [
-  'promoter -> SO:0000167', '-35 box (minus_35_signal) -> SO:0000175',
-  '-10 box (minus_10_signal) -> SO:0000176', '+1 / TSS -> SO:0000315',
+  'promoter -> SO:0000167', '-35 box (minus_35_signal) -> SO:0000176',
+  '-10 box (minus_10_signal) -> SO:0000175', '+1 / TSS -> SO:0000315',
   'operator / protein-binding site -> SO:0000057', 'RBS / Shine-Dalgarno -> SO:0000139',
   'terminator -> SO:0000141', 'CDS -> SO:0000316', 'rep_origin -> SO:0000296',
+  'enhancer (regulatory, regulatory_class=enhancer) -> SO:0000165',
+  'polyA signal hexamer (regulatory, regulatory_class=polyA_signal_sequence) -> SO:0000551',
+  'inverted repeat (repeat_region, rpt_type=inverted) -> SO:0000294',
+  'inverted terminal repeat / ITR (repeat_region, rpt_type=inverted+terminal) -> SO:0000481',
+  'LTR (repeat_region, rpt_type=long_terminal_repeat) -> SO:0000286',
+  'intron -> SO:0000188', 'exon -> SO:0000147',
 ].join('; ')
 
 // ---- schemas ---------------------------------------------------------------
@@ -314,11 +320,13 @@ const FINAL_SCHEMA = {
       items: {
         type: 'object',
         properties: {
-          type: { type: 'string', description: 'GenBank feature type: promoter / regulatory / protein_bind / misc_feature / RBS / CDS / rep_origin' },
+          type: { type: 'string', description: 'GenBank feature type: promoter / regulatory / protein_bind / misc_feature / RBS / CDS / rep_origin / repeat_region / mobile_element / intron / exon (schema/part.schema.json lists them all)' },
           start: { type: 'integer' }, end: { type: 'integer' }, strand: { type: 'integer', enum: [1, -1] },
           label: { type: 'string' },
-          so_term: { type: 'string', description: `Sequence Ontology accession, e.g. "SO:0000175". Use: ${SO_HINTS}` },
-          regulatory_class: { type: 'string', description: 'for type=regulatory: minus_35_signal / minus_10_signal / ribosome_binding_site / etc.; else empty' },
+          so_term: { type: 'string', description: `Sequence Ontology accession, e.g. "SO:0000176". Use: ${SO_HINTS}` },
+          regulatory_class: { type: 'string', description: 'for type=regulatory (mandatory there): an INSDC class -- minus_35_signal / minus_10_signal / ribosome_binding_site / enhancer / insulator / polyA_signal_sequence / TATA_box / response_element / etc., "other" when none fits; else empty' },
+          rpt_type: { type: 'array', items: { type: 'string' }, description: 'for type=repeat_region: INSDC rpt_type values, lower case (inverted / direct / terminal / tandem / long_terminal_repeat / ...); an ITR is ["inverted","terminal"]; else empty' },
+          mobile_element_type: { type: 'string', description: 'for type=mobile_element (mandatory there): "transposon[:name]" / "insertion sequence[:name]" / "integron[:name]" / "other:name"; else empty' },
           parent: { type: 'string', description: 'for a sub-feature: the main feature slug; empty for the main feature' },
           note: { type: 'string' },
           citation_pmids: { type: 'array', items: { type: 'string' } },

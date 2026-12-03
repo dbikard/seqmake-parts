@@ -112,14 +112,30 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 - **Sequence Ontology typing.** Type the part and each sub-feature at the
   **functional-class** level — promoter `SO:0000167`, ribosome_entry_site
   `SO:0000139`, terminator `SO:0000141`, CDS `SO:0000316`, operator `SO:0000057`,
-  origin_of_replication `SO:0000296`, `-35` `SO:0000175`, `-10` `SO:0000176`. Use
+  origin_of_replication `SO:0000296`, `-35` `SO:0000176`, `-10` `SO:0000175`. Use
   the class, not a more specific term (an RBS is `SO:0000139`, not
   `bacterial_RNApol_promoter`); a finer term like `Shine_Dalgarno_sequence`
   `SO:0000552` is used only as an explicit `db_xref` on a dedicated sub-feature,
   never inferred from a label. `tools/new_part.py` stamps the main feature's
   `db_xref`; otherwise `tools/build_catalog.py` derives `so_term` from the feature
-  type / `regulatory_class` (an explicit `db_xref` wins), and the website index
+  type and its typing qualifier (an explicit `db_xref` wins), and the website index
   groups validated parts by the main feature's `so_term`.
+  The feature `type` is a GenBank key and the schema checks its typing qualifier
+  against the INSDC vocabularies, so don't bend a type to `misc_feature`:
+  - `regulatory` needs a `regulatory_class` from the INSDC list: `enhancer`
+    `SO:0000165`, `insulator` `SO:0000627`, `polyA_signal_sequence` `SO:0000551`,
+    `TATA_box`, `response_element` `SO:0002205`, `minus_35_signal`, ... (`other`,
+    explained in the note, when none fits). Only `regulatory` takes one.
+  - `repeat_region` takes `rpt_type`, in lower case and repeatable: `inverted`
+    `SO:0000294`, `direct` `SO:0000314`, `long_terminal_repeat` `SO:0000286` (an
+    LTR), and `inverted` + `terminal` together for an inverted terminal repeat
+    (an AAV ITR, a transposon TIR) `SO:0000481`.
+  - `mobile_element` needs `mobile_element_type`: `transposon[:name]` `SO:0000101`,
+    `insertion sequence[:name]` `SO:0000973`, `integron` `SO:0000365`, `other:name`.
+  - `intron` `SO:0000188` and `exon` `SO:0000147` are keys of their own.
+
+  `tools/so_terms.py` holds the mapping (every accession checked on EBI OLS) and
+  `new_part.py --qualifier regulatory_class=enhancer` stamps the qualifier.
 - **Carry all relevant synonyms.** Record every name the part is known by —
   literature names, registry IDs (iGEM / Addgene / SEVA), related-plasmid or gene
   names, and common abbreviations — in the main feature's `synonym` qualifier
@@ -443,7 +459,7 @@ failures need a human.
     { "type": "regulatory", "start": 16, "end": 22, "strand": 1,
       "qualifiers": { "label": ["-35"], "parent": ["Pxyz"],
                       "regulatory_class": ["minus_35_signal"],
-                      "db_xref": ["SO:0000175"], "citation": ["[1]"] } }
+                      "db_xref": ["SO:0000176"], "citation": ["[1]"] } }
   ],
   "provenance": { "sequence_source": "Doe 2020, Fig 1 (PMID 12345)" },
   "functional_claims": [

@@ -101,7 +101,7 @@ def test_regulatory_class_drives_so_term():
     gb = gb_text_from_json(_dna_part(
         {"type": "regulatory", "start": 0, "end": 6, "strand": 1,
          "qualifiers": {"label": ["-35"], "regulatory_class": ["minus_35_signal"]}}))
-    assert '/db_xref="SO:0000175"' in gb
+    assert '/db_xref="SO:0000176"' in gb
 
 
 def test_all_json_valid_against_schema():

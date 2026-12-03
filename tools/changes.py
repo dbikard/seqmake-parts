@@ -14,7 +14,9 @@ lists every such change, oldest first, one entry each:
 * ``retired``   a part left the catalog: ``name``, ``replaced_by`` (a slug or null);
 * ``removed``   a part file went away without a ``retired.json`` entry (history only).
 
-Each entry has ``date`` and ``commit`` (the merge commit on main; null until merged).
+Each entry has ``date``, ``commit`` (the merge commit on main; null until merged)
+and ``release`` (the catalog release it first shipped in, stamped by
+``tools/release.py``; absent until then).
 
 Usage::
 

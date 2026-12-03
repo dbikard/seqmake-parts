@@ -108,8 +108,7 @@ def _with_so_dbxref(ftype: str, quals: dict) -> dict:
     db = list(quals.get("db_xref", []))
     if any(str(x).startswith("SO:") for x in db):
         return quals
-    so = so_for(ftype, (quals.get("regulatory_class") or [None])[0],
-                (quals.get("label") or [None])[0])
+    so = so_for(ftype, qualifiers=quals)
     if not so:
         return quals
     return {**quals, "db_xref": [so[0], *db]}
