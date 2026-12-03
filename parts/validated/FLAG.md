@@ -16,7 +16,7 @@ FLAG is a synthetic, rationally designed marker peptide (Asp-Tyr-Lys-Asp-Asp-Asp
 FLAG is fused at the N- or C-terminus (or internally) of a target protein for one-step immunodetection (Western blot, immunofluorescence, immunoprecipitation) and immunoaffinity purification. Because it is a single functionally coherent 8-aa unit, it is treated as an atomic part. A higher-sensitivity tandem variant, 3xFLAG, embeds this epitope three times and is used as its own unit.
 
 ## References
-- Hopp TP et al. 1988, Bio/Technology 6:1204-1210. [doi:10.1038/nbt1088-1204](https://doi.org/10.1038/nbt1088-1204) (PMID [6526011](https://pubmed.ncbi.nlm.nih.gov/6526011/))
+- Hopp TP et al. 1988, Bio/Technology 6:1204-1210. [doi:10.1038/nbt1088-1204](https://doi.org/10.1038/nbt1088-1204)
 - Brizzard BL et al. 1994, BioTechniques. PMID [8024796](https://pubmed.ncbi.nlm.nih.gov/8024796/)
 - Einhauer A, Jungbauer A. 2001, J Biochem Biophys Methods. [doi:10.1016/s0165-022x(01)00213-5](https://doi.org/10.1016/s0165-022x(01)00213-5) (PMID [11694294](https://pubmed.ncbi.nlm.nih.gov/11694294/))
 - Roosild TP et al. 2006, Acta Crystallogr F. [doi:10.1107/S1744309106029125](https://doi.org/10.1107/S1744309106029125) (PMID [16946459](https://pubmed.ncbi.nlm.nih.gov/16946459/))

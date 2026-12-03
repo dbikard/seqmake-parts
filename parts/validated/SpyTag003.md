@@ -17,5 +17,5 @@ SpyTag003 can be fused at the N-terminus, C-terminus or an internal position of 
 - Li et al. 2014, J Mol Biol - [PMID 24161952](https://pubmed.ncbi.nlm.nih.gov/24161952/) - [doi:10.1016/j.jmb.2013.10.021](https://doi.org/10.1016/j.jmb.2013.10.021)
 - Keeble et al. 2017, Angew Chem Int Ed - [PMID 29024296](https://pubmed.ncbi.nlm.nih.gov/29024296/) - [doi:10.1002/anie.201707623](https://doi.org/10.1002/anie.201707623)
 - Khairil Anuar et al. 2019, PNAS - [PMID 30988307](https://pubmed.ncbi.nlm.nih.gov/30988307/) - [doi:10.1073/pnas.1901876116](https://doi.org/10.1073/pnas.1901876116)
-- Tan et al. 2021, Nat Commun - [PMID 33431871](https://pubmed.ncbi.nlm.nih.gov/33431871/) - [doi:10.1038/s41467-020-20654-7](https://doi.org/10.1038/s41467-020-20654-7)
+- Tan et al. 2021, Nat Commun - [PMID 33483491](https://pubmed.ncbi.nlm.nih.gov/33483491/) - [doi:10.1038/s41467-020-20654-7](https://doi.org/10.1038/s41467-020-20654-7)
 - Keeble & Howarth 2020, Chem Sci - [doi:10.1039/D0SC01878C](https://doi.org/10.1039/D0SC01878C)

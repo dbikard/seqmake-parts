@@ -8,7 +8,7 @@ AviTag derives from a 13-residue BirA consensus peptide first identified by Scha
 
 ## Properties
 
-BirA catalyzes site-specific transfer of biotin from a biotin-AMP intermediate to the epsilon-amine of Lys11 in an ATP-dependent reaction. The resulting biotinyl-lysine binds streptavidin with femtomolar affinity (~10^-15 M Kd). In vitro biotinylation by purified BirA achieves 80-100% efficiency; in vivo co-expression of BirA yields 50-80% biotinylation depending on BirA:substrate ratio and intracellular biotin concentration (PMID:38662935). Under standard conditions BirA does not biotinylate other cellular lysines, providing site specificity. AviTag can be fused N-terminally, C-terminally, or as an internal loop insertion, provided the tag remains accessible to BirA. Slow-kinetics variants (BAP1070, BAP1108; ~45-48x slower) have been developed for proximity-based protein interaction assays (PMID:35207587).
+BirA catalyzes site-specific transfer of biotin from a biotin-AMP intermediate to the epsilon-amine of Lys11 in an ATP-dependent reaction. The resulting biotinyl-lysine binds streptavidin with femtomolar affinity (~10^-15 M Kd). In vitro biotinylation by purified BirA achieves 80-100% efficiency; in vivo co-expression of BirA yields 50-80% biotinylation depending on BirA:substrate ratio and intracellular biotin concentration (PMID:38662671). Under standard conditions BirA does not biotinylate other cellular lysines, providing site specificity. AviTag can be fused N-terminally, C-terminally, or as an internal loop insertion, provided the tag remains accessible to BirA. Slow-kinetics variants (BAP1070, BAP1108; ~45-48x slower) have been developed for proximity-based protein interaction assays (PMID:35207587).
 
 ## Use
 
@@ -25,4 +25,4 @@ AviTag is used for: (1) one-step streptavidin/avidin affinity purification of re
 - PMID:14715286 — Viens A et al. (2004). [Use of protein biotinylation in vivo for chromatin immunoprecipitation](https://doi.org/10.1016/j.ab.2003.10.015). Anal Biochem.
 - PMID:25560075 — Fairhead M, Howarth M (2015). [Site-specific biotinylation of purified proteins using BirA](https://doi.org/10.1007/978-1-4939-2272-7_12). Methods Mol Biol.
 - PMID:35207587 — Kulyyassov A, Ramankulov Y, Ogryzko V (2022). [Generation of Peptides for Highly Efficient Proximity Utilizing Site-Specific Biotinylation in Cells](https://doi.org/10.3390/life12020300). Life (Basel).
-- PMID:38662935 — AviTrap authors (2024). [AviTrap: A novel solution to achieve complete biotinylation](https://doi.org/10.1371/journal.pone.0297122). PLoS One.
+- PMID:38662671 — AviTrap authors (2024). [AviTrap: A novel solution to achieve complete biotinylation](https://doi.org/10.1371/journal.pone.0297122). PLoS One.
