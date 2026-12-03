@@ -1,7 +1,8 @@
-LOCUS       pUC_ori                  589 bp    DNA              UNK 01-JAN-1980
+LOCUS       pUC_ori                  771 bp    DNA              UNK 01-JAN-1980
 DEFINITION  pUC ori: the high-copy ColE1/pMB1-type origin of the pUC vectors,
-            the catalog part ColE1 (pBR322's origin) with one change, C148T in
-            the part's numbering (G2975A on pBR322's top strand)..
+            the catalog part ColE1 (pBR322's origin, 771 bp with the DnaA box
+            and lagging-strand pas) with one change, C148T in the part's
+            numbering (G2975A on pBR322's top strand)..
 ACCESSION   pUC_ori
 VERSION     pUC_ori
 KEYWORDS    .
@@ -59,23 +60,27 @@ COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/pUC_ori
             Catalog status: candidate, sourced
 FEATURES             Location/Qualifiers
-     rep_origin      1..589
+     rep_origin      1..771
                      /label="pUC ori"
                      /synonym="pUC origin"
                      /synonym="pUC19 ori"
                      /note="pUC ori: the high-copy ColE1/pMB1-type origin of the
-                     pUC vectors, the catalog part ColE1 (pBR322's origin) with
-                     one change, C148T in the part's numbering (G2975A on
-                     pBR322's top strand). It is pUC19's origin (M77789,
-                     L09137), and the most common origin form across labs (143
-                     of 188 origins in 200 random Addgene plasmids, against 28
-                     for the pBR322 form). Lin-Chao et al. 1992 trace pUC's high
-                     copy number to a single point mutation in RNA II; that this
-                     base is that mutation is inferred, since pUC19 and pBR322
-                     differ only here across the origin, and is not read in the
-                     paper itself (its full text was not accessible). The
-                     mutation is suppressed by Rom/Rop and by growth at 30 C
-                     (Lin-Chao et al. 1992)."
+                     pUC vectors, the catalog part ColE1 (pBR322's origin, 771
+                     bp with the DnaA box and lagging-strand pas) with one
+                     change, C148T in the part's numbering (G2975A on pBR322's
+                     top strand). It is pUC19's origin (M77789, L09137), and the
+                     most common origin form across labs (143 of 188 origins in
+                     200 random Addgene plasmids, against 28 for the pBR322
+                     form). Lin-Chao et al. 1992 trace pUC's high copy number to
+                     a single point mutation in RNA II; that this base is that
+                     mutation is inferred, since pUC19 and pBR322 differ only
+                     here across the origin, and is not read in the paper itself
+                     (its full text was not accessible). The mutation is
+                     suppressed by Rom/Rop and by growth at 30 C (Lin-Chao et
+                     al. 1992). Its first 589 bp, without the pas and DnaA box,
+                     are the part pUC ori (589 bp form); 117 of the 155 pUC-type
+                     origins in 200 random Addgene plasmids carry the whole 771
+                     bp."
                      /db_xref="SO:0000296"
                      /db_xref="GenBank:J01749"
                      /variant_of="ColE1"
@@ -125,6 +130,24 @@ FEATURES             Location/Qualifiers
                      T here, C in pBR322 (G2975A on pBR322's top strand)."
                      /citation=[6]
                      /db_xref="SO:0000110"
+     protein_bind    complement(676..684)
+                     /label="DnaA box"
+                     /parent="pUC ori"
+                     /note="9 bp DnaA box TTATCCACA (pBR322 2439-2447, top
+                     strand), a perfect match to the DnaA-box consensus
+                     TTAT(C/A)CA(C/A)A; DnaA binds the pBR322 origin region
+                     here."
+                     /db_xref="SO:0000410"
+     protein_bind    708..771
+                     /label="pas (L strand)"
+                     /parent="pUC ori"
+                     /note="Primosome assembly site on the L strand (factor Y /
+                     PriA effector site, n' site), active in single-stranded
+                     form on the lagging-strand template: pBR322 2352-2415, the
+                     maximal limits mapped by Marians et al. (their 2353-2416,
+                     on the 1979 numbering)."
+                     /db_xref="SO:0000410"
+                     /citation=[4]
 ORIGIN
         1 ttgagatcct ttttttctgc gcgtaatctg ctgcttgcaa acaaaaaaac caccgctacc
        61 agcggtggtt tgtttgccgg atcaagagct accaactctt tttccgaagg taactggctt
@@ -135,5 +158,8 @@ ORIGIN
       361 ctacaccgaa ctgagatacc tacagcgtga gctatgagaa agcgccacgc ttcccgaagg
       421 gagaaaggcg gacaggtatc cggtaagcgg cagggtcgga acaggagagc gcacgaggga
       481 gcttccaggg ggaaacgcct ggtatcttta tagtcctgtc gggtttcgcc acctctgact
-      541 tgagcgtcga tttttgtgat gctcgtcagg ggggcggagc ctatggaaa
+      541 tgagcgtcga tttttgtgat gctcgtcagg ggggcggagc ctatggaaaa acgccagcaa
+      601 cgcggccttt ttacggttcc tggccttttg ctggcctttt gctcacatgt tctttcctgc
+      661 gttatcccct gattctgtgg ataaccgtat taccgccttt gagtgagctg ataccgctcg
+      721 ccgcagccga acgaccgagc gcagcgagtc agtgagcgag gaagcggaag a
 //
