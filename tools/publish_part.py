@@ -33,7 +33,7 @@ from Bio.SeqRecord import SeqRecord
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from part_json import record_to_json, write_gb_from_json  # noqa: E402
-from so_terms import so_for  # noqa: E402
+from so_terms import TYPING_QUALIFIERS, so_for  # noqa: E402
 
 CATALOG_ROOT = Path(__file__).resolve().parent.parent
 
@@ -120,6 +120,13 @@ def _reg_class(label: str) -> str:
         return "minus_10_signal"
     if "rbs" in low or "shine" in low or low.strip() == "sd":
         return "ribosome_binding_site"
+    if "tata" in low:
+        return "TATA_box"
+    if "aataaa" in low or "polya signal" in low or "polyadenylation signal" in low:
+        return "polyA_signal_sequence"
+    for cls in ("enhancer", "insulator", "silencer", "attenuator", "riboswitch"):
+        if cls in low:
+            return cls
     if "promoter" in low:
         return "promoter"
     return "other"
@@ -244,11 +251,15 @@ def build_part_record(proposal: dict, *, name: str | None = None,
     for (label, c), cites in zip(kids, citations[1:]):
         q: dict[str, list[str]] = {"label": [label], "parent": [name]}
         if c["feature_type"] == "regulatory":
-            q["regulatory_class"] = [_reg_class(label)]
+            q["regulatory_class"] = [c.get("regulatory_class") or _reg_class(label)]
+        for key in TYPING_QUALIFIERS:  # rpt_type / mobile_element_type, when proposed
+            if key != "regulatory_class" and c.get(key):
+                v = c[key]
+                q[key] = [str(x) for x in v] if isinstance(v, list) else [str(v)]
         note = _first_sentence(c.get("note"))
         if note:
             q["note"] = [note]
-        cso = so_for(c["feature_type"], (q.get("regulatory_class") or [None])[0], label)
+        cso = so_for(c["feature_type"], qualifiers=q)
         if cso:
             q["db_xref"] = [cso[0]]
         if cites:

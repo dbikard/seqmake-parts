@@ -47,20 +47,64 @@
         "properties": {
           "type": {
             "type": "string",
-            "description": "GenBank/INSDC feature key (the shared vocabulary with the seqmake app), plus the de-facto synbio extension protein_domain. The Sequence Ontology accession is a derived /db_xref, mapped from this key by tools/so_terms.py. Deprecated INSDC signal keys (-35_signal/-10_signal) are expressed as regulatory + /regulatory_class; the display-only 'resistance' pseudo-type is not a feature key.",
+            "description": "GenBank/INSDC feature key (the shared vocabulary with the seqmake app), plus the de-facto synbio extension protein_domain. The Sequence Ontology accession is a derived /db_xref, mapped by tools/so_terms.py from this key and its typing qualifier (/regulatory_class on regulatory, /rpt_type on repeat_region, /mobile_element_type on mobile_element). Deprecated INSDC keys are expressed the INSDC way: -35_signal/-10_signal/enhancer/polyA_signal/... as regulatory + /regulatory_class, LTR as repeat_region + /rpt_type=long_terminal_repeat, transposon/insertion_seq as mobile_element + /mobile_element_type. The display-only 'resistance' pseudo-type is not a feature key.",
             "enum": ["CDS", "gene", "promoter", "terminator", "RBS", "regulatory",
                      "protein_bind", "misc_binding", "rep_origin", "oriT",
                      "misc_recomb", "stem_loop", "sig_peptide", "mat_peptide",
-                     "primer_bind", "misc_RNA", "misc_feature", "protein_domain"]
+                     "primer_bind", "misc_RNA", "misc_feature", "protein_domain",
+                     "repeat_region", "mobile_element", "intron", "exon"]
           },
           "start": {"type": "integer", "minimum": 0, "description": "0-based inclusive start"},
           "end": {"type": "integer", "minimum": 1, "description": "0-based exclusive end"},
           "strand": {"type": "integer", "enum": [1, -1]},
           "qualifiers": {
             "type": "object",
-            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+            "additionalProperties": {"type": "array", "items": {"type": "string"}},
+            "properties": {
+              "regulatory_class": {
+                "type": "array", "minItems": 1, "maxItems": 1,
+                "description": "INSDC /regulatory_class controlled vocabulary (insdc.org, controlled-vocabulary-regulatoryclass); 'other' with a /note for a class not in it. Only on a regulatory feature, where it is mandatory.",
+                "items": {"enum": ["attenuator", "CAAT_signal", "DNase_I_hypersensitive_site",
+                                   "enhancer", "enhancer_blocking_element", "GC_signal",
+                                   "imprinting_control_region", "insulator",
+                                   "locus_control_region", "matrix_attachment_region",
+                                   "minus_35_signal", "minus_10_signal",
+                                   "polyA_signal_sequence", "promoter",
+                                   "recoding_stimulatory_region", "recombination_enhancer",
+                                   "replication_regulatory_region", "response_element",
+                                   "ribosome_binding_site", "riboswitch", "silencer",
+                                   "TATA_box", "terminator",
+                                   "transcriptional_cis_regulatory_region", "uORF", "other"]}
+              },
+              "rpt_type": {
+                "type": "array", "minItems": 1,
+                "description": "INSDC /rpt_type controlled vocabulary (insdc.org, controlled-vocabulary-rpttype-qualifier), written lower case; repeatable (an inverted terminal repeat is rpt_type inverted + terminal). Only on repeat_region or mobile_element.",
+                "items": {"enum": ["tandem", "inverted", "flanking", "terminal", "direct",
+                                   "dispersed", "nested", "long_terminal_repeat",
+                                   "non_ltr_retrotransposon_polymeric_tract",
+                                   "x_element_combinatorial_repeat", "y_prime_element",
+                                   "telomeric_repeat", "centromeric_repeat", "other"]}
+              },
+              "mobile_element_type": {
+                "type": "array", "minItems": 1, "maxItems": 1,
+                "description": "INSDC /mobile_element_type '<type>[:<name>]' (Feature Table Definition); 'other' requires a name. Only on a mobile_element feature, where it is mandatory.",
+                "items": {"type": "string",
+                          "pattern": "^((transposon|retrotransposon|integron|insertion sequence|non-LTR retrotransposon|SINE|MITE|LINE)(:.+)?|other:.+)$"}
+              }
+            }
           }
-        }
+        },
+        "allOf": [
+          {"if": {"properties": {"type": {"const": "regulatory"}}},
+           "then": {"properties": {"qualifiers": {"required": ["regulatory_class"]}}},
+           "else": {"properties": {"qualifiers": {"not": {"required": ["regulatory_class"]}}}}},
+          {"if": {"properties": {"type": {"const": "mobile_element"}}},
+           "then": {"properties": {"qualifiers": {"required": ["mobile_element_type"]}}},
+           "else": {"properties": {"qualifiers": {"not": {"required": ["mobile_element_type"]}}}}},
+          {"if": {"properties": {"type": {"enum": ["repeat_region", "mobile_element"]}}},
+           "then": true,
+           "else": {"properties": {"qualifiers": {"not": {"required": ["rpt_type"]}}}}}
+        ]
       }
     },
     "provenance": {
