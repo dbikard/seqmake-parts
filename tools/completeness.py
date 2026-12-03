@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -133,6 +134,44 @@ def audit(threshold: float, min_peers: int, include_candidate: bool,
             "groups": groups, "flagged": flagged, "meta": meta}
 
 
+# Phrases a curator writes when a detail rests on less than the primary source.
+PROVISIONAL = re.compile(r"not verified|unverified|provisional|not read|was not accessible|"
+                         r"not accessible|could not (?:be )?(?:read|verified|confirm)|no primary source read|"
+                         r"rests on (?:the|a) (?:genbank|record)|full text (?:was )?not", re.I)
+REQUESTS = ROOT / "sourcing" / "REQUESTS.md"
+
+
+def requested_pmids(text: str | None = None) -> set[str]:
+    """PMIDs with an open request in sourcing/REQUESTS.md."""
+    if text is None:
+        text = REQUESTS.read_text(encoding="utf-8") if REQUESTS.exists() else ""
+    return set(re.findall(r"\*\*PMID (\d+)", text))
+
+
+def _part_text(part: dict) -> str:
+    bits = [part.get("description", ""), str((part.get("provenance") or {}).get("sequence_source", ""))]
+    for f in part.get("features", []):
+        bits += f.get("qualifiers", {}).get("note", [])
+    return " ".join(bits)
+
+
+def follow_ups(include_candidate: bool = True, requested: set[str] | None = None) -> dict:
+    """Two worklists the peer audit cannot see: parts with no claim at all, and
+    parts whose notes say a detail is provisional while none of their cited
+    papers is requested (so nobody will fetch the source that would settle it)."""
+    req = requested_pmids() if requested is None else requested
+    no_claims, provisional = [], []
+    for part in _load_parts(include_candidate):
+        if not part.get("functional_claims"):
+            no_claims.append(part["slug"])
+        m = PROVISIONAL.search(_part_text(part))
+        if m:
+            pmids = {str(r.get("pubmed_id")) for r in part.get("references", []) if r.get("pubmed_id")}
+            if not pmids & req:
+                provisional.append({"part": part["slug"], "phrase": m.group(0), "cited": sorted(pmids)})
+    return {"no_claims": sorted(no_claims), "provisional_without_request": provisional}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -167,6 +206,14 @@ def main() -> int:
         print()
     if rep["n_flagged"]:
         print("→ send flagged parts through /add-part to source the missing claims.")
+    fu = follow_ups(include_candidate=True)
+    print(f"\nParts with no functional claim: {len(fu['no_claims'])}")
+    if fu["no_claims"]:
+        print("    " + ", ".join(fu["no_claims"][:60]) + (" ..." if len(fu["no_claims"]) > 60 else ""))
+    print(f"\nProvisional details with no paper requested: {len(fu['provisional_without_request'])}")
+    for x in fu["provisional_without_request"]:
+        print(f"    {x['part']:26s} '{x['phrase']}'  cited: {', '.join(x['cited']) or 'none'}"
+              "  → request the paper that settles it (tools/papers.py request)")
     return 0
 
 
