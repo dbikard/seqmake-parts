@@ -71,12 +71,13 @@ collection:conjugation-tags a sbol:Collection ;
         part:birA .
 
 collection:epitope-tags a sbol:Collection ;
-    dcterms:description "Short linear peptide epitopes recognised by a well-characterised monoclonal antibody or nanobody, used to detect, localise, or immunoprecipitate a tagged protein without a native antibody. The collection includes the classical antibody epitopes HA, Myc, FLAG, T7, V5 and VSV-G, the bacteriophage-derived E-tag, and the modern high-affinity nanobody epitopes ALFA-tag, Spot-tag and BC2-tag, several of which support super-resolution imaging through small, single-domain binders with low linkage error. Detection is via the cognate antibody/nanobody; many double as affinity handles on an immobilised binder." ;
+    dcterms:description "Short linear peptide epitopes recognised by a well-characterised monoclonal antibody or nanobody, used to detect, localise, or immunoprecipitate a tagged protein without a native antibody. The collection includes the classical antibody epitopes HA, Myc, FLAG, T7, V5 and VSV-G, the bacteriophage-derived E-tag, the AcV5 tag (a baculovirus GP64 sequence, with low background in plants), and the modern high-affinity nanobody epitopes ALFA-tag, Spot-tag and BC2-tag, several of which support super-resolution imaging through small, single-domain binders with low linkage error. Detection is via the cognate antibody/nanobody; many double as affinity handles on an immobilised binder." ;
     dcterms:title "Epitope / detection tags" ;
     sbol:displayId "epitope-tags" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:member part:3xFLAG,
         part:ALFA_tag,
+        part:AcV5_tag,
         part:BC2_tag,
         part:E-tag,
         part:FLAG,
@@ -428,6 +429,45 @@ part:CAG rdfs:label "CAG" ;
     owl:deprecated true ;
     skos:historyNote "Misnamed: its 276 bp are the chicken beta-actin promoter alone (X00182 268..543), while CAG names the composite of the CMV enhancer, that promoter and a chimeric intron. The part continues as CBA promoter; 'CAG' is no longer one of its names." ;
     cat:retired "2026-12-01"^^xsd:date .
+
+part:CAG_promoter a sbol:Component ;
+    rdfs:label "CAG promoter" ;
+    dcterms:description "The CAG unit of pCAGGS-type vectors, from the first base of the CMV enhancer to the end of the 48 bp of rabbit beta-globin exon 3 before the vectors' EcoRI cloning site; it holds the transcription start and the whole chimeric intron. Its first 382 bp are the 5' end of the part CMV, and its chicken beta-actin promoter is the part CBA promoter with two more Gs in the G tract." ;
+    dcterms:references pubmed:1660837,
+        pubmed:22595987,
+        pubmed:2551778,
+        pubmed:28352551,
+        pubmed:2985280,
+        pubmed:482942,
+        pubmed:6324080,
+        pubmed:9175875 ;
+    dcterms:title "CAG promoter" ;
+    sbol:displayId "CAG_promoter" ;
+    sbol:hasFeature part:CAG_promoter_feature_0,
+        part:CAG_promoter_feature_1,
+        part:CAG_promoter_feature_2,
+        part:CAG_promoter_feature_3,
+        part:CAG_promoter_feature_4,
+        part:CAG_promoter_feature_5,
+        part:CAG_promoter_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CAG_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JQ994232> ;
+    skos:altLabel "CAG",
+        "CAG hybrid promoter",
+        "CAGGS promoter",
+        "CMV enhancer/chicken beta-actin promoter",
+        "pCAGGS promoter" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:CAG_promoter_claim_ag_promoter_globin_acceptor,
+        part:CAG_promoter_claim_composition,
+        part:CAG_promoter_claim_strength_ubiquitous,
+        part:CAG_promoter_claim_ubiquitous_transgenic ;
+    cat:slug "CAG_promoter" ;
+    cat:sourceAccession "GenBank:JQ994232" .
 
 part:CEN6-ARS209 a sbol:Component ;
     rdfs:label "CEN6-ARS209" ;
@@ -895,6 +935,44 @@ part:FRT a sbol:Component ;
     cat:documented false ;
     cat:slug "FRT" ;
     cat:sourceAccession "GenBank:J01347" .
+
+part:FokI_cleavage_domain a sbol:Component ;
+    rdfs:label "FokI cleavage domain" ;
+    dcterms:description "Residues 384-579 (Q384 to the C-terminal F579, 196 aa) of FokI from Planomicrobium okeanokoites (formerly Flavobacterium okeanokoites), UniProt P14870; the same span is residues 388-583 in the numbering of GenBank J04623, whose annotated start lies four codons upstream. The catalytic domain cuts DNA without sequence specificity and must dimerize to cut both strands, so it is fused to a zinc-finger or TALE DNA-binding domain and used in pairs on two half-sites separated by a spacer. Pfam PF09254 (FokI cleavage domain) covers P14870 388-577; residue-level features come from UniProt." ;
+    dcterms:references pubmed:1584761,
+        pubmed:17603475,
+        pubmed:17603476,
+        pubmed:20447404,
+        pubmed:20699274,
+        pubmed:21131970,
+        pubmed:8577732,
+        pubmed:9214510,
+        pubmed:9724744 ;
+    dcterms:title "FokI cleavage domain" ;
+    sbol:displayId "FokI_cleavage_domain" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:FokI_cleavage_domain_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P14870> ;
+    skos:altLabel "FokI DNA-cleavage domain",
+        "FokI catalytic domain",
+        "FokI endonuclease domain",
+        "FokI nuclease domain" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:FokI_cleavage_domain_claim_cleavage_domain,
+        part:FokI_cleavage_domain_claim_dimerization,
+        part:FokI_cleavage_domain_claim_homodimer_reduction,
+        part:FokI_cleavage_domain_claim_improved_heterodimers,
+        part:FokI_cleavage_domain_claim_obligate_heterodimers,
+        part:FokI_cleavage_domain_claim_sharkey,
+        part:FokI_cleavage_domain_claim_single_active_site,
+        part:FokI_cleavage_domain_claim_talen_fusion,
+        part:FokI_cleavage_domain_claim_target_site_geometry,
+        part:FokI_cleavage_domain_claim_zfn_fusion ;
+    cat:slug "FokI_cleavage_domain" ;
+    cat:sourceAccession "UniProt:P14870" .
 
 part:GAL1 a sbol:Component ;
     rdfs:label "GAL1" ;
@@ -5582,6 +5660,142 @@ part:APH-3_feature_0_range a sbol:Range ;
     sbol:sequence part:APH-3_sequence ;
     sbol:start 190 .
 
+part:AcV5_tag a sbol:Component ;
+    rdfs:label "AcV5 tag" ;
+    dcterms:description "9-residue epitope tag SWKDASGWS (Ser-Trp-Lys-Asp-Ala-Ser-Gly-Trp-Ser), identical to residues 432-440 of the GP64 major envelope glycoprotein of Autographa californica multiple nucleopolyhedrovirus (AcMNPV; UniProt P17501), the antigen of the AcV5 monoclonal antibody. Fused at either terminus of a protein for immunodetection and immunoprecipitation; the antibody shows little cross-reaction with endogenous plant proteins." ;
+    dcterms:references pubmed:14513553,
+        pubmed:16441352,
+        pubmed:2658304,
+        pubmed:42413037,
+        pubmed:6340331 ;
+    dcterms:title "AcV5 tag" ;
+    sbol:displayId "AcV5_tag" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:AcV5_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "AcV5",
+        "AcV5 epitope",
+        "AcV5-tag",
+        "SWKDASGWS" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:AcV5_tag_claim_antibody_recognition,
+        part:AcV5_tag_claim_detection_sensitivity,
+        part:AcV5_tag_claim_origin_gp64,
+        part:AcV5_tag_claim_placement_c_terminal,
+        part:AcV5_tag_claim_plant_vectors ;
+    cat:slug "AcV5_tag" .
+
+part:AcV5_tag_claim_antibody_recognition a cat:FunctionalClaim ;
+    rdfs:label "The AcV5 monoclonal antibody, raised against AcMNPV structural proteins, recognises the GP64 envelope glycoprotein (and cross-reacts with OpMNPV GP64)." ;
+    dcterms:references pubmed:2658304 ;
+    prov:wasDerivedFrom pubmed:2658304 ;
+    prov:wasGeneratedBy part:AcV5_tag_claim_antibody_recognition_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "antibody_recognition" ;
+    cat:claimValue "{\"antibody\": \"AcV5 (mouse monoclonal)\", \"antigen\": \"AcMNPV GP64 envelope glycoprotein\", \"cross_reacts_with\": \"OpMNPV GP64\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "a cross-reacting monoclonal antibody (AcV5) (A. W. Hohmann and P. Faulkner, 1983, Virology, 125, 432-444) directed against the gp64 protein of the Autographa californica multicapsid nuclear polyhedrosis virus (AcMNPV)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:AcV5_tag_claim_antibody_recognition_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:AcV5_tag_claim_detection_sensitivity a cat:FunctionalClaim ;
+    rdfs:label "On Western blots, less than 250 pg of AcV5-tagged EGFP gives a strong signal with the AcV5 antibody, with no cross-reacting proteins in extracts of a broad range of crop plants." ;
+    dcterms:references pubmed:14513553 ;
+    prov:wasDerivedFrom pubmed:14513553 ;
+    prov:wasGeneratedBy part:AcV5_tag_claim_detection_sensitivity_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"background\": \"no cross-reactivity in plant extracts\", \"limit\": \"<250 pg tagged EGFP\", \"method\": \"Western blot\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "using less than 250 pg AcV5-tagged EGFP produces a strong signal on Western blots with no cross-reactivity of proteins from a broad range of plants of agronomic importance" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:AcV5_tag_claim_detection_sensitivity_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:AcV5_tag_claim_origin_gp64 a cat:FunctionalClaim ;
+    rdfs:label "The AcV5 tag sequence SWKDASGWS is the AcV5 antibody epitope of AcMNPV GP64 (residues 432-440 of UniProt P17501)." ;
+    dcterms:references pubmed:14513553 ;
+    rdfs:comment "The identity of SWKDASGWS with P17501 432-440 is checked against UniProt; that the tag was defined from this GP64 epitope needs the full text of Lawrence et al. 2003 (requested in sourcing/REQUESTS.md)." ;
+    prov:wasDerivedFrom pubmed:14513553 ;
+    prov:wasGeneratedBy part:AcV5_tag_claim_origin_gp64_provenance ;
+    cat:analysisStatus "sources-pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"natural_source\": \"AcMNPV GP64 (UniProt P17501)\", \"residues\": \"432-440\", \"sequence\": \"SWKDASGWS\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "Here we describe the new epitope antibody AcV5." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract (full text needed for the epitope definition)" ;
+    cat:usefulness "low" ;
+    cat:usefulnessRationale "Identity/origin: says where the tag sequence comes from; it does not change how the tag is chosen or used." .
+
+part:AcV5_tag_claim_origin_gp64_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:AcV5_tag_claim_placement_c_terminal a cat:FunctionalClaim ;
+    rdfs:label "Fused to the C-terminus of EGFP or of the Bacillus thuringiensis toxin Cry3A, the AcV5 tag leaves both proteins functional." ;
+    dcterms:references pubmed:14513553 ;
+    prov:wasDerivedFrom pubmed:14513553 ;
+    prov:wasGeneratedBy part:AcV5_tag_claim_placement_c_terminal_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "placement" ;
+    cat:claimValue "{\"effect\": \"fusion partners remain functional\", \"position\": \"C-terminal fusion\", \"tested_on\": [\"EGFP\", \"Cry3A\"]}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "Whether it is attached to the carbooxyl terminal end of enhanced green fluorescent protein (EGFP) or the Bacillus thuringiensis endotoxin Cry3A, these proteins remain functional." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:AcV5_tag_claim_placement_c_terminal_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:AcV5_tag_claim_plant_vectors a cat:FunctionalClaim ;
+    rdfs:label "The AcV5 tag is one of the epitope tags of the pEarleyGate Gateway plant binary vectors; anti-AcV5 shows relatively little cross-reaction with endogenous proteins in monocots and dicots." ;
+    dcterms:references pubmed:16441352 ;
+    prov:wasDerivedFrom pubmed:16441352 ;
+    prov:wasGeneratedBy part:AcV5_tag_claim_plant_vectors_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"plants (monocots and dicots)\", \"uses\": [\"affinity purification\", \"immunolocalization\", \"immunoprecipitation\"], \"vector_series\": \"pEarleyGate\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "Antibodies detecting the FLAG, HA, cMyc and AcV5 tags show relatively little cross-reaction with endogenous proteins in a variety of monocotyledonous and dicotyledonous plants" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:AcV5_tag_claim_plant_vectors_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:AcV5_tag_sequence a sbol:Sequence ;
+    sbol:displayId "AcV5_tag_sequence" ;
+    sbol:elements "SWKDASGWS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:AlkS_feature_0 a sbol:SequenceFeature ;
     dcterms:title "HTH luxR-type" ;
     sbol:displayId "AlkS_feature_0" ;
@@ -6256,6 +6470,181 @@ part:BlastR_feature_8_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:BlastR_sequence ;
     sbol:start 128 .
+
+part:CAG_promoter_claim_ag_promoter_globin_acceptor a cat:FunctionalClaim ;
+    rdfs:label "Replacing the 3' splice sequence of the 1.3 kb chicken beta-actin promoter region (5' flank to exon 2) with the rabbit beta-globin one raised expression about 2.5-fold; this hybrid is the AG promoter, which was stronger than the SV40 early promoter and the RSV LTR in mouse L cells." ;
+    dcterms:references pubmed:2551778 ;
+    prov:wasDerivedFrom pubmed:2551778 ;
+    prov:wasGeneratedBy part:CAG_promoter_claim_ag_promoter_globin_acceptor_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"assay\": \"transient lacZ expression, mouse L cells\", \"compared_with\": [\"SV40 early promoter\", \"RSV LTR\"], \"construct\": \"AG promoter (chicken beta-actin 5' region + rabbit beta-globin 3' splice sequence)\", \"fold_gain_from_globin_acceptor\": \"~2.5\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "replacement of the 3' splice sequence in this promoter by that derived from the rabbit beta-globin gene resulted in a approximately 2.5-fold enhancement in the synthesis of beta-galactosidase (beta Gal)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:CAG_promoter_claim_ag_promoter_globin_acceptor_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CAG_promoter_claim_composition a cat:FunctionalClaim ;
+    rdfs:label "The CAG promoter of pCAGGS is the AG promoter (chicken beta-actin promoter with the chicken beta-actin/rabbit beta-globin chimeric intron) preceded by the human cytomegalovirus immediate-early enhancer." ;
+    dcterms:references pubmed:1660837 ;
+    rdfs:comment "The abstract names only a beta-actin-based promoter; the CMV enhancer fusion is described in the full text, which is not openly accessible (requested in sourcing/REQUESTS.md). The segment identities are checked here by alignment to K03104, X00182 and V00882." ;
+    prov:wasDerivedFrom pubmed:1660837 ;
+    prov:wasGeneratedBy part:CAG_promoter_claim_composition_provenance ;
+    cat:analysisStatus "sources-pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"components\": [\"CMV immediate-early enhancer\", \"chicken beta-actin promoter and exon 1\", \"chicken beta-actin/rabbit beta-globin chimeric intron\", \"rabbit beta-globin exon 3 (5' part)\"]}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "a ubiquitously strong promoter based on the beta-actin promoter" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract (full text needed for the construction)" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "Defines the composite (enhancer + promoter + chimeric intron), which explains the part boundaries and its relation to the CMV and CBA parts." .
+
+part:CAG_promoter_claim_composition_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CAG_promoter_claim_strength_ubiquitous a cat:FunctionalClaim ;
+    rdfs:label "pCAGGS's promoter is a ubiquitously strong promoter based on the chicken beta-actin promoter; its vector selected L-cell and CHO transfectants producing IL-2 at levels comparable with gene amplification." ;
+    dcterms:references pubmed:1660837 ;
+    prov:wasDerivedFrom pubmed:1660837 ;
+    prov:wasGeneratedBy part:CAG_promoter_claim_strength_ubiquitous_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"class\": \"strong, ubiquitous\", \"hosts\": [\"mouse L cells\", \"CHO cells\"]}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "The vector is composed of a ubiquitously strong promoter based on the beta-actin promoter" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:CAG_promoter_claim_strength_ubiquitous_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CAG_promoter_claim_ubiquitous_transgenic a cat:FunctionalClaim ;
+    rdfs:label "A chicken beta-actin promoter/CMV enhancer transgene drives EGFP in all mouse tissues except erythrocytes and hair." ;
+    dcterms:references pubmed:9175875 ;
+    prov:wasDerivedFrom pubmed:9175875 ;
+    prov:wasGeneratedBy part:CAG_promoter_claim_ubiquitous_transgenic_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"host\": \"transgenic mouse\", \"pattern\": \"all tissues except erythrocytes and hair\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "All of the tissues from these transgenic lines, with the exception of erythrocytes and hair, were green under excitation light." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:CAG_promoter_claim_ubiquitous_transgenic_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CAG_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2985280 ;
+    dcterms:title "CMV enhancer" ;
+    sbol:displayId "CAG_promoter_feature_0" ;
+    sbol:hasLocation part:CAG_promoter_feature_0_range ;
+    sbol:role so:0000165 .
+
+part:CAG_promoter_feature_0_range a sbol:Range ;
+    sbol:end 380 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CAG_promoter_sequence ;
+    sbol:start 1 .
+
+part:CAG_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6324080 ;
+    dcterms:title "chicken beta-actin promoter, CAG form" ;
+    sbol:displayId "CAG_promoter_feature_1" ;
+    sbol:hasLocation part:CAG_promoter_feature_1_range ;
+    sbol:role so:0000167 .
+
+part:CAG_promoter_feature_1_range a sbol:Range ;
+    sbol:end 659 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CAG_promoter_sequence ;
+    sbol:start 382 .
+
+part:CAG_promoter_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6324080 ;
+    dcterms:title "chicken beta-actin exon 1" ;
+    sbol:displayId "CAG_promoter_feature_2" ;
+    sbol:hasLocation part:CAG_promoter_feature_2_range ;
+    sbol:role so:0000147 .
+
+part:CAG_promoter_feature_2_range a sbol:Range ;
+    sbol:end 752 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CAG_promoter_sequence ;
+    sbol:start 660 .
+
+part:CAG_promoter_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1660837,
+        pubmed:2551778 ;
+    dcterms:title "beta-actin/beta-globin chimeric intron" ;
+    sbol:displayId "CAG_promoter_feature_3" ;
+    sbol:hasLocation part:CAG_promoter_feature_3_range ;
+    sbol:role so:0000188 .
+
+part:CAG_promoter_feature_3_range a sbol:Range ;
+    sbol:end 1676 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CAG_promoter_sequence ;
+    sbol:start 753 .
+
+part:CAG_promoter_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6324080 ;
+    dcterms:title "chicken beta-actin intron 1 portion" ;
+    sbol:displayId "CAG_promoter_feature_4" ;
+    sbol:hasLocation part:CAG_promoter_feature_4_range ;
+    sbol:role so:0000188 .
+
+part:CAG_promoter_feature_4_range a sbol:Range ;
+    sbol:end 1627 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CAG_promoter_sequence ;
+    sbol:start 753 .
+
+part:CAG_promoter_feature_5 a sbol:SequenceFeature ;
+    dcterms:references pubmed:482942 ;
+    dcterms:title "rabbit beta-globin intron 2 portion" ;
+    sbol:displayId "CAG_promoter_feature_5" ;
+    sbol:hasLocation part:CAG_promoter_feature_5_range ;
+    sbol:role so:0000188 .
+
+part:CAG_promoter_feature_5_range a sbol:Range ;
+    sbol:end 1676 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CAG_promoter_sequence ;
+    sbol:start 1636 .
+
+part:CAG_promoter_feature_6 a sbol:SequenceFeature ;
+    dcterms:references pubmed:482942 ;
+    dcterms:title "rabbit beta-globin exon 3 portion" ;
+    sbol:displayId "CAG_promoter_feature_6" ;
+    sbol:hasLocation part:CAG_promoter_feature_6_range ;
+    sbol:role so:0000147 .
+
+part:CAG_promoter_feature_6_range a sbol:Range ;
+    sbol:end 1724 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CAG_promoter_sequence ;
+    sbol:start 1677 .
 
 part:CBA_promoter a sbol:Component ;
     rdfs:label "CBA promoter" ;
@@ -7920,6 +8309,215 @@ part:FactorXa_site_claim_recognition_specificity_provenance a prov:Activity ;
 part:FactorXa_site_sequence a sbol:Sequence ;
     sbol:displayId "FactorXa_site_sequence" ;
     sbol:elements "IEGR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:FokI_cleavage_domain_claim_cleavage_domain a cat:FunctionalClaim ;
+    rdfs:label "The C-terminal tryptic fragment of FokI (25 kDa) is its cleavage domain: it does not need the recognition domain to cut DNA, and cuts methylated and unmethylated DNA without sequence specificity in the presence of Mg2+." ;
+    dcterms:references pubmed:1584761 ;
+    prov:wasDerivedFrom pubmed:1584761 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_cleavage_domain_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "domain_function" ;
+    cat:claimValue "{\"activity\": \"non-specific double-strand DNA cleavage\", \"cofactor\": \"Mg2+\", \"recognition_domain_required\": false}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "The 25-kDa fragment, purified by using a DEAE-Sephadex column, cleaves nonspecifically both methylated (pACYCfokIM) and nonmethylated (pTZ19R) DNA substrates in the presence of MgCl2. Thus, the 25-kDa carboxyl-terminal fragment constitutes the Fok I cleavage domain." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:FokI_cleavage_domain_claim_cleavage_domain_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_dimerization a cat:FunctionalClaim ;
+    rdfs:label "The FokI catalytic domain must dimerize to cleave DNA; substitutions at the dimer interface (D483A/R487A) greatly impair cleavage." ;
+    dcterms:references pubmed:9724744 ;
+    prov:wasDerivedFrom pubmed:9724744 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_dimerization_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"interface_mutant\": \"D483A/R487A impairs cleavage\", \"requirement\": \"dimerization of two cleavage domains\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "We provide evidence here that FokI catalytic domain must dimerize for DNA cleavage to occur." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:FokI_cleavage_domain_claim_dimerization_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_homodimer_reduction a cat:FunctionalClaim ;
+    rdfs:label "The engineered heterodimer pair modifies an endogenous locus as efficiently as the parental domain with a >40-fold reduction in homodimer function." ;
+    dcterms:references pubmed:17603475 ;
+    prov:wasDerivedFrom pubmed:17603475 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_homodimer_reduction_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"homodimer_activity_reduction\": \">40-fold\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "These ZFNs modify a native endogenous locus as efficiently as the parental architecture, but with a >40-fold reduction in homodimer function and much lower levels of genome-wide cleavage." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:FokI_cleavage_domain_claim_homodimer_reduction_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_improved_heterodimers a cat:FunctionalClaim ;
+    rdfs:label "Improved obligate-heterodimer interfaces, built from residues found by a yeast selection for cold-sensitive domains, give higher cleavage activity than the first heterodimer pair while suppressing homodimerization." ;
+    dcterms:references pubmed:21131970 ;
+    rdfs:comment "The substitutions of these improved pairs are given only in the full text, which is not openly accessible (requested in sourcing/REQUESTS.md)." ;
+    prov:wasDerivedFrom pubmed:21131970 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_improved_heterodimers_provenance ;
+    cat:analysisStatus "sources-pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"architecture\": \"improved obligate heterodimer\", \"effect\": \"higher activity, homodimers suppressed\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "We used these residues to engineer ZFNs that have superior cleavage activity while suppressing homodimerization." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract (full text needed for the substitutions)" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "Points designers to higher-activity obligate-heterodimer forms, but gives no substitutions until the full text is read." .
+
+part:FokI_cleavage_domain_claim_improved_heterodimers_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_obligate_heterodimers a cat:FunctionalClaim ;
+    rdfs:label "Obligate-heterodimer forms of the domain carry paired dimer-interface substitutions: E490K:I538K with Q486E:I499L, and the Arg/Asp swap pair (RR::DD); they cut only as heterodimers, reducing off-target cleavage by homodimers." ;
+    dcterms:references pubmed:20447404 ;
+    prov:wasDerivedFrom pubmed:20447404 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_obligate_heterodimers_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"EL_KK\": [\"E490K:I538K\", \"Q486E:I499L\"], \"RR_DD\": \"salt-bridge Arg/Asp exchange at the interface\", \"effect\": \"homodimer cleavage suppressed\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "Miller et al. were able to identify compatible FCDs with two substitutions in each cleavage domain, E490K:I538K and Q486E:I499L[31]. Relying primarily on in silico approaches, Szczepek et al. generated compatible FCD variants by remodeling the dimerization interface of the native enzyme, simply exchanging salt-bride participating Arg and Asp residues[32]." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results (Sharkey is compatible with heterodimeric FokI cleavage domain architectures)" .
+
+part:FokI_cleavage_domain_claim_obligate_heterodimers_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_sharkey a cat:FunctionalClaim ;
+    rdfs:label "Sharkey (S418P + K441E), a directed-evolution variant, cleaves ZFN target sites more than 15-fold more efficiently than the wild-type domain (GenBank HM130522)." ;
+    dcterms:references pubmed:20447404 ;
+    prov:wasDerivedFrom pubmed:20447404 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_sharkey_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"activity_gain\": \">15-fold\", \"deposit\": \"GenBank HM130522\", \"substitutions\": [\"S418P\", \"K441E\"], \"variant\": \"Sharkey\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "An FCD variant comprised of the beneficial mutations S418P and K441E (FCD_418P.441E_) cleaved MluI and Nx6 containing ZFN target sites >15-fold more efficiently than wild-type FCD" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results (Analysis of selected FokI cleavage domain variants)" .
+
+part:FokI_cleavage_domain_claim_sharkey_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_single_active_site a cat:FunctionalClaim ;
+    rdfs:label "In the crystal structure of FokI bound to DNA, the cleavage domain carries a single catalytic centre and sits 'piggyback' on the recognition domain." ;
+    dcterms:references pubmed:9214510 ;
+    prov:wasDerivedFrom pubmed:9214510 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_single_active_site_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{\"catalytic_centres_per_domain\": 1, \"structure\": \"PDB 1FOK (FokI-DNA complex)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "Surprisingly, the cleavage domain contains only a single catalytic centre, raising the question of how monomeric FokI manages to cleave both DNA strands." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:FokI_cleavage_domain_claim_single_active_site_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_talen_fusion a cat:FunctionalClaim ;
+    rdfs:label "The 196 aa FokI domain (residues 388-583 of J04623, the 384-579 of this part) fused to TAL effector DNA-binding domains gives TAL nucleases that cut next to the TAL binding site." ;
+    dcterms:references pubmed:20699274 ;
+    prov:wasDerivedFrom pubmed:20699274 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_talen_fusion_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"boundary\": \"J04623 388-583\", \"domain_length_aa\": 196, \"fusion\": \"TAL effector - FokI cleavage domain\", \"product\": \"TAL effector nuclease\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "The DNA fragment encoding the DNA-cleavage domain (amino acids 388–583) of FokI (NCBI accession number J04623) was PCR amplified" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Materials and methods; Results ('The 196 aa FokI domain is linked by 4 aa residues to the 1459 aa of AvrXa7')" .
+
+part:FokI_cleavage_domain_claim_talen_fusion_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_target_site_geometry a cat:FunctionalClaim ;
+    rdfs:label "A FokI-based nuclease pair cuts at two binding sites in tail-to-tail orientation separated by a spacer, 5 to 7 bp for ZFNs." ;
+    dcterms:references pubmed:20447404 ;
+    prov:wasDerivedFrom pubmed:20447404 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_target_site_geometry_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"site_architecture\": \"two half-sites, tail-to-tail\", \"spacer_bp_zfn\": \"5-7\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "ZFN target sites are composed of two ZFP binding sites positioned in a tail-to-tail orientation and separated by a 5 to 7-bp spacer sequence" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Introduction" .
+
+part:FokI_cleavage_domain_claim_target_site_geometry_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_claim_zfn_fusion a cat:FunctionalClaim ;
+    rdfs:label "Linking zinc-finger proteins to the FokI cleavage domain gives active nucleases that cut DNA near the zinc fingers' binding site (zinc-finger nucleases)." ;
+    dcterms:references pubmed:8577732 ;
+    prov:wasDerivedFrom pubmed:8577732 ;
+    prov:wasGeneratedBy part:FokI_cleavage_domain_claim_zfn_fusion_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"fusion\": \"zinc-finger protein - FokI cleavage domain\", \"product\": \"zinc-finger nuclease\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-03"^^xsd:date ;
+    cat:sourceQuote "we report the deliberate creation of novel site-specific endonucleases by linking two different zinc finger proteins to the cleavage domain of Fok I endonuclease. Both fusion proteins are active and under optimal conditions cleave DNA in a sequence-specific manner." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:FokI_cleavage_domain_claim_zfn_fusion_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FokI_cleavage_domain_sequence a sbol:Sequence ;
+    sbol:displayId "FokI_cleavage_domain_sequence" ;
+    sbol:elements "QLVKSELEEKKSELRHKLKYVPHEYIELIEIARNSTQDRILEMKVMEFFMKVYGYRGKHLGGSRKPDGAIYTVGSPIDYGVIVDTKAYSGGYNLPIGQADEMQRYVEENQTRNKHINPNEWWKVYPSSVTEFKFLFVSGHFKGNYKAQLTRLNHITNCNGAVLSVEELLIGGEMIKAGTLTLEEVRRKFNNGEINF" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -23217,6 +23815,12 @@ part:lambda_attP_sequence a sbol:Sequence ;
 part:tetR_tetA_promoters_sequence a sbol:Sequence ;
     sbol:displayId "tetR_tetA_promoters_sequence" ;
     sbol:elements "GTTGACACTCTATCATTGATAGAGTTATTTTACCACTCCCTATCAGTGATAGAGAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CAG_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "CAG_promoter_sequence" ;
+    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTCGAGGTGAGCCCCACGTTCTGCTTCACTCTCCCCATCTCCCCCCCCTCCCCACCCCCAATTTTGTATTTATTTATTTTTTAATTATTTTGTGCAGCGATGGGGGCGGGGGGGGGGGGGGGGCGCGCGCCAGGCGGGGCGGGGCGGGGCGAGGGGCGGGGCGGGGCGAGGCGGAGAGGTGCGGCGGCAGCCAATCAGAGCGGCGCGCTCCGAAAGTTTCCTTTTATGGCGAGGCGGCGGCGGCGGCGGCCCTATAAAAAGCGAAGCGCGCGGCGGGCGGGAGTCGCTGCGCGCTGCCTTCGCCCCGTGCCCCGCTCCGCCGCCGCCTCGCGCCGCCCGCCCCGGCTCTGACTGACCGCGTTACTCCCACAGGTGAGCGGGCGGGACGGCCCTTCTCCTCCGGGCTGTAATTAGCGCTTGGTTTAATGACGGCTTGTTTCTTTTCTGTGGCTGCGTGAAAGCCTTGAGGGGCTCCGGGAGGGCCCTTTGTGCGGGGGGAGCGGCTCGGGGGGTGCGTGCGTGTGTGTGTGCGTGGGGAGCGCCGCGTGCGGCTCCGCGCTGCCCGGCGGCTGTGAGCGCTGCGGGCGCGGCGCGGGGCTTTGTGCGCTCCGCAGTGTGCGCGAGGGGAGCGCGGCCGGGGGCGGTGCCCCGCGGTGCGGGGGGGGCTGCGAGGGGAACAAAGGCTGCGTGCGGGGTGTGTGCGTGGGGGGGTGAGCAGGGGGTGTGGGCGCGTCGGTCGGGCTGCAACCCCCCCTGCACCCCCCTCCCCGAGTTGCTGAGCACGGCCCGGCTTCGGGTGCGGGGCTCCGTACGGGGCGTGGCGCGGGGCTCGCCGTGCCGGGCGGGGGGTGGCGGCAGGTGGGGGTGCCGGGCGGGGCGGGGCCGCCTCGGGCCGGGGAGGGCTCGGGGGAGGGGCGCGGCGGCCCCCGGAGCGCCGGCGGCTGTCGAGGCGCGGCGAGCCGCAGCCATTGCCTTTTATGGTAATCGTGCGAGAGGGCGCAGGGACTTCCTTTGTCCCAAATCTGTGCGGAGCCGAAATCTGGGAGGCGCCGCCGCACCCCCTCTAGCGGGCGCGGGGCGAAGCGGTGCGGCGCCGGCAGGAAGGAAATGGGCGGGGAGGGCCTTCGTGCGTCGCCGCGCCGCCGTCCCCTTCTCCCTCTCCAGCCTCGGGGCTGTCCGCGGGGGGACGGCTGCCTTCGGGGGGGACGGGGCAGGGCGGGGTTCGGCTTCTGGCGTGTGACCGGCGGCTCTAGAGCCTCTGCTAACCATGTTCATGCCTTCTTCTTTTTCCTACAGCTCCTGGGCAACGTGCTGGTTATTGTGCTGTCTCATCATTTTGGCAAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
