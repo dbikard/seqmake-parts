@@ -32,7 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from part_json import SCHEMA_VERSION  # noqa: E402
-from so_terms import so_for  # noqa: E402
+from so_terms import TYPING_QUALIFIERS, so_for  # noqa: E402
 from env import load_env, ncbi_params  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -113,7 +113,8 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
                    synonyms: list[str] | None = None, note: str = "",
                    source_accession: str = "",
                    regulated_by: list[str] | None = None,
-                   collections: list[str] | None = None) -> dict:
+                   collections: list[str] | None = None,
+                   typing: dict[str, list[str]] | None = None) -> dict:
     """A schema-valid canonical-record dict with only the main feature filled in.
 
     ``sequence`` must come from a cited source (never from memory); the
@@ -129,8 +130,10 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
         q["synonym"] = list(synonyms)
     if note:
         q["note"] = [note]
+    for key, vals in (typing or {}).items():  # regulatory_class / rpt_type / ...
+        q[key] = list(vals)
     xrefs: list[str] = []
-    so = so_for(feature_type)
+    so = so_for(feature_type, qualifiers=q)
     if so:
         xrefs.append(so[0])
     if source_accession:
@@ -186,7 +189,18 @@ def main() -> None:
                     help="UniProt:Pxxxxx / NCBI:... for a coding part")
     ap.add_argument("--regulated-by", action="append", default=[])
     ap.add_argument("--collection", action="append", default=[])
+    ap.add_argument("--qualifier", action="append", default=[], metavar="KEY=VALUE",
+                    help="a typing qualifier of the main feature, repeatable: "
+                         f"{', '.join(TYPING_QUALIFIERS)} (e.g. regulatory_class=enhancer, "
+                         "rpt_type=inverted, mobile_element_type=transposon:Tn7)")
     args = ap.parse_args()
+    typing: dict[str, list[str]] = {}
+    for kv in args.qualifier:
+        key, sep, val = kv.partition("=")
+        if not sep or key not in TYPING_QUALIFIERS or not val:
+            sys.exit(f"--qualifier {kv!r}: expected KEY=VALUE with KEY one of "
+                     f"{', '.join(TYPING_QUALIFIERS)}")
+        typing.setdefault(key, []).append(val)
 
     load_env()
     source = None
@@ -207,7 +221,7 @@ def main() -> None:
     data = build_skeleton(
         args.name, args.type, seq, synonyms=args.synonym, note=args.note,
         source_accession=args.source_accession, regulated_by=args.regulated_by,
-        collections=args.collection)
+        collections=args.collection, typing=typing)
     if source:
         data["provenance"]["sequence_source"] = source
     if args.pmid:

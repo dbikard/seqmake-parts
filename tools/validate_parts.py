@@ -84,9 +84,7 @@ def _so_coverage_problems(name: str, data: dict) -> list[str]:
         q = f.get("qualifiers") or {}
         if any(str(x).startswith("SO:") for x in q.get("db_xref", [])):
             continue
-        rc = (q.get("regulatory_class") or [None])[0]
-        lab = (q.get("label") or [None])[0]
-        if so_for(f.get("type", ""), rc, lab) is None:
+        if so_for(f.get("type", ""), qualifiers=q) is None:
             out.append(f"{name}: feature type {f.get('type')!r} has no SO mapping "
                        f"(add it to tools/so_terms.py, or set an explicit "
                        f"/db_xref=\"SO:...\" on the feature)")
