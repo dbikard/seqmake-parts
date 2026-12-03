@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "n_parts": 326,
+  "n_parts": 327,
   "n_validated": 76,
-  "n_candidate": 250,
+  "n_candidate": 251,
   "n_documented": 76,
-  "n_sourced": 319,
+  "n_sourced": 320,
   "n_functional_claims": 365,
   "parts": [
     {
@@ -141,8 +141,8 @@
           ]
         },
         {
-          "label": "tRNA-Ile / attB common core (BOB')",
-          "feature_type": "misc_feature",
+          "label": "186 attB",
+          "feature_type": "protein_bind",
           "so_term": "SO:0000342",
           "so_name": "",
           "start": 118,
@@ -2700,7 +2700,18 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "B0034 RBS",
+          "feature_type": "RBS",
+          "so_term": "SO:0000139",
+          "so_name": "ribosome_entry_site",
+          "start": 3,
+          "end": 15,
+          "strand": 1,
+          "citations": []
+        }
+      ],
       "references": [],
       "main_citations": [],
       "sourced": true,
@@ -12030,14 +12041,42 @@
       "so_term": "SO:0000167",
       "so_name": "promoter",
       "synonyms": [
-        "J23119",
-        "J23119 promoter",
-        "J23119(SpeI) promoter"
+        "BBa_J23119",
+        "J23119 promoter"
       ],
       "collections": [
         "anderson-promoters"
       ],
-      "description": "",
+      "description": "J23119: the strongest member of the Anderson constitutive promoter family, as the iGEM Registry gives it (BBa_J23119), ending in the family's shared ...GCTAGC. A form ending ...ACTAGT (an SpeI site) is common in vectors: the part J23119 (SpeI). Until 2026-12 the catalog's J23119 was that SpeI form.",
+      "length": 35,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [],
+      "main_citations": [],
+      "sourced": true,
+      "sequence_source": "iGEM Registry of Standard Biological Parts, BBa_J23119 (parts.igem.org), identical over 35 bp.",
+      "functional_claims": []
+    },
+    {
+      "name": "J23119 (SpeI)",
+      "slug": "J23119_SpeI",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:MH319949",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "synonyms": [
+        "J23119(SpeI) promoter",
+        "J23119 SpeI form"
+      ],
+      "collections": [
+        "anderson-promoters"
+      ],
+      "description": "J23119 (SpeI): J23119 with its last six bases GCTAGC read as ACTAGT (an SpeI site), two changes (G30A, C35T) from iGEM BBa_J23119; common in vectors (over 160 GenBank deposits). Until 2026-12 it was the catalog's J23119.",
       "length": 35,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -16174,7 +16213,7 @@
           "so_name": "promoter",
           "start": 124,
           "end": 153,
-          "strand": 1,
+          "strand": -1,
           "citations": []
         },
         {
@@ -21862,7 +21901,7 @@
         "ptet_full"
       ],
       "collections": [],
-      "description": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1).",
+      "description": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO (pRAB) downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1).",
       "length": 58,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -21870,6 +21909,16 @@
       "documented": true,
       "status": "validated",
       "children": [
+        {
+          "label": "Pxyl/tet core",
+          "feature_type": "promoter",
+          "so_term": "SO:0000167",
+          "so_name": "promoter",
+          "start": 0,
+          "end": 29,
+          "strand": 1,
+          "citations": []
+        },
         {
           "label": "-35",
           "feature_type": "regulatory",
@@ -21921,7 +21970,7 @@
           ]
         },
         {
-          "label": "tetO",
+          "label": "tetO (pRAB)",
           "feature_type": "protein_bind",
           "so_term": "SO:0000057",
           "so_name": "operator",
@@ -21993,7 +22042,7 @@
           "ontology": {},
           "source": {
             "pmid": "21921101",
-            "quote": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1).",
+            "quote": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO (pRAB) downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1).",
             "quote_source": "catalog-doc"
           },
           "provenance": {
@@ -29099,12 +29148,12 @@
       "status": "validated",
       "children": [
         {
-          "label": "T7 promoter",
-          "feature_type": "regulatory",
+          "label": "PT7",
+          "feature_type": "promoter",
           "so_term": "SO:0000167",
           "so_name": "promoter",
           "start": 24,
-          "end": 42,
+          "end": 44,
           "strand": 1,
           "citations": [
             1,
@@ -29463,7 +29512,7 @@
       }
     },
     {
-      "name": "tetO",
+      "name": "tetO (pRAB)",
       "slug": "tetO",
       "feature_type": "protein_bind",
       "kind": "dna",
@@ -29471,11 +29520,11 @@
       "so_term": "SO:0000057",
       "so_name": "operator",
       "synonyms": [
-        "tetO",
-        "tet operator"
+        "pRAB tetO",
+        "tetO pRAB form"
       ],
       "collections": [],
-      "description": "tetO: the 19 bp tet operator of the pRAB expression vectors, the TetR binding site that makes Pxyl/tet anhydrotetracycline-inducible. Sequence of record: pRAB11 (JN635500) 4135..4153, which is the downstream operator (tetO2) of the catalog's Pxyl/tet. It is not a Tn10 operator window: compared base for base with the Tn10 control region (J01830), it differs at one position from J01830 1551-1569 (ACTCTATCATTGATAGAGT, around tetO1) and at three from 1581-1599 (TCCCTATCAGTGATAGAGA, tetO2).",
+      "description": "tetO (pRAB): the 19 bp tet operator of the pRAB expression vectors, the TetR binding site that makes Pxyl/tet anhydrotetracycline-inducible. Sequence of record: pRAB11 (JN635500) 4135..4153, which is the downstream operator (tetO2) of the catalog's Pxyl/tet. It is not a Tn10 operator window: compared base for base with the Tn10 control region (J01830), it differs at one position from J01830 1551-1569 (ACTCTATCATTGATAGAGT, around tetO1) and at three from 1581-1599 (TCCCTATCAGTGATAGAGA, tetO2). Named after its vectors since 2026-12: the bare names 'tetO' and 'tet operator' are used for any tet operator, so no part carries them.",
       "length": 19,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -29736,6 +29785,16 @@
       "documented": true,
       "status": "validated",
       "children": [
+        {
+          "label": "PtetA",
+          "feature_type": "promoter",
+          "so_term": "SO:0000167",
+          "so_name": "promoter",
+          "start": 1,
+          "end": 31,
+          "strand": 1,
+          "citations": []
+        },
         {
           "label": "PtetA -35",
           "feature_type": "regulatory",
@@ -32839,7 +32898,7 @@
           "url": "http://parts.igem.org/Part:BBa_J23100"
         }
       ],
-      "n_parts": 19,
+      "n_parts": 20,
       "n_validated": 0,
       "members": [
         "J23100",
@@ -32860,7 +32919,8 @@
         "J23116",
         "J23117",
         "J23118",
-        "J23119"
+        "J23119",
+        "J23119_SpeI"
       ]
     },
     {

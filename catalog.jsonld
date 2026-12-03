@@ -122,6 +122,9 @@
         },
         {
           "@id": "part:J23119"
+        },
+        {
+          "@id": "part:J23119_SpeI"
         }
       ]
     },
@@ -699,7 +702,7 @@
           "@id": "https://identifiers.org/pubmed:32789491"
         }
       ],
-      "dcterms:title": "tRNA-Ile / attB common core (BOB')",
+      "dcterms:title": "186 attB",
       "sbol:displayId": "186_attP_feature_4",
       "sbol:hasLocation": {
         "@id": "part:186_attP_feature_4_range"
@@ -3012,6 +3015,9 @@
       "dcterms:title": "B0030 RBS",
       "rdfs:label": "B0030 RBS",
       "sbol:displayId": "B0030_RBS",
+      "sbol:hasFeature": {
+        "@id": "part:B0030_RBS_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -3025,6 +3031,30 @@
         "@id": "https://identifiers.org/SBO:0000251"
       },
       "skos:altLabel": "B0030 RBS"
+    },
+    {
+      "@id": "part:B0030_RBS_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "B0034 RBS",
+      "sbol:displayId": "B0030_RBS_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:B0030_RBS_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000139"
+      }
+    },
+    {
+      "@id": "part:B0030_RBS_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 15,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:B0030_RBS_sequence"
+      },
+      "sbol:start": 4
     },
     {
       "@id": "part:B0030_RBS_sequence",
@@ -11310,6 +11340,7 @@
       "cat:documented": false,
       "cat:slug": "J23119",
       "cat:sourceAccession": "GenBank:MH319949",
+      "dcterms:description": "J23119: the strongest member of the Anderson constitutive promoter family, as the iGEM Registry gives it (BBa_J23119), ending in the family's shared ...GCTAGC. A form ending ...ACTAGT (an SpeI site) is common in vectors: the part J23119 (SpeI). Until 2026-12 the catalog's J23119 was that SpeI form.",
       "dcterms:title": "J23119",
       "rdfs:label": "J23119",
       "rdfs:seeAlso": {
@@ -11329,16 +11360,58 @@
         "@id": "https://identifiers.org/SBO:0000251"
       },
       "skos:altLabel": [
-        "J23119",
-        "J23119 promoter",
-        "J23119(SpeI) promoter"
+        "BBa_J23119",
+        "J23119 promoter"
       ]
+    },
+    {
+      "@id": "part:J23119_SpeI",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:slug": "J23119_SpeI",
+      "cat:sourceAccession": "GenBank:MH319949",
+      "dcterms:description": "J23119 (SpeI): J23119 with its last six bases GCTAGC read as ACTAGT (an SpeI site), two changes (G30A, C35T) from iGEM BBa_J23119; common in vectors (over 160 GenBank deposits). Until 2026-12 it was the catalog's J23119.",
+      "dcterms:title": "J23119 (SpeI)",
+      "rdfs:label": "J23119 (SpeI)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MH319949"
+      },
+      "sbol:displayId": "J23119_SpeI",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:J23119_SpeI_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "J23119(SpeI) promoter",
+        "J23119 SpeI form"
+      ]
+    },
+    {
+      "@id": "part:J23119_SpeI_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "J23119_SpeI_sequence",
+      "sbol:elements": "TTGACAGCTAGCTCAGTCCTAGGTATAATACTAGT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:J23119_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "J23119_sequence",
-      "sbol:elements": "TTGACAGCTAGCTCAGTCCTAGGTATAATACTAGT",
+      "sbol:elements": "TTGACAGCTAGCTCAGTCCTAGGTATAATGCTAGC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -15682,7 +15755,7 @@
       "@type": "sbol:Range",
       "sbol:end": 153,
       "sbol:orientation": {
-        "@id": "sbol:inline"
+        "@id": "sbol:reverseComplement"
       },
       "sbol:sequence": {
         "@id": "part:ParaBAD_sequence"
@@ -19631,7 +19704,7 @@
       },
       "cat:slug": "Pxyl_tet",
       "cat:sourceAccession": "GenBank:JN635500.1",
-      "dcterms:description": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1).",
+      "dcterms:description": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO (pRAB) downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1).",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:21921101"
@@ -19670,6 +19743,9 @@
         },
         {
           "@id": "part:Pxyl_tet_feature_4"
+        },
+        {
+          "@id": "part:Pxyl_tet_feature_5"
         }
       ],
       "sbol:hasNamespace": {
@@ -19700,7 +19776,7 @@
       "cat:crossChecked": false,
       "cat:inducer": "anhydrotetracycline (aTc)",
       "cat:regulation": "inducible",
-      "cat:sourceQuote": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1).",
+      "cat:sourceQuote": "Pxyl/tet: the TetR-repressible / anhydrotetracycline (aTc)-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011). A consensus sigma-70/sigma-A -35 (TTGACA) / -10 (TATAAT) promoter carrying two tet operators - the Tn10 operator O1 in the -35/-10 spacer and the pRAB operator tetO (pRAB) downstream of the -10 - so bound TetR occludes RNA polymerase until aTc relieves repression. Sequence of record: pRAB11 (GenBank JN635500.1).",
       "cat:sourceQuoteFrom": "catalog-doc",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:21921101"
@@ -20063,20 +20139,44 @@
     {
       "@id": "part:Pxyl_tet_feature_0",
       "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Pxyl/tet core",
+      "sbol:displayId": "Pxyl_tet_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Pxyl_tet_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      }
+    },
+    {
+      "@id": "part:Pxyl_tet_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 29,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Pxyl_tet_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:Pxyl_tet_feature_1",
+      "@type": "sbol:SequenceFeature",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6298728"
       },
       "dcterms:title": "-35",
-      "sbol:displayId": "Pxyl_tet_feature_0",
+      "sbol:displayId": "Pxyl_tet_feature_1",
       "sbol:hasLocation": {
-        "@id": "part:Pxyl_tet_feature_0_range"
+        "@id": "part:Pxyl_tet_feature_1_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000175"
       }
     },
     {
-      "@id": "part:Pxyl_tet_feature_0_range",
+      "@id": "part:Pxyl_tet_feature_1_range",
       "@type": "sbol:Range",
       "sbol:end": 6,
       "sbol:orientation": {
@@ -20088,7 +20188,7 @@
       "sbol:start": 1
     },
     {
-      "@id": "part:Pxyl_tet_feature_1",
+      "@id": "part:Pxyl_tet_feature_2",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
@@ -20102,16 +20202,16 @@
         }
       ],
       "dcterms:title": "tetO1",
-      "sbol:displayId": "Pxyl_tet_feature_1",
+      "sbol:displayId": "Pxyl_tet_feature_2",
       "sbol:hasLocation": {
-        "@id": "part:Pxyl_tet_feature_1_range"
+        "@id": "part:Pxyl_tet_feature_2_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000057"
       }
     },
     {
-      "@id": "part:Pxyl_tet_feature_1_range",
+      "@id": "part:Pxyl_tet_feature_2_range",
       "@type": "sbol:Range",
       "sbol:end": 24,
       "sbol:orientation": {
@@ -20123,22 +20223,22 @@
       "sbol:start": 6
     },
     {
-      "@id": "part:Pxyl_tet_feature_2",
+      "@id": "part:Pxyl_tet_feature_3",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:21921101"
       },
       "dcterms:title": "-10",
-      "sbol:displayId": "Pxyl_tet_feature_2",
+      "sbol:displayId": "Pxyl_tet_feature_3",
       "sbol:hasLocation": {
-        "@id": "part:Pxyl_tet_feature_2_range"
+        "@id": "part:Pxyl_tet_feature_3_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000176"
       }
     },
     {
-      "@id": "part:Pxyl_tet_feature_2_range",
+      "@id": "part:Pxyl_tet_feature_3_range",
       "@type": "sbol:Range",
       "sbol:end": 29,
       "sbol:orientation": {
@@ -20150,22 +20250,22 @@
       "sbol:start": 24
     },
     {
-      "@id": "part:Pxyl_tet_feature_3",
+      "@id": "part:Pxyl_tet_feature_4",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:21921101"
       },
       "dcterms:title": "+1",
-      "sbol:displayId": "Pxyl_tet_feature_3",
+      "sbol:displayId": "Pxyl_tet_feature_4",
       "sbol:hasLocation": {
-        "@id": "part:Pxyl_tet_feature_3_range"
+        "@id": "part:Pxyl_tet_feature_4_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000315"
       }
     },
     {
-      "@id": "part:Pxyl_tet_feature_3_range",
+      "@id": "part:Pxyl_tet_feature_4_range",
       "@type": "sbol:Range",
       "sbol:end": 37,
       "sbol:orientation": {
@@ -20177,7 +20277,7 @@
       "sbol:start": 37
     },
     {
-      "@id": "part:Pxyl_tet_feature_4",
+      "@id": "part:Pxyl_tet_feature_5",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
@@ -20190,17 +20290,17 @@
           "@id": "https://identifiers.org/pubmed:2835235"
         }
       ],
-      "dcterms:title": "tetO",
-      "sbol:displayId": "Pxyl_tet_feature_4",
+      "dcterms:title": "tetO (pRAB)",
+      "sbol:displayId": "Pxyl_tet_feature_5",
       "sbol:hasLocation": {
-        "@id": "part:Pxyl_tet_feature_4_range"
+        "@id": "part:Pxyl_tet_feature_5_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000057"
       }
     },
     {
-      "@id": "part:Pxyl_tet_feature_4_range",
+      "@id": "part:Pxyl_tet_feature_5_range",
       "@type": "sbol:Range",
       "sbol:end": 58,
       "sbol:orientation": {
@@ -26827,7 +26927,7 @@
           "@id": "https://identifiers.org/pubmed:1902522"
         }
       ],
-      "dcterms:title": "T7 promoter",
+      "dcterms:title": "PT7",
       "sbol:displayId": "T7lac_feature_0",
       "sbol:hasLocation": {
         "@id": "part:T7lac_feature_0_range"
@@ -26839,7 +26939,7 @@
     {
       "@id": "part:T7lac_feature_0_range",
       "@type": "sbol:Range",
-      "sbol:end": 42,
+      "sbol:end": 44,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
@@ -42437,12 +42537,12 @@
       "cat:documented": false,
       "cat:slug": "tetO",
       "cat:sourceAccession": "GenBank:JN635500",
-      "dcterms:description": "tetO: the 19 bp tet operator of the pRAB expression vectors, the TetR binding site that makes Pxyl/tet anhydrotetracycline-inducible. Sequence of record: pRAB11 (JN635500) 4135..4153, which is the downstream operator (tetO2) of the catalog's Pxyl/tet. It is not a Tn10 operator window: compared base for base with the Tn10 control region (J01830), it differs at one position from J01830 1551-1569 (ACTCTATCATTGATAGAGT, around tetO1) and at three from 1581-1599 (TCCCTATCAGTGATAGAGA, tetO2).",
+      "dcterms:description": "tetO (pRAB): the 19 bp tet operator of the pRAB expression vectors, the TetR binding site that makes Pxyl/tet anhydrotetracycline-inducible. Sequence of record: pRAB11 (JN635500) 4135..4153, which is the downstream operator (tetO2) of the catalog's Pxyl/tet. It is not a Tn10 operator window: compared base for base with the Tn10 control region (J01830), it differs at one position from J01830 1551-1569 (ACTCTATCATTGATAGAGT, around tetO1) and at three from 1581-1599 (TCCCTATCAGTGATAGAGA, tetO2). Named after its vectors since 2026-12: the bare names 'tetO' and 'tet operator' are used for any tet operator, so no part carries them.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:21921101"
       },
-      "dcterms:title": "tetO",
-      "rdfs:label": "tetO",
+      "dcterms:title": "tetO (pRAB)",
+      "rdfs:label": "tetO (pRAB)",
       "rdfs:seeAlso": {
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/JN635500"
       },
@@ -42460,8 +42560,8 @@
         "@id": "https://identifiers.org/SBO:0000251"
       },
       "skos:altLabel": [
-        "tetO",
-        "tet operator"
+        "pRAB tetO",
+        "tetO pRAB form"
       ]
     },
     {
@@ -42865,6 +42965,9 @@
         },
         {
           "@id": "part:tetR_tetA_promoters_feature_4"
+        },
+        {
+          "@id": "part:tetR_tetA_promoters_feature_5"
         }
       ],
       "sbol:hasNamespace": {
@@ -42918,27 +43021,19 @@
     {
       "@id": "part:tetR_tetA_promoters_feature_0",
       "@type": "sbol:SequenceFeature",
-      "dcterms:references": [
-        {
-          "@id": "https://identifiers.org/pubmed:6311683"
-        },
-        {
-          "@id": "https://identifiers.org/pubmed:2995683"
-        }
-      ],
-      "dcterms:title": "PtetA -35",
+      "dcterms:title": "PtetA",
       "sbol:displayId": "tetR_tetA_promoters_feature_0",
       "sbol:hasLocation": {
         "@id": "part:tetR_tetA_promoters_feature_0_range"
       },
       "sbol:role": {
-        "@id": "https://identifiers.org/SO:0005836"
+        "@id": "https://identifiers.org/SO:0000167"
       }
     },
     {
       "@id": "part:tetR_tetA_promoters_feature_0_range",
       "@type": "sbol:Range",
-      "sbol:end": 7,
+      "sbol:end": 31,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
@@ -42952,13 +43047,13 @@
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
-          "@id": "https://identifiers.org/pubmed:7826010"
+          "@id": "https://identifiers.org/pubmed:6311683"
         },
         {
           "@id": "https://identifiers.org/pubmed:2995683"
         }
       ],
-      "dcterms:title": "PtetA -10",
+      "dcterms:title": "PtetA -35",
       "sbol:displayId": "tetR_tetA_promoters_feature_1",
       "sbol:hasLocation": {
         "@id": "part:tetR_tetA_promoters_feature_1_range"
@@ -42970,6 +43065,38 @@
     {
       "@id": "part:tetR_tetA_promoters_feature_1_range",
       "@type": "sbol:Range",
+      "sbol:end": 7,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:tetR_tetA_promoters_sequence"
+      },
+      "sbol:start": 2
+    },
+    {
+      "@id": "part:tetR_tetA_promoters_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7826010"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2995683"
+        }
+      ],
+      "dcterms:title": "PtetA -10",
+      "sbol:displayId": "tetR_tetA_promoters_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:tetR_tetA_promoters_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0005836"
+      }
+    },
+    {
+      "@id": "part:tetR_tetA_promoters_feature_2_range",
+      "@type": "sbol:Range",
       "sbol:end": 31,
       "sbol:orientation": {
         "@id": "sbol:inline"
@@ -42980,7 +43107,7 @@
       "sbol:start": 26
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_2",
+      "@id": "part:tetR_tetA_promoters_feature_3",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
@@ -42994,16 +43121,16 @@
         }
       ],
       "dcterms:title": "tetO1",
-      "sbol:displayId": "tetR_tetA_promoters_feature_2",
+      "sbol:displayId": "tetR_tetA_promoters_feature_3",
       "sbol:hasLocation": {
-        "@id": "part:tetR_tetA_promoters_feature_2_range"
+        "@id": "part:tetR_tetA_promoters_feature_3_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000057"
       }
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_2_range",
+      "@id": "part:tetR_tetA_promoters_feature_3_range",
       "@type": "sbol:Range",
       "sbol:end": 25,
       "sbol:orientation": {
@@ -43015,7 +43142,7 @@
       "sbol:start": 7
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_3",
+      "@id": "part:tetR_tetA_promoters_feature_4",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
@@ -43029,16 +43156,16 @@
         }
       ],
       "dcterms:title": "tetO2",
-      "sbol:displayId": "tetR_tetA_promoters_feature_3",
+      "sbol:displayId": "tetR_tetA_promoters_feature_4",
       "sbol:hasLocation": {
-        "@id": "part:tetR_tetA_promoters_feature_3_range"
+        "@id": "part:tetR_tetA_promoters_feature_4_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000057"
       }
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_3_range",
+      "@id": "part:tetR_tetA_promoters_feature_4_range",
       "@type": "sbol:Range",
       "sbol:end": 55,
       "sbol:orientation": {
@@ -43050,7 +43177,7 @@
       "sbol:start": 37
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_4",
+      "@id": "part:tetR_tetA_promoters_feature_5",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
@@ -43061,16 +43188,16 @@
         }
       ],
       "dcterms:title": "PtetA +1",
-      "sbol:displayId": "tetR_tetA_promoters_feature_4",
+      "sbol:displayId": "tetR_tetA_promoters_feature_5",
       "sbol:hasLocation": {
-        "@id": "part:tetR_tetA_promoters_feature_4_range"
+        "@id": "part:tetR_tetA_promoters_feature_5_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000315"
       }
     },
     {
-      "@id": "part:tetR_tetA_promoters_feature_4_range",
+      "@id": "part:tetR_tetA_promoters_feature_5_range",
       "@type": "sbol:Range",
       "sbol:end": 37,
       "sbol:orientation": {

@@ -75,7 +75,7 @@ ALLOW_SHORT = {
     "B0034 RBS": "12 bp iGEM RBS (BBa_B0034); an RBS is this short",
     "B0030 RBS": "15 bp iGEM RBS (BBa_B0030); an RBS is this short",
     "I-SceI site": "18 bp homing-endonuclease recognition site",
-    "tetO": "19 bp tet operator of the pRAB vectors (JN635500); an operator is this short",
+    "tetO (pRAB)": "19 bp tet operator of the pRAB vectors (JN635500); an operator is this short",
     "tetO1": "19 bp Tn10 tet operator O1 (J01830 1551-1569); an operator is this short",
     "tetO2": "19 bp Tn10 tet operator O2 (J01830 1581-1599); an operator is this short",
     "XylS distal site": "15 bp XylS binding site (TGCA-N6-GGNTA, Pm -70/-56); a regulator site is this short",
@@ -105,11 +105,6 @@ GRANDFATHERED_UNSOURCED = {
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
-    frozenset(("B0030 RBS", "B0034 RBS")):
-        "B0034's 12 bp are the 3' end of B0030 (both iGEM RBSs). Declared as a child, "
-        "the annotator replaced whole B0030 matches with B0034 on 72 plasmids and "
-        "renamed 200 more (measured on a 1,390-plasmid collection), so it stays "
-        "undeclared until the annotator ranks a whole parent above its child",
     frozenset(("Pxyl/tet", "PtetA")):
         "the 58 bp synthetic pRAB promoter (Helle et al. 2011) carries a one-base variant of "
         "the 29 bp PtetA at its 5' end; both are attested promoters and neither is composed "
@@ -118,7 +113,7 @@ ALLOW_PAIRS: dict[frozenset, str] = {
         "divergent promoters on the two strands of the Tn10 control region: PtetR (pIMAY) "
         "reads the tetR strand, where the other strand carries a one-base variant of PtetA; "
         "neither is composed of the other (as for Pxyl/tet and PtetA)",
-    frozenset(("tetR/tetA promoters", "tetO")):
+    frozenset(("tetR/tetA promoters", "tetO (pRAB)")):
         "two operator forms, neither composed of the other: tetO is the pRAB vectors' "
         "operator (JN635500 4135-4153); base for base it differs from J01830 1551-1569 "
         "(around Tn10 tetO1) at one position and from 1581-1599 (tetO2) at three",
