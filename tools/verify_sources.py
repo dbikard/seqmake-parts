@@ -30,6 +30,9 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from env import load_env, ncbi_params  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".source-cache"          # git-ignored; a polite local record store
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
@@ -103,8 +106,8 @@ def fetch(kind: str, acc: str) -> str:
             seq = ""
     else:
         db = "protein" if kind == "protein" else "nuccore"
-        txt = _get(EUTILS, {"db": db, "id": acc, "rettype": "fasta",
-                            "retmode": "text", "tool": TOOL})
+        txt = _get(EUTILS, ncbi_params({"db": db, "id": acc, "rettype": "fasta",
+                                        "retmode": "text"}))
         seq = "".join(txt.splitlines()[1:])
     seq = seq.strip().upper()
     if seq:
@@ -228,6 +231,7 @@ def main() -> int:
     ap.add_argument("--slug", action="append", default=[])
     ap.add_argument("--quiet", action="store_true", help="print only failures")
     a = ap.parse_args()
+    load_env()   # ADDGENE_TOKEN / NCBI_API_KEY from .env, so Addgene sources are checked
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from part_json import is_sourced  # noqa: E402
 
