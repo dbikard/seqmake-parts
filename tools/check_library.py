@@ -137,6 +137,7 @@ def load_parts(root: Path = ROOT) -> list[dict]:
             out.append({
                 "slug": d["slug"], "name": name, "status": status,
                 "variant_of": {x.strip().lower() for x in q.get("variant_of", [])},
+                "sub_region_of": {x.strip().lower() for x in q.get("sub_region_of", [])},
                 "names": {n.strip().lower() for n in [name, *q.get("synonym", [])]},
                 "names_raw": [n.strip() for n in [name, *q.get("synonym", [])]],
                 "synonyms": list(q.get("synonym", [])),
@@ -258,10 +259,11 @@ def _best_local(short: str, long_: str, protein: bool) -> tuple[float, float, fl
 
 
 def variant_ancestry(parts: list[dict]) -> None:
-    """Give each part ``anc``: every name reachable through variant_of chains."""
+    """Give each part ``anc``: every name reachable through variant_of and
+    sub_region_of chains (a sub-region of a variant of X is declared against X)."""
     by_name = {n: p for p in parts for n in p["names"]}
     for p in parts:
-        seen, todo = set(), list(p["variant_of"])
+        seen, todo = set(), list(p["variant_of"] | p.get("sub_region_of", set()))
         while todo:
             n = todo.pop()
             if n in seen:
@@ -270,7 +272,7 @@ def variant_ancestry(parts: list[dict]) -> None:
             q = by_name.get(n)
             if q is not None:
                 seen |= q["names"]
-                todo += [m for m in q["variant_of"] if m not in seen]
+                todo += [m for m in q["variant_of"] | q.get("sub_region_of", set()) if m not in seen]
         p["anc"] = seen
 
 

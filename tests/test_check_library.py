@@ -271,3 +271,15 @@ def test_variant_links_are_followed_transitively(tmp_path):
     s3, d3 = _part("P2", v2, variant_of="P1")
     found = _catalog(tmp_path, (s1, d1), (s2, d2), (s3, d3))
     assert not [f for f in found if f.startswith("[duplicate]")]
+
+
+def test_sub_region_links_are_followed_like_variants(tmp_path):
+    """The ColE1 shape: the short form of a variant is a sub-region of that
+    variant, which is a variant of the long canonical part."""
+    flank = "GGCCTTAAGGCCTTAAGGCCTTAAGGCCTTAAGGCCTTAAGG"
+    core = PROMOTER * 3
+    mut = core[:40] + ("A" if core[40] != "A" else "C") + core[41:]
+    out = _catalog(tmp_path, _part("Long", core + flank, ftype="rep_origin"),
+                   _part("LongV", mut + flank, ftype="rep_origin", variant_of="Long"),
+                   _part("ShortV", mut, ftype="rep_origin", sub_region_of="LongV"))
+    assert not [f for f in out if f.startswith(("[near]", "[duplicate]", "[contains]"))], out
