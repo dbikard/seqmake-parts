@@ -62,7 +62,9 @@ pytest tests/ -q
 
 ## Contribution loop
 
-1. Fork + clone (`gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`), branch.
+1. Fork + clone (`gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`), branch, and
+   run `python tools/setup_git.py` once (generated files then never conflict on a local merge;
+   `tools/check_all.py` rebuilds them).
 2. Author/edit `parts/<status>/<slug>.json` per [`AUTHORING.md`](AUTHORING.md) (and the `.md` prose for
    a validated part). Use the tools above.
 3. Run the gates. Commit the JSON **and** the regenerated artifacts.
