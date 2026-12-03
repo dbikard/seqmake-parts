@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0",
-  "n_parts": 327,
+  "n_parts": 329,
   "n_validated": 76,
-  "n_candidate": 251,
+  "n_candidate": 253,
   "n_documented": 76,
-  "n_sourced": 320,
+  "n_sourced": 322,
   "n_functional_claims": 365,
   "parts": [
     {
@@ -5227,7 +5227,7 @@
         "cI repressor"
       ],
       "collections": [],
-      "description": "Wild-type bacteriophage lambda repressor cI (237 aa). cI857 differs from it at A67T, the temperature-sensitive allele, and E118K.",
+      "description": "Wild-type bacteriophage lambda repressor cI (237 aa). Its two classic alleles, each a part: cI857, temperature-sensitive (A67T); cI ind1, not induced by DNA damage (E118K); and both together, cI857 ind1. (Residues counted from Met1; subtract one for the numbering without it: A66T, E117K.)",
       "length": 237,
       "protein_length_aa": 237,
       "regulated_by": [],
@@ -5253,21 +5253,20 @@
       "functional_claims": []
     },
     {
-      "name": "cI857",
-      "slug": "cI857",
+      "name": "cI ind1",
+      "slug": "cI_ind1",
       "feature_type": "CDS",
       "kind": "protein",
-      "source_accession": "UniProt:A0A1S1V4N2",
+      "source_accession": "NCBI:BAE79430.1",
       "so_term": "SO:0000316",
       "so_name": "CDS",
       "synonyms": [
-        "cI857",
-        "lambda cI857",
-        "cI857 repressor",
-        "temperature-sensitive lambda repressor"
+        "lambda cI ind1",
+        "cI ind-",
+        "lambda repressor ind1"
       ],
       "collections": [],
-      "description": "",
+      "description": "cI ind1: the lambda repressor's ind1 allele, wild-type cI with E118K (E117K without Met1): not temperature-sensitive, and not induced by DNA damage. The pPL450 lambda-promoter vector deposit (AB248918) carries this protein although it annotates it as the temperature-sensitive CI857, and Love et al. 1996 describe those vectors as expressing cIts857; by sequence it lacks the cI857 change (A67).",
       "length": 237,
       "protein_length_aa": 237,
       "regulated_by": [],
@@ -5275,6 +5274,155 @@
       "documented": false,
       "status": "candidate",
       "children": [
+        {
+          "label": "E118K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 117,
+          "end": 118,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
+          "title": "Nucleotide sequence of bacteriophage lambda DNA.",
+          "journal": "J Mol Biol. 1982;162:729-73",
+          "pmid": "6221115",
+          "doi": "10.1016/0022-2836(82)90546-0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6221115/"
+        },
+        {
+          "authors": "Gimble FS, Sauer RT",
+          "title": "Mutations in bacteriophage lambda repressor that prevent RecA-mediated cleavage.",
+          "journal": "J Bacteriol. 1985;162:147-54",
+          "pmid": "3156848",
+          "doi": "10.1128/jb.162.1.147-154.1985",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3156848/"
+        },
+        {
+          "authors": "Love CA, Lilley PE, Dixon NE",
+          "title": "Stable high-copy-number bacteriophage lambda promoter vectors for overproduction of proteins in Escherichia coli.",
+          "journal": "Gene. 1996;176:49-53",
+          "pmid": "8918231",
+          "doi": "10.1016/0378-1119(96)00208-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8918231/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "AB248918.1 (cloning vector pPL450; Love et al. 1996) CDS complement(2856..3569), protein BAE79430.1, identical over 237 aa (deposited 2006, annotated 'temperature-sensitive lambda-repressor' CI857).",
+      "functional_claims": []
+    },
+    {
+      "name": "cI857",
+      "slug": "cI857",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:XVF93169.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "synonyms": [
+        "lambda cI857",
+        "cI857 repressor",
+        "temperature-sensitive lambda repressor",
+        "cIts857"
+      ],
+      "collections": [],
+      "description": "cI857: the lambda repressor's temperature-sensitive allele, wild-type cI with the single change A67T (A66T without Met1), the base change J02459 annotates for the ci857 strain. Many vectors carry it together with ind1 (E118K): the part cI857 ind1, which the catalog called cI857 until 2026-12. 5 of 7 Addgene plasmids listed with cI857 carry this form.",
+      "length": 237,
+      "protein_length_aa": 237,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "A67T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 66,
+          "end": 67,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
+          "title": "Nucleotide sequence of bacteriophage lambda DNA.",
+          "journal": "J Mol Biol. 1982;162:729-73",
+          "pmid": "6221115",
+          "doi": "10.1016/0022-2836(82)90546-0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6221115/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "PV730290.1 (vector pWGA181v1, 2025) CDS 10145..10858, protein XVF93169.1, identical over 237 aa (the record names it 'cI587'); the same protein is in Addgene 195557, 195555, 243915, 243926 and 244020.",
+      "functional_claims": []
+    },
+    {
+      "name": "cI857 ind1",
+      "slug": "cI857_ind1",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:A0A1S1V4N2",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "synonyms": [
+        "cI857ind1",
+        "cI857 ind-",
+        "lambda cI857 ind1"
+      ],
+      "collections": [],
+      "description": "cI857 ind1: lambda repressor with both the cI857 temperature-sensitive change (A67T) and the ind1 change (E118K), thermally inducible but not induced by DNA damage. Until 2026-12 the catalog called this form cI857; 2 of 7 Addgene plasmids listed with cI857 carry it.",
+      "length": 237,
+      "protein_length_aa": 237,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "A67T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 66,
+          "end": 67,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "E118K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 117,
+          "end": 118,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        },
         {
           "label": "HTH cro/C1-type",
           "feature_type": "protein_domain",
@@ -5286,8 +5434,28 @@
           "citations": []
         }
       ],
-      "references": [],
-      "main_citations": [],
+      "references": [
+        {
+          "authors": "Sanger F, Coulson AR, Hong GF, Hill DF, Petersen GB",
+          "title": "Nucleotide sequence of bacteriophage lambda DNA.",
+          "journal": "J Mol Biol. 1982;162:729-73",
+          "pmid": "6221115",
+          "doi": "10.1016/0022-2836(82)90546-0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6221115/"
+        },
+        {
+          "authors": "Gimble FS, Sauer RT",
+          "title": "Mutations in bacteriophage lambda repressor that prevent RecA-mediated cleavage.",
+          "journal": "J Bacteriol. 1985;162:147-54",
+          "pmid": "3156848",
+          "doi": "10.1128/jb.162.1.147-154.1985",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3156848/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
       "sourced": true,
       "sequence_source": "L05669 (Cloning vector pNO3097 (incA) gene, partial cds; (stbA and stbB) complete cds; beta-lactamase complete cds; lac repressor complete cds; ORF repA4; lambda repressor complete cds) protein AAA99919.1, identical over 237 aa. UniProt:A0A1S1V4N2 (canonical sequence; match); the oldest deposit behind the exact UniProt entry.",
       "functional_claims": [],
