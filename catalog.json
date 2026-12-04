@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 335,
+  "n_parts": 336,
   "n_validated": 80,
-  "n_candidate": 255,
+  "n_candidate": 256,
   "n_documented": 80,
-  "n_sourced": 328,
-  "n_functional_claims": 394,
+  "n_sourced": 329,
+  "n_functional_claims": 397,
   "parts": [
     {
       "name": "186 attB",
@@ -25886,6 +25886,176 @@
       "sourced": true,
       "sequence_source": "KF030457 (chromosomal integration vector pOSIP-CH; St-Pierre et al. 2013) 1170..1232, identical over 63 bp; the oldest of 23 exact deposits. The native rrnB T2 in MG1655 (U00096 4171910..4171967) matches only part positions 6-63 and differs there at part position 13 (A; MG1655 C).",
       "functional_claims": []
+    },
+    {
+      "name": "rrnBT2 (28 bp form)",
+      "slug": "rrnBT2_28",
+      "feature_type": "terminator",
+      "kind": "dna",
+      "source_accession": "GenBank:J01695",
+      "so_term": "SO:0000141",
+      "so_name": "terminator",
+      "synonyms": [
+        "rrnBT2_28",
+        "rrnB T2 terminator (28 bp form)"
+      ],
+      "collections": [],
+      "description": "rrnBT2 (28 bp form): the hairpin of the E. coli rrnB T2 intrinsic terminator and the first four T of its U-tract, 28 bp from the rrnB operon (J01695 6544-6571; MG1655 U00096.3 4171935-4171962). It is bases 179-206 of rrnBT1T2 and 31-58 of rrnBT2, and the span vector maps annotate as the rrnB T2 terminator. It lacks the rest of the native T2 region: the 16 bp upstream (rrnBT1T2 bases 163-178) and, downstream, the fifth T of the U-tract and GCGT.",
+      "length": 28,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "T2 hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 2,
+          "end": 26,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "T2 U-tract (partial)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 24,
+          "end": 28,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Brosius J, Dull TJ, Sleeter DD, Noller HF",
+          "title": "Gene organization and primary structure of a ribosomal RNA operon from Escherichia coli.",
+          "journal": "J Mol Biol. 1981;148(2):107-27",
+          "pmid": "7028991",
+          "doi": "10.1016/0022-2836(81)90508-8",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7028991/"
+        },
+        {
+          "authors": "Brosius J",
+          "title": "Toxicity of an overproduced foreign gene product in Escherichia coli and its use in plasmid vectors for the selection of transcription terminators.",
+          "journal": "Gene. 1984;27(2):161-72",
+          "pmid": "6202587",
+          "doi": "10.1016/0378-1119(84)90137-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6202587/"
+        },
+        {
+          "authors": "Orosz A, Boros I, Venetianer P",
+          "title": "Analysis of the complex transcription termination region of the Escherichia coli rrnB gene.",
+          "journal": "Eur J Biochem. 1991;201(3):653-9",
+          "pmid": "1718749",
+          "doi": "10.1111/j.1432-1033.1991.tb16326.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1718749/"
+        },
+        {
+          "authors": "Cambray G, Guimaraes JC, Mutalik VK, Lam C, Mai QA, Thimmaiah T, Carothers JM, Arkin AP, Endy D",
+          "title": "Measurement and modeling of intrinsic transcription terminators.",
+          "journal": "Nucleic Acids Res. 2013;41(9):5139-48",
+          "pmid": "23511967",
+          "doi": "10.1093/nar/gkt163",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23511967/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "J01695 (E. coli rrnB operon, Brosius et al. 1981) 6544..6571, identical over 28 bp; also U00096.3 (E. coli K-12 MG1655) 4171935..4171962.",
+      "functional_claims": [
+        {
+          "id": "mechanism",
+          "type": "mechanism",
+          "label": "Intrinsic (Rho-independent) terminator core: the rrnB T2 GC-rich hairpin followed by a T-run on the top strand. The rrnB T2 terminator terminates transcription on its own in vivo, tested on a longer T2 fragment than this form.",
+          "value": {
+            "mechanism": "intrinsic",
+            "rho_dependent": false,
+            "hairpin": "AAGGCCATCCTGACGGATGGCCTT",
+            "u_tract": "TTTT (two shared with the stem)"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6202587",
+            "doi": "10.1016/0378-1119(84)90137-9",
+            "quote": "It was also shown that the putative rrnB terminators, T1 and T2, each function separately in vivo.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "orientation",
+          "type": "caveat",
+          "label": "Directional: the rrnB T2 terminator terminates less in the inverted orientation, so place it on the strand of the transcript to stop (measured on a subcloned T2 fragment, galK reporter, in vivo).",
+          "value": {
+            "inverted_orientation": "reduced termination",
+            "assay": "galK reporter, in vivo"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1718749",
+            "doi": "10.1111/j.1432-1033.1991.tb16326.x",
+            "quote": "(c) The terminators are not symmetrical; in the inverted orientation T1 is practically inactive and T2 termination is reduced.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "minimal_form",
+          "type": "caveat",
+          "label": "No termination efficiency is published for this 28 bp form, which lacks T2's native flanks and the fifth T of its U-tract. Minimal hairpin-plus-U-tract forms of rrnB, rrnD, rnpB T1 and tonB terminators terminated less than the same terminators in their native context, so expect it to be weaker than rrnBT2 or rrnBT1T2.",
+          "value": {
+            "termination_efficiency": "not measured for this span",
+            "expected_vs_native_context": "lower"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23511967",
+            "doi": "10.1093/nar/gkt163",
+            "quote": "Such elements within extended terminators seem likely to function sequentially, as indicated by the lower measured TEs of the minimal rnpBT1, rrnB, rrnD and tonB terminators relative to their extended counterparts (Figure 4A and C).",
+            "quote_source": "primary",
+            "figure": "Fig 4A, 4C"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        }
+      ]
     },
     {
       "name": "RSF ori",
