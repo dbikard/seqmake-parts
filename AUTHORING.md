@@ -155,7 +155,14 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   work the same way.
 - **One name, one part; declare every overlap.** Parts are matched against
   plasmids, so a library defect becomes a wrong name on every plasmid that
-  carries the span. A name or synonym belongs to one part only. A name is
+  carries the span. A part's name belongs to it alone: no other part has it as
+  name or synonym. A synonym may be shared when people use one word for several
+  variants (`ptet` names more than one tet promoter): declare it in
+  [`shared_synonyms.json`](shared_synonyms.json) with every part that carries it,
+  and tools pick among those parts by sequence. An undeclared shared synonym
+  fails the gate, and so do shared synonyms on parts of different types. A link
+  (`variant_of`, `component`, `sub_region_of`, `cognate`, `regulated_by`) never
+  uses a shared synonym: it names one part. A name is
   written as a feature label on every plasmid that carries the part, so it must
   not end in a group a label reader takes for a change to the part: `(t24c)`,
   `(1-280)`, `(modified)`, `(Δ...)`, any `[...]`, `% len` or `+12aa`. A

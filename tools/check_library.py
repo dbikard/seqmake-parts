@@ -5,7 +5,16 @@ The catalog is a *matching library*: a tool that annotates plasmids names every
 span that matches a part. A defect in the library therefore becomes a wrong
 name on many plasmids. This gate checks, over the canonical ``parts/*/*.json``:
 
-  names       every name and synonym belongs to one part (case-insensitive);
+  names       a part's name belongs to it alone: no other part has it as name or
+              synonym (case, spaces and punctuation ignored). A synonym may be
+              shared by several parts (``ptet`` names more than one tet
+              promoter), but a link (``variant_of``, ``component``,
+              ``sub_region_of``, ``cognate``, ``regulated_by``) must not use a
+              shared synonym: it names one part, by its name, slug or a synonym
+              only that part carries;
+  shared      a synonym carried by several parts is declared in
+              ``shared_synonyms.json`` with exactly those parts and a reason,
+              and the parts are of one kind (same main type and molecule);
   duplicate   no two parts are identical or >= 98% identical over the shorter
               one, unless one names the other in a link qualifier on its main
               feature (``variant_of``, ``component``, ``sub_region_of``, or
@@ -144,6 +153,8 @@ def load_parts(root: Path = ROOT) -> list[dict]:
                 "type": main["type"], "protein": d["molecule_type"] == "protein",
                 "seq": d["sequence"].upper(), "main": main, "features": feats,
                 "links": {x.strip().lower() for k in LINK_KEYS for x in q.get(k, [])},
+                "link_raw": [(k, x.strip()) for k in (*LINK_KEYS, "regulated_by")
+                             for x in q.get(k, [])],
                 "sourced": is_sourced(d),
                 "source": str((d.get("provenance") or {}).get("sequence_source") or ""),
             })
@@ -159,17 +170,84 @@ def _name_key(name: str) -> str:
 
 
 def check_names(parts: list[dict]) -> list[str]:
-    owners: dict[str, dict[str, list[str]]] = {}
+    """A name is one part's alone; a synonym may be shared, but never by a link."""
+    labels: dict[str, list[str]] = {}
+    syn_owners: dict[str, set[str]] = {}
+    syn_spell: dict[str, set[str]] = {}
     for p in parts:
-        for n in p["names_raw"]:
-            owners.setdefault(_name_key(n), {}).setdefault(p["name"], []).append(n)
+        labels.setdefault(_name_key(p["name"]), []).append(p["name"])
+        for n in p["names_raw"][1:]:
+            if _name_key(n) != _name_key(p["name"]):
+                syn_owners.setdefault(_name_key(n), set()).add(p["name"])
+                syn_spell.setdefault(_name_key(n), set()).add(n)
     out = []
-    for _key, by_part in sorted(owners.items()):
-        if len(by_part) < 2:
-            continue
-        spellings = sorted({n for ns in by_part.values() for n in ns})
-        out.append(f"[names] {' / '.join(repr(x) for x in spellings)} is a name or synonym "
-                   f"of {len(by_part)} parts: {', '.join(sorted(by_part))}")
+    for key, owners in sorted(labels.items()):
+        if len(owners) > 1:
+            out.append(f"[names] {owners[0]!r} is the name of {len(owners)} parts: "
+                       f"{', '.join(sorted(owners))}")
+        others = syn_owners.get(key, set()) - set(owners)
+        if others:
+            spell = " / ".join(repr(x) for x in sorted(syn_spell[key]))
+            out.append(f"[names] {owners[0]!r} is a part's name and also a synonym "
+                       f"({spell}) of {', '.join(sorted(others))}: a name belongs to one part")
+    slugs = {p["slug"].lower() for p in parts}
+    for p in parts:
+        for kind, target in p["link_raw"]:
+            key = _name_key(target)
+            if key in labels or target.lower() in slugs:
+                continue
+            owners = syn_owners.get(key, set())
+            if len(owners) > 1:
+                out.append(f"[names] {p['name']}: {kind}={target!r} is a synonym of "
+                           f"{len(owners)} parts ({', '.join(sorted(owners))}); link by name")
+    return out
+
+
+def load_shared_synonyms(root: Path = ROOT) -> dict[str, dict]:
+    """The authored declaration of shared synonyms (``shared_synonyms.json``):
+    ``{synonym: {"parts": [slug, ...], "why": str}}``; empty when absent."""
+    path = root / "shared_synonyms.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get("synonyms", {})
+
+
+def check_shared_synonyms(parts: list[dict], root: Path = ROOT) -> list[str]:
+    """A synonym carried by several parts is shared on purpose: it is declared in
+    shared_synonyms.json with exactly the parts that carry it, and those parts
+    are of one kind (same main feature type and molecule), so a tool choosing
+    among them by sequence chooses between variants of one thing."""
+    by_slug = {p["slug"]: p for p in parts}
+    carriers: dict[str, set[str]] = {}
+    spell: dict[str, set[str]] = {}
+    for p in parts:
+        for n in p["names_raw"][1:]:
+            if _name_key(n) != _name_key(p["name"]):
+                carriers.setdefault(_name_key(n), set()).add(p["slug"])
+                spell.setdefault(_name_key(n), set()).add(n)
+    declared: dict[str, tuple[str, set[str]]] = {}
+    out = []
+    for syn, entry in load_shared_synonyms(root).items():
+        want = set(entry.get("parts") or [])
+        declared[_name_key(syn)] = (syn, want)
+        if not (entry.get("why") or "").strip():
+            out.append(f"[shared-synonyms] {syn!r}: say why the parts share it ('why')")
+        unknown = sorted(want - set(by_slug))
+        if unknown:
+            out.append(f"[shared-synonyms] {syn!r} lists unknown parts: {', '.join(unknown)}")
+        have = carriers.get(_name_key(syn), set())
+        if have != want:
+            out.append(f"[shared-synonyms] {syn!r} is declared for {sorted(want)} but carried "
+                       f"by {sorted(have)}: the declaration lists every part that carries it")
+        kinds = {(by_slug[s]["type"], by_slug[s]["protein"]) for s in want & set(by_slug)}
+        if len(kinds) > 1:
+            out.append(f"[shared-synonyms] {syn!r} is shared by parts of different kinds "
+                       f"({sorted(k for k, _ in kinds)}): a shared synonym names variants of one thing")
+    for key, slugs in sorted(carriers.items()):
+        if len(slugs) > 1 and key not in declared:
+            names = " / ".join(repr(x) for x in sorted(spell[key]))
+            out.append(f"[shared-synonyms] {names} is a synonym of {len(slugs)} parts "
+                       f"({', '.join(sorted(slugs))}) but is not declared in shared_synonyms.json")
     return out
 
 
@@ -612,7 +690,7 @@ def check_retired(root: Path = ROOT) -> list[str]:
 
 def findings(root: Path = ROOT) -> list[str]:
     parts = load_parts(root)
-    return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
+    return (check_names(parts) + check_shared_synonyms(parts, root) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
             + check_status(parts) + check_sources(parts) + check_name_tokens(parts)
             + check_terminator_strand(parts) + check_operators(parts) + check_retired(root))
