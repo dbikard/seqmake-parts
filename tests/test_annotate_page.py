@@ -6,6 +6,7 @@ so those tests run there. Without it they are skipped."""
 import hashlib
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -46,6 +47,10 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     d = tmp_path / "annotate"
     cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
     assert (d / cfg["wheel"]).exists() and cfg["pyodide_dir"] == "../pyodide/"
+    # cache-safe URLs: the wheel's names its seqmake commit, the bundle's its content
+    meta = json.loads(SIDECAR.read_text(encoding="utf-8"))
+    assert cfg["wheel"] == f"wheels/{meta['commit'][:12]}/{meta['wheel']}"
+    assert re.fullmatch(r"catalog-[0-9a-f]{12}\.json", cfg["catalog"])
     bundle = json.loads((d / cfg["catalog"]).read_text(encoding="utf-8"))
     assert len(bundle["files"]) == n == manifest["n_parts"]
     assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())

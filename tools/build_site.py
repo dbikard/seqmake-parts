@@ -24,6 +24,7 @@ Usage:  python tools/build_site.py  [--out site]
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -448,20 +449,26 @@ def build_annotate(out: Path, manifest: dict) -> int:
     d.mkdir(parents=True)
     for name in ("page.js", "worker.js", "annotate_page.py", "example-pUC19.fasta"):
         shutil.copyfile(ANNOTATE_SRC / name, d / name)
-    shutil.copyfile(ANNOTATE_WHEEL / meta["wheel"], d / meta["wheel"])
+    # The wheel's version moves only at a seqmake release, so its URL names the
+    # commit it was built from, and the bundle's names its content: a new build
+    # never reaches a visitor as a stale cached copy under the same URL.
+    wheel_rel = f"wheels/{meta['commit'][:12]}/{meta['wheel']}"
+    (d / wheel_rel).parent.mkdir(parents=True)
+    shutil.copyfile(ANNOTATE_WHEEL / meta["wheel"], d / wheel_rel)
     bundle = catalog_bundle(manifest)
-    (d / "catalog-bundle.json").write_text(json.dumps(bundle, separators=(",", ":")),
-                                           encoding="utf-8")
+    text = json.dumps(bundle, separators=(",", ":"))
+    bundle_rel = f"catalog-{hashlib.sha256(text.encode()).hexdigest()[:12]}.json"
+    (d / bundle_rel).write_text(text, encoding="utf-8")
     (d / "config.json").write_text(json.dumps({
-        "pyodide_dir": "../pyodide/", "wheel": meta["wheel"],
-        "catalog": "catalog-bundle.json"}, indent=1) + "\n", encoding="utf-8")
+        "pyodide_dir": "../pyodide/", "wheel": wheel_rel,
+        "catalog": bundle_rel}, indent=1) + "\n", encoding="utf-8")
     rel = bundle["release"]
     engine_version = meta["wheel"].split("-")[1]
     page = (ANNOTATE_SRC / "index.html").read_text(encoding="utf-8")
     for k, v in {
         "{{MASTHEAD}}": _masthead(toggle=True, root="../"),
         "{{N_PARTS}}": str(len(bundle["files"])),
-        "{{WHEEL}}": E(meta["wheel"]),
+        "{{WHEEL}}": E(wheel_rel),
         "{{ENGINE_VERSION}}": E(engine_version),
         "{{ENGINE_COMMIT}}": E(meta["commit"][:8]),
         "{{CATALOG_VERSION}}": E(f"release {rel}" if rel else "as of this build"),
