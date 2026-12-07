@@ -9,6 +9,8 @@ theme:
   # (it fetches the generated docs/parts_index.json). All other pages use the
   # stock Material theme. See tools/build_catalog.py.
   custom_dir: overrides
+  # System fonts: Material would otherwise load Roboto from Google Fonts.
+  font: false
   features:
     - search.suggest
     - search.highlight
@@ -38,12 +40,8 @@ markdown_extensions:
 # Interactive part-view widget: a self-contained bundle (a vendored build of the
 # upstream viewer widget, in docs/assets/) that hydrates each part page's
 # `<div data-part-view>` from its inlined MoleculeInfo, rendering inside an
-# iframe so the page's CSS / root font-size can't affect it. The fonts are
-# loaded here too: the iframe self-loads them for rendering, but the sequence
-# column-measurer runs in this (host) document and needs the same monospace.
-extra_css:
-  - https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap
-
+# iframe so the page's CSS / root font-size can't affect it. Its fonts ship
+# inside the bundle: no page of this site fetches anything from a font CDN.
 extra_javascript:
   - assets/seqmake-part-view.js
 
