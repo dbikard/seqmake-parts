@@ -19,7 +19,9 @@ jobs:
         run: python tools/check_requests.py
       - name: Link guard (relative Markdown links resolve)
         run: python tools/check_links.py
-      - run: pip install -r requirements.txt pytest
+      # the vendored seqmake-annotate wheel: tests/test_annotate_page.py runs the
+      # annotation page's Python side natively with it
+      - run: pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl
       - name: Validate canonical part JSON against the schema
         run: python tools/validate_parts.py
       - name: .gb must be regenerable from the canonical JSON

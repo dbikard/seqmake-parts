@@ -1,0 +1,133 @@
+"""The annotation page (site/annotate/): the vendored engine wheel, the site build,
+the Pyodide fetcher, and the page's Python side run natively.
+
+The page's Python side needs seqmake-annotate; CI installs the vendored wheel,
+so those tests run there. Without it they are skipped."""
+import hashlib
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tools" / "site_templates" / "annotate"))
+
+import build_site  # noqa: E402
+from fetch_pyodide import closure  # noqa: E402
+
+WHEEL_DIR = ROOT / "docs" / "assets" / "annotate"
+SIDECAR = WHEEL_DIR / "seqmake-annotate.version.json"
+EXAMPLE = ROOT / "tools" / "site_templates" / "annotate" / "example-pUC19.fasta"
+HAVE_ENGINE = importlib.util.find_spec("seqmake.annotate") is not None \
+    if importlib.util.find_spec("seqmake") else False
+engine = pytest.mark.skipif(not HAVE_ENGINE, reason="seqmake-annotate is not installed")
+
+
+# ------------------------------------------------------------- vendored wheel
+
+def test_wheel_sidecar_has_provenance_and_matches_the_wheel():
+    meta = json.loads(SIDECAR.read_text(encoding="utf-8"))
+    for k in ("source", "wheel", "version", "commit", "built", "sha256"):
+        assert meta.get(k), f"sidecar is missing '{k}'"
+    wheel = WHEEL_DIR / meta["wheel"]
+    assert hashlib.sha256(wheel.read_bytes()).hexdigest() == meta["sha256"], (
+        "the vendored wheel does not match its sidecar: re-run tools/vendor_annotate_wheel.py")
+    assert sorted(p.name for p in WHEEL_DIR.glob("*.whl")) == [meta["wheel"]]
+
+
+# ------------------------------------------------------------- site build
+
+def test_build_annotate_writes_a_complete_page(tmp_path):
+    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    n = build_site.build_annotate(tmp_path, manifest)
+    d = tmp_path / "annotate"
+    cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
+    assert (d / cfg["wheel"]).exists() and cfg["pyodide_dir"] == "../pyodide/"
+    bundle = json.loads((d / cfg["catalog"]).read_text(encoding="utf-8"))
+    assert len(bundle["files"]) == n == manifest["n_parts"]
+    assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())
+    page = (d / "index.html").read_text(encoding="utf-8")
+    assert "{{" not in page and f"{n} parts" in page
+    for f in ("page.js", "worker.js", "annotate_page.py", "example-pUC19.fasta"):
+        assert (d / f).exists()
+    assert 'href="../annotate/"' in page   # the masthead links the page from the site root
+    # every request stays on the site: no http(s) script, stylesheet or font
+    assert "googleapis" not in page and "cdn." not in page
+    assert "cdn." not in (d / "worker.js").read_text(encoding="utf-8")
+
+
+def test_index_and_part_pages_link_the_annotate_page():
+    assert 'href="annotate/">Annotate</a>' in build_site.TEMPLATE.read_text(encoding="utf-8")
+    assert 'href="../../annotate/">Annotate</a>' in build_site._masthead()
+
+
+def test_pyodide_closure_follows_dependencies():
+    lock = {"packages": {
+        "biopython": {"depends": ["numpy"]}, "numpy": {"depends": []},
+        "pydantic": {"depends": ["pydantic_core", "typing-extensions"]},
+        "pydantic_core": {"depends": ["typing-extensions"]},
+        "typing-extensions": {"depends": []}, "micropip": {"depends": []}}}
+    assert closure(lock) == ["biopython", "numpy", "pydantic", "pydantic_core",
+                             "typing-extensions"]
+
+
+# ------------------------------------------------------------- the page's Python
+
+@pytest.fixture(scope="module")
+def page(tmp_path_factory):
+    import annotate_page
+    d = tmp_path_factory.mktemp("catalog")
+    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    for name, text in build_site.catalog_bundle(manifest)["files"].items():
+        (d / name).write_text(text, encoding="utf-8")
+    info = json.loads(annotate_page.init(str(d)))
+    assert info["n_parts"] == manifest["n_parts"]
+    return annotate_page
+
+
+@engine
+def test_read_input_formats(page):
+    rec, notes, known = page.read_input(b">x y\nACGT\nacgu\n", "my plasmid.fasta")
+    assert str(rec.seq) == "ACGTACGT" and not known and rec.description == "my plasmid"
+    rec, _, known = page.read_input(b"acg tnn\n10 rykm", "")
+    assert str(rec.seq) == "ACGTNNRYKM" and rec.name == "sequence" and not known
+    gb = (b"LOCUS       demo          8 bp    DNA     circular SYN 01-JAN-2026\n"
+          b"FEATURES             Location/Qualifiers\n     misc_feature    1..4\n"
+          b"ORIGIN\n        1 acgtacgt\n//\n")
+    rec, notes, known = page.read_input(gb, "demo.gb")
+    assert known and rec.annotations["topology"] == "circular" and not rec.features
+    assert any("not used" in n for n in notes)
+
+
+@engine
+@pytest.mark.parametrize("data,msg", [
+    (b"hello world!", "Not a DNA sequence"), (b"   ", "empty"),
+    (b"A" * 200_001, "up to 200,000 bp")])
+def test_bad_input_is_reported_not_raised(page, data, msg):
+    assert msg in json.loads(page.annotate(data, "", True))["error"]
+
+
+@engine
+def test_puc19_finds_its_parts(page):
+    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
+    slugs = {p["slug"] for p in r["parts"]}
+    assert {"Plac", "pUC_ori", "Pbla"} <= slugs
+    assert r["length"] == 2686 and r["topology"] == "circular"
+    assert r["genbank"].startswith("LOCUS") and "w3id.org/seqmake/parts/part/Plac" in r["genbank"]
+    mol = r["molecule"]
+    assert mol["length_bp"] == 2686 and len(mol["watson"]) == 2686
+    assert all("qualifiers" in f for f in mol["features"])
+    starts = [(p["start"], -p["end"]) for p in r["parts"]]
+    assert starts == sorted(starts) and all(p["start"] >= 1 for p in r["parts"])
+
+
+@engine
+def test_a_feature_across_the_origin_wraps(page):
+    seq = "".join(EXAMPLE.read_text().splitlines()[1:])
+    rotated = seq[1000:] + seq[:1000]       # pUC ori (685-1455) now spans the origin
+    r = json.loads(page.annotate(rotated.encode(), "", True))
+    ori = next(f for f in r["molecule"]["features"] if f["label"] == "pUC ori")
+    assert ori["start"] > ori["end"] and len(ori["segments"]) == 2

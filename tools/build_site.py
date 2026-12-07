@@ -32,6 +32,7 @@ from urllib.parse import urlencode
 from pathlib import Path
 
 from build_catalog import build_molecule_json  # the real widget contract
+from fetch_pyodide import VERSION as PYODIDE_VERSION
 
 ROOT = Path(__file__).resolve().parent.parent
 # The production SPA template (a copy of the proposals/site-redesign prototype; production
@@ -42,6 +43,11 @@ WIDGET = ROOT / "docs" / "assets" / "seqmake-part-view.js"
 # IPs never reach Google.
 FONTS = ROOT / "docs" / "assets" / "fonts"
 FILES_SRC = ROOT / "docs" / "parts" / "files"   # build_catalog.py emits the downloads here
+# The annotation page (site/annotate/): its template, script and worker, and the
+# vendored engine wheel (tools/vendor_annotate_wheel.py). Pyodide itself is put
+# into site/pyodide/ by tools/fetch_pyodide.py, run after this script.
+ANNOTATE_SRC = ROOT / "tools" / "site_templates" / "annotate"
+ANNOTATE_WHEEL = ROOT / "docs" / "assets" / "annotate"
 TYPE_LABEL = {
     "promoter": "Promoter", "ribosome_entry_site": "RBS", "RBS": "RBS", "operator": "Operator",
     "CDS": "CDS", "polypeptide_domain": "Protein domain", "protein_domain": "Protein domain",
@@ -165,14 +171,16 @@ def linkify_source(text: str) -> str:
 REPO = "https://github.com/dbikard/seqmake-parts"
 
 
-def _masthead(toggle: bool = False) -> str:
-    """The index page's masthead, for pages two levels down (parts/<slug>/)."""
+def _masthead(toggle: bool = False, root: str = "../../") -> str:
+    """The index page's masthead, for a page below the site root (``root`` is the
+    relative path back to it: ``../../`` from parts/<slug>/)."""
     btn = ('<button class="iconbtn" id="themeToggle" aria-label="Toggle dark mode" '
            'title="Toggle theme">◑</button>') if toggle else ""
     return ('<header class="masthead"><div class="row">'
-            '<a class="wordmark" href="../../"><b>SeqMake</b><span class="div"></span>'
+            f'<a class="wordmark" href="{root}"><b>SeqMake</b><span class="div"></span>'
             '<small>Parts&nbsp;·&nbsp;Knowledge&nbsp;Base</small></a><div class="spacer"></div>'
-            '<a class="navlink" href="../../">Browse</a>'
+            f'<a class="navlink" href="{root}">Browse</a>'
+            f'<a class="navlink" href="{root}annotate/">Annotate</a>'
             f'<a class="navlink" href="{REPO}">GitHub</a>{btn}'
             '</div><div class="ladder"></div></header>')
 
@@ -417,6 +425,56 @@ def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
 """
 
 
+# ---------------------------------------------------------------- annotate page
+
+def catalog_bundle(manifest: dict) -> dict:
+    """The catalog the page annotates against: every part's GenBank file, in one
+    JSON document the worker writes into Pyodide's file system."""
+    files = {}
+    for p in manifest["parts"]:
+        sub = "validated" if p.get("status") == "validated" else "candidate"
+        gb = ROOT / "parts" / sub / f"{p['slug']}.gb"
+        if gb.exists():
+            files[gb.name] = gb.read_text(encoding="utf-8")
+    rel = manifest.get("release") or {}
+    return {"release": rel.get("version") if isinstance(rel, dict) else rel, "files": files}
+
+
+def build_annotate(out: Path, manifest: dict) -> int:
+    """Write site/annotate/: the page, its script and worker, the engine wheel, the
+    catalog bundle and the example. Returns the number of parts in the bundle."""
+    meta = json.loads((ANNOTATE_WHEEL / "seqmake-annotate.version.json").read_text(encoding="utf-8"))
+    d = out / "annotate"
+    d.mkdir(parents=True)
+    for name in ("page.js", "worker.js", "annotate_page.py", "example-pUC19.fasta"):
+        shutil.copyfile(ANNOTATE_SRC / name, d / name)
+    shutil.copyfile(ANNOTATE_WHEEL / meta["wheel"], d / meta["wheel"])
+    bundle = catalog_bundle(manifest)
+    (d / "catalog-bundle.json").write_text(json.dumps(bundle, separators=(",", ":")),
+                                           encoding="utf-8")
+    (d / "config.json").write_text(json.dumps({
+        "pyodide_dir": "../pyodide/", "wheel": meta["wheel"],
+        "catalog": "catalog-bundle.json"}, indent=1) + "\n", encoding="utf-8")
+    rel = bundle["release"]
+    engine_version = meta["wheel"].split("-")[1]
+    page = (ANNOTATE_SRC / "index.html").read_text(encoding="utf-8")
+    for k, v in {
+        "{{MASTHEAD}}": _masthead(toggle=True, root="../"),
+        "{{N_PARTS}}": str(len(bundle["files"])),
+        "{{WHEEL}}": E(meta["wheel"]),
+        "{{ENGINE_VERSION}}": E(engine_version),
+        "{{ENGINE_COMMIT}}": E(meta["commit"][:8]),
+        "{{CATALOG_VERSION}}": E(f"release {rel}" if rel else "as of this build"),
+        "{{PYODIDE_VERSION}}": PYODIDE_VERSION,
+        "{{REPO}}": REPO,
+    }.items():
+        page = page.replace(k, v)
+    if "{{" in page:
+        raise SystemExit("annotate/index.html: unfilled placeholder " + page[page.index("{{"):][:40])
+    (d / "index.html").write_text(page, encoding="utf-8")
+    return len(bundle["files"])
+
+
 # ---------------------------------------------------------------- assemble
 
 def main() -> int:
@@ -472,7 +530,12 @@ def main() -> int:
         (d / "index.html").write_text(retired_page(r, names, "../../assets/site.css"),
                                       encoding="utf-8")
 
-    print(f"site: index + {n} part pages + {len(retired)} retired -> {out.relative_to(ROOT)}/")
+    n_bundle = build_annotate(out, manifest)
+
+    print(f"site: index + {n} part pages + {len(retired)} retired + annotate page "
+          f"({n_bundle} parts) -> {out.relative_to(ROOT)}/")
+    if not (out / "pyodide").exists():
+        print("  the annotate page needs Pyodide: run python tools/fetch_pyodide.py")
     return 0
 
 

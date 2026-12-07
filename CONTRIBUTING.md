@@ -106,6 +106,23 @@ hand-reviewed, so the sidecar is how each update stays auditable, and
 the recorded `sha256` (a partial copy, or a forgotten sidecar update). (When the
 viewer ships as an npm package this becomes a CDN/package reference instead.)
 
+## Annotation page
+
+`site/annotate/` annotates a visitor's own sequence against the catalog in their
+browser: [Pyodide](https://pyodide.org/) runs the seqmake-annotate engine in a Web
+Worker, and nothing the visitor pastes leaves the page. The pieces:
+
+- [`tools/site_templates/annotate/`](tools/site_templates/annotate/): the page, its
+  script, the worker, `annotate_page.py` (the Python side, also tested natively by
+  `tests/test_annotate_page.py`) and the pUC19 example (GenBank L09137).
+- [`docs/assets/annotate/`](docs/assets/annotate/): the engine wheel, built from a
+  named seqmake commit by `python tools/vendor_annotate_wheel.py --seqmake <checkout>
+  --commit <sha>`, with a provenance sidecar the tests check (as for the widget).
+- `tools/build_site.py` writes the page, the wheel and a catalog bundle (every part's
+  `.gb` in one JSON file); `tools/fetch_pyodide.py`, run after it on deploy, puts the
+  pinned Pyodide and the engine's packages into `site/pyodide/`, each checked against
+  its sha256. Everything is served from the site: no request goes to a CDN.
+
 ## `catalog.json` schema (v1.0)
 
 ```jsonc
