@@ -38,6 +38,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # must not depend on a proposals/ file). Its <style> is extracted to assets/site.css at build.
 TEMPLATE = ROOT / "tools" / "site_templates" / "index.html"
 WIDGET = ROOT / "docs" / "assets" / "seqmake-part-view.js"
+# Self-hosted fonts (SIL OFL 1.1): no page fetches from a font CDN, so visitors'
+# IPs never reach Google.
+FONTS = ROOT / "docs" / "assets" / "fonts"
 FILES_SRC = ROOT / "docs" / "parts" / "files"   # build_catalog.py emits the downloads here
 TYPE_LABEL = {
     "promoter": "Promoter", "ribosome_entry_site": "RBS", "RBS": "RBS", "operator": "Operator",
@@ -257,8 +260,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(name)} — SeqMake Parts</title>
 <meta name="description" content="{E(desc[:180])}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{css_href.replace('site.css', 'fonts/fonts.css')}">
 <link rel="stylesheet" href="{css_href}">
 </head>
 <body>
@@ -394,8 +396,7 @@ def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
 <title>{E(name)} (retired) — SeqMake Parts</title>
 <meta name="description" content="{E(entry['reason'][:180])}">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{css_href.replace('site.css', 'fonts/fonts.css')}">
 <link rel="stylesheet" href="{css_href}">
 </head>
 <body>
@@ -435,6 +436,7 @@ def main() -> int:
     (out / "assets" / "site.css").write_text(extract_css(template_html), encoding="utf-8")
     if WIDGET.exists():
         shutil.copyfile(WIDGET, out / "assets" / "seqmake-part-view.js")
+    shutil.copytree(FONTS, out / "assets" / "fonts")
 
     # index
     index_html, data = build_index_html(template_html, manifest, "assets/site.css")
