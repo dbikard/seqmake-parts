@@ -44,7 +44,7 @@ def test_schema_accepts_a_record_with_or_without_hosts_and_rejects_unknown_value
     v = Draft202012Validator(SCHEMA)
     assert not list(v.iter_errors(_record()))
     assert not list(v.iter_errors(_record(hosts=["e_coli", "bacteria"])))
-    assert list(v.iter_errors(_record(hosts=["zebrafish"])))
+    assert list(v.iter_errors(_record(hosts=["martian"])))
     assert list(v.iter_errors(_record(hosts=[])))
     assert list(v.iter_errors(_record(hosts=["e_coli", "e_coli"])))
 

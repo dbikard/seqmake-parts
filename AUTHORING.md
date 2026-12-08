@@ -268,7 +268,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 - **Name the organisms a part is meant to work in.** The optional top-level `hosts`
   lists them from the small vocabulary in `schema/hosts.json`: `e_coli`, `bacteria`
   (other or more bacteria), `s_cerevisiae`, `yeast`, `mammalian`, `insect`,
-  `plants`, `in_vitro`, or `any` alone for an organism-independent part (a protein
+  `zebrafish`, `plants`, `in_vitro`, or `any` alone for an organism-independent part (a protein
   tag, a recombinase site, a cloning site). List every group the part is used in: a
   broad-host-range origin that also replicates in E. coli is `["e_coli",
   "bacteria"]`, the T7 promoter `["e_coli", "in_vitro"]`. Host-bound elements need
