@@ -5,6 +5,7 @@
   const seq = $("seq"), go = $("go"), status = $("status"), inbox = $("inbox");
   let file = null;          // {name, bytes} when a file was opened or dropped
   let busy = false, ready = false, nextId = 1, dlUrl = null;
+  let cards = {};           // slug -> {name, synonyms, type, length, status, sourced, about}
 
   // theme toggle, shared with the rest of the site
   const KEY = "seqmake-parts-theme";
@@ -25,6 +26,7 @@
     if (m.type === "status") { if (!busy || !ready) say(m.text); }
     else if (m.type === "ready") {
       ready = true;
+      cards = m.info.parts || {};
       if (!busy) say(`Ready: ${m.info.n_parts} catalog parts loaded in ${m.info.load_s} s.`);
     } else if (m.type === "result") {
       busy = false; refresh();
@@ -97,13 +99,50 @@
     dl.download = (r.molecule.name || "annotated") + ".gb";
     const body = $("found").querySelector("tbody");
     body.innerHTML = r.parts.map((p) =>
-      `<tr class="${p.minor ? "minor" : ""}"><td><a href="../parts/${encodeURIComponent(p.slug)}/">${esc(p.label)}</a>`
+      `<tr class="${p.minor ? "minor" : ""}"><td><a href="../parts/${encodeURIComponent(p.slug)}/" data-slug="${esc(p.slug)}">${esc(p.label)}</a>`
       + `${p.minor ? '<span class="mtag">minor</span>' : ""}</td><td>${esc(p.type)}</td>`
       + `<td class="num">${p.start.toLocaleString()}–${p.end.toLocaleString()}</td>`
       + `<td class="num">${p.strand}</td></tr>`).join("");
     $("found").hidden = !r.parts.length;
     $("nofound").hidden = !!r.parts.length;
   }
+
+  // the hover card: a part's common names and what it is
+  const card = document.createElement("div");
+  card.className = "hovercard";
+  card.hidden = true;
+  card.setAttribute("role", "tooltip");
+  document.body.appendChild(card);
+  function cardHtml(slug, label) {
+    const c = cards[slug];
+    if (!c) return "";
+    const facts = [c.type, c.length, c.status === "validated" ? "validated" : "candidate",
+                   c.sourced ? "traced to its source" : "not yet traced to a source"].filter(Boolean);
+    const piece = label && label !== c.name ? `<div class="hc-piece">Found here: ${esc(label)}</div>` : "";
+    return `<div class="hc-name">${esc(c.name)}</div>`
+      + (c.synonyms.length ? `<div class="hc-syn">Also known as ${c.synonyms.map(esc).join(", ")}</div>` : "")
+      + piece + `<div class="hc-facts">${facts.map(esc).join(" · ")}</div>`
+      + (c.about ? `<div class="hc-about">${esc(c.about)}</div>` : "");
+  }
+  function showCard(a) {
+    const html = cardHtml(a.dataset.slug, a.textContent);
+    if (!html) return;
+    card.innerHTML = html;
+    card.hidden = false;
+    const r = a.getBoundingClientRect();
+    const w = Math.min(380, window.innerWidth - 24);
+    card.style.width = w + "px";
+    card.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + window.scrollX + "px";
+    const below = r.bottom + 8 + card.offsetHeight < window.innerHeight;
+    card.style.top = (below ? r.bottom + 8 : r.top - 8 - card.offsetHeight) + window.scrollY + "px";
+  }
+  const hide = () => { card.hidden = true; };
+  const found = $("found");
+  ["mouseover", "focusin"].forEach((t) => found.addEventListener(t, (e) => {
+    const a = e.target.closest("a[data-slug]"); if (a) showCard(a); }));
+  ["mouseout", "focusout"].forEach((t) => found.addEventListener(t, (e) => {
+    if (e.target.closest("a[data-slug]")) hide(); }));
+  window.addEventListener("scroll", hide, { passive: true });
 
   refresh();
 })();

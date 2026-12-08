@@ -438,7 +438,27 @@ def catalog_bundle(manifest: dict) -> dict:
         if gb.exists():
             files[gb.name] = gb.read_text(encoding="utf-8")
     rel = manifest.get("release") or {}
-    return {"release": rel.get("version") if isinstance(rel, dict) else rel, "files": files}
+    return {"release": rel.get("version") if isinstance(rel, dict) else rel, "files": files,
+            "parts": {p["slug"]: part_card(p) for p in manifest["parts"]}}
+
+
+def _first_sentence(text: str, limit: int = 220) -> str:
+    text = " ".join((text or "").split())
+    m = re.match(r"(.+?[.!?])(\s|$)", text)
+    s = m.group(1) if m else text
+    return s if len(s) <= limit else s[:limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def part_card(p: dict) -> dict:
+    """What the annotate page shows when a visitor points at a part: its common
+    names and the facts that say what it is."""
+    syn = [s for s in (p.get("synonyms") or []) if s != p["name"]]
+    length = p.get("length")
+    unit = "aa" if p.get("kind") == "protein" else "bp"
+    return {"name": p["name"], "synonyms": syn[:6], "type": tlabel(p.get("feature_type")),
+            "length": f"{length} {unit}" if length is not None else "",
+            "status": p.get("status"), "sourced": bool(p.get("sourced")),
+            "about": _first_sentence(p.get("description", ""))}
 
 
 def build_annotate(out: Path, manifest: dict) -> int:

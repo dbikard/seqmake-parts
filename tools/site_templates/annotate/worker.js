@@ -32,6 +32,7 @@ async function boot() {
   const page = pyodide.pyimport("annotate_page");
   const info = JSON.parse(page.init("/catalog"));
   info.release = bundle.release || null;
+  info.parts = bundle.parts || {};
   info.load_s = +((performance.now() - t0) / 1000).toFixed(1);
   self.postMessage({ type: "ready", info });
   return page;
