@@ -3687,14 +3687,15 @@ part:lacO3 a sbol:Component ;
     cat:sourceAccession "GenBank:J01636" .
 
 part:lacZ a sbol:Component ;
-    rdfs:label "lacZα" ;
-    dcterms:title "lacZα" ;
+    rdfs:label "lacZα (pBeloBAC11)" ;
+    dcterms:title "lacZα (pBeloBAC11)" ;
     sbol:displayId "lacZ" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lacZ_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
-    skos:altLabel "lacZα" ;
+    skos:altLabel "lacZα (pBeloBAC11)",
+        "pBeloBAC11 lacZ alpha" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:slug "lacZ" .
@@ -3749,6 +3750,86 @@ part:lacZ_alpha a sbol:Component ;
     cat:documented false ;
     cat:slug "lacZ_alpha" ;
     cat:sourceAccession "GenBank:FJ797651" .
+
+part:lacZalpha a sbol:Component ;
+    rdfs:label "lacZα" ;
+    dcterms:description "Residues 1-60 of beta-galactosidase: the native segment shared by the lacZ-alpha reading frames of cloning vectors, which carry their multiple cloning site in frame after residue 5 and diverge from lacZ after residue 60. The end point is this shared segment, not an experimentally mapped boundary." ;
+    dcterms:references pubmed:1093175,
+        pubmed:11045615,
+        pubmed:2985470,
+        pubmed:5339877,
+        pubmed:6295879,
+        pubmed:6313347 ;
+    dcterms:title "lacZα" ;
+    sbol:displayId "lacZalpha" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lacZalpha_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P00722> ;
+    skos:altLabel "alpha peptide",
+        "beta-galactosidase alpha fragment",
+        "lacZ alpha",
+        "lacZ-alpha",
+        "lacZα" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:lacZalpha_claim_mechanism,
+        part:lacZalpha_claim_structure ;
+    cat:slug "lacZalpha" ;
+    cat:sourceAccession "UniProt:P00722" .
+
+part:lacZalpha_pUC18 a sbol:Component ;
+    rdfs:label "lacZα (pUC18)" ;
+    dcterms:description "Residues 1-5 are beta-galactosidase residues 1-5, followed by the multiple-cloning-site segment, the native lacZ segment ending at residue 60 of beta-galactosidase (part residue 78), and a vector-encoded C-terminus." ;
+    dcterms:references pubmed:1093175,
+        pubmed:11045615,
+        pubmed:2985470,
+        pubmed:5339877,
+        pubmed:6295879 ;
+    dcterms:title "lacZα (pUC18)" ;
+    sbol:displayId "lacZalpha_pUC18" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lacZalpha_pUC18_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/L09136> ;
+    skos:altLabel "lacZα (pUC18)",
+        "pUC18 lacZ alpha",
+        "pUC18 lacZ-alpha" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:lacZalpha_pUC18_claim_application,
+        part:lacZalpha_pUC18_claim_mechanism,
+        part:lacZalpha_pUC18_claim_structure ;
+    cat:slug "lacZalpha_pUC18" ;
+    cat:sourceAccession "GenBank:L09136" .
+
+part:lacZalpha_pUC19 a sbol:Component ;
+    rdfs:label "lacZα (pUC19)" ;
+    dcterms:description "Residues 1-5 and 25-78 are beta-galactosidase residues 1-5 and 7-60; residues 6-24 are encoded by the multiple cloning site; residues 79-107 are vector-encoded." ;
+    dcterms:references pubmed:1093175,
+        pubmed:11045615,
+        pubmed:2985470,
+        pubmed:5339877,
+        pubmed:6295879 ;
+    dcterms:title "lacZα (pUC19)" ;
+    sbol:displayId "lacZalpha_pUC19" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lacZalpha_pUC19_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/L09137> ;
+    skos:altLabel "lacZα (pUC19)",
+        "pUC19 lacZ alpha",
+        "pUC19 lacZ-alpha" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:lacZalpha_pUC19_claim_application,
+        part:lacZalpha_pUC19_claim_mechanism,
+        part:lacZalpha_pUC19_claim_structure ;
+    cat:slug "lacZalpha_pUC19" ;
+    cat:sourceAccession "GenBank:L09137" .
 
 part:lac_CAP_site a sbol:Component ;
     rdfs:label "lac CAP site" ;
@@ -20159,6 +20240,178 @@ part:lacZ_alpha_sequence a sbol:Sequence ;
 part:lacZ_sequence a sbol:Sequence ;
     sbol:displayId "lacZ_sequence" ;
     sbol:elements "MTMITPSYLGDTIEYSSLHACRSTLEDPRVPSSNSPYSESYYNSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:lacZalpha_claim_mechanism a cat:FunctionalClaim ;
+    rdfs:label "Alpha-complementation: the N-terminal alpha-donor region restores the segment missing from the M15 acceptor" ;
+    dcterms:references pubmed:1093175 ;
+    prov:wasDerivedFrom pubmed:1093175 ;
+    prov:wasGeneratedBy part:lacZalpha_claim_mechanism_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"acceptor\": \"lacZ deltaM15 (lacks beta-galactosidase residues 11-41)\", \"donor_region_tested\": \"CNBr peptide, residues 3-92\", \"mechanism\": \"alpha-complementation\", \"note\": \"The cited work tests a 3-92 donor peptide. It does not test this exact 1-60 form.\", \"residues_11_41_within_this_part\": true}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "a cyanogen bromide peptide derived from amino-acid residues 3-92 of beta-galactosidase ... was shown to have alpha-donor activity ... the deletion mutant strain M15 ... lacks residues 11-41 ... We conclude that the alpha-donor peptide restores the region missing in the M15 protein." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:lacZalpha_claim_mechanism_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:lacZalpha_claim_structure a cat:FunctionalClaim ;
+    rdfs:label "N-terminal ~50 residues are extended; 13-21 forms part of a subunit interface and 29-33 threads a domain-interface tunnel" ;
+    dcterms:references pubmed:11045615 ;
+    prov:wasDerivedFrom pubmed:11045615 ;
+    prov:wasGeneratedBy part:lacZalpha_claim_structure_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{\"extended_region\": \"~1-50\", \"structural_rationale\": \"basis for alpha-complementation\", \"subunit_interface_segment\": \"13-21\", \"tunnel_segment\": \"29-33\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The 50 or so residues at the amino terminus have a largely extended conformation and mostly lie across the surface of the protein. At the same time, however, segment 13-21 contributes to a subunit interface, and residues 29-33 pass through a \"tunnel\" formed by a domain interface. Taken together, the overall arrangement provides a structural basis for the phenomenon of alpha-complementation." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:lacZalpha_claim_structure_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:lacZalpha_pUC18_claim_application a cat:FunctionalClaim ;
+    rdfs:label "Blue/white screening: an insert cloned into the pUC18 multiple cloning site, which lies in frame within this peptide, abolishes alpha-complementation in a lacZΔM15 host." ;
+    dcterms:references pubmed:2985470 ;
+    rdfs:comment "The abstract does not state this; the full text is requested in sourcing/REQUESTS.md." ;
+    prov:wasDerivedFrom pubmed:2985470 ;
+    prov:wasGeneratedBy part:lacZalpha_pUC18_claim_application_provenance ;
+    cat:analysisStatus "sources-pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"application\": \"blue/white screening of recombinants\", \"host_requirement\": \"lacZ\\u0394M15 alpha-acceptor strain\"}" ;
+    cat:confidence "low" ;
+    cat:crossChecked false ;
+    cat:sourceSection "full text (requested)" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "fills the datasheet's use slot: how the part reports an insert" .
+
+part:lacZalpha_pUC18_claim_application_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:lacZalpha_pUC18_claim_mechanism a cat:FunctionalClaim ;
+    rdfs:label "Alpha-complementation: the N-terminal lacZ peptide restores activity to the M15 acceptor that lacks beta-galactosidase residues 11-41" ;
+    dcterms:references pubmed:1093175 ;
+    prov:wasDerivedFrom pubmed:1093175 ;
+    prov:wasGeneratedBy part:lacZalpha_pUC18_claim_mechanism_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"acceptor\": \"lacZ-deltaM15 beta-galactosidase (lacks residues 11-41)\", \"donor_region\": \"N-terminal beta-galactosidase segment (CNBr peptide residues 3-92 active as donor)\", \"mechanism\": \"alpha-complementation\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We have now isolated the defective beta-galactosidase alpha-acceptor protein from the deletion mutant strain M15 of Escherichia coli and find that it lacks residues 11-41 of beta-galactosidase... We conclude that the alpha-donor peptide restores the region missing in the M15 protein." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:lacZalpha_pUC18_claim_mechanism_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:lacZalpha_pUC18_claim_structure a cat:FunctionalClaim ;
+    rdfs:label "Structural basis of alpha-complementation: the ~50 N-terminal residues are extended; segment 13-21 lies at a subunit interface and residues 29-33 thread a domain-interface tunnel" ;
+    dcterms:references pubmed:11045615 ;
+    prov:wasDerivedFrom pubmed:11045615 ;
+    prov:wasGeneratedBy part:lacZalpha_pUC18_claim_structure_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{\"n_terminal_conformation\": \"extended, ~50 residues\", \"numbering\": \"native beta-galactosidase\", \"subunit_interface_segment\": \"13-21\", \"tunnel_segment\": \"29-33\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The 50 or so residues at the amino terminus have a largely extended conformation and mostly lie across the surface of the protein. At the same time, however, segment 13-21 contributes to a subunit interface, and residues 29-33 pass through a \"tunnel\" formed by a domain interface. Taken together, the overall arrangement provides a structural basis for the phenomenon of alpha-complementation." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:lacZalpha_pUC18_claim_structure_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:lacZalpha_pUC18_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pUC18_sequence" ;
+    sbol:elements "MTMITNSSSVPGDPLESTCRHASLALAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRLMRYFLLTHLCGISHRIWCTLSTICSDAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:lacZalpha_pUC19_claim_application a cat:FunctionalClaim ;
+    rdfs:label "Blue/white screening: an insert cloned into the pUC19 multiple cloning site, which lies in frame within this peptide, abolishes alpha-complementation in a lacZΔM15 host." ;
+    dcterms:references pubmed:2985470 ;
+    rdfs:comment "The abstract does not state this; the full text is requested in sourcing/REQUESTS.md." ;
+    prov:wasDerivedFrom pubmed:2985470 ;
+    prov:wasGeneratedBy part:lacZalpha_pUC19_claim_application_provenance ;
+    cat:analysisStatus "sources-pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"application\": \"blue/white screening of recombinants\", \"host_requirement\": \"lacZ\\u0394M15 alpha-acceptor strain\"}" ;
+    cat:confidence "low" ;
+    cat:crossChecked false ;
+    cat:sourceSection "full text (requested)" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "fills the datasheet's use slot: how the part reports an insert" .
+
+part:lacZalpha_pUC19_claim_application_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:lacZalpha_pUC19_claim_mechanism a cat:FunctionalClaim ;
+    rdfs:label "Alpha-donor in beta-galactosidase alpha-complementation" ;
+    dcterms:references pubmed:1093175 ;
+    prov:wasDerivedFrom pubmed:1093175 ;
+    prov:wasGeneratedBy part:lacZalpha_pUC19_claim_mechanism_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"acceptor\": \"lacZ deletion M15, which lacks beta-galactosidase residues 11-41\", \"mechanism\": \"alpha-complementation\", \"part_residues_covering_deletion\": \"29-59 (identical to lacZ residues 11-41 within the lacZ 7-60 block at part residues 25-78)\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We have now isolated the defective beta-galactosidase alpha-acceptor protein from the deletion mutant strain M15 of Escherichia coli and find that it lacks residues 11-41 ... We conclude that the alpha-donor peptide restores the region missing in the M15 protein." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:lacZalpha_pUC19_claim_mechanism_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:lacZalpha_pUC19_claim_structure a cat:FunctionalClaim ;
+    rdfs:label "Structural basis of alpha-complementation by the beta-galactosidase N-terminus" ;
+    dcterms:references pubmed:11045615 ;
+    prov:wasDerivedFrom pubmed:11045615 ;
+    prov:wasGeneratedBy part:lacZalpha_pUC19_claim_structure_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{\"domain_interface_tunnel_segment\": \"lacZ residues 29-33\", \"n_terminal_conformation\": \"about 50 N-terminal residues largely extended across the protein surface\", \"subunit_interface_segment\": \"lacZ residues 13-21\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The 50 or so residues at the amino terminus have a largely extended conformation and mostly lie across the surface of the protein. At the same time, however, segment 13-21 contributes to a subunit interface, and residues 29-33 pass through a \"tunnel\" formed by a domain interface. Taken together, the overall arrangement provides a structural basis for the phenomenon of alpha-complementation." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:lacZalpha_pUC19_claim_structure_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:lacZalpha_pUC19_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pUC19_sequence" ;
+    sbol:elements "MTMITPSLHACRSTLEDPRVPSSNSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRLMRYFLLTHLCGISHRIWCTLSTICSDAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:lacZalpha_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_sequence" ;
+    sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWR" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

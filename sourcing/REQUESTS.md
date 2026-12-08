@@ -49,3 +49,9 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 14513553 --doi 10.2144/03353st01`
 - [ ] **PMID 21131970 / doi:10.1038/nmeth.1539** — Enhancing zinc-finger-nuclease activity with improved obligate heterodimeric architectures — unblocks: FokI_cleavage_domain/claim:improved_heterodimers — barrier: paywall
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 21131970 --doi 10.1038/nmeth.1539`
+- [ ] **PMID 6295879 / doi:10.1016/0378-1119(82)90015-4** — The pUC plasmids, an M13mp7-derived system for insertion mutagenesis and sequencing with synthetic universal primers — unblocks: application — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6295879 --doi 10.1016/0378-1119(82)90015-4`
+- [ ] **PMID 2985470 / doi:10.1016/0378-1119(85)90120-9** — Improved M13 phage cloning vectors and host strains: nucleotide sequences of the M13mp18 and pUC19 vectors — unblocks: conditions, origin — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2985470 --doi 10.1016/0378-1119(85)90120-9`
+- [ ] **PMID 5339877 / doi:10.1016/0022-2836(67)90341-5** — Characterization by in vitro complementation of a peptide corresponding to an operator-proximal segment of the beta-galactosidase structural gene of Escherichia coli — unblocks: mechanism — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 5339877 --doi 10.1016/0022-2836(67)90341-5`
