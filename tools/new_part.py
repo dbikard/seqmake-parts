@@ -198,7 +198,7 @@ def main() -> None:
     ap.add_argument("--host", action="append", default=[],
                     help="an organism or host group the part is meant to work in, repeatable, "
                          "from schema/hosts.json (e_coli, bacteria, s_cerevisiae, yeast, "
-                         "mammalian, insect, plants, in_vitro, any)")
+                         "mammalian, insect, zebrafish, plants, in_vitro, any)")
     ap.add_argument("--qualifier", action="append", default=[], metavar="KEY=VALUE",
                     help="a typing qualifier of the main feature, repeatable: "
                          f"{', '.join(TYPING_QUALIFIERS)} (e.g. regulatory_class=enhancer, "
