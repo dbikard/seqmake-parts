@@ -86,9 +86,10 @@ def page(tmp_path_factory):
     import annotate_page
     d = tmp_path_factory.mktemp("catalog")
     manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    for name, text in build_site.catalog_bundle(manifest)["files"].items():
+    bundle = build_site.catalog_bundle(manifest)
+    for name, text in bundle["files"].items():
         (d / name).write_text(text, encoding="utf-8")
-    info = json.loads(annotate_page.init(str(d)))
+    info = json.loads(annotate_page.init(str(d), json.dumps(bundle["parts"])))
     assert info["n_parts"] == manifest["n_parts"]
     return annotate_page
 
@@ -158,3 +159,15 @@ def test_puc19_restriction_sites_are_its_single_cutters(page):
         assert re.fullmatch("".join(page._IUPAC_RE[c] for c in d["recognition_seq"]), span), e
         if d["n_cuts"] == 1:
             assert full[AllEnzymes.get(e)] == [d["cut_watson"] + 1], e
+
+
+@engine
+def test_download_carries_common_names_but_the_view_does_not(page):
+    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
+    from Bio import SeqIO
+    import io
+    rec = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
+    pbla = next(f for f in rec.features if f.qualifiers.get("label") == ["Pbla"])
+    assert "AmpR promoter" in pbla.qualifiers.get("synonym", [])
+    view = next(f for f in r["molecule"]["features"] if f["label"] == "Pbla")
+    assert "AmpR promoter" not in view["qualifiers"].get("synonym", [])

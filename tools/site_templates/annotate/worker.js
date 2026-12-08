@@ -30,7 +30,7 @@ async function boot() {
   pyodide.runPython("import sys, warnings; sys.path.insert(0, '/home/pyodide'); "
                     + "warnings.simplefilter('ignore')");
   const page = pyodide.pyimport("annotate_page");
-  const info = JSON.parse(page.init("/catalog"));
+  const info = JSON.parse(page.init("/catalog", JSON.stringify(bundle.parts || {})));
   info.release = bundle.release || null;
   info.parts = bundle.parts || {};
   info.load_s = +((performance.now() - t0) / 1000).toFixed(1);

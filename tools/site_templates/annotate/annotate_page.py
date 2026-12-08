@@ -30,12 +30,17 @@ IUPAC_DNA = set("ACGTURYSWKMBDHVN")
 MAX_BP = 200_000
 
 _catalog = None
+_synonyms: dict[str, list[str]] = {}    # part slug -> its common names
 
 
-def init(catalog_dir: str) -> str:
-    """Load the catalog once; returns JSON {n_parts, engine}."""
-    global _catalog
+def init(catalog_dir: str, cards_json: str = "") -> str:
+    """Load the catalog once; ``cards_json`` is the bundle's per-part cards
+    (names, synonyms), used for the downloaded GenBank. Returns JSON
+    {n_parts, engine}."""
+    global _catalog, _synonyms
     _catalog = load_catalog(catalog_dir)
+    cards = json.loads(cards_json) if cards_json else {}
+    _synonyms = {slug: c.get("synonyms", []) for slug, c in cards.items()}
     from importlib.metadata import version
     return json.dumps({"n_parts": len(_catalog), "engine": version("seqmake-annotate")})
 
@@ -243,6 +248,25 @@ def restriction_sites(rec: SeqRecord) -> list[dict]:
     return out
 
 
+def for_download(rec: SeqRecord) -> SeqRecord:
+    """The annotated record as the visitor downloads it: each catalog part
+    also carries its common names (/synonym), so a file opened elsewhere says
+    "T7 promoter" next to PT7. Only in the download: on the engine's own
+    features /synonym means a feature's former names, which it merges on."""
+    import copy
+    out = copy.deepcopy(rec)
+    for f in out.features:
+        syn = _synonyms.get(_part_slug(f), [])
+        if not syn:
+            continue
+        have = {display_label(f), *map(str, f.qualifiers.get("label", [])),
+                *map(str, f.qualifiers.get("synonym", []))}
+        add = [s for s in syn if s not in have]
+        if add:
+            f.qualifiers["synonym"] = [*map(str, f.qualifiers.get("synonym", [])), *add]
+    return out
+
+
 def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
     """Annotate the visitor's input; returns JSON for the page. ``circular``
     applies when the input does not say (FASTA, bare bases)."""
@@ -258,7 +282,7 @@ def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
         return json.dumps({"error": "The catalog is not loaded yet."})
     annotate_from_library(rec, _catalog)
     out = io.StringIO()
-    SeqIO.write(rec, out, "genbank")
+    SeqIO.write(for_download(rec), out, "genbank")
     rows = parts_table(rec)
     return json.dumps({
         "name": rec.description or rec.name, "length": len(rec.seq),
