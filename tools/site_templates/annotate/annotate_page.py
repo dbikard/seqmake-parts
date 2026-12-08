@@ -148,8 +148,13 @@ def molecule_info(rec: SeqRecord) -> dict:
     for f in rec.features:
         if f.type == "source" or f.location is None:
             continue
+        quals = _qualifiers(f)
+        common = [s for s in _synonyms.get(_part_slug(f), [])
+                  if s not in quals.get("synonym", []) and s != display_label(f)]
+        if common:      # display only: the widget's hover card lists /synonym
+            quals["synonym"] = quals.get("synonym", []) + common
         feat = {"type": f.type, "strand": -1 if f.location.strand == -1 else 1,
-                "label": feature_label(f, f.type), "qualifiers": _qualifiers(f)}
+                "label": feature_label(f, f.type), "qualifiers": quals}
         if isinstance(f.location, CompoundLocation):
             feat["segments"] = [[int(p.start), int(p.end)] for p in f.location.parts]
             feat["start"], feat["end"] = feature_span(f, n, circular).clockwise_bounds()
@@ -193,13 +198,19 @@ _ENZYMES = None
 
 
 def _neb_enzymes():
-    """The enzymes NEB supplies (seqmake's set for the page), compiled once."""
+    """The enzymes NEB supplies (seqmake's set for the page) whose site can
+    place a cut, compiled once."""
     global _ENZYMES
     if _ENZYMES is None:
         from Bio.Restriction import AllEnzymes
         _ENZYMES = []
         for e in sorted((e for e in AllEnzymes if "N" in e.suppl), key=str):
             site = str(e.site)
+            # leave out sites too degenerate to place a cut: the modification-
+            # dependent enzymes (MspJI CNNR, FspEI CC, AbaSI C, LpnPI CCDG) and
+            # CviKI-1 (RGCY, a site every ~64 bp); a two-fold base counts half
+            if sum(c in "ACGT" for c in site) + 0.5 * sum(c in "RYSWKM" for c in site) < 4:
+                continue
             fwd = re.compile("(?=(" + "".join(_IUPAC_RE[c] for c in site) + "))")
             rc = str(Seq(site).reverse_complement())
             rev = None if rc == site else re.compile(
@@ -209,41 +220,40 @@ def _neb_enzymes():
 
 
 def restriction_sites(rec: SeqRecord) -> list[dict]:
-    """The single-site NEB enzymes of the record, in the shape the part-view
-    widget takes: 0-based half-open recognition spans (end < start across the
-    origin), and each cut as the index of the base just after it."""
-    from Bio.Restriction import Analysis, RestrictionBatch
+    """Every site of every NEB enzyme in the record, in the shape the part-view
+    widget takes (its restrictionSites option): 0-based half-open recognition
+    spans (end < start across the origin), each cut as the index of the base
+    just after it, and n_cuts the enzyme's number of sites in the record (the
+    widget opens on the enzymes with one). On a linear record a site whose
+    cut falls outside the sequence is left out."""
     seq = str(rec.seq).upper()
     n = len(seq)
     circular = rec.annotations.get("topology") == "circular"
-    enzymes = _neb_enzymes()
-    cuts = Analysis(RestrictionBatch([e for e, *_ in enzymes]), Seq(seq),
-                    linear=not circular).full()
     out = []
-    for e, site, fwd, rev in enzymes:
-        if not cuts.get(e):
-            continue
+    for e, site, fwd, rev in _neb_enzymes():
         L = len(site)
         hay = seq + seq[:L - 1] if circular else seq
         hits = [(m.start(), 1) for m in fwd.finditer(hay) if m.start() < n]
         if rev is not None:
             hits += [(m.start(), -1) for m in rev.finditer(hay) if m.start() < n]
-        if len(hits) != 1:
-            continue
-        s, strand = hits[0]
-        if strand == 1:
-            cw = s + e.fst5
-            cc = cw - e.ovhg
-        else:
-            cw = s + L - (e.fst5 - e.ovhg)
-            cc = s + L - e.fst5
-        out.append({
-            "enzyme": str(e), "recognition_start": s, "recognition_end": (s + L) % n if circular else s + L,
-            "recognition_seq": site, "strand": strand,
-            "cut_watson": cw % n if circular else cw, "cut_crick": cc % n if circular else cc,
-            "overhang_type": "5prime" if e.is_5overhang() else "3prime" if e.is_3overhang() else "blunt",
-            "n_cuts": len(cuts[e]),
-        })
+        sites = []
+        for s, strand in hits:
+            if strand == 1:
+                cw, cc = s + e.fst5, s + e.fst5 - e.ovhg
+            else:
+                cw, cc = s + L - (e.fst5 - e.ovhg), s + L - e.fst5
+            if not circular and not (0 < cw < n and 0 < cc < n):
+                continue
+            sites.append({
+                "enzyme": str(e), "recognition_start": s,
+                "recognition_end": (s + L) % n if circular else s + L,
+                "recognition_seq": site, "strand": strand,
+                "cut_watson": cw % n if circular else cw, "cut_crick": cc % n if circular else cc,
+                "overhang_type": "5prime" if e.is_5overhang() else "3prime" if e.is_3overhang() else "blunt",
+            })
+        for d in sites:
+            d["n_cuts"] = len(sites)
+        out += sites
     out.sort(key=lambda d: (d["recognition_start"], d["enzyme"]))
     return out
 

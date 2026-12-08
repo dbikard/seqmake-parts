@@ -140,34 +140,47 @@ def test_a_feature_across_the_origin_wraps(page):
 
 
 @engine
-def test_puc19_restriction_sites_are_its_single_cutters(page):
+def test_puc19_restriction_sites(page):
     from Bio.Restriction import AllEnzymes, Analysis, RestrictionBatch
     from Bio.Seq import Seq
     r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
-    sites = {d["enzyme"]: d for d in r["restriction_sites"]}
+    sites = r["restriction_sites"]
+    by = {}
+    for d in sites:
+        by.setdefault(d["enzyme"], []).append(d)
+    assert all(d["n_cuts"] == len(by[d["enzyme"]]) for d in sites)
+    unique = {e: v[0] for e, v in by.items() if len(v) == 1}
     mcs = ["EcoRI", "SacI", "KpnI", "BamHI", "XbaI", "SalI", "PstI", "SphI", "HindIII"]
-    assert all(e in sites for e in mcs)
-    starts = [sites[e]["recognition_start"] for e in mcs]
+    assert all(e in unique for e in mcs)
+    starts = [unique[e]["recognition_start"] for e in mcs]
     assert starts == sorted(starts)                 # the MCS reads in order
+    assert len(by) > len(unique)                    # multi-site enzymes are passed too
     seq = "".join(EXAMPLE.read_text().splitlines()[1:]).upper()
-    full = Analysis(RestrictionBatch([AllEnzymes.get(e) for e in sites]), Seq(seq), linear=False).full()
-    for e, d in sites.items():
-        span = seq[d["recognition_start"]:d["recognition_end"]] if d["recognition_end"] > d["recognition_start"] \
-            else seq[d["recognition_start"]:] + seq[:d["recognition_end"]]
-        if d["strand"] == -1:
-            span = str(Seq(span).reverse_complement())
-        assert re.fullmatch("".join(page._IUPAC_RE[c] for c in d["recognition_seq"]), span), e
-        if d["n_cuts"] == 1:
-            assert full[AllEnzymes.get(e)] == [d["cut_watson"] + 1], e
+    full = Analysis(RestrictionBatch([AllEnzymes.get(e) for e in by]), Seq(seq), linear=False).full()
+    for e, v in by.items():
+        enz = AllEnzymes.get(e)
+        for d in v:
+            span = seq[d["recognition_start"]:d["recognition_end"]] if d["recognition_end"] > d["recognition_start"] \
+                else seq[d["recognition_start"]:] + seq[:d["recognition_end"]]
+            if d["strand"] == -1:
+                span = str(Seq(span).reverse_complement())
+            assert re.fullmatch("".join(page._IUPAC_RE[c] for c in d["recognition_seq"]), span), e
+        if not enz.cut_twice():
+            assert sorted(d["cut_watson"] + 1 for d in v) == sorted(full[enz]), e
 
 
 @engine
-def test_download_carries_common_names_but_the_view_does_not(page):
+def test_download_carries_common_names(page):
     r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
     from Bio import SeqIO
     import io
     rec = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
     pbla = next(f for f in rec.features if f.qualifiers.get("label") == ["Pbla"])
     assert "AmpR promoter" in pbla.qualifiers.get("synonym", [])
-    view = next(f for f in r["molecule"]["features"] if f["label"] == "Pbla")
-    assert "AmpR promoter" not in view["qualifiers"].get("synonym", [])
+
+
+@engine
+def test_view_features_carry_common_names_for_the_hover_card(page):
+    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
+    pbla = next(f for f in r["molecule"]["features"] if f["label"] == "Pbla")
+    assert "AmpR promoter" in pbla["qualifiers"]["synonym"]

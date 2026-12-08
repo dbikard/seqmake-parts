@@ -91,7 +91,8 @@
     notes.innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join("");
     notes.hidden = !r.notes.length;
     window.SeqmakePartView.mount($("view"), r.molecule,
-      { height: 560, panels: ["features", "map", "sequence"], selectMain: false });
+      { height: 560, panels: ["features", "map", "sequence"], selectMain: false,
+        restrictionSites: r.restriction_sites });
     if (dlUrl) URL.revokeObjectURL(dlUrl);
     dlUrl = URL.createObjectURL(new Blob([r.genbank], { type: "text/plain" }));
     const dl = $("dlgb");
