@@ -15642,6 +15642,51 @@
       }
     },
     {
+      "@id": "part:MCS_pUC18_19",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:slug": "MCS_pUC18_19",
+      "dcterms:description": "The multiple cloning site of pUC18 and pUC19 (EcoRI to HindIII), read in frame within their lacZ\u03b1; pUC18 carries it inverted.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2985470"
+      },
+      "dcterms:title": "MCS (pUC18/19)",
+      "rdfs:label": "MCS (pUC18/19)",
+      "sbol:displayId": "MCS_pUC18_19",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:MCS_pUC18_19_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pUC19 MCS",
+        "pUC18 MCS",
+        "pUC19 polylinker",
+        "pUC18 polylinker",
+        "M13mp18/19 polylinker"
+      ]
+    },
+    {
+      "@id": "part:MCS_pUC18_19_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "MCS_pUC18_19_sequence",
+      "sbol:elements": "GAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:Myc",
       "@type": "sbol:Component",
       "cat:curationStatus": "validated",
@@ -39029,7 +39074,7 @@
       ],
       "cat:slug": "lacZalpha_pUC18",
       "cat:sourceAccession": "GenBank:L09136",
-      "dcterms:description": "Residues 1-5 are beta-galactosidase residues 1-5, followed by the multiple-cloning-site segment, the native lacZ segment ending at residue 60 of beta-galactosidase (part residue 78), and a vector-encoded C-terminus.",
+      "dcterms:description": "pUC18's own form of lacZ\u03b1, not the native lacZ sequence: the pUC18 multiple cloning site (the pUC19 site inverted) is read in frame after lacZ codon 5, and the last 29 residues are encoded by vector DNA beyond the lac fragment. Residues 1-5 and 26-78 are beta-galactosidase residues 1-5 and 8-60.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2985470"
@@ -39053,6 +39098,20 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/L09136"
       },
       "sbol:displayId": "lacZalpha_pUC18",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:lacZalpha_pUC18_feature_0"
+        },
+        {
+          "@id": "part:lacZalpha_pUC18_feature_1"
+        },
+        {
+          "@id": "part:lacZalpha_pUC18_feature_2"
+        },
+        {
+          "@id": "part:lacZalpha_pUC18_feature_3"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -39160,6 +39219,111 @@
       "cat:method": "ai-extraction"
     },
     {
+      "@id": "part:lacZalpha_pUC18_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2985470"
+      },
+      "dcterms:title": "lacZ residues 1-5",
+      "sbol:displayId": "lacZalpha_pUC18_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:lacZalpha_pUC18_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:lacZalpha_pUC18_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 5,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:lacZalpha_pUC18_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:lacZalpha_pUC18_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2985470"
+      },
+      "dcterms:title": "MCS-encoded",
+      "sbol:displayId": "lacZalpha_pUC18_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:lacZalpha_pUC18_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:lacZalpha_pUC18_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 25,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:lacZalpha_pUC18_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:lacZalpha_pUC18_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2985470"
+      },
+      "dcterms:title": "lacZ residues 8-60",
+      "sbol:displayId": "lacZalpha_pUC18_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:lacZalpha_pUC18_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:lacZalpha_pUC18_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 78,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:lacZalpha_pUC18_sequence"
+      },
+      "sbol:start": 26
+    },
+    {
+      "@id": "part:lacZalpha_pUC18_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "vector-encoded C-terminus",
+      "sbol:displayId": "lacZalpha_pUC18_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:lacZalpha_pUC18_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:lacZalpha_pUC18_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 107,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:lacZalpha_pUC18_sequence"
+      },
+      "sbol:start": 79
+    },
+    {
       "@id": "part:lacZalpha_pUC18_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "lacZalpha_pUC18_sequence",
@@ -39189,7 +39353,7 @@
       ],
       "cat:slug": "lacZalpha_pUC19",
       "cat:sourceAccession": "GenBank:L09137",
-      "dcterms:description": "Residues 1-5 and 25-78 are beta-galactosidase residues 1-5 and 7-60; residues 6-24 are encoded by the multiple cloning site; residues 79-107 are vector-encoded.",
+      "dcterms:description": "pUC19's own form of lacZ\u03b1, not the native lacZ sequence: the pUC19 multiple cloning site is read in frame after lacZ codon 5, and the last 29 residues are encoded by vector DNA beyond the lac fragment. Residues 1-5 and 25-78 are beta-galactosidase residues 1-5 and 7-60.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2985470"
@@ -39213,6 +39377,20 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/L09137"
       },
       "sbol:displayId": "lacZalpha_pUC19",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:lacZalpha_pUC19_feature_0"
+        },
+        {
+          "@id": "part:lacZalpha_pUC19_feature_1"
+        },
+        {
+          "@id": "part:lacZalpha_pUC19_feature_2"
+        },
+        {
+          "@id": "part:lacZalpha_pUC19_feature_3"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -39318,6 +39496,111 @@
       "cat:agent": "annotate-part",
       "cat:fromDoc": "abstract",
       "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:lacZalpha_pUC19_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2985470"
+      },
+      "dcterms:title": "lacZ residues 1-5",
+      "sbol:displayId": "lacZalpha_pUC19_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:lacZalpha_pUC19_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:lacZalpha_pUC19_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 5,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:lacZalpha_pUC19_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:lacZalpha_pUC19_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2985470"
+      },
+      "dcterms:title": "MCS-encoded",
+      "sbol:displayId": "lacZalpha_pUC19_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:lacZalpha_pUC19_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:lacZalpha_pUC19_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 24,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:lacZalpha_pUC19_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:lacZalpha_pUC19_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2985470"
+      },
+      "dcterms:title": "lacZ residues 7-60",
+      "sbol:displayId": "lacZalpha_pUC19_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:lacZalpha_pUC19_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:lacZalpha_pUC19_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 78,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:lacZalpha_pUC19_sequence"
+      },
+      "sbol:start": 25
+    },
+    {
+      "@id": "part:lacZalpha_pUC19_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "vector-encoded C-terminus",
+      "sbol:displayId": "lacZalpha_pUC19_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:lacZalpha_pUC19_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:lacZalpha_pUC19_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 107,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:lacZalpha_pUC19_sequence"
+      },
+      "sbol:start": 79
     },
     {
       "@id": "part:lacZalpha_pUC19_sequence",
