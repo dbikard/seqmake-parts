@@ -457,6 +457,42 @@ part:B0034_RBS a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "B0034_RBS" .
 
+part:BioBrick_prefix a sbol:Component ;
+    rdfs:label "BioBrick prefix" ;
+    dcterms:description "BioBrick standard (RFC 10) prefix placed upstream of a part, carrying EcoRI, NotI and XbaI sites." ;
+    dcterms:references pubmed:18410688 ;
+    dcterms:title "BioBrick prefix" ;
+    sbol:displayId "BioBrick_prefix" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:BioBrick_prefix_sequence ;
+    sbol:role so:0001954 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "BBa prefix",
+        "RFC10 prefix" ;
+    cat:category "cloning" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "BioBrick_prefix" .
+
+part:BioBrick_suffix a sbol:Component ;
+    rdfs:label "BioBrick suffix" ;
+    dcterms:description "BioBrick standard (RFC 10) suffix placed downstream of a part, carrying SpeI, NotI and PstI sites." ;
+    dcterms:references pubmed:18410688 ;
+    dcterms:title "BioBrick suffix" ;
+    sbol:displayId "BioBrick_suffix" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:BioBrick_suffix_sequence ;
+    sbol:role so:0001954 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "BBa suffix",
+        "RFC10 suffix" ;
+    cat:category "cloning" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "BioBrick_suffix" .
+
 part:BlastR a sbol:Component ;
     rdfs:label "BlastR" ;
     dcterms:description "BSD (blasticidin-S deaminase) is a 130-aa, zinc-dependent cytidine-deaminase-family enzyme from Aspergillus terreus that confers resistance to the antibiotic blasticidin S and is widely used as a d..." ;
@@ -3459,6 +3495,27 @@ part:TEF1 a sbol:Component ;
     cat:slug "TEF1" ;
     cat:sourceAccession "GenBank:KR232300" .
 
+part:TEV_site_ENLYFQS a sbol:Component ;
+    rdfs:label "TEV site (ENLYFQS)" ;
+    dcterms:description "Tobacco etch virus NIa protease cleavage site with Ser at P1' (ENLYFQ|S), a form found at native cleavage sites of the TEV polyprotein; TEV protease cleaves between Gln and Ser." ;
+    dcterms:references pubmed:12074568,
+        pubmed:3285343 ;
+    dcterms:title "TEV site (ENLYFQS)" ;
+    sbol:displayId "TEV_site_ENLYFQS" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TEV_site_ENLYFQS_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P04517> ;
+    skos:altLabel "ENLYFQ-S",
+        "ENLYFQS" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "TEV_site_ENLYFQS" ;
+    cat:sourceAccession "UniProt:P04517" .
+
 part:TRE3GV a sbol:Component ;
     rdfs:label "TRE3GV" ;
     dcterms:references pubmed:30427676 ;
@@ -3504,6 +3561,72 @@ part:TRP1 a sbol:Component ;
     cat:host "s_cerevisiae" ;
     cat:slug "TRP1" ;
     cat:sourceAccession "UniProt:P00912" .
+
+part:TetA_A a sbol:Component ;
+    rdfs:label "TetA(A)" ;
+    dcterms:description "Tetracycline efflux pump of class A, encoded by transposon Tn1721 (as on plasmid RP1); confers tetracycline resistance." ;
+    dcterms:references pubmed:1312499 ;
+    dcterms:title "TetA(A)" ;
+    sbol:displayId "TetA_A" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TetA_A_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/CAA43643.1> ;
+    skos:altLabel "Tn1721 tetA",
+        "class A tetracycline efflux pump",
+        "tetA(A)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "TetA_A" ;
+    cat:sourceAccession "NCBI:CAA43643.1" .
+
+part:TetA_B a sbol:Component ;
+    rdfs:label "TetA(B)" ;
+    dcterms:description "Tetracycline efflux pump of class B, encoded by transposon Tn10; confers tetracycline resistance." ;
+    dcterms:references pubmed:6298728 ;
+    dcterms:title "TetA(B)" ;
+    sbol:displayId "TetA_B" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TetA_B_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAB59094.1> ;
+    skos:altLabel "Tn10 tetA",
+        "class B tetracycline efflux pump",
+        "tetA(B)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "TetA_B" ;
+    cat:sourceAccession "NCBI:AAB59094.1" .
+
+part:TetR_A a sbol:Component ;
+    rdfs:label "TetR(A)" ;
+    dcterms:description "Tetracycline repressor of class A, encoded by transposon Tn1721 next to tetA(A); represses tetA(A) and its own gene until tetracycline binds." ;
+    dcterms:references pubmed:1312499 ;
+    dcterms:title "TetR(A)" ;
+    sbol:displayId "TetR_A" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TetR_A_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/CAA43642.1> ;
+    skos:altLabel "Tn1721 tetR",
+        "class A tet repressor",
+        "tetR(A)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "TetR_A" ;
+    cat:sourceAccession "NCBI:CAA43642.1" .
 
 part:Tn7L a sbol:Component ;
     rdfs:label "Tn7L" ;
@@ -3931,6 +4054,29 @@ part:bom_pET a sbol:Component ;
     cat:documented false ;
     cat:host "e_coli" ;
     cat:slug "bom_pET" .
+
+part:c-Myc_NLS a sbol:Component ;
+    rdfs:label "c-Myc NLS" ;
+    dcterms:description "Nuclear localization signal of human c-Myc, PAAKRVKLD; fused to proteins to target them to the nucleus." ;
+    dcterms:references pubmed:3054508 ;
+    dcterms:title "c-Myc NLS" ;
+    sbol:displayId "c-Myc_NLS" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:c-Myc_NLS_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P01106> ;
+    skos:altLabel "Myc NLS",
+        "c-Myc nuclear localization signal" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect",
+        "mammalian",
+        "plants",
+        "s_cerevisiae" ;
+    cat:slug "c-Myc_NLS" ;
+    cat:sourceAccession "UniProt:P01106" .
 
 part:cI a sbol:Component ;
     rdfs:label "cI" ;
@@ -7643,6 +7789,18 @@ part:BC2_tag_sequence a sbol:Sequence ;
     sbol:displayId "BC2_tag_sequence" ;
     sbol:elements "PDRKAAVSHWQQ" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:BioBrick_prefix_sequence a sbol:Sequence ;
+    sbol:displayId "BioBrick_prefix_sequence" ;
+    sbol:elements "GAATTCGCGGCCGCTTCTAGAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:BioBrick_suffix_sequence a sbol:Sequence ;
+    sbol:displayId "BioBrick_suffix_sequence" ;
+    sbol:elements "TACTAGTAGCGGCCGCTGCAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:BlastR_claim_function a cat:FunctionalClaim ;
@@ -18726,6 +18884,12 @@ part:TEV_site a sbol:Component ;
     cat:host "any" ;
     cat:slug "TEV_site" .
 
+part:TEV_site_ENLYFQS_sequence a sbol:Sequence ;
+    sbol:displayId "TEV_site_ENLYFQS_sequence" ;
+    sbol:elements "ENLYFQS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:TEV_site_claim_function a cat:FunctionalClaim ;
     rdfs:label "Engineered into a fusion-protein linker, ENLYFQG enables highly specific proteolytic release of the passenger from its tag by TEV protease" ;
     dcterms:references pubmed:8179197 ;
@@ -18966,6 +19130,18 @@ part:TetA a sbol:Component ;
     cat:slug "TetA" ;
     cat:sourceAccession "UniProt:P02981" .
 
+part:TetA_A_sequence a sbol:Sequence ;
+    sbol:displayId "TetA_A_sequence" ;
+    sbol:elements "MKPNRPLIVILSTVALDAVGIGLIMPVLPGLLRDLVHSNDVTAHYGILLALYALMQFACAPVLGALSDRFGRRPVLLVSLAGAAVDYAIMATAPFLWVLYIGRIVAGITGATGAVAGAYIADITDGDERARHFGFMSACFGFGMVAGPVLGGLMGGFSPHAPFFAAAALNGLNFLTGCFLLPESHKGERRPLRREALNPLASFRWARGMTVVAALMAVFFIMQLVGQVPAALWVIFGEDRFHWDATTIGISLAAFGILHSLAQAMITGPVAARLGERRALMLGMIADGTGYILLAFATRGWMAFPIMVLLASGGIGMPALQAMLSRQVDEERQGQLQGSLAALTSLTSIVGPLLFTAIYAASITTWNGWAWIAGAALYLLCLPALRRGLWSGAGQRADR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:TetA_B_sequence a sbol:Sequence ;
+    sbol:displayId "TetA_B_sequence" ;
+    sbol:elements "MNSSTKIALVITLLDAMGIGLIMPVLPTLLREFIASEDIANHFGVLLALYALMQVIFAPWLGKMSDRFGRRPVLLLSLIGASLDYLLLAFSSALWMLYLGRLLSGITGATGAVAASVIADTTSASQRVKWFGWLGASFGLGLIAGPIIGGFAGEISPHSPFFIAALLNIVTFLVVMFWFRETKNTRDNTDTEVGVETQSNSVYITLFKTMPILLIIYFSAQLIGQIPATVWVLFTENRFGWNSMMVGFSLAGLGLLHSVFQAFVAGRIATKWGEKTAVLLEFIADSSAFAFLAFISEGWLDFPVLILLAGGGIALPALQGVMSIQTKSHEQGALQGLLVSLTNATGVIGPLLFTVIYNHSLPIWDGWIWIIGLAFYCIIILLSMTFMLTPQAQGSKQETSA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:TetA_claim_function a cat:FunctionalClaim ;
     rdfs:label "Confers tetracycline resistance by active efflux (class C MFS antiporter)." ;
     dcterms:references pubmed:6307828 ;
@@ -18987,6 +19163,12 @@ part:TetA_claim_function_provenance a prov:Activity ;
 part:TetA_sequence a sbol:Sequence ;
     sbol:displayId "TetA_sequence" ;
     sbol:elements "MKSNNALIVILGTVTLDAVGIGLVMPVLPGLLRDIVHSDSIASHYGVLLALYALMQFLCAPVLGALSDRFGRRPVLLASLLGATIDYAIMATTPVLWILYAGRIVAGITGATGAVAGAYIADITDGEDRARHFGLMSACFGVGMVAGPVAGGLLGAISLHAPFLAAAVLNGLNLLLGCFLMQESHKGERRPMPLRAFNPVSSFRWARGMTIVAALMTVFFIMQLVGQVPAALWVIFGEDRFRWSATMIGLSLAVFGILHALAQAFVTGPATKRFGEKQAIIAGMAADALGYVLLAFATRGWMAFPIMILLASGGIGMPALQAMLSRQVDDDHQGQLQGSLAALTSLTSITGPLIVTAIYAASASTWNGLAWIVGAALYLVCLPALRRGAWSRATST" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:TetR_A_sequence a sbol:Sequence ;
+    sbol:displayId "TetR_A_sequence" ;
+    sbol:elements "MTKLQPNTVIRAALDLLNEVGVDGLTTRKLAERLGVQQPALYWHFRNKRALLDALAEAMLAENHTHSVPRADDDWRSFLIGNARSFRQALLAYRDGARIHAGTRPGAPQMETADAQLRFLCEAGFSAGDAVNALMTISYFTVGAVLEEQAGDSDAGERGGTVEQAPLSPLLRAAIDAFDEAGPDAAFEQGLAVIVDGLAKRRLVVRNVEGPRKGDD" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -20743,6 +20925,12 @@ part:bom_sequence a sbol:Sequence ;
     sbol:displayId "bom_sequence" ;
     sbol:elements "CCTGATGCGGTATTTTCTCCTTACGCATCTGTGCGGTATTTCACACCGCATATGGTGCACTCTCAGTACAATCTGCTCTGATGCCGCATAGTTAAGCCAGTATACACTCCGCTATCGCTACGTGACTGGGTCATGGCTGCG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:c-Myc_NLS_sequence a sbol:Sequence ;
+    sbol:displayId "c-Myc_NLS_sequence" ;
+    sbol:elements "PAAKRVKLD" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:cI857_feature_0 a sbol:SequenceFeature ;
