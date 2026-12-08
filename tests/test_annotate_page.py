@@ -136,3 +136,25 @@ def test_a_feature_across_the_origin_wraps(page):
     r = json.loads(page.annotate(rotated.encode(), "", True))
     ori = next(f for f in r["molecule"]["features"] if f["label"] == "pUC ori")
     assert ori["start"] > ori["end"] and len(ori["segments"]) == 2
+
+
+@engine
+def test_puc19_restriction_sites_are_its_single_cutters(page):
+    from Bio.Restriction import AllEnzymes, Analysis, RestrictionBatch
+    from Bio.Seq import Seq
+    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
+    sites = {d["enzyme"]: d for d in r["restriction_sites"]}
+    mcs = ["EcoRI", "SacI", "KpnI", "BamHI", "XbaI", "SalI", "PstI", "SphI", "HindIII"]
+    assert all(e in sites for e in mcs)
+    starts = [sites[e]["recognition_start"] for e in mcs]
+    assert starts == sorted(starts)                 # the MCS reads in order
+    seq = "".join(EXAMPLE.read_text().splitlines()[1:]).upper()
+    full = Analysis(RestrictionBatch([AllEnzymes.get(e) for e in sites]), Seq(seq), linear=False).full()
+    for e, d in sites.items():
+        span = seq[d["recognition_start"]:d["recognition_end"]] if d["recognition_end"] > d["recognition_start"] \
+            else seq[d["recognition_start"]:] + seq[:d["recognition_end"]]
+        if d["strand"] == -1:
+            span = str(Seq(span).reverse_complement())
+        assert re.fullmatch("".join(page._IUPAC_RE[c] for c in d["recognition_seq"]), span), e
+        if d["n_cuts"] == 1:
+            assert full[AllEnzymes.get(e)] == [d["cut_watson"] + 1], e
