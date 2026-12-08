@@ -1493,7 +1493,9 @@ part:LuxIA_terminator a sbol:Component ;
 part:MCS_pUC18_19 a sbol:Component ;
     rdfs:label "MCS (pUC18/19)" ;
     dcterms:description "The multiple cloning site of pUC18 and pUC19 (EcoRI to HindIII), read in frame within their lacZα; pUC18 carries it inverted." ;
-    dcterms:references pubmed:2985470 ;
+    dcterms:references pubmed:2985470,
+        pubmed:6295879,
+        pubmed:6323249 ;
     dcterms:title "MCS (pUC18/19)" ;
     sbol:displayId "MCS_pUC18_19" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -1507,6 +1509,7 @@ part:MCS_pUC18_19 a sbol:Component ;
         "pUC19 polylinker" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:MCS_pUC18_19_claim_origin ;
     cat:slug "MCS_pUC18_19" .
 
 part:NLS_nucleoplasmin a sbol:Component ;
@@ -11216,6 +11219,25 @@ part:MBP_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:MBP_sequence ;
     sbol:start 1 .
+
+part:MCS_pUC18_19_claim_origin a cat:FunctionalClaim ;
+    rdfs:label "The SphI and KpnI sites of the polylinker were added to the M13mp10/11 lac cloning region by oligonucleotide-directed mutagenesis" ;
+    dcterms:references pubmed:6323249 ;
+    prov:wasDerivedFrom pubmed:6323249 ;
+    prov:wasGeneratedBy part:MCS_pUC18_19_claim_origin_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"origin\": \"synthetic polylinker in the lac (lacZ\\u03b1) cloning region of the M13mp vectors; SphI and KpnI sites added to the M13mp10/11 cloning region, giving the M13mp18/19 polylinker carried by pUC18/19\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The restriction endonuclease cleavage sites for SphI and KpnI have been added to the lac cloning region of the phage vectors M13mp10 and M13mp11, using oligodeoxynucleotide-directed in vitro mutagenesis." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:MCS_pUC18_19_claim_origin_provenance a prov:Activity ;
+    cat:agent "annotate-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
 
 part:MCS_pUC18_19_sequence a sbol:Sequence ;
     sbol:displayId "MCS_pUC18_19_sequence" ;
