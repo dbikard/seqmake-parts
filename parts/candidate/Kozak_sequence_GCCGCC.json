@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "slug": "Kozak_sequence_GCCGCC",
+  "locus": "Kozak_sequence_G",
+  "id": "Kozak_sequence_G",
+  "description": "Vertebrate translation-initiation context around a start codon, positions -6 to +4 (GCCGCC ATG G): the consensus GCCRCCATGG with G at -3.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GCCGCCATGG",
+  "references": [
+    {
+      "authors": "Kozak M",
+      "title": "An analysis of 5'-noncoding sequences from 699 vertebrate messenger RNAs.",
+      "journal": "Nucleic Acids Res. 1987;15(20):8125-48",
+      "pubmed_id": "3313277",
+      "comment": "doi:10.1093/nar/15.20.8125"
+    },
+    {
+      "authors": "Kozak M",
+      "title": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
+      "journal": "J Mol Biol. 1987;196(4):947-50",
+      "pubmed_id": "3681984",
+      "comment": "doi:10.1016/0022-2836(87)90418-9"
+    }
+  ],
+  "features": [
+    {
+      "type": "RBS",
+      "start": 0,
+      "end": 10,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Kozak sequence (GCCGCC)"
+        ],
+        "note": [
+          "Vertebrate translation-initiation context around a start codon, positions -6 to +4 (GCCGCC ATG G): the consensus GCCRCCATGG with G at -3."
+        ],
+        "db_xref": [
+          "SO:0000139"
+        ],
+        "anchor": [
+          "start_codon:-6"
+        ],
+        "variant_of": [
+          "Kozak sequence"
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "Kozak 1987 (PMID 3313277), abstract: the vertebrate consensus (GCC)GCCA/GCCATGG; this part is its -6 to +4 span read with G at -3. A consensus, not bases taken from a deposited record."
+  },
+  "functional_claims": [
+    {
+      "id": "function",
+      "type": "function",
+      "label": "Optimal sequence context for translation initiation by eukaryotic ribosomes",
+      "value": {
+        "function": "translation initiation context",
+        "optimal_context": "(GCC)GCCRCCAUGG",
+        "this_part_matches": "GCCGCCATGG = gccRccATGG core with R=G at -3"
+      },
+      "confidence": "medium",
+      "source": {
+        "pmid": "3681984",
+        "doi": "10.1016/0022-2836(87)90418-9",
+        "section": "Abstract",
+        "quote": "the optimal context for initiation being (GCC)GCCA/GCCAUGG",
+        "quote_source": "primary"
+      },
+      "cross_checked": false,
+      "analysis_status": "pending",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "annotate-part",
+        "date": "2026-12-08"
+      }
+    },
+    {
+      "id": "caveat",
+      "type": "caveat",
+      "label": "This form has G at -3, while A is the most common -3 purine in vertebrate mRNAs",
+      "value": {
+        "base_at_minus3": "G",
+        "most_common_at_minus3": "A",
+        "note": "G is still a purine, so it satisfies the dominant -3 rule"
+      },
+      "confidence": "medium",
+      "source": {
+        "pmid": "3313277",
+        "doi": "10.1093/nar/15.20.8125",
+        "section": "Abstract",
+        "quote": "97% of vertebrate mRNAs have a purine, most often A, in that position.",
+        "quote_source": "primary"
+      },
+      "cross_checked": false,
+      "analysis_status": "pending",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "annotate-part",
+        "date": "2026-12-08"
+      }
+    }
+  ]
+}
