@@ -84,6 +84,9 @@ ALLOW_SHORT = {
     "araI2": "17 bp AraC half-site I2 (Dhiman & Schleif 2000); a half-site is this short",
     "araO2": "17 bp AraC operator O2, a single half-site (Schleif 2010); a half-site is this short",
     "SP6 promoter": "19 bp SP6 RNA polymerase promoter (Brown et al. 1986); a phage promoter is this short",
+    "Kozak sequence": "10 bp Kozak context, -6 to +4 around the start codon (Kozak 1987); anchored to a start codon",
+    "Kozak sequence (GCCGCC)": "10 bp Kozak context, -6 to +4 around the start codon (Kozak 1987); anchored to a start codon",
+    "Shine-Dalgarno sequence": "9 bp Shine-Dalgarno consensus (Chen et al. 1994); anchored to a start codon",
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {

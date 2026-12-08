@@ -14017,6 +14017,427 @@
       }
     },
     {
+      "@id": "part:Kozak_sequence",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Kozak_sequence_claim_mechanism"
+        },
+        {
+          "@id": "part:Kozak_sequence_claim_strength"
+        },
+        {
+          "@id": "part:Kozak_sequence_claim_mechanism_plus4"
+        },
+        {
+          "@id": "part:Kozak_sequence_claim_caveat_plus5_u"
+        },
+        {
+          "@id": "part:Kozak_sequence_claim_sequence_variant"
+        },
+        {
+          "@id": "part:Kozak_sequence_claim_sequence_variant_upstream_gcc"
+        },
+        {
+          "@id": "part:Kozak_sequence_claim_host_range"
+        },
+        {
+          "@id": "part:Kozak_sequence_claim_caveat_upstream_aug"
+        }
+      ],
+      "cat:slug": "Kozak_sequence",
+      "dcterms:description": "Vertebrate translation-initiation context around a start codon, positions -6 to +4 (GCCACC ATG G): the consensus GCCRCCATGG with A at -3, the most common purine there.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3313277"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3943125"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3681984"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9171361"
+        }
+      ],
+      "dcterms:title": "Kozak sequence",
+      "rdfs:label": "Kozak sequence",
+      "sbol:displayId": "Kozak_sequence",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Kozak_sequence_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000139"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Kozak",
+        "Kozak consensus",
+        "Kozak consensus sequence"
+      ]
+    },
+    {
+      "@id": "part:Kozak_sequence_GCCGCC",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Kozak_sequence_GCCGCC_claim_function"
+        },
+        {
+          "@id": "part:Kozak_sequence_GCCGCC_claim_caveat"
+        }
+      ],
+      "cat:slug": "Kozak_sequence_GCCGCC",
+      "dcterms:description": "Vertebrate translation-initiation context around a start codon, positions -6 to +4 (GCCGCC ATG G): the consensus GCCRCCATGG with G at -3.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3313277"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3681984"
+        }
+      ],
+      "dcterms:title": "Kozak sequence (GCCGCC)",
+      "rdfs:label": "Kozak sequence (GCCGCC)",
+      "sbol:displayId": "Kozak_sequence_GCCGCC",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Kozak_sequence_GCCGCC_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000139"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      }
+    },
+    {
+      "@id": "part:Kozak_sequence_GCCGCC_claim_caveat",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"base_at_minus3\": \"G\", \"most_common_at_minus3\": \"A\", \"note\": \"G is still a purine, so it satisfies the dominant -3 rule\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "97% of vertebrate mRNAs have a purine, most often A, in that position.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3313277"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3313277"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_GCCGCC_claim_caveat_provenance"
+      },
+      "rdfs:label": "This form has G at -3, while A is the most common -3 purine in vertebrate mRNAs"
+    },
+    {
+      "@id": "part:Kozak_sequence_GCCGCC_claim_caveat_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_GCCGCC_claim_function",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"function\": \"translation initiation context\", \"optimal_context\": \"(GCC)GCCRCCAUGG\", \"this_part_matches\": \"GCCGCCATGG = gccRccATGG core with R=G at -3\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "the optimal context for initiation being (GCC)GCCA/GCCAUGG",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3681984"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3681984"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_GCCGCC_claim_function_provenance"
+      },
+      "rdfs:label": "Optimal sequence context for translation initiation by eukaryotic ribosomes"
+    },
+    {
+      "@id": "part:Kozak_sequence_GCCGCC_claim_function_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_GCCGCC_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Kozak_sequence_GCCGCC_sequence",
+      "sbol:elements": "GCCGCCATGG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_caveat_plus5_u",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"design_consequence\": \"The +4 G is the first base of codon 2, so the coding sequence downstream must start codon 2 with G, and a GU dinucleotide at +4/+5 negates the benefit\", \"failure_context\": \"augGU (U at +5)\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Augmentation by G in position +4 failed only when it was combined with U in position +5, as in the sequence augGUA.",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9171361"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9171361"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_claim_caveat_plus5_u_provenance"
+      },
+      "rdfs:label": "The +4 G enhancement fails when U follows at +5 (augGUA)"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_caveat_plus5_u_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_caveat_upstream_aug",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "sources-pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"design_consequence\": \"Keep the 5' leader free of upstream ATGs, especially ones in a good context\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Single base substitutions around an upstream, out-of-frame ATG codon affect the efficiency with which it acts as a barrier to initiating at the downstream start site for preproinsulin.",
+      "cat:sourceSection": "Abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "design rule: keep the 5' leader free of upstream ATGs",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3943125"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3943125"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_claim_caveat_upstream_aug_provenance"
+      },
+      "rdfs:label": "An upstream out-of-frame ATG acts as a barrier to initiation at the intended start, and its own context sets how strong that barrier is"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_caveat_upstream_aug_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_host_range",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"basis\": \"Mutagenesis in mammalian cells (PMID 3681984); survey of 699 vertebrate mRNAs (PMID 3313277)\", \"not_established_here\": \"Other eukaryotic lineages, whose preferred initiation contexts were not tested in these sources\", \"organisms\": [\"mammalian cells\", \"vertebrates (consensus)\"]}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
+      "cat:sourceSection": "Title/Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3681984"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3681984"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_claim_host_range_provenance"
+      },
+      "rdfs:label": "Defined in and functional for vertebrate and mammalian translation"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_host_range_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"dominant_position\": \"-3 (purine)\", \"note\": \"With a pyrimidine at -3, translation becomes more sensitive to changes at -1, -2 and +4\", \"optimal_context\": \"ACCATGG\", \"secondary_positions\": [\"-1\", \"-2\", \"+4\"]}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "I have identified ACCATGG as the optimal sequence for initiation by eukaryotic ribosomes. ... A purine in position -3 (i.e., 3 nucleotides upstream from the ATG codon) has a dominant effect; when a pyrimidine replaces the purine in position -3, translation becomes more sensitive to changes in positions -1, -2, and +4.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3943125"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3943125"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_claim_mechanism_provenance"
+      },
+      "rdfs:label": "Flanking context modulates AUG recognition by scanning eukaryotic ribosomes; a purine at -3 is dominant"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_mechanism_plus4",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"assay\": \"primer-extension (toeprinting) assay of first- versus second-AUG selection\", \"effect\": \"G strongly augments selection of the AUG compared with A or C at +4\", \"position\": \"+4\", \"positions_without_effect\": [\"+5\", \"+6\"]}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Thus the primary sequence context that augments the recognition of AUG start codons does not appear generally to extend beyond G in position +4.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9171361"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9171361"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_claim_mechanism_plus4_provenance"
+      },
+      "rdfs:label": "G at +4 augments AUG selection; +5 and +6 generally have no effect"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_mechanism_plus4_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_sequence_variant",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_variant",
+      "cat:claimValue": "{\"consensus\": \"(GCC)GCCA/GCCATGG\", \"conservation\": \"97% of vertebrate mRNAs carry a purine at -3, most often A\", \"survey_size\": 699, \"this_part\": \"GCCACCATGG (-6 to +4, A at -3)\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "(GCC) GCCA/GCCATGG emerges as the consensus sequence for initiation of translation in vertebrates. The most highly conserved position in that motif is the purine in position -3 (three nucleotides upstream from the ATG codon); 97% of vertebrate mRNAs have a purine, most often A, in that position.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3313277"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3313277"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_claim_sequence_variant_provenance"
+      },
+      "rdfs:label": "Vertebrate consensus (GCC)GCCRCCATGG; this part is its -6 to +4 core with R = A"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_sequence_variant_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_sequence_variant_upstream_gcc",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_variant",
+      "cat:claimValue": "{\"extended_form\": \"(GCC)GCCA/GCCAUGG\", \"relation\": \"This part contains the -6 to +4 span. The extended form adds the upstream GCC (-9 to -7).\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The analysis of a new set of mutants now reveals that sequences slightly farther upstream are also influential, the optimal context for initiation being (GCC)GCCA/GCCAUGG.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3681984"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3681984"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_claim_sequence_variant_upstream_gcc_provenance"
+      },
+      "rdfs:label": "Nucleotides upstream of -3 also contribute; the optimal context is (GCC)GCCA/GCCAUGG"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_sequence_variant_upstream_gcc_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_strength",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "sources-pending",
+      "cat:claimType": "strength",
+      "cat:claimValue": "{\"direction\": \"optimal context gives the highest yield\", \"range_fold\": 20, \"readout\": \"proinsulin yield from a cloned preproinsulin gene\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Mutations within that sequence modulate the yield of proinsulin over a 20-fold range.",
+      "cat:sourceSection": "Abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "strength slot: how much the context changes expression (about 20-fold)",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3943125"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3943125"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Kozak_sequence_claim_strength_provenance"
+      },
+      "rdfs:label": "Single-base changes in the initiation context alter protein yield over about a 20-fold range"
+    },
+    {
+      "@id": "part:Kozak_sequence_claim_strength_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Kozak_sequence_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Kozak_sequence_sequence",
+      "sbol:elements": "GCCACCATGG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:L3S1P13",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -25811,6 +26232,151 @@
       "sbol:elements": "MNIKKFAKQATVLTFTTALLAGGATQAFAKETNQKPYKETYGISHITRHDMLQIPEQQKNEKYQVPEFDSSTIKNISSAKGLDVWDSWPLQNADGTVANYHGYHIVFALAGDPKNADDTSIYMFYQKVGETSIDSWKNAGRVFKDSDKFDANDSILKDQTQEWSGSATFTSDGKIRLFYTDFSGKHYGKQTLTTAQVNVSASDSSLNINGVEDYKSIFDGDGKTYQNVQQFIDEGNYSSGDNHTLRDPHYVEDKGHKYLVFEANTGTEDGYQGEESLFNKAYYGKSTSFFRQESQKLLQSDKKRTAELANGALGMIELNDDYTLKKVMKPLIASNTVTDEIERANVFKMNGKWYLFTDSRGSKMTIDGITSNDIYMLGYVSNSLTGPYKPLNKTGLVLKMDLDPNDVTFTYSHFAVPQAKGNNVVITSYMTNRGFYADKQSTFAPSFLLNIKGKKTSVVKDSILEQGQLTVNK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Shine-Dalgarno_sequence",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Shine-Dalgarno_sequence_claim_mechanism"
+        },
+        {
+          "@id": "part:Shine-Dalgarno_sequence_claim_origin"
+        },
+        {
+          "@id": "part:Shine-Dalgarno_sequence_claim_placement"
+        }
+      ],
+      "cat:slug": "Shine-Dalgarno_sequence",
+      "dcterms:description": "Bacterial Shine-Dalgarno consensus TAAGGAGGT, the polypurine stretch of an mRNA leader that pairs with the 3' end of 16S rRNA, a few bases upstream of the start codon.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7528374"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:4598299"
+        }
+      ],
+      "dcterms:title": "Shine-Dalgarno sequence",
+      "rdfs:label": "Shine-Dalgarno sequence",
+      "sbol:displayId": "Shine-Dalgarno_sequence",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Shine-Dalgarno_sequence_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000139"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "SD sequence",
+        "Shine-Dalgarno",
+        "SD"
+      ]
+    },
+    {
+      "@id": "part:Shine-Dalgarno_sequence_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mechanism\": \"mRNA-rRNA base pairing\", \"organism\": \"Escherichia coli\", \"partner\": \"3' end of 16S rRNA (A-C-C-U-C-C-U-U-A-OH)\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The sequence A-C-C-U-C-C could recognize a conserved sequence found in the ribosome binding sites of various coliphage mRNAs; it may thus be involved in the formation of the mRNA.30S subunit complex.",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:4598299"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:4598299"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Shine-Dalgarno_sequence_claim_mechanism_provenance"
+      },
+      "rdfs:label": "Base-pairs with the 3'-terminal sequence of 16S rRNA to form the mRNA-30S initiation complex"
+    },
+    {
+      "@id": "part:Shine-Dalgarno_sequence_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Shine-Dalgarno_sequence_claim_origin",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "origin",
+      "cat:claimValue": "{\"consensus\": \"UAAGGAGGU\", \"note\": \"Most natural ribosome binding sites contain only part of the full 9-nt consensus\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The prokaryotic mRNA ribosome binding site (RBS) usually contains part or all of a polypurine domain UAAGGAGGU known as the Shine-Dalgarno (SD) sequence found just 5' to the translation initiation codon.",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7528374"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:7528374"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Shine-Dalgarno_sequence_claim_origin_provenance"
+      },
+      "rdfs:label": "Consensus polypurine SD domain UAAGGAGGU; natural RBSs carry part or all of it"
+    },
+    {
+      "@id": "part:Shine-Dalgarno_sequence_claim_origin_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Shine-Dalgarno_sequence_claim_placement",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "sources-pending",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"host\": \"Escherichia coli\", \"note\": \"'Aligned spacing' is defined relative to the 16S rRNA 3' end; the definition was not checked in the full text\", \"optimal_aligned_spacing_nt\": 5, \"reporter\": \"chloramphenicol acetyltransferase\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Measurements of protein expression demonstrated an optimal aligned spacing of 5 nt for both series.",
+      "cat:sourceSection": "Abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "design rule: the spacing to the start codon that gives the most expression",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7528374"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:7528374"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Shine-Dalgarno_sequence_claim_placement_provenance"
+      },
+      "rdfs:label": "Optimal aligned SD-to-start-codon spacing of 5 nt in E. coli"
+    },
+    {
+      "@id": "part:Shine-Dalgarno_sequence_claim_placement_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Shine-Dalgarno_sequence_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Shine-Dalgarno_sequence_sequence",
+      "sbol:elements": "TAAGGAGGT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
