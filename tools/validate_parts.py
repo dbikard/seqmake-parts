@@ -21,6 +21,7 @@ from so_terms import so_for  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "part.schema.json"
 CLAIM_TYPES = ROOT / "schema" / "claim_types.json"
+HOSTS = ROOT / "schema" / "hosts.json"
 
 
 def _claim_vocab() -> tuple[set[str], set[str]]:
@@ -174,6 +175,23 @@ def _claim_type_problems(name: str, data: dict) -> list[str]:
     return out
 
 
+def host_vocab() -> dict[str, dict]:
+    """The host vocabulary (``schema/hosts.json``): id -> {label, broader, definition}."""
+    return json.loads(HOSTS.read_text(encoding="utf-8"))["hosts"]
+
+
+def _host_problems(name: str, data: dict, vocab: dict[str, dict]) -> list[str]:
+    """``hosts`` is optional; when present, every value is in ``schema/hosts.json``
+    and ``any`` (organism-independent) stands alone."""
+    hosts = data.get("hosts")
+    if hosts is None:
+        return []
+    out = [f"{name}: host {h!r} is not in schema/hosts.json" for h in hosts if h not in vocab]
+    if "any" in hosts and len(hosts) > 1:
+        out.append(f"{name}: host 'any' (organism-independent) is listed with other hosts")
+    return out
+
+
 def _coordinate_problems(name: str, data: dict) -> list[str]:
     """Every feature must lie within the sequence: 0 <= start < end <= len(seq).
     The JSON Schema can bound start/end individually but can't compare them or
@@ -196,6 +214,7 @@ def _coordinate_problems(name: str, data: dict) -> list[str]:
 
 def problems() -> list[str]:
     validator = Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8")))
+    hosts = host_vocab()
     out: list[str] = []
     for d in (ROOT / "parts" / "validated", ROOT / "parts" / "candidate"):
         for jf in sorted(d.glob("*.json")):
@@ -213,6 +232,7 @@ def problems() -> list[str]:
             out.extend(_claim_verification_problems(jf.name, data))
             out.extend(_claim_type_problems(jf.name, data))
             out.extend(_so_coverage_problems(jf.name, data))
+            out.extend(_host_problems(jf.name, data, hosts))
             md = jf.with_suffix(".md")
             is_validated = d.name == "validated"
             if is_validated:
@@ -235,6 +255,12 @@ def main() -> None:
             print("  ", p)
         sys.exit(1)
     print(f"part JSON validation passed ({n} files clean).")
+    no_hosts = sorted(jf.stem for jf in (ROOT / "parts").glob("*/*.json")
+                      if "hosts" not in json.loads(jf.read_text(encoding="utf-8")))
+    if no_hosts:
+        # Optional field: reported, not failed (the site's Organism filter misses them).
+        print(f"note: {len(no_hosts)} part(s) carry no 'hosts' "
+              f"(schema/hosts.json): {', '.join(no_hosts)}")
 
 
 if __name__ == "__main__":

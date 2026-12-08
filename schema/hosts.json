@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-09",
+  "$comment": "Controlled vocabulary for a part's optional top-level 'hosts' field: the organisms or host groups the part is meant to work in. Kept small so it can serve as a browse filter. A part lists every group it is used in (a broad-host-range origin that also replicates in E. coli lists both 'e_coli' and 'bacteria'). 'broader' names the group a value narrows: a filter on a group also returns the parts listed under its narrower values (Bacteria returns E. coli parts; E. coli does not return parts listed only under Bacteria). validate_parts.py enforces the vocabulary; build_catalog.py projects it into catalog.json and index.json and the site uses it as the Organism filter.",
+  "hosts": {
+    "bacteria": {
+      "label": "Bacteria",
+      "broader": null,
+      "definition": "Works in bacteria other than, or beyond, E. coli: broad-host-range replicons and their markers, Gram-positive, Pseudomonas, Agrobacterium or Streptomyces parts, the bacterial Shine-Dalgarno consensus."
+    },
+    "e_coli": {
+      "label": "E. coli",
+      "broader": "bacteria",
+      "definition": "Works in Escherichia coli (and close enterobacteria): E. coli promoters, RBSs, terminators, ColE1-type and other narrow-host origins, markers selected in E. coli."
+    },
+    "yeast": {
+      "label": "Yeast",
+      "broader": null,
+      "definition": "Works across yeasts (S. cerevisiae and others, e.g. Pichia, S. pombe): heterologous markers selected in yeasts."
+    },
+    "s_cerevisiae": {
+      "label": "S. cerevisiae",
+      "broader": "yeast",
+      "definition": "Works in the budding yeast Saccharomyces cerevisiae: its promoters, terminators, CEN/ARS and 2-micron replicons, auxotrophic markers."
+    },
+    "mammalian": {
+      "label": "Mammalian cells",
+      "broader": null,
+      "definition": "Works in mammalian cells: mammalian and mammalian-virus promoters, polyA signals and introns, the vertebrate Kozak context, retroviral, lentiviral and AAV vector elements, markers selected in mammalian cells."
+    },
+    "insect": {
+      "label": "Insect cells",
+      "broader": null,
+      "definition": "Works in insect cells: baculovirus promoters, insect transposon ends."
+    },
+    "plants": {
+      "label": "Plants",
+      "broader": null,
+      "definition": "Works in plant cells: plant and plant-virus promoters and terminators, T-DNA borders, markers selected in plants."
+    },
+    "in_vitro": {
+      "label": "In vitro",
+      "broader": null,
+      "definition": "Used outside cells: phage RNA polymerase promoters for in vitro transcription, Gateway BP/LR sites, lambda cos for in vitro packaging."
+    },
+    "any": {
+      "label": "Organism-independent",
+      "broader": null,
+      "definition": "Works in any organism it is put in: protein tags, cleavage sites, reporters and enzymes stored as protein (the coding sequence is chosen for the host), recombinase and meganuclease sites, cloning sites."
+    }
+  }
+}

@@ -156,6 +156,24 @@ SO_EXPLICIT: dict[str, str] = {
     "SO:0000342": "site_specific_recombination_target_region",
     "SO:0000425": "five_prime_LTR",
     "SO:0000426": "three_prime_LTR",
+    # Checked on EBI OLS4 on 2026-12-09: the specific terms of the parts whose
+    # GenBank key alone (misc_feature, regulatory/other, repeat_region) would
+    # say too little.
+    "SO:0000243": "internal_ribosome_entry_site",
+    "SO:0002047": "transcription_pause_site",
+    "SO:0000436": "ARS",
+    "SO:0000848": "LTR_component",
+    "SO:0000422": "U5_LTR_region",
+    "SO:0000423": "R_LTR_region",
+    "SO:0000424": "U3_LTR_region",
+    "SO:0000388": "RRE_RNA",
+    "SO:0000435": "RR_tract",
+    "SO:0000715": "RNA_motif",
+    "SO:0001954": "restriction_enzyme_region",
+    "SO:0000420": "five_prime_terminal_inverted_repeat",
+    "SO:0000421": "three_prime_terminal_inverted_repeat",
+    "SO:0001979": "RNA_stability_element",
+    "SO:0000684": "nuclease_sensitive_site",
 }
 
 # The qualifiers that type a feature beyond its key (so_for reads them).

@@ -114,7 +114,8 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
                    source_accession: str = "",
                    regulated_by: list[str] | None = None,
                    collections: list[str] | None = None,
-                   typing: dict[str, list[str]] | None = None) -> dict:
+                   typing: dict[str, list[str]] | None = None,
+                   hosts: list[str] | None = None) -> dict:
     """A schema-valid canonical-record dict with only the main feature filled in.
 
     ``sequence`` must come from a cited source (never from memory); the
@@ -144,7 +145,7 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
         q["regulated_by"] = list(regulated_by)
     if collections:
         q["collection"] = list(collections)
-    return {
+    data = {
         "schema_version": SCHEMA_VERSION,
         "slug": slug,
         "locus": slug[:16] or "part",
@@ -167,6 +168,11 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
         },
         "functional_claims": [],
     }
+    if hosts:   # optional: the organisms it is meant to work in (schema/hosts.json)
+        data = {**{k: v for k, v in data.items() if k not in ("provenance", "functional_claims")},
+                "hosts": list(hosts), "provenance": data["provenance"],
+                "functional_claims": data["functional_claims"]}
+    return data
 
 
 def main() -> None:
@@ -189,6 +195,10 @@ def main() -> None:
                     help="UniProt:Pxxxxx / NCBI:... for a coding part")
     ap.add_argument("--regulated-by", action="append", default=[])
     ap.add_argument("--collection", action="append", default=[])
+    ap.add_argument("--host", action="append", default=[],
+                    help="an organism or host group the part is meant to work in, repeatable, "
+                         "from schema/hosts.json (e_coli, bacteria, s_cerevisiae, yeast, "
+                         "mammalian, insect, plants, in_vitro, any)")
     ap.add_argument("--qualifier", action="append", default=[], metavar="KEY=VALUE",
                     help="a typing qualifier of the main feature, repeatable: "
                          f"{', '.join(TYPING_QUALIFIERS)} (e.g. regulatory_class=enhancer, "
@@ -221,7 +231,7 @@ def main() -> None:
     data = build_skeleton(
         args.name, args.type, seq, synonyms=args.synonym, note=args.note,
         source_accession=args.source_accession, regulated_by=args.regulated_by,
-        collections=args.collection, typing=typing)
+        collections=args.collection, typing=typing, hosts=args.host)
     if source:
         data["provenance"]["sequence_source"] = source
     if args.pmid:
