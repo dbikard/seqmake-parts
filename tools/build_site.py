@@ -31,7 +31,8 @@ import shutil
 from urllib.parse import urlencode
 from pathlib import Path
 
-from build_catalog import build_molecule_json  # the real widget contract
+from build_catalog import build_molecule_json, load_hosts  # the real widget contract
+from part_categories import CATEGORIES, category_for, category_label, chip_label
 
 ROOT = Path(__file__).resolve().parent.parent
 # The production SPA template (a copy of the proposals/site-redesign prototype; production
@@ -39,18 +40,24 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "site_templates" / "index.html"
 WIDGET = ROOT / "docs" / "assets" / "seqmake-part-view.js"
 FILES_SRC = ROOT / "docs" / "parts" / "files"   # build_catalog.py emits the downloads here
-TYPE_LABEL = {
-    "promoter": "Promoter", "ribosome_entry_site": "RBS", "RBS": "RBS", "operator": "Operator",
-    "CDS": "CDS", "polypeptide_domain": "Protein domain", "protein_domain": "Protein domain",
-    "terminator": "Terminator", "origin_of_replication": "Origin", "rep_origin": "Origin",
-    "oriT": "oriT", "protein_binding_site": "Binding site", "protein_bind": "Binding site",
-    "ncRNA": "ncRNA", "misc_RNA": "ncRNA", "sequence_feature": "Feature", "misc_feature": "Feature",
-}
 E = html.escape
 
 
-def tlabel(t: str) -> str:
-    return TYPE_LABEL.get(t, t or "")
+def _category(part: dict) -> str | None:
+    """The part's browse category (tools/part_categories.py): the manifest's
+    ``category``, or derived from its SO term and feature key."""
+    return part.get("category") or category_for(part.get("so_term"), part.get("feature_type"))
+
+
+def tlabel(part: dict) -> str:
+    """The short type chip of a part: specific where its SO term says more than
+    its category (IRES, polyA signal, oriT), else the category's singular."""
+    return chip_label(part.get("so_term"), _category(part), part.get("so_name"))
+
+
+def cat_var(cat: str | None) -> str:
+    """The CSS colour variable of a category (defined in the site template)."""
+    return f"var(--c-cat-{cat or 'other'})"
 
 
 # ---------------------------------------------------------------- part page
@@ -224,8 +231,10 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
                 '<span class="seal">≡</span>Sourced</span>' if part.get("sourced") else
                 '<span class="badge cand" title="No public source yet known to carry this exact sequence">'
                 '<span class="seal"></span>Unsourced</span>')
+    hosts = load_hosts()
+    host_lbl = ", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts)
     meta = "".join(f"<span>{E(x)}</span>" for x in (
-        tlabel(part.get("feature_type")), part.get("so_term") or "", length_lbl,
+        tlabel(part), part.get("so_term") or "", length_lbl,
         "protein" if kind == "protein" else "dsDNA", part.get("source_accession") or "",
         f"{len(part.get('references', []) or [])} refs") if x)
 
@@ -249,7 +258,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     refs_html = (f'<div class="dsec">References</div>' + "".join(_ref_html(r) for r in refs)) if refs else ""
     uni = part.get("uniprot_import", {}).get("accession") if isinstance(part.get("uniprot_import"), dict) else None
     desc = part.get("description") or ""
-    cvar = f"var(--c-{part.get('feature_type','misc_feature')})"
+    cvar = cat_var(_category(part))
     return f"""<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -266,12 +275,12 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
 <section class="detail" id="detail">
   <div class="dwrap" style="--type:{cvar}">
     <a class="backbtn" href="../../">← Back to catalog</a>
-    <div class="dtop"><span class="typechip">{E(tlabel(part.get('feature_type')))}</span>{status}{srcbadge}</div>
+    <div class="dtop"><span class="typechip">{E(tlabel(part))}</span>{status}{srcbadge}</div>
     <h1 class="dt">{E(name)}</h1>
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
     {_mol_mount(mol)}
-    {syn}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
+    {syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
     {_source_html(part)}
     {claims_html}{refs_html}
     <div class="dsec">Get this part</div>
@@ -310,6 +319,7 @@ def index_data(parts: list[dict]) -> dict:
         fcs = p.get("functional_claims", []) or []
         out.append({
             "name": p["name"], "slug": p["slug"], "type": p.get("feature_type"),
+            "cat": _category(p), "chip": tlabel(p), "hosts": p.get("hosts") or [],
             "so_name": p.get("so_name"), "so_term": p.get("so_term"), "kind": p.get("kind"),
             "status": p.get("status"), "documented": bool(p.get("documented")),
             "len": p.get("length"), "aa": p.get("protein_length_aa"),
@@ -340,6 +350,7 @@ def build_index_html(template_html: str, manifest: dict, css_href: str) -> tuple
             "n_documented": "n_documented", "n_sourced": "n_sourced",
             "n_claims": "n_functional_claims"}.items()},
         "types": _types_list(manifest),
+        "hosts": _hosts_list(manifest),
         "collections": manifest.get("collections", []),
         "parts": index_data(manifest["parts"]),
     }
@@ -368,15 +379,40 @@ def build_index_html(template_html: str, manifest: dict, css_href: str) -> tuple
 
 
 def _types_list(manifest: dict) -> list[dict]:
+    """The browse facet: one entry per display category (tools/part_categories.py),
+    in the categories' order, with part counts. ``type`` is the category id the
+    SPA filters on and ``label`` its plural name."""
+    order = {c: i for i, c in enumerate(CATEGORIES)}
     types: dict[str, dict] = {}
     for p in manifest["parts"]:
-        t = p.get("feature_type")
-        e = types.setdefault(t, {"type": t, "so_name": p.get("so_name"),
-                                 "so_term": p.get("so_term"), "total": 0, "validated": 0})
+        c = _category(p)
+        e = types.setdefault(c, {"type": c, "label": category_label(c, p.get("so_name")),
+                                 "total": 0, "validated": 0})
         e["total"] += 1
         if p.get("status") == "validated":
             e["validated"] += 1
-    return sorted(types.values(), key=lambda e: -e["total"])
+    return sorted(types.values(), key=lambda e: (order.get(e["type"], len(order)), e["label"]))
+
+
+def _hosts_list(manifest: dict) -> list[dict]:
+    """The Organism facet: the host vocabulary (schema/hosts.json) in its order,
+    each with its broader group and the number of parts it returns (its own and
+    its narrower values'), values no part uses left out."""
+    vocab = load_hosts()
+
+    def within(h: str, top: str) -> bool:   # h is top or narrower than top
+        while h:
+            if h == top:
+                return True
+            h = (vocab.get(h) or {}).get("broader")
+        return False
+
+    out = []
+    for hid, h in vocab.items():
+        n = sum(any(within(x, hid) for x in (p.get("hosts") or [])) for p in manifest["parts"])
+        if n:
+            out.append({"id": hid, "label": h["label"], "broader": h.get("broader"), "total": n})
+    return out
 
 
 def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
@@ -401,7 +437,7 @@ def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
 <body>
 {_masthead()}
 <section class="detail" id="detail" data-slug="{E(slug)}">
-  <div class="dwrap" style="--type:var(--c-misc_feature)">
+  <div class="dwrap" style="--type:var(--c-cat-other)">
     <a class="backbtn" href="../../">← Back to catalog</a>
     <div class="dtop"><span class="badge cand"><span class="seal"></span>Retired {E(entry['retired'])}</span></div>
     <h1 class="dt">{E(name)}</h1>

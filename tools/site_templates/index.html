@@ -21,6 +21,12 @@
   --c-protein_bind:#A86A1F; --c-protein_binding_site:#A86A1F;
   --c-ncRNA:#B24E6B; --c-misc_feature:#7C7464; --c-sequence_feature:#7C7464;
   --c-misc_RNA:#B24E6B; --c-oriT:#9A4070;
+  /* per-category hues (tools/part_categories.py ids) */
+  --c-cat-promoter:#B5471F; --c-cat-operator:#7A4FA0; --c-cat-translation:#B0822B;
+  --c-cat-cds:#3B6B4A; --c-cat-protein_tag_domain:#2E7D7A; --c-cat-terminator:#3A5A93;
+  --c-cat-origin:#3E4FA0; --c-cat-recombination:#A86A1F; --c-cat-binding:#8C6A3F;
+  --c-cat-viral:#9A4070; --c-cat-mobile_end:#5E7A2E; --c-cat-cloning:#6B6B8A;
+  --c-cat-rna:#B24E6B; --c-cat-intron:#7A5A6A; --c-cat-other:#7C7464;
   --bg:var(--paper); --fg:var(--ink); --card:var(--panel);
   --font-display:"Fraunces",Georgia,serif;
   --font-ui:"Hanken Grotesk",system-ui,sans-serif;
@@ -38,6 +44,11 @@ html[data-theme="dark"]{
   --c-protein_bind:#E0AE6A; --c-protein_binding_site:#E0AE6A;
   --c-ncRNA:#E58AA3; --c-misc_feature:#A89E88; --c-sequence_feature:#A89E88;
   --c-misc_RNA:#E58AA3;
+  --c-cat-promoter:#E0875A; --c-cat-operator:#B79AD8; --c-cat-translation:#D9AE5A;
+  --c-cat-cds:#7FB58E; --c-cat-protein_tag_domain:#6FCFC9; --c-cat-terminator:#86A6E0;
+  --c-cat-origin:#8E9CE8; --c-cat-recombination:#E0AE6A; --c-cat-binding:#C9A87A;
+  --c-cat-viral:#DE8FB6; --c-cat-mobile_end:#A9C77A; --c-cat-cloning:#A8A8C8;
+  --c-cat-rna:#E58AA3; --c-cat-intron:#C8A0B4; --c-cat-other:#A89E88;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -515,8 +526,12 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
   <!-- facet rail -->
   <aside class="rail" id="rail">
     <div class="facetgroup">
-      <h2>Browse by type</h2>
+      <h2>Browse by category</h2>
       <div id="typeFacets"></div>
+    </div>
+    <div class="facetgroup" id="hostGroup">
+      <h2>Organism</h2>
+      <div id="hostFacets"></div>
     </div>
     <div class="facetgroup">
       <h2>Curation</h2>
@@ -697,16 +712,16 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 /* ===================================================== data + helpers */
 const DATA = window.CATALOG;
 const PARTS = DATA.parts;
-const TYPES = DATA.types;
-const TYPE_LABEL = {
-  promoter:"Promoter", ribosome_entry_site:"RBS", RBS:"RBS", operator:"Operator",
-  CDS:"CDS", polypeptide_domain:"Protein domain", protein_domain:"Protein domain",
-  terminator:"Terminator", origin_of_replication:"Origin", rep_origin:"Origin",
-  oriT:"oriT", protein_binding_site:"Binding site", protein_bind:"Binding site",
-  ncRNA:"ncRNA", misc_RNA:"ncRNA", sequence_feature:"Feature", misc_feature:"Feature",
-};
-const tlabel = t => TYPE_LABEL[t] || t;
-const cvar = t => `var(--c-${t})`;
+const TYPES = DATA.types;            // browse categories: {type: id, label, total, validated}
+const HOSTS = DATA.hosts || [];      // organism vocabulary: {id, label, broader, total}
+const CAT_LABEL = Object.fromEntries(TYPES.map(t=>[t.type,t.label]));
+const HOST = Object.fromEntries(HOSTS.map(h=>[h.id,h]));
+const clabel = c => CAT_LABEL[c] || c;           // a category's plural name (facet, chips)
+const tlabel = p => p.chip || clabel(p.cat);      // a part's short type chip
+const cvar = c => `var(--c-cat-${c||"other"})`;
+const hlabel = h => (HOST[h]||{}).label || h;
+// a part listed under h is returned by a filter on top when h is top or narrower
+const hostWithin = (h,top) => { for(let x=h,i=0;x&&i<8;x=(HOST[x]||{}).broader,i++){ if(x===top) return true; } return false; };
 const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SIZE_BUCKETS = [
   {id:"xs",label:"≤ 50",test:p=>p.len!=null&&p.len<=50},
@@ -721,7 +736,7 @@ const USE_LABEL={low:"low usefulness",medium:"medium usefulness",high:"high usef
 const state = {
   q:"",            // free-text (quick filter + palette feed grid)
   types:new Set(), status:new Set(), kind:new Set(),
-  knowledge:new Set(), size:new Set(), cols:new Set(),
+  knowledge:new Set(), size:new Set(), cols:new Set(), hosts:new Set(),
   sort:"rel", view:"grid",
 };
 
@@ -731,7 +746,7 @@ function writeHash(){
   if(state.q) p.set("q",state.q);
   const enc=(k,set)=>{if(set.size)p.set(k,[...set].join(","));};
   enc("type",state.types);enc("status",state.status);enc("kind",state.kind);
-  enc("k",state.knowledge);enc("size",state.size);enc("col",state.cols);
+  enc("k",state.knowledge);enc("size",state.size);enc("col",state.cols);enc("host",state.hosts);
   if(state.sort!=="rel")p.set("sort",state.sort);
   if(state.view!=="grid")p.set("view",state.view);
   const s=p.toString();
@@ -742,7 +757,7 @@ function readHash(){
   state.q=p.get("q")||"";
   const dec=(k,set)=>{const v=p.get(k);if(v)v.split(",").forEach(x=>set.add(x));};
   dec("type",state.types);dec("status",state.status);dec("kind",state.kind);
-  dec("k",state.knowledge);dec("size",state.size);dec("col",state.cols);
+  dec("k",state.knowledge);dec("size",state.size);dec("col",state.cols);dec("host",state.hosts);
   state.sort=p.get("sort")||"rel";state.view=p.get("view")||"grid";
 }
 
@@ -752,7 +767,7 @@ function score(p,q){
   const ql=q.toLowerCase(), toks=ql.split(/\s+/).filter(Boolean);
   let s=0;
   const name=p.name.toLowerCase(), slug=p.slug.toLowerCase();
-  const hay=[p.desc,...(p.syn||[]),...(p.tf||[]),...(p.regs||[]),p.acc,p.uniprot||"",tlabel(p.type),p.so_name||""].join(" ").toLowerCase();
+  const hay=[p.desc,...(p.syn||[]),...(p.tf||[]),...(p.regs||[]),p.acc,p.uniprot||"",tlabel(p),clabel(p.cat),...(p.hosts||[]).map(hlabel),p.so_name||""].join(" ").toLowerCase();
   for(const t of toks){
     if(name===t) s+=120;
     else if(name.startsWith(t)) s+=70;
@@ -769,7 +784,8 @@ function score(p,q){
 
 /* ===================================================== filtering */
 function passFacets(p){
-  if(state.types.size && !state.types.has(p.type)) return false;
+  if(state.types.size && !state.types.has(p.cat)) return false;
+  if(state.hosts.size && ![...state.hosts].some(top=>(p.hosts||[]).some(h=>hostWithin(h,top)))) return false;
   if(state.status.size && !state.status.has(p.status)) return false;
   if(state.kind.size && !state.kind.has(p.kind)) return false;
   if(state.size.size && !SIZE_BUCKETS.some(b=>state.size.has(b.id)&&b.test(p))) return false;
@@ -812,11 +828,11 @@ function cardHTML(p,i){
     :`<span class="badge cand"><span class="seal"></span>Candidate</span>`;
   const src=p.src?"":`<span class="srcmark" title="No public source is yet known to carry this exact sequence">○ unsourced</span>`;
   const claim=p.nclaims?`<span class="claimpill" title="Functional claims, each with source, confidence + usefulness">◆ ${p.nclaims} sourced</span>`:"";
-  return `<a class="card" href="#" data-slug="${p.slug}" style="--type:${cvar(p.type)};animation-delay:${Math.min(i*22,360)}ms">
+  return `<a class="card" href="#" data-slug="${p.slug}" style="--type:${cvar(p.cat)};animation-delay:${Math.min(i*22,360)}ms">
     <div class="tape"></div>
     <div class="body">
       <div class="cardtop">
-        <span class="typechip">${esc(tlabel(p.type))}</span>
+        <span class="typechip">${esc(tlabel(p))}</span>
         <span class="kindmark">${p.kind==="protein"?"⬡ protein":"⊟ ds-DNA"}</span>
       </div>
       <h3>${esc(p.name)}</h3>
@@ -831,7 +847,7 @@ function cardHTML(p,i){
 function tableHTML(rows){
   const body=rows.map(p=>`<tr data-slug="${p.slug}">
     <td><span class="tname">${esc(p.name)}</span></td>
-    <td><span class="typechip" style="--type:${cvar(p.type)}">${esc(tlabel(p.type))}</span></td>
+    <td><span class="typechip" style="--type:${cvar(p.cat)}">${esc(tlabel(p))}</span></td>
     <td class="tlen">${p.len!=null?p.len+(p.kind==="protein"?" aa":" bp"):"—"}</td>
     <td>${p.status==="validated"?'<span class="badge val"><span class="seal">✓</span>Validated</span>':'<span class="badge cand"><span class="seal"></span>Candidate</span>'}</td>
     <td>${p.nclaims||"—"}</td>
@@ -864,7 +880,8 @@ function renderChips(){
   const add=(kind,set,k,lbl)=>{[...set].forEach(v=>out.push(
     `<span class="chip"><span class="k">${kind}</span>${esc(lbl?lbl(v):v)}<span class="x" data-rm="${k}" data-v="${esc(v)}">✕</span></span>`));};
   if(state.q) out.push(`<span class="chip"><span class="k">search</span>“${esc(state.q)}”<span class="x" data-rm="q">✕</span></span>`);
-  add("type",state.types,"type",tlabel);
+  add("category",state.types,"type",clabel);
+  add("organism",state.hosts,"host",hlabel);
   add("status",state.status,"status");
   add("molecule",state.kind,"kind");
   add("size",state.size,"size",id=>(SIZE_BUCKETS.find(b=>b.id===id)||{}).label||id);
@@ -888,10 +905,17 @@ function buildRail(){
   // types
   const tf=document.getElementById("typeFacets");tf.innerHTML="";
   TYPES.forEach(t=>{
-    tf.appendChild(facetRow({dot:cvar(t.type),name:tlabel(t.type),
+    tf.appendChild(facetRow({dot:cvar(t.type),name:t.label,
       count:`${t.validated?t.validated+"✓ ":""}${t.total}`,
       active:state.types.has(t.type),
       onclick:()=>toggle(state.types,t.type)}));
+  });
+  // organism (a group also returns its narrower values' parts: Bacteria returns E. coli parts)
+  const hf=document.getElementById("hostFacets");hf.innerHTML="";
+  if(!HOSTS.length){document.getElementById("hostGroup").style.display="none";}
+  HOSTS.forEach(h=>{
+    hf.appendChild(facetRow({checkbox:true,name:(h.broader?"↳ ":"")+h.label,count:h.total,
+      active:state.hosts.has(h.id),onclick:()=>toggle(state.hosts,h.id)}));
   });
   // status
   const sf=document.getElementById("statusFacets");sf.innerHTML="";
@@ -933,7 +957,7 @@ function toggle(set,v){set.has(v)?set.delete(v):set.add(v);buildRail();renderRes
 function buildRibbon(){
   const m=DATA.meta;
   const stats=[[m.n_parts,"parts"],[m.n_sourced,"sequences traced to a source"],
-    [m.n_validated,"curated · validated"],[m.n_claims,"sourced claims"],[TYPES.length,"part types"]];
+    [m.n_validated,"curated · validated"],[m.n_claims,"sourced claims"],[TYPES.length,"categories"]];
   document.getElementById("ribbon").innerHTML=stats.map(([n,l])=>
     `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 }
@@ -961,7 +985,8 @@ const PRESETS=[
   {l:"Validated promoters",fn:()=>{state.types=new Set(["promoter"]);state.status=new Set(["validated"]);}},
   {l:"Inducible / TF-regulated",fn:()=>{state.knowledge=new Set(["regulated"]);}},
   {l:"Selection markers",fn:()=>{pinput.value="resistance";}},
-  {l:"Origins of replication",fn:()=>{state.types=new Set(["rep_origin"]);}},
+  {l:"Origins of replication",fn:()=>{state.types=new Set(["origin"]);}},
+  {l:"Mammalian expression parts",fn:()=>{state.hosts=new Set(["mammalian"]);}},
   {l:"Has functional claims",fn:()=>{state.knowledge=new Set(["claims"]);}},
 ];
 function openPalette(){
@@ -994,14 +1019,14 @@ function runPalette(q){
                :`<div class="pgroup">Suggested — curated & claim-rich</div>`;
   box.innerHTML=head+pHits.map((p,i)=>{
     const why=(p.syn||[]).find(s=>q&&s.toLowerCase().includes(q.toLowerCase()));
-    const meta=why?("alias: "+why):(p.desc||((p.tf&&p.tf.length)?("regulated by "+p.tf.join(", ")):tlabel(p.type)));
+    const meta=why?("alias: "+why):(p.desc||((p.tf&&p.tf.length)?("regulated by "+p.tf.join(", ")):tlabel(p)));
     return `<a class="presult${i===0?" active":""}" href="#" data-slug="${p.slug}" data-i="${i}">
-      <span class="pdot" style="background:${cvar(p.type)}"></span>
+      <span class="pdot" style="background:${cvar(p.cat)}"></span>
       <span style="min-width:0">
         <span class="pname">${hl(p.name,q)}</span>
         <div class="pmeta">${esc(meta).slice(0,80)}</div>
       </span>
-      <span class="ptype">${esc(tlabel(p.type))} · ${p.len!=null?p.len+(p.kind==="protein"?"aa":"bp"):""}</span>
+      <span class="ptype">${esc(tlabel(p))} · ${p.len!=null?p.len+(p.kind==="protein"?"aa":"bp"):""}</span>
     </a>`;
   }).join("");
 }
@@ -1048,7 +1073,7 @@ function openPart(slug,push){
   const base=`https://dbikard.github.io/seqmake-parts/parts/${p.slug}/`;
   const gh=`https://github.com/dbikard/seqmake-parts/blob/main/parts/${p.status==="validated"?"validated":"candidate"}/${p.slug}.json`;
   const len=p.len!=null?p.len+(p.kind==="protein"?" aa":" bp"):"—";
-  const meta=[`<span>${esc(tlabel(p.type))}</span>`,p.so_term?`<span>${esc(p.so_term)}</span>`:"",
+  const meta=[`<span>${esc(tlabel(p))}</span>`,p.so_term?`<span>${esc(p.so_term)}</span>`:"",
     `<span>${len}</span>`,`<span>${p.kind==="protein"?"protein":"dsDNA"}</span>`,
     p.acc?`<span>${esc(p.acc)}</span>`:"",`<span>${p.nrefs||0} refs</span>`].filter(Boolean).join("");
   const status=p.status==="validated"?'<span class="badge val"><span class="seal">✓</span>Validated</span>':'<span class="badge cand"><span class="seal"></span>Candidate</span>';
@@ -1063,9 +1088,9 @@ function openPart(slug,push){
         const link=u?` <a href="${esc(u)}" target="_blank" rel="noopener">${r.pmid?("PMID "+esc(r.pmid)):"link"}</a>`:"";
         return `<div class="refitem"><span class="rt">${esc(r.title||"")}</span>${r.authors?" — "+esc(r.authors):""}${r.journal?" · "+esc(r.journal):""}${link}</div>`;
       }).join("")}`:"";
-  detail.innerHTML=`<div class="dwrap" style="--type:${cvar(p.type)}">
+  detail.innerHTML=`<div class="dwrap" style="--type:${cvar(p.cat)}">
     <button class="backbtn" id="dback">← Back to catalog</button>
-    <div class="dtop"><span class="typechip">${esc(tlabel(p.type))}</span>${status}</div>
+    <div class="dtop"><span class="typechip">${esc(tlabel(p))}</span>${status}</div>
     <h1 class="dt">${esc(p.name)}</h1>
     <div class="dmeta">${meta}</div>
     ${p.desc?`<p class="dlede">${esc(p.desc)}</p>`:""}
@@ -1118,11 +1143,11 @@ document.addEventListener("click",e=>{
   if(rm){
     const k=rm.dataset.rm,v=rm.dataset.v;
     if(k==="q"){state.q="";document.getElementById("quickFilter").value="";}
-    else{({type:state.types,status:state.status,kind:state.kind,k:state.knowledge,size:state.size,col:state.cols})[k]?.delete(v);}
+    else{({type:state.types,status:state.status,kind:state.kind,k:state.knowledge,size:state.size,col:state.cols,host:state.hosts})[k]?.delete(v);}
     buildRail();renderResults();return;
   }
   if(e.target.id==="clearAll"){
-    state.q="";["types","status","kind","knowledge","size","cols"].forEach(s=>state[s].clear());
+    state.q="";["types","status","kind","knowledge","size","cols","hosts"].forEach(s=>state[s].clear());
     document.getElementById("quickFilter").value="";buildRail();renderResults();return;
   }
 });

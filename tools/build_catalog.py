@@ -22,6 +22,7 @@ from pathlib import Path
 from Bio import SeqIO
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from part_categories import CATEGORIES, category_for  # noqa: E402
 from part_json import is_sourced  # noqa: E402
 from so_terms import SO_NAMES, so_for  # noqa: E402
 
@@ -69,6 +70,8 @@ COLLECTIONS_FILE = ROOT / "collections.json"
 # Retired parts: a part's IRI is permanent, so a part taken out of the catalog
 # is listed here, and tools/build_site.py serves a page at its old address.
 RETIRED_FILE = ROOT / "retired.json"
+# The host vocabulary of a part's optional ``hosts`` field (schema/hosts.json).
+HOSTS_FILE = ROOT / "schema" / "hosts.json"
 REPO_URL = "https://github.com/dbikard/seqmake-parts"
 SITE_URL = "https://dbikard.github.io/seqmake-parts"   # GitHub Pages: bytes served here
 BASE_IRI = "https://w3id.org/seqmake/parts"            # stable, host-independent IRIs
@@ -159,6 +162,11 @@ def parse_part(gb_path: Path) -> dict | None:
     md_path = gb_path.with_suffix(".md")
     documented = md_path.exists()
     main_so_id, main_so_name = _so_term(main)
+    # The organisms the part is meant to work in live in the canonical JSON only
+    # (the .gb has no place for them).
+    json_path = gb_path.with_suffix(".json")
+    hosts = (json.loads(json_path.read_text(encoding="utf-8")).get("hosts") or []) \
+        if json_path.exists() else []
     return {
         "name": name,
         "slug": gb_path.stem,
@@ -167,6 +175,9 @@ def parse_part(gb_path: Path) -> dict | None:
         "source_accession": source_accession,
         "so_term": main_so_id,
         "so_name": main_so_name,
+        # The browse shelf (tools/part_categories.py), derived from the SO term.
+        "category": category_for(main_so_id, main.type),
+        "hosts": list(hosts),
         "synonyms": list(q.get("synonym", [])),
         # Collection membership is self-declared on the part's main feature
         # (one /collection per family it belongs to); prose comes from
@@ -622,7 +633,7 @@ _TYPE_DISPLAY: list[tuple[str, str]] = [
     ("SO:0000057", "Operators"),
     ("SO:0000139", "Ribosome binding sites"),
     ("SO:0000316", "Coding sequences"),
-    ("SO:0000417", "Protein domains"),
+    ("SO:0000417", "Protein tags and domains"),
     ("SO:0000141", "Terminators"),
     ("SO:0000296", "Origins of replication"),
     ("SO:0000724", "Origins of transfer (oriT)"),
@@ -872,9 +883,32 @@ def retired_entries(retired: dict) -> list[dict]:
             for slug, m in sorted(retired.items())]
 
 
+def categories_summary(parts: list[dict]) -> list[dict]:
+    """The display categories (tools/part_categories.py) in order, with counts."""
+    out = []
+    for cid, (label, _chip) in CATEGORIES.items():
+        n = sum(p.get("category") == cid for p in parts)
+        if n:
+            out.append({"id": cid, "label": label, "n_parts": n})
+    return out
+
+
+def load_hosts() -> dict[str, dict]:
+    """The host vocabulary: id -> {label, broader, definition}."""
+    return json.loads(HOSTS_FILE.read_text(encoding="utf-8"))["hosts"]
+
+
+def hosts_summary(parts: list[dict]) -> list[dict]:
+    """The host vocabulary in its file order: id, label, broader group, and the
+    number of parts listing the value itself."""
+    return [{"id": hid, "label": h["label"], "broader": h.get("broader"),
+             "n_parts": sum(hid in (p.get("hosts") or []) for p in parts)}
+            for hid, h in load_hosts().items()]
+
+
 def build_agent_index(manifest: dict) -> dict:
     """A compact, one-line-per-part discovery index for agents -- enough to FIND
-    and filter (slug, name, synonyms, type, SO role, status, claim count,
+    and filter (slug, name, synonyms, type, SO role, category, hosts, status, claim count,
     cognate TFs), not the full detail. An agent narrows here, then fetches each
     part's ``record`` (canonical JSON) or the whole ``catalog`` for sub-features,
     functional claims, and references. Projected from the manifest, so it can
@@ -888,10 +922,13 @@ def build_agent_index(manifest: dict) -> dict:
             "kind": p["kind"],
             "so_term": p["so_term"],
             "so_name": p["so_name"],
+            "category": p.get("category"),
             "status": p["status"],
             "sourced": p["sourced"],
             "n_claims": len(p.get("functional_claims", [])),
         }
+        if p.get("hosts"):
+            entry["hosts"] = p["hosts"]
         if p.get("synonyms"):
             entry["synonyms"] = p["synonyms"]
         if p.get("regulated_by"):
@@ -931,6 +968,8 @@ def build_agent_index(manifest: dict) -> dict:
         "collections": [
             {"id": c["id"], "name": c["name"], "n_parts": c["n_parts"]}
             for c in manifest["collections"]],
+        "categories": manifest.get("categories", []),
+        "hosts": manifest.get("hosts", []),
         "retired": [{"slug": r["slug"], "name": r["name"], "replaced_by": r["replaced_by"]}
                     for r in manifest.get("retired", [])],
     }
@@ -1034,7 +1073,8 @@ candidate) carrying {n['n_functional_claims']} functional claims.
 ## For agents: where to start
 
 1. Discovery index -- one compact line per part (slug, name, synonyms, type, SO
-   role, status, sourced, claim count, cognate TFs). Narrow here first:
+   role, category, hosts, status, sourced, claim count, cognate TFs). Narrow
+   here first:
      {BASE_IRI}/index.json
 2. Full manifest -- every part with its sub-features, functional claims, and
    references (no nucleotide sequence; large):
@@ -1052,6 +1092,16 @@ candidate) carrying {n['n_functional_claims']} functional claims.
      {REPO_URL}/blob/main/QUERIES.md
 7. Part-record JSON Schema:
      {BASE_IRI}/schema/part.schema.json
+
+## Category and hosts
+
+`category` is a browse shelf derived from the part's SO term (promoter,
+translation, cds, protein_tag_domain, terminator, origin, viral, ...). `hosts`
+lists the organisms or host groups the part is meant to work in, from a small
+vocabulary (e_coli, bacteria, s_cerevisiae, yeast, mammalian, insect, plants,
+in_vitro, any = organism-independent); the top-level `hosts` list gives each
+value's label and broader group (e_coli narrows bacteria). A part lists every
+group it is used in.
 
 ## How to read a functional claim
 
@@ -1152,6 +1202,8 @@ def main() -> None:
              "n_validated": sum(p["status"] == "validated" for p in ms),
              "members": [p["slug"] for p in sorted(ms, key=lambda x: x["name"].lower())]}
             for cid, ms in sorted(collections.items())],
+        "categories": categories_summary(parts),
+        "hosts": hosts_summary(parts),
         "retired": retired_entries(load_retired()),
     }
     (ROOT / "catalog.json").write_text(json.dumps(manifest, indent=2) + "\n",
