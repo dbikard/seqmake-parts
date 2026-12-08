@@ -139,8 +139,16 @@ def test_a_feature_across_the_origin_wraps(page):
     assert ori["start"] > ori["end"] and len(ori["segments"]) == 2
 
 
+_IUPAC_RE = {"A": "A", "C": "C", "G": "G", "T": "T", "R": "[AG]", "Y": "[CT]", "S": "[CG]",
+             "W": "[AT]", "K": "[GT]", "M": "[AC]", "B": "[CGT]", "D": "[AGT]", "H": "[ACT]",
+             "V": "[ACG]", "N": "[ACGT]"}
+
+
 @engine
 def test_puc19_restriction_sites(page):
+    """The page passes seqmake's scan (the app's sites) to the widget, less
+    enzymes with too many sites; each recognition span real, cuts as Biopython
+    places them."""
     from Bio.Restriction import AllEnzymes, Analysis, RestrictionBatch
     from Bio.Seq import Seq
     r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
@@ -155,6 +163,8 @@ def test_puc19_restriction_sites(page):
     starts = [unique[e]["recognition_start"] for e in mcs]
     assert starts == sorted(starts)                 # the MCS reads in order
     assert len(by) > len(unique)                    # multi-site enzymes are passed too
+    assert "BsaI" in by and "MspJI" not in by       # MspJI cuts 471 times: not passed
+    assert all(len(v) <= page.MAX_SITES_PER_ENZYME for v in by.values())
     seq = "".join(EXAMPLE.read_text().splitlines()[1:]).upper()
     full = Analysis(RestrictionBatch([AllEnzymes.get(e) for e in by]), Seq(seq), linear=False).full()
     for e, v in by.items():
@@ -164,9 +174,11 @@ def test_puc19_restriction_sites(page):
                 else seq[d["recognition_start"]:] + seq[:d["recognition_end"]]
             if d["strand"] == -1:
                 span = str(Seq(span).reverse_complement())
-            assert re.fullmatch("".join(page._IUPAC_RE[c] for c in d["recognition_seq"]), span), e
+            assert re.fullmatch("".join(_IUPAC_RE[c] for c in d["recognition_seq"]), span), e
         if not enz.cut_twice():
-            assert sorted(d["cut_watson"] + 1 for d in v) == sorted(full[enz]), e
+            # as sets: Biopython lists a cut twice when a degenerate site gives
+            # the same position on both strands (MspJI, FspEI, AbaSI)
+            assert {d["cut_watson"] + 1 for d in v} == set(full[enz]), e
 
 
 @engine

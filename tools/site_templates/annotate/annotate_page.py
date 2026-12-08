@@ -191,71 +191,24 @@ def parts_table(rec: SeqRecord) -> list[dict]:
     return rows
 
 
-_IUPAC_RE = {"A": "A", "C": "C", "G": "G", "T": "T", "R": "[AG]", "Y": "[CT]", "S": "[CG]",
-             "W": "[AT]", "K": "[GT]", "M": "[AC]", "B": "[CGT]", "D": "[AGT]", "H": "[ACT]",
-             "V": "[ACG]", "N": "[ACGT]"}
-_ENZYMES = None
-
-
-def _neb_enzymes():
-    """The enzymes NEB supplies (seqmake's set for the page) whose site can
-    place a cut, compiled once."""
-    global _ENZYMES
-    if _ENZYMES is None:
-        from Bio.Restriction import AllEnzymes
-        _ENZYMES = []
-        for e in sorted((e for e in AllEnzymes if "N" in e.suppl), key=str):
-            site = str(e.site)
-            # leave out sites too degenerate to place a cut: the modification-
-            # dependent enzymes (MspJI CNNR, FspEI CC, AbaSI C, LpnPI CCDG) and
-            # CviKI-1 (RGCY, a site every ~64 bp); a two-fold base counts half
-            if sum(c in "ACGT" for c in site) + 0.5 * sum(c in "RYSWKM" for c in site) < 4:
-                continue
-            fwd = re.compile("(?=(" + "".join(_IUPAC_RE[c] for c in site) + "))")
-            rc = str(Seq(site).reverse_complement())
-            rev = None if rc == site else re.compile(
-                "(?=(" + "".join(_IUPAC_RE[c] for c in rc) + "))")
-            _ENZYMES.append((e, site, fwd, rev))
-    return _ENZYMES
+# An enzyme with more sites than this is not passed to the viewer. It could
+# only ever be drawn by picking it by name, and the enzymes that cut DNA only
+# when modified (AbaSI, MspJI, FspEI: one site every 2-16 bp) would make most
+# of the payload, about 2 MB for a 10 kb plasmid instead of 0.5 MB.
+MAX_SITES_PER_ENZYME = 100
 
 
 def restriction_sites(rec: SeqRecord) -> list[dict]:
-    """Every site of every NEB enzyme in the record, in the shape the part-view
-    widget takes (its restrictionSites option): 0-based half-open recognition
-    spans (end < start across the origin), each cut as the index of the base
-    just after it, and n_cuts the enzyme's number of sites in the record (the
-    widget opens on the enzymes with one). On a linear record a site whose
-    cut falls outside the sequence is left out."""
-    seq = str(rec.seq).upper()
-    n = len(seq)
-    circular = rec.annotations.get("topology") == "circular"
-    out = []
-    for e, site, fwd, rev in _neb_enzymes():
-        L = len(site)
-        hay = seq + seq[:L - 1] if circular else seq
-        hits = [(m.start(), 1) for m in fwd.finditer(hay) if m.start() < n]
-        if rev is not None:
-            hits += [(m.start(), -1) for m in rev.finditer(hay) if m.start() < n]
-        sites = []
-        for s, strand in hits:
-            if strand == 1:
-                cw, cc = s + e.fst5, s + e.fst5 - e.ovhg
-            else:
-                cw, cc = s + L - (e.fst5 - e.ovhg), s + L - e.fst5
-            if not circular and not (0 < cw < n and 0 < cc < n):
-                continue
-            sites.append({
-                "enzyme": str(e), "recognition_start": s,
-                "recognition_end": (s + L) % n if circular else s + L,
-                "recognition_seq": site, "strand": strand,
-                "cut_watson": cw % n if circular else cw, "cut_crick": cc % n if circular else cc,
-                "overhang_type": "5prime" if e.is_5overhang() else "3prime" if e.is_3overhang() else "blunt",
-            })
-        for d in sites:
-            d["n_cuts"] = len(sites)
-        out += sites
-    out.sort(key=lambda d: (d["recognition_start"], d["enzyme"]))
-    return out
+    """The NEB enzymes' sites from seqmake's own scan, so the page shows the
+    sites the seqmake app shows, less the enzymes with more than
+    MAX_SITES_PER_ENZYME sites. The shape is the part-view widget's
+    restrictionSites option: 0-based recognition spans, the cuts, and n_cuts,
+    the enzyme's number of sites (the widget opens on the enzymes with one)."""
+    from dataclasses import asdict
+    from seqmake.annotate.restriction_scan import get_neb_enzymes, scan_restriction_sites
+    topology = "circular" if rec.annotations.get("topology") == "circular" else "linear"
+    hits = scan_restriction_sites(str(rec.seq).upper(), get_neb_enzymes(), topology)
+    return [asdict(h) for h in hits if h.n_cuts <= MAX_SITES_PER_ENZYME]
 
 
 def for_download(rec: SeqRecord) -> SeqRecord:
