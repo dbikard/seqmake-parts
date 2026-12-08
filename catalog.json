@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 340,
+  "n_parts": 343,
   "n_validated": 80,
-  "n_candidate": 260,
+  "n_candidate": 263,
   "n_documented": 80,
-  "n_sourced": 333,
-  "n_functional_claims": 406,
+  "n_sourced": 336,
+  "n_functional_claims": 419,
   "parts": [
     {
       "name": "186 attB",
@@ -14409,6 +14409,379 @@
       }
     },
     {
+      "name": "Kozak sequence",
+      "slug": "Kozak_sequence",
+      "feature_type": "RBS",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000139",
+      "so_name": "ribosome_entry_site",
+      "synonyms": [
+        "Kozak",
+        "Kozak consensus",
+        "Kozak consensus sequence"
+      ],
+      "collections": [],
+      "description": "Vertebrate translation-initiation context around a start codon, positions -6 to +4 (GCCACC ATG G): the consensus GCCRCCATGG with A at -3, the most common purine there.",
+      "length": 10,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Kozak M",
+          "title": "An analysis of 5'-noncoding sequences from 699 vertebrate messenger RNAs.",
+          "journal": "Nucleic Acids Res. 1987;15(20):8125-48",
+          "pmid": "3313277",
+          "doi": "10.1093/nar/15.20.8125",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3313277/"
+        },
+        {
+          "authors": "Kozak M",
+          "title": "Point mutations define a sequence flanking the AUG initiator codon that modulates translation by eukaryotic ribosomes.",
+          "journal": "Cell. 1986;44(2):283-92",
+          "pmid": "3943125",
+          "doi": "10.1016/0092-8674(86)90762-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3943125/"
+        },
+        {
+          "authors": "Kozak M",
+          "title": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
+          "journal": "J Mol Biol. 1987;196(4):947-50",
+          "pmid": "3681984",
+          "doi": "10.1016/0022-2836(87)90418-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3681984/"
+        },
+        {
+          "authors": "Kozak M",
+          "title": "Recognition of AUG and alternative initiator codons is augmented by G in position +4 but is not generally affected by the nucleotides in positions +5 and +6.",
+          "journal": "EMBO J. 1997;16(9):2482-92",
+          "pmid": "9171361",
+          "doi": "10.1093/emboj/16.9.2482",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9171361/"
+        }
+      ],
+      "main_citations": [],
+      "sourced": true,
+      "sequence_source": "Kozak 1987 (PMID 3313277), abstract: the vertebrate consensus (GCC)GCCA/GCCATGG; this part is its -6 to +4 span read with A at -3. A consensus, not bases taken from a deposited record.",
+      "functional_claims": [
+        {
+          "id": "mechanism",
+          "type": "mechanism",
+          "label": "Flanking context modulates AUG recognition by scanning eukaryotic ribosomes; a purine at -3 is dominant",
+          "value": {
+            "optimal_context": "ACCATGG",
+            "dominant_position": "-3 (purine)",
+            "secondary_positions": [
+              "-1",
+              "-2",
+              "+4"
+            ],
+            "note": "With a pyrimidine at -3, translation becomes more sensitive to changes at -1, -2 and +4"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "3943125",
+            "doi": "10.1016/0092-8674(86)90762-2",
+            "section": "Abstract",
+            "quote": "I have identified ACCATGG as the optimal sequence for initiation by eukaryotic ribosomes. ... A purine in position -3 (i.e., 3 nucleotides upstream from the ATG codon) has a dominant effect; when a pyrimidine replaces the purine in position -3, translation becomes more sensitive to changes in positions -1, -2, and +4.",
+            "quote_source": "primary"
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "strength",
+          "type": "strength",
+          "label": "Single-base changes in the initiation context alter protein yield over about a 20-fold range",
+          "value": {
+            "range_fold": 20,
+            "readout": "proinsulin yield from a cloned preproinsulin gene",
+            "direction": "optimal context gives the highest yield"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "3943125",
+            "doi": "10.1016/0092-8674(86)90762-2",
+            "section": "Abstract",
+            "quote": "Mutations within that sequence modulate the yield of proinsulin over a 20-fold range."
+          },
+          "cross_checked": false,
+          "analysis_status": "sources-pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "strength slot: how much the context changes expression (about 20-fold)"
+        },
+        {
+          "id": "mechanism_plus4",
+          "type": "mechanism",
+          "label": "G at +4 augments AUG selection; +5 and +6 generally have no effect",
+          "value": {
+            "position": "+4",
+            "effect": "G strongly augments selection of the AUG compared with A or C at +4",
+            "positions_without_effect": [
+              "+5",
+              "+6"
+            ],
+            "assay": "primer-extension (toeprinting) assay of first- versus second-AUG selection"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "9171361",
+            "doi": "10.1093/emboj/16.9.2482",
+            "section": "Abstract",
+            "quote": "Thus the primary sequence context that augments the recognition of AUG start codons does not appear generally to extend beyond G in position +4.",
+            "quote_source": "primary"
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "caveat_plus5_u",
+          "type": "caveat",
+          "label": "The +4 G enhancement fails when U follows at +5 (augGUA)",
+          "value": {
+            "failure_context": "augGU (U at +5)",
+            "design_consequence": "The +4 G is the first base of codon 2, so the coding sequence downstream must start codon 2 with G, and a GU dinucleotide at +4/+5 negates the benefit"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "9171361",
+            "doi": "10.1093/emboj/16.9.2482",
+            "section": "Abstract",
+            "quote": "Augmentation by G in position +4 failed only when it was combined with U in position +5, as in the sequence augGUA."
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "sequence_variant",
+          "type": "sequence_variant",
+          "label": "Vertebrate consensus (GCC)GCCRCCATGG; this part is its -6 to +4 core with R = A",
+          "value": {
+            "consensus": "(GCC)GCCA/GCCATGG",
+            "this_part": "GCCACCATGG (-6 to +4, A at -3)",
+            "conservation": "97% of vertebrate mRNAs carry a purine at -3, most often A",
+            "survey_size": 699
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "3313277",
+            "doi": "10.1093/nar/15.20.8125",
+            "section": "Abstract",
+            "quote": "(GCC) GCCA/GCCATGG emerges as the consensus sequence for initiation of translation in vertebrates. The most highly conserved position in that motif is the purine in position -3 (three nucleotides upstream from the ATG codon); 97% of vertebrate mRNAs have a purine, most often A, in that position.",
+            "quote_source": "primary"
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "sequence_variant_upstream_gcc",
+          "type": "sequence_variant",
+          "label": "Nucleotides upstream of -3 also contribute; the optimal context is (GCC)GCCA/GCCAUGG",
+          "value": {
+            "extended_form": "(GCC)GCCA/GCCAUGG",
+            "relation": "This part contains the -6 to +4 span. The extended form adds the upstream GCC (-9 to -7)."
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "3681984",
+            "doi": "10.1016/0022-2836(87)90418-9",
+            "section": "Abstract",
+            "quote": "The analysis of a new set of mutants now reveals that sequences slightly farther upstream are also influential, the optimal context for initiation being (GCC)GCCA/GCCAUGG.",
+            "quote_source": "primary"
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "host_range",
+          "type": "host_range",
+          "label": "Defined in and functional for vertebrate and mammalian translation",
+          "value": {
+            "organisms": [
+              "mammalian cells",
+              "vertebrates (consensus)"
+            ],
+            "basis": "Mutagenesis in mammalian cells (PMID 3681984); survey of 699 vertebrate mRNAs (PMID 3313277)",
+            "not_established_here": "Other eukaryotic lineages, whose preferred initiation contexts were not tested in these sources"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "3681984",
+            "doi": "10.1016/0022-2836(87)90418-9",
+            "section": "Title/Abstract",
+            "quote": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells."
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "caveat_upstream_aug",
+          "type": "caveat",
+          "label": "An upstream out-of-frame ATG acts as a barrier to initiation at the intended start, and its own context sets how strong that barrier is",
+          "value": {
+            "design_consequence": "Keep the 5' leader free of upstream ATGs, especially ones in a good context"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "3943125",
+            "doi": "10.1016/0092-8674(86)90762-2",
+            "section": "Abstract",
+            "quote": "Single base substitutions around an upstream, out-of-frame ATG codon affect the efficiency with which it acts as a barrier to initiating at the downstream start site for preproinsulin."
+          },
+          "cross_checked": false,
+          "analysis_status": "sources-pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "design rule: keep the 5' leader free of upstream ATGs"
+        }
+      ]
+    },
+    {
+      "name": "Kozak sequence (GCCGCC)",
+      "slug": "Kozak_sequence_GCCGCC",
+      "feature_type": "RBS",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000139",
+      "so_name": "ribosome_entry_site",
+      "synonyms": [],
+      "collections": [],
+      "description": "Vertebrate translation-initiation context around a start codon, positions -6 to +4 (GCCGCC ATG G): the consensus GCCRCCATGG with G at -3.",
+      "length": 10,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Kozak M",
+          "title": "An analysis of 5'-noncoding sequences from 699 vertebrate messenger RNAs.",
+          "journal": "Nucleic Acids Res. 1987;15(20):8125-48",
+          "pmid": "3313277",
+          "doi": "10.1093/nar/15.20.8125",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3313277/"
+        },
+        {
+          "authors": "Kozak M",
+          "title": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
+          "journal": "J Mol Biol. 1987;196(4):947-50",
+          "pmid": "3681984",
+          "doi": "10.1016/0022-2836(87)90418-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3681984/"
+        }
+      ],
+      "main_citations": [],
+      "sourced": true,
+      "sequence_source": "Kozak 1987 (PMID 3313277), abstract: the vertebrate consensus (GCC)GCCA/GCCATGG; this part is its -6 to +4 span read with G at -3. A consensus, not bases taken from a deposited record.",
+      "functional_claims": [
+        {
+          "id": "function",
+          "type": "function",
+          "label": "Optimal sequence context for translation initiation by eukaryotic ribosomes",
+          "value": {
+            "function": "translation initiation context",
+            "optimal_context": "(GCC)GCCRCCAUGG",
+            "this_part_matches": "GCCGCCATGG = gccRccATGG core with R=G at -3"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "3681984",
+            "doi": "10.1016/0022-2836(87)90418-9",
+            "section": "Abstract",
+            "quote": "the optimal context for initiation being (GCC)GCCA/GCCAUGG",
+            "quote_source": "primary"
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "caveat",
+          "type": "caveat",
+          "label": "This form has G at -3, while A is the most common -3 purine in vertebrate mRNAs",
+          "value": {
+            "base_at_minus3": "G",
+            "most_common_at_minus3": "A",
+            "note": "G is still a purine, so it satisfies the dominant -3 rule"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "3313277",
+            "doi": "10.1093/nar/15.20.8125",
+            "section": "Abstract",
+            "quote": "97% of vertebrate mRNAs have a purine, most often A, in that position.",
+            "quote_source": "primary"
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        }
+      ]
+    },
+    {
       "name": "L3S1P13",
       "slug": "L3S1P13",
       "feature_type": "terminator",
@@ -27781,6 +28154,129 @@
       "sourced": true,
       "sequence_source": "KJ796499 (cloning vector CMVp-mKate2-Triplex gRNA construct; Nissim et al. 2014) 2803..2878 (a second copy in the same record), identical over 76 bp; the oldest of 640 exact deposits.",
       "functional_claims": []
+    },
+    {
+      "name": "Shine-Dalgarno sequence",
+      "slug": "Shine-Dalgarno_sequence",
+      "feature_type": "RBS",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000139",
+      "so_name": "ribosome_entry_site",
+      "synonyms": [
+        "SD sequence",
+        "Shine-Dalgarno",
+        "SD"
+      ],
+      "collections": [],
+      "description": "Bacterial Shine-Dalgarno consensus TAAGGAGGT, the polypurine stretch of an mRNA leader that pairs with the 3' end of 16S rRNA, a few bases upstream of the start codon.",
+      "length": 9,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Chen H, Bjerknes M, Kumar R, Jay E",
+          "title": "Determination of the optimal aligned spacing between the Shine-Dalgarno sequence and the translation initiation codon of Escherichia coli mRNAs.",
+          "journal": "Nucleic Acids Res. 1994;22(23):4953-7",
+          "pmid": "7528374",
+          "doi": "10.1093/nar/22.23.4953",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7528374/"
+        },
+        {
+          "authors": "Shine J, Dalgarno L",
+          "title": "The 3'-terminal sequence of Escherichia coli 16S ribosomal RNA: complementarity to nonsense triplets and ribosome binding sites.",
+          "journal": "Proc Natl Acad Sci U S A. 1974;71(4):1342-6",
+          "pmid": "4598299",
+          "doi": "10.1073/pnas.71.4.1342",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4598299/"
+        }
+      ],
+      "main_citations": [],
+      "sourced": true,
+      "sequence_source": "Chen et al. 1994 (PMID 7528374), abstract: the Shine-Dalgarno polypurine domain UAAGGAGGU, written as DNA. A consensus, not bases taken from a deposited record.",
+      "functional_claims": [
+        {
+          "id": "mechanism",
+          "type": "mechanism",
+          "label": "Base-pairs with the 3'-terminal sequence of 16S rRNA to form the mRNA-30S initiation complex",
+          "value": {
+            "mechanism": "mRNA-rRNA base pairing",
+            "partner": "3' end of 16S rRNA (A-C-C-U-C-C-U-U-A-OH)",
+            "organism": "Escherichia coli"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "4598299",
+            "doi": "10.1073/pnas.71.4.1342",
+            "section": "Abstract",
+            "quote": "The sequence A-C-C-U-C-C could recognize a conserved sequence found in the ribosome binding sites of various coliphage mRNAs; it may thus be involved in the formation of the mRNA.30S subunit complex."
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "origin",
+          "type": "origin",
+          "label": "Consensus polypurine SD domain UAAGGAGGU; natural RBSs carry part or all of it",
+          "value": {
+            "consensus": "UAAGGAGGU",
+            "note": "Most natural ribosome binding sites contain only part of the full 9-nt consensus"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "7528374",
+            "doi": "10.1093/nar/22.23.4953",
+            "section": "Abstract",
+            "quote": "The prokaryotic mRNA ribosome binding site (RBS) usually contains part or all of a polypurine domain UAAGGAGGU known as the Shine-Dalgarno (SD) sequence found just 5' to the translation initiation codon."
+          },
+          "cross_checked": false,
+          "analysis_status": "pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "id": "placement",
+          "type": "placement",
+          "label": "Optimal aligned SD-to-start-codon spacing of 5 nt in E. coli",
+          "value": {
+            "optimal_aligned_spacing_nt": 5,
+            "reporter": "chloramphenicol acetyltransferase",
+            "host": "Escherichia coli",
+            "note": "'Aligned spacing' is defined relative to the 16S rRNA 3' end; the definition was not checked in the full text"
+          },
+          "confidence": "medium",
+          "source": {
+            "pmid": "7528374",
+            "doi": "10.1093/nar/22.23.4953",
+            "section": "Abstract",
+            "quote": "Measurements of protein expression demonstrated an optimal aligned spacing of 5 nt for both series."
+          },
+          "cross_checked": false,
+          "analysis_status": "sources-pending",
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "annotate-part",
+            "date": "2026-12-08"
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "design rule: the spacing to the start codon that gives the most expression"
+        }
+      ]
     },
     {
       "name": "SNAP tag",
