@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "slug": "Gateway_attR2",
+  "locus": "Gateway_attR2",
+  "id": "Gateway_attR2",
+  "description": "Gateway attR2 attachment site; 125 bp, the specificity-2 site of a Gateway destination vector (pDEST), built like a BP product of attB2 and attP2 and recombined with the cognate attL2 of an entry clone in the LR reaction.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "data_file_division": "UNK",
+    "date": "01-JAN-1980"
+  },
+  "sequence": "ACCACTTTGTACAAGAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG",
+  "references": [
+    {
+      "authors": "Hartley JL, Temple GF, Brasch MA",
+      "title": "DNA cloning using in vitro site-specific recombination",
+      "journal": "Genome Res",
+      "pubmed_id": "11076863",
+      "comment": "doi:10.1101/gr.143000"
+    },
+    {
+      "authors": "Landy A",
+      "title": "Dynamic, structural, and regulatory aspects of lambda site-specific recombination",
+      "journal": "Annu Rev Biochem",
+      "pubmed_id": "2528323",
+      "comment": "doi:10.1146/annurev.bi.58.070189.004405"
+    },
+    {
+      "authors": "Hartley JL, Brasch MA, Temple GF, Cheo D (inventors); Invitrogen Corp",
+      "title": "Compositions and methods for use in recombinational cloning of nucleic acids",
+      "journal": "Patent JP 2002537790-A (2002)",
+      "pubmed_id": "",
+      "comment": "sequence listing in GenBank: BD263227 (attR1), BD263229 (attL1), BD263230 (attL2)"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_bind",
+      "start": 0,
+      "end": 125,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Gateway attR2"
+        ],
+        "synonym": [
+          "Gateway_attR2",
+          "attR2"
+        ],
+        "note": [
+          "Gateway recombinational-cloning attR site, specificity 2; 125 bp destination-vector site. Positions 1-20 are attB2 positions 1-20 and positions 6-125 are attP2 positions 80-199 (the common core and the P arm with its arm-type Int and IHF sites). The LR reaction (lambda Int + IHF + Xis) recombines attR2 with attL2 to give attB2 + attP2."
+        ],
+        "db_xref": [
+          "SO:0000945",
+          "GenBank:AF408413"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "collection": [
+          "gateway-att-sites"
+        ],
+        "cognate": [
+          "Gateway_attL2"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 5,
+      "end": 20,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "att core / 7 bp overlap (specificity 2)"
+        ],
+        "parent": [
+          "Gateway attR2"
+        ],
+        "note": [
+          "Common-core crossover region (TTTGTACAAGAAAGC) carrying the specificity-2 7 bp overlap (GTACAAG); strand exchange by lambda Int occurs across this overlap, and its sequence makes the site recombine only with partners of specificity 2."
+        ],
+        "db_xref": [
+          "SO:0000342"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "in_vitro"
+  ],
+  "provenance": {
+    "sequence_source": "AF408413 (binary vector pJawohl8-RNAi, 2002) complement(1609..1733), identical over 125 bp; the earliest GenBank deposit carrying this attR2 exactly (the record holds a second, inverted copy at 2076..2200).",
+    "asserting_agent": "add-part"
+  },
+  "functional_claims": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "label": "Gateway attR2 is the destination-vector attachment site for in vitro lambda-integrase site-specific recombination: the LR reaction (lambda Int + IHF + Xis) recombines it with attL2 of an entry clone to give attB2 + attP2, moving the insert into the destination backbone and removing the attR-flanked cassette.",
+      "value": {
+        "recombinase": "lambda Int (tyrosine recombinase)",
+        "host_factor": "IHF",
+        "excisionase": "Xis",
+        "reaction": "attL2 x attR2 -> attB2 + attP2",
+        "reaction_name": "LR"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11076863",
+        "doi": "10.1101/gr.143000",
+        "quote_source": "catalog-doc"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "specificity",
+      "type": "sequence_feature",
+      "label": "attR2 carries the specificity-2 7 bp overlap and recombines only with the cognate attL2, so the destination vector accepts an entry-clone insert in one orientation.",
+      "value": {
+        "specificity": "2",
+        "overlap": "GTACAAG"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11076863",
+        "doi": "10.1101/gr.143000",
+        "quote_source": "catalog-doc"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "application",
+      "type": "application",
+      "label": "Destination vectors carry attR1 and attR2 around a counter-selectable cassette (typically ccdB with a chloramphenicol marker); LR recombination with an entry clone replaces the cassette with the insert.",
+      "value": {
+        "role": "destination-vector (pDEST) site"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11076863",
+        "doi": "10.1101/gr.143000",
+        "quote_source": "catalog-doc"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    }
+  ]
+}

@@ -151,6 +151,8 @@ SO_EXPLICIT: dict[str, str] = {
     "SO:0000552": "Shine_Dalgarno_sequence",
     "SO:0000942": "attP_site",
     "SO:0000943": "attB_site",
+    "SO:0000944": "attL_site",
+    "SO:0000945": "attR_site",
     "SO:0000346": "loxP_site",
     "SO:0000350": "FRT_site",
     "SO:0000342": "site_specific_recombination_target_region",

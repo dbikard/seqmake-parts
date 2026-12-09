@@ -53,6 +53,8 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0000724": "origin",              # oriT
     "SO:0000942": "recombination",       # attP_site
     "SO:0000943": "recombination",       # attB_site
+    "SO:0000944": "recombination",       # attL_site
+    "SO:0000945": "recombination",       # attR_site
     "SO:0000346": "recombination",       # loxP_site
     "SO:0000350": "recombination",       # FRT_site
     "SO:0000342": "recombination",       # site_specific_recombination_target_region
