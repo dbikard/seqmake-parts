@@ -2716,6 +2716,31 @@ part:PcS_promoter a sbol:Component ;
         "e_coli" ;
     cat:slug "PcS_promoter" .
 
+part:PcW_promoter a sbol:Component ;
+    rdfs:label "PcW promoter" ;
+    dcterms:description "The weak variant of the class 1 integron cassette promoter Pc (-35 TGGACA, -10 TAAGCT, 17 bp spacer), as in Tn21. It lies inside the integrase gene intI1, on the opposite strand, and drives transcription of the gene cassettes inserted at attI1. It differs from PcS promoter at two positions, one in each hexamer (G for T at 2, G for A at 27)." ;
+    dcterms:references pubmed:20066027,
+        pubmed:3054482,
+        pubmed:7695299 ;
+    dcterms:title "PcW promoter" ;
+    sbol:displayId "PcW_promoter" ;
+    sbol:hasFeature part:PcW_promoter_feature_0,
+        part:PcW_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PcW_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X12870> ;
+    skos:altLabel "Pc weak",
+        "PcW" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "PcW_promoter" ;
+    cat:sourceAccession "GenBank:X12870" .
+
 part:Pcat a sbol:Component ;
     rdfs:label "Pcat" ;
     dcterms:description "Promoter of the Tn9 cat gene, V00622 (Alton and Vapnek 1979) 140-217. Both ends are provisional: no accessible source maps its transcription start, -35 or -10. The 3' end leaves 26 bases before the cat start codon (V00622 218-243), outside the Shine-Dalgarno region. Where the -35 and -10 lie is an open question, and the part declares no boxes until a source settles it. Two readings fit a 17 bp spacer. (A) TTGATC at 1-6 (V00622 140-145, which is why the window starts there) with AACTTT at 24-29 (V00622 163-168): this -10 ends 22 bp before the IS10 target TACCGGGCG at 52-60, the distance Gonzalez-Prieto et al. 2015 report between the promoter's -10 element and that target, but it matches the -10 consensus TATAAT at only 2 of 6 bases. (B) ACGTAA at 10-15 with CATAAT at 33-38 (V00622 172-177): the better -10 match (5 of 6) and the pair older automated annotations mark on cat-carrying vectors, but it ends 13 bp before the target, not 22. Positions are 1-based in the part." ;
@@ -2737,14 +2762,16 @@ part:Pcat a sbol:Component ;
 
 part:Pkan a sbol:Component ;
     rdfs:label "Pkan" ;
-    dcterms:references pubmed:21342504 ;
+    dcterms:description "Pkan: the promoter of the Tn903 aminoglycoside phosphotransferase gene (aph, kanR), as kanamycin resistance cassettes carry it: the 99 bp of Tn903 directly upstream of the aph start codon." ;
+    dcterms:references pubmed:21342504,
+        pubmed:6270337 ;
     dcterms:title "Pkan" ;
     sbol:displayId "Pkan" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:Pkan_sequence ;
     sbol:role so:0000167 ;
     sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/HQ908071> ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/V00359> ;
     skos:altLabel "Km promoter",
         "PKan",
         "Pkan",
@@ -2755,7 +2782,7 @@ part:Pkan a sbol:Component ;
     cat:host "bacteria",
         "e_coli" ;
     cat:slug "Pkan" ;
-    cat:sourceAccession "GenBank:HQ908071" .
+    cat:sourceAccession "GenBank:V00359" .
 
 part:PlacI a sbol:Component ;
     rdfs:label "PlacI" ;
@@ -5072,6 +5099,29 @@ part:kanR_Tn903 a sbol:Component ;
     cat:slug "kanR_Tn903" ;
     cat:sourceAccession "UniProt:Q79DX9" .
 
+part:kanR_Tn903_269aa a sbol:Component ;
+    rdfs:label "kanR (Tn903) (269 aa)" ;
+    dcterms:description "kanR (Tn903) (269 aa): the Tn903 aminoglycoside 3'-phosphotransferase APH(3')-Ia without Cys10 and Ser11 (MSHIQRETS-RPRLNS...), as many cloning and Gateway entry vectors encode it. It confers resistance to kanamycin and neomycin." ;
+    dcterms:references pubmed:6270337 ;
+    dcterms:title "kanR (Tn903) (269 aa)" ;
+    sbol:displayId "kanR_Tn903_269aa" ;
+    sbol:hasFeature part:kanR_Tn903_269aa_feature_0,
+        part:kanR_Tn903_269aa_feature_1,
+        part:kanR_Tn903_269aa_feature_2,
+        part:kanR_Tn903_269aa_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:kanR_Tn903_269aa_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAL61618.1> ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "kanR_Tn903_269aa" ;
+    cat:sourceAccession "NCBI:AAL61618.1" .
+
 part:lacO a sbol:Component ;
     rdfs:label "lacO" ;
     dcterms:description "lacO: the lac operator O1, the 21 bp LacI binding site of the E. coli lac promoter, as the lac operon record J01636 delimits its 'lac repressor protein binding site' (1246..1266). Gilbert & Maxam 1973 sequenced the repressor-protected fragment (about 27 bp), published 24 bp of it (TGGAATTGTGAGCGGATAACAATT) and noted its regions of 2-fold symmetry; this part is that sequence without its first 3 bases. In the synthetic Lutz & Bujard promoters, the operator copy in the -35/-10 spacer keeps the 17 bp core but changes 2 or 3 outer bases; there it is named with those changes." ;
@@ -6374,6 +6424,28 @@ part:rox a sbol:Component ;
     cat:host "any" ;
     cat:slug "rox" ;
     cat:sourceAccession "GenBank:AY753669" .
+
+part:rpoC_terminator a sbol:Component ;
+    rdfs:label "rpoC terminator" ;
+    dcterms:description "rpoC terminator: the intrinsic terminator of the Escherichia coli rplJL-rpoBC operon, after rpoC (115 bp). It runs from the last seven codons and stop codon of rpoC through the hairpins that follow; the last hairpin, GC-rich and followed by a run of seven T, is the rho-independent terminator where the rpoC mRNA ends. Its bases 42-69 (ACGTAAAAACCCGCTTCGGCGGGTTTTT, the hairpin and most of the U run) are identical to bases 19-46 of the E. coli terminator ECK120010818." ;
+    dcterms:references pubmed:6278450 ;
+    dcterms:title "rpoC terminator" ;
+    sbol:displayId "rpoC_terminator" ;
+    sbol:hasFeature part:rpoC_terminator_feature_0,
+        part:rpoC_terminator_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:rpoC_terminator_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/V00339> ;
+    skos:altLabel "E. coli rpoC terminator" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "rpoC_terminator" ;
+    cat:sourceAccession "GenBank:V00339" .
 
 part:rrnBT1 a sbol:Component ;
     rdfs:label "rrnBT1" ;
@@ -15123,6 +15195,34 @@ part:PcS_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:PcW_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:20066027,
+        pubmed:3054482 ;
+    dcterms:title "-35 (PcW)" ;
+    sbol:displayId "PcW_promoter_feature_0" ;
+    sbol:hasLocation part:PcW_promoter_feature_0_range ;
+    sbol:role so:0000176 .
+
+part:PcW_promoter_feature_0_range a sbol:Range ;
+    sbol:end 6 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PcW_promoter_sequence ;
+    sbol:start 1 .
+
+part:PcW_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:20066027,
+        pubmed:3054482 ;
+    dcterms:title "-10 (PcW)" ;
+    sbol:displayId "PcW_promoter_feature_1" ;
+    sbol:hasLocation part:PcW_promoter_feature_1_range ;
+    sbol:role so:0000175 .
+
+part:PcW_promoter_feature_1_range a sbol:Range ;
+    sbol:end 29 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PcW_promoter_sequence ;
+    sbol:start 24 .
+
 part:Pcat_sequence a sbol:Sequence ;
     sbol:displayId "Pcat_sequence" ;
     sbol:elements "TTGATCGGCACGTAAGAGGTTCCAACTTTCACCATAATGAAATAAGATCACTACCGGGCGTATTTTTTGAGTTATCGA" ;
@@ -15220,7 +15320,7 @@ part:PhlF_feature_0_range a sbol:Range ;
 
 part:Pkan_sequence a sbol:Sequence ;
     sbol:displayId "Pkan_sequence" ;
-    sbol:elements "ACGTCTTGTGTCTCAAAATCTCTGATGTTACATTGCACAAGATAAAAATATATCATCATGAACAATAAAACTGTCTGCTTACATAAACAGTAATACAAGGGGTGTT" ;
+    sbol:elements "GTGTCTCAAAATCTCTGATGTTACATTGCACAAGATAAAAATATATCATCATGAACAATAAAACTGTCTGCTTACATAAACAGTAATACAAGGGGTGTT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -19767,9 +19867,9 @@ part:T7_terminator_sequence a sbol:Sequence ;
 part:T7lac a sbol:Component ;
     rdfs:label "T7lac" ;
     dcterms:description "Engineered T7lac regulatory region: the bacteriophage T7 phi10 (class III) promoter immediately followed by a lac operator O1, giving LacI-controllable, low-basal expression from T7 RNA polymerase." ;
-    dcterms:references pubmed:10559941,
-        pubmed:10956032,
+    dcterms:references pubmed:10956032,
         pubmed:1902522,
+        pubmed:2199796,
         pubmed:4587255,
         pubmed:8638105 ;
     dcterms:title "T7lac" ;
@@ -19784,7 +19884,7 @@ part:T7lac a sbol:Component ;
     sbol:hasSequence part:T7lac_sequence ;
     sbol:role so:0000167 ;
     sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF116269> ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U04894> ;
     skos:altLabel "PT7/lacO",
         "T7 lac operator promoter",
         "T7/lacO promoter" ;
@@ -19795,7 +19895,7 @@ part:T7lac a sbol:Component ;
     cat:host "e_coli" ;
     cat:regulatedBy part:lacI ;
     cat:slug "T7lac" ;
-    cat:sourceAccession "GenBank:AF116269" .
+    cat:sourceAccession "GenBank:U04894" .
 
 part:T7lac_claim_regulation a cat:FunctionalClaim ;
     rdfs:label "LacI-controllable T7 phi10 promoter (requires T7 RNA polymerase)." ;
@@ -19826,10 +19926,10 @@ part:T7lac_feature_0 a sbol:SequenceFeature ;
     sbol:role so:0000167 .
 
 part:T7lac_feature_0_range a sbol:Range ;
-    sbol:end 44 ;
+    sbol:end 39 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:T7lac_sequence ;
-    sbol:start 25 .
+    sbol:start 20 .
 
 part:T7lac_feature_1 a sbol:SequenceFeature ;
     dcterms:references pubmed:10956032 ;
@@ -19839,10 +19939,10 @@ part:T7lac_feature_1 a sbol:SequenceFeature ;
     sbol:role so:0005836 .
 
 part:T7lac_feature_1_range a sbol:Range ;
-    sbol:end 37 ;
+    sbol:end 32 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:T7lac_sequence ;
-    sbol:start 25 .
+    sbol:start 20 .
 
 part:T7lac_feature_2 a sbol:SequenceFeature ;
     dcterms:references pubmed:10956032 ;
@@ -19852,16 +19952,16 @@ part:T7lac_feature_2 a sbol:SequenceFeature ;
     sbol:role so:0000315 .
 
 part:T7lac_feature_2_range a sbol:Range ;
-    sbol:end 44 ;
+    sbol:end 39 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:T7lac_sequence ;
-    sbol:start 42 .
+    sbol:start 37 .
 
 part:T7lac_feature_3_range a sbol:Range ;
-    sbol:end 66 ;
+    sbol:end 61 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:T7lac_sequence ;
-    sbol:start 46 .
+    sbol:start 41 .
 
 part:T7lac_interaction_lacI a sbol:Interaction ;
     sbol:displayId "T7lac_interaction_lacI" ;
@@ -20146,20 +20246,22 @@ part:TagBFP_sequence a sbol:Sequence ;
 
 part:TetA a sbol:Component ;
     rdfs:label "TetA" ;
-    dcterms:description "TetA is the pBR322 class C tetracycline efflux pump, a 396-aa, 12-helix MFS antiporter that confers tetracycline resistance by exporting a tetracycline-divalent-cation complex in exchange for a pro..." ;
+    dcterms:description "TetA is the class C tetracycline efflux pump of pBR322, a 396-aa, 12-helix MFS antiporter that confers tetracycline resistance by exporting a tetracycline-divalent-cation complex in exchange for a proton. This is the form vectors and natural tet(C) plasmids carry, with Ile at 350 (RefSeq WP_001297013.1); the pBR322 record J01749 and UniProt P02981 read Thr there." ;
     dcterms:references <https://doi.org/10.1093/nar/gkac1052>,
         pubmed:10049405,
         pubmed:14702405,
         pubmed:1517220,
+        pubmed:2541052,
         pubmed:2545678,
         pubmed:6307828 ;
     dcterms:title "TetA" ;
     sbol:displayId "TetA" ;
+    sbol:hasFeature part:TetA_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:TetA_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P02981> ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAA77664.1> ;
     skos:altLabel "TcR",
         "tetA",
         "tetAC",
@@ -20172,7 +20274,7 @@ part:TetA a sbol:Component ;
     cat:host "bacteria",
         "e_coli" ;
     cat:slug "TetA" ;
-    cat:sourceAccession "UniProt:P02981" .
+    cat:sourceAccession "NCBI:AAA77664.1" .
 
 part:TetA_A_sequence a sbol:Sequence ;
     sbol:displayId "TetA_A_sequence" ;
@@ -20204,11 +20306,17 @@ part:TetA_claim_function_provenance a prov:Activity ;
     cat:fromDoc "TetA.md" ;
     cat:method "transcribed-from-doc" .
 
-part:TetA_sequence a sbol:Sequence ;
-    sbol:displayId "TetA_sequence" ;
-    sbol:elements "MKSNNALIVILGTVTLDAVGIGLVMPVLPGLLRDIVHSDSIASHYGVLLALYALMQFLCAPVLGALSDRFGRRPVLLASLLGATIDYAIMATTPVLWILYAGRIVAGITGATGAVAGAYIADITDGEDRARHFGLMSACFGVGMVAGPVAGGLLGAISLHAPFLAAAVLNGLNLLLGCFLMQESHKGERRPMPLRAFNPVSSFRWARGMTIVAALMTVFFIMQLVGQVPAALWVIFGEDRFRWSATMIGLSLAVFGILHALAQAFVTGPATKRFGEKQAIIAGMAADALGYVLLAFATRGWMAFPIMILLASGGIGMPALQAMLSRQVDDDHQGQLQGSLAALTSLTSITGPLIVTAIYAASASTWNGLAWIVGAALYLVCLPALRRGAWSRATST" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:TetA_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Major facilitator superfamily (MFS) profile" ;
+    sbol:displayId "TetA_feature_0" ;
+    sbol:hasLocation part:TetA_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:TetA_feature_0_range a sbol:Range ;
+    sbol:end 386 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TetA_sequence ;
+    sbol:start 6 .
 
 part:TetR_A_sequence a sbol:Sequence ;
     sbol:displayId "TetR_A_sequence" ;
@@ -22970,6 +23078,54 @@ part:kanR_Tn5_feature_2_range a sbol:Range ;
     sbol:sequence part:kanR_Tn5_sequence ;
     sbol:start 208 .
 
+part:kanR_Tn903_269aa_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Aminoglycoside phosphotransferase" ;
+    sbol:displayId "kanR_Tn903_269aa_feature_0" ;
+    sbol:hasLocation part:kanR_Tn903_269aa_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:kanR_Tn903_269aa_feature_0_range a sbol:Range ;
+    sbol:end 260 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_Tn903_269aa_sequence ;
+    sbol:start 29 .
+
+part:kanR_Tn903_269aa_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Active site: Proton acceptor" ;
+    sbol:displayId "kanR_Tn903_269aa_feature_1" ;
+    sbol:hasLocation part:kanR_Tn903_269aa_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:kanR_Tn903_269aa_feature_1_range a sbol:Range ;
+    sbol:end 196 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_Tn903_269aa_sequence ;
+    sbol:start 196 .
+
+part:kanR_Tn903_269aa_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "kanR_Tn903_269aa_feature_2" ;
+    sbol:hasLocation part:kanR_Tn903_269aa_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:kanR_Tn903_269aa_feature_2_range a sbol:Range ;
+    sbol:end 201 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_Tn903_269aa_sequence ;
+    sbol:start 201 .
+
+part:kanR_Tn903_269aa_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "kanR_Tn903_269aa_feature_3" ;
+    sbol:hasLocation part:kanR_Tn903_269aa_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:kanR_Tn903_269aa_feature_3_range a sbol:Range ;
+    sbol:end 214 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_Tn903_269aa_sequence ;
+    sbol:start 214 .
+
 part:kanR_Tn903_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Aminoglycoside phosphotransferase" ;
     sbol:displayId "kanR_Tn903_feature_0" ;
@@ -25307,6 +25463,32 @@ part:rox_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:rpoC_terminator_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6278450 ;
+    dcterms:title "rpoC terminator hairpin" ;
+    sbol:displayId "rpoC_terminator_feature_0" ;
+    sbol:hasLocation part:rpoC_terminator_feature_0_range ;
+    sbol:role so:0000313 .
+
+part:rpoC_terminator_feature_0_range a sbol:Range ;
+    sbol:end 64 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:rpoC_terminator_sequence ;
+    sbol:start 51 .
+
+part:rpoC_terminator_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6278450 ;
+    dcterms:title "poly-U tract (rpoC terminator)" ;
+    sbol:displayId "rpoC_terminator_feature_1" ;
+    sbol:hasLocation part:rpoC_terminator_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:rpoC_terminator_feature_1_range a sbol:Range ;
+    sbol:end 71 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:rpoC_terminator_sequence ;
+    sbol:start 65 .
+
 part:rrnBT1T2_claim_host_range a cat:FunctionalClaim ;
     rdfs:label "Functions as an efficient terminator for E. coli (sigma-70) RNA polymerase; the T1 component also terminates phage (T7/SP6) RNA polymerases via a hairpin-independent class II conserved sequence." ;
     dcterms:references pubmed:1718749 ;
@@ -25915,10 +26097,46 @@ part:tetR_feature_0 a sbol:SequenceFeature ;
     sbol:role so:0000417 .
 
 part:tetR_feature_0_range a sbol:Range ;
+    sbol:end 63 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:tetR_sequence ;
+    sbol:start 3 .
+
+part:tetR_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "tetR_feature_1" ;
+    sbol:hasLocation part:tetR_feature_1_range ;
+    sbol:role so:0000409 .
+
+part:tetR_feature_1_range a sbol:Range ;
     sbol:end 64 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:tetR_sequence ;
-    sbol:start 4 .
+    sbol:start 64 .
+
+part:tetR_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "tetR_feature_2" ;
+    sbol:hasLocation part:tetR_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:tetR_feature_2_range a sbol:Range ;
+    sbol:end 82 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:tetR_sequence ;
+    sbol:start 82 .
+
+part:tetR_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "tetR_feature_3" ;
+    sbol:hasLocation part:tetR_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:tetR_feature_3_range a sbol:Range ;
+    sbol:end 100 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:tetR_sequence ;
+    sbol:start 100 .
 
 part:tetR_tetA_promoters_claim_regulation a cat:FunctionalClaim ;
     rdfs:label "Divergent tetA/tetR control region: TetR-repressible / aTc-inducible." ;
@@ -26788,6 +27006,12 @@ part:T7lac_sub_lacI a sbol:SubComponent ;
     sbol:displayId "T7lac_sub_lacI" ;
     sbol:instanceOf part:lacI .
 
+part:TetA_sequence a sbol:Sequence ;
+    sbol:displayId "TetA_sequence" ;
+    sbol:elements "MKSNNALIVILGTVTLDAVGIGLVMPVLPGLLRDIVHSDSIASHYGVLLALYALMQFLCAPVLGALSDRFGRRPVLLASLLGATIDYAIMATTPVLWILYAGRIVAGITGATGAVAGAYIADITDGEDRARHFGLMSACFGVGMVAGPVAGGLLGAISLHAPFLAAAVLNGLNLLLGCFLMQESHKGERRPMPLRAFNPVSSFRWARGMTIVAALMTVFFIMQLVGQVPAALWVIFGEDRFRWSATMIGLSLAVFGILHALAQAFVTGPATKRFGEKQAIIAGMAADALGYVLLAFATRGWMAFPIMILLASGGIGMPALQAMLSRQVDDDHQGQLQGSLAALTSLTSIIGPLIVTAIYAASASTWNGLAWIVGAALYLVCLPALRRGAWSRATST" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:UnaG_sequence a sbol:Sequence ;
     sbol:displayId "UnaG_sequence" ;
     sbol:elements "MVEKFVGTWKIADSHNFGEYLKAIGAPKELSDGGDATTPTLYISQKDGDKMTVKIENGPPTFLDTQVKFKLGEEFDEFPSDRRKGVKSVVNLVGEKLVYVQKWDGKETTYVREIKDGKLVVTLTMGDVVAVRSYRRATE" ;
@@ -27029,12 +27253,6 @@ part:tetO2_sub_tetR a sbol:SubComponent ;
     sbol:displayId "tetO2_sub_tetR" ;
     sbol:instanceOf part:tetR .
 
-part:tetR_sequence a sbol:Sequence ;
-    sbol:displayId "tetR_sequence" ;
-    sbol:elements "MMSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGS" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:B0015_terminator_sequence a sbol:Sequence ;
     sbol:displayId "B0015_terminator_sequence" ;
     sbol:elements "CCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
@@ -27068,6 +27286,12 @@ part:PLlacO-1_sequence a sbol:Sequence ;
 part:Pbla_sequence a sbol:Sequence ;
     sbol:displayId "Pbla_sequence" ;
     sbol:elements "CGCGGAACCCCTATTTGTTTATTTTTCTAAATACATTCAAATATGTATCCGCTCATGAGACAATAACCCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PcW_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "PcW_promoter_sequence" ;
+    sbol:elements "TGGACATAAGCCTGTTCGGTTCGTAAGCT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -27140,6 +27364,12 @@ part:piggyBac_right_end_sequence a sbol:Sequence ;
 part:polyhedrin_promoter_sequence a sbol:Sequence ;
     sbol:displayId "polyhedrin_promoter_sequence" ;
     sbol:elements "ATCATGGAGATAATTAAAATGATAACCATCTCGCAAATAAATAAGTATTTTACTGTTTTCGTAACAGTTTTGTAATAAAAAAACCTATAAAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:rpoC_terminator_sequence a sbol:Sequence ;
+    sbol:displayId "rpoC_terminator_sequence" ;
+    sbol:elements "CTGGGCGGTTCTGATAACGAGTAATCGTTAATCCGCAAATAACGTAAAAACCCGCTTCGGCGGGTTTTTTTATGGGGGGAGTTTAGGGAAAGAGCATTTGTCAGAATATTTAAGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -27340,8 +27570,14 @@ part:Ptac_sequence a sbol:Sequence ;
 
 part:T7lac_sequence a sbol:Sequence ;
     sbol:displayId "T7lac_sequence" ;
-    sbol:elements "AGATCGATCTCGATCCCGCGAAATTAATACGACTCACTATAGGGGAATTGTGAGCGGATAACAATTC" ;
+    sbol:elements "GATCTCGATCCCGCGAAATTAATACGACTCACTATAGGGGAATTGTGAGCGGATAACAATTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:kanR_Tn903_269aa_sequence a sbol:Sequence ;
+    sbol:displayId "kanR_Tn903_269aa_sequence" ;
+    sbol:elements "MSHIQRETSRPRLNSNMDADLYGYKWARDNVGQSGATIYRLYGKPDAPELFLKHGKGSVANDVTDEMVRLNWLTEFMPLPTIKHFIRTPDDAWLLTTAIPGKTAFQVLEEYPDSGENIVDALAVFLRRLHSIPVCNCPFNSDRVFRLAQAQSRMNNGLVDASDFDDERNGWPVEQVWKEMHKLLPFSPDSVVTHGDFSLDNLIFDEGKLIGCIDVGRVGIADRYQDLAILWNCLGEFSPSLQKRLFQKYGIDNPDMNKLQFHLMLDEFF" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:kanR_Tn903_sequence a sbol:Sequence ;
@@ -27360,6 +27596,12 @@ part:phiC31_attP_sequence a sbol:Sequence ;
     sbol:displayId "phiC31_attP_sequence" ;
     sbol:elements "AACCCCTTGTGTCATGTCGGCGACCCTACGCCCCCAACTGAGAGAACTCAAAGGTTACCCCAGTTGGGGCACTACTCCCGAAAACCGCTTCTGACCTGGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:tetR_sequence a sbol:Sequence ;
+    sbol:displayId "tetR_sequence" ;
+    sbol:elements "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:PCymRC_sequence a sbol:Sequence ;
@@ -27651,15 +27893,20 @@ part:LEU2_sequence a sbol:Sequence ;
 
 part:tetR a sbol:Component ;
     rdfs:label "tetR" ;
-    dcterms:references pubmed:10783303 ;
+    dcterms:description "tetR: the Tn10 (class B) tetracycline repressor, 207 aa, the protein of UniProt P04483 and the residue numbering used for TetR and its reverse (rtTA) mutants. It binds the tet operators as a dimer and is released by tetracycline or doxycycline. Some vectors start the reading frame one codon earlier, at the ATG just upstream in Tn10, and encode a 208 aa form (MMSRLD...)." ;
+    dcterms:references pubmed:10783303,
+        pubmed:6330687 ;
     dcterms:title "tetR" ;
     sbol:displayId "tetR" ;
-    sbol:hasFeature part:tetR_feature_0 ;
+    sbol:hasFeature part:tetR_feature_0,
+        part:tetR_feature_1,
+        part:tetR_feature_2,
+        part:tetR_feature_3 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:tetR_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9S455> ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P04483> ;
     skos:altLabel "TetR",
         "tet repressor",
         "tetR",
@@ -27677,7 +27924,7 @@ part:tetR a sbol:Component ;
         part:tetO1,
         part:tetO2 ;
     cat:slug "tetR" ;
-    cat:sourceAccession "UniProt:Q9S455" .
+    cat:sourceAccession "UniProt:P04483" .
 
 part:R6Kgamma_ori_sequence a sbol:Sequence ;
     sbol:displayId "R6Kgamma_ori_sequence" ;
