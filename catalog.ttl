@@ -716,11 +716,13 @@ part:CFP a sbol:Component ;
 part:CMV a sbol:Component ;
     rdfs:label "CMV" ;
     dcterms:description "Human cytomegalovirus (hCMV) immediate-early enhancer/promoter, the default strong constitutive mammalian promoter." ;
-    dcterms:references pubmed:2985280 ;
+    dcterms:references pubmed:2985280,
+        pubmed:3015602 ;
     dcterms:title "CMV" ;
     sbol:displayId "CMV" ;
     sbol:hasFeature part:CMV_feature_0,
-        part:CMV_feature_1 ;
+        part:CMV_feature_1,
+        part:CMV_feature_2 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:CMV_sequence ;
     sbol:role so:0000167 ;
@@ -759,6 +761,56 @@ part:CMV_enhancer a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "CMV_enhancer" ;
+    cat:sourceAccession "GenBank:K03104" .
+
+part:CMV_pEGFP_form a sbol:Component ;
+    rdfs:label "CMV (pEGFP form)" ;
+    dcterms:description "CMV (pEGFP form): the CMV promoter continued 21 bp past its usual 3' end, through the IE1 transcription start (+1) to +7, with G for C at the first added base (-14), which removes the SacI site (GAGCTC) at the junction; the form pEGFP-type vectors carry." ;
+    dcterms:references pubmed:1846203,
+        pubmed:2985280,
+        pubmed:3015602 ;
+    dcterms:title "CMV (pEGFP form)" ;
+    sbol:displayId "CMV_pEGFP_form" ;
+    sbol:hasFeature part:CMV_pEGFP_form_feature_0,
+        part:CMV_pEGFP_form_feature_1,
+        part:CMV_pEGFP_form_feature_2,
+        part:CMV_pEGFP_form_feature_3,
+        part:CMV_pEGFP_form_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CMV_pEGFP_form_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF323988> ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "CMV_pEGFP_form" ;
+    cat:sourceAccession "GenBank:AF323988" .
+
+part:CMV_with_TSS a sbol:Component ;
+    rdfs:label "CMV (with TSS)" ;
+    dcterms:description "CMV (with TSS): the CMV promoter continued 21 bp past its usual 3' end, through the IE1 transcription start (+1) to +7, as in the viral genome; the extra bases hold the cis repression signal and the initiator region of the core promoter." ;
+    dcterms:references pubmed:1846203,
+        pubmed:2985280,
+        pubmed:3015602 ;
+    dcterms:title "CMV (with TSS)" ;
+    sbol:displayId "CMV_with_TSS" ;
+    sbol:hasFeature part:CMV_with_TSS_feature_0,
+        part:CMV_with_TSS_feature_1,
+        part:CMV_with_TSS_feature_2,
+        part:CMV_with_TSS_feature_3,
+        part:CMV_with_TSS_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CMV_with_TSS_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/K03104> ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "CMV_with_TSS" ;
     cat:sourceAccession "GenBank:K03104" .
 
 part:CYC1_terminator a sbol:Component ;
@@ -2414,8 +2466,9 @@ part:MoMLV_LTR a sbol:Component ;
 
 part:MoMLV_psi a sbol:Component ;
     rdfs:label "MoMLV psi" ;
-    dcterms:description "Packaging signal of Moloney murine leukemia virus: the region between the 5' LTR and gag needed in cis to package the viral RNA into virions." ;
-    dcterms:references pubmed:6169994,
+    dcterms:description "Packaging signal of Moloney murine leukemia virus: the region between the 5' LTR and gag needed in cis to package the viral RNA into virions, in the form MoMLV vectors of the pCX series carry, with A at 244 and T at 246 where the MoMLV genome (J02255) has T and G." ;
+    dcterms:references pubmed:10852971,
+        pubmed:6169994,
         pubmed:6678608 ;
     dcterms:title "MoMLV psi" ;
     sbol:displayId "MoMLV_psi" ;
@@ -2423,6 +2476,7 @@ part:MoMLV_psi a sbol:Component ;
     sbol:hasSequence part:MoMLV_psi_sequence ;
     sbol:role so:0000715 ;
     sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AB041927> ;
     skos:altLabel "MMLV Psi",
         "MMLV packaging signal",
         "MoMLV packaging signal" ;
@@ -2430,7 +2484,30 @@ part:MoMLV_psi a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:host "mammalian" ;
-    cat:slug "MoMLV_psi" .
+    cat:slug "MoMLV_psi" ;
+    cat:sourceAccession "GenBank:AB041927" .
+
+part:MoMLV_psi_LN_vector_form a sbol:Component ;
+    rdfs:label "MoMLV psi (LN vector form)" ;
+    dcterms:description "MoMLV psi (LN vector form): the packaging signal region as Moloney murine sarcoma virus (MoMuSV) carries it, which the LN series of MoMLV vectors (pLN, pLNCX, pLXSN; Miller & Rosman 1989) carry after their MoMuSV 5' LTR. It is 334 bp, 24 bp shorter than MoMLV psi, and differs from it within bases 50-251 and near the 3' end; its last 275 bp are the last 275 bp of MESV psi." ;
+    dcterms:references pubmed:2631796,
+        pubmed:6173134,
+        pubmed:6678608 ;
+    dcterms:title "MoMLV psi (LN vector form)" ;
+    sbol:displayId "MoMLV_psi_LN_vector_form" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MoMLV_psi_LN_vector_form_sequence ;
+    sbol:role so:0000715 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J02263> ;
+    skos:altLabel "MoMSV packaging signal",
+        "MoMuSV psi" ;
+    cat:category "viral" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "MoMLV_psi_LN_vector_form" ;
+    cat:sourceAccession "GenBank:J02263" .
 
 part:NLS_nucleoplasmin a sbol:Component ;
     rdfs:label "NLS (nucleoplasmin)" ;
@@ -9637,6 +9714,149 @@ part:CMV_feature_1_range a sbol:Range ;
     sbol:sequence part:CMV_sequence ;
     sbol:start 75 .
 
+part:CMV_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3015602 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "CMV_feature_2" ;
+    sbol:hasLocation part:CMV_feature_2_range ;
+    sbol:role so:0000174 .
+
+part:CMV_feature_2_range a sbol:Range ;
+    sbol:end 575 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_sequence ;
+    sbol:start 570 .
+
+part:CMV_pEGFP_form_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "CMV enhancer" ;
+    sbol:displayId "CMV_pEGFP_form_feature_0" ;
+    sbol:hasLocation part:CMV_pEGFP_form_feature_0_range ;
+    sbol:role so:0000165 .
+
+part:CMV_pEGFP_form_feature_0_range a sbol:Range ;
+    sbol:end 380 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pEGFP_form_sequence ;
+    sbol:start 1 .
+
+part:CMV_pEGFP_form_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2985280 ;
+    dcterms:title "HCMV IE enhancer region" ;
+    sbol:displayId "CMV_pEGFP_form_feature_1" ;
+    sbol:hasLocation part:CMV_pEGFP_form_feature_1_range ;
+    sbol:role so:0000165 .
+
+part:CMV_pEGFP_form_feature_1_range a sbol:Range ;
+    sbol:end 481 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pEGFP_form_sequence ;
+    sbol:start 75 .
+
+part:CMV_pEGFP_form_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3015602 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "CMV_pEGFP_form_feature_2" ;
+    sbol:hasLocation part:CMV_pEGFP_form_feature_2_range ;
+    sbol:role so:0000174 .
+
+part:CMV_pEGFP_form_feature_2_range a sbol:Range ;
+    sbol:end 575 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pEGFP_form_sequence ;
+    sbol:start 570 .
+
+part:CMV_pEGFP_form_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1846203 ;
+    dcterms:title "cis repression signal" ;
+    sbol:displayId "CMV_pEGFP_form_feature_3" ;
+    sbol:hasLocation part:CMV_pEGFP_form_feature_3_range ;
+    sbol:role so:0000625 .
+
+part:CMV_pEGFP_form_feature_3_range a sbol:Range ;
+    sbol:end 599 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pEGFP_form_sequence ;
+    sbol:start 585 .
+
+part:CMV_pEGFP_form_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2985280,
+        pubmed:3015602 ;
+    dcterms:title "+1" ;
+    sbol:displayId "CMV_pEGFP_form_feature_4" ;
+    sbol:hasLocation part:CMV_pEGFP_form_feature_4_range ;
+    sbol:role so:0000315 .
+
+part:CMV_pEGFP_form_feature_4_range a sbol:Range ;
+    sbol:end 599 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pEGFP_form_sequence ;
+    sbol:start 599 .
+
+part:CMV_with_TSS_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "CMV enhancer" ;
+    sbol:displayId "CMV_with_TSS_feature_0" ;
+    sbol:hasLocation part:CMV_with_TSS_feature_0_range ;
+    sbol:role so:0000165 .
+
+part:CMV_with_TSS_feature_0_range a sbol:Range ;
+    sbol:end 380 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_with_TSS_sequence ;
+    sbol:start 1 .
+
+part:CMV_with_TSS_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2985280 ;
+    dcterms:title "HCMV IE enhancer region" ;
+    sbol:displayId "CMV_with_TSS_feature_1" ;
+    sbol:hasLocation part:CMV_with_TSS_feature_1_range ;
+    sbol:role so:0000165 .
+
+part:CMV_with_TSS_feature_1_range a sbol:Range ;
+    sbol:end 481 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_with_TSS_sequence ;
+    sbol:start 75 .
+
+part:CMV_with_TSS_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3015602 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "CMV_with_TSS_feature_2" ;
+    sbol:hasLocation part:CMV_with_TSS_feature_2_range ;
+    sbol:role so:0000174 .
+
+part:CMV_with_TSS_feature_2_range a sbol:Range ;
+    sbol:end 575 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_with_TSS_sequence ;
+    sbol:start 570 .
+
+part:CMV_with_TSS_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1846203 ;
+    dcterms:title "cis repression signal" ;
+    sbol:displayId "CMV_with_TSS_feature_3" ;
+    sbol:hasLocation part:CMV_with_TSS_feature_3_range ;
+    sbol:role so:0000625 .
+
+part:CMV_with_TSS_feature_3_range a sbol:Range ;
+    sbol:end 599 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_with_TSS_sequence ;
+    sbol:start 585 .
+
+part:CMV_with_TSS_feature_4 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2985280,
+        pubmed:3015602 ;
+    dcterms:title "+1" ;
+    sbol:displayId "CMV_with_TSS_feature_4" ;
+    sbol:hasLocation part:CMV_with_TSS_feature_4_range ;
+    sbol:role so:0000315 .
+
+part:CMV_with_TSS_feature_4_range a sbol:Range ;
+    sbol:end 599 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_with_TSS_sequence ;
+    sbol:start 599 .
+
 part:CYC1_terminator_sequence a sbol:Sequence ;
     sbol:displayId "CYC1_terminator_sequence" ;
     sbol:elements "TCATGTAATTAGTTATGTCACGCTTACATTCACGCCCTCCCCCCACATCCGCTCTAACCGAAAAGGAAGGAGTTAGACAACCTGAAGTCTAGGTCCCTATTTATTTTTTTATAGTTATGTTAGTATTAAGAACGTTATTTATATTTCAAATTTTTCTTTTTTTTCTGTACAGACGCGTGTACGCATGTAACATTATACTGAAAACCTTGCTTGAGAAGGTTTTGGGACGCTCGAAGGCTTTAATTTGC" ;
@@ -15209,9 +15429,15 @@ part:MoMLV_LTR_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:MoMLV_psi_LN_vector_form_sequence a sbol:Sequence ;
+    sbol:displayId "MoMLV_psi_LN_vector_form_sequence" ;
+    sbol:elements "AAGCTGGCCAGCAACTTATCTGTGTCTGTCCGATTGTCTAGTGTCTATGTTTGATGTTATGCGCCTGCGTCTGTACTAGTTAGCTAACTAGCTCTGTATCTGGCGGACCCGTGGTGGAACTGACGAGTTCTGAACACCCGGCCGCAACCCTGGGAGACGTCCCAGGGACTTTGGGGGCCGTTTTTGTGGCCCGACCTGAGGAAGGGAGTCGATGTGGAATCCGACCCCGTCAGGATATGTGGTTCTGGTAGGAGACGAGAACCTAAAACAGTTCCCGCCTCCGTCTGAATTTTTGCTTTCGGTTTGGAACCGAAGCCGCGCGTCTTGTCTGCTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:MoMLV_psi_sequence a sbol:Sequence ;
     sbol:displayId "MoMLV_psi_sequence" ;
-    sbol:elements "AAGCTGGCCAGCAACTTATCTGTGTCTGTCCGATTGTCTAGTGTCTATGACTGATTTTATGCGCCTGCGTCGGTACTAGTTAGCTAACTAGCTCTGTATCTGGCGGACCCGTGGTGGAACTGACGAGTTCGGAACACCCGGCCGCAACCCTGGGAGACGTCCCAGGGACTTCGGGGGCCGTTTTTGTGGCCCGACCTGAGTCCAAAAATCCCGATCGTTTTGGACTCTTTGGTGCACCCCCCTTAGAGGAGGGATATGTGGTTCTGGTAGGAGACGAGAACCTAAAACAGTTCCCGCCTCCGTCTGAATTTTTGCTTTCGGTTTGGGACCGAAGCCGCGCCGCGCGTCTTGTCTGCTG" ;
+    sbol:elements "AAGCTGGCCAGCAACTTATCTGTGTCTGTCCGATTGTCTAGTGTCTATGACTGATTTTATGCGCCTGCGTCGGTACTAGTTAGCTAACTAGCTCTGTATCTGGCGGACCCGTGGTGGAACTGACGAGTTCGGAACACCCGGCCGCAACCCTGGGAGACGTCCCAGGGACTTCGGGGGCCGTTTTTGTGGCCCGACCTGAGTCCAAAAATCCCGATCGTTTTGGACTCTTTGGTGCACCCCCCTAATAGGAGGGATATGTGGTTCTGGTAGGAGACGAGAACCTAAAACAGTTCCCGCCTCCGTCTGAATTTTTGCTTTCGGTTTGGGACCGAAGCCGCGCCGCGCGTCTTGTCTGCTG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -28938,12 +29164,6 @@ part:B0015_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:CMV_sequence a sbol:Sequence ;
-    sbol:displayId "CMV_sequence" ;
-    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTGATGCGGTTTTGGCAGTACATCAATGGGCGTGGATAGCGGTTTGACTCACGGGGATTTCCAAGTCTCCACCCCATTGACGTCAATGGGAGTTTGTTTTGGCACCAAAATCAACGGGACTTTCCAAAATGTCGTAACAACTCCGCCCCATTGACGCAAATGGGCGGTAGGCGTGTACGGTGGGAGGTCTATATAAGCAGAGCT" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:HIV-1_3prime_LTR_sequence a sbol:Sequence ;
     sbol:displayId "HIV-1_3prime_LTR_sequence" ;
     sbol:elements "TGGAAGGGCTAATTCACTCCCAAAGAAGACAAGATATCCTTGATCTGTGGATCTACCACACACAAGGCTACTTCCCTGATTAGCAGAACTACACACCAGGGCCAGGGGTCAGATATCCACTGACCTTTGGATGGTGCTACAAGCTAGTACCAGTTGAGCCAGATAAGGTAGAAGAGGCCAATAAAGGAGAGAACACCAGCTTGTTACACCCTGTGAGCCTGCATGGGATGGATGACCCGGAGAGAGAAGTGTTAGAGTGGAGGTTTGACAGCCGCCTAGCATTTCATCACGTGGCCCGAGAGCTGCATCCGGAGTACTTCAAGAACTGCTGATATCGAGCTTGCTACAAGGGACTTTCCGCTGGGGACTTTCCAGGGAGGCGTGGCCTGGGCGGGACTGGGGAGTGGCGAGCCCTCAGATCCTGCATATAAGCAGCTGCTTTTTGCCTGTACTGGGTCTCTCTGGTTAGACCAGATCTGAGCCTGGGAGCTCTCTGGCTAACTAGGGAACCCACTGCTTAAGCCTCAATAAAGCTTGCCTTGAGTGCTTCAAGTAGTGTGTGCCCGTCTGTTGTGTGACTCTGGTAACTAGAGATCCCTCAGACCCTTTTAGTCAGTGTGGAAAATCTCTAGCA" ;
@@ -29079,6 +29299,12 @@ part:rrnBT2_28_sequence a sbol:Sequence ;
 part:tL3_sequence a sbol:Sequence ;
     sbol:displayId "tL3_sequence" ;
     sbol:elements "CGCATCCTCACGATAATATCCGGGTAGGCGCAATCACTTTCGTCTCTACTCCGTTACAAAGCGAGGCTGGGTATTTCCCGGCCTTTCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CMV_sequence a sbol:Sequence ;
+    sbol:displayId "CMV_sequence" ;
+    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTGATGCGGTTTTGGCAGTACATCAATGGGCGTGGATAGCGGTTTGACTCACGGGGATTTCCAAGTCTCCACCCCATTGACGTCAATGGGAGTTTGTTTTGGCACCAAAATCAACGGGACTTTCCAAAATGTCGTAACAACTCCGCCCCATTGACGCAAATGGGCGGTAGGCGTGTACGGTGGGAGGTCTATATAAGCAGAGCT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -29323,6 +29549,18 @@ part:tetR_sequence a sbol:Sequence ;
     sbol:displayId "tetR_sequence" ;
     sbol:elements "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGS" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CMV_pEGFP_form_sequence a sbol:Sequence ;
+    sbol:displayId "CMV_pEGFP_form_sequence" ;
+    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTGATGCGGTTTTGGCAGTACATCAATGGGCGTGGATAGCGGTTTGACTCACGGGGATTTCCAAGTCTCCACCCCATTGACGTCAATGGGAGTTTGTTTTGGCACCAAAATCAACGGGACTTTCCAAAATGTCGTAACAACTCCGCCCCATTGACGCAAATGGGCGGTAGGCGTGTACGGTGGGAGGTCTATATAAGCAGAGCTGGTTTAGTGAACCGTCAGATC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CMV_with_TSS_sequence a sbol:Sequence ;
+    sbol:displayId "CMV_with_TSS_sequence" ;
+    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTGATGCGGTTTTGGCAGTACATCAATGGGCGTGGATAGCGGTTTGACTCACGGGGATTTCCAAGTCTCCACCCCATTGACGTCAATGGGAGTTTGTTTTGGCACCAAAATCAACGGGACTTTCCAAAATGTCGTAACAACTCCGCCCCATTGACGCAAATGGGCGGTAGGCGTGTACGGTGGGAGGTCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAGATC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:PCymRC_sequence a sbol:Sequence ;
