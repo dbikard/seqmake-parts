@@ -39,6 +39,7 @@ CATEGORIES: dict[str, tuple[str, str]] = {
 # SO accession of the main feature -> category id.
 SO_CATEGORY: dict[str, str] = {
     "SO:0000167": "promoter",            # promoter
+    "SO:0000165": "promoter",            # enhancer (transcription control, shelved with promoters)
     "SO:0000057": "operator",            # operator
     "SO:0000139": "translation",         # ribosome_entry_site (RBS, SD, Kozak)
     "SO:0000552": "translation",         # Shine_Dalgarno_sequence
@@ -53,6 +54,8 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0000724": "origin",              # oriT
     "SO:0000942": "recombination",       # attP_site
     "SO:0000943": "recombination",       # attB_site
+    "SO:0000944": "recombination",       # attL_site
+    "SO:0000945": "recombination",       # attR_site
     "SO:0000346": "recombination",       # loxP_site
     "SO:0000350": "recombination",       # FRT_site
     "SO:0000342": "recombination",       # site_specific_recombination_target_region
@@ -86,6 +89,7 @@ KEY_CATEGORY: dict[str, str] = {
 
 # A chip more specific than the category's singular label, by SO term.
 SO_CHIP: dict[str, str] = {
+    "SO:0000165": "Enhancer",
     "SO:0000243": "IRES",
     "SO:0000551": "polyA signal",
     "SO:0002047": "Pause site",
