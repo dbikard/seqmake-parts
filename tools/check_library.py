@@ -367,7 +367,11 @@ _PAIRS = {("G", "C"), ("C", "G"), ("A", "T"), ("T", "A"), ("G", "T"), ("T", "G")
 _COMP = str.maketrans("ACGT", "TGCA")
 
 # Terminators exempt from the U-tract orientation check, with why.
-ALLOW_STRAND: dict[str, str] = {}
+ALLOW_STRAND: dict[str, str] = {
+    "OCS terminator": "a plant poly(A) terminator, not an intrinsic bacterial one: stored on "
+                      "the ocs coding strand, which is the transcribed strand (ocs ends 14 bp "
+                      "upstream on the same strand of CP007228)",
+}
 
 
 def u_tract_terminator(seq: str) -> bool:
