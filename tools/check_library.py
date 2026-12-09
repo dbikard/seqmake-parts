@@ -125,6 +125,22 @@ ALLOW_PAIRS: dict[frozenset, str] = {
         "EYFP, a variant_of EGFP): 98.3% identical, neither derived from the other",
 }
 
+# Gateway attL and attR sites are the products of BP recombination (attB x attP):
+# each keeps one attP arm and the common core, about 90% of its length, and takes
+# the rest from attB. That arm is shared by every lambda-derived attP, so an attL
+# or attR sits almost inside attP1, attP2 and lambda attP alike. It is neither a
+# variant nor a component of them: it recombines with its own partner (attL with
+# attR), and its link to that partner is the `cognate` qualifier.
+_ATT_PRODUCT = ("a Gateway attL/attR is a BP recombination product (attB x attP): it keeps one "
+                "attP arm and the common core and takes the rest from attB, so it lies almost "
+                "inside every lambda-derived attP without being a variant or component of one")
+ALLOW_PAIRS.update({
+    frozenset((site, attp)): _ATT_PRODUCT
+    for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2",
+                 "Gateway attR1", "Gateway attR2")
+    for attp in ("Gateway attP1", "Gateway attP2", "lambda attP")
+})
+
 
 def load_parts(root: Path = ROOT) -> list[dict]:
     """One dict per canonical part file: name, names (lower-cased name and
