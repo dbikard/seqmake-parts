@@ -5621,9 +5621,14 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/K03104"
       },
       "sbol:displayId": "CMV",
-      "sbol:hasFeature": {
-        "@id": "part:CMV_feature_0"
-      },
+      "sbol:hasFeature": [
+        {
+          "@id": "part:CMV_feature_0"
+        },
+        {
+          "@id": "part:CMV_feature_1"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -5645,11 +5650,63 @@
       ]
     },
     {
+      "@id": "part:CMV_enhancer",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "CMV_enhancer",
+      "cat:sourceAccession": "GenBank:K03104",
+      "dcterms:description": "The human cytomegalovirus (HCMV) major immediate-early enhancer as vectors use it on its own, ahead of another promoter (as in the CAG promoter): the 380 bp upstream of the CMV core promoter, ending at an NcoI site (CCATGG). It spans -598 to -219 from the IE1 transcription start annotated in X03922, overlapping the enhancer that Boshart et al. 1985 place between -524 and -118.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2985280"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1660837"
+        }
+      ],
+      "dcterms:title": "CMV enhancer",
+      "rdfs:label": "CMV enhancer",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/K03104"
+      },
+      "sbol:displayId": "CMV_enhancer",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:CMV_enhancer_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000165"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "hCMV enhancer",
+        "CMV IE enhancer",
+        "human cytomegalovirus immediate-early enhancer",
+        "CMV early enhancer"
+      ]
+    },
+    {
+      "@id": "part:CMV_enhancer_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "CMV_enhancer_sequence",
+      "sbol:elements": "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:CMV_feature_0",
       "@type": "sbol:SequenceFeature",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:2985280"
-      },
       "dcterms:title": "CMV enhancer",
       "sbol:displayId": "CMV_feature_0",
       "sbol:hasLocation": {
@@ -5661,6 +5718,33 @@
     },
     {
       "@id": "part:CMV_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 380,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CMV_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:CMV_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2985280"
+      },
+      "dcterms:title": "HCMV IE enhancer region",
+      "sbol:displayId": "CMV_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:CMV_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000165"
+      }
+    },
+    {
+      "@id": "part:CMV_feature_1_range",
       "@type": "sbol:Range",
       "sbol:end": 481,
       "sbol:orientation": {
@@ -9215,6 +9299,295 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "EF1a_sequence",
       "sbol:elements": "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAGGTAAGTGCCGTGTGTGGTTCCCGCGGGCCTGGCCTCTTTACGGGTTATGGCCCTTGCGTGCCTTGAATTACTTCCACCTGGCTGCAGTACGTGATTCTTGATCCCGAGCTTCGGGTTGGAAGTGGGTGGGAGAGTTCGAGGCCTTGCGCTTAAGGAGCCCCTTCGCCTCGTGCTTGAGTTGAGGCCTGGCCTGGGCGCTGGGGCCGCCGCGTGCGAATCTGGTGGCACCTTCGCGCCTGTCTCGCTGCTTTCGATAAGTCTCTAGCCATTTAAAATTTTTGATGACCTGCTGCGACGCTTTTTTTCTGGCAAGATAGTCTTGTAAATGCGGGCCAAGATCTGCACACTGGTATTTCGGTTTTTGGGGCCGCGGGCGGCGACGGGGCCCGTGCGTCCCAGCGCACATGTTCGGCGAGGCGGGGCCTGCGAGCGCGGCCACCGAGAATCGGACGGGGGTAGTCTCAAGCTGGCCGGCCTGCTCTGGTGCCTGGCCTCGCGCCGCCGTGTATCGCCCCGCCCTGGGCGGCAAGGCTGGCCCGGTCGGCACCAGTTGCGTGAGCGGAAAGATGGCCGCTTCCCGGCCCTGCTGCAGGGAGCTCAAAATGGAGGACGCGGCGCTCGGGAGAGCGGGCGGGTGAGTCACCCACACAAAGGAAAAGGGCCTTTCCGTCCTCAGCCGTCGCTTCATGTGACTCCACGGAGTACCGGGCGCCGTCCAGGCACCTCGATTAGTTCTCGAGCTTTTGGAGTACGTCGTCTTTAGGTTGGGGGGAGGGGTTTTATGCGATGGAGTTTCCCCACACTGAGTGGGTGGAGACTGAAGTTAGGCCAGCTTGGCACTTGATGTAATTCTCCTTGGAATTTGCCCTTTTTGAGTTTGGATCTTGGTTCATTCTCAAGCCTCAGACAGTGGTTCAAAGTTTTTTTCTTCCATTTCAGGTGTCGTGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:EFS",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "EFS",
+      "cat:sourceAccession": "GenBank:J04617",
+      "dcterms:description": "EFS, the short human EF-1\u03b1 (EEF1A1) promoter: the EF1a promoter with its first exon and without intron A, ending at the exon 1 splice donor (EF1a bases 1-231). Kim et al. 1990 found EF-1\u03b1 promoter fragments ending in exon 1 strong in many cell types, though weaker than the form with the intron.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2564392"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2210382"
+        }
+      ],
+      "dcterms:title": "EFS",
+      "rdfs:label": "EFS",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J04617"
+      },
+      "sbol:displayId": "EFS",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:EFS_feature_0"
+        },
+        {
+          "@id": "part:EFS_feature_1"
+        },
+        {
+          "@id": "part:EFS_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:EFS_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "EFS promoter",
+        "EF1a short promoter",
+        "EF-1alpha short promoter",
+        "EF1a core promoter",
+        "EF-1a core promoter"
+      ]
+    },
+    {
+      "@id": "part:EFS_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2564392"
+      },
+      "dcterms:title": "TATA box",
+      "sbol:displayId": "EFS_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:EFS_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000174"
+      }
+    },
+    {
+      "@id": "part:EFS_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 175,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EFS_sequence"
+      },
+      "sbol:start": 169
+    },
+    {
+      "@id": "part:EFS_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2564392"
+      },
+      "dcterms:title": "+1",
+      "sbol:displayId": "EFS_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:EFS_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000315"
+      }
+    },
+    {
+      "@id": "part:EFS_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 199,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EFS_sequence"
+      },
+      "sbol:start": 199
+    },
+    {
+      "@id": "part:EFS_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2564392"
+      },
+      "dcterms:title": "exon 1",
+      "sbol:displayId": "EFS_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:EFS_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000147"
+      }
+    },
+    {
+      "@id": "part:EFS_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 231,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EFS_sequence"
+      },
+      "sbol:start": 199
+    },
+    {
+      "@id": "part:EFS_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "EFS_sequence",
+      "sbol:elements": "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:EFS_vector_form",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "EFS_vector_form",
+      "cat:sourceAccession": "GenBank:MW560964",
+      "dcterms:description": "EFS (vector form): the short EF-1\u03b1 promoter (EF1a bases 1-231, without intron A) with T for A at position 79, upstream of the TATA box, the form most vectors carry.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2564392"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2210382"
+        }
+      ],
+      "dcterms:title": "EFS (vector form)",
+      "rdfs:label": "EFS (vector form)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MW560964"
+      },
+      "sbol:displayId": "EFS_vector_form",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:EFS_vector_form_feature_0"
+        },
+        {
+          "@id": "part:EFS_vector_form_feature_1"
+        },
+        {
+          "@id": "part:EFS_vector_form_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:EFS_vector_form_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      }
+    },
+    {
+      "@id": "part:EFS_vector_form_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2564392"
+      },
+      "dcterms:title": "TATA box",
+      "sbol:displayId": "EFS_vector_form_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:EFS_vector_form_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000174"
+      }
+    },
+    {
+      "@id": "part:EFS_vector_form_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 175,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EFS_vector_form_sequence"
+      },
+      "sbol:start": 169
+    },
+    {
+      "@id": "part:EFS_vector_form_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2564392"
+      },
+      "dcterms:title": "+1",
+      "sbol:displayId": "EFS_vector_form_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:EFS_vector_form_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000315"
+      }
+    },
+    {
+      "@id": "part:EFS_vector_form_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 199,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EFS_vector_form_sequence"
+      },
+      "sbol:start": 199
+    },
+    {
+      "@id": "part:EFS_vector_form_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2564392"
+      },
+      "dcterms:title": "exon 1",
+      "sbol:displayId": "EFS_vector_form_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:EFS_vector_form_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000147"
+      }
+    },
+    {
+      "@id": "part:EFS_vector_form_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 231,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EFS_vector_form_sequence"
+      },
+      "sbol:start": 199
+    },
+    {
+      "@id": "part:EFS_vector_form_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "EFS_vector_form_sequence",
+      "sbol:elements": "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGATCCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -13049,6 +13422,57 @@
       }
     },
     {
+      "@id": "part:HIV-1_PPT",
+      "@type": "sbol:Component",
+      "cat:category": "viral",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "HIV-1_PPT",
+      "dcterms:description": "HIV-1 polypurine tract (PPT) with its upstream T-rich stretch: the 20 nt at the 5' boundary of the 3' LTR where plus-strand DNA synthesis starts during reverse transcription. Lentiviral transfer vectors carry it just upstream of the 3' LTR. HIV-1 has a second, identical copy in pol, the central PPT, which the part HIV-1 cPPT/CTS holds at its 5' end.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2016765"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1560526"
+        }
+      ],
+      "dcterms:title": "HIV-1 PPT",
+      "rdfs:label": "HIV-1 PPT",
+      "sbol:displayId": "HIV-1_PPT",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:HIV-1_PPT_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000435"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "HIV-1 polypurine tract",
+        "HIV-1 3' PPT",
+        "3' polypurine tract",
+        "3' PPT"
+      ]
+    },
+    {
+      "@id": "part:HIV-1_PPT_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "HIV-1_PPT_sequence",
+      "sbol:elements": "TTTTAAAAGAAAAGGGGGGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:HIV-1_R-U5",
       "@type": "sbol:Component",
       "cat:category": "viral",
@@ -13324,6 +13748,110 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "HIV-1_SIN-18_LTR_sequence",
       "sbol:elements": "TGGAAGGGCTAATTCACTCCCAACGAAGACAAGATCTGCTTTTTGCTTGTACTGGGTCTCTCTGGTTAGACCAGATCTGAGCCTGGGAGCTCTCTGGCTAACTAGGGAACCCACTGCTTAAGCCTCAATAAAGCTTGCCTTGAGTGCTTCAAGTAGTGTGTGCCCGTCTGTTGTGTGACTCTGGTAACTAGAGATCCCTCAGACCCTTTTAGTCAGTGTGGAAAATCTCTAGCA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:HIV-1_SIN_LTR_Miyoshi",
+      "@type": "sbol:Component",
+      "cat:category": "viral",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "HIV-1_SIN_LTR_Miyoshi",
+      "cat:sourceAccession": "GenBank:EF177827",
+      "dcterms:description": "Self-inactivating HIV-1 3' LTR with a 133 bp deletion in U3 that removes the TATA box and the Sp1 and NF-\u03baB sites, the deletion size and content Miyoshi et al. 1998 describe; R and U5 are intact. Reverse transcription copies the deletion into the 5' LTR, inactivating LTR transcription in the provirus.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9733856"
+      },
+      "dcterms:title": "HIV-1 SIN LTR (Miyoshi)",
+      "rdfs:label": "HIV-1 SIN LTR (Miyoshi)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/EF177827"
+      },
+      "sbol:displayId": "HIV-1_SIN_LTR_Miyoshi",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:HIV-1_SIN_LTR_Miyoshi_feature_0"
+        },
+        {
+          "@id": "part:HIV-1_SIN_LTR_Miyoshi_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:HIV-1_SIN_LTR_Miyoshi_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000426"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "HIV-1 3' LTR, 133 bp U3 deletion",
+        "HIV-1 SIN LTR, 133 bp U3 deletion"
+      ]
+    },
+    {
+      "@id": "part:HIV-1_SIN_LTR_Miyoshi_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "U3 remnant",
+      "sbol:displayId": "HIV-1_SIN_LTR_Miyoshi_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:HIV-1_SIN_LTR_Miyoshi_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000424"
+      }
+    },
+    {
+      "@id": "part:HIV-1_SIN_LTR_Miyoshi_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 320,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HIV-1_SIN_LTR_Miyoshi_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:HIV-1_SIN_LTR_Miyoshi_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "HIV-1 R-U5",
+      "sbol:displayId": "HIV-1_SIN_LTR_Miyoshi_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:HIV-1_SIN_LTR_Miyoshi_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000848"
+      }
+    },
+    {
+      "@id": "part:HIV-1_SIN_LTR_Miyoshi_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 501,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HIV-1_SIN_LTR_Miyoshi_sequence"
+      },
+      "sbol:start": 321
+    },
+    {
+      "@id": "part:HIV-1_SIN_LTR_Miyoshi_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "HIV-1_SIN_LTR_Miyoshi_sequence",
+      "sbol:elements": "TGGAAGGGCTAATTCACTCCCAACGAAGACAAGATATCCTTGATCTGTGGATCTACCACACACAAGGCTACTTCCCTGATTGGCAGAACTACACACCAGGGCCAGGGATCAGATATCCACTGACCTTTGGATGGTGCTACAAGCTAGTACCAGTTGAGCAAGAGAAGGTAGAAGAAGCCAATGAAGGAGAGAACACCCGCTTGTTACACCCTGTGAGCCTGCATGGGATGGATGACCCGGAGAGAGAAGTATTAGAGTGGAGGTTTGACAGCCGCCTAGCATTTCATCACATGGCCCGAGAGCTGCATCCGGACTGTACTGGGTCTCTCTGGTTAGACCAGATCTGAGCCTGGGAGCTCTCTGGCTAACTAGGGAACCCACTGCTTAAGCCTCAATAAAGCTTGCCTTGAGTGCTTCAAGTAGTGTGTGCCCGTCTGTTGTGTGACTCTGGTAACTAGAGATCCCTCAGACCCTTTTAGTCAGTGTGGAAAATCTCTAGCA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -34043,6 +34571,253 @@
       }
     },
     {
+      "@id": "part:TRE-Tight_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "TRE-Tight_promoter",
+      "cat:sourceAccession": "GenBank:DQ349230",
+      "dcterms:description": "TRE-Tight (Ptight), a tetracycline-responsive promoter: seven tet operators (the tetO2 sequence) about 36 bp apart, upstream of a minimal CMV promoter. The tetracycline-controlled transactivators tTA (Tet-Off) and rtTA (Tet-On) bind the operators and activate it; B\u00e4ckman et al. 2004 found it tighter, with lower background, than the original TRE.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:15488239"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1319065"
+        }
+      ],
+      "dcterms:title": "TRE-Tight promoter",
+      "rdfs:label": "TRE-Tight promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/DQ349230"
+      },
+      "sbol:displayId": "TRE-Tight_promoter",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:TRE-Tight_promoter_feature_0"
+        },
+        {
+          "@id": "part:TRE-Tight_promoter_feature_1"
+        },
+        {
+          "@id": "part:TRE-Tight_promoter_feature_2"
+        },
+        {
+          "@id": "part:TRE-Tight_promoter_feature_3"
+        },
+        {
+          "@id": "part:TRE-Tight_promoter_feature_4"
+        },
+        {
+          "@id": "part:TRE-Tight_promoter_feature_5"
+        },
+        {
+          "@id": "part:TRE-Tight_promoter_feature_6"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "TRE-Tight",
+        "Ptight",
+        "TREtight",
+        "PTRE-Tight",
+        "TRE-Tight promoter (Ptight)"
+      ]
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE-Tight_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:TRE-Tight_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 27,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:start": 9
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE-Tight_promoter_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:TRE-Tight_promoter_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 63,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:start": 45
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE-Tight_promoter_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:TRE-Tight_promoter_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 98,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:start": 80
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE-Tight_promoter_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:TRE-Tight_promoter_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 134,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:start": 116
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE-Tight_promoter_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:TRE-Tight_promoter_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 170,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:start": 152
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE-Tight_promoter_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:TRE-Tight_promoter_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 205,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:start": 187
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE-Tight_promoter_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:TRE-Tight_promoter_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 241,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE-Tight_promoter_sequence"
+      },
+      "sbol:start": 223
+    },
+    {
+      "@id": "part:TRE-Tight_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TRE-Tight_promoter_sequence",
+      "sbol:elements": "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTATCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGAGGCCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:TRE3GV",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -34273,6 +35048,492 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "TRE3GV_sequence",
       "sbol:elements": "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGAAGAGTTTACTCCCTATCAGTGATAGAGAACGTATGCAGACTTTACTCCCTATCAGTGATAGAGAACGTATAAGGAGTTTACTCCCTATCAGTGATAGAGAACGTATGACCAGTTTACTCCCTATCAGTGATAGAGAACGTATCTACAGTTTACTCCCTATCAGTGATAGAGAACGTATATCCAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGCGCCTATAAAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCCTGGAGCAATTCCACAACACTTTTGTCTTATACTT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:TRE3G_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "TRE3G_promoter",
+      "cat:sourceAccession": "GenBank:KY053834",
+      "dcterms:description": "TRE3G (PTRE3G), the response promoter of the Tet-On 3G system: seven tet operators (the tetO2 sequence) 36 bp apart with varied spacers, a modified minimal CMV promoter and a 5' leader; rtTA bound to the operators with doxycycline activates it. Loew et al. 2010 describe modified CMV minimal promoters of this kind that lower background expression of Tet-responsive promoters.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:21106052"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1319065"
+        }
+      ],
+      "dcterms:title": "TRE3G promoter",
+      "rdfs:label": "TRE3G promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY053834"
+      },
+      "sbol:displayId": "TRE3G_promoter",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:TRE3G_promoter_feature_0"
+        },
+        {
+          "@id": "part:TRE3G_promoter_feature_1"
+        },
+        {
+          "@id": "part:TRE3G_promoter_feature_2"
+        },
+        {
+          "@id": "part:TRE3G_promoter_feature_3"
+        },
+        {
+          "@id": "part:TRE3G_promoter_feature_4"
+        },
+        {
+          "@id": "part:TRE3G_promoter_feature_5"
+        },
+        {
+          "@id": "part:TRE3G_promoter_feature_6"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TRE3G_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "TRE3G",
+        "PTRE3G",
+        "TRE3G promoter (Tet-On 3G)"
+      ]
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE3G_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:TRE3G_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 27,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE3G_promoter_sequence"
+      },
+      "sbol:start": 9
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE3G_promoter_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:TRE3G_promoter_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 63,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE3G_promoter_sequence"
+      },
+      "sbol:start": 45
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE3G_promoter_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:TRE3G_promoter_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 99,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE3G_promoter_sequence"
+      },
+      "sbol:start": 81
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE3G_promoter_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:TRE3G_promoter_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 135,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE3G_promoter_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE3G_promoter_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:TRE3G_promoter_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 171,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE3G_promoter_sequence"
+      },
+      "sbol:start": 153
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE3G_promoter_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:TRE3G_promoter_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 207,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE3G_promoter_sequence"
+      },
+      "sbol:start": 189
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE3G_promoter_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:TRE3G_promoter_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE3G_promoter_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 243,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE3G_promoter_sequence"
+      },
+      "sbol:start": 225
+    },
+    {
+      "@id": "part:TRE3G_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TRE3G_promoter_sequence",
+      "sbol:elements": "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGAAGAGTTTACTCCCTATCAGTGATAGAGAACGTATGCAGACTTTACTCCCTATCAGTGATAGAGAACGTATAAGGAGTTTACTCCCTATCAGTGATAGAGAACGTATGACCAGTTTACTCCCTATCAGTGATAGAGAACGTATCTACAGTTTACTCCCTATCAGTGATAGAGAACGTATATCCAGTTTACTCCCTATCAGTGATAGAGAACGTATAAGCTTTAGGCGTGTACGGTGGGCGCCTATAAAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCCTGGAGCAATTCCACAACACTTTTGTCTTATACCAACTTTCCGTACCACTTCCTACCCTCGTAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "TRE_promoter",
+      "cat:sourceAccession": "GenBank:DQ520290",
+      "dcterms:description": "TRE, the tetracycline-responsive promoter of Gossen & Bujard 1992: seven tandem tet operators (the tetO2 sequence, in 42 bp repeats) upstream of a minimal CMV promoter. The transactivator tTA (Tet-Off), or rtTA (Tet-On) with doxycycline, binds the operators and activates it.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1319065"
+      },
+      "dcterms:title": "TRE promoter",
+      "rdfs:label": "TRE promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/DQ520290"
+      },
+      "sbol:displayId": "TRE_promoter",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:TRE_promoter_feature_0"
+        },
+        {
+          "@id": "part:TRE_promoter_feature_1"
+        },
+        {
+          "@id": "part:TRE_promoter_feature_2"
+        },
+        {
+          "@id": "part:TRE_promoter_feature_3"
+        },
+        {
+          "@id": "part:TRE_promoter_feature_4"
+        },
+        {
+          "@id": "part:TRE_promoter_feature_5"
+        },
+        {
+          "@id": "part:TRE_promoter_feature_6"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "TRE",
+        "PhCMV*-1",
+        "tetO7-CMVmin promoter",
+        "tetracycline response element promoter"
+      ]
+    },
+    {
+      "@id": "part:TRE_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:TRE_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 19,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:TRE_promoter_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE_promoter_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:TRE_promoter_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 61,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:start": 43
+    },
+    {
+      "@id": "part:TRE_promoter_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE_promoter_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:TRE_promoter_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 103,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:start": 85
+    },
+    {
+      "@id": "part:TRE_promoter_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE_promoter_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:TRE_promoter_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 145,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:start": 127
+    },
+    {
+      "@id": "part:TRE_promoter_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE_promoter_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:TRE_promoter_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 187,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:start": 169
+    },
+    {
+      "@id": "part:TRE_promoter_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE_promoter_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:TRE_promoter_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 229,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:start": 211
+    },
+    {
+      "@id": "part:TRE_promoter_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "TRE_promoter_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:TRE_promoter_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:TRE_promoter_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 271,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TRE_promoter_sequence"
+      },
+      "sbol:start": 253
+    },
+    {
+      "@id": "part:TRE_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TRE_promoter_sequence",
+      "sbol:elements": "TCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGCTCGGTACCCGGGTCGAGGTAGGCGTGTACGGTGGGAGGCCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -41934,6 +43195,120 @@
       }
     },
     {
+      "@id": "part:hEF1-HTLV_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "hEF1-HTLV_promoter",
+      "cat:sourceAccession": "GenBank:FJ716125",
+      "dcterms:description": "hEF1-HTLV, a composite mammalian promoter: the EF-1\u03b1 core promoter (EFS bases 2-231, with G for C at 81) joined by a 12 bp linker to the R segment and part of U5 of the HTLV-1 LTR (HTLV-1 R-U5), which forms the 5' untranslated leader of the transcript.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:19245715"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2210382"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6304725"
+        }
+      ],
+      "dcterms:title": "hEF1-HTLV promoter",
+      "rdfs:label": "hEF1-HTLV promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/FJ716125"
+      },
+      "sbol:displayId": "hEF1-HTLV_promoter",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:hEF1-HTLV_promoter_feature_0"
+        },
+        {
+          "@id": "part:hEF1-HTLV_promoter_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:hEF1-HTLV_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "hEF1-HTLV",
+        "EF-1a/HTLV promoter",
+        "EF1a-HTLV promoter",
+        "hEF1-HTLV prom"
+      ]
+    },
+    {
+      "@id": "part:hEF1-HTLV_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "EF-1alpha core promoter",
+      "sbol:displayId": "hEF1-HTLV_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:hEF1-HTLV_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      }
+    },
+    {
+      "@id": "part:hEF1-HTLV_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 230,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:hEF1-HTLV_promoter_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:hEF1-HTLV_promoter_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "HTLV-1 R-U5",
+      "sbol:displayId": "hEF1-HTLV_promoter_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:hEF1-HTLV_promoter_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000848"
+      }
+    },
+    {
+      "@id": "part:hEF1-HTLV_promoter_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 511,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:hEF1-HTLV_promoter_sequence"
+      },
+      "sbol:start": 243
+    },
+    {
+      "@id": "part:hEF1-HTLV_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "hEF1-HTLV_promoter_sequence",
+      "sbol:elements": "GCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACGGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAGCTGAAGCTTCGAGGGGCTCGCATCTCTCCTTCACGCGCCCGCCGCCCTACCTGAGGCCGCCATCCACGCCGGTTGAGTCGCGTTCTGCCGCCTCCCGCCTGTGGTGCCTCCTGAACTGCGTCCGCCGTCTAGGTAAGTTTAAAGCTCAGGTCGAGACCGGGCCTTTGTCCGGCGCTCCCTTGGAGCCTACCTAGACTCAGCCGGCTCTCCACGCTTTGCCTGACCCTGCTTGCTCAACTCTACGTCTTTGTTTCGTTTTCTGTTCTGCGCCGTTACAGATC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:hGH_polyA",
       "@type": "sbol:Component",
       "cat:category": "terminator",
@@ -45411,6 +46786,51 @@
       }
     },
     {
+      "@id": "part:mKate2",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "mKate2",
+      "cat:sourceAccession": "NCBI:AEX25288.1",
+      "dcterms:description": "mKate2, a monomeric far-red fluorescent protein derived from mKate, almost 3-fold brighter than mKate, with high pH resistance and photostability (Shcherbo et al. 2009).",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:19143658"
+      },
+      "dcterms:title": "mKate2",
+      "rdfs:label": "mKate2",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AEX25288.1"
+      },
+      "sbol:displayId": "mKate2",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mKate2_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": "mKate2 far-red fluorescent protein"
+    },
+    {
+      "@id": "part:mKate2_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mKate2_sequence",
+      "sbol:elements": "MVSELIKENMHMKLYMEGTVNNHHFKCTSEGEGKPYEGTQTMRIKAVEGGPLPFAFDILATSFMYGSKTFINHTQGIPDFFKQSFPEGFTWERVTTYEDGGVLTATQDTSLQDGCLIYNVKIRGVNFPSNGPVMQKKTLGWEASTETLYPADGGLEGRADMALKLVGGGHLICNLKTTYRSKKPAKNLKMPGVYYVDRRLERIKEADKETYVEQHEVAVARYCDLPSKLGHR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:mPGK_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -45519,6 +46939,99 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "mRFP1_sequence",
       "sbol:elements": "MASSEDVIKEFMRFKVRMEGSVNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFQYGSKAYVKHPADIPDYLKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGEFIYKVKLRGTNFPSDGPVMQKKTMGWEASTERMYPEDGALKGEIKMRLKLKDGGHYDAEVKTTYMAKKPVQLPGAYKTDIKLDITSHNEDYTIVEQYERAEGRHSTGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:mScarlet",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "mScarlet",
+      "cat:sourceAccession": "NCBI:APD76535.1",
+      "dcterms:description": "mScarlet, a bright monomeric red fluorescent protein engineered from a synthetic consensus template (Bindels et al. 2017), with a 70% quantum yield and a 3.9 ns fluorescence lifetime; used as a fusion tag and as a FRET acceptor.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:27869816"
+      },
+      "dcterms:title": "mScarlet",
+      "rdfs:label": "mScarlet",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/APD76535.1"
+      },
+      "sbol:displayId": "mScarlet",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mScarlet_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": "mScarlet red fluorescent protein"
+    },
+    {
+      "@id": "part:mScarlet-I",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "mScarlet-I",
+      "cat:sourceAccession": "NCBI:APD76536.1",
+      "dcterms:description": "mScarlet-I, the mScarlet variant with isoleucine for threonine at 74 (Bindels et al. 2017), a faster-maturing monomeric red fluorescent protein.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:27869816"
+      },
+      "dcterms:title": "mScarlet-I",
+      "rdfs:label": "mScarlet-I",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/APD76536.1"
+      },
+      "sbol:displayId": "mScarlet-I",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mScarlet-I_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "mScarlet-I red fluorescent protein",
+        "mScarletI"
+      ]
+    },
+    {
+      "@id": "part:mScarlet-I_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mScarlet-I_sequence",
+      "sbol:elements": "MVSKGEAVIKEFMRFKVHMEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFSWDILSPQFMYGSRAFIKHPADIPDYYKQSFPEGFKWERVMNFEDGGAVTVTQDTSLEDGTLIYKVKLRGTNFPPDGPVMQKKTMGWEASTERLYPEDGVLKGDIKMALRLKDGGRYLADFKTTYKAKKPVQMPGAYNVDRKLDITSHNEDYTVVEQYERSEGRHSTGGMDELYK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:mScarlet_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mScarlet_sequence",
+      "sbol:elements": "MVSKGEAVIKEFMRFKVHMEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFSWDILSPQFMYGSRAFTKHPADIPDYYKQSFPEGFKWERVMNFEDGGAVTVTQDTSLEDGTLIYKVKLRGTNFPPDGPVMQKKTMGWEASTERLYPEDGVLKGDIKMALRLKDGGRYLADFKTTYKAKKPVQMPGAYNVDRKLDITSHNEDYTVVEQYERSEGRHSTGGMDELYK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -51581,6 +53094,55 @@
         "chimeric RNA scaffold",
         "sgRNA scaffold (SpCas9)"
       ]
+    },
+    {
+      "@id": "part:sgRNA_scaffold_F_E",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "sgRNA_scaffold_F_E",
+      "cat:sourceAccession": "GenBank:MF375491",
+      "dcterms:description": "The SpCas9 sgRNA scaffold with the flip and extension (F+E) of Chen et al. 2013: an A-U pair in the repeat:anti-repeat stem flipped to remove a run of four T (a Pol III terminator) and the stem extended by 5 bp; Chen et al. used it to image genomic loci with dCas9 in living cells.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24360272"
+      },
+      "dcterms:title": "sgRNA scaffold (F+E)",
+      "rdfs:label": "sgRNA scaffold (F+E)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MF375491"
+      },
+      "sbol:displayId": "sgRNA_scaffold_F_E",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:sgRNA_scaffold_F_E_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "sgRNA (F+E)",
+        "optimized sgRNA scaffold",
+        "flip and extension sgRNA scaffold"
+      ]
+    },
+    {
+      "@id": "part:sgRNA_scaffold_F_E_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "sgRNA_scaffold_F_E_sequence",
+      "sbol:elements": "GTTTAAGAGCTATGCTGGAAACAGCATAGCAAGTTTAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:sgRNA_scaffold_sequence",

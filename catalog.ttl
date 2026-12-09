@@ -691,7 +691,8 @@ part:CMV a sbol:Component ;
     dcterms:references pubmed:2985280 ;
     dcterms:title "CMV" ;
     sbol:displayId "CMV" ;
-    sbol:hasFeature part:CMV_feature_0 ;
+    sbol:hasFeature part:CMV_feature_0,
+        part:CMV_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:CMV_sequence ;
     sbol:role so:0000167 ;
@@ -707,6 +708,29 @@ part:CMV a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "CMV" ;
+    cat:sourceAccession "GenBank:K03104" .
+
+part:CMV_enhancer a sbol:Component ;
+    rdfs:label "CMV enhancer" ;
+    dcterms:description "The human cytomegalovirus (HCMV) major immediate-early enhancer as vectors use it on its own, ahead of another promoter (as in the CAG promoter): the 380 bp upstream of the CMV core promoter, ending at an NcoI site (CCATGG). It spans -598 to -219 from the IE1 transcription start annotated in X03922, overlapping the enhancer that Boshart et al. 1985 place between -524 and -118." ;
+    dcterms:references pubmed:1660837,
+        pubmed:2985280 ;
+    dcterms:title "CMV enhancer" ;
+    sbol:displayId "CMV_enhancer" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CMV_enhancer_sequence ;
+    sbol:role so:0000165 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/K03104> ;
+    skos:altLabel "CMV IE enhancer",
+        "CMV early enhancer",
+        "hCMV enhancer",
+        "human cytomegalovirus immediate-early enhancer" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "CMV_enhancer" ;
     cat:sourceAccession "GenBank:K03104" .
 
 part:CYC1_terminator a sbol:Component ;
@@ -1130,6 +1154,55 @@ part:EF1a_pEF rdfs:label "EF1a (pEF)" ;
     skos:historyNote "The form most plasmids carry is now the main part EF1a; its name is a synonym there." ;
     cat:retired "2026-12-09"^^xsd:date .
 
+part:EFS a sbol:Component ;
+    rdfs:label "EFS" ;
+    dcterms:description "EFS, the short human EF-1α (EEF1A1) promoter: the EF1a promoter with its first exon and without intron A, ending at the exon 1 splice donor (EF1a bases 1-231). Kim et al. 1990 found EF-1α promoter fragments ending in exon 1 strong in many cell types, though weaker than the form with the intron." ;
+    dcterms:references pubmed:2210382,
+        pubmed:2564392 ;
+    dcterms:title "EFS" ;
+    sbol:displayId "EFS" ;
+    sbol:hasFeature part:EFS_feature_0,
+        part:EFS_feature_1,
+        part:EFS_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:EFS_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J04617> ;
+    skos:altLabel "EF-1a core promoter",
+        "EF-1alpha short promoter",
+        "EF1a core promoter",
+        "EF1a short promoter",
+        "EFS promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "EFS" ;
+    cat:sourceAccession "GenBank:J04617" .
+
+part:EFS_vector_form a sbol:Component ;
+    rdfs:label "EFS (vector form)" ;
+    dcterms:description "EFS (vector form): the short EF-1α promoter (EF1a bases 1-231, without intron A) with T for A at position 79, upstream of the TATA box, the form most vectors carry." ;
+    dcterms:references pubmed:2210382,
+        pubmed:2564392 ;
+    dcterms:title "EFS (vector form)" ;
+    sbol:displayId "EFS_vector_form" ;
+    sbol:hasFeature part:EFS_vector_form_feature_0,
+        part:EFS_vector_form_feature_1,
+        part:EFS_vector_form_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:EFS_vector_form_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MW560964> ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "EFS_vector_form" ;
+    cat:sourceAccession "GenBank:MW560964" .
+
 part:EGFP a sbol:Component ;
     rdfs:label "EGFP" ;
     dcterms:references pubmed:8707053 ;
@@ -1444,6 +1517,27 @@ part:HIV-1_3prime_LTR a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "HIV-1_3prime_LTR" .
 
+part:HIV-1_PPT a sbol:Component ;
+    rdfs:label "HIV-1 PPT" ;
+    dcterms:description "HIV-1 polypurine tract (PPT) with its upstream T-rich stretch: the 20 nt at the 5' boundary of the 3' LTR where plus-strand DNA synthesis starts during reverse transcription. Lentiviral transfer vectors carry it just upstream of the 3' LTR. HIV-1 has a second, identical copy in pol, the central PPT, which the part HIV-1 cPPT/CTS holds at its 5' end." ;
+    dcterms:references pubmed:1560526,
+        pubmed:2016765 ;
+    dcterms:title "HIV-1 PPT" ;
+    sbol:displayId "HIV-1_PPT" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:HIV-1_PPT_sequence ;
+    sbol:role so:0000435 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "3' PPT",
+        "3' polypurine tract",
+        "HIV-1 3' PPT",
+        "HIV-1 polypurine tract" ;
+    cat:category "viral" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "HIV-1_PPT" .
+
 part:HIV-1_R-U5 a sbol:Component ;
     rdfs:label "HIV-1 R-U5" ;
     dcterms:description "HIV-1 R-U5: the R and U5 regions of the HIV-1 LTR, without U3. In third-generation lentiviral vectors it follows the RSV U3 promoter, so transcription starts at the first base of R (Dull et al. 1998)." ;
@@ -1504,6 +1598,28 @@ part:HIV-1_SIN-18_LTR a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "HIV-1_SIN-18_LTR" .
+
+part:HIV-1_SIN_LTR_Miyoshi a sbol:Component ;
+    rdfs:label "HIV-1 SIN LTR (Miyoshi)" ;
+    dcterms:description "Self-inactivating HIV-1 3' LTR with a 133 bp deletion in U3 that removes the TATA box and the Sp1 and NF-κB sites, the deletion size and content Miyoshi et al. 1998 describe; R and U5 are intact. Reverse transcription copies the deletion into the 5' LTR, inactivating LTR transcription in the provirus." ;
+    dcterms:references pubmed:9733856 ;
+    dcterms:title "HIV-1 SIN LTR (Miyoshi)" ;
+    sbol:displayId "HIV-1_SIN_LTR_Miyoshi" ;
+    sbol:hasFeature part:HIV-1_SIN_LTR_Miyoshi_feature_0,
+        part:HIV-1_SIN_LTR_Miyoshi_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:HIV-1_SIN_LTR_Miyoshi_sequence ;
+    sbol:role so:0000426 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/EF177827> ;
+    skos:altLabel "HIV-1 3' LTR, 133 bp U3 deletion",
+        "HIV-1 SIN LTR, 133 bp U3 deletion" ;
+    cat:category "viral" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "HIV-1_SIN_LTR_Miyoshi" ;
+    cat:sourceAccession "GenBank:EF177827" .
 
 part:HIV-1_cPPT_CTS a sbol:Component ;
     rdfs:label "HIV-1 cPPT/CTS" ;
@@ -3847,6 +3963,37 @@ part:TEV_site_ENLYFQS a sbol:Component ;
     cat:slug "TEV_site_ENLYFQS" ;
     cat:sourceAccession "UniProt:P04517" .
 
+part:TRE-Tight_promoter a sbol:Component ;
+    rdfs:label "TRE-Tight promoter" ;
+    dcterms:description "TRE-Tight (Ptight), a tetracycline-responsive promoter: seven tet operators (the tetO2 sequence) about 36 bp apart, upstream of a minimal CMV promoter. The tetracycline-controlled transactivators tTA (Tet-Off) and rtTA (Tet-On) bind the operators and activate it; Bäckman et al. 2004 found it tighter, with lower background, than the original TRE." ;
+    dcterms:references pubmed:1319065,
+        pubmed:15488239 ;
+    dcterms:title "TRE-Tight promoter" ;
+    sbol:displayId "TRE-Tight_promoter" ;
+    sbol:hasFeature part:TRE-Tight_promoter_feature_0,
+        part:TRE-Tight_promoter_feature_1,
+        part:TRE-Tight_promoter_feature_2,
+        part:TRE-Tight_promoter_feature_3,
+        part:TRE-Tight_promoter_feature_4,
+        part:TRE-Tight_promoter_feature_5,
+        part:TRE-Tight_promoter_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TRE-Tight_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/DQ349230> ;
+    skos:altLabel "PTRE-Tight",
+        "Ptight",
+        "TRE-Tight",
+        "TRE-Tight promoter (Ptight)",
+        "TREtight" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "TRE-Tight_promoter" ;
+    cat:sourceAccession "GenBank:DQ349230" .
+
 part:TRE3GV a sbol:Component ;
     rdfs:label "TRE3GV" ;
     dcterms:references pubmed:30427676 ;
@@ -3872,6 +4019,64 @@ part:TRE3GV a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "TRE3GV" ;
     cat:sourceAccession "GenBank:MH325103" .
+
+part:TRE3G_promoter a sbol:Component ;
+    rdfs:label "TRE3G promoter" ;
+    dcterms:description "TRE3G (PTRE3G), the response promoter of the Tet-On 3G system: seven tet operators (the tetO2 sequence) 36 bp apart with varied spacers, a modified minimal CMV promoter and a 5' leader; rtTA bound to the operators with doxycycline activates it. Loew et al. 2010 describe modified CMV minimal promoters of this kind that lower background expression of Tet-responsive promoters." ;
+    dcterms:references pubmed:1319065,
+        pubmed:21106052 ;
+    dcterms:title "TRE3G promoter" ;
+    sbol:displayId "TRE3G_promoter" ;
+    sbol:hasFeature part:TRE3G_promoter_feature_0,
+        part:TRE3G_promoter_feature_1,
+        part:TRE3G_promoter_feature_2,
+        part:TRE3G_promoter_feature_3,
+        part:TRE3G_promoter_feature_4,
+        part:TRE3G_promoter_feature_5,
+        part:TRE3G_promoter_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TRE3G_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KY053834> ;
+    skos:altLabel "PTRE3G",
+        "TRE3G",
+        "TRE3G promoter (Tet-On 3G)" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "TRE3G_promoter" ;
+    cat:sourceAccession "GenBank:KY053834" .
+
+part:TRE_promoter a sbol:Component ;
+    rdfs:label "TRE promoter" ;
+    dcterms:description "TRE, the tetracycline-responsive promoter of Gossen & Bujard 1992: seven tandem tet operators (the tetO2 sequence, in 42 bp repeats) upstream of a minimal CMV promoter. The transactivator tTA (Tet-Off), or rtTA (Tet-On) with doxycycline, binds the operators and activates it." ;
+    dcterms:references pubmed:1319065 ;
+    dcterms:title "TRE promoter" ;
+    sbol:displayId "TRE_promoter" ;
+    sbol:hasFeature part:TRE_promoter_feature_0,
+        part:TRE_promoter_feature_1,
+        part:TRE_promoter_feature_2,
+        part:TRE_promoter_feature_3,
+        part:TRE_promoter_feature_4,
+        part:TRE_promoter_feature_5,
+        part:TRE_promoter_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TRE_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/DQ520290> ;
+    skos:altLabel "PhCMV*-1",
+        "TRE",
+        "tetO7-CMVmin promoter",
+        "tetracycline response element promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "TRE_promoter" ;
+    cat:sourceAccession "GenBank:DQ520290" .
 
 part:TRP1 a sbol:Component ;
     rdfs:label "TRP1" ;
@@ -4909,6 +5114,32 @@ part:gp41_peptide a sbol:Component ;
     cat:slug "gp41_peptide" ;
     cat:sourceAccession "UniProt:P04578" .
 
+part:hEF1-HTLV_promoter a sbol:Component ;
+    rdfs:label "hEF1-HTLV promoter" ;
+    dcterms:description "hEF1-HTLV, a composite mammalian promoter: the EF-1α core promoter (EFS bases 2-231, with G for C at 81) joined by a 12 bp linker to the R segment and part of U5 of the HTLV-1 LTR (HTLV-1 R-U5), which forms the 5' untranslated leader of the transcript." ;
+    dcterms:references pubmed:19245715,
+        pubmed:2210382,
+        pubmed:6304725 ;
+    dcterms:title "hEF1-HTLV promoter" ;
+    sbol:displayId "hEF1-HTLV_promoter" ;
+    sbol:hasFeature part:hEF1-HTLV_promoter_feature_0,
+        part:hEF1-HTLV_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hEF1-HTLV_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/FJ716125> ;
+    skos:altLabel "EF-1a/HTLV promoter",
+        "EF1a-HTLV promoter",
+        "hEF1-HTLV",
+        "hEF1-HTLV prom" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "hEF1-HTLV_promoter" ;
+    cat:sourceAccession "GenBank:FJ716125" .
+
 part:hGH_polyA a sbol:Component ;
     rdfs:label "hGH polyA signal" ;
     dcterms:description "hGH polyA signal: 477 bp of the human growth hormone gene 3' end, from 7 bp after the stop codon, carrying the AATAAA signal (81-86) and the mRNA 3' end (NG_011676.1 6636)." ;
@@ -5471,6 +5702,25 @@ part:mCherry a sbol:Component ;
     cat:slug "mCherry" ;
     cat:sourceAccession "UniProt:A0A2U3DNX3" .
 
+part:mKate2 a sbol:Component ;
+    rdfs:label "mKate2" ;
+    dcterms:description "mKate2, a monomeric far-red fluorescent protein derived from mKate, almost 3-fold brighter than mKate, with high pH resistance and photostability (Shcherbo et al. 2009)." ;
+    dcterms:references pubmed:19143658 ;
+    dcterms:title "mKate2" ;
+    sbol:displayId "mKate2" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:mKate2_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AEX25288.1> ;
+    skos:altLabel "mKate2 far-red fluorescent protein" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "mKate2" ;
+    cat:sourceAccession "NCBI:AEX25288.1" .
+
 part:mPGK_promoter a sbol:Component ;
     rdfs:label "mPGK promoter" ;
     dcterms:description "mPGK promoter: the mouse phosphoglycerate kinase 1 (Pgk1) promoter, a G+C-rich, TATA-less housekeeping promoter (Adra et al. 1987: five GGGCGG copies, a CCAAT sequence, no TATA box). No paper fixes this 500 bp extent; it is the form vectors carry. The human PGK1 promoter is a different element, the catalog part hPGK." ;
@@ -5508,6 +5758,45 @@ part:mRFP1 a sbol:Component ;
     cat:host "any" ;
     cat:slug "mRFP1" ;
     cat:sourceAccession "UniProt:A0A4V4ND72" .
+
+part:mScarlet a sbol:Component ;
+    rdfs:label "mScarlet" ;
+    dcterms:description "mScarlet, a bright monomeric red fluorescent protein engineered from a synthetic consensus template (Bindels et al. 2017), with a 70% quantum yield and a 3.9 ns fluorescence lifetime; used as a fusion tag and as a FRET acceptor." ;
+    dcterms:references pubmed:27869816 ;
+    dcterms:title "mScarlet" ;
+    sbol:displayId "mScarlet" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:mScarlet_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/APD76535.1> ;
+    skos:altLabel "mScarlet red fluorescent protein" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "mScarlet" ;
+    cat:sourceAccession "NCBI:APD76535.1" .
+
+part:mScarlet-I a sbol:Component ;
+    rdfs:label "mScarlet-I" ;
+    dcterms:description "mScarlet-I, the mScarlet variant with isoleucine for threonine at 74 (Bindels et al. 2017), a faster-maturing monomeric red fluorescent protein." ;
+    dcterms:references pubmed:27869816 ;
+    dcterms:title "mScarlet-I" ;
+    sbol:displayId "mScarlet-I" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:mScarlet-I_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/APD76536.1> ;
+    skos:altLabel "mScarlet-I red fluorescent protein",
+        "mScarletI" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "mScarlet-I" ;
+    cat:sourceAccession "NCBI:APD76536.1" .
 
 part:mTurquoise2 a sbol:Component ;
     rdfs:label "mTurquoise2" ;
@@ -6578,6 +6867,27 @@ part:sgRNA_scaffold a sbol:Component ;
     cat:host "any" ;
     cat:slug "sgRNA_scaffold" ;
     cat:sourceAccession "GenBank:KJ796499" .
+
+part:sgRNA_scaffold_F_E a sbol:Component ;
+    rdfs:label "sgRNA scaffold (F+E)" ;
+    dcterms:description "The SpCas9 sgRNA scaffold with the flip and extension (F+E) of Chen et al. 2013: an A-U pair in the repeat:anti-repeat stem flipped to remove a run of four T (a Pol III terminator) and the stem extended by 5 bp; Chen et al. used it to image genomic loci with dCas9 in living cells." ;
+    dcterms:references pubmed:24360272 ;
+    dcterms:title "sgRNA scaffold (F+E)" ;
+    sbol:displayId "sgRNA_scaffold_F_E" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:sgRNA_scaffold_F_E_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MF375491> ;
+    skos:altLabel "flip and extension sgRNA scaffold",
+        "optimized sgRNA scaffold",
+        "sgRNA (F+E)" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "sgRNA_scaffold_F_E" ;
+    cat:sourceAccession "GenBank:MF375491" .
 
 part:sopA a sbol:Component ;
     rdfs:label "sopA" ;
@@ -9028,14 +9338,32 @@ part:CFP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:CMV_enhancer_sequence a sbol:Sequence ;
+    sbol:displayId "CMV_enhancer_sequence" ;
+    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:CMV_feature_0 a sbol:SequenceFeature ;
-    dcterms:references pubmed:2985280 ;
     dcterms:title "CMV enhancer" ;
     sbol:displayId "CMV_feature_0" ;
     sbol:hasLocation part:CMV_feature_0_range ;
     sbol:role so:0000165 .
 
 part:CMV_feature_0_range a sbol:Range ;
+    sbol:end 380 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_sequence ;
+    sbol:start 1 .
+
+part:CMV_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2985280 ;
+    dcterms:title "HCMV IE enhancer region" ;
+    sbol:displayId "CMV_feature_1" ;
+    sbol:hasLocation part:CMV_feature_1_range ;
+    sbol:role so:0000165 .
+
+part:CMV_feature_1_range a sbol:Range ;
     sbol:end 481 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:CMV_sequence ;
@@ -10245,6 +10573,84 @@ part:EF1a_lentiGuide_feature_3_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:EF1a_lentiGuide_sequence ;
     sbol:start 232 .
+
+part:EFS_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "EFS_feature_0" ;
+    sbol:hasLocation part:EFS_feature_0_range ;
+    sbol:role so:0000174 .
+
+part:EFS_feature_0_range a sbol:Range ;
+    sbol:end 175 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EFS_sequence ;
+    sbol:start 169 .
+
+part:EFS_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "+1" ;
+    sbol:displayId "EFS_feature_1" ;
+    sbol:hasLocation part:EFS_feature_1_range ;
+    sbol:role so:0000315 .
+
+part:EFS_feature_1_range a sbol:Range ;
+    sbol:end 199 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EFS_sequence ;
+    sbol:start 199 .
+
+part:EFS_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "exon 1" ;
+    sbol:displayId "EFS_feature_2" ;
+    sbol:hasLocation part:EFS_feature_2_range ;
+    sbol:role so:0000147 .
+
+part:EFS_feature_2_range a sbol:Range ;
+    sbol:end 231 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EFS_sequence ;
+    sbol:start 199 .
+
+part:EFS_vector_form_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "EFS_vector_form_feature_0" ;
+    sbol:hasLocation part:EFS_vector_form_feature_0_range ;
+    sbol:role so:0000174 .
+
+part:EFS_vector_form_feature_0_range a sbol:Range ;
+    sbol:end 175 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EFS_vector_form_sequence ;
+    sbol:start 169 .
+
+part:EFS_vector_form_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "+1" ;
+    sbol:displayId "EFS_vector_form_feature_1" ;
+    sbol:hasLocation part:EFS_vector_form_feature_1_range ;
+    sbol:role so:0000315 .
+
+part:EFS_vector_form_feature_1_range a sbol:Range ;
+    sbol:end 199 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EFS_vector_form_sequence ;
+    sbol:start 199 .
+
+part:EFS_vector_form_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "exon 1" ;
+    sbol:displayId "EFS_vector_form_feature_2" ;
+    sbol:hasLocation part:EFS_vector_form_feature_2_range ;
+    sbol:role so:0000147 .
+
+part:EFS_vector_form_feature_2_range a sbol:Range ;
+    sbol:end 231 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EFS_vector_form_sequence ;
+    sbol:start 199 .
 
 part:EGFP_sequence a sbol:Sequence ;
     sbol:displayId "EGFP_sequence" ;
@@ -11806,6 +12212,12 @@ part:HIV-1_3prime_LTR_feature_1_range a sbol:Range ;
     sbol:sequence part:HIV-1_3prime_LTR_sequence ;
     sbol:start 454 .
 
+part:HIV-1_PPT_sequence a sbol:Sequence ;
+    sbol:displayId "HIV-1_PPT_sequence" ;
+    sbol:elements "TTTTAAAAGAAAAGGGGGGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:HIV-1_R-U5_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:9765382 ;
     dcterms:title "R" ;
@@ -11873,6 +12285,30 @@ part:HIV-1_SIN-18_LTR_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:HIV-1_SIN-18_LTR_sequence ;
     sbol:start 54 .
+
+part:HIV-1_SIN_LTR_Miyoshi_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "U3 remnant" ;
+    sbol:displayId "HIV-1_SIN_LTR_Miyoshi_feature_0" ;
+    sbol:hasLocation part:HIV-1_SIN_LTR_Miyoshi_feature_0_range ;
+    sbol:role so:0000424 .
+
+part:HIV-1_SIN_LTR_Miyoshi_feature_0_range a sbol:Range ;
+    sbol:end 320 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:HIV-1_SIN_LTR_Miyoshi_sequence ;
+    sbol:start 1 .
+
+part:HIV-1_SIN_LTR_Miyoshi_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "HIV-1 R-U5" ;
+    sbol:displayId "HIV-1_SIN_LTR_Miyoshi_feature_1" ;
+    sbol:hasLocation part:HIV-1_SIN_LTR_Miyoshi_feature_1_range ;
+    sbol:role so:0000848 .
+
+part:HIV-1_SIN_LTR_Miyoshi_feature_1_range a sbol:Range ;
+    sbol:end 501 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:HIV-1_SIN_LTR_Miyoshi_sequence ;
+    sbol:start 321 .
 
 part:HIV-1_cPPT_CTS_sequence a sbol:Sequence ;
     sbol:displayId "HIV-1_cPPT_CTS_sequence" ;
@@ -20048,6 +20484,90 @@ part:TEV_site_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TRE-Tight_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE-Tight_promoter_feature_0" ;
+    sbol:hasLocation part:TRE-Tight_promoter_feature_0_range ;
+    sbol:role so:0000057 .
+
+part:TRE-Tight_promoter_feature_0_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE-Tight_promoter_sequence ;
+    sbol:start 9 .
+
+part:TRE-Tight_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE-Tight_promoter_feature_1" ;
+    sbol:hasLocation part:TRE-Tight_promoter_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:TRE-Tight_promoter_feature_1_range a sbol:Range ;
+    sbol:end 63 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE-Tight_promoter_sequence ;
+    sbol:start 45 .
+
+part:TRE-Tight_promoter_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE-Tight_promoter_feature_2" ;
+    sbol:hasLocation part:TRE-Tight_promoter_feature_2_range ;
+    sbol:role so:0000057 .
+
+part:TRE-Tight_promoter_feature_2_range a sbol:Range ;
+    sbol:end 98 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE-Tight_promoter_sequence ;
+    sbol:start 80 .
+
+part:TRE-Tight_promoter_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE-Tight_promoter_feature_3" ;
+    sbol:hasLocation part:TRE-Tight_promoter_feature_3_range ;
+    sbol:role so:0000057 .
+
+part:TRE-Tight_promoter_feature_3_range a sbol:Range ;
+    sbol:end 134 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE-Tight_promoter_sequence ;
+    sbol:start 116 .
+
+part:TRE-Tight_promoter_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE-Tight_promoter_feature_4" ;
+    sbol:hasLocation part:TRE-Tight_promoter_feature_4_range ;
+    sbol:role so:0000057 .
+
+part:TRE-Tight_promoter_feature_4_range a sbol:Range ;
+    sbol:end 170 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE-Tight_promoter_sequence ;
+    sbol:start 152 .
+
+part:TRE-Tight_promoter_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE-Tight_promoter_feature_5" ;
+    sbol:hasLocation part:TRE-Tight_promoter_feature_5_range ;
+    sbol:role so:0000057 .
+
+part:TRE-Tight_promoter_feature_5_range a sbol:Range ;
+    sbol:end 205 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE-Tight_promoter_sequence ;
+    sbol:start 187 .
+
+part:TRE-Tight_promoter_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE-Tight_promoter_feature_6" ;
+    sbol:hasLocation part:TRE-Tight_promoter_feature_6_range ;
+    sbol:role so:0000057 .
+
+part:TRE-Tight_promoter_feature_6_range a sbol:Range ;
+    sbol:end 241 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE-Tight_promoter_sequence ;
+    sbol:start 223 .
+
 part:TRE3GV_feature_0 a sbol:SequenceFeature ;
     dcterms:title "tetO2" ;
     sbol:displayId "TRE3GV_feature_0" ;
@@ -20131,6 +20651,174 @@ part:TRE3GV_feature_6_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:TRE3GV_sequence ;
     sbol:start 225 .
+
+part:TRE3G_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3G_promoter_feature_0" ;
+    sbol:hasLocation part:TRE3G_promoter_feature_0_range ;
+    sbol:role so:0000057 .
+
+part:TRE3G_promoter_feature_0_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3G_promoter_sequence ;
+    sbol:start 9 .
+
+part:TRE3G_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3G_promoter_feature_1" ;
+    sbol:hasLocation part:TRE3G_promoter_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:TRE3G_promoter_feature_1_range a sbol:Range ;
+    sbol:end 63 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3G_promoter_sequence ;
+    sbol:start 45 .
+
+part:TRE3G_promoter_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3G_promoter_feature_2" ;
+    sbol:hasLocation part:TRE3G_promoter_feature_2_range ;
+    sbol:role so:0000057 .
+
+part:TRE3G_promoter_feature_2_range a sbol:Range ;
+    sbol:end 99 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3G_promoter_sequence ;
+    sbol:start 81 .
+
+part:TRE3G_promoter_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3G_promoter_feature_3" ;
+    sbol:hasLocation part:TRE3G_promoter_feature_3_range ;
+    sbol:role so:0000057 .
+
+part:TRE3G_promoter_feature_3_range a sbol:Range ;
+    sbol:end 135 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3G_promoter_sequence ;
+    sbol:start 117 .
+
+part:TRE3G_promoter_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3G_promoter_feature_4" ;
+    sbol:hasLocation part:TRE3G_promoter_feature_4_range ;
+    sbol:role so:0000057 .
+
+part:TRE3G_promoter_feature_4_range a sbol:Range ;
+    sbol:end 171 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3G_promoter_sequence ;
+    sbol:start 153 .
+
+part:TRE3G_promoter_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3G_promoter_feature_5" ;
+    sbol:hasLocation part:TRE3G_promoter_feature_5_range ;
+    sbol:role so:0000057 .
+
+part:TRE3G_promoter_feature_5_range a sbol:Range ;
+    sbol:end 207 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3G_promoter_sequence ;
+    sbol:start 189 .
+
+part:TRE3G_promoter_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE3G_promoter_feature_6" ;
+    sbol:hasLocation part:TRE3G_promoter_feature_6_range ;
+    sbol:role so:0000057 .
+
+part:TRE3G_promoter_feature_6_range a sbol:Range ;
+    sbol:end 243 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE3G_promoter_sequence ;
+    sbol:start 225 .
+
+part:TRE_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE_promoter_feature_0" ;
+    sbol:hasLocation part:TRE_promoter_feature_0_range ;
+    sbol:role so:0000057 .
+
+part:TRE_promoter_feature_0_range a sbol:Range ;
+    sbol:end 19 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE_promoter_sequence ;
+    sbol:start 1 .
+
+part:TRE_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE_promoter_feature_1" ;
+    sbol:hasLocation part:TRE_promoter_feature_1_range ;
+    sbol:role so:0000057 .
+
+part:TRE_promoter_feature_1_range a sbol:Range ;
+    sbol:end 61 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE_promoter_sequence ;
+    sbol:start 43 .
+
+part:TRE_promoter_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE_promoter_feature_2" ;
+    sbol:hasLocation part:TRE_promoter_feature_2_range ;
+    sbol:role so:0000057 .
+
+part:TRE_promoter_feature_2_range a sbol:Range ;
+    sbol:end 103 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE_promoter_sequence ;
+    sbol:start 85 .
+
+part:TRE_promoter_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE_promoter_feature_3" ;
+    sbol:hasLocation part:TRE_promoter_feature_3_range ;
+    sbol:role so:0000057 .
+
+part:TRE_promoter_feature_3_range a sbol:Range ;
+    sbol:end 145 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE_promoter_sequence ;
+    sbol:start 127 .
+
+part:TRE_promoter_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE_promoter_feature_4" ;
+    sbol:hasLocation part:TRE_promoter_feature_4_range ;
+    sbol:role so:0000057 .
+
+part:TRE_promoter_feature_4_range a sbol:Range ;
+    sbol:end 187 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE_promoter_sequence ;
+    sbol:start 169 .
+
+part:TRE_promoter_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE_promoter_feature_5" ;
+    sbol:hasLocation part:TRE_promoter_feature_5_range ;
+    sbol:role so:0000057 .
+
+part:TRE_promoter_feature_5_range a sbol:Range ;
+    sbol:end 229 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE_promoter_sequence ;
+    sbol:start 211 .
+
+part:TRE_promoter_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "tetO2" ;
+    sbol:displayId "TRE_promoter_feature_6" ;
+    sbol:hasLocation part:TRE_promoter_feature_6_range ;
+    sbol:role so:0000057 .
+
+part:TRE_promoter_feature_6_range a sbol:Range ;
+    sbol:end 271 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRE_promoter_sequence ;
+    sbol:start 253 .
 
 part:TRP1_sequence a sbol:Sequence ;
     sbol:displayId "TRP1_sequence" ;
@@ -22847,6 +23535,30 @@ part:gp41_peptide_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hEF1-HTLV_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "EF-1alpha core promoter" ;
+    sbol:displayId "hEF1-HTLV_promoter_feature_0" ;
+    sbol:hasLocation part:hEF1-HTLV_promoter_feature_0_range ;
+    sbol:role so:0000167 .
+
+part:hEF1-HTLV_promoter_feature_0_range a sbol:Range ;
+    sbol:end 230 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hEF1-HTLV_promoter_sequence ;
+    sbol:start 1 .
+
+part:hEF1-HTLV_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "HTLV-1 R-U5" ;
+    sbol:displayId "hEF1-HTLV_promoter_feature_1" ;
+    sbol:hasLocation part:hEF1-HTLV_promoter_feature_1_range ;
+    sbol:role so:0000848 .
+
+part:hEF1-HTLV_promoter_feature_1_range a sbol:Range ;
+    sbol:end 511 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hEF1-HTLV_promoter_sequence ;
+    sbol:start 243 .
+
 part:hGH_polyA_feature_0 a sbol:SequenceFeature ;
     dcterms:title "AATAAA" ;
     sbol:displayId "hGH_polyA_feature_0" ;
@@ -23903,6 +24615,12 @@ part:mCherry_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:mKate2_sequence a sbol:Sequence ;
+    sbol:displayId "mKate2_sequence" ;
+    sbol:elements "MVSELIKENMHMKLYMEGTVNNHHFKCTSEGEGKPYEGTQTMRIKAVEGGPLPFAFDILATSFMYGSKTFINHTQGIPDFFKQSFPEGFTWERVTTYEDGGVLTATQDTSLQDGCLIYNVKIRGVNFPSNGPVMQKKTLGWEASTETLYPADGGLEGRADMALKLVGGGHLICNLKTTYRSKKPAKNLKMPGVYYVDRRLERIKEADKETYVEQHEVAVARYCDLPSKLGHR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:mPGK_promoter_sequence a sbol:Sequence ;
     sbol:displayId "mPGK_promoter_sequence" ;
     sbol:elements "GGGTAGGGGAGGCGCTTTTCCCAAGGCAGTCTGGAGCATGCGCTTTAGCAGCCCCGCTGGGCACTTGGCGCTACACAAGTGGCCTCTGGCCTCGCACACATTCCACATCCACCGGTAGGCGCCAACCGGCTCCGTTCTTTGGTGGCCCCTTCGCGCCACCTTCTACTCCTCCCCTAGTCAGGAAGTTCCCCCCCGCCCCGCAGCTCGCGTCGTGCAGGACGTGACAAATGGAAGTAGCACGTCTCACTAGTCTCGTGCAGATGGACAGCACCGCTGAGCAATGGAAGCGGGTAGGCCTTTGGGGCAGCGGCCAATAGCAGCTTTGCTCCTTCGCTTTCTGGGCTCAGAGGCTGGGAAGGGGTGGGTCCGGGGGCGGGCTCAGGGGCGGGCTCAGGGGCGGGGCGGGCGCCCGAAGGTCCTCCGGAGGCCCGGCATTCTGCACGCTTCAAAAGCGCACGTCTGCCGCGCTGTTCTCCTCTTCCTCATCTCCGGGCCTTTCG" ;
@@ -23920,6 +24638,18 @@ part:mRFP1_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:mRFP1_sequence ;
     sbol:start 154 .
+
+part:mScarlet-I_sequence a sbol:Sequence ;
+    sbol:displayId "mScarlet-I_sequence" ;
+    sbol:elements "MVSKGEAVIKEFMRFKVHMEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFSWDILSPQFMYGSRAFIKHPADIPDYYKQSFPEGFKWERVMNFEDGGAVTVTQDTSLEDGTLIYKVKLRGTNFPPDGPVMQKKTMGWEASTERLYPEDGVLKGDIKMALRLKDGGRYLADFKTTYKAKKPVQMPGAYNVDRKLDITSHNEDYTVVEQYERSEGRHSTGGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:mScarlet_sequence a sbol:Sequence ;
+    sbol:displayId "mScarlet_sequence" ;
+    sbol:elements "MVSKGEAVIKEFMRFKVHMEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFSWDILSPQFMYGSRAFTKHPADIPDYYKQSFPEGFKWERVMNFEDGGAVTVTQDTSLEDGTLIYKVKLRGTNFPPDGPVMQKKTMGWEASTERLYPEDGVLKGDIKMALRLKDGGRYLADFKTTYKAKKPVQMPGAYNVDRKLDITSHNEDYTVVEQYERSEGRHSTGGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:mTurquoise2_sequence a sbol:Sequence ;
     sbol:displayId "mTurquoise2_sequence" ;
@@ -25729,6 +26459,12 @@ part:sfGFP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:sgRNA_scaffold_F_E_sequence a sbol:Sequence ;
+    sbol:displayId "sgRNA_scaffold_F_E_sequence" ;
+    sbol:elements "GTTTAAGAGCTATGCTGGAAACAGCATAGCAAGTTTAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:sgRNA_scaffold_sequence a sbol:Sequence ;
     sbol:displayId "sgRNA_scaffold_sequence" ;
     sbol:elements "GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC" ;
@@ -26227,12 +26963,6 @@ part:AviTag_claim_binding_affinity a cat:FunctionalClaim ;
 part:B0030_RBS_sequence a sbol:Sequence ;
     sbol:displayId "B0030_RBS_sequence" ;
     sbol:elements "ATTAAAGAGGAGAAA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:CMV_sequence a sbol:Sequence ;
-    sbol:displayId "CMV_sequence" ;
-    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTGATGCGGTTTTGGCAGTACATCAATGGGCGTGGATAGCGGTTTGACTCACGGGGATTTCCAAGTCTCCACCCCATTGACGTCAATGGGAGTTTGTTTTGGCACCAAAATCAACGGGACTTTCCAAAATGTCGTAACAACTCCGCCCCATTGACGCAAATGGGCGGTAGGCGTGTACGGTGGGAGGTCTATATAAGCAGAGCT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -27041,6 +27771,12 @@ part:B0015_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:CMV_sequence a sbol:Sequence ;
+    sbol:displayId "CMV_sequence" ;
+    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTGATGCGGTTTTGGCAGTACATCAATGGGCGTGGATAGCGGTTTGACTCACGGGGATTTCCAAGTCTCCACCCCATTGACGTCAATGGGAGTTTGTTTTGGCACCAAAATCAACGGGACTTTCCAAAATGTCGTAACAACTCCGCCCCATTGACGCAAATGGGCGGTAGGCGTGTACGGTGGGAGGTCTATATAAGCAGAGCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:HIV-1_3prime_LTR_sequence a sbol:Sequence ;
     sbol:displayId "HIV-1_3prime_LTR_sequence" ;
     sbol:elements "TGGAAGGGCTAATTCACTCCCAAAGAAGACAAGATATCCTTGATCTGTGGATCTACCACACACAAGGCTACTTCCCTGATTAGCAGAACTACACACCAGGGCCAGGGGTCAGATATCCACTGACCTTTGGATGGTGCTACAAGCTAGTACCAGTTGAGCCAGATAAGGTAGAAGAGGCCAATAAAGGAGAGAACACCAGCTTGTTACACCCTGTGAGCCTGCATGGGATGGATGACCCGGAGAGAGAAGTGTTAGAGTGGAGGTTTGACAGCCGCCTAGCATTTCATCACGTGGCCCGAGAGCTGCATCCGGAGTACTTCAAGAACTGCTGATATCGAGCTTGCTACAAGGGACTTTCCGCTGGGGACTTTCCAGGGAGGCGTGGCCTGGGCGGGACTGGGGAGTGGCGAGCCCTCAGATCCTGCATATAAGCAGCTGCTTTTTGCCTGTACTGGGTCTCTCTGGTTAGACCAGATCTGAGCCTGGGAGCTCTCTGGCTAACTAGGGAACCCACTGCTTAAGCCTCAATAAAGCTTGCCTTGAGTGCTTCAAGTAGTGTGTGCCCGTCTGTTGTGTGACTCTGGTAACTAGAGATCCCTCAGACCCTTTTAGTCAGTGTGGAAAATCTCTAGCA" ;
@@ -27050,6 +27786,12 @@ part:HIV-1_3prime_LTR_sequence a sbol:Sequence ;
 part:HIV-1_SIN-18_LTR_sequence a sbol:Sequence ;
     sbol:displayId "HIV-1_SIN-18_LTR_sequence" ;
     sbol:elements "TGGAAGGGCTAATTCACTCCCAACGAAGACAAGATCTGCTTTTTGCTTGTACTGGGTCTCTCTGGTTAGACCAGATCTGAGCCTGGGAGCTCTCTGGCTAACTAGGGAACCCACTGCTTAAGCCTCAATAAAGCTTGCCTTGAGTGCTTCAAGTAGTGTGTGCCCGTCTGTTGTGTGACTCTGGTAACTAGAGATCCCTCAGACCCTTTTAGTCAGTGTGGAAAATCTCTAGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:HIV-1_SIN_LTR_Miyoshi_sequence a sbol:Sequence ;
+    sbol:displayId "HIV-1_SIN_LTR_Miyoshi_sequence" ;
+    sbol:elements "TGGAAGGGCTAATTCACTCCCAACGAAGACAAGATATCCTTGATCTGTGGATCTACCACACACAAGGCTACTTCCCTGATTGGCAGAACTACACACCAGGGCCAGGGATCAGATATCCACTGACCTTTGGATGGTGCTACAAGCTAGTACCAGTTGAGCAAGAGAAGGTAGAAGAAGCCAATGAAGGAGAGAACACCCGCTTGTTACACCCTGTGAGCCTGCATGGGATGGATGACCCGGAGAGAGAAGTATTAGAGTGGAGGTTTGACAGCCGCCTAGCATTTCATCACATGGCCCGAGAGCTGCATCCGGACTGTACTGGGTCTCTCTGGTTAGACCAGATCTGAGCCTGGGAGCTCTCTGGCTAACTAGGGAACCCACTGCTTAAGCCTCAATAAAGCTTGCCTTGAGTGCTTCAAGTAGTGTGTGCCCGTCTGTTGTGTGACTCTGGTAACTAGAGATCCCTCAGACCCTTTTAGTCAGTGTGGAAAATCTCTAGCA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -27119,6 +27861,12 @@ part:exo_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hEF1-HTLV_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "hEF1-HTLV_promoter_sequence" ;
+    sbol:elements "GCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACGGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAGCTGAAGCTTCGAGGGGCTCGCATCTCTCCTTCACGCGCCCGCCGCCCTACCTGAGGCCGCCATCCACGCCGGTTGAGTCGCGTTCTGCCGCCTCCCGCCTGTGGTGCCTCCTGAACTGCGTCCGCCGTCTAGGTAAGTTTAAAGCTCAGGTCGAGACCGGGCCTTTGTCCGGCGCTCCCTTGGAGCCTACCTAGACTCAGCCGGCTCTCCACGCTTTGCCTGACCCTGCTTGCTCAACTCTACGTCTTTGTTTCGTTTTCTGTTCTGCGCCGTTACAGATC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:piggyBac_left_end_sequence a sbol:Sequence ;
     sbol:displayId "piggyBac_left_end_sequence" ;
     sbol:elements "CCCTAGAAAGATAGTCTGCGTAAAATTGACGCATG" ;
@@ -27152,6 +27900,18 @@ part:rrnBT2_28_sequence a sbol:Sequence ;
 part:tL3_sequence a sbol:Sequence ;
     sbol:displayId "tL3_sequence" ;
     sbol:elements "CGCATCCTCACGATAATATCCGGGTAGGCGCAATCACTTTCGTCTCTACTCCGTTACAAAGCGAGGCTGGGTATTTCCCGGCCTTTCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:EFS_sequence a sbol:Sequence ;
+    sbol:displayId "EFS_sequence" ;
+    sbol:elements "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:EFS_vector_form_sequence a sbol:Sequence ;
+    sbol:displayId "EFS_vector_form_sequence" ;
+    sbol:elements "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGATCCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -27486,9 +28246,27 @@ part:ParaBAD_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TRE-Tight_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "TRE-Tight_promoter_sequence" ;
+    sbol:elements "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGTTTATCCCTATCAGTGATAGAGAACGTATGTCGAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGAGGCCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:TRE3GV_sequence a sbol:Sequence ;
     sbol:displayId "TRE3GV_sequence" ;
     sbol:elements "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGAAGAGTTTACTCCCTATCAGTGATAGAGAACGTATGCAGACTTTACTCCCTATCAGTGATAGAGAACGTATAAGGAGTTTACTCCCTATCAGTGATAGAGAACGTATGACCAGTTTACTCCCTATCAGTGATAGAGAACGTATCTACAGTTTACTCCCTATCAGTGATAGAGAACGTATATCCAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGCGCCTATAAAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCCTGGAGCAATTCCACAACACTTTTGTCTTATACTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:TRE3G_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "TRE3G_promoter_sequence" ;
+    sbol:elements "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGAAGAGTTTACTCCCTATCAGTGATAGAGAACGTATGCAGACTTTACTCCCTATCAGTGATAGAGAACGTATAAGGAGTTTACTCCCTATCAGTGATAGAGAACGTATGACCAGTTTACTCCCTATCAGTGATAGAGAACGTATCTACAGTTTACTCCCTATCAGTGATAGAGAACGTATATCCAGTTTACTCCCTATCAGTGATAGAGAACGTATAAGCTTTAGGCGTGTACGGTGGGCGCCTATAAAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCCTGGAGCAATTCCACAACACTTTTGTCTTATACCAACTTTCCGTACCACTTCCTACCCTCGTAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:TRE_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "TRE_promoter_sequence" ;
+    sbol:elements "TCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGTTTACCACTCCCTATCAGTGATAGAGAAAAGTGAAAGTCGAGCTCGGTACCCGGGTCGAGGTAGGCGTGTACGGTGGGAGGCCTATATAAGCAGAGCTCGTTTAGTGAACCGTCAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
