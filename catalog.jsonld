@@ -50159,7 +50159,7 @@
       "cat:host": "e_coli",
       "cat:slug": "pSC101_ori",
       "cat:sourceAccession": "GenBank:NC_002056",
-      "dcterms:description": "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101. Temperature sensitivity of pSC101 replication maps to the rep101 gene, not to this origin (Armstrong et al. 1984), so no form of this origin carries a 'ts' claim.",
+      "dcterms:description": "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101. Temperature sensitivity of pSC101 replication maps to the rep101 gene (RepA A56V, the part repA101ts), not to this origin (Armstrong et al. 1984), so no form of this origin carries a 'ts' claim.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:8376344"
@@ -53537,27 +53537,50 @@
       "cat:category": "cds",
       "cat:curationStatus": "candidate",
       "cat:documented": false,
-      "cat:hasFunctionalClaim": {
-        "@id": "part:repA101ts_claim_sequence_variant"
-      },
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:repA101ts_claim_sequence_variant"
+        },
+        {
+          "@id": "part:repA101ts_claim_temperature_sensitive_replication"
+        },
+        {
+          "@id": "part:repA101ts_claim_copy_number_30c"
+        }
+      ],
       "cat:host": "e_coli",
       "cat:slug": "repA101ts",
-      "cat:sourceAccession": "NCBI:AAL02049.1",
-      "dcterms:description": "repA101ts: the pSC101 replication initiation protein as carried by the curable Red helper plasmid pKD46 \u2014 the canonical rep allele with H289Y. Sequence of record: AY048746 (pKD46, Datsenko & Wanner 2000) CDS complement(3496..4446), protein AAL02049.1. It differs from the catalog's rep pSC101 (the native pSC101 allele of NC_002056) at exactly one residue, H289Y, and from UniProt P22308 at H257R. Datsenko & Wanner 2000 describe pKD46 as \"an easily curable, low copy number plasmid\" (abstract; the full text, with the growth and curing temperatures, was not accessible to verify here). Which residue makes pKD46's replication temperature-sensitive is NOT established here. Armstrong et al. 1984 located pSC101's temperature-sensitive, copy-number and replication-deficient mutations inside rep101 rather than in the origin, but give no residue, and the GenBank record names this CDS repA101 without stating a phenotype. No origin part in this catalog carries a temperature-sensitivity claim.",
+      "cat:sourceAccession": "NCBI:BAA08270.1",
+      "dcterms:description": "repA101ts: the pSC101 replication initiator RepA with the single change A56V (base 167, codon GCT to GTT), the temperature-sensitive replication allele (repAts1 in the records of Hashimoto-Gotoh, who isolated temperature-sensitive pSC101 mutants in 1977). The evidence is two pairs of deposited vectors that are identical except for this one base: pTH18cs1 (AB019610, 'repAts1') against pTH18cr (AB019609, 'wild type repA in pSC101'), and pHSG415s (AB095955, 'temperature sensitive') against pHSG415r (AB095956, 'high temperature resistant'), the second pair on the R257/H289 background of the Bernardi pSC101 sequence. Hashimoto-Gotoh et al. 2000 describe the pTH18 set as isogenic apart from the ts mutations in repA: at 30 C the ts-replication plasmids hold about 14 copies per chromosome against 5 for the temperature-resistant ones, and they are not stably inherited above 37 C or 41.5 C, depending on the repA mutation and host strain. pHSG415 stops replicating at high temperature and is rapidly lost at 37 C and above (Hashimoto-Gotoh et al. 1981). The same protein is the RepA of pMAK705 (AF519766) and of the Tn7 delivery vector pGRG36 (DQ460223). A second allele from the same laboratory, A13T (repAts5), makes segregation rather than replication temperature-sensitive and holds about 1 copy per chromosome; it is not this part. The Red and Int helper plasmids of Wanner and colleagues (pKD46 AY048746, pKD20, pINT-ts and the pAH series; protein AAL02049.1) are temperature-sensitive for replication (Haldimann & Wanner 2001), but their RepA lacks A56V and differs from wild type only by H257R. Which change makes those plasmids temperature-sensitive is not established, so that protein is not named ts here; it reads as rep pSC101 with H257R.",
       "dcterms:references": [
         {
-          "@id": "https://identifiers.org/pubmed:10829079"
+          "@id": "https://identifiers.org/pubmed:10607913"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6282694"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:328479"
         },
         {
           "@id": "https://identifiers.org/pubmed:6327996"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11591683"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10829079"
         }
       ],
       "dcterms:title": "repA101ts",
       "rdfs:label": "repA101ts",
       "rdfs:seeAlso": {
-        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAL02049.1"
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/BAA08270.1"
       },
       "sbol:displayId": "repA101ts",
+      "sbol:hasFeature": {
+        "@id": "part:repA101ts_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -53574,29 +53597,60 @@
         "rep pSC101 [ts]",
         "repA101 ts",
         "Rep101 (Ts)",
-        "repA101ts protein"
+        "repA101ts protein",
+        "repAts1",
+        "RepA A56V"
       ]
+    },
+    {
+      "@id": "part:repA101ts_claim_copy_number_30c",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "copy_number",
+      "cat:claimValue": "{\"temperature\": \"30 C\", \"temperature_resistant\": 5, \"ts_replication\": 14, \"unit\": \"copies per chromosome\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The copy numbers of the ts-Rep, tr and ts-Seg plasmids were 14, 5 and 1 per chromosome at 30 degrees C, respectively.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10607913"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10607913"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:repA101ts_claim_copy_number_30c_provenance"
+      },
+      "rdfs:label": "At 30 C the ts-replication pTH18 plasmids hold about 14 copies per chromosome, against 5 for the isogenic temperature-resistant ones."
+    },
+    {
+      "@id": "part:repA101ts_claim_copy_number_30c_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
     },
     {
       "@id": "part:repA101ts_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
-      "cat:claimValue": "{\"changes\": [\"H289Y\"], \"differs_from\": \"rep pSC101\"}",
+      "cat:claimValue": "{\"changes\": [\"A56V\"], \"differs_from\": \"rep pSC101\"}",
       "cat:confidence": "high",
       "cat:crossChecked": false,
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "AY048746 CDS complement(3496..4446), protein AAL02049.1",
+      "cat:sourceSection": "AB019610 (pTH18cs1) CDS 1907..2857 'repAts1 in pHSG1', variation 2073 replace c; AB019609 (pTH18cr) 'wild type repA in pSC101'",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:10829079"
+        "@id": "https://identifiers.org/pubmed:10607913"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:10829079"
+        "@id": "https://identifiers.org/pubmed:10607913"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:repA101ts_claim_sequence_variant_provenance"
       },
-      "rdfs:label": "Differs from the native pSC101 rep protein (NC_002056, catalog part rep pSC101) at one residue, H289Y; and from UniProt P22308 at H257R."
+      "rdfs:label": "Differs from wild-type rep pSC101 at one residue, A56V (repA base C167T); the deposited isogenic ts and temperature-resistant vectors differ only at this base."
     },
     {
       "@id": "part:repA101ts_claim_sequence_variant_provenance",
@@ -53606,10 +53660,66 @@
       "cat:method": "record comparison"
     },
     {
+      "@id": "part:repA101ts_claim_temperature_sensitive_replication",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "conditions",
+      "cat:claimValue": "{\"permissive\": \"30 C\", \"restrictive\": \"above 37 C or 41.5 C, host-dependent\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "These plasmids are fairly stable when inherited at 30 degrees C, but not above 37 degrees C or 41.5 degrees C, depending on the repA mutations and host strains.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10607913"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10607913"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:repA101ts_claim_temperature_sensitive_replication_provenance"
+      },
+      "rdfs:label": "Replication is temperature-sensitive: plasmids are stable at 30 C but not above 37 C or 41.5 C, depending on host strain."
+    },
+    {
+      "@id": "part:repA101ts_claim_temperature_sensitive_replication_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:repA101ts_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10607913"
+      },
+      "dcterms:title": "A56V",
+      "sbol:displayId": "repA101ts_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:repA101ts_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:repA101ts_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 56,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:repA101ts_sequence"
+      },
+      "sbol:start": 56
+    },
+    {
       "@id": "part:repA101ts_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "repA101ts_sequence",
-      "sbol:elements": "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYAQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLRNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKYDLNGSFSWLTQKQRTTLENILAKYGRI",
+      "sbol:elements": "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYVQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLHNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKYDLNGSFSWLTQKQRTTLENILAKYGRI",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -53787,22 +53897,37 @@
       "cat:category": "cds",
       "cat:curationStatus": "candidate",
       "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:rep_pSC101_claim_copy_number_e93"
+      },
       "cat:host": "e_coli",
       "cat:slug": "rep_pSC101",
-      "cat:sourceAccession": "NCBI:WP_010891056.1",
-      "dcterms:description": "rep pSC101 (RepA): the 316 aa replication initiation protein that binds the pSC101 origin iterons and is required in trans for replication. The allele here is the one encoded by the pSC101 reference sequence NC_002056 (CDS 5273..6223, protein WP_010891056.1). It differs from UniProt P22308 at two residues (P22308 reads H257 and Y289 where this one reads R257 and H289). Replication-deficient, increased-copy-number and temperature-sensitive mutations of pSC101 all map inside this gene, not in the origin (Armstrong et al. 1984, which reports seven replication-deficient insertions, four copy-number mutants and one temperature-sensitive replication mutant within rep101). That paper does not give the residue of the temperature-sensitive allele, and no accessible source checked here does, so this part claims no temperature sensitivity for its own allele or for the two-residue variant: the residue is unverified.",
+      "cat:sourceAccession": "NCBI:AAB59157.1",
+      "dcterms:description": "rep pSC101 (RepA, Rep101): the 316 aa wild-type replication initiator of pSC101, which binds the origin iterons and is required in trans for replication; the form ordinary pSC101-based low-copy vectors carry. It is UniProt P22308, with H257 and Y289. Replication-deficient, increased-copy-number and temperature-sensitive mutations of pSC101 all map inside this gene, not in the origin (Armstrong et al. 1984). The same protein is encoded by more than 1,500 GenBank records from Salmonella and E. coli isolates (identical-protein group of AAB59157.1) and by ordinary pSC101-derived vectors such as pWSK29 (AF016889) and pTH18cr (AB019609, whose record calls it 'wild type repA in pSC101'). The complete pSC101 sequence of Bernardi & Bernardi 1984 (X01654, RefSeq NC_002056, protein WP_010891056.1) reads R257 and H289 instead. That two-residue form is real DNA rather than a reading error, since independent vectors carry it base for base (for example the BioBrick backbone pSB4A5, EU496098, and the temperature-resistant pHSG415r, AB095956, whose record also calls it wild type), but apart from the pSC101 record itself every GenBank record carrying it is a cloning vector, and no record from a natural isolate does. Glutamate 93 sets copy number: E93K (the cop mutation) gives about 27 copies per chromosome, E93R about 240, and E93G an increase similar to E93K (Peterson & Phillips 2008). The temperature-sensitive replication allele, A56V, is the part repA101ts.",
       "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6579542"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6310509"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6327996"
+        },
         {
           "@id": "https://identifiers.org/pubmed:6096829"
         },
         {
-          "@id": "https://identifiers.org/pubmed:6327996"
+          "@id": "https://identifiers.org/pubmed:10607913"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18295880"
         }
       ],
       "dcterms:title": "rep pSC101",
       "rdfs:label": "rep pSC101",
       "rdfs:seeAlso": {
-        "@id": "https://www.ncbi.nlm.nih.gov/protein/WP_010891056.1"
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAB59157.1"
       },
       "sbol:displayId": "rep_pSC101",
       "sbol:hasNamespace": {
@@ -53819,14 +53944,45 @@
       },
       "skos:altLabel": [
         "Replication protein",
-        "rep pSC101"
+        "rep pSC101",
+        "Rep101",
+        "rep101"
       ]
+    },
+    {
+      "@id": "part:rep_pSC101_claim_copy_number_e93",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "copy_number",
+      "cat:claimValue": "{\"changes\": {\"E93K\": \"about 27 copies per chromosome\", \"E93R\": \"about 240 copies per cell\"}, \"residue\": \"E93\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Replacement of glutamate at position 93 in RepA yields plasmids that replicate at medium (27 copies/cell) and high (approximately 240 copies/cell) copy numbers.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18295880"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18295880"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:rep_pSC101_claim_copy_number_e93_provenance"
+      },
+      "rdfs:label": "Substitutions at glutamate 93 raise copy number: E93K to about 27 copies per chromosome, E93R to about 240."
+    },
+    {
+      "@id": "part:rep_pSC101_claim_copy_number_e93_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
     },
     {
       "@id": "part:rep_pSC101_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "rep_pSC101_sequence",
-      "sbol:elements": "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYAQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLRNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKHDLNGSFSWLTQKQRTTLENILAKYGRI",
+      "sbol:elements": "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYAQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLHNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKYDLNGSFSWLTQKQRTTLENILAKYGRI",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
