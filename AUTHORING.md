@@ -305,15 +305,23 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
      **divergence** report vs each `--refs` accession (% identity, diff positions,
      edge-vs-internal). The NCBI BLAST is queued — run it in the background.
 
+   **Which form is the main part:** the form most plasmids carry. Count the forms in a
+   broad sample of deposited plasmids. If the historical form (the earliest published
+   one) is carried by at least 70% as many plasmids as the most common form, the
+   historical form stays the main part. Any other common form becomes its own part
+   (`variant_of` the main part, named "<name> (<form>)"). A rare form is not a part:
+   the main part's `sequence_source` or description names how it differs. Source each
+   form to the earliest public deposit that carries it exactly.
+
    **Act on the divergence:** 100% to a reputable canonical deposit → cite it; an
    **internal** diff → either **refine** the sequence to the canonical reference, or —
    if the differing form is itself common/old (gauge with `tools/blast.py --entrez`
    date-bracketing) — carry it as a **labelled sibling part** (e.g. `ColE1` vs
    `ColE1_AT`) with a `sequence_variant` claim noting the difference is benign; an
    **edge** diff is a **boundary** question — and boundaries need *experimental*
-   grounding, not just alignment (see step 4). A sequence that matches only odd/modern
-   deposits but diverges from the canonical reference is likely non-canonical — prefer
-   the reference. For Addgene plasmids,
+   grounding, not just alignment (see step 4). A sequence found in only a few odd or
+   modern deposits is likely lab drift, not a common form: prefer the form most
+   plasmids carry (see above). For Addgene plasmids,
    `python tools/addgene.py search "<name>"` / `fetch <id> --out <file.gb>` (needs an
    `ADDGENE_TOKEN`, Catalog scope, https://www.addgene.org/developers/). Record the
    chosen deposit (a GenBank accession is best) in `provenance.sequence_source` and as a
