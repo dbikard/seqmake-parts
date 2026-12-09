@@ -231,6 +231,8 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
                 '<span class="seal">≡</span>Sourced</span>' if part.get("sourced") else
                 '<span class="badge cand" title="No public source yet known to carry this exact sequence">'
                 '<span class="seal"></span>Unsourced</span>')
+    mk = (f' <span class="mk" title="Resistance it confers">({E(part["marker"])})</span>'
+          if part.get("marker") else "")
     hosts = load_hosts()
     host_lbl = ", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts)
     meta = "".join(f"<span>{E(x)}</span>" for x in (
@@ -264,7 +266,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(name)} — SeqMake Parts</title>
+<title>{E(part.get("display_name") or name)} — SeqMake Parts</title>
 <meta name="description" content="{E(desc[:180])}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -276,7 +278,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
   <div class="dwrap" style="--type:{cvar}">
     <a class="backbtn" href="../../">← Back to catalog</a>
     <div class="dtop"><span class="typechip">{E(tlabel(part))}</span>{status}{srcbadge}</div>
-    <h1 class="dt">{E(name)}</h1>
+    <h1 class="dt">{E(name)}{mk}</h1>
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
     {_mol_mount(mol)}
@@ -318,8 +320,8 @@ def index_data(parts: list[dict]) -> dict:
     for p in parts:
         fcs = p.get("functional_claims", []) or []
         out.append({
-            "name": p["name"], "slug": p["slug"], "type": p.get("feature_type"),
-            "cat": _category(p), "chip": tlabel(p), "hosts": p.get("hosts") or [],
+            "name": p["name"], "mk": p.get("marker") or "", "slug": p["slug"],
+            "type": p.get("feature_type"), "cat": _category(p), "chip": tlabel(p), "hosts": p.get("hosts") or [],
             "so_name": p.get("so_name"), "so_term": p.get("so_term"), "kind": p.get("kind"),
             "status": p.get("status"), "documented": bool(p.get("documented")),
             "len": p.get("length"), "aa": p.get("protein_length_aa"),
