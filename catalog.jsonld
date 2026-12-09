@@ -221,7 +221,7 @@
     {
       "@id": "collection:gateway-att-sites",
       "@type": "sbol:Collection",
-      "dcterms:description": "The att recombination sites of the Gateway cloning system: engineered derivatives of the bacteriophage lambda att/Int system in which the central 7 bp overlap was altered to create two mutually orthogonal specificities (1 and 2). attB x attP (the BP reaction, lambda Int + IHF) gives attL + attR, and attL x attR (LR) regenerates attB + attP; using distinct specificities at the two ends of a fragment makes the reactions directional. attP1/attP2 are the ~232 bp donor-vector (pDONR) sites; attB1/attB2 are the 25 bp minimal sites added to a fragment by PCR primer tails. Each attP is cross-linked to its cognate attB.",
+      "dcterms:description": "The att recombination sites of the Gateway cloning system: engineered derivatives of the bacteriophage lambda att/Int system in which the central 7 bp overlap was altered to create two mutually orthogonal specificities (1 and 2). attB x attP (the BP reaction, lambda Int + IHF) gives attL + attR, and attL x attR (LR) regenerates attB + attP; using distinct specificities at the two ends of a fragment makes the reactions directional. attP1/attP2 are the ~232 bp donor-vector (pDONR) sites; attB1/attB2 are the 25 bp minimal sites added to a fragment by PCR primer tails; attL1/attL2 (100 bp) flank the insert of an entry clone and attR1/attR2 (125 bp) flank the cassette of a destination vector. Each attP is cross-linked to its cognate attB, and each attL to its cognate attR.",
       "dcterms:title": "Gateway (lambda-derived) recombinational-cloning att sites",
       "sbol:displayId": "gateway-att-sites",
       "sbol:hasNamespace": {
@@ -232,13 +232,31 @@
           "@id": "part:Gateway_attB1"
         },
         {
+          "@id": "part:Gateway_attB1_ORFeome"
+        },
+        {
           "@id": "part:Gateway_attB2"
+        },
+        {
+          "@id": "part:Gateway_attL1"
+        },
+        {
+          "@id": "part:Gateway_attL1_ORFeome"
+        },
+        {
+          "@id": "part:Gateway_attL2"
         },
         {
           "@id": "part:Gateway_attP1"
         },
         {
           "@id": "part:Gateway_attP2"
+        },
+        {
+          "@id": "part:Gateway_attR1"
+        },
+        {
+          "@id": "part:Gateway_attR2"
         }
       ]
     },
@@ -11328,6 +11346,92 @@
       ]
     },
     {
+      "@id": "part:Gateway_attB1_ORFeome",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:Gateway_attB1_ORFeome_claim_mechanism"
+      },
+      "cat:host": "in_vitro",
+      "cat:slug": "Gateway_attB1_ORFeome",
+      "cat:sourceAccession": "GenBank:GQ340758",
+      "dcterms:description": "Gateway attB1, ORFeome form: positions 1-19 match Gateway attB1 (the arm and most of the specificity-1 common core); positions 20-25 (TTGGCA) come from the ORFeome attB1 primer tail, where Gateway attB1 has CAGGCT, so the last base of the common core (20) is T. LR recombination of an ORFeome entry clone (attL1, ORFeome form) with a destination vector's attR1 gives this site.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11076863"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:15489335"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19589782"
+        }
+      ],
+      "dcterms:title": "Gateway attB1 (ORFeome)",
+      "rdfs:label": "Gateway attB1 (ORFeome)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/GQ340758"
+      },
+      "sbol:displayId": "Gateway_attB1_ORFeome",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Gateway_attB1_ORFeome_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Gateway_attB1_ORFeome",
+        "attB1 (ORFeome)"
+      ]
+    },
+    {
+      "@id": "part:Gateway_attB1_ORFeome_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"reaction\": \"attL1 (ORFeome) x attR1 -> attB1 (ORFeome) + attP1\", \"reaction_name\": \"LR\", \"specificity\": \"1\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15489335"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15489335"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attB1_ORFeome_claim_mechanism_provenance"
+      },
+      "rdfs:label": "The ORFeome form of attB1 is the site left upstream of the ORF when an ORFeome entry clone is recombined into an expression vector by LR; its changed bases lie outside the 7 bp overlap, so it keeps specificity 1."
+    },
+    {
+      "@id": "part:Gateway_attB1_ORFeome_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attB1_ORFeome_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Gateway_attB1_ORFeome_sequence",
+      "sbol:elements": "ACAAGTTTGTACAAAAAAGTTGGCA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:Gateway_attB1_claim_application",
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "pending",
@@ -11550,6 +11654,475 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "Gateway_attB2_sequence",
       "sbol:elements": "ACCACTTTGTACAAGAAAGCTGGGT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Gateway_attL1",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Gateway_attL1_claim_mechanism"
+        },
+        {
+          "@id": "part:Gateway_attL1_claim_specificity"
+        },
+        {
+          "@id": "part:Gateway_attL1_claim_derivation"
+        }
+      ],
+      "cat:host": "in_vitro",
+      "cat:slug": "Gateway_attL1",
+      "cat:sourceAccession": "GenBank:AB209878",
+      "dcterms:description": "Gateway recombinational-cloning attL site, specificity 1; 100 bp entry-clone site. Positions 2-93 are attP1 positions 1-92 (the P' arm with its arm-type Int and IHF sites, and the common core), and positions 81-100 are attB1 positions 6-25. LR recombination (lambda Int + IHF + Xis) with attR1 gives attB1 + attP1. The Gateway inventors' patent listing (JP 2002537790 SEQ 7) gives attL1 over the same 100 bp with A at position 55 (GATAAG, as in attP2 and lambda attP), a rarer form.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11076863"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2528323"
+        }
+      ],
+      "dcterms:title": "Gateway attL1",
+      "rdfs:label": "Gateway attL1",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AB209878"
+      },
+      "sbol:displayId": "Gateway_attL1",
+      "sbol:hasFeature": {
+        "@id": "part:Gateway_attL1_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Gateway_attL1_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000944"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Gateway_attL1",
+        "attL1"
+      ]
+    },
+    {
+      "@id": "part:Gateway_attL1_ORFeome",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:Gateway_attL1_ORFeome_claim_mechanism"
+      },
+      "cat:host": "in_vitro",
+      "cat:slug": "Gateway_attL1_ORFeome",
+      "cat:sourceAccession": "GenBank:CU674441",
+      "dcterms:description": "Gateway attL1, ORFeome form: positions 1-94 match Gateway attL1 (the attP1 P' arm and most of the common core); positions 94-100 (GTTGGCA) come from the ORFeome attB1 primer tail, where Gateway attL1 has GCAGGCT, so the last base of the common core (95) is T. The LR reaction recombines it with attR1 to give the ORFeome form of attB1.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11076863"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2528323"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:15489335"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17207965"
+        }
+      ],
+      "dcterms:title": "Gateway attL1 (ORFeome)",
+      "rdfs:label": "Gateway attL1 (ORFeome)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/CU674441"
+      },
+      "sbol:displayId": "Gateway_attL1_ORFeome",
+      "sbol:hasFeature": {
+        "@id": "part:Gateway_attL1_ORFeome_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Gateway_attL1_ORFeome_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000944"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Gateway_attL1_ORFeome",
+        "attL1 (ORFeome)"
+      ]
+    },
+    {
+      "@id": "part:Gateway_attL1_ORFeome_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"reaction\": \"attL1 x attR1 -> attB1 + attP1\", \"reaction_name\": \"LR\", \"specificity\": \"1\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15489335"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15489335"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attL1_ORFeome_claim_mechanism_provenance"
+      },
+      "rdfs:label": "The ORFeome form of attL1 recombines with attR1 in the LR reaction (lambda Int + IHF + Xis) like the standard attL1: ORFeome entry clones are transferred into expression vectors by LR recombination. Its changed bases lie outside the 7 bp overlap, so specificity 1 is kept."
+    },
+    {
+      "@id": "part:Gateway_attL1_ORFeome_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attL1_ORFeome_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "dcterms:title": "att core / 7 bp overlap (specificity 1)",
+      "sbol:displayId": "Gateway_attL1_ORFeome_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Gateway_attL1_ORFeome_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000342"
+      }
+    },
+    {
+      "@id": "part:Gateway_attL1_ORFeome_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 95,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Gateway_attL1_ORFeome_sequence"
+      },
+      "sbol:start": 81
+    },
+    {
+      "@id": "part:Gateway_attL1_ORFeome_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Gateway_attL1_ORFeome_sequence",
+      "sbol:elements": "CAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGTTGGCA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Gateway_attL1_claim_derivation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"parent_system\": \"bacteriophage lambda att/Int\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2528323"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2528323"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attL1_claim_derivation_provenance"
+      },
+      "rdfs:label": "attL1 keeps the lambda attP P' arm (arm-type Int sites and the IHF H' site) next to the common core, the architecture of the lambda attL site (B-O-P') that the excisive LR reaction requires."
+    },
+    {
+      "@id": "part:Gateway_attL1_claim_derivation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attL1_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"excisionase\": \"Xis\", \"host_factor\": \"IHF\", \"reaction\": \"attL1 x attR1 -> attB1 + attP1\", \"reaction_name\": \"LR\", \"recombinase\": \"lambda Int (tyrosine recombinase)\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attL1_claim_mechanism_provenance"
+      },
+      "rdfs:label": "Gateway attL1 is an entry-clone attachment site for in vitro lambda-integrase site-specific recombination: it is made by the BP reaction (attB1 x attP1 -> attL1 + attR1), and the LR reaction (lambda Int + IHF + Xis) recombines it with attR1 to give attB1 + attP1, transferring the insert into a destination vector."
+    },
+    {
+      "@id": "part:Gateway_attL1_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attL1_claim_specificity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"overlap\": \"GTACAAA\", \"specificity\": \"1\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attL1_claim_specificity_provenance"
+      },
+      "rdfs:label": "attL1 carries the specificity-1 7 bp overlap and recombines only with the cognate attR1, so an insert flanked by attL1 and attL2 moves into a destination vector in a fixed orientation."
+    },
+    {
+      "@id": "part:Gateway_attL1_claim_specificity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attL1_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "dcterms:title": "att core / 7 bp overlap (specificity 1)",
+      "sbol:displayId": "Gateway_attL1_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Gateway_attL1_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000342"
+      }
+    },
+    {
+      "@id": "part:Gateway_attL1_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 95,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Gateway_attL1_sequence"
+      },
+      "sbol:start": 81
+    },
+    {
+      "@id": "part:Gateway_attL1_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Gateway_attL1_sequence",
+      "sbol:elements": "CAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGCAGGCT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Gateway_attL2",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Gateway_attL2_claim_mechanism"
+        },
+        {
+          "@id": "part:Gateway_attL2_claim_specificity"
+        },
+        {
+          "@id": "part:Gateway_attL2_claim_derivation"
+        }
+      ],
+      "cat:host": "in_vitro",
+      "cat:slug": "Gateway_attL2",
+      "cat:sourceAccession": "GenBank:BD263230",
+      "dcterms:description": "Gateway recombinational-cloning attL site, specificity 2; 100 bp entry-clone site. Positions 2-93 are attP2 positions 1-92 (the P' arm with its arm-type Int and IHF sites, and the common core), and positions 81-100 are attB2 positions 6-25. LR recombination (lambda Int + IHF + Xis) with attR2 gives attB2 + attP2.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11076863"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2528323"
+        }
+      ],
+      "dcterms:title": "Gateway attL2",
+      "rdfs:label": "Gateway attL2",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/BD263230"
+      },
+      "sbol:displayId": "Gateway_attL2",
+      "sbol:hasFeature": {
+        "@id": "part:Gateway_attL2_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Gateway_attL2_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000944"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Gateway_attL2",
+        "attL2"
+      ]
+    },
+    {
+      "@id": "part:Gateway_attL2_claim_derivation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"parent_system\": \"bacteriophage lambda att/Int\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2528323"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2528323"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attL2_claim_derivation_provenance"
+      },
+      "rdfs:label": "attL2 keeps the lambda attP P' arm (arm-type Int sites and the IHF H' site) next to the common core, the architecture of the lambda attL site (B-O-P') that the excisive LR reaction requires."
+    },
+    {
+      "@id": "part:Gateway_attL2_claim_derivation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attL2_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"excisionase\": \"Xis\", \"host_factor\": \"IHF\", \"reaction\": \"attL2 x attR2 -> attB2 + attP2\", \"reaction_name\": \"LR\", \"recombinase\": \"lambda Int (tyrosine recombinase)\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attL2_claim_mechanism_provenance"
+      },
+      "rdfs:label": "Gateway attL2 is an entry-clone attachment site for in vitro lambda-integrase site-specific recombination: it is made by the BP reaction (attB2 x attP2 -> attL2 + attR2), and the LR reaction (lambda Int + IHF + Xis) recombines it with attR2 to give attB2 + attP2, transferring the insert into a destination vector."
+    },
+    {
+      "@id": "part:Gateway_attL2_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attL2_claim_specificity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"overlap\": \"GTACAAG\", \"specificity\": \"2\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attL2_claim_specificity_provenance"
+      },
+      "rdfs:label": "attL2 carries the specificity-2 7 bp overlap and recombines only with the cognate attR2, so an insert flanked by attL1 and attL2 moves into a destination vector in a fixed orientation."
+    },
+    {
+      "@id": "part:Gateway_attL2_claim_specificity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attL2_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "dcterms:title": "att core / 7 bp overlap (specificity 2)",
+      "sbol:displayId": "Gateway_attL2_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Gateway_attL2_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000342"
+      }
+    },
+    {
+      "@id": "part:Gateway_attL2_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 95,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Gateway_attL2_sequence"
+      },
+      "sbol:start": 81
+    },
+    {
+      "@id": "part:Gateway_attL2_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Gateway_attL2_sequence",
+      "sbol:elements": "CAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAGAAAGCTGGGT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -11970,6 +12543,356 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "Gateway_attP2_sequence",
       "sbol:elements": "AAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAGAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Gateway_attR1",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Gateway_attR1_claim_mechanism"
+        },
+        {
+          "@id": "part:Gateway_attR1_claim_specificity"
+        },
+        {
+          "@id": "part:Gateway_attR1_claim_application"
+        }
+      ],
+      "cat:host": "in_vitro",
+      "cat:slug": "Gateway_attR1",
+      "cat:sourceAccession": "GenBank:AF408413",
+      "dcterms:description": "Gateway recombinational-cloning attR site, specificity 1; 125 bp destination-vector site. Positions 1-20 are attB1 positions 1-20 and positions 6-125 are attP1 positions 80-199 (the common core and the P arm with its arm-type Int and IHF sites). The LR reaction (lambda Int + IHF + Xis) recombines attR1 with attL1 to give attB1 + attP1.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11076863"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2528323"
+        }
+      ],
+      "dcterms:title": "Gateway attR1",
+      "rdfs:label": "Gateway attR1",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AF408413"
+      },
+      "sbol:displayId": "Gateway_attR1",
+      "sbol:hasFeature": {
+        "@id": "part:Gateway_attR1_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Gateway_attR1_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000945"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Gateway_attR1",
+        "attR1"
+      ]
+    },
+    {
+      "@id": "part:Gateway_attR1_claim_application",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"role\": \"destination-vector (pDEST) site\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attR1_claim_application_provenance"
+      },
+      "rdfs:label": "Destination vectors carry attR1 and attR2 around a counter-selectable cassette (typically ccdB with a chloramphenicol marker); LR recombination with an entry clone replaces the cassette with the insert."
+    },
+    {
+      "@id": "part:Gateway_attR1_claim_application_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attR1_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"excisionase\": \"Xis\", \"host_factor\": \"IHF\", \"reaction\": \"attL1 x attR1 -> attB1 + attP1\", \"reaction_name\": \"LR\", \"recombinase\": \"lambda Int (tyrosine recombinase)\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attR1_claim_mechanism_provenance"
+      },
+      "rdfs:label": "Gateway attR1 is the destination-vector attachment site for in vitro lambda-integrase site-specific recombination: the LR reaction (lambda Int + IHF + Xis) recombines it with attL1 of an entry clone to give attB1 + attP1, moving the insert into the destination backbone and removing the attR-flanked cassette."
+    },
+    {
+      "@id": "part:Gateway_attR1_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attR1_claim_specificity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"overlap\": \"GTACAAA\", \"specificity\": \"1\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attR1_claim_specificity_provenance"
+      },
+      "rdfs:label": "attR1 carries the specificity-1 7 bp overlap and recombines only with the cognate attL1, so the destination vector accepts an entry-clone insert in one orientation."
+    },
+    {
+      "@id": "part:Gateway_attR1_claim_specificity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attR1_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "dcterms:title": "att core / 7 bp overlap (specificity 1)",
+      "sbol:displayId": "Gateway_attR1_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Gateway_attR1_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000342"
+      }
+    },
+    {
+      "@id": "part:Gateway_attR1_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 20,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Gateway_attR1_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:Gateway_attR1_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Gateway_attR1_sequence",
+      "sbol:elements": "ACAAGTTTGTACAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Gateway_attR2",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Gateway_attR2_claim_mechanism"
+        },
+        {
+          "@id": "part:Gateway_attR2_claim_specificity"
+        },
+        {
+          "@id": "part:Gateway_attR2_claim_application"
+        }
+      ],
+      "cat:host": "in_vitro",
+      "cat:slug": "Gateway_attR2",
+      "cat:sourceAccession": "GenBank:AF408413",
+      "dcterms:description": "Gateway recombinational-cloning attR site, specificity 2; 125 bp destination-vector site. Positions 1-20 are attB2 positions 1-20 and positions 6-125 are attP2 positions 80-199 (the common core and the P arm with its arm-type Int and IHF sites). The LR reaction (lambda Int + IHF + Xis) recombines attR2 with attL2 to give attB2 + attP2.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11076863"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2528323"
+        }
+      ],
+      "dcterms:title": "Gateway attR2",
+      "rdfs:label": "Gateway attR2",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AF408413"
+      },
+      "sbol:displayId": "Gateway_attR2",
+      "sbol:hasFeature": {
+        "@id": "part:Gateway_attR2_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Gateway_attR2_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000945"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Gateway_attR2",
+        "attR2"
+      ]
+    },
+    {
+      "@id": "part:Gateway_attR2_claim_application",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"role\": \"destination-vector (pDEST) site\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attR2_claim_application_provenance"
+      },
+      "rdfs:label": "Destination vectors carry attR1 and attR2 around a counter-selectable cassette (typically ccdB with a chloramphenicol marker); LR recombination with an entry clone replaces the cassette with the insert."
+    },
+    {
+      "@id": "part:Gateway_attR2_claim_application_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attR2_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"excisionase\": \"Xis\", \"host_factor\": \"IHF\", \"reaction\": \"attL2 x attR2 -> attB2 + attP2\", \"reaction_name\": \"LR\", \"recombinase\": \"lambda Int (tyrosine recombinase)\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attR2_claim_mechanism_provenance"
+      },
+      "rdfs:label": "Gateway attR2 is the destination-vector attachment site for in vitro lambda-integrase site-specific recombination: the LR reaction (lambda Int + IHF + Xis) recombines it with attL2 of an entry clone to give attB2 + attP2, moving the insert into the destination backbone and removing the attR-flanked cassette."
+    },
+    {
+      "@id": "part:Gateway_attR2_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attR2_claim_specificity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"overlap\": \"GTACAAG\", \"specificity\": \"2\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "catalog-doc",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attR2_claim_specificity_provenance"
+      },
+      "rdfs:label": "attR2 carries the specificity-2 7 bp overlap and recombines only with the cognate attL2, so the destination vector accepts an entry-clone insert in one orientation."
+    },
+    {
+      "@id": "part:Gateway_attR2_claim_specificity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attR2_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11076863"
+      },
+      "dcterms:title": "att core / 7 bp overlap (specificity 2)",
+      "sbol:displayId": "Gateway_attR2_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Gateway_attR2_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000342"
+      }
+    },
+    {
+      "@id": "part:Gateway_attR2_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 20,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Gateway_attR2_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:Gateway_attR2_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Gateway_attR2_sequence",
+      "sbol:elements": "ACCACTTTGTACAAGAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
