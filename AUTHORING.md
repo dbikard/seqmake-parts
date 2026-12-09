@@ -152,6 +152,16 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   (`tools/new_part.py --synonym`). Synonyms drive search and dedup; when an
   overlapping part is deduped, **fold its synonyms into the canonical one** (e.g.
   `pMB1` / `pBR322 ori` / `pUC ori` now live on `ColE1`).
+- **Name a resistance gene by its specific gene or allele, not by the
+  phenotype.** Which gene a vector carries matters to users (TEM-1 and TEM-116
+  differ; Tn5 and Tn903 kanamycin resistance are different enzymes), so the part
+  name is the gene symbol of NCBI's Reference Gene Catalog (AMRFinderPlus) when it
+  lists the protein (`blaTEM-116`, `aph(3')-IIa`, `aac(3)-Ia`, `tetA(C)` for its
+  `tet(C)`), else the UniProt gene name (`pac`, `bsd`, `nat1`). The short phenotype
+  goes in the record's `marker` field (`AmpR`, `NeoR/KanR`, `HygR`); displays show
+  it after the name, as "blaTEM-116 (AmpR)", and `catalog.json` carries it as
+  `display_name`. Common and phenotype names (`AmpR`, `nptII`, `hph`) stay
+  synonyms; a generic one goes on the main part of its family.
 - **Claims cite their evidence.** Each `functional_claim` carries a `source`
   (PMID/DOI) and, where possible, a verbatim `quote` and a `figure`/`table`/`page`
   locator — prefer a quote from the **primary** source (`quote_source: primary`);

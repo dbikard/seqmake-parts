@@ -1,4 +1,4 @@
-TetA is the class C tetracycline efflux pump of pBR322, a 396-aa, 12-helix MFS antiporter that confers tetracycline resistance by exporting a tetracycline-divalent-cation complex in exchange for a proton.
+*tetA(C)* is the class C tetracycline efflux pump of pBR322, a 396-aa, 12-helix MFS antiporter that confers tetracycline resistance by exporting a tetracycline-divalent-cation complex in exchange for a proton.
 
 ## Origin
 Encoded by the *tetA* gene of plasmid pBR322 (*E. coli*). The 396-aa ORF corresponds to the revised pBR322 tetracycline-resistance sequence ([PMID 6307828](https://pubmed.ncbi.nlm.nih.gov/6307828/)). This part is the protein as vectors and natural *tet(C)* plasmids carry it, with Ile at residue 350 (RefSeq WP_001297013.1, the oldest record M20189); the pBR322 record J01749 and UniProt P02981 (TCR3_ECOLX) read Thr at 350. It is the class C member of the *tetA* family — ~78% identical to class A (Tn*1721*/RP1) and ~45% to class B (Tn*10*) TetA. In its native context it is transcribed from the divergent *tetR-tetA* promoter region and induced by tetracycline.

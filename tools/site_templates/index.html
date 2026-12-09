@@ -243,6 +243,7 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
 .tableview tr{cursor:pointer;transition:background .12s}
 .tableview tbody tr:hover{background:var(--paper-2)}
 .tableview .tname{font-family:var(--font-display);font-weight:600;font-size:16px}
+.mk{font-weight:400;color:var(--ink-faint);font-size:.8em;white-space:nowrap}
 .tableview .tlen{font-family:var(--font-mono);color:var(--ink-soft)}
 
 .empty-state{text-align:center;padding:70px 20px;color:var(--ink-faint)}
@@ -761,13 +762,17 @@ function readHash(){
   state.sort=p.get("sort")||"rel";state.view=p.get("view")||"grid";
 }
 
+/* A selectable-marker gene keeps its specific name; the resistance it confers
+   follows it in parentheses: "blaTEM-116 (AmpR)". */
+function mkHTML(p){return p.mk?` <span class="mk" title="Resistance it confers">(${esc(p.mk)})</span>`:"";}
+
 /* ===================================================== search scoring */
 function score(p,q){
   if(!q) return 1;
   const ql=q.toLowerCase(), toks=ql.split(/\s+/).filter(Boolean);
   let s=0;
   const name=p.name.toLowerCase(), slug=p.slug.toLowerCase();
-  const hay=[p.desc,...(p.syn||[]),...(p.tf||[]),...(p.regs||[]),p.acc,p.uniprot||"",tlabel(p),clabel(p.cat),...(p.hosts||[]).map(hlabel),p.so_name||""].join(" ").toLowerCase();
+  const hay=[p.desc,p.mk||"",...(p.syn||[]),...(p.tf||[]),...(p.regs||[]),p.acc,p.uniprot||"",tlabel(p),clabel(p.cat),...(p.hosts||[]).map(hlabel),p.so_name||""].join(" ").toLowerCase();
   for(const t of toks){
     if(name===t) s+=120;
     else if(name.startsWith(t)) s+=70;
@@ -835,7 +840,7 @@ function cardHTML(p,i){
         <span class="typechip">${esc(tlabel(p))}</span>
         <span class="kindmark">${p.kind==="protein"?"⬡ protein":"⊟ ds-DNA"}</span>
       </div>
-      <h3>${esc(p.name)}</h3>
+      <h3>${esc(p.name)}${mkHTML(p)}</h3>
       ${syn?`<div class="syn">${esc(syn)}</div>`:""}
       <p class="desc${p.desc?"":" empty"}">${desc}</p>
     </div>
@@ -846,7 +851,7 @@ function cardHTML(p,i){
 }
 function tableHTML(rows){
   const body=rows.map(p=>`<tr data-slug="${p.slug}">
-    <td><span class="tname">${esc(p.name)}</span></td>
+    <td><span class="tname">${esc(p.name)}</span>${mkHTML(p)}</td>
     <td><span class="typechip" style="--type:${cvar(p.cat)}">${esc(tlabel(p))}</span></td>
     <td class="tlen">${p.len!=null?p.len+(p.kind==="protein"?" aa":" bp"):"—"}</td>
     <td>${p.status==="validated"?'<span class="badge val"><span class="seal">✓</span>Validated</span>':'<span class="badge cand"><span class="seal"></span>Candidate</span>'}</td>
@@ -1023,7 +1028,7 @@ function runPalette(q){
     return `<a class="presult${i===0?" active":""}" href="#" data-slug="${p.slug}" data-i="${i}">
       <span class="pdot" style="background:${cvar(p.cat)}"></span>
       <span style="min-width:0">
-        <span class="pname">${hl(p.name,q)}</span>
+        <span class="pname">${hl(p.name,q)}</span>${mkHTML(p)}
         <div class="pmeta">${esc(meta).slice(0,80)}</div>
       </span>
       <span class="ptype">${esc(tlabel(p))} · ${p.len!=null?p.len+(p.kind==="protein"?"aa":"bp"):""}</span>
@@ -1091,7 +1096,7 @@ function openPart(slug,push){
   detail.innerHTML=`<div class="dwrap" style="--type:${cvar(p.cat)}">
     <button class="backbtn" id="dback">← Back to catalog</button>
     <div class="dtop"><span class="typechip">${esc(tlabel(p))}</span>${status}</div>
-    <h1 class="dt">${esc(p.name)}</h1>
+    <h1 class="dt">${esc(p.name)}${mkHTML(p)}</h1>
     <div class="dmeta">${meta}</div>
     ${p.desc?`<p class="dlede">${esc(p.desc)}</p>`:""}
     ${molMount(p)}
