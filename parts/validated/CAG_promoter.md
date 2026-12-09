@@ -10,7 +10,7 @@ The chicken beta-actin promoter region from the 5' flank to the proximal part of
 
 - **Structure:** enhancer (1-380), chicken beta-actin promoter (382-659), exon 1 from the cap site (660-752), chimeric intron (753-1676, GT donor to AG acceptor), rabbit beta-globin exon 3 portion (1677-1724). The transcript starts inside the part and is spliced before the coding sequence placed downstream.
 - **Strength and breadth:** a strong promoter based on the beta-actin promoter that selected high-expression L-cell and CHO transfectants ([PMID 1660837](https://pubmed.ncbi.nlm.nih.gov/1660837/)); the AG promoter alone outperformed the SV40 early promoter and the RSV LTR in mouse L cells ([PMID 2551778](https://pubmed.ncbi.nlm.nih.gov/2551778/)); in transgenic mice it drove EGFP in every tissue except erythrocytes and hair ([PMID 9175875](https://pubmed.ncbi.nlm.nih.gov/9175875/)).
-- **Related parts:** the first 382 bp are the 5' end of the CMV part; the chicken beta-actin segment is the CBA promoter part with two more Gs in its G tract (16 instead of 14).
+- **Related parts:** the first 382 bp are the 5' end of the CMV part; the chicken beta-actin segment is the CBA promoter part.
 - **Sequence forms:** deposits disagree in the GC-rich chicken beta-actin region. This part is the form of JQ994232 and KX529075, which full-length sequences of Addgene CAG plasmids also carry; the pCAGGS record LT727518, and the many records derived from the same collection, differ from it at 7 positions (three C/G changes in the CGCGCG run, three other substitutions and one extra A in the intron).
 
 ## Use
