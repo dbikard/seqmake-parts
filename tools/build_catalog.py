@@ -165,10 +165,15 @@ def parse_part(gb_path: Path) -> dict | None:
     # The organisms the part is meant to work in live in the canonical JSON only
     # (the .gb has no place for them).
     json_path = gb_path.with_suffix(".json")
-    hosts = (json.loads(json_path.read_text(encoding="utf-8")).get("hosts") or []) \
-        if json_path.exists() else []
+    canon = json.loads(json_path.read_text(encoding="utf-8")) if json_path.exists() else {}
+    hosts = canon.get("hosts") or []
+    # A selectable-marker gene keeps its specific name (blaTEM-116); displays
+    # append the short phenotype it confers: "blaTEM-116 (AmpR)".
+    marker = canon.get("marker")
     return {
         "name": name,
+        "display_name": f"{name} ({marker})" if marker else name,
+        "marker": marker,
         "slug": gb_path.stem,
         "feature_type": main.type,
         "kind": "protein" if is_protein else "dna",
@@ -553,6 +558,8 @@ def _tags_for(part: dict) -> list[str]:
     for c in part.get("collections_resolved") or []:
         tags.append(f"Collection: {c['name']}")
     tags += _function_tags(part)
+    if part.get("marker"):
+        tags.append("Selection marker")
     if _load_uniprot_import(part).get("status") in ("wrong_accession", "divergent"):
         tags.append("UniProt accession review")
     # de-dup, preserve order
@@ -579,7 +586,7 @@ def render_part_page(part: dict) -> str:
     status_note = "" if part["documented"] else " · _candidate_"
     fasta_label = "Download protein FASTA" if part.get("kind") == "protein" else "Download FASTA"
     head = [
-        f"# {name}\n",
+        f"# {part.get('display_name') or name}\n",
         f"`{part['feature_type']}`{so_part} · {_len_label(part)}{status_note}{syn}\n",
         f"[Download GenBank](files/{slug}.gb){{ .md-button }} "
         f"[{fasta_label}](files/{slug}.fasta){{ .md-button }} "
@@ -918,6 +925,7 @@ def build_agent_index(manifest: dict) -> dict:
         entry = {
             "slug": p["slug"],
             "name": p["name"],
+            "display_name": p["display_name"],
             "feature_type": p["feature_type"],
             "kind": p["kind"],
             "so_term": p["so_term"],
@@ -1000,7 +1008,7 @@ def build_parts_index(manifest: dict) -> dict:
     for p in manifest["parts"]:
         fcs = p.get("functional_claims", []) or []
         parts.append({
-            "name": p["name"], "slug": p["slug"], "type": p["feature_type"],
+            "name": p["name"], "mk": p.get("marker") or "", "slug": p["slug"], "type": p["feature_type"],
             "so_name": p.get("so_name"), "so_term": p.get("so_term"),
             "kind": p.get("kind"), "status": p.get("status"),
             "documented": bool(p.get("documented")),

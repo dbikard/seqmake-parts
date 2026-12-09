@@ -1,4 +1,4 @@
-TEM-1 beta-lactamase (gene *bla*, UniProt P62593) -- the 286-aa class A serine beta-lactamase precursor that confers ampicillin resistance, the canonical AmpR selection marker.
+TEM-1 beta-lactamase (gene *blaTEM-1*, UniProt P62593), the 286-aa class A serine beta-lactamase precursor of pBR322 that confers ampicillin resistance. Most vectors carry *blaTEM-116* instead, which differs at two residues (V84I and A184V, Ambler numbering).
 
 ## Origin
 The *bla* gene of *E. coli* plasmid pBR322 (derived from transposon Tn3/Tn2) encodes TEM-1, the prototype class A beta-lactamase. The full pBR322 sequence including this ampicillin-resistance gene was reported by Sutcliffe ([PMID 383387](https://pubmed.ncbi.nlm.nih.gov/383387/)). The stored part is the 286-residue precursor: a 23-aa Sec-dependent signal peptide (residues 1-23) followed by the mature periplasmic enzyme (residues 24-286, beginning at His24).

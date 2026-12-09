@@ -182,6 +182,11 @@
       "items": {"enum": ["e_coli", "bacteria", "s_cerevisiae", "yeast", "mammalian",
                          "insect", "zebrafish", "plants", "in_vitro", "any"]}
     },
+    "marker": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*R(/[A-Z][A-Za-z0-9]*R)*$",
+      "description": "Optional, for a selectable-marker gene: the short resistance phenotype it confers (AmpR, NeoR/KanR, HygR, ...). The part's name stays the specific gene or allele (blaTEM-116, aph(3')-IIa); displays show the marker after it, as \"blaTEM-116 (AmpR)\" (catalog.json display_name)."
+    },
     "variant_rationale": {
       "type": "string",
       "description": "Why this protein is INTENTIONALLY a variant of its UniProt accession (e.g. dCas9 = catalytically-dead SpCas9 D10A/H840A). When set, the UniProt importer KEEPS the part's variant sequence; when absent, an incidental close variant (a few SNPs) is normalized to UniProt's canonical sequence."

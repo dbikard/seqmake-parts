@@ -1,4 +1,4 @@
-HygR (hph / APH(4)-Ia) is the *E. coli* hygromycin B 4-O-phosphotransferase that confers hygromycin B resistance by ATP/GTP-dependent phosphorylation of the antibiotic's cyclitol 4-OH.
+*aph(4)-Ia* (*hph*) is the *E. coli* hygromycin B 4-O-phosphotransferase that confers hygromycin B resistance by ATP/GTP-dependent phosphorylation of the antibiotic's cyclitol 4-OH.
 
 ## Origin
 Encoded by the plasmid-borne *hph* gene first sequenced from *E. coli* by Gritz & Davies (1983, [PMID 6319235](https://pubmed.ncbi.nlm.nih.gov/6319235/)), where it was shown to function as a dominant selectable marker in both *E. coli* and *S. cerevisiae* — the origin of the canonical "HygR" cassette used in many cloning and expression vectors. The 341-aa protein corresponds to UniProt [P00557](https://www.uniprot.org/uniprotkb/P00557) (KHYB_ECOLX), a reviewed Swiss-Prot entry with evidence at the protein level.

@@ -1,4 +1,4 @@
-PuroR is the *Streptomyces alboniger* puromycin N-acetyltransferase (PAC), a 199-aa GNAT-family enzyme that inactivates puromycin by N-acetylation and serves as a dominant selectable marker.
+*pac* is the *Streptomyces alboniger* puromycin N-acetyltransferase (PAC), a 199-aa GNAT-family enzyme that inactivates puromycin by N-acetylation and serves as a dominant selectable marker.
 
 ## Origin
 PuroR is encoded by the *pac* gene cloned from *Streptomyces alboniger* ([PMID 2676728](https://pubmed.ncbi.nlm.nih.gov/2676728/)). Its use as a dominant selection marker derives from the demonstration that *pac* confers puromycin resistance when expressed in mammalian cells ([PMID 3714487](https://pubmed.ncbi.nlm.nih.gov/3714487/)). The protein corresponds to UniProt P13249.
