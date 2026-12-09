@@ -1083,6 +1083,29 @@ part:ECK120033737 a sbol:Component ;
     cat:slug "ECK120033737" ;
     cat:sourceAccession "GenBank:U00096" .
 
+part:EF1a_lentiGuide a sbol:Component ;
+    rdfs:label "EF1a (lentiGuide)" ;
+    dcterms:description "EF1a (lentiGuide): the EF1a promoter with its first exon and intron A, with T for A at position 79 (upstream of the TATA box), as the lentiGuide-Puro-type lentiviral vectors carry it." ;
+    dcterms:references pubmed:25075903,
+        pubmed:2564392 ;
+    dcterms:title "EF1a (lentiGuide)" ;
+    sbol:displayId "EF1a_lentiGuide" ;
+    sbol:hasFeature part:EF1a_lentiGuide_feature_0,
+        part:EF1a_lentiGuide_feature_1,
+        part:EF1a_lentiGuide_feature_2,
+        part:EF1a_lentiGuide_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:EF1a_lentiGuide_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MW560964> ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "EF1a_lentiGuide" ;
+    cat:sourceAccession "GenBank:MW560964" .
+
 part:EF1a_pEF rdfs:label "EF1a (pEF)" ;
     dcterms:isReplacedBy part:EF1a ;
     owl:deprecated true ;
@@ -10019,6 +10042,58 @@ part:EF1a_feature_3_range a sbol:Range ;
     sbol:end 1170 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:EF1a_sequence ;
+    sbol:start 232 .
+
+part:EF1a_lentiGuide_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "EF1a_lentiGuide_feature_0" ;
+    sbol:hasLocation part:EF1a_lentiGuide_feature_0_range ;
+    sbol:role so:0000174 .
+
+part:EF1a_lentiGuide_feature_0_range a sbol:Range ;
+    sbol:end 175 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EF1a_lentiGuide_sequence ;
+    sbol:start 169 .
+
+part:EF1a_lentiGuide_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "+1" ;
+    sbol:displayId "EF1a_lentiGuide_feature_1" ;
+    sbol:hasLocation part:EF1a_lentiGuide_feature_1_range ;
+    sbol:role so:0000315 .
+
+part:EF1a_lentiGuide_feature_1_range a sbol:Range ;
+    sbol:end 199 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EF1a_lentiGuide_sequence ;
+    sbol:start 199 .
+
+part:EF1a_lentiGuide_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "exon 1" ;
+    sbol:displayId "EF1a_lentiGuide_feature_2" ;
+    sbol:hasLocation part:EF1a_lentiGuide_feature_2_range ;
+    sbol:role so:0000147 .
+
+part:EF1a_lentiGuide_feature_2_range a sbol:Range ;
+    sbol:end 231 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EF1a_lentiGuide_sequence ;
+    sbol:start 199 .
+
+part:EF1a_lentiGuide_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2564392 ;
+    dcterms:title "intron A" ;
+    sbol:displayId "EF1a_lentiGuide_feature_3" ;
+    sbol:hasLocation part:EF1a_lentiGuide_feature_3_range ;
+    sbol:role so:0000188 .
+
+part:EF1a_lentiGuide_feature_3_range a sbol:Range ;
+    sbol:end 1170 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:EF1a_lentiGuide_sequence ;
     sbol:start 232 .
 
 part:EGFP_sequence a sbol:Sequence ;
@@ -26930,6 +27005,12 @@ part:p15A_sequence a sbol:Sequence ;
 part:rrnBT1_sequence a sbol:Sequence ;
     sbol:displayId "rrnBT1_sequence" ;
     sbol:elements "CAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:EF1a_lentiGuide_sequence a sbol:Sequence ;
+    sbol:displayId "EF1a_lentiGuide_sequence" ;
+    sbol:elements "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGATCCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAGGTAAGTGCCGTGTGTGGTTCCCGCGGGCCTGGCCTCTTTACGGGTTATGGCCCTTGCGTGCCTTGAATTACTTCCACCTGGCTGCAGTACGTGATTCTTGATCCCGAGCTTCGGGTTGGAAGTGGGTGGGAGAGTTCGAGGCCTTGCGCTTAAGGAGCCCCTTCGCCTCGTGCTTGAGTTGAGGCCTGGCCTGGGCGCTGGGGCCGCCGCGTGCGAATCTGGTGGCACCTTCGCGCCTGTCTCGCTGCTTTCGATAAGTCTCTAGCCATTTAAAATTTTTGATGACCTGCTGCGACGCTTTTTTTCTGGCAAGATAGTCTTGTAAATGCGGGCCAAGATCTGCACACTGGTATTTCGGTTTTTGGGGCCGCGGGCGGCGACGGGGCCCGTGCGTCCCAGCGCACATGTTCGGCGAGGCGGGGCCTGCGAGCGCGGCCACCGAGAATCGGACGGGGGTAGTCTCAAGCTGGCCGGCCTGCTCTGGTGCCTGGCCTCGCGCCGCCGTGTATCGCCCCGCCCTGGGCGGCAAGGCTGGCCCGGTCGGCACCAGTTGCGTGAGCGGAAAGATGGCCGCTTCCCGGCCCTGCTGCAGGGAGCTCAAAATGGAGGACGCGGCGCTCGGGAGAGCGGGCGGGTGAGTCACCCACACAAAGGAAAAGGGCCTTTCCGTCCTCAGCCGTCGCTTCATGTGACTCCACGGAGTACCGGGCGCCGTCCAGGCACCTCGATTAGTTCTCGAGCTTTTGGAGTACGTCGTCTTTAGGTTGGGGGGAGGGGTTTTATGCGATGGAGTTTCCCCACACTGAGTGGGTGGAGACTGAAGTTAGGCCAGCTTGGCACTTGATGTAATTCTCCTTGGAATTTGCCCTTTTTGAGTTTGGATCTTGGTTCATTCTCAAGCCTCAGACAGTGGTTCAAAGTTTTTTTCTTCCATTTCAGGTGTCGTGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
