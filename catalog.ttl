@@ -413,7 +413,9 @@ part:Acc3 rdfs:label "Acc3" ;
 part:AgTEF_promoter a sbol:Component ;
     rdfs:label "AgTEF promoter" ;
     dcterms:description "Promoter of the translation elongation factor 1α gene (TEF) of the fungus Ashbya gossypii; drives the kanMX and other MX resistance modules in yeast." ;
-    dcterms:references pubmed:7747518 ;
+    dcterms:references pubmed:15001715,
+        pubmed:7747518,
+        pubmed:8107673 ;
     dcterms:title "AgTEF promoter" ;
     sbol:displayId "AgTEF_promoter" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -428,10 +430,29 @@ part:AgTEF_promoter a sbol:Component ;
     cat:host "yeast" ;
     cat:slug "AgTEF_promoter" .
 
+part:AgTEF_promoter_pFA6a a sbol:Component ;
+    rdfs:label "AgTEF promoter (pFA6a)" ;
+    dcterms:description "AgTEF promoter (pFA6a): the Ashbya gossypii TEF promoter as the MX resistance modules (kanMX, natMX, hphMX and others) carry it, differing from the A. gossypii genome at 4 positions: G for C at 215, C for G at 224, and CC for AA just before the start codon (343-344)." ;
+    dcterms:references pubmed:7747518 ;
+    dcterms:title "AgTEF promoter (pFA6a)" ;
+    sbol:displayId "AgTEF_promoter_pFA6a" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:AgTEF_promoter_pFA6a_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "TEF promoter (MX modules)",
+        "kanMX TEF promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "yeast" ;
+    cat:slug "AgTEF_promoter_pFA6a" .
+
 part:AgTEF_terminator a sbol:Component ;
     rdfs:label "AgTEF terminator" ;
     dcterms:description "3' region of the Ashbya gossypii TEF gene; ends transcription of the kanMX and other MX resistance modules in yeast." ;
-    dcterms:references pubmed:7747518 ;
+    dcterms:references pubmed:15001715,
+        pubmed:7747518 ;
     dcterms:title "AgTEF terminator" ;
     sbol:displayId "AgTEF_terminator" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -781,6 +802,23 @@ part:CaMV_polyA_signal a sbol:Component ;
     cat:documented false ;
     cat:host "plants" ;
     cat:slug "CaMV_polyA_signal" .
+
+part:CaMV_polyA_signal_pCAMBIA a sbol:Component ;
+    rdfs:label "CaMV poly(A) signal (pCAMBIA)" ;
+    dcterms:description "CaMV poly(A) signal (pCAMBIA): the cauliflower mosaic virus 35S terminator as the pCAMBIA binary vectors carry it, differing from the CaMV genome record V00141 at 3 positions (G for A at 125, G for A at 169, A for G at 174)." ;
+    dcterms:references pubmed:7407912 ;
+    dcterms:title "CaMV poly(A) signal (pCAMBIA)" ;
+    sbol:displayId "CaMV_polyA_signal_pCAMBIA" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CaMV_polyA_signal_pCAMBIA_sequence ;
+    sbol:role so:0000551 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "CaMV 35S terminator (pCAMBIA)" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "plants" ;
+    cat:slug "CaMV_polyA_signal_pCAMBIA" .
 
 part:CloDF13_ori a sbol:Component ;
     rdfs:label "CloDF13 ori" ;
@@ -1176,7 +1214,9 @@ part:EGFP a sbol:Component ;
 part:EMCV_IRES a sbol:Component ;
     rdfs:label "EMCV IRES" ;
     dcterms:description "Internal ribosome entry site from the 5' untranslated region of encephalomyocarditis virus (EMCV) RNA; it lets ribosomes start translation inside an mRNA, so one transcript can express a second gene (bicistronic vectors)." ;
-    dcterms:references pubmed:2839690 ;
+    dcterms:references pubmed:1310768,
+        pubmed:16989088,
+        pubmed:2839690 ;
     dcterms:title "EMCV IRES" ;
     sbol:displayId "EMCV_IRES" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -1192,6 +1232,25 @@ part:EMCV_IRES a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "EMCV_IRES" .
+
+part:EMCV_IRES_A7 a sbol:Component ;
+    rdfs:label "EMCV IRES (A7)" ;
+    dcterms:description "EMCV IRES (A7): the encephalomyocarditis virus IRES as most bicistronic vectors carry it, with seven A in the bifurcation loop where the virus has six (the A7 form of pCITE-1; Bochkov & Palmenberg 2006)." ;
+    dcterms:references pubmed:16989088,
+        pubmed:2839690 ;
+    dcterms:title "EMCV IRES (A7)" ;
+    sbol:displayId "EMCV_IRES_A7" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:EMCV_IRES_A7_sequence ;
+    sbol:role so:0000243 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "EMCV IRES (pCITE)",
+        "IRES (A7)" ;
+    cat:category "translation" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "EMCV_IRES_A7" .
 
 part:EcFbFP a sbol:Component ;
     rdfs:label "EcFbFP" ;
@@ -2160,6 +2219,7 @@ part:MSCV_5prime_LTR a sbol:Component ;
     rdfs:label "MSCV 5' LTR" ;
     dcterms:description "5' long terminal repeat of murine stem cell virus (MSCV) vectors, whose enhancer region is active in embryonic stem and haematopoietic cells." ;
     dcterms:references pubmed:2251265,
+        pubmed:3037539,
         pubmed:7584069 ;
     dcterms:title "MSCV 5' LTR" ;
     sbol:displayId "MSCV_5prime_LTR" ;
@@ -2177,7 +2237,8 @@ part:MSCV_5prime_LTR a sbol:Component ;
 part:MoMLV_LTR a sbol:Component ;
     rdfs:label "MoMLV LTR" ;
     dcterms:description "The long terminal repeat of Moloney murine leukemia virus (U3-R-U5). In MoMLV-based retroviral vectors the 5' LTR drives transcription of the vector genome and the 3' LTR ends it." ;
-    dcterms:references pubmed:6169994 ;
+    dcterms:references pubmed:2631796,
+        pubmed:6169994 ;
     dcterms:title "MoMLV LTR" ;
     sbol:displayId "MoMLV_LTR" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -2237,7 +2298,8 @@ part:NLS_nucleoplasmin a sbol:Component ;
 part:NOS_promoter a sbol:Component ;
     rdfs:label "NOS promoter" ;
     dcterms:description "Promoter of the Agrobacterium tumefaciens nopaline synthase gene (nos), active in plant cells; drives selectable markers in many binary vectors." ;
-    dcterms:references pubmed:7153689 ;
+    dcterms:references pubmed:11743193,
+        pubmed:7153689 ;
     dcterms:title "NOS promoter" ;
     sbol:displayId "NOS_promoter" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -2252,6 +2314,25 @@ part:NOS_promoter a sbol:Component ;
     cat:documented false ;
     cat:host "plants" ;
     cat:slug "NOS_promoter" .
+
+part:NOS_promoter_pBIN19 a sbol:Component ;
+    rdfs:label "NOS promoter (pBIN19)" ;
+    dcterms:description "NOS promoter (pBIN19): the Agrobacterium tumefaciens nopaline synthase promoter as the binary vectors pBIN19 and pBI121 carry it, with C where the pTiC58 sequence has G (position 26)." ;
+    dcterms:references pubmed:6095209,
+        pubmed:7153689 ;
+    dcterms:title "NOS promoter (pBIN19)" ;
+    sbol:displayId "NOS_promoter_pBIN19" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:NOS_promoter_pBIN19_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "NOS promoter (pBI121)",
+        "pBIN19 NOS promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "plants" ;
+    cat:slug "NOS_promoter_pBIN19" .
 
 part:NOS_terminator a sbol:Component ;
     rdfs:label "NOS terminator" ;
@@ -2279,15 +2360,16 @@ part:Nme2Cas9 rdfs:label "Nme2Cas9" ;
 
 part:NrsR a sbol:Component ;
     rdfs:label "NrsR" ;
-    dcterms:description "Nourseothricin N-acetyltransferase (nat1) of Streptomyces noursei, the form carried by yeast natMX cassettes; confers resistance to nourseothricin (clonNAT)." ;
-    dcterms:references pubmed:10514571 ;
+    dcterms:description "Nourseothricin N-acetyltransferase (nat1) of Streptomyces noursei; confers resistance to nourseothricin (clonNAT)." ;
+    dcterms:references pubmed:10514571,
+        pubmed:8486278 ;
     dcterms:title "NrsR" ;
     sbol:displayId "NrsR" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:NrsR_sequence ;
     sbol:role so:0000316 ;
     sbol:type sbo:0000252 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/MK178576> ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/CAA51674.1> ;
     skos:altLabel "NatR",
         "clonNAT resistance",
         "nat1",
@@ -2295,9 +2377,30 @@ part:NrsR a sbol:Component ;
     cat:category "cds" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:host "yeast" ;
+    cat:host "bacteria",
+        "yeast" ;
     cat:slug "NrsR" ;
-    cat:sourceAccession "NCBI:MK178576" .
+    cat:sourceAccession "NCBI:CAA51674.1" .
+
+part:NrsR_natMX a sbol:Component ;
+    rdfs:label "NrsR (natMX)" ;
+    dcterms:description "NrsR (natMX): nourseothricin N-acetyltransferase as the yeast natMX cassettes encode it, 190 aa: the Streptomyces noursei nat1 protein with a Gly after the initiator Met and Asp for Ala at its residue 70." ;
+    dcterms:references pubmed:10514571 ;
+    dcterms:title "NrsR (natMX)" ;
+    sbol:displayId "NrsR_natMX" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:NrsR_natMX_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/ABB59019.1> ;
+    skos:altLabel "nat1 (natMX)",
+        "natMX NAT" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "yeast" ;
+    cat:slug "NrsR_natMX" ;
+    cat:sourceAccession "NCBI:ABB59019.1" .
 
 part:OCS_terminator a sbol:Component ;
     rdfs:label "OCS terminator" ;
@@ -3963,7 +4066,8 @@ part:Tn7R a sbol:Component ;
 part:Tol2_left_end a sbol:Component ;
     rdfs:label "Tol2 left end" ;
     dcterms:description "Minimal left end of the medaka fish Tol2 transposon (200 bp) needed in cis for transposition by Tol2 transposase; Tol2 vectors carry it with the right end around the cargo for transgenesis in zebrafish and other vertebrates." ;
-    dcterms:references pubmed:16959904 ;
+    dcterms:references pubmed:16959904,
+        pubmed:8779712 ;
     dcterms:title "Tol2 left end" ;
     sbol:displayId "Tol2_left_end" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -3982,7 +4086,8 @@ part:Tol2_left_end a sbol:Component ;
 part:Tol2_right_end a sbol:Component ;
     rdfs:label "Tol2 right end" ;
     dcterms:description "Minimal right end of the medaka fish Tol2 transposon (150 bp) needed in cis for transposition by Tol2 transposase." ;
-    dcterms:references pubmed:16959904 ;
+    dcterms:references pubmed:16959904,
+        pubmed:8779712 ;
     dcterms:title "Tol2 right end" ;
     sbol:displayId "Tol2_right_end" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -4039,7 +4144,8 @@ part:URA3 a sbol:Component ;
 part:UbC_promoter a sbol:Component ;
     rdfs:label "UbC promoter" ;
     dcterms:description "Promoter of the human ubiquitin C gene (UBC), with its first exon and intron, used for ubiquitous, moderate expression in mammalian cells, including in lentiviral vectors such as FUGW (Lois et al. 2002)." ;
-    dcterms:references pubmed:11786607 ;
+    dcterms:references pubmed:11786607,
+        pubmed:8917096 ;
     dcterms:title "UbC promoter" ;
     sbol:displayId "UbC_promoter" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -7727,9 +7833,15 @@ part:AcV5_tag_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:AgTEF_promoter_pFA6a_sequence a sbol:Sequence ;
+    sbol:displayId "AgTEF_promoter_pFA6a_sequence" ;
+    sbol:elements "GACATGGAGGCCCAGAATACCCTCCTTGACAGTCTTGACGTGCGCAGCTCAGGGGCATGATGTGACTGTCGCCCGTACATTTAGCCCATACATCCCCATGTATAATCATTTGCATCCATACATTTTGATGGCCGCACGGCGCGAAGCAAAAATTACGGCTCCTCGCTGCAGACCTGCGAGCAGGGAAACGCTCCCCTCACAGACGCGTTGAATTGTCCCCACGCCGCGCCCCTGTAGAGAAATATAAAAGGTTAGGATTTGCCACTGAGGTTCTTCTTTCATATACTTCCTTTTAAAATCTTGCTAGGATACAGTTCTCACATCACATCCGAACATAAACAACC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:AgTEF_promoter_sequence a sbol:Sequence ;
     sbol:displayId "AgTEF_promoter_sequence" ;
-    sbol:elements "GACATGGAGGCCCAGAATACCCTCCTTGACAGTCTTGACGTGCGCAGCTCAGGGGCATGATGTGACTGTCGCCCGTACATTTAGCCCATACATCCCCATGTATAATCATTTGCATCCATACATTTTGATGGCCGCACGGCGCGAAGCAAAAATTACGGCTCCTCGCTGCAGACCTGCGAGCAGGGAAACGCTCCCCTCACAGACGCGTTGAATTGTCCCCACGCCGCGCCCCTGTAGAGAAATATAAAAGGTTAGGATTTGCCACTGAGGTTCTTCTTTCATATACTTCCTTTTAAAATCTTGCTAGGATACAGTTCTCACATCACATCCGAACATAAACAACC" ;
+    sbol:elements "GACATGGAGGCCCAGAATACCCTCCTTGACAGTCTTGACGTGCGCAGCTCAGGGGCATGATGTGACTGTCGCCCGTACATTTAGCCCATACATCCCCATGTATAATCATTTGCATCCATACATTTTGATGGCCGCACGGCGCGAAGCAAAAATTACGGCTCCTCGCTGCAGACCTGCGAGCAGGGAAACGCTCCCCTCACAGACGCGTTGAATTCTCCCCACGGCGCGCCCCTGTAGAGAAATATAAAAGGTTAGGATTTGCCACTGAGGTTCTTCTTTCATATACTTCCTTTTAAAATCTTGCTAGGATACAGTTCTCACATCACATCCGAACATAAACAAAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -8947,9 +9059,15 @@ part:CaMV_35S_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:CaMV_polyA_signal_pCAMBIA_sequence a sbol:Sequence ;
+    sbol:displayId "CaMV_polyA_signal_pCAMBIA_sequence" ;
+    sbol:elements "GATCTGGATTTTAGTACTGGATTTTGGTTTTAGGAATTAGAAATTTTATTGATAGAAGTATTTTACAAATACAAATACATACTAAGGGTTTCTTATATGCTCAACACATGAGCGAAACCCTATAGGAACCCTAATTCCCTTATCTGGGAACTACTCACACATTATTATGGAGAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:CaMV_polyA_signal_sequence a sbol:Sequence ;
     sbol:displayId "CaMV_polyA_signal_sequence" ;
-    sbol:elements "GATCTGGATTTTAGTACTGGATTTTGGTTTTAGGAATTAGAAATTTTATTGATAGAAGTATTTTACAAATACAAATACATACTAAGGGTTTCTTATATGCTCAACACATGAGCGAAACCCTATAGGAACCCTAATTCCCTTATCTGGGAACTACTCACACATTATTATGGAGAAA" ;
+    sbol:elements "GATCTGGATTTTAGTACTGGATTTTGGTTTTAGGAATTAGAAATTTTATTGATAGAAGTATTTTACAAATACAAATACATACTAAGGGTTTCTTATATGCTCAACACATGAGCGAAACCCTATAAGAACCCTAATTCCCTTATCTGGGAACTACTCACACATTATTATAGAGAGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -10043,9 +10161,15 @@ part:EGFP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:EMCV_IRES_A7_sequence a sbol:Sequence ;
+    sbol:displayId "EMCV_IRES_A7_sequence" ;
+    sbol:elements "ACGTTACTGGCCGAAGCCGCTTGGAATAAGGCCGGTGTGCGTTTGTCTATATGTTATTTTCCACCATATTGCCGTCTTTTGGCAATGTGAGGGCCCGGAAACCTGGCCCTGTCTTCTTGACGAGCATTCCTAGGGGTCTTTCCCCTCTCGCCAAAGGAATGCAAGGTCTGTTGAATGTCGTGAAGGAAGCAGTTCCTCTGGAAGCTTCTTGAAGACAAACAACGTCTGTAGCGACCCTTTGCAGGCAGCGGAACCCCCCACCTGGCGACAGGTGCCTCTGCGGCCAAAAGCCACGTGTATAAGATACACCTGCAAAGGCGGCACAACCCCAGTGCCACGTTGTGAGTTGGATAGTTGTGGAAAGAGTCAAATGGCTCTCCTCAAGCGTATTCAACAAGGGGCTGAAGGATGCCCAGAAGGTACCCCATTGTATGGGATCTGATCTGGGGCCTCGGTGCACATGCTTTACATGTGTTTAGTCGAGGTTAAAAAAACGTCTAGGCCCCCCGAACCACGGGGACGTGGTTTTCCTTTGAAAAACACGATGATAATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:EMCV_IRES_sequence a sbol:Sequence ;
     sbol:displayId "EMCV_IRES_sequence" ;
-    sbol:elements "ACGTTACTGGCCGAAGCCGCTTGGAATAAGGCCGGTGTGCGTTTGTCTATATGTTATTTTCCACCATATTGCCGTCTTTTGGCAATGTGAGGGCCCGGAAACCTGGCCCTGTCTTCTTGACGAGCATTCCTAGGGGTCTTTCCCCTCTCGCCAAAGGAATGCAAGGTCTGTTGAATGTCGTGAAGGAAGCAGTTCCTCTGGAAGCTTCTTGAAGACAAACAACGTCTGTAGCGACCCTTTGCAGGCAGCGGAACCCCCCACCTGGCGACAGGTGCCTCTGCGGCCAAAAGCCACGTGTATAAGATACACCTGCAAAGGCGGCACAACCCCAGTGCCACGTTGTGAGTTGGATAGTTGTGGAAAGAGTCAAATGGCTCTCCTCAAGCGTATTCAACAAGGGGCTGAAGGATGCCCAGAAGGTACCCCATTGTATGGGATCTGATCTGGGGCCTCGGTGCACATGCTTTACATGTGTTTAGTCGAGGTTAAAAAAACGTCTAGGCCCCCCGAACCACGGGGACGTGGTTTTCCTTTGAAAAACACGATGATAATA" ;
+    sbol:elements "ACGTTACTGGCCGAAGCCGCTTGGAATAAGGCCGGTGTGCGTTTGTCTATATGTTATTTTCCACCATATTGCCGTCTTTTGGCAATGTGAGGGCCCGGAAACCTGGCCCTGTCTTCTTGACGAGCATTCCTAGGGGTCTTTCCCCTCTCGCCAAAGGAATGCAAGGTCTGTTGAATGTCGTGAAGGAAGCAGTTCCTCTGGAAGCTTCTTGAAGACAAACAACGTCTGTAGCGACCCTTTGCAGGCAGCGGAACCCCCCACCTGGCGACAGGTGCCTCTGCGGCCAAAAGCCACGTGTATAAGATACACCTGCAAAGGCGGCACAACCCCAGTGCCACGTTGTGAGTTGGATAGTTGTGGAAAGAGTCAAATGGCTCTCCTCAAGCGTATTCAACAAGGGGCTGAAGGATGCCCAGAAGGTACCCCATTGTATGGGATCTGATCTGGGGCCTCGGTGCACATGCTTTACATGTGTTTAGTCGAGGTTAAAAAACGTCTAGGCCCCCCGAACCACGGGGACGTGGTTTTCCTTTGAAAAACACGATGATAATA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -13698,9 +13822,15 @@ part:NLS_nucleoplasmin_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:NOS_promoter_pBIN19_sequence a sbol:Sequence ;
+    sbol:displayId "NOS_promoter_pBIN19_sequence" ;
+    sbol:elements "GAACCGCAACGTTGAAGGAGCCACTCAGCCGCGGGTTTCTGGAGTTTAATGAGCTAAGCACATACGTCAGAAACCATTATTGCGCGTTCAAAAGTCGCCTAAGGTCACTATCAGCTAGCAAATATTTCTTGTCAAAAATGCTCCACTGACGTTCCATAAATTCCCCTCGGTATCCAATTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:NOS_promoter_sequence a sbol:Sequence ;
     sbol:displayId "NOS_promoter_sequence" ;
-    sbol:elements "GAACCGCAACGTTGAAGGAGCCACTCAGCCGCGGGTTTCTGGAGTTTAATGAGCTAAGCACATACGTCAGAAACCATTATTGCGCGTTCAAAAGTCGCCTAAGGTCACTATCAGCTAGCAAATATTTCTTGTCAAAAATGCTCCACTGACGTTCCATAAATTCCCCTCGGTATCCAATTA" ;
+    sbol:elements "GAACCGCAACGTTGAAGGAGCCACTGAGCCGCGGGTTTCTGGAGTTTAATGAGCTAAGCACATACGTCAGAAACCATTATTGCGCGTTCAAAAGTCGCCTAAGGTCACTATCAGCTAGCAAATATTTCTTGTCAAAAATGCTCCACTGACGTTCCATAAATTCCCCTCGGTATCCAATTA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -13710,9 +13840,15 @@ part:NOS_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:NrsR_natMX_sequence a sbol:Sequence ;
+    sbol:displayId "NrsR_natMX_sequence" ;
+    sbol:elements "MGTTLDDTAYRYRTSVPGDAEAIEALDGSFTTDTVFRVTATGDGFTLREVPVDPPLTKVFPDDESDDESDDGEDGDPDSRTFVAYGDDGDLAGFVVVSYSGWNRRLTVEDIEVAPEHRGHGVGRALMGLATEFARERGAGHLWLEVTNVNAPAIHAYRRMGFTLCGLDTALYDGTASDGEQALYMSMPCP" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:NrsR_sequence a sbol:Sequence ;
     sbol:displayId "NrsR_sequence" ;
-    sbol:elements "MGTTLDDTAYRYRTSVPGDAEAIEALDGSFTTDTVFRVTATGDGFTLREVPVDPPLTKVFPDDESDDESDDGEDGDPDSRTFVAYGDDGDLAGFVVVSYSGWNRRLTVEDIEVAPEHRGHGVGRALMGLATEFARERGAGHLWLEVTNVNAPAIHAYRRMGFTLCGLDTALYDGTASDGEQALYMSMPCP" ;
+    sbol:elements "MTTLDDTAYRYRTSVPGDAEAIEALDGSFTTDTVFRVTATGDGFTLREVPVDPPLTKVFPDDESDDESDAGEDGDPDSRTFVAYGDDGDLAGFVVVSYSGWNRRLTVEDIEVAPEHRGHGVGRALMGLATEFARERGAGHLWLEVTNVNAPAIHAYRRMGFTLCGLDTALYDGTASDGEQALYMSMPCP" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -19867,13 +20003,13 @@ part:Tn7R_sequence a sbol:Sequence ;
 
 part:Tol2_left_end_sequence a sbol:Sequence ;
     sbol:displayId "Tol2_left_end_sequence" ;
-    sbol:elements "AAGTGATCTCCAAAAAATAAGTACTTTTTGACTGTAAATAAAATTGTAAGGAGTAAAAAGTACTTTTTTTTCTAAAAAAATGTAATTAAGTAAAAGTAAAAGTATTGATTTTTAATTGTACTCAAGTAAAGTAAAAATCCCCAAAAATAATACTTAAGTACAGTAATCAAGTAAAATTACTCAAGTACTTTACACCTCTG" ;
+    sbol:elements "CAGAGGTGTAAAGTACTTGAGTAATTTTACTTGATTACTGTACTTAAGTATTATTTTTGGGGATTTTTACTTTACTTGAGTACAATTAAAAATCAATACTTTTACTTTTACTTAATTACATTTTTTTAGAAAAAAAAGTACTTTTTACTCCTTACAATTTTATTTACAGTCAAAAAGTACTTATTTTTTGGAGATCACTT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:Tol2_right_end_sequence a sbol:Sequence ;
     sbol:displayId "Tol2_right_end_sequence" ;
-    sbol:elements "CAGAGGTGTAAAAAGTACTCAAAAATTTTACTCAAGTGAAAGTACAAGTACTTAGGGAAAATTTTACTCAATTAAAAGTAAAAGTATCTGGCTAGAATCTTACTTGAGTAAAAGTAAAAAAGTACTCCATTAAAATTGTACTTGAGTATT" ;
+    sbol:elements "AATACTCAAGTACAATTTTAATGGAGTACTTTTTTACTTTTACTCAAGTAAGATTCTAGCCAGATACTTTTACTTTTAATTGAGTAAAATTTTCCCTAAGTACTTGTACTTTCACTTGAGTAAAATTTTTGAGTACTTTTTACACCTCTG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
