@@ -83,16 +83,25 @@ ALLOW_SHORT = {
     "araI1": "17 bp AraC half-site I1 (Niland et al. 1996); a half-site is this short",
     "araI2": "17 bp AraC half-site I2 (Dhiman & Schleif 2000); a half-site is this short",
     "araO2": "17 bp AraC operator O2, a single half-site (Schleif 2010); a half-site is this short",
+    "GAL4 UAS": "17 bp GAL4 binding site (CGG-N11-CCG; Giniger et al. 1985); a regulator site is this short",
     "SP6 promoter": "19 bp SP6 RNA polymerase promoter (Brown et al. 1986); a phage promoter is this short",
     "Kozak sequence": "10 bp Kozak context, -6 to +4 around the start codon (Kozak 1987); anchored to a start codon",
     "Kozak sequence (GCCGCC)": "10 bp Kozak context, -6 to +4 around the start codon (Kozak 1987); anchored to a start codon",
     "Shine-Dalgarno sequence": "9 bp Shine-Dalgarno consensus (Chen et al. 1994); anchored to a start codon",
+    "miR-30a loop": "15 nt terminal loop of pre-miR-30a (AL035467); a hairpin loop is this short",
+    "MS2 stem loop": "19 nt MS2 coat-protein binding hairpin (Lowary & Uhlenbeck 1987); an RNA operator is this short",
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
     "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",
     "WPRE": "post-transcriptional RNA element whose sequence spans part of the "
             "woodchuck hepatitis virus X gene; used and typed as an RNA element",
+    "MoMLV gag 5' region": "5' end of the MoMLV gag reading frame kept as part of the extended packaging "
+                           "signal; vectors remove or mutate the start codon and do not express it",
+    "MoMLV env splice acceptor region": "3' end of the MoMLV pol reading frame carrying the env splice "
+                                        "acceptor; used as a splice acceptor, pol is not expressed from it",
+    "MtnA promoter": "Drosophila MtnA upstream region (AC008316); the stop-free frame on its "
+                     "minus strand is chance, not a coding sequence",
 }
 # Validated parts awaiting a deposit. Each was validated before a sourced record
 # was required: it cites the literature for its element but names no deposit that

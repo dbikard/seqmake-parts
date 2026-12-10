@@ -40,10 +40,12 @@ CATEGORIES: dict[str, tuple[str, str]] = {
 SO_CATEGORY: dict[str, str] = {
     "SO:0000167": "promoter",            # promoter
     "SO:0000165": "promoter",            # enhancer (transcription control, shelved with promoters)
+    "SO:0000627": "promoter",            # insulator (transcription control, shelved with promoters)
     "SO:0000057": "operator",            # operator
     "SO:0000139": "translation",         # ribosome_entry_site (RBS, SD, Kozak)
     "SO:0000552": "translation",         # Shine_Dalgarno_sequence
     "SO:0000243": "translation",         # internal_ribosome_entry_site
+    "SO:0000204": "translation",         # five_prime_UTR (translational leaders)
     "SO:0000316": "cds",                 # CDS
     "SO:0000417": "protein_tag_domain",  # polypeptide_domain
     "SO:0000141": "terminator",          # terminator
@@ -77,6 +79,11 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0001954": "cloning",             # restriction_enzyme_region (MCS)
     "SO:0000655": "rna",                 # ncRNA
     "SO:0000188": "intron",              # intron
+    "SO:0000973": "mobile_end",          # insertion_sequence (IS1)
+    "SO:0000164": "intron",              # three_prime_cis_splice_site (splice acceptor regions)
+    "SO:0001246": "rna",                 # miRNA_loop
+    "SO:0000380": "rna",                 # hammerhead_ribozyme
+    "SO:0000313": "rna",                 # stem_loop (RNA hairpins bound by a protein)
 }
 
 # GenBank feature key -> category id, for a term SO_CATEGORY does not list.
@@ -90,6 +97,8 @@ KEY_CATEGORY: dict[str, str] = {
 # A chip more specific than the category's singular label, by SO term.
 SO_CHIP: dict[str, str] = {
     "SO:0000165": "Enhancer",
+    "SO:0000627": "Insulator",
+    "SO:0000204": "5' UTR",
     "SO:0000243": "IRES",
     "SO:0000551": "polyA signal",
     "SO:0002047": "Pause site",
@@ -105,6 +114,11 @@ SO_CHIP: dict[str, str] = {
     "SO:0000420": "Transposon end", "SO:0000421": "Transposon end",
     "SO:0000101": "Transposon end",
     "SO:0000314": "T-DNA border",
+    "SO:0000973": "Insertion sequence",
+    "SO:0000164": "Splice acceptor",
+    "SO:0001246": "miRNA loop",
+    "SO:0000380": "Ribozyme",
+    "SO:0000313": "Stem-loop",
 }
 
 
