@@ -1,7 +1,8 @@
-LOCUS       MBP                      396 aa            linear   UNK 01-JAN-1980
-DEFINITION  MBP (E. coli K12 malE / MalE) — 396 aa maltose/maltodextrin-binding
-            periplasmic protein precursor; canonical high-efficiency
-            solubility-enhancing and amylose-affinity fusion partner.
+LOCUS       MBP                      367 aa            linear   UNK 01-JAN-1980
+DEFINITION  MBP: the 367-aa Escherichia coli maltose-binding protein (MalE) of
+            fusion vectors, an initiator Met and mature MalE residues 1-366
+            without the signal peptide, used as a cytoplasmic
+            solubility-enhancing and amylose-affinity fusion partner..
 ACCESSION   MBP
 VERSION     MBP
 KEYWORDS    .
@@ -69,22 +70,27 @@ COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/MBP
             Catalog status: validated, sourced
 FEATURES             Location/Qualifiers
-     CDS             1..396
+     CDS             1..367
                      /label="MBP"
                      /synonym="malE"
                      /synonym="MalE"
                      /synonym="maltose-binding protein"
                      /synonym="maltose/maltodextrin-binding protein"
-                     /note="Maltose/maltodextrin-binding periplasmic protein
-                     precursor (MalE / MBP), E. coli K12 malE; UniProt P0AEX9,
-                     396 aa. As stored this is the full PRECURSOR: an N-terminal
-                     26-aa signal peptide (aa 1-26) followed by the 370-aa
-                     mature protein (aa 27-396). Periplasmic
-                     maltose/maltodextrin transport component; widely
-                     re-purposed as an N-terminal fusion partner that strongly
-                     enhances soluble expression of its passenger and binds
-                     amylose resin (eluted with maltose) for affinity
-                     purification."
+                     /note="Maltose-binding protein (MalE / MBP) of E. coli K12,
+                     in the form fusion vectors carry: Met, then residues 27-392
+                     of the 396-aa malE precursor (UniProt P0AEX9), that is
+                     mature MalE residues 1-366. The precursor's 26-aa signal
+                     peptide is absent, so the fusion stays in the cytoplasm,
+                     and the mature protein's last four residues (RITK) are
+                     absent: in the pMAL vectors MBP ends ...KDAQT and runs into
+                     a linker (NSSSNNNNNNNNNNLGIEGR, ending in a Factor Xa site)
+                     before the passenger. Widely used as an N-terminal fusion
+                     partner that strongly enhances the soluble expression of
+                     its passengers and allows one-step affinity purification on
+                     amylose resin with maltose elution. A form with Thr in
+                     place of Ile3 is the part MBP (Thr3 form); the full
+                     precursor, which exports a fusion to the periplasm, is less
+                     common in vectors."
                      /citation=[1]
                      /citation=[2]
                      /citation=[3]
@@ -97,17 +103,12 @@ FEATURES             Location/Qualifiers
                      /db_xref="UniProt:P0AEX9"
                      /collection="affinity-tags"
                      /collection="solubility-tags"
-     sig_peptide     1..26
-                     /label="Signal"
-                     /parent="MBP"
-                     /note="source: UniProt:P0AEX9"
-                     /db_xref="SO:0000418"
 ORIGIN
-        1 mkiktgaril alsalttmmf sasalakiee gklviwingd kgynglaevg kkfekdtgik
-       61 vtvehpdkle ekfpqvaatg dgpdiifwah drfggyaqsg llaeitpdka fqdklypftw
-      121 davryngkli aypiaveals liynkdllpn ppktweeipa ldkelkakgk salmfnlqep
-      181 yftwpliaad ggyafkyeng kydikdvgvd nagakagltf lvdliknkhm nadtdysiae
-      241 aafnkgetam tingpwawsn idtskvnygv tvlptfkgqp skpfvgvlsa ginaaspnke
-      301 lakeflenyl ltdegleavn kdkplgaval ksyeeelakd priaatmena qkgeimpnip
-      361 qmsafwyavr tavinaasgr qtvdealkda qtritk
+        1 mkieegklvi wingdkgyng laevgkkfek dtgikvtveh pdkleekfpq vaatgdgpdi
+       61 ifwahdrfgg yaqsgllaei tpdkafqdkl ypftwdavry ngkliaypia vealsliynk
+      121 dllpnppktw eeipaldkel kakgksalmf nlqepyftwp liaadggyaf kyengkydik
+      181 dvgvdnagak agltflvdli knkhmnadtd ysiaeaafnk getamtingp wawsnidtsk
+      241 vnygvtvlpt fkgqpskpfv gvlsaginaa spnkelakef lenylltdeg leavnkdkpl
+      301 gavalksyee elakdpriaa tmenaqkgei mpnipqmsaf wyavrtavin aasgrqtvde
+      361 alkdaqt
 //
