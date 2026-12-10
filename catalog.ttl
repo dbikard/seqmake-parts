@@ -218,6 +218,30 @@ part:3xHA a sbol:Component ;
     cat:slug "3xHA" ;
     cat:sourceAccession "NCBI:U54828" .
 
+part:5xUAS a sbol:Component ;
+    rdfs:label "5xUAS" ;
+    dcterms:description "Five GAL4 UAS sites (the 17 bp site CGGAGTACTGTCCTCCG, each pair joined by AG) in a 93 bp array: the UAS of the Drosophila pUAST vector family, placed upstream of the hsp70 minimal promoter so that a transgene is expressed where GAL4 is, and of GAL4-responsive reporter plasmids for mammalian cells." ;
+    dcterms:references pubmed:8223268 ;
+    dcterms:title "5xUAS" ;
+    sbol:displayId "5xUAS" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:5xUAS_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF058756> ;
+    skos:altLabel "5X UAS",
+        "5x UAS",
+        "5xGAL4 UAS",
+        "UAS x5",
+        "pUAST UAS" ;
+    cat:category "binding" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect",
+        "mammalian" ;
+    cat:slug "5xUAS" ;
+    cat:sourceAccession "GenBank:AF058756" .
+
 part:AAV2_ITR a sbol:Component ;
     rdfs:label "AAV2 ITR" ;
     dcterms:description "AAV2 ITR: the 145 bp inverted terminal repeat of adeno-associated virus 2, 'the first 125 nucleotides of which form a palindromic sequence', with a 43-nucleotide inversion (flip/flop) that can exist on either terminus (Srivastava et al. 1983). Vectors usually carry it 15 nt short: the part AAV2 vector ITR." ;
@@ -507,6 +531,48 @@ part:AlkS a sbol:Component ;
         "e_coli" ;
     cat:slug "AlkS" ;
     cat:sourceAccession "UniProt:Q9L4M7" .
+
+part:AsCas12a a sbol:Component ;
+    rdfs:label "AsCas12a" ;
+    dcterms:description "Cas12a (Cpf1) of Acidaminococcus sp. BV3L6 (1307 aa): a class 2 type V-A CRISPR RNA-guided endonuclease that uses a single crRNA without tracrRNA, recognises a T-rich PAM 5' of the target (TTTV) and makes a staggered cut." ;
+    dcterms:references pubmed:26422227 ;
+    dcterms:title "AsCas12a" ;
+    sbol:displayId "AsCas12a" ;
+    sbol:hasFeature part:AsCas12a_feature_0,
+        part:AsCas12a_feature_1,
+        part:AsCas12a_feature_10,
+        part:AsCas12a_feature_11,
+        part:AsCas12a_feature_12,
+        part:AsCas12a_feature_13,
+        part:AsCas12a_feature_14,
+        part:AsCas12a_feature_15,
+        part:AsCas12a_feature_16,
+        part:AsCas12a_feature_17,
+        part:AsCas12a_feature_18,
+        part:AsCas12a_feature_19,
+        part:AsCas12a_feature_2,
+        part:AsCas12a_feature_3,
+        part:AsCas12a_feature_4,
+        part:AsCas12a_feature_5,
+        part:AsCas12a_feature_6,
+        part:AsCas12a_feature_7,
+        part:AsCas12a_feature_8,
+        part:AsCas12a_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:AsCas12a_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/U2UMQ6> ;
+    skos:altLabel "Acidaminococcus Cas12a",
+        "AsCas12a nuclease",
+        "AsCpf1",
+        "Cas12a (As)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "AsCas12a" ;
+    cat:sourceAccession "UniProt:U2UMQ6" .
 
 part:B0015_terminator a sbol:Component ;
     rdfs:label "B0015 terminator" ;
@@ -1585,6 +1651,58 @@ part:GAL1 a sbol:Component ;
     cat:slug "GAL1" ;
     cat:sourceAccession "GenBank:K02115" .
 
+part:GAL4_DBD a sbol:Component ;
+    rdfs:label "GAL4 DBD" ;
+    dcterms:description "DNA-binding domain of the Saccharomyces cerevisiae transcription activator GAL4: its first 147 residues, which hold the Zn2Cys6 binuclear zinc cluster that recognises the 17 bp UAS(G) sites (CGG-N11-CCG) and the dimerisation region, and bind DNA as a dimer without activating transcription. Fused to a protein of interest it serves as the bait domain of yeast two-hybrid vectors and as the DNA-binding half of GAL4/UAS expression systems." ;
+    dcterms:references pubmed:2511324,
+        pubmed:3080805,
+        pubmed:6366516 ;
+    dcterms:title "GAL4 DBD" ;
+    sbol:displayId "GAL4_DBD" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:GAL4_DBD_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P04386> ;
+    skos:altLabel "GAL4 BD",
+        "GAL4 DNA binding domain",
+        "GAL4 DNA-binding domain",
+        "GAL4BD",
+        "Gal4 DBD" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "GAL4_DBD" ;
+    cat:sourceAccession "UniProt:P04386" .
+
+part:GAL4_UAS a sbol:Component ;
+    rdfs:label "GAL4 UAS" ;
+    dcterms:description "GAL4 upstream activating sequence: the 17 bp binding site of the yeast activator GAL4 (CGG-N11-CCG), in the synthetic near-palindromic form that GAL4-responsive vectors repeat in arrays. A GAL4 dimer binds one site through its DNA-binding domain; placed upstream of a minimal promoter, the sites make it respond to GAL4 or a GAL4 DNA-binding-domain fusion activator, in yeast, insect, fish and mammalian cells." ;
+    dcterms:references pubmed:2830022,
+        pubmed:3886158 ;
+    dcterms:title "GAL4 UAS" ;
+    sbol:displayId "GAL4_UAS" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:GAL4_UAS_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U89964> ;
+    skos:altLabel "GAL4 17-mer",
+        "GAL4 binding site",
+        "UAS",
+        "UAS(G) 17-mer",
+        "UASG" ;
+    cat:category "binding" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect",
+        "mammalian",
+        "s_cerevisiae",
+        "zebrafish" ;
+    cat:slug "GAL4_UAS" ;
+    cat:sourceAccession "GenBank:U89964" .
+
 part:GFP a sbol:Component ;
     rdfs:label "GFP" ;
     dcterms:references pubmed:8707053 ;
@@ -1945,6 +2063,29 @@ part:HK022_integrase a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "HK022_integrase" ;
     cat:sourceAccession "UniProt:P16407" .
+
+part:HSP18_2_terminator a sbol:Component ;
+    rdfs:label "HSP18.2 terminator" ;
+    dcterms:description "Terminator of the Arabidopsis thaliana heat shock protein 18.2 gene (HSP18.2, At5g59720): the 249 bp of its 3' flanking region beginning two bases after the stop codon. In transfected Arabidopsis cells it gave about twice the mRNA level of the NOS terminator, and plant expression vectors use it in place of NOS." ;
+    dcterms:references pubmed:20040586 ;
+    dcterms:title "HSP18.2 terminator" ;
+    sbol:displayId "HSP18_2_terminator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:HSP18_2_terminator_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AB006705> ;
+    skos:altLabel "Arabidopsis HSP18.2 terminator",
+        "AtHSP terminator",
+        "HSP terminator",
+        "HSP18.2 3' UTR",
+        "Thsp" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "plants" ;
+    cat:slug "HSP18_2_terminator" ;
+    cat:sourceAccession "GenBank:AB006705" .
 
 part:HSV_TK_polyA a sbol:Component ;
     rdfs:label "HSV TK polyA signal" ;
@@ -2618,6 +2759,30 @@ part:MoMuSV_psi a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "MoMuSV_psi" ;
     cat:sourceAccession "GenBank:J02263" .
+
+part:MtnA_promoter a sbol:Component ;
+    rdfs:label "MtnA promoter" ;
+    dcterms:description "Promoter of the Drosophila melanogaster metallothionein A gene (MtnA), induced by copper or cadmium: the 427 bp segment that metal-inducible Drosophila expression vectors (the pMT and pRmHa series) carry, spanning the metal-responsive upstream region and the start of the transcribed leader." ;
+    dcterms:references pubmed:3007277,
+        pubmed:3125519 ;
+    dcterms:title "MtnA promoter" ;
+    sbol:displayId "MtnA_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MtnA_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AC008316> ;
+    skos:altLabel "DmMtnA promoter",
+        "Drosophila metallothionein promoter",
+        "MT promoter",
+        "Mtn promoter",
+        "pMT promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "MtnA_promoter" ;
+    cat:sourceAccession "GenBank:AC008316" .
 
 part:NLS_nucleoplasmin a sbol:Component ;
     rdfs:label "NLS (nucleoplasmin)" ;
@@ -3944,6 +4109,28 @@ part:SYFP2 a sbol:Component ;
     cat:slug "SYFP2" ;
     cat:sourceAccession "NCBI:AAZ65845.1" .
 
+part:SaCas9_sgRNA_scaffold a sbol:Component ;
+    rdfs:label "SaCas9 sgRNA scaffold" ;
+    dcterms:description "Single-guide RNA scaffold of Staphylococcus aureus Cas9 (SaCas9): the 76 bp that follow the guide (spacer) sequence in SaCas9 sgRNA expression cassettes, a fusion of the crRNA repeat and tracrRNA through a tetraloop. SaCas9 recognises an NNGRRT PAM." ;
+    dcterms:references pubmed:25830891 ;
+    dcterms:title "SaCas9 sgRNA scaffold" ;
+    sbol:displayId "SaCas9_sgRNA_scaffold" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SaCas9_sgRNA_scaffold_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/7ENR_B> ;
+    skos:altLabel "Sa gRNA scaffold",
+        "Sa sgRNA scaffold",
+        "SaCas9 gRNA scaffold",
+        "sgRNA scaffold (SaCas9)" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "SaCas9_sgRNA_scaffold" ;
+    cat:sourceAccession "GenBank:7ENR_B" .
+
 part:SacB a sbol:Component ;
     rdfs:label "SacB" ;
     dcterms:references pubmed:2993818 ;
@@ -4474,6 +4661,27 @@ part:TRP1 a sbol:Component ;
     cat:slug "TRP1" ;
     cat:sourceAccession "UniProt:P00912" .
 
+part:TRP1_promoter a sbol:Component ;
+    rdfs:label "TRP1 promoter" ;
+    dcterms:description "Promoter of the Saccharomyces cerevisiae TRP1 gene: the 281 bp before the TRP1 start codon in the form that TRP1-marked yeast vectors, among them GAL4 DNA-binding-domain two-hybrid vectors, carry with the TRP1 marker. It differs from the chromosomal sequence by a duplicated AATT at the EcoRI site about 100 bp upstream of the start codon, the trace of a filled-in EcoRI end." ;
+    dcterms:references pubmed:6248420 ;
+    dcterms:title "TRP1 promoter" ;
+    sbol:displayId "TRP1_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TRP1_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/EF036510> ;
+    skos:altLabel "PTRP1",
+        "ScTRP1 promoter",
+        "pTRP1" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "TRP1_promoter" ;
+    cat:sourceAccession "GenBank:EF036510" .
+
 part:TagBFP a sbol:Component ;
     rdfs:label "TagBFP" ;
     dcterms:description "TagBFP, a monomeric blue fluorescent protein engineered from the red fluorescent protein TagRFP (Entacmaea quadricolor)." ;
@@ -4885,6 +5093,34 @@ part:bGH_polyA a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "bGH_polyA" .
+
+part:bar a sbol:Component ;
+    rdfs:label "bar" ;
+    dcterms:description "Phosphinothricin N-acetyltransferase encoded by the bar gene of Streptomyces hygroscopicus (183 aa). It acetylates phosphinothricin (glufosinate), the active part of bialaphos and BASTA, and is the herbicide resistance marker of plant transformation vectors. The pat gene of S. viridochromogenes encodes a related enzyme with the same activity." ;
+    dcterms:references pubmed:16453790,
+        pubmed:2315036 ;
+    dcterms:title "bar" ;
+    sbol:displayId "bar" ;
+    sbol:hasFeature part:bar_feature_0,
+        part:bar_feature_1,
+        part:bar_feature_2,
+        part:bar_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:bar_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P16426> ;
+    skos:altLabel "BASTA resistance",
+        "BlpR",
+        "PPT acetyltransferase (bar)",
+        "bialaphos resistance",
+        "phosphinothricin acetyltransferase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "plants" ;
+    cat:slug "bar" ;
+    cat:sourceAccession "UniProt:P16426" .
 
 part:bet a sbol:Component ;
     rdfs:label "bet" ;
@@ -5642,6 +5878,29 @@ part:hU6_pX330 a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "hU6_pX330" .
+
+part:hsp70_minimal_promoter a sbol:Component ;
+    rdfs:label "hsp70 minimal promoter" ;
+    dcterms:description "Basal promoter of the Drosophila melanogaster Hsp70Bb heat shock gene without its heat shock elements: the TATA box, the transcription start and the first 200 bases of the untranslated leader (bases -39 to +200). It serves as the core promoter behind GAL4 UAS sites in pUAST-type vectors (Brand & Perrimon 1993), so expression follows GAL4. The 3xP3 eye marker carries a shorter piece of the same region (-41 to +84)." ;
+    dcterms:references pubmed:6795353,
+        pubmed:8223268 ;
+    dcterms:title "hsp70 minimal promoter" ;
+    sbol:displayId "hsp70_minimal_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hsp70_minimal_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01104> ;
+    skos:altLabel "Dm hsp70 minimal promoter",
+        "Hsp70Bb basal promoter",
+        "hsp70 TATA box promoter",
+        "hsp70 basal promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "hsp70_minimal_promoter" ;
+    cat:sourceAccession "GenBank:J01104" .
 
 part:human_beta-globin_3_HS1_insulator a sbol:Component ;
     rdfs:label "human beta-globin 3'HS1 insulator" ;
@@ -6416,6 +6675,27 @@ part:oriT rdfs:label "oriT" ;
     owl:deprecated true ;
     skos:historyNote "One of two overlapping windows (228 bp) of the RP4 transfer origin; the two were merged into the 210 bp RP4 oriT, which carries the name oriT as a synonym." ;
     cat:retired "2026-11-17"^^xsd:date .
+
+part:p10_promoter a sbol:Component ;
+    rdfs:label "p10 promoter" ;
+    dcterms:description "Very late promoter of the Autographa californica nucleopolyhedrovirus (AcMNPV) p10 gene: the 110 bp immediately upstream of the p10 start codon, which includes a TAAG late-promoter motif. Baculovirus transfer and dual-expression vectors use it, often beside the polyhedrin promoter, for strong expression late in infection of insect cells." ;
+    dcterms:references pubmed:18639833 ;
+    dcterms:title "p10 promoter" ;
+    sbol:displayId "p10_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:p10_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M10023> ;
+    skos:altLabel "AcMNPV p10 promoter",
+        "Pp10",
+        "baculovirus p10 promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "p10_promoter" ;
+    cat:sourceAccession "GenBank:M10023" .
 
 part:p15A_ori rdfs:label "p15A ori" ;
     dcterms:isReplacedBy part:p15A ;
@@ -7677,6 +7957,30 @@ part:ts_ori101 rdfs:label "ts ori101" ;
     skos:historyNote "The 223 bp pSC101 origin plus a 518 bp flank, with a temperature-sensitivity claim no source supported. Replaced by pSC101 ori, the origin alone." ;
     cat:retired "2026-11-17"^^xsd:date .
 
+part:white a sbol:Component ;
+    rdfs:label "white" ;
+    dcterms:description "White, the ABC transporter of Drosophila melanogaster that loads eye pigment precursors (687 aa). The mini-white gene, a white gene with a shortened first intron, encodes it and serves as the eye-colour marker of Drosophila transformation vectors: transformants in a white mutant background have pigmented eyes." ;
+    dcterms:references pubmed:3108854,
+        pubmed:6084717 ;
+    dcterms:title "white" ;
+    sbol:displayId "white" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:white_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/CAB65847.1> ;
+    skos:altLabel "mini-white",
+        "w",
+        "w+",
+        "white eye-colour marker",
+        "white+" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "white" ;
+    cat:sourceAccession "NCBI:CAB65847.1" .
+
 part:186_attB a sbol:Component ;
     rdfs:label "186 attB" ;
     dcterms:description "Phage 186 bacterial attachment site attB, overlapping the 3′ half of the tRNA-Ile gene (preserved on integration). 46 bp shared core (identical to the 186_attP core), read 5′->3′ on the minus strand of NC_000913.3 at the tRNA-Ile locus. NCBI annotates the gene as ileX (b3069); the phage/pOSIP literature names the site ileY (distinct from NCBI ileY b2652 — a nomenclature caveat). Cognate phage site: 186_attP." ;
@@ -8068,6 +8372,12 @@ part:3xHA_sequence a sbol:Sequence ;
     sbol:displayId "3xHA_sequence" ;
     sbol:elements "YPYDVPDYAGYPYDVPDYAGSYPYDVPDYA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:5xUAS_sequence a sbol:Sequence ;
+    sbol:displayId "5xUAS_sequence" ;
+    sbol:elements "CGGAGTACTGTCCTCCGAGCGGAGTACTGTCCTCCGAGCGGAGTACTGTCCTCCGAGCGGAGTACTGTCCTCCGAGCGGAGTACTGTCCTCCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:6xHis a sbol:Component ;
@@ -8738,6 +9048,246 @@ part:AlkS_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:AlkS_sequence ;
     sbol:start 816 .
+
+part:AsCas12a_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Active site: For pre-crRNA processing" ;
+    sbol:displayId "AsCas12a_feature_0" ;
+    sbol:hasLocation part:AsCas12a_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_0_range a sbol:Range ;
+    sbol:end 800 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 800 .
+
+part:AsCas12a_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Active site: For pre-crRNA processing" ;
+    sbol:displayId "AsCas12a_feature_1" ;
+    sbol:hasLocation part:AsCas12a_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_10 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "AsCas12a_feature_10" ;
+    sbol:hasLocation part:AsCas12a_feature_10_range ;
+    sbol:role so:0000409 .
+
+part:AsCas12a_feature_10_range a sbol:Range ;
+    sbol:end 761 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 752 .
+
+part:AsCas12a_feature_11 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "AsCas12a_feature_11" ;
+    sbol:hasLocation part:AsCas12a_feature_11_range ;
+    sbol:role so:0000409 .
+
+part:AsCas12a_feature_11_range a sbol:Range ;
+    sbol:end 808 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 806 .
+
+part:AsCas12a_feature_12 a sbol:SequenceFeature ;
+    dcterms:title "Site: Binds crRNA" ;
+    sbol:displayId "AsCas12a_feature_12" ;
+    sbol:hasLocation part:AsCas12a_feature_12_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_12_range a sbol:Range ;
+    sbol:end 18 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 18 .
+
+part:AsCas12a_feature_13 a sbol:SequenceFeature ;
+    dcterms:title "Site: Binds PAM on target DNA" ;
+    sbol:displayId "AsCas12a_feature_13" ;
+    sbol:hasLocation part:AsCas12a_feature_13_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_13_range a sbol:Range ;
+    sbol:end 167 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 167 .
+
+part:AsCas12a_feature_14 a sbol:SequenceFeature ;
+    dcterms:title "Site: Binds crRNA" ;
+    sbol:displayId "AsCas12a_feature_14" ;
+    sbol:hasLocation part:AsCas12a_feature_14_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_14_range a sbol:Range ;
+    sbol:end 192 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 192 .
+
+part:AsCas12a_feature_15 a sbol:SequenceFeature ;
+    dcterms:title "Site: Binds crRNA-target DNA heteroduplex" ;
+    sbol:displayId "AsCas12a_feature_15" ;
+    sbol:hasLocation part:AsCas12a_feature_15_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_15_range a sbol:Range ;
+    sbol:end 382 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 382 .
+
+part:AsCas12a_feature_16 a sbol:SequenceFeature ;
+    dcterms:title "Site: Binds PAM on target DNA" ;
+    sbol:displayId "AsCas12a_feature_16" ;
+    sbol:hasLocation part:AsCas12a_feature_16_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_16_range a sbol:Range ;
+    sbol:end 548 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 548 .
+
+part:AsCas12a_feature_17 a sbol:SequenceFeature ;
+    dcterms:title "Site: Binds sequence-specific recognition of both target and non-target strand bases in PAM" ;
+    sbol:displayId "AsCas12a_feature_17" ;
+    sbol:hasLocation part:AsCas12a_feature_17_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_17_range a sbol:Range ;
+    sbol:end 607 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 607 .
+
+part:AsCas12a_feature_18 a sbol:SequenceFeature ;
+    dcterms:title "Site: Binds crRNA" ;
+    sbol:displayId "AsCas12a_feature_18" ;
+    sbol:hasLocation part:AsCas12a_feature_18_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_18_range a sbol:Range ;
+    sbol:end 872 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 872 .
+
+part:AsCas12a_feature_19 a sbol:SequenceFeature ;
+    dcterms:title "Site: Binds target DNA" ;
+    sbol:displayId "AsCas12a_feature_19" ;
+    sbol:hasLocation part:AsCas12a_feature_19_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_19_range a sbol:Range ;
+    sbol:end 1014 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 1014 .
+
+part:AsCas12a_feature_1_range a sbol:Range ;
+    sbol:end 809 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 809 .
+
+part:AsCas12a_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Active site: For pre-crRNA processing" ;
+    sbol:displayId "AsCas12a_feature_2" ;
+    sbol:hasLocation part:AsCas12a_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_2_range a sbol:Range ;
+    sbol:end 860 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 860 .
+
+part:AsCas12a_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Active site: For DNase activity of RuvC domain" ;
+    sbol:displayId "AsCas12a_feature_3" ;
+    sbol:hasLocation part:AsCas12a_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_3_range a sbol:Range ;
+    sbol:end 908 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 908 .
+
+part:AsCas12a_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Active site: For DNase activity of RuvC domain" ;
+    sbol:displayId "AsCas12a_feature_4" ;
+    sbol:hasLocation part:AsCas12a_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_4_range a sbol:Range ;
+    sbol:end 993 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 993 .
+
+part:AsCas12a_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Active site: For DNase activity of nuclease domain" ;
+    sbol:displayId "AsCas12a_feature_5" ;
+    sbol:hasLocation part:AsCas12a_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_5_range a sbol:Range ;
+    sbol:end 1226 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 1226 .
+
+part:AsCas12a_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "Active site: For DNase activity of RuvC domain" ;
+    sbol:displayId "AsCas12a_feature_6" ;
+    sbol:hasLocation part:AsCas12a_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:AsCas12a_feature_6_range a sbol:Range ;
+    sbol:end 1263 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 1263 .
+
+part:AsCas12a_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "AsCas12a_feature_7" ;
+    sbol:hasLocation part:AsCas12a_feature_7_range ;
+    sbol:role so:0000409 .
+
+part:AsCas12a_feature_7_range a sbol:Range ;
+    sbol:end 51 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 47 .
+
+part:AsCas12a_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "AsCas12a_feature_8" ;
+    sbol:hasLocation part:AsCas12a_feature_8_range ;
+    sbol:role so:0000409 .
+
+part:AsCas12a_feature_8_range a sbol:Range ;
+    sbol:end 176 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 175 .
+
+part:AsCas12a_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "AsCas12a_feature_9" ;
+    sbol:hasLocation part:AsCas12a_feature_9_range ;
+    sbol:role so:0000409 .
+
+part:AsCas12a_feature_9_range a sbol:Range ;
+    sbol:end 310 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AsCas12a_sequence ;
+    sbol:start 307 .
 
 part:AviTag a sbol:Component ;
     rdfs:label "AviTag" ;
@@ -11973,6 +12523,18 @@ part:GAL1_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:GAL4_DBD_sequence a sbol:Sequence ;
+    sbol:displayId "GAL4_DBD_sequence" ;
+    sbol:elements "MKLLSSIEQACDICRLKKLKCSKEKPKCAKCLKNNWECRYSPKTKRSPLTRAHLTEVESRLERLEQLFLLIFPREDLDMILKMDSLQDIKALLTGLFVQDNVNKDAVTDRLASVETDMPLTLRQHRISATSSSEESSNKGQRQLTVS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:GAL4_UAS_sequence a sbol:Sequence ;
+    sbol:displayId "GAL4_UAS_sequence" ;
+    sbol:elements "CGGAGTACTGTCCTCCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:GFP_sequence a sbol:Sequence ;
     sbol:displayId "GFP_sequence" ;
     sbol:elements "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFAYGLQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK" ;
@@ -14183,6 +14745,12 @@ part:HRV3C_site_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:HSP18_2_terminator_sequence a sbol:Sequence ;
+    sbol:displayId "HSP18_2_terminator_sequence" ;
+    sbol:elements "TATGAAGATGAAGATGAAATATTTGGTGTGTCAAATAAAAAGCTTGTGTGCTTAAGTTTGTGTTTTTTTCTTGGCTTGTTGTGTTATGAATTTGTGGCTTTTTCTAATATTAAATGAATGTAAGATCTCATTATAATGAATAAACAAATGTTTCTATAATCCATTGTGAATGTTTTGTTGGATCTCTTCTGCAGCATATAACTACTGTATGTGCTATGGTATGGACTATGGAATATGATTAAAGATAAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:HSV_TK_polyA_genomic_sequence a sbol:Sequence ;
     sbol:displayId "HSV_TK_polyA_genomic_sequence" ;
     sbol:elements "CGGCAATAAAAAGACAGAATAAAACGCACGGGTGTTGGGTCGTTTGTTC" ;
@@ -15684,6 +16252,12 @@ part:MoMLV_psi_sequence a sbol:Sequence ;
 part:MoMuSV_psi_sequence a sbol:Sequence ;
     sbol:displayId "MoMuSV_psi_sequence" ;
     sbol:elements "AAGCTGGCCAGCAACTTATCTGTGTCTGTCCGATTGTCTAGTGTCTATGTTTGATGTTATGCGCCTGCGTCTGTACTAGTTAGCTAACTAGCTCTGTATCTGGCGGACCCGTGGTGGAACTGACGAGTTCTGAACACCCGGCCGCAACCCTGGGAGACGTCCCAGGGACTTTGGGGGCCGTTTTTGTGGCCCGACCTGAGGAAGGGAGTCGATGTGGAATCCGACCCCGTCAGGATATGTGGTTCTGGTAGGAGACGAGAACCTAAAACAGTTCCCGCCTCCGTCTGAATTTTTGCTTTCGGTTTGGAACCGAAGCCGCGCGTCTTGTCTGCTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:MtnA_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "MtnA_promoter_sequence" ;
+    sbol:elements "AATTCGTTGCAGGACAGGATGTGGTGCCCGATGTGACTAGCTCTTTGCTGCAGGCCGTCCTATCCTCTGGTTCCGATAAGAGACCCAGAACTCCGGCCCCCCACCGCCCACCGCCACCCCCATACATATGTGGTACGCAAGTAAGAGTGCCTGCGCATGCCCCATGTGCCCCACCAAGAGCTTTGCATCCCATACAAGTCCCCAAAGTGGAGAACCGAACCAATTCTTCGCGGGCAGAACAAAAGCTTCTGCACACGTCTCCACTCGAATTTGGAGCCGGCCGGCGTGTGCAAAAGAGGTGAATCGAACGAAAGACCCGTGTGTAAAGCCGCGTTTCCAAAATGTATAAAACCGAGAGCATCTGGCCAATGTGCATCAGTTGTGGTCAGCAGCAAAATCAAGTGAATCATCTCAGTGCAACTAAAGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -19517,6 +20091,12 @@ part:SYFP2_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:SaCas9_sgRNA_scaffold_sequence a sbol:Sequence ;
+    sbol:displayId "SaCas9_sgRNA_scaffold_sequence" ;
+    sbol:elements "GTTTTAGTACTCTGGAAACAGAATCTACTAAAACAAGGCAAAATGCCGTGTTTATCTCGTCAACTTGTTGGCGAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:SacB_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Signal" ;
     sbol:displayId "SacB_feature_0" ;
@@ -22317,6 +22897,12 @@ part:TRE_promoter_feature_6_range a sbol:Range ;
     sbol:sequence part:TRE_promoter_sequence ;
     sbol:start 253 .
 
+part:TRP1_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "TRP1_promoter_sequence" ;
+    sbol:elements "ACGACATTACTATATATATAATATAGGAAGCATTTAATAGAACAGCATCGTAATATATGTGTACTTTGCAGTTATGACGCCAGATGGCAGTAGTGGAAGATATTCTTTATTGAAAAATAGCTTGTCACCTTACGTACAATCTTGATCCGGAGCTTTTCTTTTTTTGCCGATTAAGAATTAATTCGGTCGAAAAAAGAAAAGGAGAGGGCCAAGAGGGAGGGCATTGGTGACTATTGAGCACGTGAGTATACGTGATTAAGCACACAAAGGCAGCTTGGAGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:TRP1_sequence a sbol:Sequence ;
     sbol:displayId "TRP1_sequence" ;
     sbol:elements "MSVINFTGSSGPLVKVCGLQSTEAAECALDSDADLLGIICVPNRKRTIDPVIARKISSLVKAYKNSSGTPKYLVGVFRNQPKEDVLALVNDYGIDIVQLHGDESWQEYQEFLGLPVIKRLVFPKDCNILLSAASQKPHSFIPLFDSEAGGTGELLDWNSISDWVGRQESPESLHFMLAGGLTPENVGDALRLNGVIGVDVSGGVETNGVKDSNKIANFVKNAKK" ;
@@ -23803,6 +24389,54 @@ part:bGH_polyA_feature_0_range a sbol:Range ;
     sbol:sequence part:bGH_polyA_sequence ;
     sbol:start 91 .
 
+part:bar_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "N-acetyltransferase" ;
+    sbol:displayId "bar_feature_0" ;
+    sbol:hasLocation part:bar_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:bar_feature_0_range a sbol:Range ;
+    sbol:end 173 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bar_sequence ;
+    sbol:start 8 .
+
+part:bar_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "bar_feature_1" ;
+    sbol:hasLocation part:bar_feature_1_range ;
+    sbol:role so:0000409 .
+
+part:bar_feature_1_range a sbol:Range ;
+    sbol:end 93 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bar_sequence ;
+    sbol:start 91 .
+
+part:bar_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "bar_feature_2" ;
+    sbol:hasLocation part:bar_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:bar_feature_2_range a sbol:Range ;
+    sbol:end 104 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bar_sequence ;
+    sbol:start 99 .
+
+part:bar_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "bar_feature_3" ;
+    sbol:hasLocation part:bar_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:bar_feature_3_range a sbol:Range ;
+    sbol:end 130 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bar_sequence ;
+    sbol:start 130 .
+
 part:bet_sequence a sbol:Sequence ;
     sbol:displayId "bet_sequence" ;
     sbol:elements "MSTALATLAGKLAERVGMDSVDPQELITTLRQTAFKGDASDAQFIALLIVANQYGLNPWTKEIYAFPDKQNGIVPVVGVDGWSRIINENQQFDGMDFEQDNESCTCRIYRKDRNHPICVTEWMDECRREPFKTREGREITGPWQSHPKRMLRHKAMIQCARLAFGFAGIYDKDEAERIVENTAYTAERQPERDITPVNDETMQEINTLLIALDKTWDDDLLPLCSQIFRRDIRASSELTQAEAVKALGFLKQKAAEQKVAA" ;
@@ -25167,6 +25801,12 @@ part:hU6_pX330_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hsp70_minimal_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "hsp70_minimal_promoter_sequence" ;
+    sbol:elements "CCGGAGTATAAATAGAGGCGCTTCGTCTACGGAGCGACAATTCAATTCAAACAAGCAAAGTGAACACGTCGCTAAGCGAAAGCTAAGCAAATAAACAAGCGCAGCTGAACAAGCTAAACAATCTGCAGTAAAGTGCAAGTTAAAGTGAATCAATTAAAAGTAACCAGCAACCAAGTAAATCAACTGCAACTACTGAAATCTGCCAAGAAGTAATTATTGAATACAAGAAGAGAACTCTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:human_beta-globin_3_HS1_insulator_sequence a sbol:Sequence ;
     sbol:displayId "human_beta-globin_3_HS1_insulator_sequence" ;
     sbol:elements "TAGGGAGGGAAGAAAGTTTGATGAACTACTTCTGACCCCTAGTGGTGTCCAGAAAAGACCATTAAAGGAATG" ;
@@ -26289,6 +26929,12 @@ part:msfGFP_sequence a sbol:Sequence ;
 part:ori2_sequence a sbol:Sequence ;
     sbol:displayId "ori2_sequence" ;
     sbol:elements "CTTCTTCTGAGGGCAATTTGTCACAGGGTTAAGGGCAATTTGTCACAGACAGGACTGTCATTTGAGGGTGATTTGTCACACTGAAAGGGCAATTTGTCACAACACCTTCTCTAGAACCAGCATGGATAAAGGCCTACAAGGCGCTCTAAAAAAGAAGATCTAAAAACTATAAAAAAAATAATTATAAAAATATCCCCGTGGATAAGTGGATAACCCCAAGGGAAGTTTTTTCAGGCATCGTGTGTAAGCAGAATATATAAGTGCTGTTCCCTGGTGCTTCCTCGCTCACTCGAGGGCTTCGCCCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:p10_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "p10_promoter_sequence" ;
+    sbol:elements "GACCTTTAATTCAACCCAACACAATATATTATAGTTAAATAAGAATTATTATCAAATCATTTGTATATTAATTAAAATACTATACTGTAAATTACATTTTATTTACAATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -28667,6 +29313,12 @@ part:trfA_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:white_sequence a sbol:Sequence ;
+    sbol:displayId "white_sequence" ;
+    sbol:elements "MGQEDQELLIRGGSKHPSAEHLNNGDSGAASQSCINQGFGQAKNYGTLRPPSPPEDSGSGSGQLAENLTYAWHNMDIFGAVNQPGSGWRQLVNRTRGLFCNERHIPAPRKHLLKNVCGVAYPGELLAVMGSSGAGKTTLLNALAFRSPQGIQVSPSGMRLLNGQPVDAKEMQARCAYVQQDDLFIGSLTAREHLIFQAMVRMPRHLTYRQRVARVDQVIQELSLSKCQHTIIGVPGRVKGLSGGERKRLAFASEALTDPPLLICDEPTSGLDSFTAHSVVQVLKKLSQKGKTVILTIHQPSSELFELFDKILLMAEGRVAFLGTPSEAVDFFSYVGAQCPTNYNPADFYVQVLAVVPGREIESRDRIAKICDNFAISKVARDMEQLLATKNLEKPLEQPENGYTYKATWFMQFRAVLWRSWLSVLKEPLLVKVRLIQTTMVAILIGLIFLGQQLTQVGVMNINGAIFLFLTNMTFQNVFATINVFTSELPVFMREARSRLYRCDTYFLGKTIAELPLFLTVPLVFTAIAYPMIGLRAGVLHFFNCLALVTLVANVSTSFGYLISCASSSTSMALSVGPPVIIPFLLFGGFFLNSGSVPVYLKWLSYLSWFRYANEGLLINQWADVEPGEISCTSSNTTCPSSGKVILETLNFSAADLPLDYVGLAILIVSFRVLAYLALRLRARRKE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:APH-3_sequence a sbol:Sequence ;
     sbol:displayId "APH-3_sequence" ;
     sbol:elements "MAKMRISPELKKLIEKYRCVKDTEGMSPAKVYKLVGENENLYLKMTDSRYKGTTYDVEREKDMMLWLEGKLPVPKVLHFERHDGWSNLLMSEADGVLCSEEYEDEQSPEKIIELYAECIRLFHSIDISDCPYTNSLDSRLAELDYLLNNDLADVDCENWEEDTPFKDPRELYDFLKTEKPEEELVFSHGDLGDSNIFVKDGKVSGFIDLGRSGRADKWYDIAFCVRSIREDIGEEQYVELFFDLLGIKPDWEKIKYYILLDELF" ;
@@ -29930,6 +30582,12 @@ part:T7lac_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:bar_sequence a sbol:Sequence ;
+    sbol:displayId "bar_sequence" ;
+    sbol:elements "MSPERRPADIRRATEADMPAVCTIVNHYIETSTVNFRTEPQEPQEWTDDLVRLRERYPWLVAEVDGEVAGIAYAGPWKARNAYDWTAESTVYVSPRHQRTGLGSTLYTHLLKSLEAQGFKSVVAVIGLPNDPSVRMHEALGYAPRGMLRAAGFKHGNWHDVGFWQLDFSLPVPPRPVLPVTEI" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:kanR_Tn903_269aa_sequence a sbol:Sequence ;
     sbol:displayId "kanR_Tn903_269aa_sequence" ;
     sbol:elements "MSHIQRETSRPRLNSNMDADLYGYKWARDNVGQSGATIYRLYGKPDAPELFLKHGKGSVANDVTDEMVRLNWLTEFMPLPTIKHFIRTPDDAWLLTTAIPGKTAFQVLEEYPDSGENIVDALAVFLRRLHSIPVCNCPFNSDRVFRLAQAQSRMNNGLVDASDFDDERNGWPVEQVWKEMHKLLPFSPDSVVTHGDFSLDNLIFDEGKLIGCIDVGRVGIADRYQDLAILWNCLGEFSPSLQKRLFQKYGIDNPDMNKLQFHLMLDEFF" ;
@@ -30357,6 +31015,12 @@ part:SacB_sequence a sbol:Sequence ;
 part:lacZ_1_sequence a sbol:Sequence ;
     sbol:displayId "lacZ_1_sequence" ;
     sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGVNSAFHLWCNGRWVGYGQDSRLPSEFDLSAFLRAGENRLAVMVLRWSDGSYLEDQDMWRMSGIFRDVSLLHKPTTQISDFHVATRFNDDFSRAVLEAEVQMCGELRDYLRVTVSLWQGETQVASGTAPFGGEIIDERGGYADRVTLRLNVENPKLWSAEIPNLYRAVVELHTADGTLIEAEACDVGFREVRIENGLLLLNGKPLLIRGVNRHEHHPLHGQVMDEQTMVQDILLMKQNNFNAVRCSHYPNHPLWYTLCDRYGLYVVDEANIETHGMVPMNRLTDDPRWLPAMSERVTRMVQRDRNHPSVIIWSLGNESGHGANHDALYRWIKSVDPSRPVQYEGGGADTTATDIICPMYARVDEDQPFPAVPKWSIKKWLSLPGETRPLILCEYAHAMGNSLGGFAKYWQAFRQYPRLQGGFVWDWVDQSLIKYDENGNPWSAYGGDFGDTPNDRQFCMNGLVFADRTPHPALTEAKHQQQFFQFRLSGQTIEVTSEYLFRHSDNELLHWMVALDGKPLASGEVPLDVAPQGKQLIELPELPQPESAGQLWLTVRVVQPNATAWSEAGHISAWQQWRLAENLSVTLPAASHAIPHLTTSEMDFCIELGNKRWQFNRQSGFLSQMWIGDKKQLLTPLRDQFTRAPLDNDIGVSEATRIDPNAWVERWKAAGHYQAEAALLQCTADTLADAVLITTAHAWQHQGKTLFISRKTYRIDGSGQMAITVDVEVASDTPHPARIGLNCQLAQVAERVNWLGLGPQENYPDRLTAACFDRWDLPLSDMYTPYVFPSENGLRCGTRELNYGPHQWRGDFQFNISRYSQQQLMETSHRHLLHAEEGTWLNIDGFHMGIGGDDSWSPSVSAEFQLSAGRYHYQLVWCQK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:AsCas12a_sequence a sbol:Sequence ;
+    sbol:displayId "AsCas12a_sequence" ;
+    sbol:elements "MTQFEGFTNLYQVSKTLRFELIPQGKTLKHIQEQGFIEEDKARNDHYKELKPIIDRIYKTYADQCLQLVQLDWENLSAAIDSYRKEKTEETRNALIEEQATYRNAIHDYFIGRTDNLTDAINKRHAEIYKGLFKAELFNGKVLKQLGTVTTTEHENALLRSFDKFTTYFSGFYENRKNVFSAEDISTAIPHRIVQDNFPKFKENCHIFTRLITAVPSLREHFENVKKAIGIFVSTSIEEVFSFPFYNQLLTQTQIDLYNQLLGGISREAGTEKIKGLNEVLNLAIQKNDETAHIIASLPHRFIPLFKQILSDRNTLSFILEEFKSDEEVIQSFCKYKTLLRNENVLETAEALFNELNSIDLTHIFISHKKLETISSALCDHWDTLRNALYERRISELTGKITKSAKEKVQRSLKHEDINLQEIISAAGKELSEAFKQKTSEILSHAHAALDQPLPTTLKKQEEKEILKSQLDSLLGLYHLLDWFAVDESNEVDPEFSARLTGIKLEMEPSLSFYNKARNYATKKPYSVEKFKLNFQMPTLASGWDVNKEKNNGAILFVKNGLYYLGIMPKQKGRYKALSFEPTEKTSEGFDKMYYDYFPDAAKMIPKCSTQLKAVTAHFQTHTTPILLSNNFIEPLEITKEIYDLNNPEKEPKKFQTAYAKKTGDQKGYREALCKWIDFTRDFLSKYTKTTSIDLSSLRPSSQYKDLGEYYAELNPLLYHISFQRIAEKEIMDAVETGKLYLFQIYNKDFAKGHHGKPNLHTLYWTGLFSPENLAKTSIKLNGQAELFYRPKSRMKRMAHRLGEKMLNKKLKDQKTPIPDTLYQELYDYVNHRLSHDLSDEARALLPNVITKEVSHEIIKDRRFTSDKFFFHVPITLNYQAANSPSKFNQRVNAYLKEHPETPIIGIDRGERNLIYITVIDSTGKILEQRSLNTIQQFDYQKKLDNREKERVAARQAWSVVGTIKDLKQGYLSQVIHEIVDLMIHYQAVVVLENLNFGFKSKRTGIAEKAVYQQFEKMLIDKLNCLVLKDYPAEKVGGVLNPYQLTDQFTSFAKMGTQSGFLFYVPAPYTSKIDPLTGFVDPFVWKTIKNHESRKHFLEGFDFLHYDVKTGDFILHFKMNRNLSFQRGLPGFMPAWDIVFEKNETQFDAKGTPFIAGKRIVPVIENHRFTGRYRDLYPANELIALLEEKGIVFRDGSNILPKLLENDDSHAIDTMVALIRSVLQMRNSNAATGEDYINSPVRDLNGVCFDSRFQNPEWPMDADANGAYHIALKGQLLLNHLKESKDLKLQNGISNQDWLAYIQELRN" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
