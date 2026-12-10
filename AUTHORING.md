@@ -216,7 +216,9 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   nearly (a few substitutions, extra bases) goes in `provenance.closest_deposit`, with
   the differences: it documents the part without making it sourced.
   A source is a **public record anyone can re-fetch**: a database deposit, a
-  paper (its text, figure or supplement) or a patent. A vendor or lab map (a
+  paper (its text, figure or supplement) or a patent. A UniParc record (EBI's
+  archive of protein sequences, cited as `UniParc UPI...`) counts too, so a patent
+  sequence that NCBI and ENA do not serve can be a source; `verify_sources.py` fetches it. A vendor or lab map (a
   SnapGene or Benchling file, a local sequence store) is not one: it has no
   accession or version, is often redrawn rather than sequenced, and
   `verify_sources.py` cannot check it. `check_library.py` rejects such sources.
@@ -319,9 +321,32 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    broad sample of deposited plasmids. If the historical form (the earliest published
    one) is carried by at least 70% as many plasmids as the most common form, the
    historical form stays the main part. Any other common form becomes its own part
-   (`variant_of` the main part, named "<name> (<form>)"). A rare form is not a part:
-   the main part's `sequence_source` or description names how it differs. Source each
-   form to the earliest public deposit that carries it exactly.
+   (`variant_of` the main part, named "<name> (<form>)"). A form is common when at
+   least 20 plasmids of the sample carry it and it is at least 15% of the element's
+   carriers. A rare form is not a part: the main part's `sequence_source` or
+   description names how it differs. Source each form to the earliest public deposit
+   that carries it exactly. These thresholds are applied as written: a count just
+   under one is under it. (Owner's rules, 2026-12-10, for this paragraph and the
+   three below.)
+
+   **Minimal sites.** A site whose minimal functional sequence was confirmed
+   experimentally (by deletion, truncation or mutation: a recombination, integration,
+   transposition or binding site) has that minimal sequence as its main part, however
+   many plasmids carry a longer span. A common longer span is a variant that carries
+   the minimal site as a sub-feature named after the main part (as the 285 bp phiC31
+   attB carries "phiC31 attB").
+
+   **Entry bar for a new element.** An element that is not a form of an existing part
+   becomes a part when at least 5 plasmids from at least 2 independent groups (different
+   depositing labs) carry it, or at least 3 public deposits from different submitters
+   do. An element found only in one group's plasmids is that group's lineage, not a
+   part.
+
+   **A part no plasmid carries.** An existing part whose exact form has no public
+   deposit and no carrier in the sample is re-sourced to the most common carried form,
+   keeping its name, and the sequence change is recorded in `changes.json`. If that
+   form is already its own part, the old part is retired into it
+   (`tools/retire_part.py`).
 
    **Act on the divergence:** 100% to a reputable canonical deposit → cite it; an
    **internal** diff → either **refine** the sequence to the canonical reference, or —
