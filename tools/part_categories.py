@@ -79,6 +79,11 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0001954": "cloning",             # restriction_enzyme_region (MCS)
     "SO:0000655": "rna",                 # ncRNA
     "SO:0000188": "intron",              # intron
+    "SO:0000973": "mobile_end",          # insertion_sequence (IS1)
+    "SO:0000164": "intron",              # three_prime_cis_splice_site (splice acceptor regions)
+    "SO:0001246": "rna",                 # miRNA_loop
+    "SO:0000380": "rna",                 # hammerhead_ribozyme
+    "SO:0000313": "rna",                 # stem_loop (RNA hairpins bound by a protein)
 }
 
 # GenBank feature key -> category id, for a term SO_CATEGORY does not list.
@@ -109,6 +114,11 @@ SO_CHIP: dict[str, str] = {
     "SO:0000420": "Transposon end", "SO:0000421": "Transposon end",
     "SO:0000101": "Transposon end",
     "SO:0000314": "T-DNA border",
+    "SO:0000973": "Insertion sequence",
+    "SO:0000164": "Splice acceptor",
+    "SO:0001246": "miRNA loop",
+    "SO:0000380": "Ribozyme",
+    "SO:0000313": "Stem-loop",
 }
 
 
