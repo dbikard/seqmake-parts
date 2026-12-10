@@ -44,6 +44,9 @@ NUC = re.compile(r"\b(?:[A-Z]{1}\d{5}|[A-Z]{2}\d{6}|[A-Z]{2}_\d{6,9}|[A-Z]{4}\d{
 PROT = re.compile(r"\b(?:(?:WP|NP|YP|XP|AP)_\d{6,9}|[A-Z]{3}\d{5,7})(?:\.\d+)?\b")
 UNIPROT = re.compile(r"\b(?:UniProt:)?([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})\b")
 IGEM = re.compile(r"\bBBa_[A-Za-z0-9]+\b")
+# UniParc: EBI's archive of every protein sequence, including patent sequences that
+# NCBI and ENA do not serve; anyone can fetch it without a login.
+UNIPARC = re.compile(r"\bUPI[0-9A-F]{10}\b")
 ADDGENE = re.compile(r"\bAddgene (?:plasmid )?#?(\d{4,7})\b")
 _COMP = str.maketrans("ACGTacgt", "TGCAtgca")
 
@@ -95,6 +98,9 @@ def fetch(kind: str, acc: str) -> str:
     if kind == "uniprot":
         txt = _get(f"https://rest.uniprot.org/uniprotkb/{acc}.fasta")
         seq = "".join(txt.splitlines()[1:])
+    elif kind == "uniparc":
+        txt = _get(f"https://rest.uniprot.org/uniparc/{acc}.fasta")
+        seq = "".join(txt.splitlines()[1:])
     elif kind == "addgene":
         seq = _addgene_seq(acc)
     elif kind == "igem":
@@ -133,6 +139,8 @@ def accessions(data: dict) -> list[tuple[str, str]]:
         out.append(("addgene", m))
     for m in IGEM.findall(text):
         out.append(("igem", m))
+    for m in UNIPARC.findall(text):
+        out.append(("uniparc", m))
     for m in PROT.findall(text):
         out.append(("protein", m))
     for m in UNIPROT.findall(text):
