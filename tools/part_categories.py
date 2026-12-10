@@ -46,6 +46,7 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0000552": "translation",         # Shine_Dalgarno_sequence
     "SO:0000243": "translation",         # internal_ribosome_entry_site
     "SO:0000204": "translation",         # five_prime_UTR (translational leaders)
+    "SO:0000205": "translation",         # three_prime_UTR (mRNA 3' UTRs)
     "SO:0000316": "cds",                 # CDS
     "SO:0000417": "protein_tag_domain",  # polypeptide_domain
     "SO:0000141": "terminator",          # terminator
@@ -99,6 +100,7 @@ SO_CHIP: dict[str, str] = {
     "SO:0000165": "Enhancer",
     "SO:0000627": "Insulator",
     "SO:0000204": "5' UTR",
+    "SO:0000205": "3' UTR",
     "SO:0000243": "IRES",
     "SO:0000551": "polyA signal",
     "SO:0002047": "Pause site",

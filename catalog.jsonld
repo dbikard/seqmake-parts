@@ -8022,6 +8022,121 @@
       }
     },
     {
+      "@id": "part:CaMKIIa_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:CaMKIIa_promoter_claim_neuron"
+      },
+      "cat:host": "mammalian",
+      "cat:slug": "CaMKIIa_promoter",
+      "cat:sourceAccession": "GenBank:AJ222796",
+      "dcterms:description": "Promoter of the mouse calcium/calmodulin-dependent protein kinase II alpha gene (Camk2a): the 1.3 kb 5' flanking fragment that viral vectors use to express genes in excitatory forebrain neurons. Dittgen et al. 2004 used an alpha-CaMKII promoter in lentiviral vectors for neuron-specific expression in cortex; the fragment's 5' end is not an experimentally defined promoter boundary.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:15608064"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8917577"
+        }
+      ],
+      "dcterms:title": "CaMKIIa promoter",
+      "rdfs:label": "CaMKIIa promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AJ222796"
+      },
+      "sbol:displayId": "CaMKIIa_promoter",
+      "sbol:hasFeature": {
+        "@id": "part:CaMKIIa_promoter_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:CaMKIIa_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "CaMKII promoter",
+        "Camk2a promoter",
+        "alphaCaMKII promoter",
+        "CaMKIIalpha promoter",
+        "mouse CaMKIIa promoter (1.3 kb)"
+      ]
+    },
+    {
+      "@id": "part:CaMKIIa_promoter_claim_neuron",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"host_range\": \"neurons (forebrain excitatory)\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "First, lentiviral vectors are used for neuron-specific gene delivery from alpha-calcium/calmodulin-dependent protein kinase II or Synapsin I promoters",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15608064"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15608064"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:CaMKIIa_promoter_claim_neuron_provenance"
+      },
+      "rdfs:label": "An alpha-CaMKII promoter in lentiviral vectors drives neuron-specific gene expression in cortex"
+    },
+    {
+      "@id": "part:CaMKIIa_promoter_claim_neuron_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:CaMKIIa_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "TATA box",
+      "sbol:displayId": "CaMKIIa_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:CaMKIIa_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000174"
+      }
+    },
+    {
+      "@id": "part:CaMKIIa_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 1041,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CaMKIIa_promoter_sequence"
+      },
+      "sbol:start": 1035
+    },
+    {
+      "@id": "part:CaMKIIa_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "CaMKIIa_promoter_sequence",
+      "sbol:elements": "CATTATGGCCTTAGGTCACTTCATCTCCATGGGGTTCTTCTTCTGATTTTCTAGAAAATGAGATGGGGGTGCAGAGAGCTTCCTCAGTGACCTGCCCAGGGTCACATCAGAAATGTCAGAGCTAGAACTTGAACTCAGATTACTAATCTTAAATTCCATGCCTTGGGGGCATGCAAGTACGATATACAGAAGGAGTGAACTCATTAGGGCAGATGACCAATGAGTTTAGGAAAGAAGAGTCCAGGGCAGGGTACATCTACACCACCCGCCCAGCCCTGGGTGAGTCCAGCCACGTTCACCTCATTATAGTTGCCTCTCTCCAGTCCTACCTTGACGGGAAGCACAAGCAGAAACTGGGACAGGAGCCCCAGGAGACCAAATCTTCATGGTCCCTCTGGGAGGATGGGTGGGGAGAGCTGTGGCAGAGGCCTCAGGAGGGGCCCTGCTGCTCAGTGGTGACAGATAGGGGTGAGAAAGCAGACAGAGTCATTCCGTCAGCATTCTGGGTCTGTTTGGTACTTCTTCTCACGCTAAGGTGGCGGTGTGATATGCACAATGGCTAAAAAGCAGGGAGAGCTGGAAAGAAACAAGGACAGAGACAGAGGCCAAGTCAACCAGACCAATTCCCAGAGGAAGCAAAGAAACCATTACAGAGACTACAAGGGGGAAGGGAAGGAGAGATGAATTAGCTTCCCCTGTAAACCTTAGAACCCAGCTGTTGCCAGGGCAACGGGGCAATACCTGTCTCTTCAGAGGAGATGAAGTTGCCAGGGTAACTACATCCTGTCTTTCTCAAGGACCATCCCAGAATGTGGCACCCACTAGCCGTTACCATAGCAACTGCCTCTTTGCCCCACTTAATCCCATCCCGTCTGTTAAAAGGGCCCTATAGTTGGAGGTGGGGGAGGTAGGAAGAGCGATGATCACTTGTGGACTAAGTTTGTTCGCATCCCCTTCTCCAACCCCCTCAGTACATCACCCTGGGGGAACAGGGTCCACTTGCTCCTGGGCCCACACAGTCCTGCAGTATTGTGTATATAAGGCCAGGGCAAAGAGGAGCAGGTTTTAAAGTGAAAGGCAGGCAGGTGTTGGGGAGGCAGTTACCGGGGCAACGGGAACAGGGCGTTTCGGAGGTGGTTGCCATGGGGACCTGGATGCTGACGAAGGCTCGCGAGGCTGTGAGCAGCCACAGTGCCCTGCTCAGAAGCCCCAAGCTCGTCAGTCAAGCCGGTTCTCCGTTTGCACTCAGGAGCACGGGCAGGCGAGTGGCCCCTAGTTCTGGGGGCAGC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:CaMV_35S_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -11440,6 +11555,310 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "E-tag_sequence",
       "sbol:elements": "GAPVPYPDPLEPR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:EBNA1",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:EBNA1_claim_trans"
+      },
+      "cat:host": "mammalian",
+      "cat:slug": "EBNA1",
+      "cat:sourceAccession": "UniProt:P03211",
+      "dcterms:description": "Epstein-Barr nuclear antigen 1 (EBNA1) of EBV strain B95-8 (641 aa, UniProt P03211), the full-length protein with its glycine-alanine repeat: it binds oriP and keeps oriP plasmids replicating as episomes in mammalian cells. Yates et al. 1985 found the repetitive third of the gene is not needed for its trans-acting function on oriP.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6087149"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2983224"
+        }
+      ],
+      "dcterms:title": "EBNA1",
+      "rdfs:label": "EBNA1",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P03211"
+      },
+      "sbol:displayId": "EBNA1",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:EBNA1_feature_0"
+        },
+        {
+          "@id": "part:EBNA1_feature_1"
+        },
+        {
+          "@id": "part:EBNA1_feature_2"
+        },
+        {
+          "@id": "part:EBNA1_feature_3"
+        },
+        {
+          "@id": "part:EBNA1_feature_4"
+        },
+        {
+          "@id": "part:EBNA1_feature_5"
+        },
+        {
+          "@id": "part:EBNA1_feature_6"
+        },
+        {
+          "@id": "part:EBNA1_feature_7"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "EBNA-1",
+        "Epstein-Barr nuclear antigen 1",
+        "EBV nuclear antigen 1"
+      ]
+    },
+    {
+      "@id": "part:EBNA1_claim_trans",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mechanism\": \"trans-acting replication factor for oriP\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We also find that the one-third of the EBNA-1 gene repetitive in sequence is not essential for the trans-acting function that EBNA-1 gives oriP.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2983224"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2983224"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:EBNA1_claim_trans_provenance"
+      },
+      "rdfs:label": "EBNA-1 is the trans-acting factor oriP needs; its repetitive third is dispensable for that function"
+    },
+    {
+      "@id": "part:EBNA1_claim_trans_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:EBNA1_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: For site-specific DNA endonuclease activity",
+      "sbol:displayId": "EBNA1_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:EBNA1_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:EBNA1_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 518,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:start": 518
+    },
+    {
+      "@id": "part:EBNA1_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "EBNA1_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:EBNA1_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:EBNA1_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 460,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:start": 460
+    },
+    {
+      "@id": "part:EBNA1_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "EBNA1_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:EBNA1_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:EBNA1_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 461,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:start": 461
+    },
+    {
+      "@id": "part:EBNA1_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site: covalent",
+      "sbol:displayId": "EBNA1_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:EBNA1_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:EBNA1_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 518,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:start": 518
+    },
+    {
+      "@id": "part:EBNA1_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Interaction dimer-dimer",
+      "sbol:displayId": "EBNA1_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:EBNA1_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:EBNA1_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 491,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:start": 491
+    },
+    {
+      "@id": "part:EBNA1_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Interaction dimer-dimer. Required for episome maintenance and generation of immortalized B cells in the host",
+      "sbol:displayId": "EBNA1_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:EBNA1_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:EBNA1_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 518,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:start": 518
+    },
+    {
+      "@id": "part:EBNA1_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphoserine",
+      "sbol:displayId": "EBNA1_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:EBNA1_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:EBNA1_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 385,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:start": 385
+    },
+    {
+      "@id": "part:EBNA1_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphoserine",
+      "sbol:displayId": "EBNA1_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:EBNA1_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:EBNA1_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 393,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:EBNA1_sequence"
+      },
+      "sbol:start": 393
+    },
+    {
+      "@id": "part:EBNA1_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "EBNA1_sequence",
+      "sbol:elements": "MSDEGPGTGPGNGLGEKGDTSGPEGSGGSGPQRRGGDNHGRGRGRGRGRGGGRPGAPGGSGSGPRHRDGVRRPQKRPSCIGCKGTHGGTGAGAGAGGAGAGGAGAGGGAGAGGGAGGAGGAGGAGAGGGAGAGGGAGGAGGAGAGGGAGAGGGAGGAGAGGGAGGAGGAGAGGGAGAGGGAGGAGAGGGAGGAGGAGAGGGAGAGGAGGAGGAGAGGAGAGGGAGGAGGAGAGGAGAGGAGAGGAGAGGAGGAGAGGAGGAGAGGAGGAGAGGGAGGAGAGGGAGGAGAGGAGGAGAGGAGGAGAGGAGGAGAGGGAGAGGAGAGGGGRGRGGSGGRGRGGSGGRGRGGSGGRRGRGRERARGGSRERARGRGRGRGEKRPRSPSSQSSSSGSPPRRPPPGRRPFFHPVGEADYFEYHQEGGPDGEPDVPPGAIEQGPADDPGEGPSTGPRGQGDGGRRKKGGWFGKHRGQGGSNPKFENIAEGLRALLARSHVERTTDEGTWVAGVFVYGGSKTSLYNLRRGTALAIPQCRLTPLSRLPFGMAPGPGPQPGPLRESIVCYFMVFLQTHIFAEVLKDAIKDLVMTKPAPTCNIRVTVCSFDDGVDLPPWFPPMVEGAAAEGDDGDDGDEGGDGDEGEEGQE",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -17381,6 +17800,375 @@
       }
     },
     {
+      "@id": "part:H1_TO_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:H1_TO_promoter_claim_inducible"
+      },
+      "cat:host": "mammalian",
+      "cat:regulatedBy": {
+        "@id": "part:tetR"
+      },
+      "cat:slug": "H1_TO_promoter",
+      "cat:sourceAccession": "GenBank:KM519787",
+      "dcterms:description": "Tetracycline-repressible H1 promoter (H1/TO): the 3' part of the human H1 RNA promoter (its first 48 bp match the H1 promoter) with one tetO2 operator just upstream of the TATA box and a second just downstream of it, so that TetR blocks RNA polymerase III transcription of an shRNA until doxycycline is added. Doxycycline-regulated H1 promoters for inducible siRNA expression were described by van de Wetering et al. 2003; which deposit of that design this form matches is not checked.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:12776180"
+      },
+      "dcterms:title": "H1/TO promoter",
+      "rdfs:label": "H1/TO promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KM519787"
+      },
+      "sbol:displayId": "H1_TO_promoter",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:H1_TO_promoter_feature_0"
+        },
+        {
+          "@id": "part:H1_TO_promoter_feature_1"
+        },
+        {
+          "@id": "part:H1_TO_promoter_feature_2"
+        },
+        {
+          "@id": "part:H1_TO_promoter_sub_tetR"
+        }
+      ],
+      "sbol:hasInteraction": {
+        "@id": "part:H1_TO_promoter_interaction_tetR"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:H1_TO_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "H1-2O2 promoter",
+        "H1TO promoter",
+        "tet-inducible H1 promoter",
+        "H1/tetO promoter"
+      ]
+    },
+    {
+      "@id": "part:H1_TO_promoter_claim_inducible",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "regulation",
+      "cat:claimValue": "{\"mode\": \"repressed by TetR, induced by doxycycline\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We have designed a doxycycline-regulated form of the H1 promoter of RNA polymerase III that allows the inducible knockdown of gene expression by small interfering RNAs (siRNAs).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:12776180"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:12776180"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:H1_TO_promoter_claim_inducible_provenance"
+      },
+      "rdfs:label": "A doxycycline-regulated form of the H1 promoter allows inducible siRNA knockdown"
+    },
+    {
+      "@id": "part:H1_TO_promoter_claim_inducible_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:H1_TO_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "TATA box",
+      "sbol:displayId": "H1_TO_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:H1_TO_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000174"
+      }
+    },
+    {
+      "@id": "part:H1_TO_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 73,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H1_TO_promoter_sequence"
+      },
+      "sbol:start": 70
+    },
+    {
+      "@id": "part:H1_TO_promoter_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "H1_TO_promoter_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:H1_TO_promoter_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:H1_TO_promoter_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 67,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H1_TO_promoter_sequence"
+      },
+      "sbol:start": 49
+    },
+    {
+      "@id": "part:H1_TO_promoter_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "tetO2",
+      "sbol:displayId": "H1_TO_promoter_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:H1_TO_promoter_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:H1_TO_promoter_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 95,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H1_TO_promoter_sequence"
+      },
+      "sbol:start": 77
+    },
+    {
+      "@id": "part:H1_TO_promoter_interaction_tetR",
+      "@type": "sbol:Interaction",
+      "sbol:displayId": "H1_TO_promoter_interaction_tetR",
+      "sbol:hasParticipation": [
+        {
+          "@id": "part:H1_TO_promoter_interaction_tetR_p_agent"
+        },
+        {
+          "@id": "part:H1_TO_promoter_interaction_tetR_p_target"
+        }
+      ],
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000169"
+      }
+    },
+    {
+      "@id": "part:H1_TO_promoter_interaction_tetR_p_agent",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:H1_TO_promoter_sub_tetR"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000020"
+      }
+    },
+    {
+      "@id": "part:H1_TO_promoter_interaction_tetR_p_target",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:H1_TO_promoter_feature_1"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000642"
+      }
+    },
+    {
+      "@id": "part:H1_TO_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "H1_TO_promoter_sequence",
+      "sbol:elements": "ATATTTGCATGTCGCTATGTGTTCTGGGAAATCACCATAAACGTGAAATCCCTATCAGTGATAGAGACTTATAAGTTCCCTATCAGTGATAGAGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:H1_TO_promoter_sub_tetR",
+      "@type": "sbol:SubComponent",
+      "sbol:displayId": "H1_TO_promoter_sub_tetR",
+      "sbol:instanceOf": {
+        "@id": "part:tetR"
+      }
+    },
+    {
+      "@id": "part:H1_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:H1_promoter_claim_pol3"
+        },
+        {
+          "@id": "part:H1_promoter_claim_sirna"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "H1_promoter",
+      "cat:sourceAccession": "GenBank:X16612",
+      "dcterms:description": "Promoter of the human H1 RNA gene (RPPH1, the RNA subunit of RNase P): the 215 bp RNA polymerase III promoter ending 8 bp before the transcription start, the form shRNA and siRNA vectors of the pSUPER type use to make short hairpin RNAs. Baer et al. 1990 showed the gene is transcribed by RNA polymerase III; the 5' end of this form is not an experimentally mapped promoter boundary.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2308839"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11910072"
+        }
+      ],
+      "dcterms:title": "H1 promoter",
+      "rdfs:label": "H1 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X16612"
+      },
+      "sbol:displayId": "H1_promoter",
+      "sbol:hasFeature": {
+        "@id": "part:H1_promoter_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:H1_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "H1",
+        "human H1 promoter",
+        "H1 RNA promoter",
+        "RPPH1 promoter"
+      ]
+    },
+    {
+      "@id": "part:H1_promoter_claim_pol3",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mechanism\": \"RNA polymerase III promoter\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The transcription in vitro of the genomic clone shows that the gene is functional and is transcribed by RNA polymerase III.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2308839"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2308839"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:H1_promoter_claim_pol3_provenance"
+      },
+      "rdfs:label": "The H1 RNA gene is transcribed by RNA polymerase III"
+    },
+    {
+      "@id": "part:H1_promoter_claim_pol3_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:H1_promoter_claim_sirna",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"application\": \"shRNA/siRNA expression\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We report here a new vector system, named pSUPER, which directs the synthesis of small interfering RNAs (siRNAs) in mammalian cells.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11910072"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11910072"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:H1_promoter_claim_sirna_provenance"
+      },
+      "rdfs:label": "The pSUPER vector, built on the H1 promoter, directs siRNA synthesis in mammalian cells for stable knockdown"
+    },
+    {
+      "@id": "part:H1_promoter_claim_sirna_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:H1_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2308839"
+      },
+      "dcterms:title": "TATA box",
+      "sbol:displayId": "H1_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:H1_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000174"
+      }
+    },
+    {
+      "@id": "part:H1_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 197,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H1_promoter_sequence"
+      },
+      "sbol:start": 194
+    },
+    {
+      "@id": "part:H1_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "H1_promoter_sequence",
+      "sbol:elements": "GAACGCTGACGTCATCAACCCGCTCCAAGGAATCGCGGGCCCAGTGTCACTAGGCGGGAACACCCAGCGCGCGTGCGCCCTGGCAGGAAGATGGCTGTGAGGGACAGGGGAGTGGCGCCCTGCAATATTTGCATGTCGCTATGTGTTCTGGGAAATCACCATAAACGTGAAATGTCTTTGGATTTGGGAATCTTATAAGTTCTGTATGAGACCAC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:H2B",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -22509,6 +23297,96 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "HSV_TK_polyA_sequence",
       "sbol:elements": "CGGCAATAAAAAGACAGAATAAAACGCACGGTGTTGGGTCGTTTGTTC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:HSV_TK_promoter_claim_signals"
+      },
+      "cat:host": "mammalian",
+      "cat:slug": "HSV_TK_promoter",
+      "cat:sourceAccession": "GenBank:V00467",
+      "dcterms:description": "Promoter of the herpes simplex virus type 1 thymidine kinase (tk) gene: the 146 bp region upstream of the tk coding sequence that holds the promoter's control signals, a weak constitutive promoter used for selection markers and control reporters in mammalian cells. McKnight and Kingsbury 1982 found three control signals within the 105 nucleotides upstream of the transcription start. The HSV-1 tk sequence of McKnight 1980 (V00470) has G for C at position 75; reporter vectors of the pRL-TK type carry this promoter at the 3' end of a 752 bp HSV fragment.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6262799"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6258156"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6283634"
+        }
+      ],
+      "dcterms:title": "HSV TK promoter",
+      "rdfs:label": "HSV TK promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/V00467"
+      },
+      "sbol:displayId": "HSV_TK_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:HSV_TK_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "TK promoter",
+        "HSV-TK promoter",
+        "herpes simplex virus thymidine kinase promoter",
+        "PTK"
+      ]
+    },
+    {
+      "@id": "part:HSV_TK_promoter_claim_signals",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "structure",
+      "cat:claimValue": "{\"structure\": \"three upstream control signals mapped by linker-scanning mutagenesis\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Transcription assays of a systematic series of these clustered point mutants have led to the identification of three distinct control signals located within the 105-nucleotide residues immediately upstream from the point where transcription begins.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:6283634"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:6283634"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:HSV_TK_promoter_claim_signals_provenance"
+      },
+      "rdfs:label": "Three transcriptional control signals lie within the 105 nucleotides upstream of the tk transcription start"
+    },
+    {
+      "@id": "part:HSV_TK_promoter_claim_signals_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:HSV_TK_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "HSV_TK_promoter_sequence",
+      "sbol:elements": "ATGACACAAACCCCGCCCAGCGTCTTGTCATTGGCGAATTCGAACACGCAGATGCAGTCGGGGCGGCGCGGTCCCAGGTCCACTTCGCATATTAAGGTGACGCGTGTGGCCTCGAACACCGAGCGACCCTGCAGCGACCCGCTTAA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -37632,6 +38510,86 @@
       }
     },
     {
+      "@id": "part:SA_splice_acceptor",
+      "@type": "sbol:Component",
+      "cat:category": "intron",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:SA_splice_acceptor_claim_satrap"
+      },
+      "cat:host": "mammalian",
+      "cat:slug": "SA_splice_acceptor",
+      "cat:sourceAccession": "GenBank:KM486811",
+      "dcterms:description": "SA: a 26 bp splice acceptor (a polypyrimidine tract and the 3' splice site CAG|G) that mammalian vectors place ahead of a coding sequence so that it is spliced onto an upstream exon, as in gene-trap and safe-harbour donor cassettes of the splice acceptor-2A-marker type. The intron/exon junction lies between bases 25 and 26 (CAG|G). Hockemeyer et al. 2009 describe AAVS1 gene-trap donors with a splice acceptor followed by a 2A peptide and the puromycin resistance gene; that paper does not give the splice acceptor's sequence, and the natural origin of this one is not established (no exact match in natural sequences).",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:19680244"
+      },
+      "dcterms:title": "SA splice acceptor",
+      "rdfs:label": "SA splice acceptor",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KM486811"
+      },
+      "sbol:displayId": "SA_splice_acceptor",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:SA_splice_acceptor_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000164"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "SA",
+        "splice acceptor (SA)"
+      ]
+    },
+    {
+      "@id": "part:SA_splice_acceptor_claim_satrap",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"application\": \"gene trap / promoterless selection after targeted integration\"}",
+      "cat:confidence": "low",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Two constructs with identical short homology arms were used to target the AAVS1 locus: (i) A gene trap vector for the PPP1R12C promoter containing a splice acceptor- 2A-puromycin selection cassette.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:19680244"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:19680244"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:SA_splice_acceptor_claim_satrap_provenance"
+      },
+      "rdfs:label": "Splice acceptor-2A-puromycin gene-trap cassettes targeted to AAVS1 are expressed from the endogenous PPP1R12C promoter"
+    },
+    {
+      "@id": "part:SA_splice_acceptor_claim_satrap_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:SA_splice_acceptor_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "SA_splice_acceptor_sequence",
+      "sbol:elements": "CTGACCTCTTCTCTTCCTCCCACAGG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:SBP_tag",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -38437,6 +39395,89 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "SP6_promoter_sequence",
       "sbol:elements": "ATTTAGGTGACACTATAGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:ST-LS1_IV2_intron",
+      "@type": "sbol:Component",
+      "cat:category": "intron",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:ST-LS1_IV2_intron_claim_splicing"
+      },
+      "cat:host": "plants",
+      "cat:slug": "ST-LS1_IV2_intron",
+      "cat:sourceAccession": "GenBank:X84105",
+      "dcterms:description": "IV2: the 189 bp second intron of the potato ST-LS1 gene in the portable form Vancanneyt et al. 1990 put into the GUS gene; it is spliced in plant cells but not in Agrobacterium, so a reporter or marker that carries it is expressed only after transfer to the plant. The intron in the potato gene (X04753) matches its internal 181 bp with three substitutions near the 3' splice site; the portable form's ends differ from the native ones.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2325623"
+      },
+      "dcterms:title": "ST-LS1 IV2 intron",
+      "rdfs:label": "ST-LS1 IV2 intron",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X84105"
+      },
+      "sbol:displayId": "ST-LS1_IV2_intron",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ST-LS1_IV2_intron_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000188"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "IV2 intron",
+        "IV2",
+        "potato ST-LS1 intron 2",
+        "PIV2",
+        "ST-LS1 intron"
+      ]
+    },
+    {
+      "@id": "part:ST-LS1_IV2_intron_claim_splicing",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mechanism\": \"plant-specific splicing; no expression in prokaryotes\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "In transgenic plants containing this chimaeric gene the intron is spliced efficiently, giving rise to GUS enzymatic activity. Mapping of the splice junction indicates the exact removal of the intron. No GUS activity is detected in agrobacteria containing this construct due to the lack of a eukaryotic splicing apparatus in prokaryotes.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2325623"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2325623"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ST-LS1_IV2_intron_claim_splicing_provenance"
+      },
+      "rdfs:label": "The portable ST-LS1 intron is spliced efficiently in transgenic plants; Agrobacterium carrying the intron-GUS gene shows no GUS activity"
+    },
+    {
+      "@id": "part:ST-LS1_IV2_intron_claim_splicing_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ST-LS1_IV2_intron_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ST-LS1_IV2_intron_sequence",
+      "sbol:elements": "GTAAGTTTCTGCTTCTACCTTTGATATATATATAATAATTATCATTAATTAGTAGTAATATAATATTTCAAATATTTTTTTCAAAATAAAAGAATGTAGTATATAGCAATTGCTTTTCTGTAGTTTATAAGTGTGTATATTTTAATTTATAACTTTTCTAATATATGACCAAAATTTGTTGATGTGCAG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -48789,6 +49830,91 @@
       }
     },
     {
+      "@id": "part:Xenopus_beta-globin_3_UTR",
+      "@type": "sbol:Component",
+      "cat:category": "translation",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "in_vitro",
+      "cat:slug": "Xenopus_beta-globin_3_UTR",
+      "cat:sourceAccession": "GenBank:V01433",
+      "dcterms:description": "3' untranslated region of the Xenopus laevis major beta-globin mRNA (126 bp, with its AATAAA signal), placed after a coding sequence in vectors for in vitro transcription so that the synthetic mRNA is stable and well translated, as in pSP64T-type vectors (Krieg and Melton 1984). It runs from the last base of the beta-globin stop codon to 5 bases before the mapped poly(A) site.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7433108"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6207484"
+        }
+      ],
+      "dcterms:title": "Xenopus beta-globin 3' UTR",
+      "rdfs:label": "Xenopus beta-globin 3' UTR",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/V01433"
+      },
+      "sbol:displayId": "Xenopus_beta-globin_3_UTR",
+      "sbol:hasFeature": {
+        "@id": "part:Xenopus_beta-globin_3_UTR_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Xenopus_beta-globin_3_UTR_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000205"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Xenopus globin 3'-UTR",
+        "Xenopus globin 3' UTR",
+        "Xenopus laevis beta-globin 3' UTR",
+        "XBG 3' UTR"
+      ]
+    },
+    {
+      "@id": "part:Xenopus_beta-globin_3_UTR_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7433108"
+      },
+      "dcterms:title": "AATAAA",
+      "sbol:displayId": "Xenopus_beta-globin_3_UTR_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Xenopus_beta-globin_3_UTR_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000551"
+      }
+    },
+    {
+      "@id": "part:Xenopus_beta-globin_3_UTR_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 110,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Xenopus_beta-globin_3_UTR_sequence"
+      },
+      "sbol:start": 105
+    },
+    {
+      "@id": "part:Xenopus_beta-globin_3_UTR_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Xenopus_beta-globin_3_UTR_sequence",
+      "sbol:elements": "AACCAGCCTCAAGAACACCCGAATGGAGTCTCTAAGCTACATAATACCAACTTACACTTTACAAAATGTTGTCCCCCAAAATGTAGCCATTCGTATCTGCTCCTAATAAAAAGAAAGTTTCTTCAC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:Xenopus_beta-globin_5_UTR",
       "@type": "sbol:Component",
       "cat:category": "translation",
@@ -50216,6 +51342,117 @@
       "sbol:elements": "MNINDLIREIKNKDYTVKLSGTDSNSITQLIIRVNNDGNEYVISESENESIVEKFISAFKNGWNQEYEDEEEFYNDMQTITLKSELN",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:adenovirus_Ig_chimeric_intron",
+      "@type": "sbol:Component",
+      "cat:category": "intron",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "adenovirus_Ig_chimeric_intron",
+      "cat:sourceAccession": "GenBank:U02442",
+      "dcterms:description": "Chimeric intron of 230 bp made of the 5' part of the first intron of the adenovirus type 2 major late tripartite leader (158 bp, with the 5' splice site) joined at a HindIII site to an intron 3' part ending in the immunoglobulin splice acceptor the pCI chimeric intron also ends with; placed in the 5' leader of mammalian expression vectors such as pIRES and pADbeta. Its last 28 bp are identical to the 3' end of the pCI chimeric intron. The pIRES1neo record annotates it as a synthetic intron.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2495524"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8770413"
+        }
+      ],
+      "dcterms:title": "adenovirus/Ig chimeric intron",
+      "rdfs:label": "adenovirus/Ig chimeric intron",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U02442"
+      },
+      "sbol:displayId": "adenovirus_Ig_chimeric_intron",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:adenovirus_Ig_chimeric_intron_feature_0"
+        },
+        {
+          "@id": "part:adenovirus_Ig_chimeric_intron_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:adenovirus_Ig_chimeric_intron_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000188"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Ad/Ig chimeric intron",
+        "IVS (pIRES)",
+        "synthetic intron (pIRES)",
+        "chimeric intron (pIRES)"
+      ]
+    },
+    {
+      "@id": "part:adenovirus_Ig_chimeric_intron_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "adenovirus 2 major late leader intron 5' part",
+      "sbol:displayId": "adenovirus_Ig_chimeric_intron_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:adenovirus_Ig_chimeric_intron_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:adenovirus_Ig_chimeric_intron_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 158,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:adenovirus_Ig_chimeric_intron_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:adenovirus_Ig_chimeric_intron_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "immunoglobulin intron 3' part",
+      "sbol:displayId": "adenovirus_Ig_chimeric_intron_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:adenovirus_Ig_chimeric_intron_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:adenovirus_Ig_chimeric_intron_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 230,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:adenovirus_Ig_chimeric_intron_sequence"
+      },
+      "sbol:start": 159
+    },
+    {
+      "@id": "part:adenovirus_Ig_chimeric_intron_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "adenovirus_Ig_chimeric_intron_sequence",
+      "sbol:elements": "GTGAGTACTCCCTCTCAAAAGCGGGCATGACTTCTGCGCTAAGATTGTCAGTTTCCAAAAACGAGGAGGATTTGATATTCACCTGGCCCGCGGTGATGCCTTTGAGGGTGGCCGCGTCCATCTGGTCAGAAAAGACAATCTTTTTGTTGTCAAGCTTGAGGTGTGGCAGGCTTGAGATCTGGCCATACACTTGAGTGACAATGACATCCACTTTGCCTTTCTCTCCACAG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -60816,6 +62053,149 @@
       }
     },
     {
+      "@id": "part:mU6",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:mU6_claim_upstream"
+      },
+      "cat:host": "mammalian",
+      "cat:slug": "mU6",
+      "cat:sourceAccession": "GenBank:X06980",
+      "dcterms:description": "mU6: the mouse U6 snRNA gene promoter, the 314 bp up to the transcription start (-314 to -1), an RNA polymerase III promoter with a distal enhancer element, the proximal sequence element and a TATA box, used to express shRNAs and guide RNAs. Das et al. 1988 found that the 79 bp upstream of the initiation nucleotide hold the elements needed for transcription and that the distal element acts as an enhancer. Some vectors carry a 313 bp form lacking one C at position 11 (GCGCC for GCCGCC).",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3366121"
+      },
+      "dcterms:title": "mU6",
+      "rdfs:label": "mU6",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X06980"
+      },
+      "sbol:displayId": "mU6",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:mU6_feature_0"
+        },
+        {
+          "@id": "part:mU6_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mU6_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "mouse U6 promoter",
+        "mU6 promoter",
+        "murine U6 promoter"
+      ]
+    },
+    {
+      "@id": "part:mU6_claim_upstream",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "structure",
+      "cat:claimValue": "{\"structure\": \"proximal elements within -79; distal enhancer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Transcription of 5' deletion mutants in vitro and in frog oocytes showed that the upstream region, within 79 bp from the initiation nucleotide, contains elements necessary for U6 gene transcription.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3366121"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3366121"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mU6_claim_upstream_provenance"
+      },
+      "rdfs:label": "The region within 79 bp upstream of the initiation nucleotide contains the elements necessary for U6 transcription; the distal element acts as an enhancer"
+    },
+    {
+      "@id": "part:mU6_claim_upstream_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mU6_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3366121"
+      },
+      "dcterms:title": "PSE",
+      "sbol:displayId": "mU6_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:mU6_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      }
+    },
+    {
+      "@id": "part:mU6_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 267,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mU6_sequence"
+      },
+      "sbol:start": 248
+    },
+    {
+      "@id": "part:mU6_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3366121"
+      },
+      "dcterms:title": "TATA box",
+      "sbol:displayId": "mU6_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:mU6_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000174"
+      }
+    },
+    {
+      "@id": "part:mU6_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 290,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mU6_sequence"
+      },
+      "sbol:start": 285
+    },
+    {
+      "@id": "part:mU6_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mU6_sequence",
+      "sbol:elements": "GATCCGACGCCGCCATCTCTAGGCCCGCGCCGGCCCCCTCGCACAGACTTGTGGGAGAAGCTCGGCTACTCCCCTGCCCCGGTTAATTTGCATATAATATTTCCTAGTAACTATAGAGGCTTAATGTGCGATAAAAGACAGATAATCTGTTCTTTTTAATACTAGCTACATTTTACATGATAGGCTTGGATTTCTATAAGAGATACAAATACTAAATTATTATTTTAAAAAACAGCACAAAAGGAAACTCACCCTAACTGTAAAGTAATTGTGTGTTTTGAGACTATAAATATCCCTTGGAGAAAAGCCTTGTT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:maize_Ubi-1_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -61461,6 +62841,182 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "ori2_sequence",
       "sbol:elements": "CTTCTTCTGAGGGCAATTTGTCACAGGGTTAAGGGCAATTTGTCACAGACAGGACTGTCATTTGAGGGTGATTTGTCACACTGAAAGGGCAATTTGTCACAACACCTTCTCTAGAACCAGCATGGATAAAGGCCTACAAGGCGCTCTAAAAAAGAAGATCTAAAAACTATAAAAAAAATAATTATAAAAATATCCCCGTGGATAAGTGGATAACCCCAAGGGAAGTTTTTTCAGGCATCGTGTGTAAGCAGAATATATAAGTGCTGTTCCCTGGTGCTTCCTCGCTCACTCGAGGGCTTCGCCCT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:oriP",
+      "@type": "sbol:Component",
+      "cat:category": "origin",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:oriP_claim_cis"
+        },
+        {
+          "@id": "part:oriP_claim_host"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "oriP",
+      "cat:sourceAccession": "GenBank:V01555",
+      "dcterms:description": "oriP, the latent origin of replication of Epstein-Barr virus (strain B95-8, 1790 bp): the family of repeats (EBNA1 binding sites) and the dyad symmetry element, which with the EBV protein EBNA1 lets plasmids replicate and persist as episomes in human and other mammalian cells. Yates et al. 1985 place oriP at B95-8 nucleotides 7,333-9,109; this form (7,338-9,127) is the one episomal vectors such as pDR2 carry, and it ends 6 bp before the end of the dyad symmetry element as V01555 annotates it.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6328526"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2983224"
+        }
+      ],
+      "dcterms:title": "oriP",
+      "rdfs:label": "oriP",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/V01555"
+      },
+      "sbol:displayId": "oriP",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:oriP_feature_0"
+        },
+        {
+          "@id": "part:oriP_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:oriP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000296"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "EBV oriP",
+        "Epstein-Barr virus oriP",
+        "EBV latent origin"
+      ]
+    },
+    {
+      "@id": "part:oriP_claim_cis",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mechanism\": \"cis-acting latent origin; requires EBNA1 in trans\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We have identified a region of EBV DNA, termed oriP (nucleotides 7,333-9,109 of strain B95-8), which acts in cis to permit linked DNAs to replicate as plasmids in cells containing EBV DNA.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2983224"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2983224"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:oriP_claim_cis_provenance"
+      },
+      "rdfs:label": "oriP acts in cis to let linked DNA replicate as a plasmid in cells containing EBV DNA (or EBNA1)"
+    },
+    {
+      "@id": "part:oriP_claim_cis_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:oriP_claim_host",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"host_range\": \"human and other mammalian cells (at least three species)\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We show that circular DNAs containing oriP, the EBNA-1 gene and a selectable marker replicate autonomously in cells derived from at least four developmental lineages and from at least three species.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2983224"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2983224"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:oriP_claim_host_provenance"
+      },
+      "rdfs:label": "oriP-EBNA1 plasmids replicate autonomously in cells of several lineages and species"
+    },
+    {
+      "@id": "part:oriP_claim_host_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:oriP_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "family of repeats",
+      "sbol:displayId": "oriP_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:oriP_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000705"
+      }
+    },
+    {
+      "@id": "part:oriP_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 705,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:oriP_sequence"
+      },
+      "sbol:start": 84
+    },
+    {
+      "@id": "part:oriP_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "dyad symmetry element",
+      "sbol:displayId": "oriP_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:oriP_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:oriP_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 1790,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:oriP_sequence"
+      },
+      "sbol:start": 1684
+    },
+    {
+      "@id": "part:oriP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "oriP_sequence",
+      "sbol:elements": "CAGGAAAAGGACAAGCAGCGAAAATTCACGCCCCCTTGGGAGGTGGCGGCATATGCAAAGGATAGCACTCCCACTCTACTACTGGGTATCATATGCTGACTGTATATGCATGAGGATAGCATATGCTACCCGGATACAGATTAGGATAGCATATACTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCCTATGCTACCCAGATATAAATTAGGATAGCATATACTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCCTATGCTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCATATGCTATCCAGATATTTGGGTAGTATATGCTACCCAGATATAAATTAGGATAGCATATACTACCCTAATCTCTATTAGGATAGCATATGCTACCCGGATACAGATTAGGATAGCATATACTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCCTATGCTACCCAGATATAAATTAGGATAGCATATACTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCCTATGCTACCCAGATATAGATTAGGATAGCATATGCTATCCAGATATTTGGGTAGTATATGCTACCCATGGCAACATTAGCCCACCGTGCTCTCAGCGACCTCGTGAATATGAGGACCAACAACCCTGTGCTTGGCGCTCAGGCGCAAGTGTGTGTAATTTGTCCTCCAGATCGCAGCAATCGCGCCCCTATCTTGGCCCGCCCACCTACTTATGCAGGTATTCCCCGGGGTGCCATTAGTGGTTTTGTGGGCAAGTGGTTTGACCGCAGTGGTTAGCGGGGTTACAATCAGCCAAGTTATTACACCCTTATTTTACAGTCCAAAACCGCAGGGCGGCGTGTGGGGGCTGACGCGTGCCCCCACTCCACAATTTCAAAAAAAAGAGTGGCCACTTGTCTTTGTTTATGGGCCCCATTGGCGTGGAGCCCCGTTTAATTTTCGGGGGTGTTAGAGACAACCAGTGGAGTCCGCTGCTGTCGGCGTCCACTCTCTTTCCCCTTGTTACAAATAGAGTGTAACAACATGGTTCACCTGTCTTGGTCCCTGCCTGGGACACATCTTAATAACCCCAGTATCATATTGCACTAGGATTATGTGTTGCCCATAGCCATAAATTCGTGTGAGATGGACATCCAGTCTTTACGGCTTGTCCCCACCCCATGGATTTCTATTGTTAAAGATATTCAGAATGTTTCATTCCTACACTAGTATTTATTGCCCAAGGGGTTTGTGAGGGTTATATTGGTGTCATAGCACAATGCCACCACTGAACCCCCCGTCCAAATTTTATTCTGGGGGCGTCACCTGAAACCTTGTTTTCGAGCACCTCACATACACCTTACTGTTCACAACTCAGCAGTTATTCTATTAGCTAAACGAAGGAGAATGAAGAAGCAGGCGAAGATTCAGGAGAGTTCACTGCCCGCTCCTTGATCTTCAGCCACTGCCCTTGTGACTAAAATGGTTCACTACCCTCGTGGAATCCTGACCCCATGTAAATAAAACCGTGACAGCTCATGGGGTGGGAGATATCGCTGTTCCTTAGGACCCTTTTACTAACCCTAATTCGATAGCATATGCTTCCCGTTGGGTAACATATGCTATTGAATTAGGGTTAGTCTGGATAGTATATACTACTACCCGGGAAGCATATGCTACCCGTT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -69839,6 +71395,123 @@
       }
     },
     {
+      "@id": "part:tTA",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:tTA_claim_fusion"
+        },
+        {
+          "@id": "part:tTA_claim_range"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "tTA",
+      "cat:sourceAccession": "NCBI:CAC22500.1",
+      "dcterms:description": "tTA, the tetracycline-controlled transactivator of the Tet-Off system (Gossen and Bujard 1992; 335 aa): the Tn10 tet repressor (TetR, 207 aa) fused to the C-terminal activation domain of herpes simplex virus VP16 (aa 363-490); it activates TRE promoters and is released from them by tetracycline or doxycycline.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1319065"
+      },
+      "dcterms:title": "tTA",
+      "rdfs:label": "tTA",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/CAC22500.1"
+      },
+      "sbol:displayId": "tTA",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:tTA_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "tetracycline-controlled transactivator",
+        "Tet-Off transactivator",
+        "tetR-VP16",
+        "tTA-Off"
+      ]
+    },
+    {
+      "@id": "part:tTA_claim_fusion",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mechanism\": \"TetR DNA binding + VP16 activation; released by tetracycline\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "By fusing the tet repressor with the activating domain of virion protein 16 of herpes simplex virus, a tetracycline-controlled transactivator (tTA) was generated that is constitutively expressed in HeLa cells. This transactivator stimulates transcription from a minimal promoter sequence derived from the human cytomegalovirus promoter IE combined with tet operator sequences.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1319065"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:1319065"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:tTA_claim_fusion_provenance"
+      },
+      "rdfs:label": "Fusing the tet repressor with the VP16 activating domain gave a tetracycline-controlled transactivator that stimulates a tetO-CMV minimal promoter"
+    },
+    {
+      "@id": "part:tTA_claim_fusion_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:tTA_claim_range",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "dynamic_range",
+      "cat:claimValue": "{\"fold\": 100000, \"inducer\": \"tetracycline (represses)\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:inducer": "tetracycline (represses)",
+      "cat:sourceQuote": "Depending on the concentration of the antibiotic in the culture medium (0-1 microgram/ml), the luciferase activity can be regulated over up to five orders of magnitude.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1319065"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:1319065"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:tTA_claim_range_provenance"
+      },
+      "rdfs:label": "tTA-dependent luciferase expression can be regulated over up to five orders of magnitude by tetracycline (0-1 ug/ml)"
+    },
+    {
+      "@id": "part:tTA_claim_range_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:tTA_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "tTA_sequence",
+      "sbol:elements": "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGSAYSRARTKNNYGSTIEGLLDLPDDDAPEEAGLAAPRLSFLPAGHTRRLSTAPPTDVSLGDELHLDGEDVAMAHADALDDFDLDMLGDGDSPGPGFTPHDSAPYGALDMADFEFEQMFTDALGIDEYGG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:tdTomato",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -70261,6 +71934,9 @@
         "mammalian"
       ],
       "cat:regulates": [
+        {
+          "@id": "part:H1_TO_promoter"
+        },
         {
           "@id": "part:PLtetO-1"
         },
