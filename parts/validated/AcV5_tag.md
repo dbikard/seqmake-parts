@@ -17,7 +17,7 @@ AcV5 is one of a panel of mouse monoclonal antibodies raised against the structu
 
 - **Plant expression vectors:** the pEarleyGate Gateway binary vectors fuse the AcV5 tag (alongside FLAG, HA and c-Myc) to target proteins for affinity capture, immunolocalisation and immunoprecipitation ([PMID 16441352](https://pubmed.ncbi.nlm.nih.gov/16441352/)).
 - **N-terminal tagging in plant studies:** for example on RIN4 derivatives detected with anti-AcV5 ([PMID 42413037](https://pubmed.ncbi.nlm.nih.gov/42413037/)).
-- **Nuclease constructs:** Addgene plasmid 38143, a TALEN destination vector, carries an SV40 NLS followed by the AcV5 tag at the N-terminus of its open reading frame.
+- **Nuclease constructs:** TALEN destination vectors can carry an SV40 NLS followed by the AcV5 tag at the N-terminus of their open reading frame.
 
 ## References
 

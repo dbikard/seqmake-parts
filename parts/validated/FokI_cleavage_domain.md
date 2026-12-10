@@ -17,7 +17,7 @@ FokI, from Planomicrobium okeanokoites (formerly Flavobacterium okeanokoites; [U
 
 - **Zinc-finger nucleases:** zinc-finger proteins linked to the cleavage domain make site-specific nucleases ([PMID 8577732](https://pubmed.ncbi.nlm.nih.gov/8577732/)).
 - **TALENs:** the 196 aa domain fused to TAL effector DNA-binding domains makes TAL nucleases that cut next to the TAL binding site ([PMID 20699274](https://pubmed.ncbi.nlm.nih.gov/20699274/)).
-- **Example carrier:** Addgene plasmid 38143, a TALEN destination vector, encodes exactly residues 384-579.
+- **Example carriers:** TALEN destination vectors, which can encode exactly residues 384-579.
 
 ## References
 
