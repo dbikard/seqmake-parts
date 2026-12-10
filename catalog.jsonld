@@ -47918,8 +47918,8 @@
       "cat:documented": false,
       "cat:host": "any",
       "cat:slug": "TP901-1_attB",
-      "cat:sourceAccession": "GenBank:KC529327",
-      "dcterms:description": "53 bp form of the TP901-1 attB that recombinase-logic vectors carry, longer than the 31 bp minimal attB reported for a complete reaction in E. coli (Stoll et al. 2002). Its first base is A where the L. lactis MG1363 chromosome has T; the other 52 bases match the chromosome. About 20 public vector deposits carry this exact 53 bp form (NCBI BLAST, 2026-12-10). Cognate phage site: TP901-1 attP.",
+      "cat:sourceAccession": "GenBank:Y15043",
+      "dcterms:description": "The 31 bp minimal TP901-1 attB, the shortest site that kept full activity (99.3%) in the symmetric truncation series of Stoll et al. (2002, Fig. 2, attB31), centred on the 5 bp common core; 29 bp fell to 82.7%. Identical to the L. lactis subsp. cremoris chromosome; recombinase-logic vectors carry it inside a longer 53 bp form. Cognate phage site: TP901-1 attP.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:8752334"
@@ -47934,9 +47934,12 @@
       "dcterms:title": "TP901-1 attB",
       "rdfs:label": "TP901-1 attB",
       "rdfs:seeAlso": {
-        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KC529327"
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/Y15043"
       },
       "sbol:displayId": "TP901-1_attB",
+      "sbol:hasFeature": {
+        "@id": "part:TP901-1_attB_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -47955,10 +47958,37 @@
       ]
     },
     {
+      "@id": "part:TP901-1_attB_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:12057961"
+      },
+      "dcterms:title": "TP901-1 att common core",
+      "sbol:displayId": "TP901-1_attB_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:TP901-1_attB_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000342"
+      }
+    },
+    {
+      "@id": "part:TP901-1_attB_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 18,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:TP901-1_attB_sequence"
+      },
+      "sbol:start": 14
+    },
+    {
       "@id": "part:TP901-1_attB_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "TP901-1_attB_sequence",
-      "sbol:elements": "ATGCCAACACAATTAACATCTCAATCAAGGTAAATGCTTTTTGCTTTTTTTGC",
+      "sbol:elements": "CACAATTAACATCTCAATCAAGGTAAATGCT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -63648,6 +63678,9 @@
           "@id": "part:lambda_attP_claim_sequence_feature"
         },
         {
+          "@id": "part:lambda_attP_claim_minimal_site"
+        },
+        {
           "@id": "part:lambda_attP_claim_host_range"
         },
         {
@@ -63656,7 +63689,7 @@
       ],
       "cat:host": "e_coli",
       "cat:slug": "lambda_attP",
-      "dcterms:description": "Bacteriophage lambda phage attachment site (attP, P-O-P'): the Int/IHF recombination substrate that carries the P and P' arms (arm-type and core-type Int-binding sites, three IHF sites, Xis and Fis sites) flanking the 15 bp common core. Recombines with the bacterial attB by lambda Int + IHF to integrate the phage (or a CRIM plasmid) into the host chromosome. 387 bp as cloned in AY048716.1; the functional minimal attP is ~240-250 bp around the core.",
+      "dcterms:description": "The minimal lambda phage attachment site (P-O-P'), positions -160 to +82 around the centre of the 15 bp common core: Hsu et al. (1980, Table 1, Fig. 3) found this span necessary and sufficient, while P arms ending at -115 or P' arms ending at +64 failed. It carries the P and P' arm-type Int sites, IHF sites H1, H2 and H' and the core-type Int sites; identical to the lambda genome J02459 bases 27571-27813, P arm first.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:331474"
@@ -63702,6 +63735,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:26104711"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6246439"
         }
       ],
       "dcterms:title": "lambda attP",
@@ -63833,11 +63869,40 @@
       "cat:method": "ai-extraction"
     },
     {
+      "@id": "part:lambda_attP_claim_minimal_site",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"failing_P_arm_end\": -115, \"failing_P_prime_arm_end\": 64, \"minimal_attP\": \"-160 to +82\", \"minimal_attP_bp\": 243}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We conclude that the sequences delimited by the minimal P and P\u2032 arms (\u2212160 to +82) are both necessary and sufficient for phage att site function.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results; Table 1; Fig. 3",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:6246439"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:6246439"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:lambda_attP_claim_minimal_site_provenance"
+      },
+      "rdfs:label": "The minimal lambda phage att site spans -160 to +82 around the core (about 240 bp): plasmid pPH507, joining the minimal P arm (-160) and minimal P' arm (+82), recombined with attB as well as the full site, while P arms ending at -115 or P' arms ending at +64 failed."
+    },
+    {
+      "@id": "part:lambda_attP_claim_minimal_site_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "claude-code",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
       "@id": "part:lambda_attP_claim_sequence_feature",
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_feature",
-      "cat:claimValue": "{\"clone_length_bp\": 387, \"left_boundary_from_core_center_bp\": \"between 106 and 152\", \"minimal_attP_bp\": 250, \"right_boundary_from_core_center_bp\": \"between 68 and 99\"}",
+      "cat:claimValue": "{\"left_boundary_from_core_center_bp\": \"between 106 and 152\", \"minimal_attP_bp\": 250, \"right_boundary_from_core_center_bp\": \"between 68 and 99\"}",
       "cat:confidence": "high",
       "cat:crossChecked": false,
       "cat:sourceQuote": "In order to recombine with the bacterial attachment site (attB), the phage attachment site must retain about 250 base pairs of its original sequence. On the left side, the essential sequence extends beyond 106 base pairs from the center of the 15-base-pair common core sequence but not beyond 152 base pairs. On the right side the required sequence extends beyond 68 base pairs but not beyond 99 base pairs from the center of the core.",
@@ -63852,7 +63917,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:lambda_attP_claim_sequence_feature_provenance"
       },
-      "rdfs:label": "Functional attP requires about 250 bp of phage sequence around the common core; deletion mapping bounds the essential sequence to beyond 106 (not beyond 152) bp left of the core center and beyond 68 (not beyond 99) bp to the right. This 387 bp clone therefore comfortably contains the minimal functional attP."
+      "rdfs:label": "Functional attP requires about 250 bp of phage sequence around the common core; deletion mapping bounds the essential sequence to beyond 106 (not beyond 152) bp left of the core center and beyond 68 (not beyond 99) bp to the right."
     },
     {
       "@id": "part:lambda_attP_claim_sequence_feature_provenance",
@@ -63890,14 +63955,14 @@
     {
       "@id": "part:lambda_attP_feature_0_range",
       "@type": "sbol:Range",
-      "sbol:end": 73,
+      "sbol:end": 235,
       "sbol:orientation": {
-        "@id": "sbol:reverseComplement"
+        "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:lambda_attP_sequence"
       },
-      "sbol:start": 63
+      "sbol:start": 225
     },
     {
       "@id": "part:lambda_attP_feature_1",
@@ -63928,14 +63993,14 @@
     {
       "@id": "part:lambda_attP_feature_1_range",
       "@type": "sbol:Range",
-      "sbol:end": 118,
+      "sbol:end": 214,
       "sbol:orientation": {
-        "@id": "sbol:inline"
+        "@id": "sbol:reverseComplement"
       },
       "sbol:sequence": {
         "@id": "part:lambda_attP_sequence"
       },
-      "sbol:start": 84
+      "sbol:start": 180
     },
     {
       "@id": "part:lambda_attP_feature_2",
@@ -63963,14 +64028,14 @@
     {
       "@id": "part:lambda_attP_feature_2_range",
       "@type": "sbol:Range",
-      "sbol:end": 144,
+      "sbol:end": 168,
       "sbol:orientation": {
-        "@id": "sbol:reverseComplement"
+        "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:lambda_attP_sequence"
       },
-      "sbol:start": 130
+      "sbol:start": 154
     },
     {
       "@id": "part:lambda_attP_feature_3",
@@ -63998,14 +64063,14 @@
     {
       "@id": "part:lambda_attP_feature_3_range",
       "@type": "sbol:Range",
-      "sbol:end": 139,
+      "sbol:end": 165,
       "sbol:orientation": {
-        "@id": "sbol:reverseComplement"
+        "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:lambda_attP_sequence"
       },
-      "sbol:start": 133
+      "sbol:start": 159
     },
     {
       "@id": "part:lambda_attP_feature_4",
@@ -64036,14 +64101,14 @@
     {
       "@id": "part:lambda_attP_feature_4_range",
       "@type": "sbol:Range",
-      "sbol:end": 184,
+      "sbol:end": 126,
       "sbol:orientation": {
-        "@id": "sbol:inline"
+        "@id": "sbol:reverseComplement"
       },
       "sbol:sequence": {
         "@id": "part:lambda_attP_sequence"
       },
-      "sbol:start": 172
+      "sbol:start": 114
     },
     {
       "@id": "part:lambda_attP_feature_5",
@@ -64071,20 +64136,20 @@
     {
       "@id": "part:lambda_attP_feature_5_range",
       "@type": "sbol:Range",
-      "sbol:end": 264,
+      "sbol:end": 48,
       "sbol:orientation": {
-        "@id": "sbol:inline"
+        "@id": "sbol:reverseComplement"
       },
       "sbol:sequence": {
         "@id": "part:lambda_attP_sequence"
       },
-      "sbol:start": 252
+      "sbol:start": 36
     },
     {
       "@id": "part:lambda_attP_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "lambda_attP_sequence",
-      "sbol:elements": "CATCACAGTATCGTGATGACAGAGGCAGGGAGTGGGACAAAATTGAAATCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTTTTATAATGCCAACTTAGTATAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATATGCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAACAGAGCATTAGCGCAAGGTGATTTTTGTCTTCTTGCGCTAATTTTTTGTCATCAAACCTGTCGCACTCCAGAGAAGCACAAAGCCTCGCAATCCAGTGCAAA",
+      "sbol:elements": "GCGCTAATGCTCTGTTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTATACTAAGTTGGCATTATAAAAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -70439,7 +70504,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "phiC31_attP",
-      "dcterms:description": "Phage attachment site (attP) of Streptomyces temperate phage phiC31, the DNA target recognized by the phiC31 large serine integrase. 100 bp spanning the attP crossover region; exact reverse complement of X57036.1 positions 1590-1689. The phiC31 integrase recombines this attP with a chromosomal attB to integrate DNA irreversibly and unidirectionally, with no required host accessory factors. Widely used as a chromosomal landing pad in heterologous hosts including mammalian cells. The functional center comprises two 9 bp imperfect inverted-repeat integrase half-sites flanking a spacer that carries the central TT crossover dinucleotide.",
+      "dcterms:description": "The 39 bp minimal phiC31 attP, the shortest site that kept full recombination activity in the truncation series of Groth et al. (2000, Fig. 3, attP39B); 38 bp sites fell to about 73%. Identical to X57036 bases 1621-1659, drawn in the orientation of that record and of the phiC31 attB part so the TTG crossover reads the same way in both sites.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1656389"
@@ -70469,9 +70534,6 @@
         },
         {
           "@id": "part:phiC31_attP_feature_2"
-        },
-        {
-          "@id": "part:phiC31_attP_feature_3"
         }
       ],
       "sbol:hasNamespace": {
@@ -70554,12 +70616,12 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_feature",
-      "cat:claimValue": "{\"architecture\": \"two 9 bp inverted-repeat integrase half-sites flanking a spacer containing the central crossover\", \"minimal_attB_bp\": 34, \"minimal_attP_bp\": 39}",
+      "cat:claimValue": "{\"activity_of_attP38_pct\": 73.4, \"activity_of_attP39B_pct\": 100.0, \"assay\": \"intramolecular integration in E. coli (lacZ excision)\", \"minimal_attB_bp\": 34, \"minimal_attP_bp\": 39}",
       "cat:confidence": "high",
       "cat:crossChecked": false,
-      "cat:sourceQuote": "defines minimal phiC31 attB and attP by truncation; a phage integrase directs efficient site-specific integration in human cells",
+      "cat:sourceQuote": "From this analysis, we conclude that the minimal size of attP is 39 bp, subject to the same caveats discussed previously for attB.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "minimal att-site truncation analysis",
+      "cat:sourceSection": "Results, Determination of Minimal Sizes of attB and attP; Fig. 3",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:10801973"
       },
@@ -70569,7 +70631,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:phiC31_attP_claim_minimal_site_provenance"
       },
-      "rdfs:label": "Minimal functional phiC31 attP is 39 bp, defined by systematic truncation assay."
+      "rdfs:label": "The minimal fully active phiC31 attP is 39 bp (attP39B), and the minimal attB is 34 bp, defined by truncation in an intramolecular integration assay in E. coli."
     },
     {
       "@id": "part:phiC31_attP_claim_minimal_site_provenance",
@@ -70584,26 +70646,26 @@
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:10801973"
       },
-      "dcterms:title": "phiC31 attP minimal core (39 bp)",
+      "dcterms:title": "phiC31 Int binding -- left half-site",
       "sbol:displayId": "phiC31_attP_feature_0",
       "sbol:hasLocation": {
         "@id": "part:phiC31_attP_feature_0_range"
       },
       "sbol:role": {
-        "@id": "https://identifiers.org/SO:0000342"
+        "@id": "https://identifiers.org/SO:0000410"
       }
     },
     {
       "@id": "part:phiC31_attP_feature_0_range",
       "@type": "sbol:Range",
-      "sbol:end": 70,
+      "sbol:end": 9,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:phiC31_attP_sequence"
       },
-      "sbol:start": 32
+      "sbol:start": 1
     },
     {
       "@id": "part:phiC31_attP_feature_1",
@@ -70611,7 +70673,7 @@
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:10801973"
       },
-      "dcterms:title": "phiC31 Int binding -- left half-site",
+      "dcterms:title": "phiC31 Int binding -- right half-site",
       "sbol:displayId": "phiC31_attP_feature_1",
       "sbol:hasLocation": {
         "@id": "part:phiC31_attP_feature_1_range"
@@ -70623,79 +70685,52 @@
     {
       "@id": "part:phiC31_attP_feature_1_range",
       "@type": "sbol:Range",
-      "sbol:end": 40,
-      "sbol:orientation": {
-        "@id": "sbol:inline"
-      },
-      "sbol:sequence": {
-        "@id": "part:phiC31_attP_sequence"
-      },
-      "sbol:start": 32
-    },
-    {
-      "@id": "part:phiC31_attP_feature_2",
-      "@type": "sbol:SequenceFeature",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:10801973"
-      },
-      "dcterms:title": "phiC31 Int binding -- right half-site",
-      "sbol:displayId": "phiC31_attP_feature_2",
-      "sbol:hasLocation": {
-        "@id": "part:phiC31_attP_feature_2_range"
-      },
-      "sbol:role": {
-        "@id": "https://identifiers.org/SO:0000410"
-      }
-    },
-    {
-      "@id": "part:phiC31_attP_feature_2_range",
-      "@type": "sbol:Range",
-      "sbol:end": 69,
+      "sbol:end": 38,
       "sbol:orientation": {
         "@id": "sbol:reverseComplement"
       },
       "sbol:sequence": {
         "@id": "part:phiC31_attP_sequence"
       },
-      "sbol:start": 61
+      "sbol:start": 30
     },
     {
-      "@id": "part:phiC31_attP_feature_3",
+      "@id": "part:phiC31_attP_feature_2",
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1656389"
         },
         {
-          "@id": "https://identifiers.org/pubmed:9576912"
+          "@id": "https://identifiers.org/pubmed:10801973"
         }
       ],
-      "dcterms:title": "TT crossover dinucleotide",
-      "sbol:displayId": "phiC31_attP_feature_3",
+      "dcterms:title": "TTG crossover region",
+      "sbol:displayId": "phiC31_attP_feature_2",
       "sbol:hasLocation": {
-        "@id": "part:phiC31_attP_feature_3_range"
+        "@id": "part:phiC31_attP_feature_2_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000342"
       }
     },
     {
-      "@id": "part:phiC31_attP_feature_3_range",
+      "@id": "part:phiC31_attP_feature_2_range",
       "@type": "sbol:Range",
-      "sbol:end": 56,
+      "sbol:end": 21,
       "sbol:orientation": {
         "@id": "sbol:inline"
       },
       "sbol:sequence": {
         "@id": "part:phiC31_attP_sequence"
       },
-      "sbol:start": 55
+      "sbol:start": 19
     },
     {
       "@id": "part:phiC31_attP_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "phiC31_attP_sequence",
-      "sbol:elements": "AACCCCTTGTGTCATGTCGGCGACCCTACGCCCCCAACTGAGAGAACTCAAAGGTTACCCCAGTTGGGGCACTACTCCCGAAAACCGCTTCTGACCTGGG",
+      "sbol:elements": "CCCCAACTGGGGTAACCTTTGAGTTCTCTCAGTTGGGGG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
