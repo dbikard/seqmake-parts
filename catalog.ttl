@@ -1080,6 +1080,31 @@ part:CMV_pEGFP_form a sbol:Component ;
     cat:slug "CMV_pEGFP_form" ;
     cat:sourceAccession "GenBank:AF323988" .
 
+part:CMV_pcDNA3_form a sbol:Component ;
+    rdfs:label "CMV (pcDNA3 form)" ;
+    dcterms:description "The CMV enhancer/promoter as carried by pcDNA3 and its many derivatives, with the HIV-1 R-derived leader up to the T7 promoter." ;
+    dcterms:references pubmed:2985280,
+        pubmed:3015602 ;
+    dcterms:title "CMV (pcDNA3 form)" ;
+    sbol:displayId "CMV_pcDNA3_form" ;
+    sbol:hasFeature part:CMV_pcDNA3_form_feature_0,
+        part:CMV_pcDNA3_form_feature_1,
+        part:CMV_pcDNA3_form_feature_2,
+        part:CMV_pcDNA3_form_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CMV_pcDNA3_form_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF053406> ;
+    skos:altLabel "CMV promoter (pcDNA3)",
+        "pCMV (pcDNA3)" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "CMV_pcDNA3_form" ;
+    cat:sourceAccession "GenBank:AF053406" .
+
 part:CMV_with_TSS a sbol:Component ;
     rdfs:label "CMV (with TSS)" ;
     dcterms:description "CMV (with TSS): the CMV promoter continued 21 bp past its usual 3' end, through the IE1 transcription start (+1) to +7, as in the viral genome; the extra bases hold the cis repression signal and the initiator region of the core promoter." ;
@@ -13579,6 +13604,56 @@ part:CMV_pEGFP_form_feature_4_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:CMV_pEGFP_form_sequence ;
     sbol:start 599 .
+
+part:CMV_pcDNA3_form_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "CMV enhancer" ;
+    sbol:displayId "CMV_pcDNA3_form_feature_0" ;
+    sbol:hasLocation part:CMV_pcDNA3_form_feature_0_range ;
+    sbol:role so:0000165 .
+
+part:CMV_pcDNA3_form_feature_0_range a sbol:Range ;
+    sbol:end 380 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pcDNA3_form_sequence ;
+    sbol:start 1 .
+
+part:CMV_pcDNA3_form_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2985280 ;
+    dcterms:title "HCMV IE enhancer region" ;
+    sbol:displayId "CMV_pcDNA3_form_feature_1" ;
+    sbol:hasLocation part:CMV_pcDNA3_form_feature_1_range ;
+    sbol:role so:0000165 .
+
+part:CMV_pcDNA3_form_feature_1_range a sbol:Range ;
+    sbol:end 481 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pcDNA3_form_sequence ;
+    sbol:start 75 .
+
+part:CMV_pcDNA3_form_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3015602 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "CMV_pcDNA3_form_feature_2" ;
+    sbol:hasLocation part:CMV_pcDNA3_form_feature_2_range ;
+    sbol:role so:0000174 .
+
+part:CMV_pcDNA3_form_feature_2_range a sbol:Range ;
+    sbol:end 575 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pcDNA3_form_sequence ;
+    sbol:start 570 .
+
+part:CMV_pcDNA3_form_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "HIV-1 R fragment" ;
+    sbol:displayId "CMV_pcDNA3_form_feature_3" ;
+    sbol:hasLocation part:CMV_pcDNA3_form_feature_3_range ;
+    sbol:role so:0000001 .
+
+part:CMV_pcDNA3_form_feature_3_range a sbol:Range ;
+    sbol:end 613 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CMV_pcDNA3_form_sequence ;
+    sbol:start 585 .
 
 part:CMV_with_TSS_feature_0 a sbol:SequenceFeature ;
     dcterms:title "CMV enhancer" ;
@@ -38024,6 +38099,12 @@ part:rhaS_sequence a sbol:Sequence ;
 part:rrnBT1_sequence a sbol:Sequence ;
     sbol:displayId "rrnBT1_sequence" ;
     sbol:elements "CAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CMV_pcDNA3_form_sequence a sbol:Sequence ;
+    sbol:displayId "CMV_pcDNA3_form_sequence" ;
+    sbol:elements "GACATTGATTATTGACTAGTTATTAATAGTAATCAATTACGGGGTCATTAGTTCATAGCCCATATATGGAGTTCCGCGTTACATAACTTACGGTAAATGGCCCGCCTGGCTGACCGCCCAACGACCCCCGCCCATTGACGTCAATAATGACGTATGTTCCCATAGTAACGCCAATAGGGACTTTCCATTGACGTCAATGGGTGGAGTATTTACGGTAAACTGCCCACTTGGCAGTACATCAAGTGTATCATATGCCAAGTACGCCCCCTATTGACGTCAATGACGGTAAATGGCCCGCCTGGCATTATGCCCAGTACATGACCTTATGGGACTTTCCTACTTGGCAGTACATCTACGTATTAGTCATCGCTATTACCATGGTGATGCGGTTTTGGCAGTACATCAATGGGCGTGGATAGCGGTTTGACTCACGGGGATTTCCAAGTCTCCACCCCATTGACGTCAATGGGAGTTTGTTTTGGCACCAAAATCAACGGGACTTTCCAAAATGTCGTAACAACTCCGCCCCATTGACGCAAATGGGCGGTAGGCGTGTACGGTGGGAGGTCTATATAAGCAGAGCTCTCTGGCTAACTAGAGAACCCACTGCTTACTGGCTTATCGAAAT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
