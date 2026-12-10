@@ -233,7 +233,7 @@
     {
       "@id": "collection:gateway-att-sites",
       "@type": "sbol:Collection",
-      "dcterms:description": "The att recombination sites of the Gateway cloning system: engineered derivatives of the bacteriophage lambda att/Int system in which the central 7 bp overlap was altered to create two mutually orthogonal specificities (1 and 2). attB x attP (the BP reaction, lambda Int + IHF) gives attL + attR, and attL x attR (LR) regenerates attB + attP; using distinct specificities at the two ends of a fragment makes the reactions directional. attP1/attP2 are the ~232 bp donor-vector (pDONR) sites; attB1/attB2 are the 25 bp minimal sites added to a fragment by PCR primer tails; attL1/attL2 (100 bp) flank the insert of an entry clone and attR1/attR2 (125 bp) flank the cassette of a destination vector. Each attP is cross-linked to its cognate attB, and each attL to its cognate attR.",
+      "dcterms:description": "The att recombination sites of the Gateway cloning system: engineered derivatives of the bacteriophage lambda att/Int system in which the central 7 bp overlap was altered to create two mutually orthogonal specificities (1 and 2). attB x attP (the BP reaction, lambda Int + IHF) gives attL + attR, and attL x attR (LR) regenerates attB + attP; using distinct specificities at the two ends of a fragment makes the reactions directional. attP1/attP2 are the ~232 bp donor-vector (pDONR) sites; attB1/attB2 are the 25 bp minimal sites added to a fragment by PCR primer tails; attL1/attL2 (100 bp) flank the insert of an entry clone and attR1/attR2 (125 bp) flank the cassette of a destination vector. Each attP is cross-linked to its cognate attB, and each attL to its cognate attR. MultiSite Gateway adds further specificities (3, 4 and 5) so that several fragments recombine into one vector in a set order; attB4 and attB3 flank the assembled segments of a three-fragment expression clone.",
       "dcterms:title": "Gateway (lambda-derived) recombinational-cloning att sites",
       "sbol:displayId": "gateway-att-sites",
       "sbol:hasNamespace": {
@@ -248,6 +248,12 @@
         },
         {
           "@id": "part:Gateway_attB2"
+        },
+        {
+          "@id": "part:Gateway_attB3"
+        },
+        {
+          "@id": "part:Gateway_attB4"
         },
         {
           "@id": "part:Gateway_attL1"
@@ -2675,6 +2681,54 @@
       "sbol:elements": "TCAAGAGGATGTCAGAATGCCATTTGCCTGAGAGATGCAGGCTTCATTTTTGATACTTTTTTATTTGTAACCTATATAGTATAGGATTTTTTTTGTCATTTTGTTTCTTCTCGTACGAGCTTGCTCCTGATCAGCCTATCTCGCAGCTGATGAATATCTTGTGGTAGGGGTTTGGGAAAATCATTCGAGTTTGATGTTTTTCTTGGTATTTCCCACTCCTCTTCAGAGTACAGAAGATTAAGTGAGA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:APEX2",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "APEX2",
+      "cat:sourceAccession": "NCBI:AKY00310.1",
+      "dcterms:description": "APEX2 (Lam et al. 2015), soybean ascorbate peroxidase engineered first into the monomeric APEX and then evolved by yeast display into the more active APEX2. Fused to a protein or targeted to a compartment it oxidizes biotin-phenol to short-lived radicals that tag nearby proteins, and it polymerizes diaminobenzidine for electron microscopy contrast. Fusions carry it without the initiator Met.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:25419960"
+      },
+      "dcterms:title": "APEX2",
+      "rdfs:label": "APEX2",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AKY00310.1"
+      },
+      "sbol:displayId": "APEX2",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:APEX2_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "APEX2 peroxidase",
+        "engineered ascorbate peroxidase 2"
+      ]
+    },
+    {
+      "@id": "part:APEX2_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "APEX2_sequence",
+      "sbol:elements": "GKSYPTVSADYQDAVEKAKKKLRGFIAEKRCAPLMLRLAFHSAGTFDKGTKTGGPFGTIKHPAELAHSANNGLDIAVRLLEPLKAEFPILSYADFYQLAGVVAVEVTGGPKVPFHPGREDKPEPPPEGRLPDPTKGSDHLRDVFGKAMGLTDQDIVALSGGHTIGAAHKERSGFEGPWTSNPLIFDNSYFTELLSGEKEGLLQLPSDKALLSDPVFRPLVDKYAADEDAFFADYAEAHQKLSELGFADA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -10099,6 +10153,252 @@
       }
     },
     {
+      "@id": "part:Cre",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "Cre",
+      "cat:sourceAccession": "UniProt:P06956",
+      "dcterms:description": "Cre recombinase of Escherichia phage P1, UniProt P06956, 343 aa. It recombines two 34 bp loxP sites without cofactors: excision between direct repeats, inversion between inverted repeats. Vectors carry it with an added NLS, as fusions (Cre-ERT2), or with the second residue changed to Ala by a Kozak context; residue-level features come from UniProt.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3486297"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2839833"
+        }
+      ],
+      "dcterms:title": "Cre",
+      "rdfs:label": "Cre",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P06956"
+      },
+      "sbol:displayId": "Cre",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:Cre_feature_0"
+        },
+        {
+          "@id": "part:Cre_feature_1"
+        },
+        {
+          "@id": "part:Cre_feature_2"
+        },
+        {
+          "@id": "part:Cre_feature_3"
+        },
+        {
+          "@id": "part:Cre_feature_4"
+        },
+        {
+          "@id": "part:Cre_feature_5"
+        },
+        {
+          "@id": "part:Cre_feature_6"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Cre_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Cre recombinase",
+        "P1 Cre",
+        "cre",
+        "Cre (P1)"
+      ]
+    },
+    {
+      "@id": "part:Cre_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Core-binding (CB)",
+      "sbol:displayId": "Cre_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Cre_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:Cre_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 103,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Cre_sequence"
+      },
+      "sbol:start": 18
+    },
+    {
+      "@id": "part:Cre_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Tyr recombinase",
+      "sbol:displayId": "Cre_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:Cre_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:Cre_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 338,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Cre_sequence"
+      },
+      "sbol:start": 130
+    },
+    {
+      "@id": "part:Cre_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site",
+      "sbol:displayId": "Cre_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:Cre_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Cre_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 173,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Cre_sequence"
+      },
+      "sbol:start": 173
+    },
+    {
+      "@id": "part:Cre_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site",
+      "sbol:displayId": "Cre_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:Cre_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Cre_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 289,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Cre_sequence"
+      },
+      "sbol:start": 289
+    },
+    {
+      "@id": "part:Cre_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site",
+      "sbol:displayId": "Cre_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:Cre_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Cre_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 292,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Cre_sequence"
+      },
+      "sbol:start": 292
+    },
+    {
+      "@id": "part:Cre_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site",
+      "sbol:displayId": "Cre_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:Cre_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Cre_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 315,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Cre_sequence"
+      },
+      "sbol:start": 315
+    },
+    {
+      "@id": "part:Cre_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: O-(3'-phospho-DNA)-tyrosine intermediate",
+      "sbol:displayId": "Cre_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:Cre_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Cre_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 324,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Cre_sequence"
+      },
+      "sbol:start": 324
+    },
+    {
+      "@id": "part:Cre_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Cre_sequence",
+      "sbol:elements": "MSNLLTVHQNLPALPVDATSDEVRKNLMDMFRDRQAFSEHTWKMLLSVCRSWAAWCKLNNRKWFPAEPEDVRDYLLYLQARGLAVKTIQQHLGQLNMLHRRSGLPRPSDSNAVSLVMRRIRKENVDAGERAKQALAFERTDFDQVRSLMENSDRCQDIRNLAFLGIAYNTLLRIAEIARIRVKDISRTDGGRMLIHIGRTKTLVSTAGVEKALSLGVTKLVERWISVSGVADDPNNYLFCRVRKNGVAAPSATSQLSTRALEGIFEATHRLIYGAKDDSGQRYLAWSGHSARVGAARDMARAGVSIPEIMQAGGWTNVNIVMNYIRNLDSETGAMVRLLEDGD",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:CspRecT",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -11546,6 +11846,60 @@
       }
     },
     {
+      "@id": "part:ERT2",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "ERT2",
+      "cat:sourceAccession": "UniProt:P03372",
+      "dcterms:description": "Human ESR1 residues 283-594 with the G400V/M543A/L544A triple mutation (Feil et al. 1997). Fused to Cre it keeps the recombinase inactive until 4-hydroxytamoxifen is added, and the mutations remove the response to 17beta-estradiol. Vectors also carry it from residue 299, which this part contains, and some carry the wild-type or G400V-only domain, which differ at those residues.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9299439"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7624356"
+        }
+      ],
+      "dcterms:title": "ERT2",
+      "rdfs:label": "ERT2",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P03372"
+      },
+      "sbol:displayId": "ERT2",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ERT2_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "ER-T2",
+        "ERT2 ligand-binding domain",
+        "mutated estrogen receptor ligand-binding domain"
+      ]
+    },
+    {
+      "@id": "part:ERT2_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ERT2_sequence",
+      "sbol:elements": "AGDMRAANLWPSPLMIKRSKKNSLALSLTADQMVSALLDAEPPILYSEYDPTRPFSEASMMGLLTNLADRELVHMINWAKRVPGFVDLTLHDQVHLLECAWLEILMIGLVWRSMEHPVKLLFAPNLLLDRNQGKCVEGMVEIFDMLLATSSRFRMMNLQGEEFVCLKSIILLNSGVYTFLSSTLKSLEEKDHIHRVLDKITDTLIHLMAKAGLTLQQQHQRLAQLLLILSHIRHMSNKGMEHLYSMKCKNVVPLYDLLLEAADAHRLHAPTSRGGASVEETDQSHLATAGSTSSHSLQKYYITGEAEGFPAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:EcFbFP",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -11587,6 +11941,153 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "EcFbFP_sequence",
       "sbol:elements": "MASFQSFGIPGQLEVIKKALDHVRVGVVITDPALEDNPIVYVNQGFVQMTGYETEEILGKNARFLQGKHTDPAEVDNIRTALQNKEPVTVQIQNYKKDGTMFWNELNIDPMEIEDKTYFVGIQNDITKQKEYEKLL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:FKBP12",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "FKBP12",
+      "cat:sourceAccession": "UniProt:P62942",
+      "dcterms:description": "Human FKBP1A, UniProt P62942, 108 aa; fusions carry residues 2-108. Rapamycin bridges FKBP12 and the FRB domain of mTOR; FK1012 and AP1903-type ligands dimerize FKBP12 fusions. The F36V substitution opens a cavity that binds bumped synthetic ligands selectively, the basis of the dTAG degrader system; the destabilizing domain forms (L106P and others) are degraded unless the ligand Shield-1 is bound. Those forms differ from this part at the substituted residues. Residue-level features come from UniProt.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1696686"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7694365"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9724721"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16959577"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29581585"
+        }
+      ],
+      "dcterms:title": "FKBP12",
+      "rdfs:label": "FKBP12",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P62942"
+      },
+      "sbol:displayId": "FKBP12",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:FKBP12_feature_0"
+        },
+        {
+          "@id": "part:FKBP12_feature_1"
+        },
+        {
+          "@id": "part:FKBP12_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:FKBP12_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "FKBP",
+        "FKBP1A",
+        "FK506-binding protein 12",
+        "FKBP-12"
+      ]
+    },
+    {
+      "@id": "part:FKBP12_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "PPIase FKBP-type",
+      "sbol:displayId": "FKBP12_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:FKBP12_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 108,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_sequence"
+      },
+      "sbol:start": 20
+    },
+    {
+      "@id": "part:FKBP12_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "FKBP12_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:FKBP12_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 53,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_sequence"
+      },
+      "sbol:start": 53
+    },
+    {
+      "@id": "part:FKBP12_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-succinyllysine; alternate",
+      "sbol:displayId": "FKBP12_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:FKBP12_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 53,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_sequence"
+      },
+      "sbol:start": 53
+    },
+    {
+      "@id": "part:FKBP12_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "FKBP12_sequence",
+      "sbol:elements": "MGVQVETISPGDGRTFPKRGQTCVVHYTGMLEDGKKFDSSRDRNKPFKFMLGKQEVIRGWEEGVAQMSVGQRAKLTISPDYAYGATGHPGIIPPHATLVFDVELLKLE",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -11843,6 +12344,124 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "FLAG_sequence",
       "sbol:elements": "DYKDDDDK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:FLP",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "FLP",
+      "cat:sourceAccession": "UniProt:P03870",
+      "dcterms:description": "Site-specific recombinase Flp of the Saccharomyces cerevisiae 2-micron plasmid, UniProt P03870, 423 aa. It recombines two FRT sites (13 bp inverted repeats around an 8 bp spacer) without cofactors. Many vectors carry the G5D form, and the thermostable FLPe (P2S, L33S, Y108N, S294P, selected by cycling mutagenesis) and its codon-optimized gene FLPo add further substitutions; those forms differ from this part at those residues. Residue-level features come from UniProt.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6251374"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2509077"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1900642"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9661200"
+        }
+      ],
+      "dcterms:title": "FLP",
+      "rdfs:label": "FLP",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P03870"
+      },
+      "sbol:displayId": "FLP",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:FLP_feature_0"
+        },
+        {
+          "@id": "part:FLP_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:FLP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Flp recombinase",
+        "FLP recombinase",
+        "flippase",
+        "Flp",
+        "FLP1"
+      ]
+    },
+    {
+      "@id": "part:FLP_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Tyr recombinase Flp-type",
+      "sbol:displayId": "FLP_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:FLP_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:FLP_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 422,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FLP_sequence"
+      },
+      "sbol:start": 136
+    },
+    {
+      "@id": "part:FLP_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: O-(3'-phospho-DNA)-tyrosine intermediate",
+      "sbol:displayId": "FLP_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:FLP_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:FLP_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 343,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FLP_sequence"
+      },
+      "sbol:start": 343
+    },
+    {
+      "@id": "part:FLP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "FLP_sequence",
+      "sbol:elements": "MPQFGILCKTPPKVLVRQFVERFERPSGEKIALCAAELTYLCWMITHNGTAIKRATFMSYNTIISNSLSFDIVNKSLQFKYKTQKATILEASLKKLIPAWEFTIIPYYGQKHQSDITDIVSSLQLQFESSEEADKGNSHSKKMLKALLSEGESIWEITEKILNSFEYTSRFTKTKTLYQFLFLATFINCGRFSDIKNVDPKSFKLVQNKYLGVIIQCLVTETKTSVSRHIYFFSARGRIDPLVYLDEFLRNSEPVLKRVNRTGNSSSNKQEYQLLKDNLVRSYNKALKKNAPYSIFAIKNGPKSHIGRHLMTSFLSMKGLTELTNVVGNWSDKRASAVARTTYTHQITAIPDHYFALVSRYYAYDPISKEMIALKDETNPIEEWQHIEQLKGSAEGSIRYPAWNGIISQEVLDYLSSYINRRI",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -14339,6 +14958,178 @@
       }
     },
     {
+      "@id": "part:Gateway_attB3",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:Gateway_attB3_claim_multisite"
+      },
+      "cat:host": "in_vitro",
+      "cat:slug": "Gateway_attB3",
+      "cat:sourceAccession": "GenBank:HQ699533",
+      "dcterms:description": "Gateway attB3 in the form of MultiSite expression clones, CAACTATGTATAATAAAGTTG, with A at position 6; the attB3 written into PCR primer tails, and the copy inside attL3/attR3 sites of some vectors, have T there (CAACTTTGTATAATAAAGTTG).",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:15489333"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11076863"
+        }
+      ],
+      "dcterms:title": "Gateway attB3",
+      "rdfs:label": "Gateway attB3",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/HQ699533"
+      },
+      "sbol:displayId": "Gateway_attB3",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Gateway_attB3_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "attB3",
+        "Gateway_attB3",
+        "MultiSite Gateway attB3"
+      ]
+    },
+    {
+      "@id": "part:Gateway_attB3_claim_multisite",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"specificity\": \"3\", \"system\": \"MultiSite Gateway\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "By using an expanded repertoire of recombination sites with unique specificities, we have extended the technology to enable the high-efficiency in vitro assembly and concerted cloning of multiple DNA segments into a vector backbone in a predefined order, orientation, and reading frame.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15489333"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15489333"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attB3_claim_multisite_provenance"
+      },
+      "rdfs:label": "attB3 is one of the additional Gateway specificities (MultiSite Gateway) that let several DNA segments be recombined into one vector in a set order and orientation; each specificity recombines only with its cognate site."
+    },
+    {
+      "@id": "part:Gateway_attB3_claim_multisite_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attB3_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Gateway_attB3_sequence",
+      "sbol:elements": "CAACTATGTATAATAAAGTTG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Gateway_attB4",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:Gateway_attB4_claim_multisite"
+      },
+      "cat:host": "in_vitro",
+      "cat:slug": "Gateway_attB4",
+      "cat:sourceAccession": "GenBank:HQ699536",
+      "dcterms:description": "Gateway attB4 core, the imperfect inverted repeat CAACTTTGTATAGAAAAGTTG. The same 21 bp lie inside the attP4 and attR4 sites of MultiSite vectors. A less common form starts CCAC instead of CAAC.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:15489333"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11076863"
+        }
+      ],
+      "dcterms:title": "Gateway attB4",
+      "rdfs:label": "Gateway attB4",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/HQ699536"
+      },
+      "sbol:displayId": "Gateway_attB4",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Gateway_attB4_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "attB4",
+        "Gateway_attB4",
+        "MultiSite Gateway attB4"
+      ]
+    },
+    {
+      "@id": "part:Gateway_attB4_claim_multisite",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"specificity\": \"4\", \"system\": \"MultiSite Gateway\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "By using an expanded repertoire of recombination sites with unique specificities, we have extended the technology to enable the high-efficiency in vitro assembly and concerted cloning of multiple DNA segments into a vector backbone in a predefined order, orientation, and reading frame.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15489333"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15489333"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Gateway_attB4_claim_multisite_provenance"
+      },
+      "rdfs:label": "attB4 is one of the additional Gateway specificities (MultiSite Gateway) that let several DNA segments be recombined into one vector in a set order and orientation; each specificity recombines only with its cognate site."
+    },
+    {
+      "@id": "part:Gateway_attB4_claim_multisite_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Gateway_attB4_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Gateway_attB4_sequence",
+      "sbol:elements": "CAACTTTGTATAGAAAAGTTG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:Gateway_attL1",
       "@type": "sbol:Component",
       "cat:category": "recombination",
@@ -16052,6 +16843,2516 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "GmR_sequence",
       "sbol:elements": "MLRSSNDVTQQGSRPKTKLGGSSMGIIRTCRLGPDQVKSMRAALDLFGREFGDVATYSQHQPDSDYLGNLLRSKTFIALAAFDQEAVVGALAAYVLPKFEQPRSEIYIYDLAVSGEHRRQGIATALINLLKHEANALGAYVIYVQADYGDDPAVALYTKLGIREEVMHFDIDPSTAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:H2B",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "H2B",
+      "cat:sourceAccession": "UniProt:P06899",
+      "dcterms:description": "Human histone H2B as carried by H2B fusion vectors, 126 aa: UniProt P06899 (H2B type 1-J, H2BC11) with Gly at 26 and Ile at 119, the exact sequence of more than 60 public synthetic-construct deposits. H2B-GFP is incorporated into nucleosomes without perturbing the cell cycle and is used to follow chromosomes and to count and track nuclei. Some vectors carry H2B type 1-B (UniProt P33778) instead, a few residues different.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9545195"
+      },
+      "dcterms:title": "H2B",
+      "rdfs:label": "H2B",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P06899"
+      },
+      "sbol:displayId": "H2B",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:H2B_feature_0"
+        },
+        {
+          "@id": "part:H2B_feature_1"
+        },
+        {
+          "@id": "part:H2B_feature_2"
+        },
+        {
+          "@id": "part:H2B_feature_3"
+        },
+        {
+          "@id": "part:H2B_feature_4"
+        },
+        {
+          "@id": "part:H2B_feature_5"
+        },
+        {
+          "@id": "part:H2B_feature_6"
+        },
+        {
+          "@id": "part:H2B_feature_7"
+        },
+        {
+          "@id": "part:H2B_feature_8"
+        },
+        {
+          "@id": "part:H2B_feature_9"
+        },
+        {
+          "@id": "part:H2B_feature_10"
+        },
+        {
+          "@id": "part:H2B_feature_11"
+        },
+        {
+          "@id": "part:H2B_feature_12"
+        },
+        {
+          "@id": "part:H2B_feature_13"
+        },
+        {
+          "@id": "part:H2B_feature_14"
+        },
+        {
+          "@id": "part:H2B_feature_15"
+        },
+        {
+          "@id": "part:H2B_feature_16"
+        },
+        {
+          "@id": "part:H2B_feature_17"
+        },
+        {
+          "@id": "part:H2B_feature_18"
+        },
+        {
+          "@id": "part:H2B_feature_19"
+        },
+        {
+          "@id": "part:H2B_feature_20"
+        },
+        {
+          "@id": "part:H2B_feature_21"
+        },
+        {
+          "@id": "part:H2B_feature_22"
+        },
+        {
+          "@id": "part:H2B_feature_23"
+        },
+        {
+          "@id": "part:H2B_feature_24"
+        },
+        {
+          "@id": "part:H2B_feature_25"
+        },
+        {
+          "@id": "part:H2B_feature_26"
+        },
+        {
+          "@id": "part:H2B_feature_27"
+        },
+        {
+          "@id": "part:H2B_feature_28"
+        },
+        {
+          "@id": "part:H2B_feature_29"
+        },
+        {
+          "@id": "part:H2B_feature_30"
+        },
+        {
+          "@id": "part:H2B_feature_31"
+        },
+        {
+          "@id": "part:H2B_feature_32"
+        },
+        {
+          "@id": "part:H2B_feature_33"
+        },
+        {
+          "@id": "part:H2B_feature_34"
+        },
+        {
+          "@id": "part:H2B_feature_35"
+        },
+        {
+          "@id": "part:H2B_feature_36"
+        },
+        {
+          "@id": "part:H2B_feature_37"
+        },
+        {
+          "@id": "part:H2B_feature_38"
+        },
+        {
+          "@id": "part:H2B_feature_39"
+        },
+        {
+          "@id": "part:H2B_feature_40"
+        },
+        {
+          "@id": "part:H2B_feature_41"
+        },
+        {
+          "@id": "part:H2B_feature_42"
+        },
+        {
+          "@id": "part:H2B_feature_43"
+        },
+        {
+          "@id": "part:H2B_feature_44"
+        },
+        {
+          "@id": "part:H2B_feature_45"
+        },
+        {
+          "@id": "part:H2B_feature_46"
+        },
+        {
+          "@id": "part:H2B_feature_47"
+        },
+        {
+          "@id": "part:H2B_feature_48"
+        },
+        {
+          "@id": "part:H2B_feature_49"
+        },
+        {
+          "@id": "part:H2B_feature_50"
+        },
+        {
+          "@id": "part:H2B_feature_51"
+        },
+        {
+          "@id": "part:H2B_feature_52"
+        },
+        {
+          "@id": "part:H2B_feature_53"
+        },
+        {
+          "@id": "part:H2B_feature_54"
+        },
+        {
+          "@id": "part:H2B_feature_55"
+        },
+        {
+          "@id": "part:H2B_feature_56"
+        },
+        {
+          "@id": "part:H2B_feature_57"
+        },
+        {
+          "@id": "part:H2B_feature_58"
+        },
+        {
+          "@id": "part:H2B_feature_59"
+        },
+        {
+          "@id": "part:H2B_feature_60"
+        },
+        {
+          "@id": "part:H2B_feature_61"
+        },
+        {
+          "@id": "part:H2B_feature_62"
+        },
+        {
+          "@id": "part:H2B_feature_63"
+        },
+        {
+          "@id": "part:H2B_feature_64"
+        },
+        {
+          "@id": "part:H2B_feature_65"
+        },
+        {
+          "@id": "part:H2B_feature_66"
+        },
+        {
+          "@id": "part:H2B_feature_67"
+        },
+        {
+          "@id": "part:H2B_feature_68"
+        },
+        {
+          "@id": "part:H2B_feature_69"
+        },
+        {
+          "@id": "part:H2B_feature_70"
+        },
+        {
+          "@id": "part:H2B_feature_71"
+        },
+        {
+          "@id": "part:H2B_feature_72"
+        },
+        {
+          "@id": "part:H2B_feature_73"
+        },
+        {
+          "@id": "part:H2B_feature_74"
+        },
+        {
+          "@id": "part:H2B_feature_75"
+        },
+        {
+          "@id": "part:H2B_feature_76"
+        },
+        {
+          "@id": "part:H2B_feature_77"
+        },
+        {
+          "@id": "part:H2B_feature_78"
+        },
+        {
+          "@id": "part:H2B_feature_79"
+        },
+        {
+          "@id": "part:H2B_feature_80"
+        },
+        {
+          "@id": "part:H2B_feature_81"
+        },
+        {
+          "@id": "part:H2B_feature_82"
+        },
+        {
+          "@id": "part:H2B_feature_83"
+        },
+        {
+          "@id": "part:H2B_feature_84"
+        },
+        {
+          "@id": "part:H2B_feature_85"
+        },
+        {
+          "@id": "part:H2B_feature_86"
+        },
+        {
+          "@id": "part:H2B_feature_87"
+        },
+        {
+          "@id": "part:H2B_feature_88"
+        },
+        {
+          "@id": "part:H2B_feature_89"
+        },
+        {
+          "@id": "part:H2B_feature_90"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "histone H2B",
+        "human histone H2B",
+        "H2B (human)",
+        "H2BC11",
+        "HIST1H2BJ"
+      ]
+    },
+    {
+      "@id": "part:H2B_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N-acetylproline",
+      "sbol:displayId": "H2B_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 2,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 2
+    },
+    {
+      "@id": "part:H2B_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: ADP-ribosyl glutamic acid",
+      "sbol:displayId": "H2B_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_10",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: ADP-ribosylserine",
+      "sbol:displayId": "H2B_feature_10",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_10_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_10_range",
+      "@type": "sbol:Range",
+      "sbol:end": 7,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 7
+    },
+    {
+      "@id": "part:H2B_feature_11",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(beta-hydroxybutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_11",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_11_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_11_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:H2B_feature_12",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "H2B_feature_12",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_12_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_12_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:H2B_feature_13",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-benzoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_13",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_13_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_13_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:H2B_feature_14",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-crotonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_14",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_14_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_14_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:H2B_feature_15",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_15",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_15_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_15_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:H2B_feature_16",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methacryllysine; alternate",
+      "sbol:displayId": "H2B_feature_16",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_16_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_16_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:H2B_feature_17",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_17",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_17_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_17_range",
+      "@type": "sbol:Range",
+      "sbol:end": 13,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 13
+    },
+    {
+      "@id": "part:H2B_feature_18",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "H2B_feature_18",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_18_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_18_range",
+      "@type": "sbol:Range",
+      "sbol:end": 13,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 13
+    },
+    {
+      "@id": "part:H2B_feature_19",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-crotonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_19",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_19_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_19_range",
+      "@type": "sbol:Range",
+      "sbol:end": 13,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 13
+    },
+    {
+      "@id": "part:H2B_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 3,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 3
+    },
+    {
+      "@id": "part:H2B_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_20",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphoserine; by STK4/MST1",
+      "sbol:displayId": "H2B_feature_20",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_20_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_20_range",
+      "@type": "sbol:Range",
+      "sbol:end": 15,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 15
+    },
+    {
+      "@id": "part:H2B_feature_21",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "H2B_feature_21",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_21_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_21_range",
+      "@type": "sbol:Range",
+      "sbol:end": 16,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 16
+    },
+    {
+      "@id": "part:H2B_feature_22",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-crotonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_22",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_22_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_22_range",
+      "@type": "sbol:Range",
+      "sbol:end": 16,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 16
+    },
+    {
+      "@id": "part:H2B_feature_23",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_23",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_23_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_23_range",
+      "@type": "sbol:Range",
+      "sbol:end": 16,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 16
+    },
+    {
+      "@id": "part:H2B_feature_24",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methacryllysine; alternate",
+      "sbol:displayId": "H2B_feature_24",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_24_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_24_range",
+      "@type": "sbol:Range",
+      "sbol:end": 16,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 16
+    },
+    {
+      "@id": "part:H2B_feature_25",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(beta-hydroxybutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_25",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_25_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_25_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:H2B_feature_26",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "H2B_feature_26",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_26_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_26_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:H2B_feature_27",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-benzoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_27",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_27_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_27_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:H2B_feature_28",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-crotonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_28",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_28_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_28_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:H2B_feature_29",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-glutaryllysine; alternate",
+      "sbol:displayId": "H2B_feature_29",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_29_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_29_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:H2B_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:H2B_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(beta-hydroxybutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_30",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-isonicotinyllysine; alternate",
+      "sbol:displayId": "H2B_feature_30",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_30_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_30_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:H2B_feature_31",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_31",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_31_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_31_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:H2B_feature_32",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_32",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_32_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_32_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 21
+    },
+    {
+      "@id": "part:H2B_feature_33",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(beta-hydroxybutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_33",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_33_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_33_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 21
+    },
+    {
+      "@id": "part:H2B_feature_34",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "H2B_feature_34",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_34_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_34_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 21
+    },
+    {
+      "@id": "part:H2B_feature_35",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-benzoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_35",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_35_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_35_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 21
+    },
+    {
+      "@id": "part:H2B_feature_36",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-butyryllysine; alternate",
+      "sbol:displayId": "H2B_feature_36",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_36_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_36_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 21
+    },
+    {
+      "@id": "part:H2B_feature_37",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-crotonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_37",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_37_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_37_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 21
+    },
+    {
+      "@id": "part:H2B_feature_38",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-isonicotinyllysine; alternate",
+      "sbol:displayId": "H2B_feature_38",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_38_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_38_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 21
+    },
+    {
+      "@id": "part:H2B_feature_39",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_39",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_39_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_39_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 21
+    },
+    {
+      "@id": "part:H2B_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:H2B_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "H2B_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_40",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_40",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_40_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_40_range",
+      "@type": "sbol:Range",
+      "sbol:end": 24,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 24
+    },
+    {
+      "@id": "part:H2B_feature_41",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "H2B_feature_41",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_41_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_41_range",
+      "@type": "sbol:Range",
+      "sbol:end": 24,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 24
+    },
+    {
+      "@id": "part:H2B_feature_42",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-crotonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_42",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_42_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_42_range",
+      "@type": "sbol:Range",
+      "sbol:end": 24,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 24
+    },
+    {
+      "@id": "part:H2B_feature_43",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_43",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_43_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_43_range",
+      "@type": "sbol:Range",
+      "sbol:end": 24,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 24
+    },
+    {
+      "@id": "part:H2B_feature_44",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine",
+      "sbol:displayId": "H2B_feature_44",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_44_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_44_range",
+      "@type": "sbol:Range",
+      "sbol:end": 25,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 25
+    },
+    {
+      "@id": "part:H2B_feature_45",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_45",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_45_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_45_range",
+      "@type": "sbol:Range",
+      "sbol:end": 35,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 35
+    },
+    {
+      "@id": "part:H2B_feature_46",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(beta-hydroxybutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_46",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_46_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_46_range",
+      "@type": "sbol:Range",
+      "sbol:end": 35,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 35
+    },
+    {
+      "@id": "part:H2B_feature_47",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-crotonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_47",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_47_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_47_range",
+      "@type": "sbol:Range",
+      "sbol:end": 35,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 35
+    },
+    {
+      "@id": "part:H2B_feature_48",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-glutaryllysine; alternate",
+      "sbol:displayId": "H2B_feature_48",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_48_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_48_range",
+      "@type": "sbol:Range",
+      "sbol:end": 35,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 35
+    },
+    {
+      "@id": "part:H2B_feature_49",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-succinyllysine; alternate",
+      "sbol:displayId": "H2B_feature_49",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_49_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_49_range",
+      "@type": "sbol:Range",
+      "sbol:end": 35,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 35
+    },
+    {
+      "@id": "part:H2B_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:H2B_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-benzoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_50",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: PolyADP-ribosyl glutamic acid",
+      "sbol:displayId": "H2B_feature_50",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_50_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_50_range",
+      "@type": "sbol:Range",
+      "sbol:end": 36,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 36
+    },
+    {
+      "@id": "part:H2B_feature_51",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphoserine; by AMPK",
+      "sbol:displayId": "H2B_feature_51",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_51_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_51_range",
+      "@type": "sbol:Range",
+      "sbol:end": 37,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 37
+    },
+    {
+      "@id": "part:H2B_feature_52",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_52",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_52_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_52_range",
+      "@type": "sbol:Range",
+      "sbol:end": 44,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 44
+    },
+    {
+      "@id": "part:H2B_feature_53",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-glutaryllysine; alternate",
+      "sbol:displayId": "H2B_feature_53",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_53_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_53_range",
+      "@type": "sbol:Range",
+      "sbol:end": 44,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 44
+    },
+    {
+      "@id": "part:H2B_feature_54",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-isonicotinyllysine; alternate",
+      "sbol:displayId": "H2B_feature_54",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_54_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_54_range",
+      "@type": "sbol:Range",
+      "sbol:end": 44,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 44
+    },
+    {
+      "@id": "part:H2B_feature_55",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_55",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_55_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_55_range",
+      "@type": "sbol:Range",
+      "sbol:end": 44,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 44
+    },
+    {
+      "@id": "part:H2B_feature_56",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_56",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_56_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_56_range",
+      "@type": "sbol:Range",
+      "sbol:end": 47,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 47
+    },
+    {
+      "@id": "part:H2B_feature_57",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-glutaryllysine; alternate",
+      "sbol:displayId": "H2B_feature_57",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_57_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_57_range",
+      "@type": "sbol:Range",
+      "sbol:end": 47,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 47
+    },
+    {
+      "@id": "part:H2B_feature_58",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methyllysine; alternate",
+      "sbol:displayId": "H2B_feature_58",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_58_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_58_range",
+      "@type": "sbol:Range",
+      "sbol:end": 47,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 47
+    },
+    {
+      "@id": "part:H2B_feature_59",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6,N6-dimethyllysine; alternate",
+      "sbol:displayId": "H2B_feature_59",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_59_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_59_range",
+      "@type": "sbol:Range",
+      "sbol:end": 58,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 58
+    },
+    {
+      "@id": "part:H2B_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:H2B_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-butyryllysine; alternate",
+      "sbol:displayId": "H2B_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_60",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_60",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_60_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_60_range",
+      "@type": "sbol:Range",
+      "sbol:end": 58,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 58
+    },
+    {
+      "@id": "part:H2B_feature_61",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-isonicotinyllysine; alternate",
+      "sbol:displayId": "H2B_feature_61",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_61_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_61_range",
+      "@type": "sbol:Range",
+      "sbol:end": 58,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 58
+    },
+    {
+      "@id": "part:H2B_feature_62",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Dimethylated arginine",
+      "sbol:displayId": "H2B_feature_62",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_62_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_62_range",
+      "@type": "sbol:Range",
+      "sbol:end": 80,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 80
+    },
+    {
+      "@id": "part:H2B_feature_63",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6,N6,N6-trimethyllysine; alternate",
+      "sbol:displayId": "H2B_feature_63",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_63_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_63_range",
+      "@type": "sbol:Range",
+      "sbol:end": 86,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 86
+    },
+    {
+      "@id": "part:H2B_feature_64",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_64",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_64_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_64_range",
+      "@type": "sbol:Range",
+      "sbol:end": 86,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 86
+    },
+    {
+      "@id": "part:H2B_feature_65",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(beta-hydroxybutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_65",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_65_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_65_range",
+      "@type": "sbol:Range",
+      "sbol:end": 86,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 86
+    },
+    {
+      "@id": "part:H2B_feature_66",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-acetyllysine; alternate",
+      "sbol:displayId": "H2B_feature_66",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_66_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_66_range",
+      "@type": "sbol:Range",
+      "sbol:end": 86,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 86
+    },
+    {
+      "@id": "part:H2B_feature_67",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_67",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_67_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_67_range",
+      "@type": "sbol:Range",
+      "sbol:end": 86,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 86
+    },
+    {
+      "@id": "part:H2B_feature_68",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methacryllysine; alternate",
+      "sbol:displayId": "H2B_feature_68",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_68_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_68_range",
+      "@type": "sbol:Range",
+      "sbol:end": 86,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 86
+    },
+    {
+      "@id": "part:H2B_feature_69",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Omega-N-methylarginine",
+      "sbol:displayId": "H2B_feature_69",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_69_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_69_range",
+      "@type": "sbol:Range",
+      "sbol:end": 87,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 87
+    },
+    {
+      "@id": "part:H2B_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:H2B_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-crotonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_70",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Omega-N-methylarginine",
+      "sbol:displayId": "H2B_feature_70",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_70_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_70_range",
+      "@type": "sbol:Range",
+      "sbol:end": 93,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 93
+    },
+    {
+      "@id": "part:H2B_feature_71",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_71",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_71_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_71_range",
+      "@type": "sbol:Range",
+      "sbol:end": 109,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 109
+    },
+    {
+      "@id": "part:H2B_feature_72",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-glutaryllysine; alternate",
+      "sbol:displayId": "H2B_feature_72",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_72_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_72_range",
+      "@type": "sbol:Range",
+      "sbol:end": 109,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 109
+    },
+    {
+      "@id": "part:H2B_feature_73",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-isonicotinyllysine; alternate",
+      "sbol:displayId": "H2B_feature_73",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_73_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_73_range",
+      "@type": "sbol:Range",
+      "sbol:end": 109,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 109
+    },
+    {
+      "@id": "part:H2B_feature_74",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_74",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_74_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_74_range",
+      "@type": "sbol:Range",
+      "sbol:end": 109,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 109
+    },
+    {
+      "@id": "part:H2B_feature_75",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methacryllysine; alternate",
+      "sbol:displayId": "H2B_feature_75",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_75_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_75_range",
+      "@type": "sbol:Range",
+      "sbol:end": 109,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 109
+    },
+    {
+      "@id": "part:H2B_feature_76",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methyllysine; alternate",
+      "sbol:displayId": "H2B_feature_76",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_76_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_76_range",
+      "@type": "sbol:Range",
+      "sbol:end": 109,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 109
+    },
+    {
+      "@id": "part:H2B_feature_77",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: Phosphothreonine",
+      "sbol:displayId": "H2B_feature_77",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_77_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_77_range",
+      "@type": "sbol:Range",
+      "sbol:end": 116,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 116
+    },
+    {
+      "@id": "part:H2B_feature_78",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_78",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_78_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_78_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:H2B_feature_79",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(beta-hydroxybutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_79",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_79_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_79_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:H2B_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:H2B_feature_8",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_8",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_8_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_80",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-glutaryllysine; alternate",
+      "sbol:displayId": "H2B_feature_80",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_80_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_80_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:H2B_feature_81",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_81",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_81_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_81_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:H2B_feature_82",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-malonyllysine; alternate",
+      "sbol:displayId": "H2B_feature_82",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_82_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_82_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:H2B_feature_83",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methacryllysine; alternate",
+      "sbol:displayId": "H2B_feature_83",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_83_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_83_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:H2B_feature_84",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methylated lysine; alternate",
+      "sbol:displayId": "H2B_feature_84",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_84_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_84_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:H2B_feature_85",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-succinyllysine; alternate",
+      "sbol:displayId": "H2B_feature_85",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_85_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_85_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:H2B_feature_86",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(2-hydroxyisobutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_86",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_86_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_86_range",
+      "@type": "sbol:Range",
+      "sbol:end": 121,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 121
+    },
+    {
+      "@id": "part:H2B_feature_87",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-(beta-hydroxybutyryl)lysine; alternate",
+      "sbol:displayId": "H2B_feature_87",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_87_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_87_range",
+      "@type": "sbol:Range",
+      "sbol:end": 121,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 121
+    },
+    {
+      "@id": "part:H2B_feature_88",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-glutaryllysine; alternate",
+      "sbol:displayId": "H2B_feature_88",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_88_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_88_range",
+      "@type": "sbol:Range",
+      "sbol:end": 121,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 121
+    },
+    {
+      "@id": "part:H2B_feature_89",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-lactoyllysine; alternate",
+      "sbol:displayId": "H2B_feature_89",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_89_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_89_range",
+      "@type": "sbol:Range",
+      "sbol:end": 121,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 121
+    },
+    {
+      "@id": "part:H2B_feature_8_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:H2B_feature_9",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-methacryllysine; alternate",
+      "sbol:displayId": "H2B_feature_9",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_9_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_90",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Modified residue: N6-succinyllysine; alternate",
+      "sbol:displayId": "H2B_feature_90",
+      "sbol:hasLocation": {
+        "@id": "part:H2B_feature_90_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001089"
+      }
+    },
+    {
+      "@id": "part:H2B_feature_90_range",
+      "@type": "sbol:Range",
+      "sbol:end": 121,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 121
+    },
+    {
+      "@id": "part:H2B_feature_9_range",
+      "@type": "sbol:Range",
+      "sbol:end": 6,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:H2B_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:H2B_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "H2B_sequence",
+      "sbol:elements": "MPEPAKSAPAPKKGSKKAVTKAQKKGGKKRKRSRKESYSIYVYKVLKQVHPDTGISSKAMGIMNSFVNDIFERIAGEASRLAHYNKRSTITSREIQTAVRLLLPGELAKHAVSEGTKAITKYTSAK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -18386,6 +21687,214 @@
       }
     },
     {
+      "@id": "part:HSV_TK",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "HSV_TK",
+      "cat:sourceAccession": "UniProt:Q9QNF7",
+      "dcterms:description": "Thymidine kinase (UL23) of herpes simplex virus 1, UniProt Q9QNF7, 376 aa, the sequence of McKnight 1980. Unlike the cellular enzyme it phosphorylates nucleoside analogues such as ganciclovir and FIAU, killing cells that express it; positive-negative selection for gene targeting places it outside the homology arms. Some vectors carry the TK of other HSV-1 strains, a few residues different. Residue-level features come from UniProt.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6258156"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3194019"
+        }
+      ],
+      "dcterms:title": "HSV TK",
+      "rdfs:label": "HSV TK",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q9QNF7"
+      },
+      "sbol:displayId": "HSV_TK",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:HSV_TK_feature_0"
+        },
+        {
+          "@id": "part:HSV_TK_feature_1"
+        },
+        {
+          "@id": "part:HSV_TK_feature_2"
+        },
+        {
+          "@id": "part:HSV_TK_feature_3"
+        },
+        {
+          "@id": "part:HSV_TK_feature_4"
+        },
+        {
+          "@id": "part:HSV_TK_feature_5"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:HSV_TK_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "HSV-TK",
+        "HSV1-TK",
+        "HSV thymidine kinase",
+        "herpes simplex virus thymidine kinase",
+        "HSV-1 TK"
+      ]
+    },
+    {
+      "@id": "part:HSV_TK_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: Proton acceptor",
+      "sbol:displayId": "HSV_TK_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:HSV_TK_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 83,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HSV_TK_sequence"
+      },
+      "sbol:start": 83
+    },
+    {
+      "@id": "part:HSV_TK_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "HSV_TK_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:HSV_TK_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 63,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HSV_TK_sequence"
+      },
+      "sbol:start": 56
+    },
+    {
+      "@id": "part:HSV_TK_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "HSV_TK_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:HSV_TK_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 101,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HSV_TK_sequence"
+      },
+      "sbol:start": 101
+    },
+    {
+      "@id": "part:HSV_TK_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "HSV_TK_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:HSV_TK_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 125,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HSV_TK_sequence"
+      },
+      "sbol:start": 125
+    },
+    {
+      "@id": "part:HSV_TK_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "HSV_TK_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:HSV_TK_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 216,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HSV_TK_sequence"
+      },
+      "sbol:start": 216
+    },
+    {
+      "@id": "part:HSV_TK_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "HSV_TK_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:HSV_TK_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 222,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:HSV_TK_sequence"
+      },
+      "sbol:start": 222
+    },
+    {
       "@id": "part:HSV_TK_polyA",
       "@type": "sbol:Component",
       "cat:category": "terminator",
@@ -18472,6 +21981,18 @@
       "sbol:elements": "CGGCAATAAAAAGACAGAATAAAACGCACGGTGTTGGGTCGTTTGTTC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:HSV_TK_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "HSV_TK_sequence",
+      "sbol:elements": "MASYPCHQHASAFDQAARSRGHSNRRTALRPRRQQEATEVRLEQKMPTLLRVYIDGPHGMGKTTTTQLLVALGSRDDIVYVPEPMTYWQVLGASETIANIYTTQHRLDQGEISAGDAAVVMTSAQITMGMPYAVTDAVLAPHIGGEAGSSHAPPPALTLIFDRHPIAALLCYPAARYLMGSMTPQAVLAFVALIPPTLPGTNIVLGALPEDRHIDRLAKRQRPGERLDLAMLAAIRRVYGLLANTVRYLQGGGSWREDWGQLSGTAVPPQGAEPQSNAGPRPHIGDTLFTLFRAPELLAPNGDLYNVFAWALDVLAKRLRPMHVFILDYDQSPAGCRDALLQLTSGMVQTHVTTPGSIPTICDLARTFAREMGEAN",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -19115,6 +22636,256 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "I-SceI_site_sequence",
       "sbol:elements": "ATTACCCTGTTATCCCTA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:IS1",
+      "@type": "sbol:Component",
+      "cat:category": "mobile_end",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:IS1_claim_structure"
+        },
+        {
+          "@id": "part:IS1_claim_transposase_frameshift"
+        },
+        {
+          "@id": "part:IS1_claim_types"
+        }
+      ],
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "IS1",
+      "cat:sourceAccession": "GenBank:X52534",
+      "dcterms:description": "IS1 (IS1A type) in the orientation with insA on the forward strand (the numbering of Ohtsubo & Ohtsubo 1978): terminal inverted repeats at both ends, the -1 frameshift site TTAAAAAACTC at 305-315 where the insA and B'-insB frames overlap.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:273224"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1849492"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1334529"
+        }
+      ],
+      "dcterms:title": "IS1",
+      "rdfs:label": "IS1",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X52534"
+      },
+      "sbol:displayId": "IS1",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:IS1_feature_0"
+        },
+        {
+          "@id": "part:IS1_feature_1"
+        },
+        {
+          "@id": "part:IS1_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:IS1_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000973"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "IS1A",
+        "insertion sequence IS1",
+        "insertion element IS1"
+      ]
+    },
+    {
+      "@id": "part:IS1_claim_structure",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "structure",
+      "cat:claimValue": "{\"length_bp\": 768, \"terminal_inverted_repeats_bp\": \"about 30\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The nucleotide sequencing results demonstrate that IS1 contains 768 bases. About 30 bases at the ends of IS1 were found to be repeated in an inverted order.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:273224"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:273224"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:IS1_claim_structure_provenance"
+      },
+      "rdfs:label": "IS1 is 768 bp with inverted repeats of about 30 bases at its two ends."
+    },
+    {
+      "@id": "part:IS1_claim_structure_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:IS1_claim_transposase_frameshift",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"frameshift\": \"-1\", \"site\": \"TTAAAAAACTC, 305-315\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Previous genetic analyses indicated that translational frameshifting in the--1 direction occurs within the run of six adenines in the sequence 5'-TTAAAAAACTC-3' at nucleotide positions 305-315 in IS 1, where the two out-of-phase reading frames insA and B'-insB overlap, to produce transposase",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1334529"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:1334529"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:IS1_claim_transposase_frameshift_provenance"
+      },
+      "rdfs:label": "The IS1 transposase (InsAB') is made by -1 translational frameshifting in the run of six A at IS1 305-315, where the insA and B'-insB frames overlap."
+    },
+    {
+      "@id": "part:IS1_claim_transposase_frameshift_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:IS1_claim_types",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_variant",
+      "cat:claimValue": "{\"type\": \"IS1A\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The Escherichia coli K-12 chromosome contains six copies of insertion element IS1 at loci is1A-is1F. We determined their nucleotide (nt) sequences and found that they were classified into four types.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1849492"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:1849492"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:IS1_claim_types_provenance"
+      },
+      "rdfs:label": "E. coli K-12 carries six IS1 copies of four sequence types; this part is the IS1A type (identical to IS1E)."
+    },
+    {
+      "@id": "part:IS1_claim_types_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:IS1_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1849492"
+      },
+      "dcterms:title": "IS1 IRL",
+      "sbol:displayId": "IS1_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:IS1_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000294"
+      }
+    },
+    {
+      "@id": "part:IS1_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 17,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:IS1_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:IS1_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1849492"
+      },
+      "dcterms:title": "IS1 IRR",
+      "sbol:displayId": "IS1_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:IS1_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000294"
+      }
+    },
+    {
+      "@id": "part:IS1_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 768,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:IS1_sequence"
+      },
+      "sbol:start": 752
+    },
+    {
+      "@id": "part:IS1_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1334529"
+      },
+      "dcterms:title": "insA/insB' frameshift site",
+      "sbol:displayId": "IS1_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:IS1_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001210"
+      }
+    },
+    {
+      "@id": "part:IS1_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 315,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:IS1_sequence"
+      },
+      "sbol:start": 305
+    },
+    {
+      "@id": "part:IS1_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "IS1_sequence",
+      "sbol:elements": "GGTGATGCTGCCAACTTACTGATTTAGTGTATGATGGTGTTTTTGAGGTGCTCCAGTGGCTTCTGTTTCTATCAGCTGTCCCTCCTGTTCAGCTACTGACGGGGTGGTGCGTAACGGCAAAAGCACCGCCGGACATCAGCGCTATCTCTGCTCTCACTGCCGTAAAACATGGCAACTGCAGTTCACTTACACCGCTTCTCAACCCGGTACGCACCAGAAAATCATTGATATGGCCATGAATGGCGTTGGATGCCGGGCAACAGCCCGCATTATGGGCGTTGGCCTCAACACGATTTTACGTCACTTAAAAAACTCAGGCCGCAGTCGGTAACCTCGCGCATACAGCCGGGCAGTGACGTCATCGTCTGCGCGGAAATGGACGAACAGTGGGGCTATGTCGGGGCTAAATCGCGCCAGCGCTGGCTGTTTTACGCGTATGACAGTCTCCGGAAGACGGTTGTTGCGCACGTATTCGGTGAACGCACTATGGCGACGCTGGGGCGTCTTATGAGCCTGCTGTCACCCTTTGACGTGGTGATATGGATGACGGATGGCTGGCCGCTGTATGAATCCCGCCTGAAGGGAAAGCTGCACGTAATCAGCAAGCGATATACGCAGCGAATTGAGCGGCATAACCTGAATCTGAGGCAGCACCTGGCACGGCTGGGACGGAAGTCGCTGTCGTTCTCAAAATCGGTGGAGCTGCATGACAAAGTCATCGGGCATTATCTGAACATAAAACACTATCAATAAGTTGGAGTCATTACC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -19984,6 +23755,61 @@
       "sbol:elements": "TTGACAGCTAGCTCAGTCCTAGGTATAATGCTAGC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:KRAB",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "KRAB",
+      "cat:sourceAccession": "UniProt:P21506",
+      "dcterms:description": "Residues 11-75 of human ZNF10 (KOX1), UniProt P21506: the KRAB-A box and the start of the KRAB-B box. A 45-residue segment holding the first predicted amphipathic helix is necessary and sufficient for repression when tethered to DNA. Vectors also carry the same domain ending three residues earlier, at residue 72; residue-level features come from UniProt.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8183939"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23849981"
+        }
+      ],
+      "dcterms:title": "KRAB",
+      "rdfs:label": "KRAB",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P21506"
+      },
+      "sbol:displayId": "KRAB",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:KRAB_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "KRAB domain",
+        "KOX1 KRAB",
+        "ZNF10 KRAB",
+        "Kruppel-associated box"
+      ]
+    },
+    {
+      "@id": "part:KRAB_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "KRAB_sequence",
+      "sbol:elements": "RTLVTFKDVFVDFTREEWKLLDTAQQIVYRNVMLENYKNLVSLGYQLTKPDVILRLEKGEEPWLV",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -22391,6 +26217,128 @@
       }
     },
     {
+      "@id": "part:MS2_stem_loop",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:MS2_stem_loop_claim_c_variant_affinity"
+        },
+        {
+          "@id": "part:MS2_stem_loop_claim_rna_imaging"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "MS2_stem_loop",
+      "cat:sourceAccession": "GenBank:HI547769",
+      "dcterms:description": "MS2 operator hairpin, C variant: the MS2 replicase translational operator with C for U at position 11 (ACAUGAGGAUCACCCAUGU), which binds coat protein about 50 times more tightly than the wild type (ACAUGAGGAUUACCCAUGU, MS2 genome V00642 1746-1764).",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3697094"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9809065"
+        }
+      ],
+      "dcterms:title": "MS2 stem loop",
+      "rdfs:label": "MS2 stem loop",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/HI547769"
+      },
+      "sbol:displayId": "MS2_stem_loop",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:MS2_stem_loop_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000313"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "MS2 hairpin",
+        "MS2 binding site",
+        "MS2 operator",
+        "MS2 coat protein binding site",
+        "MS2 SL"
+      ]
+    },
+    {
+      "@id": "part:MS2_stem_loop_claim_c_variant_affinity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "binding_affinity",
+      "cat:claimValue": "{\"fold_over_wild_type\": 50, \"partner\": \"MS2/R17 coat protein\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The introduction of a cytidine in place of one of the two single stranded uridines in the R17 replicase translational operator results in a much tighter binding to R17 coat protein. The complex containing the variant RNA is stable to gel electrophoresis and has a binding constant about 50 times greater than the one with wild type RNA.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3697094"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3697094"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:MS2_stem_loop_claim_c_variant_affinity_provenance"
+      },
+      "rdfs:label": "The C variant of the operator hairpin binds coat protein with a binding constant about 50 times higher than the wild-type hairpin."
+    },
+    {
+      "@id": "part:MS2_stem_loop_claim_c_variant_affinity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:MS2_stem_loop_claim_rna_imaging",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"application\": \"live-cell RNA imaging\", \"partner\": \"MS2 coat protein-GFP\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "To visualize real time localization of the mRNA in living yeast cells, green fluorescent protein (GFP) was fused to the RNA-binding protein MS2 to follow a reporter mRNA containing MS2-binding sites.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9809065"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9809065"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:MS2_stem_loop_claim_rna_imaging_provenance"
+      },
+      "rdfs:label": "Reporter mRNAs carrying MS2 binding sites can be followed in living cells with a GFP-MS2 coat protein fusion."
+    },
+    {
+      "@id": "part:MS2_stem_loop_claim_rna_imaging_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:MS2_stem_loop_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "MS2_stem_loop_sequence",
+      "sbol:elements": "ACATGAGGATCACCCATGT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:MSCV_5prime_LTR",
       "@type": "sbol:Component",
       "cat:category": "viral",
@@ -22534,6 +26482,312 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "MoMLV_LTR_sequence",
       "sbol:elements": "AATGAAAGACCCCACCTGTAGGTTTGGCAAGCTAGCTTAAGTAACGCCATTTTGCAAGGCATGGAAAAATACATAACTGAGAATAGAGAAGTTCAGATCAAGGTCAGGAACAGATGGAACAGCTGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGATGGAACAGCTGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGATGGTCCCCAGATGCGGTCCAGCCCTCAGCAGTTTCTAGAGAACCATCAGATGTTTCCAGGGTGCCCCAAGGACCTGAAATGACCCTGTGCCTTATTTGAACTAACCAATCAGTTCGCTTCTCGCTTCTGTTCGCGCGCTTCTGCTCCCCGAGCTCAATAAAAGAGCCCACAACCCCTCACTCGGGGCGCCAGTCCTCCGATTGACTGAGTCGCCCGGGTACCCGTGTATCCAATAAACCCTCTTGCAGTTGCATCCGACTTGTGGTCTCGCTGTTCCTTGGGAGGGTCTCCTCTGAGTGATTGACTACCCGTCAGCGGGGGTCTTTCATT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:MoMLV_env_splice_acceptor_region",
+      "@type": "sbol:Component",
+      "cat:category": "intron",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:MoMLV_env_splice_acceptor_region_claim_env_splice_acceptor"
+        },
+        {
+          "@id": "part:MoMLV_env_splice_acceptor_region_claim_conditional_intron"
+        },
+        {
+          "@id": "part:MoMLV_env_splice_acceptor_region_claim_mfg_vectors"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "MoMLV_env_splice_acceptor_region",
+      "cat:sourceAccession": "GenBank:J02255",
+      "dcterms:description": "3' end of MoMLV pol with the env-mRNA splice acceptor: J02255 5400-5774, NdeI site (CATATG, 5401-5406) to two bases before the env start codon (5777); ends with an XbaI site (TCTAGA, 5765-5770). With the MoMLV splice donor upstream of the packaging signal it forms an intron in the vector RNA; the transgene follows in place of env.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6169994"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:21994751"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7624312"
+        }
+      ],
+      "dcterms:title": "MoMLV env splice acceptor region",
+      "rdfs:label": "MoMLV env splice acceptor region",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J02255"
+      },
+      "sbol:displayId": "MoMLV_env_splice_acceptor_region",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:MoMLV_env_splice_acceptor_region_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000164"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pol region",
+        "MoMLV pol region",
+        "MLV pol region",
+        "pol region containing splice acceptor"
+      ]
+    },
+    {
+      "@id": "part:MoMLV_env_splice_acceptor_region_claim_conditional_intron",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"design\": \"MFG / SFG\", \"effect\": \"intron in the leader improves transgene expression\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "In the leader region, the natural splice donor (located at the foot of a large R-U5 loop secondary structure) together with the env splice acceptor placed after the packaging signal \u03c8 can be exploited to create a conditional intron (which is transferred into target cells because of the presence of \u03c8) as originally proposed by Mulligan, Miller and colleagues in the MFG and LN vector designs. It could be demonstrated that presence of an intronic sequence in the leader region had a beneficial effect on transgene expression, probably because introns can facilitate mRNA export and translatability of the retroviral RNA in target cells.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "The Early and Late Phase of the Gammaretroviral Life Cycle",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21994751"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:21994751"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:MoMLV_env_splice_acceptor_region_claim_conditional_intron_provenance"
+      },
+      "rdfs:label": "Placed after the packaging signal, the env splice acceptor pairs with the viral splice donor to make an intron in the vector RNA (the MFG design), which improves transgene expression."
+    },
+    {
+      "@id": "part:MoMLV_env_splice_acceptor_region_claim_conditional_intron_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:MoMLV_env_splice_acceptor_region_claim_env_splice_acceptor",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"element\": \"env splice acceptor\", \"location\": \"3' end of pol\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Downstream of the gag/pol coding region the env (encoding the viral glycoproteins) reading frame is found, whose expression is enabled by a splice acceptor located in pol.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "The Retroviral Genome and Particle Organization",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21994751"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:21994751"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:MoMLV_env_splice_acceptor_region_claim_env_splice_acceptor_provenance"
+      },
+      "rdfs:label": "In MoMLV the env reading frame is expressed from a spliced mRNA whose splice acceptor lies in pol, the region this part carries."
+    },
+    {
+      "@id": "part:MoMLV_env_splice_acceptor_region_claim_env_splice_acceptor_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "secondary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:MoMLV_env_splice_acceptor_region_claim_mfg_vectors",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "sources-pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"vector\": \"MFG\"}",
+      "cat:confidence": "low",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "primary",
+      "cat:usefulness": "medium",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7624312"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:7624312"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:MoMLV_env_splice_acceptor_region_claim_mfg_vectors_provenance"
+      },
+      "rdfs:label": "Used in the MFG family of LTR-driven retroviral vectors, which gave long-term transgene expression in most haematopoietic lineages of transplanted mice."
+    },
+    {
+      "@id": "part:MoMLV_env_splice_acceptor_region_claim_mfg_vectors_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:MoMLV_env_splice_acceptor_region_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "MoMLV_env_splice_acceptor_region_sequence",
+      "sbol:elements": "CCATATGAGATCTTATATGGGGCACCCCCGCCCCTTGTAAACTTCCCTGACCCTGACATGACAAGAGTTACTAACAGCCCCTCTCTCCAAGCTCACTTACAGGCTCTCTACTTAGTCCAGCACGAAGTCTGGAGACCTCTGGCGGCAGCCTACCAAGAACAACTGGACCGACCGGTGGTACCTCACCCTTACCGAGTCGGCGACACAGTGTGGGTCCGCCGACACCAGACTAAGAACCTAGAACCTCGCTGGAAAGGACCTTACACAGTCCTGCTGACCACCCCCACCGCCCTCAAAGTAGACGGCATCGCAGCTTGGATACACGCCGCCCACGTGAAGGCTGCCGACCCCGGGGGTGGACCATCCTCTAGACTG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:MoMLV_gag_5_region",
+      "@type": "sbol:Component",
+      "cat:category": "viral",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:MoMLV_gag_5_region_claim_packaging"
+        },
+        {
+          "@id": "part:MoMLV_gag_5_region_claim_mature_peptide"
+        },
+        {
+          "@id": "part:MoMLV_gag_5_region_claim_boundary"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "MoMLV_gag_5_region",
+      "cat:sourceAccession": "GenBank:J02255",
+      "dcterms:description": "Gag part of the MoMLV extended packaging signal (psi+): MoMLV J02255 624-1040, the codon after the gag start codon (621-623) to the NarI site GGCGCC at 1035-1040; covers the matrix (p15) coding region and the start of p12. Vectors place it downstream of a MoMLV, MoMuSV or MESV packaging signal; vectors change the gag start codon just upstream (to the stop codon TAG in most, to CCG in the pCX series), so no Gag is made.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3502707"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6169994"
+        }
+      ],
+      "dcterms:title": "MoMLV gag 5' region",
+      "rdfs:label": "MoMLV gag 5' region",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J02255"
+      },
+      "sbol:displayId": "MoMLV_gag_5_region",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:MoMLV_gag_5_region_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000715"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "gag (truncated)",
+        "MLV gag (truncated)",
+        "MMLV gag (truncated)",
+        "MoMLV gag (truncated)",
+        "psi+ gag region"
+      ]
+    },
+    {
+      "@id": "part:MoMLV_gag_5_region_claim_boundary",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "sources-pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"end\": \"NarI GGCGCC, J02255 1035-1040\"}",
+      "cat:confidence": "low",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "primary",
+      "cat:usefulness": "medium",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3502707"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3502707"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:MoMLV_gag_5_region_claim_boundary_provenance"
+      },
+      "rdfs:label": "The 3' end at the NarI site (J02255 1035-1040) is the cloning end the vectors share, not a mapped limit of the packaging signal."
+    },
+    {
+      "@id": "part:MoMLV_gag_5_region_claim_boundary_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:MoMLV_gag_5_region_claim_mature_peptide",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"p15_MA\": \"J02255 624-1013\", \"start\": \"J02255 624\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "primary",
+      "dcterms:references": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J02255"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J02255"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:MoMLV_gag_5_region_claim_mature_peptide_provenance"
+      },
+      "rdfs:label": "The region starts at the first codon of the matrix protein p15 (J02255 624, right after the gag start codon at 621-623) and covers p15 (624-1013) and the first 27 bp of p12."
+    },
+    {
+      "@id": "part:MoMLV_gag_5_region_claim_mature_peptide_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:MoMLV_gag_5_region_claim_packaging",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"basis\": \"RNA packaging, not protein synthesis\", \"effect\": \"increased titer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "However, inclusion of a portion of the gag region from Moloney murine leukemia virus markedly increases the titer of virus derived from these vectors. We determined that this effect was due to more efficient packaging of the vector RNA into particles and did not depend on protein synthesis from the gag region. We conclude that the retrovirus packaging signal extends into the gag region.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3502707"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3502707"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:MoMLV_gag_5_region_claim_packaging_provenance"
+      },
+      "rdfs:label": "Gag sequences downstream of the MoMLV packaging signal raise vector titer by making packaging of the vector RNA more efficient, independent of Gag protein synthesis: the packaging signal extends into gag."
+    },
+    {
+      "@id": "part:MoMLV_gag_5_region_claim_packaging_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:MoMLV_gag_5_region_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "MoMLV_gag_5_region_sequence",
+      "sbol:elements": "GGCCAGACTGTTACCACTCCCTTAAGTTTGACCTTAGGTCACTGGAAAGATGTCGAGCGGATCGCTCACAACCAGTCGGTAGATGTCAAGAAGAGACGTTGGGTTACCTTCTGCTCTGCAGAATGGCCAACCTTTAACGTCGGATGGCCGCGAGACGGCACCTTTAACCGAGACCTCATCACCCAGGTTAAGATCAAGGTCTTTTCACCTGGCCCGCATGGACACCCAGACCAGGTCCCCTACATCGTGACCTGGGAAGCCTTGGCTTTTGACCCCCCTCCCTGGGTCAAGCCCTTTGTACACCCTAAGCCTCCGCCTCCTCTTCCTCCATCCGCCCCGTCTCTCCCCCTTGAACCTCCTCGTTCGACCCCGCCTCGATCCTCCCTTTATCCAGCCCTCACTCCTTCTCTAGGCGCC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -23122,6 +27376,56 @@
       "sbol:elements": "GATCGTTCAAACATTTGGCAATAAAGTTTCTTAAGATTGAATCCTGTTGCCGGTCTTGCGATGATTATCATATAATTTCTGTTGAATTACGTTAAGCATGTAATAATTAACATGTAATGCATGACGTTATTTATGAGATGGGTTTTTATGATTAGAGTCCCGCAATTATACATTTAATACGCGATAGAAAACAAAATATAGCGCGCAAACTAGGATAAATTATCGCGCGCGGTGTCATCTATGTTACTAGATC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Nluc",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "Nluc",
+      "cat:sourceAccession": "NCBI:AFI79290.1",
+      "dcterms:description": "NanoLuc, engineered from the 19 kDa luciferase subunit of Oplophorus gracilirostris together with its substrate furimazine. Its glow-type signal has a half-life over 2 h and a specific activity about 150-fold that of firefly or Renilla luciferase in comparable assays; it is used as a transcriptional reporter (also with PEST degrons or secretion signals) and as a luminescent fusion tag.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:22894855"
+      },
+      "dcterms:title": "Nluc",
+      "rdfs:label": "Nluc",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AFI79290.1"
+      },
+      "sbol:displayId": "Nluc",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Nluc_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "NanoLuc",
+        "NanoLuc luciferase",
+        "Nanoluc",
+        "NLuc"
+      ]
+    },
+    {
+      "@id": "part:Nluc_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Nluc_sequence",
+      "sbol:elements": "MVFTLEDFVGDWRQTAGYNLDQVLEQGGVSSLFQNLGVSVTPIQRIVLSGENGLKIDIHVIIPYEGLSGDQMGQIEKIFKVVYPVDDHHFKVILHYGTLVIDGVTPNMIDYFGRPYEGIAVFDGKKITVTGTLWNGNKIIDERLINPDGSLLFRVTINGVTGWRLCERILA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -24391,6 +28695,61 @@
       "sbol:elements": "AACAAACAGACAATCTGGTCTGTTTGTATTATGGAAAATTTTTCTGTATAATAGATTCAACAAACAGACAATCTGGTCTGTTTGTATTAT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:PDGFRB_TM_domain",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "PDGFRB_TM_domain",
+      "cat:sourceAccession": "UniProt:P09619",
+      "dcterms:description": "Residues 513-561 of human PDGFRB, UniProt P09619: a short juxtamembrane stretch, the single transmembrane helix and a few cytoplasmic residues. Placed at the C-terminus of a protein that carries a signal peptide (for example the Ig-kappa leader), it anchors the protein in the plasma membrane facing outward. Residue-level features come from UniProt.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2835772"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8690927"
+        }
+      ],
+      "dcterms:title": "PDGFRB TM domain",
+      "rdfs:label": "PDGFRB TM domain",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P09619"
+      },
+      "sbol:displayId": "PDGFRB_TM_domain",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:PDGFRB_TM_domain_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "PDGFR-beta TM domain",
+        "PDGFR transmembrane domain",
+        "PDGFRB transmembrane domain",
+        "PDGFR TM anchor"
+      ]
+    },
+    {
+      "@id": "part:PDGFRB_TM_domain_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "PDGFRB_TM_domain_sequence",
+      "sbol:elements": "AVGQDTQEVIVVPHSLPFKVVVISAILALVVLTIISLIILIMLWQKKPR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -32139,6 +36498,217 @@
       }
     },
     {
+      "@id": "part:RiboJ",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:RiboJ_claim_composition"
+        },
+        {
+          "@id": "part:RiboJ_claim_insulation"
+        },
+        {
+          "@id": "part:RiboJ_claim_cleavage_needed"
+        }
+      ],
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "RiboJ",
+      "cat:sourceAccession": "GenBank:KM234313",
+      "dcterms:description": "Ribozyme-based insulator of Lou et al. 2012: the sTRSV hammerhead ribozyme (3-52, the 50-nt sTRSV sequence) and a 23-nt hairpin (53-75) immediately downstream. The ribozyme cleaves its own transcript, removing the RNA upstream of the cleavage site.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "dcterms:title": "RiboJ",
+      "rdfs:label": "RiboJ",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KM234313"
+      },
+      "sbol:displayId": "RiboJ",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:RiboJ_feature_0"
+        },
+        {
+          "@id": "part:RiboJ_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:RiboJ_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "RiboJ insulator",
+        "RiboJ ribozyme insulator"
+      ]
+    },
+    {
+      "@id": "part:RiboJ_claim_cleavage_needed",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"requires\": \"ribozyme activity\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "However, when we inactivated the cleavage activity of RiboJ, the NOT gate\u2019s transfer functions generated by pTAC and pBAD diverged again",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:RiboJ_claim_cleavage_needed_provenance"
+      },
+      "rdfs:label": "Insulation depends on ribozyme cleavage: a cleavage-inactive RiboJ no longer makes transfer functions promoter-independent."
+    },
+    {
+      "@id": "part:RiboJ_claim_cleavage_needed_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:RiboJ_claim_composition",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"components\": [\"sTRSV ribozyme\", \"23-nt hairpin\"], \"length_bp\": 75}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "RiboJ comprises the sTRSV- ribozyme[26] with an additional 23-nt hairpin[18] immediately downstream to help expose the RBS[19]. We define the insulator part RiboJ as being the DNA sequence containing both the ribozyme and hairpin. sTRSV autocatalytically cleaved the mRNA at a defined residue, which had the effect of cleaving extraneous RNA leaders that arose from transcription from promoters with different start sites",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:RiboJ_claim_composition_provenance"
+      },
+      "rdfs:label": "RiboJ is the sTRSV hammerhead ribozyme with a 23-nt hairpin immediately downstream; the ribozyme cleaves the mRNA at a defined residue, removing the promoter-derived 5' leader."
+    },
+    {
+      "@id": "part:RiboJ_claim_composition_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:RiboJ_claim_insulation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"ratio_with\": {\"pBAD\": 1.2, \"pTAC\": 1.1}, \"ratio_without\": {\"pBAD\": 0.3, \"pTAC\": 2.6}}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceFigure": "Fig 3b",
+      "cat:sourceQuote": "For each promoter, RiboJ collapsed these ratios to a single promoter-independent curve (Fig. 3b). The ratio generated by pTAC decreased from 2.6 to 1.1 and the ratio from pBAD increased from 0.3 to 1.2.",
+      "cat:sourceQuoteFrom": "primary",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:RiboJ_claim_insulation_provenance"
+      },
+      "rdfs:label": "With RiboJ between promoter and gene, the CI-GFP:GFP expression ratio became nearly promoter-independent (pTAC 2.6 to 1.1, pBAD 0.3 to 1.2)."
+    },
+    {
+      "@id": "part:RiboJ_claim_insulation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:RiboJ_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "dcterms:title": "sTRSV hammerhead ribozyme",
+      "sbol:displayId": "RiboJ_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:RiboJ_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000380"
+      }
+    },
+    {
+      "@id": "part:RiboJ_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 52,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:RiboJ_sequence"
+      },
+      "sbol:start": 3
+    },
+    {
+      "@id": "part:RiboJ_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23034349"
+      },
+      "dcterms:title": "RiboJ hairpin",
+      "sbol:displayId": "RiboJ_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:RiboJ_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000313"
+      }
+    },
+    {
+      "@id": "part:RiboJ_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 75,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:RiboJ_sequence"
+      },
+      "sbol:start": 53
+    },
+    {
+      "@id": "part:RiboJ_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "RiboJ_sequence",
+      "sbol:elements": "GCTGTCACCGGATGTGCTTTCCGGTCTGATGAGTCCGTGAGGACGAAACAGCCTCTACAAATAATTTTGTTTAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:S-tag",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -37728,6 +42298,121 @@
       }
     },
     {
+      "@id": "part:T3Te",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:T3Te_claim_termination"
+        },
+        {
+          "@id": "part:T3Te_claim_tau"
+        }
+      ],
+      "cat:host": "e_coli",
+      "cat:slug": "T3Te",
+      "cat:sourceAccession": "GenBank:M35171",
+      "dcterms:description": "Bacteriophage T3 early terminator: GC-rich stem-loop followed by a U-rich tract; M35171 annotates the termination signal at 85-106. Related to T7Te (an AC added to the loop and a G-to-U change in the tail).",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3323530"
+      },
+      "dcterms:title": "T3Te",
+      "rdfs:label": "T3Te",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/M35171"
+      },
+      "sbol:displayId": "T3Te",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:T3Te_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "T3Te terminator",
+        "T3 early terminator",
+        "phage T3 early terminator"
+      ]
+    },
+    {
+      "@id": "part:T3Te_claim_tau",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "conditions",
+      "cat:claimValue": "{\"factor\": \"tau\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "However, T3Te becomes an efficient termination site in vitro in the presence of preparations of tau factor.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3323530"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3323530"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:T3Te_claim_tau_provenance"
+      },
+      "rdfs:label": "In vitro, T3Te terminates efficiently only in the presence of E. coli tau factor."
+    },
+    {
+      "@id": "part:T3Te_claim_tau_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:T3Te_claim_termination",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "termination_efficiency",
+      "cat:claimValue": "{\"in_vitro\": \"poor with RNA polymerase alone\", \"in_vivo\": \"highly efficient\", \"rho\": \"independent\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The nucleotide sequence of T3Te is identical with that of T7Te, with the exception of a single G to U substitution in the 3' tail of the terminated transcript, and addition of an AC to the loop in the terminator stem-loop, enlarging the loop to six residues. Previous studies of the properties of T3Te have shown that this site is rho independent and is highly efficient for termination in vivo, but is used poorly in vitro during transcription with purified Escherichia coli RNA polymerase.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3323530"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3323530"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:T3Te_claim_termination_provenance"
+      },
+      "rdfs:label": "T3Te is a rho-independent terminator that is highly efficient in vivo but used poorly in vitro by purified E. coli RNA polymerase."
+    },
+    {
+      "@id": "part:T3Te_claim_termination_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:T3Te_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "T3Te_sequence",
+      "sbol:elements": "GGCTCACCTTCACGGGTGGGCCTTTCTTCG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:T7-Ocr",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -41636,6 +46321,54 @@
       }
     },
     {
+      "@id": "part:TurboID",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "TurboID",
+      "cat:sourceAccession": "GenBank:MW467978.1",
+      "dcterms:description": "TurboID (Branon et al. 2018): E. coli BirA with 15 substitutions selected by yeast display, here as fusions carry it from residue 2. It biotinylates proteins near its fusion partner with exogenous biotin in about 10 min, much faster than BioID. miniTurbo is a shorter relative that lacks the N-terminal domain.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30125270"
+      },
+      "dcterms:title": "TurboID",
+      "rdfs:label": "TurboID",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MW467978.1"
+      },
+      "sbol:displayId": "TurboID",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TurboID_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "TurboID biotin ligase",
+        "Turbo ID"
+      ]
+    },
+    {
+      "@id": "part:TurboID_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TurboID_sequence",
+      "sbol:elements": "KDNTVPLKLIALLANGEFHSGEQLGETLGMSRAAINKHIQTLRDWGVDVFTVPGKGYSLPEPIPLLNAKQILGQLDGGSVAVLPVVDSTNQYLLDRIGELKSGDACIAEYQQAGRGSRGRKWFSPFGANLYLSMFWRLKRGPAAIGLGPVIGIVMAEALRKLGADKVRVKWPNDLYLQDRKLAGILVELAGITGDAAQIVIGAGINVAMRRVEESVVNQGWITLQEAGINLDRNTLAATLIRELRAALELFEQEGLAPYLPRWEKLDNFINRPVKLIIGDKEIFGISRGIDKQGALLLEQDGVIKPWMGGEISLRSAEK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:Twin_Strep_tag",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -42671,6 +47404,63 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "V5_tag_sequence",
       "sbol:elements": "GKPIPNPLLGLDST",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:VP64",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "VP64",
+      "cat:sourceAccession": "NCBI:AAZ80416.1",
+      "dcterms:description": "Four repeats of DALDDFDLDML, the minimal activation domain of herpes simplex virus VP16 (residues 437-447), each pair joined by GS: the tetrameric VP16 activation domain of Beerli et al. 1998. A designed sequence, so no natural protein holds it whole. Used in zinc-finger and TALE activators, dCas9-VP64 and, with p65 and Rta, the VPR activator.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9843940"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3047590"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25494202"
+        }
+      ],
+      "dcterms:title": "VP64",
+      "rdfs:label": "VP64",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAZ80416.1"
+      },
+      "sbol:displayId": "VP64",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:VP64_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "VP16 tetramer",
+        "tetrameric VP16 minimal activation domain",
+        "4xVP16 AD"
+      ]
+    },
+    {
+      "@id": "part:VP64_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "VP64_sequence",
+      "sbol:elements": "DALDDFDLDMLGSDALDDFDLDMLGSDALDDFDLDMLGSDALDDFDLDML",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -47806,6 +52596,229 @@
       }
     },
     {
+      "@id": "part:cer",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:cer_claim_multimer_resolution"
+        },
+        {
+          "@id": "part:cer_claim_proteins"
+        },
+        {
+          "@id": "part:cer_claim_xer_halves"
+        },
+        {
+          "@id": "part:cer_claim_argR"
+        },
+        {
+          "@id": "part:cer_claim_left_boundary"
+        }
+      ],
+      "cat:host": "e_coli",
+      "cat:slug": "cer",
+      "cat:sourceAccession": "GenBank:AY753576",
+      "dcterms:description": "ColE1 cer in the form vectors carry. XerC and XerD bind the two halves of the recombination core; the accessory ArgR/PepA region upstream is needed for resolution of dimers but not for recombination itself.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3294000"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7770060"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8402918"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3149585"
+        }
+      ],
+      "dcterms:title": "cer",
+      "rdfs:label": "cer",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AY753576"
+      },
+      "sbol:displayId": "cer",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:cer_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000342"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "cer region",
+        "cer site",
+        "ColE1 cer",
+        "ColE1 multimer resolution site"
+      ]
+    },
+    {
+      "@id": "part:cer_claim_argR",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"cofactor\": \"arginine\", \"protein\": \"ArgR\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The argR protein binds to cer DNA both in vivo and in vitro in the presence of arginine.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3149585"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3149585"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:cer_claim_argR_provenance"
+      },
+      "rdfs:label": "ArgR binds cer DNA in the presence of arginine, which is required for cer recombination."
+    },
+    {
+      "@id": "part:cer_claim_argR_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:cer_claim_left_boundary",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"region\": \"left-hand ~60 bp\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Exonuclease III-generated deletions have been used to define the left-hand boundary of the cer site. Deletions which have lost up to 60 bp adjacent to the boundary no longer mediate the conversion of plasmid dimers to monomers, but still recombine with a wild-type site.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3294000"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3294000"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:cer_claim_left_boundary_provenance"
+      },
+      "rdfs:label": "The accessory (left-hand) region of cer is needed for dimer resolution: deletions of up to 60 bp there abolish resolution though the site still recombines, so a cer trimmed at that end will not resolve multimers."
+    },
+    {
+      "@id": "part:cer_claim_left_boundary_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:cer_claim_multimer_resolution",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"function\": \"plasmid multimer resolution\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Plasmid ColE1 specifies a recombination site (cer) which participates in the conversion of plasmid dimers to monomers. The uncontrolled accumulation of dimers (and higher oligomeric forms) would otherwise lead to plasmid instability.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3294000"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3294000"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:cer_claim_multimer_resolution_provenance"
+      },
+      "rdfs:label": "cer is a ColE1 recombination site that converts plasmid dimers to monomers; without it dimers and higher multimers accumulate and the plasmid becomes unstable."
+    },
+    {
+      "@id": "part:cer_claim_multimer_resolution_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:cer_claim_proteins",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"accessory\": [\"ArgR\", \"PepA\"], \"length_bp\": 280, \"recombinases\": [\"XerC\", \"XerD\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "In the case of the Escherichia coli plasmid ColE1, the recombination site, cer, is a 280 bp DNA sequence which is acted on by the products of the argR, pepA, xerC and xerD genes.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7770060"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:7770060"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:cer_claim_proteins_provenance"
+      },
+      "rdfs:label": "cer is a 280 bp site acted on by four host proteins: the recombinases XerC and XerD and the accessory proteins ArgR and PepA."
+    },
+    {
+      "@id": "part:cer_claim_proteins_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:cer_claim_xer_halves",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "binding_affinity",
+      "cat:claimValue": "{\"XerC\": \"one half-site\", \"XerD\": \"other half-site\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The XerC and XerD proteins show 37% identity and bind to separate halves of the recombination site. Both proteins act catalytically in the recombination reaction.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8402918"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:8402918"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:cer_claim_xer_halves_provenance"
+      },
+      "rdfs:label": "XerC and XerD bind separate halves of the recombination site and both act catalytically."
+    },
+    {
+      "@id": "part:cer_claim_xer_halves_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:cer_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "cer_sequence",
+      "sbol:elements": "CCGGAAATACAGGAACGCACGCTGGATGGCCCTTCGCTGGGATGGTGAAACCATGAAAAATGGCAGCTTCAGTGGATTAAGTGGGGGTAATGTGGCCTGTACCCTCTGGTTGCATAGGTATTCATACGGTTAAAATTTATCAGGCGCGATTGCGGCAGTTTTTCGGGTGGTTTGTTGCCATTTTTACCTGTCTGCTGCCGTGATCGCGCTGAACGCGTTTTAGCGGTGCGTACAATTAAGGGATTATGGTAAATCCACTTACTGTCTGCCCTCGTAGCCATCGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:codA",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -50275,6 +55288,140 @@
       }
     },
     {
+      "@id": "part:hRluc",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "hRluc",
+      "cat:sourceAccession": "UniProt:P27652",
+      "dcterms:description": "Renilla luciferase oxidizes coelenterazine without ATP, so it is read separately from firefly luciferase in dual-reporter assays. The codon-optimized hRluc gene encodes the native 311 aa protein with Ala at position 2 (GCT after the ATG of a Kozak sequence); the native T2 form (UniProt P27652) is otherwise identical.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1674607"
+      },
+      "dcterms:title": "hRluc",
+      "rdfs:label": "hRluc",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P27652"
+      },
+      "sbol:displayId": "hRluc",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:hRluc_feature_0"
+        },
+        {
+          "@id": "part:hRluc_feature_1"
+        },
+        {
+          "@id": "part:hRluc_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:hRluc_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Renilla luciferase",
+        "Rluc",
+        "RLuc",
+        "humanized Renilla luciferase",
+        "hRLuc"
+      ]
+    },
+    {
+      "@id": "part:hRluc_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "AB hydrolase-1",
+      "sbol:displayId": "hRluc_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:hRluc_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:hRluc_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 291,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:hRluc_sequence"
+      },
+      "sbol:start": 45
+    },
+    {
+      "@id": "part:hRluc_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "hRluc_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:hRluc_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:hRluc_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 162,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:hRluc_sequence"
+      },
+      "sbol:start": 162
+    },
+    {
+      "@id": "part:hRluc_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "hRluc_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:hRluc_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:hRluc_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 285,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:hRluc_sequence"
+      },
+      "sbol:start": 285
+    },
+    {
+      "@id": "part:hRluc_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "hRluc_sequence",
+      "sbol:elements": "MASKVYDPEQRKRMITGPQWWARCKQMNVLDSFINYYDSEKHAENAVIFLHGNAASSYLWRHVVPHIEPVARCIIPDLIGMGKSGKSGNGSYRLLDHYKYLTAWFELLNLPKKIIFVGHDWGACLAFHYSYEHQDKIKAIVHAESVVDVIESWDEWPDIEEDIALIKSEEGEKMVLENNFFVETMLPSKIMRKLEPEEFAAYLEPFKEKGEVRRPTLSWPREIPLVKGGKPDVVQIVRNYNAYLRASDDLPKMFIESDPGFFSNAIVEGAKKFPNTEFVKVKGLHFSQEDAPDEMGKYIKSFVERVLKNEQ",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:hSyn_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -50503,6 +55650,118 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "hU6_sequence",
       "sbol:elements": "GAGGGCCTATTTCCCATGATTCCTTCATATTTGCATATACGATACAAGGCTGTTAGAGAGATAATTAGAATTAATTTGACTGTAAACACAAAGATATTAGTACAAAATACGTGACGTAGAAAGTAATAATTTCTTGGGTAGTTTGCAGTTTTAAAATTATGTTTTAAAATGGACTATCATATGCTTACCGTAACTTGAAAGTATTTCGATTTCTTGGCTTTATATATCTTGTGGAAAGGACGAAACACC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:his_operon_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:his_operon_terminator_claim_origin"
+        },
+        {
+          "@id": "part:his_operon_terminator_claim_vector_form"
+        }
+      ],
+      "cat:host": "e_coli",
+      "cat:slug": "his_operon_terminator",
+      "cat:sourceAccession": "GenBank:GU933126",
+      "dcterms:description": "E. coli his operon terminator in the vector form: GC-rich stem-loop and U-rich tail; the E. coli K-12 chromosome (U00096 2097261-2097320) has AC after the A run at 13-14 that this form lacks.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3062174"
+      },
+      "dcterms:title": "his operon terminator",
+      "rdfs:label": "his operon terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/GU933126"
+      },
+      "sbol:displayId": "his_operon_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:his_operon_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "his terminator",
+        "E. coli his operon terminator"
+      ]
+    },
+    {
+      "@id": "part:his_operon_terminator_claim_origin",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "origin",
+      "cat:claimValue": "{\"operon\": \"his\", \"organism\": \"Escherichia coli\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "A comparative analysis of the different transcriptional and translational control elements within the two operons reveals a remarkable preservation for most of them except for the intercistronic region between the first (hisG) and second (hisD) structural genes and for the rho-independent terminator of transcription at the end of the operon.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3062174"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3062174"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:his_operon_terminator_claim_origin_provenance"
+      },
+      "rdfs:label": "The histidine operon ends in a rho-independent transcription terminator, which differs between E. coli and Salmonella."
+    },
+    {
+      "@id": "part:his_operon_terminator_claim_origin_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:his_operon_terminator_claim_vector_form",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_variant",
+      "cat:claimValue": "{\"difference\": \"2-bp deletion (AC) before the stem\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuoteFrom": "primary",
+      "dcterms:references": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U00096"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U00096"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:his_operon_terminator_claim_vector_form_provenance"
+      },
+      "rdfs:label": "The vector form lacks two bases (AC) present after the A run of the E. coli K-12 chromosomal terminator; the stem-loop and U tract are unchanged."
+    },
+    {
+      "@id": "part:his_operon_terminator_claim_vector_form_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:his_operon_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "his_operon_terminator_sequence",
+      "sbol:elements": "TCCGGCAAAAAAGGGCAAGGTGTCACCACCCTGCCCTTTTTCTTTAAAACCGAAAAGA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -54062,6 +59321,54 @@
       }
     },
     {
+      "@id": "part:mNeonGreen",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "mNeonGreen",
+      "cat:sourceAccession": "NCBI:AGG56535.1",
+      "dcterms:description": "mNeonGreen (Shaner et al. 2013), engineered from a tetrameric fluorescent protein of Branchiostoma lanceolatum; at publication the brightest monomeric green or yellow fluorescent protein described. The record carries the GFP-type MVSKGEE N-terminus and MDELYK C-terminus.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23524392"
+      },
+      "dcterms:title": "mNeonGreen",
+      "rdfs:label": "mNeonGreen",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AGG56535.1"
+      },
+      "sbol:displayId": "mNeonGreen",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mNeonGreen_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "mNeonGreen fluorescent protein",
+        "mNG"
+      ]
+    },
+    {
+      "@id": "part:mNeonGreen_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mNeonGreen_sequence",
+      "sbol:elements": "MVSKGEEDNMASLPATHELHIFGSINGVDFDMVGQGTGNPNDGYEELNLKSTKGDLQFSPWILVPHIGYGFHQYLPYPDGMSPFQAAMVDGSGYQVHRTMQFEDGASLTVNYRYTYEGSHIKGEAQVKGTGFPADGPVMTNSLTAADWCRSKKTYPNDKTIISTFKWSYTTGNGKRYRSTARTTYTFAKPMAANYLKNQPMYVFRKTELKHSKTELNFKEWQKAFTDVMGMDELYK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:mPGK_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -54170,6 +59477,54 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "mRFP1_sequence",
       "sbol:elements": "MASSEDVIKEFMRFKVRMEGSVNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFQYGSKAYVKHPADIPDYLKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGEFIYKVKLRGTNFPSDGPVMQKKTMGWEASTERMYPEDGALKGEIKMRLKLKDGGHYDAEVKTTYMAKKPVQLPGAYKTDIKLDITSHNEDYTIVEQYERAEGRHSTGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:mRuby2",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "mRuby2",
+      "cat:sourceAccession": "NCBI:AFR60232.1",
+      "dcterms:description": "mRuby2 (Lam et al. 2012), engineered from mRuby with the green fluorescent protein Clover as a high-Forster-radius ratiometric FRET pair; at publication they were the brightest green and red fluorescent proteins described. The record carries the GFP-type MVSKGEE N-terminus and MDELYK C-terminus.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:22961245"
+      },
+      "dcterms:title": "mRuby2",
+      "rdfs:label": "mRuby2",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AFR60232.1"
+      },
+      "sbol:displayId": "mRuby2",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mRuby2_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "mRuby2 red fluorescent protein",
+        "Ruby2"
+      ]
+    },
+    {
+      "@id": "part:mRuby2_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mRuby2_sequence",
+      "sbol:elements": "MVSKGEELIKENMRMKVVMEGSVNGHQFKCTGEGEGNPYMGTQTMRIKVIEGGPLPFAFDILATSFMYGSRTFIKYPKGIPDFFKQSFPEGFTWERVTRYEDGGVVTVMQDTSLEDGCLVYHVQVRGVNFPSNGPVMQKKTKGWEPNTEMMYPADGGLRGYTHMALKVDGGGHLSCSFVTTYRSKKTVGNIKMPGIHAVDHRLERLEESDNEMFVVQREHAVAKFAGLGGGMDELYK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -54415,6 +59770,161 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "miR-30a_5_flank_sequence",
       "sbol:elements": "TTGAATGAGGCTTCAGTACTTTACAGAATCGTTGCCTGCACATCTTGGAAACACTTGCTGGGATTACTTCTTCAGGTTAACCCAACAGAAGGCTCGAGAAGGTATATTGCTGTTGACAGTGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:miR-30a_loop",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:miR-30a_loop_claim_drosha_loop"
+        },
+        {
+          "@id": "part:miR-30a_loop_claim_designed_mirna"
+        },
+        {
+          "@id": "part:miR-30a_loop_claim_shrnamir"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "miR-30a_loop",
+      "cat:sourceAccession": "GenBank:AL035467",
+      "dcterms:description": "Terminal loop of pre-miR-30a (human genome clone AL035467 154848-154862). shRNAmir designs flank it with TA...TA, which pair and extend the stem, where the native hairpin has CU...GG; the 15 loop bases are the same in both.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:12086629"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:15565168"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16200065"
+        }
+      ],
+      "dcterms:title": "miR-30a loop",
+      "rdfs:label": "miR-30a loop",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AL035467"
+      },
+      "sbol:displayId": "miR-30a_loop",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:miR-30a_loop_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001246"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "miR-30 loop",
+        "mir-30 loop",
+        "pre-miR-30a terminal loop"
+      ]
+    },
+    {
+      "@id": "part:miR-30a_loop_claim_designed_mirna",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"design\": \"artificial miR-30 precursor\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Similarly, designed miRNAs were also excised from transcripts encompassing artificial miRNA precursors and could inhibit the expression of mRNAs containing a complementary target site.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:12086629"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:12086629"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:miR-30a_loop_claim_designed_mirna_provenance"
+      },
+      "rdfs:label": "Designed microRNAs built on the miR-30 precursor, with its loop and flanks around a new stem, are excised in human cells and silence a complementary target."
+    },
+    {
+      "@id": "part:miR-30a_loop_claim_designed_mirna_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:miR-30a_loop_claim_drosha_loop",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"cleavage\": \"~2 helical turns from the loop\", \"requirement\": \"terminal loop >= 10 nt\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Here, we show that human Drosha selectively cleaves RNA hairpins bearing a large (>/=10 nucleotides) terminal loop. From the junction of the loop and the adjacent stem, Drosha then cleaves approximately two helical RNA turns into the stem to produce the precursor microRNA.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15565168"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15565168"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:miR-30a_loop_claim_drosha_loop_provenance"
+      },
+      "rdfs:label": "Drosha cleaves primary microRNA hairpins that carry a large (at least 10 nt) terminal loop, cutting about two helical turns into the stem from the loop junction; the 15-nt miR-30a loop meets this requirement."
+    },
+    {
+      "@id": "part:miR-30a_loop_claim_drosha_loop_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:miR-30a_loop_claim_shrnamir",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"design\": \"shRNAmir\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "These constructs include silencing triggers designed to mimic a natural microRNA primary transcript",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16200065"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16200065"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:miR-30a_loop_claim_shrnamir_provenance"
+      },
+      "rdfs:label": "Second-generation shRNA libraries use hairpins designed to mimic a natural primary microRNA transcript (the miR-30 shRNAmir design)."
+    },
+    {
+      "@id": "part:miR-30a_loop_claim_shrnamir_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:miR-30a_loop_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "miR-30a_loop_sequence",
+      "sbol:elements": "GTGAAGCCACAGATG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -54902,6 +60412,66 @@
       "sbol:elements": "TTTCCATAGGCTCCGCCCCCCTGACAAGCATCACGAAATCTGACGCTCAAATCAGTGGTGGCGAAACCCGACAGGACTATAAAGATACCAGGCGTTTCCCCCTGGCGGCTCCCTCGTGCGCTCTCCTGTTCCTGCCTTTCGGTTTACCGGTGTCATTCCGCTGTTATGGCCGCGTTTGTCTCATTCCACGCCTGACACTCAGTTCCGGGTAGGCAGTTCGCTCCAAGCTGGACTGTATGCACGAACCCCCCGTTCAGTCCGACCGCTGCGCCTTATCCGGTAACTATCGTCTTGAGTCCAACCCGGAAAGACATGCAAAAGCACCACTGGCAGCAGCCACTGGTAATTGATTTAGAGGAGTTAGTCTTGAAGTCATGCGCCGGTTAAGGCTAAACTGAAAGGACAAGTTTTGGTGACTGCGCTCCTCCAAGCCAGTTACCTCGGTTCAAAGAGTTGGTAGCTCAGAGAACCTTCGAAAAACCGCCCTGCAAGGCGGTTTTTTCGTTTTCAGAGCAAGAGATTACGCGCAGACCAAAACGATCTCAA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:p65_AD",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "mammalian",
+      "cat:slug": "p65_AD",
+      "cat:sourceAccession": "UniProt:Q04206",
+      "dcterms:description": "Residues 428-546 of human RelA (p65), UniProt Q04206. GAL4 fusions mapped two transactivation domains in the C-terminal third of p65: TA1 in the last 30 residues (522-551) and TA2 in the 90 residues directly before it. VPR-type activators carry p65 residues 287-546 (for example GenBank PZ267686), ending five residues before the C-terminus, and this part is the activation-domain stretch of that fragment; MS2-p65-HSF1-type activators carry p65 to residue 551, which contains this part. The start at residue 428 follows the TA2 mapping only approximately. Residue-level features come from UniProt.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1935902"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25730490"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25494202"
+        }
+      ],
+      "dcterms:title": "p65 AD",
+      "rdfs:label": "p65 AD",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q04206"
+      },
+      "sbol:displayId": "p65_AD",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:p65_AD_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "RelA (p65) AD",
+        "RelA AD",
+        "p65 activation domain",
+        "p65 transactivation domain",
+        "p65AD",
+        "NF-kB p65 activation domain"
+      ]
+    },
+    {
+      "@id": "part:p65_AD_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "p65_AD_sequence",
+      "sbol:elements": "PTQAGEGTLSEALLQLQFDDEDLGALLGNSTDPAVFTDLASVDNSEFQQLLNQGIPVAPHTTEPMLMEYPEAITRLVTGAQRPPDPAPAPLGAPGLPNGLLSGDEDFSSIADMDFSALL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -61639,6 +67209,87 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "rrnBT2_sequence",
       "sbol:elements": "TAACCTAAACTGACAGGCATCAAATTAAGCAGAAGGCCATCCTGACGGATGGCCTTTTTGCGT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:rrnC_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:rrnC_terminator_claim_termination_site"
+      },
+      "cat:host": "e_coli",
+      "cat:slug": "rrnC_terminator",
+      "cat:sourceAccession": "GenBank:V00349",
+      "dcterms:description": "Terminator of the E. coli rrnC operon: the 44 bp right after the tRNA-Trp gene (V00349 334-377; U00096 3947033-3947076), a GC-rich stem-loop followed by a run of eight T, where in vitro transcription stops.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:115888"
+      },
+      "dcterms:title": "rrnC terminator",
+      "rdfs:label": "rrnC terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/V00349"
+      },
+      "sbol:displayId": "rrnC_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:rrnC_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "bacterial terminator",
+        "E. coli rrnC terminator",
+        "rrnC distal terminator"
+      ]
+    },
+    {
+      "@id": "part:rrnC_terminator_claim_termination_site",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"assay\": \"in vitro transcription\", \"termination\": \"28 bp after tRNA-Trp\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "In vitro transcription of restriction endonuclease fragments containing the distal portion of rrnC indicates that termination of transcription occurs at a locus beginning 28 base pairs after the tRNATrp gene. The rrnC terminator shares several features with many other known sites of transcription termination in E. coli.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:115888"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:115888"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:rrnC_terminator_claim_termination_site_provenance"
+      },
+      "rdfs:label": "Transcription of rrnC terminates in vitro at a locus beginning 28 bp after the tRNA-Trp gene, inside the U-rich end of this part."
+    },
+    {
+      "@id": "part:rrnC_terminator_claim_termination_site_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:rrnC_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "rrnC_terminator_sequence",
+      "sbol:elements": "GAAATCATCCTTAGCGAAAGCTAAGGATTTTTTTTATCTGAAAT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
