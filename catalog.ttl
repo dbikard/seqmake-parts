@@ -213,6 +213,30 @@ part:3xHA a sbol:Component ;
     cat:slug "3xHA" ;
     cat:sourceAccession "NCBI:U54828" .
 
+part:5xUAS a sbol:Component ;
+    rdfs:label "5xUAS" ;
+    dcterms:description "Five GAL4 UAS sites (the 17 bp site CGGAGTACTGTCCTCCG, each pair joined by AG) in a 93 bp array: the UAS of the Drosophila pUAST vector family, placed upstream of the hsp70 minimal promoter so that a transgene is expressed where GAL4 is, and of GAL4-responsive reporter plasmids for mammalian cells." ;
+    dcterms:references pubmed:8223268 ;
+    dcterms:title "5xUAS" ;
+    sbol:displayId "5xUAS" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:5xUAS_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF058756> ;
+    skos:altLabel "5X UAS",
+        "5x UAS",
+        "5xGAL4 UAS",
+        "UAS x5",
+        "pUAST UAS" ;
+    cat:category "binding" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect",
+        "mammalian" ;
+    cat:slug "5xUAS" ;
+    cat:sourceAccession "GenBank:AF058756" .
+
 part:AAV2_ITR a sbol:Component ;
     rdfs:label "AAV2 ITR" ;
     dcterms:description "AAV2 ITR: the 145 bp inverted terminal repeat of adeno-associated virus 2, 'the first 125 nucleotides of which form a palindromic sequence', with a 43-nucleotide inversion (flip/flop) that can exist on either terminus (Srivastava et al. 1983). Vectors usually carry it 15 nt short: the part AAV2 vector ITR." ;
@@ -1574,6 +1598,33 @@ part:GAL4_DBD a sbol:Component ;
     cat:host "any" ;
     cat:slug "GAL4_DBD" ;
     cat:sourceAccession "UniProt:P04386" .
+
+part:GAL4_UAS a sbol:Component ;
+    rdfs:label "GAL4 UAS" ;
+    dcterms:description "GAL4 upstream activating sequence: the 17 bp binding site of the yeast activator GAL4 (CGG-N11-CCG), in the synthetic near-palindromic form that GAL4-responsive vectors repeat in arrays. A GAL4 dimer binds one site through its DNA-binding domain; placed upstream of a minimal promoter, the sites make it respond to GAL4 or a GAL4 DNA-binding-domain fusion activator, in yeast, insect, fish and mammalian cells." ;
+    dcterms:references pubmed:2830022,
+        pubmed:3886158 ;
+    dcterms:title "GAL4 UAS" ;
+    sbol:displayId "GAL4_UAS" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:GAL4_UAS_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U89964> ;
+    skos:altLabel "GAL4 17-mer",
+        "GAL4 binding site",
+        "UAS",
+        "UAS(G) 17-mer",
+        "UASG" ;
+    cat:category "binding" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect",
+        "mammalian",
+        "s_cerevisiae",
+        "zebrafish" ;
+    cat:slug "GAL4_UAS" ;
+    cat:sourceAccession "GenBank:U89964" .
 
 part:GFP a sbol:Component ;
     rdfs:label "GFP" ;
@@ -5680,6 +5731,29 @@ part:hU6_pX330 a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "hU6_pX330" .
 
+part:hsp70_minimal_promoter a sbol:Component ;
+    rdfs:label "hsp70 minimal promoter" ;
+    dcterms:description "Basal promoter of the Drosophila melanogaster Hsp70Bb heat shock gene without its heat shock elements: the TATA box, the transcription start and the first 200 bases of the untranslated leader (bases -39 to +200). It serves as the core promoter behind GAL4 UAS sites in pUAST-type vectors (Brand & Perrimon 1993), so expression follows GAL4. The 3xP3 eye marker carries a shorter piece of the same region (-41 to +84)." ;
+    dcterms:references pubmed:6795353,
+        pubmed:8223268 ;
+    dcterms:title "hsp70 minimal promoter" ;
+    sbol:displayId "hsp70_minimal_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hsp70_minimal_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01104> ;
+    skos:altLabel "Dm hsp70 minimal promoter",
+        "Hsp70Bb basal promoter",
+        "hsp70 TATA box promoter",
+        "hsp70 basal promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "hsp70_minimal_promoter" ;
+    cat:sourceAccession "GenBank:J01104" .
+
 part:kanR_Tn5 a sbol:Component ;
     rdfs:label "aph(3')-IIa" ;
     dcterms:description "Tn5 aminoglycoside 3'-phosphotransferase type II (APH(3')-II / NPTII), a 264-aa kinase-fold enzyme that confers kanamycin and neomycin resistance by ATP-dependent phosphorylation of the aminoglycos..." ;
@@ -8104,6 +8178,12 @@ part:3xHA_sequence a sbol:Sequence ;
     sbol:displayId "3xHA_sequence" ;
     sbol:elements "YPYDVPDYAGYPYDVPDYAGSYPYDVPDYA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:5xUAS_sequence a sbol:Sequence ;
+    sbol:displayId "5xUAS_sequence" ;
+    sbol:elements "CGGAGTACTGTCCTCCGAGCGGAGTACTGTCCTCCGAGCGGAGTACTGTCCTCCGAGCGGAGTACTGTCCTCCGAGCGGAGTACTGTCCTCCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:6xHis a sbol:Component ;
@@ -12235,6 +12315,12 @@ part:GAL4_DBD_sequence a sbol:Sequence ;
     sbol:displayId "GAL4_DBD_sequence" ;
     sbol:elements "MKLLSSIEQACDICRLKKLKCSKEKPKCAKCLKNNWECRYSPKTKRSPLTRAHLTEVESRLERLEQLFLLIFPREDLDMILKMDSLQDIKALLTGLFVQDNVNKDAVTDRLASVETDMPLTLRQHRISATSSSEESSNKGQRQLTVS" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:GAL4_UAS_sequence a sbol:Sequence ;
+    sbol:displayId "GAL4_UAS_sequence" ;
+    sbol:elements "CGGAGTACTGTCCTCCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:GFP_sequence a sbol:Sequence ;
@@ -25449,6 +25535,12 @@ part:hU6_feature_2_range a sbol:Range ;
 part:hU6_pX330_sequence a sbol:Sequence ;
     sbol:displayId "hU6_pX330_sequence" ;
     sbol:elements "GAGGGCCTATTTCCCATGATTCCTTCATATTTGCATATACGATACAAGGCTGTTAGAGAGATAATTGGAATTAATTTGACTGTAAACACAAAGATATTAGTACAAAATACGTGACGTAGAAAGTAATAATTTCTTGGGTAGTTTGCAGTTTTAAAATTATGTTTTAAAATGGACTATCATATGCTTACCGTAACTTGAAAGTATTTCGATTTCTTGGCTTTATATATCTTGTGGAAAGGACGAAACACC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:hsp70_minimal_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "hsp70_minimal_promoter_sequence" ;
+    sbol:elements "CCGGAGTATAAATAGAGGCGCTTCGTCTACGGAGCGACAATTCAATTCAAACAAGCAAAGTGAACACGTCGCTAAGCGAAAGCTAAGCAAATAAACAAGCGCAGCTGAACAAGCTAAACAATCTGCAGTAAAGTGCAAGTTAAAGTGAATCAATTAAAAGTAACCAGCAACCAAGTAAATCAACTGCAACTACTGAAATCTGCCAAGAAGTAATTATTGAATACAAGAAGAGAACTCTG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
