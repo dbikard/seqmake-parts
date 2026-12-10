@@ -93,13 +93,15 @@ collection:epitope-tags a sbol:Collection ;
         part:Xpress_tag .
 
 collection:gateway-att-sites a sbol:Collection ;
-    dcterms:description "The att recombination sites of the Gateway cloning system: engineered derivatives of the bacteriophage lambda att/Int system in which the central 7 bp overlap was altered to create two mutually orthogonal specificities (1 and 2). attB x attP (the BP reaction, lambda Int + IHF) gives attL + attR, and attL x attR (LR) regenerates attB + attP; using distinct specificities at the two ends of a fragment makes the reactions directional. attP1/attP2 are the ~232 bp donor-vector (pDONR) sites; attB1/attB2 are the 25 bp minimal sites added to a fragment by PCR primer tails; attL1/attL2 (100 bp) flank the insert of an entry clone and attR1/attR2 (125 bp) flank the cassette of a destination vector. Each attP is cross-linked to its cognate attB, and each attL to its cognate attR." ;
+    dcterms:description "The att recombination sites of the Gateway cloning system: engineered derivatives of the bacteriophage lambda att/Int system in which the central 7 bp overlap was altered to create two mutually orthogonal specificities (1 and 2). attB x attP (the BP reaction, lambda Int + IHF) gives attL + attR, and attL x attR (LR) regenerates attB + attP; using distinct specificities at the two ends of a fragment makes the reactions directional. attP1/attP2 are the ~232 bp donor-vector (pDONR) sites; attB1/attB2 are the 25 bp minimal sites added to a fragment by PCR primer tails; attL1/attL2 (100 bp) flank the insert of an entry clone and attR1/attR2 (125 bp) flank the cassette of a destination vector. Each attP is cross-linked to its cognate attB, and each attL to its cognate attR. MultiSite Gateway adds further specificities (3, 4 and 5) so that several fragments recombine into one vector in a set order; attB4 and attB3 flank the assembled segments of a three-fragment expression clone." ;
     dcterms:title "Gateway (lambda-derived) recombinational-cloning att sites" ;
     sbol:displayId "gateway-att-sites" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:member part:Gateway_attB1,
         part:Gateway_attB1_ORFeome,
         part:Gateway_attB2,
+        part:Gateway_attB3,
+        part:Gateway_attB4,
         part:Gateway_attL1,
         part:Gateway_attL1_ORFeome,
         part:Gateway_attL2,
@@ -2500,6 +2502,36 @@ part:I-SceI_site a sbol:Component ;
     cat:host "any" ;
     cat:slug "I-SceI_site" .
 
+part:IS1 a sbol:Component ;
+    rdfs:label "IS1" ;
+    dcterms:description "IS1 (IS1A type) in the orientation with insA on the forward strand (the numbering of Ohtsubo & Ohtsubo 1978): terminal inverted repeats at both ends, the -1 frameshift site TTAAAAAACTC at 305-315 where the insA and B'-insB frames overlap." ;
+    dcterms:references pubmed:1334529,
+        pubmed:1849492,
+        pubmed:273224 ;
+    dcterms:title "IS1" ;
+    sbol:displayId "IS1" ;
+    sbol:hasFeature part:IS1_feature_0,
+        part:IS1_feature_1,
+        part:IS1_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:IS1_sequence ;
+    sbol:role so:0000973 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X52534> ;
+    skos:altLabel "IS1A",
+        "insertion element IS1",
+        "insertion sequence IS1" ;
+    cat:category "mobile_end" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:IS1_claim_structure,
+        part:IS1_claim_transposase_frameshift,
+        part:IS1_claim_types ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "IS1" ;
+    cat:sourceAccession "GenBank:X52534" .
+
 part:Ig-kappa_leader a sbol:Component ;
     rdfs:label "Ig-kappa leader" ;
     dcterms:description "Signal peptide of a mouse immunoglobulin kappa light chain (V-J2-C region), used N-terminally to direct secretion of fusion proteins from mammalian cells." ;
@@ -2950,6 +2982,32 @@ part:MESV_psi a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "MESV_psi" .
 
+part:MS2_stem_loop a sbol:Component ;
+    rdfs:label "MS2 stem loop" ;
+    dcterms:description "MS2 operator hairpin, C variant: the MS2 replicase translational operator with C for U at position 11 (ACAUGAGGAUCACCCAUGU), which binds coat protein about 50 times more tightly than the wild type (ACAUGAGGAUUACCCAUGU, MS2 genome V00642 1746-1764)." ;
+    dcterms:references pubmed:3697094,
+        pubmed:9809065 ;
+    dcterms:title "MS2 stem loop" ;
+    sbol:displayId "MS2_stem_loop" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MS2_stem_loop_sequence ;
+    sbol:role so:0000313 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/HI547769> ;
+    skos:altLabel "MS2 SL",
+        "MS2 binding site",
+        "MS2 coat protein binding site",
+        "MS2 hairpin",
+        "MS2 operator" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:MS2_stem_loop_claim_c_variant_affinity,
+        part:MS2_stem_loop_claim_rna_imaging ;
+    cat:host "any" ;
+    cat:slug "MS2_stem_loop" ;
+    cat:sourceAccession "GenBank:HI547769" .
+
 part:MSCV_5prime_LTR a sbol:Component ;
     rdfs:label "MSCV 5' LTR" ;
     dcterms:description "5' long terminal repeat of murine stem cell virus (MSCV) vectors, whose enhancer region is active in embryonic stem and haematopoietic cells." ;
@@ -3008,6 +3066,60 @@ part:MoMLV_LTR a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "MoMLV_LTR" .
+
+part:MoMLV_env_splice_acceptor_region a sbol:Component ;
+    rdfs:label "MoMLV env splice acceptor region" ;
+    dcterms:description "3' end of MoMLV pol with the env-mRNA splice acceptor: J02255 5400-5774, NdeI site (CATATG, 5401-5406) to two bases before the env start codon (5777); ends with an XbaI site (TCTAGA, 5765-5770). With the MoMLV splice donor upstream of the packaging signal it forms an intron in the vector RNA; the transgene follows in place of env." ;
+    dcterms:references pubmed:21994751,
+        pubmed:6169994,
+        pubmed:7624312 ;
+    dcterms:title "MoMLV env splice acceptor region" ;
+    sbol:displayId "MoMLV_env_splice_acceptor_region" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MoMLV_env_splice_acceptor_region_sequence ;
+    sbol:role so:0000164 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J02255> ;
+    skos:altLabel "MLV pol region",
+        "MoMLV pol region",
+        "pol region",
+        "pol region containing splice acceptor" ;
+    cat:category "intron" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:MoMLV_env_splice_acceptor_region_claim_conditional_intron,
+        part:MoMLV_env_splice_acceptor_region_claim_env_splice_acceptor,
+        part:MoMLV_env_splice_acceptor_region_claim_mfg_vectors ;
+    cat:host "mammalian" ;
+    cat:slug "MoMLV_env_splice_acceptor_region" ;
+    cat:sourceAccession "GenBank:J02255" .
+
+part:MoMLV_gag_5_region a sbol:Component ;
+    rdfs:label "MoMLV gag 5' region" ;
+    dcterms:description "Gag part of the MoMLV extended packaging signal (psi+): MoMLV J02255 624-1040, the codon after the gag start codon (621-623) to the NarI site GGCGCC at 1035-1040; covers the matrix (p15) coding region and the start of p12. Vectors place it downstream of a MoMLV, MoMuSV or MESV packaging signal; vectors change the gag start codon just upstream (to the stop codon TAG in most, to CCG in the pCX series), so no Gag is made." ;
+    dcterms:references pubmed:3502707,
+        pubmed:6169994 ;
+    dcterms:title "MoMLV gag 5' region" ;
+    sbol:displayId "MoMLV_gag_5_region" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MoMLV_gag_5_region_sequence ;
+    sbol:role so:0000715 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J02255> ;
+    skos:altLabel "MLV gag (truncated)",
+        "MMLV gag (truncated)",
+        "MoMLV gag (truncated)",
+        "gag (truncated)",
+        "psi+ gag region" ;
+    cat:category "viral" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:MoMLV_gag_5_region_claim_boundary,
+        part:MoMLV_gag_5_region_claim_mature_peptide,
+        part:MoMLV_gag_5_region_claim_packaging ;
+    cat:host "mammalian" ;
+    cat:slug "MoMLV_gag_5_region" ;
+    cat:sourceAccession "GenBank:J02255" .
 
 part:MoMLV_psi a sbol:Component ;
     rdfs:label "MoMLV psi" ;
@@ -4252,6 +4364,32 @@ part:RepC_RSF1010 a sbol:Component ;
     cat:slug "RepC_RSF1010" ;
     cat:sourceAccession "NCBI:CAQ77177.1" .
 
+part:RiboJ a sbol:Component ;
+    rdfs:label "RiboJ" ;
+    dcterms:description "Ribozyme-based insulator of Lou et al. 2012: the sTRSV hammerhead ribozyme (3-52, the 50-nt sTRSV sequence) and a 23-nt hairpin (53-75) immediately downstream. The ribozyme cleaves its own transcript, removing the RNA upstream of the cleavage site." ;
+    dcterms:references pubmed:23034349 ;
+    dcterms:title "RiboJ" ;
+    sbol:displayId "RiboJ" ;
+    sbol:hasFeature part:RiboJ_feature_0,
+        part:RiboJ_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:RiboJ_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KM234313> ;
+    skos:altLabel "RiboJ insulator",
+        "RiboJ ribozyme insulator" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:RiboJ_claim_cleavage_needed,
+        part:RiboJ_claim_composition,
+        part:RiboJ_claim_insulation ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "RiboJ" ;
+    cat:sourceAccession "GenBank:KM234313" .
+
 part:SCMV_IE94_promoter a sbol:Component ;
     rdfs:label "SCMV IE94 promoter" ;
     dcterms:description "Major immediate-early (IE94) enhancer-promoter of simian cytomegalovirus (African green monkey CMV, strain Colburn), up to its TATA box; a strong constitutive promoter in mammalian cells." ;
@@ -4670,6 +4808,29 @@ part:T2A a sbol:Component ;
         "s_cerevisiae" ;
     cat:slug "T2A" ;
     cat:sourceAccession "UniProt:Q6A561" .
+
+part:T3Te a sbol:Component ;
+    rdfs:label "T3Te" ;
+    dcterms:description "Bacteriophage T3 early terminator: GC-rich stem-loop followed by a U-rich tract; M35171 annotates the termination signal at 85-106. Related to T7Te (an AC added to the loop and a G-to-U change in the tail)." ;
+    dcterms:references pubmed:3323530 ;
+    dcterms:title "T3Te" ;
+    sbol:displayId "T3Te" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:T3Te_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M35171> ;
+    skos:altLabel "T3 early terminator",
+        "T3Te terminator",
+        "phage T3 early terminator" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:T3Te_claim_tau,
+        part:T3Te_claim_termination ;
+    cat:host "e_coli" ;
+    cat:slug "T3Te" ;
+    cat:sourceAccession "GenBank:M35171" .
 
 part:T7-Ocr a sbol:Component ;
     rdfs:label "T7-Ocr" ;
@@ -5925,6 +6086,36 @@ part:ccdB a sbol:Component ;
     cat:slug "ccdB" ;
     cat:sourceAccession "UniProt:P62554" .
 
+part:cer a sbol:Component ;
+    rdfs:label "cer" ;
+    dcterms:description "ColE1 cer in the form vectors carry. XerC and XerD bind the two halves of the recombination core; the accessory ArgR/PepA region upstream is needed for resolution of dimers but not for recombination itself." ;
+    dcterms:references pubmed:3149585,
+        pubmed:3294000,
+        pubmed:7770060,
+        pubmed:8402918 ;
+    dcterms:title "cer" ;
+    sbol:displayId "cer" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cer_sequence ;
+    sbol:role so:0000342 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AY753576> ;
+    skos:altLabel "ColE1 cer",
+        "ColE1 multimer resolution site",
+        "cer region",
+        "cer site" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:cer_claim_argR,
+        part:cer_claim_left_boundary,
+        part:cer_claim_multimer_resolution,
+        part:cer_claim_proteins,
+        part:cer_claim_xer_halves ;
+    cat:host "e_coli" ;
+    cat:slug "cer" ;
+    cat:sourceAccession "GenBank:AY753576" .
+
 part:dCas9 a sbol:Component ;
     rdfs:label "dCas9" ;
     dcterms:references pubmed:25806970 ;
@@ -6288,6 +6479,28 @@ part:hU6_pX330 a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "hU6_pX330" .
+
+part:his_operon_terminator a sbol:Component ;
+    rdfs:label "his operon terminator" ;
+    dcterms:description "E. coli his operon terminator in the vector form: GC-rich stem-loop and U-rich tail; the E. coli K-12 chromosome (U00096 2097261-2097320) has AC after the A run at 13-14 that this form lacks." ;
+    dcterms:references pubmed:3062174 ;
+    dcterms:title "his operon terminator" ;
+    sbol:displayId "his_operon_terminator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:his_operon_terminator_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/GU933126> ;
+    skos:altLabel "E. coli his operon terminator",
+        "his terminator" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:his_operon_terminator_claim_origin,
+        part:his_operon_terminator_claim_vector_form ;
+    cat:host "e_coli" ;
+    cat:slug "his_operon_terminator" ;
+    cat:sourceAccession "GenBank:GU933126" .
 
 part:hsp70_minimal_promoter a sbol:Component ;
     rdfs:label "hsp70 minimal promoter" ;
@@ -7064,6 +7277,32 @@ part:miR-30a_5_flank a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "miR-30a_5_flank" ;
     cat:sourceAccession "GenBank:HQ456314" .
+
+part:miR-30a_loop a sbol:Component ;
+    rdfs:label "miR-30a loop" ;
+    dcterms:description "Terminal loop of pre-miR-30a (human genome clone AL035467 154848-154862). shRNAmir designs flank it with TA...TA, which pair and extend the stem, where the native hairpin has CU...GG; the 15 loop bases are the same in both." ;
+    dcterms:references pubmed:12086629,
+        pubmed:15565168,
+        pubmed:16200065 ;
+    dcterms:title "miR-30a loop" ;
+    sbol:displayId "miR-30a_loop" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:miR-30a_loop_sequence ;
+    sbol:role so:0001246 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AL035467> ;
+    skos:altLabel "miR-30 loop",
+        "mir-30 loop",
+        "pre-miR-30a terminal loop" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:miR-30a_loop_claim_designed_mirna,
+        part:miR-30a_loop_claim_drosha_loop,
+        part:miR-30a_loop_claim_shrnamir ;
+    cat:host "mammalian" ;
+    cat:slug "miR-30a_loop" ;
+    cat:sourceAccession "GenBank:AL035467" .
 
 part:minP a sbol:Component ;
     rdfs:label "minP" ;
@@ -8100,6 +8339,28 @@ part:rrnBT2_28 a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "rrnBT2_28" ;
     cat:sourceAccession "GenBank:J01695" .
+
+part:rrnC_terminator a sbol:Component ;
+    rdfs:label "rrnC terminator" ;
+    dcterms:description "Terminator of the E. coli rrnC operon: the 44 bp right after the tRNA-Trp gene (V00349 334-377; U00096 3947033-3947076), a GC-rich stem-loop followed by a run of eight T, where in vitro transcription stops." ;
+    dcterms:references pubmed:115888 ;
+    dcterms:title "rrnC terminator" ;
+    sbol:displayId "rrnC_terminator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:rrnC_terminator_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/V00349> ;
+    skos:altLabel "E. coli rrnC terminator",
+        "bacterial terminator",
+        "rrnC distal terminator" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:rrnC_terminator_claim_termination_site ;
+    cat:host "e_coli" ;
+    cat:slug "rrnC_terminator" ;
+    cat:sourceAccession "GenBank:V00349" .
 
 part:rrnG_terminator a sbol:Component ;
     rdfs:label "rrnG terminator" ;
@@ -13724,6 +13985,102 @@ part:Gateway_attB2_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Gateway_attB3 a sbol:Component ;
+    rdfs:label "Gateway attB3" ;
+    dcterms:description "Gateway attB3 in the form of MultiSite expression clones, CAACTATGTATAATAAAGTTG, with A at position 6; the attB3 written into PCR primer tails, and the copy inside attL3/attR3 sites of some vectors, have T there (CAACTTTGTATAATAAAGTTG)." ;
+    dcterms:references pubmed:11076863,
+        pubmed:15489333 ;
+    dcterms:title "Gateway attB3" ;
+    sbol:displayId "Gateway_attB3" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attB3_sequence ;
+    sbol:role so:0000943 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/HQ699533> ;
+    skos:altLabel "Gateway_attB3",
+        "MultiSite Gateway attB3",
+        "attB3" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Gateway_attB3_claim_multisite ;
+    cat:host "in_vitro" ;
+    cat:slug "Gateway_attB3" ;
+    cat:sourceAccession "GenBank:HQ699533" .
+
+part:Gateway_attB3_claim_multisite a cat:FunctionalClaim ;
+    rdfs:label "attB3 is one of the additional Gateway specificities (MultiSite Gateway) that let several DNA segments be recombined into one vector in a set order and orientation; each specificity recombines only with its cognate site." ;
+    dcterms:references pubmed:15489333 ;
+    prov:wasDerivedFrom pubmed:15489333 ;
+    prov:wasGeneratedBy part:Gateway_attB3_claim_multisite_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"specificity\": \"3\", \"system\": \"MultiSite Gateway\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "By using an expanded repertoire of recombination sites with unique specificities, we have extended the technology to enable the high-efficiency in vitro assembly and concerted cloning of multiple DNA segments into a vector backbone in a predefined order, orientation, and reading frame." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:Gateway_attB3_claim_multisite_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Gateway_attB3_sequence a sbol:Sequence ;
+    sbol:displayId "Gateway_attB3_sequence" ;
+    sbol:elements "CAACTATGTATAATAAAGTTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Gateway_attB4 a sbol:Component ;
+    rdfs:label "Gateway attB4" ;
+    dcterms:description "Gateway attB4 core, the imperfect inverted repeat CAACTTTGTATAGAAAAGTTG. The same 21 bp lie inside the attP4 and attR4 sites of MultiSite vectors. A less common form starts CCAC instead of CAAC." ;
+    dcterms:references pubmed:11076863,
+        pubmed:15489333 ;
+    dcterms:title "Gateway attB4" ;
+    sbol:displayId "Gateway_attB4" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attB4_sequence ;
+    sbol:role so:0000943 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/HQ699536> ;
+    skos:altLabel "Gateway_attB4",
+        "MultiSite Gateway attB4",
+        "attB4" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Gateway_attB4_claim_multisite ;
+    cat:host "in_vitro" ;
+    cat:slug "Gateway_attB4" ;
+    cat:sourceAccession "GenBank:HQ699536" .
+
+part:Gateway_attB4_claim_multisite a cat:FunctionalClaim ;
+    rdfs:label "attB4 is one of the additional Gateway specificities (MultiSite Gateway) that let several DNA segments be recombined into one vector in a set order and orientation; each specificity recombines only with its cognate site." ;
+    dcterms:references pubmed:15489333 ;
+    prov:wasDerivedFrom pubmed:15489333 ;
+    prov:wasGeneratedBy part:Gateway_attB4_claim_multisite_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"specificity\": \"4\", \"system\": \"MultiSite Gateway\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "By using an expanded repertoire of recombination sites with unique specificities, we have extended the technology to enable the high-efficiency in vitro assembly and concerted cloning of multiple DNA segments into a vector backbone in a predefined order, orientation, and reading frame." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:Gateway_attB4_claim_multisite_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Gateway_attB4_sequence a sbol:Sequence ;
+    sbol:displayId "Gateway_attB4_sequence" ;
+    sbol:elements "CAACTTTGTATAGAAAAGTTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Gateway_attL1 a sbol:Component ;
     rdfs:label "Gateway attL1" ;
     dcterms:description "Gateway recombinational-cloning attL site, specificity 1; 100 bp entry-clone site. Positions 2-93 are attP1 positions 1-92 (the P' arm with its arm-type Int and IHF sites, and the common core), and positions 81-100 are attB1 positions 6-25. LR recombination (lambda Int + IHF + Xis) with attR1 gives attB1 + attP1. The Gateway inventors' patent listing (JP 2002537790 SEQ 7) gives attL1 over the same 100 bp with A at position 55 (GATAAG, as in attP2 and lambda attP), a rarer form." ;
@@ -16721,6 +17078,102 @@ part:I-SceI_site_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:IS1_claim_structure a cat:FunctionalClaim ;
+    rdfs:label "IS1 is 768 bp with inverted repeats of about 30 bases at its two ends." ;
+    dcterms:references pubmed:273224 ;
+    prov:wasDerivedFrom pubmed:273224 ;
+    prov:wasGeneratedBy part:IS1_claim_structure_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{\"length_bp\": 768, \"terminal_inverted_repeats_bp\": \"about 30\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The nucleotide sequencing results demonstrate that IS1 contains 768 bases. About 30 bases at the ends of IS1 were found to be repeated in an inverted order." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:IS1_claim_structure_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:IS1_claim_transposase_frameshift a cat:FunctionalClaim ;
+    rdfs:label "The IS1 transposase (InsAB') is made by -1 translational frameshifting in the run of six A at IS1 305-315, where the insA and B'-insB frames overlap." ;
+    dcterms:references pubmed:1334529 ;
+    prov:wasDerivedFrom pubmed:1334529 ;
+    prov:wasGeneratedBy part:IS1_claim_transposase_frameshift_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"frameshift\": \"-1\", \"site\": \"TTAAAAAACTC, 305-315\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Previous genetic analyses indicated that translational frameshifting in the--1 direction occurs within the run of six adenines in the sequence 5'-TTAAAAAACTC-3' at nucleotide positions 305-315 in IS 1, where the two out-of-phase reading frames insA and B'-insB overlap, to produce transposase" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:IS1_claim_transposase_frameshift_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:IS1_claim_types a cat:FunctionalClaim ;
+    rdfs:label "E. coli K-12 carries six IS1 copies of four sequence types; this part is the IS1A type (identical to IS1E)." ;
+    dcterms:references pubmed:1849492 ;
+    prov:wasDerivedFrom pubmed:1849492 ;
+    prov:wasGeneratedBy part:IS1_claim_types_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"type\": \"IS1A\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The Escherichia coli K-12 chromosome contains six copies of insertion element IS1 at loci is1A-is1F. We determined their nucleotide (nt) sequences and found that they were classified into four types." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:IS1_claim_types_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:IS1_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1849492 ;
+    dcterms:title "IS1 IRL" ;
+    sbol:displayId "IS1_feature_0" ;
+    sbol:hasLocation part:IS1_feature_0_range ;
+    sbol:role so:0000294 .
+
+part:IS1_feature_0_range a sbol:Range ;
+    sbol:end 17 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS1_sequence ;
+    sbol:start 1 .
+
+part:IS1_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1849492 ;
+    dcterms:title "IS1 IRR" ;
+    sbol:displayId "IS1_feature_1" ;
+    sbol:hasLocation part:IS1_feature_1_range ;
+    sbol:role so:0000294 .
+
+part:IS1_feature_1_range a sbol:Range ;
+    sbol:end 768 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS1_sequence ;
+    sbol:start 752 .
+
+part:IS1_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1334529 ;
+    dcterms:title "insA/insB' frameshift site" ;
+    sbol:displayId "IS1_feature_2" ;
+    sbol:hasLocation part:IS1_feature_2_range ;
+    sbol:role so:0001210 .
+
+part:IS1_feature_2_range a sbol:Range ;
+    sbol:end 315 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS1_sequence ;
+    sbol:start 305 .
+
 part:Ig-kappa_leader_sequence a sbol:Sequence ;
     sbol:displayId "Ig-kappa_leader_sequence" ;
     sbol:elements "METDTLLLWVLLLWVPGSTG" ;
@@ -18027,6 +18480,50 @@ part:MESV_psi_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:MS2_stem_loop_claim_c_variant_affinity a cat:FunctionalClaim ;
+    rdfs:label "The C variant of the operator hairpin binds coat protein with a binding constant about 50 times higher than the wild-type hairpin." ;
+    dcterms:references pubmed:3697094 ;
+    prov:wasDerivedFrom pubmed:3697094 ;
+    prov:wasGeneratedBy part:MS2_stem_loop_claim_c_variant_affinity_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "binding_affinity" ;
+    cat:claimValue "{\"fold_over_wild_type\": 50, \"partner\": \"MS2/R17 coat protein\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The introduction of a cytidine in place of one of the two single stranded uridines in the R17 replicase translational operator results in a much tighter binding to R17 coat protein. The complex containing the variant RNA is stable to gel electrophoresis and has a binding constant about 50 times greater than the one with wild type RNA." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:MS2_stem_loop_claim_c_variant_affinity_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:MS2_stem_loop_claim_rna_imaging a cat:FunctionalClaim ;
+    rdfs:label "Reporter mRNAs carrying MS2 binding sites can be followed in living cells with a GFP-MS2 coat protein fusion." ;
+    dcterms:references pubmed:9809065 ;
+    prov:wasDerivedFrom pubmed:9809065 ;
+    prov:wasGeneratedBy part:MS2_stem_loop_claim_rna_imaging_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"application\": \"live-cell RNA imaging\", \"partner\": \"MS2 coat protein-GFP\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "To visualize real time localization of the mRNA in living yeast cells, green fluorescent protein (GFP) was fused to the RNA-binding protein MS2 to follow a reporter mRNA containing MS2-binding sites." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:MS2_stem_loop_claim_rna_imaging_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:MS2_stem_loop_sequence a sbol:Sequence ;
+    sbol:displayId "MS2_stem_loop_sequence" ;
+    sbol:elements "ACATGAGGATCACCCATGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:MSCV_5prime_LTR_MoMLV_U5_sequence a sbol:Sequence ;
     sbol:displayId "MSCV_5prime_LTR_MoMLV_U5_sequence" ;
     sbol:elements "AATGAAAGACCCCACCTGTAGGTTTGGCAAGCTAGCTTAAGTAACGCCATTTTGCAAGGCATGGAAAATACATAACTGAGAATAGAGAAGTTCAGATCAAGGTTAGGAACAGAGAGACAGCAGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGATGGTCCCCAGATGCGGTCCCGCCCTCAGCAGTTTCTAGAGAACCATCAGATGTTTCCAGGGTGCCCCAAGGACCTGAAATGACCCTGTGCCTTATTTGAACTAACCAATCAGTTCGCTTCTCGCTTCTGTTCGCGCGCTTCTGCTCCCCGAGCTCAATAAAAGAGCCCACAACCCCTCACTCGGCGCGCCAGTCCTCCGATAGACTGCGTCGCCCGGGTACCCGTGTATCCAATAAACCCTCTTGCAGTTGCATCCGACTTGTGGTCTCGCTGTTCCTTGGGAGGGTCTCCTCTGAGTGATTGACTACCCGTCAGCGGGGGTCTTTCAT" ;
@@ -18042,6 +18539,128 @@ part:MSCV_5prime_LTR_sequence a sbol:Sequence ;
 part:MoMLV_LTR_sequence a sbol:Sequence ;
     sbol:displayId "MoMLV_LTR_sequence" ;
     sbol:elements "AATGAAAGACCCCACCTGTAGGTTTGGCAAGCTAGCTTAAGTAACGCCATTTTGCAAGGCATGGAAAAATACATAACTGAGAATAGAGAAGTTCAGATCAAGGTCAGGAACAGATGGAACAGCTGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGATGGAACAGCTGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGATGGTCCCCAGATGCGGTCCAGCCCTCAGCAGTTTCTAGAGAACCATCAGATGTTTCCAGGGTGCCCCAAGGACCTGAAATGACCCTGTGCCTTATTTGAACTAACCAATCAGTTCGCTTCTCGCTTCTGTTCGCGCGCTTCTGCTCCCCGAGCTCAATAAAAGAGCCCACAACCCCTCACTCGGGGCGCCAGTCCTCCGATTGACTGAGTCGCCCGGGTACCCGTGTATCCAATAAACCCTCTTGCAGTTGCATCCGACTTGTGGTCTCGCTGTTCCTTGGGAGGGTCTCCTCTGAGTGATTGACTACCCGTCAGCGGGGGTCTTTCATT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:MoMLV_env_splice_acceptor_region_claim_conditional_intron a cat:FunctionalClaim ;
+    rdfs:label "Placed after the packaging signal, the env splice acceptor pairs with the viral splice donor to make an intron in the vector RNA (the MFG design), which improves transgene expression." ;
+    dcterms:references pubmed:21994751 ;
+    prov:wasDerivedFrom pubmed:21994751 ;
+    prov:wasGeneratedBy part:MoMLV_env_splice_acceptor_region_claim_conditional_intron_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"design\": \"MFG / SFG\", \"effect\": \"intron in the leader improves transgene expression\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "In the leader region, the natural splice donor (located at the foot of a large R-U5 loop secondary structure) together with the env splice acceptor placed after the packaging signal ψ can be exploited to create a conditional intron (which is transferred into target cells because of the presence of ψ) as originally proposed by Mulligan, Miller and colleagues in the MFG and LN vector designs. It could be demonstrated that presence of an intronic sequence in the leader region had a beneficial effect on transgene expression, probably because introns can facilitate mRNA export and translatability of the retroviral RNA in target cells." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "The Early and Late Phase of the Gammaretroviral Life Cycle" .
+
+part:MoMLV_env_splice_acceptor_region_claim_conditional_intron_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "secondary" ;
+    cat:method "ai-extraction" .
+
+part:MoMLV_env_splice_acceptor_region_claim_env_splice_acceptor a cat:FunctionalClaim ;
+    rdfs:label "In MoMLV the env reading frame is expressed from a spliced mRNA whose splice acceptor lies in pol, the region this part carries." ;
+    dcterms:references pubmed:21994751 ;
+    prov:wasDerivedFrom pubmed:21994751 ;
+    prov:wasGeneratedBy part:MoMLV_env_splice_acceptor_region_claim_env_splice_acceptor_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"element\": \"env splice acceptor\", \"location\": \"3' end of pol\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Downstream of the gag/pol coding region the env (encoding the viral glycoproteins) reading frame is found, whose expression is enabled by a splice acceptor located in pol." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "The Retroviral Genome and Particle Organization" .
+
+part:MoMLV_env_splice_acceptor_region_claim_env_splice_acceptor_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "secondary" ;
+    cat:method "ai-extraction" .
+
+part:MoMLV_env_splice_acceptor_region_claim_mfg_vectors a cat:FunctionalClaim ;
+    rdfs:label "Used in the MFG family of LTR-driven retroviral vectors, which gave long-term transgene expression in most haematopoietic lineages of transplanted mice." ;
+    dcterms:references pubmed:7624312 ;
+    prov:wasDerivedFrom pubmed:7624312 ;
+    prov:wasGeneratedBy part:MoMLV_env_splice_acceptor_region_claim_mfg_vectors_provenance ;
+    cat:analysisStatus "sources-pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"vector\": \"MFG\"}" ;
+    cat:confidence "low" ;
+    cat:crossChecked false ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:usefulness "medium" .
+
+part:MoMLV_env_splice_acceptor_region_claim_mfg_vectors_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:MoMLV_env_splice_acceptor_region_sequence a sbol:Sequence ;
+    sbol:displayId "MoMLV_env_splice_acceptor_region_sequence" ;
+    sbol:elements "CCATATGAGATCTTATATGGGGCACCCCCGCCCCTTGTAAACTTCCCTGACCCTGACATGACAAGAGTTACTAACAGCCCCTCTCTCCAAGCTCACTTACAGGCTCTCTACTTAGTCCAGCACGAAGTCTGGAGACCTCTGGCGGCAGCCTACCAAGAACAACTGGACCGACCGGTGGTACCTCACCCTTACCGAGTCGGCGACACAGTGTGGGTCCGCCGACACCAGACTAAGAACCTAGAACCTCGCTGGAAAGGACCTTACACAGTCCTGCTGACCACCCCCACCGCCCTCAAAGTAGACGGCATCGCAGCTTGGATACACGCCGCCCACGTGAAGGCTGCCGACCCCGGGGGTGGACCATCCTCTAGACTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:MoMLV_gag_5_region_claim_boundary a cat:FunctionalClaim ;
+    rdfs:label "The 3' end at the NarI site (J02255 1035-1040) is the cloning end the vectors share, not a mapped limit of the packaging signal." ;
+    dcterms:references pubmed:3502707 ;
+    prov:wasDerivedFrom pubmed:3502707 ;
+    prov:wasGeneratedBy part:MoMLV_gag_5_region_claim_boundary_provenance ;
+    cat:analysisStatus "sources-pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"end\": \"NarI GGCGCC, J02255 1035-1040\"}" ;
+    cat:confidence "low" ;
+    cat:crossChecked false ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:usefulness "medium" .
+
+part:MoMLV_gag_5_region_claim_boundary_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:MoMLV_gag_5_region_claim_mature_peptide a cat:FunctionalClaim ;
+    rdfs:label "The region starts at the first codon of the matrix protein p15 (J02255 624, right after the gag start codon at 621-623) and covers p15 (624-1013) and the first 27 bp of p12." ;
+    dcterms:references <https://www.ncbi.nlm.nih.gov/nuccore/J02255> ;
+    prov:wasDerivedFrom <https://www.ncbi.nlm.nih.gov/nuccore/J02255> ;
+    prov:wasGeneratedBy part:MoMLV_gag_5_region_claim_mature_peptide_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"p15_MA\": \"J02255 624-1013\", \"start\": \"J02255 624\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuoteFrom "primary" .
+
+part:MoMLV_gag_5_region_claim_mature_peptide_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:MoMLV_gag_5_region_claim_packaging a cat:FunctionalClaim ;
+    rdfs:label "Gag sequences downstream of the MoMLV packaging signal raise vector titer by making packaging of the vector RNA more efficient, independent of Gag protein synthesis: the packaging signal extends into gag." ;
+    dcterms:references pubmed:3502707 ;
+    prov:wasDerivedFrom pubmed:3502707 ;
+    prov:wasGeneratedBy part:MoMLV_gag_5_region_claim_packaging_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"basis\": \"RNA packaging, not protein synthesis\", \"effect\": \"increased titer\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "However, inclusion of a portion of the gag region from Moloney murine leukemia virus markedly increases the titer of virus derived from these vectors. We determined that this effect was due to more efficient packaging of the vector RNA into particles and did not depend on protein synthesis from the gag region. We conclude that the retrovirus packaging signal extends into the gag region." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:MoMLV_gag_5_region_claim_packaging_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:MoMLV_gag_5_region_sequence a sbol:Sequence ;
+    sbol:displayId "MoMLV_gag_5_region_sequence" ;
+    sbol:elements "GGCCAGACTGTTACCACTCCCTTAAGTTTGACCTTAGGTCACTGGAAAGATGTCGAGCGGATCGCTCACAACCAGTCGGTAGATGTCAAGAAGAGACGTTGGGTTACCTTCTGCTCTGCAGAATGGCCAACCTTTAACGTCGGATGGCCGCGAGACGGCACCTTTAACCGAGACCTCATCACCCAGGTTAAGATCAAGGTCTTTTCACCTGGCCCGCATGGACACCCAGACCAGGTCCCCTACATCGTGACCTGGGAAGCCTTGGCTTTTGACCCCCCTCCCTGGGTCAAGCCCTTTGTACACCCTAAGCCTCCGCCTCCTCTTCCTCCATCCGCCCCGTCTCTCCCCCTTGAACCTCCTCGTTCGACCCCGCCTCGATCCTCCCTTTATCCAGCCCTCACTCCTTCTCTAGGCGCC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -21197,6 +21816,89 @@ part:RepC_feature_1_range a sbol:Range ;
     sbol:sequence part:RepC_sequence ;
     sbol:start 138 .
 
+part:RiboJ_claim_cleavage_needed a cat:FunctionalClaim ;
+    rdfs:label "Insulation depends on ribozyme cleavage: a cleavage-inactive RiboJ no longer makes transfer functions promoter-independent." ;
+    dcterms:references pubmed:23034349 ;
+    prov:wasDerivedFrom pubmed:23034349 ;
+    prov:wasGeneratedBy part:RiboJ_claim_cleavage_needed_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"requires\": \"ribozyme activity\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "However, when we inactivated the cleavage activity of RiboJ, the NOT gate’s transfer functions generated by pTAC and pBAD diverged again" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" .
+
+part:RiboJ_claim_cleavage_needed_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:RiboJ_claim_composition a cat:FunctionalClaim ;
+    rdfs:label "RiboJ is the sTRSV hammerhead ribozyme with a 23-nt hairpin immediately downstream; the ribozyme cleaves the mRNA at a defined residue, removing the promoter-derived 5' leader." ;
+    dcterms:references pubmed:23034349 ;
+    prov:wasDerivedFrom pubmed:23034349 ;
+    prov:wasGeneratedBy part:RiboJ_claim_composition_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"components\": [\"sTRSV ribozyme\", \"23-nt hairpin\"], \"length_bp\": 75}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "RiboJ comprises the sTRSV- ribozyme[26] with an additional 23-nt hairpin[18] immediately downstream to help expose the RBS[19]. We define the insulator part RiboJ as being the DNA sequence containing both the ribozyme and hairpin. sTRSV autocatalytically cleaved the mRNA at a defined residue, which had the effect of cleaving extraneous RNA leaders that arose from transcription from promoters with different start sites" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" .
+
+part:RiboJ_claim_composition_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:RiboJ_claim_insulation a cat:FunctionalClaim ;
+    rdfs:label "With RiboJ between promoter and gene, the CI-GFP:GFP expression ratio became nearly promoter-independent (pTAC 2.6 to 1.1, pBAD 0.3 to 1.2)." ;
+    dcterms:references pubmed:23034349 ;
+    prov:wasDerivedFrom pubmed:23034349 ;
+    prov:wasGeneratedBy part:RiboJ_claim_insulation_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"ratio_with\": {\"pBAD\": 1.2, \"pTAC\": 1.1}, \"ratio_without\": {\"pBAD\": 0.3, \"pTAC\": 2.6}}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceFigure "Fig 3b" ;
+    cat:sourceQuote "For each promoter, RiboJ collapsed these ratios to a single promoter-independent curve (Fig. 3b). The ratio generated by pTAC decreased from 2.6 to 1.1 and the ratio from pBAD increased from 0.3 to 1.2." ;
+    cat:sourceQuoteFrom "primary" .
+
+part:RiboJ_claim_insulation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:RiboJ_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:23034349 ;
+    dcterms:title "sTRSV hammerhead ribozyme" ;
+    sbol:displayId "RiboJ_feature_0" ;
+    sbol:hasLocation part:RiboJ_feature_0_range ;
+    sbol:role so:0000380 .
+
+part:RiboJ_feature_0_range a sbol:Range ;
+    sbol:end 52 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:RiboJ_sequence ;
+    sbol:start 3 .
+
+part:RiboJ_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:23034349 ;
+    dcterms:title "RiboJ hairpin" ;
+    sbol:displayId "RiboJ_feature_1" ;
+    sbol:hasLocation part:RiboJ_feature_1_range ;
+    sbol:role so:0000313 .
+
+part:RiboJ_feature_1_range a sbol:Range ;
+    sbol:end 75 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:RiboJ_sequence ;
+    sbol:start 53 .
+
 part:S-tag a sbol:Component ;
     rdfs:label "S-tag" ;
     dcterms:description "Residues 1-15 of mature bovine RNase A (UniProt P61823, precursor positions 27-41); binds S-protein with Kd ~10^-7 M to reconstitute RNase activity" ;
@@ -23909,6 +24611,50 @@ part:T2A_sequence a sbol:Sequence ;
     sbol:displayId "T2A_sequence" ;
     sbol:elements "EGRGSLLTCGDVEENPGP" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:T3Te_claim_tau a cat:FunctionalClaim ;
+    rdfs:label "In vitro, T3Te terminates efficiently only in the presence of E. coli tau factor." ;
+    dcterms:references pubmed:3323530 ;
+    prov:wasDerivedFrom pubmed:3323530 ;
+    prov:wasGeneratedBy part:T3Te_claim_tau_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"factor\": \"tau\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "However, T3Te becomes an efficient termination site in vitro in the presence of preparations of tau factor." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:T3Te_claim_tau_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:T3Te_claim_termination a cat:FunctionalClaim ;
+    rdfs:label "T3Te is a rho-independent terminator that is highly efficient in vivo but used poorly in vitro by purified E. coli RNA polymerase." ;
+    dcterms:references pubmed:3323530 ;
+    prov:wasDerivedFrom pubmed:3323530 ;
+    prov:wasGeneratedBy part:T3Te_claim_termination_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "termination_efficiency" ;
+    cat:claimValue "{\"in_vitro\": \"poor with RNA polymerase alone\", \"in_vivo\": \"highly efficient\", \"rho\": \"independent\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The nucleotide sequence of T3Te is identical with that of T7Te, with the exception of a single G to U substitution in the 3' tail of the terminated transcript, and addition of an AC to the loop in the terminator stem-loop, enlarging the loop to six residues. Previous studies of the properties of T3Te have shown that this site is rho independent and is highly efficient for termination in vivo, but is used poorly in vitro during transcription with purified Escherichia coli RNA polymerase." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:T3Te_claim_termination_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:T3Te_sequence a sbol:Sequence ;
+    sbol:displayId "T3Te_sequence" ;
+    sbol:elements "GGCTCACCTTCACGGGTGGGCCTTTCTTCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:T7-Ocr_sequence a sbol:Sequence ;
@@ -27006,6 +27752,107 @@ part:ccdB_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:cer_claim_argR a cat:FunctionalClaim ;
+    rdfs:label "ArgR binds cer DNA in the presence of arginine, which is required for cer recombination." ;
+    dcterms:references pubmed:3149585 ;
+    prov:wasDerivedFrom pubmed:3149585 ;
+    prov:wasGeneratedBy part:cer_claim_argR_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"cofactor\": \"arginine\", \"protein\": \"ArgR\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The argR protein binds to cer DNA both in vivo and in vitro in the presence of arginine." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:cer_claim_argR_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cer_claim_left_boundary a cat:FunctionalClaim ;
+    rdfs:label "The accessory (left-hand) region of cer is needed for dimer resolution: deletions of up to 60 bp there abolish resolution though the site still recombines, so a cer trimmed at that end will not resolve multimers." ;
+    dcterms:references pubmed:3294000 ;
+    prov:wasDerivedFrom pubmed:3294000 ;
+    prov:wasGeneratedBy part:cer_claim_left_boundary_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"region\": \"left-hand ~60 bp\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Exonuclease III-generated deletions have been used to define the left-hand boundary of the cer site. Deletions which have lost up to 60 bp adjacent to the boundary no longer mediate the conversion of plasmid dimers to monomers, but still recombine with a wild-type site." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:cer_claim_left_boundary_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cer_claim_multimer_resolution a cat:FunctionalClaim ;
+    rdfs:label "cer is a ColE1 recombination site that converts plasmid dimers to monomers; without it dimers and higher multimers accumulate and the plasmid becomes unstable." ;
+    dcterms:references pubmed:3294000 ;
+    prov:wasDerivedFrom pubmed:3294000 ;
+    prov:wasGeneratedBy part:cer_claim_multimer_resolution_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"function\": \"plasmid multimer resolution\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Plasmid ColE1 specifies a recombination site (cer) which participates in the conversion of plasmid dimers to monomers. The uncontrolled accumulation of dimers (and higher oligomeric forms) would otherwise lead to plasmid instability." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:cer_claim_multimer_resolution_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cer_claim_proteins a cat:FunctionalClaim ;
+    rdfs:label "cer is a 280 bp site acted on by four host proteins: the recombinases XerC and XerD and the accessory proteins ArgR and PepA." ;
+    dcterms:references pubmed:7770060 ;
+    prov:wasDerivedFrom pubmed:7770060 ;
+    prov:wasGeneratedBy part:cer_claim_proteins_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"accessory\": [\"ArgR\", \"PepA\"], \"length_bp\": 280, \"recombinases\": [\"XerC\", \"XerD\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "In the case of the Escherichia coli plasmid ColE1, the recombination site, cer, is a 280 bp DNA sequence which is acted on by the products of the argR, pepA, xerC and xerD genes." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:cer_claim_proteins_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cer_claim_xer_halves a cat:FunctionalClaim ;
+    rdfs:label "XerC and XerD bind separate halves of the recombination site and both act catalytically." ;
+    dcterms:references pubmed:8402918 ;
+    prov:wasDerivedFrom pubmed:8402918 ;
+    prov:wasGeneratedBy part:cer_claim_xer_halves_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "binding_affinity" ;
+    cat:claimValue "{\"XerC\": \"one half-site\", \"XerD\": \"other half-site\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The XerC and XerD proteins show 37% identity and bind to separate halves of the recombination site. Both proteins act catalytically in the recombination reaction." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:cer_claim_xer_halves_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cer_sequence a sbol:Sequence ;
+    sbol:displayId "cer_sequence" ;
+    sbol:elements "CCGGAAATACAGGAACGCACGCTGGATGGCCCTTCGCTGGGATGGTGAAACCATGAAAAATGGCAGCTTCAGTGGATTAAGTGGGGGTAATGTGGCCTGTACCCTCTGGTTGCATAGGTATTCATACGGTTAAAATTTATCAGGCGCGATTGCGGCAGTTTTTCGGGTGGTTTGTTGCCATTTTTACCTGTCTGCTGCCGTGATCGCGCTGAACGCGTTTTAGCGGTGCGTACAATTAAGGGATTATGGTAAATCCACTTACTGTCTGCCCTCGTAGCCATCGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:dCas9_feature_0 a sbol:SequenceFeature ;
     dcterms:title "HNH Cas9-type" ;
     sbol:displayId "dCas9_feature_0" ;
@@ -27660,6 +28507,48 @@ part:hU6_feature_2_range a sbol:Range ;
 part:hU6_pX330_sequence a sbol:Sequence ;
     sbol:displayId "hU6_pX330_sequence" ;
     sbol:elements "GAGGGCCTATTTCCCATGATTCCTTCATATTTGCATATACGATACAAGGCTGTTAGAGAGATAATTGGAATTAATTTGACTGTAAACACAAAGATATTAGTACAAAATACGTGACGTAGAAAGTAATAATTTCTTGGGTAGTTTGCAGTTTTAAAATTATGTTTTAAAATGGACTATCATATGCTTACCGTAACTTGAAAGTATTTCGATTTCTTGGCTTTATATATCTTGTGGAAAGGACGAAACACC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:his_operon_terminator_claim_origin a cat:FunctionalClaim ;
+    rdfs:label "The histidine operon ends in a rho-independent transcription terminator, which differs between E. coli and Salmonella." ;
+    dcterms:references pubmed:3062174 ;
+    prov:wasDerivedFrom pubmed:3062174 ;
+    prov:wasGeneratedBy part:his_operon_terminator_claim_origin_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"operon\": \"his\", \"organism\": \"Escherichia coli\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "A comparative analysis of the different transcriptional and translational control elements within the two operons reveals a remarkable preservation for most of them except for the intercistronic region between the first (hisG) and second (hisD) structural genes and for the rho-independent terminator of transcription at the end of the operon." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:his_operon_terminator_claim_origin_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:his_operon_terminator_claim_vector_form a cat:FunctionalClaim ;
+    rdfs:label "The vector form lacks two bases (AC) present after the A run of the E. coli K-12 chromosomal terminator; the stem-loop and U tract are unchanged." ;
+    dcterms:references <https://www.ncbi.nlm.nih.gov/nuccore/U00096> ;
+    prov:wasDerivedFrom <https://www.ncbi.nlm.nih.gov/nuccore/U00096> ;
+    prov:wasGeneratedBy part:his_operon_terminator_claim_vector_form_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"difference\": \"2-bp deletion (AC) before the stem\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuoteFrom "primary" .
+
+part:his_operon_terminator_claim_vector_form_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:his_operon_terminator_sequence a sbol:Sequence ;
+    sbol:displayId "his_operon_terminator_sequence" ;
+    sbol:elements "TCCGGCAAAAAAGGGCAAGGTGTCACCACCCTGCCCTTTTTCTTTAAAACCGAAAAGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -28785,6 +29674,69 @@ part:miR-30a_3_flank_sequence a sbol:Sequence ;
 part:miR-30a_5_flank_sequence a sbol:Sequence ;
     sbol:displayId "miR-30a_5_flank_sequence" ;
     sbol:elements "TTGAATGAGGCTTCAGTACTTTACAGAATCGTTGCCTGCACATCTTGGAAACACTTGCTGGGATTACTTCTTCAGGTTAACCCAACAGAAGGCTCGAGAAGGTATATTGCTGTTGACAGTGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:miR-30a_loop_claim_designed_mirna a cat:FunctionalClaim ;
+    rdfs:label "Designed microRNAs built on the miR-30 precursor, with its loop and flanks around a new stem, are excised in human cells and silence a complementary target." ;
+    dcterms:references pubmed:12086629 ;
+    prov:wasDerivedFrom pubmed:12086629 ;
+    prov:wasGeneratedBy part:miR-30a_loop_claim_designed_mirna_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"design\": \"artificial miR-30 precursor\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Similarly, designed miRNAs were also excised from transcripts encompassing artificial miRNA precursors and could inhibit the expression of mRNAs containing a complementary target site." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:miR-30a_loop_claim_designed_mirna_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:miR-30a_loop_claim_drosha_loop a cat:FunctionalClaim ;
+    rdfs:label "Drosha cleaves primary microRNA hairpins that carry a large (at least 10 nt) terminal loop, cutting about two helical turns into the stem from the loop junction; the 15-nt miR-30a loop meets this requirement." ;
+    dcterms:references pubmed:15565168 ;
+    prov:wasDerivedFrom pubmed:15565168 ;
+    prov:wasGeneratedBy part:miR-30a_loop_claim_drosha_loop_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"cleavage\": \"~2 helical turns from the loop\", \"requirement\": \"terminal loop >= 10 nt\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Here, we show that human Drosha selectively cleaves RNA hairpins bearing a large (>/=10 nucleotides) terminal loop. From the junction of the loop and the adjacent stem, Drosha then cleaves approximately two helical RNA turns into the stem to produce the precursor microRNA." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:miR-30a_loop_claim_drosha_loop_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:miR-30a_loop_claim_shrnamir a cat:FunctionalClaim ;
+    rdfs:label "Second-generation shRNA libraries use hairpins designed to mimic a natural primary microRNA transcript (the miR-30 shRNAmir design)." ;
+    dcterms:references pubmed:16200065 ;
+    prov:wasDerivedFrom pubmed:16200065 ;
+    prov:wasGeneratedBy part:miR-30a_loop_claim_shrnamir_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"design\": \"shRNAmir\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "These constructs include silencing triggers designed to mimic a natural microRNA primary transcript" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:miR-30a_loop_claim_shrnamir_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:miR-30a_loop_sequence a sbol:Sequence ;
+    sbol:displayId "miR-30a_loop_sequence" ;
+    sbol:elements "GTGAAGCCACAGATG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -30668,6 +31620,31 @@ part:rrnBT2_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:rrnC_terminator_claim_termination_site a cat:FunctionalClaim ;
+    rdfs:label "Transcription of rrnC terminates in vitro at a locus beginning 28 bp after the tRNA-Trp gene, inside the U-rich end of this part." ;
+    dcterms:references pubmed:115888 ;
+    prov:wasDerivedFrom pubmed:115888 ;
+    prov:wasGeneratedBy part:rrnC_terminator_claim_termination_site_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"assay\": \"in vitro transcription\", \"termination\": \"28 bp after tRNA-Trp\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "In vitro transcription of restriction endonuclease fragments containing the distal portion of rrnC indicates that termination of transcription occurs at a locus beginning 28 base pairs after the tRNATrp gene. The rrnC terminator shares several features with many other known sites of transcription termination in E. coli." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:rrnC_terminator_claim_termination_site_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:rrnC_terminator_sequence a sbol:Sequence ;
+    sbol:displayId "rrnC_terminator_sequence" ;
+    sbol:elements "GAAATCATCCTTAGCGAAAGCTAAGGATTTTTTTTATCTGAAAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:rrnG_terminator_sequence a sbol:Sequence ;
     sbol:displayId "rrnG_terminator_sequence" ;
     sbol:elements "GCATTGGCGCAGAAAAAAATGCCTGATGCGACGCTGCGCGTCTTATACTCCCACATATGCCAGATTCAGCAACGGATACGGCTTCCCCAACTTGCCCACTTCCATACGTGTCCTCCTTACCAGAAATTTATCCTTAA" ;
@@ -32189,6 +33166,12 @@ part:RepC_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:RiboJ_sequence a sbol:Sequence ;
+    sbol:displayId "RiboJ_sequence" ;
+    sbol:elements "GCTGTCACCGGATGTGCTTTCCGGTCTGATGAGTCCGTGAGGACGAAACAGCCTCTACAAATAATTTTGTTTAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Twin_Strep_tag_sequence a sbol:Sequence ;
     sbol:displayId "Twin_Strep_tag_sequence" ;
     sbol:elements "SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK" ;
@@ -32288,6 +33271,12 @@ part:FRT_F5_sequence a sbol:Sequence ;
 part:HIV-1_R-U5_sequence a sbol:Sequence ;
     sbol:displayId "HIV-1_R-U5_sequence" ;
     sbol:elements "GGGTCTCTCTGGTTAGACCAGATCTGAGCCTGGGAGCTCTCTGGCTAACTAGGGAACCCACTGCTTAAGCCTCAATAAAGCTTGCCTTGAGTGCTTCAAGTAGTGTGTGCCCGTCTGTTGTGTGACTCTGGTAACTAGAGATCCCTCAGACCCTTTTAGTCAGTGTGGAAAATCTCTAGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:IS1_sequence a sbol:Sequence ;
+    sbol:displayId "IS1_sequence" ;
+    sbol:elements "GGTGATGCTGCCAACTTACTGATTTAGTGTATGATGGTGTTTTTGAGGTGCTCCAGTGGCTTCTGTTTCTATCAGCTGTCCCTCCTGTTCAGCTACTGACGGGGTGGTGCGTAACGGCAAAAGCACCGCCGGACATCAGCGCTATCTCTGCTCTCACTGCCGTAAAACATGGCAACTGCAGTTCACTTACACCGCTTCTCAACCCGGTACGCACCAGAAAATCATTGATATGGCCATGAATGGCGTTGGATGCCGGGCAACAGCCCGCATTATGGGCGTTGGCCTCAACACGATTTTACGTCACTTAAAAAACTCAGGCCGCAGTCGGTAACCTCGCGCATACAGCCGGGCAGTGACGTCATCGTCTGCGCGGAAATGGACGAACAGTGGGGCTATGTCGGGGCTAAATCGCGCCAGCGCTGGCTGTTTTACGCGTATGACAGTCTCCGGAAGACGGTTGTTGCGCACGTATTCGGTGAACGCACTATGGCGACGCTGGGGCGTCTTATGAGCCTGCTGTCACCCTTTGACGTGGTGATATGGATGACGGATGGCTGGCCGCTGTATGAATCCCGCCTGAAGGGAAAGCTGCACGTAATCAGCAAGCGATATACGCAGCGAATTGAGCGGCATAACCTGAATCTGAGGCAGCACCTGGCACGGCTGGGACGGAAGTCGCTGTCGTTCTCAAAATCGGTGGAGCTGCATGACAAAGTCATCGGGCATTATCTGAACATAAAACACTATCAATAAGTTGGAGTCATTACC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

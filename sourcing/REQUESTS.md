@@ -59,3 +59,7 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3943125 --doi 10.1016/0092-8674(86)90762-2`
 - [ ] **PMID 7528374 / doi:10.1093/nar/22.23.4953** — Determination of the optimal aligned spacing between the Shine-Dalgarno sequence and the translation initiation codon of Escherichia coli mRNAs — unblocks: placement — barrier: not-in-pmc
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 7528374 --doi 10.1093/nar/22.23.4953`
+- [ ] **PMID 3502707 / doi:10.1128/JVI.61.5.1639-1646.1987** — Evidence that the packaging signal of Moloney murine leukemia virus extends into the gag region — unblocks: MoMLV_gag_5_region/claim:boundary (which gag span the extended packaging signal needs) — barrier: not-in-pmc
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3502707 --doi 10.1128/JVI.61.5.1639-1646.1987`
+- [ ] **PMID 7624312 / doi:10.1073/pnas.92.15.6733** — Effects of retroviral vector design on expression of human adenosine deaminase in murine bone marrow transplant recipients engrafted with genetically modified cells — unblocks: MoMLV_env_splice_acceptor_region/claim:mfg_vectors — barrier: not-in-pmc
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 7624312 --doi 10.1073/pnas.92.15.6733`

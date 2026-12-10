@@ -176,6 +176,11 @@ SO_EXPLICIT: dict[str, str] = {
     "SO:0000421": "three_prime_terminal_inverted_repeat",
     "SO:0001979": "RNA_stability_element",
     "SO:0000684": "nuclease_sensitive_site",
+    # Checked on EBI OLS4 on 2026-12-10.
+    "SO:0000164": "three_prime_cis_splice_site",
+    "SO:0001246": "miRNA_loop",
+    "SO:0000380": "hammerhead_ribozyme",
+    "SO:0001210": "translational_frameshift",
     # Checked on EBI OLS4 on 2026-12-10: a 5' UTR part (the schema has no
     # 5'UTR key, so it is a misc_feature carrying this term).
     "SO:0000204": "five_prime_UTR",
