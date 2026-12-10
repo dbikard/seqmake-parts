@@ -23,6 +23,8 @@ collection:affinity-tags a sbol:Collection ;
         part:FLAG,
         part:GST,
         part:MBP,
+        part:MBP_Thr3_form,
+        part:Protein_C_tag,
         part:S-tag,
         part:SBP_tag,
         part:Strep_tag,
@@ -83,10 +85,12 @@ collection:epitope-tags a sbol:Collection ;
         part:FLAG,
         part:HA,
         part:Myc,
+        part:Protein_C_tag,
         part:Spot_tag,
         part:T7_tag,
         part:V5_tag,
-        part:VSVG_tag .
+        part:VSVG_tag,
+        part:Xpress_tag .
 
 collection:gateway-att-sites a sbol:Collection ;
     dcterms:description "The att recombination sites of the Gateway cloning system: engineered derivatives of the bacteriophage lambda att/Int system in which the central 7 bp overlap was altered to create two mutually orthogonal specificities (1 and 2). attB x attP (the BP reaction, lambda Int + IHF) gives attL + attR, and attL x attR (LR) regenerates attB + attP; using distinct specificities at the two ends of a fragment makes the reactions directional. attP1/attP2 are the ~232 bp donor-vector (pDONR) sites; attB1/attB2 are the 25 bp minimal sites added to a fragment by PCR primer tails; attL1/attL2 (100 bp) flank the insert of an entry clone and attR1/attR2 (125 bp) flank the cassette of a destination vector. Each attP is cross-linked to its cognate attB, and each attL to its cognate attR." ;
@@ -139,6 +143,7 @@ collection:solubility-tags a sbol:Collection ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:member part:GST,
         part:MBP,
+        part:MBP_Thr3_form,
         part:NusA,
         part:SUMO,
         part:Trx_tag .
@@ -676,6 +681,28 @@ part:CAG_promoter a sbol:Component ;
     cat:slug "CAG_promoter" ;
     cat:sourceAccession "GenBank:JQ994232" .
 
+part:CBh_hybrid_intron a sbol:Component ;
+    rdfs:label "CBh hybrid intron" ;
+    dcterms:description "Gray et al. 2011 built the CBh promoter (CMV enhancer, chicken beta-actin promoter and first exon, hybrid intron) by replacing the truncated SV40 intron of an 800 bp CBA promoter with a hybrid intron made of the chicken beta-actin 5' splice site region (their X00182 544-676, which includes the end of exon 1) and the 3' acceptor region of the MVM VP intron (NC_001510 2312-2403); in AAV vectors it supported expression in motor neurons that the SV40-intron form did not. This part is the intron itself: bases 1-43 are the start of chicken beta-actin intron 1 (as in the CAG promoter), bases 49-105 match the MVM VP intron (NC_001510 2312..2368), and the last 30 bases (GAGCACCTGCCTGAAATCACTTTTTTTCAG) differ from the MVM record there (TTTTACAGGCCTGAAATCACTTGGTTTTAG...), ending in a pyrimidine tract and the CAG of the 3' splice site. The 93 bp of chicken beta-actin exon 1 that vectors carry before it are part of the CAG and CBA promoter region, not of this part." ;
+    dcterms:references pubmed:21476867 ;
+    dcterms:title "CBh hybrid intron" ;
+    sbol:displayId "CBh_hybrid_intron" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CBh_hybrid_intron_sequence ;
+    sbol:role so:0000188 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KU341333> ;
+    skos:altLabel "CBA/MVM hybrid intron",
+        "CBh intron",
+        "chicken beta-actin/MVM hybrid intron",
+        "hybrid intron" ;
+    cat:category "intron" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "CBh_hybrid_intron" ;
+    cat:sourceAccession "GenBank:KU341333" .
+
 part:CEN6-ARS209 a sbol:Component ;
     rdfs:label "CEN6-ARS209" ;
     dcterms:references pubmed:2659436 ;
@@ -814,6 +841,32 @@ part:CMV_with_TSS a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "CMV_with_TSS" ;
     cat:sourceAccession "GenBank:K03104" .
+
+part:COX8_presequence a sbol:Component ;
+    rdfs:label "COX8 presequence" ;
+    dcterms:description "Residues 1-25 of the human COX8A precursor (UniProt P10176), annotated there as the mitochondrial transit peptide; it is removed on import. Rizzuto et al. cloned the human COX VIII cDNA (1989), fused its presequence in frame to aequorin to target the photoprotein to mitochondria (1992), and to GFP to label mitochondria in living cells (1995)." ;
+    dcterms:references pubmed:1322496,
+        pubmed:2543673,
+        pubmed:7552174 ;
+    dcterms:title "COX8 presequence" ;
+    sbol:displayId "COX8_presequence" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:COX8_presequence_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P10176> ;
+    skos:altLabel "COX VIII presequence",
+        "COX8 MTS",
+        "COX8 mitochondrial targeting sequence",
+        "COX8A presequence",
+        "MTS",
+        "mitochondrial targeting sequence" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "COX8_presequence" ;
+    cat:sourceAccession "UniProt:P10176" .
 
 part:CYC1_terminator a sbol:Component ;
     rdfs:label "CYC1 terminator" ;
@@ -1151,6 +1204,30 @@ part:DhfR a sbol:Component ;
         "e_coli" ;
     cat:slug "DhfR" ;
     cat:sourceAccession "UniProt:P00382" .
+
+part:Drosophila_BiP_signal_sequence a sbol:Component ;
+    rdfs:label "Drosophila BiP signal sequence" ;
+    dcterms:description "Residues 1-18 of the Drosophila ER chaperone BiP (Hsc70-3, Hsc3; UniProt P29844), annotated there as the signal peptide. Rubin et al. 1993 found HSC3 encodes an HSP70-family protein with a hydrophobic leader and a C-terminal KDEL retrieval signal, the marks of an ER-lumen protein. As a secretion leader it is placed directly before the mature protein in S2-cell expression vectors (for example with the metallothionein or actin 5C promoter; Prosise et al. 2004)." ;
+    dcterms:references pubmed:15555945,
+        pubmed:8514184 ;
+    dcterms:title "Drosophila BiP signal sequence" ;
+    sbol:displayId "Drosophila_BiP_signal_sequence" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Drosophila_BiP_signal_sequence_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P29844> ;
+    skos:altLabel "BiP secretion signal",
+        "BiP signal peptide",
+        "BiP signal sequence",
+        "Drosophila BiP signal peptide",
+        "Hsc70-3 signal peptide" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "Drosophila_BiP_signal_sequence" ;
+    cat:sourceAccession "UniProt:P29844" .
 
 part:DsRed2 a sbol:Component ;
     rdfs:label "DsRed2" ;
@@ -1731,6 +1808,33 @@ part:HIV-1_RRE a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "HIV-1_RRE" .
+
+part:HIV-1_Rev_NES a sbol:Component ;
+    rdfs:label "HIV-1 Rev NES" ;
+    dcterms:description "Leucine-rich nuclear export signal of the HIV-1 Rev protein, LQLPPLERLTL, residues 73-83 of Rev (UniProt P04618, which annotates the NES and XPO1 binding over 73-84). The Rev activation domain is a nuclear export signal: conjugated to BSA it is actively exported from the nucleus (Fischer et al. 1995), and Wen et al. 1995 name LQLPPLERLTL as an NES alongside the PKI NES (LALKLAGLDI). Recognised by the export receptor CRM1 (XPO1). Fused to fluorescent proteins and sensors to keep them in the cytoplasm." ;
+    dcterms:references pubmed:7543368,
+        pubmed:7634336 ;
+    dcterms:title "HIV-1 Rev NES" ;
+    sbol:displayId "HIV-1_Rev_NES" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:HIV-1_Rev_NES_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P04618> ;
+    skos:altLabel "HIV-1 Rev nuclear export signal",
+        "LQLPPLERLTL",
+        "NES",
+        "Rev NES",
+        "nuclear export signal" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect",
+        "mammalian",
+        "plants",
+        "s_cerevisiae" ;
+    cat:slug "HIV-1_Rev_NES" ;
+    cat:sourceAccession "UniProt:P04618" .
 
 part:HIV-1_SIN-18_LTR a sbol:Component ;
     rdfs:label "HIV-1 SIN-18 LTR" ;
@@ -3724,6 +3828,27 @@ part:SP6_promoter a sbol:Component ;
     cat:host "in_vitro" ;
     cat:slug "SP6_promoter" .
 
+part:SV40_16S_mini-intron a sbol:Component ;
+    rdfs:label "SV40 16S mini-intron" ;
+    dcterms:description "Bases 1-32 are the 5' end of the SV40 late 16S intron (J02400 527..558, from the GT of the 5' splice site), bases 33-43 a linker carrying a BamHI site (GGATCC), and bases 44-97 the 3' end of the same intron (J02400 1409..1462, ending at the AG of the 3' splice site before the VP1 region), so the intron keeps both splice sites but not the 850 nt between those segments. J02400 annotates the late 16S intron as 527..1462." ;
+    dcterms:references pubmed:7821789 ;
+    dcterms:title "SV40 16S mini-intron" ;
+    sbol:displayId "SV40_16S_mini-intron" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SV40_16S_mini-intron_sequence ;
+    sbol:role so:0000188 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/D13749> ;
+    skos:altLabel "SV40 16S splice donor/acceptor",
+        "SV40 intron",
+        "modified SV40 intron" ;
+    cat:category "intron" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "SV40_16S_mini-intron" ;
+    cat:sourceAccession "GenBank:D13749" .
+
 part:SV40_NLS a sbol:Component ;
     rdfs:label "SV40 NLS" ;
     dcterms:title "SV40 NLS" ;
@@ -4606,6 +4731,29 @@ part:WPRE a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "WPRE" ;
     cat:sourceAccession "GenBank:EF186078" .
+
+part:Xenopus_beta-globin_5_UTR a sbol:Component ;
+    rdfs:label "Xenopus beta-globin 5' UTR" ;
+    dcterms:description "43 bp of the 5' leader of the Xenopus laevis major adult beta-globin gene, ending 2 bp before its start codon (J00978 129..171; the beta-globin CDS starts at 174). Vectors for in-vitro transcription of capped mRNA place a coding sequence between this leader and the Xenopus beta-globin 3' UTR; Krieg and Melton 1984 showed that SP6-transcribed globin mRNA is translated efficiently in frog oocytes and wheat germ extracts." ;
+    dcterms:references pubmed:6207484,
+        pubmed:6305990 ;
+    dcterms:title "Xenopus beta-globin 5' UTR" ;
+    sbol:displayId "Xenopus_beta-globin_5_UTR" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Xenopus_beta-globin_5_UTR_sequence ;
+    sbol:role so:0000204 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J00978> ;
+    skos:altLabel "XBG 5' UTR",
+        "Xenopus globin 5' UTR",
+        "Xenopus globin 5'-UTR",
+        "Xenopus laevis beta-globin 5' UTR" ;
+    cat:category "translation" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "in_vitro" ;
+    cat:slug "Xenopus_beta-globin_5_UTR" ;
+    cat:sourceAccession "GenBank:J00978" .
 
 part:YFP a sbol:Component ;
     rdfs:label "YFP" ;
@@ -5494,6 +5642,52 @@ part:hU6_pX330 a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "hU6_pX330" .
+
+part:human_beta-globin_3_HS1_insulator a sbol:Component ;
+    rdfs:label "human beta-globin 3'HS1 insulator" ;
+    dcterms:description "Human 3'HS1-72, the 72 bp CTCF-binding fragment of 3'HS1, about 20 kb downstream of the human beta-globin gene, as given by Farrell et al. 2002: it binds CTCF in vitro and works as an insulator in enhancer-blocking assays. Its counterpart at the upstream end of the locus is the human beta-globin 5'HS5 insulator. The two are placed on either side of an expression cassette to shield it from neighbouring enhancers." ;
+    dcterms:references pubmed:11997516,
+        pubmed:8490185 ;
+    dcterms:title "human beta-globin 3'HS1 insulator" ;
+    sbol:displayId "human_beta-globin_3_HS1_insulator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:human_beta-globin_3_HS1_insulator_sequence ;
+    sbol:role so:0000627 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X54282> ;
+    skos:altLabel "3' beta-globin insulator",
+        "3'HS1-72",
+        "beta-globin 3'HS1 insulator",
+        "human 3'HS1 CTCF site" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "human_beta-globin_3_HS1_insulator" ;
+    cat:sourceAccession "GenBank:X54282" .
+
+part:human_beta-globin_5_HS5_insulator a sbol:Component ;
+    rdfs:label "human beta-globin 5'HS5 insulator" ;
+    dcterms:description "Human 5'HS5-72, the 72 bp CTCF-binding fragment of 5'HS5 at the upstream end of the human beta-globin locus, as given by Farrell et al. 2002: it binds CTCF in vitro and works as an insulator in enhancer-blocking assays, at a level that follows its CTCF-binding affinity. Its counterpart at the other end of the locus is the human beta-globin 3'HS1 insulator. The two are placed on either side of an expression cassette to shield it from neighbouring enhancers." ;
+    dcterms:references pubmed:11997516,
+        pubmed:8112598 ;
+    dcterms:title "human beta-globin 5'HS5 insulator" ;
+    sbol:displayId "human_beta-globin_5_HS5_insulator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:human_beta-globin_5_HS5_insulator_sequence ;
+    sbol:role so:0000627 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/L22754> ;
+    skos:altLabel "5' beta-globin insulator",
+        "5'HS5-72",
+        "beta-globin 5'HS5 insulator",
+        "human 5'HS5 CTCF site" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "human_beta-globin_5_HS5_insulator" ;
+    cat:sourceAccession "GenBank:L22754" .
 
 part:kanR_Tn5 a sbol:Component ;
     rdfs:label "aph(3')-IIa" ;
@@ -9698,6 +9892,12 @@ part:CBP_tag_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:CBh_hybrid_intron_sequence a sbol:Sequence ;
+    sbol:displayId "CBh_hybrid_intron_sequence" ;
+    sbol:elements "GTGAGCGGGCGGGACGGCCCTTCTCCTCCGGGCTGTAATTAGCTGAGCAAGAGGTAAGGGTTTAAGGGATGGTTGGTTGGTGGGGTATTAATGTTTAATTACCTGGAGCACCTGCCTGAAATCACTTTTTTTCAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:CEN6-ARS209_sequence a sbol:Sequence ;
     sbol:displayId "CEN6-ARS209_sequence" ;
     sbol:elements "CTTTTCATCACGTGCTATAAAAATAATTATAATTTAAATTTTTTAATATAAATATATAAATTAAAAATAGAAAGTAAAAAAAGAAATTAAAGAAAAAATAGTTTTTGTTTTCCGAAGATGTAAAAGACTCTAGGGGGATCGCCAACAAATACTACCTTTTATCTTGCTCTTCCTGCTCTCAGGTATTAATGCCGAATTGTTTCATCTTGTCTGTGTAGAAGACCACACACGAAAATCCTGTGATTTTACATTTTACTTATCGTTAATCGAATGTATATCTATTTAATCTGCTTTTCTTGTCTAATAAATATATATGTAAAGTACGCTTTTTGTTGAAATTTTTTAAACCTTTGTTTATTTTTTTTTCTTCATTCCGTAACTCTTCTACCTTCTTTATTTACTTTCTAAAATCCAAATACAAAACATAAAAATAAATAAACACAGAGTAAATTCCCAAATTATTCCATCATTAAAAGATACGAGGCGCGTGTAAGTTACAGGCAAGCGATC" ;
@@ -9883,6 +10083,12 @@ part:CMV_with_TSS_feature_4_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:CMV_with_TSS_sequence ;
     sbol:start 599 .
+
+part:COX8_presequence_sequence a sbol:Sequence ;
+    sbol:displayId "COX8_presequence_sequence" ;
+    sbol:elements "MSVLTPLLLRGLTGSARRLPVPRAK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:CYC1_terminator_sequence a sbol:Sequence ;
     sbol:displayId "CYC1_terminator_sequence" ;
@@ -10857,6 +11063,12 @@ part:DhfR_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:DhfR_sequence ;
     sbol:start 2 .
+
+part:Drosophila_BiP_signal_sequence_sequence a sbol:Sequence ;
+    sbol:displayId "Drosophila_BiP_signal_sequence_sequence" ;
+    sbol:elements "MKLCILLAVVAFVGLSLG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:DsRed2_sequence a sbol:Sequence ;
     sbol:displayId "DsRed2_sequence" ;
@@ -13482,6 +13694,12 @@ part:HIV-1_RRE_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:HIV-1_Rev_NES_sequence a sbol:Sequence ;
+    sbol:displayId "HIV-1_Rev_NES_sequence" ;
+    sbol:elements "LQLPPLERLTL" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:HIV-1_SIN-18_LTR_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:9811723 ;
     dcterms:title "U3 remnant" ;
@@ -15225,6 +15443,12 @@ part:MAS_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:MBP_Thr3_form_sequence a sbol:Sequence ;
+    sbol:displayId "MBP_Thr3_form_sequence" ;
+    sbol:elements "MKTEEGKLVIWINGDKGYNGLAEVGKKFEKDTGIKVTVEHPDKLEEKFPQVAATGDGPDIIFWAHDRFGGYAQSGLLAEITPDKAFQDKLYPFTWDAVRYNGKLIAYPIAVEALSLIYNKDLLPNPPKTWEEIPALDKELKAKGKSALMFNLQEPYFTWPLIAADGGYAFKYENGKYDIKDVGVDNAGAKAGLTFLVDLIKNKHMNADTDYSIAEAAFNKGETAMTINGPWAWSNIDTSKVNYGVTVLPTFKGQPSKPFVGVLSAGINAASPNKELAKEFLENYLLTDEGLEAVNKDKPLGAVALKSYEEELAKDPRIAATMENAQKGEIMPNIPQMSAFWYAVRTAVINAASGRQTVDEALKDAQT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:MBP_claim_affinity_purification a cat:FunctionalClaim ;
     rdfs:label "MBP binds amylose resin, enabling one-step affinity purification of fusions; bound protein is eluted with maltose" ;
     dcterms:references pubmed:2843437 ;
@@ -15396,17 +15620,11 @@ part:MBP_claim_tag_removal_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
-part:MBP_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "Signal" ;
-    sbol:displayId "MBP_feature_0" ;
-    sbol:hasLocation part:MBP_feature_0_range ;
-    sbol:role so:0000418 .
-
-part:MBP_feature_0_range a sbol:Range ;
-    sbol:end 26 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:MBP_sequence ;
-    sbol:start 1 .
+part:MBP_sequence a sbol:Sequence ;
+    sbol:displayId "MBP_sequence" ;
+    sbol:elements "MKIEEGKLVIWINGDKGYNGLAEVGKKFEKDTGIKVTVEHPDKLEEKFPQVAATGDGPDIIFWAHDRFGGYAQSGLLAEITPDKAFQDKLYPFTWDAVRYNGKLIAYPIAVEALSLIYNKDLLPNPPKTWEEIPALDKELKAKGKSALMFNLQEPYFTWPLIAADGGYAFKYENGKYDIKDVGVDNAGAKAGLTFLVDLIKNKHMNADTDYSIAEAAFNKGETAMTINGPWAWSNIDTSKVNYGVTVLPTFKGQPSKPFVGVLSAGINAASPNKELAKEFLENYLLTDEGLEAVNKDKPLGAVALKSYEEELAKDPRIAATMENAQKGEIMPNIPQMSAFWYAVRTAVINAASGRQTVDEALKDAQT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:MCS_pUC18_19_claim_origin a cat:FunctionalClaim ;
     rdfs:label "The SphI and KpnI sites of the polylinker were added to the M13mp10/11 lac cloning region by oligonucleotide-directed mutagenesis" ;
@@ -17435,6 +17653,12 @@ part:PphlF_interaction_PhlF_p_target a sbol:Participation ;
     sbol:participant part:PphlF_feature_2 ;
     sbol:role sbo:0000642 .
 
+part:Protein_C_tag_sequence a sbol:Sequence ;
+    sbol:displayId "Protein_C_tag_sequence" ;
+    sbol:elements "EDQVDPRLIDGK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Ptac a sbol:Component ;
     rdfs:label "Ptac" ;
     dcterms:description "Ptac is a synthetic sigma70 promoter combining the trp -35 with the lacUV5 -10 and operator, giving a strong, LacI/IPTG-inducible promoter for E. coli expression." ;
@@ -19255,6 +19479,12 @@ part:SUMO_sequence a sbol:Sequence ;
     sbol:displayId "SUMO_sequence" ;
     sbol:elements "MSDSEVNQEAKPEVKPEVKPETHINLKVSDGSSEIFFKIKKTTPLRRLMEAFAKRQGKEMDSLRFLYDGIRIQADQTPEDLDMEDNDIIEAHREQIGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SV40_16S_mini-intron_sequence a sbol:Sequence ;
+    sbol:displayId "SV40_16S_mini-intron_sequence" ;
+    sbol:elements "GTAAGTTTAGTCTTTTTGTCTTTTATTTCAGGTCCCGGATCCGGTGGTGGTGCAAATCAAAGAACTGCTCCTCAGTGGATGTTGCCTTTACTTCTAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:SV40_NLS_sequence a sbol:Sequence ;
@@ -23144,6 +23374,39 @@ part:WPRE_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Xenopus_beta-globin_5_UTR_sequence a sbol:Sequence ;
+    sbol:displayId "Xenopus_beta-globin_5_UTR_sequence" ;
+    sbol:elements "CTTGTTCTTTTTGCAGAAGCTCAGAATAAACGCTCAACTTTGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Xpress_tag a sbol:Component ;
+    rdfs:label "Xpress tag" ;
+    dcterms:description "Epitope tag DLYDDDDK (Asp-Leu-Tyr-Asp-Asp-Asp-Asp-Lys). In the fusion vectors that carry it the leader reads MRGSHHHHHHGMASMTGGQQMGR-DLYDDDDK-DP..., so a protein made from it carries a His6 tag, the T7 tag and the Xpress epitope, and enterokinase, which cleaves after the Lys of DDDDK, removes the leader. Detected with the anti-Xpress antibody (for example Kam and Exton 2002, PMID 11779179). It differs from the FLAG tag (DYKDDDDK) at its second and third residues." ;
+    dcterms:references pubmed:11779179,
+        pubmed:9591127 ;
+    dcterms:title "Xpress tag" ;
+    sbol:displayId "Xpress_tag" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Xpress_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "DLYDDDDK",
+        "Xpress epitope",
+        "Xpress(TM) epitope",
+        "Xpress(TM) tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "Xpress_tag" .
+
+part:Xpress_tag_sequence a sbol:Sequence ;
+    sbol:displayId "Xpress_tag_sequence" ;
+    sbol:elements "DLYDDDDK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:XylS_distal_site a sbol:Component ;
     rdfs:label "XylS distal site" ;
     dcterms:description "XylS distal site: the upstream of the two 15 bp XylS binding sites of the TOL plasmid Pm promoter, at -70/-56: box A (TGCA) and box B (GGATA) separated by 6 bp, the 5'-TGCA-N6-GGNTA-3' repeat that one XylS monomer binds. It lies 6 bp upstream of the proximal site; XylS binds the proximal site first (Domínguez-Cuevas et al. 2010)." ;
@@ -24901,6 +25164,18 @@ part:hU6_feature_2_range a sbol:Range ;
 part:hU6_pX330_sequence a sbol:Sequence ;
     sbol:displayId "hU6_pX330_sequence" ;
     sbol:elements "GAGGGCCTATTTCCCATGATTCCTTCATATTTGCATATACGATACAAGGCTGTTAGAGAGATAATTGGAATTAATTTGACTGTAAACACAAAGATATTAGTACAAAATACGTGACGTAGAAAGTAATAATTTCTTGGGTAGTTTGCAGTTTTAAAATTATGTTTTAAAATGGACTATCATATGCTTACCGTAACTTGAAAGTATTTCGATTTCTTGGCTTTATATATCTTGTGGAAAGGACGAAACACC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:human_beta-globin_3_HS1_insulator_sequence a sbol:Sequence ;
+    sbol:displayId "human_beta-globin_3_HS1_insulator_sequence" ;
+    sbol:elements "TAGGGAGGGAAGAAAGTTTGATGAACTACTTCTGACCCCTAGTGGTGTCCAGAAAAGACCATTAAAGGAATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:human_beta-globin_5_HS5_insulator_sequence a sbol:Sequence ;
+    sbol:displayId "human_beta-globin_5_HS5_insulator_sequence" ;
+    sbol:elements "CATCTTGGACCATTAGCTCCACAGGTATCTTCTTCCCTCTAGTGGTCATAACAGCAGCTTCAGCTACCTCTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -28762,7 +29037,7 @@ part:LPETG_tag_claim_natural_origin a cat:FunctionalClaim ;
 
 part:MBP a sbol:Component ;
     rdfs:label "MBP" ;
-    dcterms:description "Maltose/maltodextrin-binding periplasmic protein precursor (MalE / MBP), E. coli K12 malE; UniProt P0AEX9, 396 aa. As stored this is the full PRECURSOR: an N-terminal 26-aa signal peptide (aa 1-26) followed by the 370-aa mature protein (aa 27-396). Periplasmic maltose/maltodextrin transport component; widely re-purposed as an N-terminal fusion partner that strongly enhances soluble expression of its passenger and binds amylose resin (eluted with maltose) for affinity purification." ;
+    dcterms:description "Maltose-binding protein (MalE / MBP) of E. coli K12, in the form fusion vectors carry: Met, then residues 27-392 of the 396-aa malE precursor (UniProt P0AEX9), that is mature MalE residues 1-366. The precursor's 26-aa signal peptide is absent, so the fusion stays in the cytoplasm, and the mature protein's last four residues (RITK) are absent: in the pMAL vectors MBP ends ...KDAQT and runs into a linker (NSSSNNNNNNNNNNLGIEGR, ending in a Factor Xa site) before the passenger. Widely used as an N-terminal fusion partner that strongly enhances the soluble expression of its passengers and allows one-step affinity purification on amylose resin with maltose elution. A form with Thr in place of Ile3 is the part MBP (Thr3 form); the full precursor, which exports a fusion to the periplasm, is less common in vectors." ;
     dcterms:references pubmed:10452611,
         pubmed:15922084,
         pubmed:21125392,
@@ -28773,7 +29048,6 @@ part:MBP a sbol:Component ;
         pubmed:6088507 ;
     dcterms:title "MBP" ;
     sbol:displayId "MBP" ;
-    sbol:hasFeature part:MBP_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:MBP_sequence ;
     sbol:role so:0000316 ;
@@ -28799,11 +29073,24 @@ part:MBP a sbol:Component ;
     cat:slug "MBP" ;
     cat:sourceAccession "UniProt:P0AEX9" .
 
-part:MBP_sequence a sbol:Sequence ;
-    sbol:displayId "MBP_sequence" ;
-    sbol:elements "MKIKTGARILALSALTTMMFSASALAKIEEGKLVIWINGDKGYNGLAEVGKKFEKDTGIKVTVEHPDKLEEKFPQVAATGDGPDIIFWAHDRFGGYAQSGLLAEITPDKAFQDKLYPFTWDAVRYNGKLIAYPIAVEALSLIYNKDLLPNPPKTWEEIPALDKELKAKGKSALMFNLQEPYFTWPLIAADGGYAFKYENGKYDIKDVGVDNAGAKAGLTFLVDLIKNKHMNADTDYSIAEAAFNKGETAMTINGPWAWSNIDTSKVNYGVTVLPTFKGQPSKPFVGVLSAGINAASPNKELAKEFLENYLLTDEGLEAVNKDKPLGAVALKSYEEELAKDPRIAATMENAQKGEIMPNIPQMSAFWYAVRTAVINAASGRQTVDEALKDAQTRITK" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:MBP_Thr3_form a sbol:Component ;
+    rdfs:label "MBP (Thr3 form)" ;
+    dcterms:description "The MBP part (Met followed by mature MalE residues 1-366, without the signal peptide and the last four residues) with one substitution, Ile3Thr in the part's numbering (Ile28 of the malE precursor, UniProt P0AEX9; codon ATC to ACT), the third residue of mature MBP. The form is used as a solubility and amylose-affinity fusion partner like the main part." ;
+    dcterms:references pubmed:3073105,
+        pubmed:6088507 ;
+    dcterms:title "MBP (Thr3 form)" ;
+    sbol:displayId "MBP_Thr3_form" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MBP_Thr3_form_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0AEX9> ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "MBP_Thr3_form" ;
+    cat:sourceAccession "UniProt:P0AEX9" .
 
 part:PLtetO-1_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:2835082,
@@ -28899,6 +29186,29 @@ part:PphlF_feature_2 a sbol:SequenceFeature ;
 part:PphlF_sub_PhlF a sbol:SubComponent ;
     sbol:displayId "PphlF_sub_PhlF" ;
     sbol:instanceOf part:PhlF .
+
+part:Protein_C_tag a sbol:Component ;
+    rdfs:label "Protein C tag" ;
+    dcterms:description "Residues 205-216 of the human vitamin K-dependent protein C precursor (UniProt P04070), across the bond after Arg211 whose cleavage releases the activation peptide. HPC4 binds the region only with Ca2+ bound to both the antigen and the antibody; a synthetic peptide spanning the activation site binds HPC4 in a Ca2+-dependent way, and the epitope is lost once the activation peptide is released (Stearns et al. 1988)." ;
+    dcterms:references pubmed:2447082 ;
+    dcterms:title "Protein C tag" ;
+    sbol:displayId "Protein_C_tag" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Protein_C_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P04070> ;
+    skos:altLabel "EDQVDPRLIDGK",
+        "HPC4 epitope",
+        "HPC4 tag",
+        "PC tag",
+        "protein C epitope tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "Protein_C_tag" ;
+    cat:sourceAccession "UniProt:P04070" .
 
 part:Ptac_feature_3 a sbol:SequenceFeature ;
     dcterms:references pubmed:3069586,
