@@ -184,6 +184,8 @@ SO_EXPLICIT: dict[str, str] = {
     # Checked on EBI OLS4 on 2026-12-10: a 5' UTR part (the schema has no
     # 5'UTR key, so it is a misc_feature carrying this term).
     "SO:0000204": "five_prime_UTR",
+    # Checked on EBI OLS4 on 2026-12-10: a 3' UTR part (misc_feature, as for 5' UTRs).
+    "SO:0000205": "three_prime_UTR",
 }
 
 # The qualifiers that type a feature beyond its key (so_for reads them).

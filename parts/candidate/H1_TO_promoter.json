@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "slug": "H1_TO_promoter",
+  "locus": "H1_TO_promoter",
+  "id": "H1_TO_promoter",
+  "description": "Tetracycline-repressible H1 promoter (H1/TO): the 3' part of the human H1 RNA promoter with one tetO2 operator just upstream of the TATA box and a second just downstream of it, so that TetR blocks RNA polymerase III transcription of an shRNA until doxycycline is added.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "ATATTTGCATGTCGCTATGTGTTCTGGGAAATCACCATAAACGTGAAATCCCTATCAGTGATAGAGACTTATAAGTTCCCTATCAGTGATAGAGA",
+  "references": [
+    {
+      "authors": "van de Wetering M, Oving I, Muncan V, Pon Fong MT, Brantjes H, van Leenen D, Holstege FC, Brummelkamp TR, Agami R, Clevers H",
+      "title": "Specific inhibition of gene expression using a stably integrated, inducible small-interfering-RNA vector.",
+      "journal": "EMBO Rep. 2003;4(6):609-15",
+      "pubmed_id": "12776180",
+      "comment": "doi:10.1038/sj.embor.embor865"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 95,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "H1/TO promoter"
+        ],
+        "synonym": [
+          "H1-2O2 promoter",
+          "H1TO promoter",
+          "tet-inducible H1 promoter",
+          "H1/tetO promoter"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:KM519787"
+        ],
+        "note": [
+          "Tetracycline-repressible H1 promoter (H1/TO): the 3' part of the human H1 RNA promoter (its first 48 bp match the H1 promoter) with one tetO2 operator just upstream of the TATA box and a second just downstream of it, so that TetR blocks RNA polymerase III transcription of an shRNA until doxycycline is added. Doxycycline-regulated H1 promoters for inducible siRNA expression were described by van de Wetering et al. 2003; which deposit of that design this form matches is not checked."
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "component": [
+          "tetO2"
+        ],
+        "regulated_by": [
+          "TetR"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 69,
+      "end": 73,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "TATA box"
+        ],
+        "parent": [
+          "H1/TO promoter"
+        ],
+        "regulatory_class": [
+          "TATA_box"
+        ],
+        "note": [
+          "TATA box at the position of the H1 promoter's TATA box (X16612 345..348)."
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 48,
+      "end": 67,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tetO2"
+        ],
+        "parent": [
+          "H1/TO promoter"
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 76,
+      "end": 95,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tetO2"
+        ],
+        "parent": [
+          "H1/TO promoter"
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank KM519787 (cloning vector pH1TO-hEF1a-TetR-2A-TagBFP-2A-Bla; 2014) 4609..4703, identical over 95 bp, the oldest exact deposit found; also KM519788 and MH777596/MH777597."
+  },
+  "functional_claims": [
+    {
+      "id": "inducible",
+      "type": "regulation",
+      "label": "A doxycycline-regulated form of the H1 promoter allows inducible siRNA knockdown",
+      "value": {
+        "mode": "repressed by TetR, induced by doxycycline"
+      },
+      "confidence": "medium",
+      "source": {
+        "pmid": "12776180",
+        "doi": "10.1038/sj.embor.embor865",
+        "section": "Abstract",
+        "quote": "We have designed a doxycycline-regulated form of the H1 promoter of RNA polymerase III that allows the inducible knockdown of gene expression by small interfering RNAs (siRNAs).",
+        "quote_source": "primary"
+      },
+      "cross_checked": false,
+      "analysis_status": "pending",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "annotate-part",
+        "date": "2026-12-10"
+      }
+    }
+  ]
+}
