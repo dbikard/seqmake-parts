@@ -48,6 +48,7 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0000204": "translation",         # five_prime_UTR (translational leaders)
     "SO:0000205": "translation",         # three_prime_UTR (mRNA 3' UTRs)
     "SO:0000316": "cds",                 # CDS
+    "SO:0000704": "cds",                 # gene (a whole gene with its introns, e.g. mini-white)
     "SO:0000417": "protein_tag_domain",  # polypeptide_domain
     "SO:0000141": "terminator",          # terminator
     "SO:0000551": "terminator",          # polyA_signal_sequence
