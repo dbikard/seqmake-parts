@@ -93,6 +93,8 @@ ALLOW_ORF = {
     "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",
     "WPRE": "post-transcriptional RNA element whose sequence spans part of the "
             "woodchuck hepatitis virus X gene; used and typed as an RNA element",
+    "MtnA promoter": "Drosophila MtnA upstream region (AC008316); the stop-free frame on its "
+                     "minus strand is chance, not a coding sequence",
 }
 # Validated parts awaiting a deposit. Each was validated before a sourced record
 # was required: it cites the literature for its element but names no deposit that
