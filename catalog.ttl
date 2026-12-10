@@ -64,7 +64,6 @@ collection:conjugation-tags a sbol:Collection ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:member part:AviTag,
         part:LPETG_tag,
-        part:SNAP_tag,
         part:SNAPf,
         part:SnoopCatcher,
         part:SnoopTag,
@@ -2101,54 +2100,11 @@ part:FLuc a sbol:Component ;
     cat:slug "FLuc" ;
     cat:sourceAccession "UniProt:P08659" .
 
-part:FRB a sbol:Component ;
-    rdfs:label "FRB" ;
-    dcterms:description "Residues 2021-2113 of human mTOR (FRAP), UniProt P42345, the 93-residue FRB used in rapamycin-dimerization systems. Proteolysis and in vitro translation mapped a minimal 11-kDa FKBP12-rapamycin-binding domain to residues 2025-2114 (Chen et al. 1995); this part starts four residues before that and ends one residue short of it. Rapamycin, or a rapalog, bridges FRB and FKBP12 fusions; the FKBP12 part is its partner. FRB (T2098L) is a rapalog-binding variant." ;
-    dcterms:references pubmed:7539137 ;
-    dcterms:title "FRB" ;
-    sbol:displayId "FRB" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:FRB_sequence ;
-    sbol:role so:0000417 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P42345> ;
-    skos:altLabel "FKBP-rapamycin binding domain",
-        "FKBP12-rapamycin-binding domain",
-        "FRAP FRB",
-        "FRB domain",
-        "mTOR FRB" ;
-    cat:category "protein_tag_domain" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "mammalian",
-        "s_cerevisiae" ;
-    cat:slug "FRB" ;
-    cat:sourceAccession "UniProt:P42345" .
-
-part:FRB_T2098L a sbol:Component ;
-    rdfs:label "FRB (T2098L)" ;
-    dcterms:description "The FRB part (mTOR residues 2021-2113, UniProt P42345) with leucine at position 2098 (position 78 of the part). Rapamycin derivatives bulky at C16 lose binding to wild-type FRB; FRB mutants in the rapamycin-binding pocket restore binding (Liberles et al. 1997), and rapalog and FRB-mutant pairs with distinct specificities allow orthogonal control of FRB fusions (Bayle et al. 2006). The T2098L form is used with C16-modified rapalogs to dimerize FRB and FKBP12 fusions without blocking endogenous mTOR." ;
-    dcterms:references pubmed:16426976,
-        pubmed:7539137,
-        pubmed:9223271 ;
-    dcterms:title "FRB (T2098L)" ;
-    sbol:displayId "FRB_T2098L" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:FRB_T2098L_sequence ;
-    sbol:role so:0000417 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/QJX60194.1> ;
-    skos:altLabel "FRB T2098L",
-        "FRB(T2098L)",
-        "FRB-T2098L",
-        "FRBL",
-        "FRBT2098L" ;
-    cat:category "protein_tag_domain" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "mammalian" ;
-    cat:slug "FRB_T2098L" ;
-    cat:sourceAccession "NCBI:QJX60194.1" .
+part:FRB rdfs:label "FRB" ;
+    dcterms:isReplacedBy part:FRB_T2098L ;
+    owl:deprecated true ;
+    skos:historyNote "The wild-type FRB is carried by fewer plasmids than the T2098L form and too few to be its own form (owner's main-form rule, 2026-12-10)" ;
+    cat:retired "2026-12-10"^^xsd:date .
 
 part:FRT a sbol:Component ;
     rdfs:label "FRT" ;
@@ -5305,6 +5261,12 @@ part:SEVA_tir a sbol:Component ;
     cat:slug "SEVA_tir" ;
     cat:sourceAccession "GenBank:AF286453" .
 
+part:SNAP_tag rdfs:label "SNAP tag" ;
+    dcterms:isReplacedBy part:SNAPf ;
+    owl:deprecated true ;
+    skos:historyNote "No plasmid carries this crystal-structure construct and it has no exact public deposit; SNAPf is the carried form (rule for parts no plasmid carries, 2026-12-10)" ;
+    cat:retired "2026-12-10"^^xsd:date .
+
 part:SNR52_promoter a sbol:Component ;
     rdfs:label "SNR52 promoter" ;
     dcterms:description "RNA polymerase III promoter of the Saccharomyces cerevisiae snoRNA gene SNR52, the 269 bp upstream of the gene; used to express sgRNAs in yeast." ;
@@ -7878,26 +7840,6 @@ part:hGH_polyA a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "hGH_polyA" .
 
-part:hPEST a sbol:Component ;
-    rdfs:label "hPEST" ;
-    dcterms:description "Same span as mODC PEST (mouse ODC residues 422-461) with alanines at positions 433 and 434, where the mouse sequence has two aspartates (positions 12 and 13 of the part). It is the PEST form carried by the destabilized luciferase reporter vectors deposited from 2003 on (for example the hlucP+ protein of GenBank AY487821) and by more public GenBank plasmid records than any other PEST form." ;
-    dcterms:references pubmed:9857028 ;
-    dcterms:title "hPEST" ;
-    sbol:displayId "hPEST" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:hPEST_sequence ;
-    sbol:role so:0000417 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAR29591.1> ;
-    skos:altLabel "hPEST degron",
-        "humanized PEST" ;
-    cat:category "protein_tag_domain" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "mammalian" ;
-    cat:slug "hPEST" ;
-    cat:sourceAccession "NCBI:AAR29591.1" .
-
 part:hPGK a sbol:Component ;
     rdfs:label "hPGK" ;
     dcterms:description "Human phosphoglycerate kinase 1 (PGK1) promoter, medium-strength constitutive mammalian promoter." ;
@@ -8791,32 +8733,11 @@ part:mNeonGreen a sbol:Component ;
     cat:slug "mNeonGreen" ;
     cat:sourceAccession "NCBI:AGG56535.1" .
 
-part:mODC_PEST a sbol:Component ;
-    rdfs:label "mODC PEST" ;
-    dcterms:description "Residues 422-461 of mouse ornithine decarboxylase (UniProt P00860), the natural sequence. Removing the C-terminal 37 residues of ODC stabilized the enzyme in cells (Ghoda et al. 1989). Fused to the C-terminus of EGFP, residues 422-461 made the fusion unstable in the presence of cycloheximide, with a fluorescence half-life of 2 h (Li et al. 1998). hPEST, the form with D433A and D434A carried by destabilized luciferase reporters, is a variant part." ;
-    dcterms:references pubmed:2928784,
-        pubmed:9857028 ;
-    dcterms:title "mODC PEST" ;
-    sbol:displayId "mODC_PEST" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:mODC_PEST_sequence ;
-    sbol:role so:0000417 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P00860> ;
-    skos:altLabel "MODC PEST",
-        "MODC(422-461)",
-        "ODC PEST",
-        "ODC degron",
-        "PEST",
-        "PEST sequence",
-        "mODC degron",
-        "mouse ODC PEST" ;
-    cat:category "protein_tag_domain" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "mammalian" ;
-    cat:slug "mODC_PEST" ;
-    cat:sourceAccession "UniProt:P00860" .
+part:mODC_PEST rdfs:label "mODC PEST" ;
+    dcterms:isReplacedBy part:hPEST ;
+    owl:deprecated true ;
+    skos:historyNote "The natural mODC PEST is carried by fewer than 70% as many plasmids as hPEST and too few to be its own form (main-form rule)" ;
+    cat:retired "2026-12-10"^^xsd:date .
 
 part:mPGK_promoter a sbol:Component ;
     rdfs:label "mPGK promoter" ;
@@ -9119,6 +9040,25 @@ part:mini-white a sbol:Component ;
     cat:host "insect" ;
     cat:slug "mini-white" ;
     cat:sourceAccession "GenBank:AY831681" .
+
+part:miniTurbo a sbol:Component ;
+    rdfs:label "miniTurbo" ;
+    dcterms:description "miniTurbo (Branon et al. 2018): the N-terminally truncated relative of TurboID, selected alongside it by yeast display." ;
+    dcterms:references pubmed:30125270 ;
+    dcterms:title "miniTurbo" ;
+    sbol:displayId "miniTurbo" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:miniTurbo_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "mini-Turbo",
+        "miniTurbo biotin ligase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "miniTurbo" ;
+    cat:sourceAccession "UniParc:UPI004B956B44" .
 
 part:msfGFP a sbol:Component ;
     rdfs:label "msfGFP" ;
@@ -16134,15 +16074,41 @@ part:FLuc_feature_0_range a sbol:Range ;
     sbol:sequence part:FLuc_sequence ;
     sbol:start 548 .
 
+part:FRB_T2098L a sbol:Component ;
+    rdfs:label "FRB (T2098L)" ;
+    dcterms:description "The FRB domain (mTOR residues 2021-2113, UniProt P42345) with leucine at position 2098 (position 78 of the part). Rapamycin derivatives bulky at C16 lose binding to wild-type FRB; FRB mutants in the rapamycin-binding pocket restore binding (Liberles et al. 1997), and rapalog and FRB-mutant pairs with distinct specificities allow orthogonal control of FRB fusions (Bayle et al. 2006). The T2098L form is used with C16-modified rapalogs to dimerize FRB and FKBP12 fusions without blocking endogenous mTOR." ;
+    dcterms:references pubmed:16426976,
+        pubmed:7539137,
+        pubmed:9223271 ;
+    dcterms:title "FRB (T2098L)" ;
+    sbol:displayId "FRB_T2098L" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:FRB_T2098L_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/QJX60194.1> ;
+    skos:altLabel "FKBP-rapamycin binding domain",
+        "FKBP12-rapamycin-binding domain",
+        "FRAP FRB",
+        "FRB",
+        "FRB T2098L",
+        "FRB domain",
+        "FRB(T2098L)",
+        "FRB*",
+        "FRB-T2098L",
+        "FRBL",
+        "FRBT2098L",
+        "mTOR FRB" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "FRB_T2098L" ;
+    cat:sourceAccession "NCBI:QJX60194.1" .
+
 part:FRB_T2098L_sequence a sbol:Sequence ;
     sbol:displayId "FRB_T2098L_sequence" ;
     sbol:elements "ILWHEMWHEGLEEASRLYFGERNVKGMFEVLEPLHAMMERGPQTLKETSFNQAYGRDLMEAQEWCRKYMKSGNVKDLLQAWDLYYHVFRRISK" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:FRB_sequence a sbol:Sequence ;
-    sbol:displayId "FRB_sequence" ;
-    sbol:elements "ILWHEMWHEGLEEASRLYFGERNVKGMFEVLEPLHAMMERGPQTLKETSFNQAYGRDLMEAQEWCRKYMKSGNVKDLTQAWDLYYHVFRRISK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -26073,223 +26039,6 @@ part:SEVA_tir_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:SNAP_tag a sbol:Component ;
-    rdfs:label "SNAP tag" ;
-    dcterms:description "SNAP-tag self-labeling protein domain (179 aa), engineered by directed evolution from human O6-alkylguanine-DNA alkyltransferase (hAGT/MGMT, P16455). Covalently and irreversibly transfers the benzyl group of O6-benzylguanine (BG) substrates to its active-site cysteine (the I-P-C-H-R active-site motif; reactive Cys at residue 144 in this stored numbering, equivalent to canonical hAGT Cys145), thereby self-labeling the fusion protein with whatever chemical probe is appended to the BG. The 178-aa core (residues 2-179) is a 100% exact match to UniProt E5BBQ0 (182 aa, derived from PDB 3KZY) and PDB 3KZY chain A. The functional M-start ORF (179 aa) is used here; the deposited crystallography construct (E5BBQ0/3KZY, 182 aa) instead carries a GPGS cloning prefix in place of the initiator Met. Closest canonical reference: UniProt E5BBQ0 (unreviewed TrEMBL)." ;
-    dcterms:references pubmed:12469133,
-        pubmed:12725859,
-        pubmed:15003606,
-        pubmed:15226507,
-        pubmed:18291317,
-        pubmed:30745239,
-        pubmed:40610720,
-        pubmed:9934856 ;
-    dcterms:title "SNAP tag" ;
-    sbol:displayId "SNAP_tag" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:SNAP_tag_sequence ;
-    sbol:role so:0000417 ;
-    sbol:type sbo:0000252 ;
-    skos:altLabel "SNAP",
-        "SNAP_tag",
-        "benzylguanine self-labeling tag",
-        "hAGT-derived self-labeling tag" ;
-    cat:category "protein_tag_domain" ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:SNAP_tag_claim_application,
-        part:SNAP_tag_claim_host_range,
-        part:SNAP_tag_claim_ligand,
-        part:SNAP_tag_claim_mechanism,
-        part:SNAP_tag_claim_origin,
-        part:SNAP_tag_claim_orthogonality,
-        part:SNAP_tag_claim_sequence_feature,
-        part:SNAP_tag_claim_sequence_variant ;
-    cat:host "any" ;
-    cat:slug "SNAP_tag" .
-
-part:SNAP_tag_claim_application a cat:FunctionalClaim ;
-    rdfs:label "SNAP-tag enables specific covalent labeling of fusion proteins with synthetic small-molecule probes (e.g. fluorophores) in living cells, for imaging and protein-function studies" ;
-    dcterms:references pubmed:12469133 ;
-    prov:wasDerivedFrom pubmed:12469133 ;
-    prov:wasGeneratedBy part:SNAP_tag_claim_application_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "application" ;
-    cat:claimValue "{\"applications\": [\"live-cell protein labeling\", \"fluorescence imaging\", \"pulse-chase tracking of protein generations\"], \"modularity\": \"a single genetic fusion can be decorated with diverse probes by changing the molecule appended to the BG substrate\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "Here we describe a general method for the covalent labeling of fusion proteins in vivo that complements existing methods for noncovalent labeling of proteins and that may open up new ways of studying proteins in living cells." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:SNAP_tag_claim_application_provenance a prov:Activity ;
-    cat:agent "annotate-part-engine" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
-part:SNAP_tag_claim_host_range a cat:FunctionalClaim ;
-    rdfs:label "SNAP-tag functions in both mammalian (live-cell) and in vitro / bacterial contexts; demonstrated covalent labeling in living cells and in vitro" ;
-    dcterms:references pubmed:12725859 ;
-    prov:wasDerivedFrom pubmed:12725859 ;
-    prov:wasGeneratedBy part:SNAP_tag_claim_host_range_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "host_range" ;
-    cat:claimValue "{\"hosts\": [\"mammalian cells (e.g. CHO)\", \"in vitro\", \"Escherichia coli (parent hAGT expression context)\"], \"validated_in\": \"living cells and in vitro covalent labeling\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "the selected mutant proteins allow for a highly efficient covalent labeling of hAGT fusion proteins in vivo and in vitro with small molecules" ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:SNAP_tag_claim_host_range_provenance a prov:Activity ;
-    cat:agent "annotate-part-engine" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
-part:SNAP_tag_claim_ligand a cat:FunctionalClaim ;
-    rdfs:label "The reactive substrate (ligand) of SNAP-tag is O6-benzylguanine (BG); the probe is appended to the benzyl group and becomes covalently attached to the tag" ;
-    dcterms:references pubmed:18291317 ;
-    prov:wasDerivedFrom pubmed:18291317 ;
-    prov:wasGeneratedBy part:SNAP_tag_claim_ligand_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "ligand" ;
-    cat:claimValue "{\"derivatized\": \"any small-molecule probe conjugated to the BG scaffold\", \"ligand\": \"O6-benzylguanine (BG) and its derivatives\", \"role\": \"suicide substrate; the appended chemical probe (fluorophore, affinity handle, solid support) is delivered to the active-site cysteine\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "The SNAP-tag is derived from the human DNA repair protein O6-alkylguanine-DNA alkyltransferase (AGT) and can be covalently labeled in living cells using O6-benzylguanine derivatives bearing a chemical probe." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:SNAP_tag_claim_ligand_provenance a prov:Activity ;
-    cat:agent "annotate-part-engine" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
-part:SNAP_tag_claim_mechanism a cat:FunctionalClaim ;
-    rdfs:label "SNAP-tag covalently and irreversibly transfers the benzyl group of O6-benzylguanine substrates to its active-site cysteine, self-labeling the fusion protein with the appended probe" ;
-    dcterms:references pubmed:12725859 ;
-    prov:wasDerivedFrom pubmed:12725859 ;
-    prov:wasGeneratedBy part:SNAP_tag_claim_mechanism_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "mechanism" ;
-    cat:claimValue "{\"acceptor\": \"active-site cysteine (catalytic nucleophile)\", \"bond\": \"covalent, irreversible\", \"leaving_group\": \"guanine\", \"origin_enzyme\": \"human O6-alkylguanine-DNA alkyltransferase (hAGT/AGT/MGMT)\", \"reaction\": \"self-alkylation\", \"substrate_class\": \"O6-benzylguanine (BG) derivatives\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "mutants capable of efficiently reacting with the inhibitor O(6)-benzylguanine were selected based on their ability to irreversibly transfer the benzyl group to a reactive cysteine residue" ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:SNAP_tag_claim_mechanism_provenance a prov:Activity ;
-    cat:agent "annotate-part-engine" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
-part:SNAP_tag_claim_origin a cat:FunctionalClaim ;
-    rdfs:label "SNAP-tag was generated by directed evolution (phage-display selection) of human O6-alkylguanine-DNA alkyltransferase (hAGT) for efficient reaction with O6-benzylguanine" ;
-    dcterms:references pubmed:12725859 ;
-    prov:wasDerivedFrom pubmed:12725859 ;
-    prov:wasGeneratedBy part:SNAP_tag_claim_origin_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "origin" ;
-    cat:claimValue "{\"canonical_reference_record\": \"UniProt E5BBQ0 (derived from PDB 3KZY)\", \"engineering\": \"directed evolution / phage-display selection of hAGT mutant libraries\", \"parent_protein\": \"human O6-alkylguanine-DNA alkyltransferase (hAGT / AGT / MGMT)\", \"selected_for\": \"efficient covalent reaction with O6-benzylguanine substrates\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "We report here the generation of mutants of the human O(6)-alkylguanine-DNA alkyltransferase (hAGT) for the efficient in vivo labeling of fusion proteins with synthetic reporter molecules. Libraries of hAGT were displayed on phage, and mutants capable of efficiently reacting with the inhibitor O(6)-benzylguanine were selected" ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:SNAP_tag_claim_origin_provenance a prov:Activity ;
-    cat:agent "annotate-part-engine" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
-part:SNAP_tag_claim_orthogonality a cat:FunctionalClaim ;
-    rdfs:label "SNAP-tag (O6-benzylguanine substrates) is orthogonal to the AGT-derived CLIP-tag (O2-benzylcytosine substrates), so SNAP and CLIP fusions can be labeled simultaneously and specifically with different probes" ;
-    dcterms:references pubmed:18291317 ;
-    prov:wasDerivedFrom pubmed:18291317 ;
-    prov:wasGeneratedBy part:SNAP_tag_claim_orthogonality_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "orthogonality" ;
-    cat:claimValue "{\"clip_substrate\": \"O2-benzylcytosine derivatives\", \"orthogonal_partner\": \"CLIP-tag\", \"snap_substrate\": \"O6-benzylguanine derivatives\", \"use\": \"simultaneous two-color labeling of two distinct fusion proteins in living cells\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "Because SNAP-tag and CLIP-tag possess orthogonal substrate specificities, SNAP and CLIP fusion proteins can be labeled simultaneously and specifically with different molecular probes in living cells." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:SNAP_tag_claim_orthogonality_provenance a prov:Activity ;
-    cat:agent "annotate-part-engine" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
-part:SNAP_tag_claim_sequence_feature a cat:FunctionalClaim ;
-    rdfs:label "Catalysis depends on a single active-site cysteine (the AGT reactive Cys, canonically Cys145); its mutation to alanine abolishes alkyltransferase activity" ;
-    dcterms:references pubmed:9934856 ;
-    prov:wasDerivedFrom pubmed:9934856 ;
-    prov:wasGeneratedBy part:SNAP_tag_claim_sequence_feature_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "domain_function" ;
-    cat:claimValue "{\"active_site_residue\": \"active-site cysteine\", \"canonical_position\": \"Cys145 (hAGT numbering)\", \"inactivating_mutation\": \"C145A abolishes catalytic alkyl-transfer activity\", \"motif\": \"I-P-C-H-R active-site motif\", \"position_in_stored_sequence\": 144}" ;
-    cat:confidence "medium" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "The methyl group is transferred to a cysteine acceptor residue in the AGT protein, which is located at residue 145. The C145A mutant of AGT in which this cysteine is converted to an alanine residue is therefore inactive." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:SNAP_tag_claim_sequence_feature_provenance a prov:Activity ;
-    cat:agent "annotate-part-engine" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
-part:SNAP_tag_claim_sequence_variant a cat:FunctionalClaim ;
-    rdfs:label "SNAP-tag2 is an engineered SNAP-tag variant with ~100-fold faster labeling kinetics and ~5-fold higher brightness with optimized substrates" ;
-    dcterms:references pubmed:40610720 ;
-    prov:wasDerivedFrom pubmed:40610720 ;
-    prov:wasGeneratedBy part:SNAP_tag_claim_sequence_variant_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "sequence_variant" ;
-    cat:claimValue "{\"brightness\": \"~5-fold increase in fluorescence brightness with fluorogenic dyes\", \"kinetics\": \"second-order rate constant approaching 10^7 M^-1 s^-1 with rhodamine substrates, ~100-fold faster than SNAP-tag\", \"relation_to_this_part\": \"engineered descendant of SNAP-tag; not the stored sequence\", \"variant\": \"SNAP-tag2\"}" ;
-    cat:confidence "medium" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "SNAP-tag2 presents a second-order rate constant with rhodamine substrates that approaches 10 s M, a 100-fold improvement over the corresponding SNAP-tag-substrate pairs. When labeled with highly fluorogenic dyes, SNAP-tag2 also shows a fivefold increase in fluorescence brightness relative to currently used SNAP-tag." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:SNAP_tag_claim_sequence_variant_provenance a prov:Activity ;
-    cat:agent "annotate-part-engine" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
-part:SNAP_tag_sequence a sbol:Sequence ;
-    sbol:displayId "SNAP_tag_sequence" ;
-    sbol:elements "MDKDCEMKRTTLDSPLGKLELSGCEQGLHEIIFLGKGTSAADAVEVPAPAAVLGGPEPLMQATAWLNAYFHQPEAIEEFPVPALHHPVFQQESFTRQVLWKLLKVVKFGEVISYSHLAALAGNPAATAAVKTALSGNPVPILIPCHRVVQGDLDVGGYEGGLAVKEWLLAHEGHRLGKR" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:SNAPf a sbol:Component ;
-    rdfs:label "SNAPf" ;
-    dcterms:description "SNAPf carries 19 substitutions and a C-terminal deletion relative to wild-type hAGT and ten substitutions relative to SNAP26m; among them is E30R (Arg at position 30 of the part), which, transferred to CLIP-tag, gave the faster-labeling CLIPf (Sun et al. 2011). It differs from the SNAP tag part at position 30 and in its C-terminal residues (GKPGLG instead of GKR). Like SNAP-tag it transfers the benzyl group of O6-benzylguanine substrates, with the attached probe, to its active-site cysteine (Keppler et al. 2003)." ;
-    dcterms:references pubmed:12469133,
-        pubmed:21793150 ;
-    dcterms:title "SNAPf" ;
-    sbol:displayId "SNAPf" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:SNAPf_sequence ;
-    sbol:role so:0000417 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AQS79233.1> ;
-    skos:altLabel "SNAP(f)",
-        "SNAP-f",
-        "SNAPf tag",
-        "SNAPf-tag",
-        "fast-labeling SNAP-tag" ;
-    cat:category "protein_tag_domain" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "any" ;
-    cat:slug "SNAPf" ;
-    cat:sourceAccession "NCBI:AQS79233.1" .
-
 part:SNAPf_sequence a sbol:Sequence ;
     sbol:displayId "SNAPf_sequence" ;
     sbol:elements "MDKDCEMKRTTLDSPLGKLELSGCEQGLHRIIFLGKGTSAADAVEVPAPAAVLGGPEPLMQATAWLNAYFHQPEAIEEFPVPALHHPVFQQESFTRQVLWKLLKVVKFGEVISYSHLAALAGNPAATAAVKTALSGNPVPILIPCHRVVQGDLDVGGYEGGLAVKEWLLAHEGHRLGKPGLG" ;
@@ -33325,6 +33074,34 @@ part:hGH_polyA_feature_0_range a sbol:Range ;
     sbol:sequence part:hGH_polyA_sequence ;
     sbol:start 81 .
 
+part:hPEST a sbol:Component ;
+    rdfs:label "hPEST" ;
+    dcterms:description "The mouse ODC residues 422-461 with alanines at positions 433 and 434, where the mouse sequence has two aspartates (positions 12 and 13 of the part). It is the PEST form carried by the destabilized luciferase reporter vectors deposited from 2003 on (for example the hlucP+ protein of GenBank AY487821) and by more public GenBank plasmid records than any other PEST form." ;
+    dcterms:references pubmed:9857028 ;
+    dcterms:title "hPEST" ;
+    sbol:displayId "hPEST" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hPEST_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAR29591.1> ;
+    skos:altLabel "MODC PEST",
+        "ODC PEST",
+        "ODC degron",
+        "PEST",
+        "PEST sequence",
+        "hPEST degron",
+        "humanized PEST",
+        "mODC PEST",
+        "mODC degron",
+        "mouse ODC PEST" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "hPEST" ;
+    cat:sourceAccession "NCBI:AAR29591.1" .
+
 part:hPEST_sequence a sbol:Sequence ;
     sbol:displayId "hPEST_sequence" ;
     sbol:elements "SHGFPPEVEEQAAGTLPMSCAQESGMDRHPAACASARINV" ;
@@ -34754,12 +34531,6 @@ part:mNeonGreen_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:mODC_PEST_sequence a sbol:Sequence ;
-    sbol:displayId "mODC_PEST_sequence" ;
-    sbol:elements "SHGFPPEVEEQDDGTLPMSCAQESGMDRHPAACASARINV" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:mPGK_promoter_sequence a sbol:Sequence ;
     sbol:displayId "mPGK_promoter_sequence" ;
     sbol:elements "GGGTAGGGGAGGCGCTTTTCCCAAGGCAGTCTGGAGCATGCGCTTTAGCAGCCCCGCTGGGCACTTGGCGCTACACAAGTGGCCTCTGGCCTCGCACACATTCCACATCCACCGGTAGGCGCCAACCGGCTCCGTTCTTTGGTGGCCCCTTCGCGCCACCTTCTACTCCTCCCCTAGTCAGGAAGTTCCCCCCCGCCCCGCAGCTCGCGTCGTGCAGGACGTGACAAATGGAAGTAGCACGTCTCACTAGTCTCGTGCAGATGGACAGCACCGCTGAGCAATGGAAGCGGGTAGGCCTTTGGGGCAGCGGCCAATAGCAGCTTTGCTCCTTCGCTTTCTGGGCTCAGAGGCTGGGAAGGGGTGGGTCCGGGGGCGGGCTCAGGGGCGGGCTCAGGGGCGGGGCGGGCGCCCGAAGGTCCTCCGGAGGCCCGGCATTCTGCACGCTTCAAAAGCGCACGTCTGCCGCGCTGTTCTCCTCTTCCTCATCTCCGGGCCTTTCG" ;
@@ -35006,6 +34777,12 @@ part:mini-white_feature_4_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:mini-white_sequence ;
     sbol:start 2668 .
+
+part:miniTurbo_sequence a sbol:Sequence ;
+    sbol:displayId "miniTurbo_sequence" ;
+    sbol:elements "IPLLNAKQILGQLDGGSVAVLPVVDSTNQYLLDRIGELKSGDACIAEYQQAGRGSRGRKWFSPFGANLYLSMFWRLKRGPAAIGLGPVIGIVMAEALRKLGADKVRVKWPNDLYLQDRKLAGILVELAGITGDAAQIVIGAGINVAMRRVEESVVNQGWITLQEAGINLDRNTLAAMLIRELRAALELFEQEGLAPYLSRWEKLDNFINRPVKLIIGDKEIFGISRGIDKQGALLLEQDGVIKPWMGGEISLRSAEK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:msfGFP_sequence a sbol:Sequence ;
     sbol:displayId "msfGFP_sequence" ;
@@ -38808,6 +38585,35 @@ part:Pxyl_tet_core_feature_1 a sbol:SequenceFeature ;
 part:Pxyl_tet_core_sub_tetR a sbol:SubComponent ;
     sbol:displayId "Pxyl_tet_core_sub_tetR" ;
     sbol:instanceOf part:tetR .
+
+part:SNAPf a sbol:Component ;
+    rdfs:label "SNAPf" ;
+    dcterms:description "SNAPf carries 19 substitutions and a C-terminal deletion relative to wild-type hAGT and ten substitutions relative to SNAP26m; among them is E30R (Arg at position 30 of the part), which, transferred to CLIP-tag, gave the faster-labeling CLIPf (Sun et al. 2011). Like SNAP-tag it transfers the benzyl group of O6-benzylguanine substrates, with the attached probe, to its active-site cysteine (Keppler et al. 2003)." ;
+    dcterms:references pubmed:12469133,
+        pubmed:21793150 ;
+    dcterms:title "SNAPf" ;
+    sbol:displayId "SNAPf" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SNAPf_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AQS79233.1> ;
+    skos:altLabel "SNAP",
+        "SNAP tag",
+        "SNAP(f)",
+        "SNAP-f",
+        "SNAP_tag",
+        "SNAPf tag",
+        "SNAPf-tag",
+        "benzylguanine self-labeling tag",
+        "fast-labeling SNAP-tag",
+        "hAGT-derived self-labeling tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "SNAPf" ;
+    cat:sourceAccession "NCBI:AQS79233.1" .
 
 part:SnoopTag_claim_performance_yield a cat:FunctionalClaim ;
     rdfs:label "SnoopTag + SnoopCatcher react to >99% yield" ;
