@@ -28,7 +28,8 @@ collection:affinity-tags a sbol:Collection ;
         part:S-tag,
         part:SBP_tag,
         part:Strep_tag,
-        part:Twin_Strep_tag .
+        part:Twin_Strep_tag,
+        part:chitin-binding_domain .
 
 collection:anderson-promoters a sbol:Collection ;
     dcterms:description "The Anderson constitutive promoter library (BBa_J231xx): a family of short (35 bp) sigma-70 promoters that share one -35/-10 scaffold and differ at only a few positions, giving a graded series of constitutive strengths from the strong references (J23100, J23119) down to weak members. Widely used as a calibrated set of constitutive expression levels in bacteria." ;
@@ -88,6 +89,7 @@ collection:epitope-tags a sbol:Collection ;
         part:HA,
         part:HSV_tag,
         part:Myc,
+        part:OLLAS_tag,
         part:Protein_C_tag,
         part:Spot_tag,
         part:T7_tag,
@@ -553,6 +555,53 @@ part:ARS1_YCplac a sbol:Component ;
     cat:host "s_cerevisiae" ;
     cat:slug "ARS1_YCplac" ;
     cat:sourceAccession "GenBank:X75455" .
+
+part:Ac5_promoter a sbol:Component ;
+    rdfs:label "Ac5 promoter" ;
+    dcterms:description "Ac5 promoter: the 2.5 kb region upstream of the Drosophila melanogaster actin 5C (Act5C) coding sequence, the cytoplasmic actin gene expressed in all growing tissues, which Drosophila expression vectors use for strong constitutive expression in cultured cells such as S2 and in flies. Against the reference genome (chromosome X 5,898,377-5,900,954) it lacks 68 bp about 600 bp from its 5' end, in deletions of 43, 20, 3 and 2 bp." ;
+    dcterms:references pubmed:2104658 ;
+    dcterms:title "Ac5 promoter" ;
+    sbol:displayId "Ac5_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Ac5_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/OL312704.1> ;
+    skos:altLabel "Act5C promoter",
+        "Act5c promoter",
+        "Actin5C promoter",
+        "Drosophila actin 5C promoter",
+        "actin 5C promoter",
+        "pAc5 promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Ac5_promoter_claim_constitutive_gene ;
+    cat:host "insect" ;
+    cat:slug "Ac5_promoter" ;
+    cat:sourceAccession "GenBank:OL312704.1" .
+
+part:AcGFP1 a sbol:Component ;
+    rdfs:label "AcGFP1" ;
+    dcterms:description "AcGFP1: a green fluorescent protein derived from the GFP-like protein of the hydromedusa Aequorea coerulescens, carrying Gly at the position of Glu222 of avGFP, the substitution that made the colourless wild-type protein fluoresce green. About 91% identical to EGFP at the protein level, it is used as a green reporter and fusion tag in mammalian cells." ;
+    dcterms:references pubmed:12693991 ;
+    dcterms:title "AcGFP1" ;
+    sbol:displayId "AcGFP1" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:AcGFP1_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/BAE93141.1> ;
+    skos:altLabel "AcGFP",
+        "AcGFP-1",
+        "Aequorea coerulescens GFP" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:AcGFP1_claim_e222g_origin ;
+    cat:host "any" ;
+    cat:slug "AcGFP1" ;
+    cat:sourceAccession "NCBI:BAE93141.1" .
 
 part:Acc3 rdfs:label "Acc3" ;
     dcterms:isReplacedBy part:GmR ;
@@ -1155,6 +1204,31 @@ part:COX8_presequence a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "COX8_presequence" ;
     cat:sourceAccession "UniProt:P10176" .
+
+part:CRY2PHR a sbol:Component ;
+    rdfs:label "CRY2PHR" ;
+    dcterms:description "CRY2PHR: residues 1-498 of Arabidopsis thaliana cryptochrome 2, the N-terminal photolyase homology region that binds the flavin chromophore. Blue light makes it bind CIB1 or its N-terminal fragment CIBN within seconds, reversibly in the dark, so fusions to CRY2PHR and CIBN recruit proteins, reconstitute split enzymes or drive transcription on illumination." ;
+    dcterms:references pubmed:21037589 ;
+    dcterms:title "CRY2PHR" ;
+    sbol:displayId "CRY2PHR" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CRY2PHR_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q96524> ;
+    skos:altLabel "CRY2 PHR",
+        "CRY2 photolyase homology region",
+        "CRY2PHR domain",
+        "cryptochrome 2 PHR" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:CRY2PHR_claim_phr_sufficient,
+        part:CRY2PHR_claim_translocation_kinetics ;
+    cat:host "mammalian",
+        "s_cerevisiae" ;
+    cat:slug "CRY2PHR" ;
+    cat:sourceAccession "UniProt:Q96524" .
 
 part:CYC1_terminator a sbol:Component ;
     rdfs:label "CYC1 terminator" ;
@@ -3600,6 +3674,33 @@ part:MESV_psi a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "MESV_psi" .
 
+part:MS2_coat_protein a sbol:Component ;
+    rdfs:label "MS2 coat protein" ;
+    dcterms:description "MS2 coat protein (MCP): the 130-residue capsid protein of RNA bacteriophage MS2, which binds as a dimer to the 19 nt MS2 stem loop that represses translation of the phage replicase gene. Fused to a fluorescent protein, an effector or a transcription activator, it brings that protein to RNAs carrying MS2 stem loops, for RNA imaging, tethering and guide-RNA-recruited activation. Vectors also carry a form with the single substitution N55K." ;
+    dcterms:references pubmed:4555447,
+        pubmed:7937087,
+        pubmed:9809065 ;
+    dcterms:title "MS2 coat protein" ;
+    sbol:displayId "MS2_coat_protein" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MS2_coat_protein_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03612> ;
+    skos:altLabel "MCP",
+        "MS2 CP",
+        "MS2 capsid protein",
+        "MS2 coat",
+        "MS2CP" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:MS2_coat_protein_claim_rna_tethering,
+        part:MS2_coat_protein_claim_super_repressor_variants ;
+    cat:host "any" ;
+    cat:slug "MS2_coat_protein" ;
+    cat:sourceAccession "UniProt:P03612" .
+
 part:MS2_stem_loop a sbol:Component ;
     rdfs:label "MS2 stem loop" ;
     dcterms:description "MS2 operator hairpin, C variant: the MS2 replicase translational operator with C for U at position 11 (ACAUGAGGAUCACCCAUGU), which binds coat protein about 50 times more tightly than the wild type (ACAUGAGGAUUACCCAUGU, MS2 genome V00642 1746-1764)." ;
@@ -5381,6 +5482,41 @@ part:SYFP2 a sbol:Component ;
     cat:host "any" ;
     cat:slug "SYFP2" ;
     cat:sourceAccession "NCBI:AAZ65845.1" .
+
+part:SaCas9 a sbol:Component ;
+    rdfs:label "SaCas9" ;
+    dcterms:description "SaCas9: the 1053-residue RNA-guided endonuclease Cas9 of Staphylococcus aureus, more than 1 kb shorter in coding length than SpCas9, so that it fits with its sgRNA cassette in a single AAV vector. It reads an NNGRRT PAM and uses its own sgRNA scaffold (SaCas9 sgRNA scaffold)." ;
+    dcterms:references pubmed:25830891 ;
+    dcterms:title "SaCas9" ;
+    sbol:displayId "SaCas9" ;
+    sbol:hasFeature part:SaCas9_feature_0,
+        part:SaCas9_feature_1,
+        part:SaCas9_feature_2,
+        part:SaCas9_feature_3,
+        part:SaCas9_feature_4,
+        part:SaCas9_feature_5,
+        part:SaCas9_feature_6,
+        part:SaCas9_feature_7,
+        part:SaCas9_feature_8,
+        part:SaCas9_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SaCas9_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/J7RUA5> ;
+    skos:altLabel "Sa Cas9",
+        "SauCas9",
+        "Staphylococcus aureus Cas9",
+        "cas9 (S. aureus)",
+        "saCas9" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SaCas9_claim_aav_size_editing,
+        part:SaCas9_claim_pam ;
+    cat:host "any" ;
+    cat:slug "SaCas9" ;
+    cat:sourceAccession "UniProt:J7RUA5" .
 
 part:SaCas9_sgRNA_scaffold a sbol:Component ;
     rdfs:label "SaCas9 sgRNA scaffold" ;
@@ -7627,6 +7763,31 @@ part:gam a sbol:Component ;
     cat:slug "gam" ;
     cat:sourceAccession "UniProt:P03702" .
 
+part:gene_7_terminator a sbol:Component ;
+    rdfs:label "gene 7 terminator" ;
+    dcterms:description "gene 7 terminator: the 201 bp that follow the stop codon of gene 7 of the octopine-type TL-DNA of Agrobacterium tumefaciens (pTi15955 open reading frame 3), carrying the gene's 3' end and polyadenylation signal. Plant binary vectors use it to end the transcript of a selectable marker in plant cells." ;
+    dcterms:references pubmed:1463855,
+        pubmed:24318453 ;
+    dcterms:title "gene 7 terminator" ;
+    sbol:displayId "gene_7_terminator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:gene_7_terminator_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X00493> ;
+    skos:altLabel "Tg7",
+        "g7 terminator",
+        "g7T",
+        "gene 7 polyA",
+        "octopine gene 7 terminator",
+        "pAg7" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "plants" ;
+    cat:slug "gene_7_terminator" ;
+    cat:sourceAccession "GenBank:X00493" .
+
 part:gp41_peptide a sbol:Component ;
     rdfs:label "gp41 peptide" ;
     dcterms:description "A 15-aa stretch of the HIV-1 gp41 membrane-proximal external region (MPER), env residues 655-669 of isolate HXB2. Lentiviral vectors carry its coding bases in the env fragment between the RRE and the cPPT/CTS; the llama single-domain antibody 2H10 binds this region (Lutje Hulsik et al. 2013)." ;
@@ -7646,6 +7807,32 @@ part:gp41_peptide a sbol:Component ;
     cat:host "any" ;
     cat:slug "gp41_peptide" ;
     cat:sourceAccession "UniProt:P04578" .
+
+part:gypsy_insulator a sbol:Component ;
+    rdfs:label "gypsy insulator" ;
+    dcterms:description "gypsy insulator: the 431 bp suppressor of Hairy-wing [Su(Hw)] binding region from the 5' untranslated region of the Drosophila gypsy retrotransposon, twelve copies of the Su(Hw) binding motif (core TGCATA) ending just before the first gypsy open reading frame. Bound by Su(Hw), it blocks enhancers on its far side from acting on a promoter, and Drosophila transgenesis vectors flank transgenes with it to shield them from position effects." ;
+    dcterms:references pubmed:1318501,
+        pubmed:1327958,
+        pubmed:3023871 ;
+    dcterms:title "gypsy insulator" ;
+    sbol:displayId "gypsy_insulator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:gypsy_insulator_sequence ;
+    sbol:role so:0000627 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M12927> ;
+    skos:altLabel "Su(Hw) binding region",
+        "Su(Hw) insulator",
+        "Su(Hw)BR",
+        "gypsy Su(Hw) insulator",
+        "gypsy element insulator" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:gypsy_insulator_claim_enhancer_blocking ;
+    cat:host "insect" ;
+    cat:slug "gypsy_insulator" ;
+    cat:sourceAccession "GenBank:M12927" .
 
 part:hEF1-HTLV_promoter a sbol:Component ;
     rdfs:label "hEF1-HTLV promoter" ;
@@ -7821,6 +8008,30 @@ part:hU6_pX330 a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "hU6_pX330" .
 
+part:hammerhead_ribozyme a sbol:Component ;
+    rdfs:label "hammerhead ribozyme" ;
+    dcterms:description "hammerhead ribozyme: the 37 nt constant part of the hammerhead ribozyme that ribozyme-flanked guide RNA cassettes place 5' of a guide (HH-gRNA-HDV, RGR), the catalytic core with stems II and III. The 6 nt just before it are written as the reverse complement of the guide's first 6 nt, so that they pair with the guide to form stem I; the ribozyme then cleaves itself off exactly at the guide's 5' end, freeing a guide made from any promoter, including RNA polymerase II promoters." ;
+    dcterms:references pubmed:24373158,
+        pubmed:24837679 ;
+    dcterms:title "hammerhead ribozyme" ;
+    sbol:displayId "hammerhead_ribozyme" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hammerhead_ribozyme_sequence ;
+    sbol:role so:0000380 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KJ796498.1> ;
+    skos:altLabel "5' HH ribozyme",
+        "HH ribozyme",
+        "HHRibo",
+        "hammerhead ribozyme (gRNA)" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hammerhead_ribozyme_claim_rgr_self_processing ;
+    cat:host "any" ;
+    cat:slug "hammerhead_ribozyme" ;
+    cat:sourceAccession "GenBank:KJ796498.1" .
+
 part:his_operon_terminator a sbol:Component ;
     rdfs:label "his operon terminator" ;
     dcterms:description "E. coli his operon terminator in the vector form: GC-rich stem-loop and U-rich tail; the E. coli K-12 chromosome (U00096 2097261-2097320) has AC after the A run at 13-14 that this form lacks." ;
@@ -7933,6 +8144,51 @@ part:hyg a sbol:Component ;
     cat:host "bacteria" ;
     cat:slug "hyg" ;
     cat:sourceAccession "UniProt:P09979" .
+
+part:iRFP670 a sbol:Component ;
+    rdfs:label "iRFP670" ;
+    dcterms:description "iRFP670: the most blue-shifted of the iRFP near-infrared fluorescent proteins, engineered from the bacteriophytochrome RpBphP6 of Rhodopseudomonas palustris, with excitation and emission maxima at 643 and 670 nm. It fluoresces with the biliverdin mammalian cells make, and its 50 nm separation from iRFP720 allows two-colour near-infrared imaging in cells and mice." ;
+    dcterms:references pubmed:23770755 ;
+    dcterms:title "iRFP670" ;
+    sbol:displayId "iRFP670" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:iRFP670_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AGN32863.1> ;
+    skos:altLabel "iRFP 670",
+        "near-infrared fluorescent protein iRFP670" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:iRFP670_claim_brightness,
+        part:iRFP670_claim_spectra ;
+    cat:host "mammalian" ;
+    cat:slug "iRFP670" ;
+    cat:sourceAccession "NCBI:AGN32863.1" .
+
+part:iRFP713 a sbol:Component ;
+    rdfs:label "iRFP713" ;
+    dcterms:description "iRFP713 (first named iRFP): a near-infrared fluorescent protein engineered from the bacteriophytochrome RpBphP2 of Rhodopseudomonas palustris, with excitation and emission maxima at 690 and 713 nm. It binds the biliverdin that mammalian cells make, so it needs no added chromophore, and its infrared-shifted spectra give a high signal-to-background ratio in whole-animal imaging." ;
+    dcterms:references pubmed:21765402,
+        pubmed:23770755 ;
+    dcterms:title "iRFP713" ;
+    sbol:displayId "iRFP713" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:iRFP713_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AEL88490.1> ;
+    skos:altLabel "iRFP",
+        "iRFP 713",
+        "near-infrared fluorescent protein iRFP" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:iRFP713_claim_spectra_biliverdin ;
+    cat:host "mammalian" ;
+    cat:slug "iRFP713" ;
+    cat:sourceAccession "NCBI:AEL88490.1" .
 
 part:incC a sbol:Component ;
     rdfs:label "incC" ;
@@ -9823,6 +10079,28 @@ part:plastid_Prrn a sbol:Component ;
     cat:slug "plastid_Prrn" ;
     cat:sourceAccession "GenBank:U12815" .
 
+part:polyhedrin_3_UTR a sbol:Component ;
+    rdfs:label "polyhedrin 3' UTR" ;
+    dcterms:description "polyhedrin 3' UTR: the 373 bp of the Autographa californica nucleopolyhedrovirus (AcMNPV) genome from just after the polyhedrin stop codon to the 3' end of the polyhedrin mRNA. Baculovirus transfer vectors keep it downstream of their cloning site, so that it ends the very-late transcripts that the polyhedrin promoter makes from the inserted gene. It overlaps, on the opposite strand, the 3' end of the essential ORF1629 coding sequence." ;
+    dcterms:references pubmed:1926775 ;
+    dcterms:title "polyhedrin 3' UTR" ;
+    sbol:displayId "polyhedrin_3_UTR" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:polyhedrin_3_UTR_sequence ;
+    sbol:role so:0000205 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M75679> ;
+    skos:altLabel "AcMNPV polyhedrin 3' UTR",
+        "polh 3' UTR",
+        "polyhedrin polyA",
+        "polyhedrin terminator" ;
+    cat:category "translation" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "polyhedrin_3_UTR" ;
+    cat:sourceAccession "GenBank:M75679" .
+
 part:polyhedrin_promoter a sbol:Component ;
     rdfs:label "polyhedrin promoter" ;
     dcterms:description "polyhedrin promoter: the very late promoter of the AcMNPV polyhedrin gene, the 92 bp immediately upstream of its ATG (Rankin et al. 1988), used in baculovirus expression vectors. Eight base pairs around the transcription start (-51 to -44) are its major determinant; 69 nt upstream of the ATG suffice for maximal activity (Possee & Howard 1987)." ;
@@ -10575,6 +10853,30 @@ part:sopB a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "sopB" ;
     cat:sourceAccession "UniProt:P62558" .
+
+part:sopC a sbol:Component ;
+    rdfs:label "sopC" ;
+    dcterms:description "sopC: the cis-acting partition site of the F plasmid, twelve 43 bp direct repeats without spacers, each holding a pair of 7 bp inverted repeats that SopB binds. With the sopA and sopB genes it partitions mini-F replicons, such as those of BAC and fosmid vectors, to both daughter cells, and it expresses IncD incompatibility. The 518 bp are the sop C region as Mori et al. (1986) mapped it." ;
+    dcterms:references pubmed:3029390 ;
+    dcterms:title "sopC" ;
+    sbol:displayId "sopC" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:sopC_sequence ;
+    sbol:role so:0000314 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X04619> ;
+    skos:altLabel "F plasmid partition site",
+        "F plasmid sopC",
+        "incD",
+        "sopC (F)",
+        "sopC centromere" ;
+    cat:category "mobile_end" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:sopC_claim_partition_repeats ;
+    cat:host "e_coli" ;
+    cat:slug "sopC" ;
+    cat:sourceAccession "GenBank:X04619" .
 
 part:synthetic_polyA_signal a sbol:Component ;
     rdfs:label "synthetic polyA signal" ;
@@ -11855,6 +12157,56 @@ part:ARS1_sequence a sbol:Sequence ;
     sbol:displayId "ARS1_sequence" ;
     sbol:elements "TTGATGAGGCAACGCTAATTATCAACATATAGATTGTTATCTATCTGCATGAACACGAAATCTTTACTTGACGACTTGAGGCTGATGGTGTTTATGCAAAGAAACCACTGTGTTTAATATGTGTCACTGTTTGATATTACTGTCAGCGTAGAAGATAATAGTAAAAGCGGTTAATAAGTGTATTTGAGATAAGTGTGATAAAGTTTTTACAGCGAAAAGACGATAAATACAAGAAAATGATTACGAGGATACGGAGAGAGGTATGTACATGTGTATTTATATACTAAGCTGCCGGCGGTTGTTTGCAAGACCGAGAAAAGGCTAGCAAGAATCGGGTCATTGTAGCGTATGCGCCTGTGAACATTCTCTTCAACAAGTTTGATTCCATTGCGGTGAAATGGTAAAAGTCAACCCCCTGCGATGTATATTTTCCTGTACAATCAATCAAAAAGCCAAATGATTTAGCATTATCTTTACATCTTGTTATTTTACAGATTTTATGTTTAGATCTTTTATGCTTGCTTTTCAAAAGGCCTGCAGGCAAGTGCACAAACAATACTTAAATAAATACTACTCAGTAATAACCTATTTCTTAGCATTTTTGACGAAATTTGCTATTTTGTTAGAGTCTTTTACACCATTTGTCTCCACACCTCCGCTTACATCAACACCAATAACGCCATTTAATCTAAGCGCATCACCAACATTTTCTGGCGTCAGTCCACCAGCTAACATAAAATGTAAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Ac5_promoter_claim_constitutive_gene a cat:FunctionalClaim ;
+    rdfs:label "The actin 5C gene has two promoters; the proximal one controls constitutive actin synthesis in all growing tissues." ;
+    dcterms:references pubmed:2104658 ;
+    prov:wasDerivedFrom pubmed:2104658 ;
+    prov:wasGeneratedBy part:Ac5_promoter_claim_constitutive_gene_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "regulation" ;
+    cat:claimValue "{\"mode\": \"constitutive\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The major cytoskeletal actin gene of Drosophila melanogaster, the actin 5C gene, has two promoters, the proximal one of which controls constitutive synthesis of actin in all growing tissues." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:Ac5_promoter_claim_constitutive_gene_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Ac5_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "Ac5_promoter_sequence" ;
+    sbol:elements "CATGAATGGCATCAACTCTGAATCAAATCTTTGCAGATGCACCTACTTCTCATTTCCACTGTCACATCATTTTTCCAGATCTCGCTGCCTGTTATGTGGCCCACAAACCAAGACACGTTTTATGGCCATTAAAGCTGGCTGATCGTCGCCAAACACCAAATACATAATGAATATGTACACATTCGAGAAAGAAGCGATCAAAGAAGCGTCTTCGGGCGGAGTAGGAGAATGCGGAGGAGAAGGAGAACGAGCTGATCTAGTATCTCTCCACAATCCAATGCCAACTGACCAACTGGCCATATTCGGAGCAATTTGAAGCCAATTTCCATCGCCTGGCGATCGCTCCATTCTTGGCTATATGTTTTTCACCGTTACCCGGGGCCATTTTCAAAGACTCGTCGGCAAGATAAGATTGTGTCACTCGCTGTCTCTCTTCATTTGTCGAAGAATGCTGAGGAATTTCGCGATGACGTCGGCGAGTATTTTGAAGAATGAGAATAATTTGTATTTATACGAAAATCAGTTAGTGGAATTTTCTACAAAAACATGTTATCTATAGATAATTTTGTTGCAAAATATGTTGACTATGACAAAGATTGTATGTATATACCTTTAATGTATTCTCATTTTCTTATGTATTTATAATGGCAATGATGATACTGATGATATTTTAAGATGATGCCAGACCAAAAGGCTTGAATTTCTGCGTCTTTTGCCGAACGCAGTGCATGTGCAATTGTTGTTTTTTGGAATATTCAATTTTCGGACTGTCCGCTTTGATTTCAGTTTCTTGGCTTATTCAAAAAGCAAAGTAAAGCCAAAAAAGCGAGATGGCAATACCAAATGCGGCAAAACGGTAGTGGAAGGAAAGGGGTGCGGGGCAGCGGAAGGAAGGGTGGGGCGGGGCGTGGCGGGGTCTGTGGCTGGGCGCGACGTCACCGACGTTGGAGCCACTCCTTTGACCATGTGTGCGTGTGTGTATTATTCGTGTCTCGCCACTCGCCGGTTGTTTTTTTCTTTTTATGCTGCGCTCTCTCTAGCGCCATCTCGCTTACGCATGCTCAACGCACCGCATGTTGCCGTTTCCTTTTATGCGTCATTTTGGCTCGAAATAGGCAATTATTTAAACAAAGATTAGTCAACGAAAACGCTAAAATAAATAAGTCTACAATATGGTTACTTATTGCCATGTGTGTGCAGCCAACGATAGCAACAAAAGCAACAACACAGGTGGCTTTCCCTCTTTCACTTTTTGTTTGCAAGCCGCGTGCGAGCAAGACGGCACGACCGGCAAACGCAATTACGCTGACAAAGAGCAGACGAAGTTTTGGCGAAAAACATCAAGGCGCCTGATACGAATGCATTTGCAATAACAATTGCGATATTTAATATTGTTTATGAAGCTGTTTGACTTCAAAACACACAAAAAAAAAAATAAAACAAATTATTTGAAAGAGAATTAGGAATCGGACGCTTATCGTTAGGGTAACAACAAGAAATGCTTACTGAGTCACAGCCTCTGGAAAACTGCCGCAAGCCAGAGAGAGAGAGAAAAAGAGGGAGAGCAGCTTAGACCGCATGTGCTTGTGTGTGAGGCGTCTCTCTCTTCGTCTCTGTTGCGCAAACGCATAGACTGCACTGAAAAAATCGATTACCTATTTTTTATGAATGAATATTTGCACTATTACTATTCAAAACTATTAAGATAGCAATCACATTCAATAGCCAAATACTATACCACCTGAGCGATGCAACGAAATGATCAATTTGAGCAAAAATGCTGCATATTTAGGACGGCATCATTATAGAAATGCTTCTTGCTGTGTACTTTTCTCTCGTCTGGCAGCTGTTTCGCCGTTATTGTTAAAACCGGCTTAAGTTAGGTGTGTTTTCTACGACTAGTGAATGCCCTACTAGAAGATGTGTGTTGCACAAAATGTCCCTGGAATAACCAATTTGAAGTGCAGATAGCAGTAAACGTAAGCTAATATGAATATTATTTAACTGTAATGTTTTAATATCGCTGGACATTACTAATAAACCCACTATAAACACATGTACATATGTATGTTTTGGCATACAATGAGTAGTTGGGGAAAAAATGTGTAAAAGCACCGTGACCATCACAGCATAAAGATAACCAGCTGAAGTATCGAATATGAGTAACCCCCAAATTGAATCACATGCCGCAACTGATAGGACCCATGGAAGTACACTCTTCATGGCGATATACAAGACACACACAAGCACGAACACCCAGTTGCGGAGGAAATTCTCCGTAAATGAAAACCCAATCGGCGAACAATTCATACCCATATATGGTAAAAGTTTTGAACGCGACTTGAGAGCGGAGAGCATTGCGGCTGATAAGGTTTTAGCGCTAAGCGGGCTTTATAAAACGGGCTGCGGGACCAGTTTTCATATCACTACCGTTTGAGTTCTTGTGCTGTGTGGATACTCCTCCCGACACAAAGCCGCTCCATCAGCCAGCAGTCGTCTAATCCAGAGAC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:AcGFP1_claim_e222g_origin a cat:FunctionalClaim ;
+    rdfs:label "Green fluorescent mutants of the colourless A. coerulescens GFP-like protein carry Glu222Gly; AcGFP1 has Gly at that position." ;
+    dcterms:references pubmed:12693991 ;
+    prov:wasDerivedFrom pubmed:12693991 ;
+    prov:wasGeneratedBy part:AcGFP1_claim_e222g_origin_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"substitution\": \"E222G\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Random mutagenesis generated green fluorescent mutants of acGFPL, with the strongest emitters found to contain an Glu(222)-->Gly (E222G) substitution, which removed the evolutionarily invariant Glu(222)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:AcGFP1_claim_e222g_origin_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:AcGFP1_sequence a sbol:Sequence ;
+    sbol:displayId "AcGFP1_sequence" ;
+    sbol:elements "MVSKGAELFTGIVPILIELNGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLSYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFEDDGNYKSRAEVKFEGDTLVNRIELTGTDFKEDGNILGNKMEYNYNAHNVYIMTDKAKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMIYFGFVTAAAITHGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:AcV5_tag a sbol:Component ;
@@ -13912,6 +14264,52 @@ part:CMV_with_TSS_feature_4_range a sbol:Range ;
 part:COX8_presequence_sequence a sbol:Sequence ;
     sbol:displayId "COX8_presequence_sequence" ;
     sbol:elements "MSVLTPLLLRGLTGSARRLPVPRAK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CRY2PHR_claim_phr_sufficient a cat:FunctionalClaim ;
+    rdfs:label "The CRY2 photolyase homology region (residues 1-498) alone interacts with CIB1 and CIBN in a blue-light-dependent manner." ;
+    dcterms:references pubmed:21037589 ;
+    prov:wasDerivedFrom pubmed:21037589 ;
+    prov:wasGeneratedBy part:CRY2PHR_claim_phr_sufficient_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "domain_function" ;
+    cat:claimValue "{\"partner\": \"CIB1 / CIBN\", \"signal\": \"blue light\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceFigure "Fig. 1" ;
+    cat:sourceQuote "We tested full length CRY2 and the PHR domain (CRY2 PHR , aa 1-498) for interaction with full length CIB1 or a truncated version (CIBN, aa 1–170) missing the conserved bHLH domain which mediates dimerization and DNA binding" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" .
+
+part:CRY2PHR_claim_phr_sufficient_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CRY2PHR_claim_translocation_kinetics a cat:FunctionalClaim ;
+    rdfs:label "CRY2PHR-mCherry is recruited to membrane-anchored CIBN within seconds of blue light and dissociates over about 12 minutes in the dark." ;
+    dcterms:references pubmed:21037589 ;
+    prov:wasDerivedFrom pubmed:21037589 ;
+    prov:wasGeneratedBy part:CRY2PHR_claim_translocation_kinetics_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "induction_kinetics" ;
+    cat:claimValue "{\"off\": \"~12 min\", \"on\": \"<10 s (>90% complete)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceFigure "Fig. 2e" ;
+    cat:sourceQuote "After an initial pulse of light, CRY2 PHR -mCh rapidly translocated to the plasma membrane, then slowly dissociated over ~12 minutes." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" .
+
+part:CRY2PHR_claim_translocation_kinetics_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CRY2PHR_sequence a sbol:Sequence ;
+    sbol:displayId "CRY2PHR_sequence" ;
+    sbol:elements "MKMDKKTIVWFRRDLRIEDNPALAAAAHEGSVFPVFIWCPEEEGQFYPGRASRWWMKQSLAHLSQSLKALGSDLTLIKTHNTISAILDCIRVTGATKVVFNHLYDPVSLVRDHTVKEKLVERGISVQSYNGDLLYEPWEIYCEKGKPFTSFNSYWKKCLDMSIESVMLPPPWRLMPITAAAEAIWACSIEELGLENEAEKPSNALLTRAWSPGWSNADKLLNEFIEKQLIDYAKNSKKVVGNSTSLLSPYLHFGEISVRHVFQCARMKQIIWARDKNSEGEESADLFLRGIGLREYSRYICFNFPFTHEQSLLSHLRFFPWDADVDKFKAWRQGRTGYPLVDAGMRELWATGWMHNRIRVIVSSFAVKFLLLPWKWGMKYFWDTLLDADLECDILGWQYISGSIPDGHELDRLDNPALQGAKYDPEGEYIRQWLPELARLPTEWIHHPWDAPLTVLKASGVELGTNYAKPIVDIDTARELLAKAISRTREAQIMIGAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -21520,6 +21918,50 @@ part:MESV_psi_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:MS2_coat_protein_claim_rna_tethering a cat:FunctionalClaim ;
+    rdfs:label "MS2 coat protein fused to GFP follows a reporter mRNA carrying MS2 binding sites in living cells." ;
+    dcterms:references pubmed:9809065 ;
+    prov:wasDerivedFrom pubmed:9809065 ;
+    prov:wasGeneratedBy part:MS2_coat_protein_claim_rna_tethering_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"partner\": \"MS2 stem loop\", \"readout\": \"GFP-labelled mRNA particles\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "To visualize real time localization of the mRNA in living yeast cells, green fluorescent protein (GFP) was fused to the RNA-binding protein MS2 to follow a reporter mRNA containing MS2-binding sites." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:MS2_coat_protein_claim_rna_tethering_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:MS2_coat_protein_claim_super_repressor_variants a cat:FunctionalClaim ;
+    rdfs:label "Selected MS2 coat protein mutants bind the translational operator 3 to 7.5-fold more tightly than the wild-type protein." ;
+    dcterms:references pubmed:7937087 ;
+    prov:wasDerivedFrom pubmed:7937087 ;
+    prov:wasGeneratedBy part:MS2_coat_protein_claim_super_repressor_variants_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"affinity_gain\": \"3-7.5 fold\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The variant coat proteins were purified and subjected to filter binding assays to determine their affinities for the mutant and wild-type operators. Each protein binds the operators from 3 to 7.5-fold more tightly than normal coat protein." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:MS2_coat_protein_claim_super_repressor_variants_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:MS2_coat_protein_sequence a sbol:Sequence ;
+    sbol:displayId "MS2_coat_protein_sequence" ;
+    sbol:elements "MASNFTQFVLVDNGGTGDVTVAPSNFANGVAEWISSNSRSQAYKVTCSVRQSSAQNRKYTIKVEVPKVATQTVGGVELPVAAWRSYLNMELTIPIFATNSDCELIVKAMQGLLKDGNPIPSAIAANSGIY" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:MS2_stem_loop_claim_c_variant_affinity a cat:FunctionalClaim ;
     rdfs:label "The C variant of the operator hairpin binds coat protein with a binding constant about 50 times higher than the wild-type hairpin." ;
     dcterms:references pubmed:3697094 ;
@@ -22129,6 +22571,74 @@ part:OCS_terminator_sequence a sbol:Sequence ;
     sbol:displayId "OCS_terminator_sequence" ;
     sbol:elements "CTGCTTTAATGAGATATGCGAGACGCCTATGATCGCATGATATTTGCTTTCAATTCTGTTGTGCACGTTGTAAAAAACCTGAGCATGTGTAGCTCAGATCCTTACCGCCGGTTTCGGTTCATTCTAATGAATATATCACCCGTTACTATCGTATTTTTATGAATAATATTCTCCGTTCAATTTACTGATTGTACCCTACTACTTATATGTACAATATTAAAATGAAAACAATATATTGTGCTGAATAGGTTTATAGCGACATCTATGATAGAGCGCCACAATAACAAACAATTGCGTTTTATTATTACAAATCCAATTTTAAAAAAAGCGGCAGAACCGGTCAAACCTAAAAGACTGATTACATAAATCTTATTCAAATTTCAAAAGTGCCCCAGGGGCTAGTATCTACGACACACCGAGCGGCGAACTAATAACGCTCACTGAAGGGAACTCCGGTTCCCCGCCGGCGCGCATGGGTGAGATTCCTTGAAGTTGAGTATTGGCCGTCCGCTCTACCGAAAGTTACGGGCACCATTCAACCCGGTCCAGCACGGCGGCCGGGTAACCGACTTGCTGCCCCGAGAATTATGCAGCATTTTTTTGGTGTATGTGGGCCCCAAATGAAGTGCAGGTCAAACCTTGACAGTGACGACAAATCGTTGGGCGGGTCCAGGGCGAATTTTGCGACAACATGTCGAGGCTCAGCAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:OLLAS_tag a sbol:Component ;
+    rdfs:label "OLLAS tag" ;
+    dcterms:description "OLLAS tag: the 14-residue epitope SGFANELGPRLMGK (E. coli OmpF Linker and mouse Langerin fusion Sequence), recognised by the rat monoclonal antibody OLLA-2 (L2). It works at the N terminus, the C terminus or internally, and OLLA-2 detects it with at least 100-fold more sensitivity than anti-FLAG M2 or anti-V5 detect their tags in Western blots." ;
+    dcterms:references pubmed:18054954 ;
+    dcterms:title "OLLAS tag" ;
+    sbol:displayId "OLLAS_tag" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:OLLAS_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/ABV21334.1> ;
+    skos:altLabel "OLLAS",
+        "OLLAS epitope",
+        "OLLAS-tag",
+        "SGFANELGPRLMGK" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:OLLAS_tag_claim_epitope_definition,
+        part:OLLAS_tag_claim_sensitivity ;
+    cat:host "any" ;
+    cat:slug "OLLAS_tag" ;
+    cat:sourceAccession "NCBI:ABV21334.1" .
+
+part:OLLAS_tag_claim_epitope_definition a cat:FunctionalClaim ;
+    rdfs:label "The epitope of rat mAb L2 (OLLA-2) is the 14-residue sequence SGFANELGPRLMGK, joining the OmpF-derived linker and mouse Langerin." ;
+    dcterms:references pubmed:18054954 ;
+    prov:wasDerivedFrom pubmed:18054954 ;
+    prov:wasGeneratedBy part:OLLAS_tag_claim_epitope_definition_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "antibody_recognition" ;
+    cat:claimValue "{\"antibody\": \"OLLA-2 (rat mAb L2)\", \"epitope\": \"SGFANELGPRLMGK\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "For mAb L2, we found its epitope to be a 14 amino acid sequence SGFANELGPRLMGK which consisted of both sequences from the OmpF derived linker and mouse Langerin." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:OLLAS_tag_claim_epitope_definition_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:OLLAS_tag_claim_sensitivity a cat:FunctionalClaim ;
+    rdfs:label "OLLA-2 detects OLLAS-tagged proteins at N-terminal, C-terminal or internal positions with at least 100-fold more sensitivity than anti-FLAG M2 and anti-V5 in Western blots." ;
+    dcterms:references pubmed:18054954 ;
+    prov:wasDerivedFrom pubmed:18054954 ;
+    prov:wasGeneratedBy part:OLLAS_tag_claim_sensitivity_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"comparators\": \"anti-FLAG M2, anti-V5\", \"fold\": \">=100\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "MAb OLLA-2 recognized OLLAS tagged proteins with at least 100-fold more sensitivity than anti-FLAG M2 and anti-V5 mAbs in Western blot analyses." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:OLLAS_tag_claim_sensitivity_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:OLLAS_tag_sequence a sbol:Sequence ;
+    sbol:displayId "OLLAS_tag_sequence" ;
+    sbol:elements "SGFANELGPRLMGK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:P2A_sequence a sbol:Sequence ;
@@ -25993,6 +26503,165 @@ part:SYFP2_sequence a sbol:Sequence ;
     sbol:elements "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKLICTTGKLPVPWPTLVTTLGYGVQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYITADKQKNGIKANFKIRHNIEDGGVQLADHYQQNTPIGDGPVLLPDNHYLSYQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SaCas9_claim_aav_size_editing a cat:FunctionalClaim ;
+    rdfs:label "SaCas9 edits the genome with efficiencies similar to SpCas9 while being more than 1 kb shorter, and fits with its sgRNA expression cassette in a single AAV vector." ;
+    dcterms:references pubmed:25830891 ;
+    prov:wasDerivedFrom pubmed:25830891 ;
+    prov:wasGeneratedBy part:SaCas9_claim_aav_size_editing_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"comparator\": \"SpCas9\", \"delivery\": \"single AAV vector\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Here, we characterize six smaller Cas9 orthologues and show that Cas9 from Staphylococcus aureus (SaCas9) can edit the genome with efficiencies similar to those of SpCas9, while being more than 1 kilobase shorter. We packaged SaCas9 and its single guide RNA expression cassette into a single AAV vector and targeted the cholesterol regulatory gene Pcsk9 in the mouse liver." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:SaCas9_claim_aav_size_editing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SaCas9_claim_pam a cat:FunctionalClaim ;
+    rdfs:label "SaCas9 cleaves genomic targets most efficiently next to an NNGRRT PAM, though all NNGRR PAMs can be cleaved." ;
+    dcterms:references pubmed:25830891 ;
+    prov:wasDerivedFrom pubmed:25830891 ;
+    prov:wasGeneratedBy part:SaCas9_claim_pam_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"pam\": \"NNGRRT (NNGRR tolerated)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceFigure "Fig. 2d" ;
+    cat:sourceQuote "We therefore tested the base preference for this position and determined that although SaCas9 cleaves genomic targets most efficiently with NNGRRT, all NNGRR PAMs can be cleaved and should be considered as potential targets, especially in the context of off-target evaluations" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" .
+
+part:SaCas9_claim_pam_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:SaCas9_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "HNH Cas9-type" ;
+    sbol:displayId "SaCas9_feature_0" ;
+    sbol:hasLocation part:SaCas9_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:SaCas9_feature_0_range a sbol:Range ;
+    sbol:end 646 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 480 .
+
+part:SaCas9_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Active site: For RuvC-like nuclease domain" ;
+    sbol:displayId "SaCas9_feature_1" ;
+    sbol:hasLocation part:SaCas9_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:SaCas9_feature_1_range a sbol:Range ;
+    sbol:end 10 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 10 .
+
+part:SaCas9_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Active site: Proton acceptor for HNH nuclease domain" ;
+    sbol:displayId "SaCas9_feature_2" ;
+    sbol:hasLocation part:SaCas9_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:SaCas9_feature_2_range a sbol:Range ;
+    sbol:end 557 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 557 .
+
+part:SaCas9_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "SaCas9_feature_3" ;
+    sbol:hasLocation part:SaCas9_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:SaCas9_feature_3_range a sbol:Range ;
+    sbol:end 10 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 10 .
+
+part:SaCas9_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "SaCas9_feature_4" ;
+    sbol:hasLocation part:SaCas9_feature_4_range ;
+    sbol:role so:0000409 .
+
+part:SaCas9_feature_4_range a sbol:Range ;
+    sbol:end 10 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 10 .
+
+part:SaCas9_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "SaCas9_feature_5" ;
+    sbol:hasLocation part:SaCas9_feature_5_range ;
+    sbol:role so:0000409 .
+
+part:SaCas9_feature_5_range a sbol:Range ;
+    sbol:end 477 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 477 .
+
+part:SaCas9_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "SaCas9_feature_6" ;
+    sbol:hasLocation part:SaCas9_feature_6_range ;
+    sbol:role so:0000409 .
+
+part:SaCas9_feature_6_range a sbol:Range ;
+    sbol:end 481 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 481 .
+
+part:SaCas9_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "SaCas9_feature_7" ;
+    sbol:hasLocation part:SaCas9_feature_7_range ;
+    sbol:role so:0000409 .
+
+part:SaCas9_feature_7_range a sbol:Range ;
+    sbol:end 481 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 481 .
+
+part:SaCas9_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "SaCas9_feature_8" ;
+    sbol:hasLocation part:SaCas9_feature_8_range ;
+    sbol:role so:0000409 .
+
+part:SaCas9_feature_8_range a sbol:Range ;
+    sbol:end 701 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 701 .
+
+part:SaCas9_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "Binding site" ;
+    sbol:displayId "SaCas9_feature_9" ;
+    sbol:hasLocation part:SaCas9_feature_9_range ;
+    sbol:role so:0000409 .
+
+part:SaCas9_feature_9_range a sbol:Range ;
+    sbol:end 789 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SaCas9_sequence ;
+    sbol:start 789 .
 
 part:SaCas9_sgRNA_scaffold_sequence a sbol:Sequence ;
     sbol:displayId "SaCas9_sgRNA_scaffold_sequence" ;
@@ -31749,6 +32418,76 @@ part:cer_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:chitin-binding_domain a sbol:Component ;
+    rdfs:label "chitin-binding domain" ;
+    dcterms:description "Chitin-binding domain (ChBD): the 52 C-terminal residues (648-699) of chitinase A1 of Bacillus circulans WL-12, the domain that binds the enzyme to chitin. Used as an affinity tag that holds a fusion on a chitin column, most often after a self-cleaving intein so that the target protein is released by thiol-induced cleavage. Not to be confused with the cellulose-binding domains also abbreviated CBD." ;
+    dcterms:references pubmed:8045877,
+        pubmed:9224900 ;
+    dcterms:title "chitin-binding domain" ;
+    sbol:displayId "chitin-binding_domain" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:chitin-binding_domain_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P20533> ;
+    skos:altLabel "Bacillus circulans chitinase A1 ChBD",
+        "CBD",
+        "ChBD",
+        "ChBD (ChiA1)",
+        "chitin binding domain" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:chitin-binding_domain_claim_chitin_binding,
+        part:chitin-binding_domain_claim_intein_cbd_purification ;
+    cat:host "e_coli" ;
+    cat:slug "chitin-binding_domain" ;
+    cat:sourceAccession "UniProt:P20533" .
+
+part:chitin-binding_domain_claim_chitin_binding a cat:FunctionalClaim ;
+    rdfs:label "The C-terminal domain of B. circulans chitinase A1 is a chitin-binding domain required for specific binding to chitin." ;
+    dcterms:references pubmed:8045877 ;
+    prov:wasDerivedFrom pubmed:8045877 ;
+    prov:wasGeneratedBy part:chitin-binding_domain_claim_chitin_binding_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "domain_function" ;
+    cat:claimValue "{\"ligand\": \"chitin\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Thus, it was concluded that the C-terminal domain is a chitin-binding domain required for the specific binding to chitin and that this chitin-binding activity is important for efficient hydrolysis of the sufficiently acetylated chitin." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:chitin-binding_domain_claim_chitin_binding_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:chitin-binding_domain_claim_intein_cbd_purification a cat:FunctionalClaim ;
+    rdfs:label "Fused after a modified Sce VMA intein, the B. circulans chitin-binding domain holds a target protein on a chitin column until thiol-induced intein cleavage releases it." ;
+    dcterms:references pubmed:9224900 ;
+    prov:wasDerivedFrom pubmed:9224900 ;
+    prov:wasGeneratedBy part:chitin-binding_domain_claim_intein_cbd_purification_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "affinity_matrix" ;
+    cat:claimValue "{\"elution\": \"DTT, beta-mercaptoethanol or cysteine induced intein cleavage\", \"matrix\": \"chitin resin\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The system utilizes a modified protein splicing element (intein) from Saccharomyces cerevisiae (Sce VMA intein) in conjunction with a chitin-binding domain (CBD) from Bacillus circulans as an affinity tag." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:chitin-binding_domain_claim_intein_cbd_purification_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:chitin-binding_domain_sequence a sbol:Sequence ;
+    sbol:displayId "chitin-binding_domain_sequence" ;
+    sbol:elements "TTNPGVSAWQVNTAYTAGQLVTYNGKTYKCLQPHTSLAGWEPSNVPALWQLQ" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:codA_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Active site: Proton donor" ;
     sbol:displayId "codA_feature_0" ;
@@ -32505,10 +33244,41 @@ part:gam_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:gene_7_terminator_sequence a sbol:Sequence ;
+    sbol:displayId "gene_7_terminator_sequence" ;
+    sbol:elements "GCTAGCTATATCATCAATTTATGTATTACACATAATATCGCACTCAGTCTTTCATCTACGGCAATGTACCAGCTGATATAATCAGTTATTGAAATATTTCTGAATTTAAACTTGCATCAATAAATTTATGTTTTTGCTTGGACTATAATACCTGACTTGTTATTTTATCAATAAATATTTAAACTATATTTCTTTCAAGAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:gp41_peptide_sequence a sbol:Sequence ;
     sbol:displayId "gp41_peptide_sequence" ;
     sbol:elements "KNEQELLELDKWASL" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:gypsy_insulator_claim_enhancer_blocking a cat:FunctionalClaim ;
+    rdfs:label "A 430 bp fragment carrying the Su(Hw)-binding region of gypsy, inserted into the yellow gene, blocks the enhancers that lie on its far side from the promoter." ;
+    dcterms:references pubmed:1327958 ;
+    prov:wasDerivedFrom pubmed:1327958 ;
+    prov:wasGeneratedBy part:gypsy_insulator_claim_enhancer_blocking_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"binding_protein\": \"Su(Hw)\", \"fragment_bp\": 430}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "This observation can be reproduced by inserting just a 430-bp fragment containing the suppressor of Hairy-wing [su(Hw)]-binding region of gypsy into the same position where this element is inserted in y2, suggesting that the su(Hw)-binding region is sufficient to confer the mutant phenotype. Insertion of this sequence into various positions in the y gene gives rise to phenotypes that can be rationalized assuming that the presence of the su(Hw) protein inhibits the action of those tissue-specific enhancers that are located more distally from the su(Hw)-binding region with respect to the promoter." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:gypsy_insulator_claim_enhancer_blocking_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:gypsy_insulator_sequence a sbol:Sequence ;
+    sbol:displayId "gypsy_insulator_sequence" ;
+    sbol:elements "TGGCCACGTAATAAGTGTGCGTTGAATTTATTCGCAAAAACATTGCATATTTTCGGCAAAGTAAAATTTTGTTGCATACCTTATCAAAAAATAAGTGCTGCATACTTTTTAGAGAAACCAAATAATTTTTTATTGCATACCCGTTTTTAATAAAATACATTGCATACCCTCTTTTAATAAAAAATATTGCATACTTTGACGAAACAAATTTTCGTTGCATACCCAATAAAAGATTATTATATTGCATACCCGTTTTTAATAAAATACATTGCATACCCTCTTTTAATAAAAAATATTGCATACGTTGACGAAACAAATTTTCGTTGCATACCCAATAAAAGATTATTATATTGCATACCTTTTCTTGCCATACCATTTAGCCGATCAATTGTGCTCGGCAACAGTATATTTGTGGTGTGCCAACCAACAAC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:hEF1-HTLV_promoter_feature_0 a sbol:SequenceFeature ;
@@ -32646,6 +33416,31 @@ part:hU6_pX330_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hammerhead_ribozyme_claim_rgr_self_processing a cat:FunctionalClaim ;
+    rdfs:label "Transcripts with ribozymes at both ends of a guide RNA cleave themselves to release the guide, which then directs Cas9 cleavage in vitro and in yeast." ;
+    dcterms:references pubmed:24373158 ;
+    prov:wasDerivedFrom pubmed:24373158 ;
+    prov:wasGeneratedBy part:hammerhead_ribozyme_claim_rgr_self_processing_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"partner\": \"HDV ribozyme 3' of the guide\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We design an artificial gene named RGR that, once transcribed, generates an RNA molecule with ribozyme sequences at both ends of the designed gRNA. We show that the primary transcripts of RGR undergo self-catalyzed cleavage to generate the desired gRNA, which can efficiently guide sequence-specific cleavage of DNA targets both in vitro and in yeast." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:hammerhead_ribozyme_claim_rgr_self_processing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hammerhead_ribozyme_sequence a sbol:Sequence ;
+    sbol:displayId "hammerhead_ribozyme_sequence" ;
+    sbol:elements "CTGATGAGTCCGTGAGGACGAAACGAGTAAGCTCGTC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:his_operon_terminator_claim_origin a cat:FunctionalClaim ;
     rdfs:label "The histidine operon ends in a rho-independent transcription terminator, which differs between E. coli and Salmonella." ;
     dcterms:references pubmed:3062174 ;
@@ -32717,6 +33512,77 @@ part:hyg_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:hyg_sequence ;
     sbol:start 223 .
+
+part:iRFP670_claim_brightness a cat:FunctionalClaim ;
+    rdfs:label "In HeLa cells without added biliverdin, iRFP670 gave the highest signal of the new iRFPs, 119% of that of iRFP713." ;
+    dcterms:references pubmed:23770755 ;
+    prov:wasDerivedFrom pubmed:23770755 ;
+    prov:wasGeneratedBy part:iRFP670_claim_brightness_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"relative_brightness\": \"119% of iRFP713\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceFigure "Fig. 1e" ;
+    cat:sourceQuote "No external BV was added. The highest fluorescent signal was obtained for iRFP670 (119% of that for iRFP713) and the lowest – for iRFP702 (61%)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" .
+
+part:iRFP670_claim_brightness_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:iRFP670_claim_spectra a cat:FunctionalClaim ;
+    rdfs:label "iRFP670 has excitation and emission maxima at 643 and 670 nm." ;
+    dcterms:references pubmed:23770755 ;
+    prov:wasDerivedFrom pubmed:23770755 ;
+    prov:wasGeneratedBy part:iRFP670_claim_spectra_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"emission_nm\": 670, \"excitation_nm\": 643}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceFigure "Table 1" ;
+    cat:sourceQuote "After testing spectral properties and effective brightness in HeLa, three final variants were chosen and named iRFP670 (excitation/emission maxima at 643 nm/670 nm), iRFP682 (excitation/emission maxima at 663 nm/682 nm), and iRFP720 (excitation/emission maxima at 702 nm/720 nm)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" .
+
+part:iRFP670_claim_spectra_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:iRFP670_sequence a sbol:Sequence ;
+    sbol:displayId "iRFP670_sequence" ;
+    sbol:elements "MARKVDLTSCDREPIHIPGSIQPCGCLLACDAQAVRITRITENAGAFFGRETPRVGELLADYFGETEAHALRNALAQSSDPKRPALIFGWRDGLTGRTFDISLHRHDGTSIIEFEPAAAEQADNPLRLTRQIIARTKELKSLEEMAARVPRYLQAMLGYHRVMLYRFADDGSGMVIGEAKRSDLESFLGQHFPASLVPQQARLLYLKNAIRVVSDSRGISSRIVPEHDASGAALDLSFAHLRSISPCHLEFLRNMGVSASMSLSIIIDGTLWGLIICHHYEPRAVPMAQRVAAEMFADFLSLHFTAAHHQR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:iRFP713_claim_spectra_biliverdin a cat:FunctionalClaim ;
+    rdfs:label "iRFP713 has excitation and emission maxima at 690 and 713 nm and needs no exogenous biliverdin." ;
+    dcterms:references pubmed:21765402 ;
+    prov:wasDerivedFrom pubmed:21765402 ;
+    prov:wasGeneratedBy part:iRFP713_claim_spectra_biliverdin_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"emission_nm\": 713, \"excitation_nm\": 690}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Here we report a phytochrome-based near-infrared fluorescent protein (iRFP) with excitation and emission maxima at 690 nm and 713 nm, respectively. iRFP does not require an exogenous supply of the chromophore biliverdin and has higher effective brightness, intracellular stability and photostability than earlier phytochrome-derived fluorescent probes." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:iRFP713_claim_spectra_biliverdin_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:iRFP713_sequence a sbol:Sequence ;
+    sbol:displayId "iRFP713_sequence" ;
+    sbol:elements "MAEGSVARQPDLLTCDDEPIHIPGAIQPHGLLLALAADMTIVAGSDNLPELTGLAIGALIGRSAADVFDSETHNRLTIALAEPGAAVGAPITVGFTMRKDAGFIGSWHRHDQLIFLELEPPQRDVAEPQAFFRRTNSAIRRLQAAETLESACAAAAQEVRKITGFDRVMIYRFASDFSGEVIAEDRCAEVESKLGLHYPASTVPAQARRLYTINPVRIIPDINYRPVPVTPDLNPVTGRPIDLSFAILRSVSPVHLEFMRNIGMHGTMSISILRGERLWGLIVCHHRTPYYVDLDGRQACELVAQVLAWQIGVMEE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:incC_claim_incompatibility a cat:FunctionalClaim ;
     rdfs:label "The 543 bp incC region of F carries five 22 bp direct repeats; a 58 bp piece with two of them makes a compatible plasmid incompatible with F'lac and mini-F." ;
@@ -35651,6 +36517,12 @@ part:plastid_Prrn_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:polyhedrin_3_UTR_sequence a sbol:Sequence ;
+    sbol:displayId "polyhedrin_3_UTR_sequence" ;
+    sbol:elements "AACACGATACATTGTTATTAGTACATTTATTAAGCGCTAGATTCTGTGCGTTGTTGATTTACAGACAATTGTTGTACGTATTTTAATAATTCATTAAATTTATAATCTTTAGGGTGGTATGTTAGAGCGAAAATCAAATGATTTTCAGCGTCTTTATATCTGAATTTAAATATTAAATCCTCAATAGATTTGTAAAATAGGTTTCGATTAGTTTCAAACAAGGGTTGTTTTTCCGAACCGATGGCTGGACTATCTAATGGATTTTCGCTCAACGCCACAAAACTTGCCAAATCTTGTAGCAGCAATCTAGCTTTGTCGATATTCGTTTGTGTTTTGTTTTGTAATAAAGGTTCGACGTCGTTCAAAATATTAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:polyhedrin_promoter_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:3071492 ;
     dcterms:title "late promoter core" ;
@@ -36549,6 +37421,31 @@ part:sopB_sequence a sbol:Sequence ;
     sbol:displayId "sopB_sequence" ;
     sbol:elements "MKRAPVIPKHTLNTQPVEDTSLSTPAAPMVDSLIARVGVMARGNAITLPVCGRDVKFTLEVLRGDSVEKTSRVWSGNERDQELLTEDALDDLIPSFLLTGQQTPAFGRRVSGVIEIADGSRRRKAAALTESDYRVLVGELDDEQMAALSRLGNDYRPTSAYERGQRYASRLQNEFAGNISALADAENISRKIITRCINTAKLPKSVVALFSHPGELSARSGDALQKAFTDKEELLKQQASNLHEQKKAGVIFEAEEVITLLTSVLKTSSASRTSLSSRHQFAPGATVLYKGDKMVLNLDRSRVPTECIEKIEAILKELEKPAP" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:sopC_claim_partition_repeats a cat:FunctionalClaim ;
+    rdfs:label "The sopC region has twelve 43 bp direct repeats without spacers, each with a pair of 7 bp inverted repeats, and these repeats are needed for plasmid partition and IncD incompatibility." ;
+    dcterms:references pubmed:3029390 ;
+    prov:wasDerivedFrom pubmed:3029390 ;
+    prov:wasGeneratedBy part:sopC_claim_partition_repeats_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"repeat_length_bp\": 43, \"repeats\": 12}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Twelve 43 base-pair direct repeats exist in the sopC region without any spacer regions, and one pair of seven base-pair inverted repeats exists in each of the direct repeats. Analysis of deletions in the sopC region showed that the direct repeats play an important role in plasmid partition and IncD incompatibility." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:sopC_claim_partition_repeats_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:sopC_sequence a sbol:Sequence ;
+    sbol:displayId "sopC_sequence" ;
+    sbol:elements "GGCCTGAATATTCTCTCTGGGCCCACTGTTCCACTTGTATCGTCGGTCTGATAATCAGACTGGGACCACGGTCCCACTCGTATCGTCGGTCTGATTATTAGTCTGGGACCACGGTCCCACTCGTATCGTCGGTCTGATTATTAGTCTGGGACCACGGTCCCACTCGTATCGTCGGTCTGATAATCAGACTGGGACCACGGTCCCACTCGTATCGTCGGTCTGATTATTAGTCTGGGACCATGGTCCCACTCGTATCGTCGGTCTGATTATTAGTCTGGGACCACGGTCCCACTCGTATCGTCGGTCTGATTATTAGTCTGGAACCACGGTCCCACTCGTATCGTCGGTCTGATTATTAGTCTGGGACCACGGTCCCACTCGTATCGTCGGTCTGATTATTAGTCTGGGACCACGATCCCACTCGTGTTGTCGGTCTGATTATCGGTCTGGGACCACGGTCCCACTTGTATTGTCGATCAGACTATCAGCGTGAGACTACGATTCCATCAATGCCTGTC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:synthetic_polyA_signal_sequence a sbol:Sequence ;
@@ -39161,6 +40058,12 @@ part:ColE1_AT_sequence a sbol:Sequence ;
 part:GUS_sequence a sbol:Sequence ;
     sbol:displayId "GUS_sequence" ;
     sbol:elements "MLRPVETPTREIKKLDGLWAFSLDRENCGIDQRWWESALQESRAIAVPGSFNDQFADADIRNYAGNVWYQREVFIPKGWAGQRIVLRFDAVTHYGKVWVNNQEVMEHQGGYTPFEADVTPYVIAGKSVRITVCVNNELNWQTIPPGMVITDENGKKKQSYFHDFFNYAGIHRSVMLYTTPNTWVDDITVVTHVAQDCNHASVDWQVVANGDVSVELRDADQQVVATGQGTSGTLQVVNPHLWQPGEGYLYELCVTAKSQTECDIYPLRVGIRSVAVKGEQFLINHKPFYFTGFGRHEDADLRGKGFDNVLMVHDHALMDWIGANSYRTSHYPYAEEMLDWADEHGIVVIDETAAVGFNLSLGIGFEAGNKPKELYSEEAVNGETQQAHLQAIKELIARDKNHPSVVMWSIANEPDTRPQGAREYFAPLAEATRKLDPTRPITCVNVMFCDAHTDTISDLFDVLCLNRYYGWYVQSGDLETAEKVLEKELLAWQEKLHQPIIITEYGVDTLAGLHSMYTDMWSEEYQCAWLDMYHRVFDRVSAVVGEQVWNFADFATSQGILRVGGNKKGIFTRDRKPKSAAFLLQKRWTGMNFGEKPQQGGKQ" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SaCas9_sequence a sbol:Sequence ;
+    sbol:displayId "SaCas9_sequence" ;
+    sbol:elements "MKRNYILGLDIGITSVGYGIIDYETRDVIDAGVRLFKEANVENNEGRRSKRGARRLKRRRRHRIQRVKKLLFDYNLLTDHSELSGINPYEARVKGLSQKLSEEEFSAALLHLAKRRGVHNVNEVEEDTGNELSTKEQISRNSKALEEKYVAELQLERLKKDGEVRGSINRFKTSDYVKEAKQLLKVQKAYHQLDQSFIDTYIDLLETRRTYYEGPGEGSPFGWKDIKEWYEMLMGHCTYFPEELRSVKYAYNADLYNALNDLNNLVITRDENEKLEYYEKFQIIENVFKQKKKPTLKQIAKEILVNEEDIKGYRVTSTGKPEFTNLKVYHDIKDITARKEIIENAELLDQIAKILTIYQSSEDIQEELTNLNSELTQEEIEQISNLKGYTGTHNLSLKAINLILDELWHTNDNQIAIFNRLKLVPKKVDLSQQKEIPTTLVDDFILSPVVKRSFIQSIKVINAIIKKYGLPNDIIIELAREKNSKDAQKMINEMQKRNRQTNERIEEIIRTTGKENAKYLIEKIKLHDMQEGKCLYSLEAIPLEDLLNNPFNYEVDHIIPRSVSFDNSFNNKVLVKQEENSKKGNRTPFQYLSSSDSKISYETFKKHILNLAKGKGRISKTKKEYLLEERDINRFSVQKDFINRNLVDTRYATRGLMNLLRSYFRVNNLDVKVKSINGGFTSFLRRKWKFKKERNKGYKHHAEDALIIANADFIFKEWKKLDKAKKVMENQMFEEKQAESMPEIETEQEYKEIFITPHQIKHIKDFKDYKYSHRVDKKPNRELINDTLYSTRKDDKGNTLIVNNLNGLYDKDNDKLKKLINKSPEKLLMYHHDPQTYQKLKLIMEQYGDEKNPLYKYYEETGNYLTKYSKKDNGPVIKKIKYYGNKLNAHLDITDDYPNSRNKVVKLSLKPYRFDVYLDNGVYKFVTVKNLDVIKKENYYEVNSKCYEEAKKLKKISNQAEFIASFYNNDLIKINGELYRVIGVNNDLLNRIEVNMIDITYREYLENMNDKRPPRIIKTIASKTQSIKKYSTDILGNLYEVKSKKHPQIIKKG" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
