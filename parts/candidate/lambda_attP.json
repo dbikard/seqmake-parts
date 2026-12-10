@@ -3,13 +3,13 @@
   "slug": "lambda_attP",
   "locus": "lambda_attP",
   "id": "lambda_attP",
-  "description": "Bacteriophage lambda attP attachment site (POP'); 387 bp, source-verified 100% to AY048716.1. The phage-borne site recombined with the bacterial attB by lambda Int + IHF.",
+  "description": "Bacteriophage lambda attP (POP'): the 243 bp minimal phage attachment site, positions -160 to +82 around the common core (Hsu et al. 1980), which lambda Int and IHF recombine with the bacterial attB.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
     "date": "01-JAN-1980"
   },
-  "sequence": "CATCACAGTATCGTGATGACAGAGGCAGGGAGTGGGACAAAATTGAAATCAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTTTTATAATGCCAACTTAGTATAAAAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATATGCAGTCACTATGAATCAACTACTTAGATGGTATTAGTGACCTGTAACAGAGCATTAGCGCAAGGTGATTTTTGTCTTCTTGCGCTAATTTTTTGTCATCAAACCTGTCGCACTCCAGAGAAGCACAAAGCCTCGCAATCCAGTGCAAA",
+  "sequence": "GCGCTAATGCTCTGTTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTATACTAAGTTGGCATTATAAAAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATT",
   "references": [
     {
       "authors": "Landy A, Ross W",
@@ -115,13 +115,20 @@
       "journal": "Microbiol Spectr",
       "pubmed_id": "26104711",
       "comment": "doi:10.1128/microbiolspec.MDNA3-0051-2014"
+    },
+    {
+      "authors": "Hsu PL, Ross W, Landy A",
+      "title": "The lambda phage att site: functional limits and interaction with Int protein",
+      "journal": "Nature",
+      "pubmed_id": "6246439",
+      "comment": "doi:10.1038/285085a0"
     }
   ],
   "features": [
     {
       "type": "protein_bind",
       "start": 0,
-      "end": 387,
+      "end": 243,
       "strand": 1,
       "qualifiers": {
         "label": [
@@ -133,7 +140,7 @@
           "lambda POP'"
         ],
         "note": [
-          "Bacteriophage lambda phage attachment site (attP, P-O-P'): the Int/IHF recombination substrate that carries the P and P' arms (arm-type and core-type Int-binding sites, three IHF sites, Xis and Fis sites) flanking the 15 bp common core. Recombines with the bacterial attB by lambda Int + IHF to integrate the phage (or a CRIM plasmid) into the host chromosome. 387 bp as cloned in AY048716.1; the functional minimal attP is ~240-250 bp around the core."
+          "The minimal lambda phage attachment site (P-O-P'), positions -160 to +82 around the centre of the 15 bp common core: Hsu et al. (1980, Table 1, Fig. 3) found this span necessary and sufficient, while P arms ending at -115 or P' arms ending at +64 failed. It carries the P and P' arm-type Int sites, IHF sites H1, H2 and H' and the core-type Int sites; identical to the lambda genome J02459 bases 27571-27813, P arm first."
         ],
         "db_xref": [
           "SO:0000942"
@@ -143,14 +150,18 @@
         ],
         "cognate": [
           "lambda_attB"
+        ],
+        "citation": [
+          "[16]",
+          "[1]"
         ]
       }
     },
     {
       "type": "protein_bind",
-      "start": 62,
-      "end": 73,
-      "strand": -1,
+      "start": 224,
+      "end": 235,
+      "strand": 1,
       "qualifiers": {
         "label": [
           "P'2 arm-type Int binding site"
@@ -159,7 +170,7 @@
           "lambda attP"
         ],
         "note": [
-          "P' arm-type lambda Int binding site (minus strand 5'-CAGTCAAAAT-3'). Arm-type sites are bound by the N-terminal domain of Int distant from the crossover region; the P'1/P'2/P'3 cluster in the P' arm is recognized cooperatively. Matches the arm-type consensus of Ross & Landy 1982; the P'2 site sequence 5'-GCAGTCAAAAT-3' was used in the Fadeev et al. 2009 NMR co-complex with Int(N)."
+          "P' arm-type lambda Int binding site, plus strand 5'-CAGTCAAAATA-3' (positions +64 to +74). Arm-type sites are bound by the N-terminal domain of Int distant from the crossover region; the P'1/P'2/P'3 cluster in the P' arm is recognized cooperatively. Matches the arm-type consensus of Ross & Landy 1982; the P'2 site sequence 5'-GCAGTCAAAAT-3' was used in the Fadeev et al. 2009 NMR co-complex with Int(N)."
         ],
         "db_xref": [
           "SO:0000410"
@@ -174,9 +185,9 @@
     },
     {
       "type": "protein_bind",
-      "start": 83,
-      "end": 118,
-      "strand": 1,
+      "start": 179,
+      "end": 214,
+      "strand": -1,
       "qualifiers": {
         "label": [
           "IHF H' site (IHF-DNA duplex)"
@@ -185,7 +196,7 @@
           "lambda attP"
         ],
         "note": [
-          "IHF binding site H' in the P' arm, drawn as the 35 bp duplex (GTTCGTTGCAACAAATTGATAAGCAATGCTTTTTT) co-crystallised with IHF in Rice et al. 1996 (PDB 1IHF), because IHF needs more than the core here: H' requires both the WATCAANNNNTTR consensus, TATCAATTTGTTG on the minus strand at 91-104, and an AT-rich element upstream of it (Hales et al. 1994). Binding bends the DNA by more than 160 degrees, a U-turn required to assemble the recombinogenic attP intasome."
+          "IHF binding site H' in the P' arm, drawn as the 35 bp duplex (GTTCGTTGCAACAAATTGATAAGCAATGCTTTTTT, minus strand) co-crystallised with IHF in Rice et al. 1996 (PDB 1IHF), because IHF needs more than the core here: H' requires both the WATCAANNNNTTR consensus, TATCAATTTGTTG on the plus strand at 194-206, and an AT-rich element next to it (Hales et al. 1994). Binding bends the DNA by more than 160 degrees, a U-turn required to assemble the recombinogenic attP intasome."
         ],
         "db_xref": [
           "SO:0000410"
@@ -200,9 +211,9 @@
     },
     {
       "type": "misc_feature",
-      "start": 129,
-      "end": 144,
-      "strand": -1,
+      "start": 153,
+      "end": 168,
+      "strand": 1,
       "qualifiers": {
         "label": [
           "common core O (15 bp crossover)"
@@ -211,7 +222,7 @@
           "lambda attP"
         ],
         "note": [
-          "The 15 bp common core (minus strand 5'-GCTTTTTTATACTAA-3') shared identically by attP, attB, attL and attR. The two pairs of core-type (junction-type) Int cleavage sites (C/C' and B/B') flank this core; strand exchange occurs here."
+          "The 15 bp common core (plus strand 5'-GCTTTTTTATACTAA-3', positions -7 to +7) shared identically by attP, attB, attL and attR. The two pairs of core-type (junction-type) Int cleavage sites (C/C' and B/B') flank this core; strand exchange occurs here."
         ],
         "db_xref": [
           "SO:0000342"
@@ -225,9 +236,9 @@
     },
     {
       "type": "misc_feature",
-      "start": 132,
-      "end": 139,
-      "strand": -1,
+      "start": 158,
+      "end": 165,
+      "strand": 1,
       "qualifiers": {
         "label": [
           "O region (7 bp crossover overlap)"
@@ -236,7 +247,7 @@
           "lambda attP"
         ],
         "note": [
-          "The 7 bp staggered overlap (minus strand 5'-TTTATAC-3') between the two Int cleavage sites, within the 15 bp common core. Strand exchange requires sequence identity between partners across this overlap; it is the conserved crossover region of all lambda att sites."
+          "The 7 bp staggered overlap (plus strand 5'-TTTATAC-3') between the two Int cleavage sites, within the 15 bp common core. Strand exchange requires sequence identity between partners across this overlap; it is the conserved crossover region of all lambda att sites."
         ],
         "db_xref": [
           "SO:0000342"
@@ -250,9 +261,9 @@
     },
     {
       "type": "protein_bind",
-      "start": 171,
-      "end": 184,
-      "strand": 1,
+      "start": 113,
+      "end": 126,
+      "strand": -1,
       "qualifiers": {
         "label": [
           "IHF H1 binding site"
@@ -261,7 +272,7 @@
           "lambda attP"
         ],
         "note": [
-          "IHF binding site H1 in the P arm: the 13 bp IHF consensus core TATCAATATATTA (WATCAANNNNTTR), plus strand. Unlike H', the core consensus alone is sufficient for IHF binding at H1 (Hales et al. 1994). 4 bp changes to the consensus strongly depress recombination (Gardner & Nash 1986)."
+          "IHF binding site H1 in the P arm: the 13 bp IHF consensus core TATCAATATATTA (WATCAANNNNTTR), minus strand. Unlike H', the core consensus alone is sufficient for IHF binding at H1 (Hales et al. 1994). 4 bp changes to the consensus strongly depress recombination (Gardner & Nash 1986)."
         ],
         "db_xref": [
           "SO:0000410"
@@ -276,9 +287,9 @@
     },
     {
       "type": "protein_bind",
-      "start": 251,
-      "end": 264,
-      "strand": 1,
+      "start": 35,
+      "end": 48,
+      "strand": -1,
       "qualifiers": {
         "label": [
           "IHF H2 binding site"
@@ -287,7 +298,7 @@
           "lambda attP"
         ],
         "note": [
-          "IHF binding site H2 in the P arm (plus strand 5'-AATCAACTACTTA-3'), matching the IHF consensus WATCAANNNNTTR. 4 bp substitutions depress recombination (Gardner & Nash 1986). An IHF site analogous to lambda H2 is also present in phi80 and P22 attP, supporting cross-phage conservation (Leong et al. 1985)."
+          "IHF binding site H2 in the P arm (minus strand 5'-AATCAACTACTTA-3'), matching the IHF consensus WATCAANNNNTTR. 4 bp substitutions depress recombination (Gardner & Nash 1986). An IHF site analogous to lambda H2 is also present in phi80 and P22 attP, supporting cross-phage conservation (Leong et al. 1985)."
         ],
         "db_xref": [
           "SO:0000410"
@@ -305,7 +316,7 @@
   ],
   "provenance": {
     "migrated_from": "genbank",
-    "sequence_source": "AY048716.1 (CRIM plasmid pAH63, complete sequence; Haldimann & Wanner 2001 J Bacteriol 183:6384), complement strand positions 1545–1931, 100% identity over 387 bp",
+    "sequence_source": "J02459.1 (Escherichia phage lambda, complete genome), bases 27571-27813, identical over 243 bp.",
     "asserting_agent": "annotate-part-workflow"
   },
   "functional_claims": [
@@ -347,12 +358,11 @@
     {
       "id": "sequence_feature",
       "type": "sequence_feature",
-      "label": "Functional attP requires about 250 bp of phage sequence around the common core; deletion mapping bounds the essential sequence to beyond 106 (not beyond 152) bp left of the core center and beyond 68 (not beyond 99) bp to the right. This 387 bp clone therefore comfortably contains the minimal functional attP.",
+      "label": "Functional attP requires about 250 bp of phage sequence around the common core; deletion mapping bounds the essential sequence to beyond 106 (not beyond 152) bp left of the core center and beyond 68 (not beyond 99) bp to the right.",
       "value": {
         "minimal_attP_bp": 250,
         "left_boundary_from_core_center_bp": "between 106 and 152",
-        "right_boundary_from_core_center_bp": "between 68 and 99",
-        "clone_length_bp": 387
+        "right_boundary_from_core_center_bp": "between 68 and 99"
       },
       "ontology": {},
       "source": {
@@ -366,6 +376,34 @@
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-workflow"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "minimal_site",
+      "type": "sequence_feature",
+      "label": "The minimal lambda phage att site spans -160 to +82 around the core (about 240 bp): plasmid pPH507, joining the minimal P arm (-160) and minimal P' arm (+82), recombined with attB as well as the full site, while P arms ending at -115 or P' arms ending at +64 failed.",
+      "value": {
+        "minimal_attP": "-160 to +82",
+        "minimal_attP_bp": 243,
+        "failing_P_arm_end": -115,
+        "failing_P_prime_arm_end": 64
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6246439",
+        "doi": "10.1038/285085a0",
+        "quote": "We conclude that the sequences delimited by the minimal P and P′ arms (−160 to +82) are both necessary and sufficient for phage att site function.",
+        "quote_source": "primary",
+        "section": "Results; Table 1; Fig. 3"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "claude-code"
       },
       "confidence": "high",
       "analysis_status": "pending",

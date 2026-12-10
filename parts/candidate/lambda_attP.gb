@@ -1,7 +1,8 @@
-LOCUS       lambda_attP              387 bp    DNA              UNK 01-JAN-1980
-DEFINITION  Bacteriophage lambda attP attachment site (POP'); 387 bp,
-            source-verified 100% to AY048716.1. The phage-borne site recombined
-            with the bacterial attB by lambda Int + IHF..
+LOCUS       lambda_attP              243 bp    DNA              UNK 01-JAN-1980
+DEFINITION  Bacteriophage lambda attP (POP'): the 243 bp minimal phage
+            attachment site, positions -160 to +82 around the common core (Hsu
+            et al. 1980), which lambda Int and IHF recombine with the bacterial
+            attB..
 ACCESSION   lambda_attP
 VERSION     lambda_attP
 KEYWORDS    .
@@ -109,75 +110,84 @@ REFERENCE   15
   JOURNAL   Microbiol Spectr
    PUBMED   26104711
   REMARK    doi:10.1128/microbiolspec.MDNA3-0051-2014
+REFERENCE   16
+  AUTHORS   Hsu PL, Ross W, Landy A
+  TITLE     The lambda phage att site: functional limits and interaction with
+            Int protein
+  JOURNAL   Nature
+   PUBMED   6246439
+  REMARK    doi:10.1038/285085a0
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/lambda_attP
             Catalog status: candidate, sourced
 FEATURES             Location/Qualifiers
-     protein_bind    1..387
+     protein_bind    1..243
                      /label="lambda attP"
                      /synonym="lambda_attP"
                      /synonym="phage lambda attP"
                      /synonym="lambda POP'"
-                     /note="Bacteriophage lambda phage attachment site (attP,
-                     P-O-P'): the Int/IHF recombination substrate that carries
-                     the P and P' arms (arm-type and core-type Int-binding
-                     sites, three IHF sites, Xis and Fis sites) flanking the 15
-                     bp common core. Recombines with the bacterial attB by
-                     lambda Int + IHF to integrate the phage (or a CRIM plasmid)
-                     into the host chromosome. 387 bp as cloned in AY048716.1;
-                     the functional minimal attP is ~240-250 bp around the
-                     core."
+                     /note="The minimal lambda phage attachment site (P-O-P'),
+                     positions -160 to +82 around the centre of the 15 bp common
+                     core: Hsu et al. (1980, Table 1, Fig. 3) found this span
+                     necessary and sufficient, while P arms ending at -115 or P'
+                     arms ending at +64 failed. It carries the P and P' arm-type
+                     Int sites, IHF sites H1, H2 and H' and the core-type Int
+                     sites; identical to the lambda genome J02459 bases
+                     27571-27813, P arm first."
                      /db_xref="SO:0000942"
                      /collection="phage-att-sites"
                      /cognate="lambda_attB"
-     protein_bind    complement(63..73)
+                     /citation=[16]
+                     /citation=[1]
+     protein_bind    225..235
                      /label="P'2 arm-type Int binding site"
                      /parent="lambda attP"
-                     /note="P' arm-type lambda Int binding site (minus strand
-                     5'-CAGTCAAAAT-3'). Arm-type sites are bound by the
-                     N-terminal domain of Int distant from the crossover region;
-                     the P'1/P'2/P'3 cluster in the P' arm is recognized
-                     cooperatively. Matches the arm-type consensus of Ross &
-                     Landy 1982; the P'2 site sequence 5'-GCAGTCAAAAT-3' was
-                     used in the Fadeev et al. 2009 NMR co-complex with Int(N)."
+                     /note="P' arm-type lambda Int binding site, plus strand
+                     5'-CAGTCAAAATA-3' (positions +64 to +74). Arm-type sites
+                     are bound by the N-terminal domain of Int distant from the
+                     crossover region; the P'1/P'2/P'3 cluster in the P' arm is
+                     recognized cooperatively. Matches the arm-type consensus of
+                     Ross & Landy 1982; the P'2 site sequence 5'-GCAGTCAAAAT-3'
+                     was used in the Fadeev et al. 2009 NMR co-complex with
+                     Int(N)."
                      /db_xref="SO:0000410"
                      /citation=[6]
                      /citation=[13]
                      /citation=[14]
                      /citation=[10]
-     protein_bind    84..118
+     protein_bind    complement(180..214)
                      /label="IHF H' site (IHF-DNA duplex)"
                      /parent="lambda attP"
                      /note="IHF binding site H' in the P' arm, drawn as the 35
-                     bp duplex (GTTCGTTGCAACAAATTGATAAGCAATGCTTTTTT)
-                     co-crystallised with IHF in Rice et al. 1996 (PDB 1IHF),
-                     because IHF needs more than the core here: H' requires both
-                     the WATCAANNNNTTR consensus, TATCAATTTGTTG on the minus
-                     strand at 91-104, and an AT-rich element upstream of it
-                     (Hales et al. 1994). Binding bends the DNA by more than 160
-                     degrees, a U-turn required to assemble the recombinogenic
-                     attP intasome."
+                     bp duplex (GTTCGTTGCAACAAATTGATAAGCAATGCTTTTTT, minus
+                     strand) co-crystallised with IHF in Rice et al. 1996 (PDB
+                     1IHF), because IHF needs more than the core here: H'
+                     requires both the WATCAANNNNTTR consensus, TATCAATTTGTTG on
+                     the plus strand at 194-206, and an AT-rich element next to
+                     it (Hales et al. 1994). Binding bends the DNA by more than
+                     160 degrees, a U-turn required to assemble the
+                     recombinogenic attP intasome."
                      /db_xref="SO:0000410"
                      /citation=[7]
                      /citation=[9]
                      /citation=[11]
                      /citation=[12]
-     misc_feature    complement(130..144)
+     misc_feature    154..168
                      /label="common core O (15 bp crossover)"
                      /parent="lambda attP"
-                     /note="The 15 bp common core (minus strand
-                     5'-GCTTTTTTATACTAA-3') shared identically by attP, attB,
-                     attL and attR. The two pairs of core-type (junction-type)
-                     Int cleavage sites (C/C' and B/B') flank this core; strand
-                     exchange occurs here."
+                     /note="The 15 bp common core (plus strand
+                     5'-GCTTTTTTATACTAA-3', positions -7 to +7) shared
+                     identically by attP, attB, attL and attR. The two pairs of
+                     core-type (junction-type) Int cleavage sites (C/C' and
+                     B/B') flank this core; strand exchange occurs here."
                      /db_xref="SO:0000342"
                      /citation=[1]
                      /citation=[2]
                      /citation=[3]
-     misc_feature    complement(133..139)
+     misc_feature    159..165
                      /label="O region (7 bp crossover overlap)"
                      /parent="lambda attP"
-                     /note="The 7 bp staggered overlap (minus strand
+                     /note="The 7 bp staggered overlap (plus strand
                      5'-TTTATAC-3') between the two Int cleavage sites, within
                      the 15 bp common core. Strand exchange requires sequence
                      identity between partners across this overlap; it is the
@@ -186,11 +196,11 @@ FEATURES             Location/Qualifiers
                      /citation=[3]
                      /citation=[10]
                      /citation=[15]
-     protein_bind    172..184
+     protein_bind    complement(114..126)
                      /label="IHF H1 binding site"
                      /parent="lambda attP"
                      /note="IHF binding site H1 in the P arm: the 13 bp IHF
-                     consensus core TATCAATATATTA (WATCAANNNNTTR), plus strand.
+                     consensus core TATCAATATATTA (WATCAANNNNTTR), minus strand.
                      Unlike H', the core consensus alone is sufficient for IHF
                      binding at H1 (Hales et al. 1994). 4 bp changes to the
                      consensus strongly depress recombination (Gardner & Nash
@@ -200,10 +210,10 @@ FEATURES             Location/Qualifiers
                      /citation=[9]
                      /citation=[11]
                      /citation=[8]
-     protein_bind    252..264
+     protein_bind    complement(36..48)
                      /label="IHF H2 binding site"
                      /parent="lambda attP"
-                     /note="IHF binding site H2 in the P arm (plus strand
+                     /note="IHF binding site H2 in the P arm (minus strand
                      5'-AATCAACTACTTA-3'), matching the IHF consensus
                      WATCAANNNNTTR. 4 bp substitutions depress recombination
                      (Gardner & Nash 1986). An IHF site analogous to lambda H2
@@ -214,11 +224,9 @@ FEATURES             Location/Qualifiers
                      /citation=[9]
                      /citation=[8]
 ORIGIN
-        1 catcacagta tcgtgatgac agaggcaggg agtgggacaa aattgaaatc aaataatgat
-       61 tttattttga ctgatagtga cctgttcgtt gcaacaaatt gataagcaat gcttttttat
-      121 aatgccaact tagtataaaa aagctgaacg agaaacgtaa aatgatataa atatcaatat
-      181 attaaattag attttgcata aaaaacagac tacataatac tgtaaaacac aacatatatg
-      241 cagtcactat gaatcaacta cttagatggt attagtgacc tgtaacagag cattagcgca
-      301 aggtgatttt tgtcttcttg cgctaatttt ttgtcatcaa acctgtcgca ctccagagaa
-      361 gcacaaagcc tcgcaatcca gtgcaaa
+        1 gcgctaatgc tctgttacag gtcactaata ccatctaagt agttgattca tagtgactgc
+       61 atatgttgtg ttttacagta ttatgtagtc tgttttttat gcaaaatcta atttaatata
+      121 ttgatattta tatcatttta cgtttctcgt tcagcttttt tatactaagt tggcattata
+      181 aaaaagcatt gcttatcaat ttgttgcaac gaacaggtca ctatcagtca aaataaaatc
+      241 att
 //

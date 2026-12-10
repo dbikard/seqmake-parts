@@ -9,7 +9,7 @@
   "n_candidate": 528,
   "n_documented": 79,
   "n_sourced": 602,
-  "n_functional_claims": 503,
+  "n_functional_claims": 504,
   "parts": [
     {
       "name": "186 attB",
@@ -28328,8 +28328,8 @@
       "collections": [
         "phage-att-sites"
       ],
-      "description": "Bacteriophage lambda phage attachment site (attP, P-O-P'): the Int/IHF recombination substrate that carries the P and P' arms (arm-type and core-type Int-binding sites, three IHF sites, Xis and Fis sites) flanking the 15 bp common core. Recombines with the bacterial attB by lambda Int + IHF to integrate the phage (or a CRIM plasmid) into the host chromosome. 387 bp as cloned in AY048716.1; the functional minimal attP is ~240-250 bp around the core.",
-      "length": 387,
+      "description": "The minimal lambda phage attachment site (P-O-P'), positions -160 to +82 around the centre of the 15 bp common core: Hsu et al. (1980, Table 1, Fig. 3) found this span necessary and sufficient, while P arms ending at -115 or P' arms ending at +64 failed. It carries the P and P' arm-type Int sites, IHF sites H1, H2 and H' and the core-type Int sites; identical to the lambda genome J02459 bases 27571-27813, P arm first.",
+      "length": 243,
       "protein_length_aa": null,
       "regulated_by": [],
       "regulates": [],
@@ -28341,9 +28341,9 @@
           "feature_type": "protein_bind",
           "so_term": "SO:0000410",
           "so_name": "protein_binding_site",
-          "start": 62,
-          "end": 73,
-          "strand": -1,
+          "start": 224,
+          "end": 235,
+          "strand": 1,
           "citations": [
             6,
             13,
@@ -28356,9 +28356,9 @@
           "feature_type": "protein_bind",
           "so_term": "SO:0000410",
           "so_name": "protein_binding_site",
-          "start": 83,
-          "end": 118,
-          "strand": 1,
+          "start": 179,
+          "end": 214,
+          "strand": -1,
           "citations": [
             7,
             9,
@@ -28371,9 +28371,9 @@
           "feature_type": "misc_feature",
           "so_term": "SO:0000342",
           "so_name": "site_specific_recombination_target_region",
-          "start": 129,
-          "end": 144,
-          "strand": -1,
+          "start": 153,
+          "end": 168,
+          "strand": 1,
           "citations": [
             1,
             2,
@@ -28385,9 +28385,9 @@
           "feature_type": "misc_feature",
           "so_term": "SO:0000342",
           "so_name": "site_specific_recombination_target_region",
-          "start": 132,
-          "end": 139,
-          "strand": -1,
+          "start": 158,
+          "end": 165,
+          "strand": 1,
           "citations": [
             3,
             10,
@@ -28399,9 +28399,9 @@
           "feature_type": "protein_bind",
           "so_term": "SO:0000410",
           "so_name": "protein_binding_site",
-          "start": 171,
-          "end": 184,
-          "strand": 1,
+          "start": 113,
+          "end": 126,
+          "strand": -1,
           "citations": [
             7,
             9,
@@ -28414,9 +28414,9 @@
           "feature_type": "protein_bind",
           "so_term": "SO:0000410",
           "so_name": "protein_binding_site",
-          "start": 251,
-          "end": 264,
-          "strand": 1,
+          "start": 35,
+          "end": 48,
+          "strand": -1,
           "citations": [
             7,
             9,
@@ -28544,11 +28544,22 @@
           "pmid": "26104711",
           "doi": "10.1128/microbiolspec.MDNA3-0051-2014",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26104711/"
+        },
+        {
+          "authors": "Hsu PL, Ross W, Landy A",
+          "title": "The lambda phage att site: functional limits and interaction with Int protein",
+          "journal": "Nature",
+          "pmid": "6246439",
+          "doi": "10.1038/285085a0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6246439/"
         }
       ],
-      "main_citations": [],
+      "main_citations": [
+        16,
+        1
+      ],
       "sourced": true,
-      "sequence_source": "AY048716.1 (CRIM plasmid pAH63, complete sequence; Haldimann & Wanner 2001 J Bacteriol 183:6384), complement strand positions 1545\u20131931, 100% identity over 387 bp",
+      "sequence_source": "J02459.1 (Escherichia phage lambda, complete genome), bases 27571-27813, identical over 243 bp.",
       "functional_claims": [
         {
           "id": "mechanism",
@@ -28588,12 +28599,11 @@
         {
           "id": "sequence_feature",
           "type": "sequence_feature",
-          "label": "Functional attP requires about 250 bp of phage sequence around the common core; deletion mapping bounds the essential sequence to beyond 106 (not beyond 152) bp left of the core center and beyond 68 (not beyond 99) bp to the right. This 387 bp clone therefore comfortably contains the minimal functional attP.",
+          "label": "Functional attP requires about 250 bp of phage sequence around the common core; deletion mapping bounds the essential sequence to beyond 106 (not beyond 152) bp left of the core center and beyond 68 (not beyond 99) bp to the right.",
           "value": {
             "minimal_attP_bp": 250,
             "left_boundary_from_core_center_bp": "between 106 and 152",
-            "right_boundary_from_core_center_bp": "between 68 and 99",
-            "clone_length_bp": 387
+            "right_boundary_from_core_center_bp": "between 68 and 99"
           },
           "ontology": {},
           "source": {
@@ -28607,6 +28617,34 @@
             "method": "ai-extraction",
             "from": "primary",
             "agent": "annotate-part-workflow"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "minimal_site",
+          "type": "sequence_feature",
+          "label": "The minimal lambda phage att site spans -160 to +82 around the core (about 240 bp): plasmid pPH507, joining the minimal P arm (-160) and minimal P' arm (+82), recombined with attB as well as the full site, while P arms ending at -115 or P' arms ending at +64 failed.",
+          "value": {
+            "minimal_attP": "-160 to +82",
+            "minimal_attP_bp": 243,
+            "failing_P_arm_end": -115,
+            "failing_P_prime_arm_end": 64
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6246439",
+            "doi": "10.1038/285085a0",
+            "quote": "We conclude that the sequences delimited by the minimal P and P\u2032 arms (\u2212160 to +82) are both necessary and sufficient for phage att site function.",
+            "quote_source": "primary",
+            "section": "Results; Table 1; Fig. 3"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "claude-code"
           },
           "confidence": "high",
           "analysis_status": "pending",
@@ -37266,8 +37304,8 @@
       "collections": [
         "phage-att-sites"
       ],
-      "description": "Phage attachment site (attP) of Streptomyces temperate phage phiC31, the DNA target recognized by the phiC31 large serine integrase. 100 bp spanning the attP crossover region; exact reverse complement of X57036.1 positions 1590-1689. The phiC31 integrase recombines this attP with a chromosomal attB to integrate DNA irreversibly and unidirectionally, with no required host accessory factors. Widely used as a chromosomal landing pad in heterologous hosts including mammalian cells. The functional center comprises two 9 bp imperfect inverted-repeat integrase half-sites flanking a spacer that carries the central TT crossover dinucleotide.",
-      "length": 100,
+      "description": "The 39 bp minimal phiC31 attP, the shortest site that kept full recombination activity in the truncation series of Groth et al. (2000, Fig. 3, attP39B); 38 bp sites fell to about 73%. Identical to X57036 bases 1621-1659, drawn in the orientation of that record and of the phiC31 attB part so the TTG crossover reads the same way in both sites.",
+      "length": 39,
       "protein_length_aa": null,
       "regulated_by": [],
       "regulates": [],
@@ -37275,24 +37313,12 @@
       "status": "candidate",
       "children": [
         {
-          "label": "phiC31 attP minimal core (39 bp)",
-          "feature_type": "protein_bind",
-          "so_term": "SO:0000342",
-          "so_name": "site_specific_recombination_target_region",
-          "start": 31,
-          "end": 70,
-          "strand": 1,
-          "citations": [
-            4
-          ]
-        },
-        {
           "label": "phiC31 Int binding -- left half-site",
           "feature_type": "protein_bind",
           "so_term": "SO:0000410",
           "so_name": "protein_binding_site",
-          "start": 31,
-          "end": 40,
+          "start": 0,
+          "end": 9,
           "strand": 1,
           "citations": [
             4
@@ -37303,24 +37329,24 @@
           "feature_type": "protein_bind",
           "so_term": "SO:0000410",
           "so_name": "protein_binding_site",
-          "start": 60,
-          "end": 69,
+          "start": 29,
+          "end": 38,
           "strand": -1,
           "citations": [
             4
           ]
         },
         {
-          "label": "TT crossover dinucleotide",
+          "label": "TTG crossover region",
           "feature_type": "misc_feature",
           "so_term": "SO:0000342",
           "so_name": "site_specific_recombination_target_region",
-          "start": 54,
-          "end": 56,
+          "start": 18,
+          "end": 21,
           "strand": 1,
           "citations": [
             1,
-            2
+            4
           ]
         }
       ],
@@ -37368,11 +37394,10 @@
       ],
       "main_citations": [
         1,
-        2,
         4
       ],
       "sourced": true,
-      "sequence_source": "X57036.1 (Bacteriophage Phi-C31 attP phage attachment site crossover region and 3 ORF's), reverse complement of positions 1590-1689, 100% identity over 100 bp",
+      "sequence_source": "X57036.1 (bacteriophage phiC31 attP crossover region, Rausch & Lehmann 1991), bases 1621-1659, identical over 39 bp.",
       "functional_claims": [
         {
           "id": "mechanism",
@@ -37406,19 +37431,21 @@
         {
           "id": "minimal_site",
           "type": "sequence_feature",
-          "label": "Minimal functional phiC31 attP is 39 bp, defined by systematic truncation assay.",
+          "label": "The minimal fully active phiC31 attP is 39 bp (attP39B), and the minimal attB is 34 bp, defined by truncation in an intramolecular integration assay in E. coli.",
           "value": {
             "minimal_attP_bp": 39,
             "minimal_attB_bp": 34,
-            "architecture": "two 9 bp inverted-repeat integrase half-sites flanking a spacer containing the central crossover"
+            "assay": "intramolecular integration in E. coli (lacZ excision)",
+            "activity_of_attP39B_pct": 100.0,
+            "activity_of_attP38_pct": 73.4
           },
           "ontology": {},
           "source": {
             "pmid": "10801973",
             "doi": "10.1073/pnas.090527097",
-            "quote": "defines minimal phiC31 attB and attP by truncation; a phage integrase directs efficient site-specific integration in human cells",
+            "quote": "From this analysis, we conclude that the minimal size of attP is 39 bp, subject to the same caveats discussed previously for attB.",
             "quote_source": "primary",
-            "section": "minimal att-site truncation analysis"
+            "section": "Results, Determination of Minimal Sizes of attB and attP; Fig. 3"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -55763,7 +55790,7 @@
       "slug": "TP901-1_attB",
       "feature_type": "protein_bind",
       "kind": "dna",
-      "source_accession": "GenBank:KC529327",
+      "source_accession": "GenBank:Y15043",
       "so_term": "SO:0000943",
       "so_name": "attB_site",
       "category": "recombination",
@@ -55777,14 +55804,27 @@
       "collections": [
         "phage-att-sites"
       ],
-      "description": "53 bp form of the TP901-1 attB that recombinase-logic vectors carry, longer than the 31 bp minimal attB reported for a complete reaction in E. coli (Stoll et al. 2002). Its first base is A where the L. lactis MG1363 chromosome has T; the other 52 bases match the chromosome. About 20 public vector deposits carry this exact 53 bp form (NCBI BLAST, 2026-12-10). Cognate phage site: TP901-1 attP.",
-      "length": 53,
+      "description": "The 31 bp minimal TP901-1 attB, the shortest site that kept full activity (99.3%) in the symmetric truncation series of Stoll et al. (2002, Fig. 2, attB31), centred on the 5 bp common core; 29 bp fell to 82.7%. Identical to the L. lactis subsp. cremoris chromosome; recombinase-logic vectors carry it inside a longer 53 bp form. Cognate phage site: TP901-1 attP.",
+      "length": 31,
       "protein_length_aa": null,
       "regulated_by": [],
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "TP901-1 att common core",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000342",
+          "so_name": "site_specific_recombination_target_region",
+          "start": 13,
+          "end": 18,
+          "strand": 1,
+          "citations": [
+            2
+          ]
+        }
+      ],
       "references": [
         {
           "authors": "Christiansen B, Br\u00f8ndsted L, Vogensen FK, Hammer K",
@@ -55817,8 +55857,7 @@
         3
       ],
       "sourced": true,
-      "sequence_source": "KC529327 (Boolean integrase logic AND gate vector, Bonnet et al. 2013) bases 76-128, the earliest deposit carrying the exact 53 bp.",
-      "closest_deposit": "AM406671 (Lactococcus lactis subsp. cremoris MG1363 chromosome) 2345188..2345240: identical except base 1 (T in the chromosome, A in the part).",
+      "sequence_source": "Y15043.1 (Lactococcus lactis subsp. cremoris 3107 DNA around the TP901-1 attB, submitted 1997), bases 1873-1903, identical over 31 bp.",
       "functional_claims": []
     },
     {
