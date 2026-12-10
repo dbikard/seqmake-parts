@@ -105,6 +105,8 @@ ALLOW_ORF = {
                                         "acceptor; used as a splice acceptor, pol is not expressed from it",
     "MtnA promoter": "Drosophila MtnA upstream region (AC008316); the stop-free frame on its "
                      "minus strand is chance, not a coding sequence",
+    "gypsy insulator": "Su(Hw) binding region of the gypsy 5' untranslated region (M12927); the "
+                       "stop-free frame on its minus strand runs through the TGCATA repeats, not a gene",
 }
 # Validated parts awaiting a deposit. Each was validated before a sourced record
 # was required: it cites the literature for its element but names no deposit that
