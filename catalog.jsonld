@@ -275,7 +275,7 @@
     {
       "@id": "collection:phage-att-sites",
       "@type": "sbol:Collection",
-      "dcterms:description": "Phage-borne attP attachment sites from phylogenetically distinct, mutually orthogonal site-specific recombination systems, each recognized by its own dedicated integrase and not cross-reacting with the others: phiC31 attP (Streptomyces phage phiC31; a large serine integrase that needs no host factors and gives highly directional integration), and the tyrosine-integrase attP sites of coliphages lambda, 186 (a P2-family system that also uses the Apl directionality factor), phi80, and HK022 (which use the host integration host factor IHF, and an excisionase for the reverse reaction). Each attP is the phage half of an attP x attB recombination pair; the cognate bacterial attB sites (in the host chromosome, or a pseudo-attB in non-native hosts for phiC31) are being added. These orthogonal sites are widely used as landing pads for stable, single-copy genomic integration.",
+      "dcterms:description": "Phage-borne attP attachment sites from phylogenetically distinct, mutually orthogonal site-specific recombination systems, each recognized by its own dedicated integrase and not cross-reacting with the others: phiC31 attP (Streptomyces phage phiC31; a large serine integrase that needs no host factors and gives highly directional integration), and the tyrosine-integrase attP sites of coliphages lambda, 186 (a P2-family system that also uses the Apl directionality factor), phi80, and HK022 (which use the host integration host factor IHF, and an excisionase for the reverse reaction). Each attP is the phage half of an attP x attB recombination pair; the cognate bacterial attB sites (in the host chromosome, or a pseudo-attB in non-native hosts for phiC31) are being added. The collection also holds the attP/attB pairs of the large serine integrases of mycobacteriophage Bxb1 and lactococcal phage TP901-1, an orthogonal pair widely used in recombinase logic gates and memory circuits. These orthogonal sites are widely used as landing pads for stable, single-copy genomic integration.",
       "dcterms:title": "Phage attachment sites for chromosomal integration",
       "sbol:displayId": "phage-att-sites",
       "sbol:hasNamespace": {
@@ -289,10 +289,25 @@
           "@id": "part:186_attP"
         },
         {
+          "@id": "part:Bxb1_attB"
+        },
+        {
+          "@id": "part:Bxb1_attP"
+        },
+        {
+          "@id": "part:Bxb1_attP_53bp"
+        },
+        {
           "@id": "part:HK022_attB"
         },
         {
           "@id": "part:HK022_attP"
+        },
+        {
+          "@id": "part:TP901-1_attB"
+        },
+        {
+          "@id": "part:TP901-1_attP"
         },
         {
           "@id": "part:lambda_attB"
@@ -308,6 +323,12 @@
         },
         {
           "@id": "part:phiC31_attB"
+        },
+        {
+          "@id": "part:phiC31_attB_285bp"
+        },
+        {
+          "@id": "part:phiC31_attB_70bp"
         },
         {
           "@id": "part:phiC31_attP"
@@ -4862,6 +4883,85 @@
       }
     },
     {
+      "@id": "part:BCD2",
+      "@type": "sbol:Component",
+      "cat:category": "translation",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "BCD2",
+      "cat:sourceAccession": "GenBank:KM234320",
+      "dcterms:description": "85 bp placed directly before the start codon of the gene to be expressed. The leader ORF starts at the ATG at position 33 and encodes MKAIFVLKHLNHAKEVF; its TAA stop is completed by the first base of the downstream ATG (TAATG). AGGAG motifs lie at positions 21-25 (before the leader ATG) and 73-77 (in the leader). Translation of the leader is thought to unfold mRNA structure around the downstream start codon, making expression reliable across genes. Some records annotate BCD2 without its first two or last six bases (77 bp); the element is the same.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23474465"
+      },
+      "dcterms:title": "BCD2",
+      "rdfs:label": "BCD2",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KM234320"
+      },
+      "sbol:displayId": "BCD2",
+      "sbol:hasFeature": {
+        "@id": "part:BCD2_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:BCD2_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000139"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "BCD2 bicistronic design",
+        "bicistronic design 2",
+        "BCD2 bicistronic linker"
+      ]
+    },
+    {
+      "@id": "part:BCD2_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Shine-Dalgarno sequence",
+      "sbol:displayId": "BCD2_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:BCD2_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000139"
+      }
+    },
+    {
+      "@id": "part:BCD2_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 79,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:BCD2_sequence"
+      },
+      "sbol:start": 71
+    },
+    {
+      "@id": "part:BCD2_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "BCD2_sequence",
+      "sbol:elements": "GGGCCCAAGTTCACTTAAAAAGGAGATCAACAATGAAAGCAATTTTCGTACTGAAACATCTTAATCATGCTAAGGAGGTTTTCTA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:BioBrick_prefix",
       "@type": "sbol:Component",
       "cat:category": "cloning",
@@ -5281,6 +5381,337 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "BlastR_sequence",
       "sbol:elements": "MPLSQEESTLIERATATINSIPISEDYSVASAALSSDGRIFTGVNVYHFTGGPCAELVVLGTAAAAAAGNLTCIVAIGNENRGILSPCGRCRQVLLDLHPGIKAIVKDSDGQPTAVGIRELLPSGYVWEG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Bxb1_attB",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "Bxb1_attB",
+      "cat:sourceAccession": "GenBank:DQ813651",
+      "dcterms:description": "38 bp Bxb1 attB of the M. smegmatis chromosome (M. smegmatis mc2 155 genome CP000480, 1673097..1673134, minus strand), the short attB form Bxb1 vectors carry; Kim et al. (2003) mapped the site in groEL1 and Ghosh et al. (2003) the role of its core. Strand exchange occurs in an 8 bp core shared with attP whose central GT dinucleotide sets the orientation of the reaction. About 40 public artificial-sequence deposits carry this exact 38 bp site (NCBI BLAST, 2026-12-10); a 50 bp form with 6 more chromosomal bases on each side, used in recombinase logic gates, is carried by a third of them. Cognate phage site: Bxb1 attP.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:14617171"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:14636570"
+        }
+      ],
+      "dcterms:title": "Bxb1 attB",
+      "rdfs:label": "Bxb1 attB",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/DQ813651"
+      },
+      "sbol:displayId": "Bxb1_attB",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Bxb1_attB_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Bxb1_attB",
+        "BxbI attB"
+      ]
+    },
+    {
+      "@id": "part:Bxb1_attB_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Bxb1_attB_sequence",
+      "sbol:elements": "GGCTTGTCGACGACGGCGGTCTCCGTCGTCAGGATCAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Bxb1_attP",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "Bxb1_attP",
+      "cat:sourceAccession": "GenBank:AF271693",
+      "dcterms:description": "48 bp Bxb1 attP, the short attP form Bxb1 vectors carry; Kim et al. (2003) mapped the site and Ghosh et al. (2003) the role of its core. Strand exchange occurs in an 8 bp core shared with attB whose central GT dinucleotide sets the orientation of the reaction. About 55 public artificial-sequence deposits carry this exact 48 bp site (NCBI BLAST, 2026-12-10); a 53 bp form with 4 more phage bases on the left and 1 on the right is used in recombinase logic gates. Cognate bacterial site: Bxb1 attB.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:14617171"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:14636570"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11123671"
+        }
+      ],
+      "dcterms:title": "Bxb1 attP",
+      "rdfs:label": "Bxb1 attP",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AF271693"
+      },
+      "sbol:displayId": "Bxb1_attP",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Bxb1_attP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000942"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Bxb1_attP",
+        "BxbI attP"
+      ]
+    },
+    {
+      "@id": "part:Bxb1_attP_53bp",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "Bxb1_attP_53bp",
+      "cat:sourceAccession": "GenBank:AF271693",
+      "dcterms:description": "53 bp of the Bxb1 genome around attP (AF271693 29438..29490), holding the 48 bp Bxb1 attP at bases 5-52. About 25 public vector deposits from several groups carry this exact 53 bp form, about half of the deposits carrying the 48 bp attP (NCBI BLAST, 2026-12-10).",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11123671"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:22615351"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23539178"
+        }
+      ],
+      "dcterms:title": "Bxb1 attP (53 bp)",
+      "rdfs:label": "Bxb1 attP (53 bp)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AF271693"
+      },
+      "sbol:displayId": "Bxb1_attP_53bp",
+      "sbol:hasFeature": {
+        "@id": "part:Bxb1_attP_53bp_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Bxb1_attP_53bp_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000942"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      }
+    },
+    {
+      "@id": "part:Bxb1_attP_53bp_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11123671"
+      },
+      "dcterms:title": "Bxb1 attP",
+      "sbol:displayId": "Bxb1_attP_53bp_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Bxb1_attP_53bp_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000942"
+      }
+    },
+    {
+      "@id": "part:Bxb1_attP_53bp_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 52,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Bxb1_attP_53bp_sequence"
+      },
+      "sbol:start": 5
+    },
+    {
+      "@id": "part:Bxb1_attP_53bp_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Bxb1_attP_53bp_sequence",
+      "sbol:elements": "TCGTGGTTTGTCTGGTCAACCACCGCGGTCTCAGTGGTGTACGGTACAAACCC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Bxb1_attP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Bxb1_attP_sequence",
+      "sbol:elements": "GGTTTGTCTGGTCAACCACCGCGGTCTCAGTGGTGTACGGTACAAACC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Bxb1_integrase",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "Bxb1_integrase",
+      "cat:sourceAccession": "UniProt:Q9B086",
+      "dcterms:description": "500 aa Bxb1 integrase, gp35 of the Bxb1 genome (AF271693 / NC_002656). Strand exchange occurs within an 8 bp core common to attP and attB whose central GT dinucleotide alone sets the orientation of recombination.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11123671"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:14617171"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:14636570"
+        }
+      ],
+      "dcterms:title": "Bxb1 integrase",
+      "rdfs:label": "Bxb1 integrase",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q9B086"
+      },
+      "sbol:displayId": "Bxb1_integrase",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:Bxb1_integrase_feature_0"
+        },
+        {
+          "@id": "part:Bxb1_integrase_feature_1"
+        },
+        {
+          "@id": "part:Bxb1_integrase_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Bxb1_integrase_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Bxb1 Int",
+        "Bxb1 gp35",
+        "BxbI integrase"
+      ]
+    },
+    {
+      "@id": "part:Bxb1_integrase_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Resolvase/invertase-type recombinase catalytic",
+      "sbol:displayId": "Bxb1_integrase_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Bxb1_integrase_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:Bxb1_integrase_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 152,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Bxb1_integrase_sequence"
+      },
+      "sbol:start": 2
+    },
+    {
+      "@id": "part:Bxb1_integrase_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Recombinase",
+      "sbol:displayId": "Bxb1_integrase_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:Bxb1_integrase_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:Bxb1_integrase_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 288,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Bxb1_integrase_sequence"
+      },
+      "sbol:start": 160
+    },
+    {
+      "@id": "part:Bxb1_integrase_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: O-(5'-phospho-DNA)-serine intermediate",
+      "sbol:displayId": "Bxb1_integrase_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:Bxb1_integrase_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Bxb1_integrase_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 10,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Bxb1_integrase_sequence"
+      },
+      "sbol:start": 10
+    },
+    {
+      "@id": "part:Bxb1_integrase_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Bxb1_integrase_sequence",
+      "sbol:elements": "MRALVVIRLSRVTDATTSPERQLESCQQLCAQRGWDVVGVAEDLDVSGAVDPFDRKRRPNLARWLAFEEQPFDVIVAYRVDRLTRSIRHLQQLVHWAEDHKKLVVSATEAHFDTTTPFAAVVIALMGTVAQMELEAIKERNRSAAHFNIRAGKYRGSLPPWGYLPTRVDGEWRLVPDPVQRERILEVYHRVVDNHEPLHLVAHDLNRRGVLSPKDYFAQLQGREPQGREWSATALKRSMISEAMLGYATLNGKTVRDDDGAPLVRAEPILTREQLEALRAELVKTSRAKPAVSTPSLLLRVLFCAVCGEPAYKFAGGGRKHPRYRCRSMGFPKHCGNGTVAMAEWDAFCEEQVLDLLGDAERLEKVWVAGSDSAVELAEVNAELVDLTSLIGSPAYRAGSPQREALDARIAALAARQEELEGLEARPSGWEWRETGQRFGDWWREQDTAAKNTWLRSMNVRLTFDVRGGLTRTIDFGDLQEYEQHLRLGSVVERLHTGMS",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -18358,6 +18789,125 @@
       }
     },
     {
+      "@id": "part:Himar1_inverted_repeat",
+      "@type": "sbol:Component",
+      "cat:category": "viral",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "bacteria",
+        "e_coli"
+      ],
+      "cat:slug": "Himar1_inverted_repeat",
+      "cat:sourceAccession": "GenBank:AY115560",
+      "dcterms:description": "Himar1 transposase binds the inverted terminal repeats of its transposon and cleaves at the element termini (Lampe et al. 1996). In AY115560 the two ends are 1801..1827 and complement(4032..4058), annotated as inverted repeats. A form with T at position 10 (ACAGGTTGGATGATAAGTCCCCGGTCT), which creates an MmeI site (TCCAAC on the other strand) used for transposon-insertion sequencing, occurs on some mariner vectors.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8895590"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:12383515"
+        }
+      ],
+      "dcterms:title": "Himar1 inverted repeat",
+      "rdfs:label": "Himar1 inverted repeat",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AY115560"
+      },
+      "sbol:displayId": "Himar1_inverted_repeat",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Himar1_inverted_repeat_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000481"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Himar1 ITR",
+        "mariner inverted repeat",
+        "Himar1 IR",
+        "mariner IR"
+      ]
+    },
+    {
+      "@id": "part:Himar1_inverted_repeat_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Himar1_inverted_repeat_sequence",
+      "sbol:elements": "ACAGGTTGGCTGATAAGTCCCCGGTCT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Himar1_transposase",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "bacteria",
+        "e_coli"
+      ],
+      "cat:slug": "Himar1_transposase",
+      "cat:sourceAccession": "NCBI:AAM82289.1",
+      "dcterms:description": "C9 hyperactive mutant (Lampe et al. 1999): it differs from the Himar1 transposase of AY672108 (AAU04866.1) by Q131R and E137K. NCBI's identical-protein groups hold about 20 vector records with this form (AY115560 onward) and about 12 with the unmutated one, which therefore is not a part of its own. Purified Himar1 transposase alone binds the inverted terminal repeats and transposes in vitro (Lampe et al. 1996).",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8895590"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10500193"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:12383515"
+        }
+      ],
+      "dcterms:title": "Himar1 transposase",
+      "rdfs:label": "Himar1 transposase",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAM82289.1"
+      },
+      "sbol:displayId": "Himar1_transposase",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Himar1_transposase_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Himar1 C9 transposase",
+        "C9 transposase",
+        "mariner transposase C9",
+        "MarC9"
+      ]
+    },
+    {
+      "@id": "part:Himar1_transposase_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Himar1_transposase_sequence",
+      "sbol:elements": "MEKKEFRVLIKYCFLKGKNTVEAKTWLDNEFPDSAPGKSTIIDWYAKFKRGEMSTEDGERSGRPKEVVTDENIKKIHKMILNDRKMKLIEIAEALKISKERVGHIIHQYLDMRKLCAKWVPRELTFDQKQRRVDDSKRCLQLLTRNTPEFFRRYVTMDETWLHHYTPESNRQSAEWTATGEPSPKRGKTQKSAGKVMASVFWDAHGIIFIDYLEKGKTINSDYYMALLERLKVEIAAKRPHMKKKKVLFHQDNAPCHKSLRTMAKIHELGFELLPHPPYSPDLAPSDFFLFSDLKRMLAGKKFGCNEEVIAETEAYFEAKPKEYYQNGIKKLEGRYNRCIALEGNYVE",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:HygR",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -18470,6 +19020,56 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "HygR_sequence",
       "sbol:elements": "MKKPELTATSVEKFLIEKFDSVSDLMQLSEGEESRAFSFDVGGRGYVLRVNSCADGFYKDRYVYRHFASAALPIPEVLDIGEFSESLTYCISRRAQGVTLQDLPETELPAVLQPVAEAMDAIAAADLSQTSGFGPFGPQGIGQYTTWRDFICAIADPHVYHWQTVMDDTVSASVAQALDELMLWAEDCPEVRHLVHADFGSNNVLTDNGRITAVIDWSEAMFGDSQYEVANIFFWRPWLACMEQQTRYFERRHPELAGSPRLRAYMLRIGLDQLYQSLVDGNFDDAAWAQGRCDAIVRSGAGTVGRTQIARRSAAVWTDGCVEVLADSGNRRPSTRPRAKE",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:I-SceI_endonuclease",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "I-SceI_endonuclease",
+      "cat:sourceAccession": "UniProt:P03882",
+      "dcterms:description": "235 aa I-SceI. The native open reading frame uses the yeast mitochondrial code; the universal-code gene of Colleaux et al. (1986) and later codon-optimised genes encode the same protein, which is what vectors carry. Its cognate target is the I-SceI site.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3004738"
+      },
+      "dcterms:title": "I-SceI endonuclease",
+      "rdfs:label": "I-SceI endonuclease",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P03882"
+      },
+      "sbol:displayId": "I-SceI_endonuclease",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:I-SceI_endonuclease_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "I-SceI meganuclease",
+        "I-SceI homing endonuclease",
+        "SCEI",
+        "omega endonuclease"
+      ]
+    },
+    {
+      "@id": "part:I-SceI_endonuclease_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "I-SceI_endonuclease_sequence",
+      "sbol:elements": "MKNIKKNQVMNLGPNSKLLKEYKSQLIELNIEQFEAGIGLILGDAYIRSRDEGKTYCMQFEWKNKAYMDHVCLLYDQWVLSPPHKKERVNHLGNLVITWGAQTFKHQAFNKLANLFIVNNKKTIPNNLVENYLTPMSLAYWFMDDGGKWDYNKNSTNKSIVLNTQSFTFEEVEYLVKGLRNKFQLNCYVKINKNKPIIYIDSMSYLIFYNLIKPYLIPQMMYKLPNTISSETFLK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -28055,6 +28655,131 @@
       "sbol:displayId": "PphlF_sub_PhlF",
       "sbol:instanceOf": {
         "@id": "part:PhlF"
+      }
+    },
+    {
+      "@id": "part:PrhaBAD",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "e_coli",
+      "cat:regulatedBy": {
+        "@id": "part:rhaS"
+      },
+      "cat:slug": "PrhaBAD",
+      "cat:sourceAccession": "GenBank:X60472",
+      "dcterms:description": "Native rhaS-rhaB intergenic sequence upstream of the rhaB leader. Egan and Schleif (1993) mapped by deletion the binding site of the rhamnose-specific activator, RhaS, to a region overlapping position -70 relative to the rhaBAD transcription start, with a CRP site just upstream; RhaR does not act on this promoter directly but induces rhaSR, so induction is slow (40-50 min to steady state). The 119 bp boundaries follow the vector form, not a mapped minimal promoter. A rare vector form carries A instead of T at position 57.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8396120"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8230210"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3316663"
+        }
+      ],
+      "dcterms:title": "PrhaBAD",
+      "rdfs:label": "PrhaBAD",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X60472"
+      },
+      "sbol:displayId": "PrhaBAD",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:PrhaBAD_regulated_region"
+        },
+        {
+          "@id": "part:PrhaBAD_sub_rhaS"
+        }
+      ],
+      "sbol:hasInteraction": {
+        "@id": "part:PrhaBAD_interaction_rhaS"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:PrhaBAD_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "rhaBAD promoter",
+        "rhaB promoter",
+        "PrhaB",
+        "P_rhaBAD",
+        "rhamnose promoter"
+      ]
+    },
+    {
+      "@id": "part:PrhaBAD_interaction_rhaS",
+      "@type": "sbol:Interaction",
+      "sbol:displayId": "PrhaBAD_interaction_rhaS",
+      "sbol:hasParticipation": [
+        {
+          "@id": "part:PrhaBAD_interaction_rhaS_p_agent"
+        },
+        {
+          "@id": "part:PrhaBAD_interaction_rhaS_p_target"
+        }
+      ],
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000170"
+      }
+    },
+    {
+      "@id": "part:PrhaBAD_interaction_rhaS_p_agent",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:PrhaBAD_sub_rhaS"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000459"
+      }
+    },
+    {
+      "@id": "part:PrhaBAD_interaction_rhaS_p_target",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:PrhaBAD_regulated_region"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000643"
+      }
+    },
+    {
+      "@id": "part:PrhaBAD_regulated_region",
+      "@type": "sbol:SequenceFeature",
+      "sbol:displayId": "PrhaBAD_regulated_region",
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      }
+    },
+    {
+      "@id": "part:PrhaBAD_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "PrhaBAD_sequence",
+      "sbol:elements": "CACCACAATTCAGCAAATTGTGAACATCATCACGTTCATCTTTCCCTGGTTGCCAATGGCCCATTTTCCTGTCAGTAACGAGAAGGTCGCGAATTCAGGCGCTTTTTAGACTGGTCGTA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:PrhaBAD_sub_rhaS",
+      "@type": "sbol:SubComponent",
+      "sbol:displayId": "PrhaBAD_sub_rhaS",
+      "sbol:instanceOf": {
+        "@id": "part:rhaS"
       }
     },
     {
@@ -38280,6 +39005,118 @@
       }
     },
     {
+      "@id": "part:TP901-1_attB",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "TP901-1_attB",
+      "cat:sourceAccession": "GenBank:KC529327",
+      "dcterms:description": "53 bp form of the TP901-1 attB that recombinase-logic vectors carry, longer than the 31 bp minimal attB reported for a complete reaction in E. coli (Stoll et al. 2002). Its first base is A where the L. lactis MG1363 chromosome has T; the other 52 bases match the chromosome. About 20 public vector deposits carry this exact 53 bp form (NCBI BLAST, 2026-12-10). Cognate phage site: TP901-1 attP.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8752334"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:12057961"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23539178"
+        }
+      ],
+      "dcterms:title": "TP901-1 attB",
+      "rdfs:label": "TP901-1 attB",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KC529327"
+      },
+      "sbol:displayId": "TP901-1_attB",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TP901-1_attB_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "TP901_attB",
+        "TP901 attB"
+      ]
+    },
+    {
+      "@id": "part:TP901-1_attB_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TP901-1_attB_sequence",
+      "sbol:elements": "ATGCCAACACAATTAACATCTCAATCAAGGTAAATGCTTTTTGCTTTTTTTGC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:TP901-1_attP",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "TP901-1_attP",
+      "cat:sourceAccession": "GenBank:L19215",
+      "dcterms:description": "50 bp TP901-1 attP, the minimal size for a complete reaction with TP901-1 integrase in E. coli (Stoll et al. 2002). About 35 public vector deposits from several groups carry this exact site (NCBI BLAST, 2026-12-10). Cognate bacterial site: TP901-1 attB.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8106318"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:12057961"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23539178"
+        }
+      ],
+      "dcterms:title": "TP901-1 attP",
+      "rdfs:label": "TP901-1 attP",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/L19215"
+      },
+      "sbol:displayId": "TP901-1_attP",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TP901-1_attP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000942"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "TP901_attP",
+        "TP901 attP"
+      ]
+    },
+    {
+      "@id": "part:TP901-1_attP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TP901-1_attP_sequence",
+      "sbol:elements": "GCGAGTTTTTATTTCGTTTATTTCAATTAAGGTAACTAAAAAACTCCTTT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:TRE-Tight_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -39675,6 +40512,405 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "TetR_A_sequence",
       "sbol:elements": "MTKLQPNTVIRAALDLLNEVGVDGLTTRKLAERLGVQQPALYWHFRNKRALLDALAEAMLAENHTHSVPRADDDWRSFLIGNARSFRQALLAYRDGARIHAGTRPGAPQMETADAQLRFLCEAGFSAGDAVNALMTISYFTVGAVLEEQAGDSDAGERGGTVEQAPLSPLLRAAIDAFDEAGPDAAFEQGLAVIVDGLAKRRLVVRNVEGPRKGDD",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Tn5_inside_end",
+      "@type": "sbol:Component",
+      "cat:category": "viral",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "Tn5_inside_end",
+      "cat:sourceAccession": "GenBank:U15573",
+      "dcterms:description": "The 19 bp Tn5/IS50 ends are the transposase binding and cleavage sites; OE and IE share 12 of 19 base pairs (Zhou et al. 1998). Written 5'->3' from the terminal base of the transposon inward; transposase cleaves precisely at the outer edge of the 19 bp (Goryshin & Reznikoff 1998). The IE holds two GATC (Dam methylation) sites, at positions 10-13 and 15-18.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7867940"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9566196"
+        }
+      ],
+      "dcterms:title": "Tn5 inside end",
+      "rdfs:label": "Tn5 inside end",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U15573"
+      },
+      "sbol:displayId": "Tn5_inside_end",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Tn5_inside_end_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000481"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Tn5 IE",
+        "Tn5 I end",
+        "IS50 inside end"
+      ]
+    },
+    {
+      "@id": "part:Tn5_inside_end_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Tn5_inside_end_sequence",
+      "sbol:elements": "CTGTCTCTTGATCAGATCT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Tn5_mosaic_end",
+      "@type": "sbol:Component",
+      "cat:category": "viral",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria",
+        "in_vitro"
+      ],
+      "cat:slug": "Tn5_mosaic_end",
+      "cat:sourceAccession": "GenBank:AF424805",
+      "dcterms:description": "Isolated as an OE/IE end variant by Zhou et al. (1998): 'The combined use of EK54 Tnp and a new OE/IE mosaic end sequence containing the OE base-pairs 10, 11 and 12 gives rise to an extraordinarily high transposition frequency.' Differs from the outside end at positions 4, 17 and 18 and from the inside end at positions 10-12 and 15. Written 5'->3' from the terminal base inward; the complementary strand reads AGATGTGTATAAGAGACAG.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9566196"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9516433"
+        }
+      ],
+      "dcterms:title": "Tn5 mosaic end",
+      "rdfs:label": "Tn5 mosaic end",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AF424805"
+      },
+      "sbol:displayId": "Tn5_mosaic_end",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Tn5_mosaic_end_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000481"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Tn5 ME",
+        "mosaic end",
+        "Tn5 mosaic end sequence"
+      ]
+    },
+    {
+      "@id": "part:Tn5_mosaic_end_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Tn5_mosaic_end_sequence",
+      "sbol:elements": "CTGTCTCTTATACACATCT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Tn5_outside_end",
+      "@type": "sbol:Component",
+      "cat:category": "viral",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "Tn5_outside_end",
+      "cat:sourceAccession": "GenBank:U15573",
+      "dcterms:description": "The 19 bp Tn5/IS50 ends are the transposase binding and cleavage sites; OE and IE share 12 of 19 base pairs (Zhou et al. 1998). Written 5'->3' from the terminal base of the transposon inward; transposase cleaves precisely at the outer edge of the 19 bp (Goryshin & Reznikoff 1998). Bal31 deletions showed that 16-18 bp of the outer end are required for transposition (Johnson & Reznikoff 1983).",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7867940"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6306482"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9566196"
+        }
+      ],
+      "dcterms:title": "Tn5 outside end",
+      "rdfs:label": "Tn5 outside end",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U15573"
+      },
+      "sbol:displayId": "Tn5_outside_end",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Tn5_outside_end_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000481"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Tn5 OE",
+        "Tn5 O end",
+        "IS50 outside end"
+      ]
+    },
+    {
+      "@id": "part:Tn5_outside_end_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Tn5_outside_end_sequence",
+      "sbol:elements": "CTGACTCTTATACACAAGT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Tn5_transposase",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "Tn5_transposase",
+      "cat:sourceAccession": "UniProt:Q46731",
+      "dcterms:description": "Wild-type Tn5 transposase, identical to UniProt Q46731 and to the IS50R CDS of U15573 (protein AAB60064.1). Wild-type Tnp is nearly inactive in vitro; E54K raises affinity for the outside end and changes end preference (Zhou & Reznikoff 1997), and the hyperactive Tnp of the in vitro system carries such changes (Goryshin & Reznikoff 1998). A form with E54K and L372P occurs in a few vector deposits (e.g. JQ663864), too few to be its own part. The in-frame start four codons upstream (MVTFM...) gives the 481 aa form seen on some vectors when the upstream ATG is annotated.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7867940"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9268665"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9516433"
+        }
+      ],
+      "dcterms:title": "Tn5 transposase",
+      "rdfs:label": "Tn5 transposase",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q46731"
+      },
+      "sbol:displayId": "Tn5_transposase",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:Tn5_transposase_feature_0"
+        },
+        {
+          "@id": "part:Tn5_transposase_feature_1"
+        },
+        {
+          "@id": "part:Tn5_transposase_feature_2"
+        },
+        {
+          "@id": "part:Tn5_transposase_feature_3"
+        },
+        {
+          "@id": "part:Tn5_transposase_feature_4"
+        },
+        {
+          "@id": "part:Tn5_transposase_feature_5"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Tn5_transposase_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Tn5 Tnp",
+        "IS50R transposase",
+        "tnpA (Tn5)"
+      ]
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "Tn5_transposase_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Tn5_transposase_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 97,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Tn5_transposase_sequence"
+      },
+      "sbol:start": 97
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "Tn5_transposase_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:Tn5_transposase_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 97,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Tn5_transposase_sequence"
+      },
+      "sbol:start": 97
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "Tn5_transposase_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:Tn5_transposase_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 188,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Tn5_transposase_sequence"
+      },
+      "sbol:start": 188
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "Tn5_transposase_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:Tn5_transposase_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 326,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Tn5_transposase_sequence"
+      },
+      "sbol:start": 326
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Interaction with DNA",
+      "sbol:displayId": "Tn5_transposase_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:Tn5_transposase_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 210,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Tn5_transposase_sequence"
+      },
+      "sbol:start": 210
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Interaction with DNA",
+      "sbol:displayId": "Tn5_transposase_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:Tn5_transposase_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Tn5_transposase_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 298,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Tn5_transposase_sequence"
+      },
+      "sbol:start": 298
+    },
+    {
+      "@id": "part:Tn5_transposase_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Tn5_transposase_sequence",
+      "sbol:elements": "MITSALHRAADWAKSVFSSAALGDPRRTARLVNVAAQLAKYSGKSITISSEGSEAMQEGAYRFIRNPNVSAEAIRKAGAMQTVKLAQEFPELLAIEDTTSLSYRHQVAEELGKLGSIQDKSRGWWVHSVLLLEATTFRTVGLLHQEWWMRPDDPADADEKESGKWLAAAATSRLRMGSMMSNVIAVCDREADIHAYLQDKLAHNERFVVRSKHPRKDVESGLYLYDHLKNQPELGGYQISIPQKGVVDKRGKRKNRPARKASLSLRSGRITLKQGNITLNAVLAEEINPPKGETPLKWLLLTSEPVESLAQALRVIDIYTHRWRIEEFHKAWKTGAGAERQRMEEPDNLERMVSILSFVAVRLLQLRESFTLPQALRAQGLLKEAEHVESQSAETVLTPDECQLLGYLDKGKRKRKEKAGSLQWAYMAIARLGGFMDSKRTGIASWGALWEGWEALQSKLDGFLAAKDLMAQGIKI",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -42357,6 +43593,68 @@
       }
     },
     {
+      "@id": "part:aac3-IVa",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "bacteria",
+        "e_coli"
+      ],
+      "cat:slug": "aac3-IVa",
+      "cat:sourceAccession": "UniProt:A0A3Q8DJK3",
+      "dcterms:description": "aac(3)-IVa (aacC4), aminoglycoside 3-N-acetyltransferase type IV: acetylates apramycin, gentamicin and tobramycin, and is the apramycin-resistance marker of Streptomyces and other actinomycete vectors and of E. coli suicide and BAC vectors. 267 aa, the form vectors carry, read from the first ATG; NCBI's Reference Gene Catalog protein WP_001199192.1 starts at the GTG of residue 10 and is otherwise identical.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6318050"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16313616"
+        }
+      ],
+      "dcterms:title": "aac(3)-IVa",
+      "rdfs:label": "aac(3)-IVa",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/A0A3Q8DJK3"
+      },
+      "sbol:displayId": "aac3-IVa",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:aac3-IVa_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "aac(3)IV",
+        "aac(3)-IV",
+        "aacC4",
+        "AprR",
+        "ApmR",
+        "apramycin resistance gene",
+        "apramycin acetyltransferase",
+        "aminoglycoside 3-N-acetyltransferase type IV"
+      ]
+    },
+    {
+      "@id": "part:aac3-IVa_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "aac3-IVa_sequence",
+      "sbol:elements": "MSSAVECNVVQYEWRKAELIGQLLNLGVTPGGVLLVHSSFRSVRPLEDGPLGLIEALRAALGPGGTLVMPSWSGLDDEPFDPATSPVTPDLGVVSDTFWRLPNVKRSAHPFAFAAAGPQAEQIISDPLPLPPHSPASPVARVHELDGQVLLLGVGHDANTTLHLAELMAKVPYGVPRHCTILQDGKLVRVDYLENDHCCERFALADRWLKEKSLQKEGPVGHAFARLIRSRDIVATALGQLGRDPLIFLHPPEAGCEECDAARQSIG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:aadA",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -42448,6 +43746,632 @@
       }
     },
     {
+      "@id": "part:aadD1",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "bacteria",
+      "cat:slug": "aadD1",
+      "cat:sourceAccession": "UniProt:P05057",
+      "dcterms:description": "aadD1, the aminoglycoside 4'-O-nucleotidyltransferase ANT(4')-Ia (kanamycin nucleotidyltransferase) of the Staphylococcus aureus plasmid pUB110; it inactivates kanamycin, neomycin and tobramycin and is the kanamycin/neomycin marker of Bacillus and staphylococcal vectors. 253 aa. The natural start codon is GTG; some vector records annotate the gene from an in-frame ATG three codons upstream (256 aa), with otherwise identical residues. The thermostable kanamycin nucleotidyltransferase (htk) of thermophile vectors differs at 21 residues and is a different allele.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6090428"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3010356"
+        }
+      ],
+      "dcterms:title": "aadD1",
+      "rdfs:label": "aadD1",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P05057"
+      },
+      "sbol:displayId": "aadD1",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:aadD1_feature_0"
+        },
+        {
+          "@id": "part:aadD1_feature_1"
+        },
+        {
+          "@id": "part:aadD1_feature_2"
+        },
+        {
+          "@id": "part:aadD1_feature_3"
+        },
+        {
+          "@id": "part:aadD1_feature_4"
+        },
+        {
+          "@id": "part:aadD1_feature_5"
+        },
+        {
+          "@id": "part:aadD1_feature_6"
+        },
+        {
+          "@id": "part:aadD1_feature_7"
+        },
+        {
+          "@id": "part:aadD1_feature_8"
+        },
+        {
+          "@id": "part:aadD1_feature_9"
+        },
+        {
+          "@id": "part:aadD1_feature_10"
+        },
+        {
+          "@id": "part:aadD1_feature_11"
+        },
+        {
+          "@id": "part:aadD1_feature_12"
+        },
+        {
+          "@id": "part:aadD1_feature_13"
+        },
+        {
+          "@id": "part:aadD1_feature_14"
+        },
+        {
+          "@id": "part:aadD1_feature_15"
+        },
+        {
+          "@id": "part:aadD1_feature_16"
+        },
+        {
+          "@id": "part:aadD1_feature_17"
+        },
+        {
+          "@id": "part:aadD1_feature_18"
+        },
+        {
+          "@id": "part:aadD1_feature_19"
+        },
+        {
+          "@id": "part:aadD1_feature_20"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "ant(4')-Ia",
+        "knt",
+        "kan (pUB110)",
+        "aadD",
+        "kanamycin nucleotidyltransferase",
+        "pUB110 kanamycin resistance gene"
+      ]
+    },
+    {
+      "@id": "part:aadD1_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: Proton acceptor",
+      "sbol:displayId": "aadD1_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 145,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 145
+    },
+    {
+      "@id": "part:aadD1_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_10",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_10",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_10_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_10_range",
+      "@type": "sbol:Range",
+      "sbol:end": 52,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 52
+    },
+    {
+      "@id": "part:aadD1_feature_11",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_11",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_11_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_11_range",
+      "@type": "sbol:Range",
+      "sbol:end": 67,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 67
+    },
+    {
+      "@id": "part:aadD1_feature_12",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_12",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_12_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_12_range",
+      "@type": "sbol:Range",
+      "sbol:end": 67,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 67
+    },
+    {
+      "@id": "part:aadD1_feature_13",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_13",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_13_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_13_range",
+      "@type": "sbol:Range",
+      "sbol:end": 74,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 74
+    },
+    {
+      "@id": "part:aadD1_feature_14",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_14",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_14_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_14_range",
+      "@type": "sbol:Range",
+      "sbol:end": 76,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 76
+    },
+    {
+      "@id": "part:aadD1_feature_15",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_15",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_15_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_15_range",
+      "@type": "sbol:Range",
+      "sbol:end": 141,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 141
+    },
+    {
+      "@id": "part:aadD1_feature_16",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_16",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_16_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_16_range",
+      "@type": "sbol:Range",
+      "sbol:end": 145,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 145
+    },
+    {
+      "@id": "part:aadD1_feature_17",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_17",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_17_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_17_range",
+      "@type": "sbol:Range",
+      "sbol:end": 145,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 145
+    },
+    {
+      "@id": "part:aadD1_feature_18",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_18",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_18_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_18_range",
+      "@type": "sbol:Range",
+      "sbol:end": 145,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 145
+    },
+    {
+      "@id": "part:aadD1_feature_19",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_19",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_19_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_19_range",
+      "@type": "sbol:Range",
+      "sbol:end": 149,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 149
+    },
+    {
+      "@id": "part:aadD1_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 39,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 39
+    },
+    {
+      "@id": "part:aadD1_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_20",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_20",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_20_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_20_range",
+      "@type": "sbol:Range",
+      "sbol:end": 187,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 187
+    },
+    {
+      "@id": "part:aadD1_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 42,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 42
+    },
+    {
+      "@id": "part:aadD1_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 49,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 49
+    },
+    {
+      "@id": "part:aadD1_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 50,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 50
+    },
+    {
+      "@id": "part:aadD1_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 50,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 50
+    },
+    {
+      "@id": "part:aadD1_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 50,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 50
+    },
+    {
+      "@id": "part:aadD1_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 52,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 52
+    },
+    {
+      "@id": "part:aadD1_feature_8",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_8",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_8_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_8_range",
+      "@type": "sbol:Range",
+      "sbol:end": 52,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 52
+    },
+    {
+      "@id": "part:aadD1_feature_9",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "aadD1_feature_9",
+      "sbol:hasLocation": {
+        "@id": "part:aadD1_feature_9_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:aadD1_feature_9_range",
+      "@type": "sbol:Range",
+      "sbol:end": 52,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:aadD1_sequence"
+      },
+      "sbol:start": 52
+    },
+    {
+      "@id": "part:aadD1_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "aadD1_sequence",
+      "sbol:elements": "MNGPIIMTREERMKIVHEIKERILDKYGDDVKAIGVYGSLGRQTDGPYSDIEMMCVMSTEEAEFSHEWTTGEWKVEVNFDSEEILLDYASQVESDWPLTHGQFFSILPIYDSGGYLEKVYQTAKSVEAQTFHDAICALIVEELFEYAGKWRNIRVQGPTTFLPSLTVQVAMAGAMLIGLHHRICYTTSASVLTEAVKQSDLPSGYDHLCQFVMSGQLSDSEKLLESLENFWNGIQEWTERHGYIVDVSKRIPF",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:acrII4A",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -42484,6 +44408,61 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "acrII4A_sequence",
       "sbol:elements": "MNINDLIREIKNKDYTVKLSGTDSNSITQLIIRVNNDGNEYVISESENESIVEKFISAFKNGWNQEYEDEEEFYNDMQTITLKSELN",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:ant9-Ia",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "bacteria",
+      "cat:slug": "ant9-Ia",
+      "cat:sourceAccession": "UniProt:P0A0D2",
+      "dcterms:description": "ant(9)-Ia (spc of Tn554), the Staphylococcus aureus spectinomycin 9-O-adenylyltransferase AAD(9); the spectinomycin-resistance marker of Bacillus subtilis integration vectors and other Gram-positive tools. 260 aa. Distinct from the Enterococcus faecalis enzyme ant(9)-Ib.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2993813"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8973347"
+        }
+      ],
+      "dcterms:title": "ant(9)-Ia",
+      "rdfs:label": "ant(9)-Ia",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P0A0D2"
+      },
+      "sbol:displayId": "ant9-Ia",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ant9-Ia_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "spc",
+        "spc (Tn554)",
+        "spectinomycin adenyltransferase (Tn554)",
+        "spectinomycin 9-adenylyltransferase"
+      ]
+    },
+    {
+      "@id": "part:ant9-Ia_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ant9-Ia_sequence",
+      "sbol:elements": "MSNLINGKIPNQAIQTLKIVKDLFGSSIVGVYLFGSAVNGGLRINSDVDVLVVVNHSLPQLTRKKLTERLMTISGKIGNTDSVRPLEVTVINRSEVVPWQYPPKREFIYGEWLRGEFENGQIQEPSYDPDLAIVLAQARKNSISLFGPDSSSILVSVPLTDIRRAIKDSLPELIEGIKGDERNVILTLARMWQTVTTGEITSKDVAAEWAIPLLPKEHVTLLDIARKGYRGECDDKWEGLYSKVKALVKYMKNSIETSLN",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -43356,6 +45335,62 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "bar_sequence",
       "sbol:elements": "MSPERRPADIRRATEADMPAVCTIVNHYIETSTVNFRTEPQEPQEWTDDLVRLRERYPWLVAEVDGEVAGIAYAGPWKARNAYDWTAESTVYVSPRHQRTGLGSTLYTHLLKSLEAQGFKSVVAVIGLPNDPSVRMHEALGYAPRGMLRAAGFKHGNWHDVGFWQLDFSLPVPPRPVLPVTEI",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:barnase",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "plants"
+      ],
+      "cat:slug": "barnase",
+      "cat:sourceAccession": "NCBI:AAZ81406.1",
+      "dcterms:description": "Met followed by mature barnase (residues 48-157 of the UniProt P00648 precursor, which also has a signal peptide and propeptide). Hartley (1988) found that barnase expression is lethal unless barstar is co-expressed. The synthetic barnase gene of U46664 (Axe et al. 1996) encodes the same protein when its two amber codons are suppressed. NCBI's identical-protein group holds over 40 vector records of this form.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3050134"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8643620"
+        }
+      ],
+      "dcterms:title": "barnase",
+      "rdfs:label": "barnase",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAZ81406.1"
+      },
+      "sbol:displayId": "barnase",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:barnase_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "RNase Ba",
+        "Bacillus amyloliquefaciens ribonuclease"
+      ]
+    },
+    {
+      "@id": "part:barnase_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "barnase_sequence",
+      "sbol:elements": "MAQVINTFDGVADYLQTYHKLPDNYITKSEAQALGWVASKGNLADVAPGKSIGGDIFSNREGKLPGKSGRTWREADINYTSGFRNSDRILYSSDWLIYKTTDHYQTFTKIR",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -45771,6 +47806,389 @@
       }
     },
     {
+      "@id": "part:codA",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria",
+        "mammalian"
+      ],
+      "cat:slug": "codA",
+      "cat:sourceAccession": "UniProt:P25524",
+      "dcterms:description": "codA, Escherichia coli cytosine deaminase: converts cytosine to uracil and the prodrug 5-fluorocytosine to toxic 5-fluorouracil, so it serves as a counter-selectable (negative selection) marker in bacteria and in mammalian cells. 427 aa; the natural gene starts with GTG.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1640834"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1729703"
+        }
+      ],
+      "dcterms:title": "codA",
+      "rdfs:label": "codA",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P25524"
+      },
+      "sbol:displayId": "codA",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:codA_feature_0"
+        },
+        {
+          "@id": "part:codA_feature_1"
+        },
+        {
+          "@id": "part:codA_feature_2"
+        },
+        {
+          "@id": "part:codA_feature_3"
+        },
+        {
+          "@id": "part:codA_feature_4"
+        },
+        {
+          "@id": "part:codA_feature_5"
+        },
+        {
+          "@id": "part:codA_feature_6"
+        },
+        {
+          "@id": "part:codA_feature_7"
+        },
+        {
+          "@id": "part:codA_feature_8"
+        },
+        {
+          "@id": "part:codA_feature_9"
+        },
+        {
+          "@id": "part:codA_feature_10"
+        },
+        {
+          "@id": "part:codA_feature_11"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "cytosine deaminase",
+        "E. coli cytosine deaminase"
+      ]
+    },
+    {
+      "@id": "part:codA_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: Proton donor",
+      "sbol:displayId": "codA_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:codA_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 218,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 218
+    },
+    {
+      "@id": "part:codA_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_10",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_10",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_10_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_10_range",
+      "@type": "sbol:Range",
+      "sbol:end": 320,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 320
+    },
+    {
+      "@id": "part:codA_feature_11",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Activates the nucleophilic water",
+      "sbol:displayId": "codA_feature_11",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_11_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:codA_feature_11_range",
+      "@type": "sbol:Range",
+      "sbol:end": 247,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 247
+    },
+    {
+      "@id": "part:codA_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 62,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 62
+    },
+    {
+      "@id": "part:codA_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 62,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 62
+    },
+    {
+      "@id": "part:codA_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 64,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 64
+    },
+    {
+      "@id": "part:codA_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 64,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 64
+    },
+    {
+      "@id": "part:codA_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 157,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 157
+    },
+    {
+      "@id": "part:codA_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 215,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 215
+    },
+    {
+      "@id": "part:codA_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 215,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 215
+    },
+    {
+      "@id": "part:codA_feature_8",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_8",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_8_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_8_range",
+      "@type": "sbol:Range",
+      "sbol:end": 314,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 314
+    },
+    {
+      "@id": "part:codA_feature_9",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "codA_feature_9",
+      "sbol:hasLocation": {
+        "@id": "part:codA_feature_9_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:codA_feature_9_range",
+      "@type": "sbol:Range",
+      "sbol:end": 314,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:codA_sequence"
+      },
+      "sbol:start": 314
+    },
+    {
+      "@id": "part:codA_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "codA_sequence",
+      "sbol:elements": "MSNNALQTIINARLPGEEGLWQIHLQDGKISAIDAQSGVMPITENSLDAEQGLVIPPFVEPHIHLDTTQTAGQPNWNQSGTLFEGIERWAERKALLTHDDVKQRAWQTLKWQIANGIQHVRTHVDVSDATLTALKAMLEVKQEVAPWIDLQIVAFPQEGILSYPNGEALLEEALRLGADVVGAIPHFEFTREYGVESLHKTFALAQKYDRLIDVHCDEIDDEQSRFVETVAALAHHEGMGARVTASHTTAMHSYNGAYTSRLFRLLKMSGINFVANPLVNIHLQGRFDTYPKRRGITRVKEMLESGINVCFGHDDVFDPWYPLGTANMLQVLHMGLHVCQLMGYGQINDGLNLITHHSARTLNLQDYGIAAGNSANLIILPAENGFDALRRQVPVRYSVRGGKVIASTQPAQTTVYLEQPEAIDYKR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:dCas9",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -46139,6 +48557,147 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "dCas9_sequence",
       "sbol:elements": "MDKKYSIGLAIGTNSVGWAVITDEYKVPSKKFKVLGNTDRHSIKKNLIGALLFDSGETAEATRLKRTARRRYTRRKNRICYLQEIFSNEMAKVDDSFFHRLEESFLVEEDKKHERHPIFGNIVDEVAYHEKYPTIYHLRKKLVDSTDKADLRLIYLALAHMIKFRGHFLIEGDLNPDNSDVDKLFIQLVQTYNQLFEENPINASGVDAKAILSARLSKSRRLENLIAQLPGEKKNGLFGNLIALSLGLTPNFKSNFDLAEDAKLQLSKDTYDDDLDNLLAQIGDQYADLFLAAKNLSDAILLSDILRVNTEITKAPLSASMIKRYDEHHQDLTLLKALVRQQLPEKYKEIFFDQSKNGYAGYIDGGASQEEFYKFIKPILEKMDGTEELLVKLNREDLLRKQRTFDNGSIPHQIHLGELHAILRRQEDFYPFLKDNREKIEKILTFRIPYYVGPLARGNSRFAWMTRKSEETITPWNFEEVVDKGASAQSFIERMTNFDKNLPNEKVLPKHSLLYEYFTVYNELTKVKYVTEGMRKPAFLSGEQKKAIVDLLFKTNRKVTVKQLKEDYFKKIECFDSVEISGVEDRFNASLGTYHDLLKIIKDKDFLDNEENEDILEDIVLTLTLFEDREMIEERLKTYAHLFDDKVMKQLKRRRYTGWGRLSRKLINGIRDKQSGKTILDFLKSDGFANRNFMQLIHDDSLTFKEDIQKAQVSGQGDSLHEHIANLAGSPAIKKGILQTVKVVDELVKVMGRHKPENIVIEMARENQTTQKGQKNSRERMKRIEEGIKELGSQILKEHPVENTQLQNEKLYLYYLQNGRDMYVDQELDINRLSDYDVDAIVPQSFLKDDSIDNKVLTRSDKNRGKSDNVPSEEVVKKMKNYWRQLLNAKLITQRKFDNLTKAERGGLSELDKAGFIKRQLVETRQITKHVAQILDSRMNTKYDENDKLIREVKVITLKSKLVSDFRKDFQFYKVREINNYHHAHDAYLNAVVGTALIKKYPKLESEFVYGDYKVYDVRKMIAKSEQEIGKATAKYFFYSNIMNFFKTEITLANGEIRKRPLIETNGETGEIVWDKGRDFATVRKVLSMPQVNIVKKTEVQTGGFSKESILPKRNSDKLIARKKDWDPKKYGGFDSPTVAYSVLVVAKVEKGKSKKLKSVKELLGITIMERSSFEKNPIDFLEAKGYKEVKKDLIIKLPKYSLFELENGRKRMLASAGELQKGNELALPSKYVNFLYLASHYEKLKGSPEDNEQKQLFVEQHKHYLDEIIEQISEFSKRVILADANLDKVLSAYNKHRDKPIREQAENIIHLFTLTNLGAPAAFKYFDTTIDRKRYTSTKEVLDATLIHQSITGLYETRIDLSQLGGD",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:dfrB2",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "dfrB2",
+      "cat:sourceAccession": "UniProt:P00384",
+      "dcterms:description": "dfrB2, the type II (R388) trimethoprim-resistant dihydrofolate reductase: a 78 aa enzyme of the DfrB family, unrelated in sequence to chromosomal DHFR and insensitive to trimethoprim. Used as a trimethoprim-selectable marker in Gram-negative vectors (Pseudomonas shuttle vectors, plasposons).",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6261228"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7022127"
+        }
+      ],
+      "dcterms:title": "dfrB2",
+      "rdfs:label": "dfrB2",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P00384"
+      },
+      "sbol:displayId": "dfrB2",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:dfrB2_feature_0"
+        },
+        {
+          "@id": "part:dfrB2_feature_1"
+        },
+        {
+          "@id": "part:dfrB2_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:dfrB2_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "dhfrII",
+        "type II dihydrofolate reductase",
+        "DHFR II",
+        "R388 DHFR"
+      ]
+    },
+    {
+      "@id": "part:dfrB2_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "dfrB2_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:dfrB2_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:dfrB2_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 32,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:dfrB2_sequence"
+      },
+      "sbol:start": 32
+    },
+    {
+      "@id": "part:dfrB2_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "dfrB2_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:dfrB2_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:dfrB2_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 69,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:dfrB2_sequence"
+      },
+      "sbol:start": 66
+    },
+    {
+      "@id": "part:dfrB2_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site",
+      "sbol:displayId": "dfrB2_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:dfrB2_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:dfrB2_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 68,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:dfrB2_sequence"
+      },
+      "sbol:start": 68
+    },
+    {
+      "@id": "part:dfrB2_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "dfrB2_sequence",
+      "sbol:elements": "MGQSSDEANAPVAGQFALPLSATFGLGDRVRKKSGAAWQGQVVGWYCTKLTPEGYAVESESHPGSVQIYPVAALERVA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -46643,6 +49202,60 @@
       }
     },
     {
+      "@id": "part:ermG",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "bacteria",
+      "cat:slug": "ermG",
+      "cat:sourceAccession": "NCBI:ABO69573.1",
+      "dcterms:description": "erm(G), a 23S rRNA adenine-N6 methyltransferase that confers macrolide-lincosamide-streptogramin B resistance; first found in Bacillus sphaericus and carried in Bacteroides on the conjugative transposon CTnGERM1, it is the erythromycin-selectable marker of Bacteroides genetic tools (gene-disruption and integration vectors). 244 aa, the form these vectors carry.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3025178"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:12902247"
+        }
+      ],
+      "dcterms:title": "erm(G)",
+      "rdfs:label": "erm(G)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/ABO69573.1"
+      },
+      "sbol:displayId": "ermG",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ermG_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "ermG",
+        "ErmG",
+        "23S rRNA methyltransferase Erm(G)"
+      ]
+    },
+    {
+      "@id": "part:ermG_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ermG_sequence",
+      "sbol:elements": "MNKVNIKDSQNFITSKYHIEKIMNCISLDEKDNIFEIGAGKGHFTAGLVKRCNFVTAIEIDSKLCEVTRNKLLNYPNYQIVNDDILKFTFPSHNPYKIFGSIPYNISTNIIRKIVFESSATISYLIVEYGFAKMLLDTNRSLALLLMAEVDISILAKIPRYYFHPKPKVDSTLIVLKRKPAKMAFKERKKYETFVMKWVNKEYEKLFTKNQFNKALKHARIYDINNISFEQFVSLFNSYKIFNG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:ermR",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -47110,6 +49723,177 @@
       "sbol:elements": "ACGCGCCCTGTAGCGGCGCATTAAGCGCGGCGGGTGTGGTGGTTACGCGCAGCGTGACCGCTACACTTGCCAGCGCCCTAGCGCCCGCTCCTTTCGCTTTCTTCCCTTCCTTTCTCGCCACGTTCGCCGGCTTTCCCCGTCAAGCTCTAAATCGGGGGCTCCCTTTAGGGTTCCGATTTAGTGCTTTACGGCACCTCGACCCCAAAAAACTTGATTAGGGTGATGGTTCACGTAGTGGGCCATCGCCCTGATAGACGGTTTTTCGCCCTTTGACGTTGGAGTCCACGTTCTTTAATAGTGGACTCTTGTTCCAAACTGGAACAACACTCAACCCTATCTCGGTCTATTCTTTTGATTTATAAGGGATTTTGCCGATTTCGGCCTATTGGTTAAAAAATGAGCTGATTTAACAAAAATTTAACGCGAATTTTAACAAAATATTAACGCTTACAATTT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:f1_pIII",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "e_coli",
+      "cat:slug": "f1_pIII",
+      "cat:sourceAccession": "UniProt:P69169",
+      "dcterms:description": "424 aa with an 18 aa signal peptide (UniProt). The N-terminal domains N1 and N2 bind the TolA co-receptor and the F pilus, and the C-terminal domain anchors pIII in the virion. f1 pIII differs from M13 pIII (P69168) only at residue 378 (G in f1, S in M13) and from fd pIII also at 375; display vectors carry the f1 form (G378). Many phagemids carry only the C-terminal part of gene III, behind an amber stop codon, fused to the displayed protein. The gene starts with GTG, read as Met.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6282703"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6292494"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:4001944"
+        }
+      ],
+      "dcterms:title": "f1 pIII",
+      "rdfs:label": "f1 pIII",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P69169"
+      },
+      "sbol:displayId": "f1_pIII",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:f1_pIII_feature_0"
+        },
+        {
+          "@id": "part:f1_pIII_feature_1"
+        },
+        {
+          "@id": "part:f1_pIII_feature_2"
+        },
+        {
+          "@id": "part:f1_pIII_feature_3"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:f1_pIII_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "M13 gene III",
+        "gene III",
+        "gIII",
+        "pIII",
+        "g3p",
+        "gene III protein",
+        "minor coat protein pIII"
+      ]
+    },
+    {
+      "@id": "part:f1_pIII_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Signal",
+      "sbol:displayId": "f1_pIII_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:f1_pIII_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000418"
+      }
+    },
+    {
+      "@id": "part:f1_pIII_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 18,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:f1_pIII_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:f1_pIII_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Disulfide bond",
+      "sbol:displayId": "f1_pIII_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:f1_pIII_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001088"
+      }
+    },
+    {
+      "@id": "part:f1_pIII_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 54,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:f1_pIII_sequence"
+      },
+      "sbol:start": 25
+    },
+    {
+      "@id": "part:f1_pIII_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Disulfide bond",
+      "sbol:displayId": "f1_pIII_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:f1_pIII_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001088"
+      }
+    },
+    {
+      "@id": "part:f1_pIII_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 71,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:f1_pIII_sequence"
+      },
+      "sbol:start": 64
+    },
+    {
+      "@id": "part:f1_pIII_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Disulfide bond",
+      "sbol:displayId": "f1_pIII_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:f1_pIII_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001088"
+      }
+    },
+    {
+      "@id": "part:f1_pIII_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 219,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:f1_pIII_sequence"
+      },
+      "sbol:start": 206
+    },
+    {
+      "@id": "part:f1_pIII_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "f1_pIII_sequence",
+      "sbol:elements": "MKKLLFAIPLVVPFYSHSAETVESCLAKPHTENSFTNVWKDDKTLDRYANYEGCLWNATGVVVCTGDETQCYGTWVPIGLAIPENEGGGSEGGGSEGGGSEGGGTKPPEYGDTPIPGYTYINPLDGTYPPGTEQNPANPNPSLEESQPLNTFMFQNNRFRNRQGALTVYTGTVTQGTDPVKTYYQYTPVSSKAMYDAYWNGKFRDCAFHSGFNEDPFVCEYQGQSSDLPQPPVNAGGGSGGGSGGGSEGGGSEGGGSEGGGSEGGGSGGGSGSGDFDYEKMANANKGAMTENADENALQSDAKGKLDSVATDYGAAIDGFIGDVSGLANGNGATGDFAGSNSQMAQVGDGDNSPLMNNFRQYLPSLPQSVECRPFVFGAGKPYEFSIDCDKINLFRGVFAFLLYVATFMYVFSTFANILRNKES",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -52124,6 +54908,66 @@
       }
     },
     {
+      "@id": "part:pBBR1_Mob",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "pBBR1_Mob",
+      "cat:sourceAccession": "NCBI:AAB05991.1",
+      "dcterms:description": "Residues 1-322 are those of the native pBBR1 Mob (329 aa; X66730 protein CAA47269.2, UniProt Q9Z5R6). In pBBR1MCS a 2 bp deletion near the 3\u2032 end of mob, at the junction of the pBBR1 fragments the vector was built from, shifts the frame, so the vector protein ends ...ERGRAHFPEKCHL followed by residues set by the backbone: G in pBBR1MCS-2 and most derivatives (332 aa), TSKKPLLS in pBBR1MCS (339 aa), AAL in some others (334 aa). Mob binds a 52 bp sequence holding the pBBR1 oriT and the mob promoter, and represses its own gene.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8529885"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1321324"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11222611"
+        }
+      ],
+      "dcterms:title": "pBBR1 Mob",
+      "rdfs:label": "pBBR1 Mob",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAB05991.1"
+      },
+      "sbol:displayId": "pBBR1_Mob",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pBBR1_Mob_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "pBBR1 mobilization protein",
+        "pBBR1MCS Mob",
+        "pBBR1 relaxase"
+      ]
+    },
+    {
+      "@id": "part:pBBR1_Mob_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pBBR1_Mob_sequence",
+      "sbol:elements": "MAAYAIMRCKKLAKMGNVAASLKHAYRERETPNADASRTPENEHWAASSTDEAMGRLRELLPEKRRKDAVLAVEYVMTASPEWWKSASQEQQAAFFEKAHKWLADKYGADRIVTASIHRDETSPHMTAFVVPLTQDGRLSAKEFIGNKAQMTRDQTTFAAAVADLGLQRGIEGSKARHTRIQAFYEALERPPVGHVTISPQAVEPRAYAPQGLAEKLGISKRVETPEAVADRLTKAVRQGYEPALQAAAGAREMRKKADQAQETARDLRERLKPVLDALGPLNRDMQAKAAAIIKAVGEKLLTEQREVQRQKQAQRQQERGRAHFPEKCHLG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:pBBR1_Rep",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -52420,6 +55264,82 @@
       "sbol:elements": "TAGATATTTATCCCTTGCGGTGATAGATT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:pRO1600_Rep",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "bacteria",
+      "cat:slug": "pRO1600_Rep",
+      "cat:sourceAccession": "UniProt:Q52027",
+      "dcterms:description": "Replication protein of the Pseudomonas aeruginosa plasmid pRO1600, encoded next to the pRO1600 oriV in the pRO1614 replication region carried by the pUCP Escherichia-Pseudomonas shuttle vectors. Its first codon is GTG, read as Met. Some records annotate a start three codons upstream (MSNV...), the same gene.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7926843"
+      },
+      "dcterms:title": "pRO1600 Rep",
+      "rdfs:label": "pRO1600 Rep",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q52027"
+      },
+      "sbol:displayId": "pRO1600_Rep",
+      "sbol:hasFeature": {
+        "@id": "part:pRO1600_Rep_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pRO1600_Rep_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "pRO1600 replication protein",
+        "pRO1614 Rep",
+        "pUCP Rep"
+      ]
+    },
+    {
+      "@id": "part:pRO1600_Rep_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Initiator Rep protein WH1",
+      "sbol:displayId": "pRO1600_Rep_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:pRO1600_Rep_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:pRO1600_Rep_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 157,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pRO1600_Rep_sequence"
+      },
+      "sbol:start": 7
+    },
+    {
+      "@id": "part:pRO1600_Rep_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pRO1600_Rep_sequence",
+      "sbol:elements": "MASPPMVYKSNALVEAAYRLSVQEQRIVLACISQVKRSEPVTDEVMYSVTAEDIATMAGVPIESSYNQLKEAALRLKRREVRLTQEPNGKGKRPSVMITGWVQTIIYREGEGRVELRFTKDMLPYLTELTKQFTKYALADVAKMDSTHAIRLYELLMQWDSIGQREIEIDQLRKWFQLEGRYPSIKDFKLRVLDPAVTQINEHSPLQVEWAQRKTGRKVTHLLFSFGPKKPAKAVGKAPAKRKAGKISDAEIAKQARPGETWEAARARLTQMPLDLA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -53405,6 +56325,122 @@
       }
     },
     {
+      "@id": "part:pSa_ori",
+      "@type": "sbol:Component",
+      "cat:category": "origin",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "pSa_ori",
+      "cat:sourceAccession": "GenBank:U30471",
+      "dcterms:description": "The 436 bp pSa origin fragment of pGreen and its derivatives, identical to positions 2116..2551 of the pSa replication region. Okumura and Kado (1992) found downstream of the pSa repA gene six 17 bp direct repeats, possible RepA binding sites, followed by AT-rich and GC-rich sequences; the motif GTGAAATCGCTAAT occurs four times at 22 bp spacing in this fragment (positions 141-226). The fragment ends one base before the end of the 2.5 kb pSa17 segment they sequenced; its 5\u2032 end is set by the vector fragment, not by a mapped minimal origin, so the boundaries are provisional. The deposit annotates the origin as 2170..2690. Replication needs pSa RepA, which pGreen lacks and the helper plasmid pSoup supplies.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1435731"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10890530"
+        }
+      ],
+      "dcterms:title": "pSa ori",
+      "rdfs:label": "pSa ori",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U30471"
+      },
+      "sbol:displayId": "pSa_ori",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pSa_ori_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000296"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pSa origin",
+        "pSa oriV",
+        "pSa origin of replication"
+      ]
+    },
+    {
+      "@id": "part:pSa_ori_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pSa_ori_sequence",
+      "sbol:elements": "CCATCCAACAGCCCGCCGTCGAGCGGGCTTTTTTATCCCCGGAAGCCTGTGGATAGAGGGTAGTTATCCACGTGAAACCGCTAATGCCCCGCAAAGCCTTGATTCACGGGGCTTTCCGGCCCGCTCCAAAAACTATCCACGTGAAATCGCTAATCAGGGTACGTGAAATCGCTAATCGGAGTACGTGAAATCGCTAATAAGGTCACGTGAAATCGCTAATCAAAAAGGCACGTGAGAACGCTAATAGCCCTTTCAGATCAACAGCTTGCAAACACCCCTCGCTCCGGCAAGTAGTTACAGCAAGTAGTATGTTCAATTAGCTTTTCAATTATGAATATATATATCAATTATTGGTCGCCCTTGGCTTGTGGACAATGCGCTACGCGCACCGGCTCCGCCCGTGGACAACCGCAAGCGGTTGCCCACCGTCGAGCGC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:pUB110_RepU",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "bacteria",
+      "cat:slug": "pUB110_RepU",
+      "cat:sourceAccession": "UniProt:Q7DJ51",
+      "dcterms:description": "Initiator of rolling-circle replication of pUB110 (334 aa, about 39 kDa), which binds the leading-strand (double-strand) origin. McKenzie et al. (1986) called its reading frame ORF alpha; vector records often label it repB. Its expression is controlled by antisense RNAs of the overlapping incA region and by RepU itself binding near its promoter.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3010356"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2841567"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7596815"
+        }
+      ],
+      "dcterms:title": "pUB110 RepU",
+      "rdfs:label": "pUB110 RepU",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q7DJ51"
+      },
+      "sbol:displayId": "pUB110_RepU",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pUB110_RepU_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "RepU",
+        "repU",
+        "pUB110 RepB",
+        "pUB110 Rep",
+        "pUB110 replication protein"
+      ]
+    },
+    {
+      "@id": "part:pUB110_RepU_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pUB110_RepU_sequence",
+      "sbol:elements": "MGVSFNIMCPNSSIYSDEKSRVLVDKTKSGKVRPWREKKIANVDYFELLHILEFKKAERVKDCAEILEYKQNRETGERKLYRVWFCKSRLCPMCNWRRAMKHGIQSQKVVAEVIKQKPTVRWLFLTLTVKNVYDGEELNKSLSDMAQGFRRMMQYKKINKNLVGFMRATEVTINNKDNSYNQHMHVLVCVEPTYFKNTENYVNQKQWIQFWKKAMKLDYDPNVKVQMIRPKNKYKSDIQSAIDETAKYPVKDTDFMTDDEEKNLKRLSDLEEGLHRKRLISYGGLLKEIHKKLNLDDTEEGDLIHTDDDEKADEDGFSIIAMWNWERKNYFIKE",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:pUC_ori",
       "@type": "sbol:Component",
       "cat:category": "origin",
@@ -54288,6 +57324,59 @@
       }
     },
     {
+      "@id": "part:pVS1_resolvase",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "bacteria",
+      "cat:slug": "pVS1_resolvase",
+      "cat:sourceAccession": "NCBI:AAD19676.1",
+      "dcterms:description": "A 228 aa site-specific recombinase whose residues 9-134 form a serine recombinase (resolvase/invertase subfamily) catalytic domain, catalytic Ser-16 (conserved-domain annotation of AAD19676.1). It is encoded upstream of, and on the same strand as, the pVS1 partitioning gene staA on the pVS1 fragment that many binary and shuttle vectors carry with the pVS1 origin and repA. Its role in these vectors (for example resolving plasmid multimers) is inferred from its family, not shown.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7919218"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10659714"
+        }
+      ],
+      "dcterms:title": "pVS1 resolvase",
+      "rdfs:label": "pVS1 resolvase",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAD19676.1"
+      },
+      "sbol:displayId": "pVS1_resolvase",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pVS1_resolvase_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "pVS1 Res",
+        "resolvase (pVS1)"
+      ]
+    },
+    {
+      "@id": "part:pVS1_resolvase_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pVS1_resolvase_sequence",
+      "sbol:elements": "MNKSAAAGLLGYARVSTDDQDLTNQRAELHAAGCTKLFSEKITGTRRDRPELARMLDHLRPGDVVTVTRLDRLARSTRDLLDIAERIQEAGAGLRSLAEPWADTTTPAGRMVLTVFAGIAEFERSLIIDRTRSGREAAKARGVKFGPRPTLTPAQIAHARELIDQEGRTVKEAAALLGVHRSTLYRALERSEEVTPTEARRRGAFREDALTEADALAAAENERQEEQA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:phO",
       "@type": "sbol:Component",
       "cat:category": "operator",
@@ -54846,6 +57935,171 @@
       "skos:altLabel": "phiC31_attB"
     },
     {
+      "@id": "part:phiC31_attB_285bp",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "phiC31_attB_285bp",
+      "cat:sourceAccession": "GenBank:X60952",
+      "dcterms:description": "285 bp SalI fragment spanning the phiC31 attB of the Streptomyces chromosome (Rausch & Lehmann 1991); the 34 bp minimal attB lies at bases 40-73, and the 70 bp attB form at bases 22-91. Identical to Streptomyces coelicolor A3(2) chromosome AL939117 260716..261000. About 170 public artificial-sequence deposits carry this exact 285 bp span (NCBI BLAST, 2026-12-10).",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1656389"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10801973"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:15126397"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17360644"
+        }
+      ],
+      "dcterms:title": "phiC31 attB (285 bp)",
+      "rdfs:label": "phiC31 attB (285 bp)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X60952"
+      },
+      "sbol:displayId": "phiC31_attB_285bp",
+      "sbol:hasFeature": {
+        "@id": "part:phiC31_attB_285bp_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:phiC31_attB_285bp_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": "phiC31 attB (Drosophila vector form)"
+    },
+    {
+      "@id": "part:phiC31_attB_285bp_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10801973"
+      },
+      "dcterms:title": "phiC31 attB",
+      "sbol:displayId": "phiC31_attB_285bp_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:phiC31_attB_285bp_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      }
+    },
+    {
+      "@id": "part:phiC31_attB_285bp_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 73,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:phiC31_attB_285bp_sequence"
+      },
+      "sbol:start": 40
+    },
+    {
+      "@id": "part:phiC31_attB_285bp_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "phiC31_attB_285bp_sequence",
+      "sbol:elements": "GTCGACGATGTAGGTCACGGTCTCGAAGCCGCGGTGCGGGTGCCAGGGCGTGCCCTTGGGCTCCCCGGGCGCGTACTCCACCTCACCCATCTGGTCCATCATGATGAACGGGTCGAGGTGGCGGTAGTTGATCCCGGCGAACGCGCGGCGCACCGGGAAGCCCTCGCCCTCGAAACCGCTGGGCGCGGTGGTCACGGTGAGCACGGGACGTGCGACGGCGTCGGCGGGTGCGGATACGCGGGGCAGCGTCAGCGGGTTCTCGACGGTCACGGCGGGCATGTCGAC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:phiC31_attB_70bp",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "phiC31_attB_70bp",
+      "cat:sourceAccession": "GenBank:X60952",
+      "dcterms:description": "70 bp of the Streptomyces chromosomal phiC31 attB (bases 22-91 of the 285 bp attB fragment of Rausch & Lehmann 1991), the 34 bp minimal attB at bases 19-52. Deposits often describe it as the attB of Groth et al. (2000). About 240 public artificial-sequence deposits carry this exact 70 bp span, about 70 of them without the 285 bp form (NCBI BLAST, 2026-12-10).",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:10801973"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1656389"
+        }
+      ],
+      "dcterms:title": "phiC31 attB (70 bp)",
+      "rdfs:label": "phiC31 attB (70 bp)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X60952"
+      },
+      "sbol:displayId": "phiC31_attB_70bp",
+      "sbol:hasFeature": {
+        "@id": "part:phiC31_attB_70bp_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:phiC31_attB_70bp_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      }
+    },
+    {
+      "@id": "part:phiC31_attB_70bp_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10801973"
+      },
+      "dcterms:title": "phiC31 attB",
+      "sbol:displayId": "phiC31_attB_70bp_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:phiC31_attB_70bp_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      }
+    },
+    {
+      "@id": "part:phiC31_attB_70bp_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 52,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:phiC31_attB_70bp_sequence"
+      },
+      "sbol:start": 19
+    },
+    {
+      "@id": "part:phiC31_attB_70bp_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "phiC31_attB_70bp_sequence",
+      "sbol:elements": "CTCGAAGCCGCGGTGCGGGTGCCAGGGCGTGCCCTTGGGCTCCCCGGGCGCGTACTCCACCTCACCCATC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:phiC31_attB_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "phiC31_attB_sequence",
@@ -55141,6 +58395,91 @@
       }
     },
     {
+      "@id": "part:phiC31_integrase",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "phiC31_integrase",
+      "cat:sourceAccession": "UniProt:Q38194",
+      "dcterms:description": "613 aa phiC31 integrase from the start codon assigned by Kuhstoss and Rao (1991); X59938 and about 50 vector deposits encode this protein. A form starting at Met-9 of this frame (605 aa, UniProt Q9T221, from the phage genome AJ006589) is carried by a minority of vectors. Mammalian codon-optimised genes (phiC31o) encode the same protein.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1762157"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9576912"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10801973"
+        }
+      ],
+      "dcterms:title": "phiC31 integrase",
+      "rdfs:label": "phiC31 integrase",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q38194"
+      },
+      "sbol:displayId": "phiC31_integrase",
+      "sbol:hasFeature": {
+        "@id": "part:phiC31_integrase_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:phiC31_integrase_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "phiC31 Int",
+        "phi-C31 integrase",
+        "PhiC31 integrase",
+        "phiC31 p68"
+      ]
+    },
+    {
+      "@id": "part:phiC31_integrase_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Recombinase",
+      "sbol:displayId": "phiC31_integrase_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:phiC31_integrase_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:phiC31_integrase_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 356,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:phiC31_integrase_sequence"
+      },
+      "sbol:start": 180
+    },
+    {
+      "@id": "part:phiC31_integrase_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "phiC31_integrase_sequence",
+      "sbol:elements": "MTQGVVTGVDTYAGAYDRQSRERENSSAASPATQRSANEDKAADLQREVERDGGRFRFVGHFSEAPGTSAFGTAERPEFERILNECRAGRLNMIIVYDVSRFSRLKVMDAIPIVSELLALGVTIVSTQEGVFRQGNVMDLIHLIMRLDASHKESSLKSAKILDTKNLQRELGGYVGGKAPYGFELVSETKEITRNGRMVNVVINKLAHSTTPLTGPFEFEPDVIRWWWREIKTHKHLPFKPGSQAAIHPGSITGLCKRMDADAVPTRGETIGKKTASSAWDPATVMRILRDPRIAGFAAEVIYKKKPDGTPTTKIEGYRIQRDPITLRPVELDCGPIIEPAEWYELQAWLDGRGRGKGLSRGQAILSAMDKLYCECGAVMTSKRGEESIKDSYRCRRRKVVDPSAPGQHEGTCNVSMAALDKFVAERIFNKIRHAEGDEETLALLWEAARRFGKLTEAPEKSGERANLVAERADALNALEELYEDRAAGAYDGPVGRKHFRKQQAALTLRQQGAEERLAELEAAEAPKLPLDQWFPEDADADPTGPKSWWGRASVDDKRVFVGLFVDKIVVTKSTTGRGQGTPIEKRASITWAKPPTDDDEDDAQDGTEDVAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:piggyBac_left_end",
       "@type": "sbol:Component",
       "cat:category": "mobile_end",
@@ -55188,6 +58527,123 @@
         "piggyBac left ITR",
         "piggyBac 5' inverted repeat"
       ]
+    },
+    {
+      "@id": "part:piggyBac_left_end_309bp",
+      "@type": "sbol:Component",
+      "cat:category": "mobile_end",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "mammalian",
+        "insect"
+      ],
+      "cat:slug": "piggyBac_left_end_309bp",
+      "cat:sourceAccession": "GenBank:J04364.2",
+      "dcterms:description": "Bases 1-309 of the T. ni piggyBac element (IFP2). Li et al. (2005) found that internal sequences next to the terminal repeat domains, dispensable for excision and plasmid-to-plasmid transposition, are needed for efficient germline transformation; Cadinanos & Bradley (2007) cite 'a 5'-terminal repeat (5'-TR) of 313 bp and a 3'-terminal repeat (3'-TR) of 235 bp' as the minimum piggyBac terminal repeats, and this 309 bp end is that 313 bp 5'-TR without the TTAA target-site duplication. The 5'-TR has promoter activity in mammalian cells (5-fold the 3'-TR in a luciferase assay, Cadinanos & Bradley 2007). Of public vector deposits with a long piggyBac 5' end, most carry exactly these 309 bp, usually after a TTAA; longer forms (to bases 396 or 678) also occur.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2549707"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:15663772"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17576687"
+        }
+      ],
+      "dcterms:title": "piggyBac left end (309 bp)",
+      "rdfs:label": "piggyBac left end (309 bp)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J04364.2"
+      },
+      "sbol:displayId": "piggyBac_left_end_309bp",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:piggyBac_left_end_309bp_feature_0"
+        },
+        {
+          "@id": "part:piggyBac_left_end_309bp_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:piggyBac_left_end_309bp_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000420"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "piggyBac 5' TR",
+        "PB 5' TR",
+        "piggyBac 5' terminal repeat",
+        "minimal piggyBac 5' end"
+      ]
+    },
+    {
+      "@id": "part:piggyBac_left_end_309bp_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "terminal inverted repeat",
+      "sbol:displayId": "piggyBac_left_end_309bp_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:piggyBac_left_end_309bp_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000481"
+      }
+    },
+    {
+      "@id": "part:piggyBac_left_end_309bp_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 13,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:piggyBac_left_end_309bp_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:piggyBac_left_end_309bp_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "internal repeat",
+      "sbol:displayId": "piggyBac_left_end_309bp_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:piggyBac_left_end_309bp_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000294"
+      }
+    },
+    {
+      "@id": "part:piggyBac_left_end_309bp_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 35,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:piggyBac_left_end_309bp_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:piggyBac_left_end_309bp_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "piggyBac_left_end_309bp_sequence",
+      "sbol:elements": "CCCTAGAAAGATAGTCTGCGTAAAATTGACGCATGCATTCTTGAAATATTGCTCTCTCTTTCTAAATAGCGCGAATCCGTCGCTGTGCATTTAGGACATCTCAGTCGCCGCTTGGAGCTCCCGTGAGGCGTGCTTGTCAATGCGGTAAGTGTCACTGATTTTGAACTATAACGACCGCGTGAGTCAAAATGACGCATGATTATCTTTTACGTGACTTTTAAGATTTAACTCATACGATAATTATATTGTTATTTCATGTTCTACTTACGTGATAACTTATTATATATATATTTTCTTGTTATAGATATC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:piggyBac_left_end_feature_0",
@@ -55300,6 +58756,123 @@
         "piggyBac right ITR",
         "piggyBac 3' inverted repeat"
       ]
+    },
+    {
+      "@id": "part:piggyBac_right_end_238bp",
+      "@type": "sbol:Component",
+      "cat:category": "mobile_end",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "mammalian",
+        "insect"
+      ],
+      "cat:slug": "piggyBac_right_end_238bp",
+      "cat:sourceAccession": "GenBank:J04364.2",
+      "dcterms:description": "Bases 2235-2472 of the T. ni piggyBac element (IFP2). Internal sequences next to the terminal repeat domains are needed for efficient germline transformation (Li et al. 2005). Most public vectors with a long piggyBac 3' end carry these 238 bp (usually followed by TTAA); a 231 bp form (bases 2242-2472, the 235 bp minimal 3'-TR of Cadinanos & Bradley 2007 without its TTAA) is less common and lies inside this one. Open question: which publication first defined the 238 bp boundary.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2549707"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:15663772"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17576687"
+        }
+      ],
+      "dcterms:title": "piggyBac right end (238 bp)",
+      "rdfs:label": "piggyBac right end (238 bp)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J04364.2"
+      },
+      "sbol:displayId": "piggyBac_right_end_238bp",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:piggyBac_right_end_238bp_feature_0"
+        },
+        {
+          "@id": "part:piggyBac_right_end_238bp_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:piggyBac_right_end_238bp_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000421"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "piggyBac 3' TR",
+        "PB 3' TR",
+        "piggyBac 3' terminal repeat",
+        "minimal piggyBac 3' end"
+      ]
+    },
+    {
+      "@id": "part:piggyBac_right_end_238bp_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "internal repeat",
+      "sbol:displayId": "piggyBac_right_end_238bp_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:piggyBac_right_end_238bp_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000294"
+      }
+    },
+    {
+      "@id": "part:piggyBac_right_end_238bp_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 194,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:piggyBac_right_end_238bp_sequence"
+      },
+      "sbol:start": 176
+    },
+    {
+      "@id": "part:piggyBac_right_end_238bp_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "terminal inverted repeat",
+      "sbol:displayId": "piggyBac_right_end_238bp_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:piggyBac_right_end_238bp_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000481"
+      }
+    },
+    {
+      "@id": "part:piggyBac_right_end_238bp_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 238,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:piggyBac_right_end_238bp_sequence"
+      },
+      "sbol:start": 226
+    },
+    {
+      "@id": "part:piggyBac_right_end_238bp_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "piggyBac_right_end_238bp_sequence",
+      "sbol:elements": "TAAAAGTTTTGTTACTTTATAGAAGAAATTTTGAGTTTTTGTTTTTTTTTAATAAATAAATAAACATAAATAAATTGTTTGTTGAATTTATTATTAGTATGTAAGTGTAAATATAATAAAACTTAATATCTATTCAAATTAATAAATAAACCTCGATATACAGACCGATAAAACACATGCGTCAATTTTACGCATGATTATCTTTAACGTACGTCACAATATGATTATCTTTCTAGGG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:piggyBac_right_end_A17",
@@ -55467,6 +59040,89 @@
       "sbol:elements": "CATGCGTCAATTTTACGCATGATTATCTTTAACGTACGTCACAATATGATTATCTTTCTAGGG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:piggyBac_transposase",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": [
+        "mammalian",
+        "insect"
+      ],
+      "cat:slug": "piggyBac_transposase",
+      "cat:sourceAccession": "UniProt:Q27026",
+      "dcterms:description": "Native piggyBac transposase, identical to UniProt Q27026 and to the IFP2 CDS of J04364.2 (329..2113, AAA87375.2). The mouse codon-optimised mPB (EF587698) encodes the same protein (Cadinanos & Bradley 2007). The hyperactive hyPBase (seven substitutions, among them I30V and N570S) appears in some vectors.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2549707"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17576687"
+        }
+      ],
+      "dcterms:title": "piggyBac transposase",
+      "rdfs:label": "piggyBac transposase",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q27026"
+      },
+      "sbol:displayId": "piggyBac_transposase",
+      "sbol:hasFeature": {
+        "@id": "part:piggyBac_transposase_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:piggyBac_transposase_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "PBase",
+        "PB transposase"
+      ]
+    },
+    {
+      "@id": "part:piggyBac_transposase_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "PiggyBac transposable element-derived protein",
+      "sbol:displayId": "piggyBac_transposase_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:piggyBac_transposase_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:piggyBac_transposase_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 482,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:piggyBac_transposase_sequence"
+      },
+      "sbol:start": 130
+    },
+    {
+      "@id": "part:piggyBac_transposase_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "piggyBac_transposase_sequence",
+      "sbol:elements": "MGSSLDDEHILSALLQSDDELVGEDSDSEISDHVSEDDVQSDTEEAFIDEVHEVQPTSSGSEILDEQNVIEQPGSSLASNRILTLPQRTIRGKNKHCWSTSKSTRRSRVSALNIVRSQRGPTRMCRNIYDPLLCFKLFFTDEIISEIVKWTNAEISLKRRESMTGATFRDTNEDEIYAFFGILVMTAVRKDNHMSTDDLFDRSLSMVYVSVMSRDRFDFLIRCLRMDDKSIRPTLRENDVFTPVRKIWDLFIHQCIQNYTPGAHLTIDEQLLGFRGRCPFRMYIPNKPSKYGIKILMMCDSGTKYMINGMPYLGRGTQTNGVPLGEYYVKELSKPVHGSCRNITCDNWFTSIPLAKNLLQEPYKLTIVGTVRSNKREIPEVLKNSRSRPVGTSMFCFDGPLTLVSYKPKPAKMVYLLSSCDEDASINESTGKPQMVMYYNQTKGGVDTLDQMCSVMTCSRKTNRWPMALLYGMINIACINSFIIYSHNVSSKGEKVQSRKKFMRNLYMSLTSSFMRKRLEAPTLKRYLRDNISNILPNEVPGTSDDSTEEPVMKKRTYCTYCPSKIRRKANASCKKCKKVICREHNIDMCQSCF",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -56317,6 +59973,254 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "rep_pSC101_sequence",
       "sbol:elements": "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYAQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLHNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKYDLNGSFSWLTQKQRTTLENILAKYGRI",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:rhaR",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "e_coli",
+      "cat:slug": "rhaR",
+      "cat:sourceAccession": "UniProt:P09378",
+      "dcterms:description": "L-rhamnose-dependent AraC/XylS-family activator of the rhaSR promoter (282 aa). Egan and Schleif (1993) found it is not the direct activator of rhaBAD: it first induces rhaSR, then RhaS induces rhaBAD. Some records, X06058 among them, annotate a start 30 codons upstream (312 aa), the same reading frame.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3316663"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8230210"
+        }
+      ],
+      "dcterms:title": "rhaR",
+      "rdfs:label": "rhaR",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P09378"
+      },
+      "sbol:displayId": "rhaR",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:rhaR_feature_0"
+        },
+        {
+          "@id": "part:rhaR_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:rhaR_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "RhaR",
+        "L-rhamnose operon activator RhaR"
+      ]
+    },
+    {
+      "@id": "part:rhaR_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "HTH araC/xylS-type",
+      "sbol:displayId": "rhaR_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:rhaR_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:rhaR_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 277,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rhaR_sequence"
+      },
+      "sbol:start": 179
+    },
+    {
+      "@id": "part:rhaR_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Interaction with sigma-70",
+      "sbol:displayId": "rhaR_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:rhaR_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rhaR_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 246,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rhaR_sequence"
+      },
+      "sbol:start": 246
+    },
+    {
+      "@id": "part:rhaR_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "rhaR_sequence",
+      "sbol:elements": "MAHQLKLLKDDFFASDQQAVAVADRYPQDVFAEHTHDFCELVIVWRGNGLHVLNDRPYRITRGDLFYIHADDKHSYASVNDLVLQNIIYCPERLKLNLDWQGAIPGFNASAGQPHWRLGSMGMAQARQVIGQLEHESSQHVPFANEMAELLFGQLVMLLNRHRYTSDSLPPTSSETLLDKLITRLAASLKSPFALDKFCDEASCSERVLRQQFRQQTGMTINQYLRQVRVCHAQYLLQHSRLLISDISTECGFEDSNYFSVVFTRETGMTPSQWRHLNSQKD",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:rhaS",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "e_coli",
+      "cat:regulates": {
+        "@id": "part:PrhaBAD"
+      },
+      "cat:slug": "rhaS",
+      "cat:sourceAccession": "UniProt:P09377",
+      "dcterms:description": "L-rhamnose-dependent AraC/XylS-family activator of the rhaBAD and rhaT promoters (278 aa). Egan and Schleif (1993) showed it is the direct activator of rhaBAD: an in-frame rhaS deletion abolished PrhaBAD expression and rhaS overexpression sped its induction. rhaS is transcribed with rhaR from the rhaSR promoter, which RhaR activates.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3316663"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8230210"
+        }
+      ],
+      "dcterms:title": "rhaS",
+      "rdfs:label": "rhaS",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P09377"
+      },
+      "sbol:displayId": "rhaS",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:rhaS_feature_0"
+        },
+        {
+          "@id": "part:rhaS_feature_1"
+        },
+        {
+          "@id": "part:rhaS_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:rhaS_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "RhaS",
+        "L-rhamnose operon activator RhaS"
+      ]
+    },
+    {
+      "@id": "part:rhaS_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "HTH araC/xylS-type",
+      "sbol:displayId": "rhaS_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:rhaS_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:rhaS_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 272,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rhaS_sequence"
+      },
+      "sbol:start": 174
+    },
+    {
+      "@id": "part:rhaS_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Interaction with sigma-70",
+      "sbol:displayId": "rhaS_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:rhaS_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rhaS_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 241,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rhaS_sequence"
+      },
+      "sbol:start": 241
+    },
+    {
+      "@id": "part:rhaS_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Interaction with sigma-70",
+      "sbol:displayId": "rhaS_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:rhaS_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rhaS_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 250,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rhaS_sequence"
+      },
+      "sbol:start": 250
+    },
+    {
+      "@id": "part:rhaS_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "rhaS_sequence",
+      "sbol:elements": "MTVLHSVDFFPSGNASVAIEPRLPQADFPEHHHDFHEIVIVEHGTGIHVFNGQPYTITGGTVCFVRDHDRHLYEHTDNLCLTNVLYRSPDRFQFLAGLNQLLPQELDGQYPSHWRVNHSVLQQVRQLVAQMEQQEGENDLPSTASREILFMQLLLLLRKSSLQENLENSASRLNLLLAWLEDHFADEVNWDAVADQFSLSLRTLHRQLKQQTGLTPQRYLNRLRLMKARHLLRHSEASVTDIAYRCGFSDSNHFSTLFRREFNWSPRDIRQGRDGFLQ",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -58352,6 +62256,61 @@
       "owl:deprecated": true,
       "rdfs:label": "tetAC",
       "skos:historyNote": "A second record of the tetracycline efflux pump TetA; merged into TetA, which carries the name tetAC as a synonym."
+    },
+    {
+      "@id": "part:tetL",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "bacteria",
+      "cat:slug": "tetL",
+      "cat:sourceAccession": "UniProt:P0A4K8",
+      "dcterms:description": "tet(L), a tetracycline/H+ antiporter of the major facilitator superfamily that confers tetracycline resistance by efflux; the form shared by the Gram-positive plasmids pTHT15/pNS1981, pBC16, pTB19 and pLS1, and the tetracycline marker of Bacillus and streptococcal shuttle vectors. 458 aa.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2996983"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2438417"
+        }
+      ],
+      "dcterms:title": "tet(L)",
+      "rdfs:label": "tet(L)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P0A4K8"
+      },
+      "sbol:displayId": "tetL",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:tetL_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "tetL",
+        "tet (pBC16)",
+        "tet (pLS1)",
+        "tetracycline efflux protein Tet(L)"
+      ]
+    },
+    {
+      "@id": "part:tetL_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "tetL_sequence",
+      "sbol:elements": "MNTSYSQSNLRHNQILIWLCILSFFSVLNEMVLNVSLPDIANDFNKPPASTNWVNTAFMLTFSIGTAVYGKLSDQLGIKRLLLFGIIINCFGSVIGFVGHSFFSLLIMARFIQGAGAAAFPALVMVVVARYIPKENRGKAFGLIGSIVAMGEGVGPAIGGMIAHYIHWSYLLLIPMITIITVPFLMKLLKKEVRIKGHFDIKGIILMSVGIVFFMLFTTSYSISFLIVSVLSFLIFVKHIRKVTDPFVDPGLGKNIPFMIGVLCGGIIFGTVAGFVSMVPYMMKDVHQLSTAEIGSVIIFPGTMSVIIFGYIGGILVDRRGPLYVLNIGVTFLSVSFLTASFLLETTSWFMTIIIVFVLGGLSFTKTVISTIVSSSLKQQEAGAGMSLLNFTSFLSEGTGIAIVGGLLSIPLLDQRLLPMEVDQSTYLYSNLLLLFSGIIVISWLVTLNVYKHSQRDF",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:tetO",
