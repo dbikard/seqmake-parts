@@ -141,7 +141,10 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   fits better, the main feature stays `misc_feature` (or `regulatory` with
   `regulatory_class` `other`) and carries the most specific SO term as an explicit
   `db_xref`: an IRES `SO:0000243`, a retroviral packaging signal `SO:0000715`
-  (RNA_motif), the RRE `SO:0000388`, a cPPT `SO:0000435`, an MCS `SO:0001954`.
+  (RNA_motif), the RRE `SO:0000388`, a cPPT `SO:0000435`, an MCS `SO:0001954`. Every part made of restriction sites (an MCS, a
+  BioBrick prefix or suffix) carries `SO:0001954`: the seqmake annotation engine never reads
+  such a part across an insertion or deletion, because chance polylinker arrangements
+  would otherwise pass for it (`tests/test_restriction_site_parts.py`).
   Look the term up on EBI OLS and name it in `so_terms.SO_EXPLICIT`. The site and
   the manifest's `category` group parts by a display category derived from the SO
   term (`tools/part_categories.py`); a part bringing a new SO term adds it there
