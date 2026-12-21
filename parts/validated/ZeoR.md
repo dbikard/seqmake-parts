@@ -1,4 +1,4 @@
-ZeoR is the *Streptoalloteichus hindustanus* ble protein (UniProt P17493), a 124-aa bleomycin/Zeocin-resistance marker that confers resistance by stoichiometrically binding and sequestering the drug rather than degrading it.
+*ble-Sh* (Sh ble) is the *Streptoalloteichus hindustanus* ble protein (UniProt P17493), a 124-aa bleomycin/Zeocin-resistance marker that confers resistance by stoichiometrically binding and sequestering the drug rather than degrading it.
 
 ## Origin
 The gene (ble) comes from the actinomycete *Streptoalloteichus hindustanus*. The product was first shown to confer resistance by reversibly binding bleomycin 1:1, so the bound drug can no longer cleave DNA ([PMID 2450783](https://pubmed.ncbi.nlm.nih.gov/2450783/)). The 2.3 A crystal structure and site-directed mutagenesis established the fold and the sequestering mechanism ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)). The given sequence is identical to the canonical UniProt entry P17493 (length 124).

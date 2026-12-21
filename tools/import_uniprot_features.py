@@ -366,13 +366,22 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
 
 def main() -> None:
     args = sys.argv[1:]
+    if "-h" in args or "--help" in args:
+        print(__doc__)
+        return
+    unknown = [a for a in args if a.startswith("-") and a != "--allow-normalize"]
+    if unknown:
+        sys.exit(f"unknown option(s): {' '.join(unknown)} (see --help)")
     allow_normalize = "--allow-normalize" in args
-    slugs = {a for a in args if not a.startswith("--")}
+    slugs = {a for a in args if not a.startswith("-")}
     paths = []
     for d in (ROOT / "parts" / "validated", ROOT / "parts" / "candidate"):
         for jf in sorted(d.glob("*.json")):
             if not slugs or jf.stem in slugs:
                 paths.append(jf)
+    missing = slugs - {p.stem for p in paths}
+    if missing:
+        sys.exit(f"no such part(s): {', '.join(sorted(missing))}")
     counts = {"imported": 0, "normalized": 0, "variant_kept": 0, "variant_unreviewed": 0,
               "reaccessioned": 0,
               "length_variant": 0, "divergent": 0, "wrong_accession": 0, "error": 0}

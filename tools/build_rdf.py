@@ -144,6 +144,12 @@ def add_part(g: Graph, part: dict, by_slug: dict[str, dict]) -> None:
     g.add((p, CAT.curationStatus, Literal(part["status"])))
     g.add((p, CAT.slug, Literal(part["slug"])))
     g.add((p, CAT.documented, Literal(part["documented"], datatype=XSD.boolean)))
+    # Browse category (tools/part_categories.py) and the host groups the part is
+    # meant to work in (schema/hosts.json ids).
+    if part.get("category"):
+        g.add((p, CAT.category, Literal(part["category"])))
+    for h in part.get("hosts") or []:
+        g.add((p, CAT.host, Literal(h)))
     if part.get("source_accession"):
         acc = part["source_accession"]
         g.add((p, CAT.sourceAccession, Literal(acc)))

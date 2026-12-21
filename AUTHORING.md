@@ -136,12 +136,35 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 
   `tools/so_terms.py` holds the mapping (every accession checked on EBI OLS) and
   `new_part.py --qualifier regulatory_class=enhancer` stamps the qualifier.
+
+  No part rests on the bare `sequence_feature` (`SO:0000110`). Where no INSDC key
+  fits better, the main feature stays `misc_feature` (or `regulatory` with
+  `regulatory_class` `other`) and carries the most specific SO term as an explicit
+  `db_xref`: an IRES `SO:0000243`, a retroviral packaging signal `SO:0000715`
+  (RNA_motif), the RRE `SO:0000388`, a cPPT `SO:0000435`, an MCS `SO:0001954`. Every part made of restriction sites (an MCS, a
+  BioBrick prefix or suffix) carries `SO:0001954`: the seqmake annotation engine never reads
+  such a part across an insertion or deletion, because chance polylinker arrangements
+  would otherwise pass for it (`tests/test_restriction_site_parts.py`).
+  Look the term up on EBI OLS and name it in `so_terms.SO_EXPLICIT`. The site and
+  the manifest's `category` group parts by a display category derived from the SO
+  term (`tools/part_categories.py`); a part bringing a new SO term adds it there
+  (`tests/test_part_categories.py` fails until it does).
 - **Carry all relevant synonyms.** Record every name the part is known by —
   literature names, registry IDs (iGEM / Addgene / SEVA), related-plasmid or gene
   names, and common abbreviations — in the main feature's `synonym` qualifier
   (`tools/new_part.py --synonym`). Synonyms drive search and dedup; when an
   overlapping part is deduped, **fold its synonyms into the canonical one** (e.g.
   `pMB1` / `pBR322 ori` / `pUC ori` now live on `ColE1`).
+- **Name a resistance gene by its specific gene or allele, not by the
+  phenotype.** Which gene a vector carries matters to users (TEM-1 and TEM-116
+  differ; Tn5 and Tn903 kanamycin resistance are different enzymes), so the part
+  name is the gene symbol of NCBI's Reference Gene Catalog (AMRFinderPlus) when it
+  lists the protein (`blaTEM-116`, `aph(3')-IIa`, `aac(3)-Ia`, `tetA(C)` for its
+  `tet(C)`), else the UniProt gene name (`pac`, `bsd`, `nat1`). The short phenotype
+  goes in the record's `marker` field (`AmpR`, `NeoR/KanR`, `HygR`); displays show
+  it after the name, as "blaTEM-116 (AmpR)", and `catalog.json` carries it as
+  `display_name`. Common and phenotype names (`AmpR`, `nptII`, `hph`) stay
+  synonyms; a generic one goes on the main part of its family.
 - **Claims cite their evidence.** Each `functional_claim` carries a `source`
   (PMID/DOI) and, where possible, a verbatim `quote` and a `figure`/`table`/`page`
   locator — prefer a quote from the **primary** source (`quote_source: primary`);
@@ -196,7 +219,9 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   nearly (a few substitutions, extra bases) goes in `provenance.closest_deposit`, with
   the differences: it documents the part without making it sourced.
   A source is a **public record anyone can re-fetch**: a database deposit, a
-  paper (its text, figure or supplement) or a patent. A vendor or lab map (a
+  paper (its text, figure or supplement) or a patent. A UniParc record (EBI's
+  archive of protein sequences, cited as `UniParc UPI...`) counts too, so a patent
+  sequence that NCBI and ENA do not serve can be a source; `verify_sources.py` fetches it. A vendor or lab map (a
   SnapGene or Benchling file, a local sequence store) is not one: it has no
   accession or version, is often redrawn rather than sequenced, and
   `verify_sources.py` cannot check it. `check_library.py` rejects such sources.
@@ -255,6 +280,18 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   top-level `collections.json` keyed by the same `<id>` (`name`, `description`,
   `source`, optional `references` and `resources`); the build groups members into a
   collection page and a "Browse by collection" hub.
+- **Name the organisms a part is meant to work in.** The optional top-level `hosts`
+  lists them from the small vocabulary in `schema/hosts.json`: `e_coli`, `bacteria`
+  (other or more bacteria), `s_cerevisiae`, `yeast`, `mammalian`, `insect`,
+  `zebrafish`, `plants`, `in_vitro`, or `any` alone for an organism-independent part (a protein
+  tag, a recombinase site, a cloning site). List every group the part is used in: a
+  broad-host-range origin that also replicates in E. coli is `["e_coli",
+  "bacteria"]`, the T7 promoter `["e_coli", "in_vitro"]`. Host-bound elements need
+  the most care (promoters, terminators, origins, RBS/Kozak, polyA signals, introns,
+  selection markers): a CMV promoter is `mammalian`, CaMV 35S `plants`, the pVS1
+  origin `bacteria` (it does not replicate in E. coli). `new_part.py --host`
+  stamps it; `validate_parts.py` checks the values and lists parts without it; the
+  site offers it as the Organism filter.
 
 ## Procedure
 
@@ -283,15 +320,46 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
      **divergence** report vs each `--refs` accession (% identity, diff positions,
      edge-vs-internal). The NCBI BLAST is queued — run it in the background.
 
+   **Which form is the main part:** the form most plasmids carry. Count the forms in a
+   broad sample of deposited plasmids. If the historical form (the earliest published
+   one) is carried by at least 70% as many plasmids as the most common form, the
+   historical form stays the main part. Any other common form becomes its own part
+   (`variant_of` the main part, named "<name> (<form>)"). A form is common when at
+   least 20 plasmids of the sample carry it and it is at least 15% of the element's
+   carriers. A rare form is not a part: the main part's `sequence_source` or
+   description names how it differs. Source each form to the earliest public deposit
+   that carries it exactly. These thresholds are applied as written: a count just
+   under one is under it. (Owner's rules, 2026-12-10, for this paragraph and the
+   three below.)
+
+   **Minimal sites.** A site whose minimal functional sequence was confirmed
+   experimentally (by deletion, truncation or mutation: a recombination, integration,
+   transposition or binding site) has that minimal sequence as its main part, however
+   many plasmids carry a longer span. A common longer span is a variant that carries
+   the minimal site as a sub-feature named after the main part (as the 285 bp phiC31
+   attB carries "phiC31 attB").
+
+   **Entry bar for a new element.** An element that is not a form of an existing part
+   becomes a part when at least 5 plasmids from at least 2 independent groups (different
+   depositing labs) carry it, or at least 3 public deposits from different submitters
+   do. An element found only in one group's plasmids is that group's lineage, not a
+   part.
+
+   **A part no plasmid carries.** An existing part whose exact form has no public
+   deposit and no carrier in the sample is re-sourced to the most common carried form,
+   keeping its name, and the sequence change is recorded in `changes.json`. If that
+   form is already its own part, the old part is retired into it
+   (`tools/retire_part.py`).
+
    **Act on the divergence:** 100% to a reputable canonical deposit → cite it; an
    **internal** diff → either **refine** the sequence to the canonical reference, or —
    if the differing form is itself common/old (gauge with `tools/blast.py --entrez`
    date-bracketing) — carry it as a **labelled sibling part** (e.g. `ColE1` vs
    `ColE1_AT`) with a `sequence_variant` claim noting the difference is benign; an
    **edge** diff is a **boundary** question — and boundaries need *experimental*
-   grounding, not just alignment (see step 4). A sequence that matches only odd/modern
-   deposits but diverges from the canonical reference is likely non-canonical — prefer
-   the reference. For Addgene plasmids,
+   grounding, not just alignment (see step 4). A sequence found in only a few odd or
+   modern deposits is likely lab drift, not a common form: prefer the form most
+   plasmids carry (see above). For Addgene plasmids,
    `python tools/addgene.py search "<name>"` / `fetch <id> --out <file.gb>` (needs an
    `ADDGENE_TOKEN`, Catalog scope, https://www.addgene.org/developers/). Record the
    chosen deposit (a GenBank accession is best) in `provenance.sequence_source` and as a

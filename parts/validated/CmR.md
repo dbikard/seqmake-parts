@@ -1,4 +1,4 @@
-CmR is the 219-aa type I chloramphenicol acetyltransferase (CAT) from E. coli transposon Tn9, conferring chloramphenicol resistance by O-acetylating the antibiotic.
+*catA1* is the 219-aa type I chloramphenicol acetyltransferase (CAT) from E. coli transposon Tn9, conferring chloramphenicol resistance by O-acetylating the antibiotic.
 
 ## Origin
 The part is the type I *cat* cistron of *E. coli* transposon Tn9, the canonical chloramphenicol-resistance determinant, first sequenced by Alton & Vapnek 1979 ([PMID 390403](https://pubmed.ncbi.nlm.nih.gov/390403/)). Its 219-residue sequence is identical to UniProt P62577 (CAT_ECOLX).

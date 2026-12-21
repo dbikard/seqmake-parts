@@ -13,7 +13,7 @@ and is induced by p-cumate but not p-cymene (Eaton 1997). PCymRC is a synthetic
 promoter built on that module — a σ70 core carrying two CymR operator sites, one over
 the −35 and one over the transcription start — characterized as one of a panel of
 small-molecule sensors optimized for *Escherichia coli* (Meyer 2018). The 90-bp
-sequence here is taken from that work (Addgene pAJM.712 #108513; GenBank MH101728,
+sequence here is taken from that work (GenBank MH101728,
 the pAJM.657 deposit), with the two operators, −35, −10 and +1 following the deposited
 annotation.
 

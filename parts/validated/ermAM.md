@@ -1,4 +1,4 @@
-ermAM (ermB / erm(B)) is the Tn1545 erythromycin-resistance rRNA adenine N6-methyltransferase: a 245-aa enzyme that dimethylates A2058 of 23S rRNA to confer MLS-B (macrolide-lincosamide-streptogramin B) resistance.
+*erm(B)* (*ermB* / *ermAM*) is the Tn1545 erythromycin-resistance rRNA adenine N6-methyltransferase: a 245-aa enzyme that dimethylates A2058 of 23S rRNA to confer MLS-B (macrolide-lincosamide-streptogramin B) resistance.
 
 ## Origin
 First sequenced from the conjugative transposon Tn1545 of *Streptococcus pneumoniae* (Trieu-Cuot et al. 1990). The protein is the reviewed UniProt entry P21236 (ERM_STREE), 245 aa, identical to this sequence. The names ermAM and ermB/erm(B) are used interchangeably in the literature for this determinant.

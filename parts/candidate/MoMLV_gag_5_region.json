@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "slug": "MoMLV_gag_5_region",
+  "locus": "MoMLV_gag_5_regi",
+  "id": "MoMLV_gag_5_regi",
+  "description": "The 5' end of the Moloney murine leukemia virus gag gene that gammaretroviral vectors carry after the packaging signal, from the codon after the gag start codon to the NarI site (GGCGCC) 417 bp downstream (MoMLV J02255 624-1040): the gag part of the extended packaging signal (psi+), which raises vector titer by improving RNA packaging; vectors do not express Gag from it.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GGCCAGACTGTTACCACTCCCTTAAGTTTGACCTTAGGTCACTGGAAAGATGTCGAGCGGATCGCTCACAACCAGTCGGTAGATGTCAAGAAGAGACGTTGGGTTACCTTCTGCTCTGCAGAATGGCCAACCTTTAACGTCGGATGGCCGCGAGACGGCACCTTTAACCGAGACCTCATCACCCAGGTTAAGATCAAGGTCTTTTCACCTGGCCCGCATGGACACCCAGACCAGGTCCCCTACATCGTGACCTGGGAAGCCTTGGCTTTTGACCCCCCTCCCTGGGTCAAGCCCTTTGTACACCCTAAGCCTCCGCCTCCTCTTCCTCCATCCGCCCCGTCTCTCCCCCTTGAACCTCCTCGTTCGACCCCGCCTCGATCCTCCCTTTATCCAGCCCTCACTCCTTCTCTAGGCGCC",
+  "references": [
+    {
+      "authors": "Bender MA, Palmer TD, Gelinas RE, Miller AD",
+      "title": "Evidence that the packaging signal of Moloney murine leukemia virus extends into the gag region.",
+      "journal": "J Virol. 1987;61(5):1639-46",
+      "pubmed_id": "3502707",
+      "comment": "doi:10.1128/JVI.61.5.1639-1646.1987"
+    },
+    {
+      "authors": "Shinnick TM, Lerner RA, Sutcliffe JG",
+      "title": "Nucleotide sequence of Moloney murine leukaemia virus.",
+      "journal": "Nature. 1981;293(5833):543-8",
+      "pubmed_id": "6169994",
+      "comment": "doi:10.1038/293543a0"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_feature",
+      "start": 0,
+      "end": 417,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "MoMLV gag 5' region"
+        ],
+        "synonym": [
+          "gag (truncated)",
+          "MLV gag (truncated)",
+          "MMLV gag (truncated)",
+          "MoMLV gag (truncated)",
+          "psi+ gag region"
+        ],
+        "db_xref": [
+          "SO:0000715",
+          "GenBank:J02255"
+        ],
+        "note": [
+          "Gag part of the MoMLV extended packaging signal (psi+): MoMLV J02255 624-1040, the codon after the gag start codon (621-623) to the NarI site GGCGCC at 1035-1040; covers the matrix (p15) coding region and the start of p12. Vectors place it downstream of a MoMLV, MoMuSV or MESV packaging signal; vectors change the gag start codon just upstream (to the stop codon TAG in most, to CCG in the pCX series), so no Gag is made."
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "J02255 (Moloney murine leukemia virus genome; Shinnick et al. 1981) 624..1040, identical over 417 bp. The same 417 bp are in the LN-series retroviral vectors (M28245 pLN, M28248 pLXSN; Miller & Rosman 1989), the pCX vectors (AB041927) and the MoMLV RefSeq NC_001501 (360..776)."
+  },
+  "functional_claims": [
+    {
+      "id": "packaging",
+      "type": "mechanism",
+      "label": "Gag sequences downstream of the MoMLV packaging signal raise vector titer by making packaging of the vector RNA more efficient, independent of Gag protein synthesis: the packaging signal extends into gag.",
+      "value": {
+        "effect": "increased titer",
+        "basis": "RNA packaging, not protein synthesis"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3502707",
+        "doi": "10.1128/JVI.61.5.1639-1646.1987",
+        "quote": "However, inclusion of a portion of the gag region from Moloney murine leukemia virus markedly increases the titer of virus derived from these vectors. We determined that this effect was due to more efficient packaging of the vector RNA into particles and did not depend on protein synthesis from the gag region. We conclude that the retrovirus packaging signal extends into the gag region.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "mature_peptide",
+      "type": "sequence_feature",
+      "label": "The region starts at the first codon of the matrix protein p15 (J02255 624, right after the gag start codon at 621-623) and covers p15 (624-1013) and the first 27 bp of p12.",
+      "value": {
+        "start": "J02255 624",
+        "p15_MA": "J02255 624-1013"
+      },
+      "ontology": {},
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/J02255",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "boundary",
+      "type": "caveat",
+      "label": "The 3' end at the NarI site (J02255 1035-1040) is the cloning end the vectors share, not a mapped limit of the packaging signal.",
+      "value": {
+        "end": "NarI GGCGCC, J02255 1035-1040"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3502707",
+        "doi": "10.1128/JVI.61.5.1639-1646.1987",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part"
+      },
+      "confidence": "low",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium"
+    }
+  ]
+}

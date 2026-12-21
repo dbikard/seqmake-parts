@@ -49,3 +49,17 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 14513553 --doi 10.2144/03353st01`
 - [ ] **PMID 21131970 / doi:10.1038/nmeth.1539** — Enhancing zinc-finger-nuclease activity with improved obligate heterodimeric architectures — unblocks: FokI_cleavage_domain/claim:improved_heterodimers — barrier: paywall
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 21131970 --doi 10.1038/nmeth.1539`
+- [ ] **PMID 6295879 / doi:10.1016/0378-1119(82)90015-4** — The pUC plasmids, an M13mp7-derived system for insertion mutagenesis and sequencing with synthetic universal primers — unblocks: application — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6295879 --doi 10.1016/0378-1119(82)90015-4`
+- [ ] **PMID 2985470 / doi:10.1016/0378-1119(85)90120-9** — Improved M13 phage cloning vectors and host strains: nucleotide sequences of the M13mp18 and pUC19 vectors — unblocks: conditions, origin — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2985470 --doi 10.1016/0378-1119(85)90120-9`
+- [ ] **PMID 5339877 / doi:10.1016/0022-2836(67)90341-5** — Characterization by in vitro complementation of a peptide corresponding to an operator-proximal segment of the beta-galactosidase structural gene of Escherichia coli — unblocks: mechanism — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 5339877 --doi 10.1016/0022-2836(67)90341-5`
+- [ ] **PMID 3943125 / doi:10.1016/0092-8674(86)90762-2** — Point mutations define a sequence flanking the AUG initiator codon that modulates translation by eukaryotic ribosomes — unblocks: strength, caveat_upstream_aug — barrier: paywall
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3943125 --doi 10.1016/0092-8674(86)90762-2`
+- [ ] **PMID 7528374 / doi:10.1093/nar/22.23.4953** — Determination of the optimal aligned spacing between the Shine-Dalgarno sequence and the translation initiation codon of Escherichia coli mRNAs — unblocks: placement — barrier: not-in-pmc
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 7528374 --doi 10.1093/nar/22.23.4953`
+- [ ] **PMID 3502707 / doi:10.1128/JVI.61.5.1639-1646.1987** — Evidence that the packaging signal of Moloney murine leukemia virus extends into the gag region — unblocks: MoMLV_gag_5_region/claim:boundary (which gag span the extended packaging signal needs) — barrier: not-in-pmc
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3502707 --doi 10.1128/JVI.61.5.1639-1646.1987`
+- [ ] **PMID 7624312 / doi:10.1073/pnas.92.15.6733** — Effects of retroviral vector design on expression of human adenosine deaminase in murine bone marrow transplant recipients engrafted with genetically modified cells — unblocks: MoMLV_env_splice_acceptor_region/claim:mfg_vectors — barrier: not-in-pmc
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 7624312 --doi 10.1073/pnas.92.15.6733`

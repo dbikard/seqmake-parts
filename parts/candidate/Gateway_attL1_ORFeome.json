@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "slug": "Gateway_attL1_ORFeome",
+  "locus": "Gateway_attL1_ORFeome",
+  "id": "Gateway_attL1_ORFeome",
+  "description": "Gateway attL1 in the form ORFeome entry clones carry; 100 bp, identical to Gateway attL1 except at positions 95, 96 and 100 (GTTGGCA in place of GCAGGCT at 94-100), bases that come from the ORFeome attB1 primer tail.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "data_file_division": "UNK",
+    "date": "01-JAN-1980"
+  },
+  "sequence": "CAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATGAGCAATGCTTTTTTATAATGCCAACTTTGTACAAAAAAGTTGGCA",
+  "references": [
+    {
+      "authors": "Hartley JL, Temple GF, Brasch MA",
+      "title": "DNA cloning using in vitro site-specific recombination",
+      "journal": "Genome Res",
+      "pubmed_id": "11076863",
+      "comment": "doi:10.1101/gr.143000"
+    },
+    {
+      "authors": "Landy A",
+      "title": "Dynamic, structural, and regulatory aspects of lambda site-specific recombination",
+      "journal": "Annu Rev Biochem",
+      "pubmed_id": "2528323",
+      "comment": "doi:10.1146/annurev.bi.58.070189.004405"
+    },
+    {
+      "authors": "Rual JF, Hirozane-Kishikawa T, Hao T, Bertin N, Li S, Dricot A, Li N, Rosenberg J, Lamesch P, Vidalain PO, Clingingsmith TR, Hartley JL, Esposito D, Cheo D, Moore T, Simmons B, Sequerra R, Bosak S, Doucette-Stamm L, Le Peuch C, Vandenhaute J, Cusick ME, Albala JS, Hill DE, Vidal M",
+      "title": "Human ORFeome version 1.1: a platform for reverse proteomics",
+      "journal": "Genome Res",
+      "pubmed_id": "15489335",
+      "comment": "doi:10.1101/gr.2973604"
+    },
+    {
+      "authors": "Lamesch P, Li N, Milstein S, Fan C, Hao T, Szabo G, Hu Z, Venkatesan K, Bethel G, Martin P, Rogers J, Lawlor S, McLaren S, Dricot A, Borick H, Cusick ME, Vandenhaute J, Dunham I, Hill DE, Vidal M",
+      "title": "hORFeome v3.1: a resource of human open reading frames representing over 10,000 human genes",
+      "journal": "Genomics",
+      "pubmed_id": "17207965",
+      "comment": "doi:10.1016/j.ygeno.2006.11.012"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_bind",
+      "start": 0,
+      "end": 100,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Gateway attL1 (ORFeome)"
+        ],
+        "synonym": [
+          "Gateway_attL1_ORFeome",
+          "attL1 (ORFeome)"
+        ],
+        "note": [
+          "Gateway attL1, ORFeome form: positions 1-94 match Gateway attL1 (the attP1 P' arm and most of the common core); positions 94-100 (GTTGGCA) come from the ORFeome attB1 primer tail, where Gateway attL1 has GCAGGCT, so the last base of the common core (95) is T. The LR reaction recombines it with attR1 to give the ORFeome form of attB1."
+        ],
+        "db_xref": [
+          "SO:0000944",
+          "GenBank:CU674441"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "collection": [
+          "gateway-att-sites"
+        ],
+        "variant_of": [
+          "Gateway attL1"
+        ],
+        "cognate": [
+          "Gateway_attR1"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 80,
+      "end": 95,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "att core / 7 bp overlap (specificity 1)"
+        ],
+        "parent": [
+          "Gateway attL1 (ORFeome)"
+        ],
+        "note": [
+          "Common-core crossover region (TTTGTACAAAAAAGT) carrying the specificity-1 7 bp overlap (GTACAAA); strand exchange by lambda Int occurs across this overlap, and its sequence makes the site recombine only with partners of specificity 1."
+        ],
+        "db_xref": [
+          "SO:0000342"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "in_vitro"
+  ],
+  "provenance": {
+    "sequence_source": "CU674441 (human ORFeome Gateway entry clone IMAGE:100022680, VPS29, 3' read, 2008) complement(576..675), identical over 100 bp; among the earliest GenBank deposits carrying this form exactly (a series of ORFeome entry-clone reads deposited the same day).",
+    "asserting_agent": "add-part"
+  },
+  "functional_claims": [
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "label": "The ORFeome form of attL1 recombines with attR1 in the LR reaction (lambda Int + IHF + Xis) like the standard attL1: ORFeome entry clones are transferred into expression vectors by LR recombination. Its changed bases lie outside the 7 bp overlap, so specificity 1 is kept.",
+      "value": {
+        "reaction": "attL1 x attR1 -> attB1 + attP1",
+        "reaction_name": "LR",
+        "specificity": "1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "15489335",
+        "doi": "10.1101/gr.2973604",
+        "quote_source": "catalog-doc"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "add-part"
+      },
+      "confidence": "medium",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    }
+  ]
+}

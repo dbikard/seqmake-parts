@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "slug": "RiboJ",
+  "locus": "RiboJ",
+  "id": "RiboJ",
+  "description": "RiboJ, a ribozyme insulator (75 bp): the satellite tobacco ringspot virus (sTRSV) hammerhead ribozyme followed by a 23-nt hairpin. Placed between a promoter and an RBS, the ribozyme cleaves off the promoter-derived 5' leader of the mRNA, so the gene downstream is expressed the same way whichever promoter drives it; the hairpin keeps the RBS exposed.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GCTGTCACCGGATGTGCTTTCCGGTCTGATGAGTCCGTGAGGACGAAACAGCCTCTACAAATAATTTTGTTTAAA",
+  "references": [
+    {
+      "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+      "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+      "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+      "pubmed_id": "23034349",
+      "comment": "doi:10.1038/nbt.2401"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_RNA",
+      "start": 0,
+      "end": 75,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "RiboJ"
+        ],
+        "synonym": [
+          "RiboJ insulator",
+          "RiboJ ribozyme insulator"
+        ],
+        "db_xref": [
+          "SO:0000655",
+          "GenBank:KM234313"
+        ],
+        "note": [
+          "Ribozyme-based insulator of Lou et al. 2012: the sTRSV hammerhead ribozyme (3-52, the 50-nt sTRSV sequence) and a 23-nt hairpin (53-75) immediately downstream. The ribozyme cleaves its own transcript, removing the RNA upstream of the cleavage site."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "misc_RNA",
+      "start": 2,
+      "end": 52,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "sTRSV hammerhead ribozyme"
+        ],
+        "parent": [
+          "RiboJ"
+        ],
+        "synonym": [
+          "sTRSV HHRz"
+        ],
+        "db_xref": [
+          "SO:0000380"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "note": [
+          "Self-cleaving hammerhead ribozyme of satellite tobacco ringspot virus RNA."
+        ]
+      }
+    },
+    {
+      "type": "stem_loop",
+      "start": 52,
+      "end": 75,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "RiboJ hairpin"
+        ],
+        "parent": [
+          "RiboJ"
+        ],
+        "db_xref": [
+          "SO:0000313"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "note": [
+          "23-nt hairpin added after the ribozyme to help expose the RBS."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "KM234313 (measurement vector pYeaR, 2015) 136..210, identical over 75 bp: the earliest GenBank deposit carrying RiboJ exactly as Lou et al. 2012 define it (sTRSV hammerhead ribozyme plus 23-nt hairpin); the same 75 bp are in KM234314 to KM234318. Earlier broad-host-range deposits (KM017873, 2014) carry a form that differs in the hairpin."
+  },
+  "functional_claims": [
+    {
+      "id": "composition",
+      "type": "function",
+      "label": "RiboJ is the sTRSV hammerhead ribozyme with a 23-nt hairpin immediately downstream; the ribozyme cleaves the mRNA at a defined residue, removing the promoter-derived 5' leader.",
+      "value": {
+        "components": [
+          "sTRSV ribozyme",
+          "23-nt hairpin"
+        ],
+        "length_bp": 75
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23034349",
+        "doi": "10.1038/nbt.2401",
+        "quote": "RiboJ comprises the sTRSV- ribozyme[26] with an additional 23-nt hairpin[18] immediately downstream to help expose the RBS[19]. We define the insulator part RiboJ as being the DNA sequence containing both the ribozyme and hairpin. sTRSV autocatalytically cleaved the mRNA at a defined residue, which had the effect of cleaving extraneous RNA leaders that arose from transcription from promoters with different start sites",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "insulation",
+      "type": "function",
+      "label": "With RiboJ between promoter and gene, the CI-GFP:GFP expression ratio became nearly promoter-independent (pTAC 2.6 to 1.1, pBAD 0.3 to 1.2).",
+      "value": {
+        "ratio_without": {
+          "pTAC": 2.6,
+          "pBAD": 0.3
+        },
+        "ratio_with": {
+          "pTAC": 1.1,
+          "pBAD": 1.2
+        }
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23034349",
+        "doi": "10.1038/nbt.2401",
+        "quote": "For each promoter, RiboJ collapsed these ratios to a single promoter-independent curve (Fig. 3b). The ratio generated by pTAC decreased from 2.6 to 1.1 and the ratio from pBAD increased from 0.3 to 1.2.",
+        "quote_source": "primary",
+        "figure": "Fig 3b"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "cleavage_needed",
+      "type": "caveat",
+      "label": "Insulation depends on ribozyme cleavage: a cleavage-inactive RiboJ no longer makes transfer functions promoter-independent.",
+      "value": {
+        "requires": "ribozyme activity"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23034349",
+        "doi": "10.1038/nbt.2401",
+        "quote": "However, when we inactivated the cleavage activity of RiboJ, the NOT gate’s transfer functions generated by pTAC and pBAD diverged again",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    }
+  ]
+}
