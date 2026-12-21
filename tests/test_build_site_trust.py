@@ -36,3 +36,6 @@ def test_written_pages_are_shown_without_repeating_title_and_references():
     h = build_site.doc_html("BlastR")
     assert "<h2>Origin</h2>" in h and "References" not in h
     assert build_site.doc_html("no_such_part") == ""
+    lead = build_site.doc_html("ColE1").split("<h2>")[0]
+    desc = json.loads((ROOT / "parts" / "validated" / "ColE1.json").read_text(encoding="utf-8"))["description"]
+    assert desc[:60] in lead and desc[:60] not in build_site.doc_html("ColE1", desc)

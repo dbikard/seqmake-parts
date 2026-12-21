@@ -254,14 +254,18 @@ def story_html(slug: str) -> str:
     return "".join(out)
 
 
-def doc_html(slug: str) -> str:
+def doc_html(slug: str, desc: str = "") -> str:
     """The part's written page (parts/validated/<slug>.md): origin, properties, use.
-    Its title and reference list are left out, as the page already shows both."""
+    Its title and reference list are left out, as the page already shows both, and so
+    is an opening that only repeats the description."""
     f = ROOT / "parts" / "validated" / f"{slug}.md"
     if not f.exists():
         return ""
     text = re.sub(r"\A# .*\n", "", f.read_text(encoding="utf-8").strip() + "\n")
     text = re.sub(r"^## References\s*\n.*?(?=^## |\Z)", "", text, flags=re.S | re.M)
+    lead, sep, rest = text.partition("\n## ")
+    if sep and desc and lead.strip()[:60] == desc[:60]:
+        text = "## " + rest
     text = re.sub(r"\]\(([A-Za-z0-9_.-]+)\.md\)", r"](../\1/)", text)
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     return f'<div class="dsec">In detail</div><div class="prose">{body}</div>'
@@ -331,7 +335,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
     {_mol_mount(mol)}
     {syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
-    {story_html(slug)}{doc_html(slug)}
+    {story_html(slug)}{doc_html(slug, desc)}
     {_source_html(part)}
     {claims_html}{refs_html}
     <div class="dsec">Get this part</div>
