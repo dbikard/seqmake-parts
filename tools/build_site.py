@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static-site generator — replaces ``mkdocs build`` for the index + part pages.
+"""Static-site generator: the index, part pages and annotate page.
 
 The site is the redesign (proposals/site-redesign/), promoted to production:
   * ``site/index.html``            — the browse/search/filter SPA; cards LINK to the
@@ -598,7 +598,7 @@ def main() -> int:
     n_bundle = build_annotate(out, manifest)
 
     print(f"site: index + {n} part pages + {len(retired)} retired + annotate page "
-          f"({n_bundle} parts) -> {out.relative_to(ROOT)}/")
+          f"({n_bundle} parts) -> {out}/")
     if not (out / "pyodide").exists():
         print("  the annotate page needs Pyodide: run python tools/fetch_pyodide.py")
     return 0

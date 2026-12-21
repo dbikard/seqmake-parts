@@ -36,7 +36,7 @@ first-class, downloadable bench artifact); the existing readers consume it
 unchanged:
 
 ```
-<slug>.json  ──build_gb──►  <slug>.gb  ──build_catalog/build_rdf──►  catalog.json · site · catalog.ttl/.jsonld
+<slug>.json  ──build_gb──►  <slug>.gb  ──build_catalog/build_rdf──►  catalog.json · catalog.ttl/.jsonld
    (canonical)              (generated)                              (generated)
 ```
 
@@ -232,7 +232,7 @@ for `catalog.json`).
 pip install -r requirements.txt
 python tools/validate_parts.py     # JSON spine vs schema/part.schema.json
 python tools/build_gb.py           # canonical JSON -> .gb
-python tools/build_catalog.py      # catalog.json + site
+python tools/build_catalog.py      # catalog.json + per-part downloads
 python tools/build_rdf.py          # catalog.ttl + catalog.jsonld
 pyshacl -s tools/shapes.ttl catalog.ttl
 ```
