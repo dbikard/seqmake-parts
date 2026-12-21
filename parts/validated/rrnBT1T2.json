@@ -324,7 +324,7 @@
     },
     {
       "id": "strength_class",
-      "type": "strength_class",
+      "type": "termination_efficiency",
       "label": "Strong terminator: the T1 component alone terminates host RNA polymerase at >97% efficiency, above the >95% strong-terminator threshold; the tandem T1+T2 arrangement provides additional read-through insulation.",
       "value": {
         "strength": "strong",
@@ -345,14 +345,19 @@
         "from": "primary",
         "agent": "annotate-part-workflow"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "measured efficiency of the part",
+      "last_checked": "2026-12-22",
+      "superseded_by": "strength_class__v2",
+      "comment": "superseded by strength_class__v2: The >97 % figure is for a T1 sequence that differs from the T1 in this part by one base; the added insulation from T2 and the \">95 % threshold\" are not in the paper."
     },
     {
       "id": "tandem_unit",
-      "type": "mechanism",
+      "type": "caveat",
       "label": "T1 and T2 act as a tandem terminator cluster (one functional unit): both terminators are read through together only by phage lambda N and Q antiterminators, demonstrating they function as a coupled T1-T2 cluster.",
       "value": {
         "architecture": "tandem T1-T2 cluster",
@@ -373,9 +378,14 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "warns that antiterminated polymerase reads through",
+      "last_checked": "2026-12-22",
+      "superseded_by": "tandem_unit__v2",
+      "comment": "superseded by tandem_unit__v2: The paper did not test whether T1 and T2 act as one coupled unit."
     },
     {
       "id": "host_range",
@@ -398,10 +408,111 @@
         "from": "primary",
         "agent": "annotate-part-workflow"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "host in which the double terminator works",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: The T7/SP6 half is not in this paper; it comes from PMID 15615852, already cited by this part."
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "The rrnB T1 and T2 terminators are each efficient in E. coli in vivo (galK reporter assay); translation reading through them sharply lowers their efficiency.",
+      "value": {
+        "host": "Escherichia coli",
+        "assay": "galK reporter, in vivo",
+        "reduced_by": "readthrough translation"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1718749",
+        "doi": "10.1111/j.1432-1033.1991.tb16326.x",
+        "quote": "(a) T1 and T2 are both efficient terminators in isolated forms.",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "medium",
+      "usefulness_rationale": "host in which the double terminator works",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "strength_class__v2",
+      "type": "termination_efficiency",
+      "label": "Its T1 copy has the rrnA T1 sequence (CGG, not CGA, in the hairpin loop region); Cambray et al. 2013 measured 96.4 % termination for rrnA T1 in its native context (97.3 % for rrnB T1). The tandem T1-T2 was not measured there.",
+      "value": {
+        "strength": "strong",
+        "termination_efficiency_pct": 96.4,
+        "basis": "rrnA T1, same sequence as the T1 copy of this part",
+        "tandem_measured": false
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23511967",
+        "doi": "10.1093/nar/gkt163",
+        "quote": "rrnA T1 | 777 | NC_000913.2 | 4038644..4038734 | NA | GGGAACTGCCAGGCATCAAATAAAACGAAAGGCTCAGTCGGAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTG | 1 | 96.43",
+        "quote_source": "primary",
+        "section": "systematic terminator measurement",
+        "table": "Supplementary Table 1"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "strength_class",
+      "usefulness": "high",
+      "usefulness_rationale": "measured efficiency of the part",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "tandem_unit__v2",
+      "type": "caveat",
+      "label": "Not a superterminator: RNA polymerase modified by phage lambda N or Q reads through T1-T2 quite efficiently, whereas the antitermination of the rrn leader does not overcome it.",
+      "value": {
+        "read_through_by": [
+          "lambda N",
+          "lambda Q"
+        ],
+        "not_read_through_by": "rrn leader antitermination"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1719220",
+        "doi": "10.1016/0022-2836(91)90737-q",
+        "quote": "Measurement of downstream gene expression shows that RNA polymerase modified by either N or Q reads through the T1-T2 terminators quite efficiently.",
+        "quote_source": "primary",
+        "section": "Title/Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "tandem_unit",
+      "usefulness": "high",
+      "usefulness_rationale": "warns that antiterminated polymerase reads through",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

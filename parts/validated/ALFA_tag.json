@@ -134,7 +134,7 @@
     },
     {
       "id": "affinity_purification",
-      "type": "mechanism",
+      "type": "affinity_matrix",
       "label": "Fusion proteins bearing the ALFA tag can be purified by NbALFA-coupled affinity resin; a cold-elutable NbALFACE variant (Kd ~100 nM) enables gentle elution at 4°C under physiological buffer.",
       "value": {
         "application": "affinity purification",
@@ -155,9 +155,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "resin and elution conditions",
+      "last_checked": "2026-12-22",
+      "superseded_by": "affinity_purification__v2",
+      "comment": "superseded by affinity_purification__v2: No Kd for NbALFA-CE appears in the main text; \"100 nM\" there is the concentration of ALFA-tagged protein loaded, and the only Kd values are about 25 pM (NbALFA) and 11 nM (NbALFA-PE)."
     },
     {
       "id": "position_independence",
@@ -251,7 +256,7 @@
     },
     {
       "id": "crispr_compatible",
-      "type": "mechanism",
+      "type": "application",
       "label": "At 13 aa (39 bp coding), the ALFA tag is small enough for CRISPR-mediated knock-in at endogenous loci without disrupting protein function.",
       "value": {
         "application": "CRISPR knock-in endogenous tagging",
@@ -271,9 +276,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "evidence for endogenous tagging",
+      "last_checked": "2026-12-22",
+      "superseded_by": "crispr_compatible__v2",
+      "comment": "superseded by crispr_compatible__v2: The paper inserted two copies, not one, and only in nematodes; the stored quote is not in the paper."
     },
     {
       "id": "light_control",
@@ -396,6 +406,71 @@
       "supersedes": "split_tag",
       "usefulness": "medium",
       "usefulness_rationale": "a concrete use beyond purification",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "affinity_purification__v2",
+      "type": "affinity_matrix",
+      "label": "ALFA-tagged proteins can be purified in one step on ALFA Selector CE, a resin carrying the NbALFA-CE nanobody, and eluted at 4 C in physiological buffer with free ALFA peptide.",
+      "value": {
+        "application": "affinity purification",
+        "resin": "ALFA Selector CE (NbALFA-CE)",
+        "elution": "ALFA peptide (200 uM batch, 1 mM on column), 4 C, PBS"
+      },
+      "source": {
+        "pmid": "33673130",
+        "doi": "10.3389/fbioe.2021.622993",
+        "quote": "We found candidates combining a fast capture of ALFA-tagged proteins with an efficient competitive elution at 4 °C in physiological buffer.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "affinity_purification",
+      "usefulness": "high",
+      "usefulness_rationale": "resin and elution conditions",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "crispr_compatible__v2",
+      "type": "application",
+      "label": "Knocked in by CRISPR as two tandem copies (78 nt) at five endogenous genes in the nematodes C. elegans and P. pacificus; all lines were viable, without visible abnormal phenotype.",
+      "value": {
+        "application": "CRISPR knock-in endogenous tagging",
+        "copies": 2,
+        "insert_nt": 78,
+        "loci": 5,
+        "organisms": [
+          "Caenorhabditis elegans",
+          "Pristionchus pacificus"
+        ]
+      },
+      "source": {
+        "pmid": "36497133",
+        "doi": "10.3390/cells11233875",
+        "quote": "For all genes, we added two copies of the ALFA-tag sequence, resulting in an addition of 78 nucleotides to the coding region of the gene of interest that translated into an extra 26 amino acids in the protein.",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "crispr_compatible",
+      "usefulness": "high",
+      "usefulness_rationale": "evidence for endogenous tagging",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

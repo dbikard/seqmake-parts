@@ -119,7 +119,7 @@
     },
     {
       "id": "specificity",
-      "type": "mechanism",
+      "type": "orthogonality",
       "label": "HK022 and lambda att sites are NOT cross-reactive: each phage Int recombines only its cognate att pair. Specificity is determined by the core-type Int-binding sites (B, B', C), not the arm-type sites, which are conserved between the two phages.",
       "value": {
         "cross_reactive_with_lambda": false,
@@ -140,9 +140,14 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the two systems can be used side by side",
+      "last_checked": "2026-12-22",
+      "superseded_by": "specificity__v2",
+      "comment": "superseded by specificity__v2: The value lists the overlap core as conserved; Fig. 1 shows the overlap regions differ, and it is the C' site that is conserved."
     },
     {
       "id": "host_range",
@@ -167,9 +172,14 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "where the plasmid integrates",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: The leuX locus is wrong; the torS-torT position is my mapping of the paper's attB core and PCR primers on U00096.3, not a sentence of the paper."
     },
     {
       "id": "orthogonality",
@@ -201,6 +211,68 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "Site-specific chromosomal integration site in Escherichia coli when paired with HK022 Int: a CRIM plasmid carrying it integrates at the chromosomal HK022 attB, which lies between torS and torT.",
+      "value": {
+        "host": "Escherichia coli",
+        "chromosomal_locus": "torS-torT intergenic region (attB core CTTTAGGTGAA, U00096.3 near 1056189)",
+        "requires": "HK022 Int (Xis and Int for excision)"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11591683",
+        "doi": "10.1128/JB.183.21.6384-6393.2001",
+        "quote": "Based on these criteria, we have shown that integration occurs primarily at the respective att B site and always requires the corresponding Int.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "high",
+      "usefulness_rationale": "where the plasmid integrates",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "specificity__v2",
+      "type": "orthogonality",
+      "label": "HK022 and lambda att sites do not cross-react efficiently: neither Int promotes efficient recombination of the other phage's pair. The difference lies in the core-type Int-binding sites C, B and above all B'; the C' site and the arm-type sites are conserved.",
+      "value": {
+        "cross_reactive_with_lambda": false,
+        "specificity_determinant": "core-type Int-binding sites C, B and B'",
+        "conserved_with_lambda": "arm-type Int-binding sites and the C' core-type site"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2146253",
+        "doi": "10.1128/jb.172.11.6540-6550.1990",
+        "quote": "The regions corresponding to the C' core binding site and the arm-type binding sites of lambda Int play no role in the specificity difference and, indeed, are well conserved in the two phages.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "specificity",
+      "usefulness": "high",
+      "usefulness_rationale": "the two systems can be used side by side",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

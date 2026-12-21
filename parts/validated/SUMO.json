@@ -160,7 +160,7 @@
     },
     {
       "id": "cleavage_specificity",
-      "type": "sequence_feature",
+      "type": "recognition_specificity",
       "label": "Ulp1 cleavage requires the conserved C-terminal Gly-Gly; single substitutions are tolerated but dual mutation of the diglycine abolishes cleavage",
       "value": {
         "determinant": "C-terminal Gly-Gly motif",
@@ -181,13 +181,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which C-terminal residues can be changed",
+      "last_checked": "2026-12-22",
+      "superseded_by": "cleavage_specificity__v2",
+      "comment": "superseded by cleavage_specificity__v2: The claim says Ulp1 requires the Gly-Gly; the paper concludes the opposite."
     },
     {
       "id": "strength",
-      "type": "strength",
+      "type": "solubility",
       "label": "In a head-to-head comparison of fusion partners, SUMO ranked among the highest for enhancing expression and solubility, comparable to NusA and ahead of MBP, GST, TRX and ubiquitin",
       "value": {
         "ranking": "highest tier (with NusA) for expression/solubility among MBP, GST, TRX, Ub, NusA, SUMO",
@@ -206,10 +211,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "high",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "comparison with other solubility tags",
+      "last_checked": "2026-12-22",
+      "superseded_by": "strength__v2",
+      "comment": "superseded by strength__v2: \"Comparable to NusA\" hides a clear difference in solubility for the two difficult proteins. The percentages are read by the authors from gels."
     },
     {
       "id": "host_range",
@@ -272,6 +282,79 @@
       "supersedes": "host_range",
       "usefulness": "low",
       "usefulness_rationale": "E. coli use is generic to fusion tags",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "cleavage_specificity__v2",
+      "type": "recognition_specificity",
+      "label": "Ulp1 cuts after the C-terminal Gly-Gly of Smt3 but does not strictly require it: single changes to small residues (Ala, Ser, Cys) are cut to varying degrees, bulky ones poorly or not at all; the double mutants tested (AA, SA, CA) were not cut with Ala at P1', but some double mutants were cut with Gly at P1'.",
+      "value": {
+        "determinant": "small residues at P2-P1, and the P1' residue",
+        "single_substitution": "small residues tolerated; bulky residues poorly or not cut",
+        "double_substitution": "AA, SA and CA not cut with Ala at P1'; AA 99.0 % and SA 44.46 % cut with Gly at P1'",
+        "structural_basis": "tapered active-site pocket of Ulp1"
+      },
+      "source": {
+        "pmid": "36293045",
+        "doi": "10.3390/ijms232012188",
+        "quote": "Our results demonstrated that Ulp1 was able to cleave Gly–Gly↓ motif-mutated substrates, indicating that the diglycine motif is not strictly required for Ulp1 cleavage.",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "cleavage_specificity",
+      "usefulness": "high",
+      "usefulness_rationale": "which C-terminal residues can be changed",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "strength__v2",
+      "type": "solubility",
+      "label": "Of six fusion partners tested with three proteins in E. coli, SUMO and NusA gave the highest expression and solubility, ahead of MBP, GST, thioredoxin and ubiquitin; fusions to NusA were more soluble than those to SUMO (eGFP 100 vs 90 %, MMP13 80 vs 40 %, GDF8 95 vs 50 %).",
+      "value": {
+        "ranking": "SUMO and NusA above MBP, GST, TRX and Ub",
+        "soluble_fraction_pct": {
+          "SUMO": {
+            "eGFP": 90,
+            "MMP13": 40,
+            "GDF8": 50
+          },
+          "NusA": {
+            "eGFP": 100,
+            "MMP13": 80,
+            "GDF8": 95
+          }
+        },
+        "protease_kinetics": "SUMO protease kcat ~25-fold higher than AcTEV protease",
+        "cleavage_product": "native N-terminus on the released passenger"
+      },
+      "source": {
+        "pmid": "16322573",
+        "doi": "10.1110/ps.051812706",
+        "quote": "The SUMO‐ and NUS A‐tags produced the highest expression levels and solubility among the fusion proteins tested.",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "strength",
+      "usefulness": "high",
+      "usefulness_rationale": "comparison with other solubility tags",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

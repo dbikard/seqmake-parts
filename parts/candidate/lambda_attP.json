@@ -351,9 +351,13 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "factors and length the site needs",
+      "last_checked": "2026-12-22",
+      "comment": "The source is a review."
     },
     {
       "id": "sequence_feature",
@@ -440,9 +444,14 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how and where the plasmid integrates",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: The old label says \"excision is reversible\", which is not what the paper reports: integration is reversed by Xis and Int. A few percent of integrants carry several copies."
     },
     {
       "id": "mechanism_ihf_bend",
@@ -475,6 +484,38 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "Single-copy chromosomal integration site in Escherichia coli and Salmonella Typhimurium when lambda Int is supplied: a CRIM plasmid carrying it integrates at the chromosomal lambda attB and is stably kept without selection; supplying Xis with Int excises it.",
+      "value": {
+        "host": "Escherichia coli; Salmonella enterica serovar Typhimurium",
+        "integration": "chromosomal lambda attB, mostly single copy",
+        "requires": "lambda Int (Xis and Int for excision)",
+        "stability": "stable without antibiotic selection after integration"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11591683",
+        "doi": "10.1128/JB.183.21.6384-6393.2001",
+        "quote": "We have also shown that att P22 and att λ CRIM plasmids integrate into the appropriate att B sites of Salmonella enterica serovar Typhimurium.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "high",
+      "usefulness_rationale": "how and where the plasmid integrates",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

@@ -87,7 +87,7 @@
   "functional_claims": [
     {
       "id": "mechanism",
-      "type": "mechanism",
+      "type": "antibody_recognition",
       "label": "The EQKLISEEDL peptide is specifically recognized by the 9E10 monoclonal antibody (anti-c-Myc), enabling immunodetection and immunoprecipitation of Myc-tagged recombinant fusion proteins.",
       "value": {
         "mechanism": "epitope-antibody recognition",
@@ -111,10 +111,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which antibody and which assay work",
+      "last_checked": "2026-12-22",
+      "superseded_by": "mechanism__v2",
+      "comment": "superseded by mechanism__v2: The paper does not map the epitope to the 10-mer and tests no tagged fusion proteins; PMID 11739900 (in the references) does map it. Quote copied by eye from a scanned page."
     },
     {
       "id": "epitope_core",
@@ -230,7 +235,7 @@
         "pmid": "3915782",
         "doi": "10.1128/mcb.5.12.3610-3616.1985",
         "quote": "Isolation of monoclonal antibodies specific for human c-myc proto-oncogene product",
-        "quote_source": "primary",
+        "quote_source": "catalog-doc",
         "section": "Abstract"
       },
       "provenance": {
@@ -238,10 +243,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "would tell where the tag can be used",
+      "last_checked": "2026-12-22",
+      "comment": "The cited paper makes antibodies against c-Myc and says nothing on epitope tagging, expression hosts or fusion position; PMID 31992583 (in the references) reports that 9E10 detection depends strongly on N- or C-terminal position and on neighbouring residues."
     },
     {
       "id": "epitope_core__v2",
@@ -303,6 +312,37 @@
       "supersedes": "context_dependence",
       "usefulness": "high",
       "usefulness_rationale": "failure mode with a named alternative reagent",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "antibody_recognition",
+      "label": "The 9E10 antibody was raised against a human c-Myc peptide (residues 408-439) that contains EQKLISEEDL; in that study it detected c-Myc on immunoblots but did not immunoprecipitate it.",
+      "value": {
+        "antibody": "Myc1-9E10",
+        "immunogen": "human c-Myc residues 408-439",
+        "immunoblot": true,
+        "immunoprecipitation_of_native_c-Myc": false
+      },
+      "source": {
+        "pmid": "3915782",
+        "doi": "10.1128/mcb.5.12.3610-3616.1985",
+        "quote": "The peptide G-specific MAb Myc1-9E10 does not immunoprecipitate any component from Colo 320 HSR cell extracts.",
+        "quote_source": "primary",
+        "section": "Title/Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "mechanism",
+      "usefulness": "high",
+      "usefulness_rationale": "which antibody and which assay work",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

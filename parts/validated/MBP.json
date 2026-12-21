@@ -117,7 +117,7 @@
   "functional_claims": [
     {
       "id": "solubility_partner",
-      "type": "function",
+      "type": "solubility",
       "label": "MBP is an uncommonly effective solubility-enhancing fusion partner; the solubility enhancement is an intrinsic property of the MBP fold",
       "value": {
         "function": "solubility_enhancement",
@@ -137,9 +137,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to choose MBP",
+      "last_checked": "2026-12-22",
+      "superseded_by": "solubility_partner__v2",
+      "comment": "superseded by solubility_partner__v2: That the effect is intrinsic to MBP is the finding of PMID 23166722, already in the references, not of this paper."
     },
     {
       "id": "solubility_mechanism_intrinsic",
@@ -240,7 +245,7 @@
       "source": {
         "pmid": "3073105",
         "doi": "10.1016/0378-1119(88)90170-9",
-        "quote": "An Escherichia coli vector to express and purify foreign proteins by fusion to and separation from maltose-binding protein.",
+        "quote": "The fusion protein contains the recognition sequence (Ile-Glu-Gly-Arg) for blood coagulation factor Xa protease between the two domains.",
         "quote_source": "primary",
         "section": "title and abstract"
       },
@@ -250,13 +255,16 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "how the tag is taken off",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "expression_level",
-      "type": "strength_class",
+      "type": "expression_yield",
       "label": "MBP fusions accumulate to a high level in E. coli (on the order of a few percent of total cellular protein)",
       "value": {
         "level": "high",
@@ -265,8 +273,8 @@
       "source": {
         "pmid": "3073105",
         "doi": "10.1016/0378-1119(88)90170-9",
-        "quote": "expression of fusion protein to approximately 2% of total cellular protein",
-        "quote_source": "catalog-doc",
+        "quote": "A plasmid vector has been constructed that directs the synthesis of high levels (approximately 2% of total cellular protein) of fusions between a target protein and maltose-binding protein (MBP) in Escherichia coli.",
+        "quote_source": "primary",
         "section": "abstract"
       },
       "provenance": {
@@ -274,10 +282,13 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "expected yield",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "host_range",
@@ -308,7 +319,7 @@
     },
     {
       "id": "dimerization_caution",
-      "type": "biophysics",
+      "type": "caveat",
       "label": "Passenger sequences can promote interlaced (domain-swapped) dimers in a common MBP variant — a caution for structural studies of MBP fusions",
       "value": {
         "phenomenon": "passenger-promoted interlaced dimerization",
@@ -318,7 +329,7 @@
       "source": {
         "pmid": "31892719",
         "doi": "10.1038/s41598-019-56718-y",
-        "quote": "Passenger sequences can promote interlaced dimers in a common variant of the maltose-binding protein.",
+        "quote": "Our observations caution that passenger-promoted MBP dimerization might mislead experimental characterization of the fused protein sequences, but also suggest a simple mutation to stop this phenomenon.",
         "quote_source": "primary",
         "section": "title"
       },
@@ -327,10 +338,13 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a failure mode for structural work",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "sequence_variant",
@@ -345,7 +359,7 @@
       "source": {
         "pmid": "31892719",
         "doi": "10.1038/s41598-019-56718-y",
-        "quote": "a common variant of the maltose-binding protein",
+        "quote": "Subsequently, this tendency to crystallize has been further increased by an MBP version engineered to reduce surface entropy 13 (MBPeng).",
         "quote_source": "primary",
         "section": "title and abstract"
       },
@@ -354,10 +368,43 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "an alternative for crystallization",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "solubility_partner__v2",
+      "type": "solubility",
+      "label": "MBP is far more effective than GST and thioredoxin at keeping fused proteins soluble (six aggregation-prone proteins tested in E. coli), and in some cases it promotes their proper folding.",
+      "value": {
+        "effect": "solubility enhancement",
+        "comparison": "more effective than GST and thioredoxin",
+        "proteins_tested": 6
+      },
+      "source": {
+        "pmid": "10452611",
+        "doi": "10.1110/ps.8.8.1668",
+        "quote": "Remarkably, we found that MBP is a far more effective solubilizing agent than the other two fusion partners.",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": "solubility_partner",
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to choose MBP",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ],
   "uniprot_import": {

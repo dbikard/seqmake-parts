@@ -187,14 +187,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which antibody and which elution to use",
+      "last_checked": "2026-12-22",
+      "superseded_by": "antibody_recognition__v2",
+      "comment": "superseded by antibody_recognition__v2: N-terminal specificity of M1 and position insensitivity of M2 are not in the abstract; the full text is paywalled. The source is a review."
     },
     {
       "id": "enterokinase_cleavage",
-      "type": "mechanism",
+      "type": "tag_removal",
       "label": "The C-terminal DDDDK of FLAG is an enterokinase (enteropeptidase) recognition site, allowing proteolytic removal of an N-terminal FLAG tag",
       "value": {
         "protease": "enterokinase",
@@ -214,10 +219,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "protease that removes the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "enterokinase_cleavage__v2",
+      "comment": "superseded by enterokinase_cleavage__v2: The abstract does not give DDDDK as the motif, the cut after Lys, or use for removing an N-terminal tag."
     },
     {
       "id": "minimal_epitope",
@@ -284,6 +294,76 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "antibody_recognition__v2",
+      "type": "antibody_recognition",
+      "label": "FLAG is bound by the anti-FLAG antibodies M1 (needs bivalent cations, preferably Ca2+; eluted with chelators) and M2 and M5 (eluted with excess free FLAG peptide).",
+      "value": {
+        "antibodies": [
+          "M1",
+          "M2",
+          "M5"
+        ],
+        "M1": {
+          "cation_dependent": true,
+          "elution": "chelating agents"
+        },
+        "M2": {
+          "elution": "free FLAG peptide"
+        },
+        "M5": {
+          "elution": "free FLAG peptide"
+        }
+      },
+      "source": {
+        "pmid": "11694294",
+        "doi": "10.1016/s0165-022x(01)00213-5",
+        "quote": "One antibody, denoted as M1, binds the peptide in the presence of bivalent metal cations, preferably Ca(+). Elution is effected by chelating agents. Another strategy is competitive elution with excess of free FLAG peptide. Antibodies M2 and M5 are applied in this procedure.",
+        "quote_source": "primary",
+        "section": "review of M1 Ca2+-dependent and M2/M5 peptide-competitive elution"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "antibody_recognition",
+      "usefulness": "high",
+      "usefulness_rationale": "which antibody and which elution to use",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "enterokinase_cleavage__v2",
+      "type": "tag_removal",
+      "label": "FLAG (DYKDDDDK) includes an enterokinase cleavage site.",
+      "value": {
+        "protease": "enterokinase"
+      },
+      "source": {
+        "pmid": "11694294",
+        "doi": "10.1016/s0165-022x(01)00213-5",
+        "quote": "A fusion tag, called FLAG and consisting of eight amino acids (AspTyrLysAspAspAspAspLys) including an enterokinase-cleavage site, was specifically designed for immunoaffinity chromatography.",
+        "quote_source": "primary",
+        "section": "tag removal"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "enterokinase_cleavage",
+      "usefulness": "high",
+      "usefulness_rationale": "protease that removes the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

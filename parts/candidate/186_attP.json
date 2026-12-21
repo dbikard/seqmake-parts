@@ -365,14 +365,19 @@
         "from": "primary",
         "agent": "annotate-part-workflow"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "recombinase and host factor needed",
+      "last_checked": "2026-12-22",
+      "superseded_by": "mechanism__v2",
+      "comment": "superseded by mechanism__v2: The paper compares protein sequences only: it does not discuss 186 attP, IHF or the reaction products. PMID 32789491 (in the references) says Int and IHF bind 186 att, but gives no test that integration needs IHF."
     },
     {
       "id": "directionality_factor",
-      "type": "regulation",
+      "type": "mechanism",
       "label": "Apl, the 186 recombination directionality factor, binds multiple cooperative direct-repeat operators within attP, bends the DNA, and directs excision while inhibiting integration.",
       "value": {
         "factor": "Apl",
@@ -394,9 +399,14 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "which factor drives excision",
+      "last_checked": "2026-12-22",
+      "superseded_by": "directionality_factor__v2",
+      "comment": "superseded by directionality_factor__v2: Inhibition of integration by Apl is not shown; the paper only mentions a proposal of this kind for P22 Xis. DNA bending was measured on pR-pL DNA, not on attP."
     },
     {
       "id": "host_integration_locus",
@@ -428,6 +438,68 @@
       "usefulness_rationale": "the integration site decides host and strain use",
       "last_checked": "2026-12-22",
       "comment": "Likely the wrong source for the locus; the full text was not reachable."
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "label": "186 attP is the phage attachment site used by the 186 integrase, a member of the lambda integrase family of site-specific recombinases.",
+      "value": {
+        "recombinase_family": "lambda integrase family",
+        "recombinase": "186 Int"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3011407",
+        "doi": "10.1002/j.1460-2075.1986.tb04229.x",
+        "quote": "A combination of two methods for detecting distant relationships in protein primary sequences was used to compare the site-specific recombination proteins encoded by bacteriophage lambda, phi 80, P22, P2, 186, P4 and P1.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "mechanism",
+      "usefulness": "medium",
+      "usefulness_rationale": "recombinase and host factor needed",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "directionality_factor__v2",
+      "type": "mechanism",
+      "label": "Apl, the 186 excisionase, binds five direct-repeat operators in attP spaced 10-11 bp apart, with high cooperativity.",
+      "value": {
+        "factor": "Apl",
+        "role": "recombination directionality factor (excisionase)",
+        "binding": "five direct-repeat operators at attP, 10-11 bp spacing",
+        "cooperative": true
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32789491",
+        "doi": "10.1093/nar/gkaa655",
+        "quote": "The Apl protein of bacteriophage 186 functions both as an excisionase and as a transcriptional regulator; binding to the phage attachment site ( att ), and also between the major early phage promoters (pR-pL).",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "directionality_factor",
+      "usefulness": "medium",
+      "usefulness_rationale": "which factor drives excision",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

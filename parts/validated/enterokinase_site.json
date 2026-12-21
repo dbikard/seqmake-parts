@@ -171,7 +171,7 @@
     },
     {
       "id": "specificity",
-      "type": "specificity",
+      "type": "recognition_specificity",
       "label": "The canonical recognition motif is (Asp)4-Lys-Ile (DDDDK↓I); the four upstream Asp residues and a P1 Lys define the site",
       "value": {
         "consensus": "DDDDK",
@@ -191,14 +191,19 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the sequence the protease needs",
+      "last_checked": "2026-12-22",
+      "superseded_by": "specificity__v2",
+      "comment": "superseded by specificity__v2: The source is a review, and its abstract does not say where the cut falls; the abstract of PMID 9636275 (in the references) puts it after (Asp)4-Lys."
     },
     {
       "id": "use_tag_removal",
-      "type": "application",
+      "type": "tag_removal",
       "label": "DDDDK is used as a fusion-protein tag-removal site; recombinant enterokinase light chain cleaves it to release the target protein",
       "value": {
         "use": "fusion_tag_removal",
@@ -208,8 +213,8 @@
       "source": {
         "pmid": "9636275",
         "doi": "10.1038/nbt0995-982",
-        "quote": "Production of recombinant bovine enterokinase catalytic subunit in Escherichia coli — used to cleave DDDDK fusion sites",
-        "quote_source": "catalog-doc",
+        "quote": "Interestingly, rEKL activated trypsinogen poorly relative to the native heterodimeric enzyme, but was superior in its ability to cleave artificial fusion proteins containing the (Asp)4-Lys recognition sequence.",
+        "quote_source": "primary",
         "section": "recombinant enterokinase for tag removal"
       },
       "provenance": {
@@ -218,9 +223,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the main use of the site",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "off_target_caveat",
@@ -310,6 +318,36 @@
       "supersedes": "off_target_caveat",
       "usefulness": "high",
       "usefulness_rationale": "warns that DDDDK is neither exclusive nor the fastest site",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "specificity__v2",
+      "type": "recognition_specificity",
+      "label": "Enterokinase is specific for (Asp)4-Lys-Ile, the sequence at which it activates trypsinogen; it cuts after the Lys.",
+      "value": {
+        "consensus": "DDDDK",
+        "extended_consensus": "DDDDK-I",
+        "cleaves_after": "Lys"
+      },
+      "source": {
+        "pmid": "2658218",
+        "doi": "10.1016/0968-0004(89)90133-3",
+        "quote": "The serine protease enterokinase is the physiological activator of trypsinogen and has a specificity for the sequence (Asp)4-Lys-Ile.",
+        "quote_source": "primary",
+        "section": "specificity review"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "specificity",
+      "usefulness": "high",
+      "usefulness_rationale": "the sequence the protease needs",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

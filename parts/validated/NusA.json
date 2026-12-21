@@ -223,7 +223,7 @@
     },
     {
       "id": "heat_induced_chaperone",
-      "type": "function",
+      "type": "biophysics",
       "label": "Above 45 degrees C NusA forms high-molecular-weight oligomers via its C-terminal AR domain and acquires holdase/chaperone activity",
       "value": {
         "function": "heat-induced holdase/chaperone",
@@ -234,7 +234,7 @@
       "source": {
         "pmid": "23907089",
         "doi": "10.1038/srep02347",
-        "quote": "NusA: heat-induced oligomerization and chaperone activity",
+        "quote": "This temperature-dependent transformation commenced at temperatures as low as 45°C, and almost all NusA molecules were detected in a soluble oligomeric state after heat treatment at 55°C for 60 min ( Fig. 1a ).",
         "quote_source": "primary",
         "section": "title and abstract"
       },
@@ -244,9 +244,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "little bearing on use as a fusion tag",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "purification_design",
@@ -273,9 +276,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "a worked purification scheme",
+      "last_checked": "2026-12-22",
+      "superseded_by": "purification_design__v2",
+      "comment": "superseded by purification_design__v2: The value says \"optional on-column cleavage\"; the protocol cleaves the eluate after buffer exchange."
     },
     {
       "id": "domain_architecture",
@@ -311,6 +319,40 @@
       "usefulness_rationale": "domain layout seldom guides use as a tag",
       "last_checked": "2026-12-22",
       "comment": "The source is a review, and its full text was not reachable."
+    },
+    {
+      "id": "purification_design__v2",
+      "type": "application",
+      "label": "NusA-His6 fusions can be purified by two IMAC steps: capture through His6, imidazole removal and cleavage with a His-tagged protease, then a second IMAC that keeps the tag and protease while the target flows through.",
+      "value": {
+        "purification_strategy": "two-step IMAC",
+        "tag_design": "NusA-His6 double-tagged",
+        "steps": [
+          "IMAC capture via His6",
+          "buffer exchange and cleavage with a His-tagged protease",
+          "second IMAC, target in the flow-through"
+        ]
+      },
+      "source": {
+        "pmid": "17406446",
+        "doi": "10.1038/nprot.2006.289",
+        "quote": "The eluate resulting from the first IMAC is buffer-exchanged to remove the imidazole and to achieve optimal conditions for the enzymatic cleavage performed by a His-tagged recombinant protease.",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "purification_design",
+      "usefulness": "medium",
+      "usefulness_rationale": "a worked purification scheme",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ],
   "uniprot_features": [

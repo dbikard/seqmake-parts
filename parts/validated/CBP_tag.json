@@ -137,9 +137,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "provenance of the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "origin__v2",
+      "comment": "superseded by origin__v2: The paper studied the skeletal muscle enzyme only; \"cardiac\" comes from the UniProt entry name."
     },
     {
       "id": "ligand",
@@ -153,7 +158,7 @@
       "source": {
         "pmid": "3858814",
         "doi": "10.1073/pnas.82.10.3187",
-        "quote": "fluorescence enhancement is maximal at a peptide:calmodulin stoichiometry of 1:1. Calmodulin-Sepharose affinity chromatography in the presence of 2 M urea indicates that the interaction of peptide and calmodulin is Ca2+-dependent.",
+        "quote": "Calmodulin-Sepharose affinity chromatography in the presence of 2 M urea indicates that the interaction of peptide and calmodulin is Ca2+-dependent.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -163,13 +168,16 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "ligand and cofactor for capture",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "mechanism",
-      "type": "mechanism",
+      "type": "affinity_matrix",
       "label": "Ca2+-switchable calmodulin binding enables capture on Ca2+-loaded calmodulin and release with a Ca2+ chelator",
       "value": {
         "capture": "Ca2+-dependent binding to calmodulin",
@@ -187,10 +195,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "capture and elution conditions",
+      "last_checked": "2026-12-22",
+      "comment": "The abstract does not give the sequence of its calmodulin-binding peptide. For this part's exact peptide, Blumenthal 1985 (PMID 3858814) found that only about 3 % eluted from calmodulin-Sepharose with 2 mM EDTA unless 2 M urea was present."
     },
     {
       "id": "affinity_matrix",
@@ -403,9 +415,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "use in complex purification",
+      "last_checked": "2026-12-22",
+      "comment": "The abstract describes the TAP tag without naming CBP, and InterPlay is not in it; the full text is paywalled."
     },
     {
       "id": "sequence_variant",
@@ -471,6 +487,39 @@
       "supersedes": "sequence_variant",
       "usefulness": "high",
       "usefulness_rationale": "a much tighter variant of the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "origin__v2",
+      "type": "origin",
+      "label": "The 26-residue calmodulin-binding peptide from the carboxyl terminus of rabbit skeletal muscle myosin light-chain kinase, without its final methionine",
+      "value": {
+        "source_protein": "myosin light-chain kinase (MLCK)",
+        "tissue": "skeletal muscle",
+        "organism": "Oryctolagus cuniculus",
+        "uniprot": "P07313",
+        "residues": "578-603",
+        "length_aa": 26
+      },
+      "source": {
+        "pmid": "3858814",
+        "doi": "10.1073/pnas.82.10.3187",
+        "quote": "The peptide is 27 residues in length and represents the carboxyl terminus of MLCK.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "origin",
+      "usefulness": "low",
+      "usefulness_rationale": "provenance of the tag",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

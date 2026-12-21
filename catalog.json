@@ -317,14 +317,19 @@
             "from": "primary",
             "agent": "annotate-part-workflow"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "recombinase and host factor needed",
+          "last_checked": "2026-12-22",
+          "superseded_by": "mechanism__v2",
+          "comment": "superseded by mechanism__v2: The paper compares protein sequences only: it does not discuss 186 attP, IHF or the reaction products. PMID 32789491 (in the references) says Int and IHF bind 186 att, but gives no test that integration needs IHF."
         },
         {
           "id": "directionality_factor",
-          "type": "regulation",
+          "type": "mechanism",
           "label": "Apl, the 186 recombination directionality factor, binds multiple cooperative direct-repeat operators within attP, bends the DNA, and directs excision while inhibiting integration.",
           "value": {
             "factor": "Apl",
@@ -346,9 +351,14 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "which factor drives excision",
+          "last_checked": "2026-12-22",
+          "superseded_by": "directionality_factor__v2",
+          "comment": "superseded by directionality_factor__v2: Inhibition of integration by Apl is not shown; the paper only mentions a proposal of this kind for P22 Xis. DNA bending was measured on pR-pL DNA, not on attP."
         },
         {
           "id": "host_integration_locus",
@@ -380,6 +390,68 @@
           "usefulness_rationale": "the integration site decides host and strain use",
           "last_checked": "2026-12-22",
           "comment": "Likely the wrong source for the locus; the full text was not reachable."
+        },
+        {
+          "id": "mechanism__v2",
+          "type": "mechanism",
+          "label": "186 attP is the phage attachment site used by the 186 integrase, a member of the lambda integrase family of site-specific recombinases.",
+          "value": {
+            "recombinase_family": "lambda integrase family",
+            "recombinase": "186 Int"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "3011407",
+            "doi": "10.1002/j.1460-2075.1986.tb04229.x",
+            "quote": "A combination of two methods for detecting distant relationships in protein primary sequences was used to compare the site-specific recombination proteins encoded by bacteriophage lambda, phi 80, P22, P2, 186, P4 and P1.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "mechanism",
+          "usefulness": "medium",
+          "usefulness_rationale": "recombinase and host factor needed",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "directionality_factor__v2",
+          "type": "mechanism",
+          "label": "Apl, the 186 excisionase, binds five direct-repeat operators in attP spaced 10-11 bp apart, with high cooperativity.",
+          "value": {
+            "factor": "Apl",
+            "role": "recombination directionality factor (excisionase)",
+            "binding": "five direct-repeat operators at attP, 10-11 bp spacing",
+            "cooperative": true
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "32789491",
+            "doi": "10.1093/nar/gkaa655",
+            "quote": "The Apl protein of bacteriophage 186 functions both as an excisionase and as a transcriptional regulator; binding to the phage attachment site ( att ), and also between the major early phage promoters (pR-pL).",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "directionality_factor",
+          "usefulness": "medium",
+          "usefulness_rationale": "which factor drives excision",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -969,7 +1041,7 @@
         },
         {
           "id": "purification_use",
-          "type": "mechanism",
+          "type": "application",
           "label": "Genetic fusion of the polyhistidine peptide to a recombinant protein permits one-step IMAC purification of the fusion product.",
           "value": {
             "application": "recombinant-protein affinity purification",
@@ -987,13 +1059,18 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the main use of the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": "purification_use__v2",
+          "comment": "superseded by purification_use__v2: \"One-step\" and fusion at either terminus are not in the abstract, which also does not give the number of histidines."
         },
         {
           "id": "host_range",
-          "type": "host_range",
+          "type": "conditions",
           "label": "Host- and organism-agnostic: as a small synthetic peptide the tag functions across expression hosts and works under both native and denaturing (e.g. 6\u20138 M urea / guanidine) conditions.",
           "value": {
             "host_range": "broad",
@@ -1014,10 +1091,14 @@
             "from": "secondary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "low",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "use under denaturing conditions",
+          "last_checked": "2026-12-22",
+          "comment": "The abstract only lists the His-tag among the systems reviewed; hosts and denaturing conditions need the paywalled full text."
         },
         {
           "id": "sequence_variant",
@@ -1081,6 +1162,35 @@
           "supersedes": "sequence_variant",
           "usefulness": "medium",
           "usefulness_rationale": "length is a real choice when picking a His tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "purification_use__v2",
+          "type": "application",
+          "label": "Fusing adjacent histidines to a protein lets the fusion be purified by immobilized metal ion affinity chromatography (shown with mouse DHFR made in E. coli).",
+          "value": {
+            "application": "recombinant-protein affinity purification",
+            "method": "IMAC",
+            "demonstrated_with": "mouse dihydrofolate reductase, E. coli"
+          },
+          "source": {
+            "doi": "10.1038/nbt1188-1321",
+            "quote": "Subsequent expression in E. coli resulted in the production of hybrid proteins that could be purified by immobilized metal ion affinity chromatography, followed by removal of the histidine affinity peptide with carboxypeptidase A.",
+            "quote_source": "primary",
+            "section": "Title"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "purification_use",
+          "usefulness": "high",
+          "usefulness_rationale": "the main use of the tag",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -3734,7 +3844,7 @@
         },
         {
           "id": "affinity_purification",
-          "type": "mechanism",
+          "type": "affinity_matrix",
           "label": "Fusion proteins bearing the ALFA tag can be purified by NbALFA-coupled affinity resin; a cold-elutable NbALFACE variant (Kd ~100 nM) enables gentle elution at 4\u00b0C under physiological buffer.",
           "value": {
             "application": "affinity purification",
@@ -3755,9 +3865,14 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "resin and elution conditions",
+          "last_checked": "2026-12-22",
+          "superseded_by": "affinity_purification__v2",
+          "comment": "superseded by affinity_purification__v2: No Kd for NbALFA-CE appears in the main text; \"100 nM\" there is the concentration of ALFA-tagged protein loaded, and the only Kd values are about 25 pM (NbALFA) and 11 nM (NbALFA-PE)."
         },
         {
           "id": "position_independence",
@@ -3851,7 +3966,7 @@
         },
         {
           "id": "crispr_compatible",
-          "type": "mechanism",
+          "type": "application",
           "label": "At 13 aa (39 bp coding), the ALFA tag is small enough for CRISPR-mediated knock-in at endogenous loci without disrupting protein function.",
           "value": {
             "application": "CRISPR knock-in endogenous tagging",
@@ -3871,9 +3986,14 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "evidence for endogenous tagging",
+          "last_checked": "2026-12-22",
+          "superseded_by": "crispr_compatible__v2",
+          "comment": "superseded by crispr_compatible__v2: The paper inserted two copies, not one, and only in nematodes; the stored quote is not in the paper."
         },
         {
           "id": "light_control",
@@ -3996,6 +4116,71 @@
           "supersedes": "split_tag",
           "usefulness": "medium",
           "usefulness_rationale": "a concrete use beyond purification",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "affinity_purification__v2",
+          "type": "affinity_matrix",
+          "label": "ALFA-tagged proteins can be purified in one step on ALFA Selector CE, a resin carrying the NbALFA-CE nanobody, and eluted at 4 C in physiological buffer with free ALFA peptide.",
+          "value": {
+            "application": "affinity purification",
+            "resin": "ALFA Selector CE (NbALFA-CE)",
+            "elution": "ALFA peptide (200 uM batch, 1 mM on column), 4 C, PBS"
+          },
+          "source": {
+            "pmid": "33673130",
+            "doi": "10.3389/fbioe.2021.622993",
+            "quote": "We found candidates combining a fast capture of ALFA-tagged proteins with an efficient competitive elution at 4 \u00b0C in physiological buffer.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "affinity_purification",
+          "usefulness": "high",
+          "usefulness_rationale": "resin and elution conditions",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "crispr_compatible__v2",
+          "type": "application",
+          "label": "Knocked in by CRISPR as two tandem copies (78 nt) at five endogenous genes in the nematodes C. elegans and P. pacificus; all lines were viable, without visible abnormal phenotype.",
+          "value": {
+            "application": "CRISPR knock-in endogenous tagging",
+            "copies": 2,
+            "insert_nt": 78,
+            "loci": 5,
+            "organisms": [
+              "Caenorhabditis elegans",
+              "Pristionchus pacificus"
+            ]
+          },
+          "source": {
+            "pmid": "36497133",
+            "doi": "10.3390/cells11233875",
+            "quote": "For all genes, we added two copies of the ALFA-tag sequence, resulting in an addition of 78 nucleotides to the coding region of the gene of interest that translated into an extra 26 amino acids in the protein.",
+            "quote_source": "primary",
+            "section": "Results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "crispr_compatible",
+          "usefulness": "high",
+          "usefulness_rationale": "evidence for endogenous tagging",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -5197,7 +5382,7 @@
       "functional_claims": [
         {
           "id": "function",
-          "type": "function",
+          "type": "selection_marker",
           "label": "Confers hygromycin B resistance by phosphorylation (APH(4)-Ia).",
           "value": {
             "function": "antibiotic resistance",
@@ -5206,8 +5391,8 @@
           "ontology": {},
           "source": {
             "pmid": "6319235",
-            "quote": "HygR (hph / APH(4)-Ia) is the E. coli hygromycin B 4-O-phosphotransferase that confers hygromycin B resistance by ATP/GTP-dependent phosphorylation of the antibiotic's cyclitol 4-OH.",
-            "quote_source": "catalog-doc"
+            "quote": "The plasmid-borne gene hph coding for hygromycin B phosphotransferase (HPH) in Escherichia coli has been identified and its nucleotide sequence determined.",
+            "quote_source": "primary"
           },
           "provenance": {
             "method": "transcribed-from-doc",
@@ -5215,9 +5400,12 @@
             "agent": "ai-assistant"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the selectable phenotype",
+          "last_checked": "2026-12-22"
         }
       ],
       "uniprot_import": {
@@ -8383,7 +8571,7 @@
       "functional_claims": [
         {
           "id": "function",
-          "type": "function",
+          "type": "selection_marker",
           "label": "Confers Zeocin/bleomycin resistance by stoichiometric drug binding (Sh ble protein).",
           "value": {
             "function": "antibiotic resistance",
@@ -8401,9 +8589,44 @@
             "agent": "ai-assistant"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the selectable phenotype",
+          "last_checked": "2026-12-22",
+          "superseded_by": "function__v2",
+          "comment": "superseded by function__v2: Zeocin and the species of the ble gene are not in this abstract. PMID 2453083 (in the references) shows that Sh ble gives phleomycin and bleomycin resistance in CHO cells."
+        },
+        {
+          "id": "function__v2",
+          "type": "selection_marker",
+          "label": "Confers bleomycin resistance by sequestration: the Ble protein binds the drug reversibly, one to one, so it can no longer cut DNA.",
+          "value": {
+            "function": "antibiotic resistance",
+            "resists": "bleomycin",
+            "stoichiometry": "1:1",
+            "binding": "reversible"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2450783",
+            "quote": "The protein binds reversibly in a one to one ratio to bleomycin which can no longer cleave DNA.",
+            "quote_source": "primary"
+          },
+          "provenance": {
+            "method": "transcribed-from-doc",
+            "from": "ZeoR.md",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "function",
+          "usefulness": "high",
+          "usefulness_rationale": "the selectable phenotype",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ],
       "uniprot_import": {
@@ -9466,22 +9689,25 @@
           "value": {
             "host_range": "neurons (forebrain excitatory)"
           },
-          "confidence": "medium",
+          "confidence": "high",
           "source": {
             "pmid": "15608064",
             "doi": "10.1073/pnas.0407976101",
             "section": "Abstract",
-            "quote": "First, lentiviral vectors are used for neuron-specific gene delivery from alpha-calcium/calmodulin-dependent protein kinase II or Synapsin I promoters",
+            "quote": "Regarding the neuron specificity of expression, at all developmental stages, the \u03b1-CaMKII promoter-based expression was restricted to cortical pyramidal neurons identified by a typical apical dendrite and dendritic branching in the layer 1",
             "quote_source": "primary"
           },
-          "cross_checked": false,
-          "analysis_status": "pending",
+          "cross_checked": true,
+          "analysis_status": "verified",
           "provenance": {
             "method": "ai-extraction",
             "from": "abstract",
             "agent": "annotate-part",
             "date": "2026-12-10"
-          }
+          },
+          "usefulness": "high",
+          "usefulness_rationale": "cell type in which the promoter works",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -10879,9 +11105,14 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "low",
+          "usefulness_rationale": "provenance of the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": "origin__v2",
+          "comment": "superseded by origin__v2: The paper studied the skeletal muscle enzyme only; \"cardiac\" comes from the UniProt entry name."
         },
         {
           "id": "ligand",
@@ -10895,7 +11126,7 @@
           "source": {
             "pmid": "3858814",
             "doi": "10.1073/pnas.82.10.3187",
-            "quote": "fluorescence enhancement is maximal at a peptide:calmodulin stoichiometry of 1:1. Calmodulin-Sepharose affinity chromatography in the presence of 2 M urea indicates that the interaction of peptide and calmodulin is Ca2+-dependent.",
+            "quote": "Calmodulin-Sepharose affinity chromatography in the presence of 2 M urea indicates that the interaction of peptide and calmodulin is Ca2+-dependent.",
             "quote_source": "primary",
             "section": "abstract"
           },
@@ -10905,13 +11136,16 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "ligand and cofactor for capture",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "mechanism",
-          "type": "mechanism",
+          "type": "affinity_matrix",
           "label": "Ca2+-switchable calmodulin binding enables capture on Ca2+-loaded calmodulin and release with a Ca2+ chelator",
           "value": {
             "capture": "Ca2+-dependent binding to calmodulin",
@@ -10929,10 +11163,14 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "capture and elution conditions",
+          "last_checked": "2026-12-22",
+          "comment": "The abstract does not give the sequence of its calmodulin-binding peptide. For this part's exact peptide, Blumenthal 1985 (PMID 3858814) found that only about 3 % eluted from calmodulin-Sepharose with 2 mM EDTA unless 2 M urea was present."
         },
         {
           "id": "affinity_matrix",
@@ -11145,9 +11383,13 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "use in complex purification",
+          "last_checked": "2026-12-22",
+          "comment": "The abstract describes the TAP tag without naming CBP, and InterPlay is not in it; the full text is paywalled."
         },
         {
           "id": "sequence_variant",
@@ -11213,6 +11455,39 @@
           "supersedes": "sequence_variant",
           "usefulness": "high",
           "usefulness_rationale": "a much tighter variant of the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "origin__v2",
+          "type": "origin",
+          "label": "The 26-residue calmodulin-binding peptide from the carboxyl terminus of rabbit skeletal muscle myosin light-chain kinase, without its final methionine",
+          "value": {
+            "source_protein": "myosin light-chain kinase (MLCK)",
+            "tissue": "skeletal muscle",
+            "organism": "Oryctolagus cuniculus",
+            "uniprot": "P07313",
+            "residues": "578-603",
+            "length_aa": 26
+          },
+          "source": {
+            "pmid": "3858814",
+            "doi": "10.1073/pnas.82.10.3187",
+            "quote": "The peptide is 27 residues in length and represents the carboxyl terminus of MLCK.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "origin",
+          "usefulness": "low",
+          "usefulness_rationale": "provenance of the tag",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -11522,7 +11797,7 @@
         },
         {
           "id": "xer_halves",
-          "type": "binding_affinity",
+          "type": "mechanism",
           "label": "XerC and XerD bind separate halves of the recombination site and both act catalytically.",
           "value": {
             "XerC": "one half-site",
@@ -11542,9 +11817,12 @@
             "agent": "add-part"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "both recombinases are needed",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "argR",
@@ -11568,9 +11846,12 @@
             "agent": "add-part"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "host factor needed for the site to work",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "left_boundary",
@@ -12329,10 +12610,13 @@
             "from": "pairwise alignment to GenBank X04466 and J01749 + PMID 6253936 abstract",
             "agent": "ai-assistant"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "defines what the part contains",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -13469,9 +13753,12 @@
             "agent": "ai-assistant"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "explains why the pas is kept in the part",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "pas_deletion_in_vitro",
@@ -13484,7 +13771,7 @@
           "ontology": {},
           "source": {
             "pmid": "2844794",
-            "quote": "When the n' site on the lagging strand of pBR322 was deleted, synthesis in the in vitro replication system was reduced to less than 10% of levels seen with intact templates. dnaA-overproducing extract did not restore activity since the dnaA site was also deleted on these plasmids.",
+            "quote": "When the n' site on the lagging strand of pBR322 was deleted, synthesis in the in vitro replication system was reduced to less than 10% of levels seen with intact templates.",
             "quote_source": "primary",
             "section": "Abstract"
           },
@@ -13494,9 +13781,12 @@
             "agent": "ai-assistant"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "cost of trimming the pas and DnaA box",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "dnaA_substitutes",
@@ -14229,10 +14519,14 @@
             "from": "NCBI nt search for the exact 771 bp sequence (2026-12-03)",
             "agent": "ai-assistant"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "tells users the change is expected",
+          "last_checked": "2026-12-22",
+          "comment": "The two base changes and the 1985 date of X01803 check out; the counts (about 1,200 deposits, 365 submitters, 12,678 ORFeome clones) and \"earliest\" cannot be checked from the cited record, and \"benign\" is inferred from them, not measured."
         },
         {
           "id": "boundaries",
@@ -14544,10 +14838,14 @@
             "from": "NCBI nt search for the exact 771 bp sequence (2026-12-03)",
             "agent": "ai-assistant"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "tells users the change is expected",
+          "last_checked": "2026-12-22",
+          "comment": "The two base changes and the 1985 date of X01803 check out; the count (about 1,200 deposits) and \"earliest\" cannot be checked from the cited record, and \"benign\" is inferred from them, not measured."
         },
         {
           "id": "boundaries",
@@ -14902,7 +15200,7 @@
           "source": {
             "pmid": "21037589",
             "doi": "10.1038/nmeth.1524",
-            "quote": "We tested full length CRY2 and the PHR domain (CRY2 PHR , aa 1-498) for interaction with full length CIB1 or a truncated version (CIBN, aa 1\u2013170) missing the conserved bHLH domain which mediates dimerization and DNA binding",
+            "quote": "CRY2 PHR also interacted in a light-dependent manner with CIB1 and CIBN, indicating that this domain alone is sufficient to confer light-dependent specificity on the interaction.",
             "quote_source": "primary",
             "section": "Results",
             "figure": "Fig. 1"
@@ -14914,9 +15212,12 @@
             "date": "2026-12-10"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the short form is enough, and expresses better",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "translocation_kinetics",
@@ -14942,9 +15243,12 @@
             "date": "2026-12-10"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "on and off times",
+          "last_checked": "2026-12-22"
         }
       ],
       "uniprot_import": {
@@ -16154,7 +16458,7 @@
       "functional_claims": [
         {
           "id": "epitope_detection",
-          "type": "function",
+          "type": "antibody_recognition",
           "label": "Detection/affinity epitope recognized by anti-E-tag monoclonal antibody",
           "value": {
             "function": "epitope_tag",
@@ -16179,10 +16483,15 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the antibody the tag needs",
+          "last_checked": "2026-12-22",
+          "superseded_by": "epitope_detection__v2",
+          "comment": "superseded by epitope_detection__v2: Western blot, ELISA, tracking of phage display, the C-terminal position and \"monoclonal\" are not in the abstract; the full text is paywalled."
         },
         {
           "id": "epitope_origin",
@@ -16237,7 +16546,7 @@
         },
         {
           "id": "anti_e_tag_antibody_cost_limitation",
-          "type": "annotation",
+          "type": "caveat",
           "label": "E-tag affinity purification is limited by the high cost of the cognate anti-E-tag antibody",
           "value": {
             "limitation": "purification scalability",
@@ -16246,7 +16555,35 @@
           "source": {
             "pmid": "11849927",
             "doi": "10.1016/s0956-5663(01)00292-5",
-            "quote": "severely limited by the high expenditure for the cognate anti-E-tag antibody",
+            "quote": "However, large-scale production of the selected single-chain F(v) (scFv) fragments is substantially restricted by the high cost for the inducer IPTG and the anti-E-tag antibody.",
+            "quote_source": "primary"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a reason to choose another purification tag",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "epitope_detection__v2",
+          "type": "antibody_recognition",
+          "label": "Recombinant antibody fragments expressed from pCANTAB 5E are purified through the E-tag with an anti-E-tag antibody.",
+          "value": {
+            "application": "affinity purification",
+            "antibody": "anti-E-tag antibody",
+            "vector": "pCANTAB 5E"
+          },
+          "source": {
+            "pmid": "11849927",
+            "doi": "10.1016/s0956-5663(01)00292-5",
+            "quote": "However, large-scale production of the selected single-chain F(v) (scFv) fragments is substantially restricted by the high cost for the inducer IPTG and the anti-E-tag antibody. The latter is needed in significant amounts for the purification of the recombinant protein.",
             "quote_source": "primary"
           },
           "provenance": {
@@ -16255,9 +16592,13 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": "epitope_detection",
+          "usefulness": "high",
+          "usefulness_rationale": "the antibody the tag needs",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -17333,7 +17674,7 @@
         },
         {
           "id": "specificity",
-          "type": "specificity",
+          "type": "recognition_specificity",
           "label": "The canonical recognition motif is (Asp)4-Lys-Ile (DDDDK\u2193I); the four upstream Asp residues and a P1 Lys define the site",
           "value": {
             "consensus": "DDDDK",
@@ -17353,14 +17694,19 @@
             "from": "secondary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the sequence the protease needs",
+          "last_checked": "2026-12-22",
+          "superseded_by": "specificity__v2",
+          "comment": "superseded by specificity__v2: The source is a review, and its abstract does not say where the cut falls; the abstract of PMID 9636275 (in the references) puts it after (Asp)4-Lys."
         },
         {
           "id": "use_tag_removal",
-          "type": "application",
+          "type": "tag_removal",
           "label": "DDDDK is used as a fusion-protein tag-removal site; recombinant enterokinase light chain cleaves it to release the target protein",
           "value": {
             "use": "fusion_tag_removal",
@@ -17370,8 +17716,8 @@
           "source": {
             "pmid": "9636275",
             "doi": "10.1038/nbt0995-982",
-            "quote": "Production of recombinant bovine enterokinase catalytic subunit in Escherichia coli \u2014 used to cleave DDDDK fusion sites",
-            "quote_source": "catalog-doc",
+            "quote": "Interestingly, rEKL activated trypsinogen poorly relative to the native heterodimeric enzyme, but was superior in its ability to cleave artificial fusion proteins containing the (Asp)4-Lys recognition sequence.",
+            "quote_source": "primary",
             "section": "recombinant enterokinase for tag removal"
           },
           "provenance": {
@@ -17380,9 +17726,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the main use of the site",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "off_target_caveat",
@@ -17472,6 +17821,36 @@
           "supersedes": "off_target_caveat",
           "usefulness": "high",
           "usefulness_rationale": "warns that DDDDK is neither exclusive nor the fastest site",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "specificity__v2",
+          "type": "recognition_specificity",
+          "label": "Enterokinase is specific for (Asp)4-Lys-Ile, the sequence at which it activates trypsinogen; it cuts after the Lys.",
+          "value": {
+            "consensus": "DDDDK",
+            "extended_consensus": "DDDDK-I",
+            "cleaves_after": "Lys"
+          },
+          "source": {
+            "pmid": "2658218",
+            "doi": "10.1016/0968-0004(89)90133-3",
+            "quote": "The serine protease enterokinase is the physiological activator of trypsinogen and has a specificity for the sequence (Asp)4-Lys-Ile.",
+            "quote_source": "primary",
+            "section": "specificity review"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "secondary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "specificity",
+          "usefulness": "high",
+          "usefulness_rationale": "the sequence the protease needs",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -18444,7 +18823,7 @@
         },
         {
           "id": "function",
-          "type": "function",
+          "type": "tag_removal",
           "label": "Engineered into a fusion-protein linker, IEGR allows site-specific proteolytic release of the passenger from its tag by Factor Xa",
           "value": {
             "function": "site_specific_protease_cleavage_site",
@@ -18455,7 +18834,7 @@
           "source": {
             "pmid": "6330564",
             "doi": "10.1038/309810a0",
-            "quote": "Generation of beta-globin by sequence-specific proteolysis of a hybrid protein produced in Escherichia coli",
+            "quote": "We then cleaved the hybrid specifically at the single arginine, using blood coagulation factor Xa and thus liberated the authentic beta-globin chain.",
             "quote_source": "primary",
             "section": "title and abstract"
           },
@@ -18465,13 +18844,16 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the site is for",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "natural_origin",
-          "type": "natural_origin",
+          "type": "origin",
           "label": "IEGR is the natural P4-P1 sequence preceding a Factor Xa cleavage site in human prothrombin",
           "value": {
             "origin_protein": "human prothrombin (UniProt P00734, THRB_HUMAN)",
@@ -18481,7 +18863,7 @@
           "source": {
             "pmid": "34265300",
             "doi": "10.1016/j.jbc.2021.100955",
-            "quote": "Role of sequence and position of the cleavage sites in prothrombin activation",
+            "quote": "In this study, we engineered constructs where the sequences 261 DEDSDRAIEGRTATSEYQT 279 and 310 RELLESYIDGRIVEGSDAE 328 were swapped between the R271 and R320 sites.",
             "quote_source": "primary",
             "section": "title and abstract"
           },
@@ -18491,9 +18873,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "low",
+          "usefulness_rationale": "history of the motif",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "context_dependence",
@@ -18933,14 +19318,19 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which antibody and which elution to use",
+          "last_checked": "2026-12-22",
+          "superseded_by": "antibody_recognition__v2",
+          "comment": "superseded by antibody_recognition__v2: N-terminal specificity of M1 and position insensitivity of M2 are not in the abstract; the full text is paywalled. The source is a review."
         },
         {
           "id": "enterokinase_cleavage",
-          "type": "mechanism",
+          "type": "tag_removal",
           "label": "The C-terminal DDDDK of FLAG is an enterokinase (enteropeptidase) recognition site, allowing proteolytic removal of an N-terminal FLAG tag",
           "value": {
             "protease": "enterokinase",
@@ -18960,10 +19350,15 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "protease that removes the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": "enterokinase_cleavage__v2",
+          "comment": "superseded by enterokinase_cleavage__v2: The abstract does not give DDDDK as the motif, the cut after Lys, or use for removing an N-terminal tag."
         },
         {
           "id": "minimal_epitope",
@@ -19030,6 +19425,76 @@
           "analysis_status": "pending",
           "cross_checked": false,
           "supersedes": null
+        },
+        {
+          "id": "antibody_recognition__v2",
+          "type": "antibody_recognition",
+          "label": "FLAG is bound by the anti-FLAG antibodies M1 (needs bivalent cations, preferably Ca2+; eluted with chelators) and M2 and M5 (eluted with excess free FLAG peptide).",
+          "value": {
+            "antibodies": [
+              "M1",
+              "M2",
+              "M5"
+            ],
+            "M1": {
+              "cation_dependent": true,
+              "elution": "chelating agents"
+            },
+            "M2": {
+              "elution": "free FLAG peptide"
+            },
+            "M5": {
+              "elution": "free FLAG peptide"
+            }
+          },
+          "source": {
+            "pmid": "11694294",
+            "doi": "10.1016/s0165-022x(01)00213-5",
+            "quote": "One antibody, denoted as M1, binds the peptide in the presence of bivalent metal cations, preferably Ca(+). Elution is effected by chelating agents. Another strategy is competitive elution with excess of free FLAG peptide. Antibodies M2 and M5 are applied in this procedure.",
+            "quote_source": "primary",
+            "section": "review of M1 Ca2+-dependent and M2/M5 peptide-competitive elution"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "antibody_recognition",
+          "usefulness": "high",
+          "usefulness_rationale": "which antibody and which elution to use",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "enterokinase_cleavage__v2",
+          "type": "tag_removal",
+          "label": "FLAG (DYKDDDDK) includes an enterokinase cleavage site.",
+          "value": {
+            "protease": "enterokinase"
+          },
+          "source": {
+            "pmid": "11694294",
+            "doi": "10.1016/s0165-022x(01)00213-5",
+            "quote": "A fusion tag, called FLAG and consisting of eight amino acids (AspTyrLysAspAspAspAspLys) including an enterokinase-cleavage site, was specifically designed for immunoaffinity chromatography.",
+            "quote_source": "primary",
+            "section": "tag removal"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "enterokinase_cleavage",
+          "usefulness": "high",
+          "usefulness_rationale": "protease that removes the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -22534,7 +22999,7 @@
         },
         {
           "id": "solubility_partner",
-          "type": "function",
+          "type": "solubility",
           "label": "Acts as a solubility/chaperone partner to promote soluble expression of fused proteins",
           "value": {
             "function": "solubility_enhancement",
@@ -22552,10 +23017,15 @@
             "from": "secondary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "whether the tag helps solubility",
+          "last_checked": "2026-12-22",
+          "superseded_by": "solubility_partner__v2",
+          "comment": "superseded by solubility_partner__v2: The source is a methods chapter; it gives no comparison with other tags."
         },
         {
           "id": "host_range",
@@ -22581,10 +23051,14 @@
             "from": "secondary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "low",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "low",
+          "usefulness_rationale": "E. coli use is generic",
+          "last_checked": "2026-12-22",
+          "comment": "No abstract exists and the chapter is paywalled; the title names no host."
         },
         {
           "id": "oligomeric_state",
@@ -22675,6 +23149,35 @@
           "supersedes": "oligomeric_state",
           "usefulness": "high",
           "usefulness_rationale": "dimerisation affects fusions",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "solubility_partner__v2",
+          "type": "solubility",
+          "label": "GST can act as a chaperone that helps folding, and the fusion protein is often soluble, but which fusions stay soluble is unpredictable.",
+          "value": {
+            "effect": "often soluble fusions",
+            "caveat": "unpredictable; larger proteins with complex folding tend to accumulate in inclusion bodies"
+          },
+          "source": {
+            "pmid": "20978970",
+            "doi": "10.1007/978-1-60761-913-0_14",
+            "quote": "The use of GST as a fusion tag is desirable because it can act as a chaperone to facilitate protein folding, and frequently the fusion protein can be expressed as a soluble protein rather than in inclusion bodies.",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "secondary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "medium",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "solubility_partner",
+          "usefulness": "medium",
+          "usefulness_rationale": "whether the tag helps solubility",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -24273,7 +24776,7 @@
         },
         {
           "id": "epitope_origin",
-          "type": "annotation",
+          "type": "origin",
           "label": "Nine-residue sequence corresponds to an immunodominant antigenic determinant of influenza A hemagglutinin",
           "value": {
             "source_organism": "Influenza A virus strain A/Aichi/2/1968 H3N2",
@@ -24284,7 +24787,7 @@
           "source": {
             "pmid": "6204768",
             "doi": "10.1016/0092-8674(84)90412-4",
-            "quote": "The structure of an antigenic determinant in a protein",
+            "quote": "The majority of the antipeptide antibodies that also react strongly with the intact protein recognize one specific nine amino acid sequence.",
             "quote_source": "primary"
           },
           "provenance": {
@@ -24292,10 +24795,14 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "low",
+          "usefulness_rationale": "provenance of the epitope, no design consequence",
+          "last_checked": "2026-12-22",
+          "comment": "The abstract gives a nine-residue immunodominant determinant of influenza hemagglutinin but neither its sequence nor the virus strain; the strain in the value (A/Aichi/2/1968) comes from UniProt P03437, not from this paper."
         }
       ]
     },
@@ -24553,7 +25060,7 @@
         },
         {
           "id": "application_chemogenetic_degradation",
-          "type": "mechanism",
+          "type": "application",
           "label": "HaloTag fusions can serve as a chemogenetic handle for targeted protein degradation: bifunctional chloroalkane-E3-ligase-ligand molecules recruit the ubiquitin-proteasome system to HaloTag7 fusion proteins, inducing their degradation.",
           "value": {
             "application": "targeted protein degradation (PROTAC)",
@@ -24563,7 +25070,7 @@
           "source": {
             "pmid": "26070106",
             "doi": "10.1021/acschembio.5b00442",
-            "quote": "incorporate small molecule VHL ligands to successfully degrade HaloTag7 fusion proteins... due to their ability to chemically knock down widely used HaloTag7 fusion proteins in a general fashion.",
+            "quote": "We report the design of a novel class of PROTACs that incorporate small molecule VHL ligands to successfully degrade HaloTag7 fusion proteins.",
             "quote_source": "primary",
             "section": "Abstract"
           },
@@ -24573,9 +25080,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a distinct use of the tag",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -25135,7 +25645,8 @@
           "ontology": {},
           "source": {
             "url": "https://www.ncbi.nlm.nih.gov/nuccore/U00096",
-            "quote_source": "primary"
+            "quote_source": "primary",
+            "quote": "GCATCCGGCAAAAAAACGGGCAAGGTGTCACCACCCTGCCCTTTTTCTTTAAAACCGAAAAGA"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -25143,9 +25654,12 @@
             "agent": "add-part"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "difference from the chromosomal sequence",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -26149,7 +26663,7 @@
         },
         {
           "id": "specificity",
-          "type": "mechanism",
+          "type": "orthogonality",
           "label": "HK022 and lambda att sites are NOT cross-reactive: each phage Int recombines only its cognate att pair. Specificity is determined by the core-type Int-binding sites (B, B', C), not the arm-type sites, which are conserved between the two phages.",
           "value": {
             "cross_reactive_with_lambda": false,
@@ -26170,9 +26684,14 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the two systems can be used side by side",
+          "last_checked": "2026-12-22",
+          "superseded_by": "specificity__v2",
+          "comment": "superseded by specificity__v2: The value lists the overlap core as conserved; Fig. 1 shows the overlap regions differ, and it is the C' site that is conserved."
         },
         {
           "id": "host_range",
@@ -26197,9 +26716,14 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where the plasmid integrates",
+          "last_checked": "2026-12-22",
+          "superseded_by": "host_range__v2",
+          "comment": "superseded by host_range__v2: The leuX locus is wrong; the torS-torT position is my mapping of the paper's attB core and PCR primers on U00096.3, not a sentence of the paper."
         },
         {
           "id": "orthogonality",
@@ -26231,6 +26755,68 @@
           "analysis_status": "pending",
           "cross_checked": false,
           "supersedes": null
+        },
+        {
+          "id": "host_range__v2",
+          "type": "host_range",
+          "label": "Site-specific chromosomal integration site in Escherichia coli when paired with HK022 Int: a CRIM plasmid carrying it integrates at the chromosomal HK022 attB, which lies between torS and torT.",
+          "value": {
+            "host": "Escherichia coli",
+            "chromosomal_locus": "torS-torT intergenic region (attB core CTTTAGGTGAA, U00096.3 near 1056189)",
+            "requires": "HK022 Int (Xis and Int for excision)"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11591683",
+            "doi": "10.1128/JB.183.21.6384-6393.2001",
+            "quote": "Based on these criteria, we have shown that integration occurs primarily at the respective att B site and always requires the corresponding Int.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "host_range",
+          "usefulness": "high",
+          "usefulness_rationale": "where the plasmid integrates",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "specificity__v2",
+          "type": "orthogonality",
+          "label": "HK022 and lambda att sites do not cross-react efficiently: neither Int promotes efficient recombination of the other phage's pair. The difference lies in the core-type Int-binding sites C, B and above all B'; the C' site and the arm-type sites are conserved.",
+          "value": {
+            "cross_reactive_with_lambda": false,
+            "specificity_determinant": "core-type Int-binding sites C, B and B'",
+            "conserved_with_lambda": "arm-type Int-binding sites and the C' core-type site"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2146253",
+            "doi": "10.1128/jb.172.11.6540-6550.1990",
+            "quote": "The regions corresponding to the C' core binding site and the arm-type binding sites of lambda Int play no role in the specificity difference and, indeed, are well conserved in the two phages.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "specificity",
+          "usefulness": "high",
+          "usefulness_rationale": "the two systems can be used side by side",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -27399,7 +27985,7 @@
       "functional_claims": [
         {
           "id": "signals",
-          "type": "structure",
+          "type": "sequence_feature",
           "label": "Three transcriptional control signals lie within the 105 nucleotides upstream of the tk transcription start",
           "value": {
             "structure": "three upstream control signals mapped by linker-scanning mutagenesis"
@@ -27412,14 +27998,17 @@
             "quote": "Transcription assays of a systematic series of these clustered point mutants have led to the identification of three distinct control signals located within the 105-nucleotide residues immediately upstream from the point where transcription begins.",
             "quote_source": "primary"
           },
-          "cross_checked": false,
-          "analysis_status": "pending",
+          "cross_checked": true,
+          "analysis_status": "verified",
           "provenance": {
             "method": "ai-extraction",
             "from": "abstract",
             "agent": "annotate-part",
             "date": "2026-12-10"
-          }
+          },
+          "usefulness": "medium",
+          "usefulness_rationale": "how much upstream sequence is needed",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -28203,7 +28792,7 @@
       "functional_claims": [
         {
           "id": "incompatibility",
-          "type": "mechanism",
+          "type": "incompatibility_group",
           "label": "The 543 bp incC region of F carries five 22 bp direct repeats; a 58 bp piece with two of them makes a compatible plasmid incompatible with F'lac and mini-F.",
           "value": {
             "repeats": 5,
@@ -28213,7 +28802,7 @@
           "source": {
             "pmid": "7018695",
             "doi": "10.1016/0092-8674(81)90095-7",
-            "quote": "A prominent feature of this sequence is the presence of five 22 bp direct repeats. A 58 bp segment of the incC region that contains two of these direct repeats was inserted into plasmid pACYC184, which is compatible with the F plasmid. The pACYC184 plasmid containing the direct-repeat sequences now expresses incompatibility with the F'lac plasmid and replication-proficient derivatives of the mini-F plasmid.",
+            "quote": "The pACYC184 plasmid containing the direct-repeat sequences now expresses incompatibility with the F'lac plasmid and replication-proficient derivatives of the mini-F plasmid.",
             "quote_source": "primary",
             "section": "Abstract"
           },
@@ -28224,9 +28813,12 @@
             "date": "2026-12-10"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "plasmids it cannot coexist with",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -31626,9 +32218,13 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "factors and length the site needs",
+          "last_checked": "2026-12-22",
+          "comment": "The source is a review."
         },
         {
           "id": "sequence_feature",
@@ -31715,9 +32311,14 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how and where the plasmid integrates",
+          "last_checked": "2026-12-22",
+          "superseded_by": "host_range__v2",
+          "comment": "superseded by host_range__v2: The old label says \"excision is reversible\", which is not what the paper reports: integration is reversed by Xis and Int. A few percent of integrants carry several copies."
         },
         {
           "id": "mechanism_ihf_bend",
@@ -31750,6 +32351,38 @@
           "analysis_status": "pending",
           "cross_checked": false,
           "supersedes": null
+        },
+        {
+          "id": "host_range__v2",
+          "type": "host_range",
+          "label": "Single-copy chromosomal integration site in Escherichia coli and Salmonella Typhimurium when lambda Int is supplied: a CRIM plasmid carrying it integrates at the chromosomal lambda attB and is stably kept without selection; supplying Xis with Int excises it.",
+          "value": {
+            "host": "Escherichia coli; Salmonella enterica serovar Typhimurium",
+            "integration": "chromosomal lambda attB, mostly single copy",
+            "requires": "lambda Int (Xis and Int for excision)",
+            "stability": "stable without antibiotic selection after integration"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11591683",
+            "doi": "10.1128/JB.183.21.6384-6393.2001",
+            "quote": "We have also shown that att P22 and att \u03bb CRIM plasmids integrate into the appropriate att B sites of Salmonella enterica serovar Typhimurium.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "host_range",
+          "usefulness": "high",
+          "usefulness_rationale": "how and where the plasmid integrates",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -33809,7 +34442,7 @@
       "functional_claims": [
         {
           "id": "solubility_partner",
-          "type": "function",
+          "type": "solubility",
           "label": "MBP is an uncommonly effective solubility-enhancing fusion partner; the solubility enhancement is an intrinsic property of the MBP fold",
           "value": {
             "function": "solubility_enhancement",
@@ -33829,9 +34462,14 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose MBP",
+          "last_checked": "2026-12-22",
+          "superseded_by": "solubility_partner__v2",
+          "comment": "superseded by solubility_partner__v2: That the effect is intrinsic to MBP is the finding of PMID 23166722, already in the references, not of this paper."
         },
         {
           "id": "solubility_mechanism_intrinsic",
@@ -33932,7 +34570,7 @@
           "source": {
             "pmid": "3073105",
             "doi": "10.1016/0378-1119(88)90170-9",
-            "quote": "An Escherichia coli vector to express and purify foreign proteins by fusion to and separation from maltose-binding protein.",
+            "quote": "The fusion protein contains the recognition sequence (Ile-Glu-Gly-Arg) for blood coagulation factor Xa protease between the two domains.",
             "quote_source": "primary",
             "section": "title and abstract"
           },
@@ -33942,13 +34580,16 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "how the tag is taken off",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "expression_level",
-          "type": "strength_class",
+          "type": "expression_yield",
           "label": "MBP fusions accumulate to a high level in E. coli (on the order of a few percent of total cellular protein)",
           "value": {
             "level": "high",
@@ -33957,8 +34598,8 @@
           "source": {
             "pmid": "3073105",
             "doi": "10.1016/0378-1119(88)90170-9",
-            "quote": "expression of fusion protein to approximately 2% of total cellular protein",
-            "quote_source": "catalog-doc",
+            "quote": "A plasmid vector has been constructed that directs the synthesis of high levels (approximately 2% of total cellular protein) of fusions between a target protein and maltose-binding protein (MBP) in Escherichia coli.",
+            "quote_source": "primary",
             "section": "abstract"
           },
           "provenance": {
@@ -33966,10 +34607,13 @@
             "from": "secondary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "expected yield",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "host_range",
@@ -34000,7 +34644,7 @@
         },
         {
           "id": "dimerization_caution",
-          "type": "biophysics",
+          "type": "caveat",
           "label": "Passenger sequences can promote interlaced (domain-swapped) dimers in a common MBP variant \u2014 a caution for structural studies of MBP fusions",
           "value": {
             "phenomenon": "passenger-promoted interlaced dimerization",
@@ -34010,7 +34654,7 @@
           "source": {
             "pmid": "31892719",
             "doi": "10.1038/s41598-019-56718-y",
-            "quote": "Passenger sequences can promote interlaced dimers in a common variant of the maltose-binding protein.",
+            "quote": "Our observations caution that passenger-promoted MBP dimerization might mislead experimental characterization of the fused protein sequences, but also suggest a simple mutation to stop this phenomenon.",
             "quote_source": "primary",
             "section": "title"
           },
@@ -34019,10 +34663,13 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a failure mode for structural work",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "sequence_variant",
@@ -34037,7 +34684,7 @@
           "source": {
             "pmid": "31892719",
             "doi": "10.1038/s41598-019-56718-y",
-            "quote": "a common variant of the maltose-binding protein",
+            "quote": "Subsequently, this tendency to crystallize has been further increased by an MBP version engineered to reduce surface entropy 13 (MBPeng).",
             "quote_source": "primary",
             "section": "title and abstract"
           },
@@ -34046,10 +34693,43 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "an alternative for crystallization",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "solubility_partner__v2",
+          "type": "solubility",
+          "label": "MBP is far more effective than GST and thioredoxin at keeping fused proteins soluble (six aggregation-prone proteins tested in E. coli), and in some cases it promotes their proper folding.",
+          "value": {
+            "effect": "solubility enhancement",
+            "comparison": "more effective than GST and thioredoxin",
+            "proteins_tested": 6
+          },
+          "source": {
+            "pmid": "10452611",
+            "doi": "10.1110/ps.8.8.1668",
+            "quote": "Remarkably, we found that MBP is a far more effective solubilizing agent than the other two fusion partners.",
+            "quote_source": "primary",
+            "section": "title and abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": "solubility_partner",
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose MBP",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ],
       "uniprot_import": {
@@ -35131,9 +35811,13 @@
             "agent": "add-part"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "the design that uses this loop",
+          "last_checked": "2026-12-22",
+          "comment": "The abstract speaks of \"a natural microRNA primary transcript\" without naming miR-30 or its loop; the link to this part needs the paywalled full text."
         }
       ]
     },
@@ -35431,7 +36115,7 @@
           "source": {
             "pmid": "3502707",
             "doi": "10.1128/JVI.61.5.1639-1646.1987",
-            "quote": "However, inclusion of a portion of the gag region from Moloney murine leukemia virus markedly increases the titer of virus derived from these vectors. We determined that this effect was due to more efficient packaging of the vector RNA into particles and did not depend on protein synthesis from the gag region. We conclude that the retrovirus packaging signal extends into the gag region.",
+            "quote": "We determined that this effect was due to more efficient packaging of the vector RNA into particles and did not depend on protein synthesis from the gag region.",
             "quote_source": "primary",
             "section": "Abstract"
           },
@@ -35441,9 +36125,12 @@
             "agent": "add-part"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to include the part in a vector",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "mature_peptide",
@@ -35456,7 +36143,8 @@
           "ontology": {},
           "source": {
             "url": "https://www.ncbi.nlm.nih.gov/nuccore/J02255",
-            "quote_source": "primary"
+            "quote_source": "primary",
+            "quote": "mat_peptide 624..1013 /product=\"protein p15\""
           },
           "provenance": {
             "method": "ai-extraction",
@@ -35464,9 +36152,12 @@
             "agent": "add-part"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "says which gag codons the part holds",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "boundary",
@@ -36818,7 +37509,7 @@
       "functional_claims": [
         {
           "id": "mechanism",
-          "type": "mechanism",
+          "type": "antibody_recognition",
           "label": "The EQKLISEEDL peptide is specifically recognized by the 9E10 monoclonal antibody (anti-c-Myc), enabling immunodetection and immunoprecipitation of Myc-tagged recombinant fusion proteins.",
           "value": {
             "mechanism": "epitope-antibody recognition",
@@ -36842,10 +37533,15 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which antibody and which assay work",
+          "last_checked": "2026-12-22",
+          "superseded_by": "mechanism__v2",
+          "comment": "superseded by mechanism__v2: The paper does not map the epitope to the 10-mer and tests no tagged fusion proteins; PMID 11739900 (in the references) does map it. Quote copied by eye from a scanned page."
         },
         {
           "id": "epitope_core",
@@ -36961,7 +37657,7 @@
             "pmid": "3915782",
             "doi": "10.1128/mcb.5.12.3610-3616.1985",
             "quote": "Isolation of monoclonal antibodies specific for human c-myc proto-oncogene product",
-            "quote_source": "primary",
+            "quote_source": "catalog-doc",
             "section": "Abstract"
           },
           "provenance": {
@@ -36969,10 +37665,14 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
+          "confidence": "low",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "would tell where the tag can be used",
+          "last_checked": "2026-12-22",
+          "comment": "The cited paper makes antibodies against c-Myc and says nothing on epitope tagging, expression hosts or fusion position; PMID 31992583 (in the references) reports that 9E10 detection depends strongly on N- or C-terminal position and on neighbouring residues."
         },
         {
           "id": "epitope_core__v2",
@@ -37034,6 +37734,37 @@
           "supersedes": "context_dependence",
           "usefulness": "high",
           "usefulness_rationale": "failure mode with a named alternative reagent",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "mechanism__v2",
+          "type": "antibody_recognition",
+          "label": "The 9E10 antibody was raised against a human c-Myc peptide (residues 408-439) that contains EQKLISEEDL; in that study it detected c-Myc on immunoblots but did not immunoprecipitate it.",
+          "value": {
+            "antibody": "Myc1-9E10",
+            "immunogen": "human c-Myc residues 408-439",
+            "immunoblot": true,
+            "immunoprecipitation_of_native_c-Myc": false
+          },
+          "source": {
+            "pmid": "3915782",
+            "doi": "10.1128/mcb.5.12.3610-3616.1985",
+            "quote": "The peptide G-specific MAb Myc1-9E10 does not immunoprecipitate any component from Colo 320 HSR cell extracts.",
+            "quote_source": "primary",
+            "section": "Title/Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "medium",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "mechanism",
+          "usefulness": "high",
+          "usefulness_rationale": "which antibody and which assay work",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -37783,7 +38514,7 @@
         },
         {
           "id": "heat_induced_chaperone",
-          "type": "function",
+          "type": "biophysics",
           "label": "Above 45 degrees C NusA forms high-molecular-weight oligomers via its C-terminal AR domain and acquires holdase/chaperone activity",
           "value": {
             "function": "heat-induced holdase/chaperone",
@@ -37794,7 +38525,7 @@
           "source": {
             "pmid": "23907089",
             "doi": "10.1038/srep02347",
-            "quote": "NusA: heat-induced oligomerization and chaperone activity",
+            "quote": "This temperature-dependent transformation commenced at temperatures as low as 45\u00b0C, and almost all NusA molecules were detected in a soluble oligomeric state after heat treatment at 55\u00b0C for 60 min ( Fig. 1a ).",
             "quote_source": "primary",
             "section": "title and abstract"
           },
@@ -37804,9 +38535,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "low",
+          "usefulness_rationale": "little bearing on use as a fusion tag",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "purification_design",
@@ -37833,9 +38567,14 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "a worked purification scheme",
+          "last_checked": "2026-12-22",
+          "superseded_by": "purification_design__v2",
+          "comment": "superseded by purification_design__v2: The value says \"optional on-column cleavage\"; the protocol cleaves the eluate after buffer exchange."
         },
         {
           "id": "domain_architecture",
@@ -37871,6 +38610,40 @@
           "usefulness_rationale": "domain layout seldom guides use as a tag",
           "last_checked": "2026-12-22",
           "comment": "The source is a review, and its full text was not reachable."
+        },
+        {
+          "id": "purification_design__v2",
+          "type": "application",
+          "label": "NusA-His6 fusions can be purified by two IMAC steps: capture through His6, imidazole removal and cleavage with a His-tagged protease, then a second IMAC that keeps the tag and protease while the target flows through.",
+          "value": {
+            "purification_strategy": "two-step IMAC",
+            "tag_design": "NusA-His6 double-tagged",
+            "steps": [
+              "IMAC capture via His6",
+              "buffer exchange and cleavage with a His-tagged protease",
+              "second IMAC, target in the flow-through"
+            ]
+          },
+          "source": {
+            "pmid": "17406446",
+            "doi": "10.1038/nprot.2006.289",
+            "quote": "The eluate resulting from the first IMAC is buffer-exchanged to remove the imidazole and to achieve optimal conditions for the enzymatic cleavage performed by a His-tagged recombinant protease.",
+            "quote_source": "primary",
+            "section": "title and abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "purification_design",
+          "usefulness": "medium",
+          "usefulness_rationale": "a worked purification scheme",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ],
       "uniprot_import": {
@@ -38484,9 +39257,12 @@
             "date": "2026-12-10"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "defines the inverted repeat the end must keep",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "three_prime_requirements",
@@ -38510,9 +39286,12 @@
             "date": "2026-12-10"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how much of the end to keep",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -38614,9 +39393,12 @@
             "date": "2026-12-10"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "defines the inverted repeat the end must keep",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "cis_requirements",
@@ -38906,10 +39688,48 @@
             "from": "pairwise alignment of the retired p15A_ori record, GenBank V00309, X06402 and X06403, and the p15A copies of current vectors to the part",
             "agent": "ai-assistant"
           },
-          "confidence": "low",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "resolves a base that maps disagree on",
+          "last_checked": "2026-12-22",
+          "superseded_by": "sequence_variant__v2",
+          "comment": "superseded by sequence_variant__v2: Position 695 is the V00309 number only; the label also recounts a retired catalog record, which part text should not do. The pSU form and \"current vectors\" cannot be checked from the cited record."
+        },
+        {
+          "id": "sequence_variant__v2",
+          "type": "sequence_variant",
+          "label": "Base 69 is C in the p15A, pACYC177 and pACYC184 deposits. V00309 flags a conflict at 661-663 (base 102 of the part), where another reading is one base shorter.",
+          "value": {
+            "position_69": "C",
+            "deposits": {
+              "V00309": "695 (G on the top strand)",
+              "X06402": "1260 (G on the top strand)",
+              "X06403": "916 (C on the top strand)"
+            },
+            "conflict": "V00309 661..663, replace \"ag\""
+          },
+          "ontology": {},
+          "source": {
+            "url": "https://www.ncbi.nlm.nih.gov/nuccore/V00309",
+            "quote": "misc_difference 661..663 /note=\"conflict\" /citation=[1] /replace=\"ag\"",
+            "quote_source": "primary"
+          },
+          "provenance": {
+            "method": "bioinformatic-alignment",
+            "from": "pairwise alignment of the retired p15A_ori record, GenBank V00309, X06402 and X06403, and the p15A copies of current vectors to the part",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "sequence_variant",
+          "usefulness": "medium",
+          "usefulness_rationale": "resolves a base that maps disagree on",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -39390,7 +40210,7 @@
       "functional_claims": [
         {
           "id": "function",
-          "type": "function",
+          "type": "selection_marker",
           "label": "Confers puromycin resistance by N-acetylation (puromycin N-acetyltransferase).",
           "value": {
             "function": "antibiotic resistance",
@@ -39398,9 +40218,9 @@
           },
           "ontology": {},
           "source": {
-            "pmid": "2676728",
-            "quote": "PuroR is the Streptomyces alboniger puromycin N-acetyltransferase (PAC), a 199-aa GNAT-family enzyme that inactivates puromycin by N-acetylation and serves as a dominant selectable marker.",
-            "quote_source": "catalog-doc"
+            "quote_source": "primary",
+            "pmid": "3714487",
+            "quote": "Moreover, the puromycin N-acetyl transferase gene has been used as a dominant marker for the selection of transformed mammalian cells able to grow in the presence of the antibiotic."
           },
           "provenance": {
             "method": "transcribed-from-doc",
@@ -39408,9 +40228,13 @@
             "agent": "ai-assistant"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the selectable phenotype",
+          "last_checked": "2026-12-22",
+          "comment": "The cited paper identifies the gene product as puromycin N-acetyltransferase but its abstract does not state resistance; PMID 3714487, already in the references, does."
         }
       ],
       "uniprot_import": {
@@ -41133,8 +41957,8 @@
           "source": {
             "pmid": "2984205",
             "doi": "10.1074/jbc.260.7.4468",
-            "quote": "The phi80 and P22 attachment sites: primary structure and interaction with Escherichia coli integration host factor \u2014 phi80 attP has a 17 bp common core and a single IHF site in the P arm analogous to lambda H2.",
-            "quote_source": "catalog-doc",
+            "quote": "IHF binds to a site to the left of the common core in the phi 80 and P22 phage att sites (attP) and to a site to the right of the core in P22 attP and attB (the bacterial att site).",
+            "quote_source": "primary",
             "section": "Title/Abstract"
           },
           "provenance": {
@@ -41143,9 +41967,13 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "recombinase and host factor",
+          "last_checked": "2026-12-22",
+          "comment": "The abstract shows IHF binding and the 17-bp core; it does not test phi80 Int or recombination, and the role of IHF is inferred from conservation."
         },
         {
           "id": "sequence_feature",
@@ -41195,8 +42023,8 @@
           "source": {
             "pmid": "11591683",
             "doi": "10.1128/JB.183.21.6384-6393.2001",
-            "quote": "Conditional-replication, integration, excision, and retrieval plasmid-host systems for gene structure-function studies of bacteria \u2014 CRIM plasmids using lambda and phi80 attP for chromosomal integration in E. coli.",
-            "quote_source": "catalog-doc",
+            "quote": "Plasmids carrying a longer att \u03c680 site (such as pAH153 and pAH162) integrated efficiently",
+            "quote_source": "primary",
             "section": "Title/Abstract"
           },
           "provenance": {
@@ -41204,10 +42032,13 @@
             "from": "primary",
             "agent": "annotate-part-workflow"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "shows this long form is the one that works",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "application",
@@ -46020,8 +46851,8 @@
           "ontology": {},
           "source": {
             "pmid": "6337371",
-            "quote": "Ptac is a synthetic sigma70 promoter combining the trp -35 with the lacUV5 -10 and operator, giving a strong, LacI/IPTG-inducible promoter for E. coli expression.",
-            "quote_source": "catalog-doc"
+            "quote": "Both hybrid promoters can be repressed by the lac repressor and both can be derepressed with isopropyl beta-D-thiogalactoside.",
+            "quote_source": "primary"
           },
           "provenance": {
             "method": "transcribed-from-doc",
@@ -46029,9 +46860,12 @@
             "agent": "ai-assistant"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "inducer, repressor and strength",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -46663,8 +47497,8 @@
           "ontology": {},
           "source": {
             "pmid": "3069586",
-            "quote": "Ptrc is the 30-bp core of the trc promoter, a synthetic trp/lac hybrid with perfect-consensus -35 and -10 boxes separated by a consensus-optimal 17-bp spacer.",
-            "quote_source": "catalog-doc"
+            "quote": "Based on pKK233-2 [Amann and Brosius, Gene 40 (1985) 183-190], the vectors carry a strong hybrid trp/lac promoter, the lacZ ribosome-binding site (RBS), the multiple cloning site of pUC18 and the rrnB transcription terminators.",
+            "quote_source": "primary"
           },
           "provenance": {
             "method": "transcribed-from-doc",
@@ -46672,9 +47506,13 @@
             "agent": "ai-assistant"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "tells the user the core is not inducible by itself",
+          "last_checked": "2026-12-22",
+          "comment": "The paper describes the whole lac-repressed promoter of the pTrc vectors; that this 30-bp core is constitutive follows from its lacking an operator and was not measured."
         }
       ]
     },
@@ -49713,7 +50551,7 @@
       "functional_claims": [
         {
           "id": "composition",
-          "type": "function",
+          "type": "mechanism",
           "label": "RiboJ is the sTRSV hammerhead ribozyme with a 23-nt hairpin immediately downstream; the ribozyme cleaves the mRNA at a defined residue, removing the promoter-derived 5' leader.",
           "value": {
             "components": [
@@ -49726,7 +50564,7 @@
           "source": {
             "pmid": "23034349",
             "doi": "10.1038/nbt.2401",
-            "quote": "RiboJ comprises the sTRSV- ribozyme[26] with an additional 23-nt hairpin[18] immediately downstream to help expose the RBS[19]. We define the insulator part RiboJ as being the DNA sequence containing both the ribozyme and hairpin. sTRSV autocatalytically cleaved the mRNA at a defined residue, which had the effect of cleaving extraneous RNA leaders that arose from transcription from promoters with different start sites",
+            "quote": "RiboJ comprises the sTRSV- ribozyme 26 with an additional 23-nt hairpin 18 immediately downstream to help expose the RBS 19 .",
             "quote_source": "primary",
             "section": "Results"
           },
@@ -49736,13 +50574,16 @@
             "agent": "add-part"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "what the part is made of and does",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "insulation",
-          "type": "function",
+          "type": "application",
           "label": "With RiboJ between promoter and gene, the CI-GFP:GFP expression ratio became nearly promoter-independent (pTAC 2.6 to 1.1, pBAD 0.3 to 1.2).",
           "value": {
             "ratio_without": {
@@ -49758,7 +50599,7 @@
           "source": {
             "pmid": "23034349",
             "doi": "10.1038/nbt.2401",
-            "quote": "For each promoter, RiboJ collapsed these ratios to a single promoter-independent curve (Fig. 3b). The ratio generated by pTAC decreased from 2.6 to 1.1 and the ratio from pBAD increased from 0.3 to 1.2.",
+            "quote": "The ratio generated by pTAC decreased from 2.6 to 1.1 and the ratio from pBAD increased from 0.3 to 1.2.",
             "quote_source": "primary",
             "figure": "Fig 3b"
           },
@@ -49768,9 +50609,12 @@
             "agent": "add-part"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the size of the insulating effect",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "cleavage_needed",
@@ -49793,9 +50637,12 @@
             "agent": "add-part"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "do not mutate the catalytic core",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -50310,7 +51157,7 @@
         },
         {
           "id": "strength_class",
-          "type": "strength_class",
+          "type": "termination_efficiency",
           "label": "Strong terminator: Cambray et al. 2013 measured 97.3% termination for T1 in its native context (a 91 bp window holding this part) and 74.3% for its 31 bp hairpin and U-tract alone.",
           "value": {
             "strength": "strong",
@@ -50322,9 +51169,10 @@
           "source": {
             "pmid": "23511967",
             "doi": "10.1093/nar/gkt163",
-            "quote": "rrnB T1 measured at greater than 97% termination efficiency in a systematic measurement of intrinsic terminators in E. coli",
+            "quote": "rrnB T1 | 776 | NC_000913.2 | 4169764..4169854 | 25 | GGGAACTGCCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTG | 1 | 97.27",
             "quote_source": "primary",
-            "section": "systematic terminator measurement"
+            "section": "systematic terminator measurement",
+            "table": "Supplementary Table 1"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -50332,9 +51180,12 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "measured efficiency of the part",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "factor_enhancement",
@@ -50383,9 +51234,14 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "says the part works alone in E. coli",
+          "last_checked": "2026-12-22",
+          "superseded_by": "host_range__v2",
+          "comment": "superseded by host_range__v2: The paper does not mention sigma-70; the stored quote is not in the abstract."
         },
         {
           "id": "phage_rnap_termination",
@@ -50401,7 +51257,7 @@
           "source": {
             "pmid": "15615852",
             "doi": "10.1073/pnas.0406581101",
-            "quote": "the conserved sequence TATCTGTT causes sequential conformational changes in T7 RNA polymerase, operating independently of the RNA hairpin",
+            "quote": "The t1 terminator of the rrn B operon has both classes of termination signal for phage T7 and SP6 RNA polymerases ( 1 , 5 ).",
             "quote_source": "primary"
           },
           "provenance": {
@@ -50410,9 +51266,43 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the part also stops T7 and SP6 transcription",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "host_range__v2",
+          "type": "host_range",
+          "label": "Works as an efficient terminator on its own in E. coli (in vivo galK reporter assay); translation reading through it sharply lowers its efficiency.",
+          "value": {
+            "host": "Escherichia coli",
+            "standalone": true,
+            "assay": "galK reporter, in vivo",
+            "reduced_by": "readthrough translation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1718749",
+            "doi": "10.1111/j.1432-1033.1991.tb16326.x",
+            "quote": "(a) T1 and T2 are both efficient terminators in isolated forms.",
+            "quote_source": "primary"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "high",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": "host_range",
+          "usefulness": "medium",
+          "usefulness_rationale": "says the part works alone in E. coli",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -50658,7 +51548,7 @@
         },
         {
           "id": "strength_class",
-          "type": "strength_class",
+          "type": "termination_efficiency",
           "label": "Strong terminator: the T1 component alone terminates host RNA polymerase at >97% efficiency, above the >95% strong-terminator threshold; the tandem T1+T2 arrangement provides additional read-through insulation.",
           "value": {
             "strength": "strong",
@@ -50679,14 +51569,19 @@
             "from": "primary",
             "agent": "annotate-part-workflow"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "measured efficiency of the part",
+          "last_checked": "2026-12-22",
+          "superseded_by": "strength_class__v2",
+          "comment": "superseded by strength_class__v2: The >97 % figure is for a T1 sequence that differs from the T1 in this part by one base; the added insulation from T2 and the \">95 % threshold\" are not in the paper."
         },
         {
           "id": "tandem_unit",
-          "type": "mechanism",
+          "type": "caveat",
           "label": "T1 and T2 act as a tandem terminator cluster (one functional unit): both terminators are read through together only by phage lambda N and Q antiterminators, demonstrating they function as a coupled T1-T2 cluster.",
           "value": {
             "architecture": "tandem T1-T2 cluster",
@@ -50707,9 +51602,14 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "warns that antiterminated polymerase reads through",
+          "last_checked": "2026-12-22",
+          "superseded_by": "tandem_unit__v2",
+          "comment": "superseded by tandem_unit__v2: The paper did not test whether T1 and T2 act as one coupled unit."
         },
         {
           "id": "host_range",
@@ -50732,10 +51632,111 @@
             "from": "primary",
             "agent": "annotate-part-workflow"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "host in which the double terminator works",
+          "last_checked": "2026-12-22",
+          "superseded_by": "host_range__v2",
+          "comment": "superseded by host_range__v2: The T7/SP6 half is not in this paper; it comes from PMID 15615852, already cited by this part."
+        },
+        {
+          "id": "host_range__v2",
+          "type": "host_range",
+          "label": "The rrnB T1 and T2 terminators are each efficient in E. coli in vivo (galK reporter assay); translation reading through them sharply lowers their efficiency.",
+          "value": {
+            "host": "Escherichia coli",
+            "assay": "galK reporter, in vivo",
+            "reduced_by": "readthrough translation"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1718749",
+            "doi": "10.1111/j.1432-1033.1991.tb16326.x",
+            "quote": "(a) T1 and T2 are both efficient terminators in isolated forms.",
+            "quote_source": "primary"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "host_range",
+          "usefulness": "medium",
+          "usefulness_rationale": "host in which the double terminator works",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "strength_class__v2",
+          "type": "termination_efficiency",
+          "label": "Its T1 copy has the rrnA T1 sequence (CGG, not CGA, in the hairpin loop region); Cambray et al. 2013 measured 96.4 % termination for rrnA T1 in its native context (97.3 % for rrnB T1). The tandem T1-T2 was not measured there.",
+          "value": {
+            "strength": "strong",
+            "termination_efficiency_pct": 96.4,
+            "basis": "rrnA T1, same sequence as the T1 copy of this part",
+            "tandem_measured": false
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23511967",
+            "doi": "10.1093/nar/gkt163",
+            "quote": "rrnA T1 | 777 | NC_000913.2 | 4038644..4038734 | NA | GGGAACTGCCAGGCATCAAATAAAACGAAAGGCTCAGTCGGAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTG | 1 | 96.43",
+            "quote_source": "primary",
+            "section": "systematic terminator measurement",
+            "table": "Supplementary Table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "medium",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "strength_class",
+          "usefulness": "high",
+          "usefulness_rationale": "measured efficiency of the part",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "tandem_unit__v2",
+          "type": "caveat",
+          "label": "Not a superterminator: RNA polymerase modified by phage lambda N or Q reads through T1-T2 quite efficiently, whereas the antitermination of the rrn leader does not overcome it.",
+          "value": {
+            "read_through_by": [
+              "lambda N",
+              "lambda Q"
+            ],
+            "not_read_through_by": "rrn leader antitermination"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1719220",
+            "doi": "10.1016/0022-2836(91)90737-q",
+            "quote": "Measurement of downstream gene expression shows that RNA polymerase modified by either N or Q reads through the T1-T2 terminators quite efficiently.",
+            "quote_source": "primary",
+            "section": "Title/Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-workflow"
+          },
+          "confidence": "high",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "tandem_unit",
+          "usefulness": "high",
+          "usefulness_rationale": "warns that antiterminated polymerase reads through",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -51051,10 +52052,13 @@
             "from": "primary",
             "agent": "ai-assistant"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "orientation rule for placing the part",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "minimal_form",
@@ -51068,7 +52072,7 @@
           "source": {
             "pmid": "23511967",
             "doi": "10.1093/nar/gkt163",
-            "quote": "Such elements within extended terminators seem likely to function sequentially, as indicated by the lower measured TEs of the minimal rnpBT1, rrnB, rrnD and tonB terminators relative to their extended counterparts (Figure 4A and C).",
+            "quote": "Such elements within extended terminators seem likely to function sequentially, as indicated by the lower measured TEs of the minimal rnpBT1 , rrnB , rrnD and tonB terminators relative to their extended counterparts ( Figure 4 A and C).",
             "quote_source": "primary",
             "figure": "Fig 4A, 4C"
           },
@@ -51077,10 +52081,13 @@
             "from": "primary",
             "agent": "ai-assistant"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "warns that the short form may leak",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -51290,10 +52297,14 @@
             "from": "pairwise alignment to GenBank J01784 and J01749 + PMID 6294468 abstract",
             "agent": "ai-assistant"
           },
-          "confidence": "low",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "defines what the part contains",
+          "last_checked": "2026-12-22",
+          "comment": "The start is said to be at the same distance as ColE1's -35, but the hexamer is 34 bp upstream of the RNA II 5' end here (J01784 121 to 155) and 36 bp in the catalog's own ColE1 part; the part also differs from J01784 at five bases (232, 236, 245, 250, 307), which the label does not say."
         }
       ]
     },
@@ -52325,7 +53336,7 @@
           "value": {
             "application": "gene trap / promoterless selection after targeted integration"
           },
-          "confidence": "low",
+          "confidence": "medium",
           "source": {
             "pmid": "19680244",
             "doi": "10.1038/nbt.1562",
@@ -52333,14 +53344,17 @@
             "quote": "Two constructs with identical short homology arms were used to target the AAVS1 locus: (i) A gene trap vector for the PPP1R12C promoter containing a splice acceptor- 2A-puromycin selection cassette.",
             "quote_source": "primary"
           },
-          "cross_checked": false,
-          "analysis_status": "pending",
+          "cross_checked": true,
+          "analysis_status": "verified",
           "provenance": {
             "method": "ai-extraction",
             "from": "full-text",
             "agent": "annotate-part",
             "date": "2026-12-10"
-          }
+          },
+          "usefulness": "medium",
+          "usefulness_rationale": "the use of a splice acceptor in gene traps",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -52503,7 +53517,7 @@
           "source": {
             "pmid": "25830891",
             "doi": "10.1038/nature14299",
-            "quote": "Here, we characterize six smaller Cas9 orthologues and show that Cas9 from Staphylococcus aureus (SaCas9) can edit the genome with efficiencies similar to those of SpCas9, while being more than 1 kilobase shorter. We packaged SaCas9 and its single guide RNA expression cassette into a single AAV vector and targeted the cholesterol regulatory gene Pcsk9 in the mouse liver.",
+            "quote": "Here, we characterize six smaller Cas9 orthologues and show that Cas9 from Staphylococcus aureus (SaCas9) can edit the genome with efficiencies similar to those of SpCas9, while being more than 1 kilobase shorter.",
             "quote_source": "primary",
             "section": "Abstract"
           },
@@ -52514,9 +53528,12 @@
             "date": "2026-12-10"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose SaCas9",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "pam",
@@ -52529,7 +53546,7 @@
           "source": {
             "pmid": "25830891",
             "doi": "10.1038/nature14299",
-            "quote": "We therefore tested the base preference for this position and determined that although SaCas9 cleaves genomic targets most efficiently with NNGRRT, all NNGRR PAMs can be cleaved and should be considered as potential targets, especially in the context of off-target evaluations",
+            "quote": "We therefore tested the base preference for this position and determined that although SaCas9 cleaves genomic targets most efficiently with NNGRRT, all NNGRR PAMs can be cleaved and should be considered as potential targets",
             "quote_source": "primary",
             "section": "Results",
             "figure": "Fig. 2d"
@@ -52541,9 +53558,12 @@
             "date": "2026-12-10"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "target choice",
+          "last_checked": "2026-12-22"
         }
       ],
       "uniprot_import": {
@@ -55450,8 +56470,8 @@
           "source": {
             "pmid": "31052154",
             "doi": "10.3390/ijms20092129",
-            "quote": "Review of SpyCatcher/SpyTag applications (OMVs, VLPs, hydrogels, imaging)",
-            "quote_source": "catalog-doc",
+            "quote": "Another frequently used application for the SpyCatcher-SpyTag system is the decoration of protein hydrogels ( Figure 2 B).",
+            "quote_source": "primary",
             "section": "Review"
           },
           "provenance": {
@@ -55460,9 +56480,13 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "list of demonstrated uses",
+          "last_checked": "2026-12-22",
+          "comment": "The source is a review, not the primary reports."
         },
         {
           "id": "host_range__v2",
@@ -55914,8 +56938,8 @@
           "source": {
             "pmid": "31052154",
             "doi": "10.3390/ijms20092129",
-            "quote": "broad applications (OMVs, VLPs, hydrogels, microscopy)",
-            "quote_source": "catalog-doc",
+            "quote": "Another frequently used application for the SpyCatcher-SpyTag system is the decoration of protein hydrogels ( Figure 2 B).",
+            "quote_source": "primary",
             "section": "Review"
           },
           "provenance": {
@@ -55924,9 +56948,13 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "list of demonstrated uses",
+          "last_checked": "2026-12-22",
+          "comment": "The source is a review, not the primary reports."
         },
         {
           "id": "sequence_variant__v2",
@@ -56060,7 +57088,7 @@
           "source": {
             "pmid": "29024296",
             "doi": "10.1002/anie.201707623",
-            "quote": "we confirmed the role of the putative reactive residues: single mutation in SpyTag002 (DA) or SpyCatcher002 (EQ) abolished reaction ... following second-order kinetics ... Loss of water upon SpyTag002/SpyCatcher002 reaction was confirmed by mass spectrometry",
+            "quote": "Upon characterizing the SpyTag002/SpyCatcher002 reaction, we confirmed the role of the putative reactive residues: single mutation in SpyTag002 (DA) or SpyCatcher002 (EQ) abolished reaction (Figure 3 a).",
             "quote_source": "primary",
             "section": "Characterization of spontaneous amidation between SpyCatcher002 and SpyTag002"
           },
@@ -56070,9 +57098,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "partner and irreversibility",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "induction_kinetics",
@@ -56104,9 +57135,14 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "rate constant for planning a reaction",
+          "last_checked": "2026-12-22",
+          "superseded_by": "induction_kinetics__v2",
+          "comment": "superseded by induction_kinetics__v2: The label is right; one number in the value is ten times too low."
         },
         {
           "id": "conditions",
@@ -56121,7 +57157,7 @@
           "source": {
             "pmid": "29024296",
             "doi": "10.1002/anie.201707623",
-            "quote": "SpyTag002 and SpyCatcher002 reacted under a wide range of pH and temperature conditions ... Reaction was relatively independent of buffer salts, tolerating common non-ionic detergents and over 3 urea. SpyCatcher002 reacted to 99 % completion with a small excess of SpyTag002-MBP. Conversely, SpyTag002-MBP reacted to 97 % completion with an excess of SpyCatcher002",
+            "quote": "SpyTag002 and SpyCatcher002 reacted under a wide range of pH (Figure 3 b) and temperature (Figure 3 c) conditions, following second\u2010order kinetics (Figure S3 b). Reaction was relatively independent of buffer salts (Figure S3 c), tolerating common non\u2010ionic detergents (Figure S3 d) and over 3 m urea (Figure S3 e).",
             "quote_source": "primary",
             "section": "Characterization of spontaneous amidation between SpyCatcher002 and SpyTag002"
           },
@@ -56131,9 +57167,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "buffer and temperature tolerance",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "placement",
@@ -56148,7 +57187,7 @@
           "source": {
             "pmid": "29024296",
             "doi": "10.1002/anie.201707623",
-            "quote": "SpyTag002 reacted efficiently when fused either to the N terminus as SpyTag002-MBP or to the C terminus as AffiEGFR-SpyTag002",
+            "quote": "Similarly, SpyTag002 reacted efficiently when fused either to the N terminus as SpyTag002\u2010MBP (Figure 3 ) or to the C terminus as AffiEGFR\u2010SpyTag002 (Figure S6 b).",
             "quote_source": "primary",
             "section": "Results"
           },
@@ -56158,9 +57197,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which terminus can carry the tag",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "binding_affinity",
@@ -56178,7 +57220,7 @@
           "source": {
             "pmid": "30988307",
             "doi": "10.1038/s41467-019-09678-w",
-            "quote": "we used isothermal titration calorimetry (ITC) to measure the dissociation constant for SpyDock's interaction with SpyTag-MBP or SpyTag002-MBP. Both proteins bound with 1:1 stoichiometry. SpyTag002-MBP (Kd = 0.073 \u03bcM) bound ~10-fold tighter than SpyTag-MBP (Kd = 0.75 \u03bcM)",
+            "quote": "Both proteins bound with 1:1 stoichiometry. SpyTag002-MBP ( K d  = 0.073 \u03bcM) bound ~10-fold tighter than SpyTag-MBP ( K d  = 0.75 \u03bcM), consistent with the improved properties of the second-generation Tag/Catcher technology 23 .",
             "quote_source": "primary",
             "section": "Results (SpyDock binding)"
           },
@@ -56188,9 +57230,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "affinity for the purification resin",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "affinity_matrix",
@@ -56204,7 +57249,7 @@
           "source": {
             "pmid": "30988307",
             "doi": "10.1038/s41467-019-09678-w",
-            "quote": "A series of optimizations established that 2.5 M imidazole at neutral pH was efficient at eluting SpyTag from SpyDock, with lower imidazole concentrations used in the wash buffer.",
+            "quote": "However, we also validated that Spy&Go was efficient for purification of a SpyTag002-fusion 23 (Supplementary Fig.  4A ).",
             "quote_source": "primary",
             "section": "Results / Methods"
           },
@@ -56214,9 +57259,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "resin and elution",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "application",
@@ -56242,9 +57290,14 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "concrete uses of the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": "application__v2",
+          "comment": "superseded by application__v2: Affinity purification with SpyDock is not in this paper; it is in PMID 30988307."
         },
         {
           "id": "host_range",
@@ -56269,9 +57322,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "where the tag has been used",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "origin",
@@ -56286,7 +57342,7 @@
           "source": {
             "pmid": "29024296",
             "doi": "10.1002/anie.201707623",
-            "quote": "SpyTag002 has 4/13 residues that are different to those in SpyTag and an extra residue at the N-terminus.",
+            "quote": "SpyTag002 has 4/13 residues that are different to those in SpyTag and an extra residue at the N\u2010terminus.",
             "quote_source": "primary",
             "section": "Summary"
           },
@@ -56296,9 +57352,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "low",
+          "usefulness_rationale": "history of the variant",
+          "last_checked": "2026-12-22"
         },
         {
           "id": "sequence_variant",
@@ -56332,6 +57391,75 @@
           "usefulness": "high",
           "usefulness_rationale": "quantifies the gain from moving to SpyTag003",
           "last_checked": "2026-12-22"
+        },
+        {
+          "id": "induction_kinetics__v2",
+          "type": "induction_kinetics",
+          "label": "Reacts with SpyCatcher002 at 2.0e4 M-1 s-1 (25 C, pH 7.0), ~12x faster than original SpyTag/SpyCatcher",
+          "value": {
+            "rate_constant_M-1_s-1": 20000,
+            "rate_constant_sd": "0.2e4",
+            "temperature_C": 25,
+            "pH": 7,
+            "fold_over_SpyTag": 12,
+            "parent_rate_M-1_s-1": 1700,
+            "backwards_compatible_rates_M-1_s-1": {
+              "SpyTag002+SpyCatcher": 10000,
+              "SpyTag+SpyCatcher002": 5500
+            },
+            "format": "measured as SpyTag002-MBP reacting with SpyCatcher002"
+          },
+          "source": {
+            "pmid": "29024296",
+            "doi": "10.1002/anie.201707623",
+            "quote": "At 25 \u00b0C at pH 7.0, SpyTag002\u2010MBP reacted with SpyCatcher002 with a rate constant of 2.0\u00b10.2\u00d710 4 m \u22121 s \u22121 (12 times faster than SpyTag\u2010MBP reacting with SpyCatcher: 1.7\u00b10.4\u00d710 3 m \u22121 s \u22121 ). The new variants showed backwards compatibility, reacting efficiently with parental versions (SpyTag002 with SpyCatcher: 1.0\u00b10.06\u00d710 4 m \u22121 s \u22121",
+            "quote_source": "primary",
+            "section": "Results (rate constants)"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "induction_kinetics",
+          "usefulness": "high",
+          "usefulness_rationale": "rate constant for planning a reaction",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "application__v2",
+          "type": "application",
+          "label": "SpyTag002 fusions covalently label SpyCatcher002-displaying surface proteins on living bacteria for fluorescence imaging.",
+          "value": {
+            "applications": [
+              "covalent pulse-labeling and fluorescence imaging of surface proteins on living cells",
+              "irreversible protein-protein conjugation"
+            ]
+          },
+          "source": {
+            "pmid": "29024296",
+            "doi": "10.1002/anie.201707623",
+            "quote": "SpyTag002/SpyCatcher002 allowed specific covalent pulse\u2010labeling of surface proteins on living cells and represents the fastest currently available Tag/Catcher pair.",
+            "quote_source": "primary",
+            "section": "Summary"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "application",
+          "usefulness": "medium",
+          "usefulness_rationale": "concrete uses of the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -57361,10 +58489,44 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "relation between the Strep-tag forms",
+          "last_checked": "2026-12-22",
+          "superseded_by": "sequence_variant__v2",
+          "comment": "superseded by sequence_variant__v2: The original Strep-tag sequence, the \"rationally engineered\" origin and the near-pM affinity are not in the abstract; PMID 8636976 (in the references) reports that Strep-tag II was found by a peptide spot screen."
+        },
+        {
+          "id": "sequence_variant__v2",
+          "type": "sequence_variant",
+          "label": "The Twin-Strep-tag joins two Strep-tag II moieties by a short linker; avidity for tetrameric Strep-Tactin lowers the off-rate, while elution with a competitor still works.",
+          "value": {
+            "this_variant": "Strep-tag II (WSHPQFEK)",
+            "avidity_variant": "Twin-Strep-tag"
+          },
+          "source": {
+            "pmid": "24012791",
+            "doi": "10.1016/j.pep.2013.08.021",
+            "quote": "For this reason, binding characteristics were improved by development of the Twin-Strep-tag\u00ae consisting of two Strep-tag\u00aeII moieties connected by a short linker.",
+            "quote_source": "primary",
+            "section": "Title"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "sequence_variant",
+          "usefulness": "medium",
+          "usefulness_rationale": "relation between the Strep-tag forms",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },
@@ -57521,7 +58683,7 @@
         },
         {
           "id": "cleavage_specificity",
-          "type": "sequence_feature",
+          "type": "recognition_specificity",
           "label": "Ulp1 cleavage requires the conserved C-terminal Gly-Gly; single substitutions are tolerated but dual mutation of the diglycine abolishes cleavage",
           "value": {
             "determinant": "C-terminal Gly-Gly motif",
@@ -57542,13 +58704,18 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which C-terminal residues can be changed",
+          "last_checked": "2026-12-22",
+          "superseded_by": "cleavage_specificity__v2",
+          "comment": "superseded by cleavage_specificity__v2: The claim says Ulp1 requires the Gly-Gly; the paper concludes the opposite."
         },
         {
           "id": "strength",
-          "type": "strength",
+          "type": "solubility",
           "label": "In a head-to-head comparison of fusion partners, SUMO ranked among the highest for enhancing expression and solubility, comparable to NusA and ahead of MBP, GST, TRX and ubiquitin",
           "value": {
             "ranking": "highest tier (with NusA) for expression/solubility among MBP, GST, TRX, Ub, NusA, SUMO",
@@ -57567,10 +58734,15 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
-          "analysis_status": "pending",
+          "confidence": "high",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "comparison with other solubility tags",
+          "last_checked": "2026-12-22",
+          "superseded_by": "strength__v2",
+          "comment": "superseded by strength__v2: \"Comparable to NusA\" hides a clear difference in solubility for the two difficult proteins. The percentages are read by the authors from gels."
         },
         {
           "id": "host_range",
@@ -57633,6 +58805,79 @@
           "supersedes": "host_range",
           "usefulness": "low",
           "usefulness_rationale": "E. coli use is generic to fusion tags",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "cleavage_specificity__v2",
+          "type": "recognition_specificity",
+          "label": "Ulp1 cuts after the C-terminal Gly-Gly of Smt3 but does not strictly require it: single changes to small residues (Ala, Ser, Cys) are cut to varying degrees, bulky ones poorly or not at all; the double mutants tested (AA, SA, CA) were not cut with Ala at P1', but some double mutants were cut with Gly at P1'.",
+          "value": {
+            "determinant": "small residues at P2-P1, and the P1' residue",
+            "single_substitution": "small residues tolerated; bulky residues poorly or not cut",
+            "double_substitution": "AA, SA and CA not cut with Ala at P1'; AA 99.0 % and SA 44.46 % cut with Gly at P1'",
+            "structural_basis": "tapered active-site pocket of Ulp1"
+          },
+          "source": {
+            "pmid": "36293045",
+            "doi": "10.3390/ijms232012188",
+            "quote": "Our results demonstrated that Ulp1 was able to cleave Gly\u2013Gly\u2193 motif-mutated substrates, indicating that the diglycine motif is not strictly required for Ulp1 cleavage.",
+            "quote_source": "primary",
+            "section": "title and abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "cleavage_specificity",
+          "usefulness": "high",
+          "usefulness_rationale": "which C-terminal residues can be changed",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "strength__v2",
+          "type": "solubility",
+          "label": "Of six fusion partners tested with three proteins in E. coli, SUMO and NusA gave the highest expression and solubility, ahead of MBP, GST, thioredoxin and ubiquitin; fusions to NusA were more soluble than those to SUMO (eGFP 100 vs 90 %, MMP13 80 vs 40 %, GDF8 95 vs 50 %).",
+          "value": {
+            "ranking": "SUMO and NusA above MBP, GST, TRX and Ub",
+            "soluble_fraction_pct": {
+              "SUMO": {
+                "eGFP": 90,
+                "MMP13": 40,
+                "GDF8": 50
+              },
+              "NusA": {
+                "eGFP": 100,
+                "MMP13": 80,
+                "GDF8": 95
+              }
+            },
+            "protease_kinetics": "SUMO protease kcat ~25-fold higher than AcTEV protease",
+            "cleavage_product": "native N-terminus on the released passenger"
+          },
+          "source": {
+            "pmid": "16322573",
+            "doi": "10.1110/ps.051812706",
+            "quote": "The SUMO\u2010 and NUS A\u2010tags produced the highest expression levels and solubility among the fusion proteins tested.",
+            "quote_source": "primary",
+            "section": "title and abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "flagged",
+          "cross_checked": false,
+          "supersedes": "strength",
+          "usefulness": "high",
+          "usefulness_rationale": "comparison with other solubility tags",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -58652,7 +59897,7 @@
       "functional_claims": [
         {
           "id": "mechanism",
-          "type": "mechanism",
+          "type": "antibody_recognition",
           "label": "The T7 tag (MASMTGGQQMG) is recognised by anti-T7 monoclonal antibodies, enabling immunodetection (Western blot, ELISA, immunoprecipitation, immunofluorescence) of T7-tagged fusion proteins.",
           "value": {
             "mechanism": "epitope tag \u2014 anti-T7 monoclonal antibody recognition",
@@ -58676,10 +59921,14 @@
             "from": "secondary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "low",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how the tag is detected",
+          "last_checked": "2026-12-22",
+          "comment": "The abstract does not mention the T7 tag; the claim rests on Table 1 of the review, and PMC and Europe PMC only returned a browser check instead of the text."
         },
         {
           "id": "host_range",
@@ -58704,10 +59953,15 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "a host where the tag has been used",
+          "last_checked": "2026-12-22",
+          "superseded_by": "host_range__v2",
+          "comment": "superseded by host_range__v2: E. coli detection and wider eukaryotic use are not in the abstract; the latter is only inferred by the claim itself."
         },
         {
           "id": "origin",
@@ -58801,6 +60055,37 @@
           "supersedes": "origin",
           "usefulness": "low",
           "usefulness_rationale": "history of the tag sequence",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "host_range__v2",
+          "type": "host_range",
+          "label": "Used as an N-terminal epitope tag, with a His6 tag, on fusion proteins expressed in Saccharomyces cerevisiae (YGALSET vectors).",
+          "value": {
+            "confirmed_hosts": [
+              "Saccharomyces cerevisiae"
+            ],
+            "placement": "N-terminal leader"
+          },
+          "source": {
+            "pmid": "9591127",
+            "doi": "10.2144/98245st01",
+            "quote": "Fusion proteins produced from YGALSET plasmids include a leader peptide at the N terminus that encodes both a T7 gene 10 epitope tag and a His6 affinity tag.",
+            "quote_source": "primary",
+            "section": "Title"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "host_range",
+          "usefulness": "medium",
+          "usefulness_rationale": "a host where the tag has been used",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -59092,9 +60377,9 @@
           },
           "ontology": {},
           "source": {
-            "pmid": "10956032",
-            "quote": "Engineered T7lac regulatory region: the bacteriophage T7 phi10 (class III) promoter immediately followed by a lac operator O1, giving LacI-controllable, low-basal expression from T7 RNA polymerase.",
-            "quote_source": "catalog-doc"
+            "quote_source": "primary",
+            "pmid": "1902522",
+            "quote": "Transcription can be strongly repressed by lac repressor bound to an operator centered 15 base-pairs downstream from the RNA start, but T7 RNA polymerase initiates transcription very actively from this T7lac promoter-operator combination in the absence of repressor, or in the presence of repressor plus inducer."
           },
           "provenance": {
             "method": "transcribed-from-doc",
@@ -59102,9 +60387,13 @@
             "agent": "ai-assistant"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "inducer, repressor and polymerase needed",
+          "last_checked": "2026-12-22",
+          "comment": "Wrong citation: PMID 10956032 studies T7 promoter variants and does not mention the lac operator or LacI. PMID 1902522, already in the references, supports the claim."
         }
       ]
     },
@@ -63203,14 +64492,18 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "low",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "low",
+          "usefulness_rationale": "E. coli use is generic for this tag",
+          "last_checked": "2026-12-22",
+          "comment": "No abstract exists and the chapter is paywalled; the title supports soluble production in E. coli, nothing supports the statement on other hosts."
         },
         {
           "id": "tag_removal",
-          "type": "mechanism",
+          "type": "tag_removal",
           "label": "Trx_tag can be removed from the fusion protein by site-specific proteases (thrombin or enterokinase recognition sites are commonly inserted between Trx and the passenger); downstream processing uses the retained His-tag for subtractive IMAC.",
           "value": {
             "removal_proteases": [
@@ -63231,10 +64524,14 @@
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "low",
+          "analysis_status": "sources-pending",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "protease that takes the tag off",
+          "last_checked": "2026-12-22",
+          "comment": "The abstract mentions neither thrombin, enterokinase nor a His-tag; the protocol is paywalled."
         },
         {
           "id": "solubility_partner__v2",
@@ -63639,7 +64936,7 @@
       "collections": [
         "affinity-tags"
       ],
-      "description": "Tandem affinity tag: two Strep-tag II (WSHPQFEK) units connected by a GGGSGGGSGGS flexible linker, with an N-terminal Ser-Ala. Bivalency lowers the off-rate from Strep-Tactin/Strep-Tactin XT, giving picomolar-range avidity and enabling near-irreversible capture with mild competitive (biotin/desthiobiotin) elution. Sequence confirmed 100% over 30 aa against PDB 6SOS chain R.",
+      "description": "Tandem affinity tag: two Strep-tag II (WSHPQFEK) units connected by a GGGSGGGSGGSA flexible linker, with an N-terminal Ser-Ala. Bivalency lowers the off-rate from Strep-Tactin/Strep-Tactin XT, giving picomolar-range avidity and enabling near-irreversible capture with mild competitive (biotin/desthiobiotin) elution. Sequence confirmed 100% over 30 aa against PDB 6SOS chain R.",
       "length": 30,
       "protein_length_aa": 30,
       "regulated_by": [],
@@ -63744,13 +65041,18 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to choose the tandem tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": "mechanism__v2",
+          "comment": "superseded by mechanism__v2: The linker sequence is not in the abstract; in this part's sequence the residues between the two WSHPQFEK units are GGGSGGGSGGSA, not GGGSGGGSGGS. Strep-Tactin XT is not mentioned."
         },
         {
           "id": "host_range",
-          "type": "host_range",
+          "type": "application",
           "label": "Functions as a portable affinity/detection tag independent of expression host; demonstrated for proteins secreted into mammalian cell-culture supernatants and broadly used across prokaryotic and eukaryotic systems.",
           "value": {
             "host_range": "host-independent",
@@ -63772,10 +65074,15 @@
             "from": "secondary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "high",
-          "analysis_status": "pending",
+          "confidence": "medium",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "says when the tandem tag helps",
+          "last_checked": "2026-12-22",
+          "superseded_by": "host_range__v2",
+          "comment": "superseded by host_range__v2: Host independence and broad prokaryotic and eukaryotic use are not in the abstract."
         },
         {
           "id": "strength_affinity",
@@ -63811,10 +65118,10 @@
         {
           "id": "sequence_variant",
           "type": "sequence_variant",
-          "label": "Distinct from a patent-filing variant of identical length (30 aa) that encodes SAWSHPQFEKGGGSGGGSGGGSWSHPQFEK (GGGS x3 linker, no Ser-Ala before the second unit). This record is the canonical product sequence SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK (GGGSGGGSGGS linker).",
+          "label": "Distinct from a patent-filing variant of identical length (30 aa) that encodes SAWSHPQFEKGGGSGGGSGGGSWSHPQFEK (GGGS x3 linker, no Ser-Ala before the second unit). This record is the canonical product sequence SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK (GGGSGGGSGGSA linker).",
           "value": {
             "this_sequence": "SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK",
-            "this_linker": "GGGSGGGSGGS",
+            "this_linker": "GGGSGGGSGGSA",
             "variant_sequence": "SAWSHPQFEKGGGSGGGSGGGSWSHPQFEK",
             "variant_linker": "GGGSGGGSGGGS",
             "variant_source": "patent sequences YCW61670.1 / YCV17326.1"
@@ -63868,6 +65175,66 @@
           "supersedes": "strength_affinity",
           "usefulness": "high",
           "usefulness_rationale": "decides which resin to buy",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "mechanism__v2",
+          "type": "mechanism",
+          "label": "Two Strep-tag II moieties joined by a short linker (GGGSGGGSGGSA in this part) bind tetrameric Strep-Tactin together, which lowers the off-rate; adding a competitor still elutes the protein efficiently.",
+          "value": {
+            "mechanism": "avidity_bivalent",
+            "units": 2,
+            "binding_motif": "WSHPQFEK",
+            "linker": "GGGSGGGSGGSA",
+            "partner": "Strep-Tactin (engineered streptavidin)"
+          },
+          "source": {
+            "pmid": "24012791",
+            "doi": "10.1016/j.pep.2013.08.021",
+            "quote": "The resulting avidity effect, i.e., the combined synergistic binding of two Strep-tag\u00aeII moieties to tetrameric Strep-Tactin\u00ae, reduces the off-rate for more steady binding under non-competitive conditions.",
+            "quote_source": "primary",
+            "section": "Design / Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "secondary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "mechanism",
+          "usefulness": "high",
+          "usefulness_rationale": "why to choose the tandem tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
+        },
+        {
+          "id": "host_range__v2",
+          "type": "application",
+          "label": "Suited to direct purification from large volumes of dilute extract, such as mammalian cell culture supernatants, where the faster dissociation of Strep-tag II can be limiting.",
+          "value": {
+            "application": "purification from mammalian cell culture supernatants"
+          },
+          "source": {
+            "pmid": "24012791",
+            "doi": "10.1016/j.pep.2013.08.021",
+            "quote": "Fast dissociation kinetics may be, however, limiting for using Strep-tag\u00aeII for direct purification of target proteins from large volumes of diluted extracts like mammalian cell culture supernatants or in assay formats requiring extended washing like ELISA.",
+            "quote_source": "primary",
+            "section": "Title"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "secondary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "medium",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "host_range",
+          "usefulness": "medium",
+          "usefulness_rationale": "says when the tandem tag helps",
           "last_checked": "2026-12-22",
           "superseded_by": null
         }
@@ -65047,7 +66414,7 @@
         },
         {
           "id": "portable_tag",
-          "type": "mechanism",
+          "type": "application",
           "label": "The 14-aa Pk oligopeptide (GKPIPNPLLGLDST) functions as a portable epitope tag that retains antigenicity when fused to the C-terminus of foreign recombinant proteins, enabling antibody-based detection and affinity capture.",
           "value": {
             "application": "epitope tagging / affinity capture",
@@ -65067,9 +66434,14 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
+          "analysis_status": "flagged",
           "cross_checked": false,
-          "supersedes": null
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "position and use shown for the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": "portable_tag__v2",
+          "comment": "superseded by portable_tag__v2: The abstract does not print the 14-residue sequence and does not describe detection."
         },
         {
           "id": "trypsin_resistance",
@@ -65125,6 +66497,41 @@
           "analysis_status": "pending",
           "cross_checked": false,
           "supersedes": null
+        },
+        {
+          "id": "portable_tag__v2",
+          "type": "application",
+          "label": "The 14-aa SV5 P/V oligopeptide keeps its antigenicity when attached to the C terminus of foreign proteins (SIV p27, SIV gp110 and GST), so an anti-tag monoclonal antibody can capture them on a solid matrix.",
+          "value": {
+            "application": "antibody capture",
+            "tag_length_aa": 14,
+            "position_validated": "C-terminal fusion",
+            "fusions_tested": [
+              "SIV p27",
+              "SIV gp110",
+              "GST"
+            ]
+          },
+          "source": {
+            "pmid": "1372038",
+            "doi": "10.1099/0022-1317-73-3-653",
+            "quote": "We show that a 14-amino acid oligopeptide, present in the phospho (P) and V proteins of simian virus 5 (SV5), retains its antigenicity when attached to the C terminus of three 'foreign' proteins [p27 and gp110 of simian immunodeficiency virus (SIV) and glutathione S-transferase] such that these proteins can be incorporated into SMAA complexes using a monoclonal antibody (MAb) that was originally raised against the native SV5 P and V proteins.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "sources-pending",
+          "cross_checked": false,
+          "supersedes": "portable_tag",
+          "usefulness": "high",
+          "usefulness_rationale": "position and use shown for the tag",
+          "last_checked": "2026-12-22",
+          "superseded_by": null
         }
       ]
     },

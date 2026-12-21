@@ -115,7 +115,7 @@
     },
     {
       "id": "solubility_partner",
-      "type": "function",
+      "type": "solubility",
       "label": "Acts as a solubility/chaperone partner to promote soluble expression of fused proteins",
       "value": {
         "function": "solubility_enhancement",
@@ -133,10 +133,15 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "whether the tag helps solubility",
+      "last_checked": "2026-12-22",
+      "superseded_by": "solubility_partner__v2",
+      "comment": "superseded by solubility_partner__v2: The source is a methods chapter; it gives no comparison with other tags."
     },
     {
       "id": "host_range",
@@ -162,10 +167,14 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "E. coli use is generic",
+      "last_checked": "2026-12-22",
+      "comment": "No abstract exists and the chapter is paywalled; the title names no host."
     },
     {
       "id": "oligomeric_state",
@@ -256,6 +265,35 @@
       "supersedes": "oligomeric_state",
       "usefulness": "high",
       "usefulness_rationale": "dimerisation affects fusions",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "solubility_partner__v2",
+      "type": "solubility",
+      "label": "GST can act as a chaperone that helps folding, and the fusion protein is often soluble, but which fusions stay soluble is unpredictable.",
+      "value": {
+        "effect": "often soluble fusions",
+        "caveat": "unpredictable; larger proteins with complex folding tend to accumulate in inclusion bodies"
+      },
+      "source": {
+        "pmid": "20978970",
+        "doi": "10.1007/978-1-60761-913-0_14",
+        "quote": "The use of GST as a fusion tag is desirable because it can act as a chaperone to facilitate protein folding, and frequently the fusion protein can be expressed as a soluble protein rather than in inclusion bodies.",
+        "quote_source": "primary",
+        "section": "introduction"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "solubility_partner",
+      "usefulness": "medium",
+      "usefulness_rationale": "whether the tag helps solubility",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

@@ -138,7 +138,7 @@
     },
     {
       "id": "purification_use",
-      "type": "mechanism",
+      "type": "application",
       "label": "Genetic fusion of the polyhistidine peptide to a recombinant protein permits one-step IMAC purification of the fusion product.",
       "value": {
         "application": "recombinant-protein affinity purification",
@@ -156,13 +156,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the main use of the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "purification_use__v2",
+      "comment": "superseded by purification_use__v2: \"One-step\" and fusion at either terminus are not in the abstract, which also does not give the number of histidines."
     },
     {
       "id": "host_range",
-      "type": "host_range",
+      "type": "conditions",
       "label": "Host- and organism-agnostic: as a small synthetic peptide the tag functions across expression hosts and works under both native and denaturing (e.g. 6–8 M urea / guanidine) conditions.",
       "value": {
         "host_range": "broad",
@@ -183,10 +188,14 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "use under denaturing conditions",
+      "last_checked": "2026-12-22",
+      "comment": "The abstract only lists the His-tag among the systems reviewed; hosts and denaturing conditions need the paywalled full text."
     },
     {
       "id": "sequence_variant",
@@ -250,6 +259,35 @@
       "supersedes": "sequence_variant",
       "usefulness": "medium",
       "usefulness_rationale": "length is a real choice when picking a His tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "purification_use__v2",
+      "type": "application",
+      "label": "Fusing adjacent histidines to a protein lets the fusion be purified by immobilized metal ion affinity chromatography (shown with mouse DHFR made in E. coli).",
+      "value": {
+        "application": "recombinant-protein affinity purification",
+        "method": "IMAC",
+        "demonstrated_with": "mouse dihydrofolate reductase, E. coli"
+      },
+      "source": {
+        "doi": "10.1038/nbt1188-1321",
+        "quote": "Subsequent expression in E. coli resulted in the production of hybrid proteins that could be purified by immobilized metal ion affinity chromatography, followed by removal of the histidine affinity peptide with carboxypeptidase A.",
+        "quote_source": "primary",
+        "section": "Title"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "purification_use",
+      "usefulness": "high",
+      "usefulness_rationale": "the main use of the tag",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

@@ -179,7 +179,7 @@
     },
     {
       "id": "portable_tag",
-      "type": "mechanism",
+      "type": "application",
       "label": "The 14-aa Pk oligopeptide (GKPIPNPLLGLDST) functions as a portable epitope tag that retains antigenicity when fused to the C-terminus of foreign recombinant proteins, enabling antibody-based detection and affinity capture.",
       "value": {
         "application": "epitope tagging / affinity capture",
@@ -199,9 +199,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "position and use shown for the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "portable_tag__v2",
+      "comment": "superseded by portable_tag__v2: The abstract does not print the 14-residue sequence and does not describe detection."
     },
     {
       "id": "trypsin_resistance",
@@ -257,6 +262,41 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "portable_tag__v2",
+      "type": "application",
+      "label": "The 14-aa SV5 P/V oligopeptide keeps its antigenicity when attached to the C terminus of foreign proteins (SIV p27, SIV gp110 and GST), so an anti-tag monoclonal antibody can capture them on a solid matrix.",
+      "value": {
+        "application": "antibody capture",
+        "tag_length_aa": 14,
+        "position_validated": "C-terminal fusion",
+        "fusions_tested": [
+          "SIV p27",
+          "SIV gp110",
+          "GST"
+        ]
+      },
+      "source": {
+        "pmid": "1372038",
+        "doi": "10.1099/0022-1317-73-3-653",
+        "quote": "We show that a 14-amino acid oligopeptide, present in the phospho (P) and V proteins of simian virus 5 (SV5), retains its antigenicity when attached to the C terminus of three 'foreign' proteins [p27 and gp110 of simian immunodeficiency virus (SIV) and glutathione S-transferase] such that these proteins can be incorporated into SMAA complexes using a monoclonal antibody (MAb) that was originally raised against the native SV5 P and V proteins.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "portable_tag",
+      "usefulness": "high",
+      "usefulness_rationale": "position and use shown for the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

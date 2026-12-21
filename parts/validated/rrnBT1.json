@@ -216,7 +216,7 @@
     },
     {
       "id": "strength_class",
-      "type": "strength_class",
+      "type": "termination_efficiency",
       "label": "Strong terminator: Cambray et al. 2013 measured 97.3% termination for T1 in its native context (a 91 bp window holding this part) and 74.3% for its 31 bp hairpin and U-tract alone.",
       "value": {
         "strength": "strong",
@@ -228,9 +228,10 @@
       "source": {
         "pmid": "23511967",
         "doi": "10.1093/nar/gkt163",
-        "quote": "rrnB T1 measured at greater than 97% termination efficiency in a systematic measurement of intrinsic terminators in E. coli",
+        "quote": "rrnB T1 | 776 | NC_000913.2 | 4169764..4169854 | 25 | GGGAACTGCCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTG | 1 | 97.27",
         "quote_source": "primary",
-        "section": "systematic terminator measurement"
+        "section": "systematic terminator measurement",
+        "table": "Supplementary Table 1"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -238,9 +239,12 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "measured efficiency of the part",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "factor_enhancement",
@@ -289,9 +293,14 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "says the part works alone in E. coli",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: The paper does not mention sigma-70; the stored quote is not in the abstract."
     },
     {
       "id": "phage_rnap_termination",
@@ -307,7 +316,7 @@
       "source": {
         "pmid": "15615852",
         "doi": "10.1073/pnas.0406581101",
-        "quote": "the conserved sequence TATCTGTT causes sequential conformational changes in T7 RNA polymerase, operating independently of the RNA hairpin",
+        "quote": "The t1 terminator of the rrn B operon has both classes of termination signal for phage T7 and SP6 RNA polymerases ( 1 , 5 ).",
         "quote_source": "primary"
       },
       "provenance": {
@@ -316,9 +325,43 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the part also stops T7 and SP6 transcription",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "Works as an efficient terminator on its own in E. coli (in vivo galK reporter assay); translation reading through it sharply lowers its efficiency.",
+      "value": {
+        "host": "Escherichia coli",
+        "standalone": true,
+        "assay": "galK reporter, in vivo",
+        "reduced_by": "readthrough translation"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1718749",
+        "doi": "10.1111/j.1432-1033.1991.tb16326.x",
+        "quote": "(a) T1 and T2 are both efficient terminators in isolated forms.",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": "host_range",
+      "usefulness": "medium",
+      "usefulness_rationale": "says the part works alone in E. coli",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

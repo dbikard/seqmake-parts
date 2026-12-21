@@ -103,7 +103,7 @@
   "functional_claims": [
     {
       "id": "mechanism",
-      "type": "mechanism",
+      "type": "antibody_recognition",
       "label": "The T7 tag (MASMTGGQQMG) is recognised by anti-T7 monoclonal antibodies, enabling immunodetection (Western blot, ELISA, immunoprecipitation, immunofluorescence) of T7-tagged fusion proteins.",
       "value": {
         "mechanism": "epitope tag — anti-T7 monoclonal antibody recognition",
@@ -127,10 +127,14 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how the tag is detected",
+      "last_checked": "2026-12-22",
+      "comment": "The abstract does not mention the T7 tag; the claim rests on Table 1 of the review, and PMC and Europe PMC only returned a browser check instead of the text."
     },
     {
       "id": "host_range",
@@ -155,10 +159,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "a host where the tag has been used",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: E. coli detection and wider eukaryotic use are not in the abstract; the latter is only inferred by the claim itself."
     },
     {
       "id": "origin",
@@ -252,6 +261,37 @@
       "supersedes": "origin",
       "usefulness": "low",
       "usefulness_rationale": "history of the tag sequence",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "Used as an N-terminal epitope tag, with a His6 tag, on fusion proteins expressed in Saccharomyces cerevisiae (YGALSET vectors).",
+      "value": {
+        "confirmed_hosts": [
+          "Saccharomyces cerevisiae"
+        ],
+        "placement": "N-terminal leader"
+      },
+      "source": {
+        "pmid": "9591127",
+        "doi": "10.2144/98245st01",
+        "quote": "Fusion proteins produced from YGALSET plasmids include a leader peptide at the N terminus that encodes both a T7 gene 10 epitope tag and a His6 affinity tag.",
+        "quote_source": "primary",
+        "section": "Title"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "medium",
+      "usefulness_rationale": "a host where the tag has been used",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }
