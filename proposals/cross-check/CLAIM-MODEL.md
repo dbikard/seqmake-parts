@@ -16,7 +16,7 @@ orthogonal things and depended on a human tier nobody would fill. We're dropping
 | **claim_type** | What *kind* of assertion is it? | controlled vocabulary (`schema/claim_types.json`) |
 
 `review_status` is **retired** (removed from `schema/part.schema.json`, all 273 records, the RDF
-projection, SHACL, the site, and the merge ladder — `tools/migrate_claim_model.py`). A claim instead
+projection, SHACL, the site, and the merge ladder). A claim instead
 carries `cross_checked` + `confidence` + `usefulness` + an optional `comment`, plus the verification
 **lifecycle** below. There is no expert stamp.
 
