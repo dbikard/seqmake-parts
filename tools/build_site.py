@@ -281,10 +281,11 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
           if part.get("marker") else "")
     hosts = load_hosts()
     host_lbl = ", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts)
+    n_refs = len(part.get("references", []) or [])
     meta = "".join(f"<span>{E(x)}</span>" for x in (
         tlabel(part), part.get("so_term") or "", length_lbl,
         "protein" if kind == "protein" else "dsDNA", part.get("source_accession") or "",
-        f"{len(part.get('references', []) or [])} refs") if x)
+        f"{n_refs} reference{'' if n_refs == 1 else 's'}") if x)
 
     def _names(key):
         out = []
@@ -306,6 +307,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     refs_html = (f'<div class="dsec">References</div>' + "".join(_ref_html(r) for r in refs)) if refs else ""
     uni = part.get("uniprot_import", {}).get("accession") if isinstance(part.get("uniprot_import"), dict) else None
     desc = part.get("description") or ""
+    common = common_name(part)
     cvar = cat_var(_category(part))
     return f"""<!doctype html>
 <html lang="en" data-theme="light">
@@ -324,6 +326,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     <a class="backbtn" href="../../">← Back to catalog</a>
     <div class="dtop"><span class="typechip">{E(tlabel(part))}</span>{srcbadge}</div>
     <h1 class="dt">{E(name)}{mk}</h1>
+    {f'<p class="dcommon">{E(common)}</p>' if common and common.lower() != name.lower() and common != part.get("marker") else ''}
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
     {_mol_mount(mol)}
