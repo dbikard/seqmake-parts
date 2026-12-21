@@ -13,5 +13,5 @@ Selectable marker conferring erythromycin / MLS-B resistance, widely used in Gra
 - [PMID 2163525](https://pubmed.ncbi.nlm.nih.gov/2163525/) — Tn1545 erythromycin-resistance gene sequence (origin).
 - [PMID 9187657](https://pubmed.ncbi.nlm.nih.gov/9187657/) — ErmAM solution structure; bilobal catalytic + RNA-binding domains (PDB 1YUB).
 - [PMID 11959553](https://pubmed.ncbi.nlm.nih.gov/11959553/) — Essential residues / conserved methyltransferase motifs in Erm(B).
-- [PMID 12946350](https://pubmed.ncbi.nlm.nih.gov/12946350/) — Catalytic-pocket residues of the rRNA:m6A methyltransferase ErmC' (Motif IV).
+- [PMID 12946350](https://pubmed.ncbi.nlm.nih.gov/12946350/) — Catalytic-pocket residues of the related methyltransferase ErmC' (Motif IV).
 - [PMID 7793855](https://pubmed.ncbi.nlm.nih.gov/7793855/) — Erythromycin resistance by ribosome modification (mechanism review).

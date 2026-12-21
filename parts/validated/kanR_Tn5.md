@@ -12,5 +12,5 @@ Standard kanamycin/neomycin selection marker for bacterial (and, as NPTII, eukar
 ## References
 - [PMID 6295884](https://pubmed.ncbi.nlm.nih.gov/6295884/) — Beck et al. 1982, *Gene*: Tn5 neomycin phosphotransferase gene sequence and localization (264-aa product).
 - [PMID 12628253](https://pubmed.ncbi.nlm.nih.gov/12628253/) — Nurizzo et al. 2003, *J Mol Biol*: crystal structure of APH(3')-IIa with kanamycin (PDB 1ND4); active site, acidic recognition loop 151-166, C-terminal residues 260-264.
-- [PMID 32250119](https://pubmed.ncbi.nlm.nih.gov/32250119/) — Marcos-Alcalde et al. 2020, *J Phys Chem B*: QM/MM confirmation of Asp190 as the catalytic base.
+- [PMID 32250119](https://pubmed.ncbi.nlm.nih.gov/32250119/) — Marcos-Alcalde et al. 2020, *J Phys Chem B*: QM/MM study of the related enzyme APH(3')-IIIa, whose catalytic base is Asp190.
 - UniProt [P00552](https://www.uniprot.org/uniprotkb/P00552/) (KKA2_KLEPN) — canonical record; ACT_SITE 190, Mg2+ BINDING 195/208.
