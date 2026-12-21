@@ -443,8 +443,8 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    ```bash
    python tools/check_all.py
    ```
-   It runs, independent gates concurrently (`-j` sets how many): the content / requests / link guards, JSON-schema
-   validation (`validate_parts.py`), regeneration of every generated artifact
+   It runs these, independent ones concurrently (`-j` sets how many at once): the
+   content / requests / link guards, JSON-schema validation (`validate_parts.py`), regeneration of every generated artifact
    (`build_gb.py` → `build_catalog.py` → `build_rdf.py`) with a staleness check,
    the library quality gate (`check_library.py`), the SHACL shapes (`pyshacl`),
    and the tests (`pytest`). Run any one directly
