@@ -24,6 +24,7 @@ Usage:  python tools/build_site.py  [--out site]
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import html
 import json
@@ -31,6 +32,8 @@ import re
 import shutil
 from urllib.parse import urlencode
 from pathlib import Path
+
+import markdown
 
 from build_catalog import build_molecule_json, load_hosts  # the real widget contract
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
@@ -84,16 +87,21 @@ def _src_link(s: dict) -> str:
     return a + (f" · {E(loc)}" if loc else "")
 
 
+def is_checked(c: dict) -> bool:
+    """A second agent has read the cited source for this claim, whatever it found."""
+    return bool(c.get("cross_checked")) or c.get("analysis_status") in ("verified", "flagged")
+
+
 def _status_badge(c: dict) -> str:
     """The verification-lifecycle marker (CLAIM-MODEL.md)."""
     st = c.get("analysis_status")
     if c.get("cross_checked") or st == "verified":
-        return '<span class="cbadge cc" title="independently verified against the cited source">✓ verified</span>'
+        return '<span class="cbadge cc" title="A second agent read the cited source and found it supports this">✓ checked against the source</span>'
     if st == "flagged":
-        return '<span class="cbadge fl" title="source read; partially supported / downgraded / superseded">⚑ flagged</span>'
+        return '<span class="cbadge fl" title="A second agent read the cited source: it supports this only in part, or has been superseded">⚑ partly supported</span>'
     if st == "sources-pending":
-        return '<span class="cbadge sp" title="primary source not yet reachable — a request is filed">⏳ source pending</span>'
-    return '<span class="cbadge pd" title="authored; not yet independently cross-checked">• unverified</span>'
+        return '<span class="cbadge sp" title="The cited source could not be read yet">source not read yet</span>'
+    return '<span class="cbadge pd" title="No second agent has checked this against the cited source yet">not checked yet</span>'
 
 
 def _claim_html(c: dict) -> str:
@@ -101,8 +109,12 @@ def _claim_html(c: dict) -> str:
             if c.get("confidence") else "")
     use = (f'<span class="cbadge us">★ {E(c["usefulness"])} usefulness</span>'
            if c.get("usefulness") else "")
-    q = (f'<div class="cl-quote">“{E(c["source"]["quote"])}”</div>'
-         if c.get("source", {}).get("quote") else "")
+    src = c.get("source", {})
+    # only words taken from the source go in quotation marks; a "catalog-doc" passage is ours
+    q = ("" if not src.get("quote") else
+         f'<div class="cl-quote own">Our summary: {E(src["quote"])}</div>'
+         if src.get("quote_source") == "catalog-doc" else
+         f'<div class="cl-quote">“{E(src["quote"])}”</div>')
     cm = (f'<div class="cl-quote" style="font-style:normal;border-color:var(--gold)">⚠ {E(c["comment"])}</div>'
           if c.get("comment") else "")
     ctype = E((c.get("type") or "").replace("_", " "))
@@ -230,15 +242,37 @@ def _mol_mount(mol: dict | None) -> str:
             f'<script type="application/json">{j}</script></div></div>')
 
 
+def story_html(slug: str) -> str:
+    """Where the part came from, for a part that has a story (stories/*.json)."""
+    out = []
+    for s in map(public_story, load_stories()):
+        if slug in s["applies_to"]:
+            src = ", ".join(_a(x["url"], E(x["label"])) for x in s["sources"])
+            orig = f'Original paper: {E(s["original"]["citation"])}. ' if s["original"] else ""
+            out.append(f'<div class="dsec">Where it came from</div><div class="story"><h2>{E(s["hook"])}</h2>'
+                       f'<p>{E(s["text"])}</p><p class="ssrc">{orig}Sources: {src}</p></div>')
+    return "".join(out)
+
+
+def doc_html(slug: str) -> str:
+    """The part's written page (parts/validated/<slug>.md): origin, properties, use.
+    Its title and reference list are left out, as the page already shows both."""
+    f = ROOT / "parts" / "validated" / f"{slug}.md"
+    if not f.exists():
+        return ""
+    text = re.sub(r"\A# .*\n", "", f.read_text(encoding="utf-8").strip() + "\n")
+    text = re.sub(r"^## References\s*\n.*?(?=^## |\Z)", "", text, flags=re.S | re.M)
+    text = re.sub(r"\]\(([A-Za-z0-9_.-]+)\.md\)", r"](../\1/)", text)
+    body = markdown.markdown(text, extensions=["tables", "sane_lists"])
+    return f'<div class="dsec">In detail</div><div class="prose">{body}</div>'
+
+
 def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> str:
     slug, name = part["slug"], part["name"]
     kind = part.get("kind")
     length = part.get("length")
     length_lbl = (f"{length} {'aa' if kind == 'protein' else 'bp'}" if length is not None else "—")
     base = f"https://dbikard.github.io/seqmake-parts/parts/{slug}/"
-    validated = part.get("status") == "validated"
-    status = ('<span class="badge val"><span class="seal">✓</span>Validated</span>' if validated
-              else '<span class="badge cand"><span class="seal"></span>Candidate</span>')
     srcbadge = ('<span class="badge val" title="Sequence taken from a named public source">'
                 '<span class="seal">≡</span>Sourced</span>' if part.get("sourced") else
                 '<span class="badge cand" title="No public source yet known to carry this exact sequence">'
@@ -288,12 +322,13 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
 <section class="detail" id="detail">
   <div class="dwrap" style="--type:{cvar}">
     <a class="backbtn" href="../../">← Back to catalog</a>
-    <div class="dtop"><span class="typechip">{E(tlabel(part))}</span>{status}{srcbadge}</div>
+    <div class="dtop"><span class="typechip">{E(tlabel(part))}</span>{srcbadge}</div>
     <h1 class="dt">{E(name)}{mk}</h1>
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
     {_mol_mount(mol)}
     {syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
+    {story_html(slug)}{doc_html(slug)}
     {_source_html(part)}
     {claims_html}{refs_html}
     <div class="dsec">Get this part</div>
@@ -337,7 +372,7 @@ def index_data(parts: list[dict]) -> dict:
             "status": p.get("status"), "documented": bool(p.get("documented")),
             "len": p.get("length"), "aa": p.get("protein_length_aa"),
             "syn": p.get("synonyms", []) or [], "desc": p.get("description") or "",
-            "cols": [c.get("name") if isinstance(c, dict) else c for c in (p.get("collections_resolved") or p.get("collections") or [])],
+            "cols": [c.get("name") if isinstance(c, dict) else c for c in (p.get("collections") or [])],
             "acc": p.get("source_accession") or "",
             "src": bool(p.get("sourced")),
             "tf": [x for x in tf(p) if x],
@@ -355,7 +390,7 @@ def extract_css(template_html: str) -> str:
 
 def build_index_html(template_html: str, manifest: dict, css_href: str) -> tuple[str, dict]:
     """Adapt the SPA template: external CSS, injected browse data, cards LINK to the
-    static part pages, and the in-page detail/drawer machinery removed."""
+    static part pages."""
     html_src = template_html
     data = {
         "meta": {k: manifest.get(v) for k, v in {
@@ -374,20 +409,11 @@ def build_index_html(template_html: str, manifest: dict, css_href: str) -> tuple
     # external stylesheet
     html_src = re.sub(r"<style>.*?</style>",
                       f'<link rel="stylesheet" href="{css_href}">', html_src, flags=re.S)
-    # the index doesn't need the widget bundle
-    html_src = html_src.replace('<script src="../../docs/assets/seqmake-part-view.js"></script>\n', "")
+    claims = [c for p in manifest["parts"] for c in p.get("functional_claims") or []]
+    html_src = html_src.replace("{{N_CLAIMS}}", str(len(claims))).replace(
+        "{{N_CHECKED}}", str(sum(is_checked(c) for c in claims)))
     # inject the browse data in place of the data.js file
     html_src = html_src.replace('<script src="data.js"></script>', f"<script>{payload}</script>")
-    # the static part pages own the detail view -> drop the in-page detail section
-    html_src = re.sub(r'<section class="detail" id="detail"[^>]*></section>\s*', "", html_src)
-    # cards become real links to the part pages
-    html_src = html_src.replace('href="#" data-slug="${p.slug}"', 'href="parts/${p.slug}/" data-slug="${p.slug}"')
-    # replace the whole detail/drawer JS block with a plain navigation
-    html_src = re.sub(
-        r"/\* =+ full-page part detail \*/.*?window\.addEventListener\(\"popstate\",route\);",
-        'function openPart(slug){location.href="parts/"+slug+"/";}\n'
-        'function route(){}\nfunction showCatalog(){}',
-        html_src, flags=re.S)
     return html_src, data
 
 
@@ -488,6 +514,7 @@ def _first_sentence(text: str, limit: int = 220) -> str:
     return s if len(s) <= limit else s[:limit - 1].rsplit(" ", 1)[0] + "…"
 
 
+@functools.lru_cache(maxsize=1)
 def load_stories() -> list[dict]:
     """The sourced part stories (stories/*.json), as the site shows them."""
     return [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "stories").glob("*.json"))]
@@ -516,7 +543,7 @@ def common_name(p: dict) -> str:
     """What a bench biologist calls the part: its story's name for it, else the
     resistance its marker gives (AmpR), else nothing (the part's own name serves)."""
     if not _COMMON:
-        _COMMON.update({"": ""}, **{slug: s["common_name"] for s in load_stories() for slug in s["applies_to"]})
+        _COMMON.update({"": ""}, **{slug: s["common_name"] for s in load_stories() for slug in s["names"]})
     marker = p.get("marker") or ""
     return _COMMON.get(p["slug"]) or (marker if "/" not in marker else "")
 

@@ -47,11 +47,12 @@
 .facts{margin:8px 0 0;font-size:16px;color:var(--ink-soft)}.facts b{color:var(--fg);font-weight:600}
 .sech{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}
 .sech h3{font-family:var(--font-display);font-weight:600;font-size:23px;margin:0}
+#sfind.quiet h3{display:none}#result #sfind.quiet{margin-top:20px}.sech .hint{margin:0;color:var(--ink-soft)}
 .lead{margin:0 0 12px;color:var(--ink-soft);max-width:72ch}
 .strip{position:relative;height:26px;margin-top:18px;border-radius:5px;background:var(--line-2);overflow:hidden}
 .strip i{position:absolute;top:0;bottom:0;min-width:2px;opacity:.6}
 .strip u{position:absolute;top:0;bottom:0;min-width:5px;background:var(--madder);box-shadow:0 0 0 2px var(--bg)}
-.finds{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}
+.finds{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .finds li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 17px}
 .finds li.check{border-color:var(--gold);border-left-width:4px}.finds li.minor{background:none}
 .finds h4,.stories h4{margin:0;font-size:16.5px;line-height:1.35;font-weight:600}
@@ -59,7 +60,7 @@
 .finds .tag{font-size:12.5px;font-weight:600;color:var(--gold);margin-bottom:3px}
 .where{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-top:8px}
 .where a,.src a{color:var(--madder);text-underline-offset:3px}
-.stories{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));margin-bottom:12px}
+.stories{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-bottom:12px}
 .stories article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .stories .who{font-size:13px;font-weight:600;color:var(--madder);text-decoration:none}.stories .who:hover{text-decoration:underline}
 .stories h4{font-family:var(--font-display);font-size:18.5px;margin-top:3px}
@@ -136,9 +137,9 @@
 
       <section id="sfind">
         <div class="sech"><h3>Worth knowing about this plasmid</h3>
+          <p class="hint" id="nofinds" hidden></p>
           <button class="ghostbtn" id="moref" aria-expanded="false" hidden></button></div>
         <ol class="finds" id="finds"></ol>
-        <p class="hint" id="nofinds" hidden></p>
       </section>
 
       <section><div class="sech"><h3>Map</h3></div>

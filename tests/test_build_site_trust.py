@@ -1,0 +1,38 @@
+"""The site says no more about a claim than has been checked."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import build_site  # noqa: E402
+
+CLAIM = {"label": "x", "type": "mechanism", "analysis_status": "pending",
+         "source": {"pmid": "1", "quote": "some words"}}
+
+
+def test_only_the_sources_words_are_shown_as_a_quotation():
+    theirs = build_site._claim_html({**CLAIM, "source": {**CLAIM["source"], "quote_source": "primary"}})
+    ours = build_site._claim_html({**CLAIM, "source": {**CLAIM["source"], "quote_source": "catalog-doc"}})
+    assert "\u201csome words\u201d" in theirs
+    assert "\u201c" not in ours and "Our summary: some words" in ours
+
+
+def test_a_claim_nobody_checked_says_so():
+    assert "not checked yet" in build_site._claim_html(CLAIM)
+
+
+def test_the_homepage_counts_checked_claims_and_claims_no_more():
+    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    page, _ = build_site.build_index_html(build_site.TEMPLATE.read_text(encoding="utf-8"), manifest, "assets/site.css")
+    claims = [c for p in manifest["parts"] for c in p.get("functional_claims") or []]
+    n = sum(build_site.is_checked(c) for c in claims)
+    assert f"{n} of {len(claims)}" in " ".join(page.split())
+    assert "{{" not in page.replace("${{", "")
+    assert "Validated" not in page
+
+
+def test_written_pages_are_shown_without_repeating_title_and_references():
+    h = build_site.doc_html("BlastR")
+    assert "<h2>Origin</h2>" in h and "References" not in h
+    assert build_site.doc_html("no_such_part") == ""

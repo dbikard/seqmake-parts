@@ -10,7 +10,8 @@ import rdflib
 g = rdflib.Graph().parse("catalog.ttl", format="turtle")
 ```
 
-All queries below are tested against the published graph (`tests/test_queries.py`).
+`tests/test_queries.py` runs every query below against the published graph and checks
+that it returns something (except the last, which needs the network).
 Common prefixes:
 
 ```sparql
@@ -56,10 +57,10 @@ SELECT ?part ?statement WHERE {
 
 ## Functional claims with their evidence and trust
 ```sparql
-SELECT ?part ?statement ?confidence ?review ?source WHERE {
+SELECT ?part ?statement ?confidence ?checked ?source WHERE {
   ?part cat:hasFunctionalClaim ?c .
   ?c rdfs:label ?statement ; cat:confidence ?confidence ;
-     cat:reviewStatus ?review ; prov:wasDerivedFrom ?source .
+     cat:analysisStatus ?checked ; prov:wasDerivedFrom ?source .
 }
 ```
 

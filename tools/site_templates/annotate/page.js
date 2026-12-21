@@ -166,6 +166,7 @@
       $("nofinds").hidden = open || !!main.length;
     });
     $("nofinds").textContent = "Nothing unusual: the parts found here match the catalog’s sequences.";
+    $("sfind").classList.toggle("quiet", !main.length);
     if (!main.length && minor.length) $("nofinds").textContent = "Nothing major: only small differences and short pieces.";
     const at = (e) => { const x = e.target.closest("li[data-i]"); if (x) mark(ordered[+x.dataset.i]); };
     $("finds").onmouseover = at; $("finds").onfocusin = at; $("finds").onmouseleave = () => mark(null);

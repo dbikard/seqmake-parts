@@ -109,7 +109,11 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
 .lede{max-width:60ch;margin:24px 0 0;font-size:17px;line-height:1.62;color:var(--ink-soft)}
 .lede b{color:var(--fg);font-weight:600}
 /* provenance: AI-authored + the per-claim trust pipeline (the hero motif) */
-.prov{margin-top:30px;max-width:64ch}
+.cta{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:28px;max-width:720px}
+.cta span{flex:1 1 300px;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.ctabtn{background:var(--madder);color:#fff;border-radius:99px;padding:14px 26px;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ctabtn:hover{filter:brightness(1.08)}.ctabtn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.prov{margin-top:22px;max-width:64ch}
 .pipeline{display:flex;align-items:center;gap:0;flex-wrap:wrap}
 .pipeline .stage{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;
   letter-spacing:.02em;color:var(--ink-soft);padding:7px 13px;border:1px solid var(--line);
@@ -452,6 +456,15 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 .claimcard .cl-label{font-size:15px;line-height:1.5;color:var(--fg);margin:0}
 .claimcard .cl-quote{font-size:13px;line-height:1.5;color:var(--ink-soft);font-style:italic;
   border-left:2px solid var(--line);padding-left:12px;margin:10px 0}
+.claimcard .cl-quote.own{font-style:normal}
+.story{border-left:3px solid var(--madder);padding:2px 0 2px 18px;max-width:72ch}
+.story h2{font-family:var(--font-display);font-weight:600;font-size:23px;line-height:1.25;margin:0 0 6px}
+.story p{margin:0;font-size:16px;line-height:1.6}.story .ssrc{font-size:13px;color:var(--ink-faint);margin-top:8px}
+.prose{max-width:72ch;font-size:15.5px;line-height:1.62;color:var(--ink-soft)}
+.prose h2,.prose h3{font-size:16.5px;color:var(--fg);margin:20px 0 4px;font-weight:600}.prose p{margin:0 0 10px}
+.prose code{font-family:var(--font-mono);font-size:.88em;overflow-wrap:anywhere}
+.prose table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}.prose :is(td,th){border-bottom:1px solid var(--line-2);padding:6px 12px 6px 0;text-align:left}
+.prose a,.story a{color:var(--madder);text-underline-offset:3px}
 .claimcard .cl-src{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);margin-top:9px}
 .claimcard .cl-src a{color:var(--madder);text-decoration:none}
 .claimcard .cl-src a:hover{text-decoration:underline}
@@ -502,20 +515,18 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
     <p class="lede">Promoters, coding sequences, terminators, origins, tags and regulators,
       each <b>traced to the public record its sequence comes from</b>, typed with the
       Sequence&nbsp;Ontology, and annotated with functional claims <b>cited to the primary
-      literature</b>, each with its confidence and whether it has been cross-checked.
+      literature</b>, each showing whether a second agent has checked it against the paper.
       Download any part as GenBank, FASTA, JSON or RDF.</p>
+    <div class="cta">
+      <a class="ctabtn" href="annotate/">What is on your plasmid?</a>
+      <span>Paste a sequence or drop a file: a map, what is unusual, and where each part came from.
+        It runs in your browser, and your sequence stays on your computer.</span>
+    </div>
     <div class="prov">
-      <div class="pipeline">
-        <span class="stage s1"><span class="pip"></span>AI-authored, sourced</span>
-        <span class="arrow">→</span>
-        <span class="stage s2"><span class="pip"></span>cross-checked vs. source</span>
-        <span class="arrow">→</span>
-        <span class="stage s3"><span class="pip"></span>confidence + usefulness</span>
-      </div>
-      <p class="note"><span class="tag">AI-authored</span>This knowledge base is machine-generated and
-        self-correcting: every claim is sourced, then an independent agent <b>cross-checks it against the
-        cited paper</b> and scores it for <b>confidence</b> and <b>usefulness</b>. No human sign-off gates a
-        claim — <b>trust is per claim</b>, carried in the data. Verify against the cited literature before you rely on it.</p>
+      <p class="note"><span class="tag">AI-authored</span>AI agents wrote these records. Every claim names
+        its source; a second agent then re-reads that source to check it, and <b>{{N_CHECKED}} of {{N_CLAIMS}}
+        claims have been checked so far</b>. Each part page says which. Read the cited paper before you
+        rely on a claim.</p>
     </div>
     <div class="ribbon" id="ribbon"></div>
   </div>
@@ -532,10 +543,6 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
     <div class="facetgroup" id="hostGroup">
       <h2>Organism</h2>
       <div id="hostFacets"></div>
-    </div>
-    <div class="facetgroup">
-      <h2>Curation</h2>
-      <div id="statusFacets"></div>
     </div>
     <div class="facetgroup">
       <h2>Molecule</h2>
@@ -570,7 +577,7 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
         <option value="len-d">Largest first</option>
         <option value="len-a">Smallest first</option>
         <option value="claims">Most claims</option>
-        <option value="status">Validated first</option>
+        <option value="status">Detailed pages first</option>
       </select>
       <div class="viewtoggle" role="group" aria-label="View">
         <button id="viewGrid" aria-pressed="true" title="Grid">▦</button>
@@ -595,8 +602,6 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 </div>
 
 <!-- ============ PART DETAIL (full page) ============ -->
-<section class="detail" id="detail" role="region" aria-label="Part detail" hidden></section>
-
 <!-- ============ CONTRIBUTE ============ -->
 <section class="contribute" id="contribute">
   <div class="cinner">
@@ -606,7 +611,7 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
       contribute with <b>any coding agent — or by hand</b>. The job is the same either way:
       <b>source the sequence from a cited deposit</b> (never from memory), annotate sub-features with
       Sequence Ontology, and add functional claims — each with its source, confidence and usefulness,
-      independently cross-checked against the cited paper. Every pull request runs the <b>same
+      to be checked against the cited paper by a second agent. Every pull request runs the <b>same
       validation gates</b>, whoever (or whatever) authored it, and it's <b>proposal-only</b> — nothing
       lands until it's reviewed.</p>
     <p class="csub">Spotted a mistake but no time for a pull request? Every part page has a
@@ -663,7 +668,7 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
         <ul class="does">
           <li><b>Sources the sequence</b> by independent re-fetch + byte/alignment compare against the deposited record — flags any divergence, never trusts memory.</li>
           <li><b>Types every feature</b> with Sequence Ontology and locates sub-features (−35/−10, operator, RBS, domains) on the real sequence, then adversarially verifies the coordinates.</li>
-          <li><b>Drafts literature-cited functional claims</b>, scored for confidence and usefulness, then <b>independently cross-checked</b> against the cited source.</li>
+          <li><b>Drafts literature-cited functional claims</b>, scored for confidence and usefulness, ready for a second agent to check against the cited source.</li>
           <li><b>Runs every gate</b> — schema, GenBank/catalog/RDF rebuild, SHACL, content guard, tests — then pushes to your fork and opens the PR to the catalog only when they are green.</li>
         </ul>
         <div class="pipeline" style="margin-top:18px">
@@ -678,8 +683,8 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 
     <div class="cnote">
       <span class="pip">Trust</span>
-      <span>Every claim carries its source, confidence and usefulness, and is <b>independently
-        cross-checked against the cited paper</b> — no expert sign-off required. Prefer to author by hand?
+      <span>Every claim carries its source, confidence and usefulness, and shows whether it has been
+        <b>checked against the cited paper</b>. Prefer to author by hand?
         <code style="font-family:var(--font-mono);font-size:12px">tools/new_part.py</code> scaffolds
         a schema-valid skeleton, and the same gates apply. Everything is <b>CC&nbsp;BY&nbsp;4.0</b>;
         contribute only sequences you may share.</span>
@@ -706,7 +711,6 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
   </div>
 </footer>
 
-<script src="../../docs/assets/seqmake-part-view.js"></script>
 <script src="data.js"></script>
 <script>
 /* ===================================================== data + helpers */
@@ -723,14 +727,13 @@ const hlabel = h => (HOST[h]||{}).label || h;
 // a part listed under h is returned by a filter on top when h is top or narrower
 const hostWithin = (h,top) => { for(let x=h,i=0;x&&i<8;x=(HOST[x]||{}).broader,i++){ if(x===top) return true; } return false; };
 const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const colLabel=id=>((DATA.collections||[]).find(c=>c.id===id)||{}).name||id;
 const SIZE_BUCKETS = [
   {id:"xs",label:"≤ 50",test:p=>p.len!=null&&p.len<=50},
   {id:"s",label:"51 – 200",test:p=>p.len>50&&p.len<=200},
   {id:"m",label:"201 – 1000",test:p=>p.len>200&&p.len<=1000},
   {id:"l",label:"> 1000",test:p=>p.len>1000},
 ];
-const CONF_LABEL={low:"low confidence",medium:"medium confidence",high:"high confidence"};
-const USE_LABEL={low:"low usefulness",medium:"medium usefulness",high:"high usefulness"};
 
 /* ===================================================== state */
 const state = {
@@ -825,14 +828,12 @@ function currentResults(){
 /* ===================================================== rendering */
 function cardHTML(p,i){
   const syn=(p.syn||[]).slice(0,4).join(" · ");
-  const desc=p.desc?esc(p.desc):"No description yet — candidate record.";
+  const desc=p.desc?esc(p.desc):"No description yet.";
   const len=p.len!=null?(p.len+(p.kind==="protein"?" aa":" bp")):"—";
-  const status=p.status==="validated"
-    ?`<span class="badge val"><span class="seal">✓</span>Validated</span>`
-    :`<span class="badge cand"><span class="seal"></span>Candidate</span>`;
+  const status=p.documented?`<span class="badge val" title="Has a written page: origin, properties, use">Detailed page</span>`:"";
   const src=p.src?"":`<span class="srcmark" title="No public source is yet known to carry this exact sequence">○ unsourced</span>`;
   const claim=p.nclaims?`<span class="claimpill" title="Functional claims, each with source, confidence + usefulness">◆ ${p.nclaims} sourced</span>`:"";
-  return `<a class="card" href="#" data-slug="${p.slug}" style="--type:${cvar(p.cat)};animation-delay:${Math.min(i*22,360)}ms">
+  return `<a class="card" href="parts/${p.slug}/" data-slug="${p.slug}" style="--type:${cvar(p.cat)};animation-delay:${Math.min(i*22,360)}ms">
     <div class="tape"></div>
     <div class="body">
       <div class="cardtop">
@@ -853,12 +854,12 @@ function tableHTML(rows){
     <td><span class="tname">${esc(p.name)}</span>${mkHTML(p)}</td>
     <td><span class="typechip" style="--type:${cvar(p.cat)}">${esc(tlabel(p))}</span></td>
     <td class="tlen">${p.len!=null?p.len+(p.kind==="protein"?" aa":" bp"):"—"}</td>
-    <td>${p.status==="validated"?'<span class="badge val"><span class="seal">✓</span>Validated</span>':'<span class="badge cand"><span class="seal"></span>Candidate</span>'}</td>
+    <td>${p.documented?"yes":"—"}</td>
     <td>${p.nclaims||"—"}</td>
     <td style="color:var(--ink-faint);font-size:12.5px">${esc((p.syn||[]).slice(0,3).join(" · "))}</td>
   </tr>`).join("");
   return `<table class="tableview"><thead><tr>
-    <th>Part</th><th>Type</th><th>Size</th><th>Status</th><th>Claims</th><th>Synonyms</th>
+    <th>Part</th><th>Type</th><th>Size</th><th>Detailed page</th><th>Claims</th><th>Synonyms</th>
   </tr></thead><tbody>${body}</tbody></table>`;
 }
 function renderResults(){
@@ -889,8 +890,8 @@ function renderChips(){
   add("status",state.status,"status");
   add("molecule",state.kind,"kind");
   add("size",state.size,"size",id=>(SIZE_BUCKETS.find(b=>b.id===id)||{}).label||id);
-  add("knowledge",state.knowledge,"k",v=>({sourced:"Sourced sequence",claims:"Has claims",regulated:"TF-regulated",uniprot:"In UniProt",documented:"Curated page"}[v]||v));
-  add("collection",state.cols,"col");
+  add("knowledge",state.knowledge,"k",v=>({sourced:"Sourced sequence",claims:"Has claims",regulated:"TF-regulated",uniprot:"In UniProt",documented:"Detailed page"}[v]||v));
+  add("collection",state.cols,"col",colLabel);
   const box=document.getElementById("chips");
   box.innerHTML=out.length?out.join("")+`<button class="clearbtn" id="clearAll">clear all</button>`:"";
 }
@@ -910,7 +911,7 @@ function buildRail(){
   const tf=document.getElementById("typeFacets");tf.innerHTML="";
   TYPES.forEach(t=>{
     tf.appendChild(facetRow({dot:cvar(t.type),name:t.label,
-      count:`${t.validated?t.validated+"✓ ":""}${t.total}`,
+      count:t.total,
       active:state.types.has(t.type),
       onclick:()=>toggle(state.types,t.type)}));
   });
@@ -921,10 +922,6 @@ function buildRail(){
     hf.appendChild(facetRow({checkbox:true,name:(h.broader?"↳ ":"")+h.label,count:h.total,
       active:state.hosts.has(h.id),onclick:()=>toggle(state.hosts,h.id)}));
   });
-  // status
-  const sf=document.getElementById("statusFacets");sf.innerHTML="";
-  [["validated","Validated",DATA.meta.n_validated],["candidate","Candidate",DATA.meta.n_candidate]].forEach(([v,l,c])=>
-    sf.appendChild(facetRow({checkbox:true,name:l,count:c,active:state.status.has(v),onclick:()=>toggle(state.status,v)})));
   // kind
   const kf=document.getElementById("kindFacets");kf.innerHTML="";
   const nDNA=PARTS.filter(p=>p.kind==="dna").length,nP=PARTS.length-nDNA;
@@ -938,7 +935,7 @@ function buildRail(){
         cUni=PARTS.filter(p=>p.uniprot).length,
         cDoc=PARTS.filter(p=>p.documented).length;
   [["sourced","Traced to its source",cSrc],["claims","Has functional claims",cClaims],["regulated","TF-regulated",cReg],
-   ["uniprot","Linked to UniProt",cUni],["documented","Has curated page",cDoc]].forEach(([v,l,c])=>
+   ["uniprot","Linked to UniProt",cUni],["documented","Has a detailed page",cDoc]].forEach(([v,l,c])=>
     knf.appendChild(facetRow({checkbox:true,name:l,count:c,active:state.knowledge.has(v),onclick:()=>toggle(state.knowledge,v)})));
   // size
   const zf=document.getElementById("sizeFacets");zf.innerHTML="";
@@ -952,7 +949,7 @@ function buildRail(){
   if(!allCols.length){document.getElementById("colGroup").style.display="none";}
   allCols.forEach(c=>{
     const ct=PARTS.filter(p=>(p.cols||[]).includes(c)).length;
-    cf.appendChild(facetRow({checkbox:true,name:c,count:ct,active:state.cols.has(c),onclick:()=>toggle(state.cols,c)}));
+    cf.appendChild(facetRow({checkbox:true,name:colLabel(c),count:ct,active:state.cols.has(c),onclick:()=>toggle(state.cols,c)}));
   });
 }
 function toggle(set,v){set.has(v)?set.delete(v):set.add(v);buildRail();renderResults();}
@@ -961,7 +958,7 @@ function toggle(set,v){set.has(v)?set.delete(v):set.add(v);buildRail();renderRes
 function buildRibbon(){
   const m=DATA.meta;
   const stats=[[m.n_parts,"parts"],[m.n_sourced,"sequences traced to a source"],
-    [m.n_validated,"curated · validated"],[m.n_claims,"sourced claims"],[TYPES.length,"categories"]];
+    [m.n_documented,"detailed pages"],[m.n_claims,"sourced claims"],[TYPES.length,"categories"]];
   document.getElementById("ribbon").innerHTML=stats.map(([n,l])=>
     `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 }
@@ -986,7 +983,7 @@ const palette=document.getElementById("palette"), scrim=document.getElementById(
       pinput=document.getElementById("pinput");
 let pIndex=0, pHits=[];
 const PRESETS=[
-  {l:"Validated promoters",fn:()=>{state.types=new Set(["promoter"]);state.status=new Set(["validated"]);}},
+  {l:"Promoters with a detailed page",fn:()=>{state.types=new Set(["promoter"]);state.knowledge=new Set(["documented"]);}},
   {l:"Inducible / TF-regulated",fn:()=>{state.knowledge=new Set(["regulated"]);}},
   {l:"Selection markers",fn:()=>{pinput.value="resistance";}},
   {l:"Origins of replication",fn:()=>{state.types=new Set(["origin"]);}},
@@ -1024,7 +1021,7 @@ function runPalette(q){
   box.innerHTML=head+pHits.map((p,i)=>{
     const why=(p.syn||[]).find(s=>q&&s.toLowerCase().includes(q.toLowerCase()));
     const meta=why?("alias: "+why):(p.desc||((p.tf&&p.tf.length)?("regulated by "+p.tf.join(", ")):tlabel(p)));
-    return `<a class="presult${i===0?" active":""}" href="#" data-slug="${p.slug}" data-i="${i}">
+    return `<a class="presult${i===0?" active":""}" href="parts/${p.slug}/" data-slug="${p.slug}" data-i="${i}">
       <span class="pdot" style="background:${cvar(p.cat)}"></span>
       <span style="min-width:0">
         <span class="pname">${hl(p.name,q)}</span>${mkHTML(p)}
@@ -1042,94 +1039,7 @@ function moveP(d){
   items[pIndex].scrollIntoView({block:"nearest"});
 }
 
-/* ===================================================== full-page part detail */
-const WIDGET_SRC="../../docs/assets/seqmake-part-view.js";
-const detail=document.getElementById("detail");
-const CATALOG_SECTIONS=["top","catalog","contribute"];
-
-function srcLink(s){
-  if(!s) return "";
-  const url=s.pmid?`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`:s.doi?`https://doi.org/${s.doi}`:(s.url||"");
-  const lab=s.pmid?`PMID ${s.pmid}`:s.doi?`doi:${s.doi}`:"source";
-  const loc=[s.figure,s.table,s.page].filter(Boolean).join(", ");
-  const a=url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lab)}</a>`:esc(lab);
-  return a+(loc?` · ${esc(loc)}`:"");
-}
-function claimCard(c){
-  const cf=c.confidence?`<span class="cbadge cf-${esc(c.confidence)}">${esc(CONF_LABEL[c.confidence]||c.confidence)}</span>`:"";
-  const us=c.usefulness?`<span class="cbadge us">★ ${esc(USE_LABEL[c.usefulness]||c.usefulness)}</span>`:"";
-  const cc=c.cross_checked?`<span class="cbadge cc" title="independently verified against the cited source">✓ cross-checked</span>`:"";
-  const q=(c.source&&c.source.quote)?`<div class="cl-quote">“${esc(c.source.quote)}”</div>`:"";
-  const cm=c.comment?`<div class="cl-quote" style="font-style:normal;border-color:var(--gold)">⚠ ${esc(c.comment)}</div>`:"";
-  return `<div class="claimcard">
-    <div class="cl-top"><span class="typechip">${esc((c.type||"").replace(/_/g," "))}</span>${cf}${us}${cc}</div>
-    <p class="cl-label">${esc(c.label||"")}</p>${q}${cm}
-    <div class="cl-src">${srcLink(c.source)}</div>
-  </div>`;
-}
-function molMount(p){
-  if(!p.mol) return "";
-  const json=JSON.stringify(p.mol).replace(/</g,"\\u003c");
-  return `<div class="partview"><div data-part-view data-height="380"><script type="application/json">${json}<\/script></div></div>`;
-}
-function openPart(slug,push){
-  const p=PARTS.find(x=>x.slug===slug);if(!p)return;
-  const base=`https://dbikard.github.io/seqmake-parts/parts/${p.slug}/`;
-  const gh=`https://github.com/dbikard/seqmake-parts/blob/main/parts/${p.status==="validated"?"validated":"candidate"}/${p.slug}.json`;
-  const len=p.len!=null?p.len+(p.kind==="protein"?" aa":" bp"):"—";
-  const meta=[`<span>${esc(tlabel(p))}</span>`,p.so_term?`<span>${esc(p.so_term)}</span>`:"",
-    `<span>${len}</span>`,`<span>${p.kind==="protein"?"protein":"dsDNA"}</span>`,
-    p.acc?`<span>${esc(p.acc)}</span>`:"",`<span>${p.nrefs||0} refs</span>`].filter(Boolean).join("");
-  const status=p.status==="validated"?'<span class="badge val"><span class="seal">✓</span>Validated</span>':'<span class="badge cand"><span class="seal"></span>Candidate</span>';
-  const row=(k,v)=>v?`<div class="drow2"><div class="dk">${k}</div><div>${v}</div></div>`:"";
-  const syn=(p.syn||[]).length?`<div class="drow2"><div class="dk">Synonyms</div><div class="synlist">${p.syn.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`:"";
-  const claims=(p.claims&&p.claims.length)
-    ?`<div class="dsec">Sourced claims · ${p.claims.length}</div>${p.claims.map(claimCard).join("")}`
-    :`<div class="dsec">Sourced claims</div><p style="color:var(--ink-faint);font-style:italic">No structured functional claims yet — see the references below.</p>`;
-  const refs=(p.refs&&p.refs.length)
-    ?`<div class="dsec">References</div>${p.refs.map(r=>{
-        const u=r.pmid?`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`:r.doi?`https://doi.org/${r.doi}`:"";
-        const link=u?` <a href="${esc(u)}" target="_blank" rel="noopener">${r.pmid?("PMID "+esc(r.pmid)):"link"}</a>`:"";
-        return `<div class="refitem"><span class="rt">${esc(r.title||"")}</span>${r.authors?" — "+esc(r.authors):""}${r.journal?" · "+esc(r.journal):""}${link}</div>`;
-      }).join("")}`:"";
-  detail.innerHTML=`<div class="dwrap" style="--type:${cvar(p.cat)}">
-    <button class="backbtn" id="dback">← Back to catalog</button>
-    <div class="dtop"><span class="typechip">${esc(tlabel(p))}</span>${status}</div>
-    <h1 class="dt">${esc(p.name)}${mkHTML(p)}</h1>
-    <div class="dmeta">${meta}</div>
-    ${p.desc?`<p class="dlede">${esc(p.desc)}</p>`:""}
-    ${molMount(p)}
-    ${syn}${row("Regulated by",(p.tf||[]).map(esc).join(", "))}${row("Regulates",(p.regs||[]).map(esc).join(", "))}
-    ${claims}${refs}
-    <div class="dsec">Get this part</div>
-    <div class="dlbtns">
-      <a class="dlbtn primary" href="${base}" target="_blank" rel="noopener">Open on the live site →</a>
-      <a class="dlbtn" href="${base}files/${p.slug}.gb" target="_blank" rel="noopener">⬇ GenBank</a>
-      <a class="dlbtn" href="${base}files/${p.slug}.fasta" target="_blank" rel="noopener">⬇ FASTA</a>
-      <a class="dlbtn" href="${base}files/${p.slug}.ttl" target="_blank" rel="noopener">⬇ RDF</a>
-      ${p.uniprot?`<a class="dlbtn" href="https://www.uniprot.org/uniprotkb/${esc(p.uniprot.replace('UniProt:',''))}" target="_blank" rel="noopener">↗ UniProt</a>`:""}
-      <a class="dlbtn" href="${gh}" target="_blank" rel="noopener">↗ JSON record</a>
-    </div></div>`;
-  detail.hidden=false;
-  CATALOG_SECTIONS.forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none";});
-  document.getElementById("dback").onclick=()=>{ if(history.length>1) history.back(); else { location.hash=""; } };
-  window.scrollTo(0,0);
-  hydratePartView();
-  if(push) history.pushState({part:slug},"","#part="+encodeURIComponent(slug));
-}
-function hydratePartView(){
-  try{ if(window.SeqmakePartView&&typeof window.SeqmakePartView.init==="function"){window.SeqmakePartView.init();return;} }catch(e){}
-  const s=document.createElement("script");s.src=WIDGET_SRC;document.body.appendChild(s); // bundle scans on load
-}
-function showCatalog(){
-  detail.hidden=true;detail.innerHTML="";
-  CATALOG_SECTIONS.forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="";});
-}
-function route(){
-  const m=/(?:^|[#&])part=([^&]+)/.exec(location.hash);
-  if(m) openPart(decodeURIComponent(m[1]),false); else showCatalog();
-}
-window.addEventListener("popstate",route);
+function openPart(slug){location.href="parts/"+encodeURIComponent(slug)+"/";}
 
 /* ===================================================== wiring */
 function applyView(){
@@ -1139,6 +1049,7 @@ function applyView(){
 document.addEventListener("click",e=>{
   const card=e.target.closest(".card,[data-slug]");
   if(card&&card.dataset.slug){
+    if(card.tagName==="A"&&(e.ctrlKey||e.metaKey||e.shiftKey)) return;   // the visitor wants a new tab
     e.preventDefault();
     if(palette.classList.contains("open"))closePalette();
     openPart(card.dataset.slug,true);return;
@@ -1192,7 +1103,7 @@ document.getElementById("themeToggle").onclick=()=>{
 document.addEventListener("keydown",e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
     palette.classList.contains("open")?closePalette():openPalette();}
-  else if(e.key==="Escape"){closePalette();if(!detail.hidden){if(history.length>1)history.back();else{location.hash="";showCatalog();}}}
+  else if(e.key==="Escape")closePalette();
   else if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();openPalette();}
 });
 
@@ -1205,7 +1116,6 @@ document.addEventListener("keydown",e=>{
   buildRibbon();buildHelix();buildRail();applyView();
   document.getElementById("presets").innerHTML=PRESETS.map(p=>`<button class="preset">${esc(p.l)}</button>`).join("");
   renderResults();
-  route();   // open a part directly if the URL is #part=<slug>
 })();
 </script>
 </body>

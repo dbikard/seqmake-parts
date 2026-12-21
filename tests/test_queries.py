@@ -1,4 +1,5 @@
 """The SPARQL cookbook (QUERIES.md) keeps working against the generated graph."""
+import re
 from pathlib import Path
 
 import pytest
@@ -15,6 +16,17 @@ PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 """
+
+
+# the queries as the cookbook prints them, with its own prefix block
+_DOC = (ROOT / "QUERIES.md").read_text(encoding="utf-8")
+_BLOCKS = re.findall(r"^## (.*?)$|```sparql\n(.*?)```", _DOC, flags=re.S | re.M)
+DOC_PREFIXES = next(q for _, q in _BLOCKS if q.startswith("PREFIX"))
+COOKBOOK, _head = [], ""
+for head, query in _BLOCKS:
+    _head = head or _head
+    if query and query != DOC_PREFIXES and "SERVICE" not in query:
+        COOKBOOK.append(pytest.param(query, id=_head[:40]))
 
 
 @pytest.fixture(scope="module")
@@ -68,3 +80,12 @@ def test_protein_parts_link_uniprot(g):
         SELECT ?p ?u WHERE { ?p a sbol:Component ; rdfs:seeAlso ?u .
             FILTER(STRSTARTS(STR(?u), "http://purl.uniprot.org/uniprot/")) }"""))
     assert len(rows) > 0
+
+
+@pytest.mark.parametrize("query", COOKBOOK)
+def test_every_cookbook_query_returns_something(g, query):
+    assert len(list(g.query(DOC_PREFIXES + query))) > 0
+
+
+def test_the_cookbook_was_read():
+    assert len(COOKBOOK) >= 7

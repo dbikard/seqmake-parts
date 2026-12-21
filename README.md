@@ -17,7 +17,7 @@ annotated record with Sequence Ontology typing and located sub-features.
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
 - **504 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 469 of them with the supporting passage quoted. A second agent
+  cited to a paper, 395 of them with the supporting passage quoted. A second agent
   re-reads the cited source to cross-check a claim; 30 have been cross-checked so
   far (21 confirmed, 9 flagged).
 - **Parts that were wrong are retired, not deleted**: 28 retired parts keep a page
@@ -106,9 +106,9 @@ HTTP — no plugin required. An agent should **narrow, then fetch**:
   references); `.gb` / `.fasta` / `.ttl` alongside. Or pull the whole
   [`catalog.json`](https://w3id.org/seqmake/parts/catalog.json) at once.
 
-Every functional claim carries its **source, confidence, and review status** —
+Every functional claim carries its **source, confidence, and whether it has been checked against that source** —
 an agent should surface those and verify against the cited literature, not
-assert. All records are currently `ai-generated`.
+assert. AI agents wrote all of the records.
 
 ## How this fits the ecosystem
 

@@ -39,7 +39,8 @@ def counts(root: Path = ROOT) -> dict[str, int]:
     retired = json.loads((root / "retired.json").read_text(encoding="utf-8"))
     return {"parts": len(parts), "sourced": len(sourced), "deposit": len(deposit),
             "claims": len(claims),
-            "quoted": sum(1 for c in claims if (c.get("source") or {}).get("quote")),
+            "quoted": sum(1 for c in claims if (c.get("source") or {}).get("quote")
+                          and c["source"].get("quote_source") != "catalog-doc"),   # those are our words
             "verified": status.count("verified"), "flagged": status.count("flagged"),
             "retired": len(retired)}
 

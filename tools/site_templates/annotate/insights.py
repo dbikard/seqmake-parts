@@ -453,9 +453,15 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
 # ------------------------------------------------------------------ all of it
 
 def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
-    """The sourced stories of the whole parts on this plasmid, in map order, once each."""
+    """The sourced stories of the whole parts on this plasmid, once each: genes and
+    origins first, then promoters and the rest, small sites last."""
+    def rank(f):
+        c = cards.get(slug_of(f), {})
+        kind = c.get("category", "")
+        first = 0 if c.get("marker") or f.type == "rep_origin" else 1 if c.get("feature_type") == "CDS" else 2
+        return (3 if kind == "operator" or _size(f) < 25 else first, min(spans(f)))
     out, seen = [], set()
-    for f in sorted(top_parts(rec), key=lambda f: min(spans(f))):
+    for f in sorted(top_parts(rec), key=rank):
         slug = slug_of(f)
         st = stories.get(slug)
         if not st or is_piece_of_part(f, cards) or st["key"] in seen:

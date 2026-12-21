@@ -540,3 +540,13 @@ failures need a human.
   ]
 }
 ```
+
+## Part stories
+
+`stories/<key>.json` tells where a part came from: a one-line hook and two to four sentences,
+shown on the part's page and to anyone whose plasmid carries it. The bar is the same as for a claim,
+and stricter in one way: **every sentence, the hook included, quotes the passage it rests on**, from
+a source its author opened, and a second agent or person checks each sentence against that source
+before it is merged. Never write one from memory. `common_name` is what a bench biologist calls the
+part, and `names` lists the slugs it is a name of. Shape: `schema/story.schema.json`; checked by
+`tests/test_stories.py`.
