@@ -8,7 +8,7 @@ The tag corresponds to residues 578-603 of rabbit skeletal/cardiac myosin light-
 ## Properties
 - Binds calmodulin with nanomolar affinity in the presence of Ca2+; complex dissociates upon Ca2+ chelation ([PMID 9047344](https://pubmed.ncbi.nlm.nih.gov/9047344/), [DOI](https://doi.org/10.1016/s0378-1119(96)00680-4)).
 - A UniProt-annotated calmodulin-binding core (MLCK residues 586-598; part positions 8-21) lies within the peptide.
-- An engineered N5A point variant (RWKKNFIAVSAANRFKKIS) binds calmodulin with ultra-high affinity (Kd ~2 pM), reversible with EDTA ([PMID 26159704](https://pubmed.ncbi.nlm.nih.gov/26159704/), [DOI](https://doi.org/10.1016/j.jmb.2015.06.018)).
+- An engineered N5A point variant (RWKKAFIAVSAANRFKKIS) binds calmodulin with ultra-high affinity (Kd ~2 pM), reversible with EDTA ([PMID 26159704](https://pubmed.ncbi.nlm.nih.gov/26159704/), [DOI](https://doi.org/10.1016/j.jmb.2015.06.018)).
 - The peptide can be phosphorylated by cAMP-dependent protein kinase, enabling direct 32P labeling of fusion proteins ([PMID 9047344](https://pubmed.ncbi.nlm.nih.gov/9047344/), [DOI](https://doi.org/10.1016/s0378-1119(96)00680-4)).
 
 ## Use

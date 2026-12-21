@@ -247,6 +247,9 @@ def apply_verdict(rec: dict, verdict: dict, *, date: str, write: bool,
                 new["type"] = verdict["claim_type"]
             if quote:
                 _set_verified_quote(new, quote)
+            elif new.get("source", {}).get("quote_source") == "catalog-doc":
+                new["source"].pop("quote", None)      # our old wording says what was wrong
+                new["source"].pop("quote_source")
             fixnote = _apply_source_fix(new, verdict.get("proposed_change") or {}, quote)
             if fixnote:
                 report.append(f"{head}: {fixnote}")

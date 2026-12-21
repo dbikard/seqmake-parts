@@ -11,7 +11,7 @@ The site Leu-Val-Pro-Arg-Gly-Ser (LVPRGS) was engineered from the natural human 
 - Length: 6 amino acids (Leu-Val-Pro-Arg-Gly-Ser).
 - Thrombin hydrolyses the peptide bond after the arginine (LVPR | GS), so the released downstream protein carries an N-terminal Gly-Ser scar.
 - Core specificity determinants match the experimentally defined thrombin consensus: proline at P2, an obligatory arginine at P1, and a small residue at P1'; arginine at P3' is favoured but not present here.
-- Caveats: cleavage leaves a non-native Gly-Ser scar, and thrombin is comparatively promiscuous, sometimes cutting cryptic internal sites within the target protein, so cleavage products should be verified. These limitations motivate alternative, more specific proteases (e.g. factor Xa, TEV) in some applications.
+- Caveats: cleavage leaves a non-native Gly-Ser scar, and thrombin is comparatively promiscuous, sometimes cutting cryptic internal sites within the target protein, so cleavage products should be verified.
 - A P1' Gly->Cys variant (LVPRC) exposes an N-terminal cysteine on the released protein, enabling subsequent native chemical ligation.
 
 ## Use

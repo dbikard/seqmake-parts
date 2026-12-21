@@ -14,7 +14,7 @@ The ALFA tag adopts an alpha-helical conformation upon binding NbALFA. Its key b
 - **Position independence:** Functions as N-terminal, C-terminal, or internal fusion without loss of NbALFA recognition ([PMID 31562305](https://pubmed.ncbi.nlm.nih.gov/31562305/)).
 - **Size:** 13 aa (39 bp coding sequence), small enough for CRISPR-mediated knock-in without perturbing the tagged protein ([PMID 36497133](https://pubmed.ncbi.nlm.nih.gov/36497133/)).
 - **Purification:** A cold-elutable NbALFA variant (NbALFACE, Kd ~100 nM) enables gentle single-step affinity purification at 4°C in physiological buffer ([PMID 33673130](https://pubmed.ncbi.nlm.nih.gov/33673130/)).
-- **Photocontrol:** A photocaged NbALFA variant (ALFA-Pb) carrying an unnatural amino acid at Tyr42 reduces affinity to 3.2–7.9 µM in the dark and recovers ~183–346 pM affinity after 365 nm UV irradiation ([PMID 35411584](https://pubmed.ncbi.nlm.nih.gov/35411584/)).
+- **Photocontrol:** A photocaged NbALFA variant (ALFA-Pb) carrying an unnatural amino acid at Tyr42 reduces affinity to 3.2–7.9 µM in the dark and recovers a Kd of 183 pM after 365 nm irradiation, against 346 pM for the unmodified nanobody in the same assay ([PMID 35411584](https://pubmed.ncbi.nlm.nih.gov/35411584/)).
 
 ## Use
 

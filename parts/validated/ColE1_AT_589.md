@@ -12,7 +12,7 @@ The part is the first 589 bp of [`ColE1 (vector form)`](ColE1_AT.md), and [`ColE
 The part is X03174 bases 3954-4542 on the minus strand (identical in X01803, 1152-1740), the span of pBR322 2534-3122. It starts at the RNA II promoter -35 and ends at the RNA-to-DNA transition, one base before the three consecutive nucleotides (dA, dA, dC) where DNA synthesis starts ([PMID 325558](https://pubmed.ncbi.nlm.nih.gov/325558/)), as `ColE1 (589 bp form)`. Vector-form copies cut short past the replication start end at varied positions (596, 605 and others), not at 589: this part is their shared span and the minimal working origin.
 
 ## Use
-High-copy propagation in *E. coli*, interchangeably with `ColE1 (589 bp form)`, where the pas and DnaA box are not carried.
+Propagation in *E. coli*, interchangeably with `ColE1 (589 bp form)`, where the pas and DnaA box are not carried.
 
 ## References
 - [PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/) — Itoh & Tomizawa 1980, RNA primer formation by RNase H (RNA II mechanism).

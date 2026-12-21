@@ -36579,7 +36579,7 @@ part:phO_sequence a sbol:Sequence ;
 
 part:phi80_attB a sbol:Component ;
     rdfs:label "phi80 attB" ;
-    dcterms:description "Phage phi80 bacterial attachment site attB, within the 3′ end of gene yciI (b1251), divergent from and adjacent to tonB — reconciling the historical 'tonB region / ~28 min' lore (beside tonB, not in it; not a tRNA gene). 54 bp window from NC_000913.3 containing the 15 bp core consensus AACACTTTCTTAAAT; the exact 17 bp common core and crossover (Leong et al. 1985) are behind paywalls and the precise boundaries are PROVISIONAL. Cognate phage site: phi80_attP." ;
+    dcterms:description "Phage phi80 bacterial attachment site attB, within the 3′ end of gene yciI (b1251), divergent from and adjacent to tonB — reconciling the historical 'tonB region / ~28 min' lore (beside tonB, not in it; not a tRNA gene). 54 bp window from NC_000913.3. It holds the 17 bp core shared with phi80 attP, AGAACACTTTCTTAAAT (positions 23-39); how much flanking sequence attB needs is not established here. Cognate phage site: phi80_attP." ;
     dcterms:references pubmed:11591683,
         pubmed:24050148,
         pubmed:2984205 ;
@@ -36604,7 +36604,7 @@ part:phi80_attB_sequence a sbol:Sequence ;
 
 part:phi80_attP a sbol:Component ;
     rdfs:label "phi80 attP" ;
-    dcterms:description "Bacteriophage phi80 phage attachment site (attP), 480 bp. Recombination substrate for the phi80 tyrosine integrase (Int) acting with E. coli integration host factor (IHF); recombines with the chromosomal attB site in the E. coli thrW/yciI region to integrate the phi80 prophage (and, in the CRIM system, an attP-bearing plasmid). The 17 bp common core lies near the centre; the flanking P (positions ~279-480) and P' (positions ~0-262) arms carry the Int arm-type and IHF binding sites. Source AY048738.1 is the CRIM integration plasmid pAH162, which carries the phage attP." ;
+    dcterms:description "Bacteriophage phi80 phage attachment site (attP), 480 bp. Recombination substrate for the phi80 tyrosine integrase (Int) acting with E. coli integration host factor (IHF); recombines with the chromosomal attB site in the E. coli thrW/yciI region to integrate the phi80 prophage (and, in the CRIM system, an attP-bearing plasmid). The 17 bp common core lies near the centre; the flanking P (positions ~282-480) and P' (positions ~0-265) arms carry the Int arm-type and IHF binding sites. Source AY048738.1 is the CRIM integration plasmid pAH162, which carries the phage attP." ;
     dcterms:references pubmed:11591683,
         pubmed:23042999,
         pubmed:24050148,
@@ -36700,8 +36700,9 @@ part:phi80_attP_claim_mechanism_provenance a prov:Activity ;
 
 part:phi80_attP_claim_sequence_feature__v2 a cat:FunctionalClaim ;
     rdfs:label "17 bp common core AGAACACTTTCTTAAAT shared with attB" ;
-    dcterms:references pubmed:23042999 ;
-    prov:wasDerivedFrom pubmed:23042999 ;
+    dcterms:references pubmed:2984205 ;
+    rdfs:comment "The abstract gives the length of the core; its bases are the 17 bp shared by the phi80 attP and attB sequences of the catalog." ;
+    prov:wasDerivedFrom pubmed:2984205 ;
     prov:wasGeneratedBy part:phi80_attP_claim_sequence_feature__v2_provenance ;
     cat:analysisStatus "sources-pending" ;
     cat:claimType "sequence_feature" ;
@@ -36709,9 +36710,9 @@ part:phi80_attP_claim_sequence_feature__v2 a cat:FunctionalClaim ;
     cat:confidence "low" ;
     cat:crossChecked false ;
     cat:lastChecked "2026-12-22"^^xsd:date ;
-    cat:sourceQuote "phi80 17 bp core sequence ACACTTTCTTAAATTGT at phi80 genome position 24623-24639." ;
-    cat:sourceQuoteFrom "catalog-doc" ;
-    cat:sourceSection "Abstract/Genome annotation" ;
+    cat:sourceQuote "The sizes of the homologous core regions of the att sites vary greatly: P22 has a 46-base pair core, while phi 80 and lambda have 17- and 15-base pair cores, respectively." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" ;
     cat:supersedes part:phi80_attP_claim_sequence_feature ;
     cat:usefulness "high" ;
     cat:usefulnessRationale "the core is where strand exchange occurs" .
@@ -36735,10 +36736,10 @@ part:phi80_attP_feature_0 a sbol:SequenceFeature ;
     sbol:role so:0000342 .
 
 part:phi80_attP_feature_0_range a sbol:Range ;
-    sbol:end 279 ;
+    sbol:end 282 ;
     sbol:orientation sbol:reverseComplement ;
     sbol:sequence part:phi80_attP_sequence ;
-    sbol:start 263 .
+    sbol:start 266 .
 
 part:phi80_attP_feature_1 a sbol:SequenceFeature ;
     dcterms:references pubmed:2984205,

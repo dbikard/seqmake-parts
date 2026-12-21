@@ -23,7 +23,7 @@ The pas and DnaA box belong to the same functional unit as the origin, so the pa
 - [`ColE1 (vector form)`](ColE1_AT.md): this part with two changes in RNA II, t393a and a394t, carried by early cloning vectors such as pEX2 and the human ORFeome pENTR223 clones; [`ColE1 (vector form, 589 bp)`](ColE1_AT_589.md) is its 589 bp form.
 
 ## Use
-Standard high-copy origin for E. coli cloning and expression plasmids. Drop-in replaceable with other compatibility-group origins (p15A, pSC101) when co-maintenance is needed; ColE1-type origins are incompatible with each other.
+Standard origin for E. coli cloning and expression plasmids. Drop-in replaceable with other compatibility-group origins (p15A, pSC101) when co-maintenance is needed; ColE1-type origins are incompatible with each other.
 
 ## References
 - [PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/) — Itoh & Tomizawa 1980, RNA primer formation by RNase H (RNA II mechanism).

@@ -13,7 +13,7 @@ The part is [`ColE1`](ColE1.md), the origin region of pBR322, with two adjacent 
 The part is X03174 bases 3772-4542 on the minus strand (identical in X01803, 970-1740), the span of pBR322 2352-3122: from the RNA II promoter -35 to the far end of the lagging-strand primosome assembly site, as `ColE1`. Its first 589 bp, to the base before the replication start, are [`ColE1 (vector form, 589 bp)`](ColE1_AT_589.md). Vector-form copies cut short past the replication start are about half as frequent as whole ones and end at varied positions.
 
 ## Use
-High-copy propagation in *E. coli*, interchangeably with `ColE1`. It is a part of its own so the two-base difference is named and expected rather than flagged.
+Propagation in *E. coli*, interchangeably with `ColE1`. It is a part of its own so the two-base difference is named and expected rather than flagged.
 
 ## References
 - [PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/) — Itoh & Tomizawa 1980, RNA primer formation by RNase H (RNA II mechanism).

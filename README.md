@@ -17,7 +17,7 @@ annotated record with Sequence Ontology typing and located sub-features.
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
 - **500 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 422 of them with the supporting passage quoted. A second agent
+  cited to a paper, 423 of them with the supporting passage quoted. A second agent
   re-reads the cited source to cross-check a claim; 96 have been cross-checked so
   far (72 confirmed, 24 flagged).
 - **Parts that were wrong are retired, not deleted**: 28 retired parts keep a page
