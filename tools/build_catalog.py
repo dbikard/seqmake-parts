@@ -321,7 +321,7 @@ def build_agent_index(manifest: dict) -> dict:
             "category": p.get("category"),
             "status": p["status"],
             "sourced": p["sourced"],
-            "n_claims": len(p.get("functional_claims", [])),
+            "n_claims": sum(not c.get("superseded_by") for c in p.get("functional_claims", [])),
         }
         if p.get("hosts"):
             entry["hosts"] = p["hosts"]

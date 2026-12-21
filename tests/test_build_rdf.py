@@ -1,4 +1,5 @@
 """The RDF projection: structural SBOL3/SO/SBO graph generated from the parts."""
+import json
 import sys
 from pathlib import Path
 
@@ -62,18 +63,25 @@ def test_functional_claims_are_projected_with_provenance():
     assert (PART.PphlF, CAT.hasFunctionalClaim, claim) in g
     assert (claim, CAT.claimType, rdflib.Literal("inducer")) in g
     assert (claim, CAT.confidence, rdflib.Literal("high")) in g
-    # Its quote is from the catalog doc, not the paper, so it has not been verified:
-    # analysis_status stays "pending" and cross_checked is false until an independent
-    # cross-check pass reads the primary source (see VerifiedClaimQuoteShape).
-    assert (claim, CAT.analysisStatus, rdflib.Literal("pending")) in g
-    assert (claim, CAT.crossChecked, rdflib.Literal(False)) in g
-    src = rdflib.URIRef("https://identifiers.org/pubmed:24316737")
+    # Verified: a second agent found it in the cited paper (see VerifiedClaimQuoteShape).
+    assert (claim, CAT.analysisStatus, rdflib.Literal("verified")) in g
+    assert (claim, CAT.crossChecked, rdflib.Literal(True)) in g
+    src = rdflib.URIRef("https://identifiers.org/pubmed:12003942")
     assert (claim, PROV.wasDerivedFrom, src) in g
     # granular source: a verbatim quote travels with the citation
     assert any(g.objects(claim, CAT.sourceQuote)), "claim should carry a source quote"
     # the dynamic-range claim exposes a typed numeric fold-change
     fold = PART["PphlF_claim_repression_dynamic_range"]
     assert (fold, CAT.foldChange, rdflib.Literal(80, datatype=rdflib.XSD.decimal)) in g
+
+
+def test_replaced_claims_are_not_projected():
+    g, _ = load_graph()
+    parts = [json.loads(f.read_text(encoding="utf-8")) for f in ROOT.glob("parts/*/*.json")]
+    old = [(p["slug"], c["id"]) for p in parts for c in p["functional_claims"] if c.get("superseded_by")]
+    assert old
+    for slug, cid in old:
+        assert (None, CAT.hasFunctionalClaim, PART[f"{slug}_claim_{cid}"]) not in g
 
 
 def test_serialization_is_deterministic():

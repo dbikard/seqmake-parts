@@ -51,7 +51,7 @@ SELECT ?inducer (COUNT(?part) AS ?n) WHERE {
 ```sparql
 SELECT ?part ?statement WHERE {
   ?part cat:hasFunctionalClaim ?c .
-  ?c cat:claimType "function" ; rdfs:label ?statement .
+  ?c cat:claimType "selection_marker" ; rdfs:label ?statement .
 }
 ```
 

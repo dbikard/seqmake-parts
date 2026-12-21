@@ -56,7 +56,7 @@ def test_iptg_inducible_promoters(g):
 def test_selection_marker_statements(g):
     rows = list(g.query(PREFIXES + """
         SELECT ?p ?l WHERE { ?p cat:hasFunctionalClaim ?c .
-            ?c cat:claimType "function" ; rdfs:label ?l }"""))
+            ?c cat:claimType "selection_marker" ; rdfs:label ?l }"""))
     assert len(rows) >= 10
 
 
