@@ -3,9 +3,11 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const seq = $("seq"), go = $("go"), status = $("status"), inbox = $("inbox");
+  const MAX_FILE = 5e6;
   let file = null;          // {name, bytes} when a file was opened or dropped
-  let busy = false, ready = false, nextId = 1, dlUrl = null;
-  let cards = {};           // slug -> {name, synonyms, type, length, status, sourced, about}
+  let busy = false, ready = false, lastId = 0, dlUrl = null;
+  let cards = {};           // slug -> build_site.part_card
+  let worker = null, shown = null;
 
   // theme toggle, shared with the rest of the site
   const KEY = "seqmake-parts-theme";
@@ -17,116 +19,264 @@
     try { localStorage.setItem(KEY, n); } catch (e) {}
   };
 
-  function say(text, err) { status.textContent = text; status.classList.toggle("err", !!err); }
-  function refresh() { go.disabled = busy || !(file || seq.value.trim()); }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const num = (n) => Number(n).toLocaleString("en-US");
+  const range = (o) => `${num(o.start)}–${num(o.end)}`;
+  const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : (many || one + "s")}`;
+  const list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const partUrl = (slug) => `../parts/${encodeURIComponent(slug)}/`;
 
-  const worker = new Worker("worker.js");
-  worker.onmessage = (ev) => {
-    const m = ev.data;
-    if (m.type === "status") { if (!busy || !ready) say(m.text); }
-    else if (m.type === "ready") {
-      ready = true;
-      cards = m.info.parts || {};
-      if (!busy) say(`Ready: ${m.info.n_parts} catalog parts loaded in ${m.info.load_s} s.`);
-    } else if (m.type === "result") {
-      busy = false; refresh();
-      const r = JSON.parse(m.json);
-      if (r.error) { say(r.error, true); return; }
-      say(`Annotated in ${m.seconds} s.`);
-      show(r);
-    } else if (m.type === "error") {
-      busy = false; refresh();
-      say(m.text, true);
+  function say(text, err) { status.textContent = text; status.classList.toggle("err", !!err); }
+  function refresh() {
+    go.disabled = busy || !(file || seq.value.trim());
+    $("bar").hidden = !busy;
+  }
+
+  // ---------------------------------------------------------------- the engine
+  function start() {
+    worker = new Worker("worker.js");
+    worker.onmessage = (ev) => {
+      const m = ev.data;
+      if (m.type === "status") { if (!busy) say(m.text + " You can paste your sequence already."); }
+      else if (m.type === "ready") {
+        ready = true;
+        cards = m.info.parts || {};
+        if (!busy) say(`Ready. ${num(m.info.n_parts)} parts loaded.`);
+      } else if (m.type === "result") {
+        if (m.id !== lastId) return;
+        busy = false; refresh();
+        const r = JSON.parse(m.json);
+        if (r.error) { $("result").hidden = true; say(r.error, true); return; }
+        say(`Done in ${m.seconds} s, on your computer.`);
+        show(r);
+      } else if (m.type === "error") {
+        busy = false; refresh();
+        say(m.boot ? m.text + " Check your connection and reload the page."
+                   : "Something went wrong while annotating: " + m.text, true);
+      }
+    };
+    worker.onerror = () => { busy = false; refresh(); say("The annotation engine could not start. Try reloading the page, or another browser.", true); };
+    worker.postMessage({ type: "boot" });
+  }
+  say("Loading the annotation engine…");
+  if (typeof WebAssembly !== "object") {
+    say("This browser cannot run the annotation engine. A current Firefox, Chrome, Edge or Safari can.", true);
+  } else {
+    // The service worker keeps the engine for the next visit. Give it a moment to take
+    // over, so this visit's downloads are kept; never wait for it longer than that.
+    let started = false;
+    const once = () => { if (!started) { started = true; start(); } };
+    if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) {
+      navigator.serviceWorker.addEventListener("controllerchange", once);
+      navigator.serviceWorker.register("sw.js").catch(once);
+      setTimeout(once, 800);
+    } else {
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+      once();
     }
-  };
-  worker.postMessage({ type: "boot" });
-  say("Loading the annotation engine (about 20 MB, first visit only)…");
+  }
 
   function run() {
+    if (busy || !worker) { if (!worker) setTimeout(run, 150); return; }
     let name, bytes;
     if (file) { name = file.name; bytes = file.bytes.slice(0); }
     else { name = ""; bytes = new TextEncoder().encode(seq.value).buffer; }
+    if (!bytes.byteLength) return;
     busy = true; refresh();
-    say(ready ? "Annotating…" : "Annotating as soon as the engine is loaded…");
-    worker.postMessage({ type: "annotate", id: nextId++, name, bytes,
+    say(ready ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…");
+    worker.postMessage({ type: "annotate", id: ++lastId, name, bytes,
                          circular: $("circular").checked }, [bytes]);
   }
 
   async function openFile(f) {
+    if (f.size > MAX_FILE) { say(`${f.name} is ${(f.size / 1e6).toFixed(1)} MB. This page takes plasmids of up to 200,000 bp.`, true); return; }
     const buf = await f.arrayBuffer();
     file = { name: f.name, bytes: buf };
-    const head = new Uint8Array(buf.slice(0, 1))[0];
-    seq.value = head === 9 ? `[SnapGene file ${f.name}]`
-      : new TextDecoder().decode(buf.slice(0, 200000));
+    seq.value = new Uint8Array(buf.slice(0, 1))[0] === 9 ? `[SnapGene file ${f.name}]`
+      : new TextDecoder().decode(buf);
     refresh(); run();
   }
 
   go.onclick = run;
   seq.addEventListener("input", () => { file = null; refresh(); });
-  $("file").addEventListener("change", (e) => { if (e.target.files[0]) openFile(e.target.files[0]); });
-  ["dragenter", "dragover"].forEach((t) => inbox.addEventListener(t, (e) => {
-    e.preventDefault(); inbox.classList.add("drag"); }));
-  ["dragleave", "drop"].forEach((t) => inbox.addEventListener(t, () => inbox.classList.remove("drag")));
-  inbox.addEventListener("drop", (e) => {
+  seq.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
+  $("open").onclick = () => $("file").click();
+  $("file").addEventListener("change", (e) => { if (e.target.files[0]) openFile(e.target.files[0]); e.target.value = ""; });
+  // a file dropped anywhere on the page is meant for it, not for the browser
+  ["dragenter", "dragover"].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); inbox.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach((t) => document.addEventListener(t, () => inbox.classList.remove("drag")));
+  document.addEventListener("drop", (e) => {
     e.preventDefault();
     if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]);
+    else { const t = e.dataTransfer.getData("text"); if (t) { file = null; seq.value = t; refresh(); run(); } }
   });
   $("example").onclick = async () => {
-    const text = await (await fetch("example-pUC19.fasta")).text();
-    file = null; seq.value = text; $("circular").checked = true; refresh(); run();
+    try {
+      const text = await (await fetch("example-pUC19.fasta")).text();
+      file = null; seq.value = text; $("circular").checked = true; refresh(); run();
+    } catch (e) { say("The example could not be loaded. Check your connection.", true); }
   };
 
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // ---------------------------------------------------------------- the result
+  function toggle(btn, more, less, set) {
+    let open = false;
+    const paint = () => { btn.textContent = open ? less : more; btn.setAttribute("aria-expanded", open); set(open); };
+    btn.onclick = () => { open = !open; paint(); };
+    paint();
+  }
+
+  const names = (slug, label) => {      // "T7 promoter" with the precise name after it
+    const c = cards[slug] || {};
+    const common = c.common && c.common.toLowerCase() !== label.toLowerCase() ? c.common : "";
+    return common ? `${esc(common)} <span class="alt">${esc(label)}</span>` : esc(label);
+  };
+  const link = (slug, html) => `<a href="${partUrl(slug)}" data-slug="${esc(slug)}">${html}</a>`;
+
+  function mark(o) {                    // show a finding's place on the strip
+    const s = $("strip"), n = shown.length;
+    s.querySelectorAll("u").forEach((x) => x.remove());
+    if (!o) return;
+    (o.start <= o.end ? [[o.start, o.end]] : [[o.start, n], [1, o.end]]).forEach(([a, b]) => {
+      const u = document.createElement("u");
+      u.style.left = 100 * (a - 1) / n + "%"; u.style.width = 100 * (b - a + 1) / n + "%";
+      s.appendChild(u);
+    });
+  }
+
+  function strip(r) {
+    $("strip").innerHTML = r.parts.filter((p) => !p.minor).flatMap((p) => {
+      const c = cards[p.slug] || {};
+      const col = `var(--c-cat-${c.category || "other"})`;
+      const seg = (a, b) => `<i style="left:${100 * (a - 1) / r.length}%;width:${100 * (b - a + 1) / r.length}%;background:${col}"></i>`;
+      return p.start <= p.end ? [seg(p.start, p.end)] : [seg(p.start, r.length), seg(1, p.end)];
+    }).join("");
+  }
+
+  function findings(all) {
+    const main = all.filter((f) => !f.minor), minor = all.filter((f) => f.minor);
+    const li = (f, i) => `<li class="${f.tone}${f.minor ? " minor" : ""}" data-i="${i}">`
+      + (f.tone === "check" ? '<div class="tag">Worth checking</div>' : "")
+      + `<h4>${esc(f.title)}</h4><p>${esc(f.text)}</p>`
+      + `<div class="where">${range(f)}${f.slug ? ` · ${link(f.slug, "about this part")}` : ""}</div></li>`;
+    const ordered = [...main, ...minor];
+    const btn = $("moref");
+    btn.hidden = !minor.length;
+    toggle(btn, `Show ${plural(minor.length, "minor finding")}`, "Hide minor findings", (open) => {
+      $("finds").innerHTML = ordered.slice(0, open ? undefined : main.length).map(li).join("");
+      $("nofinds").hidden = open || !!main.length;
+    });
+    $("nofinds").textContent = "Nothing unusual: the parts found here match the catalog’s sequences.";
+    if (!main.length && minor.length) $("nofinds").textContent = "Nothing major: only small differences and short pieces.";
+    const at = (e) => { const x = e.target.closest("li[data-i]"); if (x) mark(ordered[+x.dataset.i]); };
+    $("finds").onmouseover = at; $("finds").onfocusin = at; $("finds").onmouseleave = () => mark(null);
+  }
+
+  function stories(all) {
+    $("sstory").hidden = !all.length;
+    if (!all.length) return;
+    const art = (s) => `<article><a class="who" href="${partUrl(s.slug)}">${esc(s.common_name)}</a>`
+      + `<h4>${esc(s.hook)}</h4><p>${esc(s.text)}</p><div class="src">`
+      + (s.original ? `Original paper: ${esc(s.original.citation)}. ` : "")
+      + "Sources: " + s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(", ")
+      + "</div></article>";
+    $("morest").hidden = all.length <= 4;
+    toggle($("morest"), `Show all ${all.length} stories`, "Show fewer", (open) => {
+      $("stories").innerHTML = all.slice(0, open ? undefined : 4).map(art).join("");
+    });
+  }
+
+  function fileCheck(c) {
+    $("sfile").hidden = !c;
+    if (!c) return;
+    const renamed = c.matched.filter((m) => !m.same_name);
+    $("fsum").innerHTML = `We found <b>${num(c.matched.length)}</b> of the ${plural(c.n_own, "feature")} in your file`
+      + (c.new.length ? `, and <b>${plural(c.new.length, "part")}</b> it does not mention` : "") + "."
+      + (c.only_yours.length ? " What only your file names stays on the map and in the download, marked “from your file”." : "");
+    const table = (head, rows) => `<table class="found"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+    const block = (title, head, rows) => rows.length ? `<details class="flist"><summary>${title}</summary>${table(head, rows)}</details>` : "";
+    const pos = (x) => `<td class="num">${range(x)}</td>`;
+    $("flists").innerHTML =
+      block(`${plural(c.new.length, "part")} your file does not mention`, ["Part", "Position"],
+        c.new.map((x) => `<tr><td>${link(x.slug, names(x.slug, x.label))}</td>${pos(x)}</tr>`))
+      + block(`${plural(c.only_yours.length, "feature")} only your file has`, ["Your name", "Position", ""],
+        c.only_yours.map((x) => `<tr><td>${esc(x.yours)}</td>${pos(x)}<td>${x.inside ? "inside " + esc(x.inside) : ""}</td></tr>`))
+      + block(`${plural(renamed.length, "feature")} under another name`, ["Your name", "Our name", "Position"],
+        renamed.map((x) => `<tr><td>${esc(x.yours)}</td><td>${x.slug ? link(x.slug, names(x.slug, x.ours)) : esc(x.ours)}</td>${pos(x)}</tr>`));
+  }
+
+  function gaps(all) {
+    $("sgap").hidden = !all.length;
+    $("gaps").innerHTML = all.map((g, i) => {
+      const prot = g.orf_aa > 0;
+      const what = prot ? `The longest open reading frame would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more.";
+      const said = g.yours.length ? ` Your file calls it ${esc(list(g.yours))}.` : "";
+      return `<div class="gap" data-i="${i}"><b>${range(g)}</b><span>${num(g.length)} bp.${said} ${what}</span>`
+        + `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
+        + Object.entries({ CMD: "Put", PROGRAM: prot ? "blastp" : "blastn", DATABASE: prot ? "nr" : "nt",
+                           QUERY: prot ? g.protein : g.seq }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
+        + `<button class="ghostbtn" title="Sends ${prot ? "this protein sequence" : "these " + num(g.length) + " bases"} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${prot ? "protein" : "stretch"})</button></form></div>`;
+    }).join("");
+    $("gaps").onmouseover = (e) => { const x = e.target.closest(".gap"); if (x) mark(all[+x.dataset.i]); };
+    $("gaps").onmouseleave = () => mark(null);
+  }
+
+  function partsTable(all) {
+    const minor = all.filter((p) => p.minor).length;
+    $("found").hidden = !all.length; $("nofound").hidden = !!all.length;
+    $("morep").hidden = !minor;
+    toggle($("morep"), `Show ${num(minor)} minor`, "Hide minor", (open) => {
+      $("found").querySelector("tbody").innerHTML = all.filter((p) => open || !p.minor).map((p) =>
+        `<tr class="${p.minor ? "minor" : ""}"><td>${link(p.slug, names(p.slug, p.label))}`
+        + `${p.piece ? '<span class="mtag">piece</span>' : ""}</td><td>${esc((cards[p.slug] || {}).type || p.type)}</td>`
+        + `<td class="num">${range(p)}</td><td class="num">${p.strand}</td></tr>`).join("");
+    });
   }
 
   function show(r) {
+    shown = r;
+    const x = r.insights, p = x.profile;
     $("result").hidden = false;
-    $("rname").textContent = r.name;
-    const nParts = new Set(r.parts.map((p) => p.slug)).size;
-    $("rmeta").innerHTML = [`${r.length.toLocaleString()} bp`, r.topology,
-      `${nParts} catalog part${nParts === 1 ? "" : "s"}`, `${r.n_features} features`]
-      .map((x) => `<span>${esc(x)}</span>`).join("");
-    const notes = $("rnotes");
-    notes.innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join("");
-    notes.hidden = !r.notes.length;
+    $("rname").textContent = r.name === "sequence" ? "Your sequence" : r.name;
+    const nParts = new Set(r.parts.filter((q) => !q.minor).map((q) => q.slug)).size;
+    $("rmeta").innerHTML = [`${num(r.length)} bp`, r.topology, plural(nParts, "catalog part")]
+      .map((s) => `<span>${esc(s)}</span>`).join("");
+    const facts = [];
+    if (p.replicates_in.length) facts.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
+    if (p.markers.length) facts.push(`Carries <b>${esc(list(p.markers))}</b>.`);
+    $("rfacts").innerHTML = facts.join(" ");
+    $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+    $("rnotes").hidden = !r.notes.length;
+    strip(r); findings(x.findings); stories(x.stories); fileCheck(x.map_check); gaps(x.unexplained); partsTable(r.parts);
     window.SeqmakePartView.mount($("view"), r.molecule,
-      { height: 560, panels: ["features", "map", "sequence"], selectMain: false,
+      { height: window.innerWidth < 620 ? 460 : 560, panels: ["features", "map", "sequence"], selectMain: false,
         restrictionSites: r.restriction_sites });
     if (dlUrl) URL.revokeObjectURL(dlUrl);
     dlUrl = URL.createObjectURL(new Blob([r.genbank], { type: "text/plain" }));
-    const dl = $("dlgb");
-    dl.href = dlUrl;
-    dl.download = (r.molecule.name || "annotated") + ".gb";
-    const body = $("found").querySelector("tbody");
-    body.innerHTML = r.parts.map((p) =>
-      `<tr class="${p.minor ? "minor" : ""}"><td><a href="../parts/${encodeURIComponent(p.slug)}/" data-slug="${esc(p.slug)}">${esc(p.label)}</a>`
-      + `${p.minor ? '<span class="mtag">minor</span>' : ""}</td><td>${esc(p.type)}</td>`
-      + `<td class="num">${p.start.toLocaleString()}–${p.end.toLocaleString()}</td>`
-      + `<td class="num">${p.strand}</td></tr>`).join("");
-    $("found").hidden = !r.parts.length;
-    $("nofound").hidden = !!r.parts.length;
+    $("dlgb").href = dlUrl;
+    $("dlgb").download = (r.molecule.name || "annotated") + ".gb";
+    $("result").focus({ preventScroll: true });
+    $("result").scrollIntoView({ block: "start",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
-  // the hover card: a part's common names and what it is
+  // ---------------------------------------------------------------- the hover card
   const card = document.createElement("div");
   card.className = "hovercard";
   card.hidden = true;
   card.setAttribute("role", "tooltip");
   document.body.appendChild(card);
-  function cardHtml(slug, label) {
+  function cardHtml(slug) {
     const c = cards[slug];
     if (!c) return "";
-    const facts = [c.type, c.length, c.status === "validated" ? "validated" : "candidate",
-                   c.sourced ? "traced to its source" : "not yet traced to a source"].filter(Boolean);
-    const piece = label && label !== c.name ? `<div class="hc-piece">Found here: ${esc(label)}</div>` : "";
-    return `<div class="hc-name">${esc(c.name)}</div>`
+    const facts = [c.type, c.length, c.sourced ? "traced to a public record" : "source not established"].filter(Boolean);
+    return `<div class="hc-name">${esc(c.common || c.name)}</div>`
+      + (c.common && c.common !== c.name ? `<div class="hc-piece">Catalog name: ${esc(c.name)}</div>` : "")
       + (c.synonyms.length ? `<div class="hc-syn">Also known as ${c.synonyms.map(esc).join(", ")}</div>` : "")
-      + piece + `<div class="hc-facts">${facts.map(esc).join(" · ")}</div>`
+      + `<div class="hc-facts">${facts.map(esc).join(" · ")}</div>`
       + (c.about ? `<div class="hc-about">${esc(c.about)}</div>` : "");
   }
   function showCard(a) {
-    const html = cardHtml(a.dataset.slug, a.textContent);
+    const html = cardHtml(a.dataset.slug);
     if (!html) return;
     card.innerHTML = html;
     card.hidden = false;
@@ -138,11 +288,12 @@
     card.style.top = (below ? r.bottom + 8 : r.top - 8 - card.offsetHeight) + window.scrollY + "px";
   }
   const hide = () => { card.hidden = true; };
-  const found = $("found");
-  ["mouseover", "focusin"].forEach((t) => found.addEventListener(t, (e) => {
+  const res = $("result");
+  ["mouseover", "focusin"].forEach((t) => res.addEventListener(t, (e) => {
     const a = e.target.closest("a[data-slug]"); if (a) showCard(a); }));
-  ["mouseout", "focusout"].forEach((t) => found.addEventListener(t, (e) => {
+  ["mouseout", "focusout"].forEach((t) => res.addEventListener(t, (e) => {
     if (e.target.closest("a[data-slug]")) hide(); }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
   window.addEventListener("scroll", hide, { passive: true });
 
   refresh();

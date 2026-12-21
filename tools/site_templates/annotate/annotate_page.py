@@ -25,24 +25,39 @@ from seqmake.annotate import annotate_from_library, load_catalog
 from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.qualifiers import feature_label, is_minor
 
+import insights as I
+
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 IUPAC_DNA = set("ACGTURYSWKMBDHVN")
 MAX_BP = 200_000
 
 _catalog = None
 _synonyms: dict[str, list[str]] = {}    # part slug -> its common names
+_cards: dict[str, dict] = {}            # part slug -> its facts (build_site.part_card)
+_stories: dict[str, dict] = {}          # part slug -> its sourced story
+
+FROM_FILE = "from your file"            # the note on a visitor's own feature
 
 
-def init(catalog_dir: str, cards_json: str = "") -> str:
+def init(catalog_dir: str, cards_json: str = "", stories_json: str = "") -> str:
     """Load the catalog once; ``cards_json`` is the bundle's per-part cards
     (names, synonyms), used for the downloaded GenBank. Returns JSON
     {n_parts, engine}."""
-    global _catalog, _synonyms
+    global _catalog, _synonyms, _cards, _stories
     _catalog = load_catalog(catalog_dir)
     cards = json.loads(cards_json) if cards_json else {}
     _synonyms = {slug: c.get("synonyms", []) for slug, c in cards.items()}
+    _cards = cards
+    _stories = {slug: s for s in (json.loads(stories_json) if stories_json else [])
+                for slug in s["applies_to"]}
     from importlib.metadata import version
     return json.dumps({"n_parts": len(_catalog), "engine": version("seqmake-annotate")})
+
+
+def warm_up() -> None:
+    """Fill the engine's indexes with a short made-up sequence, so the visitor's
+    first annotation is as fast as the next ones."""
+    annotate(b"ATGGCTAGCAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTT" * 8, "", True)
 
 
 class InputError(ValueError):
@@ -53,9 +68,9 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
     """(record, notes, topology_known) from the visitor's bytes.
 
     GenBank and SnapGene keep their name and topology; FASTA and bare bases get
-    the file name (or "sequence") and an unknown topology. Only the sequence is
-    used: features already in the file are not kept, so the result is the
-    catalog's annotation alone.
+    the file name (or "sequence") and an unknown topology. The record carries no
+    features, so the catalog's annotation is made from the sequence alone; the
+    file's own are set aside in ``annotations["own_features"]`` and compared after.
     """
     notes: list[str] = []
     stem = re.sub(r"\.[A-Za-z0-9]+$", "", filename.rsplit("/", 1)[-1])
@@ -98,16 +113,31 @@ def _fresh(rec: SeqRecord, name: str, notes: list[str]) -> SeqRecord:
     if len(seq) > MAX_BP:
         raise InputError(f"The sequence is {len(seq):,} bp; this page annotates up to "
                          f"{MAX_BP:,} bp.")
-    if rec.features:
-        notes.append(f"The file's own {len(rec.features)} features are not used: the "
-                     "result is the catalog's annotation alone.")
     topo = (rec.annotations.get("topology") or "").lower()
     clean = re.sub(r"[^A-Za-z0-9_.-]", "_", name)[:16] or "sequence"
     out = SeqRecord(Seq(seq), id=clean, name=clean, description=name)
     out.annotations["molecule_type"] = "DNA"
     if topo in ("circular", "linear"):
         out.annotations["topology"] = topo
+    out.annotations["own_features"] = [f for f in rec.features
+                                       if f.type != "source" and f.location is not None]
     return out
+
+
+def add_own_features(rec: SeqRecord, unmatched: list) -> None:
+    """Keep what the visitor's file says and the catalog does not: their features
+    join the record, marked as theirs. Primers go behind the "Show minor" switch."""
+    import copy
+    for f in unmatched:
+        g = copy.deepcopy(f)
+        g.qualifiers = {k: [str(x) for x in (v if isinstance(v, list) else [v])]
+                        for k, v in f.qualifiers.items()
+                        if k not in ("source", "parent", "tier", "translation")}
+        g.qualifiers["label"] = [I.own_label(f)]
+        g.qualifiers["note"] = [FROM_FILE, *g.qualifiers.get("note", [])]
+        if f.type.startswith("primer"):
+            g.qualifiers["tier"] = ["minor"]
+        rec.features.append(g)
 
 
 def _qualifiers(f) -> dict:
@@ -145,6 +175,9 @@ def molecule_info(rec: SeqRecord) -> dict:
     circular = rec.annotations.get("topology") == "circular"
     seq = str(rec.seq)
     feats = []
+    # what lies in a hidden piece (its base changes, its sub-features) is hidden with it
+    hidden = {str(f.qualifiers["label"][0]) for f in rec.features
+              if is_minor(f) and f.qualifiers.get("label")}
     for f in rec.features:
         if f.type == "source" or f.location is None:
             continue
@@ -161,6 +194,8 @@ def molecule_info(rec: SeqRecord) -> dict:
         else:
             feat["start"], feat["end"] = int(f.location.start), int(f.location.end)
         parent = (f.qualifiers.get("parent") or [None])[0]
+        if parent in hidden:
+            quals["tier"] = ["minor"]
         if parent:
             feat["parent"] = parent
         feats.append(feat)
@@ -186,7 +221,7 @@ def parts_table(rec: SeqRecord) -> list[dict]:
                                 rec.annotations.get("topology") == "circular").clockwise_bounds()
         rows.append({"label": display_label(f), "type": f.type, "slug": slug,
                      "start": s + 1, "end": e, "strand": "-" if f.location.strand == -1 else "+",
-                     "minor": is_minor(f)})
+                     "minor": is_minor(f), "piece": I.is_piece_of_part(f, _cards)})
     rows.sort(key=lambda r: (r["start"], -r["end"]))
     return rows
 
@@ -211,14 +246,27 @@ def restriction_sites(rec: SeqRecord) -> list[dict]:
     return [asdict(h) for h in hits if h.n_cuts <= MAX_SITES_PER_ENZYME]
 
 
+_BOOKKEEPING = ("source", "library_tier", "part_status", "partial_match", "truncated",
+                "truncated_original_type", "tier")
+
+
 def for_download(rec: SeqRecord) -> SeqRecord:
     """The annotated record as the visitor downloads it: each catalog part
     also carries its common names (/synonym), so a file opened elsewhere says
     "T7 promoter" next to PT7. Only in the download: on the engine's own
-    features /synonym means a feature's former names, which it merges on."""
+    features /synonym means a feature's former names, which it merges on. The
+    engine's own bookkeeping is left out: it means nothing outside it."""
     import copy
     out = copy.deepcopy(rec)
+    out.annotations.pop("own_features", None)
     for f in out.features:
+        if f.qualifiers.get("library_tier") or f.qualifiers.get("source"):
+            for k in _BOOKKEEPING:
+                f.qualifiers.pop(k, None)
+            notes = [n for n in map(str, f.qualifiers.get("note", [])) if "by seqmake" not in n]
+            f.qualifiers["note"] = [n for n in notes if not n.startswith("demoted from")]
+            if not f.qualifiers["note"]:
+                del f.qualifiers["note"]
         syn = _synonyms.get(_part_slug(f), [])
         if not syn:
             continue
@@ -243,16 +291,19 @@ def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
         rec.annotations["topology"] = "circular" if circular else "linear"
     if _catalog is None:
         return json.dumps({"error": "The catalog is not loaded yet."})
+    own = rec.annotations.pop("own_features", [])
     annotate_from_library(rec, _catalog)
+    rows = parts_table(rec)
+    found = I.insights(rec, own, _cards, _stories)
+    n_ours = sum(f.type != "source" for f in rec.features)
+    add_own_features(rec, found.pop("unmatched"))
     out = io.StringIO()
     SeqIO.write(for_download(rec), out, "genbank")
-    rows = parts_table(rec)
     return json.dumps({
         "name": rec.description or rec.name, "length": len(rec.seq),
         "topology": rec.annotations["topology"], "notes": notes,
-        "molecule": molecule_info(rec), "parts": rows,
-        "n_features": sum(f.type != "source" for f in rec.features),
-        "n_minor": sum(is_minor(f) for f in rec.features),
+        "molecule": molecule_info(rec), "parts": rows, "insights": found,
+        "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features),
         "restriction_sites": restriction_sites(rec),
         "genbank": out.getvalue(),
     })

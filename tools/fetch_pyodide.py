@@ -19,12 +19,16 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import io
 import json
+import marshal
 import os
 import shutil
+import sys
 import tarfile
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +66,73 @@ def _fetch(url: str, sha256: str, name: str) -> bytes:
     return data
 
 
+# Never imported by the page. Bio.SeqIO imports its other formats' modules, so
+# only whole subpackages nothing reaches are listed; tests/test_annotate_page.py
+# checks none of them is loaded by a real annotation.
+UNUSED = (
+    "Bio/Entrez/", "Bio/PDB/", "Bio/SearchIO/", "Bio/Phylo/", "Bio/Cluster/", "Bio/Graphics/",
+    "Bio/Blast/", "Bio/KEGG/", "Bio/PopGen/", "Bio/motifs/", "Bio/phenotype/", "Bio/HMM/",
+    "Bio/Pathway/", "Bio/SCOP/", "Bio/CAPS/", "Bio/ExPASy/", "Bio/Medline/", "Bio/UniGene/",
+    "Bio/Emboss/", "Bio/Geo/", "Bio/Compass/", "Bio/Affy/", "Bio/SVDSuperimposer/", "BioSQL/",
+    "numpy/random/", "numpy/f2py/", "numpy/fft/", "numpy/polynomial/", "numpy/testing/",
+    "numpy/distutils/", "numpy/typing/", "numpy/doc/", "pydantic/v1/", "pydantic/mypy.py",
+    # the standard library
+    "idlelib/", "tkinter/", "turtledemo/", "turtle.py", "lib2to3/", "ensurepip/", "distutils/",
+    "pydoc_data/", "pydoc.py", "unittest/", "doctest.py", "test/", "venv/", "wsgiref/", "xmlrpc/",
+    "curses/", "dbm/", "imaplib.py", "smtplib.py", "poplib.py", "ftplib.py", "mailbox.py",
+    "pdb.py", "cProfile.py", "profile.py", "pstats.py", "tabnanny.py", "webbrowser.py",
+)
+PYC_TAG = "cpython-312"         # the Python of this Pyodide
+
+
+def _without_docstrings(body: bytes, name: str):
+    """The module's syntax tree with every docstring emptied (not removed, so code
+    that reads ``__doc__`` still finds a string). Asserts stay."""
+    import ast
+    tree = ast.parse(body, name)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) \
+                and node.body and isinstance(node.body[0], ast.Expr) \
+                and isinstance(node.body[0].value, ast.Constant) \
+                and isinstance(node.body[0].value.value, str):
+            node.body[0].value.value = ""
+    return tree
+
+
+def compile_archive(data: bytes, drop: tuple[str, ...] = UNUSED) -> bytes:
+    """A wheel or the standard-library zip with every module compiled and the
+    unused subpackages, tests and type stubs left out, so that the browser does
+    not compile Python source at every visit. Deterministic: same input, same bytes."""
+    if sys.implementation.cache_tag != PYC_TAG:
+        raise SystemExit(f"compiling for the browser needs Python 3.12, not {sys.version.split()[0]}")
+    src = zipfile.ZipFile(io.BytesIO(data))
+    names = set(src.namelist())
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        def put(name: str, body: bytes) -> None:
+            info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, body)
+        for name in sorted(names):
+            if name.endswith("/") or name.startswith(drop) or "/tests/" in name \
+                    or name.endswith((".pyi", ".pyc", ".c", ".h", ".pyx", ".pxd")):
+                continue
+            body = src.read(name)
+            if not name.endswith(".py"):
+                put(name, body)
+                continue
+            try:
+                code = compile(_without_docstrings(body, name), name, "exec", dont_inherit=True, optimize=0)
+            except SyntaxError:         # a template, not a module
+                put(name, body)
+                continue
+            # unchecked-hash .pyc in the module's own place (no source beside it)
+            put(name + "c", importlib.util.MAGIC_NUMBER + (1).to_bytes(4, "little")
+                + importlib.util.source_hash(body) + marshal.dumps(code))
+    return out.getvalue()
+
+
 def closure(lock: dict, wanted=WANTED) -> list[str]:
     """The lock-file package names needed for ``wanted``, dependencies included."""
     pkgs = lock["packages"]
@@ -95,15 +166,23 @@ def main() -> None:
         for m in tf.getmembers():
             name = m.name.split("/", 1)[-1]
             if m.isfile() and name in CORE_FILES:
-                (out / name).write_bytes(tf.extractfile(m).read())
+                data = tf.extractfile(m).read()
+                (out / name).write_bytes(compile_archive(data) if name.endswith(".zip") else data)
     lock = json.loads((out / "pyodide-lock.json").read_text(encoding="utf-8"))
     total = sum((out / f).stat().st_size for f in CORE_FILES)
     names = closure(lock)
     for n in names:
         entry = lock["packages"][n]
         data = _fetch(PACKAGE_BASE + entry["file_name"], entry["sha256"], entry["file_name"])
+        data = compile_archive(data)
+        # The lock file carries the hash Pyodide checks; the file name carries the
+        # content's, so a cached copy of an earlier build is never used for it.
+        digest = hashlib.sha256(data).hexdigest()
         (out / entry["file_name"]).write_bytes(data)
+        entry["sha256"] = digest
         total += len(data)
+    lock["packages"] = {k: v for k, v in lock["packages"].items() if k in names}
+    (out / "pyodide-lock.json").write_text(json.dumps(lock, separators=(",", ":")), encoding="utf-8")
     print(f"pyodide {VERSION} + {len(names)} packages ({', '.join(names)}) -> "
           f"{out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({total / 1e6:.1f} MB)")
 

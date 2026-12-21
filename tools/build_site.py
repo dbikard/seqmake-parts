@@ -33,7 +33,7 @@ from urllib.parse import urlencode
 from pathlib import Path
 
 from build_catalog import build_molecule_json, load_hosts  # the real widget contract
-from fetch_pyodide import VERSION as PYODIDE_VERSION
+from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
 from part_categories import CATEGORIES, category_for, category_label, chip_label
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -477,7 +477,8 @@ def catalog_bundle(manifest: dict) -> dict:
             files[gb.name] = gb.read_text(encoding="utf-8")
     rel = manifest.get("release") or {}
     return {"release": rel.get("version") if isinstance(rel, dict) else rel, "files": files,
-            "parts": {p["slug"]: part_card(p) for p in manifest["parts"]}}
+            "parts": {p["slug"]: part_card(p) for p in manifest["parts"]},
+            "stories": [public_story(s) for s in load_stories()]}
 
 
 def _first_sentence(text: str, limit: int = 220) -> str:
@@ -487,14 +488,53 @@ def _first_sentence(text: str, limit: int = 220) -> str:
     return s if len(s) <= limit else s[:limit - 1].rsplit(" ", 1)[0] + "…"
 
 
+def load_stories() -> list[dict]:
+    """The sourced part stories (stories/*.json), as the site shows them."""
+    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "stories").glob("*.json"))]
+
+
+def public_story(s: dict) -> dict:
+    """A story as readers get it: the text and its sources, without the quotes."""
+    sources, seen = [], set()
+    for f in s["facts"]:
+        src = f["source"]
+        url = (f"https://pubmed.ncbi.nlm.nih.gov/{src['pmid']}/" if src.get("pmid")
+               else f"https://doi.org/{src['doi']}" if src.get("doi") else src.get("url", ""))
+        if url and url not in seen:
+            seen.add(url)
+            sources.append({"url": url, "label": f"PMID {src['pmid']}" if src.get("pmid") else
+                            (src.get("doi") or re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", url))})
+    return {"key": s["key"], "applies_to": s["applies_to"], "common_name": s["common_name"],
+            "hook": s["hook"], "text": " ".join(s["story"]), "sources": sources,
+            "original": s.get("original_reference")}
+
+
+_COMMON: dict[str, str] = {}
+
+
+def common_name(p: dict) -> str:
+    """What a bench biologist calls the part: its story's name for it, else the
+    resistance its marker gives (AmpR), else nothing (the part's own name serves)."""
+    if not _COMMON:
+        _COMMON.update({"": ""}, **{slug: s["common_name"] for s in load_stories() for slug in s["applies_to"]})
+    marker = p.get("marker") or ""
+    return _COMMON.get(p["slug"]) or (marker if "/" not in marker else "")
+
+
 def part_card(p: dict) -> dict:
     """What the annotate page shows when a visitor points at a part: its common
     names and the facts that say what it is."""
     syn = [s for s in (p.get("synonyms") or []) if s != p["name"]]
     length = p.get("length")
     unit = "aa" if p.get("kind") == "protein" else "bp"
-    return {"name": p["name"], "synonyms": syn[:6], "type": tlabel(p),
+    coding = p.get("feature_type") in ("CDS", "protein_domain")
+    return {"name": p["name"], "synonyms": syn[:6], "all_names": syn, "type": tlabel(p),
             "length": f"{length} {unit}" if length is not None else "",
+            "bp": (length or 0) * (3 if p.get("kind") == "protein" else 1),
+            "feature_type": p.get("feature_type"), "coding": coding,
+            "category": _category(p) or "other", "mcs": p.get("so_term") == "SO:0001954" or p["slug"].startswith("MCS_"),
+            "marker": p.get("marker") or "",
+            "common": common_name(p), "hosts": p.get("hosts") or [],
             "status": p.get("status"), "sourced": bool(p.get("sourced")),
             "about": _first_sentence(p.get("description", ""))}
 
@@ -505,14 +545,15 @@ def build_annotate(out: Path, manifest: dict) -> int:
     meta = json.loads((ANNOTATE_WHEEL / "seqmake-annotate.version.json").read_text(encoding="utf-8"))
     d = out / "annotate"
     d.mkdir(parents=True)
-    for name in ("page.js", "worker.js", "annotate_page.py", "example-pUC19.fasta"):
+    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "example-pUC19.fasta"):
         shutil.copyfile(ANNOTATE_SRC / name, d / name)
     # The wheel's version moves only at a seqmake release, so its URL names the
     # commit it was built from, and the bundle's names its content: a new build
     # never reaches a visitor as a stale cached copy under the same URL.
     wheel_rel = f"wheels/{meta['commit'][:12]}/{meta['wheel']}"
     (d / wheel_rel).parent.mkdir(parents=True)
-    shutil.copyfile(ANNOTATE_WHEEL / meta["wheel"], d / wheel_rel)
+    # served compiled: the browser would otherwise compile the source at every visit
+    (d / wheel_rel).write_bytes(compile_archive((ANNOTATE_WHEEL / meta["wheel"]).read_bytes()))
     bundle = catalog_bundle(manifest)
     text = json.dumps(bundle, separators=(",", ":"))
     bundle_rel = f"catalog-{hashlib.sha256(text.encode()).hexdigest()[:12]}.json"
@@ -520,6 +561,11 @@ def build_annotate(out: Path, manifest: dict) -> int:
     (d / "config.json").write_text(json.dumps({
         "pyodide_dir": "../pyodide/", "wheel": wheel_rel,
         "catalog": bundle_rel}, indent=1) + "\n", encoding="utf-8")
+    # the offline cache is per build: anything that changes what it holds renames it
+    build = hashlib.sha256((d / "config.json").read_bytes() + (ROOT / "tools" / "fetch_pyodide.py").read_bytes()
+                           + PYODIDE_VERSION.encode()).hexdigest()[:12]
+    sw = (d / "sw.js").read_text(encoding="utf-8")
+    (d / "sw.js").write_text(sw.replace("{{BUILD}}", build), encoding="utf-8")
     rel = bundle["release"]
     engine_version = meta["wheel"].split("-")[1]
     page = (ANNOTATE_SRC / "index.html").read_text(encoding="utf-8")

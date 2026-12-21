@@ -56,8 +56,9 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())
     page = (d / "index.html").read_text(encoding="utf-8")
     assert "{{" not in page and f"{n} parts" in page
-    for f in ("page.js", "worker.js", "annotate_page.py", "example-pUC19.fasta"):
+    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "example-pUC19.fasta"):
         assert (d / f).exists()
+    assert "{{" not in (d / "sw.js").read_text(encoding="utf-8")
     assert 'href="../annotate/"' in page   # the masthead links the page from the site root
     # every request stays on the site: no http(s) script, stylesheet or font
     assert "googleapis" not in page and "cdn." not in page
@@ -89,7 +90,7 @@ def page(tmp_path_factory):
     bundle = build_site.catalog_bundle(manifest)
     for name, text in bundle["files"].items():
         (d / name).write_text(text, encoding="utf-8")
-    info = json.loads(annotate_page.init(str(d), json.dumps(bundle["parts"])))
+    info = json.loads(annotate_page.init(str(d), json.dumps(bundle["parts"]), json.dumps(bundle["stories"])))
     assert info["n_parts"] == manifest["n_parts"]
     return annotate_page
 
@@ -105,7 +106,7 @@ def test_read_input_formats(page):
           b"ORIGIN\n        1 acgtacgt\n//\n")
     rec, notes, known = page.read_input(gb, "demo.gb")
     assert known and rec.annotations["topology"] == "circular" and not rec.features
-    assert any("not used" in n for n in notes)
+    assert len(rec.annotations["own_features"]) == 1
 
 
 @engine
@@ -196,3 +197,122 @@ def test_view_features_carry_common_names_for_the_hover_card(page):
     r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
     pbla = next(f for f in r["molecule"]["features"] if f["label"] == "Pbla")
     assert "AmpR promoter" in pbla["qualifiers"]["synonym"]
+
+
+# ------------------------------------------------------------- what the page tells
+
+PUC19 = "".join(EXAMPLE.read_text().splitlines()[1:]).upper()
+
+
+def _annotate(page, seq, name=""):
+    return json.loads(page.annotate(seq.encode() if isinstance(seq, str) else seq, name, True))
+
+
+def _amp(page):
+    g = next(p for p in _annotate(page, PUC19)["parts"] if p["slug"] == "blaTEM-116")
+    return g["start"] - 1, g["end"]
+
+
+@engine
+def test_an_intact_plasmid_gets_no_warning(page):
+    x = _annotate(page, PUC19)["insights"]
+    assert x["profile"]["markers"] == ["AmpR"] and x["profile"]["replicates_in"] == ["E. coli"]
+    assert not x["profile"]["shuttle"]
+    assert not [f for f in x["findings"] if f["tone"] == "check"]
+
+
+@engine
+def test_a_broken_resistance_gene_is_flagged_and_not_reported_as_carried(page):
+    a, b = _amp(page)
+    for broken in (PUC19[:a + 400] + PUC19[a + 401:],      # one base lost: a frameshift
+                   PUC19[:a] + PUC19[a + 300:]):           # an end lost
+        x = _annotate(page, broken)["insights"]
+        assert x["profile"]["markers"] == []
+        assert any(f["tone"] == "check" and "AmpR" in f["title"] for f in x["findings"])
+
+
+@engine
+def test_a_base_change_in_a_gene_is_reported_with_its_residue(page):
+    from Bio.Seq import Seq
+    a, b = _amp(page)
+    cds = str(Seq(PUC19[a:b]).reverse_complement())
+    i = 100 * 3
+    assert cds[i:i + 3] != "TGG"
+    changed = cds[:i] + "TGG" + cds[i + 3:]
+    x = _annotate(page, PUC19[:a] + str(Seq(changed).reverse_complement()) + PUC19[b:])["insights"]
+    f = next(f for f in x["findings"] if f["kind"] == "difference")
+    assert "101W" in f["text"] and not f["minor"] and f["slug"] == "blaTEM-116"
+
+
+@engine
+def test_the_files_own_features_are_compared_and_kept(page):
+    from Bio import SeqIO
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    from Bio.Seq import Seq
+    import io
+    a, b = _amp(page)
+    rec = SeqRecord(Seq(PUC19), id="mine", name="mine",
+                    annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [
+        SeqFeature(SimpleLocation(a, b, -1), type="CDS", qualifiers={"label": ["my amp gene"]}),
+        SeqFeature(SimpleLocation(1480, 1540, 1), type="misc_feature", qualifiers={"label": ["my region"]}),
+        SeqFeature(SimpleLocation(10, 30, 1), type="primer_bind", qualifiers={"label": ["my primer"]})]
+    buf = io.StringIO()
+    SeqIO.write(rec, buf, "genbank")
+    r = _annotate(page, buf.getvalue(), "mine.gb")
+    c = r["insights"]["map_check"]
+    assert [m["slug"] for m in c["matched"]] == ["blaTEM-116"]
+    assert [m["yours"] for m in c["only_yours"]] == ["my region"]
+    assert "pUC_ori" in {m["slug"] for m in c["new"]}
+    out = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
+    labels = {f.qualifiers["label"][0] for f in out.features if f.qualifiers.get("label")}
+    assert {"my region", "my primer"} <= labels and "my amp gene" not in labels
+    primer = next(f for f in r["molecule"]["features"] if f["label"] == "my primer")
+    assert primer["qualifiers"]["tier"] == ["minor"]
+
+
+@engine
+def test_the_download_holds_no_internal_bookkeeping(page):
+    gb = _annotate(page, PUC19[:2000])["genbank"]
+    for word in ("library_tier", "part_status", "threshold", "by seqmake", "truncated_original"):
+        assert word not in gb
+
+
+@engine
+def test_what_the_page_never_loads_is_never_imported(page):
+    """The packages left out of the browser's Python (fetch_pyodide.UNUSED) are not
+    needed by an annotation."""
+    import subprocess
+    from fetch_pyodide import UNUSED
+    code = ("import sys, json; sys.path.insert(0, sys.argv[1]); import annotate_page as A; "
+            "A.init(sys.argv[2]); A.annotate(open(sys.argv[3], 'rb').read(), 'a.fasta'); "
+            "A.annotate(b'\\x09bad', 'a.dna'); print(json.dumps(sorted(sys.modules)))")
+    d = Path(page._catalog[0].path).parent if hasattr(page._catalog[0], "path") else None
+    if d is None:
+        import tempfile
+        d = Path(tempfile.mkdtemp())
+        src = ROOT / "parts" / "candidate" / "PT7.gb"
+        (d / "PT7.gb").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    out = subprocess.run([sys.executable, "-W", "ignore", "-c", code,
+                          str(ROOT / "tools" / "site_templates" / "annotate"), str(d), str(EXAMPLE)],
+                         capture_output=True, text=True, check=True).stdout
+    loaded = {m.replace(".", "/") + "/" for m in json.loads(out.splitlines()[-1])}
+    third_party = tuple(u for u in UNUSED if u.startswith(("Bio", "numpy", "pydantic")) and u.endswith("/"))
+    assert not [m for m in loaded if m.startswith(third_party)]
+
+
+def test_compiled_archives_are_deterministic_and_keep_the_modules():
+    import io
+    import zipfile
+    from fetch_pyodide import compile_archive
+    if sys.version_info[:2] != (3, 12):
+        pytest.skip("the browser's Python is 3.12")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("m/__init__.py", '"""Doc."""\nX = 1\n')
+        z.writestr("m/data.txt", "kept")
+        z.writestr("m/tests/test_a.py", "")
+    out = compile_archive(buf.getvalue())
+    assert out == compile_archive(buf.getvalue())
+    assert sorted(zipfile.ZipFile(io.BytesIO(out)).namelist()) == ["m/__init__.pyc", "m/data.txt"]
