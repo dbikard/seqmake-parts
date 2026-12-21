@@ -124,10 +124,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "gives the motif and the cut position",
+      "last_checked": "2026-12-22",
+      "superseded_by": "recognition_specificity__v2",
+      "comment": "superseded by recognition_specificity__v2: The specific heptapeptide ENLYFQ(G/S) is not in the text I could read."
     },
     {
       "id": "sequence_variant",
@@ -196,7 +201,7 @@
     },
     {
       "id": "function",
-      "type": "function",
+      "type": "tag_removal",
       "label": "Engineered into a fusion-protein linker, ENLYFQG enables highly specific proteolytic release of the passenger from its tag by TEV protease",
       "value": {
         "function": "site_specific_protease_cleavage_site",
@@ -217,10 +222,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "names the protease and the use; the site identity repeats the part",
+      "last_checked": "2026-12-22",
+      "comment": "The abstract does not give the site sequence, so its use of ENLYFQG (P1' Gly) needs the full text."
     },
     {
       "id": "structural_basis",
@@ -273,6 +282,36 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "recognition_specificity__v2",
+      "type": "recognition_specificity",
+      "label": "TEV protease cuts between Gln and Ser or Gly at sites defined by the heptapeptide E-X-X-Y-X-Q-(S/G), which ENLYFQG matches; the conserved residues are strongly preferred.",
+      "value": {
+        "protease": "Tobacco etch virus 49 kDa proteinase",
+        "consensus": "E-X-X-Y-X-Q-(S/G)",
+        "cleavage_position": "between P1 Gln and P1' Ser/Gly"
+      },
+      "source": {
+        "pmid": "3409865",
+        "doi": "10.1002/j.1460-2075.1988.tb02942.x",
+        "quote": "These cleavage sites or gene product boundaries are defined by the heptapeptide sequence...Glu-Xaa-Xaa-Tyr-Xaa-Gln-Ser or Gly....",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "recognition_specificity",
+      "usefulness": "high",
+      "usefulness_rationale": "gives the motif and the cut position",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

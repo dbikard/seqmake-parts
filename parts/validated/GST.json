@@ -189,10 +189,15 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "dimerisation affects fusions",
+      "last_checked": "2026-12-22",
+      "superseded_by": "oligomeric_state__v2",
+      "comment": "superseded by oligomeric_state__v2: Measurement field is wrong; the label is right."
     },
     {
       "id": "protease_removal",
@@ -221,6 +226,38 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "oligomeric_state__v2",
+      "type": "biophysics",
+      "label": "Homodimer that unfolds in two states, from folded dimer to unfolded monomer, with deltaG(H2O) 26.0 +/- 1.7 kcal/mol from urea unfolding",
+      "value": {
+        "oligomeric_state": "homodimer",
+        "unfolding_model": "two-state",
+        "deltaG_kcal_mol": 26.0,
+        "deltaG_error_kcal_mol": 1.7,
+        "measurement": "urea-induced unfolding"
+      },
+      "source": {
+        "pmid": "9041642",
+        "doi": "10.1002/pro.5560060216",
+        "quote": "The stability of the protein was found to be dependent on its concentration, with a delta G degree (H2O) = 26.0 +/- 1.7 kcal/mol.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "oligomeric_state",
+      "usefulness": "high",
+      "usefulness_rationale": "dimerisation affects fusions",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ],
   "uniprot_features": [

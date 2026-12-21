@@ -170,3 +170,33 @@ def test_load_verdicts_accepts_workflow_result_shape(tmp_path):
     assert [v["claim_id"] for v in load_verdicts(f)] == ["c1", "c2"]
     f.write_text(json.dumps([_v("only")]))
     assert [v["claim_id"] for v in load_verdicts(f)] == ["only"]
+
+
+# ------------------------------------------------------- the citation follows the claim
+def test_a_corrected_claim_cites_the_paper_that_supports_it():
+    rec = _rec(_claim())
+    rec["functional_claims"][0]["source"] |= {"doi": "10.1/old", "figure": "Fig. 2"}
+    _apply(rec, _v(correction_action="supersede", verdict="disputed", cross_checked=False,
+                   evidence_quote="words of the old paper",
+                   proposed_change={"new_label": "right", "source.pmid": "222", "quote": "words of the new paper"}))
+    old, new = rec["functional_claims"]
+    assert old["source"]["pmid"] == "111"
+    assert new["source"] == {"pmid": "222", "quote": "words of the new paper", "quote_source": "primary"}
+
+
+def test_repointing_a_claim_drops_the_old_papers_details():
+    rec = _rec(_claim())
+    rec["functional_claims"][0]["source"]["doi"] = "10.1/old"
+    _apply(rec, _v(correction_action="fix_metadata", verdict="unverifiable", cross_checked=False, evidence_quote="",
+                   proposed_change={"field": "source.pmid", "from": "111", "to": "222"}))
+    assert rec["functional_claims"][0]["source"] == {"pmid": "222"}
+
+
+def test_a_passage_not_in_the_paper_is_no_longer_shown_as_a_quotation():
+    for found, want in (("real words", ("real words", "primary")), ("", ("old", "catalog-doc"))):
+        rec = _rec(_claim())
+        rec["functional_claims"][0]["source"]["quote_source"] = "primary"
+        _apply(rec, _v(correction_action="downgrade_comment", verdict="partially_supported", cross_checked=False,
+                       quote_check="not_found_in_source", evidence_quote=found, uncertainty_note="n"))
+        s = rec["functional_claims"][0]["source"]
+        assert (s["quote"], s["quote_source"]) == want

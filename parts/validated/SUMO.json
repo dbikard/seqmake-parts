@@ -103,7 +103,7 @@
   "functional_claims": [
     {
       "id": "solubility_partner",
-      "type": "function",
+      "type": "solubility",
       "label": "SUMO is an N-terminal fusion partner that enhances soluble expression and overall expression yield of fused (including difficult-to-express) proteins in E. coli",
       "value": {
         "function": "solubility_and_expression_enhancement",
@@ -113,7 +113,7 @@
       "source": {
         "pmid": "15263846",
         "doi": "10.1023/B:JSFG.0000029237.70316.52",
-        "quote": "SUMO fusions and SUMO-specific protease for efficient expression and purification of proteins",
+        "quote": "Here we demonstrate that attachment of SUMO to the N-terminus of under-expressed proteins dramatically enhances their expression in E. coli.",
         "quote_source": "primary",
         "section": "title and abstract"
       },
@@ -123,9 +123,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to choose the tag",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "tag_removal",
@@ -232,10 +235,45 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "E. coli use is generic to fusion tags",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: Origin and the yeast host are not in the text I could read."
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "Shown as an N-terminal fusion tag in Escherichia coli",
+      "value": {
+        "hosts": [
+          "Escherichia coli"
+        ]
+      },
+      "source": {
+        "pmid": "15263846",
+        "doi": "10.1023/B:JSFG.0000029237.70316.52",
+        "quote": "Here we demonstrate that attachment of SUMO to the N-terminus of under-expressed proteins dramatically enhances their expression in E. coli.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "low",
+      "usefulness_rationale": "E. coli use is generic to fusion tags",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ],
   "uniprot_import": {

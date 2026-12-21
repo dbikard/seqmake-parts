@@ -34,7 +34,7 @@ def counts(root: Path = ROOT) -> dict[str, int]:
     sourced = [d for d in parts if is_sourced(d)]
     deposit = [d for d in sourced if accessions(d)
                or DATABASE.search(str((d.get("provenance") or {}).get("sequence_source") or ""))]
-    claims = [c for d in parts for c in d.get("functional_claims", [])]
+    claims = [c for d in parts for c in d.get("functional_claims", []) if not c.get("superseded_by")]
     status = [c.get("analysis_status") for c in claims]
     retired = json.loads((root / "retired.json").read_text(encoding="utf-8"))
     return {"parts": len(parts), "sourced": len(sourced), "deposit": len(deposit),

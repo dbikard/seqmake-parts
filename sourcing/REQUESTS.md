@@ -63,3 +63,63 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3502707 --doi 10.1128/JVI.61.5.1639-1646.1987`
 - [ ] **PMID 7624312 / doi:10.1073/pnas.92.15.6733** — Effects of retroviral vector design on expression of human adenosine deaminase in murine bone marrow transplant recipients engrafted with genetically modified cells — unblocks: MoMLV_env_splice_acceptor_region/claim:mfg_vectors — barrier: not-in-pmc
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 7624312 --doi 10.1073/pnas.92.15.6733`
+- [ ] **PMID 3806670 / doi:10.1016/0022-2836(86)90257-3** — unblocks: 186_attP/host_integration_locus — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3806670 --doi 10.1016/0022-2836(86)90257-3`
+- [ ] **PMID 12963335 / doi:10.1016/s1046-5928(03)00168-2** — unblocks: FactorXa_site/context_dependence — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 12963335 --doi 10.1016/s1046-5928(03)00168-2`
+- [ ] **PMID 9041642 / doi:10.1002/pro.5560060216** — unblocks: GST/oligomeric_state — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9041642 --doi 10.1002/pro.5560060216`
+- [ ] **PMID 11076863 / doi:10.1101/gr.143000** — unblocks: Gateway_attB1/mechanism — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 11076863 --doi 10.1101/gr.143000`
+- [ ] **PMID 15489335 / doi:10.1101/gr.2973604** — unblocks: Gateway_attB1_ORFeome/mechanism — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 15489335 --doi 10.1101/gr.2973604`
+- [ ] **PMID 11739900 / doi:10.1093/protein/14.10.803** — unblocks: Myc/epitope_core — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 11739900 --doi 10.1093/protein/14.10.803`
+- [ ] **PMID 21922055 / doi:10.4161/trns.2.3.15671** — unblocks: NusA/domain_architecture — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 21922055 --doi 10.4161/trns.2.3.15671`
+- [ ] **PMID 383387** — unblocks: P2/regulation — barrier: metadata_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 383387`
+- [ ] **PMID 30478458** — unblocks: PCymRC/host_range — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 30478458`
+- [ ] **PMID 6312420 / doi:10.1093/nar/11.18.6341** — unblocks: P_element_5_end/cis_requirements — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6312420 --doi 10.1093/nar/11.18.6341`
+- [ ] **PMID 1938901 / doi:10.1128/jb.173.21.6998-7003.1991** — unblocks: T7_tag/origin — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 1938901 --doi 10.1128/jb.173.21.6998-7003.1991`
+- [ ] **PMID 3409865 / doi:10.1002/j.1460-2075.1988.tb02942.x** — unblocks: TEV_site/recognition_specificity — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3409865 --doi 10.1002/j.1460-2075.1988.tb02942.x`
+- [ ] **PMID 7763371 / doi:10.1038/nbt0293-187** — unblocks: Trx_tag/solubility_partner — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 7763371 --doi 10.1038/nbt0293-187`
+- [ ] **PMID 16672368 / doi:10.1073/pnas.0511108103** — unblocks: enterokinase_site/off_target_caveat — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 16672368 --doi 10.1073/pnas.0511108103`
+- [ ] **PMID 8376344** — unblocks: pSC101_ori/copy_number — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 8376344`
+- [ ] **PMID 23042999 / doi:10.1128/jb.01353-12** — unblocks: phi80_attP/sequence_feature — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 23042999 --doi 10.1128/jb.01353-12`
+- [ ] **PMID 2549372** — unblocks: GmR/function — barrier: metadata_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2549372`
+- [ ] **PMID 2160953 / doi:10.1016/s0021-9258(19)38811-8** — unblocks: HRV3C_site/function — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2160953 --doi 10.1016/s0021-9258(19)38811-8`
+- [ ] **PMID 2843437 / doi:10.1016/0378-1119(88)90004-2** — unblocks: MBP/affinity_purification — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2843437 --doi 10.1016/0378-1119(88)90004-2`
+- [ ] **PMID 31992583 / doi:10.1126/scisignal.aax9730** — unblocks: Myc/context_dependence — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 31992583 --doi 10.1126/scisignal.aax9730`
+- [ ] **PMID 9092630** — unblocks: PLtetO-1/regulation — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9092630`
+- [ ] **PMID 1088926** — unblocks: Plac/regulation — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 1088926`
+- [ ] **PMID 4913210** — unblocks: PlacUV5/regulation — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 4913210`
+- [ ] **PMID 21261817** — unblocks: PtetA/inducer — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 21261817`
+- [ ] **PMID 8453373** — unblocks: S-tag/binding_affinity — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 8453373`
+- [ ] **PMID 1107998** — unblocks: Shine-Dalgarno_sequence/mechanism — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 1107998`
+- [ ] **PMID 2199796 / doi:10.1016/0076-6879(90)85008-c** — unblocks: T7_tag/expression_system_origin — barrier: metadata_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2199796 --doi 10.1016/0076-6879(90)85008-c`
+- [ ] **PMID 8179197 / doi:10.1006/abio.1994.1060** — unblocks: TEV_site/function — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 8179197 --doi 10.1006/abio.1994.1060`
+- [ ] **PMID 6295884** — unblocks: kanR_Tn5/function — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6295884`
+- [ ] **PMID 10607913 / doi:10.1016/s0378-1119(99)00434-5** — unblocks: repA101ts/temperature_sensitive_replication — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 10607913 --doi 10.1016/s0378-1119(99)00434-5`

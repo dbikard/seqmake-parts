@@ -350,10 +350,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "points to faster versions with rate constants",
+      "last_checked": "2026-12-22",
+      "superseded_by": "sequence_variant__v2",
+      "comment": "superseded by sequence_variant__v2: Value field only: T112H restores the residue SpyTag already has."
     },
     {
       "id": "application",
@@ -384,6 +389,49 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "sequence_variant__v2",
+      "type": "sequence_variant",
+      "label": "Faster-reacting descendants SpyTag002 and SpyTag003",
+      "value": {
+        "variants": [
+          {
+            "name": "SpyTag002",
+            "partner": "SpyCatcher002",
+            "rate_constant_M-1_s-1": 20000,
+            "fold_over_SpyTag": ">12"
+          },
+          {
+            "name": "SpyTag003",
+            "partner": "SpyCatcher003",
+            "rate_constant_M-1_s-1": 550000,
+            "fold_over_SpyTag": "~400",
+            "note": "T112H relative to SpyTag002 restores the His112 of SpyTag; an N-terminal RG was added"
+          }
+        ],
+        "parent_rate_M-1_s-1": 1400
+      },
+      "source": {
+        "pmid": "31822621",
+        "doi": "10.1073/pnas.1909653116",
+        "quote": "In SpyTag002, the equivalent residue (T112) would be unable to make the same interactions, and so we made the T112H mutation, which enhanced reaction rate (SI Appendix, Fig. S2A).",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "sequence_variant",
+      "usefulness": "high",
+      "usefulness_rationale": "points to faster versions with rate constants",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

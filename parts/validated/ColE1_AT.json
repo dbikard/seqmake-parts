@@ -416,10 +416,15 @@
         "from": "ColE1_AT.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
+      "last_checked": "2026-12-22",
+      "superseded_by": "copy_number__v2",
+      "comment": "superseded by copy_number__v2: 'High-copy' has no support in the cited paper; a measured copy number needs its own source. The t393a/a394t vector form was not tested in either paper."
     },
     {
       "id": "sequence_variant",
@@ -477,10 +482,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
       "supersedes": null,
-      "comment": "The pas limits are maximal (outer) limits, not a minimal site. The J01749 record annotates the L-strand site at complement(2351..2414), 1 bp off: it applies the -2 shift of the 4363 bp (1983) numbering to a 1982 coordinate. The numbering the paper used is inferred from its date and the restriction-fragment match, not read from its figures."
+      "comment": "The cited paper supports only the pas limit, as 2353-2416; the claim gives 2352-2415, a renumbering inferred rather than read in the paper, and the other landmarks need their own sources.",
+      "usefulness": "low",
+      "usefulness_rationale": "states where the part was cut; provenance rather than behaviour",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "replication_start",
@@ -506,6 +514,33 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "copy_number__v2",
+      "type": "copy_number",
+      "label": "Replication is controlled by the RNA I/RNA II antisense system: RNA I inhibits formation of the RNA II primer.",
+      "value": {
+        "control": "RNA I / RNA II antisense"
+      },
+      "ontology": {},
+      "source": {
+        "quote_source": "primary",
+        "pmid": "6165011",
+        "quote": "If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited."
+      },
+      "provenance": {
+        "method": "transcribed-from-doc",
+        "from": "ColE1_AT.md",
+        "agent": "ai-assistant"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "copy_number",
+      "usefulness": "high",
+      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

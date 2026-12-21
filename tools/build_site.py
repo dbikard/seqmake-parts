@@ -87,6 +87,11 @@ def _src_link(s: dict) -> str:
     return a + (f" · {E(loc)}" if loc else "")
 
 
+def current_claims(p: dict) -> list[dict]:
+    """The part's claims without those a check has replaced (kept in the record)."""
+    return [c for c in p.get("functional_claims") or [] if not c.get("superseded_by")]
+
+
 def is_checked(c: dict) -> bool:
     """A second agent has read the cited source for this claim, whatever it found."""
     return bool(c.get("cross_checked")) or c.get("analysis_status") in ("verified", "flagged")
@@ -97,6 +102,8 @@ def _status_badge(c: dict) -> str:
     st = c.get("analysis_status")
     if c.get("cross_checked") or st == "verified":
         return '<span class="cbadge cc" title="A second agent read the cited source and found it supports this">✓ checked against the source</span>'
+    if st == "flagged" and c.get("supersedes"):
+        return '<span class="cbadge cc" title="A second agent read the cited source and corrected the claim to what it says">✎ corrected from the source</span>'
     if st == "flagged":
         return '<span class="cbadge fl" title="A second agent read the cited source: it supports this only in part, or has been superseded">⚑ partly supported</span>'
     if st == "sources-pending":
@@ -302,9 +309,12 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
 
     syn = ("".join(f"<span>{E(s)}</span>" for s in part.get("synonyms", []) or []))
     syn = f'<div class="drow2"><div class="dk">Synonyms</div><div class="synlist">{syn}</div></div>' if syn else ""
-    claims = part.get("functional_claims", []) or []
+    claims = current_claims(part)
+    replaced = [c for c in part.get("functional_claims") or [] if c.get("superseded_by")]
+    old_html = (f'<details class="oldclaims"><summary>{len(replaced)} earlier wording{"s" * (len(replaced) > 1)} '
+                'that a check replaced</summary>' + "".join(_claim_html(c) for c in replaced) + "</details>") if replaced else ""
     claims_html = (f'<div class="dsec">Sourced claims · {len(claims)}</div>'
-                   + "".join(_claim_html(c) for c in claims)) if claims else (
+                   + "".join(_claim_html(c) for c in claims) + old_html) if claims else (
         '<div class="dsec">Sourced claims</div>'
         '<p style="color:var(--ink-faint);font-style:italic">No structured functional claims yet — see the references.</p>')
     refs = part.get("references", []) or []
@@ -371,7 +381,7 @@ def index_data(parts: list[dict]) -> dict:
         return [r.get("name") if isinstance(r, dict) else r for r in (p.get("regulated_by") or [])]
     out = []
     for p in parts:
-        fcs = p.get("functional_claims", []) or []
+        fcs = current_claims(p)
         out.append({
             "name": p["name"], "mk": p.get("marker") or "", "slug": p["slug"],
             "type": p.get("feature_type"), "cat": _category(p), "chip": tlabel(p), "hosts": p.get("hosts") or [],
@@ -416,7 +426,7 @@ def build_index_html(template_html: str, manifest: dict, css_href: str) -> tuple
     # external stylesheet
     html_src = re.sub(r"<style>.*?</style>",
                       f'<link rel="stylesheet" href="{css_href}">', html_src, flags=re.S)
-    claims = [c for p in manifest["parts"] for c in p.get("functional_claims") or []]
+    claims = [c for p in manifest["parts"] for c in current_claims(p)]
     html_src = html_src.replace("{{N_CLAIMS}}", str(len(claims))).replace(
         "{{N_CHECKED}}", str(sum(is_checked(c) for c in claims)))
     # inject the browse data in place of the data.js file

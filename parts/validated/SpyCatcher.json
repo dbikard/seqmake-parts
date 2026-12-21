@@ -287,9 +287,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells where the original pair is usable and that 003 is better for fast labelling",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: Expression details are in the SI, which I did not read."
     },
     {
       "id": "origin",
@@ -358,10 +363,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "points to faster versions with rate constants",
+      "last_checked": "2026-12-22",
+      "superseded_by": "sequence_variant__v2",
+      "comment": "superseded by sequence_variant__v2: The value field attributes E77A to the original SpyCatcher."
     },
     {
       "id": "application",
@@ -392,6 +402,83 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "SpyCatcher is displayed on the surface of human Expi293 cells as well as SpyCatcher003, but labelling with SpyTag for 1 min gives a signal only just above background, far below the 003 pair.",
+      "value": {
+        "validated_in": [
+          "human Expi293 cells (surface display)"
+        ]
+      },
+      "source": {
+        "pmid": "31822621",
+        "doi": "10.1073/pnas.1909653116",
+        "quote": "SpyTag/SpyCatcher gave a signal only just above background and substantially less than with SpyTag003/SpyCatcher003 (Fig. 4C).",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "medium",
+      "usefulness_rationale": "tells where the original pair is usable and that 003 is better for fast labelling",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "sequence_variant__v2",
+      "type": "sequence_variant",
+      "label": "Faster-reacting descendants SpyCatcher002 and SpyCatcher003; the E77A mutant of SpyCatcher003 does not react and serves as a control",
+      "value": {
+        "variants": [
+          {
+            "name": "SpyCatcher002",
+            "partner": "SpyTag002",
+            "rate_constant_M-1_s-1": 20000,
+            "fold_over_original": ">12"
+          },
+          {
+            "name": "SpyCatcher003",
+            "mutations_from_SpyCatcher002": "A89P, T91E, Q97D, N103D, K108E",
+            "partner": "SpyTag003",
+            "rate_constant_M-1_s-1": 550000,
+            "fold_over_original": "~400"
+          },
+          {
+            "name": "SpyCatcher003 E77A",
+            "note": "prevents reaction with SpyTag constructs"
+          }
+        ],
+        "original_rate_M-1_s-1": 1400
+      },
+      "source": {
+        "pmid": "31822621",
+        "doi": "10.1073/pnas.1909653116",
+        "quote": "The second-order rate constant for SpyTag003/SpyCatcher003 (SI Appendix, Fig. S1B) was 5.5 ± 0.6 × 105 M−1 s−1 (mean ± 1 SD, n = 3), ∼400-fold faster than the 1.4 × 103 M−1 s−1 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 × 104 M−1 s−1 for SpyTag002/SpyCatcher002 (20).",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "sequence_variant",
+      "usefulness": "high",
+      "usefulness_rationale": "points to faster versions with rate constants",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

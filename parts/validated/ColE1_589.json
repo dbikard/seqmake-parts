@@ -263,10 +263,15 @@
         "from": "ColE1_589.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
+      "last_checked": "2026-12-22",
+      "superseded_by": "copy_number__v2",
+      "comment": "superseded by copy_number__v2: 'High-copy' has no support in the cited paper; a measured copy number needs its own source."
     },
     {
       "id": "boundaries",
@@ -307,7 +312,7 @@
       "ontology": {},
       "source": {
         "pmid": "1708087",
-        "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C, or after inactivation of DnaA by a shift to 42 degrees C in a dnaA46 host, or after oversupply of DnaA, indicating that these sites are not involved in a rate-limiting step for replication in vivo.",
+        "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -316,11 +321,41 @@
         "from": "abstract",
         "agent": "ai-assistant"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth."
+      "comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth.",
+      "usefulness": "high",
+      "usefulness_rationale": "tells a designer the 589 bp origin loses no copy number without pas",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "copy_number__v2",
+      "type": "copy_number",
+      "label": "Replication is controlled by the RNA I/RNA II antisense system: RNA I inhibits formation of the RNA II primer.",
+      "value": {
+        "control": "RNA I / RNA II antisense"
+      },
+      "ontology": {},
+      "source": {
+        "quote_source": "primary",
+        "pmid": "6165011",
+        "quote": "If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited."
+      },
+      "provenance": {
+        "method": "transcribed-from-doc",
+        "from": "ColE1_589.md",
+        "agent": "ai-assistant"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "copy_number",
+      "usefulness": "high",
+      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

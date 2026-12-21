@@ -115,7 +115,7 @@
   "functional_claims": [
     {
       "id": "function",
-      "type": "function",
+      "type": "tag_removal",
       "label": "LEVLFQGP is the HRV 3C protease recognition and cleavage site; the protease cleaves between Q (P1) and G (P1'), releasing the downstream protein with a Gly-Pro N-terminal scar",
       "value": {
         "function": "protease_cleavage_site",
@@ -131,7 +131,7 @@
       "source": {
         "pmid": "2160953",
         "doi": "10.1016/S0021-9258(19)38811-8",
-        "quote": "Substrate requirements of human rhinovirus 3C protease for peptide cleavage in vitro — minimum substrate TLFQ/GP; P1=Gln and scissile bond Q|G established experimentally",
+        "quote": "These studies defined a minimum substrate of 6 amino acids (TLFQ/GP), although retention of the residue at position P5 (ETLFQ/GP) resulted in a better substrate by an order of magnitude.",
         "quote_source": "primary",
         "section": "title and results; substrate truncation/substitution experiments"
       },
@@ -140,10 +140,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "protease, scissile bond and scar",
+      "last_checked": "2026-12-22",
+      "comment": "The abstract does not test LEVLFQGP; the full text was not reachable."
     },
     {
       "id": "recognition_specificity",
@@ -176,7 +180,7 @@
     },
     {
       "id": "natural_origin",
-      "type": "natural_origin",
+      "type": "origin",
       "label": "LEVLFQGP derives from the natural HRV3 polyprotein processing sequence (residues 1423-1430, UniProt Q82081); the 3C protease cleaves this site during viral polyprotein maturation",
       "value": {
         "origin_protein": "Human rhinovirus 3 genome polyprotein (UniProt Q82081, POLG_HRV3)",
@@ -196,10 +200,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "provenance",
+      "last_checked": "2026-12-22",
+      "superseded_by": "natural_origin__v2",
+      "comment": "superseded by natural_origin__v2: The UniProt cleavage site is assigned by similarity (ECO:0000250), not by experiment on HRV3."
     },
     {
       "id": "low_temperature_activity",
@@ -341,6 +350,38 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "natural_origin__v2",
+      "type": "origin",
+      "label": "LEVLFQGP is the 2C/3A junction of the human rhinovirus 3 polyprotein (residues 1423-1430, UniProt Q82081), cleaved by protease 3C between Q1428 and G1429.",
+      "value": {
+        "origin_protein": "Human rhinovirus 3 genome polyprotein (UniProt Q82081, POLG_HRV3)",
+        "residues": "1423-1430 (LEVLFQGP)",
+        "annotated_feature": "Cleavage; by protease 3C between Q1428 and G1429",
+        "biological_context": "Viral polyprotein processing during HRV3 replication"
+      },
+      "source": {
+        "pmid": "2160953",
+        "doi": "10.1016/S0021-9258(19)38811-8",
+        "quote": "A series of synthetic peptides representing authentic proteolytic cleavage sites of human rhinovirus type 14 were assayed as substrates for purified 3C protease.",
+        "quote_source": "primary",
+        "section": "introduction; natural polyprotein substrates",
+        "url": "https://www.uniprot.org/uniprotkb/Q82081/entry"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "natural_origin",
+      "usefulness": "low",
+      "usefulness_rationale": "provenance",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

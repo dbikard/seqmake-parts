@@ -185,7 +185,7 @@
     },
     {
       "id": "strength_affinity",
-      "type": "strength_class",
+      "type": "binding_affinity",
       "label": "Bivalent binding to engineered streptavidin (Strep-Tactin/Strep-Tactin XT) gives near-irreversible, picomolar-range capture, far tighter than a single Strep-tag II (micromolar to Strep-Tactin).",
       "value": {
         "affinity_class": "picomolar_range",
@@ -205,9 +205,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "decides which resin to buy",
+      "last_checked": "2026-12-22",
+      "superseded_by": "strength_affinity__v2",
+      "comment": "superseded by strength_affinity__v2: The free Twin-Strep peptide measured by fluorescence titration on XT gave 8.6 nM, so the picomolar values are for fusions on a sensor surface."
     },
     {
       "id": "sequence_variant",
@@ -223,7 +228,7 @@
       "source": {
         "pmid": "33639211",
         "doi": "10.1016/j.jmb.2021.166893",
-        "quote": "Twin-Strep-tag peptide chain R, sequence SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK",
+        "quote": "(Abz-SAWSHPQ FEKGGGSGGGSGGSAWSHPQFEK-NH2)",
         "quote_source": "primary",
         "section": "PDB 6SOS entity"
       },
@@ -232,10 +237,45 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "two linkers of equal length are easy to confuse",
+      "last_checked": "2026-12-22",
+      "comment": "The variant sequence and accessions YCW61670.1 and YCV17326.1 are not in the cited paper."
+    },
+    {
+      "id": "strength_affinity__v2",
+      "type": "binding_affinity",
+      "label": "Binds Strep-Tactin XT in the picomolar range (SPR on GFP and cytochrome b562 fusions; complex half-life 12.8 h with GFP) but the first-generation Strep-Tactin only in the 10-100 nM range; free Strep-tag II binds Strep-Tactin with KD about 0.4 uM. D-biotin releases the XT complex.",
+      "value": {
+        "Strep-Tactin XT": "KD 14-79 pM (SPR, fusion proteins)",
+        "Strep-Tactin": "KD 11-97 nM (SPR, fusion proteins)",
+        "comparator_single_tag": "KD 0.39 uM (Strep-tag II peptide / Strep-Tactin)",
+        "elution": "D-biotin"
+      },
+      "source": {
+        "doi": "10.1016/j.jmb.2021.166893",
+        "pmid": "33639211",
+        "quote": "revealed KD values in the lower pM range",
+        "quote_source": "primary",
+        "section": "Structure / Discussion"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "strength_affinity",
+      "usefulness": "high",
+      "usefulness_rationale": "decides which resin to buy",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

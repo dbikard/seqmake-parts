@@ -214,7 +214,7 @@
     },
     {
       "id": "off_target_caveat",
-      "type": "mechanism",
+      "type": "caveat",
       "label": "Thrombin can cleave at cryptic/off-target sites within target proteins, so cleavage products require verification; this is a recognized limitation versus the more specific factor Xa and TEV proteases",
       "value": {
         "caveat": "off_target_cleavage",
@@ -234,9 +234,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a failure mode to check for",
+      "last_checked": "2026-12-22",
+      "superseded_by": "off_target_caveat__v2",
+      "comment": "superseded by off_target_caveat__v2: Source is a review; the ranking of proteases is contradicted for factor Xa and absent for TEV."
     },
     {
       "id": "lvprc_variant",
@@ -264,6 +269,35 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "off_target_caveat__v2",
+      "type": "caveat",
+      "label": "Thrombin can also cut at other sites in the protein of interest, so the product should be characterised after cleavage",
+      "value": {
+        "caveat": "off_target_cleavage",
+        "mitigation": "characterise the cleaved protein"
+      },
+      "source": {
+        "pmid": "12963335",
+        "doi": "10.1016/s1046-5928(03)00168-2",
+        "quote": "It is emphasized that while these enzymes are quite specific for cleavage at the inserted cleavage site, proteolysis can frequently occur at other site(s) in the protein of interest.",
+        "quote_source": "primary",
+        "section": "title; off-target cleavage and verification"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "off_target_caveat",
+      "usefulness": "high",
+      "usefulness_rationale": "a failure mode to check for",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

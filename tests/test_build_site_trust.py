@@ -25,7 +25,7 @@ def test_a_claim_nobody_checked_says_so():
 def test_the_homepage_counts_checked_claims_and_claims_no_more():
     manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     page, _ = build_site.build_index_html(build_site.TEMPLATE.read_text(encoding="utf-8"), manifest, "assets/site.css")
-    claims = [c for p in manifest["parts"] for c in p.get("functional_claims") or []]
+    claims = [c for p in manifest["parts"] for c in build_site.current_claims(p)]
     n = sum(build_site.is_checked(c) for c in claims)
     assert f"{n} of {len(claims)}" in " ".join(page.split())
     assert "{{" not in page.replace("${{", "")
@@ -39,3 +39,10 @@ def test_written_pages_are_shown_without_repeating_title_and_references():
     lead = build_site.doc_html("ColE1").split("<h2>")[0]
     desc = json.loads((ROOT / "parts" / "validated" / "ColE1.json").read_text(encoding="utf-8"))["description"]
     assert desc[:60] in lead and desc[:60] not in build_site.doc_html("ColE1", desc)
+
+
+def test_a_replaced_claim_is_folded_away_and_not_counted():
+    p = {"functional_claims": [{**CLAIM, "id": "a", "superseded_by": "a__v2"},
+                               {**CLAIM, "id": "a__v2", "supersedes": "a", "analysis_status": "flagged"}]}
+    assert [c["id"] for c in build_site.current_claims(p)] == ["a__v2"]
+    assert "corrected from the source" in build_site._claim_html(p["functional_claims"][1])

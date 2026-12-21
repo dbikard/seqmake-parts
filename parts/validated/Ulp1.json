@@ -131,10 +131,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "catalytic residues do not guide use",
+      "last_checked": "2026-12-22",
+      "comment": "Triad residues and fold recognition unchecked; the stored quote is the title only."
     },
     {
       "id": "tag_removal",
@@ -158,10 +162,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the tag it removes",
+      "last_checked": "2026-12-22",
+      "superseded_by": "tag_removal__v2",
+      "comment": "superseded by tag_removal__v2: Cut position and native N-terminus need the full text."
     },
     {
       "id": "recognition_specificity",
@@ -185,9 +194,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "warns that a passenger starting with proline is not released",
+      "last_checked": "2026-12-22",
+      "superseded_by": "recognition_specificity__v2",
+      "comment": "superseded by recognition_specificity__v2: The P1/P2 flexibility may come from another paper; it is not in the abstract."
     },
     {
       "id": "host_range",
@@ -264,9 +278,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user conditions are not critical",
+      "last_checked": "2026-12-22",
+      "superseded_by": "application__v2",
+      "comment": "superseded by application__v2: The kcat comparison is not in the text I could read."
     },
     {
       "id": "caveat",
@@ -290,9 +309,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "failure mode with a workaround and a yield",
+      "last_checked": "2026-12-22",
+      "superseded_by": "caveat__v2",
+      "comment": "superseded by caveat__v2: Read as an abstract; how strongly growth is inhibited is not given there."
     },
     {
       "id": "sequence_variant",
@@ -326,6 +350,121 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "tag_removal__v2",
+      "type": "tag_removal",
+      "label": "Ulp1 (SUMO protease 1) removes an N-terminal SUMO tag: it cleaves a variety of SUMO fusions robustly and specifically",
+      "value": {
+        "removes_tag": "SUMO"
+      },
+      "source": {
+        "pmid": "15263846",
+        "doi": "10.1023/B:JSFG.0000029237.70316.52",
+        "quote": "SUMO protease 1 was able to cleave a variety of SUMO fusions robustly and with impeccable specificity.",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "tag_removal",
+      "usefulness": "high",
+      "usefulness_rationale": "names the tag it removes",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "recognition_specificity__v2",
+      "type": "recognition_specificity",
+      "label": "Ulp1 cuts SUMO fusions efficiently with any residue except proline at the +1 position",
+      "value": {
+        "p1prime_constraint": "any residue tolerated except proline"
+      },
+      "source": {
+        "pmid": "15263846",
+        "doi": "10.1023/B:JSFG.0000029237.70316.52",
+        "quote": "Purified recombinant SUMO-GFPs were efficiently cleaved when any amino acid, except proline, was in the+1 position of the cleavage site.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "recognition_specificity",
+      "usefulness": "high",
+      "usefulness_rationale": "warns that a passenger starting with proline is not released",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "application__v2",
+      "type": "application",
+      "label": "Used to remove N-terminal SUMO tags; active over a broad range of buffer and temperature conditions",
+      "value": {
+        "application": "removal of N-terminal SUMO tags",
+        "conditions": "broad range of buffer and temperature conditions"
+      },
+      "source": {
+        "pmid": "15263846",
+        "doi": "10.1023/B:JSFG.0000029237.70316.52",
+        "quote": "The enzyme was active over a broad range of buffer and temperature conditions.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "application",
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user conditions are not critical",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "caveat__v2",
+      "type": "caveat",
+      "label": "Soluble, active Ulp1(403-621) inhibits the growth of E. coli host cells; a shorter 416-621 form can be made as inclusion bodies and refolded to active enzyme, about 80 mg per litre of high-density culture.",
+      "value": {
+        "issue": "growth inhibition of E. coli by soluble Ulp1(403-621)",
+        "workaround": "Ulp1(416-621) from inclusion bodies, refolded",
+        "approx_yield_workaround": "~80 mg active enzyme per litre of high cell-density culture"
+      },
+      "source": {
+        "pmid": "31586598",
+        "doi": "10.1016/j.pep.2019.105507",
+        "quote": "However, we have observed that the soluble and catalytically active Ulp1403-621 inhibits the growth of E. coli host cells.",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "caveat",
+      "usefulness": "high",
+      "usefulness_rationale": "failure mode with a workaround and a yield",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ],
   "uniprot_import": {

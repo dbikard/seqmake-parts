@@ -134,7 +134,7 @@
   "functional_claims": [
     {
       "id": "solubility_partner",
-      "type": "mechanism",
+      "type": "solubility",
       "label": "Trx_tag, fused N-terminally to a passenger protein, substantially reduces inclusion body formation and increases yields of soluble recombinant protein in the E. coli cytoplasm.",
       "value": {
         "mechanism": "solubility enhancement",
@@ -154,10 +154,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to choose the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "solubility_partner__v2",
+      "comment": "superseded by solubility_partner__v2: Orientation is not in the text I could read."
     },
     {
       "id": "thermostability",
@@ -187,7 +192,7 @@
     },
     {
       "id": "osmotic_shock_release",
-      "type": "mechanism",
+      "type": "application",
       "label": "Thioredoxin-1 accumulates in the osmotic-shock fraction when expressed in E. coli, allowing selective release of Trx-fusion proteins from the periplasm-adjacent compartment by osmotic shock without full cell disruption.",
       "value": {
         "localization": "osmotic-shock fraction",
@@ -205,10 +210,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a purification step that works for some fusions only",
+      "last_checked": "2026-12-22",
+      "superseded_by": "osmotic_shock_release__v2",
+      "comment": "superseded by osmotic_shock_release__v2: The stored quote may be from the full text, which I could not open."
     },
     {
       "id": "redox_active_site",
@@ -318,6 +328,67 @@
       "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null
+    },
+    {
+      "id": "solubility_partner__v2",
+      "type": "solubility",
+      "label": "Fusion to thioredoxin dramatically increases the solubility of heterologous proteins made in the E. coli cytoplasm and avoids inclusion bodies for many cytokines and growth factors",
+      "value": {
+        "host": "Escherichia coli cytoplasm"
+      },
+      "source": {
+        "pmid": "7763371",
+        "doi": "10.1038/nbt0293-187",
+        "quote": "In general we find that linkage to thioredoxin dramatically increases the solubility of heterologous proteins synthesized in the E. coli cytoplasm, and that thioredoxin fusion proteins usually accumulate to high levels.",
+        "quote_source": "primary",
+        "section": "Title/Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "solubility_partner",
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to choose the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "osmotic_shock_release__v2",
+      "type": "application",
+      "label": "Thioredoxin can be released from the E. coli cytoplasm by osmotic shock or freeze/thaw; some thioredoxin fusions keep this property, which gives a simple purification step",
+      "value": {
+        "release_method": [
+          "osmotic shock",
+          "freeze/thaw"
+        ],
+        "compartment": "cytoplasm",
+        "applies_to": "some fusions"
+      },
+      "source": {
+        "pmid": "7763371",
+        "doi": "10.1038/nbt0293-187",
+        "quote": "Two additional properties of E. coli thioredoxin, its ability to be specifically released from the E. coli cytoplasm by osmotic shock or freeze/thaw treatments and its intrinsic thermal stability, are retained by some fusions and provide convenient purification steps.",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "osmotic_shock_release",
+      "usefulness": "high",
+      "usefulness_rationale": "a purification step that works for some fusions only",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ],
   "uniprot_features": [

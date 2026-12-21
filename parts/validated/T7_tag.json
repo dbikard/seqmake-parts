@@ -162,7 +162,7 @@
     },
     {
       "id": "origin",
-      "type": "sequence_variant",
+      "type": "origin",
       "label": "Both natural products of T7 gene 10 (10A, 344 aa; and frameshifted 10B, 398 aa) share an identical N-terminal sequence MASMTGGQQMG, confirming the T7 tag as the shared, invariant N-terminus of both gp10 isoforms.",
       "value": {
         "canonical": "MASMTGGQQMG",
@@ -184,10 +184,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "history of the tag sequence",
+      "last_checked": "2026-12-22",
+      "superseded_by": "origin__v2",
+      "comment": "superseded by origin__v2: Lengths and tag sequence come from UniProt, not from this source; the full text was not reachable."
     },
     {
       "id": "expression_system_origin",
@@ -209,10 +214,46 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "historical origin of the tag",
+      "last_checked": "2026-12-22",
+      "comment": "Needs the full text of Studier et al. 1990; the asserted quote, about 260 nucleotides and 40 amino acids, does not itself mention an 11-residue tag."
+    },
+    {
+      "id": "origin__v2",
+      "type": "origin",
+      "label": "T7 gene 10 makes 10A and a minor product 10B by a -1 frameshift near the end of the 10A frame, so both carry the N-terminus from which the tag is taken",
+      "value": {
+        "products": [
+          "10A (36 kDa)",
+          "10B (41 kDa, frameshifted)"
+        ],
+        "frameshift_frequency": "about 10%"
+      },
+      "source": {
+        "pmid": "1938901",
+        "doi": "10.1128/jb.173.21.6998-7003.1991",
+        "quote": "10B is produced by frameshifting into the -1 frame near the end of the 10A coding frame and is incorporated into the capsid.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "origin",
+      "usefulness": "low",
+      "usefulness_rationale": "history of the tag sequence",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

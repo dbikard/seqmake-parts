@@ -244,10 +244,15 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "warns that DDDDK is neither exclusive nor the fastest site",
+      "last_checked": "2026-12-22",
+      "superseded_by": "off_target_caveat__v2",
+      "comment": "superseded by off_target_caveat__v2: SRLLR belongs to another paper in the part references; off-target cuts in fusion proteins are not shown in the abstract."
     },
     {
       "id": "sequence_variant_DDDDR",
@@ -262,8 +267,8 @@
       "source": {
         "pmid": "21515380",
         "doi": "10.1016/j.pep.2011.04.005",
-        "quote": "DDDDR variant requires 3–6x less enzyme than DDDDK for equivalent cleavage of Trx/TRAIL and Trx/FGF-2 fusions",
-        "quote_source": "catalog-doc",
+        "quote": "We have demonstrated that 3-6-fold lower amounts of the catalytic subunit of human and bovine enteropeptidase is required for 95% cleavage of Trx/TRAIL and Trx/FGF-2 fusions with (Asp)(4)-Arg cleavage sequence in comparison to native sequence (Asp)(4)-Lys.",
+        "quote_source": "primary",
         "section": "engineering recommendation"
       },
       "provenance": {
@@ -272,9 +277,41 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a better-performing alternative with a number",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "off_target_caveat__v2",
+      "type": "caveat",
+      "label": "Enteropeptidase is promiscuous: it cuts substrates with the motif (D/E)RM substantially faster than the canonical DDDDK",
+      "value": {
+        "promiscuity": "documented",
+        "faster_motif": "(D/E)RM"
+      },
+      "source": {
+        "pmid": "16672368",
+        "doi": "10.1073/pnas.0511108103",
+        "quote": "but exhibited a preference for substrates with the motif (D/E)RM, which were cleaved substantially faster than the canonical DDDDK recognition sequence, widely used for protein purification.",
+        "quote_source": "primary",
+        "section": "CLiPS specificity profiling"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": "off_target_caveat",
+      "usefulness": "high",
+      "usefulness_rationale": "warns that DDDDK is neither exclusive nor the fastest site",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

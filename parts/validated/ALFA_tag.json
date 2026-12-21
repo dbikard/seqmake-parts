@@ -277,7 +277,7 @@
     },
     {
       "id": "light_control",
-      "type": "sequence_variant",
+      "type": "binding_affinity",
       "label": "A photocaged NbALFA variant (ALFA-Pb, Tyr42ONBY substitution) reduces affinity to Kd 3.2–7.9 µM in the dark and restores near-wild-type affinity (~183–346 pM) after 365 nm UV irradiation, enabling light-controlled binding to the ALFA tag.",
       "value": {
         "variant": "NbALFA Tyr42ONBY (ALFA-Pb)",
@@ -297,14 +297,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "an option for light-gated binding",
+      "last_checked": "2026-12-22",
+      "superseded_by": "light_control__v2",
+      "comment": "superseded by light_control__v2: 183 pM is weaker than the 26 pM reported for the nanobody, by a different method."
     },
     {
       "id": "split_tag",
-      "type": "mechanism",
+      "type": "application",
       "label": "A split ALFA tag/NbALFA system enables proximity proteomics and protein localization studies, demonstrated in mycobacteria using TurboID-NbALFA.",
       "value": {
         "application": "proximity proteomics and protein localization",
@@ -323,10 +328,76 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "a concrete use beyond purification",
+      "last_checked": "2026-12-22",
+      "superseded_by": "split_tag__v2",
+      "comment": "superseded by split_tag__v2: 'Split' here means tag and nanobody expressed separately, not a tag cut in two."
+    },
+    {
+      "id": "light_control__v2",
+      "type": "binding_affinity",
+      "label": "A photocaged NbALFA (ALFA-Pb, Tyr42ONBY) binds the ALFA tag with Kd 3.2-7.9 µM in the dark and 183 pM after 365 nm irradiation, against 346 pM for the wild-type nanobody in the same assay",
+      "value": {
+        "variant": "NbALFA Tyr42ONBY (ALFA-Pb)",
+        "Kd_dark": "7.9 µM (MST), 3.2 µM (flow cytometry)",
+        "Kd_activated": "183 pM (flow cytometry)",
+        "Kd_wild_type_same_assay": "346 pM",
+        "activation_wavelength": "365 nm UV"
+      },
+      "source": {
+        "pmid": "35411584",
+        "doi": "10.1002/cbic.202200079",
+        "quote": "values were 183±6 pM for the decaged ALFA‐Pb and 346±5 pM for an unirradiated ALFA‐Nb control (Figure 2E).",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "light_control",
+      "usefulness": "medium",
+      "usefulness_rationale": "an option for light-gated binding",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "split_tag__v2",
+      "type": "application",
+      "label": "NbALFA fused to a fluorescent protein localizes ALFA-tagged proteins in live mycobacteria, and NbALFA fused to TurboID labels their neighbours for proximity proteomics.",
+      "value": {
+        "application": "proximity proteomics and protein localization",
+        "organism": "Mycobacterium smegmatis, Mycobacterium tuberculosis"
+      },
+      "source": {
+        "pmid": "40576343",
+        "doi": "10.1128/mbio.00971-25",
+        "quote": "Finally, the conditional expression of the NBALFA fused to TurboID for proximity proteomics allowed the identification of known partner proteins of the RNA polymerase complex and the PKS13 mycolic acid biosynthesis protein.",
+        "quote_source": "primary",
+        "section": "Title/Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "split_tag",
+      "usefulness": "medium",
+      "usefulness_rationale": "a concrete use beyond purification",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

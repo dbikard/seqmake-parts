@@ -133,7 +133,8 @@
         "pmid": "10607913",
         "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB019610",
         "section": "AB019610 (pTH18cs1) CDS 1907..2857 'repAts1 in pHSG1', variation 2073 replace c; AB019609 (pTH18cr) 'wild type repA in pSC101'",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "quote": "They are isogenic apart from the ts mutations in the repA gene"
       },
       "provenance": {
         "method": "record comparison",
@@ -142,9 +143,12 @@
         "date": "2026-12-09"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the one change that makes the replicon temperature-sensitive",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "temperature_sensitive_replication",
@@ -154,7 +158,7 @@
         "permissive": "30 C",
         "restrictive": "above 37 C or 41.5 C, host-dependent"
       },
-      "confidence": "high",
+      "confidence": "medium",
       "source": {
         "pmid": "10607913",
         "doi": "10.1016/s0378-1119(99)00434-5",
@@ -163,13 +167,18 @@
         "quote_source": "primary"
       },
       "cross_checked": false,
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "ai-assistant",
         "date": "2026-12-09"
-      }
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "permissive and restrictive temperatures",
+      "last_checked": "2026-12-22",
+      "superseded_by": "temperature_sensitive_replication__v2",
+      "comment": "superseded by temperature_sensitive_replication__v2: The abstract does not say which limit applies to the A56V (ts-Rep) allele."
     },
     {
       "id": "copy_number_30c",
@@ -189,14 +198,47 @@
         "quote": "The copy numbers of the ts-Rep, tr and ts-Seg plasmids were 14, 5 and 1 per chromosome at 30 degrees C, respectively.",
         "quote_source": "primary"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "ai-assistant",
         "date": "2026-12-09"
-      }
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "copy number at the permissive temperature",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "temperature_sensitive_replication__v2",
+      "type": "conditions",
+      "label": "Replication is temperature-sensitive: plasmids are fairly stable at 30 C but not above 37 C or 41.5 C, depending on the repA mutation and the host strain.",
+      "value": {
+        "permissive": "30 C",
+        "restrictive": "above 37 C or 41.5 C, depending on repA mutation and host strain"
+      },
+      "confidence": "medium",
+      "source": {
+        "pmid": "10607913",
+        "doi": "10.1016/s0378-1119(99)00434-5",
+        "section": "Abstract",
+        "quote": "These plasmids are fairly stable when inherited at 30 degrees C, but not above 37 degrees C or 41.5 degrees C, depending on the repA mutations and host strains.",
+        "quote_source": "primary"
+      },
+      "cross_checked": false,
+      "analysis_status": "sources-pending",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "ai-assistant",
+        "date": "2026-12-09"
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "permissive and restrictive temperatures",
+      "last_checked": "2026-12-22",
+      "supersedes": "temperature_sensitive_replication",
+      "superseded_by": null
     }
   ]
 }

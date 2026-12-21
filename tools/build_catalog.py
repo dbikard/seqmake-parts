@@ -506,7 +506,7 @@ def main() -> None:
         "n_candidate": sum(p["status"] == "candidate" for p in parts),
         "n_documented": sum(p["documented"] for p in parts),
         "n_sourced": sum(p["sourced"] for p in parts),
-        "n_functional_claims": sum(len(p["functional_claims"]) for p in parts),
+        "n_functional_claims": sum(not c.get("superseded_by") for p in parts for c in p["functional_claims"]),
         "parts": [{k: v for k, v in p.items() if k != "_seq"}
                   for p in sorted(parts, key=lambda x: x["name"].lower())],
         "collections": [
