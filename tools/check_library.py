@@ -107,6 +107,11 @@ ALLOW_ORF = {
                      "minus strand is chance, not a coding sequence",
     "gypsy insulator": "Su(Hw) binding region of the gypsy 5' untranslated region (M12927); the "
                        "stop-free frame on its minus strand runs through the TGCATA repeats, not a gene",
+    "MET17 promoter": "yeast MET17 upstream region; on its minus strand lies YLR302C, an uncharacterised "
+                      "reading frame that yeast annotation places over the promoter",
+    "OsU3 promoter": "rice U3 snRNA gene promoter; the stop-free frame on its minus strand is chance, not a gene",
+    "AOX1 3' fragment": "homology downstream of AOX1 that targets the cassette; its minus strand holds the end "
+                       "of the neighbouring gene, which the vector does not express",
 }
 # Validated parts awaiting a deposit. Each was validated before a sourced record
 # was required: it cites the literature for its element but names no deposit that
