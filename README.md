@@ -1,10 +1,14 @@
 # SeqMake Parts
 
-> A machine-readable, provenance-tracked knowledge base of standard biological
-> parts. Part of the **SeqMake** tooling family; IRIs live under
-> [`w3id.org/seqmake/parts`](w3id/README.md). Not to be confused with JBEI's
-> [BioParts](https://bioparts.org) search portal — see
-> [`LANDSCAPE.md`](LANDSCAPE.md) for how the two differ.
+**What is on your plasmid?** [Paste a sequence](https://dbikard.github.io/seqmake-parts/annotate/)
+and get a map of its known parts, what is unusual about your copy, and where each
+part came from, with the papers. It runs in your browser: the sequence never leaves
+your computer.
+
+Behind it is an open knowledge base of standard biological parts, each traced to the
+public record its sequence comes from. Browse it at
+**https://dbikard.github.io/seqmake-parts/**, or take the whole of it as GenBank,
+FASTA, JSON or RDF.
 
 **674 parts** for molecular cloning and synthetic biology (promoters, CDSs,
 terminators, RBSs, operators, origins, markers, tags, regulators), each an
@@ -24,8 +28,8 @@ annotated record with Sequence Ontology typing and located sub-features.
   at their permanent IRI saying why, and what replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
 
-**Browse:** https://dbikard.github.io/seqmake-parts/ · **Found a problem?** Use
-the *Report a problem* button on any part page.
+**Found a problem, or a part we miss?** Use the *Report a problem* button on any part
+page, or [open an issue](https://github.com/dbikard/seqmake-parts/issues/new/choose).
 
 > [!WARNING]
 > **AI-generated, under active development.** The records were written by AI
@@ -41,7 +45,10 @@ SPARQL-queryable and federates with UniProt. Protein parts **link out to UniProt
 rather than duplicating its annotation.
 
 **Query:** see [`QUERIES.md`](QUERIES.md) and [`RDF.md`](RDF.md). **Cite:** see
-[`CITATION.cff`](CITATION.cff).
+[`CITATION.cff`](CITATION.cff). Permanent links live under
+[`w3id.org/seqmake/parts`](w3id/README.md). Not to be confused with JBEI's
+[BioParts](https://bioparts.org) search portal: [`LANDSCAPE.md`](LANDSCAPE.md) says
+how the two differ.
 
 ## What's here
 
@@ -53,8 +60,7 @@ Parts are split by curation status:
   page.
 
 Every part has a page on the website: sequence viewer with its sub-features,
-functional claims, references and downloads. The curated `.md` pages are read here,
-in the repository.
+its curated text, functional claims, references and downloads.
 
 ```
 parts/validated/<name>.json canonical part record (authored source of truth)

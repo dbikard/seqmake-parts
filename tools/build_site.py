@@ -92,6 +92,17 @@ def current_claims(p: dict) -> list[dict]:
     return [c for c in p.get("functional_claims") or [] if not c.get("superseded_by")]
 
 
+def lede(p: dict) -> str:
+    """The description as it reads under the part's name: without "<name>: " in front."""
+    d = (p.get("description") or "").strip()
+    for name in sorted({p.get("name") or "", p.get("display_name") or "", p.get("slug") or ""}, key=len, reverse=True):
+        for sep in (": ", " — "):
+            if name and d.lower().startswith((name + sep).lower()) and len(d) > len(name) + 20:
+                rest = d[len(name) + len(sep):]
+                return rest[0].upper() + rest[1:] if re.match(r"(an?|the|one|three|two|synthetic)\b", rest) else rest
+    return d
+
+
 def is_confirmed(c: dict) -> bool:
     """A second agent found the claim in the cited source."""
     return bool(c.get("cross_checked")) or c.get("analysis_status") == "verified"
@@ -331,9 +342,11 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     refs = part.get("references", []) or []
     refs_html = (f'<div class="dsec">References</div>' + "".join(_ref_html(r) for r in refs)) if refs else ""
     uni = part.get("uniprot_import", {}).get("accession") if isinstance(part.get("uniprot_import"), dict) else None
-    desc = part.get("description") or ""
+    desc = lede(part)
     common = common_name(part)
     cvar = cat_var(_category(part))
+    collections = ", ".join(f'<a href="../../collections/{E(c)}/">{E(COLLECTIONS.get(c, {}).get("name", c))}</a>'
+                            for c in part.get("collections") or [])
     return f"""<!doctype html>
 <html lang="en" data-theme="light">
 <head>
@@ -355,8 +368,8 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
     {_mol_mount(mol)}
-    {syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
-    {story_html(slug)}{doc_html(slug, desc)}
+    {syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Collection", collections)}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
+    {story_html(slug)}{doc_html(slug, part.get("description") or "")}
     {_source_html(part)}
     {claims_html}{refs_html}
     <div class="dsec">Get this part</div>
@@ -399,7 +412,7 @@ def index_data(parts: list[dict]) -> dict:
             "so_name": p.get("so_name"), "so_term": p.get("so_term"), "kind": p.get("kind"),
             "status": p.get("status"), "documented": bool(p.get("documented")),
             "len": p.get("length"), "aa": p.get("protein_length_aa"),
-            "syn": p.get("synonyms", []) or [], "desc": p.get("description") or "",
+            "syn": p.get("synonyms", []) or [], "desc": lede(p),
             "cols": [c.get("name") if isinstance(c, dict) else c for c in (p.get("collections") or [])],
             "acc": p.get("source_accession") or "",
             "src": bool(p.get("sourced")),
@@ -519,6 +532,64 @@ def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
 """
 
 
+COLLECTIONS = json.loads((ROOT / "collections.json").read_text(encoding="utf-8"))
+SITE_URL = "https://dbikard.github.io/seqmake-parts/"
+
+
+def _plain_page(title: str, desc: str, body: str, root: str) -> str:
+    """A page of text and links in the part pages' style, readable without JavaScript."""
+    return f"""<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)} — SeqMake Parts</title>
+<meta name="description" content="{E(desc[:180])}">
+<link rel="stylesheet" href="{root}assets/fonts/fonts.css">
+<link rel="stylesheet" href="{root}assets/site.css">
+</head>
+<body>
+{_masthead(root=root)}
+<section class="detail" id="detail">
+  <div class="dwrap">
+    <a class="backbtn" href="{root}">← Back to catalog</a>
+    <h1 class="dt">{E(title)}</h1>
+{body}
+  </div>
+</section>
+</body>
+</html>
+"""
+
+
+def _part_lines(parts: list[dict], root: str) -> str:
+    """One line per part: its name, linked, and the first sentence about it."""
+    return '<ul class="partlist">' + "".join(
+        f'<li><a href="{root}parts/{E(p["slug"])}/">{E(p.get("display_name") or p["name"])}</a>'
+        f' <span>{E(_first_sentence(lede(p), 160))}</span></li>' for p in parts) + "</ul>"
+
+
+def collection_page(col: dict, parts: list[dict], description: str) -> str:
+    """The page a collection's permanent IRI (``…/collection/<id>``) redirects to."""
+    links = "".join(f'<li><a href="{E(r["url"])}" target="_blank" rel="noopener">{E(r["title"])}</a></li>'
+                    for r in col.get("resources") or [] if r.get("url"))
+    refs = "".join(_ref_html(r) for r in col.get("references") or [])
+    return _plain_page(col["name"], description, f"""    <p class="dlede">{E(description)}</p>
+    <div class="dsec">Parts · {len(parts)}</div>{_part_lines(parts, "../../")}
+    {f'<div class="dsec">References</div>{refs}' if refs else ''}
+    {f'<div class="dsec">Links</div><ul>{links}</ul>' if links else ''}""", "../../")
+
+
+def all_parts_page(parts: list[dict]) -> str:
+    """Every part as a plain link, by category: the list search engines and readers
+    without JavaScript can follow."""
+    groups: dict[str, list[dict]] = {}
+    for p in sorted(parts, key=lambda p: p["name"].lower()):
+        groups.setdefault(category_label(_category(p), p.get("so_name")), []).append(p)
+    body = "".join(f'<div class="dsec">{E(g)} · {len(ps)}</div>{_part_lines(ps, "../")}' for g, ps in sorted(groups.items()))
+    return _plain_page("All parts", f"All {len(parts)} parts of the catalog, by category.", body, "../")
+
+
 # ---------------------------------------------------------------- annotate page
 
 def catalog_bundle(manifest: dict) -> dict:
@@ -538,7 +609,8 @@ def catalog_bundle(manifest: dict) -> dict:
 
 def _first_sentence(text: str, limit: int = 220) -> str:
     text = " ".join((text or "").split())
-    m = re.match(r"(.+?[.!?])(\s|$)", text)
+    # a full stop after an abbreviation or an initial does not end a sentence
+    m = re.match(r"(.+?(?<!et al)(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)(?<!\bcf)(?<!\bca)(?<!\b[A-Z])[.!?])(\s|$)", text)
     s = m.group(1) if m else text
     return s if len(s) <= limit else s[:limit - 1].rsplit(" ", 1)[0] + "…"
 
@@ -696,6 +768,19 @@ def main() -> int:
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(retired_page(r, names, "../../assets/site.css"),
                                       encoding="utf-8")
+
+    by_slug = {p["slug"]: p for p in manifest["parts"]}
+    pages = ["", "annotate/", "parts/"] + [f"parts/{s}/" for s in by_slug]
+    for c in manifest.get("collections", []):
+        d = out / "collections" / c["id"]
+        d.mkdir(parents=True, exist_ok=True)
+        members = [by_slug[m] for m in c["members"] if m in by_slug]
+        (d / "index.html").write_text(collection_page(c, members, COLLECTIONS[c["id"]].get("description", "")), encoding="utf-8")
+        pages.append(f"collections/{c['id']}/")
+    (out / "parts" / "index.html").write_text(all_parts_page(manifest["parts"]), encoding="utf-8")
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{E(SITE_URL + p)}</loc></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
 
     n_bundle = build_annotate(out, manifest)
 

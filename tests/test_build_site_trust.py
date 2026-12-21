@@ -55,3 +55,24 @@ def test_the_badge_says_how_much_of_the_paper_was_read():
     assert "corrected from the abstract" in badge(analysis_status="sources-pending", source_read="abstract", supersedes="a")
     assert "full text not read yet" in badge(analysis_status="sources-pending", source_read="abstract")
     assert "source not read yet" in badge(analysis_status="sources-pending", source_read="none")
+
+
+def test_a_sentence_does_not_end_at_an_abbreviation():
+    f = build_site._first_sentence
+    assert f("The E. coli form (Adra et al. 1987, e.g. in pGL3) is short. More.") == "The E. coli form (Adra et al. 1987, e.g. in pGL3) is short."
+
+
+def test_no_description_stops_mid_sentence():
+    import re
+    for f in ROOT.glob("parts/*/*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))["description"].strip()
+        assert len(d.split()) >= 4 and not re.search(r"(\bet al\.|\be\.g\.|\bi\.e\.|\.\.\.|…)$", d), f.stem
+        assert d.count("(") == d.count(")"), f.stem
+
+
+def test_every_collection_and_part_is_reachable_without_javascript(tmp_path):
+    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    page = build_site.all_parts_page(manifest["parts"])
+    assert all(f'href="../parts/{p["slug"]}/"' in page for p in manifest["parts"])
+    for c in manifest["collections"]:
+        assert c["id"] in build_site.COLLECTIONS and c["members"]
