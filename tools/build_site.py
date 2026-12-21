@@ -92,20 +92,31 @@ def current_claims(p: dict) -> list[dict]:
     return [c for c in p.get("functional_claims") or [] if not c.get("superseded_by")]
 
 
-def is_checked(c: dict) -> bool:
-    """A second agent has read the cited source for this claim, whatever it found."""
-    return bool(c.get("cross_checked")) or c.get("analysis_status") in ("verified", "flagged")
+def is_confirmed(c: dict) -> bool:
+    """A second agent found the claim in the cited source."""
+    return bool(c.get("cross_checked")) or c.get("analysis_status") == "verified"
+
+
+def is_corrected(c: dict) -> bool:
+    """A second agent rewrote the claim to what the cited source, or its abstract, says."""
+    return not is_confirmed(c) and bool(c.get("supersedes")) and (
+        c.get("analysis_status") == "flagged" or c.get("source_read") == "abstract")
 
 
 def _status_badge(c: dict) -> str:
     """The verification-lifecycle marker (CLAIM-MODEL.md)."""
     st = c.get("analysis_status")
-    if c.get("cross_checked") or st == "verified":
-        return '<span class="cbadge cc" title="A second agent read the cited source and found it supports this">✓ checked against the source</span>'
-    if st == "flagged" and c.get("supersedes"):
-        return '<span class="cbadge cc" title="A second agent read the cited source and corrected the claim to what it says">✎ corrected from the source</span>'
+    what = "abstract" if c.get("source_read") == "abstract" else "source"
+    if is_confirmed(c):
+        return f'<span class="cbadge cc" title="A second agent read the cited {what} and found it supports this">✓ checked against the {what}</span>'
+    if is_corrected(c):
+        return f'<span class="cbadge cc" title="A second agent read the cited {what} and corrected the claim to what it says">✎ corrected from the {what}</span>'
     if st == "flagged":
         return '<span class="cbadge fl" title="A second agent read the cited source: it supports this only in part, or has been superseded">⚑ partly supported</span>'
+    if st == "sources-pending" and what == "abstract":
+        return '<span class="cbadge sp" title="The abstract does not settle this claim, and the full text could not be read">full text not read yet</span>'
+    if st == "sources-pending" and c.get("source_read") == "full_text":
+        return '<span class="cbadge sp" title="A review supports this; the original paper has not been read">supported by a review</span>'
     if st == "sources-pending":
         return '<span class="cbadge sp" title="The cited source could not be read yet">source not read yet</span>'
     return '<span class="cbadge pd" title="No second agent has checked this against the cited source yet">not checked yet</span>'
@@ -428,7 +439,8 @@ def build_index_html(template_html: str, manifest: dict, css_href: str) -> tuple
                       f'<link rel="stylesheet" href="{css_href}">', html_src, flags=re.S)
     claims = [c for p in manifest["parts"] for c in current_claims(p)]
     html_src = html_src.replace("{{N_CLAIMS}}", str(len(claims))).replace(
-        "{{N_CHECKED}}", str(sum(is_checked(c) for c in claims)))
+        "{{N_CONFIRMED}}", str(sum(map(is_confirmed, claims)))).replace(
+        "{{N_CORRECTED}}", str(sum(map(is_corrected, claims))))
     # inject the browse data in place of the data.js file
     html_src = html_src.replace('<script src="data.js"></script>', f"<script>{payload}</script>")
     return html_src, data

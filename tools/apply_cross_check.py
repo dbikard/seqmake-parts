@@ -192,6 +192,9 @@ def _annotate_axes(claim: dict, verdict: dict, date: str) -> None:
     if verdict.get("claim_type_changed") and verdict.get("claim_type"):
         claim["type"] = verdict["claim_type"]
     claim["last_checked"] = date
+    if verdict.get("source_accessed"):
+        claim["source_read"] = {"full_text": "full_text", "abstract_only": "abstract"}.get(
+            verdict["source_accessed"], "none")
 
 
 def _verified_ok(verdict: dict) -> bool:

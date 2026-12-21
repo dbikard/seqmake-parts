@@ -26,8 +26,9 @@ def test_the_homepage_counts_checked_claims_and_claims_no_more():
     manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     page, _ = build_site.build_index_html(build_site.TEMPLATE.read_text(encoding="utf-8"), manifest, "assets/site.css")
     claims = [c for p in manifest["parts"] for c in build_site.current_claims(p)]
-    n = sum(build_site.is_checked(c) for c in claims)
-    assert f"{n} of {len(claims)}" in " ".join(page.split())
+    page = " ".join(page.split())
+    assert f"Of {len(claims)} claims, <b>{sum(map(build_site.is_confirmed, claims))} were confirmed</b>" in page
+    assert f"and {sum(map(build_site.is_corrected, claims))} corrected" in page
     assert "{{" not in page.replace("${{", "")
     assert "Validated" not in page
 
@@ -46,3 +47,11 @@ def test_a_replaced_claim_is_folded_away_and_not_counted():
                                {**CLAIM, "id": "a__v2", "supersedes": "a", "analysis_status": "flagged"}]}
     assert [c["id"] for c in build_site.current_claims(p)] == ["a__v2"]
     assert "corrected from the source" in build_site._claim_html(p["functional_claims"][1])
+
+
+def test_the_badge_says_how_much_of_the_paper_was_read():
+    badge = lambda **k: build_site._status_badge({**CLAIM, **k})
+    assert "checked against the abstract" in badge(analysis_status="verified", source_read="abstract")
+    assert "corrected from the abstract" in badge(analysis_status="sources-pending", source_read="abstract", supersedes="a")
+    assert "full text not read yet" in badge(analysis_status="sources-pending", source_read="abstract")
+    assert "source not read yet" in badge(analysis_status="sources-pending", source_read="none")
