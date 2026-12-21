@@ -37,7 +37,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANGES = ROOT / "changes.json"
-KINDS = ("renamed", "slug", "sequence", "retired", "removed")
 
 
 def _git(*args: str) -> str:

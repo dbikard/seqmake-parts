@@ -52,9 +52,9 @@ Parts are split by curation status:
 - **Candidate** parts (`parts/candidate/`) are awaiting a curated documentation
   page.
 
-Every part is browsable on the website: validated parts show their curated prose,
-candidates get a lightweight auto-generated page (sequence viewer, sub-features,
-and downloads).
+Every part has a page on the website: sequence viewer with its sub-features,
+functional claims, references and downloads. The curated `.md` pages are read here,
+in the repository.
 
 ```
 parts/validated/<name>.json canonical part record (authored source of truth)
@@ -66,9 +66,10 @@ catalog.json                machine-readable manifest (every part + its metadata
 catalog.ttl / .jsonld       RDF projection of the catalog (SBOL3 + Sequence Ontology + SBO)
 schema/part.schema.json     JSON Schema for a canonical part record
 tools/build_gb.py           regenerates the .gb files from the canonical .json
-tools/build_catalog.py      regenerates catalog.json + the website pages
+tools/build_catalog.py      regenerates catalog.json, index.json, llms.txt + the per-part downloads
 tools/build_rdf.py          regenerates catalog.ttl + catalog.jsonld
-docs/                       generated website source (mkdocs Material)
+tools/build_site.py         builds the website into site/ (templates: tools/site_templates/)
+docs/assets/                vendored viewer widget, fonts and annotation engine
 ```
 
 ## Using the catalog

@@ -45,9 +45,11 @@ promotes claims to `analysis_status: verified` once their primary source is read
 ```bash
 pip install -r requirements.txt
 python tools/build_gb.py          # regenerate every .gb from its canonical JSON
-python tools/build_catalog.py     # rebuild catalog.json + docs/
+python tools/build_catalog.py     # rebuild catalog.json, index.json, llms.txt + the downloads
 python tools/build_rdf.py         # rebuild catalog.ttl + catalog.jsonld
-mkdocs serve                      # preview the site at http://127.0.0.1:8000
+python tools/build_site.py        # build the website into site/
+python tools/fetch_pyodide.py     # only to try the annotate page: Pyodide into site/pyodide/
+python -m http.server -d site     # preview the site at http://127.0.0.1:8000
 ```
 
 Before committing, run the full gate suite in one command — it mirrors CI, so
@@ -62,8 +64,9 @@ against [`schema/part.schema.json`](schema/part.schema.json)); the `.gb`,
 `catalog.json`, `catalog.ttl`, and `catalog.jsonld` are *generated* projections of
 it. Never hand-edit a generated file — edit the JSON and regenerate. Prose stays in
 the sibling `<slug>.md`. Commit the JSON and the regenerated artifacts together —
-CI fails if any is stale. See [`RDF.md`](RDF.md) for the RDF model. The `docs/`
-tree is generated (git-ignored) and rebuilt by CI.
+CI fails if any is stale. See [`RDF.md`](RDF.md) for the RDF model. The
+website (`site/`) and the per-part downloads it serves (`docs/parts/files/`) are
+generated too, but git-ignored: CI rebuilds them on deploy.
 
 ## Content guard
 
@@ -91,10 +94,10 @@ git config core.hooksPath scripts/hooks   # runs the content + requests guards o
 
 ## Interactive part viewer
 
-Each validated part page embeds an interactive feature/sequence view. It is a
+Each part page embeds an interactive feature/sequence view. It is a
 self-contained, iframe-isolated widget at
 [`docs/assets/seqmake-part-view.js`](docs/assets/seqmake-part-view.js) — a
-**vendored build** of the upstream viewer widget, not hand-edited. `build_catalog.py`
+**vendored build** of the upstream viewer widget, not hand-edited. `build_site.py`
 inlines each part's `MoleculeInfo` (sequence + features) into the page as a
 `<script type="application/json">` child of a `<div data-part-view>`, which the
 widget hydrates on load. The bundle is **auto-copied** from the viewer's source
