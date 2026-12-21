@@ -156,7 +156,7 @@
   "functional_claims": [
     {
       "id": "copy_number",
-      "type": "copy_number",
+      "type": "mechanism",
       "label": "Medium-copy ColE1-type (p15A) origin; copy number set by the RNA I/RNA II antisense system.",
       "value": {
         "copy_number": "medium",
@@ -173,14 +173,19 @@
         "from": "p15A.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy control decides compatibility and dose",
+      "last_checked": "2026-12-22",
+      "superseded_by": "copy_number__v2",
+      "comment": "superseded by copy_number__v2: \"Medium copy\" is not in the abstract and needs another source."
     },
     {
       "id": "boundaries",
-      "type": "origin",
+      "type": "sequence_feature",
       "label": "Spans p15A V00309 218-763 (minus strand): from the RNA II promoter -35 (TTGAGA, the ColE1 -35 conserved) to the RNA-to-DNA transition. Selzer et al. map the replication start to three consecutive nucleotides, deposited as V00309 rep_origin 764..766; the part ends at the base before them, the end of the ColE1 (589 bp form) part by alignment (pBR322 2534). This is the 546 bp span conventionally annotated as \"p15A ori\".",
       "value": {
         "reference": "GenBank V00309",
@@ -201,9 +206,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "documents the ends of the part",
+      "last_checked": "2026-12-22",
+      "comment": "The span comes from sequence comparison, not from the paper; the pBR322 2534 alignment was not rechecked."
     },
     {
       "id": "sequence_variant",
@@ -266,6 +275,35 @@
       "supersedes": "sequence_variant",
       "usefulness": "medium",
       "usefulness_rationale": "resolves a base that maps disagree on",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "copy_number__v2",
+      "type": "mechanism",
+      "label": "ColE1-type (p15A) origin; primer formation is regulated by RNA I, an RNA of about 105 nt encoded 294-524 bp upstream of the origin, a region that also sets incompatibility.",
+      "value": {
+        "control": "RNA I",
+        "rna_I_length_nt": 105,
+        "incompatibility_region": "294-524 bp upstream of the origin"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6186390",
+        "quote": "This region specifies an RNA (RNA I) of about 105 nucleotides that is involved in regulation of primer formation.",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "transcribed-from-doc",
+        "from": "p15A.md",
+        "agent": "ai-assistant"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "copy_number",
+      "usefulness": "high",
+      "usefulness_rationale": "copy control decides compatibility and dose",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

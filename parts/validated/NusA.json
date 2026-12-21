@@ -196,10 +196,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "warns that soluble does not mean folded",
+      "last_checked": "2026-12-22",
+      "superseded_by": "solubility_mechanism__v2",
+      "comment": "superseded by solubility_mechanism__v2: Full text not accessible."
     },
     {
       "id": "ntd_pausing_function",
@@ -215,7 +220,7 @@
       "source": {
         "pmid": "20600118",
         "doi": "10.1016/j.jmb.2010.06.036",
-        "quote": "The NusA N-terminal domain is necessary and sufficient for enhancement of transcriptional pausing via interaction with the RNA exit channel of RNA polymerase",
+        "quote": "We find that the N-terminal domain of NusA is necessary and sufficient for enhancement of transcriptional pausing and the other NusA domains contribute to NusA binding to elongating complexes.",
         "quote_source": "primary",
         "section": "title and abstract"
       },
@@ -225,9 +230,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "biology of NusA, not its use as a fusion tag",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "heat_induced_chaperone",
@@ -390,6 +398,35 @@
       "supersedes": "transcription_elongation_factor",
       "usefulness": "low",
       "usefulness_rationale": "native role, not relevant to use as a fusion tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "solubility_mechanism__v2",
+      "type": "mechanism",
+      "label": "NusA improves the solubility of fusion partners about as well as MBP and appears to play a passive, not an active, role in their folding",
+      "value": {
+        "role_in_folding": "passive",
+        "comparison": "similar to MBP"
+      },
+      "source": {
+        "pmid": "16168669",
+        "doi": "10.1016/j.pep.2005.06.012",
+        "quote": "the underlying mechanism of solubility enhancement is likely to be similar for both the proteins, and that they play a passive role rather than an active one in the folding of their fusion partners",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "solubility_mechanism",
+      "usefulness": "medium",
+      "usefulness_rationale": "warns that soluble does not mean folded",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

@@ -8,7 +8,7 @@ The E-tag is an engineered short peptide tag. It is not part of the M13 gene III
 
 ## Properties
 
-The tag is a compact, hydrophilic 13-amino-acid peptide. It is recognized with high specificity by a cognate anti-E-tag monoclonal antibody, enabling immunodetection by western blot and ELISA and affinity capture of tagged proteins. In single-chain variable fragment (scFv) constructs it can serve a dual role, contributing favorable structural/linker behaviour in addition to detection [PMID:27113782]. A practical limitation of antibody-based affinity purification with this tag is the cost of the cognate anti-E-tag antibody [PMID:11849927].
+The tag is a compact, hydrophilic 13-amino-acid peptide. It is recognized with high specificity by a cognate anti-E-tag monoclonal antibody, enabling immunodetection by western blot and ELISA and affinity capture of tagged proteins. In single-chain variable fragment (scFv) constructs simulations suggest it could also act as a linker [PMID:27113782]. A practical limitation of antibody-based affinity purification with this tag is the cost of the cognate anti-E-tag antibody [PMID:11849927].
 
 ## Use
 

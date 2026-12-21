@@ -132,7 +132,7 @@
     },
     {
       "id": "humanized_binder",
-      "type": "affinity_binding",
+      "type": "binding_affinity",
       "label": "A humanized anti-V5 antibody (hu_SV5-Pk1 / Hu6) binds the V5 tag with high affinity (KD ~572 pM), extending the tag to therapeutic and synthetic-biology applications.",
       "value": {
         "binder": "hu_SV5-Pk1 (Hu6)",
@@ -151,14 +151,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "gives a Kd and a binder",
+      "last_checked": "2026-12-22",
+      "superseded_by": "humanized_binder__v2",
+      "comment": "superseded by humanized_binder__v2: The KD is in the Results, not in the abstract as asserted."
     },
     {
       "id": "epitope_mapping",
-      "type": "mechanism",
+      "type": "antibody_recognition",
       "label": "The minimal antibody-binding determinant lies within the tag, with core residues IPNPLLGLD and a beta-turn motif essential for SV5-P-k monoclonal antibody recognition.",
       "value": {
         "epitope_core": "IPNPLLGLD",
@@ -177,10 +182,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which residues must stay intact",
+      "last_checked": "2026-12-22",
+      "superseded_by": "epitope_mapping__v2",
+      "comment": "superseded by epitope_mapping__v2: The core sequence IPNPLLGLD could not be checked."
     },
     {
       "id": "portable_tag",
@@ -404,6 +414,68 @@
       "supersedes": "detection_applications",
       "usefulness": "medium",
       "usefulness_rationale": "lists assays in which the tag has been shown to work",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "humanized_binder__v2",
+      "type": "binding_affinity",
+      "label": "The humanized anti-V5 antibody hu_SV5-Pk1 (Hu6) binds the V5 tag with KD 572 pM by SPR, similar to the parental mouse antibody SV5-Pk1 (441 pM).",
+      "value": {
+        "binder": "hu_SV5-Pk1 (Hu6)",
+        "binder_type": "humanized monoclonal antibody",
+        "KD": "572 pM",
+        "KD_mouse_SV5-Pk1": "441 pM",
+        "method": "SPR"
+      },
+      "source": {
+        "pmid": "39786361",
+        "doi": "10.1099/jgv.0.002061",
+        "quote": "The highest affinity antibody (Hu6=hu_SV5-Pk1 [6]; KD=572 pM; koff=2.74×10−4 s−1 M−1; kon=4.79×105 s−1), which was characterized by the slowest koff rate, showed binding kinetics similar to the original mouse anti-V5 antibody (SV5-Pk1; KD=441 pM; koff=6.79×10−4 s−1; kon=1.54×106 s−1 M−1).",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "humanized_binder",
+      "usefulness": "high",
+      "usefulness_rationale": "gives a Kd and a binder",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "epitope_mapping__v2",
+      "type": "antibody_recognition",
+      "label": "Binding of the monoclonal antibody P-k is lost when a leucine in the epitope region is changed to proline, a change predicted to introduce a beta-turn.",
+      "value": {
+        "antibody": "MAb P-k",
+        "loss_of_binding": "Leu to Pro substitution (predicted beta-turn)",
+        "method": "radioimmune competition with synthetic peptides"
+      },
+      "source": {
+        "pmid": "1713260",
+        "doi": "10.1099/0022-1317-72-7-1551",
+        "quote": "The only amino acid substitution observed between CPI+, CPI- and W3 which altered the predicted secondary structures of the P and V proteins was a leucine to proline change that induced a predicted beta-turn and resulted in the loss of binding of MAb P-k.",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "epitope_mapping",
+      "usefulness": "high",
+      "usefulness_rationale": "which residues must stay intact",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

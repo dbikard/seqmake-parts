@@ -4,13 +4,13 @@ A 14-amino-acid epitope tag (GKPIPNPLLGLDST) derived from the phosphoprotein of 
 
 ## Origin
 
-The V5 tag corresponds to residues 95–108 of the P/V phosphoprotein of Parainfluenza virus 5 (formerly Simian virus 5, strain W3; [UniProt P11208](https://www.uniprot.org/uniprotkb/P11208/)). The epitope was first defined through monoclonal antibodies raised against the SV5 P protein ([PMID 2445904](https://pubmed.ncbi.nlm.nih.gov/2445904/)), and the minimal binding determinant was mapped by synthetic-peptide competition to a core (IPNPLLGLD) containing a beta-turn motif essential for antibody recognition ([PMID 1713260](https://pubmed.ncbi.nlm.nih.gov/1713260/)). The 14-residue oligopeptide GKPIPNPLLGLDST was then established as a portable "Pk" tag that retains antigenicity when fused to recombinant proteins ([PMID 1372038](https://pubmed.ncbi.nlm.nih.gov/1372038/)). The sequence has been unchanged in the reviewed Swiss-Prot record since its original publication.
+The V5 tag corresponds to residues 95–108 of the P/V phosphoprotein of Parainfluenza virus 5 (formerly Simian virus 5, strain W3; [UniProt P11208](https://www.uniprot.org/uniprotkb/P11208/)). The epitope was first defined through monoclonal antibodies raised against the SV5 P protein ([PMID 2445904](https://pubmed.ncbi.nlm.nih.gov/2445904/)), and a change of one leucine of the epitope to proline, predicted to introduce a beta-turn, abolishes antibody binding ([PMID 1713260](https://pubmed.ncbi.nlm.nih.gov/1713260/)). The 14-residue oligopeptide GKPIPNPLLGLDST was then established as a portable "Pk" tag that retains antigenicity when fused to recombinant proteins ([PMID 1372038](https://pubmed.ncbi.nlm.nih.gov/1372038/)). The sequence has been unchanged in the reviewed Swiss-Prot record since its original publication.
 
 ## Properties
 
 - **Length:** 14 aa (42 bp coding), small enough to minimize perturbation of the tagged protein.
 - **Antibody affinity:** the murine SV5-Pk1 monoclonal antibody binds the tag with KD ~20 pM; its humanized version, hu_SV5-Pk1, binds with KD 571 pM ([PMID 40723447](https://pubmed.ncbi.nlm.nih.gov/40723447/), [PMID 39786361](https://pubmed.ncbi.nlm.nih.gov/39786361/)).
-- **Epitope core:** the minimal antibody-recognition determinant is IPNPLLGLD, with a beta-turn motif required for binding ([PMID 1713260](https://pubmed.ncbi.nlm.nih.gov/1713260/)).
+- **Epitope:** antibody binding is lost when a leucine in the epitope is changed to proline, a change predicted to introduce a beta-turn ([PMID 1713260](https://pubmed.ncbi.nlm.nih.gov/1713260/)).
 - **Stability:** the tag lacks arginine and shows low hydrophobicity, conferring reported trypsin resistance and favorable solubility for tagged fusions ([PMID 40723447](https://pubmed.ncbi.nlm.nih.gov/40723447/)).
 
 ## Use

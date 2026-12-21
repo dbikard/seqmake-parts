@@ -226,9 +226,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "matrix and elution condition",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "binding_affinity",
@@ -252,10 +255,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "low",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Kd of the handle",
+      "last_checked": "2026-12-22",
+      "superseded_by": "binding_affinity__v2",
+      "comment": "superseded by binding_affinity__v2: A Kd of 0.2 nM is not in the cited abstract."
     },
     {
       "id": "tag_removal",
@@ -280,10 +288,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "protease choice",
+      "last_checked": "2026-12-22",
+      "superseded_by": "tag_removal__v2",
+      "comment": "superseded by tag_removal__v2: Factor Xa is not in the abstract."
     },
     {
       "id": "post_translational",
@@ -306,9 +319,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "enables direct 32P labelling",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "expression_yield",
@@ -323,7 +339,7 @@
       "source": {
         "pmid": "9047344",
         "doi": "10.1016/s0378-1119(96)00680-4",
-        "quote": "the resulting fusion protein CBP-JNK synthesized in E. coli cells at 15-20 mg/1 culture. CBP-JNK was purified to near homogeneity in one step with calmodulin affinity resin.",
+        "quote": "The protein coding sequence for the enzyme c-Jun N-terminal kinase (JNK) was inserted into the MCS of pCAL-n, and the resulting fusion protein CBP-JNK synthesized in E. coli cells at 15-20 mg/1 culture.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -332,10 +348,13 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "example yield",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "placement",
@@ -360,10 +379,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "terminus choice",
+      "last_checked": "2026-12-22",
+      "superseded_by": "placement__v2",
+      "comment": "superseded by placement__v2: C-terminal use (TAP) needs its own source."
     },
     {
       "id": "host_range",
@@ -389,9 +413,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "host in which the tag was shown to work",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: Use in yeast and other eukaryotes is not in this source."
     },
     {
       "id": "application",
@@ -520,6 +549,127 @@
       "supersedes": "origin",
       "usefulness": "low",
       "usefulness_rationale": "provenance of the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "binding_affinity__v2",
+      "type": "binding_affinity",
+      "label": "Binds calmodulin with nanomolar affinity",
+      "value": {
+        "partner": "calmodulin",
+        "Kd_qualitative": "nanomolar"
+      },
+      "source": {
+        "pmid": "9047344",
+        "doi": "10.1016/s0378-1119(96)00680-4",
+        "quote": "Calmodulin-binding peptide (CBP), a peptide of 26 amino acids derived from muscle myosin light chain kinase (MLCK), binds to calmodulin with nanomolar affinity.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "binding_affinity",
+      "usefulness": "high",
+      "usefulness_rationale": "Kd of the handle",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "tag_removal__v2",
+      "type": "tag_removal",
+      "label": "The CBP tag of pCAL-n fusions can be removed by cleavage with thrombin",
+      "value": {
+        "proteases": [
+          "thrombin"
+        ],
+        "note": "The cleavage site is supplied by the vector, not by the CBP peptide."
+      },
+      "source": {
+        "pmid": "9047344",
+        "doi": "10.1016/s0378-1119(96)00680-4",
+        "quote": "Purified CBP-JNK is fully active, and the CBP peptide tag can be removed by cleavage with thrombin.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "tag_removal",
+      "usefulness": "high",
+      "usefulness_rationale": "protease choice",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "placement__v2",
+      "type": "placement",
+      "label": "N-terminal CBP gives consistent high-level synthesis of fusion proteins in E. coli because CBP is translated efficiently",
+      "value": {
+        "positions": [
+          "N-terminal"
+        ],
+        "host": "Escherichia coli"
+      },
+      "source": {
+        "pmid": "9047344",
+        "doi": "10.1016/s0378-1119(96)00680-4",
+        "quote": "The CBP coding sequence was positioned for fusion at the N-terminus, an advantage that ensures consistent high level synthesis of fusion proteins due to the efficient translation of the CBP in E. coli.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "placement",
+      "usefulness": "high",
+      "usefulness_rationale": "terminus choice",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "CBP fusions are purified from crude E. coli lysates in a single step",
+      "value": {
+        "hosts": [
+          "Escherichia coli"
+        ]
+      },
+      "source": {
+        "pmid": "9047344",
+        "doi": "10.1016/s0378-1119(96)00680-4",
+        "quote": "Proteins fused in frame with CBP can be purified from crude E. coli lysates in a single step using calmodulin affinity chromatography (Stofko-Hahn et al., 1992).",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "medium",
+      "usefulness_rationale": "host in which the tag was shown to work",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

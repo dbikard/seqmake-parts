@@ -283,7 +283,7 @@
     },
     {
       "id": "high_specificity",
-      "type": "application",
+      "type": "recognition_specificity",
       "label": "HRV 3C protease shows very high cleavage specificity for LEVLFQGP compared to thrombin and Factor Xa; off-target cleavage within the fusion partner is rare",
       "value": {
         "specificity": "high relative to thrombin and Factor Xa",
@@ -293,7 +293,7 @@
       "source": {
         "pmid": "21871965",
         "doi": "10.1016/j.pep.2011.08.005",
-        "quote": "Review discusses LEVLFQGP as a standard cleavage site, its comparison to TEV protease, 4 °C activity advantage, and notes the sequence may have been refined from natural ETLFQGP; also documents GP scar and PreScission protease variants",
+        "quote": "In stark contrast to factor Xa, enteropeptidase and thrombin, there have been very few if any reports of cleavage at noncanonical sites in designed fusion proteins by these viral proteases.",
         "quote_source": "primary",
         "section": "HRV 3C protease section; comparison to other proteases"
       },
@@ -302,10 +302,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "main reason to choose this site over thrombin or factor Xa",
+      "last_checked": "2026-12-22",
+      "comment": "The cited source is a review, not the original experiment, so the claim is not marked cross-checked."
     },
     {
       "id": "expression_system_compatibility",
@@ -334,10 +338,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "systems where the site was cut",
+      "last_checked": "2026-12-22",
+      "superseded_by": "expression_system_compatibility__v2",
+      "comment": "superseded by expression_system_compatibility__v2: One target protein (GST-3Csite-VP15) was tested."
     },
     {
       "id": "sequence_variant_LEVLFQGM",
@@ -520,6 +529,41 @@
       "supersedes": "gp_scar",
       "usefulness": "high",
       "usefulness_rationale": "the scar must be planned for",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "expression_system_compatibility__v2",
+      "type": "host_range",
+      "label": "HRV 3C protease cuts the LEVLFQGP site in E. coli and silkworm fat body lysates in vitro, and in vivo in silkworm larvae co-infected with baculoviruses for the protease and the target",
+      "value": {
+        "in_vitro": [
+          "E. coli lysate",
+          "silkworm fat body lysate"
+        ],
+        "in_vivo": [
+          "silkworm larvae (baculovirus co-infection)"
+        ],
+        "target_tested": "GST-3Csite-VP15"
+      },
+      "source": {
+        "pmid": "35642592",
+        "doi": "10.1042/BSR20220739",
+        "quote": "The 3C protease-dependent cleavage activity is confirmed through either in vitro mixture in E. coli or in vivo co-infection in silkworm-BEVS.",
+        "quote_source": "primary",
+        "section": "title and results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "expression_system_compatibility",
+      "usefulness": "medium",
+      "usefulness_rationale": "systems where the site was cut",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

@@ -10,7 +10,7 @@ BC2T is a natural linear epitope corresponding to residues 16–27 of human beta
 - Binds by an unusual "headlock" mode: the peptide adopts an extended beta-strand that becomes part of a beta-sheet in the nanobody, so most of the affinity comes from sequence-independent backbone hydrogen bonds, and a nanobody salt bridge clamps the bound peptide. Crystal structures of the free nanobody (2.0 A) and of the nanobody/peptide complex (1.0 A) were solved.
 - Specificity is set by only four side chains — R3, A6, S8 and W10, with W10 invariable and most critical — while the other eight positions tolerate substitution, so the tag can be re-engineered (e.g. charge changes, added tryptophan for A280 readout, or a cleavage site) without losing binding.
 - Recognized equally well at the N- or C-terminus; an N-terminal tag can be partially removed by proteolysis during lysis.
-- Because the sequence comes from beta-catenin, phosphorylation of the residue at tag position 8 (Ser23 of beta-catenin) disfavors binding, so the nanobody prefers the non-/hypo-phosphorylated form — relevant mainly when tagging endogenous beta-catenin.
+- Because the sequence comes from beta-catenin, phosphorylation of the residue at tag position 8 (Ser23 of beta-catenin) abolishes nanobody binding — relevant mainly when tagging endogenous beta-catenin.
 
 ## Use
 - One-step affinity purification on a BC2-Nb matrix, with gentle competitive elution by free BC2 peptide that releases natively folded protein (~60–80% recovery at 0.1–1 mM peptide). Capture is robust to harsh conditions (2% SDS, 4 M urea, up to 1.5 M GdmCl).

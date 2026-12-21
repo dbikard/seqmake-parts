@@ -299,10 +299,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "high",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "phosphorylation is a failure mode of the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "post_translational__v2",
+      "comment": "superseded by post_translational__v2: Shown with a synthetic peptide, not with a tagged protein."
     },
     {
       "id": "application_dstorm",
@@ -376,7 +381,7 @@
     },
     {
       "id": "sequence_variant_44d",
-      "type": "sequence_variant",
+      "type": "affinity_matrix",
       "label": "Engineering the BC2 nanobody (not the tag) — e.g. the 44D variant — lowers affinity for BC2T ~100-fold (Kd ~1.4×10⁻⁷ M), allowing one-step immunoaffinity purification of BC2T-tagged proteins with product recovery up to ~94–95% under mild elution.",
       "value": {
         "engineered_element": "BC2-Nb (binder), variant 44D",
@@ -387,7 +392,7 @@
       "source": {
         "pmid": "35780707",
         "doi": "10.1016/j.chroma.2022.463274",
-        "quote": "The site-directed mutation led to the equilibrium dissociation constant (K) of BC2-Nb changing from 1.4 × 10M to 1.4 × 10M (44D) ... Protein recovery reached 94% at pH 3.5 for 44D-based resin",
+        "quote": "Protein recovery reached 94% at pH 3.5 for 44D-based resin, while the resin based on original BC2-Nb could only achieve its highest recovery of 84% at pH 2.",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -396,10 +401,13 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "binder that allows mild elution",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "origin",
@@ -430,6 +438,37 @@
       "usefulness": "low",
       "usefulness_rationale": "provenance",
       "last_checked": "2026-12-22"
+    },
+    {
+      "id": "post_translational__v2",
+      "type": "post_translational",
+      "label": "Phosphorylation of the serine at position 8 of the tag (Ser23 of beta-catenin, a described GSK3-beta target) completely abolishes binding of the BC2 nanobody.",
+      "value": {
+        "modification": "phosphorylation of Ser23 (S8 of BC2T)",
+        "kinase": "GSK3-beta",
+        "consequence": "no BC2-Nb binding",
+        "evidence": "peptide binding assay, Fig. 3C"
+      },
+      "source": {
+        "pmid": "25595278",
+        "doi": "10.1074/mcp.M114.044016",
+        "quote": "This modification completely abolishes binding of BC2 suggesting that this nanobody recognizes β-catenin only when Ser23 is not phosphorylated",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "post_translational",
+      "usefulness": "high",
+      "usefulness_rationale": "phosphorylation is a failure mode of the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

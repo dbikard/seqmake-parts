@@ -82,7 +82,7 @@
       "source": {
         "pmid": "15565168",
         "doi": "10.1038/sj.emboj.7600491",
-        "quote": "Here, we show that human Drosha selectively cleaves RNA hairpins bearing a large (>/=10 nucleotides) terminal loop. From the junction of the loop and the adjacent stem, Drosha then cleaves approximately two helical RNA turns into the stem to produce the precursor microRNA.",
+        "quote": "Here, we show that human Drosha selectively cleaves RNA hairpins bearing a large (⩾10 nucleotides) terminal loop.",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -92,9 +92,12 @@
         "agent": "add-part"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why the loop must stay large",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "designed_mirna",
@@ -117,9 +120,14 @@
         "agent": "add-part"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "main use of the loop",
+      "last_checked": "2026-12-22",
+      "superseded_by": "designed_mirna__v2",
+      "comment": "superseded by designed_mirna__v2: Reuse of the mir-30 loop, the point that concerns this part, needs the full text."
     },
     {
       "id": "shrnamir",
@@ -149,6 +157,36 @@
       "usefulness_rationale": "the design that uses this loop",
       "last_checked": "2026-12-22",
       "comment": "The abstract speaks of \"a natural microRNA primary transcript\" without naming miR-30 or its loop; the link to this part needs the paywalled full text."
+    },
+    {
+      "id": "designed_mirna__v2",
+      "type": "application",
+      "label": "Designed microRNAs are excised in human cells from transcripts carrying artificial miRNA precursors and inhibit mRNAs with a complementary target site.",
+      "value": {
+        "design": "artificial miRNA precursor",
+        "host": "human cells"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "12086629",
+        "doi": "10.1016/s1097-2765(02)00541-5",
+        "quote": "Similarly, designed miRNAs were also excised from transcripts encompassing artificial miRNA precursors and could inhibit the expression of mRNAs containing a complementary target site.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "designed_mirna",
+      "usefulness": "high",
+      "usefulness_rationale": "main use of the loop",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

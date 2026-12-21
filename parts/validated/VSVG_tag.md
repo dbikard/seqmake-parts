@@ -8,7 +8,7 @@ The tag corresponds to residues 501–511 of the VSVind San Juan strain glycopro
 
 ## Properties
 
-The YTDIEMNRLGK sequence is recognised by the P5D4 antibody with high specificity for the Indiana serotype of VSV-G; reactivity against other vesiculovirus G proteins varies [PMID:30232190]. The tag has no internal functional sub-elements; it acts as a single continuous binding epitope. As a free 11-aa peptide appended to a heterologous protein, it lacks the adjacent transmembrane helix of the native glycoprotein and therefore does not confer membrane anchoring. The tag is suitable for C-terminal fusions as the epitope is at the natural C-terminus of VSV-G [PMID:3013626]. A systematic comparison of epitope tags in rat CNS neurons following in vivo gene transfer placed the VSV-G tag among a panel of tags that includes c-Myc, HA, and FLAG [PMID:16630044].
+The YTDIEMNRLGK sequence is recognised by the P5D4 antibody which is not specific to the Indiana serotype: it also recognises the intracellular domain of Cocal virus G [PMID:30232190]. The tag has no internal functional sub-elements; it acts as a single continuous binding epitope. As a free 11-aa peptide appended to a heterologous protein, it lacks the adjacent transmembrane helix of the native glycoprotein and therefore does not confer membrane anchoring. The tag is suitable for C-terminal fusions as the epitope is at the natural C-terminus of VSV-G [PMID:3013626]. A systematic comparison of epitope tags in rat CNS neurons following in vivo gene transfer placed the VSV-G tag among a panel of tags that includes c-Myc, HA, and FLAG [PMID:16630044].
 
 ## Use
 

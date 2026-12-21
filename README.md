@@ -16,10 +16,10 @@ annotated record with Sequence Ontology typing and located sub-features.
   supplement or a patent, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
-- **497 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 448 of them with the supporting passage quoted. A second agent
-  re-reads the cited source to cross-check a claim; 227 have been cross-checked so
-  far (160 confirmed, 67 flagged).
+- **496 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 454 of them with the supporting passage quoted. A second agent
+  re-reads the cited source to cross-check a claim; 295 have been cross-checked so
+  far (218 confirmed, 77 flagged).
 - **Parts that were wrong are retired, not deleted**: 28 retired parts keep a page
   at their permanent IRI saying why, and what replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.

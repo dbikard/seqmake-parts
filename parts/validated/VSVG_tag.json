@@ -181,10 +181,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "hosts where the tag can be used",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: Mammalian and CNS use need their own sources."
     },
     {
       "id": "cytoplasmic_tail_origin",
@@ -220,7 +225,7 @@
     },
     {
       "id": "antibody_cross_reactivity",
-      "type": "mechanism",
+      "type": "antibody_recognition",
       "label": "The P5D4 antibody specifically recognises VSVind.G (Indiana serotype) cytoplasmic tail; reactivity against G proteins from other vesiculovirus serotypes varies, confirming the YTDIEMNRLGK epitope as Indiana-serotype-specific.",
       "value": {
         "antibody": "P5D4",
@@ -240,13 +245,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "cross-reactivity matters when other G proteins are present",
+      "last_checked": "2026-12-22",
+      "superseded_by": "antibody_cross_reactivity__v2",
+      "comment": "superseded by antibody_cross_reactivity__v2: The YTDIEMNRLGK epitope of P5D4 is not mapped in this source."
     },
     {
       "id": "yeast_pcr_tagging",
-      "type": "mechanism",
+      "type": "application",
       "label": "The VSVG tag is validated as one of 10 short epitope tags for PCR-based C-terminal protein tagging in S. cerevisiae, compatible with Western blot detection and affinity purification.",
       "value": {
         "application": "PCR-based C-terminal tagging",
@@ -269,10 +279,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "ready-made yeast tagging modules",
+      "last_checked": "2026-12-22",
+      "superseded_by": "yeast_pcr_tagging__v2",
+      "comment": "superseded by yeast_pcr_tagging__v2: Detection and purification with VSV-G were not shown in this paper."
     },
     {
       "id": "mechanism__v2",
@@ -331,6 +346,103 @@
       "supersedes": "cytoplasmic_tail_origin",
       "usefulness": "low",
       "usefulness_rationale": "provenance; the native role does not affect use as a tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "Template plasmids are available for C-terminal VSV-G tagging of genes in Saccharomyces cerevisiae",
+      "value": {
+        "confirmed_hosts": [
+          "Saccharomyces cerevisiae"
+        ]
+      },
+      "source": {
+        "pmid": "19243080",
+        "doi": "10.1002/yea.1658",
+        "quote": "we constructed a set of convenient template plasmids designed for PCR-based C-terminal tagging with 10 different, relatively short peptide sequences that are recognized by commercially available monoclonal antibodies",
+        "quote_source": "primary",
+        "section": "Title"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "medium",
+      "usefulness_rationale": "hosts where the tag can be used",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "yeast_pcr_tagging__v2",
+      "type": "application",
+      "label": "VSV-G is one of 10 short epitope tags with template plasmids for PCR-based C-terminal tagging in S. cerevisiae (pFA6a-6xGly-VSV-G with HIS3MX6, kanMX6 or hphMX4); the paper tested other tags of the set, not VSV-G",
+      "value": {
+        "application": "PCR-based C-terminal tagging",
+        "organism": "Saccharomyces cerevisiae",
+        "linker": "6xGly",
+        "markers": [
+          "HIS3MX6",
+          "kanMX6",
+          "hphMX4"
+        ]
+      },
+      "source": {
+        "pmid": "19243080",
+        "doi": "10.1002/yea.1658",
+        "quote": "we constructed a set of convenient template plasmids designed for PCR-based C-terminal tagging with 10 different, relatively short peptide sequences that are recognized by commercially available monoclonal antibodies",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "yeast_pcr_tagging",
+      "usefulness": "medium",
+      "usefulness_rationale": "ready-made yeast tagging modules",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "antibody_cross_reactivity__v2",
+      "type": "antibody_recognition",
+      "label": "The P5D4 antibody is not specific to the Indiana serotype: besides VSV Indiana G it also recognizes the intracellular domain of Cocal virus G.",
+      "value": {
+        "antibody": "P5D4",
+        "recognises": [
+          "VSV Indiana G",
+          "Cocal virus G (intracellular domain)"
+        ]
+      },
+      "source": {
+        "pmid": "30232190",
+        "doi": "10.1128/JVI.00900-18",
+        "quote": "Furthermore, their relative expression levels were monitored by intracellular P5D4, which also recognizes the intracellular domain of COCV.G.",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "antibody_cross_reactivity",
+      "usefulness": "high",
+      "usefulness_rationale": "cross-reactivity matters when other G proteins are present",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

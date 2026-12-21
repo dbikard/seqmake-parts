@@ -251,14 +251,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "cysteines may affect disulfide proteins",
+      "last_checked": "2026-12-22",
+      "superseded_by": "redox_active_site__v2",
+      "comment": "superseded by redox_active_site__v2: The TrxB electron relay is not in the abstract; the asserted quote is the title."
     },
     {
       "id": "no_intrinsic_affinity_handle",
-      "type": "mechanism",
+      "type": "caveat",
       "label": "Trx_tag lacks an intrinsic affinity handle; purification of Trx-fusion proteins typically requires a co-expressed His-tag or other affinity tag for immobilized metal affinity chromatography.",
       "value": {
         "intrinsic_affinity_handle": false,
@@ -276,10 +281,15 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a second tag must be planned",
+      "last_checked": "2026-12-22",
+      "superseded_by": "no_intrinsic_affinity_handle__v2",
+      "comment": "superseded by no_intrinsic_affinity_handle__v2: The cited source is a review, not the original experiment, so the claim is not marked cross-checked."
     },
     {
       "id": "host_range",
@@ -430,6 +440,73 @@
       "supersedes": "thermostability",
       "usefulness": "high",
       "usefulness_rationale": "gives a purification step and its temperature",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "redox_active_site__v2",
+      "type": "mechanism",
+      "label": "The active site carries the CXXC motif (CGPC in this part, Cys33 and Cys36 counting the initiator Met; Cys32 and Cys35 in the usual numbering), with which thioredoxin oxidizes dithiols and reduces and isomerizes disulfides in other proteins.",
+      "value": {
+        "active_site_motif": "CGPC",
+        "catalytic_cysteines_in_part": [
+          "Cys33",
+          "Cys36"
+        ],
+        "catalytic_cysteines_mature_numbering": [
+          "Cys32",
+          "Cys35"
+        ],
+        "reaction": "dithiol-disulfide exchange"
+      },
+      "source": {
+        "pmid": "10489448",
+        "doi": "10.1107/s0907444999010392",
+        "quote": "Its active site contains the common structural motif CXXC.",
+        "quote_source": "primary",
+        "section": "Title/Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "redox_active_site",
+      "usefulness": "medium",
+      "usefulness_rationale": "cysteines may affect disulfide proteins",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "no_intrinsic_affinity_handle__v2",
+      "type": "caveat",
+      "label": "Trx has no intrinsic affinity handle, so purification needs an additional tag in the same fusion, such as His6 (as in pET32).",
+      "value": {
+        "intrinsic_affinity_handle": false,
+        "typical_second_tag": "His6",
+        "example_vector": "pET32"
+      },
+      "source": {
+        "pmid": "24600443",
+        "doi": "10.3389/fmicb.2014.00063",
+        "quote": "Unlike MBP, Trx does not have intrinsic affinity properties, thus requiring an additional fusion tag for protein purification such as the His6 tag.",
+        "quote_source": "primary",
+        "section": "Comparative review table"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "no_intrinsic_affinity_handle",
+      "usefulness": "high",
+      "usefulness_rationale": "a second tag must be planned",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

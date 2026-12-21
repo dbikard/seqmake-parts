@@ -100,7 +100,7 @@
   "functional_claims": [
     {
       "id": "mechanism",
-      "type": "mechanism",
+      "type": "affinity_matrix",
       "label": "Adjacent histidine residues chelate immobilized divalent transition-metal ions (Ni2+, Co2+, Cu2+, Zn2+) on an IMAC matrix, enabling single-step affinity purification; protein is eluted by imidazole competition or low pH.",
       "value": {
         "mechanism": "immobilized-metal affinity chromatography (IMAC)",
@@ -131,10 +131,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "matrix and metal",
+      "last_checked": "2026-12-22",
+      "superseded_by": "mechanism__v2",
+      "comment": "superseded by mechanism__v2: Other metals and the elution conditions are not in the abstract."
     },
     {
       "id": "purification_use",
@@ -288,6 +293,40 @@
       "supersedes": "purification_use",
       "usefulness": "high",
       "usefulness_rationale": "the main use of the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "affinity_matrix",
+      "label": "Neighbouring histidine residues bind Ni2+ held on a nitrilotriacetic acid (NTA) resin, the basis of metal chelate affinity purification; the resin also chelates Cu2+ strongly and is superior to iminodiacetic acid.",
+      "value": {
+        "mechanism": "metal chelate affinity chromatography",
+        "metal_ions_tested_for_binding": [
+          "Ni2+"
+        ],
+        "matrices": [
+          "NTA"
+        ]
+      },
+      "source": {
+        "pmid": "3443622",
+        "doi": "10.1016/s0021-9673(00)93969-4",
+        "quote": "Charged with Ni2+, it was evaluated for the ability to bind peptides and proteins containing neighbouring histidine residues.",
+        "quote_source": "primary",
+        "section": "Title/Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "mechanism",
+      "usefulness": "high",
+      "usefulness_rationale": "matrix and metal",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

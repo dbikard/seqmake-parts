@@ -164,7 +164,7 @@ def parse_part(gb_path: Path) -> dict | None:
         # (one /collection per family it belongs to); prose comes from
         # collections.json.
         "collections": [str(x) for x in q.get("collection", [])],
-        "description": (q.get("note") or [""])[0],
+        "description": canon.get("description") or (q.get("note") or [""])[0],
         "length": len(seq),
         "protein_length_aa": len(seq) if is_protein else None,
         # Cognate regulator(s): a promoter names the TF part(s) that control it
@@ -339,8 +339,10 @@ def build_agent_index(manifest: dict) -> dict:
             "detail from each part's `record` URL (canonical JSON: sequence, "
             "located sub-features, functional claims with source/confidence/"
             "usefulness/analysis_status, references) or the whole `catalog` at "
-            "once. Most claims are analysis_status='pending' (authored, not yet "
-            "independently cross-checked); prefer 'verified' claims and always "
+            "once. A claim's analysis_status says whether a second agent confirmed "
+            "it against the cited paper ('verified'), corrected or doubted it "
+            "('flagged'), could not read the paper ('sources-pending') or has not "
+            "checked it yet ('pending'); prefer 'verified' claims and always "
             "verify against the cited primary literature before relying on one."),
         "base_iri": BASE_IRI,
         "site": SITE_URL,
@@ -388,10 +390,11 @@ def render_llms_txt(manifest: dict) -> str:
 > verification status (analysis_status), so an agent can weigh and cite it
 > rather than assert it.
 
-CAVEAT: this is an AI-generated knowledge base under active development. Most of
-the {n['n_parts']} records' claims are analysis_status = "pending" (authored, not
-yet independently cross-checked). Prefer "verified" claims, and VERIFY against
-the cited primary literature before relying on any of them.
+CAVEAT: this is an AI-generated knowledge base under active development. Each
+claim has an analysis_status: "verified" (a second agent confirmed it against the
+cited paper), "flagged" (corrected or doubted), "sources-pending" (the paper could
+not be read) or "pending" (not checked yet). Prefer "verified" claims, and VERIFY
+against the cited primary literature before relying on any of them.
 
 Contents: {n['n_parts']} parts ({n['n_validated']} validated, {n['n_candidate']} \
 candidate) carrying {n['n_functional_claims']} functional claims.

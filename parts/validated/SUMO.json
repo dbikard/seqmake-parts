@@ -153,10 +153,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "protease, scar and proline limit",
+      "last_checked": "2026-12-22",
+      "superseded_by": "tag_removal__v2",
+      "comment": "superseded by tag_removal__v2: The Gly-Gly position needs another source. The cited source is a review, not the original experiment, so the claim is not marked cross-checked."
     },
     {
       "id": "cleavage_specificity",
@@ -355,6 +360,37 @@
       "supersedes": "strength",
       "usefulness": "high",
       "usefulness_rationale": "comparison with other solubility tags",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "tag_removal__v2",
+      "type": "tag_removal",
+      "label": "The SUMO tag is removed by SUMO proteases such as yeast Ulp1, which recognize the folded structure of SUMO and leave no extra residues on the partner; they do not cleave when the partner starts with proline.",
+      "value": {
+        "protease": "Ulp1 (SUMO protease)",
+        "recognition": "tertiary structure of SUMO",
+        "product": "passenger protein with a native N-terminus",
+        "p1prime_constraint": "not proline"
+      },
+      "source": {
+        "pmid": "16084395",
+        "doi": "10.1016/j.pep.2005.03.016",
+        "quote": "Unlike other proteases that recognize a peptide sequence, SUMO proteases recognize the tertiary structure of the SUMO tag and cleavage does not result in an extended the N-terminus in the partner protein.",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "tag_removal",
+      "usefulness": "high",
+      "usefulness_rationale": "protease, scar and proline limit",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

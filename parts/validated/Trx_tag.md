@@ -12,7 +12,7 @@ Thioredoxin-1 from *Escherichia coli* K12. The primary sequence was determined i
 - **Thermostability:** Tm ~85 °C, enabling a heat-treatment step (65–80 °C) for thioredoxin itself; it does not work for every fusion, and heating the crude lysate failed for the fusions tested in this paper ([PMID:34191368](https://pubmed.ncbi.nlm.nih.gov/34191368/); [doi:10.1002/pro.4150](https://doi.org/10.1002/pro.4150)).
 - **Osmotic shock release:** Thioredoxin-1 accumulates in the osmotic-shock fraction when expressed in *E. coli*, allowing selective release of the fusion without complete cell disruption ([PMID:7763371](https://pubmed.ncbi.nlm.nih.gov/7763371/)).
 - **Active site (WCGPCK, residues 32–37):** Cys33 and Cys36 form a redox-active dithiol/disulfide; the tag is catalytically active as expressed. A C33A/C36A redox-dead variant is used when the passenger protein contains cysteines that must not be perturbed ([PMID:10489448](https://pubmed.ncbi.nlm.nih.gov/10489448/); [doi:10.1107/s0907444999010392](https://doi.org/10.1107/s0907444999010392)).
-- **No intrinsic affinity handle:** Trx_tag lacks an affinity handle; a co-expressed His-tag or other affinity tag is required for immobilized metal affinity purification ([PMID:24600443](https://pubmed.ncbi.nlm.nih.gov/24600443/)).
+- **No intrinsic affinity handle:** Trx_tag lacks an affinity handle; a fused His-tag or other affinity tag is required for immobilized metal affinity purification ([PMID:24600443](https://pubmed.ncbi.nlm.nih.gov/24600443/)).
 - **Size:** 109 aa (~12 kDa), adding modest molecular weight to the fusion.
 
 ## Use

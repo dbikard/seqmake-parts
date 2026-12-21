@@ -79,7 +79,7 @@
   "functional_claims": [
     {
       "id": "epitope_detection",
-      "type": "function",
+      "type": "antibody_recognition",
       "label": "Immunodetection epitope recognized by anti-HA monoclonal antibodies",
       "value": {
         "function": "epitope_tag",
@@ -106,14 +106,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "antibody and use decide tag choice",
+      "last_checked": "2026-12-22",
+      "superseded_by": "epitope_detection__v2",
+      "comment": "superseded by epitope_detection__v2: The paper is from 1988 and the abstract names neither 12CA5 nor 3F10; the full text is a page scan that could not be read."
     },
     {
       "id": "caspase_cleavage_limitation",
-      "type": "sequence_variant",
+      "type": "caveat",
       "label": "HA tag DVPD motif cleaved by caspases 3 and 7 during apoptosis, causing loss of immunoreactivity",
       "value": {
         "cleavage_site": "DVPD",
@@ -127,7 +132,7 @@
       "source": {
         "pmid": "17264856",
         "doi": "10.1038/nmeth0207-107",
-        "quote": "The HA tag is cleaved and loses immunoreactivity during apoptosis",
+        "quote": "Notably, we realized that the HA tag itself contained a DVPD sequence, which had been documented as a caspase 3/7 cleavage site in two other proteins",
         "quote_source": "primary"
       },
       "provenance": {
@@ -135,10 +140,13 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "failure mode in apoptotic cells",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "epitope_origin",
@@ -169,6 +177,37 @@
       "usefulness_rationale": "provenance of the epitope, no design consequence",
       "last_checked": "2026-12-22",
       "comment": "The abstract gives a nine-residue immunodominant determinant of influenza hemagglutinin but neither its sequence nor the virus strain; the strain in the value (A/Aichi/2/1968) comes from UniProt P03437, not from this paper."
+    },
+    {
+      "id": "epitope_detection__v2",
+      "type": "antibody_recognition",
+      "label": "A fusion to the peptide epitope let yeast adenylyl cyclase be purified by affinity chromatography on a monoclonal antibody raised against the peptide.",
+      "value": {
+        "function": "epitope_tag",
+        "applications": [
+          "immunoaffinity purification"
+        ],
+        "host": "Saccharomyces cerevisiae"
+      },
+      "source": {
+        "pmid": "2455217",
+        "doi": "10.1128/mcb.8.5.2159-2165.1988",
+        "quote": "A monoclonal antibody previously raised against the peptide was used to purify adenylyl cyclase by affinity chromatography.",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "epitope_detection",
+      "usefulness": "high",
+      "usefulness_rationale": "antibody and use decide tag choice",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

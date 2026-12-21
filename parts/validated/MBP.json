@@ -207,7 +207,7 @@
     },
     {
       "id": "ligand",
-      "type": "inducer",
+      "type": "ligand",
       "label": "Native ligands are maltose and linear maltodextrins; ligand binding underlies the amylose-resin affinity handle",
       "value": {
         "ligands": [
@@ -227,10 +227,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "basis of amylose purification",
+      "last_checked": "2026-12-22",
+      "comment": "The citation does not appear to be the right one; the MBP vector papers already in the part references (PMID 2843437, 3073105) are better candidates."
     },
     {
       "id": "tag_removal",
@@ -292,7 +296,7 @@
     },
     {
       "id": "host_range",
-      "type": "host_range",
+      "type": "origin",
       "label": "Native to and primarily used in Escherichia coli",
       "value": {
         "hosts": [
@@ -312,10 +316,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "only repeats where the protein comes from",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: \"Primarily used in E. coli\" is not in the source."
     },
     {
       "id": "dimerization_caution",
@@ -403,6 +412,36 @@
       "supersedes": "solubility_partner",
       "usefulness": "high",
       "usefulness_rationale": "the reason to choose MBP",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "origin",
+      "label": "Product of the malE gene of Escherichia coli K12; the native protein is made with a 26-residue N-terminal extension that is cleaved to give the 370-residue mature form",
+      "value": {
+        "organism": "Escherichia coli K12",
+        "gene": "malE",
+        "signal_peptide_aa": 26,
+        "mature_length_aa": 370
+      },
+      "source": {
+        "pmid": "6088507",
+        "quote": "The malE gene encodes the pre-protein (396 amino acid residues) which yields, upon cleavage of the NH2-terminal extension (26 amino acid residues), the mature maltose-binding protein (370 amino acid residues).",
+        "quote_source": "primary",
+        "section": "title"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "low",
+      "usefulness_rationale": "only repeats where the protein comes from",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

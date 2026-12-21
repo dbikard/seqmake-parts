@@ -208,6 +208,9 @@ def _non_verified_status(verdict: dict, claim: dict, *, write: bool,
         if file_requests:
             _file_request(claim, verdict, write=write, report=report)
         return "sources-pending"
+    if verdict.get("verdict") == "confirmed":        # right, but read in a review only
+        claim["comment"] = "Confirmed by the cited review; the primary paper has not been read."
+        return "sources-pending"
     return "flagged"
 
 

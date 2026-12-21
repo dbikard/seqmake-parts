@@ -149,9 +149,14 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user what is tested and what is not",
+      "last_checked": "2026-12-22",
+      "superseded_by": "mechanism__v2",
+      "comment": "superseded by mechanism__v2: Rho independence is inferred from the sequence, and this 28 bp form was not tested."
     },
     {
       "id": "orientation",
@@ -210,6 +215,38 @@
       "usefulness": "high",
       "usefulness_rationale": "warns that the short form may leak",
       "last_checked": "2026-12-22"
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "label": "Carries the GC-rich hairpin and T-run of the rrnB T2 terminator, a structure typical of intrinsic terminators. T2 terminates on its own in vivo; this 28 bp core was not itself tested in the cited work.",
+      "value": {
+        "mechanism": "intrinsic (predicted from sequence)",
+        "hairpin": "AAGGCCATCCTGACGGATGGCCTT",
+        "u_tract": "TTTT (two shared with the stem)",
+        "derived_from": "part sequence"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6202587",
+        "doi": "10.1016/0378-1119(84)90137-9",
+        "quote": "It was also shown that the putative rrnB terminators, T1 and T2, each function separately in vivo.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "mechanism",
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user what is tested and what is not",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

@@ -200,3 +200,10 @@ def test_a_passage_not_in_the_paper_is_no_longer_shown_as_a_quotation():
                        quote_check="not_found_in_source", evidence_quote=found, uncertainty_note="n"))
         s = rec["functional_claims"][0]["source"]
         assert (s["quote"], s["quote_source"]) == want
+
+
+def test_a_claim_confirmed_by_a_review_is_not_called_partly_supported():
+    rec = _rec(_claim())
+    _apply(rec, _v(verdict="confirmed", cross_checked=False, primary_support=False))
+    c = rec["functional_claims"][0]
+    assert c["analysis_status"] == "sources-pending" and "review" in c["comment"]
