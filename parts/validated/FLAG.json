@@ -250,7 +250,7 @@
       "source": {
         "pmid": "38852931",
         "doi": "10.1016/j.jmb.2024.168649",
-        "quote": "identifies D1, Y2, K3, D4, D6 as the five contact residues; FLAG adopts a 3_10 helix",
+        "quote": "Five of the eight FLAG peptide residues form direct interactions with paratope residues.",
         "quote_source": "primary",
         "figure": "co-crystal structure analysis (PDB 8RMO)"
       },
@@ -259,14 +259,18 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user which residues can be changed without losing M2 binding",
+      "last_checked": "2026-12-22",
+      "comment": "The claim is also inconsistent with itself: it lists D4 as a contact and D5, D7 as dispensable, which gives DYKDxD, not the stated DYKxxD. Check against the full text."
     },
     {
       "id": "sulfation_caveat",
-      "type": "sequence_variant",
+      "type": "post_translational",
       "label": "In the secretory pathway, Tyr2 of FLAG can be sulfated by TPST2 (SLC35B2-dependent), reducing anti-FLAG M2 and polyclonal detection of secreted/membrane proteins",
       "value": {
         "modification": "tyrosine_sulfation",
@@ -290,10 +294,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "high",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a failure mode for tagged secreted and membrane proteins",
+      "last_checked": "2026-12-22",
+      "superseded_by": "sulfation_caveat__v2",
+      "comment": "superseded by sulfation_caveat__v2: Sulfation of the tag itself is inferred from knockouts; the effect was not seen on correctly folded CD55."
     },
     {
       "id": "antibody_recognition__v2",
@@ -362,6 +371,41 @@
       "supersedes": "enterokinase_cleavage",
       "usefulness": "high",
       "usefulness_rationale": "protease that removes the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "sulfation_caveat__v2",
+      "type": "post_translational",
+      "label": "On misfolded GPI-anchored proteins at the cell surface, tyrosine sulfation (TPST2, dependent on SLC35B2) reduces detection of FLAG by anti-FLAG M2 and a polyclonal antibody; FLAG on wild-type CD55 was not affected, and another monoclonal antibody was insensitive",
+      "value": {
+        "modification": "tyrosine sulfation (inferred)",
+        "residue": "Y2",
+        "enzymes": [
+          "TPST2",
+          "SLC35B2"
+        ],
+        "effect": "reduced antibody recognition",
+        "context": "misfolded GPI-anchored proteins in the secretory pathway"
+      },
+      "source": {
+        "pmid": "33951064",
+        "doi": "10.1371/journal.pone.0250805",
+        "quote": "These results suggest that a FLAG tag on the misfolded protein would be sulfated, causing a reduced detection by the M2 anti-FLAG antibody.",
+        "quote_source": "primary",
+        "section": "title"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "sulfation_caveat",
+      "usefulness": "high",
+      "usefulness_rationale": "a failure mode for tagged secreted and membrane proteins",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

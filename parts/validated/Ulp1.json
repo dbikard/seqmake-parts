@@ -224,14 +224,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "origin and usual production host are generic",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: Use as a tag-removal protease and the 403-621 construct are not covered here."
     },
     {
       "id": "structure",
-      "type": "structure",
+      "type": "domain_function",
       "label": "The 403-621 fragment is the minimal catalytic (UD/Ulp) domain; in vivo the catalytic domain alone (from ~aa 417) is sufficient for the essential SUMO-deconjugation function, while the N-terminal region (aa 1-346) governs nuclear-envelope localization and substrate specificity",
       "value": {
         "construct": "residues 403-621 (catalytic domain; PDB 1EUV)",
@@ -252,9 +257,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "shows how far the enzyme can be trimmed",
+      "last_checked": "2026-12-22",
+      "superseded_by": "structure__v2",
+      "comment": "superseded by structure__v2: 403-621, PDB 1EUV and the secondary-structure count are not from this paper; many SUMO conjugates accumulate in cells with the catalytic domain alone."
     },
     {
       "id": "application",
@@ -347,9 +357,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "points to more soluble alternatives",
+      "last_checked": "2026-12-22",
+      "comment": "The names R1-R4, the 403-621 construct and the 4x higher Vmax need the full text, which was not reachable."
     },
     {
       "id": "tag_removal__v2",
@@ -463,6 +477,66 @@
       "supersedes": "caveat",
       "usefulness": "high",
       "usefulness_rationale": "failure mode with a workaround and a yield",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "From Saccharomyces cerevisiae (ULP1); the catalytic domain is active when purified from bacterial cells",
+      "value": {
+        "origin": "Saccharomyces cerevisiae (ULP1)",
+        "primary_production_host": "Escherichia coli",
+        "use_context": "in vitro tag removal of SUMO-fusion proteins"
+      },
+      "source": {
+        "pmid": "12654900",
+        "doi": "10.1083/jcb.200212052",
+        "quote": "Catalytic activity of recombinant GST-Ulp1 deletion proteins purified from bacterial cells was determined by in vitro processing",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "low",
+      "usefulness_rationale": "origin and usual production host are generic",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "structure__v2",
+      "type": "domain_function",
+      "label": "The catalytic (Ulp) domain alone, from residue 417, supports normal growth and cleaves SUMO in vitro; the N-terminal region (particularly residues 144-346) localizes Ulp1 to the nuclear envelope and shapes its substrate range. This part (403-621) contains the whole catalytic domain.",
+      "value": {
+        "construct": "residues 403-621",
+        "sufficient_for_viability": "residues 418-621 (ulp1-C204)",
+        "n_terminal_domain": "residues 144-346 needed for nuclear-envelope localization"
+      },
+      "source": {
+        "pmid": "12654900",
+        "doi": "10.1083/jcb.200212052",
+        "quote": "deletions could be extended as far as residue 417 (ulp1-C204) without a significant effect on growth rate at 30°C",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "structure",
+      "usefulness": "medium",
+      "usefulness_rationale": "shows how far the enzyme can be trimmed",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

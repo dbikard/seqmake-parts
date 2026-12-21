@@ -115,7 +115,7 @@
   "functional_claims": [
     {
       "id": "transcription_elongation_factor",
-      "type": "function",
+      "type": "mechanism",
       "label": "NusA binds RNAP core enzyme and stimulates transcriptional pausing and intrinsic (Rho-independent) termination",
       "value": {
         "function": "transcription elongation factor",
@@ -135,14 +135,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "native role, not relevant to use as a fusion tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "transcription_elongation_factor__v2",
+      "comment": "superseded by transcription_elongation_factor__v2: Pausing and intrinsic termination in general are not in the abstract; termination is described at lambda tR2."
     },
     {
       "id": "solubility_tag",
-      "type": "function",
+      "type": "solubility",
       "label": "NusA fused N-terminally to poorly soluble recombinant proteins markedly increases their solubility and yield in E. coli expression",
       "value": {
         "function": "solubility-enhancing fusion tag",
@@ -153,7 +158,7 @@
       "source": {
         "pmid": "15336530",
         "doi": "10.1016/j.bbrc.2004.07.189",
-        "quote": "The solubility and stability of recombinant proteins are increased by their fusion to NusA",
+        "quote": "The NusA-fused constructs enabled to yield 13-20mg of fusion protein per litre of culture and 2.5-5mg of pure protein per litre of culture.",
         "quote_source": "primary",
         "section": "title and abstract"
       },
@@ -163,9 +168,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to choose this fusion partner",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "solubility_mechanism",
@@ -351,6 +359,37 @@
       "supersedes": "purification_design",
       "usefulness": "medium",
       "usefulness_rationale": "a worked purification scheme",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "transcription_elongation_factor__v2",
+      "type": "mechanism",
+      "label": "NusA binds the RNA polymerase core enzyme, is displaced from it by sigma, and causes termination in the lambda tR2 region in vitro",
+      "value": {
+        "function": "transcription elongation factor",
+        "mechanism": "stimulates transcriptional pausing and intrinsic termination",
+        "binding_partner": "RNA polymerase core enzyme",
+        "displacement": "sigma factor displaced upon transition from initiation to elongation"
+      },
+      "source": {
+        "pmid": "6263495",
+        "doi": "10.1016/0092-8674(81)90332-9",
+        "quote": "the nusA protein binds directly, with great specificity, and with equimolar stoichiometry to the E. coli RNA polymerase core enzyme beta beta' alpha 2.",
+        "quote_source": "primary",
+        "section": "title and abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "transcription_elongation_factor",
+      "usefulness": "low",
+      "usefulness_rationale": "native role, not relevant to use as a fusion tag",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

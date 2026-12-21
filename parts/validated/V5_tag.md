@@ -9,7 +9,7 @@ The V5 tag corresponds to residues 95–108 of the P/V phosphoprotein of Parainf
 ## Properties
 
 - **Length:** 14 aa (42 bp coding), small enough to minimize perturbation of the tagged protein.
-- **Antibody affinity:** the murine SV5-Pk1 monoclonal antibody binds the tag with KD ~441 pM; a humanized anti-V5 antibody (Hu6) binds with KD ~572 pM ([PMID 40723447](https://pubmed.ncbi.nlm.nih.gov/40723447/), [PMID 39786361](https://pubmed.ncbi.nlm.nih.gov/39786361/)).
+- **Antibody affinity:** the murine SV5-Pk1 monoclonal antibody binds the tag with KD ~20 pM; its humanized version, hu_SV5-Pk1, binds with KD 571 pM ([PMID 40723447](https://pubmed.ncbi.nlm.nih.gov/40723447/), [PMID 39786361](https://pubmed.ncbi.nlm.nih.gov/39786361/)).
 - **Epitope core:** the minimal antibody-recognition determinant is IPNPLLGLD, with a beta-turn motif required for binding ([PMID 1713260](https://pubmed.ncbi.nlm.nih.gov/1713260/)).
 - **Stability:** the tag lacks arginine and shows low hydrophobicity, conferring reported trypsin resistance and favorable solubility for tagged fusions ([PMID 40723447](https://pubmed.ncbi.nlm.nih.gov/40723447/)).
 

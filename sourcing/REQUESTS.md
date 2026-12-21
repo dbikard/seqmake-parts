@@ -175,3 +175,65 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2984205 --doi 10.1074/jbc.260.7.4468`
 - [ ] **PMID 1719220 / doi:10.1016/0022-2836(91)90737-q** — unblocks: rrnBT1T2/tandem_unit — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 1719220 --doi 10.1016/0022-2836(91)90737-q`
+- [ ] **PMID 2658304 / doi:10.1016/0042-6822(89)90445-5** — unblocks: AcV5_tag/antibody_recognition — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2658304 --doi 10.1016/0042-6822(89)90445-5`
+- [ ] **PMID 325558** — unblocks: ColE1_589/boundaries — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 325558`
+- [ ] **PMID 38852931 / doi:10.1016/j.jmb.2024.168649** — unblocks: FLAG/minimal_epitope — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 38852931 --doi 10.1016/j.jmb.2024.168649`
+- [ ] **PMID 24050148 / doi:10.1021/sb400021j** — unblocks: HK022_attP/orthogonality — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 24050148 --doi 10.1021/sb400021j`
+- [ ] **PMID 31613083 / doi:10.1021/acschembio.9b00539** — unblocks: HRV3C_site/recognition_specificity — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 31613083 --doi 10.1021/acschembio.9b00539`
+- [ ] **PMID 33166527 / doi:10.1016/j.jbiotec.2020.11.005** — unblocks: HRV3C_site/low_temperature_activity — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 33166527 --doi 10.1016/j.jbiotec.2020.11.005`
+- [ ] **PMID 6263495 / doi:10.1016/0092-8674(81)90332-9** — unblocks: NusA/transcription_elongation_factor — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6263495 --doi 10.1016/0092-8674(81)90332-9`
+- [ ] **PMID 8636976 / doi:10.1006/jmbi.1996.0061** — unblocks: Strep_tag/mechanism — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 8636976 --doi 10.1006/jmbi.1996.0061`
+- [ ] **PMID 12074568 / doi:10.1016/s0006-291x(02)00574-0** — unblocks: TEV_site/sequence_variant — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 12074568 --doi 10.1016/s0006-291x(02)00574-0`
+- [ ] **doi:10.1074/jbc.m207224200** — unblocks: TEV_site/structural_basis — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --doi 10.1074/jbc.m207224200`
+- [ ] **PMID 6307828** — unblocks: TetA/function — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6307828`
+- [ ] **PMID 2163525** — unblocks: ermAM/function — barrier: metadata_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2163525`
+- [ ] **PMID 8980235 / doi:10.1016/s0092-8674(00)81824-3** — unblocks: lambda_attP/mechanism_ihf_bend — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 8980235 --doi 10.1016/s0092-8674(00)81824-3`
+- [ ] **PMID 18295880 / doi:10.1016/j.plasmid.2008.01.004** — unblocks: rep_pSC101/copy_number_e93 — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 18295880 --doi 10.1016/j.plasmid.2008.01.004`
+- [ ] **PMID 9672201 / doi:10.1016/s0022-1759(98)00008-8** — unblocks: E-tag/epitope_origin — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9672201 --doi 10.1016/s0022-1759(98)00008-8`
+- [ ] **PMID 3047011 / doi:10.1016/0378-1119(88)90005-4** — unblocks: GST/affinity_purification — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3047011 --doi 10.1016/0378-1119(88)90005-4`
+- [ ] **PMID 38521339 / doi:10.1016/j.ijbiomac.2024.131066** — unblocks: HRV3C_site/gp_scar — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 38521339 --doi 10.1016/j.ijbiomac.2024.131066`
+- [ ] **PMID 18533659 / doi:10.1021/cb800025k** — unblocks: HaloTag/mechanism — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 18533659 --doi 10.1021/cb800025k`
+- [ ] **PMID 3681984 / doi:10.1016/0022-2836(87)90418-9** — unblocks: Kozak_sequence/host_range — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3681984 --doi 10.1016/0022-2836(87)90418-9`
+- [ ] **PMID 6323249 / doi:10.1016/0378-1119(83)90040-9** — unblocks: MCS_pUC18_19/origin — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6323249 --doi 10.1016/0378-1119(83)90040-9`
+- [ ] **PMID 2828874** — unblocks: PT5_lacO/regulation — barrier: metadata_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2828874`
+- [ ] **PMID 6269053** — unblocks: Pbla/regulation — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6269053`
+- [ ] **PMID 11274392 / doi:10.1073/pnas.061028198** — unblocks: SBP_tag/origin — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 11274392 --doi 10.1073/pnas.061028198`
+- [ ] **PMID 22366317 / doi:10.1073/pnas.1115485109** — unblocks: SpyCatcher/conditions — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 22366317 --doi 10.1073/pnas.1115485109`
+- [ ] **PMID 17571060 / doi:10.1038/nprot.2007.209** — unblocks: Strep_tag/purification_use — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 17571060 --doi 10.1038/nprot.2007.209`
+- [ ] **PMID 11809930 / doi:10.1093/protein/14.12.993** — unblocks: TEV_site/host_range — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 11809930 --doi 10.1093/protein/14.12.993`
+- [ ] **PMID 3013626 / doi:10.1002/j.1460-2075.1986.tb04306.x** — unblocks: VSVG_tag/mechanism — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3013626 --doi 10.1002/j.1460-2075.1986.tb04306.x`
+- [ ] **PMID 6352053 / doi:10.1016/0092-8674(83)90384-7** — unblocks: VSVG_tag/cytoplasmic_tail_origin — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6352053 --doi 10.1016/0092-8674(83)90384-7`
+- [ ] **PMID 24373158 / doi:10.1111/jipb.12152** — unblocks: hammerhead_ribozyme/rgr_self_processing — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 24373158 --doi 10.1111/jipb.12152`
+- [ ] **PMID 10801973 / doi:10.1073/pnas.090527097** — unblocks: phiC31_attP/minimal_site — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 10801973 --doi 10.1073/pnas.090527097`
+- [ ] **PMID 6183660** — unblocks: rop/copy_number — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6183660`

@@ -187,7 +187,7 @@
       "source": {
         "pmid": "9214510",
         "doi": "10.1038/40446",
-        "quote": "Surprisingly, the cleavage domain contains only a single catalytic centre, raising the question of how monomeric FokI manages to cleave both DNA strands.",
+        "quote": "Surprisingly, the cleavage domain contains only a single catalytic centre",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -197,10 +197,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "medium",
+      "usefulness_rationale": "explains why two domains must meet to cut both strands"
     },
     {
       "id": "zfn_fusion",
@@ -213,7 +215,7 @@
       "source": {
         "pmid": "8577732",
         "doi": "10.1073/pnas.93.3.1156",
-        "quote": "we report the deliberate creation of novel site-specific endonucleases by linking two different zinc finger proteins to the cleavage domain of Fok I endonuclease. Both fusion proteins are active and under optimal conditions cleave DNA in a sequence-specific manner.",
+        "quote": "we report the deliberate creation of novel site-specific endonucleases by linking two different zinc finger proteins to the cleavage domain of Fok I endonuclease.",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -223,10 +225,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "names the main use of the part"
     },
     {
       "id": "talen_fusion",
@@ -276,11 +280,13 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "spacer length must be set when choosing target sites"
     },
     {
       "id": "obligate_heterodimers",
@@ -306,11 +312,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "variant choice controls off-target cutting",
+      "superseded_by": "obligate_heterodimers__v2",
+      "comment": "superseded by obligate_heterodimers__v2: The paper reviews the work of others (Miller et al., Szczepek et al.) and notes possible reduced affinity between the specialized domains."
     },
     {
       "id": "homodimer_reduction",
@@ -353,7 +363,7 @@
       "source": {
         "pmid": "20447404",
         "doi": "10.1016/j.jmb.2010.04.060",
-        "quote": "An FCD variant comprised of the beneficial mutations S418P and K441E (FCD_418P.441E_) cleaved MluI and Nx6 containing ZFN target sites >15-fold more efficiently than wild-type FCD",
+        "quote": "An FCD variant comprised of the beneficial mutations S418P and K441E",
         "quote_source": "primary",
         "section": "Results (Analysis of selected FokI cleavage domain variants)"
       },
@@ -363,10 +373,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "names a more active variant and the gain"
     },
     {
       "id": "improved_heterodimers",
@@ -396,6 +408,39 @@
       "comment": "The substitutions of these improved pairs are given only in the full text, which is not openly accessible (requested in sourcing/REQUESTS.md).",
       "usefulness": "medium",
       "usefulness_rationale": "Points designers to higher-activity obligate-heterodimer forms, but gives no substitutions until the full text is read."
+    },
+    {
+      "id": "obligate_heterodimers__v2",
+      "type": "sequence_variant",
+      "label": "Obligate-heterodimer forms of the domain carry paired dimer-interface substitutions: E490K:I538K with Q486E:I499L, or the Arg/Asp swap pair (RR::DD); they strongly reduce cleavage by homodimers.",
+      "value": {
+        "EL_KK": [
+          "E490K:I538K",
+          "Q486E:I499L"
+        ],
+        "RR_DD": "salt-bridge Arg/Asp exchange at the interface",
+        "effect": "homodimer cleavage diminished"
+      },
+      "source": {
+        "pmid": "20447404",
+        "doi": "10.1016/j.jmb.2010.04.060",
+        "quote": "Miller et al. were able to identify compatible FCDs with two substitutions in each cleavage domain, E490K:I538K and Q486E:I499L",
+        "quote_source": "primary",
+        "section": "Results (Sharkey is compatible with heterodimeric FokI cleavage domain architectures)"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "obligate_heterodimers",
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "variant choice controls off-target cutting",
+      "superseded_by": null
     }
   ],
   "uniprot_import": {

@@ -83,9 +83,12 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "explains why deleting rop raises copy number",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "copy_number",
@@ -106,10 +109,43 @@
         "from": "primary",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "explains why vectors without rop have more copies",
+      "last_checked": "2026-12-22",
+      "superseded_by": "copy_number__v2",
+      "comment": "superseded by copy_number__v2: The repressor model is the 1982 proposal; PMID 6207935, whose abstract I also read, explains the effect by enhanced binding of RNA I to RNA II."
+    },
+    {
+      "id": "copy_number__v2",
+      "type": "copy_number",
+      "label": "Rop negatively regulates ColE1/pMB1 plasmid replication and copy number. It was named \"repressor of primer\" on the 1982 proposal that it represses the primer promoter; later work shows that it enhances the binding of RNA I to RNA II.",
+      "value": {
+        "role": "negative regulator",
+        "effect_on_copy_number": "lowers",
+        "cognate_origin": "ColE1/pMB1 (RNA I / RNA II)"
+      },
+      "source": {
+        "pmid": "6183660",
+        "quote": "Transcription from the RNA primer promoter, however, is repressed by the product of a trans-acting plasmid gene product, which we have designated rop (for repressor of primer).",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "copy_number",
+      "usefulness": "high",
+      "usefulness_rationale": "explains why vectors without rop have more copies",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ],
   "uniprot_features": [],

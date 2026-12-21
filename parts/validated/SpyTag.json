@@ -119,10 +119,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the reactive residue that must not be mutated",
+      "last_checked": "2026-12-22",
+      "superseded_by": "mechanism__v2",
+      "comment": "superseded by mechanism__v2: Glu77 is not mentioned in this paper; competing-peptide resistance is from PMID 22366317. Lys31 follows PDB 2X5P numbering."
     },
     {
       "id": "structure",
@@ -139,7 +144,7 @@
       "source": {
         "pmid": "24161952",
         "doi": "10.1016/j.jmb.2013.10.021",
-        "quote": "only 10 out of 13 amino acids of the SpyTag peptide were observed to interact with SpyCatcher, pointing to specific contacts important for rapid split protein reconstitution",
+        "quote": "only 10 out of 13 amino acids of the SpyTag peptide were observed to interact with SpyCatcher",
         "quote_source": "primary",
         "section": "Abstract / Crystal structure"
       },
@@ -149,9 +154,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "shows which tag residues make contacts",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "sequence_feature",
@@ -174,14 +182,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "bears on trimming the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "sequence_feature__v2",
+      "comment": "superseded by sequence_feature__v2: Dispensability was not tested; it is inferred from the crystal structure."
     },
     {
       "id": "induction_kinetics",
-      "type": "induction_kinetics",
+      "type": "conditions",
       "label": "Second-order reaction with SpyCatcher: k ~1.4e3 M-1 s-1, t1/2 ~74 s at 10 uM",
       "value": {
         "rate_constant_M-1_s-1": 1400,
@@ -201,10 +214,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "reaction time and concentration are set by the user",
+      "last_checked": "2026-12-22",
+      "comment": "The rate constant 1.4e3 M-1 s-1 is not in this paper, and the half-time is cited from PMID 22366317."
     },
     {
       "id": "placement",
@@ -230,9 +247,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user where the tag can go",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "conditions",
@@ -246,7 +266,7 @@
       "source": {
         "pmid": "22366317",
         "doi": "10.1073/pnas.1115485109",
-        "quote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer... Single-molecule dynamic force spectroscopy showed that SpyTag did not separate from SpyCatcher until the force exceeded 1 nN, where covalent bonds snap.",
+        "quote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer.",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -256,9 +276,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "conditions the user sets",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "host_range",
@@ -282,10 +305,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "says where the tag works",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: Use in bacterial cells is not in the abstract."
     },
     {
       "id": "origin",
@@ -302,7 +330,7 @@
       "source": {
         "pmid": "22366317",
         "doi": "10.1073/pnas.1115485109",
-        "quote": "fibronectin-binding protein FbaB contains a domain with a spontaneous isopeptide bond between Lys and Asp. By splitting this domain and rational engineering of the fragments, we obtained a peptide (SpyTag) which formed an amide bond to its protein partner (SpyCatcher)",
+        "quote": "The system is based on the immunoglobulin-like collagen adhesion domain of Streptococcus pyogenes (CnaB2).",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -312,9 +340,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "provenance",
+      "last_checked": "2026-12-22",
+      "comment": "CnaB2 is not named in this abstract."
     },
     {
       "id": "sequence_variant",
@@ -434,6 +466,99 @@
       "supersedes": "sequence_variant",
       "usefulness": "high",
       "usefulness_rationale": "points to faster versions with rate constants",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "label": "Spontaneous, irreversible isopeptide (amide) bond from SpyTag Asp7 to SpyCatcher Lys31 (PDB 2X5P numbering)",
+      "value": {
+        "mechanism": "intermolecular isopeptide bond",
+        "reactive_residue": "Asp7 (CnaB2 Asp117) of SpyTag",
+        "partner_residue": "Lys31 of SpyCatcher",
+        "catalytic_residue": "Glu77 of SpyCatcher",
+        "reversibility": "irreversible; resists boiling in SDS and competing peptide",
+        "partner": "SpyCatcher (116 aa)"
+      },
+      "source": {
+        "pmid": "24161952",
+        "doi": "10.1016/j.jmb.2013.10.021",
+        "quote": "The electron density map clearly confirms the isopeptide bond between Lys31 of SpyCatcher and Asp7 of SpyTag",
+        "quote_source": "primary",
+        "section": "Crystal structure of the SpyTag/SpyCatcher complex"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "mechanism",
+      "usefulness": "high",
+      "usefulness_rationale": "names the reactive residue that must not be mutated",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "sequence_feature__v2",
+      "type": "sequence_feature",
+      "label": "The C-terminal Pro11-Thr12-Lys13 (PTK) residues make no contact with their own SpyCatcher in the crystal and may not help stabilize the initial complex (not tested by truncation)",
+      "value": {
+        "dispensable_residues": "Pro11, Thr12, Lys13 (PTK)",
+        "evidence": "Pro11/Thr12 contact only a neighbouring molecule in the crystal lattice; Lys13 is disordered",
+        "implication": "the binding-competent core spans residues 1-10"
+      },
+      "source": {
+        "pmid": "24161952",
+        "doi": "10.1016/j.jmb.2013.10.021",
+        "quote": "our structures suggest that the three C-terminal amino acids of SpyTag peptide (PTK) may not have a direct role in stabilizing the initial non-covalent complex between SpyTag and SpyCatcher",
+        "quote_source": "primary",
+        "section": "Crystal structure of the SpyTag/SpyCatcher complex"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "sequence_feature",
+      "usefulness": "medium",
+      "usefulness_rationale": "bears on trimming the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "Reacts specifically at the mammalian cell surface",
+      "value": {
+        "validated_in": [
+          "mammalian cell surface"
+        ]
+      },
+      "source": {
+        "pmid": "22366317",
+        "doi": "10.1073/pnas.1115485109",
+        "quote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "medium",
+      "usefulness_rationale": "says where the tag works",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

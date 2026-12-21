@@ -166,7 +166,7 @@
     },
     {
       "id": "thermostability",
-      "type": "mechanism",
+      "type": "conditions",
       "label": "Thioredoxin-1 is exceptionally thermostable (Tm ~85 °C), enabling a heat-treatment step (65–80 °C) to selectively denature most co-purifying E. coli host proteins while the Trx fusion remains soluble, increasing purity.",
       "value": {
         "Tm_celsius": 85,
@@ -186,9 +186,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "gives a purification step and its temperature",
+      "last_checked": "2026-12-22",
+      "superseded_by": "thermostability__v2",
+      "comment": "superseded by thermostability__v2: For the membrane protein fusions tested, heating a crude lysate did not work, and recovery fell with temperature (about 65% left at 70 °C for one construct)."
     },
     {
       "id": "osmotic_shock_release",
@@ -395,6 +400,36 @@
       "supersedes": "osmotic_shock_release",
       "usefulness": "high",
       "usefulness_rationale": "a purification step that works for some fusions only",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "thermostability__v2",
+      "type": "conditions",
+      "label": "Thioredoxin is thermostable (Tm ~85 °C). Heating affinity-purified Trx fusions for minutes at about 70 °C raised purity from ~60 to 98% for transmembrane constructs, with loss of some product; heating crude lysate works for some soluble fusions but failed for these",
+      "value": {
+        "Tm_celsius": 85,
+        "purification_strategy": "heat step (~70 °C, 5 min) after affinity purification",
+        "caveat": "recovery falls with temperature and depends on the fusion partner"
+      },
+      "source": {
+        "pmid": "34191368",
+        "doi": "10.1002/pro.4150",
+        "quote": "Trx-tagged constructs can be purified by heat treatment due to their retained thermal stability from whole-cell lysate.",
+        "quote_source": "primary",
+        "section": "Title/Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "thermostability",
+      "usefulness": "high",
+      "usefulness_rationale": "gives a purification step and its temperature",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

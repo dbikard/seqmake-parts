@@ -4,7 +4,7 @@
 
 ## Origin
 
-The tag corresponds to residues 501–511 of the VSVind San Juan strain glycoprotein (UniProt P03522, reviewed Swiss-Prot entry), the absolute C-terminus of the 511-aa mature glycoprotein. The P5D4 monoclonal antibody was raised by immunisation with a peptide spanning the 15 C-terminal residues (aa 497–511) of VSV-G; competition mapping placed the minimal epitope at the five carboxy-terminal amino acids, with the 11-aa tag routinely used in practice [PMID:3013626]. The biological role of the cytoplasmic tail in Golgi-to-plasma-membrane transport was characterised independently [PMID:6352053].
+The tag corresponds to residues 501–511 of the VSVind San Juan strain glycoprotein (UniProt P03522, reviewed Swiss-Prot entry), the absolute C-terminus of the 511-aa mature glycoprotein. The P5D4 monoclonal antibody was raised by immunisation with a peptide spanning the 15 C-terminal residues (aa 497–511) of VSV-G; competition mapping placed the minimal epitope at the five carboxy-terminal amino acids, with the 11-aa tag routinely used in practice [PMID:3013626]. Changes to the cytoplasmic tail block or slow the transport of VSV-G to the cell surface at an early step [PMID:6352053].
 
 ## Properties
 

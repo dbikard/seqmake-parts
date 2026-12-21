@@ -17,4 +17,4 @@ The element is placed in the linker between an affinity/solubility tag and the t
 - Parks et al. 1994, *Anal Biochem* — [PMID 8179197](https://pubmed.ncbi.nlm.nih.gov/8179197/) · [doi:10.1006/abio.1994.1060](https://doi.org/10.1006/abio.1994.1060)
 - Kapust et al. 2001, *Protein Eng* — [PMID 11809930](https://pubmed.ncbi.nlm.nih.gov/11809930/) · [doi:10.1093/protein/14.12.993](https://doi.org/10.1093/protein/14.12.993)
 - Kapust et al. 2002, *Biochem Biophys Res Commun* — [PMID 12074568](https://pubmed.ncbi.nlm.nih.gov/12074568/) · [doi:10.1016/S0006-291X(02)00574-0](https://doi.org/10.1016/S0006-291X(02)00574-0)
-- Phan et al. 2002, *J Biol Chem* — [PMID 12377789](https://pubmed.ncbi.nlm.nih.gov/12377789/) · [doi:10.1074/jbc.M207895200](https://doi.org/10.1074/jbc.M207895200)
+- Phan et al. 2002, *J Biol Chem* — [PMID 12377789](https://pubmed.ncbi.nlm.nih.gov/12377789/) · [doi:10.1074/jbc.M207224200](https://doi.org/10.1074/jbc.M207224200)

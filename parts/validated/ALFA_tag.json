@@ -107,7 +107,7 @@
   "functional_claims": [
     {
       "id": "affinity_binding",
-      "type": "affinity_binding",
+      "type": "binding_affinity",
       "label": "ALFA tag is bound by the NbALFA nanobody with Kd = 26 pM, one of the highest affinities reported for an epitope tag/binder pair.",
       "value": {
         "binder": "NbALFA",
@@ -128,9 +128,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Kd decides whether binding is reversible in purification",
+      "last_checked": "2026-12-22",
+      "superseded_by": "affinity_binding__v2",
+      "comment": "superseded by affinity_binding__v2: Isothermal titration calorimetry is not used in the paper."
     },
     {
       "id": "affinity_purification",
@@ -166,7 +171,7 @@
     },
     {
       "id": "position_independence",
-      "type": "mechanism",
+      "type": "placement",
       "label": "The ALFA tag functions independently of its position (N-terminal, C-terminal, or internal), making it compatible with diverse fusion architectures.",
       "value": {
         "positions_tested": [
@@ -179,7 +184,7 @@
       "source": {
         "pmid": "31562305",
         "doi": "10.1038/s41467-019-12301-7",
-        "quote": "the ALFA-tag is position-independent",
+        "quote": "The ALFA-tag is compatible with protein function and can be placed at the N- or C-terminus of a POI, or even in between two separately folded domains.",
         "quote_source": "primary",
         "section": "Results"
       },
@@ -189,9 +194,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user where the tag can go",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "host_range",
@@ -220,14 +228,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user in which hosts the tag was used",
+      "last_checked": "2026-12-22",
+      "superseded_by": "host_range__v2",
+      "comment": "superseded by host_range__v2: Four of the six listed hosts are absent from this paper."
     },
     {
       "id": "imaging_detection",
-      "type": "mechanism",
+      "type": "application",
       "label": "The ALFA tag supports immunofluorescence imaging and super-resolution microscopy via NbALFA conjugated to fluorescent dyes or proteins.",
       "value": {
         "application": "protein detection and imaging",
@@ -250,9 +263,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "names imaging methods shown with the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "imaging_detection__v2",
+      "comment": "superseded by imaging_detection__v2: The value lists STORM and PALM, which the paper did not use for this tag."
     },
     {
       "id": "crispr_compatible",
@@ -471,6 +489,101 @@
       "supersedes": "crispr_compatible",
       "usefulness": "high",
       "usefulness_rationale": "evidence for endogenous tagging",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "affinity_binding__v2",
+      "type": "binding_affinity",
+      "label": "The ALFA tag is bound by the NbALFA nanobody with a Kd of ~26 pM (surface plasmon resonance).",
+      "value": {
+        "binder": "NbALFA",
+        "binder_type": "nanobody",
+        "Kd": "~26 pM",
+        "measurement_method": "surface plasmon resonance"
+      },
+      "source": {
+        "pmid": "31562305",
+        "doi": "10.1038/s41467-019-12301-7",
+        "quote": "SPR assays indicated that the affinity of NbALFA to an ALFA-tagged target was ~26 pM (Supplementary Fig. 6).",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "affinity_binding",
+      "usefulness": "high",
+      "usefulness_rationale": "Kd decides whether binding is reversible in purification",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "The ALFA tag works in E. coli and in mammalian cell lines (COS-7, HeLa, 3T3).",
+      "value": {
+        "validated_hosts": [
+          "Escherichia coli",
+          "mammalian cells"
+        ]
+      },
+      "source": {
+        "pmid": "31562305",
+        "doi": "10.1038/s41467-019-12301-7",
+        "quote": "ALFA-tag forms a small and stable α-helix that is functional irrespective of its position on the target protein in prokaryotic and eukaryotic hosts.",
+        "quote_source": "primary",
+        "section": "Title"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "host_range",
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user in which hosts the tag was used",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "imaging_detection__v2",
+      "type": "application",
+      "label": "The ALFA tag supports immunofluorescence and super-resolution microscopy (STED, 3D DNA-PAINT) with labelled NbALFA; NbALFA-mScarlet-I detects tagged proteins in living cells.",
+      "value": {
+        "methods": [
+          "immunofluorescence",
+          "STED",
+          "3D DNA-PAINT"
+        ],
+        "binder": "NbALFA-dye or -oligonucleotide conjugate, or NbALFA-fluorescent protein fusion"
+      },
+      "source": {
+        "pmid": "31562305",
+        "doi": "10.1038/s41467-019-12301-7",
+        "quote": "we imaged cells transfected with ALFA-vimentin by either STED microscopy17 or 3D DNA-PAINT26 using NbALFA directly coupled to a STEDable fluorophore or a short single-stranded oligonucleotide, respectively (Fig. 1e, f).",
+        "quote_source": "primary",
+        "section": "Results/Applications"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "imaging_detection",
+      "usefulness": "medium",
+      "usefulness_rationale": "names imaging methods shown with the tag",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

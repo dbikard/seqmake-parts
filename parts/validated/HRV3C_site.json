@@ -173,10 +173,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "defines which residues of the site can be changed",
+      "last_checked": "2026-12-22",
+      "superseded_by": "recognition_specificity__v2",
+      "comment": "superseded by recognition_specificity__v2: The value is wrong on two points: LEVLFQ|GM has Met at P2', and Thr141 is given as contacting P1, not as an S1' residue. P4 / P2 preferences need another source."
     },
     {
       "id": "natural_origin",
@@ -212,7 +217,7 @@
     },
     {
       "id": "low_temperature_activity",
-      "type": "application",
+      "type": "conditions",
       "label": "HRV 3C protease cleaves LEVLFQGP efficiently at 4 °C, enabling tag removal under conditions that minimize target protein degradation or aggregation",
       "value": {
         "optimal_temperature": "4 °C",
@@ -231,14 +236,19 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "sets the cleavage temperature",
+      "last_checked": "2026-12-22",
+      "superseded_by": "low_temperature_activity__v2",
+      "comment": "superseded by low_temperature_activity__v2: 4 °C is a working temperature, not shown as the optimum; the comparison with thrombin and factor Xa is not in the abstract."
     },
     {
       "id": "gp_scar",
-      "type": "limitation",
+      "type": "caveat",
       "label": "Cleavage of LEVLFQGP leaves a Gly-Pro (GP) dipeptide scar on the N-terminus of the released downstream protein; this scar may be undesirable for structural or functional studies requiring a native N-terminus",
       "value": {
         "scar": "GP",
@@ -262,9 +272,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the scar must be planned for",
+      "last_checked": "2026-12-22",
+      "superseded_by": "gp_scar__v2",
+      "comment": "superseded by gp_scar__v2: The second suggestion in the value (placing the site after a TEV site) is not in the source and would not remove the scar."
     },
     {
       "id": "high_specificity",
@@ -346,10 +361,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "high",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "offers a better substrate at higher temperature",
+      "last_checked": "2026-12-22",
+      "superseded_by": "sequence_variant_LEVLFQGM__v2",
+      "comment": "superseded by sequence_variant_LEVLFQGM__v2: The label, the change (G7M) and the scar (MP) are wrong: residue 8 changes (P8M) and the scar is Gly-Met."
     },
     {
       "id": "natural_origin__v2",
@@ -380,6 +400,126 @@
       "supersedes": "natural_origin",
       "usefulness": "low",
       "usefulness_rationale": "provenance",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "recognition_specificity__v2",
+      "type": "recognition_specificity",
+      "label": "HRV 3C protease recognizes only Gln or Glu at P1 and only Gly, Ala, Cys or Ser at P1'; most residues except Trp are accepted at P2'",
+      "value": {
+        "P1": "Gln or Glu",
+        "P1_prime": "Gly/Ala/Cys/Ser",
+        "P2_prime": "most residues except Trp",
+        "improved_substrate": "LEVLFQ|GM (P2'=Met) at high temperature"
+      },
+      "source": {
+        "pmid": "31613083",
+        "doi": "10.1021/acschembio.9b00539",
+        "quote": "HRV 3C-P had very high specificity at P1 and P1' positions, only recognizing Gln/Glu at the P1 position and Gly/Ala/Cys/Ser at the P1' position, respectively.",
+        "quote_source": "primary",
+        "section": "YESS substrate profiling results and discussion"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "recognition_specificity",
+      "usefulness": "high",
+      "usefulness_rationale": "defines which residues of the site can be changed",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "sequence_variant_LEVLFQGM__v2",
+      "type": "sequence_variant",
+      "label": "The LEVLFQGM variant (P2'=Met instead of Pro; P1' stays Gly) is a more favorable substrate than LEVLFQGP at high temperature",
+      "value": {
+        "variant": "LEVLFQGM",
+        "change": "P8M at P2' position",
+        "effect": "more favorable substrate at high temperature",
+        "note": "Leaves GM rather than GP on the released protein"
+      },
+      "source": {
+        "pmid": "31613083",
+        "doi": "10.1021/acschembio.9b00539",
+        "quote": "LEVLFQ↓GM was identified as a more favorable substrate than the original LEVLFQ↓GP at high temperature",
+        "quote_source": "primary",
+        "section": "YESS profiling results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "sequence_variant_LEVLFQGM",
+      "usefulness": "high",
+      "usefulness_rationale": "offers a better substrate at higher temperature",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "low_temperature_activity__v2",
+      "type": "conditions",
+      "label": "HRV 3C protease is active at low temperature: the NT*-HRV3CP construct cleaves affinity tags at 4 °C in minutes",
+      "value": {
+        "working_temperature": "4 °C"
+      },
+      "source": {
+        "pmid": "33166527",
+        "doi": "10.1016/j.jbiotec.2020.11.005",
+        "quote": "NT*-HRV3CP cleaves affinity tags at 4 °C in minutes",
+        "quote_source": "primary",
+        "section": "results and discussion; optimized protease construct for rapid tag cleavage"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "low_temperature_activity",
+      "usefulness": "high",
+      "usefulness_rationale": "sets the cleavage temperature",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "gp_scar__v2",
+      "type": "caveat",
+      "label": "Cleavage of LEVLFQ|GP leaves Gly-Pro on the N-terminus of the released protein; the Gly at P1' is required by the wild-type protease, while the engineered C3 variant accepts all 20 residues at P1'",
+      "value": {
+        "scar": "GP",
+        "scar_residues_count": 2,
+        "mitigation": "engineered C3 variant with broad P1' specificity"
+      },
+      "source": {
+        "pmid": "38521339",
+        "doi": "10.1016/j.ijbiomac.2024.131066",
+        "quote": "an extra residue of Gly would remain at the N terminus of the recombinant target protein after cleavage with HRV 3CP",
+        "quote_source": "primary",
+        "section": "introduction and engineering rationale"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "gp_scar",
+      "usefulness": "high",
+      "usefulness_rationale": "the scar must be planned for",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

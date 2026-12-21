@@ -17,7 +17,7 @@ Spot-tag is an affinity-optimized synthetic variant of the BC2-tag (PDRKAAVSHWQQ
 ## Use
 
 Spot-tag has been applied to:
-- dSTORM single-molecule super-resolution microscopy of cytoskeletal and membrane proteins in mammalian cells and yeast, using a bivalent BC2 nanobody format site-specifically conjugated to organic fluorophores (Virant et al. 2018, PMID 29500346)
+- The parent BC2-tag, not Spot-tag itself, was used for dSTORM super-resolution microscopy in mammalian cells and yeast with a bivalent BC2 nanobody (Virant et al. 2018, PMID 29500346)
 - Protein detection and localization in plant cells (*Arabidopsis thaliana*) via whole-mount protocols, demonstrated with the KIN7.3 microtubule motor (Mentzelopoulou et al. 2024, PMID 38779764)
 - Affinity purification and pull-down via nanobody-conjugated resins (patent US20170137467A1)
 
@@ -26,6 +26,6 @@ The tag's small size (12 aa) is advantageous where larger fusion partners (e.g.,
 ## References
 
 - Braun et al. 2016 — BC2-tag origin, nanobody headlock mechanism, KD, crystal structure. [PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/) | [DOI 10.1038/srep19211](https://doi.org/10.1038/srep19211)
-- Virant et al. 2018 — BC2-tag/Spot-tag system in dSTORM super-resolution microscopy. [PMID 29500346](https://pubmed.ncbi.nlm.nih.gov/29500346/) | [DOI 10.1038/s41467-018-03191-2](https://doi.org/10.1038/s41467-018-03191-2)
+- Virant et al. 2018 — BC2-tag in dSTORM super-resolution microscopy. [PMID 29500346](https://pubmed.ncbi.nlm.nih.gov/29500346/) | [DOI 10.1038/s41467-018-03191-2](https://doi.org/10.1038/s41467-018-03191-2)
 - Mentzelopoulou et al. 2024 — Spot-tag in plant cells. [PMID 38779764](https://pubmed.ncbi.nlm.nih.gov/38779764/) | [DOI 10.1111/ppl.14351](https://doi.org/10.1111/ppl.14351)
 - Rothbauer et al. (inventors) — Patent disclosing Spot-tag pTag1 sequence (SEQ ID NO:33). [US20170137467A1](https://patents.google.com/patent/US20170137467A1/en)

@@ -101,7 +101,7 @@
   "functional_claims": [
     {
       "id": "affinity_binding",
-      "type": "affinity_binding",
+      "type": "binding_affinity",
       "label": "The V5 (Pk) tag is bound by the murine SV5-Pk1 monoclonal antibody with high affinity (KD ~441 pM).",
       "value": {
         "binder": "mu_SV5-Pk1",
@@ -120,10 +120,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "low",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Kd of the standard antibody guides detection and capture",
+      "last_checked": "2026-12-22",
+      "superseded_by": "affinity_binding__v2",
+      "comment": "superseded by affinity_binding__v2: 441 pM is not in the main text of the cited paper; the ~20 pM figure is itself cited there from earlier work."
     },
     {
       "id": "humanized_binder",
@@ -210,7 +215,7 @@
     },
     {
       "id": "trypsin_resistance",
-      "type": "mechanism",
+      "type": "conditions",
       "label": "The V5 tag contains no arginine or lysine within its antibody-binding core and is reported to be resistant to trypsin cleavage, with low hydrophobicity favoring solubility of tagged fusions.",
       "value": {
         "property": "trypsin resistance",
@@ -230,13 +235,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "decides whether trypsin can be used to detach cells before detecting the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": "trypsin_resistance__v2",
+      "comment": "superseded by trypsin_resistance__v2: The paper contradicts itself on hydropathy (\"low hydrophilicity\" in the introduction, \"predominantly hydrophilic character\" in the discussion) and does not test solubility."
     },
     {
       "id": "detection_applications",
-      "type": "mechanism",
+      "type": "application",
       "label": "The V5 tag is validated for immunohistochemistry on FFPE tissue, quantitative flow cytometry, and cell-tracking applications including CAR-T cell engineering and gene-therapy monitoring.",
       "value": {
         "applications": [
@@ -258,10 +268,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "lists assays in which the tag has been shown to work",
+      "last_checked": "2026-12-22",
+      "superseded_by": "detection_applications__v2",
+      "comment": "superseded by detection_applications__v2: Gene-therapy monitoring is a suggested use here, not a validated one; chemical fixation lowers antibody recognition of the tag."
     },
     {
       "id": "portable_tag__v2",
@@ -295,6 +310,100 @@
       "supersedes": "portable_tag",
       "usefulness": "high",
       "usefulness_rationale": "position and use shown for the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "affinity_binding__v2",
+      "type": "binding_affinity",
+      "label": "The V5 (Pk) tag is bound with high affinity by the murine monoclonal antibody SV5-Pk1 (~20 pM), which recognizes the core motif PNPLL; the humanized version hu_SV5-Pk1 has a KD of 571 pM.",
+      "value": {
+        "binder": "mu_SV5-Pk1",
+        "binder_type": "monoclonal antibody (mouse IgG2a)",
+        "KD": "~20 pM",
+        "core_motif": "PNPLL",
+        "humanized_binder_KD": "571 pM (hu_SV5-Pk1)"
+      },
+      "source": {
+        "pmid": "40723447",
+        "doi": "10.3390/biology14070890",
+        "quote": "the monoclonal mouse IgG2a antibody SV5-Pk1 (mu_SV5-Pk1), which exhibits an affinity of ~20 pM and recognizes the core motif PNPLL [9].",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "low",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "affinity_binding",
+      "usefulness": "high",
+      "usefulness_rationale": "Kd of the standard antibody guides detection and capture",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "trypsin_resistance__v2",
+      "type": "conditions",
+      "label": "The V5 tag resists trypsin: it has no arginine and its single lysine (Lys2) precedes a proline. It is cleaved by some other cell-detachment enzymes, including collagenases.",
+      "value": {
+        "property": "trypsin resistance",
+        "basis": "no Arg; single Lys followed by Pro"
+      },
+      "source": {
+        "pmid": "40723447",
+        "doi": "10.3390/biology14070890",
+        "quote": "As demonstrated in this study, the V5 tag proved to be resistant to trypsin, as expected from its sequence, which lacks arginine residues and exhibits only one lysine residue preceding the imino acid proline, thus constituting a poor substrate for this protease.",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "trypsin_resistance",
+      "usefulness": "high",
+      "usefulness_rationale": "decides whether trypsin can be used to detach cells before detecting the tag",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "detection_applications__v2",
+      "type": "application",
+      "label": "The V5 tag has been used for immunohistochemistry on FFPE mouse tissue and quantitative flow cytometry, including detection of CAR-T cells that carry a V5-tagged reporter; chemical fixation reduces its recognition by SV5-Pk1.",
+      "value": {
+        "applications": [
+          "immunohistochemistry (FFPE)",
+          "quantitative flow cytometry",
+          "CAR-T cell tracking",
+          "gene therapy monitoring"
+        ]
+      },
+      "source": {
+        "pmid": "40723447",
+        "doi": "10.3390/biology14070890",
+        "quote": "Immunohistochemistry (IHC) on formalin-fixed paraffin-embedded (FFPE) mouse tissue samples was performed to sensitively detect cells in tissue.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "detection_applications",
+      "usefulness": "medium",
+      "usefulness_rationale": "lists assays in which the tag has been shown to work",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

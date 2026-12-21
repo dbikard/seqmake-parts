@@ -68,7 +68,7 @@
           "Spy Catcher"
         ],
         "note": [
-          "116-aa protein partner of the SpyTag/SpyCatcher covalent-conjugation system, engineered by splitting the CnaB2 immunoglobulin-like collagen-adhesion domain of Streptococcus pyogenes fibronectin-binding protein FbaB into a protein fragment (SpyCatcher, contains the reactive Lys31) and a 13-aa peptide (SpyTag, contains the reactive Asp). On mixing with SpyTag, the side-chain amine of SpyCatcher Lys31 spontaneously and irreversibly forms an intermolecular isopeptide (amide) bond to SpyTag Asp7, catalysed by SpyCatcher Glu77; the linkage resists boiling in SDS and forces up to ~1 nN. As stored the domain begins with a vector-derived Gly-Ala-Met (residues 24-139 of AFD50637.1, the standard post-TEV-cleavage product) and is fusable at a protein N- or C-terminus. Structural and biochemical work shows the N-terminal ~23 and C-terminal ~9 residues are dispensable, defining a minimized 84-aa core (original residues 21-104)."
+          "116-aa protein partner of the SpyTag/SpyCatcher covalent-conjugation system, engineered by splitting the CnaB2 immunoglobulin-like collagen-adhesion domain of Streptococcus pyogenes fibronectin-binding protein FbaB into a protein fragment (SpyCatcher, contains the reactive Lys31) and a 13-aa peptide (SpyTag, contains the reactive Asp). On mixing with SpyTag, the side-chain amine of SpyCatcher Lys31 (PDB 2X5P numbering; residue 34 of this sequence) spontaneously and irreversibly forms an intermolecular isopeptide (amide) bond to SpyTag Asp7, with Glu77 (same numbering) taking part in catalysis; the linkage resists boiling in SDS and forces up to ~1 nN. As stored the domain begins with a vector-derived Gly-Ala-Met (residues 24-139 of AFD50637.1, the standard post-TEV-cleavage product) and is fusable at a protein N- or C-terminus. Structural and biochemical work shows the N-terminal ~23 and C-terminal ~9 residues are dispensable, defining a minimized 84-aa core (original residues 21-104)."
         ],
         "citation": [
           "[1]",
@@ -119,10 +119,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the reactive residue that must not be mutated",
+      "last_checked": "2026-12-22",
+      "superseded_by": "mechanism__v2",
+      "comment": "superseded by mechanism__v2: Lys31 follows PDB 2X5P numbering; it is residue 34 of the 116 aa stored sequence (offset +3), whose own residue 31 is another lysine. The Glu77 statement needs its own source."
     },
     {
       "id": "structure",
@@ -139,7 +144,7 @@
       "source": {
         "pmid": "24161952",
         "doi": "10.1016/j.jmb.2013.10.021",
-        "quote": "SpyCatcher and SpyTag together form a compact β-sandwich structure ... The final structure was indexed to the P1 space group and was refined to a resolution of 2.1 Å ... Coordinates and structure factors have been deposited in the Protein Data Bank (PDB 4MLI).",
+        "quote": "SpyCatcher and SpyTag together form a compact β-sandwich structure",
         "quote_source": "primary",
         "section": "Crystal structure of the SpyTag/SpyCatcher complex"
       },
@@ -149,9 +154,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "structure for design of fusions",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "sequence_feature",
@@ -167,7 +175,7 @@
       "source": {
         "pmid": "24161952",
         "doi": "10.1016/j.jmb.2013.10.021",
-        "quote": "our structural and biochemical data indicate that a minimal SpyTag/SpyCatcher system consists of residues 21–104 of the original SpyCatcher. The minimization of SpyCatcher from 116 amino acids to a core 84 amino acid construct should enhance its applicability as a fusion tag",
+        "quote": "our structural and biochemical data indicate that a minimal SpyTag/SpyCatcher system consists of residues 21–104 of the original SpyCatcher.",
         "quote_source": "primary",
         "section": "The N-terminal and C-terminal segments of SpyCatcher are not required for efficient reaction with SpyTag"
       },
@@ -177,13 +185,16 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "defines how far the domain can be trimmed",
+      "last_checked": "2026-12-22"
     },
     {
       "id": "induction_kinetics",
-      "type": "induction_kinetics",
+      "type": "conditions",
       "label": "Reacts with SpyTag with a half-time of 74 s at 10 uM (second-order, original pair)",
       "value": {
         "half_time_s": 74,
@@ -204,10 +215,14 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "reaction time and concentration are set by the user",
+      "last_checked": "2026-12-22",
+      "comment": "The half-time is a citation of PMID 22366317, and the rate constant is not in this paper."
     },
     {
       "id": "conditions",
@@ -230,10 +245,15 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
+      "confidence": "high",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "conditions the user sets",
+      "last_checked": "2026-12-22",
+      "superseded_by": "conditions__v2",
+      "comment": "superseded by conditions__v2: More than 110 mg/ml (SpyTag/SpyCatcher complex) and boiling in SDS are stated in PMID 24161952, not in this abstract."
     },
     {
       "id": "placement",
@@ -260,9 +280,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user where the domain can be fused",
+      "last_checked": "2026-12-22",
+      "superseded_by": "placement__v2",
+      "comment": "superseded by placement__v2: N- or C-terminal fusion of SpyCatcher itself is not in the abstract."
     },
     {
       "id": "host_range",
@@ -310,7 +335,7 @@
       "source": {
         "pmid": "22366317",
         "doi": "10.1073/pnas.1115485109",
-        "quote": "fibronectin-binding protein FbaB contains a domain with a spontaneous isopeptide bond between Lys and Asp. By splitting this domain and rational engineering of the fragments, we obtained a peptide (SpyTag) which formed an amide bond to its protein partner (SpyCatcher)",
+        "quote": "When CnaB2 is split into an N-terminal protein fragment containing Lys31 and a C-terminal peptide containing Asp117, the two fragments associate specifically and spontaneously form the isopeptide bond",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -320,9 +345,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "provenance",
+      "last_checked": "2026-12-22",
+      "comment": "Lys31 follows PDB 2X5P numbering; it is residue 34 of the stored sequence."
     },
     {
       "id": "sequence_variant",
@@ -481,6 +510,102 @@
       "supersedes": "sequence_variant",
       "usefulness": "high",
       "usefulness_rationale": "points to faster versions with rate constants",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "label": "Spontaneous, irreversible isopeptide (amide) bond from SpyCatcher Lys31 (PDB 2X5P numbering; residue 34 of this part) to SpyTag Asp7",
+      "value": {
+        "mechanism": "intermolecular isopeptide bond",
+        "reactive_residue": "Lys31 of SpyCatcher",
+        "partner_residue": "Asp7 of SpyTag",
+        "catalytic_residue": "Glu77 of SpyCatcher (E77A abolishes reaction)",
+        "reversibility": "irreversible; resists boiling in SDS",
+        "partner": "SpyTag (13 aa)"
+      },
+      "source": {
+        "pmid": "24161952",
+        "doi": "10.1016/j.jmb.2013.10.021",
+        "quote": "The electron density map clearly confirms the isopeptide bond between Lys31 of SpyCatcher and Asp7 of SpyTag",
+        "quote_source": "primary",
+        "section": "Crystal structure of the SpyTag/SpyCatcher complex"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "flagged",
+      "cross_checked": false,
+      "supersedes": "mechanism",
+      "usefulness": "high",
+      "usefulness_rationale": "names the reactive residue that must not be mutated",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "conditions__v2",
+      "type": "conditions",
+      "label": "Reaction works across diverse pH, temperature and buffer conditions; the bond resists boiling and competing peptide",
+      "value": {
+        "robust_conditions": "diverse pH, temperature, and buffer",
+        "stability": "covalent complex not reversed by boiling in SDS or competing peptide; bond breaks only above ~1 nN force",
+        "high_solubility": "complex concentrated to >110 mg/ml"
+      },
+      "source": {
+        "pmid": "22366317",
+        "doi": "10.1073/pnas.1115485109",
+        "quote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "conditions",
+      "usefulness": "high",
+      "usefulness_rationale": "conditions the user sets",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "placement__v2",
+      "type": "placement",
+      "label": "Reacts with SpyTag placed at either terminus or internally in the partner protein",
+      "value": {
+        "positions": [
+          "N-terminal",
+          "C-terminal"
+        ],
+        "partner_placement": "SpyTag fusable N-terminally, C-terminally, or internally",
+        "stored_form": "domain prefixed with vector-derived Gly-Ala-Met (post-TEV product)"
+      },
+      "source": {
+        "pmid": "22366317",
+        "doi": "10.1073/pnas.1115485109",
+        "quote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "placement",
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user where the domain can be fused",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

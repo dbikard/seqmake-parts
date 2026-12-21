@@ -111,10 +111,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "medium",
+      "usefulness_rationale": "names the antibody for the tag",
+      "superseded_by": "antibody_recognition__v2",
+      "comment": "superseded by antibody_recognition__v2: The immunogen, the mouse origin and binding to this 9 aa peptide are not in the abstract."
     },
     {
       "id": "detection_sensitivity",
@@ -199,10 +203,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "low background in plants is a reason to choose it"
     },
     {
       "id": "origin_gp64",
@@ -233,6 +239,36 @@
       "comment": "The identity of SWKDASGWS with P17501 432-440 is checked against UniProt; that the tag was defined from this GP64 epitope needs the full text of Lawrence et al. 2003 (requested in sourcing/REQUESTS.md).",
       "usefulness": "low",
       "usefulness_rationale": "Identity/origin: says where the tag sequence comes from; it does not change how the tag is chosen or used."
+    },
+    {
+      "id": "antibody_recognition__v2",
+      "type": "antibody_recognition",
+      "label": "The AcV5 monoclonal antibody recognises the GP64 envelope glycoprotein of AcMNPV and cross-reacts with OpMNPV GP64.",
+      "value": {
+        "antibody": "AcV5 (monoclonal)",
+        "antigen": "AcMNPV GP64 envelope glycoprotein",
+        "cross_reacts_with": "OpMNPV GP64"
+      },
+      "source": {
+        "pmid": "2658304",
+        "doi": "10.1016/0042-6822(89)90445-5",
+        "quote": "a cross-reacting monoclonal antibody (AcV5) (A. W. Hohmann and P. Faulkner, 1983, Virology, 125, 432-444) directed against the gp64 protein of the Autographa californica multicapsid nuclear polyhedrosis virus (AcMNPV)",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "antibody_recognition",
+      "last_checked": "2026-12-22",
+      "usefulness": "medium",
+      "usefulness_rationale": "names the antibody for the tag",
+      "superseded_by": null
     }
   ]
 }

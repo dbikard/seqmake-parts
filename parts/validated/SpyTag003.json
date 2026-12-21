@@ -354,9 +354,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user where the tag can go",
+      "last_checked": "2026-12-22",
+      "superseded_by": "placement__v2",
+      "comment": "superseded by placement__v2: The evidence is for SpyTag, not for this variant."
     },
     {
       "id": "sequence_variant",
@@ -460,6 +465,39 @@
       "usefulness": "medium",
       "usefulness_rationale": "lists uses, some shown and some proposed",
       "last_checked": "2026-12-22"
+    },
+    {
+      "id": "placement__v2",
+      "type": "placement",
+      "label": "The parent SpyTag can be fused at either terminus or internally; the cited work did not test SpyTag003",
+      "value": {
+        "positions": [
+          "N-terminal",
+          "C-terminal",
+          "internal"
+        ],
+        "note": "the engineered N-terminal Arg-Gly extension is part of SpyTag003 and contributes to its reactivity; like earlier Spy peptides the tag tolerates terminal or internal fusion"
+      },
+      "source": {
+        "pmid": "22366317",
+        "doi": "10.1073/pnas.1115485109",
+        "quote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "placement",
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user where the tag can go",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
     }
   ]
 }

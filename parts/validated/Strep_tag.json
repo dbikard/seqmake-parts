@@ -171,13 +171,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "explains competition with biotin and free placement",
+      "last_checked": "2026-12-22",
+      "superseded_by": "mechanism__v2",
+      "comment": "superseded by mechanism__v2: The part has eight residues, so there is no Lys9; the binding mode is described as almost unchanged, not optimised."
     },
     {
       "id": "purification_use",
-      "type": "mechanism",
+      "type": "affinity_matrix",
       "label": "Genetic fusion of the Strep-tag II peptide to a recombinant protein permits one-step affinity purification on immobilised streptavidin (or engineered streptavidin), with gentle competitive elution by desthiobiotin or biotin under physiological conditions.",
       "value": {
         "application": "recombinant-protein affinity purification",
@@ -202,9 +207,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the resin and elution",
+      "last_checked": "2026-12-22",
+      "comment": "Elution with desthiobiotin or biotin needs the full text."
     },
     {
       "id": "affinity",
@@ -314,6 +323,37 @@
       "supersedes": "sequence_variant",
       "usefulness": "medium",
       "usefulness_rationale": "relation between the Strep-tag forms",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "label": "The peptide binds the biotin pocket of streptavidin with a 3-10 helical backbone. In Strep-tag II a glutamate side chain provides the salt bridge that the original Strep-tag makes with its free C-terminal carboxylate, so the tag is not restricted to the C-terminus.",
+      "value": {
+        "mechanism": "binds the biotin-binding pocket of streptavidin",
+        "binding_mode": "3-10 helix",
+        "target": "streptavidin",
+        "structure": "PDB 1RSU (Strep-tag II:streptavidin complex, 1.70 A)"
+      },
+      "source": {
+        "pmid": "8636976",
+        "doi": "10.1006/jmbi.1996.0061",
+        "quote": "The Strep-tag was bound at the same surface pocket where biotin, the natural ligand of streptavidin, gets complexed.",
+        "quote_source": "primary",
+        "section": "Title/Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "mechanism",
+      "usefulness": "medium",
+      "usefulness_rationale": "explains competition with biotin and free placement",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

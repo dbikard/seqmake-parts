@@ -146,14 +146,19 @@
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "defines the length needed",
+      "last_checked": "2026-12-22",
+      "superseded_by": "minimal_active_unit__v2",
+      "comment": "superseded by minimal_active_unit__v2: Whether shorter peptides fail is not shown in the abstract."
     },
     {
       "id": "detection_sensitivity",
-      "type": "strength",
+      "type": "detection",
       "label": "Detection sensitivity >= 10^-16 mol via S-protein-enzyme conjugate assay",
       "value": {
         "sensitivity_mol": "1e-16",
@@ -171,13 +176,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "gives a detection limit",
+      "last_checked": "2026-12-22",
+      "superseded_by": "detection_sensitivity__v2",
+      "comment": "superseded by detection_sensitivity__v2: The value mixes two assays: an HRP conjugate does not read RNase activity."
     },
     {
       "id": "affinity_purification",
-      "type": "regulation",
+      "type": "affinity_matrix",
       "label": "Enables affinity purification via S-protein agarose resin",
       "value": {
         "application": "affinity_purification",
@@ -185,20 +195,23 @@
         "elution": "low pH or chaotropic agent; D14N variant allows nondenaturing elution"
       },
       "source": {
-        "pmid": "11036653",
-        "doi": "10.1016/s0076-6879(00)26065-5",
-        "quote": "canonical reference for the Novagen commercial S-tag system; describes S-protein agarose purification, thrombin cleavage, dual His+S-tag strategy, and quantitative RNase activity detection",
-        "quote_source": "catalog-doc"
+        "quote_source": "primary",
+        "pmid": "8453373",
+        "quote": "The interaction between the S-peptide portion of the fusion protein and immobilized S-protein allowed for affinity purification of the fusion protein under denaturing (S15 as carrier) or nondenaturing (D14N S15 as carrier) conditions."
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": null
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the resin and elution",
+      "last_checked": "2026-12-22",
+      "comment": "The abstract of PMID 8453373, already in the part references, supports purification on immobilized S-protein (denaturing with S15, nondenaturing with D14N S15)."
     },
     {
       "id": "host_range",
@@ -276,6 +289,64 @@
       "supersedes": "binding_affinity",
       "usefulness": "high",
       "usefulness_rationale": "binding strength",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "minimal_active_unit__v2",
+      "type": "sequence_variant",
+      "label": "The first 15 residues of S-peptide (S15) are enough to bind S-protein and give RNase activity when S-protein is added; D14N S15 allows purification under nondenaturing conditions",
+      "value": {
+        "variant": "S15 (residues 1-15 of mature RNase A)",
+        "full_S_peptide_length": 20,
+        "activity": "RNase activity reconstitution upon S-protein association",
+        "affinity_tag_use": true
+      },
+      "source": {
+        "pmid": "8453373",
+        "doi": "10.1002/pro.5560020307",
+        "quote": "The two carriers used were the first 15 residues of S-peptide (S15) and a mutant S15 in which Asp 14 had been changed to Asn (D14N S15).",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "minimal_active_unit",
+      "usefulness": "medium",
+      "usefulness_rationale": "defines the length needed",
+      "last_checked": "2026-12-22",
+      "superseded_by": null
+    },
+    {
+      "id": "detection_sensitivity__v2",
+      "type": "detection",
+      "label": "Detects down to 10^-16 mol of fusion protein in a gel by ribonuclease activity after activation with S-protein",
+      "value": {
+        "sensitivity_mol": "1e-16",
+        "assay": "in-gel ribonuclease activity after activation with S-protein"
+      },
+      "source": {
+        "pmid": "8453373",
+        "doi": "10.1002/pro.5560020307",
+        "quote": "A sensitive method was developed to detect the fusion protein after sodium dodecyl sulfate-polyacrylamide gel electrophoresis by its ribonuclease activity following activation with S-protein.",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "detection_sensitivity",
+      "usefulness": "high",
+      "usefulness_rationale": "gives a detection limit",
       "last_checked": "2026-12-22",
       "superseded_by": null
     }

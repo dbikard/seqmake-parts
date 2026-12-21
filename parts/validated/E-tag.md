@@ -1,10 +1,10 @@
 # E-tag
 
-Synthetic 13-residue epitope/affinity tag (GAPVPYPDPLEPR) derived from the M13 bacteriophage g3p protein, used as the C-terminal detection and purification tag of the pCANTAB 5E phage-display system.
+Synthetic 13-residue epitope/affinity tag (GAPVPYPDPLEPR), used as the C-terminal detection and purification tag of the pCANTAB 5E phage-display system.
 
 ## Origin
 
-The E-tag is an engineered short peptide tag based on an epitope of the M13 bacteriophage gene III protein (g3p). The conceptual precursor is a multifunctional g3p-peptide epitope recognized by a high-affinity monoclonal antibody (mAb 10C3, dissociation constant ~6.8 x 10^-10 M), defined as a minimal ~11-residue epitope within g3p [PMID:9672201], following earlier work that mapped anti-pIII antibodies to the C-terminal half of g3p [PMID:9373333]. The 13-residue form GAPVPYPDPLEPR was adopted as the carboxyl-terminal tag of the pCANTAB 5E single-chain antibody phage-display vector. The earliest fetchable nucleotide deposit explicitly annotating the tag is a phagemid vector record carrying a misc_feature labelled "E-tag" whose 39-bp translation yields GAPVPYPDPLEPR exactly. (The identical 13-residue string also occurs by coincidence within human osteocalcin; this is unrelated to the engineered tag's origin.)
+The E-tag is an engineered short peptide tag. It is not part of the M13 gene III protein it is displayed on; the g3p-peptide tag of antibody 10C3 is a different tag [PMID:9672201]. The 13-residue form GAPVPYPDPLEPR was adopted as the carboxyl-terminal tag of the pCANTAB 5E single-chain antibody phage-display vector. The earliest fetchable nucleotide deposit explicitly annotating the tag is a phagemid vector record carrying a misc_feature labelled "E-tag" whose 39-bp translation yields GAPVPYPDPLEPR exactly. (The identical 13-residue string also occurs by coincidence within human osteocalcin; this is unrelated to the engineered tag's origin.)
 
 ## Properties
 

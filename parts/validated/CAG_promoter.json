@@ -305,10 +305,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
+      "analysis_status": "flagged",
       "cross_checked": false,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "medium",
+      "usefulness_rationale": "strong and ubiquitous is a selection criterion, but no number is given",
+      "superseded_by": "strength_ubiquitous__v2",
+      "comment": "superseded by strength_ubiquitous__v2: IL-2 yield reflects selection of transfectants with more than 300 vector copies, so it is not a measure of promoter strength."
     },
     {
       "id": "ag_promoter_globin_acceptor",
@@ -326,7 +330,7 @@
       "source": {
         "pmid": "2551778",
         "doi": "10.1016/0378-1119(89)90209-6",
-        "quote": "replacement of the 3' splice sequence in this promoter by that derived from the rabbit beta-globin gene resulted in a approximately 2.5-fold enhancement in the synthesis of beta-galactosidase (beta Gal)",
+        "quote": "replacement of the 3' splice sequence in this promoter by that derived from the rabbit beta-globin gene resulted in a approximately 2.5-fold enhancement in the synthesis of beta-galactosidase (beta Gal).",
         "quote_source": "primary",
         "section": "Abstract"
       },
@@ -336,10 +340,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "medium",
+      "usefulness_rationale": "explains the role of the globin splice acceptor in the part"
     },
     {
       "id": "ubiquitous_transgenic",
@@ -399,6 +405,38 @@
       "comment": "The abstract names only a beta-actin-based promoter; the CMV enhancer fusion is described in the full text, which is not openly accessible (requested in sourcing/REQUESTS.md). The segment identities are checked here by alignment to K03104, X00182 and V00882.",
       "usefulness": "medium",
       "usefulness_rationale": "Defines the composite (enhancer + promoter + chimeric intron), which explains the part boundaries and its relation to the CMV and CBA parts."
+    },
+    {
+      "id": "strength_ubiquitous__v2",
+      "type": "strength",
+      "label": "The CAG-type promoter is described as a ubiquitously strong promoter based on the beta-actin promoter; with high-G418 selection for vector copy number, it gave stable IL-2 production in mouse L cells and CHO cells.",
+      "value": {
+        "class": "strong, ubiquitous",
+        "hosts": [
+          "mouse L cells",
+          "CHO cells"
+        ]
+      },
+      "source": {
+        "pmid": "1660837",
+        "doi": "10.1016/0378-1119(91)90434-d",
+        "quote": "The vector is composed of a ubiquitously strong promoter based on the beta-actin promoter",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "sources-pending",
+      "cross_checked": false,
+      "supersedes": "strength_ubiquitous",
+      "last_checked": "2026-12-22",
+      "usefulness": "medium",
+      "usefulness_rationale": "strong and ubiquitous is a selection criterion, but no number is given",
+      "superseded_by": null
     }
   ]
 }
