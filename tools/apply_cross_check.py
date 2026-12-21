@@ -36,6 +36,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from merge_part import _fresh_id  # the one __vN claim-id convention
+
 ROOT = Path(__file__).resolve().parent.parent
 PART_DIRS = [ROOT / "parts" / "validated", ROOT / "parts" / "candidate"]
 
@@ -81,15 +83,6 @@ def _parse_field(field: str | None) -> tuple[str | None, str | None]:
     if f in SOURCE_FIELDS or f in ("quote", "quote_source"):
         return ("source", f)
     return (None, None)
-
-
-def _fresh_id(base: str, taken: set[str]) -> str:
-    if base not in taken:
-        return base
-    n = 2
-    while f"{base}__v{n}" in taken:
-        n += 1
-    return f"{base}__v{n}"
 
 
 def _set_verified_quote(claim: dict, quote: str) -> None:

@@ -455,13 +455,6 @@ def _label_base(label: str) -> str:
     return label[:m.start()] if m else label
 
 
-def _is_operator(p: dict) -> bool:
-    q = p["main"]["qualifiers"]
-    if p["type"] != "protein_bind" or re.search(r"att[BPLR]\d?\b", p["name"]):
-        return False   # att sites carry SO:0000057 today; they are not operators
-    return "SO:0000057" in q.get("db_xref", []) or any("operator" in n for n in p["names"])
-
-
 def check_operators(parts: list[dict]) -> list[str]:
     """A sub-feature named after a catalog part is derived from that part
     (operators first, David 2026-12-02; every named child since): it has the
