@@ -566,7 +566,7 @@ part:ARS1_YCplac a sbol:Component ;
 
 part:Ac5_promoter a sbol:Component ;
     rdfs:label "Ac5 promoter" ;
-    dcterms:description "Ac5 promoter: the 2.5 kb region upstream of the Drosophila melanogaster actin 5C (Act5C) coding sequence, the cytoplasmic actin gene expressed in all growing tissues, which Drosophila expression vectors use for strong constitutive expression in cultured cells such as S2 and in flies. Against the reference genome (chromosome X 5,898,377-5,900,954) it lacks 68 bp about 600 bp from its 5' end, in deletions of 43, 20, 3 and 2 bp." ;
+    dcterms:description "Ac5 promoter: the 2.5 kb region upstream of the Drosophila melanogaster actin 5C (Act5C) coding sequence, a cytoplasmic actin gene. It holds the distal of the gene's two promoters, which is very strong in cultured Drosophila cells but tissue- and stage-specific in the fly. Against the reference genome (chromosome X 5,898,377-5,900,954) it lacks 68 bp about 600 bp from its 5' end, in deletions of 43, 20, 3 and 2 bp." ;
     dcterms:references pubmed:2104658,
         pubmed:2123290 ;
     dcterms:title "Ac5 promoter" ;
@@ -1060,6 +1060,8 @@ part:CEN6-ARS209 a sbol:Component ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U03439> ;
     skos:altLabel "CEN6 ARS209",
         "CEN6-ARS209",
+        "CEN6-ARSH4",
+        "CEN6/ARSH4",
         "S. cerevisiae CEN6-ARS209",
         "yeast centromere/ARS" ;
     cat:category "origin" ;
@@ -3351,13 +3353,13 @@ part:L3S2P21 a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "L3S2P21" .
 
-part:L3S3P22_sTerminator a sbol:Component ;
-    rdfs:label "L3S3P22 sTerminator" ;
+part:L3S3P22 a sbol:Component ;
+    rdfs:label "L3S3P22" ;
     dcterms:references pubmed:23727987 ;
-    dcterms:title "L3S3P22 sTerminator" ;
-    sbol:displayId "L3S3P22_sTerminator" ;
+    dcterms:title "L3S3P22" ;
+    sbol:displayId "L3S3P22" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:L3S3P22_sTerminator_sequence ;
+    sbol:hasSequence part:L3S3P22_sequence ;
     sbol:role so:0000141 ;
     sbol:type sbo:0000251 ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/PX209999> ;
@@ -3366,7 +3368,7 @@ part:L3S3P22_sTerminator a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:host "e_coli" ;
-    cat:slug "L3S3P22_sTerminator" ;
+    cat:slug "L3S3P22" ;
     cat:sourceAccession "GenBank:PX209999" .
 
 part:LAA_deg_tag a sbol:Component ;
@@ -3558,8 +3560,10 @@ part:LuxIA_terminator a sbol:Component ;
     sbol:role so:0000141 ;
     sbol:type sbo:0000251 ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KC529324> ;
-    skos:altLabel "LuxIA Dual Terminator",
-        "LuxIA terminator" ;
+    skos:altLabel "BBa_B0011",
+        "LuxIA Dual Terminator",
+        "LuxIA terminator",
+        "LuxICDABEG terminator" ;
     cat:category "terminator" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
@@ -4661,6 +4665,33 @@ part:PlacIq a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "PlacIq" ;
     cat:sourceAccession "GenBank:M37846" .
+
+part:PlacUV5 a sbol:Component ;
+    rdfs:label "PlacUV5" ;
+    dcterms:description "PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele. It holds no lac operator, so on its own LacI does not repress it." ;
+    dcterms:references pubmed:1088926,
+        pubmed:19389224,
+        pubmed:4913210 ;
+    dcterms:title "PlacUV5" ;
+    sbol:displayId "PlacUV5" ;
+    sbol:hasFeature part:PlacUV5_feature_0,
+        part:PlacUV5_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PlacUV5_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/FJ347161> ;
+    skos:altLabel "PlacUV5",
+        "lacUV5",
+        "lacUV5 promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "validated" ;
+    cat:documented true ;
+    cat:hasFunctionalClaim part:PlacUV5_claim_regulation,
+        part:PlacUV5_claim_regulation__v2 ;
+    cat:host "e_coli" ;
+    cat:slug "PlacUV5" ;
+    cat:sourceAccession "GenBank:FJ347161" .
 
 part:Plac_ara-1 a sbol:Component ;
     rdfs:label "Plac/ara-1" ;
@@ -21727,8 +21758,8 @@ part:L3S2P21_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:L3S3P22_sTerminator_sequence a sbol:Sequence ;
-    sbol:displayId "L3S3P22_sTerminator_sequence" ;
+part:L3S3P22_sequence a sbol:Sequence ;
+    sbol:displayId "L3S3P22_sequence" ;
     sbol:elements "CCAATTATTGAAGGCCGCTAACGCGGCCTTTTTTTGTTTCTGGTCTCCC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
@@ -22112,7 +22143,7 @@ part:LuxE_sequence a sbol:Sequence ;
 
 part:LuxIA_terminator_sequence a sbol:Sequence ;
     sbol:displayId "LuxIA_terminator_sequence" ;
-    sbol:elements "ATACTAGAGAGAGAATATAAAAAGCCAGATTATTAATCCGGCTTTTTTATTATTT" ;
+    sbol:elements "AGAGAATATAAAAAGCCAGATTATTAATCCGGCTTTTTTATTATTT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -24350,37 +24381,6 @@ part:PlacIq_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:PlacUV5 a sbol:Component ;
-    rdfs:label "PlacUV5" ;
-    dcterms:description "PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele." ;
-    dcterms:references pubmed:1088926,
-        pubmed:19389224,
-        pubmed:4913210 ;
-    dcterms:title "PlacUV5" ;
-    sbol:displayId "PlacUV5" ;
-    sbol:hasFeature part:PlacUV5_feature_0,
-        part:PlacUV5_feature_1,
-        part:PlacUV5_regulated_region,
-        part:PlacUV5_sub_lacI ;
-    sbol:hasInteraction part:PlacUV5_interaction_lacI ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:PlacUV5_sequence ;
-    sbol:role so:0000167 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/FJ347161> ;
-    skos:altLabel "PlacUV5",
-        "lacUV5",
-        "lacUV5 promoter" ;
-    cat:category "promoter" ;
-    cat:curationStatus "validated" ;
-    cat:documented true ;
-    cat:hasFunctionalClaim part:PlacUV5_claim_regulation,
-        part:PlacUV5_claim_regulation__v2 ;
-    cat:host "e_coli" ;
-    cat:regulatedBy part:lacI ;
-    cat:slug "PlacUV5" ;
-    cat:sourceAccession "GenBank:FJ347161" .
-
 part:PlacUV5_claim_regulation__v2 a cat:FunctionalClaim ;
     rdfs:label "Core lacUV5 promoter without a lac operator: LacI repression and IPTG induction require a lac operator placed downstream; the UV5 allele is catabolite (CAP)-insensitive." ;
     dcterms:references pubmed:4913210 ;
@@ -24435,20 +24435,6 @@ part:PlacUV5_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:PlacUV5_sequence ;
     sbol:start 25 .
-
-part:PlacUV5_interaction_lacI a sbol:Interaction ;
-    sbol:displayId "PlacUV5_interaction_lacI" ;
-    sbol:hasParticipation part:PlacUV5_interaction_lacI_p_agent,
-        part:PlacUV5_interaction_lacI_p_target ;
-    sbol:type sbo:0000169 .
-
-part:PlacUV5_interaction_lacI_p_agent a sbol:Participation ;
-    sbol:participant part:PlacUV5_sub_lacI ;
-    sbol:role sbo:0000020 .
-
-part:PlacUV5_interaction_lacI_p_target a sbol:Participation ;
-    sbol:participant part:PlacUV5_regulated_region ;
-    sbol:role sbo:0000642 .
 
 part:Plac_ara-1_feature_0 a sbol:SequenceFeature ;
     dcterms:title "araI1" ;
@@ -39694,14 +39680,6 @@ part:PlacUV5_claim_regulation a cat:FunctionalClaim ;
     cat:usefulness "high" ;
     cat:usefulnessRationale "a user who clones only this part would get an unregulated promoter" .
 
-part:PlacUV5_regulated_region a sbol:SequenceFeature ;
-    sbol:displayId "PlacUV5_regulated_region" ;
-    sbol:role so:0000167 .
-
-part:PlacUV5_sub_lacI a sbol:SubComponent ;
-    sbol:displayId "PlacUV5_sub_lacI" ;
-    sbol:instanceOf part:lacI .
-
 part:Plac_feature_3 a sbol:SequenceFeature ;
     dcterms:references pubmed:1088926,
         pubmed:4587255 ;
@@ -41431,6 +41409,33 @@ part:bla_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:lacI a sbol:Component ;
+    rdfs:label "lacI" ;
+    dcterms:description "The E. coli K-12 lac repressor LacI, as UniProt P03023 and the MG1655 genome (U00096, AAC73448.1) give it. The 1978 J01636 deposit (Farabaugh) reads S at residue 286 where these, and nearly every vector copy, read L." ;
+    dcterms:references pubmed:16591435,
+        pubmed:3034429,
+        pubmed:355891 ;
+    dcterms:title "lacI" ;
+    sbol:displayId "lacI" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lacI_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03023> ;
+    skos:altLabel "lac repressor",
+        "lacI" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:regulates part:Plac,
+        part:Ptac,
+        part:Ptrc,
+        part:T7lac ;
+    cat:slug "lacI" ;
+    cat:sourceAccession "UniProt:P03023" .
+
 part:pUC_ori_589_sequence a sbol:Sequence ;
     sbol:displayId "pUC_ori_589_sequence" ;
     sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAA" ;
@@ -41496,34 +41501,6 @@ part:St3Cas9_sequence a sbol:Sequence ;
     sbol:elements "MTKPYSIGLDIGTNSVGWAVTTDNYKVPSKKMKVLGNTSKKYIKKNLLGVLLFDSGITAEGRRLKRTARRRYTRRRNRILYLQEIFSTEMATLDDAFFQRLDDSFLVPDDKRDSKYPIFGNLVEEKAYHDEFPTIYHLRKYLADSTKKADLRLVYLALAHMIKYRGHFLIEGEFNSKNNDIQKNFQDFLDTYNAIFESDLSLENSKQLEEIVKDKISKLEKKDRILKLFPGEKNSGIFSEFLKLIVGNQADFRKCFNLDEKASLHFSKESYDEDLETLLGYIGDDYSDVFLKAKKLYDAILLSGFLTVTDNETEAPLSSAMIKRYNEHKEDLALLKEYIRNISLKTYNEVFKDDTKNGYAGYIDGKTNQEDFYVYLKKLLAEFEGADYFLEKIDREDFLRKQRTFDNGSIPYQIHLQEMRAILDKQAKFYPFLAKNKERIEKILTFRIPYYVGPLARGNSDFAWSIRKRNEKITPWNFEDVIDKESSAEAFINRMTSFDLYLPEEKVLPKHSLLYETFNVYNELTKVRFIAESMRDYQFLDSKQKKDIVRLYFKDKRKVTDKDIIEYLHAIYGYDGIELKGIEKQFNSSLSTYHDLLNIINDKEFLDDSSNEAIIEEIIHTLTIFEDREMIKQRLSKFENIFDKSVLKKLSRRHYTGWGKLSAKLINGIRDEKSGNTILDYLIDDGISNRNFMQLIHDDALSFKKKIQKAQIIGDEDKGNIKEVVKSLPGSPAIKKGILQSIKIVDELVKVMGGRKPESIVVEMARENQYTNQGKSNSQQRLKRLEKSLKELGSKILKENIPAKLSKIDNNALQNDRLYLYYLQNGKDMYTGDDLDIDRLSNYDIDHIIPQAFLKDNSIDNKVLVSSASNRGKSDDVPSLEVVKKRKTFWYQLLKSKLISQRKFDNLTKAERGGLSPEDKAGFIQRQLVETRQITKHVARLLDEKFNNKKDENNRAVRTVKIITLKSTLVSQFRKDFELYKVREINDFHHAHDAYLNAVVASALLKKYPKLEPEFVYGDYPKYNSFRERKSATEKVYFYSNIMNIFKKSISLADGRVIERPLIEVNEETGESVWNKESDLATVRRVLSYPQVNVVKKVEEQNHGLDRGKPKGLFNANLSSKPKPNSNENLVGAKEYLDPKKYGGYAGISNSFTVLVKGTIEKGAKKKITNVLEFQGISILDRINYRKDKLNFLLEKGYKDIELIIELPKYSLFELSDGSRRMLASILSTNNKRGEIHKGNQIFLSQKFVKLLYHAKRISNTINENHRKYVENHKKEFEELFYYILEFNENYVGAKKNGKLLNSAFQSWQNHSIDELCSSFIGPTGSERKGLFELTSRGSAADFEFLGVKIPRYRDYTPSSLLKDATLIHQSVTGLYETRIDLAKLGEG" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:lacI a sbol:Component ;
-    rdfs:label "lacI" ;
-    dcterms:description "The E. coli K-12 lac repressor LacI, as UniProt P03023 and the MG1655 genome (U00096, AAC73448.1) give it. The 1978 J01636 deposit (Farabaugh) reads S at residue 286 where these, and nearly every vector copy, read L." ;
-    dcterms:references pubmed:16591435,
-        pubmed:3034429,
-        pubmed:355891 ;
-    dcterms:title "lacI" ;
-    sbol:displayId "lacI" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:lacI_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03023> ;
-    skos:altLabel "lac repressor",
-        "lacI" ;
-    cat:category "cds" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "bacteria",
-        "e_coli" ;
-    cat:regulates part:Plac,
-        part:PlacUV5,
-        part:Ptac,
-        part:Ptrc,
-        part:T7lac ;
-    cat:slug "lacI" ;
-    cat:sourceAccession "UniProt:P03023" .
 
 part:186_attP_sequence a sbol:Sequence ;
     sbol:displayId "186_attP_sequence" ;

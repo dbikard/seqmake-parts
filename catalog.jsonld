@@ -3135,7 +3135,7 @@
       "cat:host": "insect",
       "cat:slug": "Ac5_promoter",
       "cat:sourceAccession": "GenBank:OL312704.1",
-      "dcterms:description": "Ac5 promoter: the 2.5 kb region upstream of the Drosophila melanogaster actin 5C (Act5C) coding sequence, the cytoplasmic actin gene expressed in all growing tissues, which Drosophila expression vectors use for strong constitutive expression in cultured cells such as S2 and in flies. Against the reference genome (chromosome X 5,898,377-5,900,954) it lacks 68 bp about 600 bp from its 5' end, in deletions of 43, 20, 3 and 2 bp.",
+      "dcterms:description": "Ac5 promoter: the 2.5 kb region upstream of the Drosophila melanogaster actin 5C (Act5C) coding sequence, a cytoplasmic actin gene. It holds the distal of the gene's two promoters, which is very strong in cultured Drosophila cells but tissue- and stage-specific in the fly. Against the reference genome (chromosome X 5,898,377-5,900,954) it lacks 68 bp about 600 bp from its 5' end, in deletions of 43, 20, 3 and 2 bp.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2104658"
@@ -7818,7 +7818,9 @@
         "CEN6-ARS209",
         "yeast centromere/ARS",
         "CEN6 ARS209",
-        "S. cerevisiae CEN6-ARS209"
+        "S. cerevisiae CEN6-ARS209",
+        "CEN6-ARSH4",
+        "CEN6/ARSH4"
       ]
     },
     {
@@ -28014,28 +28016,28 @@
       }
     },
     {
-      "@id": "part:L3S3P22_sTerminator",
+      "@id": "part:L3S3P22",
       "@type": "sbol:Component",
       "cat:category": "terminator",
       "cat:curationStatus": "candidate",
       "cat:documented": false,
       "cat:host": "e_coli",
-      "cat:slug": "L3S3P22_sTerminator",
+      "cat:slug": "L3S3P22",
       "cat:sourceAccession": "GenBank:PX209999",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:23727987"
       },
-      "dcterms:title": "L3S3P22 sTerminator",
-      "rdfs:label": "L3S3P22 sTerminator",
+      "dcterms:title": "L3S3P22",
+      "rdfs:label": "L3S3P22",
       "rdfs:seeAlso": {
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/PX209999"
       },
-      "sbol:displayId": "L3S3P22_sTerminator",
+      "sbol:displayId": "L3S3P22",
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
       "sbol:hasSequence": {
-        "@id": "part:L3S3P22_sTerminator_sequence"
+        "@id": "part:L3S3P22_sequence"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000141"
@@ -28046,9 +28048,9 @@
       "skos:altLabel": "L3S3P22 sTerminator"
     },
     {
-      "@id": "part:L3S3P22_sTerminator_sequence",
+      "@id": "part:L3S3P22_sequence",
       "@type": "sbol:Sequence",
-      "sbol:displayId": "L3S3P22_sTerminator_sequence",
+      "sbol:displayId": "L3S3P22_sequence",
       "sbol:elements": "CCAATTATTGAAGGCCGCTAACGCGGCCTTTTTTTGTTTCTGGTCTCCC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
@@ -29205,14 +29207,16 @@
       },
       "skos:altLabel": [
         "LuxIA terminator",
-        "LuxIA Dual Terminator"
+        "LuxIA Dual Terminator",
+        "BBa_B0011",
+        "LuxICDABEG terminator"
       ]
     },
     {
       "@id": "part:LuxIA_terminator_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "LuxIA_terminator_sequence",
-      "sbol:elements": "ATACTAGAGAGAGAATATAAAAAGCCAGATTATTAATCCGGCTTTTTTATTATTT",
+      "sbol:elements": "AGAGAATATAAAAAGCCAGATTATTAATCCGGCTTTTTTATTATTT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -36098,12 +36102,9 @@
         }
       ],
       "cat:host": "e_coli",
-      "cat:regulatedBy": {
-        "@id": "part:lacI"
-      },
       "cat:slug": "PlacUV5",
       "cat:sourceAccession": "GenBank:FJ347161",
-      "dcterms:description": "PlacUV5 \u2014 the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele.",
+      "dcterms:description": "PlacUV5 \u2014 the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele. It holds no lac operator, so on its own LacI does not repress it.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1088926"
@@ -36127,17 +36128,8 @@
         },
         {
           "@id": "part:PlacUV5_feature_1"
-        },
-        {
-          "@id": "part:PlacUV5_regulated_region"
-        },
-        {
-          "@id": "part:PlacUV5_sub_lacI"
         }
       ],
-      "sbol:hasInteraction": {
-        "@id": "part:PlacUV5_interaction_lacI"
-      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -36291,50 +36283,6 @@
       "sbol:start": 25
     },
     {
-      "@id": "part:PlacUV5_interaction_lacI",
-      "@type": "sbol:Interaction",
-      "sbol:displayId": "PlacUV5_interaction_lacI",
-      "sbol:hasParticipation": [
-        {
-          "@id": "part:PlacUV5_interaction_lacI_p_agent"
-        },
-        {
-          "@id": "part:PlacUV5_interaction_lacI_p_target"
-        }
-      ],
-      "sbol:type": {
-        "@id": "https://identifiers.org/SBO:0000169"
-      }
-    },
-    {
-      "@id": "part:PlacUV5_interaction_lacI_p_agent",
-      "@type": "sbol:Participation",
-      "sbol:participant": {
-        "@id": "part:PlacUV5_sub_lacI"
-      },
-      "sbol:role": {
-        "@id": "https://identifiers.org/SBO:0000020"
-      }
-    },
-    {
-      "@id": "part:PlacUV5_interaction_lacI_p_target",
-      "@type": "sbol:Participation",
-      "sbol:participant": {
-        "@id": "part:PlacUV5_regulated_region"
-      },
-      "sbol:role": {
-        "@id": "https://identifiers.org/SBO:0000642"
-      }
-    },
-    {
-      "@id": "part:PlacUV5_regulated_region",
-      "@type": "sbol:SequenceFeature",
-      "sbol:displayId": "PlacUV5_regulated_region",
-      "sbol:role": {
-        "@id": "https://identifiers.org/SO:0000167"
-      }
-    },
-    {
       "@id": "part:PlacUV5_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "PlacUV5_sequence",
@@ -36344,14 +36292,6 @@
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
-      }
-    },
-    {
-      "@id": "part:PlacUV5_sub_lacI",
-      "@type": "sbol:SubComponent",
-      "sbol:displayId": "PlacUV5_sub_lacI",
-      "sbol:instanceOf": {
-        "@id": "part:lacI"
       }
     },
     {
@@ -64688,9 +64628,6 @@
       "cat:regulates": [
         {
           "@id": "part:Plac"
-        },
-        {
-          "@id": "part:PlacUV5"
         },
         {
           "@id": "part:Ptac"
