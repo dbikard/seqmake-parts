@@ -32,6 +32,7 @@ IUPAC_DNA = set("ACGTURYSWKMBDHVN")
 MAX_BP = 200_000
 
 _catalog = None
+_seqs: dict = {}
 _synonyms: dict[str, list[str]] = {}    # part slug -> its common names
 _cards: dict[str, dict] = {}            # part slug -> its facts (build_site.part_card)
 _stories: dict[str, dict] = {}          # part slug -> its sourced story
@@ -43,8 +44,12 @@ def init(catalog_dir: str, cards_json: str = "", stories_json: str = "") -> str:
     """Load the catalog once; ``cards_json`` is the bundle's per-part cards
     (names, synonyms), used for the downloaded GenBank. Returns JSON
     {n_parts, engine}."""
-    global _catalog, _synonyms, _cards, _stories
+    global _catalog, _synonyms, _cards, _stories, _seqs
     _catalog = load_catalog(catalog_dir)
+    # each part's sequence, to say which other parts share a piece
+    _seqs = {str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1]:
+             (f"{p.dna_seq}|{Seq(p.dna_seq).reverse_complement()}".upper() if p.dna_seq else "",
+              p.protein_seq or "") for p in _catalog}
     cards = json.loads(cards_json) if cards_json else {}
     _synonyms = {slug: c.get("synonyms", []) for slug, c in cards.items()}
     _cards = cards
@@ -308,7 +313,7 @@ def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
     own = rec.annotations.pop("own_features", [])
     annotate_from_library(rec, _catalog)
     rows = parts_table(rec)
-    found = I.insights(rec, own, _cards, _stories)
+    found = I.insights(rec, own, _cards, _stories, _seqs)
     n_ours = sum(f.type != "source" for f in rec.features)
     add_own_features(rec, found.pop("unmatched"))
     out = io.StringIO()

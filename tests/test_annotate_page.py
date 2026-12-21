@@ -329,3 +329,12 @@ def test_compiled_archives_are_deterministic_and_keep_the_modules():
     (b">only a name\n", "", "empty")])
 def test_unreadable_input_is_explained_not_a_crash(page, data, name, says):
     assert says in json.loads(page.annotate(data, name, True))["error"]
+
+
+@engine
+def test_a_piece_shared_by_relatives_says_so(page):
+    import insights as I
+    assert any("ori" in n for n in I.also_in("pUC_ori", 1, 400, page._cards, page._seqs))
+    fake = {"A": ("", "MKLVINGTLLKLVINGTLLKL"), "B": ("", "XXVINGTLLKLVINGTLLKLXX")}
+    assert I.also_in("A", 10, 63, {}, fake) == ["B"]
+    assert I.also_in("A", 1, 63, {}, fake) == []

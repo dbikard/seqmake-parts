@@ -102,7 +102,8 @@ def _pct(x: float) -> str:
 
 def _names(card: dict, fallback: str) -> str:
     """What a biologist calls it first, the catalog's precise name after it."""
-    name, common = card.get("name") or fallback, card.get("common")
+    name = card.get("name") or fallback
+    common = re.sub(r" \([^()]*\)$", "", card.get("common") or "")     # one bracket is enough
     return f"{common} ({name})" if common and _key(common) != _key(name) else name
 
 
@@ -112,7 +113,17 @@ def _join(items: list[str]) -> str:
 
 # ------------------------------------------------------------------ findings
 
-def pieces(rec, cards: dict) -> list[dict]:
+def also_in(slug: str, a: int, b: int, cards: dict, seqs: dict) -> list[str]:
+    """Names of the other parts that hold bases a-b (from 1) of this one: compared as
+    protein when the part is kept as one, else as DNA on either strand."""
+    dna, prot = seqs.get(slug, ("", ""))
+    key, i = (prot[(a - 1) // 3:b // 3], 1) if prot else (dna.split("|")[0][a - 1:b], 0)
+    if len(key) < 15:
+        return []
+    return sorted({_names(cards.get(k, {}), k) for k, v in seqs.items() if k != slug and key in v[i]})
+
+
+def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     """A piece of a part, where nothing whole explains the same bases."""
     n = len(rec.seq)
     parts = top_parts(rec)
@@ -154,6 +165,11 @@ def pieces(rec, cards: dict) -> list[dict]:
                 title = f"An extra piece of {name}"
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
                         "A complete copy is also on this plasmid.")
+            others = also_in(slug, a, b, cards, seqs)
+            if others:
+                text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
+                         if len(others) <= 3 else
+                         f" {len(others)} other parts have the same stretch, among them {_join(others[:2])}.")
         else:
             where = _join([f"{x:,}–{y:,}" for x, y in (bounds(g, n) for g in big[:4])])
             title = f"{len(big)} separate pieces of {name}"
@@ -471,13 +487,13 @@ def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
     return out
 
 
-def insights(rec, own: list, cards: dict, stories: dict) -> dict:
+def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
     check, unmatched = map_check(rec, own, cards)
     left = unexplained(rec, own)
     broken = broken_markers(rec, cards)
     taken = {f["slug"] for f in broken}
     finds = broken + repeats(rec, cards) + differences(rec, cards) \
-        + [p for p in pieces(rec, cards) if p["slug"] not in taken]
+        + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     finds.sort(key=lambda f: -f["score"])
     # main: warnings, then at most two of one kind, so the list stays varied.
     # Everything else is kept as minor, behind the page's "Show minor" switch.

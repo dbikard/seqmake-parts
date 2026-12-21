@@ -127,7 +127,8 @@
 
   const names = (slug, label) => {      // "T7 promoter" with the precise name after it
     const c = cards[slug] || {};
-    const common = c.common && c.common.toLowerCase() !== label.toLowerCase() ? c.common : "";
+    const short = (c.common || "").replace(/ \([^()]*\)$/, "");      // one bracket is enough
+    const common = short.toLowerCase() !== label.toLowerCase() ? short : "";
     return common ? `${esc(common)} <span class="alt">${esc(label)}</span>` : esc(label);
   };
   const link = (slug, html) => `<a href="${partUrl(slug)}" data-slug="${esc(slug)}">${html}</a>`;
