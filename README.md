@@ -2,8 +2,8 @@
 
 **What is on your plasmid?** [Paste a sequence](https://dbikard.github.io/seqmake-parts/annotate/)
 and get a map of its known parts, what is unusual about your copy, and where each
-part came from, with the papers. It runs in your browser: the sequence never leaves
-your computer.
+part came from, with the papers. It runs in your browser and the sequence stays on
+your computer, unless you click a BLAST link, which sends that stretch to NCBI.
 
 Behind it is an open knowledge base of standard biological parts, each traced to the
 public record its sequence comes from. Browse it at
