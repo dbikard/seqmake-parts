@@ -316,3 +316,16 @@ def test_compiled_archives_are_deterministic_and_keep_the_modules():
     out = compile_archive(buf.getvalue())
     assert out == compile_archive(buf.getvalue())
     assert sorted(zipfile.ZipFile(io.BytesIO(out)).namelist()) == ["m/__init__.pyc", "m/data.txt"]
+
+
+@engine
+@pytest.mark.parametrize("data, name, says", [
+    (b"LOCUS       x   100 bp    DNA     circular SYN 01-JAN-2026\nFEATURES             Location/Qualifiers\n", "x.gb", "GenBank"),
+    (bytes(range(256)) * 9, "x.txt", "not a sequence file"),
+    (b"PK\x03\x04junk", "x.docx", "not a sequence file"),
+    (b"\t\x00\x00\x00\x0eSnapGenejunk", "x.dna", "SnapGene"),
+    (b">p\nMKLVFFAEDVGSNKGAIIGLMVGGVVIATVIVITLVMLKKK", "", "protein"),
+    (b"hello there, world!", "", "Not a DNA sequence"),
+    (b">only a name\n", "", "empty")])
+def test_unreadable_input_is_explained_not_a_crash(page, data, name, says):
+    assert says in json.loads(page.annotate(data, name, True))["error"]

@@ -17,7 +17,7 @@ import json
 import re
 
 from Bio import SeqIO
-from Bio.Seq import Seq
+from Bio.Seq import Seq, UndefinedSequenceError
 from Bio.SeqFeature import CompoundLocation
 from Bio.SeqRecord import SeqRecord
 
@@ -79,12 +79,20 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
         try:
             rec = SeqIO.read(io.BytesIO(data), "snapgene")
         except Exception as e:  # noqa: BLE001 - reported to the visitor
-            raise InputError(f"Could not read this SnapGene file: {e}") from e
+            raise InputError("This does not look like a complete SnapGene file. In SnapGene, "
+                             "File > Export as GenBank gives one this page can read.") from e
         return _fresh(rec, name, notes), notes, True
+    if data[:4] in (b"PK\x03\x04", b"%PDF") or data[:3] == b"ABI" or b"\x00" in data[:4000]:
+        raise InputError("This is not a sequence file this page can read. It takes GenBank, FASTA, "
+                         "SnapGene (.dna) and plain text.")
     text = data.decode("utf-8", errors="replace").lstrip("﻿")
     stripped = text.lstrip()
     if stripped.startswith("LOCUS"):
-        recs = list(SeqIO.parse(io.StringIO(stripped), "genbank"))
+        try:
+            recs = list(SeqIO.parse(io.StringIO(stripped), "genbank"))
+        except Exception as e:  # noqa: BLE001 - reported to the visitor
+            why = str(e).split("\n")[0][:90]
+            raise InputError(f"This GenBank file could not be read ({why}). Is it cut short?") from e
         if not recs:
             raise InputError("No GenBank record found.")
         if len(recs) > 1:
@@ -103,11 +111,17 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
 
 
 def _fresh(rec: SeqRecord, name: str, notes: list[str]) -> SeqRecord:
-    seq = str(rec.seq).upper().replace("U", "T")
+    try:
+        seq = str(rec.seq).upper().replace("U", "T")
+    except UndefinedSequenceError as e:
+        raise InputError("This GenBank file has no sequence in it (it may be cut short, or "
+                         "saved without its bases).") from e
     if not seq:
         raise InputError("The sequence is empty.")
     bad = sorted(set(seq) - IUPAC_DNA)
     if bad:
+        if set(seq) <= set("ACDEFGHIKLMNPQRSTVWXY*"):
+            raise InputError("This looks like a protein sequence. The page annotates DNA.")
         raise InputError("Not a DNA sequence: unexpected characters "
                          + ", ".join(repr(c) for c in bad[:8]) + ".")
     if len(seq) > MAX_BP:

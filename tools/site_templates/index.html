@@ -142,7 +142,10 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
 /* ============================================================= LAYOUT */
 .shell{max-width:var(--maxw);margin:0 auto;padding:30px 26px 90px;
   display:grid;grid-template-columns:248px 1fr;gap:34px;align-items:start;position:relative;z-index:2}
-@media(max-width:920px){.shell{grid-template-columns:1fr}.rail{position:static!important}}
+.railbtn{display:none}.cgrid>*,.shell>*{min-width:0}.cpanel .cmd{overflow-x:auto}
+@media(max-width:920px){.shell{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rail{position:static!important;max-height:none!important;display:none!important}.rail.open{display:block!important}
+  .railbtn{display:block;justify-self:start;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer}}
 @media(max-width:760px){
   .masthead .row{gap:10px;padding:11px 16px}
   .masthead .navlink{display:none}
@@ -535,6 +538,7 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 <!-- ============ MAIN ============ -->
 <div class="shell" id="catalog">
   <!-- facet rail -->
+  <button class="railbtn" id="railBtn" aria-expanded="false" aria-controls="rail">Filters</button>
   <aside class="rail" id="rail">
     <div class="facetgroup">
       <h2>Browse by category</h2>
@@ -1067,6 +1071,10 @@ document.addEventListener("click",e=>{
   }
 });
 document.getElementById("openPalette").onclick=openPalette;
+document.getElementById("railBtn").onclick=e=>{
+  const open=document.querySelector(".rail").classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded",open);e.currentTarget.textContent=open?"Hide filters":"Filters";
+};
 scrim.onclick=closePalette;
 // copy-to-clipboard for contribute commands
 document.addEventListener("click",e=>{

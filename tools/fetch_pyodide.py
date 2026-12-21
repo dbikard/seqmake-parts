@@ -175,8 +175,8 @@ def main() -> None:
         entry = lock["packages"][n]
         data = _fetch(PACKAGE_BASE + entry["file_name"], entry["sha256"], entry["file_name"])
         data = compile_archive(data)
-        # The lock file carries the hash Pyodide checks; the file name carries the
-        # content's, so a cached copy of an earlier build is never used for it.
+        # The lock file carries the hash Pyodide checks. The page's own cache is
+        # renamed at every build (sw.js), so it never mixes files of two builds.
         digest = hashlib.sha256(data).hexdigest()
         (out / entry["file_name"]).write_bytes(data)
         entry["sha256"] = digest

@@ -52,7 +52,7 @@
       } else if (m.type === "error") {
         busy = false; refresh();
         say(m.boot ? m.text + " Check your connection and reload the page."
-                   : "Something went wrong while annotating: " + m.text, true);
+                   : "The annotation stopped on an unexpected problem. This is our fault, not your file’s: please use “Tell us” below. (" + m.text.trim().split("\n").pop().slice(0, 200) + ")", true);
       }
     };
     worker.onerror = () => { busy = false; refresh(); say("The annotation engine could not start. Try reloading the page, or another browser.", true); };
@@ -248,8 +248,13 @@
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join("");
     $("rnotes").hidden = !r.notes.length;
     strip(r); findings(x.findings); stories(x.stories); fileCheck(x.map_check); gaps(x.unexplained); partsTable(r.parts);
-    window.SeqmakePartView.mount($("view"), r.molecule,
-      { height: window.innerWidth < 620 ? 460 : 560, panels: ["features", "map", "sequence"], selectMain: false,
+    // the map draws no narrower than this: on a phone, draw it at that size and shrink it
+    const view = $("view"), room = view.parentElement.clientWidth, need = 520;
+    const k = room < need ? room / need : 1;
+    view.style.cssText = k < 1 ? `width:${need}px;transform:scale(${k});transform-origin:0 0;margin-bottom:${-(1 - k) * 500}px` : "";
+    window.SeqmakePartView.mount(view, r.molecule,
+      { height: k < 1 ? 500 : 560,
+        panels: k < 1 ? ["map"] : ["features", "map", "sequence"], selectMain: false,
         restrictionSites: r.restriction_sites });
     if (dlUrl) URL.revokeObjectURL(dlUrl);
     dlUrl = URL.createObjectURL(new Blob([r.genbank], { type: "text/plain" }));
