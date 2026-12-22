@@ -63,6 +63,7 @@ collection:conjugation-tags a sbol:Collection ;
     sbol:displayId "conjugation-tags" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:member part:AviTag,
+        part:BirA_substrate_peptide,
         part:LPETG_tag,
         part:SNAPf,
         part:SnoopCatcher,
@@ -142,6 +143,8 @@ collection:phage-att-sites a sbol:Collection ;
         part:lambda_attP,
         part:phi80_attB,
         part:phi80_attP,
+        part:phiBT1_attB,
+        part:phiBT1_attP,
         part:phiC31_attB,
         part:phiC31_attB_285bp,
         part:phiC31_attB_70bp,
@@ -2065,6 +2068,32 @@ part:CEN6-ARS209 a sbol:Component ;
     cat:host "s_cerevisiae" ;
     cat:slug "CEN6-ARS209" ;
     cat:sourceAccession "GenBank:U03439" .
+
+part:CEN8 a sbol:Component ;
+    rdfs:label "CEN8" ;
+    dcterms:description "Centromere of yeast chromosome VIII, with the neighbouring stretch it needs to work well on a plasmid. With the core centromere alone, the plasmid was lost much more often. As a plasmid part it is described by one lab so far." ;
+    dcterms:references pubmed:38020969 ;
+    dcterms:title "CEN8" ;
+    sbol:displayId "CEN8" ;
+    sbol:hasFeature part:CEN8_feature_0,
+        part:CEN8_feature_1,
+        part:CEN8_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CEN8_sequence ;
+    sbol:role so:0000577 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/OR664390> ;
+    skos:altLabel "S. cerevisiae CEN8",
+        "centromere 8",
+        "yeast CEN8" ;
+    cat:category "origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:CEN8_claim_flank_needed,
+        part:CEN8_claim_flank_rescues ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "CEN8" ;
+    cat:sourceAccession "GenBank:OR664390" .
 
 part:CFP a sbol:Component ;
     rdfs:label "CFP" ;
@@ -19111,6 +19140,35 @@ part:sgRNA_scaffold_F_E a sbol:Component ;
     cat:slug "sgRNA_scaffold_F_E" ;
     cat:sourceAccession "GenBank:MF375491" .
 
+part:sgRNA_scaffold_MS2_SAM a sbol:Component ;
+    rdfs:label "sgRNA scaffold (MS2, SAM)" ;
+    dcterms:description "Guide RNA scaffold for S. pyogenes Cas9 with two MS2 hairpins, used to switch genes on. The hairpins recruit activators fused to the MS2 coat protein, such as MS2-p65-HSF1, to dCas9. Supply the fusion protein separately." ;
+    dcterms:references pubmed:25494202 ;
+    dcterms:title "sgRNA scaffold (MS2, SAM)" ;
+    sbol:displayId "sgRNA_scaffold_MS2_SAM" ;
+    sbol:hasFeature part:sgRNA_scaffold_MS2_SAM_feature_0,
+        part:sgRNA_scaffold_MS2_SAM_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:sgRNA_scaffold_MS2_SAM_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MN811118> ;
+    skos:altLabel "MS2 sgRNA scaffold",
+        "SAM sgRNA scaffold",
+        "gRNA2.0 scaffold",
+        "sgRNA 2.0",
+        "sgRNA(MS2)",
+        "sgRNA2.0" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:sgRNA_scaffold_MS2_SAM_claim_additive,
+        part:sgRNA_scaffold_MS2_SAM_claim_best_combination ;
+    cat:host "mammalian",
+        "plants" ;
+    cat:slug "sgRNA_scaffold_MS2_SAM" ;
+    cat:sourceAccession "GenBank:MN811118" .
+
 part:sopA a sbol:Component ;
     rdfs:label "sopA" ;
     dcterms:description "One of the two proteins that share out F and mini-F plasmids between daughter cells, so that these low-copy plasmids are not lost. It is the ATPase of the pair, and it needs SopB and the DNA site sopC." ;
@@ -20037,6 +20095,32 @@ part:zebrafish_U6a_promoter a sbol:Component ;
     cat:hasFunctionalClaim part:zebrafish_U6a_promoter_claim_multiplex ;
     cat:host "zebrafish" ;
     cat:slug "zebrafish_U6a_promoter" .
+
+part:zebrafish_ubi_promoter a sbol:Component ;
+    rdfs:label "ubi promoter (zebrafish)" ;
+    dcterms:description "Promoter of a zebrafish ubiquitin gene, used to express a transgene throughout the fish, at all stages from embryo to adult. It includes the gene's first intron, so place your coding sequence right after it." ;
+    dcterms:references pubmed:21138979 ;
+    dcterms:title "ubi promoter (zebrafish)" ;
+    sbol:displayId "zebrafish_ubi_promoter" ;
+    sbol:hasFeature part:zebrafish_ubi_promoter_feature_0,
+        part:zebrafish_ubi_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:zebrafish_ubi_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/OL604235> ;
+    skos:altLabel "ubb promoter (zebrafish)",
+        "ubiquitin promoter (zebrafish)",
+        "zebrafish ubi promoter",
+        "zebrafish ubiquitin promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:zebrafish_ubi_promoter_claim_blood,
+        part:zebrafish_ubi_promoter_claim_ubiquitous ;
+    cat:host "zebrafish" ;
+    cat:slug "zebrafish_ubi_promoter" ;
+    cat:sourceAccession "GenBank:OL604235" .
 
 part:13xMyc_sequence a sbol:Sequence ;
     sbol:displayId "13xMyc_sequence" ;
@@ -23356,6 +23440,79 @@ part:BioID_feature_0_range a sbol:Range ;
     sbol:sequence part:BioID_sequence ;
     sbol:start 118 .
 
+part:BirA_substrate_peptide a sbol:Component ;
+    rdfs:label "BirA substrate peptide" ;
+    dcterms:description "Short tag to which the enzyme BirA attaches a single biotin. It is used on MHC proteins to make tetramers: once biotinylated, they assemble on streptavidin. It does the same job as the AviTag with a different sequence." ;
+    dcterms:references pubmed:33606986,
+        pubmed:33990005,
+        pubmed:7764094 ;
+    dcterms:title "BirA substrate peptide" ;
+    sbol:displayId "BirA_substrate_peptide" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:BirA_substrate_peptide_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "BSP",
+        "BSP tag",
+        "BirA substrate peptide tag",
+        "LHHILDAQKMVWNHR" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:BirA_substrate_peptide_claim_in_vitro,
+        part:BirA_substrate_peptide_claim_tetramers ;
+    cat:host "any" ;
+    cat:slug "BirA_substrate_peptide" ;
+    cat:sourceAccession "PDB:2VJ3" .
+
+part:BirA_substrate_peptide_claim_in_vitro a cat:FunctionalClaim ;
+    rdfs:label "Human IL-12 and IL-23 carrying the tag on their shared p40 subunit were purified and then biotinylated in vitro." ;
+    dcterms:references pubmed:33606986 ;
+    prov:wasDerivedFrom pubmed:33606986 ;
+    prov:wasGeneratedBy part:BirA_substrate_peptide_claim_in_vitro_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"proteins\": [\"IL-12\", \"IL-23\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Heterodimeric IL-12 and IL-23 were purified by Ni-NTA and biotinylated in vitro" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "methods" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "shows it works on other secreted proteins" .
+
+part:BirA_substrate_peptide_claim_in_vitro_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:BirA_substrate_peptide_claim_tetramers a cat:FunctionalClaim ;
+    rdfs:label "HLA-A2 with this tag at the end of its heavy chain was biotinylated and assembled into tetramers on streptavidin." ;
+    dcterms:references pubmed:33990005 ;
+    prov:wasDerivedFrom pubmed:33990005 ;
+    prov:wasGeneratedBy part:BirA_substrate_peptide_claim_tetramers_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"partner\": \"streptavidin\", \"use\": \"peptide-MHC tetramers\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Monomeric peptide/HLA-A2 complexes with the heavy chain bearing a C-terminal BSP tag (LHHILDAQKMVWNHR) were generated and purified as described above. After purification, peptide/MHC was biotinylated" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "methods" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the main use of the tag" .
+
+part:BirA_substrate_peptide_claim_tetramers_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:BirA_substrate_peptide_sequence a sbol:Sequence ;
+    sbol:displayId "BirA_substrate_peptide_sequence" ;
+    sbol:elements "LHHILDAQKMVWNHR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:BlastR_claim_function a cat:FunctionalClaim ;
     rdfs:label "Confers blasticidin S resistance (blasticidin-S deaminase)." ;
     dcterms:references pubmed:8159161 ;
@@ -24349,6 +24506,84 @@ part:CEN6-ARS209_sequence a sbol:Sequence ;
     sbol:elements "CTTTTCATCACGTGCTATAAAAATAATTATAATTTAAATTTTTTAATATAAATATATAAATTAAAAATAGAAAGTAAAAAAAGAAATTAAAGAAAAAATAGTTTTTGTTTTCCGAAGATGTAAAAGACTCTAGGGGGATCGCCAACAAATACTACCTTTTATCTTGCTCTTCCTGCTCTCAGGTATTAATGCCGAATTGTTTCATCTTGTCTGTGTAGAAGACCACACACGAAAATCCTGTGATTTTACATTTTACTTATCGTTAATCGAATGTATATCTATTTAATCTGCTTTTCTTGTCTAATAAATATATATGTAAAGTACGCTTTTTGTTGAAATTTTTTAAACCTTTGTTTATTTTTTTTTCTTCATTCCGTAACTCTTCTACCTTCTTTATTTACTTTCTAAAATCCAAATACAAAACATAAAAATAAATAAACACAGAGTAAATTCCCAAATTATTCCATCATTAAAAGATACGAGGCGCGTGTAAGTTACAGGCAAGCGATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CEN8_claim_flank_needed a cat:FunctionalClaim ;
+    rdfs:label "A yeast minichromosome with only the 118 bp core CEN8 was kept far less often than the original (9% against 70% red colony area)." ;
+    dcterms:references pubmed:38020969 ;
+    prov:wasDerivedFrom pubmed:38020969 ;
+    prov:wasGeneratedBy part:CEN8_claim_flank_needed_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"assay\": \"red/white colony sectoring, ade2 ade3 yeast\", \"core_only_red_area_percent\": 9, \"original_red_area_percent\": 70}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Compared to the original construct in which 70% of the total colony area is red, only 9% of the total colony area is red in yeast harboring the minimal 118-bp CEN8 construct" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells the user not to trim the centromere to its core" .
+
+part:CEN8_claim_flank_needed_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CEN8_claim_flank_rescues a cat:FunctionalClaim ;
+    rdfs:label "Adding about 500 bp of the chromosome next to element III largely restored the stability of the minichromosome." ;
+    dcterms:references pubmed:38020969 ;
+    prov:wasDerivedFrom pubmed:38020969 ;
+    prov:wasGeneratedBy part:CEN8_claim_flank_rescues_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"flank_bp\": 500, \"side\": \"CDEIII\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "indicating that 500 bp of CDEIII-proximal pericentromeric sequence is sufficient to substantially increase minichromosome stability" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason for the length of the part" .
+
+part:CEN8_claim_flank_rescues_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CEN8_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "CDEI" ;
+    sbol:displayId "CEN8_feature_0" ;
+    sbol:hasLocation part:CEN8_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:CEN8_feature_0_range a sbol:Range ;
+    sbol:end 10 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CEN8_sequence ;
+    sbol:start 1 .
+
+part:CEN8_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "CDEII" ;
+    sbol:displayId "CEN8_feature_1" ;
+    sbol:hasLocation part:CEN8_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:CEN8_feature_1_range a sbol:Range ;
+    sbol:end 93 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CEN8_sequence ;
+    sbol:start 11 .
+
+part:CEN8_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "CDEIII" ;
+    sbol:displayId "CEN8_feature_2" ;
+    sbol:hasLocation part:CEN8_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:CEN8_feature_2_range a sbol:Range ;
+    sbol:end 118 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:CEN8_sequence ;
+    sbol:start 94 .
 
 part:CFP_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Y66W" ;
@@ -34182,19 +34417,19 @@ part:HRV3C_site_claim_function_provenance a prov:Activity ;
     cat:method "ai-extraction" .
 
 part:HRV3C_site_claim_gp_scar__v2 a cat:FunctionalClaim ;
-    rdfs:label "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein; an engineered protease variant, C3, accepts any of the 20 amino acids at P1', so the Gly can be avoided" ;
-    dcterms:references pubmed:38521339 ;
-    prov:wasDerivedFrom pubmed:38521339 ;
+    rdfs:label "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein. An engineered protease variant, C3, accepts other residues than Gly at P1', but cuts less well before charged or aromatic ones" ;
+    dcterms:references <https://doi.org/10.1101/2024.01.05.574269> ;
+    prov:wasDerivedFrom <https://doi.org/10.1101/2024.01.05.574269> ;
     prov:wasGeneratedBy part:HRV3C_site_claim_gp_scar__v2_provenance ;
     cat:analysisStatus "verified" ;
     cat:claimType "caveat" ;
-    cat:claimValue "{\"alternative\": \"engineered C3 variant with broad P1' specificity\", \"scar\": \"GP\"}" ;
+    cat:claimValue "{\"alternative\": \"engineered C3 variant with broad P1' specificity\", \"limit\": \"lower activity with charged or aromatic residues at P1'\", \"scar\": \"GP\"}" ;
     cat:confidence "high" ;
     cat:crossChecked true ;
     cat:lastChecked "2026-12-22"^^xsd:date ;
-    cat:sourceQuote "an extra residue of Gly would remain at the N terminus of the recombinant target protein after cleavage with HRV 3CP ... a C3 variant was obtained, exhibiting a broad substrate P1' specificity to recognize 20 different amino acids" ;
+    cat:sourceQuote "C3 variant could recognize most of the residues at P1’ site, but presented lower activities against residues with charged or aromatic side chains" ;
     cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" ;
+    cat:sourceSection "results 3.4 (bioRxiv preprint of PMID 38521339)" ;
     cat:usefulness "high" ;
     cat:usefulnessRationale "the scar must be planned for" .
 
@@ -34226,19 +34461,19 @@ part:HRV3C_site_claim_high_specificity_provenance a prov:Activity ;
     cat:method "ai-extraction" .
 
 part:HRV3C_site_claim_low_temperature_activity__v2 a cat:FunctionalClaim ;
-    rdfs:label "HRV 3C protease is active at low temperature: the NT*-HRV3CP construct cleaves affinity tags at 4 °C in minutes" ;
+    rdfs:label "HRV 3C protease works at 4 °C: the NT*-HRV3CP construct removed 97% of a His tag in 15 minutes at an equimolar ratio, and in 3 hours with 100 times less protease" ;
     dcterms:references pubmed:33166527 ;
     prov:wasDerivedFrom pubmed:33166527 ;
     prov:wasGeneratedBy part:HRV3C_site_claim_low_temperature_activity__v2_provenance ;
     cat:analysisStatus "verified" ;
     cat:claimType "conditions" ;
-    cat:claimValue "{\"working_temperature\": \"4 \\u00b0C\"}" ;
-    cat:confidence "medium" ;
+    cat:claimValue "{\"cleavage\": {\"1:0.001\": \"87% in 16 h\", \"1:0.01\": \"97% in 3 h\", \"1:0.1\": \"98% in 1 h\", \"1:1\": \"97% in 15 min\"}, \"ratio\": \"substrate:protease, molar\", \"substrate\": \"20 \\u00b5M His-tagged RFP\", \"working_temperature\": \"4 \\u00b0C\"}" ;
+    cat:confidence "high" ;
     cat:crossChecked true ;
     cat:lastChecked "2026-12-22"^^xsd:date ;
-    cat:sourceQuote "NT*-HRV3CP cleaves affinity tags at 4 °C in minutes" ;
+    cat:sourceQuote "At equimolar ratio, 97% of his-RFP was cleaved after 15 minutes (Fig. 4b) and cleavage was complete after 1 h. At the molar ratio 1:0.1, 98% of his-RFP was cleaved after 1 h. At the molar ratio 1:0.01, 3 h were required to achieve 97% cleavage. At a molar ratio of 1:0.001, 87% cleavage was achieved after 16 h incubation." ;
     cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "results and discussion; optimized protease construct for rapid tag cleavage" ;
+    cat:sourceSection "results" ;
     cat:usefulness "high" ;
     cat:usefulnessRationale "sets the cleavage temperature" .
 
@@ -47944,19 +48179,19 @@ part:TEV_site_claim_function_provenance a prov:Activity ;
     cat:method "ai-extraction" .
 
 part:TEV_site_claim_p1prime_specificity a cat:FunctionalClaim ;
-    rdfs:label "Many side chains can be accommodated at the P1' position of a TEV protease site with little impact on the efficiency of processing" ;
+    rdfs:label "TEV protease accepts many residues at P1': Ser, Ala and Gly are cut best, then Met. Arg, Ile and Val are cut poorly, and a site with Pro is not cut at all." ;
     dcterms:references pubmed:12074568 ;
     prov:wasDerivedFrom pubmed:12074568 ;
     prov:wasGeneratedBy part:TEV_site_claim_p1prime_specificity_provenance ;
     cat:analysisStatus "verified" ;
     cat:claimType "recognition_specificity" ;
-    cat:claimValue "{\"position\": \"P1'\"}" ;
-    cat:confidence "medium" ;
+    cat:claimValue "{\"best\": [\"Ser\", \"Ala\", \"Gly\"], \"kcat_over_Km_mM-1_s-1\": {\"Ala\": 3.01, \"Gly\": 3.08, \"Met\": 2.37, \"Ser\": 4.51}, \"not_cleaved\": [\"Pro\"], \"poor\": [\"Arg\", \"Ile\", \"Val\"], \"position\": \"P1'\"}" ;
+    cat:confidence "high" ;
     cat:crossChecked true ;
     cat:lastChecked "2026-12-22"^^xsd:date ;
-    cat:sourceQuote "The results indicate that many side-chains can be accommodated in the P1' position of a TEV protease recognition site with little impact on the efficiency of processing." ;
+    cat:sourceQuote "except for the fusion protein with Pro in the P1' position, even the least efficient substrates for TEV protease (the Arg, Ile, and Val variants) were processed to a considerable extent (>50%) after only 3.5 h at an enzyme to substrate ratio of 1:2 [...] The most efficient substrates tended to be those with the shortest side chains (e.g., Ser, Ala, and Gly)" ;
     cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" ;
+    cat:sourceSection "results; discussion; Table 1" ;
     cat:usefulness "high" ;
     cat:usefulnessRationale "choice of P1' residue sets the residue left on the product" .
 
@@ -62546,6 +62781,237 @@ part:phi80_attP_feature_3_range a sbol:Range ;
     sbol:sequence part:phi80_attP_sequence ;
     sbol:start 306 .
 
+part:phiBT1_attB a sbol:Component ;
+    rdfs:label "phiBT1 attB" ;
+    dcterms:description "The bacterial half of the phiBT1 integration system, from the Streptomyces chromosome, in its shortest efficient form. Place it where you want DNA to be inserted: the phiBT1 integrase recombines it with phiBT1 attP and needs no other protein." ;
+    dcterms:references pubmed:12923110,
+        pubmed:18689469,
+        pubmed:23409083,
+        pubmed:24139482,
+        pubmed:29740520 ;
+    dcterms:title "phiBT1 attB" ;
+    sbol:displayId "phiBT1_attB" ;
+    sbol:hasFeature part:phiBT1_attB_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:phiBT1_attB_sequence ;
+    sbol:role so:0000943 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/PX209995> ;
+    skos:altLabel "phi-BT1 attB",
+        "phiBT1_attB" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:phiBT1_attB_claim_excision,
+        part:phiBT1_attB_claim_mechanism,
+        part:phiBT1_attB_claim_minimal_site ;
+    cat:host "any" ;
+    cat:slug "phiBT1_attB" ;
+    cat:sourceAccession "GenBank:PX209995" .
+
+part:phiBT1_attB_claim_excision a cat:FunctionalClaim ;
+    rdfs:label "The integrase alone also recombines attL with attR in vitro, at a low but significant frequency." ;
+    dcterms:references pubmed:18689469 ;
+    prov:wasDerivedFrom pubmed:18689469 ;
+    prov:wasGeneratedBy part:phiBT1_attB_claim_excision_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"level\": \"low\", \"reaction\": \"attL x attR\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "a low but significant frequency of excision recombination between attL and attR is observed in the presence of the φBT1 integrase alone" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "a caveat on how permanent the integration is" .
+
+part:phiBT1_attB_claim_excision_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:phiBT1_attB_claim_mechanism a cat:FunctionalClaim ;
+    rdfs:label "In vitro, the phiBT1 integrase recombines attP with attB without supercoiling or cofactors." ;
+    dcterms:references pubmed:18689469 ;
+    prov:wasDerivedFrom pubmed:18689469 ;
+    prov:wasGeneratedBy part:phiBT1_attB_claim_mechanism_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"cofactors\": \"none\", \"reaction\": \"attP x attB -> attL + attR\", \"recombinase\": \"phiBT1 integrase\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "this integrase has efficient integration activity with substrate DNAs containing attB and attP sites, independent of DNA supercoiling or cofactors" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells the user the integrase is all that is needed" .
+
+part:phiBT1_attB_claim_mechanism_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:phiBT1_attB_claim_minimal_site a cat:FunctionalClaim ;
+    rdfs:label "In vitro, efficient integration by the phiBT1 integrase needs an attB of at least 36 bp and an attP of at least 48 bp." ;
+    dcterms:references pubmed:18689469 ;
+    prov:wasDerivedFrom pubmed:18689469 ;
+    prov:wasGeneratedBy part:phiBT1_attB_claim_minimal_site_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"assay\": \"in vitro recombination\", \"minimal_attB_bp\": 36, \"minimal_attP_bp\": 48}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "for efficient integration, the minimal sizes of attB and attP are 36 bp and 48 bp, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "shows how far the site can be trimmed" .
+
+part:phiBT1_attB_claim_minimal_site_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:phiBT1_attB_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:29740520 ;
+    dcterms:title "common core" ;
+    sbol:displayId "phiBT1_attB_feature_0" ;
+    sbol:hasLocation part:phiBT1_attB_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:phiBT1_attB_feature_0_range a sbol:Range ;
+    sbol:end 25 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:phiBT1_attB_sequence ;
+    sbol:start 17 .
+
+part:phiBT1_attP a sbol:Component ;
+    rdfs:label "phiBT1 attP" ;
+    dcterms:description "The phage half of the phiBT1 integration system, in its shortest efficient form. It is carried on vectors that integrate into the Streptomyces chromosome, where the phiBT1 integrase recombines it with phiBT1 attB. These can be combined with phiC31 vectors, which use a different site." ;
+    dcterms:references pubmed:12923110,
+        pubmed:18689469,
+        pubmed:23409083,
+        pubmed:24139482,
+        pubmed:29740520 ;
+    dcterms:title "phiBT1 attP" ;
+    sbol:displayId "phiBT1_attP" ;
+    sbol:hasFeature part:phiBT1_attP_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:phiBT1_attP_sequence ;
+    sbol:role so:0000942 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AJ550940> ;
+    skos:altLabel "phi-BT1 attP",
+        "phiBT1 attachment site",
+        "phiBT1_attP" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:phiBT1_attP_claim_excision,
+        part:phiBT1_attP_claim_host_range,
+        part:phiBT1_attP_claim_mechanism,
+        part:phiBT1_attP_claim_minimal_site ;
+    cat:host "any" ;
+    cat:slug "phiBT1_attP" ;
+    cat:sourceAccession "GenBank:AJ550940" .
+
+part:phiBT1_attP_claim_excision a cat:FunctionalClaim ;
+    rdfs:label "The integrase alone also recombines attL with attR in vitro, at a low but significant frequency." ;
+    dcterms:references pubmed:18689469 ;
+    prov:wasDerivedFrom pubmed:18689469 ;
+    prov:wasGeneratedBy part:phiBT1_attP_claim_excision_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"level\": \"low\", \"reaction\": \"attL x attR\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "a low but significant frequency of excision recombination between attL and attR is observed in the presence of the φBT1 integrase alone" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "a caveat on how permanent the integration is" .
+
+part:phiBT1_attP_claim_excision_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:phiBT1_attP_claim_host_range a cat:FunctionalClaim ;
+    rdfs:label "Integration vectors built on the phiBT1 integrase have a broad host range and are fully compatible with phiC31 attP-int vectors." ;
+    dcterms:references pubmed:12923110 ;
+    prov:wasDerivedFrom pubmed:12923110 ;
+    prov:wasGeneratedBy part:phiBT1_attP_claim_host_range_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"compatible_with\": \"phiC31 attP-int vectors\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Integration vectors based on phiBT1 integrase were shown to have a broad host range and are fully compatible with those based on the phiC31 attP-int locus." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "lets the user combine it with phiC31 vectors" .
+
+part:phiBT1_attP_claim_host_range_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:phiBT1_attP_claim_mechanism a cat:FunctionalClaim ;
+    rdfs:label "In vitro, the phiBT1 integrase recombines attP with attB without supercoiling or cofactors." ;
+    dcterms:references pubmed:18689469 ;
+    prov:wasDerivedFrom pubmed:18689469 ;
+    prov:wasGeneratedBy part:phiBT1_attP_claim_mechanism_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"cofactors\": \"none\", \"reaction\": \"attP x attB -> attL + attR\", \"recombinase\": \"phiBT1 integrase\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "this integrase has efficient integration activity with substrate DNAs containing attB and attP sites, independent of DNA supercoiling or cofactors" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells the user the integrase is all that is needed" .
+
+part:phiBT1_attP_claim_mechanism_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:phiBT1_attP_claim_minimal_site a cat:FunctionalClaim ;
+    rdfs:label "In vitro, efficient integration by the phiBT1 integrase needs an attB of at least 36 bp and an attP of at least 48 bp." ;
+    dcterms:references pubmed:18689469 ;
+    prov:wasDerivedFrom pubmed:18689469 ;
+    prov:wasGeneratedBy part:phiBT1_attP_claim_minimal_site_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"assay\": \"in vitro recombination\", \"minimal_attB_bp\": 36, \"minimal_attP_bp\": 48}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "for efficient integration, the minimal sizes of attB and attP are 36 bp and 48 bp, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "shows how far the site can be trimmed" .
+
+part:phiBT1_attP_claim_minimal_site_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:phiBT1_attP_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:29740520 ;
+    dcterms:title "common core" ;
+    sbol:displayId "phiBT1_attP_feature_0" ;
+    sbol:hasLocation part:phiBT1_attP_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:phiBT1_attP_feature_0_range a sbol:Range ;
+    sbol:end 31 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:phiBT1_attP_sequence ;
+    sbol:start 23 .
+
 part:phiC31_attB a sbol:Component ;
     rdfs:label "phiC31 attB" ;
     dcterms:description "Shortest form of the phiC31 attB site, from the Streptomyces chromosome. The phiC31 integrase recombines it with phiC31 attP in one direction only, and needs no other protein. Longer versions of 70 and 285 bp are found on many vectors." ;
@@ -64716,6 +65182,72 @@ part:sgRNA_scaffold_F_E_feature_3_range a sbol:Range ;
     sbol:sequence part:sgRNA_scaffold_F_E_sequence ;
     sbol:start 36 .
 
+part:sgRNA_scaffold_MS2_SAM_claim_additive a cat:FunctionalClaim ;
+    rdfs:label "With MS2-VP64, hairpins at both positions raised Neurog2 activation 12-fold over a dCas9-VP64 fusion with a plain guide." ;
+    dcterms:references pubmed:25494202 ;
+    prov:wasDerivedFrom pubmed:25494202 ;
+    prov:wasGeneratedBy part:sgRNA_scaffold_MS2_SAM_claim_additive_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"activator\": \"MS2-VP64\", \"fold\": 12, \"gene\": \"Neurog2\", \"over\": \"dCas9-VP64 with the unmodified sgRNA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Recruitment of VP64 to both positions (sgRNA 2.0) resulted in an additive effect, leading to 12-fold increase over dCas9-VP64 (sgRNA 1.0)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows what the hairpins bring" .
+
+part:sgRNA_scaffold_MS2_SAM_claim_additive_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:sgRNA_scaffold_MS2_SAM_claim_best_combination a cat:FunctionalClaim ;
+    rdfs:label "The strongest activation system in the study combined this scaffold with dCas9-VP64 and MS2-p65-HSF1." ;
+    dcterms:references pubmed:25494202 ;
+    prov:wasDerivedFrom pubmed:25494202 ;
+    prov:wasGeneratedBy part:sgRNA_scaffold_MS2_SAM_claim_best_combination_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"partners\": [\"dCas9-VP64\", \"MS2-p65-HSF1\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the combination of sgRNA 2.0, NLS-dCas9-VP64, and MS2-p65-HSF1 comprises the most effective transcription activation system" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the proteins to co-express" .
+
+part:sgRNA_scaffold_MS2_SAM_claim_best_combination_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:sgRNA_scaffold_MS2_SAM_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "MS2 stem loop" ;
+    sbol:displayId "sgRNA_scaffold_MS2_SAM_feature_0" ;
+    sbol:hasLocation part:sgRNA_scaffold_MS2_SAM_feature_0_range ;
+    sbol:role so:0000313 .
+
+part:sgRNA_scaffold_MS2_SAM_feature_0_range a sbol:Range ;
+    sbol:end 36 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:sgRNA_scaffold_MS2_SAM_sequence ;
+    sbol:start 18 .
+
+part:sgRNA_scaffold_MS2_SAM_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "MS2 stem loop" ;
+    sbol:displayId "sgRNA_scaffold_MS2_SAM_feature_1" ;
+    sbol:hasLocation part:sgRNA_scaffold_MS2_SAM_feature_1_range ;
+    sbol:role so:0000313 .
+
+part:sgRNA_scaffold_MS2_SAM_feature_1_range a sbol:Range ;
+    sbol:end 106 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:sgRNA_scaffold_MS2_SAM_sequence ;
+    sbol:start 88 .
+
 part:sgRNA_scaffold_sequence a sbol:Sequence ;
     sbol:displayId "sgRNA_scaffold_sequence" ;
     sbol:elements "GTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC" ;
@@ -66442,6 +66974,72 @@ part:zebrafish_U6a_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:zebrafish_ubi_promoter_claim_blood a cat:FunctionalClaim ;
+    rdfs:label "It is active in all blood cell lineages, so its fluorescent transgenics can be used as donors in blood stem cell transplantation." ;
+    dcterms:references pubmed:21138979 ;
+    prov:wasDerivedFrom pubmed:21138979 ;
+    prov:wasGeneratedBy part:zebrafish_ubi_promoter_claim_blood_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"cells\": \"all blood cell lineages\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "ubi expresses in all blood cell lineages, and we demonstrate the application of ubi-driven fluorophore transgenics in hematopoietic transplantation experiments" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "names a use few promoters allow" .
+
+part:zebrafish_ubi_promoter_claim_blood_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:zebrafish_ubi_promoter_claim_ubiquitous a cat:FunctionalClaim ;
+    rdfs:label "The ubi promoter drives constitutive transgene expression in zebrafish at all developmental stages and in the adult organs analyzed." ;
+    dcterms:references pubmed:21138979 ;
+    prov:wasDerivedFrom pubmed:21138979 ;
+    prov:wasGeneratedBy part:zebrafish_ubi_promoter_claim_ubiquitous_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"pattern\": \"all developmental stages, analyzed adult organs\", \"system\": \"transgenic zebrafish\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the zebrafish ubiquitin (ubi) promoter, which drives constitutive transgene expression during all developmental stages and analyzed adult organs" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says where and when a transgene will be on" .
+
+part:zebrafish_ubi_promoter_claim_ubiquitous_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:zebrafish_ubi_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "exon 1" ;
+    sbol:displayId "zebrafish_ubi_promoter_feature_0" ;
+    sbol:hasLocation part:zebrafish_ubi_promoter_feature_0_range ;
+    sbol:role so:0000147 .
+
+part:zebrafish_ubi_promoter_feature_0_range a sbol:Range ;
+    sbol:end 1457 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:zebrafish_ubi_promoter_sequence ;
+    sbol:start 1389 .
+
+part:zebrafish_ubi_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "first intron" ;
+    sbol:displayId "zebrafish_ubi_promoter_feature_1" ;
+    sbol:hasLocation part:zebrafish_ubi_promoter_feature_1_range ;
+    sbol:role so:0000188 .
+
+part:zebrafish_ubi_promoter_feature_1_range a sbol:Range ;
+    sbol:end 3483 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:zebrafish_ubi_promoter_sequence ;
+    sbol:start 1458 .
+
 part:2micron_ori_pRS420_sequence a sbol:Sequence ;
     sbol:displayId "2micron_ori_pRS420_sequence" ;
     sbol:elements "GTATGATCCAATATCAAAGGAAATGATAGCATTGAAGGATGAGACTAATCCAATTGAGGAGTGGCAGCATATAGAACAGCTAAAGGGTAGTGCTGAAGGAAGCATACGATACCCCGCATGGAATGGGATAATATCACAGGAGGTACTAGACTACCTTTCATCCTACATAAATAGACGCATATAAGTACGCATTTAAGCATAAACACGCACTATGCCGTTCTTCTCATGTATATATATATACAGGCAACACGCAGATATAGGTGCGACGTGAACAGTGAGCTGTATGTGCGCAGCTCGCGTTGCATTTTCGGAAGCGCTCGTTTTCGGAAACGCTTTGAAGTTCCTATTCCGAAGTTCCTATTCTCTAGAAAGTATAGGAACTTCAGAGCGCTTTTGAAAACCAAAAGCGCTCTGAAGACGCACTTTCAAAAAACCAAAAACGCACCGGACTGTAACGAGCTACTAAAATATTGCGAATACCGCTTCCACAAACATTGCTCAAAAGTATCTCTTTGCTATATATCTCTGTGCTATATCCCTATATAACCTACCCATCCACCTTTCGCTCCTTGAACTTGCATCTAAACTCGACCTCTACATTTTTTATGTTTATCTCTAGTATTACTCTTTAGACAAAAAAATTGTAGTAAGAACTATTCATAGAGTGAATCGAAAACAATACGAAAATGTAAACATTTCCTATACGTAGTATATAGAGACAAAATAGAAGAAACCGTTCATAATTTTCTGACCAATGAAGAATCATCAACGCTATCACTTTCTGTTCACAAAGTATGCGCAATCCACATCGGTATAGAATATAATCGGGGATGCCTTTATCTTGAAAAAATGCACCCGCAGCTTCGCTAGTAATCAGTAAACGCGGGAAGTGGAGTCAGGCTTTTTTTATGGAAGAGAAAATAGACACCAAAGTAGCCTTCTTCTAACCTTAACGGACCTACAGTGCAAAAAGTTATCAAGAGACTGCATTATAGAGCGCACAAAGGAGAAAAAAAGTAATCTAAGATGCTTTGTTAGAAAAATAGCGCTCTCGGGATGCATTTTTGTAGAACAAAAAAGAAGTATAGATTCTTTGTTGGTAAAATAGCGCTCTCGCGTTGCATTTCTGTTCTGTAAAAATGCAGCTCAGATTCTTTGTTTGAAAAATTAGCGCTCTCGCGTTGCATTTTTGTTTTACAAAAATGAAGCACAGATTCTTCGTTGGTAAAATAGCGCTTTCGCGTTGCATTTCTGTTCTGTAAAAATGCAGCTCAGATTCTTTGTTTGAAAAATTAGCGCTCTCGCGTTGCATTTTTGTTCTACAAAATGAAGCACAGATGCTTCGTT" ;
@@ -67771,6 +68369,18 @@ part:phO_sub_PhlF a sbol:SubComponent ;
     sbol:displayId "phO_sub_PhlF" ;
     sbol:instanceOf part:PhlF .
 
+part:phiBT1_attB_sequence a sbol:Sequence ;
+    sbol:displayId "phiBT1_attB_sequence" ;
+    sbol:elements "CCAGGTTTTTGACGAAAGTGATCCAGATGATCCAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:phiBT1_attP_sequence a sbol:Sequence ;
+    sbol:displayId "phiBT1_attP_sequence" ;
+    sbol:elements "TGCTGGGTTGTTGTCTCTGGACAGTGATCCATGGGAAACTACTCAGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:phiC31_attB_285bp_sequence a sbol:Sequence ;
     sbol:displayId "phiC31_attB_285bp_sequence" ;
     sbol:elements "GTCGACGATGTAGGTCACGGTCTCGAAGCCGCGGTGCGGGTGCCAGGGCGTGCCCTTGGGCTCCCCGGGCGCGTACTCCACCTCACCCATCTGGTCCATCATGATGAACGGGTCGAGGTGGCGGTAGTTGATCCCGGCGAACGCGCGGCGCACCGGGAAGCCCTCGCCCTCGAAACCGCTGGGCGCGGTGGTCACGGTGAGCACGGGACGTGCGACGGCGTCGGCGGGTGCGGATACGCGGGGCAGCGTCAGCGGGTTCTCGACGGTCACGGCGGGCATGTCGAC" ;
@@ -68275,6 +68885,12 @@ part:rtTA3_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:sgRNA_scaffold_MS2_SAM_sequence a sbol:Sequence ;
+    sbol:displayId "sgRNA_scaffold_MS2_SAM_sequence" ;
+    sbol:elements "GTTTTAGAGCTAGGCCAACATGAGGATCACCCATGTCTGCAGGGCCTAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGGCCAACATGAGGATCACCCATGTCTGCAGGGCCAAGTGGCACCGAGTCGGTGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:tL3_sequence a sbol:Sequence ;
     sbol:displayId "tL3_sequence" ;
     sbol:elements "CGCATCCTCACGATAATATCCGGGTAGGCGCAATCACTTTCGTCTCTACTCCGTTACAAAGCGAGGCTGGGTATTTCCCGGCCTTTCT" ;
@@ -68284,6 +68900,12 @@ part:tL3_sequence a sbol:Sequence ;
 part:trpC_promoter_pBARST_sequence a sbol:Sequence ;
     sbol:displayId "trpC_promoter_pBARST_sequence" ;
     sbol:elements "TGATATTGAAGGAGCACTTTTTGGGCTTGGCTGGAGCTAGTGGAGGTCAACAATGAATGCCTATTTTGGTTTAGTCGTCCAGGCGGTGAGCACAAAATTTGTGTCGTTTGACAAGATGGTTCATTTAGGCAACTGGTCAGATCAGCCCCACTTGTAGCAGTAGCGGCGGCGCTCGAAGTGTGACTCTTATTAGCAGACAGGAACGAGGACATTATTATCATCTGCTGCTTGGTGCACGATAACTTGGTGCGTTTGTCAAGCAAGGTAAGTGAACGACCCGGTCATACCTTCTTAAGTTCGCCCTTCCTCCCTTTATTTCAGATTCAATCTGACTTACCTATTCTACCCAAGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:zebrafish_ubi_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "zebrafish_ubi_promoter_sequence" ;
+    sbol:elements "ACCAGCAAAGTTCTAGAATTTGTCGAAACATTTATGTTATATATTTCCTGAAAAAAATTCTGAGTAAGTTCTTAAGTGTTATTGCCAGCAACATAAACAACAGACGGCAAAATGAATAAATGATAACAAAGCAGTAGGCTTAAATAAACCTAATTTTTATAGGCTGTTCTCTACAACCCTCAAACAGTGATTAGTTTTGTACTTATAAACTTGCCCTTTCATTCATATTTCAAGAAAATTGGTTCAGAAGATCTGGATATTCTAGCAGTTGTTCAAGCTCATGGAGGGATCAGTGACCTGATTCCACAATGACTAGGCCTAATCCAGAAATTAGATGACTGTCAACATAAAAAGGCACAGCACTCACTAGCTGCCCTATATATTTTATTATATTTTACATATATTATTTTATTTATTTAGCTCTGAGTGCTGTACTTTCTGGTTAAAGAAAACTGCTTACAACAGCTAACCTGTACTACCTCAGGCTCAGGGAATTTGGAACAGGTTTGTCTGGTTTGTTTCTTTAACCATGCATGCTTGTTTTCAACTATGGCAACACAGTCACATGGGACATTACAGAAATGATTTGTCGATGACATGCGACTTTTCTTTAATAAAGCGCAAAGATCCCAAAAAGCAAACTTTTAACAAAAATCATATAATTATATTTTCAATCCAGCTTTGTAGCAACTTTGTGCTGCTGTTCACTCAGCAACAGATAGTCAGTATAAGGTCAGTGTGTCTCAAAGCAGTGCCATCTGTTTCACACATTGCGTTCTATATATAAGTGTGCTGGTTGACACGACACTGTATAAGGCCTAGGCTAAAACACAAACAATGTAGAATGACACTGTGTTTTTTTTGTAAACAAATGTTGTTTTTGGTTAAACATCTTTGTGAAAACATCCTCCTGTCATGTATTTGCTATATTCAAATGTTAAACCCGTGCAGAATAGAACATATACAAAAAAAAACAACACAACACATTTTTAAACATTATTAAATATCAAGTATTGCTGGCAGTTCTGTTTCTGTTTTACAGTACCCTTTGCCACAGTTCTCCGCTTTTCCTGGTCCAGATTCCACAAGTCTGATTCACCAATAGCAAAGCGAATAAACAACCAAAGCAGCCAATCACTGCTTGTAGACTGTCCTGCGAGACCGGCCCATTCCAGCACATTCTGGAAACTTCCTTTATATGATAATTATAAATACATTTAAATTATTGATACAAAACATGTAATTCCTAGAACATAACCATAGCAATCATTAGTTTTCAGGGTAATTATGTATTTTTAGGATTTGACTGCGGAAAGATCTGGTCATGTGACGTCTCATGAACGTCACGGCCCTGGGTTTCTATAAATACAGTAGGACTCTCGACCATCGGCAGATTTTTCGAAGAAGAAGATCAGTTTCAGGAGCCGTACTGTTCCGTTTCAACGCAAATATTAACGGTAAGAGCGAATTTCCTAGTTTGTTTTCATGCCATTCTTTAAAACCATAGCGTATTACTTTAATTATAGTAAACTTTCGCTTTCTTTATTACAAGAGACGTTTTGTGTTGATTCTCCGCGGACATTTTCGGTCAGACAATCAGAAAATGACCGCGGAGGACCAGTAACTTGCATTACACGTAAGTTAAATCTTCGTGTATTAAAATGGTTAGGTTGTTAACGTCAAATAGGTTACCGTGTTTGCGTGTGATCAGGTTGGTTTTGTTAGATTTTTGTCAGTATTTTTAATTTATTTGTTTTAGTTTATTTATTTTTTTTGCTGAATCATAGTTTGTGAACAAAGAACCCGGATGTTACATACAGTACAGCCGCCATGTTACAGAGAGTTATAACTTAATCATTTTAAAAATAATTTTGCCTTACTTTTAGTTTGTCATGTTGAGAAATGAGGAAATGTTAAAATGAGGAAATATCCAATTAATTTAATATATCAAAATAATCCATGATTACAATGCACTGAACTGGAGAAAATTAAGATGTTTTCTAGTGTCATGAAACAAATGTAAGAGATGTACATTGTAGATGTTTTATGTCAAGAATTGGCTAGTTGATGCAGCATACTGGCGATACTCAGTTGTAATAACAGTAACGTTACATGTTAATAGACTACTGAGTATGCTGTTCTGTCTATGTATGCTCTGTAAGCTACGAGAAGGACTTTTTTAAACAGTAAAGGGTGCAATATTTTTACAAATTGAATTAAATAAAGGCTGTCTATTAAGTAATATGCTTGATATTTTTCTTACTTGATCGGAAATAAGAAAAAATATAAACGTTGTTGCTCTAAAAATCCTAGTTCAGTTTAGCCAACCACAAATACCTTTTTGTTCCTCCAACAGTTTTTTTTTCTTCTCTATAATATTTGGCAGTCTATAGTACTCCAAATGTTTCCCCACAGTCTAACTAATTGGTACAGCCAAAATCATGACACTTATTGCAATAATAATTTTGGTTCATTGGCATTGTTGATAGCCTGTGCCACTAATATGGTCGATTGATCATGCTTCAGGAAGAAAACTATATTGTTTGATGTAAGATTATTAAATCTTCACCTGCTTCCATTACAAACTATTCCCATCTTATTGAATTCTGGTATGTCTTAAAGGATTAGTTCACTTCCCAAATCAAAATTTACTTAGCCTTTTTTCATCCATGATCCCTTTTTTTCATCATTAATGAAGAAATTGTTTTTGAAAAAGTTTCAAGATTTTTTTCTCTATATTGTGGAGCTTGTTAGTTTAAAATTCCAAAATGCAATATGTGGCTTCAAATGGTTCTAAATGATCCCAGTCAAGGAATAACAGTCTTATCTAATGAAACCATTAGACCTTTAAAAATAAAAAAAATAAAAGTATTTATTTTTAAATGACTGAGTGATTAAGTTGAATTTCAGCGTTTCCTTACTGTGTAGAAGTCCTTCCTTACTGGCCCCACCCTTTGGTTCTCTGCCAATCTGCTACCTAATGTAATGTTGTGGAACATTATTATTCTTTATTTCTTAATTTTTTATTTTTTATTTTAAAACAATGTAAACTGCACAGATGTGCAGTTTGTTTAAAATGGCCAATGCTTTGGAAATGCATGACATAATTAGATTTCATGATGCACAAAGCCAAATCTCAGAGCTTGTGCAAAATGAGCTATCATTTCACTAGGTAAGACCCTAAATTTTCATATAGGATCATTTGGACAATTTTGCTGCAGGTAAAATGCATTCTATAGTCCACTGTCAGCCATTGTTTTGGATAGTATTTATTTTTCTCTACAAGTATAGTCAATAGTTTTCTATTATTTTAAAGGTTTGTAACATTTAAGGGTGACCAAATGCAAAGTAAAATTTCATTTTCGGGTGAACTATCTCGTTTAACATGGGAGAAGTGCAAAACATACATTATTGGCTAGAACATTGTAGTATTTTTTAAATGGAAATGTGTGATTGCTAATCTTACTTTGAATTTGTTTACAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -68308,6 +68930,12 @@ part:CBh_promoter_sequence a sbol:Sequence ;
 part:CEN4_sequence a sbol:Sequence ;
     sbol:displayId "CEN4_sequence" ;
     sbol:elements "AAATCACAAATTGCAAAATTTAATTGCTTGCAAAAGGTCACATGCTTATAATCAACTTTTTTAAAAATTTAAAATACTTTTTTATTTTTTATTTTTAAACATAAATGAAATAATTTATTTATTGTTTATGATTACCGAAACATAAAACCTGCTCAAGAAAAAGAAACTGTTTTGTCCTTGGAAAAAAAGCACTACCTAGGAGCGGCCAAAATGCCGAGGCTTTCATAGCTTAAACTCTTTACAGAAAATAGGCATTATAGATCAGTTCGAGTTTTCTTATTCTTCCTTCCGGTTTTATCGTCACAGTTTTACAGTAAATAAGTATCACCTCTTAGAGTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CEN8_sequence a sbol:Sequence ;
+    sbol:displayId "CEN8_sequence" ;
+    sbol:elements "ATCACATGACTAATAATTCTTTTAATTTTAATTAATTTAATAAAATTAAAATAATATATATACTAAATTGTTTATTAAAAATGATTAAACATTGGGTTTTGTGTTCCGAACTTAGAAAATTGGTTAAGACATTATCTTAAAAACGCGAAAAATAAAAAAATGATTATTGATGTTTATTTCACAAGCACTAAGGGAGAGTTTTGTCAACAAAGAATTTTATCGCTTCCTCAAGCCCAAATCTCTTGCCGATCTAAAGGAATAATCGTAAGAAAGAATTTACGGAGAATATATCGTCATAGCAACCTGAGGGTGTATCACCACCTCTCTACTATTATCTAGATGCTTTTTTGTTCCTTGCGTCGAATGGTAGTTGGCGCGAGTAATATAGCTGGTGAGGAAACTCTCATGGTAAAGTGTATTTATAATGGAGCCGCAAAGAATATCCCTTATAAAACATCACTATATTGAGAGGAACAGGGAATGTGGCCAGAACAAAATGAAATGATATGTTGTTTACATAAATGGTTAAGATTAATATATATAATATGCATTGACGGAACGCAAAATTGCTTTCAGTACTTACCTATGGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

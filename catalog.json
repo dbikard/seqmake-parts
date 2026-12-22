@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 959,
+  "n_parts": 965,
   "n_validated": 77,
-  "n_candidate": 882,
+  "n_candidate": 888,
   "n_documented": 77,
-  "n_sourced": 958,
-  "n_functional_claims": 855,
+  "n_sourced": 964,
+  "n_functional_claims": 870,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -11465,6 +11465,133 @@
       }
     },
     {
+      "name": "BirA substrate peptide",
+      "display_name": "BirA substrate peptide",
+      "marker": null,
+      "slug": "BirA_substrate_peptide",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "PDB:2VJ3",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "BSP",
+        "BSP tag",
+        "BirA substrate peptide tag",
+        "LHHILDAQKMVWNHR"
+      ],
+      "collections": [
+        "conjugation-tags"
+      ],
+      "description": "Short tag to which the enzyme BirA attaches a single biotin. It is used on MHC proteins to make tetramers: once biotinylated, they assemble on streptavidin. It does the same job as the AviTag with a different sequence.",
+      "length": 15,
+      "protein_length_aa": 15,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Schatz PJ",
+          "title": "Use of peptide libraries to map the substrate specificity of a peptide-modifying enzyme: a 13 residue consensus peptide specifies biotinylation in Escherichia coli.",
+          "journal": "Biotechnology (N Y). 1993;11(10):1138-43",
+          "pmid": "7764094",
+          "doi": "10.1038/nbt1093-1138",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7764094/"
+        },
+        {
+          "authors": "Alonso JA, Smith AR, Baker BM",
+          "title": "Tumor rejection properties of gp100(209)-specific T cells correlate with T cell receptor binding affinity towards the wild type rather than anchor-modified antigen.",
+          "journal": "Mol Immunol. 2021;135():365-372",
+          "pmid": "33990005",
+          "doi": "10.1016/j.molimm.2021.05.001",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33990005/"
+        },
+        {
+          "authors": "Glassman CR, Mathiharan YK, Jude KM, Su L, Panova O, Lupardus PJ, et al.",
+          "title": "Structural basis for IL-12 and IL-23 receptor sharing reveals a gateway for shaping actions on T versus NK cells.",
+          "journal": "Cell. 2021;184(4):983-999.e24",
+          "pmid": "33606986",
+          "doi": "10.1016/j.cell.2021.01.018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33606986/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI00017B5A81 (tagged human Notch-1 fragment, chain A of PDB 2VJ3) residues 121..135, identical over 15 aa; also in PDB 4CUD and encoded by the plasmid Addgene 47796.",
+      "functional_claims": [
+        {
+          "id": "tetramers",
+          "type": "application",
+          "label": "HLA-A2 with this tag at the end of its heavy chain was biotinylated and assembled into tetramers on streptavidin.",
+          "value": {
+            "use": "peptide-MHC tetramers",
+            "partner": "streptavidin"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33990005",
+            "doi": "10.1016/j.molimm.2021.05.001",
+            "quote": "Monomeric peptide/HLA-A2 complexes with the heavy chain bearing a C-terminal BSP tag (LHHILDAQKMVWNHR) were generated and purified as described above. After purification, peptide/MHC was biotinylated",
+            "quote_source": "primary",
+            "section": "methods"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the main use of the tag"
+        },
+        {
+          "id": "in_vitro",
+          "type": "application",
+          "label": "Human IL-12 and IL-23 carrying the tag on their shared p40 subunit were purified and then biotinylated in vitro.",
+          "value": {
+            "proteins": [
+              "IL-12",
+              "IL-23"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33606986",
+            "doi": "10.1016/j.cell.2021.01.018",
+            "quote": "Heterodimeric IL-12 and IL-23 were purified by Ni-NTA and biotinylated in vitro",
+            "quote_source": "primary",
+            "section": "methods"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "shows it works on other secreted proteins"
+        }
+      ]
+    },
+    {
       "name": "blaTEM-1",
       "display_name": "blaTEM-1 (AmpR)",
       "marker": "AmpR",
@@ -16280,6 +16407,142 @@
       "sourced": true,
       "sequence_source": "U03439 (yeast centromere vector pRS313; Sikorski and Hieter 1989, deposited 1993) 4389..4898, identical over 510 bp; the other pRS centromere vectors (pRS314, pRS315, pRS316, pRS413-pRS416) carry it identically.",
       "functional_claims": []
+    },
+    {
+      "name": "CEN8",
+      "display_name": "CEN8",
+      "marker": null,
+      "slug": "CEN8",
+      "feature_type": "misc_feature",
+      "kind": "dna",
+      "source_accession": "GenBank:OR664390",
+      "so_term": "SO:0000577",
+      "so_name": "centromere",
+      "category": "origin",
+      "hosts": [
+        "s_cerevisiae"
+      ],
+      "synonyms": [
+        "yeast CEN8",
+        "S. cerevisiae CEN8",
+        "centromere 8"
+      ],
+      "collections": [],
+      "description": "Centromere of yeast chromosome VIII, with the neighbouring stretch it needs to work well on a plasmid. With the core centromere alone, the plasmid was lost much more often. As a plasmid part it is described by one lab so far.",
+      "length": 590,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "CDEI",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 0,
+          "end": 10,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "CDEII",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 10,
+          "end": 93,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "CDEIII",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 93,
+          "end": 118,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Lauer S, Luo J, Lazar-Stefanita L, Zhang W, McCulloch LH, Fanfani V, et al.",
+          "title": "Context-dependent neocentromere activity in synthetic yeast chromosome VIII.",
+          "journal": "Cell Genom. 2023;3(11):100437",
+          "pmid": "38020969",
+          "doi": "10.1016/j.xgen.2023.100437",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38020969/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "OR664390 (minichromosome WYYp299_bSLL55; Lauer and Boeke 2023) complement(4510..5099), identical over 590 bp; also OR664387 complement(5396..5985) and NC_001140 (S. cerevisiae S288C chromosome VIII) complement(105114..105703).",
+      "functional_claims": [
+        {
+          "id": "flank_needed",
+          "type": "caveat",
+          "label": "A yeast minichromosome with only the 118 bp core CEN8 was kept far less often than the original (9% against 70% red colony area).",
+          "value": {
+            "core_only_red_area_percent": 9,
+            "original_red_area_percent": 70,
+            "assay": "red/white colony sectoring, ade2 ade3 yeast"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38020969",
+            "doi": "10.1016/j.xgen.2023.100437",
+            "quote": "Compared to the original construct in which 70% of the total colony area is red, only 9% of the total colony area is red in yeast harboring the minimal 118-bp CEN8 construct",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "tells the user not to trim the centromere to its core"
+        },
+        {
+          "id": "flank_rescues",
+          "type": "sequence_variant",
+          "label": "Adding about 500 bp of the chromosome next to element III largely restored the stability of the minichromosome.",
+          "value": {
+            "flank_bp": 500,
+            "side": "CDEIII"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38020969",
+            "doi": "10.1016/j.xgen.2023.100437",
+            "quote": "indicating that 500 bp of CDEIII-proximal pericentromeric sequence is sufficient to substantially increase minichromosome stability",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason for the length of the part"
+        }
+      ]
     },
     {
       "name": "cer",
@@ -39665,45 +39928,53 @@
         {
           "id": "low_temperature_activity__v2",
           "type": "conditions",
-          "label": "HRV 3C protease is active at low temperature: the NT*-HRV3CP construct cleaves affinity tags at 4 \u00b0C in minutes",
+          "label": "HRV 3C protease works at 4 \u00b0C: the NT*-HRV3CP construct removed 97% of a His tag in 15 minutes at an equimolar ratio, and in 3 hours with 100 times less protease",
           "value": {
-            "working_temperature": "4 \u00b0C"
+            "working_temperature": "4 \u00b0C",
+            "substrate": "20 \u00b5M His-tagged RFP",
+            "cleavage": {
+              "1:1": "97% in 15 min",
+              "1:0.1": "98% in 1 h",
+              "1:0.01": "97% in 3 h",
+              "1:0.001": "87% in 16 h"
+            },
+            "ratio": "substrate:protease, molar"
           },
           "source": {
             "pmid": "33166527",
             "doi": "10.1016/j.jbiotec.2020.11.005",
-            "quote": "NT*-HRV3CP cleaves affinity tags at 4 \u00b0C in minutes",
+            "quote": "At equimolar ratio, 97% of his-RFP was cleaved after 15 minutes (Fig. 4b) and cleavage was complete after 1 h. At the molar ratio 1:0.1, 98% of his-RFP was cleaved after 1 h. At the molar ratio 1:0.01, 3 h were required to achieve 97% cleavage. At a molar ratio of 1:0.001, 87% cleavage was achieved after 16 h incubation.",
             "quote_source": "primary",
-            "section": "results and discussion; optimized protease construct for rapid tag cleavage"
+            "section": "results"
           },
           "provenance": {
             "method": "ai-extraction",
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
+          "confidence": "high",
           "analysis_status": "verified",
           "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "sets the cleavage temperature",
           "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "source_read": "full_text"
         },
         {
           "id": "gp_scar__v2",
           "type": "caveat",
-          "label": "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein; an engineered protease variant, C3, accepts any of the 20 amino acids at P1', so the Gly can be avoided",
+          "label": "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein. An engineered protease variant, C3, accepts other residues than Gly at P1', but cuts less well before charged or aromatic ones",
           "value": {
             "scar": "GP",
-            "alternative": "engineered C3 variant with broad P1' specificity"
+            "alternative": "engineered C3 variant with broad P1' specificity",
+            "limit": "lower activity with charged or aromatic residues at P1'"
           },
           "source": {
-            "pmid": "38521339",
-            "doi": "10.1016/j.ijbiomac.2024.131066",
-            "quote": "an extra residue of Gly would remain at the N terminus of the recombinant target protein after cleavage with HRV 3CP ... a C3 variant was obtained, exhibiting a broad substrate P1' specificity to recognize 20 different amino acids",
+            "doi": "10.1101/2024.01.05.574269",
+            "quote": "C3 variant could recognize most of the residues at P1\u2019 site, but presented lower activities against residues with charged or aromatic side chains",
             "quote_source": "primary",
-            "section": "abstract"
+            "section": "results 3.4 (bioRxiv preprint of PMID 38521339)"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -39717,7 +39988,7 @@
           "usefulness": "high",
           "usefulness_rationale": "the scar must be planned for",
           "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "source_read": "full_text"
         },
         {
           "id": "expression_system_compatibility__v2",
@@ -66398,6 +66669,404 @@
       ]
     },
     {
+      "name": "phiBT1 attB",
+      "display_name": "phiBT1 attB",
+      "marker": null,
+      "slug": "phiBT1_attB",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": "GenBank:PX209995",
+      "so_term": "SO:0000943",
+      "so_name": "attB_site",
+      "category": "recombination",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "phiBT1_attB",
+        "phi-BT1 attB"
+      ],
+      "collections": [
+        "phage-att-sites"
+      ],
+      "description": "The bacterial half of the phiBT1 integration system, from the Streptomyces chromosome, in its shortest efficient form. Place it where you want DNA to be inserted: the phiBT1 integrase recombines it with phiBT1 attP and needs no other protein.",
+      "length": 36,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "common core",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 16,
+          "end": 25,
+          "strand": 1,
+          "citations": [
+            5
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Gregory MA, Till R, Smith MC",
+          "title": "Integration site for Streptomyces phage phiBT1 and development of site-specific integrating vectors.",
+          "journal": "J Bacteriol. 2003;185(17):5320-3",
+          "pmid": "12923110",
+          "doi": "10.1128/JB.185.17.5320-5323.2003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12923110/"
+        },
+        {
+          "authors": "Zhang L, Ou X, Zhao G, Ding X",
+          "title": "Highly efficient in vitro site-specific recombination system based on streptomyces phage phiBT1 integrase.",
+          "journal": "J Bacteriol. 2008;190(19):6392-7",
+          "pmid": "18689469",
+          "doi": "10.1128/JB.00777-08",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18689469/"
+        },
+        {
+          "authors": "Xu Z, Thomas L, Davies B, Chalmers R, Smith M, Brown W",
+          "title": "Accuracy and efficiency define Bxb1 integrase as the best of fifteen candidate serine recombinases for the integration of DNA into the human genome.",
+          "journal": "BMC Biotechnol. 2013;13():87",
+          "pmid": "24139482",
+          "doi": "10.1186/1472-6750-13-87",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24139482/"
+        },
+        {
+          "authors": "Zhang B, Zhang L, Dai R, Yu M, Zhao G, Ding X",
+          "title": "An efficient procedure for marker-free mutagenesis of S. coelicolor by site-specific recombination for secondary metabolite overproduction.",
+          "journal": "PLoS One. 2013;8(2):e55906",
+          "pmid": "23409083",
+          "doi": "10.1371/journal.pone.0055906",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23409083/"
+        },
+        {
+          "authors": "Herisse M, Porter JL, Guerillot R, Tomita T, Goncalves Da Silva A, Seemann T, et al.",
+          "title": "The \u03a6BT1 large serine recombinase catalyzes DNA integration at pseudo-attB sites in the genus Nocardia.",
+          "journal": "PeerJ. 2018;6:e4784",
+          "pmid": "29740520",
+          "doi": "10.7717/peerj.4784",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29740520/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourced": true,
+      "sequence_source": "PX209995 (synthetic construct pNA24D, attB landing pad) 1023..1058, identical over 36 bp; also AL939121 (Streptomyces coelicolor A3(2) chromosome, segment 18) complement(201955..201990); ends from Zhang et al. 2013 (PMID 23409083, Table S1).",
+      "functional_claims": [
+        {
+          "id": "mechanism",
+          "type": "mechanism",
+          "label": "In vitro, the phiBT1 integrase recombines attP with attB without supercoiling or cofactors.",
+          "value": {
+            "recombinase": "phiBT1 integrase",
+            "reaction": "attP x attB -> attL + attR",
+            "cofactors": "none"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18689469",
+            "doi": "10.1128/JB.00777-08",
+            "quote": "this integrase has efficient integration activity with substrate DNAs containing attB and attP sites, independent of DNA supercoiling or cofactors",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "tells the user the integrase is all that is needed"
+        },
+        {
+          "id": "minimal_site",
+          "type": "sequence_feature",
+          "label": "In vitro, efficient integration by the phiBT1 integrase needs an attB of at least 36 bp and an attP of at least 48 bp.",
+          "value": {
+            "minimal_attB_bp": 36,
+            "minimal_attP_bp": 48,
+            "assay": "in vitro recombination"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18689469",
+            "doi": "10.1128/JB.00777-08",
+            "quote": "for efficient integration, the minimal sizes of attB and attP are 36 bp and 48 bp, respectively",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "shows how far the site can be trimmed"
+        },
+        {
+          "id": "excision",
+          "type": "recognition_specificity",
+          "label": "The integrase alone also recombines attL with attR in vitro, at a low but significant frequency.",
+          "value": {
+            "reaction": "attL x attR",
+            "level": "low"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18689469",
+            "doi": "10.1128/JB.00777-08",
+            "quote": "a low but significant frequency of excision recombination between attL and attR is observed in the presence of the \u03c6BT1 integrase alone",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a caveat on how permanent the integration is"
+        }
+      ]
+    },
+    {
+      "name": "phiBT1 attP",
+      "display_name": "phiBT1 attP",
+      "marker": null,
+      "slug": "phiBT1_attP",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": "GenBank:AJ550940",
+      "so_term": "SO:0000942",
+      "so_name": "attP_site",
+      "category": "recombination",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "phiBT1_attP",
+        "phi-BT1 attP",
+        "phiBT1 attachment site"
+      ],
+      "collections": [
+        "phage-att-sites"
+      ],
+      "description": "The phage half of the phiBT1 integration system, in its shortest efficient form. It is carried on vectors that integrate into the Streptomyces chromosome, where the phiBT1 integrase recombines it with phiBT1 attB. These can be combined with phiC31 vectors, which use a different site.",
+      "length": 48,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "common core",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 22,
+          "end": 31,
+          "strand": 1,
+          "citations": [
+            5
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Gregory MA, Till R, Smith MC",
+          "title": "Integration site for Streptomyces phage phiBT1 and development of site-specific integrating vectors.",
+          "journal": "J Bacteriol. 2003;185(17):5320-3",
+          "pmid": "12923110",
+          "doi": "10.1128/JB.185.17.5320-5323.2003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12923110/"
+        },
+        {
+          "authors": "Zhang L, Ou X, Zhao G, Ding X",
+          "title": "Highly efficient in vitro site-specific recombination system based on streptomyces phage phiBT1 integrase.",
+          "journal": "J Bacteriol. 2008;190(19):6392-7",
+          "pmid": "18689469",
+          "doi": "10.1128/JB.00777-08",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18689469/"
+        },
+        {
+          "authors": "Xu Z, Thomas L, Davies B, Chalmers R, Smith M, Brown W",
+          "title": "Accuracy and efficiency define Bxb1 integrase as the best of fifteen candidate serine recombinases for the integration of DNA into the human genome.",
+          "journal": "BMC Biotechnol. 2013;13():87",
+          "pmid": "24139482",
+          "doi": "10.1186/1472-6750-13-87",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24139482/"
+        },
+        {
+          "authors": "Zhang B, Zhang L, Dai R, Yu M, Zhao G, Ding X",
+          "title": "An efficient procedure for marker-free mutagenesis of S. coelicolor by site-specific recombination for secondary metabolite overproduction.",
+          "journal": "PLoS One. 2013;8(2):e55906",
+          "pmid": "23409083",
+          "doi": "10.1371/journal.pone.0055906",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23409083/"
+        },
+        {
+          "authors": "Herisse M, Porter JL, Guerillot R, Tomita T, Goncalves Da Silva A, Seemann T, et al.",
+          "title": "The \u03a6BT1 large serine recombinase catalyzes DNA integration at pseudo-attB sites in the genus Nocardia.",
+          "journal": "PeerJ. 2018;6:e4784",
+          "pmid": "29740520",
+          "doi": "10.7717/peerj.4784",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29740520/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "AJ550940 (bacteriophage phiBT1 genome; Gregory et al. 2003) 38700..38747, identical over 48 bp; ends from Zhang et al. 2013 (PMID 23409083, Table S1). Vectors OQ696819, MK176921, KR131848 and MH192349 (pRT801) carry it identically.",
+      "functional_claims": [
+        {
+          "id": "mechanism",
+          "type": "mechanism",
+          "label": "In vitro, the phiBT1 integrase recombines attP with attB without supercoiling or cofactors.",
+          "value": {
+            "recombinase": "phiBT1 integrase",
+            "reaction": "attP x attB -> attL + attR",
+            "cofactors": "none"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18689469",
+            "doi": "10.1128/JB.00777-08",
+            "quote": "this integrase has efficient integration activity with substrate DNAs containing attB and attP sites, independent of DNA supercoiling or cofactors",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "tells the user the integrase is all that is needed"
+        },
+        {
+          "id": "host_range",
+          "type": "host_range",
+          "label": "Integration vectors built on the phiBT1 integrase have a broad host range and are fully compatible with phiC31 attP-int vectors.",
+          "value": {
+            "compatible_with": "phiC31 attP-int vectors"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "12923110",
+            "doi": "10.1128/JB.185.17.5320-5323.2003",
+            "quote": "Integration vectors based on phiBT1 integrase were shown to have a broad host range and are fully compatible with those based on the phiC31 attP-int locus.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "lets the user combine it with phiC31 vectors"
+        },
+        {
+          "id": "minimal_site",
+          "type": "sequence_feature",
+          "label": "In vitro, efficient integration by the phiBT1 integrase needs an attB of at least 36 bp and an attP of at least 48 bp.",
+          "value": {
+            "minimal_attB_bp": 36,
+            "minimal_attP_bp": 48,
+            "assay": "in vitro recombination"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18689469",
+            "doi": "10.1128/JB.00777-08",
+            "quote": "for efficient integration, the minimal sizes of attB and attP are 36 bp and 48 bp, respectively",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "shows how far the site can be trimmed"
+        },
+        {
+          "id": "excision",
+          "type": "recognition_specificity",
+          "label": "The integrase alone also recombines attL with attR in vitro, at a low but significant frequency.",
+          "value": {
+            "reaction": "attL x attR",
+            "level": "low"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18689469",
+            "doi": "10.1128/JB.00777-08",
+            "quote": "a low but significant frequency of excision recombination between attL and attR is observed in the presence of the \u03c6BT1 integrase alone",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a caveat on how permanent the integration is"
+        }
+      ]
+    },
+    {
       "name": "phiC31 attB",
       "display_name": "phiC31 attB",
       "marker": null,
@@ -83660,6 +84329,139 @@
       "functional_claims": []
     },
     {
+      "name": "sgRNA scaffold (MS2, SAM)",
+      "display_name": "sgRNA scaffold (MS2, SAM)",
+      "marker": null,
+      "slug": "sgRNA_scaffold_MS2_SAM",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MN811118",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "mammalian",
+        "plants"
+      ],
+      "synonyms": [
+        "sgRNA 2.0",
+        "sgRNA2.0",
+        "gRNA2.0 scaffold",
+        "sgRNA(MS2)",
+        "SAM sgRNA scaffold",
+        "MS2 sgRNA scaffold"
+      ],
+      "collections": [],
+      "description": "Guide RNA scaffold for S. pyogenes Cas9 with two MS2 hairpins, used to switch genes on. The hairpins recruit activators fused to the MS2 coat protein, such as MS2-p65-HSF1, to dCas9. Supply the fusion protein separately.",
+      "length": 136,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "MS2 stem loop",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 17,
+          "end": 36,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "MS2 stem loop",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 87,
+          "end": 106,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Konermann S, Brigham MD, Trevino AE, Joung J, Abudayyeh OO, Barcena C, et al.",
+          "title": "Genome-scale transcriptional activation by an engineered CRISPR-Cas9 complex.",
+          "journal": "Nature. 2015;517(7536):583-8",
+          "pmid": "25494202",
+          "doi": "10.1038/nature14136",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25494202/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "MN811118 (expression vector pLeo1207; Krawczyk et al. 2020) complement(2265..2400), identical over 136 bp.",
+      "functional_claims": [
+        {
+          "id": "additive",
+          "type": "mechanism",
+          "label": "With MS2-VP64, hairpins at both positions raised Neurog2 activation 12-fold over a dCas9-VP64 fusion with a plain guide.",
+          "value": {
+            "fold": 12,
+            "over": "dCas9-VP64 with the unmodified sgRNA",
+            "gene": "Neurog2",
+            "activator": "MS2-VP64"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25494202",
+            "doi": "10.1038/nature14136",
+            "quote": "Recruitment of VP64 to both positions (sgRNA 2.0) resulted in an additive effect, leading to 12-fold increase over dCas9-VP64 (sgRNA 1.0).",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "shows what the hairpins bring"
+        },
+        {
+          "id": "best_combination",
+          "type": "application",
+          "label": "The strongest activation system in the study combined this scaffold with dCas9-VP64 and MS2-p65-HSF1.",
+          "value": {
+            "partners": [
+              "dCas9-VP64",
+              "MS2-p65-HSF1"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25494202",
+            "doi": "10.1038/nature14136",
+            "quote": "the combination of sgRNA 2.0, NLS-dCas9-VP64, and MS2-p65-HSF1 comprises the most effective transcription activation system",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "names the proteins to co-express"
+        }
+      ]
+    },
+    {
       "name": "Shine-Dalgarno sequence",
       "display_name": "Shine-Dalgarno sequence",
       "marker": null,
@@ -92717,30 +93519,49 @@
         {
           "id": "p1prime_specificity",
           "type": "recognition_specificity",
-          "label": "Many side chains can be accommodated at the P1' position of a TEV protease site with little impact on the efficiency of processing",
+          "label": "TEV protease accepts many residues at P1': Ser, Ala and Gly are cut best, then Met. Arg, Ile and Val are cut poorly, and a site with Pro is not cut at all.",
           "value": {
-            "position": "P1'"
+            "position": "P1'",
+            "best": [
+              "Ser",
+              "Ala",
+              "Gly"
+            ],
+            "poor": [
+              "Arg",
+              "Ile",
+              "Val"
+            ],
+            "not_cleaved": [
+              "Pro"
+            ],
+            "kcat_over_Km_mM-1_s-1": {
+              "Ser": 4.51,
+              "Gly": 3.08,
+              "Ala": 3.01,
+              "Met": 2.37
+            }
           },
           "source": {
             "pmid": "12074568",
             "doi": "10.1016/S0006-291X(02)00574-0",
-            "quote": "The results indicate that many side-chains can be accommodated in the P1' position of a TEV protease recognition site with little impact on the efficiency of processing.",
+            "quote": "except for the fusion protein with Pro in the P1' position, even the least efficient substrates for TEV protease (the Arg, Ile, and Val variants) were processed to a considerable extent (>50%) after only 3.5 h at an enzyme to substrate ratio of 1:2 [...] The most efficient substrates tended to be those with the shortest side chains (e.g., Ser, Ala, and Gly)",
             "quote_source": "primary",
-            "section": "abstract"
+            "section": "results; discussion; Table 1"
           },
           "provenance": {
             "method": "ai-extraction",
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
+          "confidence": "high",
           "analysis_status": "verified",
           "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "choice of P1' residue sets the residue left on the product",
           "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "source_read": "full_text"
         },
         {
           "id": "function",
@@ -97994,6 +98815,132 @@
       "functional_claims": []
     },
     {
+      "name": "ubi promoter (zebrafish)",
+      "display_name": "ubi promoter (zebrafish)",
+      "marker": null,
+      "slug": "zebrafish_ubi_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:OL604235",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "zebrafish"
+      ],
+      "synonyms": [
+        "zebrafish ubi promoter",
+        "ubiquitin promoter (zebrafish)",
+        "ubb promoter (zebrafish)",
+        "zebrafish ubiquitin promoter"
+      ],
+      "collections": [],
+      "description": "Promoter of a zebrafish ubiquitin gene, used to express a transgene throughout the fish, at all stages from embryo to adult. It includes the gene's first intron, so place your coding sequence right after it.",
+      "length": 3483,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "exon 1",
+          "feature_type": "exon",
+          "so_term": "SO:0000147",
+          "so_name": "exon",
+          "start": 1388,
+          "end": 1457,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "first intron",
+          "feature_type": "intron",
+          "so_term": "SO:0000188",
+          "so_name": "intron",
+          "start": 1457,
+          "end": 3483,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Mosimann C, Kaufman CK, Li P, Pugach EK, Tamplin OJ, Zon LI",
+          "title": "Ubiquitous transgene expression and Cre-based recombination driven by the ubiquitin promoter in zebrafish.",
+          "journal": "Development. 2011;138(1):169-77",
+          "pmid": "21138979",
+          "doi": "10.1242/dev.059345",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21138979/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "OL604235 (vector pubb-QFDBD-2x AD*-VP16*-EcR; Hong et al. 2021) 847..4329, identical over 3,483 bp; also Addgene 27320 (pENTR5'_ubi, Mosimann et al. 2011).",
+      "closest_deposit": "NC_133180 (zebrafish reference genome, chromosome 5 region of ubb), the same region with scattered base changes, insertions and deletions",
+      "functional_claims": [
+        {
+          "id": "ubiquitous",
+          "type": "function",
+          "label": "The ubi promoter drives constitutive transgene expression in zebrafish at all developmental stages and in the adult organs analyzed.",
+          "value": {
+            "system": "transgenic zebrafish",
+            "pattern": "all developmental stages, analyzed adult organs"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21138979",
+            "doi": "10.1242/dev.059345",
+            "quote": "the zebrafish ubiquitin (ubi) promoter, which drives constitutive transgene expression during all developmental stages and analyzed adult organs",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "says where and when a transgene will be on"
+        },
+        {
+          "id": "blood",
+          "type": "application",
+          "label": "It is active in all blood cell lineages, so its fluorescent transgenics can be used as donors in blood stem cell transplantation.",
+          "value": {
+            "cells": "all blood cell lineages"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21138979",
+            "doi": "10.1242/dev.059345",
+            "quote": "ubi expresses in all blood cell lineages, and we demonstrate the application of ubi-driven fluorophore transgenics in hematopoietic transplantation experiments",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "names a use few promoters allow"
+        }
+      ]
+    },
+    {
       "name": "Ubi-p63E promoter (Drosophila)",
       "display_name": "Ubi-p63E promoter (Drosophila)",
       "marker": null,
@@ -102047,11 +102994,12 @@
           "url": "http://sequenceontology.org/browser/current_release/term/SO:0000417"
         }
       ],
-      "n_parts": 10,
+      "n_parts": 11,
       "n_validated": 9,
       "members": [
         "AviTag",
         "birA",
+        "BirA_substrate_peptide",
         "LPETG_tag",
         "SNAPf",
         "SnoopCatcher",
@@ -102296,7 +103244,7 @@
           "url": "http://www.sequenceontology.org/browser/current_release/term/SO:0001797"
         }
       ],
-      "n_parts": 18,
+      "n_parts": 20,
       "n_validated": 0,
       "members": [
         "186_attB",
@@ -102311,6 +103259,8 @@
         "lambda_attP",
         "phi80_attB",
         "phi80_attP",
+        "phiBT1_attB",
+        "phiBT1_attP",
         "phiC31_attB",
         "phiC31_attB_285bp",
         "phiC31_attB_70bp",
@@ -102394,7 +103344,7 @@
     {
       "id": "promoter",
       "label": "Promoters",
-      "n_parts": 179
+      "n_parts": 180
     },
     {
       "id": "operator",
@@ -102414,7 +103364,7 @@
     {
       "id": "protein_tag_domain",
       "label": "Protein tags and domains",
-      "n_parts": 124
+      "n_parts": 125
     },
     {
       "id": "terminator",
@@ -102424,12 +103374,12 @@
     {
       "id": "origin",
       "label": "Origins of replication and transfer",
-      "n_parts": 46
+      "n_parts": 47
     },
     {
       "id": "recombination",
       "label": "Recombination sites",
-      "n_parts": 52
+      "n_parts": 54
     },
     {
       "id": "binding",
@@ -102454,7 +103404,7 @@
     {
       "id": "rna",
       "label": "RNA elements",
-      "n_parts": 39
+      "n_parts": 40
     },
     {
       "id": "intron",
@@ -102485,13 +103435,13 @@
       "id": "s_cerevisiae",
       "label": "S. cerevisiae",
       "broader": "yeast",
-      "n_parts": 50
+      "n_parts": 51
     },
     {
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 261
+      "n_parts": 262
     },
     {
       "id": "insect",
@@ -102503,13 +103453,13 @@
       "id": "zebrafish",
       "label": "Zebrafish",
       "broader": null,
-      "n_parts": 21
+      "n_parts": 22
     },
     {
       "id": "plants",
       "label": "Plants",
       "broader": null,
-      "n_parts": 61
+      "n_parts": 62
     },
     {
       "id": "in_vitro",
@@ -102521,7 +103471,7 @@
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 218
+      "n_parts": 221
     }
   ],
   "retired": [
