@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "slug": "Mtu_RecA_mini-intein_CM",
+  "locus": "Mtu_RecA_mini-in",
+  "id": "Mtu_RecA_mini-in",
+  "description": "Self-cleaving intein for purifying a protein without a protease. Placed between an affinity tag and your protein, it cuts itself off in front of the protein. The cutting depends on pH.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CLAEGTRIFDPVTGTTHRIEDVVGGRKPIHVVAAAKDGTLHARPVVSWFDQGTRDVIGLRIAGGAILWATPDHKVLTEYGWRAAGELRKGDRVAQPRRFDGFGDSAPIPARVQALADALDDKFLHDMLAEELRYSVIREVLPTRRARTFGLEVEELHTLVAEGVVVHN",
+  "references": [
+    {
+      "authors": "Van Roey P, Pereira B, Li Z, Hiraga K, Belfort M, Derbyshire V",
+      "title": "Crystallographic and mutational studies of Mycobacterium tuberculosis recA mini-inteins suggest a pivotal role for a highly conserved aspartate residue.",
+      "journal": "J Mol Biol. 2007;367(1):162-73",
+      "pubmed_id": "17254599",
+      "comment": "doi:10.1016/j.jmb.2006.12.050"
+    },
+    {
+      "authors": "Hiraga K, Derbyshire V, Dansereau JT, Van Roey P, Belfort M",
+      "title": "Minimization and stabilization of the Mycobacterium tuberculosis recA intein.",
+      "journal": "J Mol Biol. 2005;354(4):916-26",
+      "pubmed_id": "16288917",
+      "comment": "doi:10.1016/j.jmb.2005.09.088"
+    },
+    {
+      "authors": "Wood DW, Wu W, Belfort G, Derbyshire V, Belfort M",
+      "title": "A genetic system yields self-cleaving inteins for bioseparations.",
+      "journal": "Nat Biotechnol. 1999;17(9):889-92",
+      "pubmed_id": "10471931",
+      "comment": "doi:10.1038/12879"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 168,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Mtu RecA mini-intein CM"
+        ],
+        "synonym": [
+          "DeltaI-CM",
+          "ΔI-CM intein",
+          "delta-I-CM mini-intein",
+          "RecA mini-intein CM"
+        ],
+        "note": [
+          "The recA intein of Mycobacterium tuberculosis without its endonuclease domain (residues 1-110 and 383-440), with D24G, V67L and D422G. Some vectors carry it with C1A."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "NCBI:AVC16388.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 23,
+      "end": 24,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "D24G"
+        ],
+        "parent": [
+          "Mtu RecA mini-intein CM"
+        ],
+        "note": [
+          "Gly here, Asp in the natural intein. The crystal structure of a shorter CM form (PDB 2IN8) has it too."
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 66,
+      "end": 67,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "V67L"
+        ],
+        "parent": [
+          "Mtu RecA mini-intein CM"
+        ],
+        "note": [
+          "Improves the activity of the mini-intein."
+        ],
+        "citation": [
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 149,
+      "end": 150,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "D422G"
+        ],
+        "parent": [
+          "Mtu RecA mini-intein CM"
+        ],
+        "note": [
+          "Increases cleavage at the C-terminal end. Residue 150 here; 422 is its number in the whole intein."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI AVC16388.1 (sequence 13 of patent US 9796967, with the first author of Wood et al. 1999 among its inventors; UniParc UPI0013E75454), the whole 168 aa. Residues 1-94 and 131-168 are identical to PDB 2IN8 chain A, the CM form with a shorter loop."
+  },
+  "functional_claims": [
+    {
+      "id": "c_cleavage",
+      "type": "mechanism",
+      "label": "The D422G change, which defines the CM form, increases cleavage at the C-terminal end of the intein.",
+      "value": {
+        "mutation": "D422G"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "17254599",
+        "doi": "10.1016/j.jmb.2006.12.050",
+        "quote": "A D422G mutation (DeltaI-CM) increased C-terminal cleavage activity.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "usefulness": "high"
+    },
+    {
+      "id": "ph",
+      "type": "conditions",
+      "label": "A mutant of the mini-intein with increased, pH-sensitive C-terminal cleavage was selected and used for affinity purification.",
+      "value": {
+        "signal": "pH"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "10471931",
+        "doi": "10.1038/12879",
+        "quote": "another, a mutant was isolated with enhanced, pH-sensitive C-terminal cleavage activity. The enhanced-cleavage mutant has utility in affinity fusion-based protein purification.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "usefulness": "medium"
+    }
+  ]
+}

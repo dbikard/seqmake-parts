@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "slug": "pmCDA1",
+  "locus": "pmCDA1",
+  "id": "pmCDA1",
+  "description": "Sea lamprey enzyme that turns C into U in DNA. Fused to nickase or dead Cas9 it makes the Target-AID base editors, which change C to T mostly within a stretch of about five bases of the target.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MTDAEYVRIHEKLDIYTFKKQFFNNKKSVSHRCYVLFELKRRGERRACFWGYAVNKPQSGTERGIHAEIFSIRKVEEYLRDNPGQFTINWYSSWSPCADCAEKILEWYNQELRGNGHTLKIWACKLYYEKNARNQIGLWNLRDNGVGLNVMVSEHYQCCRKIFIQSSHNQLNENRWLEKTLKRAEKRRSELSIMIQVKILHTTKSPAV",
+  "references": [
+    {
+      "authors": "Rogozin IB, Iyer LM, Liang L, Glazko GV, Liston VG, Pavlov YI, Aravind L, Pancer Z",
+      "title": "Evolution and diversification of lamprey antigen receptors: evidence for involvement of an AID-APOBEC family cytosine deaminase.",
+      "journal": "Nat Immunol. 2007;8(6):647-56",
+      "pubmed_id": "17468760",
+      "comment": "doi:10.1038/ni1463"
+    },
+    {
+      "authors": "Nishida K, Arazoe T, Yachie N, Banno S, Kakimoto M, Tabata M, Mochizuki M, Miyabe A, Araki M, Hara KY, Shimatani Z, Kondo A",
+      "title": "Targeted nucleotide editing using hybrid prokaryotic and vertebrate adaptive immune systems.",
+      "journal": "Science. 2016;353(6305):aaf8729",
+      "pubmed_id": "27492474",
+      "comment": "doi:10.1126/science.aaf8729"
+    },
+    {
+      "authors": "Banno S, Nishida K, Arazoe T, Mitsunobu H, Kondo A",
+      "title": "Deaminase-mediated multiplex genome editing in Escherichia coli.",
+      "journal": "Nat Microbiol. 2018;3(4):423-429",
+      "pubmed_id": "29403014",
+      "comment": "doi:10.1038/s41564-017-0102-6"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 208,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "pmCDA1"
+        ],
+        "synonym": [
+          "PmCDA1",
+          "Petromyzon marinus cytidine deaminase 1",
+          "lamprey cytidine deaminase 1"
+        ],
+        "note": [
+          "A relative of the human deaminase AID, from Petromyzon marinus. Some fusions leave out the first Met."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:A5H718",
+          "NCBI:ABO15149.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt A5H718 (A5H718_PETMA, cytosine deaminase of Petromyzon marinus; GenBank protein ABO15149.1, Rogozin et al. 2007), identical over 208 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "base_editing",
+      "type": "application",
+      "label": "Fused to nuclease-deficient Cas9 (Target-AID), pmCDA1 mutates mainly cytidines within a range of five bases of the target.",
+      "value": {
+        "window": "five bases",
+        "partner": "nuclease-deficient Cas9"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "27492474",
+        "doi": "10.1126/science.aaf8729",
+        "quote": "Specific point mutation was induced primarily at cytidines within the target range of five bases.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "agent": "add-part",
+        "date": "2026-12-22",
+        "from": "abstract"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "usefulness": "high",
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "e_coli",
+      "type": "application",
+      "label": "In E. coli the same kind of fusion makes C-to-T changes within about five bases, at the end of the target away from the PAM.",
+      "value": {
+        "host": "E. coli",
+        "window": "about five bases"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29403014",
+        "doi": "10.1038/s41564-017-0102-6",
+        "quote": "The cytosine-to-thymine substitutions were induced mainly within an approximately five-base window of target sequences on the protospacer adjacent motif-distal side, which can be shifted depending on the length of the single guide RNA sequence.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "agent": "add-part",
+        "date": "2026-12-22",
+        "from": "abstract"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "usefulness": "high",
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "uracil_inhibitor",
+      "type": "conditions",
+      "label": "Adding a uracil DNA glycosylase inhibitor reduced unwanted insertions and deletions in mammalian cells and improved editing.",
+      "value": {
+        "with": "uracil DNA glycosylase inhibitor"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "27492474",
+        "doi": "10.1126/science.aaf8729",
+        "quote": "Use of uracil DNA glycosylase inhibitor suppressed the indel formation and improved the efficiency.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "agent": "add-part",
+        "date": "2026-12-22",
+        "from": "abstract"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "usefulness": "high",
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    }
+  ],
+  "uniprot_import": {
+    "fetched": "2026-12-22",
+    "accession": "UniProt:A5H718",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 29
+  }
+}

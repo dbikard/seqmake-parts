@@ -322,12 +322,19 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     if not out and (told := _golden_gate_part(fr, whole)):
         out.append(told)
     if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and (name := _expresses(rec, whole, cards)):
-        out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
+        tet = name.startswith("CMV") and any(re.match(r"CMV", slug_of(f)) and not re.match(r"CMV_enh", slug_of(f)) and any(
+            (g := fr.between(f, o)) and g[1] - g[0] <= 60 for o in whole if slug_of(o) in ("tetO2", "tetO")) for f in whole)
+        out.append(f"A plasmid for expression in mammalian cells, from the {name}{' with Tet operators behind it' if tet else ''}.")
     if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
             and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
         out.append(f"A plasmid for expression in yeast, from the {name}.")
+    if not out and (name := _expresses(rec, whole, cards, "insect")):
+        out.append(f"A plasmid for expression in insect cells, from the {name}.")
     if not out and (name := _expresses_in_coli(rec, whole, cards)):
         out.append(f"A plasmid for expression in E. coli, from the {name}.")
+    # with a baculovirus promoter the Tn7 ends serve the bacmid
+    if by(r"^Tn7L$") and not by(r"^(polyhedrin|p10)_promoter") and any(re.match(r"Tn7R", slug_of(f)) and _size(f) >= 80 for f in top_parts(rec)):
+        out.append("A mini-Tn7 vector: it carries both transposon ends.")
     return out
 
 
@@ -403,7 +410,9 @@ def _crispr(whole: list, found) -> str:
                                if _NUCLEASE.match(slug_of(f)) and not re.search("scaffold|repeat", slug_of(f))))
     names = ["SpCas9" if x == "cas9" else x for x in names]
     labels = [str(f.qualifiers["label"][0]) for f in found]
-    here = [w for w, is_it in (("a guide RNA", any(x.startswith(("guide: ", "guide within")) for x in labels)),
+    n = sum(x.startswith(("guide: ", "guide within")) for x in labels)
+    count = {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
+    here = [w for w, is_it in ((count, n),
                                ("a spacer between CRISPR repeats", any(x.startswith("spacer: ") for x in labels)),
                                ("an empty cloning site for a guide RNA", any(x.startswith("guide cloning") for x in labels)),
                                ("an empty cloning site for a spacer", any(x.startswith("spacer cloning") for x in labels))) if is_it]
@@ -429,7 +438,7 @@ def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
         for f in whole:
             a, b = bounds(f, n)
             if f.location.strand == p.location.strand and cards.get(slug_of(f), {}).get("coding") and not cards.get(slug_of(f), {}).get("marker") \
-                    and ((s - b if minus else a - e) - 1) % n <= 250 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR", "prpR"):
+                    and ((s - b if minus else a - e) - 1) % n <= 280 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR", "prpR"):
                 return f"{common} promoter"
     return ""
 
@@ -445,8 +454,11 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
     # most of a terminator is enough to say where the transcript ends
     whole = whole + [f for f in top_parts(rec) if f not in whole and re.search(end, slug_of(f)) and _size(f) >= 150]
     kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
+    names, empty = [], False
     for p in whole:
         c = cards.get(slug_of(p), {})
+        if slug_of(p).startswith("3xP3"):     # it lights up the eyes of transgenic insects: a marker, whatever is behind it
+            continue
         if kind_of(p) != "promoter" or not {host, "s_cerevisiae" if host == "yeast" else host} & set(c.get("hosts", [])) or _POL3.search(slug_of(p)):
             continue
         strand, (s, e) = p.location.strand, bounds(p, n)
@@ -464,12 +476,14 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
                 if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") or cards.get(slug_of(g), {}).get("lacks")
                                        or slug_of(g) == "DTA" for g in between):
                     name = re.sub(r" \([^()]*\)$", "", str(c.get("name")))
-                    return name if "promoter" in name.lower() else f"{name} promoter"
+                    names.append(name if "promoter" in name.lower() else f"{name} promoter")
+                elif d <= 150 and host == "yeast":
+                    empty = True        # a cassette still waiting for its gene: which promoter matters is not ours to say
                 break
-            if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)):
+            if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)) and cards.get(slug_of(f), {}).get("hosts") != ["e_coli"]:
                 break
             between.append(f)
-    return ""
+    return names[0] if names and not empty else ""
 
 
 def unequal_itrs(rec, cards: dict) -> list[dict]:
@@ -481,6 +495,31 @@ def unequal_itrs(rec, cards: dict) -> list[dict]:
     return [{"kind": "design", "tone": "found", "minor": False, "slug": slug_of(short[0]), "score": 50, "start": s, "end": e,
              "title": "One ITR is 11 bp shorter than the other",
              "text": "It lacks 11 bases of the inner hairpin, a form that many AAV vectors carry."}]
+
+
+def tet_promoters(rec, cards: dict) -> list[dict]:
+    """A promoter behind six or more Tet operators does nothing without the activator: say so,
+    and whether the activator is on the plasmid."""
+    fr = Frame(rec)
+    ops = sorted({fr.ends(f)[0]: f for f in rec.features if f.location is not None
+                  and re.match(r"tetO[12]?(_\d+)?( |$)", str(f.qualifiers.get("label", [""])[0]))}.items())
+    rows, row = [], []
+    for at, f in ops:
+        if row and at - row[-1][0] > 60:
+            rows.append(row)
+            row = []
+        row.append((at, f))
+    rows = [x for x in rows + [row] if len(x) >= 6]
+    if not rows:
+        return []
+    makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
+              and re.match(r"(tTA|rtTA|TetOn)", s)]
+    s, e = rows[0][0][0] + 1, fr.ends(rows[0][-1][1])[1]
+    return [{"kind": "design", "tone": "found", "minor": False, "slug": "tetO2" if "tetO2" in cards else "", "score": 58, "start": s, "end": e,
+             "title": "A Tet promoter: " + (f"{makers[0]}, the activator it needs, is here too" if makers else "it needs an activator that is not on this plasmid"),
+             "text": f"{len(rows[0])} Tet operators stand in a row here. The gene behind them is made where the activator tTA or rtTA is present: tTA works without "
+                     "tetracycline or doxycycline, rtTA with it.",
+             "source": "PMID 1319065, PMID 7792603", "url": "https://pubmed.ncbi.nlm.nih.gov/7792603/"}]
 
 
 def _is_read(f, rec) -> bool:

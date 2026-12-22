@@ -596,9 +596,12 @@ def test_a_known_form_is_named_and_not_called_a_finding(page):
     tem181 = dna[:243] + "GTT" + dna[246:]
     assert str(Seq(tem181).translate())[81] == "V"
     r = _annotate(page, _filler(300, 53) + tem181 + _filler(300, 54))
+    assert "blaTEM-181" in {f["label"] for f in r["molecule"]["features"]} and not r["insights"]["findings"]
+    only82 = dna[:543] + "GCT" + dna[546:]
+    r = _annotate(page, _filler(300, 53) + only82 + _filler(300, 54))
     assert "blaTEM-1" in {f["label"] for f in r["molecule"]["features"]}
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
-    assert f["minor"] and "TEM-181" in f["text"] and f["url"].startswith("https://")
+    assert f["minor"] and "TEM-116" in f["text"] and f["url"].startswith("https://")
 
 
 @engine
@@ -1222,3 +1225,153 @@ def test_a_gfp_in_two_exons_is_named_for_the_relative_that_fits_both(page):
     split = [f for f in r["insights"]["findings"] if f["kind"] == "split"]
     assert [f["slug"] for f in split] == ["EGFP"] and "carries" not in split[0]["text"]
     assert not any(x["label"].startswith("CFP") for x in r["molecule"]["features"])
+
+
+@engine
+def test_the_kind_line_counts_guides_and_names_tet_operators(page):
+    guide = lambda seed: _part("hU6") + _filler(20, seed).replace("TTTT", "ACGA") + _part("sgRNA_scaffold") + "TTTTTT" + _filler(200, seed + 1)
+    kind = lambda s: " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
+    assert "a guide RNA" in kind(_filler(300, 701) + guide(702)) and "two guide RNAs" in kind(_filler(300, 701) + guide(702) + guide(712))
+    cds, end = "GCCACC" + _coded(_changed("EGFP")), _filler(20, 703) + _part("bGH_polyA")
+    ops = _part("tetO2") + "GA" + _part("tetO2")
+    assert "from the CMV promoter." in kind(_filler(300, 704) + _part("CMV") + _filler(20, 705) + cds + end)
+    assert "with Tet operators behind it" in kind(_filler(300, 704) + _part("CMV") + "G" + ops + _filler(20, 705) + cds + end)
+
+
+@engine
+def test_a_changed_protein_in_a_fusion_is_named_there(page):
+    cas = list(_changed("nCas9_D10A"))
+    for i in range(300, 330, 2):
+        cas[i] = "A" if cas[i] != "A" else "S"
+    prot = _changed("TadA-8e") + "SGGSSGGSSGSETPGTSESATPESSGGSSGGS" + "".join(cas)[1:] + "GGSG" + "PKKKRKV"
+    r = _annotate(page, _filler(300, 721) + _coded(prot) + _filler(300, 722))
+    names = [f["label"] for f in r["molecule"]["features"] if "TadA-8e" in f["label"]]
+    assert any("nCas9 D10A" in x for x in names) and not any(re.search(r"\[1\d{3} aa\]", x) for x in names), names
+
+
+@engine
+def test_the_first_half_of_b0015_is_rrnb_t1(page):
+    b = _part("B0015_terminator")
+    names = lambda s: {f["label"] for f in _annotate(page, _filler(300, 741) + s + _filler(300, 742))["molecule"]["features"]}
+    assert "rrnBT1 (1-47)" in names(b[:55]) and not any(x.startswith("B0015") for x in names(b[:55]))
+    assert "B0015 terminator" in names(b)
+
+
+@engine
+def test_split_halves_are_named_only_where_they_are_split(page):
+    slugs = lambda prot: {p["slug"] for p in _annotate(page, _filler(300, 761) + _coded(prot) + _filler(300, 762))["parts"]}
+    for whole, half in (("mCherry", "sfCherry2_1-10"), ("mScarlet", "wrmScarlet_1-10"), ("mScarlet-I", "wrmScarlet_1-10")):
+        assert half not in slugs(_changed(whole)) and half in slugs("M" + _changed(half))
+    n, c = _changed("DddA_G1333_N-half"), _changed("DddA_G1333_C-half")
+    assert "DddA_G1333_N-half" in slugs("M" + n + "SGGS" * 5) and "DddA_G1333_N-half" not in slugs("M" + n + c[:64] + "SGGS" * 5)
+    s41 = n[:40] + "I" + n[41:]      # a changed residue near the cut
+    assert "DddA_G1333_N-half" not in slugs("M" + s41 + c[:64] + "SGGS" * 5)
+
+
+@engine
+def test_a_whole_sv40_origin_inside_the_promoter_has_a_plain_name(page):
+    r = _annotate(page, _filler(300, 771) + _part("PSV40_T270") + _filler(300, 772))
+    names = [f["label"] for f in r["molecule"]["features"] if "SV40 ori" in f["label"]]
+    assert names == ["SV40 ori (pcDNA3)"]
+
+
+@engine
+def test_a_protein_that_ends_in_kdel_stays_in_the_er(page):
+    told = lambda p: [f for f in _annotate(page, _filler(300, 781) + _coded(p) + _filler(300, 782))["insights"]["findings"] if "KDEL" in f["title"]]
+    gfp = _changed("EGFP")
+    f, = told(gfp + "GSGSKDEL")
+    assert f["end"] - f["start"] == 11 and f["url"].endswith("3545499/")
+    assert not told(gfp + "GSGSKDELAS") and not told(gfp)
+
+
+@engine
+def test_chance_scraps_of_a_leader_and_a_second_origin_form_are_not_drawn(page):
+    labels = lambda s: [f["label"] for f in _annotate(page, _filler(300, 791) + s + _filler(300, 792))["molecule"]["features"]]
+    assert not any("TMV" in x for x in labels(_part("TMV_omega")[18:36]))
+    assert any("TMV" in x for x in labels(_part("TMV_omega")))
+    one = [x for x in labels(_part("pUC_ori")) if x.startswith("pUC ori")]
+    assert one == ["pUC ori"], one
+    cut = _part("pUC_ori")
+    r = _annotate(page, _filler(300, 791) + cut[:765] + _filler(300, 792))
+    assert [f["label"] for f in r["molecule"]["features"] if f["label"].startswith(("pUC ori", "RNA I ", "RNA I"))].count("RNA I") == 1
+
+
+@engine
+def test_a_tet_promoter_says_it_needs_its_activator(page):
+    row = "".join(_part("tetO2") + "GTTTACCACTCCCTATCA"[:17] for _ in range(7))
+    told = lambda s: [f for f in _annotate(page, _filler(300, 801) + s + _filler(300, 802))["insights"]["findings"] if "Tet promoter" in f["title"]]
+    f, = told(row)
+    assert "not on this plasmid" in f["title"] and "7 Tet operators" in f["text"]
+    f, = told(row + _filler(400, 803) + _coded(_changed("tTA")))
+    assert "is here too" in f["title"]
+    assert not told(_part("CMV") + _part("tetO2") + "GA" + _part("tetO2"))
+
+
+@engine
+def test_the_fc_is_numbered_as_antibody_papers_do(page):
+    import insights
+    card = {"numbering": json.loads((ROOT / "page_notes.json").read_text())["numbering"]["IgG1_Fc_human"]["offsets"]}
+    assert insights.paper_numbers(["K106W", "E113S"], card) == ["K326W", "E333S"]
+
+
+@engine
+def test_trc_is_not_a_changed_tac(page):
+    from Bio.Seq import Seq
+    trc = _part("Ptrc") + "TGTGG" + _part("lacO")
+    for s in (trc, str(Seq(trc).reverse_complement())):
+        labels = [f["label"] for f in _annotate(page, _filler(300, 821) + s + _filler(300, 822))["molecule"]["features"]]
+        assert "Ptrc" in labels and "lacO" in labels and not any("Ptac" in x or "ins" in x for x in labels), labels
+    assert "Ptac" in [f["label"] for f in _annotate(page, _filler(300, 821) + _part("Ptac") + _filler(300, 822))["molecule"]["features"]]
+
+
+@engine
+def test_a_long_row_of_gal4_sites_is_one_feature(page):
+    unit = "CGGAGTACTGTCCTCCGAG"
+    rows = [f["label"] for f in _annotate(page, _filler(300, 831) + unit * 12 + _filler(300, 832))["molecule"]["features"] if "UAS" in f["label"]]
+    assert rows == ["12xUAS"], rows
+
+
+@engine
+def test_the_back_of_a_gene_is_no_fusion_partner(page):
+    from Bio.Seq import Seq
+    a, b = _changed("SYFP2")[1:], _changed("mScarlet-I3")[1:]
+    s = _filler(300, 841) + str(Seq(_coded(a)).reverse_complement()) + _coded(b) + _filler(300, 842)
+    labels = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert not any(x.startswith("[") for x in labels), labels
+
+
+@engine
+def test_a_staphylococcal_origin_beside_an_e_coli_one_makes_a_shuttle_vector(page):
+    p = _annotate(page, _filler(300, 851) + _part("pT181_dso") + _filler(500, 852) + _part("pUC_ori") + _filler(300, 853))["insights"]["profile"]
+    assert p["shuttle"] and "Staphylococcus aureus" in p["replicates_in"]
+
+
+@engine
+def test_a_protein_that_is_exactly_another_part_takes_its_name(page):
+    for slug in ("ubiquitin", "yeast_ubiquitin", "plant_ubiquitin"):
+        r = _annotate(page, _filler(300, 861) + _coded(_changed(slug)) + _filler(300, 862))
+        told = [(f["label"], f["qualifiers"]["db_xref"][0].rsplit("/", 1)[1]) for f in r["molecule"]["features"] if "ubiquitin" in f["label"]]
+        assert [s for _, s in told] == [slug] and "[" not in told[0][0], told
+        assert not any("ubiquitin" in f["slug"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_piece_of_a_gene_says_which_residues_differ(page):
+    head = _changed("lacI", "Y17G", "Q18K", "Q54A")[:61]
+    texts = [f["text"] for f in _annotate(page, _filler(300, 871) + _coded(head)[:183] + _filler(300, 872))["insights"]["findings"] if f["slug"] == "lacI"]
+    assert texts and "Y17G, Q18K and Q54A" in texts[0], texts
+
+
+@engine
+def test_a_gene_cloned_into_lacz_alpha_is_no_intron(page):
+    lac, red = _coded(_changed("lacZalpha_pUC19")), _coded(_changed("mCherry"))
+    from Bio.Seq import Seq
+    s = _filler(300, 881) + lac[:60] + "GT" + str(Seq(red).reverse_complement()) + "TAG" + lac[60:] + _filler(300, 882)
+    r = _annotate(page, s)
+    assert not any("introns" in f["label"] for f in r["molecule"]["features"]) and not any(f["kind"] == "spliced" for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_marker_behind_a_plant_promoter_selects_plants(page):
+    s = _filler(300, 891) + _part("CaMV_35S_promoter") + _filler(20, 892) + _coded(_changed("GmR")) + _filler(300, 893)
+    assert _annotate(page, s)["insights"]["profile"]["selects"]["GmR"] == ["plants"]
