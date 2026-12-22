@@ -76,3 +76,9 @@ def test_scan_surfaces_sibling_in_real_catalog():
     hits = scan(cole1_at, exclude="ColE1_AT_589")
     cole1 = next((h for h in hits if h["slug"] == "ColE1_589"), None)
     assert cole1 is not None and cole1["relation"] == "near_identical"
+
+
+def test_a_protein_is_compared_with_the_protein_parts():
+    from catalog_overlap import scan_protein
+    seq = json.loads((ROOT / "parts" / "candidate" / "mTagBFP2.json").read_text(encoding="utf-8"))["sequence"]
+    assert "TagBFP" in {h["slug"] for h in scan_protein(seq, "mTagBFP2")}
