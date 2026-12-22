@@ -11,6 +11,7 @@ def test_parse_from():
     assert parse_from("J01749:2352..2447:-") == ("nuccore", "J01749", 2352, 2447, -1)
     assert parse_from("L09137.2:10..20") == ("nuccore", "L09137.2", 10, 20, 1)
     assert parse_from("UniProt:P0A9F3") == ("uniprot", "P0A9F3", None, None, 1)
+    assert parse_from("NCBI:AIQ82691.1") == ("protein", "AIQ82691.1", None, None, 1)
     with pytest.raises(ValueError):
         parse_from("J01749 2352-2447")
 

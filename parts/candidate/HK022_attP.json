@@ -3,7 +3,7 @@
   "slug": "HK022_attP",
   "locus": "HK022_attP",
   "id": "HK022_attP",
-  "description": "HK022 phage attachment (att) site — a 258 bp tyrosine-integrase recombination substrate from coliphage HK022 (X51962), used as a chromosomal integration landing pad in E. coli.",
+  "description": "Attachment site of phage HK022, used on plasmids that you want to insert into the E. coli chromosome. The HK022 integrase recombines it with HK022 attB. Lambda integrase does not use it efficiently, although the two phages are related.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -56,7 +56,7 @@
           "HK022 attachment site (phage)"
         ],
         "note": [
-          "HK022 phage attachment (att) site: the Int (tyrosine recombinase) recombination substrate that carries the arm-type and core-type Int-binding sites flanking the crossover overlap (O) region. Source-verified against X51962 (complement strand 229..486, 100% identity over 258 bp). The crossover (overlap) region's exact boundaries inside this window are not pinned to a primary figure and are left unstated; the window is conserved with the lambda att core."
+          "HK022 phage attachment (att) site: the Int (tyrosine recombinase) recombination substrate that carries the arm-type and core-type Int-binding sites flanking the crossover overlap (O) region. The arm-type sites and the C' core site are well conserved with lambda; the determinants that make each integrase prefer its own sites lie in the rest of the core (Nagaraja & Weisberg 1990)."
         ],
         "db_xref": [
           "SO:0000942"
@@ -86,26 +86,19 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "Recombination substrate for the HK022 tyrosine (lambda-family) integrase; Int catalyzes site-specific strand exchange within the conserved overlap (O) core, flanked by arm-type and core-type Int-binding sites.",
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "Phage HK022 integrates in the E. coli chromosome in the short intergenic region between torS and torT.",
       "value": {
-        "recombinase_family": "tyrosine recombinase (lambda Int family)",
-        "cognate_protein": "HK022 Int",
-        "accessory_factors": [
-          "IHF",
-          "Xis (excision/directionality)"
-        ],
-        "core_overlap": "CAGTCACTATGAATCAACTACTTAGAT",
-        "core_position": "203..230 (+ strand)"
+        "host": "Escherichia coli",
+        "chromosomal_locus": "torS-torT intergenic region"
       },
       "ontology": {},
       "source": {
-        "pmid": "2547971",
-        "doi": "10.1016/0022-2836(89)90238-6",
-        "quote": "The temperate bacteriophage HK022, like its relative lambda, inserts its chromosome into a specific site in the bacterial chromosome during lysogenization and excises it after induction.",
+        "pmid": "31650957",
+        "quote": "The integration site for bacteriophage HK022 is in the short intergenic region between the divergently transcribed genes torS and torT",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -113,26 +106,30 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "where the plasmid integrates",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
-      "id": "specificity",
-      "type": "mechanism",
-      "label": "HK022 and lambda att sites are NOT cross-reactive: each phage Int recombines only its cognate att pair. Specificity is determined by the core-type Int-binding sites (B, B', C), not the arm-type sites, which are conserved between the two phages.",
+      "id": "specificity__v2",
+      "type": "orthogonality",
+      "label": "HK022 and lambda att sites do not cross-react efficiently: neither Int promotes efficient recombination of the other phage's pair. The difference lies in the core-type Int-binding sites C, B and above all B'; the C' site and the arm-type sites are conserved.",
       "value": {
         "cross_reactive_with_lambda": false,
-        "specificity_determinant": "core-type Int-binding sites (B, B', C)",
-        "conserved_with_lambda": "arm-type Int-binding sites and overlap core"
+        "specificity_determinant": "core-type Int-binding sites C, B and B'",
+        "conserved_with_lambda": "arm-type Int-binding sites and the C' core-type site"
       },
       "ontology": {},
       "source": {
         "pmid": "2146253",
         "doi": "10.1128/jb.172.11.6540-6550.1990",
-        "quote": "neither protein promotes efficient recombination between the pair of attachment sites used by the other phage ... allowed us to locate determinants of the specificity difference ... C, B, and most importantly, B'.",
+        "quote": "Although the proteins and attachment sites of the two phages are similar, neither protein promotes efficient recombination between the pair of attachment sites used by the other phage. [...] The location of these determinants encompasses three of the four core-type binding sites for lambda Int: C, B, and most importantly, B'. The regions corresponding to the C' core binding site and the arm-type binding sites of lambda Int play no role in the specificity difference and, indeed, are well conserved in the two phages.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -140,57 +137,30 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the two systems can be used side by side",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Functions as a site-specific chromosomal integration landing pad in Escherichia coli (and related enterobacteria) when paired with HK022 Int; the cognate bacterial attB lies in the leuX tRNA-Leu gene.",
-      "value": {
-        "host": "Escherichia coli",
-        "chromosomal_locus": "leuX (tRNA-Leu) for the bacterial attB",
-        "requires": "HK022 Int (plus IHF; Xis for excision)"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "11591683",
-        "doi": "10.1128/JB.183.21.6384-6393.2001",
-        "quote": "CRIM plasmids are integrated into the chromosome by site-specific recombination at one of five different phage attachment sites.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "orthogonality",
+      "id": "mechanism__v2",
       "type": "mechanism",
-      "label": "Deployable in parallel with other phage att/Int systems (e.g. phiC31, 186, phi80) as an independent, orthogonal chromosomal landing pad, each recognized only by its cognate integrase.",
+      "label": "Phage attachment site at which HK022 inserts its chromosome. Its two arms are remarkably similar to those of lambda attP, which bind Int, Xis and IHF; the segment between them differs more, and differences at its core-type Int sites are proposed to explain why HK022 and lambda Int are not interchangeable.",
       "value": {
-        "orthogonal_to": [
-          "phiC31_attP",
-          "186_attP",
-          "phi80_attB",
-          "lambda_attB"
-        ],
-        "single_copy_integration": true
+        "cognate_protein": "HK022 Int",
+        "not_interchangeable_with": "lambda Int",
+        "xis": "interchangeable with lambda Xis"
       },
       "ontology": {},
       "source": {
-        "pmid": "24050148",
-        "doi": "10.1021/sb400021j",
-        "quote": "We describe \"clonetegration\", a method for integrating DNA into prokaryotic chromosomes ... clonetegration facilitates cloning and expression of genetic elements that are impossible to propagate within typical multicopy plasmids.",
+        "pmid": "2547971",
+        "doi": "10.1016/0022-2836(89)90238-6",
+        "quote": "The two phage attachment sites are remarkably similar, especially the two \"arm\" segments, which in lambda contain binding sites for Int, Xis and integration host factor. They are less similar in the segment between the two arms, which in lambda contains the points of recombinational strand exchange and a second class of binding site for Int protein (the \"core-type\" sites). [...] We propose that the two Int proteins recognize similar or identical sites in the arms of their cognate attachment sites, and that differences in binding or action at the core-type sites is responsible for the divergent specificities.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -198,9 +168,13 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells which integrase uses the site",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

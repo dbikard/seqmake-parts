@@ -3,7 +3,7 @@
   "slug": "AcV5_tag",
   "locus": "AcV5_tag",
   "id": "AcV5_tag",
-  "description": "AcV5 tag: a 9-residue epitope tag (SWKDASGWS), identical to residues 432-440 of the baculovirus AcMNPV GP64 envelope glycoprotein and recognised by the anti-GP64 monoclonal antibody AcV5.",
+  "description": "Short tag for detecting a protein with the AcV5 antibody. It is handy in plants, where the antibody shows little reaction with the plant's own proteins. The tag comes from a baculovirus surface protein, and the antibody recognises that protein too, for example in infected insect cells.",
   "molecule_type": "protein",
   "locus_annotations": {
     "topology": "linear"
@@ -44,6 +44,13 @@
       "journal": "Plant Cell (2026)",
       "pubmed_id": "42413037",
       "comment": "doi:10.1093/plcell/koag204"
+    },
+    {
+      "authors": "Zhou J, Blissard GW",
+      "title": "Mapping the conformational epitope of a neutralizing antibody (AcV1) directed against the AcMNPV GP64 protein.",
+      "journal": "Virology. 2006;352(2):427-37",
+      "pubmed_id": "16777166",
+      "comment": "doi:10.1016/j.virol.2006.04.041"
     }
   ],
   "features": [
@@ -90,33 +97,6 @@
   },
   "functional_claims": [
     {
-      "id": "antibody_recognition",
-      "type": "antibody_recognition",
-      "label": "The AcV5 monoclonal antibody, raised against AcMNPV structural proteins, recognises the GP64 envelope glycoprotein (and cross-reacts with OpMNPV GP64).",
-      "value": {
-        "antibody": "AcV5 (mouse monoclonal)",
-        "antigen": "AcMNPV GP64 envelope glycoprotein",
-        "cross_reacts_with": "OpMNPV GP64"
-      },
-      "source": {
-        "pmid": "2658304",
-        "doi": "10.1016/0042-6822(89)90445-5",
-        "quote": "a cross-reacting monoclonal antibody (AcV5) (A. W. Hohmann and P. Faulkner, 1983, Virology, 125, 432-444) directed against the gp64 protein of the Autographa californica multicapsid nuclear polyhedrosis virus (AcMNPV)",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "last_checked": "2026-12-03"
-    },
-    {
       "id": "detection_sensitivity",
       "type": "detection",
       "label": "On Western blots, less than 250 pg of AcV5-tagged EGFP gives a strong signal with the AcV5 antibody, with no cross-reacting proteins in extracts of a broad range of crop plants.",
@@ -130,7 +110,7 @@
         "doi": "10.2144/03353st01",
         "quote": "using less than 250 pg AcV5-tagged EGFP produces a strong signal on Western blots with no cross-reactivity of proteins from a broad range of plants of agronomic importance",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -138,10 +118,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "detection limit and background in plants",
+      "source_read": "abstract"
     },
     {
       "id": "placement_c_terminal",
@@ -160,18 +143,21 @@
         "doi": "10.2144/03353st01",
         "quote": "Whether it is attached to the carbooxyl terminal end of enhanced green fluorescent protein (EGFP) or the Bacillus thuringiensis endotoxin Cry3A, these proteins remain functional.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "terminus shown to be tolerated",
+      "source_read": "abstract"
     },
     {
       "id": "plant_vectors",
@@ -189,9 +175,9 @@
       "source": {
         "pmid": "16441352",
         "doi": "10.1111/j.1365-313X.2005.02617.x",
-        "quote": "Antibodies detecting the FLAG, HA, cMyc and AcV5 tags show relatively little cross-reaction with endogenous proteins in a variety of monocotyledonous and dicotyledonous plants",
+        "quote": "We also describe a set of \"pEarleyGate\" plasmid vectors for Agrobacterium-mediated plant transformation that translationally fuse FLAG, HA, cMyc, AcV5 or tandem affinity purification epitope tags onto target proteins, with or without an adjacent fluorescent protein. ... Antibodies detecting the FLAG, HA, cMyc and AcV5 tags show relatively little cross-reaction with endogenous proteins in a variety of monocotyledonous and dicotyledonous plants",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -199,40 +185,43 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "low background in plants is a reason to choose it",
+      "source_read": "abstract"
     },
     {
-      "id": "origin_gp64",
-      "type": "origin",
-      "label": "The AcV5 tag sequence SWKDASGWS is the AcV5 antibody epitope of AcMNPV GP64 (residues 432-440 of UniProt P17501).",
+      "id": "antibody_recognition__v2",
+      "type": "antibody_recognition",
+      "label": "The AcV5 monoclonal antibody recognises the GP64 envelope glycoprotein of AcMNPV and cross-reacts with OpMNPV GP64.",
       "value": {
-        "natural_source": "AcMNPV GP64 (UniProt P17501)",
-        "residues": "432-440",
-        "sequence": "SWKDASGWS"
+        "antibody": "AcV5 (monoclonal)",
+        "antigen": "AcMNPV GP64 envelope glycoprotein",
+        "cross_reacts_with": "OpMNPV GP64"
       },
       "source": {
-        "pmid": "14513553",
-        "doi": "10.2144/03353st01",
-        "quote": "Here we describe the new epitope antibody AcV5.",
+        "pmid": "2658304",
+        "doi": "10.1016/0042-6822(89)90445-5",
+        "quote": "a cross-reacting monoclonal antibody (AcV5) (A. W. Hohmann and P. Faulkner, 1983, Virology, 125, 432-444) directed against the gp64 protein of the Autographa californica multicapsid nuclear polyhedrosis virus (AcMNPV) was used to screen a lambda gt11 expression library of OpMNPV",
         "quote_source": "primary",
-        "section": "Abstract (full text needed for the epitope definition)"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03",
-      "comment": "The identity of SWKDASGWS with P17501 432-440 is checked against UniProt; that the tag was defined from this GP64 epitope needs the full text of Lawrence et al. 2003 (requested in sourcing/REQUESTS.md).",
-      "usefulness": "low",
-      "usefulness_rationale": "Identity/origin: says where the tag sequence comes from; it does not change how the tag is chosen or used."
+      "last_checked": "2026-12-22",
+      "usefulness": "medium",
+      "usefulness_rationale": "names the antibody for the tag",
+      "source_read": "abstract"
     }
   ]
 }

@@ -1,15 +1,21 @@
-The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101.
+The pSC101 origin of replication, about 220 bp: a low-copy origin that needs the plasmid-encoded initiator RepA (also called Rep or Rep101).
 
 ## Origin
-pSC101 is a narrow-host-range, low-copy (~5 copies/cell) plasmid from *Salmonella*. Its minimal essential origin was defined as an ~220 bp region that requires the plasmid-encoded RepA (Rep) initiator supplied in trans ([PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/)). This part corresponds to that cis origin region, in its native pSC101 sequence (NC_002056 complement(5003..5225); identical in K00042). Many cloning vectors instead carry a form with SmaI and BglII sites in place of bases 32-43 — the sibling candidate part `pSC101 ori (SmaI/BglII vector form)`. The iGEM BioBrick pSB4 vectors carry a third form, `pSC101 ori (SpeI-free BioBrick form)`, with two changes at bases 22-23 that remove an SpeI site. Both siblings declare this part as the form they vary from.
+The minimal origin of plasmid pSC101 was defined as a region of about 220 bp that replicates when Rep is supplied in trans ([PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/)). This part is the native sequence (NC_002056 complement(5003..5225)). Many cloning vectors carry a form with SmaI and BglII sites (`pSC101 ori (SmaI/BglII vector form)`), and iGEM pSB4 vectors a form without the SpeI site (`pSC101 ori (SpeI-free BioBrick form)`).
 
 ## Properties
-The origin contains three tandem ~18 bp direct repeats (iterons) sharing a 17 bp core (TGTAAATTCTGCTAGAC), bound noncooperatively by the RepA initiator as a monomer; RepA binding bends the DNA helix axis (~100 degrees) ([PMID 12501319](https://pubmed.ncbi.nlm.nih.gov/12501319/)). A host DnaA box sits at one end of the origin ([PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/)), and an AT-rich tract (~82% AT) between the iterons and the DnaA box, together with the IHF box, sets up efficient Rep/IHF-induced bending ([PMID 12501319](https://pubmed.ncbi.nlm.nih.gov/12501319/)). The region immediately downstream of the third iteron is required in a sequence-specific way for origin function ([PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/)).
+- **Iterons:** three direct repeats of 18 bp (bases 50-67, 82-99 and 103-120). The first two share `TGTAAATTCTGCTAGAC`; the third differs from it at one base. Rep monomers bind the three without cooperativity and bend the DNA by about 100 degrees ([PMID 12501319](https://pubmed.ncbi.nlm.nih.gov/12501319/)).
+- **Ends:** a DnaA box lies at one end. The other border is IR-1, a palindromic Rep-binding site needed for replication at nearly normal copy number. The stretch between IR-1 and the nearest iteron is also required, in a sequence-specific way ([PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/)).
+- **IHF:** the host protein IHF is normally required for replication, and binds near the origin ([PMID 1310092](https://pubmed.ncbi.nlm.nih.gov/1310092/)).
+- **Copy number:** a vector with the pSC101 replicon was kept at six to eight copies per chromosome equivalent in *E. coli* ([PMID 3098899](https://pubmed.ncbi.nlm.nih.gov/3098899/)). Mutations in the Rep gene can raise the copy number ([PMID 6327996](https://pubmed.ncbi.nlm.nih.gov/6327996/)).
 
 ## Use
-A standard low-copy origin for *E. coli* cloning and expression vectors; compatible with p15A-, ColE1-, and pBBR-based origins, which makes it a common choice for multi-plasmid systems ([PMID 2041467](https://pubmed.ncbi.nlm.nih.gov/2041467/)). Copy number is tuned chiefly through the RepA initiator rather than this cis sequence.
+A low-copy origin for *E. coli* vectors. The part does not encode RepA, which must be supplied in cis or in trans. pSC101-derived vectors are compatible with plasmids that replicate from a pBR322 origin ([PMID 9074496](https://pubmed.ncbi.nlm.nih.gov/9074496/)).
 
 ## References
-- [PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/) — Sugiura et al. 1993, *J Bacteriol* — minimal essential pSC101 origin; iterons, DnaA box, downstream-of-iteron requirement.
-- [PMID 12501319](https://pubmed.ncbi.nlm.nih.gov/12501319/) — Murakami et al. 1997, *J Gen Appl Microbiol* — Rep- and IHF-induced bending of the ori; three iterons bound by Rep monomer; AT-rich region.
-- [PMID 2041467](https://pubmed.ncbi.nlm.nih.gov/2041467/) — Manen & Caro 1991, *Mol Microbiol* — review of pSC101 replication architecture and control.
+- [PMID 8376344](https://pubmed.ncbi.nlm.nih.gov/8376344/) — Sugiura et al. 1993, *J Bacteriol*. Minimal essential origin of pSC101; region downstream of the iterons.
+- [PMID 12501319](https://pubmed.ncbi.nlm.nih.gov/12501319/) — Murakami et al. 1997, *J Gen Appl Microbiol*. Bending of the pSC101 origin by Rep and IHF.
+- [PMID 1310092](https://pubmed.ncbi.nlm.nih.gov/1310092/) — Biek & Cohen 1992, *J Bacteriol*. pSC101 plasmids defective in binding of IHF.
+- [PMID 3098899](https://pubmed.ncbi.nlm.nih.gov/3098899/) — Hasnain & Thomas 1986, *J Gen Microbiol*. Low-copy vector pCT571 with the pSC101 replicon.
+- [PMID 6327996](https://pubmed.ncbi.nlm.nih.gov/6327996/) — Armstrong et al. 1984, *J Mol Biol*. The rep101 protein in replication and copy-number control.
+- [PMID 9074496](https://pubmed.ncbi.nlm.nih.gov/9074496/) — Manen et al. 1997, *Gene*. pSC101-derived vectors compatible with pBR322 derivatives.

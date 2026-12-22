@@ -3,7 +3,7 @@
   "slug": "GST",
   "locus": "GST",
   "id": "GST",
-  "description": "GST affinity/solubility tag — 218 aa Schistosoma japonicum Sj26 glutathione S-transferase, the canonical pGEX-family fusion partner for one-step glutathione-resin purification",
+  "description": "Purification tag: a GST fusion binds glutathione resin and comes off gently with free glutathione. It is the tag of the pGEX vectors. GST pairs up with itself, which can make your fused protein behave as a dimer or larger.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -38,6 +38,20 @@
       "journal": "Methods in Molecular Biology (2011)",
       "pubmed_id": "20978970",
       "comment": "doi:10.1007/978-1-60761-913-0_14"
+    },
+    {
+      "authors": "Ohana RF, Encell LP, Zhao K, Simpson D, Slater MR, Urh M, Wood KV",
+      "title": "HaloTag7: a genetically engineered tag that enhances bacterial expression of soluble proteins and improves protein purification.",
+      "journal": "Protein Expr Purif. 2009;68(1):110-20",
+      "pubmed_id": "19464373",
+      "comment": "doi:10.1016/j.pep.2009.05.010"
+    },
+    {
+      "authors": "Niedziela-Majka A, Rymarczyk G, Kochman M, Ozyhar A",
+      "title": "GST-Induced dimerization of DNA-binding domains alters characteristics of their interaction with DNA.",
+      "journal": "Protein Expr Purif. 1998;14(2):208-20",
+      "pubmed_id": "9790883",
+      "comment": "doi:10.1006/prep.1998.0932"
     }
   ],
   "features": [
@@ -58,7 +72,7 @@
           "pGEX GST"
         ],
         "note": [
-          "Schistosoma japonicum 26 kDa glutathione S-transferase (Sj26GST); UniProt P08515, 218 aa; affinity handle (binds glutathione-agarose, eluted with reduced glutathione) and solubility/chaperone partner in N-terminal fusions; obligate non-covalent homodimer (can force dimerization of the fused partner)"
+          "Schistosoma japonicum 26 kDa glutathione S-transferase (Sj26GST), UniProt P08515; affinity tag for N-terminal fusions (binds immobilised glutathione, eluted with reduced glutathione). It forms a homodimer, which can make the fused protein oligomerize."
         ],
         "citation": [
           "[1]",
@@ -87,21 +101,19 @@
   "functional_claims": [
     {
       "id": "affinity_purification",
-      "type": "function",
-      "label": "Binds glutathione resin for one-step affinity purification of fusion proteins",
+      "type": "affinity_matrix",
+      "label": "GST fusion proteins are captured on immobilised glutathione and eluted under mild, non-denaturing conditions with reduced glutathione",
       "value": {
         "function": "affinity_purification",
         "ligand": "glutathione",
-        "matrix": "glutathione-agarose",
-        "elution": "reduced glutathione",
-        "organism": "Schistosoma japonicum"
+        "matrix": "immobilised glutathione",
+        "elution": "reduced glutathione"
       },
       "source": {
-        "pmid": "3047011",
-        "doi": "10.1016/0378-1119(88)90005-4",
-        "quote": "Single-step purification of polypeptides expressed in Escherichia coli as fusions with glutathione S-transferase",
+        "pmid": "20978970",
+        "quote": "The fusion protein is captured by immobilized glutathione and impurities are washed away. The fusion protein then is eluted under mild, non-denaturing conditions using reduced glutathione.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -109,106 +121,24 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "solubility_partner",
-      "type": "function",
-      "label": "Acts as a solubility/chaperone partner to promote soluble expression of fused proteins",
-      "value": {
-        "function": "solubility_enhancement",
-        "mechanism": "chaperone-like folding assistance"
-      },
-      "source": {
-        "pmid": "20978970",
-        "doi": "10.1007/978-1-60761-913-0_14",
-        "quote": "GST as a chaperone/solubility partner, non-denaturing purification on glutathione resin",
-        "quote_source": "catalog-doc",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Functional in Escherichia coli (primary host) and Saccharomyces cerevisiae / Schizosaccharomyces pombe",
-      "value": {
-        "hosts": [
-          "Escherichia coli",
-          "Saccharomyces cerevisiae",
-          "Schizosaccharomyces pombe"
-        ],
-        "primary_host": "Escherichia coli"
-      },
-      "source": {
-        "pmid": "11036647",
-        "doi": "10.1016/s0076-6879(00)26059-x",
-        "quote": "expression in E. coli and yeast (S. cerevisiae, S. pombe)",
-        "quote_source": "catalog-doc",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "oligomeric_state",
-      "type": "biophysics",
-      "label": "Forms a non-covalent homodimer in solution; two-state thermal unfolding with deltaG ~26 kcal/mol",
-      "value": {
-        "oligomeric_state": "homodimer",
-        "unfolding_model": "two-state",
-        "deltaG_kcal_mol": 26,
-        "measurement": "calorimetry"
-      },
-      "source": {
-        "pmid": "9041642",
-        "doi": "10.1002/pro.5560060216",
-        "quote": "pGEX-2T-expressed Sj26GST as a homodimer with two-state unfolding; quantifies thermodynamic stability (deltaG ~26 kcal/mol)",
-        "quote_source": "catalog-doc",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the resin",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "protease_removal",
       "type": "tag_removal",
-      "label": "Tag removed by thrombin or factor Xa cleavage at linker sites engineered into pGEX vectors",
+      "label": "GST can be cut off through a protease site placed between GST and the target protein; this part has no such site",
       "value": {
-        "proteases": [
-          "thrombin",
-          "factor Xa"
-        ],
-        "note": "Cleavage sites are in the linker, not within GST itself; separate catalog parts thrombin_site and enterokinase_site encode the recognition sequences"
+        "site_location": "between GST and the target protein, not in GST"
       },
       "source": {
-        "pmid": "3047011",
-        "doi": "10.1016/0378-1119(88)90005-4",
-        "quote": "Single-step purification of polypeptides expressed in Escherichia coli as fusions with glutathione S-transferase",
+        "pmid": "20978970",
+        "quote": "the removal of the GST affinity tag is accomplished by using a site-specific protease recognition sequence located between the GST moiety and the target protein.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -218,9 +148,74 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the proteases that remove the tag",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "oligomeric_state__v2",
+      "type": "biophysics",
+      "label": "GST is a homodimer; its urea unfolding is a two-state process from folded dimer to unfolded monomer, with ΔG(H2O) = 26.0 ± 1.7 kcal/mol",
+      "value": {
+        "oligomeric_state": "homodimer",
+        "unfolding_model": "two-state",
+        "deltaG_kcal_mol": 26.0,
+        "deltaG_error_kcal_mol": 1.7,
+        "measurement": "urea-induced unfolding"
+      },
+      "source": {
+        "pmid": "9041642",
+        "doi": "10.1002/pro.5560060216",
+        "quote": "The unfolding data indicate the absence of thermodynamically stable intermediates and that the unfolding/refolding transition is a two-state process involving folded native dimer and unfolded monomer. The stability of the protein was found to be dependent on its concentration, with a delta G degree (H2O) = 26.0 +/- 1.7 kcal/mol.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "dimerisation affects fusions",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "solubility_partner__v2",
+      "type": "solubility",
+      "label": "GST fusion proteins are often soluble, but which ones will be is unpredictable",
+      "value": {
+        "effect": "often soluble fusions",
+        "caveat": "unpredictable; larger proteins with complex folding tend to accumulate in inclusion bodies"
+      },
+      "source": {
+        "pmid": "20978970",
+        "doi": "10.1007/978-1-60761-913-0_14",
+        "quote": "frequently the fusion protein can be expressed as a soluble protein rather than in inclusion bodies. ... it is unpredictable which fusion proteins will remain soluble and which will accumulate in occlusion bodies.",
+        "quote_source": "primary",
+        "section": "abstract; full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "whether the tag helps solubility",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ],
   "uniprot_features": [
@@ -246,7 +241,7 @@
       "type": "binding",
       "start": 6,
       "end": 7,
-      "label": "Binding site",
+      "label": "Binding site (Y7)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -255,7 +250,7 @@
       "type": "binding",
       "start": 7,
       "end": 8,
-      "label": "Binding site",
+      "label": "Binding site (W8)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -264,7 +259,7 @@
       "type": "binding",
       "start": 40,
       "end": 41,
-      "label": "Binding site",
+      "label": "Binding site (W41)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -273,7 +268,7 @@
       "type": "binding",
       "start": 44,
       "end": 45,
-      "label": "Binding site",
+      "label": "Binding site (K45)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -282,7 +277,7 @@
       "type": "binding",
       "start": 53,
       "end": 54,
-      "label": "Binding site",
+      "label": "Binding site (N54)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -291,7 +286,7 @@
       "type": "binding",
       "start": 54,
       "end": 55,
-      "label": "Binding site",
+      "label": "Binding site (L55)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -300,7 +295,7 @@
       "type": "binding",
       "start": 66,
       "end": 67,
-      "label": "Binding site",
+      "label": "Binding site (Q67)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -309,7 +304,7 @@
       "type": "binding",
       "start": 67,
       "end": 68,
-      "label": "Binding site",
+      "label": "Binding site (S68)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -318,7 +313,7 @@
       "type": "binding",
       "start": 110,
       "end": 111,
-      "label": "Binding site",
+      "label": "Binding site (Y111)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"

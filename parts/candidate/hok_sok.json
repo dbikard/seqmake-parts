@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "slug": "hok_sok",
+  "locus": "hok_sok",
+  "id": "hok_sok",
+  "description": "Plasmid-addiction cassette from plasmid R1 that keeps a plasmid in a growing culture without selection. Cells that lose the plasmid are killed: the unstable antisense RNA Sok disappears first, and the long-lived hok messenger is then translated into a toxin.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "AACAAACTCCGGGAGGCAGCGTGATGCGGCAACAATCACACGGATTTCCCGTGAACGGTCTGAATGAGCGGATTATTTTCAGGGAAAGTGAGTGTGGTCAGCGTGCAGGTATATGGGCTATGATGTGCCCGGCGCTTGAGGCTTTCTGCCTCATGACGTGAAGGTGGTTTGTTGCCGTGTTGTGTGGCAGAAAGAAGATAGCCCCGTAGTAAGTTAATTTTCATTAACCACCACGAGGCATCCCTATGTCTAGTCCACATCAGGATAGCCTCTTACCGCGCTTTGCGCAAGGAGAAGAAGGCCATGAAACTACCACGAAGTTCCCTTGTCTGGTGTGTGTTGATCGTGTGTCTCACACTGTTGATATTCACTTATCTGACACGAAAATCGCTGTGCGAGATTCGTTACAGAGACGGACACAGGGAGGTGGCGGCTTTCATGGCTTACGAATCCGGTAAGTAGCAACCTGGAGGCGGGCGCAGGCCCGCCTTTTCAGGACTGATGCTGGTCTGACTACTGAAGCGCCTTTATAAAGGGGCTGCTGGTTCGCCGGTAGCCCCTTTCTCCTTGCTGATGTTGT",
+  "references": [
+    {
+      "authors": "Rasmussen PB, Gerdes K, Molin S",
+      "title": "Genetic analysis of the parB+ locus of plasmid R1.",
+      "journal": "Mol Gen Genet. 1987;209(1):122-8",
+      "pubmed_id": "3312951",
+      "comment": "doi:10.1007/BF00329846"
+    },
+    {
+      "authors": "Thisted T, Sørensen NS, Gerdes K",
+      "title": "Mechanism of post-segregational killing: secondary structure analysis of the entire Hok mRNA from plasmid R1 suggests a fold-back structure that prevents translation and antisense RNA binding.",
+      "journal": "J Mol Biol. 1995;247(5):859-73",
+      "pubmed_id": "7536849",
+      "comment": "doi:10.1006/jmbi.1995.0186"
+    },
+    {
+      "authors": "Thisted T, Gerdes K",
+      "title": "Mechanism of post-segregational killing by the hok/sok system of plasmid R1. Sok antisense RNA regulates hok gene expression indirectly through the overlapping mok gene.",
+      "journal": "J Mol Biol. 1992;223(1):41-54",
+      "pubmed_id": "1370544",
+      "comment": "doi:10.1016/0022-2836(92)90714-u"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_feature",
+      "start": 0,
+      "end": 580,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "hok/sok (plasmid R1)"
+        ],
+        "synonym": [
+          "hok/sok",
+          "parB (plasmid R1)",
+          "hok-sok"
+        ],
+        "note": [
+          "The parB+ locus of R1: 580 bp shown to be enough for stabilization ('at most 580 bp'). hok codes for the 52 aa toxin; sok, on the other strand, is an antisense RNA."
+        ],
+        "db_xref": [
+          "SO:0000704",
+          "GenBank:X05813"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "CDS",
+      "start": 303,
+      "end": 462,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "hok"
+        ],
+        "parent": [
+          "hok/sok (plasmid R1)"
+        ],
+        "note": [
+          "Hok, the 52 aa toxin (UniProt P11895)."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:P11895"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "X05813 (E. coli plasmid R1 minimal parB+ region; Rasmussen, Gerdes and Molin 1987) 1..580, identical over 580 bp. The same 580 bp are in KP031494, MW187859 and OM972019, vectors of three groups."
+  },
+  "functional_claims": [
+    {
+      "id": "post_segregational_killing",
+      "type": "mechanism",
+      "label": "The locus stabilises a plasmid by killing cells that have lost it; the stable hok mRNA is translated once Sok RNA has decayed.",
+      "value": {
+        "toxin": "Hok",
+        "antitoxin": "Sok antisense RNA"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "7536849",
+        "quote": "The hok/sok system of plasmid R1 mediates plasmid stabilization by killing of plasmid-free cells. The Hok mRNA is very stable and can be translated into Hok killer protein. Translation of the Hok mRNA is inhibited by the small unstable Sok antisense RNA. [...] The rapid decay of Sok RNA explains the onset of Hok synthesis in newborn plasmid-free segregants.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why it is on a plasmid",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "minimal_region",
+      "type": "sequence_feature",
+      "label": "At most 580 bp are needed for the stabilising activity.",
+      "value": {
+        "length_bp": 580
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3312951",
+        "quote": "the minimal region exerting stabilizing activity comprises at most 580 bp",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "sets the ends of the cassette",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "slug": "ColE1_AT",
   "locus": "ColE1_AT",
   "id": "ColE1_AT",
-  "description": "ColE1 (vector form): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by early cloning vectors such as pEX2 and by the human ORFeome pENTR223 entry clones.",
+  "description": "Origin of replication for E. coli, the same as that of pBR322 except for two neighbouring bases. Those two follow the 1979 reading of the pBR322 sequence, which was later revised. The published sequence of the vector pEX2 has them.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -114,6 +114,20 @@
       "journal": "Eur J Biochem. 1979;97(2):435-43",
       "pubmed_id": "380993",
       "comment": "doi:10.1111/j.1432-1033.1979.tb13131.x"
+    },
+    {
+      "authors": "Sutcliffe JG",
+      "title": "Complete nucleotide sequence of the Escherichia coli plasmid pBR322.",
+      "journal": "Cold Spring Harb Symp Quant Biol. 1979;43 Pt 1:77-90",
+      "pubmed_id": "383387",
+      "comment": "doi:10.1101/sqb.1979.043.01.013"
+    },
+    {
+      "authors": "Heusterspreute M, Davison J",
+      "title": "Restriction site bank vectors. II. DNA sequence analysis of plasmid pJRD158.",
+      "journal": "DNA. 1984;3(3):259-68",
+      "pubmed_id": "6086259",
+      "comment": "doi:10.1089/dna.1.1984.3.259"
     }
   ],
   "features": [
@@ -132,7 +146,7 @@
           "pMB1 (vector form)"
         ],
         "note": [
-          "ColE1 (vector form): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by early cloning vectors such as pEX2 and by the human ORFeome pENTR223 entry clones. About 1,200 GenBank deposits from some 365 submitters (1985-2025) carry exactly this 771 bp, the earliest X01803 (1985), besides 12,678 human ORFeome pENTR223 entry clones from one submitter; it is rare in current vectors. Copies cut short are about half as frequent and end at varied positions. The first 589 bp are the part ColE1 (vector form, 589 bp)."
+          "ColE1 with t393a/a394t in RNA II; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Also in a P-element vector (X01803). The first 589 bp are the part ColE1 (vector form, 589 bp)."
         ],
         "db_xref": [
           "SO:0000296",
@@ -166,87 +180,6 @@
         ],
         "citation": [
           "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 21,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RNA II promoter -10"
-        ],
-        "parent": [
-          "ColE1 (vector form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "Top-strand -10 hexamer (CGTAAT) of the RNA II promoter, 15 bp downstream of the -35."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 177,
-      "end": 183,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -35"
-        ],
-        "parent": [
-          "ColE1 (vector form)"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "-35 hexamer of the convergent RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 155,
-      "end": 161,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -10"
-        ],
-        "parent": [
-          "ColE1 (vector form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "-10 hexamer of the RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[3]",
           "[2]"
         ]
       }
@@ -385,7 +318,7 @@
           "ColE1 (vector form)"
         ],
         "note": [
-          "The two bases where ColE1 (vector form) differs from ColE1 (pBR322): A and T here, T and A in pBR322 (A2730T and T2729A on pBR322's top strand). They lie inside RNA II, downstream of RNA I."
+          "The two bases where ColE1 (vector form) differs from ColE1 (pBR322): A and T here, T and A in pBR322 (A2730T and T2729A on pBR322's top strand). They lie inside RNA II, downstream of RNA I. The two bases are those of the 1979 pBR322 sequence, since revised (GenBank J01749, old_sequence 2729..2730)."
         ]
       }
     }
@@ -398,78 +331,51 @@
   },
   "functional_claims": [
     {
-      "id": "copy_number",
-      "type": "copy_number",
-      "label": "High-copy ColE1/pMB1 origin; copy number set by the RNA I/RNA II antisense system.",
-      "value": {
-        "copy_number": "high",
-        "control": "RNA I / RNA II antisense"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6156450",
-        "quote": "Copy number is set by the RNA I:RNA II antisense system.",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "ColE1_AT.md",
-        "agent": "ai-assistant"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Differs from ColE1 (pBR322) at two adjacent bases, t393a and a394t in the part's numbering (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I. About 1,200 GenBank deposits from some 365 submitters (1985-2025) carry exactly this 771 bp form, the earliest X01803 (1985), besides 12,678 human ORFeome pENTR223 entry clones; a form that widespread replicates normally, so the change is benign.",
+      "label": "Differs from ColE1 at two adjacent bases inside RNA II, t393a and a394t; the pBR322 record J01749 lists these as an older reading of the sequence, since revised",
       "value": {
         "vs_canonical": "ColE1 (pBR322 J01749 complement(2352..3122))",
         "differences_bp": 2,
         "positions": "393-394 (1-based): t393a, a394t",
-        "earliest_deposit": "X01803 (1985)",
-        "n_deposits_exact_771": "about 1,200 (about 365 submitters, 1985-2025)",
-        "n_orfeome_pentr223_clones": 12678,
-        "current_vectors": "rare (they carry the canonical or the pUC form)",
-        "interpretation": "benign (widespread in cloning vectors)"
+        "old_sequence": "J01749 2729..2730"
       },
       "ontology": {},
       "source": {
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/X03174",
-        "quote": "X03174 complement(3772..4542) and X01803 complement(970..1740) are ColE1 (771 bp) except t393a/a394t; about 1,200 GenBank deposits (about 365 submitters, 1985-2025) carry exactly this 771 bp form, plus 12,678 ORFeome pENTR223 entry clones.",
-        "quote_source": "catalog-doc"
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/J01749",
+        "quote": "/note=\"revision according to (17)\"",
+        "quote_source": "primary",
+        "section": "record, old_sequence 2729..2730"
       },
       "provenance": {
         "method": "bioinformatic-blast",
         "from": "NCBI nt search for the exact 771 bp sequence (2026-12-03)",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells users the change is expected",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "boundaries",
       "type": "origin",
-      "label": "Spans X03174 3772-4542 (minus strand), the span of pBR322 (J01749) 2352-3122: from the RNA II promoter -35 to the far end of the lagging-strand pas (Marians et al. maximal limits), through the replication start and a DnaA box, as ColE1.",
+      "label": "This part is bases 3772-4542, minus strand, of the pEX2 record (GenBank X03174)",
       "value": {
-        "reference": "GenBank X03174; pBR322 J01749",
-        "span": "X03174 3772-4542 (complement); pBR322 2352-3122 (complement)",
-        "length_bp": 771,
-        "start": "RNA II promoter -35",
-        "replication_start": "2533-2531",
-        "dnaA_box": "2439-2447",
-        "pas": "2352-2415"
+        "reference": "GenBank X03174",
+        "span": "3772-4542 (complement)",
+        "length_bp": 771
       },
       "ontology": {},
       "source": {
-        "pmid": "6279609",
-        "quote": "The H and L strand sites lie within nucleotides 2144-2185 and 2353-2416, respectively, of pBR322 DNA.",
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/X03174",
+        "quote": "Cloning vector pEX2.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "record"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -477,35 +383,74 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "comment": "The pas limits are maximal (outer) limits, not a minimal site. The J01749 record annotates the L-strand site at complement(2351..2414), 1 bp off: it applies the -2 shift of the 4363 bp (1983) numbering to a 1982 coordinate. The numbering the paper used is inferred from its date and the restriction-fragment match, not read from its figures."
+      "usefulness": "low",
+      "usefulness_rationale": "states where the part was cut; provenance rather than behaviour",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "replication_start",
       "type": "origin",
-      "label": "DNA replication starts inside the part, at bases 590-592 (pBR322 2533-2531): the RNA II primer turns into DNA in a run of five A residues, and DNA synthesis starts at one of three consecutive nucleotides (dA, dA, dC). The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream.",
+      "label": "DNA synthesis starts at one of bases 590-592 of the part (dA, dA or dC; pBR322 2533-2531), as mapped on ColE1 DNA",
       "value": {
         "reference": "GenBank J01749",
         "replication_start": "2533-2531 (complement)",
-        "part_positions": "590-592"
+        "part_positions": "590-592",
+        "mapped_on": "ColE1 (GenBank J01566, 1197 +/- 1)"
       },
       "ontology": {},
       "source": {
         "pmid": "325558",
-        "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues.",
-        "quote_source": "primary"
+        "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
         "from": "pairwise alignment to GenBank J01749 and J01566 (rep_origin 1197) + PMID 325558 and 6156450 abstracts",
         "agent": "ai-assistant"
       },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "maps the replication start on the part, needed when trimming the origin",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "copy_number__v2",
+      "type": "copy_number",
+      "label": "RNA I of ColE1, a transcript of about 108 nucleotides, inhibits formation of the replication primer in vitro",
+      "value": {
+        "inhibitor": "RNA I",
+        "effect": "inhibits primer formation",
+        "context": "in vitro, ColE1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6165011",
+        "quote": "Transcription from the other site produces a RNA approximately 108 nucleotides long (species I or RNA I). ... If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "transcribed-from-doc",
+        "from": "ColE1_AT.md",
+        "agent": "ai-assistant"
+      },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

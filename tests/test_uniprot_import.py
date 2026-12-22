@@ -162,3 +162,23 @@ def test_wrong_accession_on_length_change_too():
     r = classify_sequences("WYFPGQ" * 20, BASE)   # 120 aa, unrelated
     assert r["status"] == "wrong_accession"
     assert r["identity"] < 0.6
+
+
+def test_residue_features_say_which_residue():
+    from import_uniprot_features import residue_label
+    seq = "MKCNDC"
+    assert residue_label("Binding site", "Binding site", 3, 4, seq) == "Binding site (N4)"
+    assert residue_label("Binding site", "Binding site", 1, 4, seq) == "Binding site (2-4)"
+    assert residue_label("Disulfide bond", "Disulfide bond", 2, 6, seq) == "Disulfide bond (C3-C6)"
+    assert residue_label("S1 motif", "Domain", 1, 4, seq) == "S1 motif"
+    named = residue_label("Binding site", "Binding site", 3, 4, seq)
+    assert residue_label(named, "Binding site", 3, 4, seq) == named
+
+
+def test_a_replaced_residue_is_not_an_active_site():
+    from import_uniprot_features import lost_residue
+    site = {"uniprot_type": "Active site", "start": 9, "end": 10}
+    assert lost_residue(site, [{"pos": 10, "part": "A", "uniprot": "D"}])
+    assert not lost_residue(site, [{"pos": 11, "part": "A", "uniprot": "D"}])
+    assert not lost_residue({**site, "uniprot_type": "Domain"}, [{"pos": 10, "part": "A", "uniprot": "D"}])
+    assert not lost_residue(site, None)

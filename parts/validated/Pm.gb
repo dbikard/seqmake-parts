@@ -1,7 +1,8 @@
 LOCUS       Pm                        81 bp    DNA              UNK 01-JAN-1980
-DEFINITION  Pm is the XylS-dependent, benzoate/m-toluate-inducible promoter of
-            the TOL (pWW0) plasmid meta-operon, here an 81-bp fragment carrying
-            two tandem XylS operator repeats, a non-canonical -35, and an ....
+DEFINITION  Promoter that you switch on with m-toluate or related benzoates, in
+            E. coli and other bacteria. The dose sets the level of expression.
+            It needs the activator XylS, so your plasmid or strain must also
+            carry the xylS gene..
 ACCESSION   Pm
 VERSION     Pm
 KEYWORDS    .
@@ -68,6 +69,15 @@ REFERENCE   8
   JOURNAL   Nucleic Acids Res. 2013;41(Database issue):D666-75
    PUBMED   23180763
   REMARK    doi:10.1093/nar/gks1119
+REFERENCE   9
+  AUTHORS   Domínguez-Cuevas P, Marín P, Ramos JL, Marqués S
+  TITLE     RNA polymerase holoenzymes can share a single transcription start
+            site for the Pm promoter. Critical nucleotides in the -7 to -18
+            region are needed to select between RNA polymerase with sigma38 or
+            sigma32.
+  JOURNAL   J Biol Chem. 2005;280(50):41315-23
+   PUBMED   16230361
+  REMARK    doi:10.1074/jbc.M505415200
 COMMENT     Permanent catalog identifier: https://w3id.org/seqmake/parts/part/Pm
             Catalog status: validated, sourced
 FEATURES             Location/Qualifiers
@@ -75,11 +85,9 @@ FEATURES             Location/Qualifiers
                      /label="Pm"
                      /synonym="Pm"
                      /synonym="Pm promoter"
-                     /note="Pm is the XylS-dependent,
-                     benzoate/m-toluate-inducible promoter of the TOL (pWW0)
-                     plasmid meta-operon, here an 81-bp fragment carrying two
-                     tandem XylS operator repeats, a non-canonical -35, and an
-                     ..."
+                     /note="Promoter of the meta operon of the Pseudomonas
+                     putida TOL plasmid pWW0, in the SEVA vector form: one base
+                     differs from pWW0, which removes an XbaI site."
                      /citation=[1]
                      /citation=[2]
                      /citation=[8]
@@ -110,22 +118,14 @@ FEATURES             Location/Qualifiers
                      /citation=[4]
                      /citation=[5]
                      /db_xref="SO:0000057"
-     regulatory      41..46
-                     /label="-35"
-                     /parent="Pm"
-                     /regulatory_class="minus_35_signal"
-                     /note="Verified seq[40:46] == TGGCTA (6 bp, strand +1, no
-                     off-by-one)."
-                     /citation=[3]
-                     /citation=[6]
-                     /citation=[7]
-                     /db_xref="SO:0000176"
      regulatory      68..73
                      /label="-10"
                      /parent="Pm"
                      /regulatory_class="minus_10_signal"
-                     /note="Verified seq[67:73] == TAGGCT (6 bp, strand +1, no
-                     off-by-one)."
+                     /note="TAGGCT, the -10 element defined by single mutants
+                     between -7 and -18 (Domínguez-Cuevas et al. 2005, PMID
+                     16230361); recognised by RNA polymerase with sigma-32 or
+                     sigma-38."
                      /citation=[6]
                      /db_xref="SO:0000175"
 ORIGIN

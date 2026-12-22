@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "slug": "tRNA-Pyl",
+  "locus": "tRNA-Pyl",
+  "id": "tRNA-Pyl",
+  "description": "Transfer RNA that reads the UAG stop codon. Together with a pyrrolysyl-tRNA synthetase it puts an unnatural amino acid where a gene has UAG. The normal synthetases of E. coli leave it alone.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GGAAACCTGATCATGTAGATCGAATGGACTCTAAATCCGTTCAGCCGGGTTAGATTCCCGGGGTTTCCGCCA",
+  "references": [
+    {
+      "authors": "Blight SK, Larue RC, Mahapatra A, Longstaff DG, Chang E, Zhao G, Kang PT, Green-Church KB, Chan MK, Krzycki JA",
+      "title": "Direct charging of tRNA(CUA) with pyrrolysine in vitro and in vivo.",
+      "journal": "Nature. 2004;431(7006):333-5",
+      "pubmed_id": "15329732",
+      "comment": "doi:10.1038/nature02895"
+    },
+    {
+      "authors": "Odoi KA, Huang Y, Rezenom YH, Liu WR",
+      "title": "Nonsense and sense suppression abilities of original and derivative Methanosarcina mazei pyrrolysyl-tRNA synthetase-tRNA(Pyl) pairs in the Escherichia coli BL21(DE3) cell strain.",
+      "journal": "PLoS One. 2013;8(3):e57035",
+      "pubmed_id": "23520461",
+      "comment": "doi:10.1371/journal.pone.0057035"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_RNA",
+      "start": 0,
+      "end": 72,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tRNA-Pyl"
+        ],
+        "synonym": [
+          "pylT",
+          "tRNA(Pyl)",
+          "tRNA-Pyl(CUA)",
+          "pyrrolysine tRNA",
+          "PylT (M. mazei)"
+        ],
+        "note": [
+          "The pylT gene of Methanosarcina mazei with the terminal CCA. The anticodon is CTA in the DNA. Some mammalian vectors carry a form with C for T at base 25 and without the final CCA."
+        ],
+        "db_xref": [
+          "SO:0000655",
+          "GenBank:AE008384"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 30,
+      "end": 33,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "anticodon"
+        ],
+        "parent": [
+          "tRNA-Pyl"
+        ],
+        "note": [
+          "CTA, read as CUA in the tRNA."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "AE008384 (Methanosarcina mazei Goe1 genome) complement(1729209..1729280), identical over 72 bp; also the vector pBARN-MmtRNAPylCUA, PX848776 158..229."
+  },
+  "functional_claims": [
+    {
+      "id": "suppression",
+      "type": "function",
+      "label": "In E. coli, tRNA(Pyl) with anticodon CUA suppresses amber codons strongly when PylRS and its substrate are present.",
+      "value": {
+        "codon": "UAG",
+        "host": "E. coli"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23520461",
+        "doi": "10.1371/journal.pone.0057035",
+        "quote": "tRNA(CUA)(Pyl) is orthogonal in E. coli and able to induce strong amber suppression when it is co-expressed with pyrrolysyl-tRNA synthetase (PylRS) and charged with a PylRS substrate",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what the tRNA does",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "charging",
+      "type": "mechanism",
+      "label": "PylS attaches pyrrolysine to this type of tRNA directly.",
+      "value": {
+        "synthetase": "PylS"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "15329732",
+        "doi": "10.1038/nature02895",
+        "quote": "PylS activates pyrrolysine with ATP and ligates pyrrolysine to tRNA(CUA) in vitro in reactions specific for pyrrolysine.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which partner it needs",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

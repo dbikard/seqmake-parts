@@ -35,9 +35,9 @@ def test_linkify_escapes_the_prose():
     assert "&lt;b&gt;" in linkify_source("<b> J01830")
 
 
-def test_report_url_prefills_the_part_problem_form():
+def test_report_url_names_the_part():
     q = parse_qs(urlparse(report_url({"slug": "J23119"})).query)
-    assert q["template"] == ["part-problem.yml"] and q["part"] == ["J23119"]
+    assert "J23119" in q["body"][0] and "template" not in q
     assert q["title"] == ["[J23119] "]
 
 
@@ -49,7 +49,7 @@ def test_sourced_part_page_shows_its_source_and_a_report_link():
     page = part_page({**PART, "sourced": True, "sequence_source": "J01830 1546..1575"},
                      None, "x.css", "a")
     assert "Traced to its source" in page and "nuccore/J01830" in page
-    assert "template=part-problem.yml" in page and "part=Px" in page
+    assert "issues/new?title=%5BPx%5D" in page
 
 
 def test_unsourced_part_page_says_so_and_shows_the_closest_deposit():

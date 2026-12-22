@@ -3,7 +3,7 @@
   "slug": "PphlF",
   "locus": "PphlF",
   "id": "PphlF",
-  "description": "PhlF-repressible promoter: J23119-derived core with the phO operator overlapping the -10, so PhlF binding blocks transcription",
+  "description": "Synthetic promoter for E. coli that you switch on with DAPG (2,4-diacetylphloroglucinol). The repressor PhlF sits on it until DAPG is added, so the cell must also make PhlF.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear",
@@ -56,7 +56,7 @@
           "PhlF promoter"
         ],
         "note": [
-          "PhlF-repressible promoter: J23119-derived core with the phO operator overlapping the -10, so PhlF binding blocks transcription. The part starts at its -35. The deposits carry 16 bp more upstream (TCTGATTCGTTACCAA): sequence that sits next to araC in pBAD vectors (X81837 80..95), not promoter, which made plasmids carrying araC read as a partial PphlF."
+          "J23119-derived core with the phO operator filling the spacer and covering the -10. The sequence starts at the -35."
         ],
         "citation": [
           "[1]",
@@ -140,7 +140,7 @@
           "PphlF"
         ],
         "note": [
-          "PhlF operator phO, as the catalog part phO: the 24 bp inverted repeat of Abbas et al. 2002 (two 8-base half-sites ATGATACG and CGTATCGT separated by 8 bases; Fig. 3), overlaid onto the -10 in the synthetic PphlF (Stanton 2014) so PhlF binding occludes transcription. The 6 bases after it (TAAGGT) complete the 30 bp Box 1 of the paper's footprint."
+          "PhlF operator phO, as the catalog part phO: the 24 bp inverted repeat of Abbas et al. 2002 (two 8-base half-sites ATGATACG and CGTATCGT separated by 8 bases; Fig. 3), placed over the last base of the -35, the spacer and the -10 of the synthetic promoter (Stanton 2014)."
         ],
         "citation": [
           "[3]",
@@ -163,7 +163,7 @@
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "PhlF repression of PphlF is relieved by 2,4-diacetylphloroglucinol (DAPG).",
+      "label": "2,4-Diacetylphloroglucinol (DAPG) releases the repressor PhlF from its operator, which relieves repression.",
       "value": {
         "inducer": "2,4-diacetylphloroglucinol (DAPG)",
         "mode": "de-repression"
@@ -172,9 +172,10 @@
         "inducer_chebi": null
       },
       "source": {
-        "pmid": "24316737",
-        "quote": "Repression is relieved by the small-molecule inducer 2,4-diacetylphloroglucinol (DAPG).",
-        "quote_source": "catalog-doc"
+        "pmid": "28005347",
+        "quote": "Previous studies demonstrated that the PhlF protein bound its operator sequence (phlO) in the absence of 2,4-diacetylphloroglucinol (DAPG) but dissociated from phlO in the presence of DAPG.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -182,36 +183,45 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the inducer is what the user adds",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "repression_dynamic_range",
-      "type": "repression_dynamic_range",
-      "label": "PhlF gives approximately 80-fold repression of PphlF in the source work.",
+      "type": "dynamic_range",
+      "label": "A circuit in which Ptac drives PhlF expression gave an 85-fold range at PphlF in E. coli.",
       "value": {
-        "fold": 80,
-        "comparator": "approx",
-        "unit": "fold"
+        "fold": 85,
+        "unit": "fold",
+        "host": "Escherichia coli"
       },
       "ontology": {
         "unit_om": null
       },
       "source": {
-        "pmid": "24316737",
-        "quote": "PhlF gives high-fold repression (~80x in the source work), induced by DAPG.",
-        "quote_source": "catalog-doc"
+        "pmid": "27298256",
+        "quote": "an equivalent NOT gate where Ptac directly drives the expression of PhlF (85-fold, Supplementary Figure S3)",
+        "quote_source": "primary",
+        "section": "results"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "PphlF.md",
         "agent": "ai-assistant"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "fold repression decides the choice of gate",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

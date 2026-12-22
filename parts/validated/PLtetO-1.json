@@ -3,7 +3,7 @@
   "slug": "PLtetO-1",
   "locus": "PLtetO-1",
   "id": "PLtetO-1",
-  "description": "PLtetO-1 is the synthetic TetR-repressible / aTc-inducible promoter of Lutz & Bujard (1997), built by inserting two Tn10 tetO2 operators into the bacteriophage lambda PL scaffold.",
+  "description": "Promoter for E. coli that you induce with anhydrotetracycline, over a range of up to 5000-fold. It is the lambda PL promoter with tet operators, so the cell must make the repressor TetR. Its sibling PLlacO-1 responds to IPTG instead.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -31,6 +31,13 @@
       "journal": "Science 1994;264(5157):418-420",
       "pubmed_id": "8153629",
       "comment": "doi:10.1126/science.8153629"
+    },
+    {
+      "authors": "Bertram R, Hillen W",
+      "title": "The application of Tet repressor in prokaryotic gene regulation and expression.",
+      "journal": "Microb Biotechnol. 2008;1(1):2-16",
+      "pubmed_id": "21261817",
+      "comment": "doi:10.1111/j.1751-7915.2007.00001.x"
     }
   ],
   "features": [
@@ -48,7 +55,7 @@
           "PLtetO-1 promoter"
         ],
         "note": [
-          "PLtetO-1 is the synthetic TetR-repressible / aTc-inducible promoter of Lutz & Bujard (1997), built by inserting two Tn10 tetO2 operators into the bacteriophage lambda PL scaffold."
+          "Lutz & Bujard (1997): the lambda PL promoter with two Tn10 tetO2 operators in place of its cI repressor sites."
         ],
         "db_xref": [
           "SO:0000167",
@@ -106,7 +113,7 @@
           "minus_35_signal"
         ],
         "note": [
-          "Canonical sigma-70 -35 hexamer TTGACA from the lambda PL scaffold, flanked by the two tetO2 operators (abuts the distal operator at 19, the spacer operator a..."
+          "Canonical sigma-70 -35 hexamer TTGACA from the lambda PL scaffold, directly between the two tetO2 operators."
         ],
         "citation": [
           "[1]"
@@ -129,7 +136,7 @@
           "PLtetO-1"
         ],
         "note": [
-          "Second copy of the Tn10 tet operator O2 (catalog part tetO2), in the -35/-10 spacer; TetR binding here sterically occludes RNA polymerase."
+          "Second copy of the Tn10 tet operator O2 (catalog part tetO2), in the -35/-10 spacer."
         ],
         "citation": [
           "[1]",
@@ -179,27 +186,34 @@
     {
       "id": "regulation",
       "type": "regulation",
-      "label": "TetR-repressible / anhydrotetracycline (aTc)-inducible (lambda PL with two tetO2).",
+      "label": "TetR represses this promoter and anhydrotetracycline (aTc) induces it, over a range of up to 5000-fold in E. coli.",
       "value": {
         "regulation": "inducible",
         "inducer": "anhydrotetracycline (aTc)",
-        "repressor": "TetR"
+        "repressor": "TetR",
+        "range": "up to 5000-fold",
+        "host": "Escherichia coli"
       },
       "ontology": {},
       "source": {
-        "pmid": "9092630",
-        "quote": "PLtetO-1 is the synthetic TetR-repressible / aTc-inducible promoter of Lutz & Bujard (1997), built by inserting two Tn10 tetO2 operators into the bacteriophage lambda PL scaffold.",
-        "quote_source": "catalog-doc"
+        "pmid": "21261817",
+        "quote": "developed a synthetic tet‐sensitive promoter, termed PLtetO‐1, composed of the phage λ PL promoter with tetO sequences replacing λ cI repressor binding sites [...] the tet set‐up produced the largest regulatory window with about 5000‐fold induction of gene expression using anhydrotetracycline (atc) as an inducer",
+        "quote_source": "primary",
+        "section": "review"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "PLtetO-1.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "repressor and inducer",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

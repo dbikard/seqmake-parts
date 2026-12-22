@@ -3,7 +3,7 @@
   "slug": "T7lac",
   "locus": "T7lac",
   "id": "T7lac",
-  "description": "Engineered T7lac regulatory region: the bacteriophage T7 phi10 (class III) promoter immediately followed by a lac operator O1, giving LacI-controllable, low-basal expression from T7 RNA polymerase.",
+  "description": "The promoter of many pET vectors: a T7 promoter with a lac operator behind it. LacI sits on the operator and keeps expression low until you add IPTG. It needs a strain that makes T7 RNA polymerase.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -12,9 +12,9 @@
   "sequence": "GATCTCGATCCCGCGAAATTAATACGACTCACTATAGGGGAATTGTGAGCGGATAACAATTC",
   "references": [
     {
-      "authors": "D Imburgio, M Rong, K Ma, W T McAllister",
-      "title": "Studies of promoter recognition and start site selection by T7 RNA polymerase using a comprehensive collection of promoter variants",
-      "journal": "Biochemistry",
+      "authors": "Imburgio D, Rong M, Ma K, McAllister WT",
+      "title": "Studies of promoter recognition and start site selection by T7 RNA polymerase using a comprehensive collection of promoter variants.",
+      "journal": "Biochemistry. 2000;39(34):10419-30",
       "pubmed_id": "10956032",
       "comment": "doi:10.1021/bi000365w"
     },
@@ -63,7 +63,7 @@
           "T7 lac operator promoter"
         ],
         "note": [
-          "Engineered T7lac regulatory region: the bacteriophage T7 phi10 (class III) promoter immediately followed by a lac operator O1, giving LacI-controllable, low-basal expression from T7 RNA polymerase."
+          "The phage T7 phi10 (class III) promoter followed, one base later, by the lac operator O1."
         ],
         "db_xref": [
           "SO:0000167",
@@ -122,7 +122,7 @@
           "other"
         ],
         "note": [
-          "Upstream binding/recognition domain of the T7 promoter (TAATACGACTCAC, 13 bp, approx -17..-5), the functional analog of the -35/-10 region for the single-sub..."
+          "Upstream binding/recognition domain of the T7 promoter (TAATACGACTCAC, 13 bp, approx -17..-5)."
         ],
         "citation": [
           "[1]"
@@ -135,7 +135,7 @@
     {
       "type": "misc_feature",
       "start": 36,
-      "end": 39,
+      "end": 37,
       "strand": 1,
       "qualifiers": {
         "label": [
@@ -145,7 +145,7 @@
           "T7lac"
         ],
         "note": [
-          "Class III T7 promoters initiate at +1 with a G/poly(G) run and a purine/GTP preference."
+          "Transcription starts at +1, the first G here. T7 RNA polymerase must initiate with a purine and strongly prefers GTP to ATP."
         ],
         "citation": [
           "[1]"
@@ -168,7 +168,7 @@
           "T7lac"
         ],
         "note": [
-          "lac operator O1, as the catalog part lacO (21 bp, AATTGTGAGCGGATAACAATT); its central GCGG is contacted by the LacI hinge helices in the minor groove. Bound LacI blocks the adjacent T7 promoter."
+          "lac operator O1, as the catalog part lacO (21 bp, AATTGTGAGCGGATAACAATT). Its centre is 15 bp downstream of the RNA start; LacI bound here strongly represses transcription."
         ],
         "citation": [
           "[2]",
@@ -192,18 +192,19 @@
     {
       "id": "regulation",
       "type": "regulation",
-      "label": "LacI-controllable T7 phi10 promoter (requires T7 RNA polymerase).",
+      "label": "LacI strongly represses T7lac by binding the operator centred 15 bp downstream of the RNA start. Without LacI, or with an inducer, T7 RNA polymerase transcribes very actively.",
       "value": {
         "regulation": "inducible",
-        "inducer": "IPTG",
         "repressor": "LacI",
+        "operator_centre": "+15",
         "note": "requires T7 RNA polymerase"
       },
       "ontology": {},
       "source": {
-        "pmid": "10956032",
-        "quote": "Engineered T7lac regulatory region: the bacteriophage T7 phi10 (class III) promoter immediately followed by a lac operator O1, giving LacI-controllable, low-basal expression from T7 RNA polymerase.",
-        "quote_source": "catalog-doc"
+        "pmid": "1902522",
+        "quote": "Transcription can be strongly repressed by lac repressor bound to an operator centered 15 base-pairs downstream from the RNA start, but T7 RNA polymerase initiates transcription very actively from this T7lac promoter-operator combination in the absence of repressor, or in the presence of repressor plus inducer.",
+        "quote_source": "primary",
+        "section": "abstract (operator centre at +15 also computed on this part)"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -211,9 +212,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "inducer, repressor and polymerase needed",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

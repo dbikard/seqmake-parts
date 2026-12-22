@@ -3,7 +3,7 @@
   "slug": "T7_tag",
   "locus": "T7_tag",
   "id": "T7_tag",
-  "description": "T7 tag — 11-residue N-terminal epitope (MASMTGGQQMG) from bacteriophage T7 Gene product 10A; used as a fusion tag for immunodetection and immunoaffinity purification.",
+  "description": "Epitope tag from the start of the capsid protein of phage T7, used to detect or purify a protein with the T7 tag antibody. It is a peptide, not to be confused with the T7 promoter or terminator, which are DNA signals.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -52,6 +52,20 @@
       "journal": "Gene Expression (1991)",
       "pubmed_id": "1820210",
       "comment": ""
+    },
+    {
+      "authors": "Pina AS, Lowe CR, Roque AC",
+      "title": "Challenges and opportunities in the purification of recombinant tagged proteins.",
+      "journal": "Biotechnol Adv. 2014;32(2):366-81",
+      "pubmed_id": "24334194",
+      "comment": "doi:10.1016/j.biotechadv.2013.12.001"
+    },
+    {
+      "authors": "Cáceres JF, Misteli T, Screaton GR, Spector DL, Krainer AR",
+      "title": "Role of the modular domains of SR proteins in subnuclear localization and alternative splicing specificity.",
+      "journal": "J Cell Biol. 1997;138(2):225-38",
+      "pubmed_id": "9230067",
+      "comment": "doi:10.1083/jcb.138.2.225"
     }
   ],
   "features": [
@@ -67,14 +81,11 @@
         "synonym": [
           "T7_tag",
           "T7-tag",
-          "T7 tag (gene 10 leader)",
-          "gene 10 leader",
           "T7 epitope",
-          "gene 10 leader peptide",
           "MASMTGGQQMG"
         ],
         "note": [
-          "T7 tag (gene 10 leader peptide): the N-terminal 11-residue epitope MASMTGGQQMG of bacteriophage T7 Gene product 10A (major capsid protein). Functions both as a translational leader in T7-based expression vectors and as a short immunological epitope tag recognised by anti-T7 monoclonal antibodies. Atomic: the 11 aa are the complete functional unit with no internal sub-features. Distinct from the upstream DNA 5' UTR RBS element (T7_g10_leader)."
+          "T7 tag (gene 10 leader peptide): the N-terminal 11-residue epitope MASMTGGQQMG of bacteriophage T7 Gene product 10A (major capsid protein). It is an epitope tag recognised by the T7 tag monoclonal antibody. Distinct from the upstream DNA 5' UTR RBS element (T7_g10_leader)."
         ],
         "citation": [
           "[1]",
@@ -103,116 +114,95 @@
   "functional_claims": [
     {
       "id": "mechanism",
-      "type": "mechanism",
-      "label": "The T7 tag (MASMTGGQQMG) is recognised by anti-T7 monoclonal antibodies, enabling immunodetection (Western blot, ELISA, immunoprecipitation, immunofluorescence) of T7-tagged fusion proteins.",
+      "type": "antibody_recognition",
+      "label": "The T7 tag monoclonal antibody recognizes this sequence at the N-terminus of a protein; it was used to locate tagged splicing factors in HeLa cells by immunofluorescence.",
       "value": {
-        "mechanism": "epitope tag — anti-T7 monoclonal antibody recognition",
+        "mechanism": "epitope tag recognized by the T7 tag monoclonal antibody",
         "applications": [
-          "Western blot",
-          "ELISA",
-          "immunoprecipitation",
-          "immunofluorescence",
-          "immunoaffinity purification"
+          "immunofluorescence"
         ]
       },
       "source": {
-        "pmid": "8840785",
-        "doi": "10.1128/mr.60.3.512-538.1996",
-        "quote": "T7 tag ... an 11 amino acid sequence ... detected by an antibody generated against bacteriophage T7 gene 10 protein ... used for detection and purification",
-        "quote_source": "catalog-doc",
-        "section": "Review: Table 1"
+        "pmid": "9230067",
+        "quote": "an NH2-terminal epitope tag, MASMTGGQQMG. This epitope tag corresponds to the first 11 residues of the bacteriophage T7 gene 10 capsid protein and is recognized by the T7 tag monoclonal antibody [...] HeLa cells were transiently transfected with plasmid expressing T7-tagged [...] The localization of the expressed proteins was determined by indirect immunofluorescence with anti-T7 monoclonal antibody",
+        "quote_source": "primary",
+        "section": "methods and figure legend"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "secondary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how the tag is detected",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "The T7 tag functions as an epitope tag across multiple expression hosts including Escherichia coli and Saccharomyces cerevisiae; broader eukaryotic applicability is implied by its small size and non-cellular origin.",
+      "id": "origin__v2",
+      "type": "origin",
+      "label": "T7 gene 10 makes the capsid protein 10A and, by a frameshift near its end, a longer form, 10B. Both have the same N-terminus, from which the tag is taken.",
       "value": {
-        "host_range": "broad",
+        "products": [
+          "10A",
+          "10B (frameshifted)"
+        ],
+        "frameshift": "-1, near the end of the 10A frame"
+      },
+      "source": {
+        "pmid": "1820210",
+        "quote": "adding an additional 53 amino acid residues to the carboxyl-terminal end of the protein [...] 10B is in fact related to 10A by a -1 switch in reading frame in a narrow region near the carboxy terminus of 10A. [...] Peptide mapping experiments demonstrate that 10A and 10B have the same amino terminus",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "history of the tag sequence",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "host_range__v2",
+      "type": "host_range",
+      "label": "The YGALSET vectors add a T7 tag and a His6 tag to the N-terminus of proteins expressed in the yeast Saccharomyces cerevisiae.",
+      "value": {
         "confirmed_hosts": [
-          "Escherichia coli",
           "Saccharomyces cerevisiae"
-        ]
+        ],
+        "placement": "N-terminal leader"
       },
       "source": {
         "pmid": "9591127",
         "doi": "10.2144/98245st01",
-        "quote": "Vectors for expressing T7 epitope- and His6 affinity-tagged fusion proteins in S. cerevisiae",
+        "quote": "Vectors for expressing T7 epitope- and His6 affinity-tagged fusion proteins in S. cerevisiae. [...] Fusion proteins produced from YGALSET plasmids include a leader peptide at the N terminus that encodes both a T7 gene 10 epitope tag and a His6 affinity tag.",
         "quote_source": "primary",
-        "section": "Title"
+        "section": "title and abstract"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "origin",
-      "type": "sequence_variant",
-      "label": "Both natural products of T7 gene 10 (10A, 344 aa; and frameshifted 10B, 398 aa) share an identical N-terminal sequence MASMTGGQQMG, confirming the T7 tag as the shared, invariant N-terminus of both gp10 isoforms.",
-      "value": {
-        "canonical": "MASMTGGQQMG",
-        "carriers": [
-          "T7 gp10A (P19726, 344 aa)",
-          "T7 gp10B (P19727, 398 aa, frameshifted)"
-        ],
-        "note": "Both isoforms share identical N-terminus; frameshift affects only the C-terminal extension"
-      },
-      "source": {
-        "pmid": "1938901",
-        "doi": "10.1128/jb.173.21.6998-7003.1991",
-        "quote": "gene 10 of bacteriophage T7 is expressed as two proteins, 10A and 10B ... frameshifting ... both proteins share the same N terminus",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "expression_system_origin",
-      "type": "mechanism",
-      "label": "The T7 tag sequence originates from the first 11 residues of the T7 gene 10 translation-initiation region, which was incorporated into T7-based expression vectors to drive strong translation of downstream cloned sequences.",
-      "value": {
-        "mechanism": "gene 10 leader used as translational enhancement element in T7 expression vectors",
-        "context": "The peptide-encoding sequence immediately follows the T7 gene 10 Shine-Dalgarno; placing a cloned gene downstream appends the T7 tag to the recombinant protein N-terminus"
-      },
-      "source": {
-        "pmid": "2199796",
-        "doi": "10.1016/0076-6879(90)85008-c",
-        "quote": "The first 260 nucleotides of the T7 gene 10, encoding about 40 amino acids, provide a translation-initiation signal and a portion of the gene 10 protein in front of the target gene",
-        "quote_source": "primary",
-        "section": "Methods in Enzymology, pET system description"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "a host where the tag has been used",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

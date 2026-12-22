@@ -29,15 +29,18 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from env import client_name, http_headers  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 BLAST = "https://blast.ncbi.nlm.nih.gov/Blast.cgi"
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-HEADERS = {"User-Agent": "seqmake-parts/1.0 (+https://github.com/dbikard/seqmake-parts)"}
+HEADERS = http_headers()
 
 # NCBI E-utilities etiquette: identify the client with tool/email and, if set,
 # an API key (raises the rate limit from 3 to 10 req/s). Configure via the
 # NCBI_EMAIL / NCBI_API_KEY env vars. https://www.ncbi.nlm.nih.gov/books/NBK25497/
-TOOL = "seqmake-parts"
+TOOL = client_name().split("/")[0].split(" ")[0]
 EMAIL = os.environ.get("NCBI_EMAIL", "")
 API_KEY = os.environ.get("NCBI_API_KEY", "")
 NCBI_DELAY = 0.11 if API_KEY else 0.34   # stay under the per-second limit

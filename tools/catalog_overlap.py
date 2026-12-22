@@ -23,6 +23,8 @@ Usage::
 
     python tools/catalog_overlap.py --slug ColE1_AT
     python tools/catalog_overlap.py --seq ACGT... [--min-overlap 30] [--k 16]
+
+A protein is compared with the protein parts, by identity over the shorter of the two.
 """
 from __future__ import annotations
 
@@ -137,6 +139,20 @@ def relation(query: str, subject: str, k: int = 16, min_overlap: int = 30) -> di
     return out
 
 
+def scan_protein(query: str, exclude: str | None = None, min_identity: float = 0.7) -> list[dict]:
+    """The protein parts at least ``min_identity`` identical to the query over the shorter of the two."""
+    from check_library import _kmers, identity_over_shorter
+    qk, hits = _kmers(query, 5), []
+    for jf in sorted((ROOT / "parts").glob("*/*.json")):
+        d = json.loads(jf.read_text(encoding="utf-8"))
+        s = d["sequence"].upper()
+        if d.get("molecule_type") != "protein" or d["slug"] == exclude or not qk & _kmers(s, 5):
+            continue
+        if (same := identity_over_shorter(query, s, True)) >= min_identity:
+            hits.append({"slug": d["slug"], "status": jf.parent.name, "len": len(s), "identity": round(same, 3)})
+    return sorted(hits, key=lambda h: -h["identity"])
+
+
 def load_catalog() -> list[tuple[str, str, str]]:
     out = []
     for status in ("validated", "candidate"):
@@ -168,18 +184,22 @@ def main() -> None:
     ap.add_argument("--min-overlap", type=int, default=30)
     a = ap.parse_args()
 
-    seq, exclude = (a.seq or "").upper(), None
+    seq, exclude, protein = (a.seq or "").upper(), None, bool(set((a.seq or "").upper()) - set("ACGTUN"))
     if a.slug:
         for status in ("validated", "candidate"):
             p = ROOT / "parts" / status / f"{a.slug}.json"
             if p.exists():
-                seq = json.loads(p.read_text(encoding="utf-8"))["sequence"].upper()
-                exclude = a.slug
+                d = json.loads(p.read_text(encoding="utf-8"))
+                seq, exclude, protein = d["sequence"].upper(), a.slug, d.get("molecule_type") == "protein"
                 break
         else:
             sys.exit(f"part {a.slug!r} not found")
     if not seq:
         sys.exit("need --slug or --seq")
+    if protein:
+        hits = scan_protein(seq, exclude)
+        print(json.dumps({"query": a.slug, "qlen": len(seq), "n_overlaps": len(hits), "overlaps": hits[:25]}, indent=2))
+        return
     if len(seq) < a.k:
         sys.exit(f"sequence shorter than k={a.k}")
 

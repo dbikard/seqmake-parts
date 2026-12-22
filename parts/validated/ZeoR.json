@@ -3,7 +3,7 @@
   "slug": "ZeoR",
   "locus": "ZeoR",
   "id": "ZeoR",
-  "description": "ble-Sh is the Streptoalloteichus hindustanus ble protein (UniProt P17493), a 124-aa bleomycin/Zeocin-resistance marker that confers resistance by stoichiometrically binding and sequestering the drug ...",
+  "description": "Resistance marker for Zeocin, phleomycin and bleomycin that works in both bacteria and mammalian cells. The protein holds on to the drug so that it can no longer cut DNA.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -31,6 +31,20 @@
       "journal": "EMBO J 1994;13(11):2483-2492",
       "pubmed_id": "7516875",
       "comment": "doi:10.1002/j.1460-2075.1994.tb06535.x"
+    },
+    {
+      "authors": "Mulsant P, Gatignol A, Dalens M, Tiraby G",
+      "title": "Phleomycin resistance as a dominant selectable marker in CHO cells.",
+      "journal": "Somat Cell Mol Genet. 1988;14(3):243-52",
+      "pubmed_id": "2453083",
+      "comment": "doi:10.1007/BF01534585"
+    },
+    {
+      "authors": "Kasai Y, Harayama S",
+      "title": "Construction of Marker-Free Transgenic Strains of Chlamydomonas reinhardtii Using a Cre/loxP-Mediated Recombinase System.",
+      "journal": "PLoS One. 2016;11(8):e0161733",
+      "pubmed_id": "27564988",
+      "comment": "doi:10.1371/journal.pone.0161733"
     }
   ],
   "features": [
@@ -51,7 +65,7 @@
           "ZeoR"
         ],
         "note": [
-          "ble-Sh is the Streptoalloteichus hindustanus ble protein (UniProt P17493), a 124-aa bleomycin/Zeocin-resistance marker that confers resistance by stoichiometrically binding and sequestering the drug ..."
+          "Sh ble, the bleomycin-binding protein of the actinomycete Streptoalloteichus hindustanus; binds the drug reversibly, two molecules per dimer."
         ],
         "db_xref": [
           "SO:0000316",
@@ -77,18 +91,21 @@
   },
   "functional_claims": [
     {
-      "id": "function",
-      "type": "function",
-      "label": "Confers Zeocin/bleomycin resistance by stoichiometric drug binding (Sh ble protein).",
+      "id": "function__v2",
+      "type": "selection_marker",
+      "label": "Confers bleomycin resistance by sequestration: the Ble protein binds the drug reversibly, one to one, so it can no longer cut DNA.",
       "value": {
         "function": "antibiotic resistance",
-        "resists": "Zeocin / bleomycin"
+        "resists": "bleomycin",
+        "stoichiometry": "1:1",
+        "binding": "reversible"
       },
       "ontology": {},
       "source": {
         "pmid": "2450783",
-        "quote": "ZeoR is the Streptoalloteichus hindustanus ble protein (UniProt P17493), a 124-aa bleomycin/Zeocin-resistance marker that confers resistance by stoichiometrically binding and sequestering the drug ...",
-        "quote_source": "catalog-doc"
+        "quote": "The protein binds reversibly in a one to one ratio to bleomycin which can no longer cleave DNA.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -96,9 +113,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the selectable phenotype",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ],
   "uniprot_features": [

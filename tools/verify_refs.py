@@ -31,7 +31,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from env import load_env, ncbi_params  # noqa: E402
+from env import http_headers, load_env, ncbi_params  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".source-cache"
@@ -90,7 +90,7 @@ def summaries(pmids: list[str]) -> dict[str, dict]:
         batch = need[i:i + 150]
         for attempt in range(4):
             r = requests.get(ESUMMARY, params=ncbi_params({"db": "pubmed", "retmode": "json",
-                                                           "id": ",".join(batch)}), timeout=120)
+                                                           "id": ",".join(batch)}), headers=http_headers(), timeout=120)
             if r.status_code == 200:
                 break
             time.sleep(2 ** attempt)

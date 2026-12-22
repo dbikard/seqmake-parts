@@ -3,7 +3,7 @@
   "slug": "PCymRC",
   "locus": "PCymRC",
   "id": "PCymRC",
-  "description": "CymR-repressible synthetic promoter: a sigma70 core (-35/-10) flanked by two cumate operators (CuO); CymR binding represses transcription and the inducer p-cumate relieves it",
+  "description": "Synthetic bacterial promoter that you switch on with cumate. The repressor CymR keeps it off until cumate is added, so the cell must also make CymR. It was built in E. coli and has also been used in Burkholderia cenocepacia.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -23,6 +23,13 @@
       "journal": "J Bacteriol 179(10):3171-3180 (1997)",
       "pubmed_id": "9150211",
       "comment": "doi:10.1128/jb.179.10.3171-3180.1997"
+    },
+    {
+      "authors": "Tahir H, Karlic KI, Mwiti G, Scott NE",
+      "title": "Optimized cumate toolkit for tunable protein expression during in vitro and in vivo studies of Burkholderia cenocepacia.",
+      "journal": "Appl Environ Microbiol. 2026;92(7):e0053226",
+      "pubmed_id": "42262082",
+      "comment": "doi:10.1128/aem.00532-26"
     }
   ],
   "features": [
@@ -40,7 +47,7 @@
           "cumate-inducible promoter"
         ],
         "note": [
-          "CymR-repressible synthetic promoter: a sigma70 core (-35/-10) flanked by two cumate operators (CuO); CymR binding represses transcription and the inducer p-cumate relieves it"
+          "Sigma-70 core promoter with two cumate operators (CuO), one overlapping the -35 and one just after the +1."
         ],
         "citation": [
           "[1]"
@@ -73,7 +80,7 @@
           "CymR"
         ],
         "note": [
-          "Cumate operator, as the catalog part CuO (26 bp perfect inverted repeat), overlapping the -35 so CymR binding occludes RNA polymerase. The deposit (MH101728) marks 32 bp here, the operator plus 1 bp before and 5 bp after."
+          "Cumate operator, as the catalog part CuO (26 bp: two 10 bp inverted repeats around a 6 bp spacer), overlapping the -35 by 4 bp. The deposit (MH101728) marks 32 bp here, the operator plus 1 bp before and 5 bp after."
         ],
         "citation": [
           "[1]",
@@ -199,7 +206,7 @@
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Repression by CymR is relieved by the inducer p-cumate (p-isopropylbenzoate): CymR binds the CuO operators to repress, and p-cumate de-represses.",
+      "label": "CymR represses the promoter, and cumate (p-cumate, p-isopropylbenzoate) relieves this: CymR leaves its operator CuO when cumate is present.",
       "value": {
         "inducer": "p-cumate",
         "inducer_synonyms": [
@@ -213,9 +220,10 @@
         "inducer_chebi": null
       },
       "source": {
-        "pmid": "9150211",
-        "quote": "cymR encodes a repressor which controls expression of both the cym and cmt operons and is inducible by p-cumate but not p-cymene",
-        "quote_source": "primary"
+        "pmid": "42262082",
+        "quote": "repression of cumate catabolism is mediated by the binding of CymR to a Cumate Operator (CuO) DNA sequence, which in the presence of cumate dissociates, allowing gene expression downstream of CuO",
+        "quote_source": "primary",
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -223,64 +231,43 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the inducer is what the user adds",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "host_range",
       "type": "host_range",
-      "label": "Characterized in Escherichia coli (the sensor was integrated into the E. coli MG1655, DH10B and BL21 genomes).",
+      "label": "The cumate circuit with PCymRC was engineered in Escherichia coli and has also been used in Burkholderia cenocepacia.",
       "value": {
-        "host": "Escherichia coli",
-        "strains": [
-          "MG1655",
-          "DH10B",
-          "BL21"
+        "hosts": [
+          "Escherichia coli",
+          "Burkholderia cenocepacia"
         ]
       },
       "source": {
-        "pmid": "30478458",
-        "quote": "the genomes of E. coli MG1655 (wild-type), DH10B (cloning), and BL21 (protein expression)",
-        "quote_source": "primary"
+        "pmid": "42262082",
+        "quote": "Meyer et al. engineered a synthetic cumate circuit, referred to here as PCymRC/CymRAM [...] we have generated an optimized cumate circuit (PCymRC/CymRGV) which allows the tight and tunable control of protein expression in B. cenocepacia",
+        "quote_source": "primary",
+        "section": "introduction; abstract"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "induction_dynamic_range",
-      "type": "induction_dynamic_range",
-      "label": "PCymRC is one of a 12-sensor set engineered for >100-fold induction with low background; a PCymRC-specific value is not separated in the source abstract.",
-      "value": {
-        "fold_min": 100,
-        "comparator": "min",
-        "unit": "fold",
-        "scope": "Marionette sensor panel (12 sensors incl. PCymRC), not PCymRC-specific"
-      },
-      "ontology": {
-        "unit_om": null
-      },
-      "source": {
-        "pmid": "30478458",
-        "quote": "a set of 12 high-performance sensors that exhibit >100-fold induction with low background and cross-reactivity",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
-      "confidence": "low",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "names the strains that carry the sensor array",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

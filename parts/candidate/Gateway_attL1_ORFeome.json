@@ -3,7 +3,7 @@
   "slug": "Gateway_attL1_ORFeome",
   "locus": "Gateway_attL1_ORFeome",
   "id": "Gateway_attL1_ORFeome",
-  "description": "Gateway attL1 in the form ORFeome entry clones carry; 100 bp, identical to Gateway attL1 except at positions 95, 96 and 100 (GTTGGCA in place of GCAGGCT at 94-100), bases that come from the ORFeome attB1 primer tail.",
+  "description": "The attL1 site of ORFeome entry clones, which recombines with attR1 in the LR reaction. Three bases at the insert end differ from the usual attL1. The expression clone therefore carries the ORFeome version of attB1.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -100,6 +100,40 @@
           "[1]"
         ]
       }
+    },
+    {
+      "type": "misc_feature",
+      "start": 94,
+      "end": 96,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "c95t, a96t"
+        ],
+        "parent": [
+          "Gateway attL1 (ORFeome)"
+        ],
+        "note": [
+          "TT here, CA in Gateway attL1."
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 99,
+      "end": 100,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "t100a"
+        ],
+        "parent": [
+          "Gateway attL1 (ORFeome)"
+        ],
+        "note": [
+          "A here, T in Gateway attL1."
+        ]
+      }
     }
   ],
   "hosts": [
@@ -109,31 +143,5 @@
     "sequence_source": "CU674441 (human ORFeome Gateway entry clone IMAGE:100022680, VPS29, 3' read, 2008) complement(576..675), identical over 100 bp; among the earliest GenBank deposits carrying this form exactly (a series of ORFeome entry-clone reads deposited the same day).",
     "asserting_agent": "add-part"
   },
-  "functional_claims": [
-    {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "The ORFeome form of attL1 recombines with attR1 in the LR reaction (lambda Int + IHF + Xis) like the standard attL1: ORFeome entry clones are transferred into expression vectors by LR recombination. Its changed bases lie outside the 7 bp overlap, so specificity 1 is kept.",
-      "value": {
-        "reaction": "attL1 x attR1 -> attB1 + attP1",
-        "reaction_name": "LR",
-        "specificity": "1"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "15489335",
-        "doi": "10.1101/gr.2973604",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    }
-  ]
+  "functional_claims": []
 }

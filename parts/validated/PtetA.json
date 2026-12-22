@@ -3,7 +3,7 @@
   "slug": "PtetA",
   "locus": "PtetA",
   "id": "PtetA",
-  "description": "30 bp Tn10 tetA promoter (PtetA), from its -35 to its -10 as Bertrand et al. 1983 assign them: a sigma-70 promoter whose -35/-10 spacer holds the TetR operator O1, so transcription is repressed by TetR and induced by tetracycline or anhydrotetracycline.",
+  "description": "The tetracycline-inducible promoter of transposon Tn10. The repressor TetR sits between its -35 and -10 boxes and blocks it until tetracycline or anhydrotetracycline is added; anhydrotetracycline is the more potent of the two.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -61,7 +61,7 @@
           "ptet"
         ],
         "note": [
-          "30 bp Tn10 tetA promoter (PtetA), from its -35 to its -10 as Bertrand et al. 1983 assign them: a sigma-70 promoter whose -35/-10 spacer holds the TetR operator O1, so transcription is repressed by TetR and induced by tetracycline or anhydrotetracycline. The tetA transcript starts 6 bp after the -10 (J01830 1581, by S1 mapping), outside this span."
+          "From the -35 to the -10 of the Tn10 tetA promoter, as Bertrand et al. 1983 assign them; the spacer holds the TetR operator O1. The tetA transcript starts at the 6th base after the -10 (J01830 1581, by S1 mapping), outside this span."
         ],
         "db_xref": [
           "SO:0000167",
@@ -108,7 +108,7 @@
           "[5]"
         ],
         "note": [
-          "TTGACA, identical to the sigma-70 -35 consensus: bp 88-93 of Bertrand et al. 1983, Fig. 2 (J01830 1546-1551). Confirmed by tetA promoter-down point mutations at -35, -34, -32 and -31 (Daniels & Bertrand 1985)."
+          "TTGACA, identical to the sigma-70 -35 consensus (J01830 1546-1551)."
         ]
       }
     },
@@ -135,7 +135,7 @@
           "[3]"
         ],
         "note": [
-          "Tn10 tet operator O1, as the catalog part tetO1 (19 bp, ACTCTATCATTGATAGAGT, J01830 1551-1569), filling the -35/-10 spacer (bp 93-111 of Bertrand et al. 1983, Fig. 2)."
+          "Tn10 tet operator O1, as the catalog part tetO1 (19 bp, ACTCTATCATTGATAGAGT, J01830 1551-1569), filling the -35/-10 spacer."
         ]
       }
     },
@@ -165,7 +165,7 @@
           "[5]"
         ],
         "note": [
-          "TATTTT, the probable -10 that Bertrand et al. 1983 assign at bp 112-117 (J01830 1570-1575), 6 bp before the S1-mapped tetA start (bp 123). Confirmed by tetA promoter-down point mutations at -11 and -6 (Daniels & Bertrand 1985)."
+          "TATTTT, the -10 region of tetA in J01830 (1570-1575); the tetA transcript starts at the 6th base after it (1581)."
         ]
       }
     }
@@ -181,7 +181,7 @@
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "TetR repression at the tetO1 operator is relieved by tetracycline / anhydrotetracycline (aTc).",
+      "label": "Tetracycline or anhydrotetracycline (aTc) makes TetR leave its operator tetO, which relieves repression; aTc is the more potent inducer.",
       "value": {
         "inducer": "tetracycline / anhydrotetracycline (aTc)",
         "mode": "de-repression"
@@ -190,19 +190,24 @@
         "inducer_chebi": null
       },
       "source": {
-        "pmid": "9092630",
-        "quote": "TetR bound at O1 blocks transcription and the inducer releases it",
-        "quote_source": "catalog-doc"
+        "pmid": "21261817",
+        "quote": "In the presence of tc, TetR is induced and detaches from its cognate DNA sequence tetO, so that a tc antiporter protein is expressed. [...] atc, which has a decreased antibiotic activity and is a much more potent inducer of TetR",
+        "quote_source": "primary",
+        "section": "abstract; review text"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "PtetA.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the inducers",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "induction_fold",
@@ -219,7 +224,7 @@
         "pmid": "2995683",
         "quote": "Addition of the inducer 5a,6-anhydrotetracycline results in a 270- to 430-fold increase in tetA mRNA",
         "quote_source": "primary",
-        "page": "abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -227,14 +232,18 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "fold induction with inducer",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "relative_strength",
       "type": "strength",
-      "label": "Under maximal induction, PtetA is 7 to 11 times more active than the two tetR promoters combined.",
+      "label": "Judged by mRNA synthesis under maximal induction, the Tn10 tetA promoter is 7 to 11 times more active than the two tetR promoters combined.",
       "value": {
         "relative_to": "tetPR1 + tetPR2",
         "ratio": "7-11"
@@ -242,9 +251,9 @@
       "ontology": {},
       "source": {
         "pmid": "2995683",
-        "quote": "the tetA promoter (tetPA) is 7 to 11 times more active than the two tetR promoters (tetPR1 and tetPR2) combined",
+        "quote": "As judged by the relative molar amounts of tetA and tetR mRNA synthesized under maximally inducing conditions, the tetA promoter (tetPA) is 7 to 11 times more active than the two tetR promoters (tetPR1 and tetPR2) combined.",
         "quote_source": "primary",
-        "page": "abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -252,34 +261,28 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "strength relative to the divergent tetR promoters",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "box_mutations",
       "type": "sequence_feature",
-      "label": "Point mutations at the conserved -35 (-35, -34, -32, -31) and -10 (-11, -6) positions reduce PtetA activity drastically; one at -13 only modestly.",
+      "label": "Mutations in highly conserved nucleotides of the promoter reduce its activity 200- to 600-fold in vivo.",
       "value": {
-        "positions_drastic": [
-          "-35",
-          "-34",
-          "-32",
-          "-31",
-          "-11",
-          "-6"
-        ],
-        "positions_modest": [
-          "-13"
-        ],
-        "reduction": "200- to 600-fold"
+        "reduction": "200- to 600-fold",
+        "assay": "in vivo, Escherichia coli"
       },
       "ontology": {},
       "source": {
         "pmid": "2995683",
-        "quote": "Mutations in highly conserved nucleotides (positions -35, -34, -32, -31, -11 and -6; Fig. 2) result in drastic reductions in function, whereas a mutation in a moderately conserved nucleotide (position -13) results in only a modest reduction in function.",
+        "quote": "Mutations in highly conserved nucleotides result in a 200- to 600-fold reduction in tetPA activity in vivo.",
         "quote_source": "primary",
-        "figure": "Fig. 2"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -287,9 +290,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "shows which bases must not be changed",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

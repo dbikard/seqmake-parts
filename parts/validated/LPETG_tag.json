@@ -3,7 +3,7 @@
   "slug": "LPETG_tag",
   "locus": "LPETG_tag",
   "id": "LPETG_tag",
-  "description": "LPETG — the canonical sortase A (SrtA) recognition motif (a single instance of the Gram-positive LPXTG cell-wall sorting signal); SrtA cleaves between the Thr and Gly (LPET|G), forming an acyl-enzyme thioester that is resolved by transpeptidation onto an N-terminal oligoglycine acceptor, making LPETG the standard C-terminal handle for site-specific protein ligation (sortagging) and conjugation.",
+  "description": "Tag for sortase A, an enzyme from Staphylococcus aureus that cuts this sequence and joins your protein to a partner starting with glycine. Keep it accessible, usually near the C-terminus, with at least one residue after its final glycine.",
   "molecule_type": "protein",
   "locus_annotations": {
     "topology": "linear"
@@ -65,6 +65,13 @@
       "journal": "Infect Immun (2015)",
       "pubmed_id": "25644005",
       "comment": "doi:10.1128/IAI.03122-14"
+    },
+    {
+      "authors": "Dorr BM, Ham HO, An C, Chaikof EL, Liu DR",
+      "title": "Reprogramming the specificity of sortase enzymes.",
+      "journal": "Proc Natl Acad Sci U S A. 2014;111(37):13343-8",
+      "pubmed_id": "25187567",
+      "comment": "doi:10.1073/pnas.1411179111"
     }
   ],
   "features": [
@@ -85,7 +92,7 @@
           "LPETG"
         ],
         "note": [
-          "Sortase A (SrtA) recognition motif and a single instance of the Gram-positive LPXTG cell-wall sorting signal (Leu-Pro-Glu-Thr-Gly). SrtA cleaves the scissile peptide bond between the P1 Thr and the P1' Gly (LPET|G), forming a covalent acyl-enzyme thioester intermediate at the active-site Cys; this intermediate is resolved by nucleophilic attack of an N-terminal oligoglycine (Gly-n, typically GGG/GGGGG) acceptor, ligating the upstream protein to the acceptor and regenerating an LPETGG... junction. Whole-part feature spanning all 5 residues; this is a single atomic functional element with no functional sub-features. The X position of the LPXTG consensus is most commonly Glu (E) in efficient engineering substrates. Source-verified to UniProt P02976 (Protein A) Motif 'LPXTG sorting signal' at positions 482-486, 5/5 identity."
+          "Recognition motif of Staphylococcus aureus sortase A (consensus LPXTG). Sortase A cuts between the Thr and the Gly (LPET|G) and forms an acyl-enzyme intermediate at its active-site Cys, which the amino group of an N-terminal glycine on the partner resolves. The Gly must be followed by at least one more residue. Found in S. aureus protein A (UniProt P02976, residues 482-486)."
         ],
         "citation": [
           "[1]",
@@ -117,21 +124,18 @@
     {
       "id": "recognition_specificity",
       "type": "recognition_specificity",
-      "label": "LPETG is an instance of the LPXTG sortase recognition motif; sortase A cleaves between the Thr and the Gly (LPET|G)",
+      "label": "Sortase A of Staphylococcus aureus recognises the motif LPXTG, of which LPETG is one form, and cuts it between the Thr and the Gly.",
       "value": {
-        "enzyme": "Sortase A (SrtA), a transpeptidase/cysteine acyltransferase",
-        "recognition_motif": "LPXTG (here LPETG, X=Glu)",
-        "positions": "P5-P4-P3-P2-P1-P1' (Leu-Pro-Glu-Thr | Gly)",
-        "scissile_bond": "between P1 Thr and P1' Gly (LPET|G)",
-        "consensus": "Leu-Pro-any-Thr-Gly",
-        "x_position_note": "Glu (E) is commonly found at the X position of efficient natural and engineering SrtA substrates"
+        "enzyme": "Sortase A (SrtA) of Staphylococcus aureus",
+        "recognition_motif": "LPXTG (here LPETG, X = Glu)",
+        "scissile_bond": "between Thr and Gly (LPET|G)",
+        "x_position_note": "any amino acid can stand at X; Glu is often used because it is common in natural sortase A substrates"
       },
       "source": {
-        "pmid": "10535938",
-        "doi": "10.1073/pnas.96.22.12424",
-        "quote": "Cleavage between the threonine and the glycine of the LPXTG motif liberates the carboxyl of threonine to form an amide bond with the amino group of the pentaglycine crossbridge (2, 3), thereby tethering the C terminus end of surface proteins to the bacterial peptidoglycan (4–7). [Lines 25-28]. Additionally: Staphylococcal extracts, as well as purified sortase, catalyze the hydroxylaminolysis of peptides bearing an LPXTG motif [lines 14-15]. And: Purified SrtADN was incubated with the LPXTG peptide Dabcyl-QALPETGEE-Edans, and cleavage was monitored [lines 179-188], demonstrating LPETG as an active substrate for SrtA-mediated cleavage.",
+        "pmid": "23989673",
+        "quote": "Leu-Pro-Xxx-Thr-Gly (LPXTG, where X is any amino acid and Gly cannot be a free carboxylate), at or near their C-terminus. Upon recognition, sortase A cleaves between the threonine and glycine residues to form an acyl-enzyme intermediate. [...] Although any amino acid can precede the Thr residue, a glutamic acid is often used because it is commonly found in the natural sortase A substrates",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "introduction; experimental design"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -144,25 +148,24 @@
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Directly actionable for designers: specifies exact enzyme (SrtA), recognition sequence (LPETG), and scissile bond position (Thr|Gly). This information discriminates LPETG from other tags and determines whether a protein construct will be efficiently processed.",
-      "last_checked": "2026-06-22"
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "Sortase A is a transpeptidase: it cleaves LPXTG to form an acyl-enzyme thioester at the active-site Cys, then transfers the acyl group to an N-terminal oligoglycine acceptor (transpeptidation)",
+      "label": "Sortase A cuts LPXTG after the Thr and holds the cut protein as a thioester on its active-site Cys; the amino group of an N-terminal glycine then takes its place, joining the two molecules.",
       "value": {
-        "enzyme_class": "transpeptidase (cysteine acyltransferase)",
-        "step_1": "cleavage of the Thr-Gly bond of LPXTG and formation of a covalent acyl-enzyme thioester intermediate at the active-site cysteine",
-        "step_2": "resolution of the thioester by nucleophilic attack of an N-terminal oligoglycine (Gly-n) amine, ligating the LPET-acyl group to the acceptor",
-        "net_result": "site-specific ligation of an LPXTG-tagged protein to a Gly-n-bearing partner, reconstituting an LPETGG... junction",
-        "natural_function": "anchoring surface proteins to the Gram-positive cell-wall peptidoglycan (via the lipid II / pentaglycine cross-bridge as natural acceptor)"
+        "enzyme_class": "transpeptidase",
+        "step_1": "cleavage between Thr and Gly of LPXTG, forming an acyl-enzyme thioester with the active-site cysteine",
+        "step_2": "the amino group of an N-terminal glycine resolves the intermediate, forming an amide bond with the Thr",
+        "natural_function": "attaches surface proteins to the cell wall of Gram-positive bacteria"
       },
       "source": {
-        "pmid": "10427003",
-        "doi": "10.1126/science.285.5428.760",
-        "quote": "Protein A is cleaved by a transpeptidase, sortase, between the threonine and the glycine of a conserved LPXTG motif (5). The carboxyl group of threonine is amide-linked to the amino group of the pentaglycine cross-bridge, thereby tethering the COOH-terminal end of protein A to the bacterial cell wall (6). [Lines 211-217]. The srtA gene specifies a protein of 206 amino acids with a potential NH2-terminal signal peptide/membrane anchor sequence and a presumed active-site cysteine at position 184, consistent with the observation that the cell wall sorting reaction is sensitive to reagents that modify sulfhydryl groups. [Lines 418-424]. Together, our data reveal that srtA encodes sortase, the transpeptidase that anchors surface proteins to the bacterial cell wall (24). [Lines 450-452]",
+        "pmid": "10535938",
+        "quote": "Thus, sortase appears to catalyze surface-protein anchoring by means of a transpeptidation reaction that captures cleaved polypeptides as thioester enzyme intermediates. [...] Cleavage between the threonine and the glycine of the LPXTG motif liberates the carboxyl of threonine to form an amide bond with the amino group of the pentaglycine crossbridge",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract; introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -175,62 +178,24 @@
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Explains the molecular mechanism of sortase-mediated ligation, critical for understanding how LPETG functions operationally and how it differs from passive affinity/detection tags; directly guides use (cysteine-dependent, requires oligoglycine acceptor, results in covalent ligation)",
-      "last_checked": "2026-06-22"
-    },
-    {
-      "id": "natural_origin",
-      "type": "origin",
-      "label": "LPETG is the native LPXTG sorting signal of S. aureus Protein A (SpA); native SpA carries the exact LPETG sequence in its precursor",
-      "value": {
-        "origin_protein": "Immunoglobulin G-binding protein A (Protein A / SpA), Staphylococcus aureus (UniProt P02976)",
-        "residues": "482-486 (LPETG), annotated Motif 'LPXTG sorting signal'",
-        "also_present_in": "FnbA (UniProt P14738) at positions 982-986, and many other Gram-positive surface proteins as the conserved LPXTG class signal",
-        "biological_context": "C-terminal cell-wall sorting signal directing SrtA-mediated covalent anchoring to peptidoglycan"
-      },
-      "source": {
-        "pmid": "25644005",
-        "doi": "10.1128/IAI.03122-14",
-        "quote": "Protein A is released into the Staphylococcus aureus culture supernatant with an unprocessed sorting signal",
-        "quote_source": "primary",
-        "section": "title and abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "low",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "Tautological — restates that the part IS the native LPXTG sorting signal from S. aureus Protein A, a fact already evident from the part's name and description; provides no actionable design information, comparative discrimination, or failure-mode knowledge that an engineer would consult when choosing or operating this part.",
-      "last_checked": "2026-06-22",
-      "superseded_by": "natural_origin__v2",
-      "comment": "superseded by natural_origin__v2: The asserted residue positions (482-486) are factually incorrect per the primary source, which states the sorting signal spans residues 474-508 with the LPETG motif at positions 470-474. The origin claim itself (that LPETG is native to SpA) is supported, but the positional coordinates must be corrected."
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "application",
       "type": "application",
-      "label": "LPETG is the standard C-terminal handle for sortase-mediated protein ligation (sortagging): a protein carrying C-terminal LPETG can be site-specifically conjugated to molecules bearing an N-terminal glycine",
+      "label": "Sortase A joins a protein carrying an LPXTG motif such as LPETG to a protein, peptide or small molecule that carries an N-terminal glycine.",
       "value": {
-        "method": "sortase-mediated protein ligation (sortagging)",
-        "handle": "C-terminal LPETG on the protein of interest",
-        "acceptor": "N-terminal (oligo)glycine on the partner (peptide, protein, small molecule, surface, D-peptide, or branched peptide)",
-        "uses": [
-          "site-specific bioconjugation / labeling",
-          "protein-protein and protein-peptide ligation",
-          "protein immobilization",
-          "C-terminal and internal-loop labeling of proteins"
-        ],
-        "founding_in_vitro_demonstration": "use of LPETG for in vitro protein engineering / conjugation to (D)-peptides, branched peptides, and small molecules bearing an N-terminal glycine"
+        "method": "sortase-mediated protein ligation",
+        "handle": "LPXTG motif on one partner (LPETG here)",
+        "acceptor": "glycine with a free amino group on the other: protein, peptide (including D-peptides and branched peptides) or small molecule"
       },
       "source": {
         "pmid": "14995162",
         "doi": "10.1021/ja039915e",
-        "quote": "Sortase-mediated protein ligation: a new method for protein engineering",
+        "quote": "We found that in the presence of sortase, protein/peptide with an LPXTG motif can be specifically ligated to an aminoglycine protein/peptide via an amide bond. Additionally, sortase can even conjugate substrates such as (d)-peptides, synthetic branched peptides, and aminoglycine-derivatized small molecules to the C terminus of a recombinant protein.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -238,17 +203,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Specifies the operational method (sortase-mediated ligation), the binding partners (C-terminal LPETG + N-terminal Gly), and concrete applications (bioconjugation, immobilization, labeling); enables direct selection and use of this part over alternatives",
-      "last_checked": "2026-06-22"
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "placement",
       "type": "placement",
-      "label": "LPETG must be placed at (or near) the C-terminus of the protein of interest and in an accessible, unstructured region; the Gly that follows it is consumed/relocated by the ligation",
+      "label": "Place LPETG in a flexible, accessible region, usually near the C-terminus, with at least one residue after its Gly; what follows the Thr is lost in the reaction.",
       "value": {
         "position": "C-terminal of the protein of interest (commonly POI-LPETG-His6 so an affinity tag downstream is removed upon ligation)",
         "structural_requirement": "the LPXTG motif should lie in a flexible, solvent-accessible / unstructured region for efficient cleavage",
@@ -257,9 +223,9 @@
       "source": {
         "pmid": "23989673",
         "doi": "10.1038/nprot.2013.101",
-        "quote": "The sortase-recognition sequence is usually engineered at the C terminus of the protein to be modified, with the G or A residue in amide linkage, followed by an affinity purification handle (e.g., His6) that is lost upon reaction. The efficiency of the sortase-mediated reaction depends on the flexibility and accessibility of the region comprising the sortase A-recognition motif. As long as the LPXTG/A motif is introduced in an unstructured segment of the substrate protein, sortase can recognize the sequence. An LPXTG motif that is highly structured is usually a poor sortase substrate.",
+        "quote": "The sortase recognition sequence is normally engineered at the C-terminus of the protein to be modified, with the G or A residue in amide linkage, followed by an affinity purification handle (e.g., His6) that is lost upon reaction [...] The efficiency of the sortase-mediated reaction depends on the flexibility and accessibility of the region comprising the sortase A-recognition motif. [...] An LPXTG motif that is highly structured is usually a poor sortase substrate",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "experimental design"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -272,84 +238,22 @@
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Actionable constraints on C-terminal placement, accessibility requirements, linker design strategy, and junction composition are essential design parameters for successful sortagging applications",
-      "last_checked": "2026-06-22"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Host-agnostic sequence element: LPETG is a short peptide motif and the sortase enzyme is supplied separately, so the handle functions independently of the expression host",
-      "value": {
-        "element_type": "sortase recognition / cell-wall sorting signal (peptide motif)",
-        "host_dependence": "none for the motif itself; ligation requires sortase A supplied in vitro (or co-expressed in vivo)",
-        "enzyme_origin": "Staphylococcus aureus sortase A (SrtA); commonly the evolved pentamutant eSrtA for enhanced activity"
-      },
-      "source": {
-        "pmid": "14995162",
-        "doi": "10.1021/ja039915e",
-        "quote": "Sortase (SrtA), a transpeptidase from Staphylococcus aureus, catalyzes a cell-wall sorting reaction at an LPXTG motif by cleaving between threonine and glycine and subsequently joining the carboxyl group of threonine to an amino group of pentaglycine. We have applied this transpeptidyl activity of sortase to in vitro protein ligation. We found that in the presence of sortase, protein/peptide with an LPXTG motif can be specifically ligated to an aminoglycine protein/peptide via an amide bond. Additionally, sortase can even conjugate substrates such as (d)-peptides, synthetic branched peptides, and aminoglycine-derivatized small molecules to the C terminus of a recombinant protein.",
-        "quote_source": "primary",
-        "section": "title and abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Datasheet_slot claim: directly influences designer choice of expression system; explains why any organism/context works (motif is sequence + separate enzyme)",
-      "last_checked": "2026-06-22"
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "The catalyst, not the motif, is the main engineered variant: the evolved SrtA pentamutant (eSrtA) has greatly improved activity toward LPETG; orthogonal sortases instead recognize altered motifs (LAXTG / LPXSG) rather than LPETG",
+      "label": "Directed evolution gave sortase A variants with up to 140-fold higher LPETG-coupling activity than the wild-type enzyme.",
       "value": {
-        "motif_variants": "LPXTG class; X is most often Glu in efficient substrates (LPETG); other X residues occur in natural signals",
-        "evolved_catalyst": "eSrtA pentamutant (P94R/D160N/D165A/K190E/K196T), reported with markedly improved activity toward LPETG",
-        "reported_improvement": "~140-fold increased activity vs wild-type SrtA (quantitative value from a primary text not directly accessed)",
-        "orthogonal_motifs": "engineered sortases reprogrammed to recognize LAXTG and LPXSG, independent of canonical LPETG, enabling dual labeling"
+        "reported_improvement": "up to 140-fold increase in LPETG-coupling activity compared with wild-type sortase A"
       },
       "source": {
         "pmid": "21697512",
         "doi": "10.1073/pnas.1101046108",
-        "quote": "A general strategy for the evolution of bond-forming enzymes using yeast display",
+        "quote": "After eight rounds of screening, we isolated variants of sortase A with up to a 140-fold increase in LPETG-coupling activity compared with the starting wild-type enzyme.",
         "quote_source": "primary",
-        "section": "title and abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "low",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Discriminates LPETG from engineered variants, provides quantitative enzyme performance data (fold activity improvement), and specifies which evolved sortase (pentamutant) to use — directly operational for a designer choosing between WT and evolved SrtA.",
-      "last_checked": "2026-06-22",
-      "comment": "The \"orthogonal_motifs\" clause (LAXTG/LPXSG recognition by engineered sortases) is not discussed in the cited paper (Chen et al. 2011); it appears to conflate two separate publications. The pentamutant's actual 120-fold activity (not 140-fold) is documented in Table 1 line 791 of Chen et al."
-    },
-    {
-      "id": "natural_origin__v2",
-      "type": "origin",
-      "label": "LPETG is the native LPXTG sorting signal of S. aureus Protein A (SpA); native SpA carries the exact LPETG sequence in its precursor",
-      "value": {
-        "origin_protein": "Immunoglobulin G-binding protein A (Protein A / SpA), Staphylococcus aureus (UniProt P02976)",
-        "residues": "470-474 (LPETG), or more broadly 474-508 for the complete sorting signal",
-        "also_present_in": "FnbA (UniProt P14738) at positions 982-986, and many other Gram-positive surface proteins as the conserved LPXTG class signal",
-        "biological_context": "C-terminal cell-wall sorting signal directing SrtA-mediated covalent anchoring to peptidoglycan"
-      },
-      "source": {
-        "pmid": "25644005",
-        "doi": "10.1128/IAI.03122-14",
-        "quote": "The paper states: \"DNA encoding the SpA sorting signal (residues 474 to 508)\" and identifies the LPETG motif in peptides at positions 470-484 (Table 2, peptide \"KAQALPETGEENPFI\").",
-        "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -359,11 +263,40 @@
       "confidence": "low",
       "analysis_status": "verified",
       "cross_checked": true,
-      "supersedes": "natural_origin",
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "Discriminates LPETG from engineered variants, provides quantitative enzyme performance data (fold activity improvement), and specifies which evolved sortase (pentamutant) to use — directly operational for a designer choosing between WT and evolved SrtA.",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "natural_origin__v2",
+      "type": "origin",
+      "label": "LPETG is the LPXTG motif of the C-terminal cell-wall sorting signal of Staphylococcus aureus protein A.",
+      "value": {
+        "origin_protein": "Immunoglobulin G-binding protein A (UniProt P02976), Staphylococcus aureus",
+        "residues": "482-486 of UniProt P02976",
+        "biological_context": "start of the 35-residue C-terminal signal for attachment to the cell wall"
+      },
+      "source": {
+        "url": "https://rest.uniprot.org/uniprotkb/P02976.txt",
+        "quote": "/note=\"LPXTG sorting signal\"",
+        "quote_source": "primary",
+        "section": "FT MOTIF 482..486"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "Tautological — restates that the part IS the native LPXTG sorting signal from S. aureus Protein A, a fact already evident from the part's name and description; provides no actionable design information, comparative discrimination, or failure-mode knowledge that an engineer would consult when choosing or operating this part.",
-      "last_checked": "2026-06-22",
-      "superseded_by": null
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

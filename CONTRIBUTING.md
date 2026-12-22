@@ -1,4 +1,7 @@
-# Contributing a part
+# Contributing
+
+**One correction, or one missing part?** Start with [`FIXING.md`](FIXING.md): one page, by hand or
+with your AI agent. This page is for people who add or maintain many parts.
 
 Thank you for helping grow the catalog! The canonical record of each part is a
 schema-validated `parts/<status>/<slug>.json`; the `.gb` is *generated* from it
@@ -45,9 +48,11 @@ promotes claims to `analysis_status: verified` once their primary source is read
 ```bash
 pip install -r requirements.txt
 python tools/build_gb.py          # regenerate every .gb from its canonical JSON
-python tools/build_catalog.py     # rebuild catalog.json + docs/
+python tools/build_catalog.py     # rebuild catalog.json, index.json, llms.txt + the downloads
 python tools/build_rdf.py         # rebuild catalog.ttl + catalog.jsonld
-mkdocs serve                      # preview the site at http://127.0.0.1:8000
+python tools/build_site.py        # build the website into site/
+python tools/fetch_pyodide.py     # only to try the annotate page: Pyodide into site/pyodide/
+python -m http.server -d site     # preview the site at http://127.0.0.1:8000
 ```
 
 Before committing, run the full gate suite in one command — it mirrors CI, so
@@ -62,8 +67,9 @@ against [`schema/part.schema.json`](schema/part.schema.json)); the `.gb`,
 `catalog.json`, `catalog.ttl`, and `catalog.jsonld` are *generated* projections of
 it. Never hand-edit a generated file — edit the JSON and regenerate. Prose stays in
 the sibling `<slug>.md`. Commit the JSON and the regenerated artifacts together —
-CI fails if any is stale. See [`RDF.md`](RDF.md) for the RDF model. The `docs/`
-tree is generated (git-ignored) and rebuilt by CI.
+CI fails if any is stale. See [`RDF.md`](RDF.md) for the RDF model. The
+website (`site/`) and the per-part downloads it serves (`docs/parts/files/`) are
+generated too, but git-ignored: CI rebuilds them on deploy.
 
 ## Content guard
 
@@ -91,10 +97,10 @@ git config core.hooksPath scripts/hooks   # runs the content + requests guards o
 
 ## Interactive part viewer
 
-Each validated part page embeds an interactive feature/sequence view. It is a
+Each part page embeds an interactive feature/sequence view. It is a
 self-contained, iframe-isolated widget at
 [`docs/assets/seqmake-part-view.js`](docs/assets/seqmake-part-view.js) — a
-**vendored build** of the upstream viewer widget, not hand-edited. `build_catalog.py`
+**vendored build** of the upstream viewer widget, not hand-edited. `build_site.py`
 inlines each part's `MoleculeInfo` (sequence + features) into the page as a
 `<script type="application/json">` child of a `<div data-part-view>`, which the
 widget hydrates on load. The bundle is **auto-copied** from the viewer's source
@@ -105,6 +111,23 @@ hand-reviewed, so the sidecar is how each update stays auditable, and
 `tests/test_widget_bundle.py` fails in CI if the committed bundle doesn't match
 the recorded `sha256` (a partial copy, or a forgotten sidecar update). (When the
 viewer ships as an npm package this becomes a CDN/package reference instead.)
+
+## Annotation page
+
+`site/annotate/` annotates a visitor's own sequence against the catalog in their
+browser: [Pyodide](https://pyodide.org/) runs the seqmake-annotate engine in a Web
+Worker, and nothing the visitor pastes leaves the page. The pieces:
+
+- [`tools/site_templates/annotate/`](tools/site_templates/annotate/): the page, its
+  script, the worker, `annotate_page.py` (the Python side, also tested natively by
+  `tests/test_annotate_page.py`) and the pUC19 example (GenBank L09137).
+- [`docs/assets/annotate/`](docs/assets/annotate/): the engine wheel, built from a
+  named seqmake commit by `python tools/vendor_annotate_wheel.py --seqmake <checkout>
+  --commit <sha>`, with a provenance sidecar the tests check (as for the widget).
+- `tools/build_site.py` writes the page, the wheel and a catalog bundle (every part's
+  `.gb` in one JSON file); `tools/fetch_pyodide.py`, run after it on deploy, puts the
+  pinned Pyodide and the engine's packages into `site/pyodide/`, each checked against
+  its sha256. Everything is served from the site: no request goes to a CDN.
 
 ## `catalog.json` schema (v1.0)
 

@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "slug": "Plux",
+  "locus": "Plux",
+  "id": "Plux",
+  "description": "Promoter of the Vibrio fischeri lux operon, switched on by LuxR together with the quorum-sensing signal 3OC6-HSL (AHL). LuxR has to be supplied from another gene; the signal is added to the medium or made by LuxI.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "ACCTGTAGGATCGTACAGGTTTACGCAAGAAAATGGTTTGTTATAGTCGAATAAA",
+  "references": [
+    {
+      "authors": "Engebrecht J, Silverman M",
+      "title": "Nucleotide sequence of the regulatory locus controlling expression of bacterial genes for bioluminescence.",
+      "journal": "Nucleic Acids Res. 1987;15(24):10455-67",
+      "pubmed_id": "3697093",
+      "comment": "doi:10.1093/nar/15.24.10455"
+    },
+    {
+      "authors": "Antunes LC, Ferreira RB, Lostroh CP, Greenberg EP",
+      "title": "A mutational analysis defines Vibrio fischeri LuxR binding sites.",
+      "journal": "J Bacteriol. 2008;190(13):4392-7",
+      "pubmed_id": "18083819",
+      "comment": "doi:10.1128/JB.01443-07"
+    },
+    {
+      "authors": "Urbanowski ML, Lostroh CP, Greenberg EP",
+      "title": "Reversible acyl-homoserine lactone binding to purified Vibrio fischeri LuxR protein.",
+      "journal": "J Bacteriol. 2004;186(3):631-7",
+      "pubmed_id": "14729687",
+      "comment": "doi:10.1128/JB.186.3.631-637.2004"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 55,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Plux"
+        ],
+        "synonym": [
+          "luxI promoter",
+          "PluxI",
+          "lux promoter",
+          "lux pR"
+        ],
+        "note": [
+          "The luxI promoter, 55 bp from the first base of the lux box. The transcription start is base 51 in the feature table of AF170104 and base 53 when counted from the lux box centre at -42.5 (Antunes et al. 2008). Many synthetic constructs change the last few bases of the span, or the bases around the -10. The native region between luxR and luxI is longer and holds the divergent luxR promoter too."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:AF170104"
+        ],
+        "regulated_by": [
+          "LuxR"
+        ],
+        "component": [
+          "lux box"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 0,
+      "end": 20,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "lux box"
+        ],
+        "parent": [
+          "Plux"
+        ],
+        "note": [
+          "LuxR binding site, a 20 bp inverted repeat; as the catalog part lux box."
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ],
+        "citation": [
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "AF170104 (V. fischeri luxR gene and luxICDABEG operon) 1116..1170, identical over 55 bp. The same 55 bp are in cloning vectors of several groups, such as AY902485, KP294373 and MK775704."
+  },
+  "functional_claims": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "label": "With LuxR bound at the lux box, 3OC6-HSL lets E. coli RNA polymerase start transcription at this promoter in vitro.",
+      "value": {
+        "inducer": "N-(3-oxohexanoyl) homoserine lactone",
+        "regulator": "LuxR",
+        "mode": "activation"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "14729687",
+        "quote": "When bound to the lux box at the luxI promoter in vitro, LuxR-3OC6-HSL enables E. coli RNA polymerase to initiate transcription from the luxI promoter.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the inducer",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "position",
+      "type": "sequence_feature",
+      "label": "The lux box is a 20 bp inverted repeat centred 42.5 bp upstream of the transcription start of the lux operon.",
+      "value": {
+        "length_bp": 20,
+        "centre": -42.5
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "18083819",
+        "quote": "LuxR binds to a 20-base-pair inverted repeat, the lux box, which is centered 42.5 base pairs upstream of the transcriptional start of the lux operon.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "gives the site its place in the promoter",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

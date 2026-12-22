@@ -3,7 +3,7 @@
   "slug": "HRV3C_site",
   "locus": "HRV3C_site",
   "id": "HRV3C_site",
-  "description": "HRV3C_site — LEVLFQGP, the 8-residue recognition/cleavage site for Human Rhinovirus 3C protease (EC 3.4.22.28); the protease cleaves between Q and G (LEVLFQ|GP), and is widely used to remove affinity or solubility tags from recombinant fusion proteins at 4 °C with high specificity and efficiency.",
+  "description": "Cutting site for HRV 3C protease, sold as PreScission, used to remove a tag from a protein. The enzyme works in the cold, at 4 °C, and rarely cuts elsewhere. It leaves two extra amino acids, Gly-Pro, at the start of your protein.",
   "molecule_type": "protein",
   "locus_annotations": {
     "topology": "linear"
@@ -84,7 +84,7 @@
           "LEVLFQGP"
         ],
         "note": [
-          "Human rhinovirus 3C protease recognition and cleavage site (LEVLFQGP; Leu-Glu-Val-Leu-Phe-Gln-Gly-Pro). The 3C cysteine protease cleaves the peptide bond between Q (P1) and G (P1'), i.e. LEVLFQ|GP, leaving a Gly-Pro N-terminal scar on the downstream protein. The site derives from the natural HRV polyprotein processing sequence at residues 1423-1430 of HRV3 (UniProt Q82081). It is the recognition sequence used in the PreScission protease reagent (a GST-HRV3C fusion). Source-verified to UniProt Q82081 (POLG_HRV3) at 100% identity over all 8 aa. No functional sub-features are present: this is a single atomic cleavage-site element."
+          "Human rhinovirus 3C protease recognition and cleavage site (LEVLFQGP; Leu-Glu-Val-Leu-Phe-Gln-Gly-Pro). The 3C cysteine protease cleaves the peptide bond between Q (P1) and G (P1'), i.e. LEVLFQ|GP, leaving a Gly-Pro N-terminal scar on the downstream protein. The same sequence is found at the 2C/3A junction of the HRV3 polyprotein (residues 1423-1430, UniProt Q82081). It is the recognition sequence used in the PreScission protease reagent (a GST-HRV3C fusion)."
         ],
         "citation": [
           "[1]",
@@ -115,52 +115,113 @@
   "functional_claims": [
     {
       "id": "function",
-      "type": "function",
-      "label": "LEVLFQGP is the HRV 3C protease recognition and cleavage site; the protease cleaves between Q (P1) and G (P1'), releasing the downstream protein with a Gly-Pro N-terminal scar",
+      "type": "tag_removal",
+      "label": "HRV 3C protease recognises LEVLFQGP and cuts between Q and G, leaving Gly-Pro at the start of the released protein",
       "value": {
         "function": "protease_cleavage_site",
         "protease": "Human rhinovirus 3C protease",
-        "protease_synonym": "HRV3C protease, HRV 3C protease, PreScission protease (as fusion)",
         "ec_number": "3.4.22.28",
         "recognition_motif": "LEVLFQGP",
         "scissile_bond": "Q6-G7",
         "cleavage_notation": "LEVLFQ|GP",
-        "scar_downstream": "GP",
-        "use": "tag_removal_from_fusion_protein"
+        "scar_downstream": "GP"
       },
       "source": {
-        "pmid": "2160953",
-        "doi": "10.1016/S0021-9258(19)38811-8",
-        "quote": "Substrate requirements of human rhinovirus 3C protease for peptide cleavage in vitro — minimum substrate TLFQ/GP; P1=Gln and scissile bond Q|G established experimentally",
+        "pmid": "35642592",
+        "quote": "HRV 3C protease recognizes LEVLFQGP and has a precise cleavage between Q and GP residues",
         "quote_source": "primary",
-        "section": "title and results; substrate truncation/substitution experiments"
+        "section": "results and discussion"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "protease, scissile bond and scar",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
-      "id": "recognition_specificity",
+      "id": "high_specificity",
       "type": "recognition_specificity",
-      "label": "HRV 3C protease has dominant specificity at P1 (Gln > Glu) and P1' (Gly/Ala/Cys/Ser); P4 (hydrophobic) and P2 (Leu/Phe) also contribute to recognition",
+      "label": "Unlike for factor Xa, enteropeptidase and thrombin, there are very few if any reports of HRV 3C protease cutting fusion proteins at noncanonical sites",
       "value": {
-        "P1": "Gln (dominant; Glu also accepted)",
+        "comparators": [
+          "factor Xa",
+          "enteropeptidase",
+          "thrombin"
+        ],
+        "evidence": "few if any reports of cleavage at noncanonical sites"
+      },
+      "source": {
+        "pmid": "21871965",
+        "doi": "10.1016/j.pep.2011.08.005",
+        "quote": "In stark contrast to factor Xa, enteropeptidase and thrombin, there have been very few if any reports of cleavage at noncanonical sites in designed fusion proteins by these viral proteases.",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "main reason to choose this site over thrombin or factor Xa",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "natural_origin__v2",
+      "type": "origin",
+      "label": "LEVLFQGP is found at the 2C/3A junction of the human rhinovirus 3 polyprotein (residues 1423-1430, UniProt Q82081), a site annotated as cut by protease 3C",
+      "value": {
+        "protein": "Human rhinovirus 3 genome polyprotein (UniProt Q82081)",
+        "residues": "1423-1430",
+        "annotated_feature": "Cleavage; by protease 3C, 1428..1429 (by similarity)"
+      },
+      "source": {
+        "url": "https://www.uniprot.org/uniprotkb/Q82081/entry",
+        "quote": "Cleavage; by protease 3C",
+        "quote_source": "primary",
+        "section": "record, site 1428..1429"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "provenance",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "recognition_specificity__v2",
+      "type": "recognition_specificity",
+      "label": "HRV 3C protease recognizes only Gln or Glu at P1 and only Gly, Ala, Cys or Ser at P1'; most residues except Trp are accepted at P2'",
+      "value": {
+        "P1": "Gln or Glu",
         "P1_prime": "Gly/Ala/Cys/Ser",
-        "P2": "Leu or Phe",
-        "P4": "hydrophobic residue",
-        "extended_recognition_note": "P1=Gln and P1'=Gly are the strongest determinants; S1 pocket residue His160 and S1' pocket residue Thr141 identified structurally",
-        "improved_substrate": "LEVLFQ|GM (P1'=Met reported as improved at elevated temperatures)"
+        "P2_prime": "most residues except Trp",
+        "improved_substrate": "LEVLFQ|GM (P2'=Met) at high temperature"
       },
       "source": {
         "pmid": "31613083",
         "doi": "10.1021/acschembio.9b00539",
-        "quote": "P1=Gln/Glu and P1'=Gly/Ala/Cys/Ser as dominant determinants; LEVLFQ↓GM as improved substrate at high temperature",
+        "quote": "HRV 3C-P had very high specificity at P1 and P1' positions, only recognizing Gln/Glu at the P1 position and Gly/Ala/Cys/Ser at the P1' position, respectively.",
         "quote_source": "primary",
         "section": "YESS substrate profiling results and discussion"
       },
@@ -169,166 +230,29 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "defines which residues of the site can be changed",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
-      "id": "natural_origin",
-      "type": "natural_origin",
-      "label": "LEVLFQGP derives from the natural HRV3 polyprotein processing sequence (residues 1423-1430, UniProt Q82081); the 3C protease cleaves this site during viral polyprotein maturation",
-      "value": {
-        "origin_protein": "Human rhinovirus 3 genome polyprotein (UniProt Q82081, POLG_HRV3)",
-        "residues": "1423-1430 (LEVLFQGP)",
-        "annotated_feature": "Cleavage; by protease 3C between Q1428 and G1429",
-        "biological_context": "Viral polyprotein processing during HRV3 replication"
-      },
-      "source": {
-        "pmid": "2160953",
-        "doi": "10.1016/S0021-9258(19)38811-8",
-        "quote": "Substrate requirements of human rhinovirus 3C protease for peptide cleavage in vitro — sites in the viral polyprotein define the recognition consensus",
-        "quote_source": "primary",
-        "section": "introduction; natural polyprotein substrates"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "low_temperature_activity",
-      "type": "application",
-      "label": "HRV 3C protease cleaves LEVLFQGP efficiently at 4 °C, enabling tag removal under conditions that minimize target protein degradation or aggregation",
-      "value": {
-        "optimal_temperature": "4 °C",
-        "advantage": "active at low temperature; minimizes proteolytic damage to target protein during extended incubation",
-        "comparison": "more active at 4 °C than thrombin or Factor Xa under comparable conditions"
-      },
-      "source": {
-        "pmid": "33166527",
-        "doi": "10.1016/j.jbiotec.2020.11.005",
-        "quote": "demonstrates 4 °C cleavage in minutes; confirms LEVLFQ/GX as the stringent recognition sequence; describes PreScission protease as GST-HRV3C fusion",
-        "quote_source": "primary",
-        "section": "results and discussion; optimized protease construct for rapid tag cleavage"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "gp_scar",
-      "type": "limitation",
-      "label": "Cleavage of LEVLFQGP leaves a Gly-Pro (GP) dipeptide scar on the N-terminus of the released downstream protein; this scar may be undesirable for structural or functional studies requiring a native N-terminus",
-      "value": {
-        "scar": "GP",
-        "scar_residues_count": 2,
-        "limitation": "GP scar retained on downstream protein N-terminus after cleavage",
-        "mitigation_strategies": [
-          "use engineered 3C variants with expanded P1' specificity (e.g. C3 variant) to reduce scar",
-          "alternative: incorporate site downstream of TEV if scar-free cleavage is needed"
-        ]
-      },
-      "source": {
-        "pmid": "38521339",
-        "doi": "10.1016/j.ijbiomac.2024.131066",
-        "quote": "Documents the GP scar problem; reports engineered C3 variant with expanded P1' specificity; confirms LEVLFQ↓GP and LEVLFQ↓GM as canonical and improved substrates respectively",
-        "quote_source": "primary",
-        "section": "introduction and engineering rationale"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "high_specificity",
-      "type": "application",
-      "label": "HRV 3C protease shows very high cleavage specificity for LEVLFQGP compared to thrombin and Factor Xa; off-target cleavage within the fusion partner is rare",
-      "value": {
-        "specificity": "high relative to thrombin and Factor Xa",
-        "off_target_risk": "low",
-        "context": "in vitro cleavage after affinity purification of fusion protein"
-      },
-      "source": {
-        "pmid": "21871965",
-        "doi": "10.1016/j.pep.2011.08.005",
-        "quote": "Review discusses LEVLFQGP as a standard cleavage site, its comparison to TEV protease, 4 °C activity advantage, and notes the sequence may have been refined from natural ETLFQGP; also documents GP scar and PreScission protease variants",
-        "quote_source": "primary",
-        "section": "HRV 3C protease section; comparison to other proteases"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "expression_system_compatibility",
-      "type": "host_range",
-      "label": "LEVLFQGP is functional as a tag-removal site across diverse expression systems including bacterial and insect cell (baculovirus) expression, whether cleaved in vitro or in vivo",
-      "value": {
-        "expression_systems_demonstrated": [
-          "E. coli",
-          "silkworm baculovirus (BEVS)"
-        ],
-        "cleavage_mode": [
-          "in vitro",
-          "in vivo"
-        ],
-        "in_vivo_efficiency": "high; documented for BEVS-expressed fusion proteins"
-      },
-      "source": {
-        "pmid": "35642592",
-        "doi": "10.1042/BSR20220739",
-        "quote": "Demonstrates that LEVLFQGP site is used in diverse expression systems (E. coli and insect BEVS); site cleaved in vivo with high efficiency",
-        "quote_source": "primary",
-        "section": "title and results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "sequence_variant_LEVLFQGM",
+      "id": "sequence_variant_LEVLFQGM__v2",
       "type": "sequence_variant",
-      "label": "The LEVLFQGM variant (P1'=Met instead of Gly) is identified as an improved substrate at elevated temperatures in quantitative specificity profiling",
+      "label": "The LEVLFQGM variant (P2'=Met instead of Pro; P1' stays Gly) is a more favorable substrate than LEVLFQGP at high temperature",
       "value": {
         "variant": "LEVLFQGM",
-        "change": "G7M at P1' position",
-        "effect": "improved cleavage efficiency at elevated temperature",
-        "note": "Scar would be MP rather than GP on the released downstream protein"
+        "change": "P8M at P2' position",
+        "effect": "more favorable substrate at high temperature",
+        "note": "Leaves GM rather than GP on the released protein"
       },
       "source": {
         "pmid": "31613083",
         "doi": "10.1021/acschembio.9b00539",
-        "quote": "identifies LEVLFQ↓GM as improved substrate at high temperature",
+        "quote": "LEVLFQ↓GM was identified as a more favorable substrate than the original LEVLFQ↓GP at high temperature",
         "quote_source": "primary",
         "section": "YESS profiling results"
       },
@@ -337,10 +261,106 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "offers a better substrate at higher temperature",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "low_temperature_activity__v2",
+      "type": "conditions",
+      "label": "HRV 3C protease is active at low temperature: the NT*-HRV3CP construct cleaves affinity tags at 4 °C in minutes",
+      "value": {
+        "working_temperature": "4 °C"
+      },
+      "source": {
+        "pmid": "33166527",
+        "doi": "10.1016/j.jbiotec.2020.11.005",
+        "quote": "NT*-HRV3CP cleaves affinity tags at 4 °C in minutes",
+        "quote_source": "primary",
+        "section": "results and discussion; optimized protease construct for rapid tag cleavage"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "sets the cleavage temperature",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "gp_scar__v2",
+      "type": "caveat",
+      "label": "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein; an engineered protease variant, C3, accepts any of the 20 amino acids at P1', so the Gly can be avoided",
+      "value": {
+        "scar": "GP",
+        "alternative": "engineered C3 variant with broad P1' specificity"
+      },
+      "source": {
+        "pmid": "38521339",
+        "doi": "10.1016/j.ijbiomac.2024.131066",
+        "quote": "an extra residue of Gly would remain at the N terminus of the recombinant target protein after cleavage with HRV 3CP ... a C3 variant was obtained, exhibiting a broad substrate P1' specificity to recognize 20 different amino acids",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the scar must be planned for",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "expression_system_compatibility__v2",
+      "type": "host_range",
+      "label": "HRV 3C protease cut a GST-3C site-VP15 fusion in mixed E. coli lysates, and in silkworm larvae co-infected with baculoviruses for the protease and the target",
+      "value": {
+        "in_vitro": [
+          "E. coli lysate",
+          "silkworm fat body lysate"
+        ],
+        "in_vivo": [
+          "silkworm larvae (baculovirus co-infection)"
+        ],
+        "target_tested": "GST-3Csite-VP15"
+      },
+      "source": {
+        "pmid": "35642592",
+        "doi": "10.1042/BSR20220739",
+        "quote": "The 3C protease-dependent cleavage activity is confirmed through either in vitro mixture in E. coli or in vivo co-infection in silkworm-BEVS.",
+        "quote_source": "primary",
+        "section": "introduction"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "systems where the site was cut",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

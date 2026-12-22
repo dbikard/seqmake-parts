@@ -1,0 +1,59 @@
+// Keeps the engine and the catalog in the browser, so a second visit starts at once
+// and the page works offline. It only ever handles files of this site; a visitor's
+// sequence is never part of a request, so it is never seen here.
+"use strict";
+const CACHE = "annotate-{{BUILD}}";
+const ENGINE = "engine-{{PYODIDE}}";      // the 20 MB that a new build of the page does not change
+const HEAVY = /\/(pyodide|wheels|fonts)\/|\/catalog-[0-9a-f]+\.json$/;   // named by content or version
+
+// what the page needs besides the engine: kept before the page says it is ready
+const PAGE = ["./", "page.js", "worker.js", "../assets/site.css", "../assets/seqmake-part-view.js", "../assets/suggest.js",
+              "../assets/fonts/fonts.css", "example-pUC19.fasta"];
+
+self.addEventListener("install", (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGE)));
+});
+self.addEventListener("activate", (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (/^(annotate|engine)-/.test(k) && k !== CACHE && k !== ENGINE) await caches.delete(k);
+  await self.clients.claim();
+})()));
+
+// one wheel and one catalog are kept: a new one takes the place of the old
+async function keep(cache, request, response) {
+  await cache.put(request, response);
+  const path = new URL(request.url).pathname, kind = [/\/wheels\//, /\/catalog-[0-9a-f]+\.json$/].find((x) => x.test(path));
+  if (!kind) return;
+  for (const old of await cache.keys()) {
+    const p = new URL(old.url).pathname;
+    if (kind.test(p) && p !== path) await cache.delete(old);
+  }
+}
+
+self.addEventListener("fetch", (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (HEAVY.test(url.pathname)) {              // from the cache when it is there
+    e.respondWith((async () => {
+      const c = await caches.open(ENGINE);
+      const hit = await c.match(e.request, { ignoreVary: true });
+      if (hit) return hit;
+      const r = await fetch(e.request);
+      if (r.ok) keep(c, e.request, r.clone()).catch(() => {});
+      return r;
+    })());
+    return;
+  }
+  e.respondWith((async () => {                 // the page itself: fresh when online
+    const c = await caches.open(CACHE);
+    try {
+      const r = await fetch(e.request);
+      if (r.ok) c.put(e.request, r.clone()).catch(() => {});
+      return r;
+    } catch (err) {
+      const hit = await c.match(e.request, { ignoreSearch: true, ignoreVary: true });
+      if (hit) return hit;
+      throw err;
+    }
+  })());
+});

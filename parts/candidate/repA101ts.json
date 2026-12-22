@@ -3,7 +3,7 @@
   "slug": "repA101ts",
   "locus": "repA101ts",
   "id": "repA101ts",
-  "description": "repA101ts: the temperature-sensitive pSC101 replication initiator, wild-type RepA with A56V; plasmids that depend on it are maintained at 30 C and lost at higher temperatures.",
+  "description": "Replication protein of pSC101 plasmids that are kept at 30 °C and lost when the culture is warmed, useful for removing a plasmid after use. It differs from the normal protein by one amino acid. pKD46 is temperature-sensitive too, but does not carry this change.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -122,7 +122,7 @@
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Differs from wild-type rep pSC101 at one residue, A56V (repA base C167T); the deposited isogenic ts and temperature-resistant vectors differ only at this base.",
+      "label": "One residue differs from wild-type pSC101 RepA: A56V (repA base C167T). The ts vector pTH18cs1 and its temperature-resistant partner pTH18cr differ only at this base.",
       "value": {
         "differs_from": "rep pSC101",
         "changes": [
@@ -132,8 +132,9 @@
       "source": {
         "pmid": "10607913",
         "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB019610",
-        "section": "AB019610 (pTH18cs1) CDS 1907..2857 'repAts1 in pHSG1', variation 2073 replace c; AB019609 (pTH18cr) 'wild type repA in pSC101'",
-        "quote_source": "primary"
+        "quote": "They are isogenic apart from the ts mutations in the repA gene",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "record comparison",
@@ -142,61 +143,76 @@
         "date": "2026-12-09"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "temperature_sensitive_replication",
-      "type": "conditions",
-      "label": "Replication is temperature-sensitive: plasmids are stable at 30 C but not above 37 C or 41.5 C, depending on host strain.",
-      "value": {
-        "permissive": "30 C",
-        "restrictive": "above 37 C or 41.5 C, host-dependent"
-      },
-      "confidence": "high",
-      "source": {
-        "pmid": "10607913",
-        "doi": "10.1016/s0378-1119(99)00434-5",
-        "section": "Abstract",
-        "quote": "These plasmids are fairly stable when inherited at 30 degrees C, but not above 37 degrees C or 41.5 degrees C, depending on the repA mutations and host strains.",
-        "quote_source": "primary"
-      },
-      "cross_checked": false,
-      "analysis_status": "pending",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant",
-        "date": "2026-12-09"
-      }
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the one change that makes the replicon temperature-sensitive",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "copy_number_30c",
       "type": "copy_number",
       "label": "At 30 C the ts-replication pTH18 plasmids hold about 14 copies per chromosome, against 5 for the isogenic temperature-resistant ones.",
       "value": {
-        "ts_replication": 14,
-        "temperature_resistant": 5,
-        "unit": "copies per chromosome",
-        "temperature": "30 C"
+        "copies": "14",
+        "unit": "per chromosome",
+        "plasmid": "temperature-sensitive pTH18 plasmids",
+        "host": "",
+        "condition": "30 °C; 5 for the temperature-resistant ones"
       },
       "confidence": "high",
       "source": {
         "pmid": "10607913",
         "doi": "10.1016/s0378-1119(99)00434-5",
-        "section": "Abstract",
         "quote": "The copy numbers of the ts-Rep, tr and ts-Seg plasmids were 14, 5 and 1 per chromosome at 30 degrees C, respectively.",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "ai-assistant",
         "date": "2026-12-09"
-      }
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "copy number at the permissive temperature",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "supersedes": null
+    },
+    {
+      "id": "temperature_sensitive_replication__v2",
+      "type": "conditions",
+      "label": "Vectors of the pTH18/pTH19 set, some with this RepA, are fairly stable at 30 °C but not above 37 °C or 41.5 °C, depending on the repA mutation and the host strain.",
+      "value": {
+        "permissive": "30 C",
+        "restrictive": "above 37 C or 41.5 C, depending on repA mutation and host strain"
+      },
+      "confidence": "medium",
+      "source": {
+        "pmid": "10607913",
+        "doi": "10.1016/s0378-1119(99)00434-5",
+        "quote": "pTH18cs1, pTH19cs1, pTH18ks1 and pTH19ks1 are temperature-sensitive (ts) in DNA replication (ts-Rep) ... These plasmids are fairly stable when inherited at 30 degrees C, but not above 37 degrees C or 41.5 degrees C, depending on the repA mutations and host strains.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "cross_checked": true,
+      "analysis_status": "verified",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "ai-assistant",
+        "date": "2026-12-09"
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "permissive and restrictive temperatures",
+      "last_checked": "2026-12-22",
+      "supersedes": null,
+      "source_read": "abstract"
     }
   ]
 }

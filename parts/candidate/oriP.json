@@ -3,7 +3,7 @@
   "slug": "oriP",
   "locus": "oriP",
   "id": "oriP",
-  "description": "oriP, the latent origin of replication of Epstein-Barr virus (strain B95-8, 1790 bp): the family of repeats (EBNA1 binding sites) and the dyad symmetry element, which with the EBV protein EBNA1 lets plasmids replicate and persist as episomes in human and other mammalian cells.",
+  "description": "Lets a plasmid persist outside the chromosomes in human cells and those of some other mammals. It is the latent origin of Epstein-Barr virus and needs the viral protein EBNA1. Keep selecting: without selection the plasmid is slowly lost.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -45,7 +45,7 @@
           "GenBank:V01555"
         ],
         "note": [
-          "oriP, the latent origin of replication of Epstein-Barr virus (strain B95-8, 1790 bp): the family of repeats (EBNA1 binding sites) and the dyad symmetry element, which with the EBV protein EBNA1 lets plasmids replicate and persist as episomes in human and other mammalian cells. Yates et al. 1985 place oriP at B95-8 nucleotides 7,333-9,109; this form (7,338-9,127) is the one episomal vectors such as pDR2 carry, and it ends 6 bp before the end of the dyad symmetry element as V01555 annotates it."
+          "Holds the family of repeats (EBNA1 binding sites) and the dyad symmetry element, from strain B95-8. Yates et al. 1985 place oriP at B95-8 nucleotides 7,333-9,109; this form (7,338-9,127) is the one episomal vectors such as pDR2 carry, and it ends 6 bp before the end of the dyad symmetry element as V01555 annotates it."
         ],
         "citation": [
           "[1]",
@@ -103,9 +103,43 @@
   },
   "functional_claims": [
     {
+      "id": "copy_number_measured",
+      "type": "copy_number",
+      "label": "A vector with oriP and the EBNA-1 gene was kept at about 50 copies per cell in SV40-transformed human fibroblasts (XP20S-SV).",
+      "value": {
+        "copies": "about 50",
+        "unit": "per cell",
+        "plasmid": "cDNA expression vector with oriP and the EBNA-1 gene",
+        "host": "SV40-transformed human xeroderma pigmentosum fibroblasts (XP20S-SV)",
+        "condition": ""
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2482230",
+        "doi": "10.1016/0378-1119(89)90515-5",
+        "quote": "The EBV+ vector is maintained as an episome with a copy number of approx. 50 per cell",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
       "id": "cis",
       "type": "mechanism",
-      "label": "oriP acts in cis to let linked DNA replicate as a plasmid in cells containing EBV DNA (or EBNA1)",
+      "label": "oriP acts in cis to let linked DNA replicate as a plasmid in cells that contain EBV DNA; the EBNA-1 gene supplies the trans-acting function.",
       "value": {
         "mechanism": "cis-acting latent origin; requires EBNA1 in trans"
       },
@@ -113,42 +147,53 @@
       "source": {
         "pmid": "2983224",
         "doi": "10.1038/313812a0",
-        "section": "Abstract",
-        "quote": "We have identified a region of EBV DNA, termed oriP (nucleotides 7,333-9,109 of strain B95-8), which acts in cis to permit linked DNAs to replicate as plasmids in cells containing EBV DNA.",
-        "quote_source": "primary"
+        "quote": "oriP (nucleotides 7,333-9,109 of strain B95-8), which acts in cis to permit linked DNAs to replicate as plasmids in cells containing EBV DNA. ... the trans-acting function that EBNA-1 gives oriP",
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "annotate-part",
         "date": "2026-12-10"
-      }
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "defines the cis element",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "supersedes": null
     },
     {
       "id": "host",
       "type": "host_range",
-      "label": "oriP-EBNA1 plasmids replicate autonomously in cells of several lineages and species",
+      "label": "Circular DNAs with oriP, the EBNA-1 gene and a selectable marker replicate autonomously in cells from at least four developmental lineages and at least three species.",
       "value": {
-        "host_range": "human and other mammalian cells (at least three species)"
+        "host_range": "cells of at least four developmental lineages and at least three species",
+        "requires": "EBNA-1 gene"
       },
       "confidence": "high",
       "source": {
         "pmid": "2983224",
         "doi": "10.1038/313812a0",
-        "section": "Abstract",
         "quote": "We show that circular DNAs containing oriP, the EBNA-1 gene and a selectable marker replicate autonomously in cells derived from at least four developmental lineages and from at least three species.",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "annotate-part",
         "date": "2026-12-10"
-      }
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "host choice",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "supersedes": null
     }
   ]
 }

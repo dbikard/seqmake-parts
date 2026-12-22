@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "slug": "P19_TBSV",
+  "locus": "P19_TBSV",
+  "id": "P19_TBSV",
+  "description": "Viral protein that blocks RNA silencing in plants. It is co-expressed with a gene of interest in agroinfiltrated Nicotiana benthamiana leaves to raise protein yield. Leave it out of RNA knock-down experiments: it blocks RNAi, and Cas13 knock-down too.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MERAIQGNDAREQANSERWDGGSGGTTSPFKLPDESPSWTEWRLHNDETNSNQDNPLGFKESWGFGKVVFKRYLRYDRTEASLHRVLGSWTGDSVNYAASRFFGFDQIGCTYSIRFRGVSITVSGGSRTLQHLCEMAIRSKQELLQLAPIEVESNVSRGCPEGTQTFEKESE",
+  "references": [
+    {
+      "authors": "Silhavy D, Molnár A, Lucioli A, Szittya G, Hornyik C, Tavazza M, Burgyán J",
+      "title": "A viral protein suppresses RNA silencing and binds silencing-generated, 21- to 25-nucleotide double-stranded RNAs.",
+      "journal": "EMBO J. 2002;21(12):3070-80",
+      "pubmed_id": "12065420",
+      "comment": "doi:10.1093/emboj/cdf312"
+    },
+    {
+      "authors": "Zheng N, Xia R, Yang C, Yin B, Li Y, Duan C, Liang L, Guo H, Xie Q",
+      "title": "Boosted expression of the SARS-CoV nucleocapsid protein in tobacco and its immunogenicity in mice.",
+      "journal": "Vaccine. 2009;27(36):5001-7",
+      "pubmed_id": "19523911",
+      "comment": "doi:10.1016/j.vaccine.2009.05.073"
+    },
+    {
+      "authors": "Sharma VK, Marla S, Cook DE",
+      "title": "Plant viral suppressors HcPro and P19 inhibit CRISPR-Cas13-mediated transcript interference.",
+      "journal": "Stress Biol. 2026;6(1)",
+      "pubmed_id": "42804049",
+      "comment": "doi:10.1007/s44154-026-00339-9"
+    },
+    {
+      "authors": "Gookin TE, Assmann SM",
+      "title": "Significant reduction of BiFC non-specific assembly facilitates in planta assessment of heterotrimeric G-protein interactors.",
+      "journal": "Plant J. 2014;80(3):553-67",
+      "pubmed_id": "25187041",
+      "comment": "doi:10.1111/tpj.12639"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 172,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "P19 (TBSV)"
+        ],
+        "synonym": [
+          "P19",
+          "TBSV P19",
+          "p19 silencing suppressor",
+          "RNA silencing suppressor P19"
+        ],
+        "note": [
+          "The 19 kDa silencing suppressor of tomato bushy stunt virus. It differs from UniProt P11690 (strain Cherry) at one residue: Gln here, Glu there at position 165; both forms are recorded from strain Cherry. Some plant vectors, such as pEAQ-HT, carry the Glu form."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:AIN46616.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI AIN46616.1 (binary vector pDOE-04, GenBank KM507045), identical over 172 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "expression_boost",
+      "type": "application",
+      "label": "Co-expressed P19 of tomato bushy stunt virus raised transient expression of a recombinant protein in N. benthamiana leaves.",
+      "value": {
+        "host": "Nicotiana benthamiana",
+        "use": "transient expression by agroinfiltration"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "19523911",
+        "doi": "10.1016/j.vaccine.2009.05.073",
+        "quote": "the post-transcriptional gene silencing suppressor p19 protein from tomato bushy stunt virus substantially enhanced the transient expression of recombinant SARS-CoV nucleocapsid (rN) protein in Nicotiana benthamiana",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "source_read": "full_text",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "mechanism",
+      "type": "mechanism",
+      "label": "Tombusvirus P19 binds the 21-25 nt double-stranded RNAs made by silencing.",
+      "value": {
+        "binds": "21-25 nt dsRNA"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "12065420",
+        "doi": "10.1093/emboj/cdf312",
+        "quote": "In vitro, p19 binds PTGS-generated, 21–25 nt dsRNAs and 21-nt synthetic dsRNAs with 2-nt 3′ overhanging end(s), while it barely interacts with single-stranded (ss) RNAs, long dsRNAs or blunt-ended 21-nt dsRNAs.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "source_read": "abstract",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "blocks_cas13",
+      "type": "caveat",
+      "label": "In N. benthamiana leaves P19 also blocked transcript knock-down by Cas13.",
+      "value": {
+        "incompatible_with": "Cas13 transcript knock-down",
+        "host": "Nicotiana benthamiana"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "42804049",
+        "doi": "10.1007/s44154-026-00339-9",
+        "quote": "expression of two viral suppressors of RNAi, HcPro and P19, unexpectedly blocked Cas13-mediated transcript silencing in addition to Cas13-independent RNAi-like silencing",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "source_read": "full_text",
+      "last_checked": "2026-12-22"
+    }
+  ],
+  "hosts": [
+    "plants"
+  ]
+}

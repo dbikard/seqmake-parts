@@ -3,7 +3,7 @@
   "slug": "Ptrc",
   "locus": "Ptrc",
   "id": "Ptrc",
-  "description": "Ptrc is the 30-bp core of the trc promoter, a synthetic trp/lac hybrid with perfect-consensus -35 and -10 boxes separated by a consensus-optimal 17-bp spacer.",
+  "description": "Core of the trc promoter, a synthetic trp/lac hybrid for expression in E. coli. The trc promoter is on average about 90% as active as tac. The lac operator is not included in this core, and without one LacI and IPTG do not control it.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -54,7 +54,7 @@
           "trc promoter"
         ],
         "note": [
-          "Ptrc is the 30-bp core of the trc promoter, a synthetic trp/lac hybrid with perfect-consensus -35 and -10 boxes separated by a consensus-optimal 17-bp spacer."
+          "Consensus -35 and -10 boxes separated by a 17 bp spacer."
         ],
         "citation": [
           "[1]"
@@ -62,9 +62,6 @@
         "db_xref": [
           "SO:0000167",
           "GenBank:M22744"
-        ],
-        "regulated_by": [
-          "LacI"
         ]
       }
     },
@@ -132,17 +129,17 @@
     {
       "id": "regulation",
       "type": "regulation",
-      "label": "Strong sigma70 promoter core (trc); this part is the core only (no lac operator).",
+      "label": "The trc promoter is on average about 90% as active as the tac promoter in vivo; this part is its core only, without a lac operator.",
       "value": {
-        "regulation": "constitutive",
-        "strength": "strong",
-        "note": "promoter core only; add a lac operator for IPTG control"
+        "relative_activity": "about 90% of the tac promoter, in vivo",
+        "note": "promoter core only; LacI repression and IPTG induction need a lac operator to be added"
       },
       "ontology": {},
       "source": {
-        "pmid": "3069586",
-        "quote": "Ptrc is the 30-bp core of the trc promoter, a synthetic trp/lac hybrid with perfect-consensus -35 and -10 boxes separated by a consensus-optimal 17-bp spacer.",
-        "quote_source": "catalog-doc"
+        "pmid": "2579077",
+        "quote": "The activities of the three promoters were compared in vivo by fusion to the chloramphenicol acetyltransferase or to the Escherichia coli 4.5 S RNA gene. Both measurements gave consistent results. The trc and tic promoters are on average about 90% and 65% as active as the tac promoter, respectively.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -150,9 +147,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user the core is not inducible by itself",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

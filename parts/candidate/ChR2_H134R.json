@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "slug": "ChR2_H134R",
+  "locus": "ChR2_H134R",
+  "id": "ChR2_H134R",
+  "description": "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MDYGGALSAVGRELLFVTNPVVVNGSVLVPEDQCYCAGWIESRGTNGAQTASNVLQWLAAGFSILLLMFYAYQTWKSTCGWEEIYVCAIEMVKVILEFFFEFKNPSMLYLATGHRVQWLRYAEWLLTCPVILIRLSNLTGLSNDYSRRTMGLLVSDIGTIVWGATSAMATGYVKVIFFCLGLCYGANTFFHAAKAYIEGYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV",
+  "references": [
+    {
+      "authors": "Nagel G, Brauner M, Liewald JF, Adeishvili N, Bamberg E, Gottschalk A",
+      "title": "Light activation of channelrhodopsin-2 in excitable cells of Caenorhabditis elegans triggers rapid behavioral responses.",
+      "journal": "Curr Biol. 2005;15(24):2279-84",
+      "pubmed_id": "16360690",
+      "comment": "doi:10.1016/j.cub.2005.11.032"
+    },
+    {
+      "authors": "Gradinaru V, Thompson KR, Zhang F, Mogri M, Kay K, Schneider MB, Deisseroth K",
+      "title": "Targeting and readout strategies for fast optical neural control in vitro and in vivo.",
+      "journal": "J Neurosci. 2007;27(52):14231-8",
+      "pubmed_id": "18160630",
+      "comment": "doi:10.1523/JNEUROSCI.3578-07.2007"
+    },
+    {
+      "authors": "Rein ML, Deussing JM",
+      "title": "The optogenetic (r)evolution.",
+      "journal": "Mol Genet Genomics. 2012;287(2):95-109",
+      "pubmed_id": "22183142",
+      "comment": "doi:10.1007/s00438-011-0663-7"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 309,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ChR2(H134R)"
+        ],
+        "synonym": [
+          "hChR2(H134R)",
+          "ChR2 H134R",
+          "ChR2/H134R",
+          "channelrhodopsin-2 H134R"
+        ],
+        "note": [
+          "Residues 1-309 of C. reinhardtii channelrhodopsin-2 with His134 changed to Arg; the numbering is that of the full protein. Fusions end at Val309 before a linker and a fluorescent protein."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:AER29835.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "variant_of": [
+          "ChR2"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 133,
+      "end": 134,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "H134R"
+        ],
+        "parent": [
+          "ChR2(H134R)"
+        ],
+        "note": [
+          "Arg here, His in ChR2."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank JN836742 (hChR2(H134R)-mKate-hbetabR; Kleinlogel et al. 2011) 1..927, translated, the first 309 aa of protein AER29835.1; also UniParc UPI0034693C29."
+  },
+  "functional_claims": [
+    {
+      "id": "photocurrent",
+      "type": "sequence_variant",
+      "label": "In hippocampal neurons H134R raises the steady-state current of channelrhodopsin-2 2.4-fold and its peak current 1.7-fold.",
+      "value": {
+        "change": "H134R",
+        "steady_state_current_fold": 2.37,
+        "peak_current_fold": 1.73,
+        "host": "hippocampal neurons"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "18160630",
+        "doi": "10.1523/JNEUROSCI.3578-07.2007",
+        "quote": "H134R mutation in ChR2 expressed under the synapsin I promoter gives rise to a 2.37 ± 0.07- (p < 0.005) fold enhancement in steady state current and 1.73 ± 0.10 (p < 0.005) fold enhancement in peak current",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why it is chosen over wild type"
+    },
+    {
+      "id": "slow_closing",
+      "type": "caveat",
+      "label": "Channelrhodopsin-2 with H134R closes more slowly, which makes spike timing less precise.",
+      "value": {
+        "change": "H134R",
+        "off_kinetics": "slower"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "22183142",
+        "doi": "10.1007/s00438-011-0663-7",
+        "quote": "at position 134 (H134R) doubled current size by delayed channel closure, but the doubled off-kinetics led to impaired temporal precision",
+        "quote_source": "primary"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "secondary",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the cost of the larger current",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "slug": "ColE1_589",
   "locus": "ColE1_589",
   "id": "ColE1_589",
-  "description": "ColE1 (589 bp form): the canonical ColE1/pMB1 origin of pBR322; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1, and the shared span of canonical origins cut short past the replication start.",
+  "description": "Shorter form of the pBR322 origin of replication for E. coli, the stretch that vector maps label ori. It stops where DNA synthesis starts. Deleting sites beyond that point did not change the copy number of pBR322 in cells growing at 30 °C.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -69,7 +69,7 @@
           "pMB1 (589 bp form)"
         ],
         "note": [
-          "ColE1 (589 bp form): the canonical ColE1/pMB1 origin of pBR322; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1, and the shared span of canonical origins cut short past the replication start. Many vectors with a ColE1-type origin carry it without the pas (with the pUC base at position 148, the part pUC ori (589 bp form)), in AAV, lentiviral and other mammalian backbones, Golden Gate level-0 plasmids and shuttle vectors; many of them lack the DnaA box too. Most end a little past the replication start, not at 589. It replicates at normal copy number without the DnaA box and pas (Chiang et al. 1991)."
+          "The first 589 bp of ColE1, from the RNA II promoter -35 to the replication start, without the DnaA box and pas. Contained in every vector that carries ColE1. With the pUC base at position 148 it is the part pUC ori (589 bp form). In pBR322, deleting the DnaA site and the primosome assembly sites did not change the copy number (Chiang et al. 1991)."
         ],
         "db_xref": [
           "SO:0000296",
@@ -103,87 +103,6 @@
         ],
         "citation": [
           "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 21,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RNA II promoter -10"
-        ],
-        "parent": [
-          "ColE1 (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "Top-strand -10 hexamer (CGTAAT) of the RNA II promoter, 15 bp downstream of the -35."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 177,
-      "end": 183,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -35"
-        ],
-        "parent": [
-          "ColE1 (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "-35 hexamer of the convergent RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 155,
-      "end": 161,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -10"
-        ],
-        "parent": [
-          "ColE1 (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "-10 hexamer of the RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[3]",
           "[2]"
         ]
       }
@@ -241,49 +160,172 @@
     "e_coli"
   ],
   "provenance": {
-    "sequence_source": "pBR322, GenBank J01749 (4361 bp; Sutcliffe 1979, revised Watson 1988) complement(2534..3122), 589 bp; identical in pUC18, L08752 1916..2504 and L09136 complement(867..1455). From the RNA II promoter -35 (3122) to the base before the DNA replication start (2533-2531). It is a part of its own because vectors commonly carry it without the DnaA box and the lagging-strand pas that ColE1 (2352..3122) includes."
+    "sequence_source": "pBR322, GenBank J01749 (4361 bp; Sutcliffe 1979, revised Watson 1988) complement(2534..3122), 589 bp. From the RNA II promoter -35 (3122) to the base before the DNA replication start (2533-2531). It is a part of its own because vectors commonly carry it without the DnaA box and the lagging-strand pas that ColE1 (2352..3122) includes."
   },
   "functional_claims": [
     {
-      "id": "copy_number",
+      "id": "copy_number_measured",
       "type": "copy_number",
-      "label": "High-copy ColE1/pMB1 origin; copy number set by the RNA I/RNA II antisense system.",
+      "label": "pGEX-6p-1 (pBR322 origin) had 51 ± 8 copies per cell in E. coli DH5α in exponential phase, by qPCR against one chromosomal gene.",
       "value": {
-        "copy_number": "high",
-        "control": "RNA I / RNA II antisense"
+        "copies": "51 ± 8",
+        "unit": "per cell",
+        "plasmid": "pGEX-6p-1",
+        "host": "E. coli DH5α",
+        "condition": "exponential phase (OD600 0.55-0.65), nonselective medium",
+        "without_parts": [
+          "rop"
+        ]
       },
       "ontology": {},
       "source": {
-        "pmid": "6156450",
-        "quote": "the RNA II promoter on the top strand (-35 TTGAGA at 1-6, -10 CGTAAT at 22-27) and the convergent RNA I promoter on the bottom strand (-35 TTGAAG, -10 GCTACA), whose RNA I:RNA II ratio sets copy number",
-        "quote_source": "catalog-doc"
+        "pmid": "23110063",
+        "doi": "10.1371/journal.pone.0047259",
+        "quote": "When converted to number of copies per cell transformed with a single plasmid, the copy numbers of pSAM, pACYCDuet, and pGEX-6p-1 individually were 18±4, 21±2, and 51±8, respectively",
+        "quote_source": "primary",
+        "section": "full text"
       },
       "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "ColE1_589.md",
-        "agent": "ai-assistant"
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "copy_number_measured_2",
+      "type": "copy_number",
+      "label": "pBR322 had 39 copies per cell in E. coli growing slowly (0.6 doublings/h) and 55 in fast growth (2.5 doublings/h).",
+      "value": {
+        "copies": "39 to 55",
+        "unit": "per cell",
+        "plasmid": "pBR322",
+        "host": "E. coli",
+        "condition": "39 at 0.6 doublings per hour, 55 at 2.5",
+        "with_parts": [
+          "rop"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2423846",
+        "doi": "10.1007/bf00330395",
+        "quote": "At growth rates between 0.6 and 2.5 doubling/h, the copy number (number of plasmids per genome equivalent of chromosomal DNA) decreased from 32 to 15, the number of plasmids per cell increased from 39 to 55",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "copy_number_measured_3",
+      "type": "copy_number",
+      "label": "pBR322 had 32 copies per genome equivalent in E. coli growing slowly (0.6 doublings/h) and 15 in fast growth (2.5 doublings/h).",
+      "value": {
+        "copies": "15 to 32",
+        "unit": "per genome",
+        "plasmid": "pBR322",
+        "host": "E. coli",
+        "condition": "32 at 0.6 doublings per hour, 15 at 2.5",
+        "with_parts": [
+          "rop"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2423846",
+        "doi": "10.1007/bf00330395",
+        "quote": "At growth rates between 0.6 and 2.5 doubling/h, the copy number (number of plasmids per genome equivalent of chromosomal DNA) decreased from 32 to 15, the number of plasmids per cell increased from 39 to 55",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "copy_number_measured_4",
+      "type": "copy_number",
+      "label": "pBR322 in log-phase E. coli DH5α read 7.3 copies per chromosome after bead-beating, but 20.5 after column extraction, which loses more chromosomal than plasmid DNA.",
+      "value": {
+        "copies": "7.3 or 20.5",
+        "unit": "per chromosome",
+        "plasmid": "pBR322",
+        "host": "E. coli DH5α",
+        "condition": "37 °C, logarithmic phase; 7.3 with bead-beating, 20.5 with column extraction",
+        "with_parts": [
+          "rop"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28085908",
+        "doi": "10.1371/journal.pone.0169846",
+        "quote": "lead to determination of an average of 20.5 or 7.3 plasmid copies per chromosome, respectively",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "boundaries",
-      "type": "origin",
-      "label": "Spans pBR322 2534-3122 (minus strand): from the RNA II promoter -35 to the RNA-to-DNA transition. The part ends at pBR322 2534, inside the run of five A residues where the primer RNA turns into DNA, one base before the three consecutive nucleotides (dA, dA, dC; pBR322 2533-2531) at which DNA synthesis starts. The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream.",
+      "type": "sequence_feature",
+      "label": "This part is bases 2534-3122 of pBR322 (GenBank J01749), minus strand; it ends one base before the three nucleotides (dA, dA, dC) at which DNA synthesis starts",
       "value": {
         "reference": "GenBank J01749",
         "span": "2534-3122 (complement)",
-        "length_bp": 589,
-        "start": "RNA II promoter -35",
-        "end": "RNA-to-DNA transition: the base before the DNA start nucleotides (pBR322 2533-2531)"
+        "length_bp": 589
       },
       "ontology": {},
       "source": {
         "pmid": "325558",
-        "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues.",
-        "quote_source": "primary"
+        "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -291,14 +333,18 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user where the short form ends relative to the DNA start",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "in_vivo_without_pas",
       "type": "caveat",
-      "label": "Works without the pas and DnaA box in vivo: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli.",
+      "label": "Deleting the DnaA site and primosome assembly sites downstream of the pBR322 origin, which this part lacks, did not affect copy number in E. coli during exponential growth at 30 °C",
       "value": {
         "requirement": "in vivo",
         "effect_on_copy_number": "none detected",
@@ -307,20 +353,53 @@
       "ontology": {},
       "source": {
         "pmid": "1708087",
-        "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C, or after inactivation of DnaA by a shift to 42 degrees C in a dnaA46 host, or after oversupply of DnaA, indicating that these sites are not involved in a rate-limiting step for replication in vivo.",
+        "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "ai-assistant"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth."
+      "usefulness": "high",
+      "usefulness_rationale": "tells a designer the 589 bp origin loses no copy number without pas",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "copy_number__v2",
+      "type": "copy_number",
+      "label": "RNA I of ColE1, a transcript of about 108 nucleotides, inhibits formation of the replication primer in vitro",
+      "value": {
+        "inhibitor": "RNA I",
+        "effect": "inhibits primer formation",
+        "context": "in vitro, ColE1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6165011",
+        "quote": "Transcription from the other site produces a RNA approximately 108 nucleotides long (species I or RNA I). ... If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "transcribed-from-doc",
+        "from": "ColE1_589.md",
+        "agent": "ai-assistant"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

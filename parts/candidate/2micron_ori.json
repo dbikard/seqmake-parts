@@ -3,7 +3,7 @@
   "slug": "2micron_ori",
   "locus": "2micron_ori",
   "id": "2micron_ori",
-  "description": "2micron ori.",
+  "description": "Origin of replication for high-copy plasmids in baker's yeast; the pRS420 vectors that carry it have about 20 copies per cell. To stay at high copy it needs the proteins Rep1 and Rep2, normally supplied by the yeast's own 2 micron plasmid.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear",
@@ -18,6 +18,27 @@
       "journal": "Nature. 1980;286(5776):860-865",
       "pubmed_id": "6251374",
       "comment": "doi:10.1038/286860a0"
+    },
+    {
+      "authors": "Broach JR, Hicks JB",
+      "title": "Replication and recombination functions associated with the yeast plasmid, 2 mu circle.",
+      "journal": "Cell. 1980;21(2):501-8",
+      "pubmed_id": "7407923",
+      "comment": "doi:10.1016/0092-8674(80)90487-0"
+    },
+    {
+      "authors": "Jayaram M, Li YY, Broach JR",
+      "title": "The yeast plasmid 2mu circle encodes components required for its high copy propagation.",
+      "journal": "Cell. 1983;34(1):95-104",
+      "pubmed_id": "6883512",
+      "comment": "doi:10.1016/0092-8674(83)90139-3"
+    },
+    {
+      "authors": "Christianson TW, Sikorski RS, Dante M, Shero JH, Hieter P",
+      "title": "Multifunctional yeast high-copy-number shuttle vectors.",
+      "journal": "Gene. 1992;110(1):119-22",
+      "pubmed_id": "1544568",
+      "comment": "doi:10.1016/0378-1119(92)90454-w"
     }
   ],
   "features": [
@@ -38,7 +59,7 @@
           "2micron origin of replication"
         ],
         "note": [
-          "Saccharomyces cerevisiae 2-micron (2u) plasmid origin of replication; confers high-copy episomal maintenance (vs low-copy CEN/ARS)."
+          "Holds the origin and the REP3 repeats, needed in cis for high copy number. REP1 and REP2, needed in trans, are not encoded."
         ],
         "db_xref": [
           "GenBank:J01347"
@@ -56,5 +77,40 @@
     "migrated_from": "genbank",
     "sequence_source": "J01347 (Saccharomyces cerevisiae 2 micron circle plasmid, complete sequence; Hartley & Donelson 1980) 2967..3844, reverse strand, identical over 878 bp; the span runs into inverted repeat IR1 (3714..4312)."
   },
-  "functional_claims": []
+  "functional_claims": [
+    {
+      "id": "copy_number_measured",
+      "type": "copy_number",
+      "label": "The pRS420 series of 2 micron vectors has about 20 copies per cell in S. cerevisiae.",
+      "value": {
+        "copies": "about 20",
+        "unit": "per cell",
+        "plasmid": "pRS420 series (pRS423, pRS424, pRS425, pRS426)",
+        "host": "S. cerevisiae",
+        "condition": ""
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1544568",
+        "doi": "10.1016/0378-1119(92)90454-w",
+        "quote": "The pRS420 plasmids have a copy number of about 20 per cell, equivalent to that of YEp24.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    }
+  ]
 }

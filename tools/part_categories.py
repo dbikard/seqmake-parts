@@ -39,6 +39,7 @@ CATEGORIES: dict[str, tuple[str, str]] = {
 # SO accession of the main feature -> category id.
 SO_CATEGORY: dict[str, str] = {
     "SO:0000167": "promoter",            # promoter
+    "SO:0002205": "promoter",            # response_element (arrays of binding sites in front of a minimal promoter)
     "SO:0000165": "promoter",            # enhancer (transcription control, shelved with promoters)
     "SO:0000627": "promoter",            # insulator (transcription control, shelved with promoters)
     "SO:0000057": "operator",            # operator
@@ -55,6 +56,7 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0002047": "terminator",          # transcription_pause_site
     "SO:0000296": "origin",              # origin_of_replication
     "SO:0000436": "origin",              # ARS
+    "SO:0000577": "origin",              # centromere (keeps a yeast plasmid, with an ARS)
     "SO:0000724": "origin",              # oriT
     "SO:0000942": "recombination",       # attP_site
     "SO:0000943": "recombination",       # attB_site
@@ -78,6 +80,8 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0000421": "mobile_end",          # three_prime_terminal_inverted_repeat
     "SO:0000101": "mobile_end",          # transposable_element (transposon ends)
     "SO:0000314": "mobile_end",          # direct_repeat (T-DNA borders)
+    "SO:0000805": "cloning",             # engineered_foreign_region (cloning stuffer)
+    "SO:0001041": "viral",               # viral_sequence
     "SO:0001954": "cloning",             # restriction_enzyme_region (MCS)
     "SO:0000655": "rna",                 # ncRNA
     "SO:0000188": "intron",              # intron
@@ -99,6 +103,7 @@ KEY_CATEGORY: dict[str, str] = {
 # A chip more specific than the category's singular label, by SO term.
 SO_CHIP: dict[str, str] = {
     "SO:0000165": "Enhancer",
+    "SO:0002205": "Response element",
     "SO:0000627": "Insulator",
     "SO:0000204": "5' UTR",
     "SO:0000205": "3' UTR",
@@ -106,6 +111,7 @@ SO_CHIP: dict[str, str] = {
     "SO:0000551": "polyA signal",
     "SO:0002047": "Pause site",
     "SO:0000436": "ARS",
+    "SO:0000577": "Centromere",
     "SO:0000724": "oriT",
     "SO:0000286": "LTR", "SO:0000425": "LTR", "SO:0000426": "LTR", "SO:0000848": "LTR part",
     "SO:0000715": "Packaging signal",

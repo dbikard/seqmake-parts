@@ -3,7 +3,7 @@
   "slug": "186_attP",
   "locus": "186_attP",
   "id": "186_attP",
-  "description": "Bacteriophage 186 attP site-specific recombination attachment site (NC_001317.1 20867-21173) — Int arm/core sites, one P-arm IHF site, the tRNA-Ile/attB core with 7-bp crossover, and five Apl excisionase operators.",
+  "description": "Attachment site of phage 186. Put it on a plasmid and, with the 186 integrase, the plasmid inserts into the E. coli chromosome at the 186 attB site.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -70,7 +70,7 @@
           "186 attachment site"
         ],
         "note": [
-          "Bacteriophage 186 phage attachment site (attP) for the 186 tyrosine integrase. 307 bp spanning the full attP functional region: Int arm-type recognition sequences on the P (left) and P' (right) arms, a single P-arm IHF site, the tRNA-Ile/attB common core (BOB') with the predicted 7-bp staggered crossover, a right-arm IHF site, and five Apl (recombination directionality factor) operators. 186 is a P2-family lambdoid coliphage; integration into the host chromosome (within the ileY tRNA-Ile locus) requires 186 Int + IHF, while Apl directs excision. Source: NC_001317.1 positions 20867-21173."
+          "Bacteriophage 186 phage attachment site (attP) for the 186 tyrosine integrase. 307 bp spanning the full attP functional region: Int arm-type recognition sequences on the P (left) and P' (right) arms, a P-arm IHF site, the tRNA-Ile/attB common core (BOB') with the predicted 7-bp staggered crossover, a right-arm IHF site, and five Apl (recombination directionality factor) operators. 186 is a P2-related coliphage; it integrates at the 3' end of the E. coli tRNA gene ileY, and Apl is its excisionase. Source: NC_001317.1 positions 20867-21173."
         ],
         "db_xref": [
           "SO:0000942"
@@ -176,7 +176,7 @@
           "186 attP"
         ],
         "note": [
-          "Integration host factor (IHF) binding site on the P (left) arm, between the core and the P-arm Int sites (27 bp). GenBank NC_001317.1 annotates protein_bind here with /bound_moiety=IHF and an /experiment qualifier. P2-family attPs carry a single P-arm IHF site (in contrast to lambda). Provisional: the position derives from the GenBank annotation and the P2-family architecture; no 186-specific IHF footprinting paper was located."
+          "Integration host factor (IHF) binding site on the P (left) arm, 27 bp: GenBank NC_001317.1 gives it as an IHF DNase I footprint."
         ],
         "db_xref": [
           "SO:0000410"
@@ -189,7 +189,7 @@
     },
     {
       "type": "protein_bind",
-      "start": 118,
+      "start": 128,
       "end": 164,
       "strand": 1,
       "qualifiers": {
@@ -200,7 +200,7 @@
           "186 attP"
         ],
         "note": [
-          "The 46 bp common core shared by attP and attB (BOB'), identical to the catalog part 186 attB: it holds the 7 bp crossover overlap and is where integration exchanges strands. Drawn as attB because the bases are attB's, not because attB is a functional component of attP."
+          "The 36 bp common core shared by attP and attB (BOB'), identical to the catalog part 186 attB: it holds the 7 bp crossover overlap and is where integration exchanges strands. Drawn as attB because the bases are attB's, not because attB is a functional component of attP."
         ],
         "db_xref": [
           "SO:0000342"
@@ -248,7 +248,7 @@
           "186 attP"
         ],
         "note": [
-          "Candidate second IHF binding site on the P' (right) arm, between the crossover core and the Apl operators (30 bp). GenBank NC_001317.1 annotates protein_bind here with /bound_moiety=IHF and an /experiment qualifier. Provisional and to be treated with caution: the closest characterised relative (P2) is reported to carry only a single IHF site in attP, so a second 186 IHF site would be 186-specific and is not corroborated by an experimental 186 footprinting study in the cited literature."
+          "Integration host factor (IHF) binding site on the P' (right) arm, 30 bp: GenBank NC_001317.1 gives it as an IHF DNase I footprint."
         ],
         "db_xref": [
           "SO:0000410"
@@ -342,78 +342,50 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "186 attP is the phage attachment site for 186 tyrosine (lambda-family) integrase-mediated site-specific recombination; integrative recombination (attP x attB -> attL/attR) requires 186 Int plus host IHF.",
+      "id": "host_integration_locus",
+      "type": "host_range",
+      "label": "The 36 bp that 186 attP shares with E. coli attB lie in the 3' end of ileY, a tRNA-Ile gene.",
       "value": {
-        "recombinase_family": "tyrosine integrase (lambda integrase family)",
-        "recombinase": "186 Int",
-        "host_factor": "IHF",
-        "reaction": "attP x attB -> attL + attR",
-        "directionality_factor": "Apl"
+        "host": "Escherichia coli",
+        "attB_locus": "3' end of ileY (tRNA-Ile)",
+        "shared_core_bp": 36
+      },
+      "ontology": {},
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/NC_001317.1",
+        "quote": "in common with attB in Escherichia coli, which is in the 3' end of ileY",
+        "quote_source": "primary",
+        "section": "misc_feature 129..164 of 20867..21173"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the integration site decides host and strain use",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "label": "The 186 site-specific recombinase belongs to the integrase family, with those of phages lambda, phi80, P22, P2, P4 and P1.",
+      "value": {
+        "recombinase_family": "integrase family",
+        "recombinase": "186 Int"
       },
       "ontology": {},
       "source": {
         "pmid": "3011407",
         "doi": "10.1002/j.1460-2075.1986.tb04229.x",
-        "quote": "the site-specific recombination proteins encoded by bacteriophage lambda, phi 80, P22, P2, 186, P4 and P1 ... Three positions are perfectly conserved within this family: histidine, arginine and tyrosine ... tyrosine-433 forms a transient covalent linkage to DNA during strand cleavage and rejoining.",
+        "quote": "A combination of two methods for detecting distant relationships in protein primary sequences was used to compare the site-specific recombination proteins encoded by bacteriophage lambda, phi 80, P22, P2, 186, P4 and P1.",
         "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "directionality_factor",
-      "type": "regulation",
-      "label": "Apl, the 186 recombination directionality factor, binds multiple cooperative direct-repeat operators within attP, bends the DNA, and directs excision while inhibiting integration.",
-      "value": {
-        "factor": "Apl",
-        "role": "recombination directionality factor (excisionase)",
-        "binding": "multiple cooperative direct-repeat operators spaced ~one helical turn apart",
-        "effect": "promotes excision, inhibits integration"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "32789491",
-        "doi": "10.1093/nar/gkaa655",
-        "quote": "The Apl protein of bacteriophage 186 functions both as an excisionase and as a transcriptional regulator; binding to the phage attachment site (att) ... Apl binding sites are direct repeats spaced one DNA helix turn apart ... Apl binds to multiple sites with high cooperativity, bends the DNA and spreads from specific binding sites into adjacent non-specific DNA",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "host_integration_locus",
-      "type": "host_range",
-      "label": "186 integrates site-specifically into the Escherichia coli chromosome; the attP core overlaps a tRNA-Ile gene corresponding to the host attB.",
-      "value": {
-        "host": "Escherichia coli",
-        "attB_locus": "tRNA-Ile (ileY)",
-        "core": "BOB' common core shared between attP and attB"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "3806670",
-        "doi": "10.1016/0022-2836(86)90257-3",
-        "quote": "The PstI fragment ... of coliphage 186, known genetically to encode the major control genes ... seven genes, including the int and cI genes",
-        "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -421,9 +393,45 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "recombinase and host factor needed",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "directionality_factor__v2",
+      "type": "mechanism",
+      "label": "Apl, the excisionase of 186, binds five direct repeats at attP spaced 10-11 bp apart; Apl binding to adjacent operators is highly cooperative.",
+      "value": {
+        "factor": "Apl",
+        "role": "recombination directionality factor (excisionase)",
+        "binding": "five direct-repeat operators at attP, 10-11 bp spacing",
+        "cooperative": true
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32789491",
+        "doi": "10.1093/nar/gkaa655",
+        "quote": "binding to the 186 att site, along with the integrase protein (Int) and the integration host factor (IHF), to five direct repeats sequences with 10–11 bp spacing (17) (Figure 1).",
+        "quote_source": "primary",
+        "section": "introduction (cooperativity: \"binding to adjacent operators is highly cooperative\", discussion)"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-workflow"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "which factor drives excision",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

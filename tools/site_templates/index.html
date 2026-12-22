@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SeqMake Parts — a knowledge base of standard biological parts</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* ============================================================= TOKENS */
 :root{
@@ -111,16 +109,11 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
 .lede{max-width:60ch;margin:24px 0 0;font-size:17px;line-height:1.62;color:var(--ink-soft)}
 .lede b{color:var(--fg);font-weight:600}
 /* provenance: AI-authored + the per-claim trust pipeline (the hero motif) */
-.prov{margin-top:30px;max-width:64ch}
-.pipeline{display:flex;align-items:center;gap:0;flex-wrap:wrap}
-.pipeline .stage{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;
-  letter-spacing:.02em;color:var(--ink-soft);padding:7px 13px;border:1px solid var(--line);
-  background:var(--card);border-radius:20px}
-.pipeline .stage .pip{width:8px;height:8px;border-radius:50%;flex:none}
-.pipeline .stage.s1 .pip{background:var(--ink-faint)}
-.pipeline .stage.s2 .pip{background:var(--gold)}
-.pipeline .stage.s3 .pip{background:var(--moss)}
-.pipeline .arrow{color:var(--ink-faint);font-family:var(--font-mono);padding:0 9px;font-size:13px}
+.cta{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;margin-top:28px;max-width:720px}
+.cta span{flex:1 1 300px;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
+.ctabtn{background:var(--madder);color:#fff;border-radius:99px;padding:14px 26px;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ctabtn:hover{filter:brightness(1.08)}.ctabtn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.prov{margin-top:22px;max-width:64ch}
 .prov .note{margin:14px 0 0;font-size:13px;line-height:1.55;color:var(--ink-soft)}
 .prov .note b{color:var(--fg);font-weight:600}
 .prov .note .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
@@ -140,10 +133,13 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
 /* ============================================================= LAYOUT */
 .shell{max-width:var(--maxw);margin:0 auto;padding:30px 26px 90px;
   display:grid;grid-template-columns:248px 1fr;gap:34px;align-items:start;position:relative;z-index:2}
-@media(max-width:920px){.shell{grid-template-columns:1fr}.rail{position:static!important}}
+.railbtn{display:none}.shell>*{min-width:0}
+@media(max-width:920px){.shell{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rail{position:static!important;max-height:none!important;display:none!important}.rail.open{display:block!important}
+  .railbtn{display:block;justify-self:start;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer}}
 @media(max-width:760px){
   .masthead .row{gap:10px;padding:11px 16px}
-  .masthead .navlink{display:none}
+  .masthead .navlink:not(.keep),.wordmark small,.wordmark .div{display:none}
   .searchbtn{min-width:0;flex:1}
   .searchbtn .kbd{display:none}
   .hero .inner{padding:44px 18px 32px}
@@ -331,8 +327,33 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
   border-radius:8px;padding:8px 13px;color:var(--ink-soft);transition:.18s;display:inline-flex;gap:7px;align-items:center}
 .dlbtn:hover{border-color:var(--madder);color:var(--madder)}
 .dlbtn.primary{background:var(--madder);border-color:var(--madder);color:#fff}
+[data-theme=dark] .dlbtn.primary{color:#16140F}
 .dlbtn.primary:hover{background:var(--madder-deep);color:#fff}
 
+/* ---- suggest an improvement (suggest.js) ---- */
+.sugbtn{appearance:none;background:none;border:0;padding:4px 0;font:inherit;font-size:13px;color:var(--ink-soft);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
+.sugbtn:hover{color:var(--madder);text-decoration-color:currentColor}
+.dlbtns .sugbtn,.cact .sugbtn{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink)}
+.sugg{width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);color:var(--ink);padding:22px 24px;font-family:var(--font-ui)}
+.cways{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px}
+.cways article{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px 22px;display:flex;flex-direction:column}
+.cways h3{font-family:var(--font-display);font-size:21px;margin:0 0 8px}.cways p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+.cways .cact{margin-top:auto;padding-top:16px}.cfine{margin-top:26px;font-size:13.5px;line-height:1.6;color:var(--ink-soft);max-width:80ch}
+.cfine a,.cways p>a:not(.dlbtn){color:var(--madder)}
+.sugg::backdrop{background:rgba(20,16,10,.45)}
+.sugg h2{font-family:var(--font-display);font-size:24px;margin:0}.sg-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.sg-x{appearance:none;background:none;border:0;font-size:26px;line-height:1;color:var(--ink-soft);cursor:pointer;padding:2px 8px}
+.sugg blockquote{margin:14px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--line);color:var(--ink-soft);font-size:14px;line-height:1.5;max-height:9em;overflow:auto}
+.sugg label{display:block;margin-top:14px;font-size:14px;font-weight:600}.sugg small{display:block;font-weight:400;color:var(--ink-soft);font-size:13px}
+.sugg [hidden]{display:none}
+.sugg input:not([type=checkbox]),.sugg textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:9px 11px;font:inherit;font-weight:400;
+  font-size:15px;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:8px}
+.sugg .sg-chk{font-weight:400}.sugg pre{white-space:pre-wrap;word-break:break-all;max-height:8em;overflow:auto;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px}
+.cact .dlbtn{background:none;cursor:pointer;color:inherit;display:inline-block}
+.sg-act{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.sg-act .dlbtn{cursor:pointer;background:none;color:inherit}.sg-act .dlbtn.primary{background:var(--madder);color:#fff}[data-theme=dark] .sg-act .dlbtn.primary{color:#16140F}
+.sg-note{font-size:13px;line-height:1.5;color:var(--ink-soft);min-height:1.5em;margin:12px 0 0}
 /* ============================================================= CONTRIBUTE */
 .contribute{border-top:1px solid var(--line);background:
   linear-gradient(180deg,color-mix(in srgb,var(--madder) 4%,var(--bg)),var(--bg));
@@ -345,67 +366,8 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
 .csub{max-width:66ch;margin:20px 0 0;font-size:16px;line-height:1.6;color:var(--ink-soft)}
 .csub a{color:var(--madder)}
 .csub b{color:var(--fg);font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:40px 0 0}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 22px 20px;
-  position:relative;overflow:hidden}
-.step::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
-  background:linear-gradient(90deg,var(--c-CDS),var(--c-promoter))}
-.step .num{font-family:var(--font-display);font-size:46px;font-weight:600;line-height:.8;
-  color:color-mix(in srgb,var(--madder) 30%,var(--line));letter-spacing:-.02em}
-.step h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:12px 0 8px;line-height:1.1}
-.step p{font-size:13.5px;line-height:1.55;color:var(--ink-soft);margin:0}
-.step p code{font-family:var(--font-mono);font-size:12px;background:var(--paper-2);
-  border:1px solid var(--line-2);border-radius:4px;padding:1px 5px;color:var(--madder)}
-.step .prereq{font-size:11.5px;color:var(--ink-faint);margin-top:11px;line-height:1.45}
 /* code block */
-.code{display:flex;align-items:center;gap:12px;margin:14px 0 0;background:var(--paper-2);
-  border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-family:var(--font-mono);
-  font-size:13px;overflow-x:auto}
-.code .prompt{color:var(--madder);font-weight:600;flex:none;user-select:none}
-.code .cmd{color:var(--fg);white-space:nowrap}
-.code .cmt{color:var(--ink-faint);font-size:11px;flex:none}
-.code .copy{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--card);
-  border-radius:6px;padding:3px 9px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--ink-faint);transition:.15s}
-.code .copy:hover{border-color:var(--madder);color:var(--madder)}
-.code .copy.done{color:var(--moss);border-color:var(--moss)}
 /* input + does panels */
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
-.cpanel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-.cpanel h4{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-faint);margin:0 0 14px;display:flex;align-items:center;gap:8px}
-.cpanel h4::before{content:"";width:14px;height:1px;background:var(--madder)}
-.cpanel .cintro{font-size:13px;color:var(--ink-soft);margin:0 0 16px;line-height:1.5}
-.cpanel .tip{font-size:12px;color:var(--ink-faint);line-height:1.55;margin:16px 0 0;padding-top:15px;
-  border-top:1px solid var(--line-2)}
-.cpanel .tip b{color:var(--ink-soft);font-weight:600}
-.cpanel .tip code{font-family:var(--font-mono);font-size:11px;background:var(--paper-2);
-  border:1px solid var(--line-2);border-radius:4px;padding:1px 5px;color:var(--madder)}
-.inputrow{margin-bottom:15px}
-.inputrow:last-child{margin-bottom:0}
-.inputrow .lbl{font-size:13px;color:var(--ink-soft);margin-bottom:6px}
-.inputrow .lbl b{color:var(--fg);font-weight:600}
-.does{list-style:none;margin:0;padding:0}
-.does li{position:relative;padding:0 0 13px 26px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
-.does li:last-child{padding-bottom:0}
-.does li::before{content:"";position:absolute;left:6px;top:7px;width:7px;height:7px;border-radius:2px;
-  background:var(--moss)}
-.does li b{color:var(--fg);font-weight:600}
-.does li code{font-family:var(--font-mono);font-size:12px;color:var(--madder)}
-.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-items:center}
-.clinks .lead{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--ink-faint);margin-right:4px}
-.clink{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:8px;
-  padding:8px 13px;color:var(--ink-soft);transition:.18s;background:var(--card)}
-.clink:hover{border-color:var(--madder);color:var(--madder)}
-.cnote{margin-top:22px;display:flex;align-items:flex-start;gap:13px;max-width:70ch;
-  padding:13px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;
-  background:color-mix(in srgb,var(--gold) 6%,var(--card));font-size:13px;line-height:1.55;color:var(--ink-soft)}
-.cnote b{color:var(--fg);font-weight:600}
-.cnote .pip{flex:none;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--gold);border:1px solid var(--gold);border-radius:5px;padding:2px 7px;margin-top:1px}
 
 footer{border-top:1px solid var(--line);position:relative;z-index:2}
 footer .inner{max-width:var(--maxw);margin:0 auto;padding:34px 26px;display:flex;
@@ -429,13 +391,18 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 .backbtn:hover{border-color:var(--madder);color:var(--madder)}
 .detail .dtop{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .detail .dt{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,6vw,56px);line-height:1.02;margin:16px 0 0}
+.detail .dcommon{font-size:19px;color:var(--ink-soft);margin:6px 0 0}
 .detail .dmeta{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint);margin-top:13px;
   display:flex;flex-wrap:wrap;gap:5px 16px}
 .detail .dlede{font-size:17px;line-height:1.55;color:var(--ink-soft);margin:18px 0 2px;max-width:72ch}
 .partview{margin:24px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+/* the map widget only draws on dark; on the light page, turn its lightness over and keep its hues */
+html:not([data-theme="dark"]) .partview{background:var(--card)}
 .dsec{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-faint);margin:36px 0 15px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .drow2{margin:15px 0}
+.copies{margin:0;padding:0;list-style:none}.copies li{margin:0 0 4px}
+.cnote{font-size:13px;color:var(--ink-faint)}
 .srcbox{border:1px solid var(--line-2);border-left:3px solid var(--moss);border-radius:9px;padding:13px 17px;background:var(--card)}
 .srcbox.no{border-left-color:var(--gold)}
 .srcbox p{font-size:14px;line-height:1.55;color:var(--ink-soft);margin:9px 0 0;overflow-wrap:anywhere}
@@ -446,6 +413,8 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 .srcbadge{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;border-radius:999px;padding:2px 10px;border:1px solid var(--line)}
 .srcbadge.ok{color:var(--moss);border-color:color-mix(in srgb,var(--moss) 42%,var(--line))}
 .srcbadge.no{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 42%,var(--line))}
+.partlist{list-style:none;padding:0;margin:0}.partlist li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}
+.partlist span{color:var(--ink-soft)}.partlist a{font-weight:600;margin-right:6px}
 .reportline{font-size:14px;line-height:1.55;color:var(--ink-soft);margin:0 0 10px;max-width:72ch}
 .drow2 .dk{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
 .claimcard{border:1px solid var(--line-2);border-left:3px solid var(--type,var(--moss));border-radius:9px;
@@ -454,6 +423,16 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 .claimcard .cl-label{font-size:15px;line-height:1.5;color:var(--fg);margin:0}
 .claimcard .cl-quote{font-size:13px;line-height:1.5;color:var(--ink-soft);font-style:italic;
   border-left:2px solid var(--line);padding-left:12px;margin:10px 0}
+.oldclaims{margin:12px 0}.oldclaims summary{cursor:pointer;font-size:13.5px;color:var(--ink-soft)}.oldclaims .claimcard{opacity:.7}
+.claimcard .cl-quote.own{font-style:normal}
+.story{border-left:3px solid var(--madder);padding:2px 0 2px 18px;max-width:72ch}
+.story h2{font-family:var(--font-display);font-weight:600;font-size:23px;line-height:1.25;margin:0 0 6px}
+.story p{margin:0;font-size:16px;line-height:1.6}.story .ssrc{font-size:13px;color:var(--ink-faint);margin-top:8px}
+.prose{max-width:72ch;font-size:15.5px;line-height:1.62;color:var(--ink-soft)}
+.prose h2,.prose h3{font-size:16.5px;color:var(--fg);margin:20px 0 4px;font-weight:600}.prose p{margin:0 0 10px}
+.prose code{font-family:var(--font-mono);font-size:.88em;overflow-wrap:anywhere}
+.prose table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}.prose :is(td,th){border-bottom:1px solid var(--line-2);padding:6px 12px 6px 0;text-align:left}
+.prose a,.story a{color:var(--madder);text-underline-offset:3px}
 .claimcard .cl-src{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-faint);margin-top:9px}
 .claimcard .cl-src a{color:var(--madder);text-decoration:none}
 .claimcard .cl-src a:hover{text-decoration:underline}
@@ -482,6 +461,7 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
       <span class="mag">⌕</span><span class="txt">Search parts, synonyms, claims…</span>
       <span class="kbd">⌘K</span>
     </button>
+    <a class="navlink keep" href="annotate/">Annotate</a>
     <a class="navlink" href="#contribute">Contribute</a>
     <a class="navlink" href="https://github.com/dbikard/seqmake-parts/blob/main/catalog.json">Data</a>
     <a class="navlink" href="https://github.com/dbikard/seqmake-parts/blob/main/QUERIES.md">SPARQL</a>
@@ -503,20 +483,19 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
     <p class="lede">Promoters, coding sequences, terminators, origins, tags and regulators,
       each <b>traced to the public record its sequence comes from</b>, typed with the
       Sequence&nbsp;Ontology, and annotated with functional claims <b>cited to the primary
-      literature</b>, each with its confidence and whether it has been cross-checked.
+      literature</b>, each showing whether a second agent has checked it against the paper.
       Download any part as GenBank, FASTA, JSON or RDF.</p>
+    <div class="cta">
+      <a class="ctabtn" href="annotate/">What is on your plasmid?</a>
+      <span>Paste a sequence or drop a file: a map, what is unusual, and where each part came from.
+        It runs in your browser, and your sequence stays on your computer.</span>
+    </div>
     <div class="prov">
-      <div class="pipeline">
-        <span class="stage s1"><span class="pip"></span>AI-authored, sourced</span>
-        <span class="arrow">→</span>
-        <span class="stage s2"><span class="pip"></span>cross-checked vs. source</span>
-        <span class="arrow">→</span>
-        <span class="stage s3"><span class="pip"></span>confidence + usefulness</span>
-      </div>
-      <p class="note"><span class="tag">AI-authored</span>This knowledge base is machine-generated and
-        self-correcting: every claim is sourced, then an independent agent <b>cross-checks it against the
-        cited paper</b> and scores it for <b>confidence</b> and <b>usefulness</b>. No human sign-off gates a
-        claim — <b>trust is per claim</b>, carried in the data. Verify against the cited literature before you rely on it.</p>
+      <p class="note"><span class="tag">AI-authored</span>AI agents wrote these records. Every claim names
+        its source, and a second agent goes back to that source to check it. Of {{N_CLAIMS}} claims,
+        <b>{{N_CONFIRMED}} were confirmed</b> and {{N_CORRECTED}} corrected to what the paper says; the others wait,
+        mostly for papers we could not open. Each part page says which. Read the cited paper before
+        you rely on a claim.</p>
     </div>
     <div class="ribbon" id="ribbon"></div>
   </div>
@@ -525,6 +504,7 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 <!-- ============ MAIN ============ -->
 <div class="shell" id="catalog">
   <!-- facet rail -->
+  <button class="railbtn" id="railBtn" aria-expanded="false" aria-controls="rail">Filters</button>
   <aside class="rail" id="rail">
     <div class="facetgroup">
       <h2>Browse by category</h2>
@@ -533,10 +513,6 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
     <div class="facetgroup" id="hostGroup">
       <h2>Organism</h2>
       <div id="hostFacets"></div>
-    </div>
-    <div class="facetgroup">
-      <h2>Curation</h2>
-      <div id="statusFacets"></div>
     </div>
     <div class="facetgroup">
       <h2>Molecule</h2>
@@ -571,7 +547,7 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
         <option value="len-d">Largest first</option>
         <option value="len-a">Smallest first</option>
         <option value="claims">Most claims</option>
-        <option value="status">Validated first</option>
+        <option value="status">Detailed pages first</option>
       </select>
       <div class="viewtoggle" role="group" aria-label="View">
         <button id="viewGrid" aria-pressed="true" title="Grid">▦</button>
@@ -596,103 +572,43 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
 </div>
 
 <!-- ============ PART DETAIL (full page) ============ -->
-<section class="detail" id="detail" role="region" aria-label="Part detail" hidden></section>
-
 <!-- ============ CONTRIBUTE ============ -->
 <section class="contribute" id="contribute">
   <div class="cinner">
-    <p class="eyebrow">Contribute a part</p>
-    <h2>Add a part with <em>your AI agent</em> — or by hand.</h2>
-    <p class="csub">The catalog is plain files + a documented SOP + Python validation gates, so you can
-      contribute with <b>any coding agent — or by hand</b>. The job is the same either way:
-      <b>source the sequence from a cited deposit</b> (never from memory), annotate sub-features with
-      Sequence Ontology, and add functional claims — each with its source, confidence and usefulness,
-      independently cross-checked against the cited paper. Every pull request runs the <b>same
-      validation gates</b>, whoever (or whatever) authored it, and it's <b>proposal-only</b> — nothing
-      lands until it's reviewed.</p>
-    <p class="csub">Spotted a mistake but no time for a pull request? Every part page has a
-      <b>Report a problem</b> button, or
-      <a href="https://github.com/dbikard/seqmake-parts/issues/new/choose">open an issue</a>.</p>
+    <p class="eyebrow">Contribute</p>
+    <h2>See something wrong? <em>One sentence</em> is enough.</h2>
+    <p class="csub">You know your plasmids better than we do. Tell us what is wrong, unclear or missing, with a paper
+      or an accession if you have one. Every change is checked against its source before it is merged.</p>
 
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <h3>Fork the catalog &amp; open it</h3>
-        <p>You don't need write access — you work from <b>your own fork</b>. The GitHub&nbsp;CLI forks,
-          clones, and wires up <code>upstream</code> in one line; then open it in <b>your coding agent</b>
-          (Claude&nbsp;Code, Codex, Cursor, Antigravity, …) or your editor. (Repo developers can
-          <code>git clone</code> directly.)</p>
-        <div class="code"><span class="prompt">$</span><span class="cmd">gh repo fork dbikard/seqmake-parts --clone &amp;&amp; cd seqmake-parts</span><button class="copy" data-copy="gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts">Copy</button></div>
-        <p class="prereq">One-time setup: a GitHub account, <code>gh auth login</code>, and a coding agent (or just your editor).</p>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <h3>Add the part — then open a PR</h3>
-        <p><b>Claude&nbsp;Code</b> has a turnkey path: one command sources, researches, verifies, runs
-          every gate, and opens the PR. <b>Any other agent</b> follows the same SOP in
-          <code>AGENTS.md</code> → <code>AUTHORING.md</code> and runs the gates
-          (<code>python&nbsp;tools/validate_parts.py</code>…) before opening the PR — CI enforces the
-          identical bar. Either way it's <b>proposal-only</b>.</p>
-        <div class="code"><span class="prompt">/</span><span class="cmd">add-part GFPmut3</span><span class="cmt">— Claude&nbsp;Code</span><button class="copy" data-copy="/add-part GFPmut3">Copy</button></div>
-        <div class="code" style="margin-top:9px"><span class="prompt">→</span><span class="cmd">sourced · verified · gates green · PR → dbikard/seqmake-parts</span></div>
-      </div>
+    <div class="cways">
+      <article>
+        <h3>Fix something</h3>
+        <p>Every part page, and every result on the <a href="annotate/">annotation page</a>, has a
+          <b>Suggest an improvement</b> button next to the text. Say what it should say; GitHub opens with the
+          rest filled in.</p>
+        <p class="cact"><a class="dlbtn" href="#catalog">Find a part</a></p>
+      </article>
+      <article>
+        <h3>Add a missing part</h3>
+        <p>A name and where its sequence comes from will do: a GenBank or UniProt accession, or the paper
+          that describes it.</p>
+        <p class="cact"><button type="button" class="dlbtn" data-suggest="missing">Add a missing part</button></p>
+      </article>
+      <article>
+        <h3>Let your AI agent do it</h3>
+        <p>In the same form, <b>Copy for your AI agent</b> gives Claude Code, Codex, Cursor or any coding agent what
+          it needs to check the source, make the change and run the checks. It shows you the result
+          before anything is sent.</p>
+        <p class="cact"><a class="dlbtn" href="https://github.com/dbikard/seqmake-parts/blob/main/FIXING.md">Read the one-page guide</a></p>
+      </article>
     </div>
 
-    <div class="cgrid">
-      <div class="cpanel">
-        <h4>What counts as proper input</h4>
-        <p class="cintro">Describe it in plain words — with Claude&nbsp;Code's <code>/add-part</code> below, or to any agent. No special format.</p>
-        <div class="inputrow">
-          <div class="lbl">Just the <b>part name</b> — the engine finds the canonical source:</div>
-          <div class="code"><span class="prompt">/</span><span class="cmd">add-part T7lac</span><button class="copy" data-copy="/add-part T7lac">Copy</button></div>
-        </div>
-        <div class="inputrow">
-          <div class="lbl">Name + its <b>source or paper</b> — an accession, PMID or DOI, however you'd say it (most robust):</div>
-          <div class="code"><span class="prompt">/</span><span class="cmd">add-part aadA, from UniProt P0AG05 (see PMID 26527143)</span><button class="copy" data-copy="/add-part aadA, from UniProt P0AG05 (see PMID 26527143)">Copy</button></div>
-        </div>
-        <div class="inputrow">
-          <div class="lbl">A whole <b>related family</b> at once — researched once, grouped together:</div>
-          <div class="code"><span class="prompt">/</span><span class="cmd">add-part the Anderson promoters J23100, J23101, J23102</span><button class="copy" data-copy="/add-part the Anderson promoters J23100, J23101, J23102">Copy</button></div>
-        </div>
-        <p class="tip"><b>Helpful, never required —</b> more provenance means a better, less-provisional
-          result. If the defining paper is <b>paywalled</b>, drop the PDF in <code>sourcing/incoming/</code>
-          and re-run: the agent verifies and cites boundaries from it, and the PDF stays local
-          (it's gitignored — never committed; only the citation lands).</p>
-      </div>
-      <div class="cpanel">
-        <h4>What the agent does for you</h4>
-        <ul class="does">
-          <li><b>Sources the sequence</b> by independent re-fetch + byte/alignment compare against the deposited record — flags any divergence, never trusts memory.</li>
-          <li><b>Types every feature</b> with Sequence Ontology and locates sub-features (−35/−10, operator, RBS, domains) on the real sequence, then adversarially verifies the coordinates.</li>
-          <li><b>Drafts literature-cited functional claims</b>, scored for confidence and usefulness, then <b>independently cross-checked</b> against the cited source.</li>
-          <li><b>Runs every gate</b> — schema, GenBank/catalog/RDF rebuild, SHACL, content guard, tests — then pushes to your fork and opens the PR to the catalog only when they are green.</li>
-        </ul>
-        <div class="pipeline" style="margin-top:18px">
-          <span class="stage s1"><span class="pip"></span>AI-authored, sourced</span>
-          <span class="arrow">→</span>
-          <span class="stage s2"><span class="pip"></span>cross-checked vs. source</span>
-          <span class="arrow">→</span>
-          <span class="stage s3"><span class="pip"></span>confidence + usefulness</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="cnote">
-      <span class="pip">Trust</span>
-      <span>Every claim carries its source, confidence and usefulness, and is <b>independently
-        cross-checked against the cited paper</b> — no expert sign-off required. Prefer to author by hand?
-        <code style="font-family:var(--font-mono);font-size:12px">tools/new_part.py</code> scaffolds
-        a schema-valid skeleton, and the same gates apply. Everything is <b>CC&nbsp;BY&nbsp;4.0</b>;
-        contribute only sequences you may share.</span>
-    </div>
-
-    <div class="clinks">
-      <span class="lead">Read the rules</span>
-      <a class="clink" href="https://github.com/dbikard/seqmake-parts/blob/main/AGENTS.md">AGENTS.md — any agent</a>
-      <a class="clink" href="https://github.com/dbikard/seqmake-parts/blob/main/CONTRIBUTING.md">CONTRIBUTING.md →</a>
-      <a class="clink" href="https://github.com/dbikard/seqmake-parts/blob/main/AUTHORING.md">AUTHORING.md — the SOP</a>
-      <a class="clink" href="https://github.com/dbikard/seqmake-parts/blob/main/schema/part.schema.json">part.schema.json</a>
-    </div>
+    <p class="cfine">Suggestions are GitHub issues, so they are public and need a free account; without one, copy the text and
+      pass it on. Leave out sequences you cannot share. The catalog is
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>, and so is what you add to it.
+      Working on many parts? See <a href="https://github.com/dbikard/seqmake-parts/blob/main/AUTHORING.md">the full rules</a>
+      and <a href="https://github.com/dbikard/seqmake-parts/blob/main/CONTRIBUTING.md">how the repository works</a>;
+      in Claude&nbsp;Code, <code>/add-part T7lac</code> runs the whole procedure.</p>
   </div>
 </section>
 
@@ -701,13 +617,13 @@ footer a:hover{color:var(--madder);border-color:var(--madder)}
   <div class="inner">
     <span>SeqMake&nbsp;Parts — CC&nbsp;BY&nbsp;4.0. A standalone, reusable dataset.</span>
     <span style="flex:1"></span>
+    <a href="parts/">All parts, A–Z</a>
     <a href="https://github.com/dbikard/seqmake-parts">GitHub</a>
     <a href="https://github.com/dbikard/seqmake-parts/blob/main/RDF.md">Data model</a>
     <a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a>
   </div>
 </footer>
 
-<script src="../../docs/assets/seqmake-part-view.js"></script>
 <script src="data.js"></script>
 <script>
 /* ===================================================== data + helpers */
@@ -724,14 +640,13 @@ const hlabel = h => (HOST[h]||{}).label || h;
 // a part listed under h is returned by a filter on top when h is top or narrower
 const hostWithin = (h,top) => { for(let x=h,i=0;x&&i<8;x=(HOST[x]||{}).broader,i++){ if(x===top) return true; } return false; };
 const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const colLabel=id=>((DATA.collections||[]).find(c=>c.id===id)||{}).name||id;
 const SIZE_BUCKETS = [
   {id:"xs",label:"≤ 50",test:p=>p.len!=null&&p.len<=50},
   {id:"s",label:"51 – 200",test:p=>p.len>50&&p.len<=200},
   {id:"m",label:"201 – 1000",test:p=>p.len>200&&p.len<=1000},
   {id:"l",label:"> 1000",test:p=>p.len>1000},
 ];
-const CONF_LABEL={low:"low confidence",medium:"medium confidence",high:"high confidence"};
-const USE_LABEL={low:"low usefulness",medium:"medium usefulness",high:"high usefulness"};
 
 /* ===================================================== state */
 const state = {
@@ -826,14 +741,12 @@ function currentResults(){
 /* ===================================================== rendering */
 function cardHTML(p,i){
   const syn=(p.syn||[]).slice(0,4).join(" · ");
-  const desc=p.desc?esc(p.desc):"No description yet — candidate record.";
+  const desc=p.desc?esc(p.desc):"No description yet.";
   const len=p.len!=null?(p.len+(p.kind==="protein"?" aa":" bp")):"—";
-  const status=p.status==="validated"
-    ?`<span class="badge val"><span class="seal">✓</span>Validated</span>`
-    :`<span class="badge cand"><span class="seal"></span>Candidate</span>`;
+  const status=p.documented?`<span class="badge val" title="Has a written page: origin, properties, use">Detailed page</span>`:"";
   const src=p.src?"":`<span class="srcmark" title="No public source is yet known to carry this exact sequence">○ unsourced</span>`;
   const claim=p.nclaims?`<span class="claimpill" title="Functional claims, each with source, confidence + usefulness">◆ ${p.nclaims} sourced</span>`:"";
-  return `<a class="card" href="#" data-slug="${p.slug}" style="--type:${cvar(p.cat)};animation-delay:${Math.min(i*22,360)}ms">
+  return `<a class="card" href="parts/${p.slug}/" data-slug="${p.slug}" style="--type:${cvar(p.cat)};animation-delay:${Math.min(i*22,360)}ms">
     <div class="tape"></div>
     <div class="body">
       <div class="cardtop">
@@ -854,12 +767,12 @@ function tableHTML(rows){
     <td><span class="tname">${esc(p.name)}</span>${mkHTML(p)}</td>
     <td><span class="typechip" style="--type:${cvar(p.cat)}">${esc(tlabel(p))}</span></td>
     <td class="tlen">${p.len!=null?p.len+(p.kind==="protein"?" aa":" bp"):"—"}</td>
-    <td>${p.status==="validated"?'<span class="badge val"><span class="seal">✓</span>Validated</span>':'<span class="badge cand"><span class="seal"></span>Candidate</span>'}</td>
+    <td>${p.documented?"yes":"—"}</td>
     <td>${p.nclaims||"—"}</td>
     <td style="color:var(--ink-faint);font-size:12.5px">${esc((p.syn||[]).slice(0,3).join(" · "))}</td>
   </tr>`).join("");
   return `<table class="tableview"><thead><tr>
-    <th>Part</th><th>Type</th><th>Size</th><th>Status</th><th>Claims</th><th>Synonyms</th>
+    <th>Part</th><th>Type</th><th>Size</th><th>Detailed page</th><th>Claims</th><th>Synonyms</th>
   </tr></thead><tbody>${body}</tbody></table>`;
 }
 function renderResults(){
@@ -890,8 +803,8 @@ function renderChips(){
   add("status",state.status,"status");
   add("molecule",state.kind,"kind");
   add("size",state.size,"size",id=>(SIZE_BUCKETS.find(b=>b.id===id)||{}).label||id);
-  add("knowledge",state.knowledge,"k",v=>({sourced:"Sourced sequence",claims:"Has claims",regulated:"TF-regulated",uniprot:"In UniProt",documented:"Curated page"}[v]||v));
-  add("collection",state.cols,"col");
+  add("knowledge",state.knowledge,"k",v=>({sourced:"Sourced sequence",claims:"Has claims",regulated:"TF-regulated",uniprot:"In UniProt",documented:"Detailed page"}[v]||v));
+  add("collection",state.cols,"col",colLabel);
   const box=document.getElementById("chips");
   box.innerHTML=out.length?out.join("")+`<button class="clearbtn" id="clearAll">clear all</button>`:"";
 }
@@ -911,7 +824,7 @@ function buildRail(){
   const tf=document.getElementById("typeFacets");tf.innerHTML="";
   TYPES.forEach(t=>{
     tf.appendChild(facetRow({dot:cvar(t.type),name:t.label,
-      count:`${t.validated?t.validated+"✓ ":""}${t.total}`,
+      count:t.total,
       active:state.types.has(t.type),
       onclick:()=>toggle(state.types,t.type)}));
   });
@@ -922,10 +835,6 @@ function buildRail(){
     hf.appendChild(facetRow({checkbox:true,name:(h.broader?"↳ ":"")+h.label,count:h.total,
       active:state.hosts.has(h.id),onclick:()=>toggle(state.hosts,h.id)}));
   });
-  // status
-  const sf=document.getElementById("statusFacets");sf.innerHTML="";
-  [["validated","Validated",DATA.meta.n_validated],["candidate","Candidate",DATA.meta.n_candidate]].forEach(([v,l,c])=>
-    sf.appendChild(facetRow({checkbox:true,name:l,count:c,active:state.status.has(v),onclick:()=>toggle(state.status,v)})));
   // kind
   const kf=document.getElementById("kindFacets");kf.innerHTML="";
   const nDNA=PARTS.filter(p=>p.kind==="dna").length,nP=PARTS.length-nDNA;
@@ -939,7 +848,7 @@ function buildRail(){
         cUni=PARTS.filter(p=>p.uniprot).length,
         cDoc=PARTS.filter(p=>p.documented).length;
   [["sourced","Traced to its source",cSrc],["claims","Has functional claims",cClaims],["regulated","TF-regulated",cReg],
-   ["uniprot","Linked to UniProt",cUni],["documented","Has curated page",cDoc]].forEach(([v,l,c])=>
+   ["uniprot","Linked to UniProt",cUni],["documented","Has a detailed page",cDoc]].forEach(([v,l,c])=>
     knf.appendChild(facetRow({checkbox:true,name:l,count:c,active:state.knowledge.has(v),onclick:()=>toggle(state.knowledge,v)})));
   // size
   const zf=document.getElementById("sizeFacets");zf.innerHTML="";
@@ -953,7 +862,7 @@ function buildRail(){
   if(!allCols.length){document.getElementById("colGroup").style.display="none";}
   allCols.forEach(c=>{
     const ct=PARTS.filter(p=>(p.cols||[]).includes(c)).length;
-    cf.appendChild(facetRow({checkbox:true,name:c,count:ct,active:state.cols.has(c),onclick:()=>toggle(state.cols,c)}));
+    cf.appendChild(facetRow({checkbox:true,name:colLabel(c),count:ct,active:state.cols.has(c),onclick:()=>toggle(state.cols,c)}));
   });
 }
 function toggle(set,v){set.has(v)?set.delete(v):set.add(v);buildRail();renderResults();}
@@ -962,7 +871,7 @@ function toggle(set,v){set.has(v)?set.delete(v):set.add(v);buildRail();renderRes
 function buildRibbon(){
   const m=DATA.meta;
   const stats=[[m.n_parts,"parts"],[m.n_sourced,"sequences traced to a source"],
-    [m.n_validated,"curated · validated"],[m.n_claims,"sourced claims"],[TYPES.length,"categories"]];
+    [m.n_documented,"detailed pages"],[m.n_claims,"sourced claims"],[TYPES.length,"categories"]];
   document.getElementById("ribbon").innerHTML=stats.map(([n,l])=>
     `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
 }
@@ -987,7 +896,7 @@ const palette=document.getElementById("palette"), scrim=document.getElementById(
       pinput=document.getElementById("pinput");
 let pIndex=0, pHits=[];
 const PRESETS=[
-  {l:"Validated promoters",fn:()=>{state.types=new Set(["promoter"]);state.status=new Set(["validated"]);}},
+  {l:"Promoters with a detailed page",fn:()=>{state.types=new Set(["promoter"]);state.knowledge=new Set(["documented"]);}},
   {l:"Inducible / TF-regulated",fn:()=>{state.knowledge=new Set(["regulated"]);}},
   {l:"Selection markers",fn:()=>{pinput.value="resistance";}},
   {l:"Origins of replication",fn:()=>{state.types=new Set(["origin"]);}},
@@ -1025,7 +934,7 @@ function runPalette(q){
   box.innerHTML=head+pHits.map((p,i)=>{
     const why=(p.syn||[]).find(s=>q&&s.toLowerCase().includes(q.toLowerCase()));
     const meta=why?("alias: "+why):(p.desc||((p.tf&&p.tf.length)?("regulated by "+p.tf.join(", ")):tlabel(p)));
-    return `<a class="presult${i===0?" active":""}" href="#" data-slug="${p.slug}" data-i="${i}">
+    return `<a class="presult${i===0?" active":""}" href="parts/${p.slug}/" data-slug="${p.slug}" data-i="${i}">
       <span class="pdot" style="background:${cvar(p.cat)}"></span>
       <span style="min-width:0">
         <span class="pname">${hl(p.name,q)}</span>${mkHTML(p)}
@@ -1043,94 +952,7 @@ function moveP(d){
   items[pIndex].scrollIntoView({block:"nearest"});
 }
 
-/* ===================================================== full-page part detail */
-const WIDGET_SRC="../../docs/assets/seqmake-part-view.js";
-const detail=document.getElementById("detail");
-const CATALOG_SECTIONS=["top","catalog","contribute"];
-
-function srcLink(s){
-  if(!s) return "";
-  const url=s.pmid?`https://pubmed.ncbi.nlm.nih.gov/${s.pmid}/`:s.doi?`https://doi.org/${s.doi}`:(s.url||"");
-  const lab=s.pmid?`PMID ${s.pmid}`:s.doi?`doi:${s.doi}`:"source";
-  const loc=[s.figure,s.table,s.page].filter(Boolean).join(", ");
-  const a=url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(lab)}</a>`:esc(lab);
-  return a+(loc?` · ${esc(loc)}`:"");
-}
-function claimCard(c){
-  const cf=c.confidence?`<span class="cbadge cf-${esc(c.confidence)}">${esc(CONF_LABEL[c.confidence]||c.confidence)}</span>`:"";
-  const us=c.usefulness?`<span class="cbadge us">★ ${esc(USE_LABEL[c.usefulness]||c.usefulness)}</span>`:"";
-  const cc=c.cross_checked?`<span class="cbadge cc" title="independently verified against the cited source">✓ cross-checked</span>`:"";
-  const q=(c.source&&c.source.quote)?`<div class="cl-quote">“${esc(c.source.quote)}”</div>`:"";
-  const cm=c.comment?`<div class="cl-quote" style="font-style:normal;border-color:var(--gold)">⚠ ${esc(c.comment)}</div>`:"";
-  return `<div class="claimcard">
-    <div class="cl-top"><span class="typechip">${esc((c.type||"").replace(/_/g," "))}</span>${cf}${us}${cc}</div>
-    <p class="cl-label">${esc(c.label||"")}</p>${q}${cm}
-    <div class="cl-src">${srcLink(c.source)}</div>
-  </div>`;
-}
-function molMount(p){
-  if(!p.mol) return "";
-  const json=JSON.stringify(p.mol).replace(/</g,"\\u003c");
-  return `<div class="partview"><div data-part-view data-height="380"><script type="application/json">${json}<\/script></div></div>`;
-}
-function openPart(slug,push){
-  const p=PARTS.find(x=>x.slug===slug);if(!p)return;
-  const base=`https://dbikard.github.io/seqmake-parts/parts/${p.slug}/`;
-  const gh=`https://github.com/dbikard/seqmake-parts/blob/main/parts/${p.status==="validated"?"validated":"candidate"}/${p.slug}.json`;
-  const len=p.len!=null?p.len+(p.kind==="protein"?" aa":" bp"):"—";
-  const meta=[`<span>${esc(tlabel(p))}</span>`,p.so_term?`<span>${esc(p.so_term)}</span>`:"",
-    `<span>${len}</span>`,`<span>${p.kind==="protein"?"protein":"dsDNA"}</span>`,
-    p.acc?`<span>${esc(p.acc)}</span>`:"",`<span>${p.nrefs||0} refs</span>`].filter(Boolean).join("");
-  const status=p.status==="validated"?'<span class="badge val"><span class="seal">✓</span>Validated</span>':'<span class="badge cand"><span class="seal"></span>Candidate</span>';
-  const row=(k,v)=>v?`<div class="drow2"><div class="dk">${k}</div><div>${v}</div></div>`:"";
-  const syn=(p.syn||[]).length?`<div class="drow2"><div class="dk">Synonyms</div><div class="synlist">${p.syn.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`:"";
-  const claims=(p.claims&&p.claims.length)
-    ?`<div class="dsec">Sourced claims · ${p.claims.length}</div>${p.claims.map(claimCard).join("")}`
-    :`<div class="dsec">Sourced claims</div><p style="color:var(--ink-faint);font-style:italic">No structured functional claims yet — see the references below.</p>`;
-  const refs=(p.refs&&p.refs.length)
-    ?`<div class="dsec">References</div>${p.refs.map(r=>{
-        const u=r.pmid?`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`:r.doi?`https://doi.org/${r.doi}`:"";
-        const link=u?` <a href="${esc(u)}" target="_blank" rel="noopener">${r.pmid?("PMID "+esc(r.pmid)):"link"}</a>`:"";
-        return `<div class="refitem"><span class="rt">${esc(r.title||"")}</span>${r.authors?" — "+esc(r.authors):""}${r.journal?" · "+esc(r.journal):""}${link}</div>`;
-      }).join("")}`:"";
-  detail.innerHTML=`<div class="dwrap" style="--type:${cvar(p.cat)}">
-    <button class="backbtn" id="dback">← Back to catalog</button>
-    <div class="dtop"><span class="typechip">${esc(tlabel(p))}</span>${status}</div>
-    <h1 class="dt">${esc(p.name)}${mkHTML(p)}</h1>
-    <div class="dmeta">${meta}</div>
-    ${p.desc?`<p class="dlede">${esc(p.desc)}</p>`:""}
-    ${molMount(p)}
-    ${syn}${row("Regulated by",(p.tf||[]).map(esc).join(", "))}${row("Regulates",(p.regs||[]).map(esc).join(", "))}
-    ${claims}${refs}
-    <div class="dsec">Get this part</div>
-    <div class="dlbtns">
-      <a class="dlbtn primary" href="${base}" target="_blank" rel="noopener">Open on the live site →</a>
-      <a class="dlbtn" href="${base}files/${p.slug}.gb" target="_blank" rel="noopener">⬇ GenBank</a>
-      <a class="dlbtn" href="${base}files/${p.slug}.fasta" target="_blank" rel="noopener">⬇ FASTA</a>
-      <a class="dlbtn" href="${base}files/${p.slug}.ttl" target="_blank" rel="noopener">⬇ RDF</a>
-      ${p.uniprot?`<a class="dlbtn" href="https://www.uniprot.org/uniprotkb/${esc(p.uniprot.replace('UniProt:',''))}" target="_blank" rel="noopener">↗ UniProt</a>`:""}
-      <a class="dlbtn" href="${gh}" target="_blank" rel="noopener">↗ JSON record</a>
-    </div></div>`;
-  detail.hidden=false;
-  CATALOG_SECTIONS.forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none";});
-  document.getElementById("dback").onclick=()=>{ if(history.length>1) history.back(); else { location.hash=""; } };
-  window.scrollTo(0,0);
-  hydratePartView();
-  if(push) history.pushState({part:slug},"","#part="+encodeURIComponent(slug));
-}
-function hydratePartView(){
-  try{ if(window.SeqmakePartView&&typeof window.SeqmakePartView.init==="function"){window.SeqmakePartView.init();return;} }catch(e){}
-  const s=document.createElement("script");s.src=WIDGET_SRC;document.body.appendChild(s); // bundle scans on load
-}
-function showCatalog(){
-  detail.hidden=true;detail.innerHTML="";
-  CATALOG_SECTIONS.forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="";});
-}
-function route(){
-  const m=/(?:^|[#&])part=([^&]+)/.exec(location.hash);
-  if(m) openPart(decodeURIComponent(m[1]),false); else showCatalog();
-}
-window.addEventListener("popstate",route);
+function openPart(slug){location.href="parts/"+encodeURIComponent(slug)+"/";}
 
 /* ===================================================== wiring */
 function applyView(){
@@ -1140,6 +962,7 @@ function applyView(){
 document.addEventListener("click",e=>{
   const card=e.target.closest(".card,[data-slug]");
   if(card&&card.dataset.slug){
+    if(card.tagName==="A"&&(e.ctrlKey||e.metaKey||e.shiftKey)) return;   // the visitor wants a new tab
     e.preventDefault();
     if(palette.classList.contains("open"))closePalette();
     openPart(card.dataset.slug,true);return;
@@ -1157,17 +980,11 @@ document.addEventListener("click",e=>{
   }
 });
 document.getElementById("openPalette").onclick=openPalette;
+document.getElementById("railBtn").onclick=e=>{
+  const open=document.querySelector(".rail").classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded",open);e.currentTarget.textContent=open?"Hide filters":"Filters";
+};
 scrim.onclick=closePalette;
-// copy-to-clipboard for contribute commands
-document.addEventListener("click",e=>{
-  const btn=e.target.closest(".copy");if(!btn)return;
-  const txt=btn.getAttribute("data-copy");
-  const done=()=>{const o=btn.textContent;btn.textContent="Copied";btn.classList.add("done");
-    setTimeout(()=>{btn.textContent=o;btn.classList.remove("done");},1400);};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{});}
-  else{const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();
-    try{document.execCommand("copy");}catch(_){}t.remove();done();}
-});
 pinput.addEventListener("input",()=>runPalette(pinput.value.trim()));
 pinput.addEventListener("keydown",e=>{
   if(e.key==="ArrowDown"){e.preventDefault();moveP(1);}
@@ -1193,7 +1010,7 @@ document.getElementById("themeToggle").onclick=()=>{
 document.addEventListener("keydown",e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();
     palette.classList.contains("open")?closePalette():openPalette();}
-  else if(e.key==="Escape"){closePalette();if(!detail.hidden){if(history.length>1)history.back();else{location.hash="";showCatalog();}}}
+  else if(e.key==="Escape")closePalette();
   else if(e.key==="/"&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();openPalette();}
 });
 
@@ -1205,8 +1022,11 @@ document.addEventListener("keydown",e=>{
   document.getElementById("sort").value=state.sort;
   buildRibbon();buildHelix();buildRail();applyView();
   document.getElementById("presets").innerHTML=PRESETS.map(p=>`<button class="preset">${esc(p.l)}</button>`).join("");
+  // a link to a section of this page ("#contribute"): the filters would clear it, and the
+  // list above it is only now as tall as it will be
+  const section=location.hash.length>1&&!location.hash.includes("=")&&document.getElementById(location.hash.slice(1));
   renderResults();
-  route();   // open a part directly if the URL is #part=<slug>
+  if(section){history.replaceState(null,"","#"+section.id);section.scrollIntoView({behavior:"instant"});}
 })();
 </script>
 </body>

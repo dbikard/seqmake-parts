@@ -3,7 +3,7 @@
   "slug": "rrnBT2_28",
   "locus": "rrnBT2_28",
   "id": "rrnBT2_28",
-  "description": "rrnBT2 (28 bp form): the hairpin of the E. coli rrnB T2 intrinsic terminator and the first four T of its U-tract, 28 bp (J01695 6544-6571); the short T2 form that vector maps annotate as the rrnB T2 terminator, carried without the native flanks.",
+  "description": "Core of the E. coli terminator rrnB T2: the hairpin and the first few T after it. Vector maps label this short stretch as the rrnB T2 terminator. It lacks the natural sequence on either side, which the longer form includes.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -126,37 +126,9 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "Intrinsic (Rho-independent) terminator core: the rrnB T2 GC-rich hairpin followed by a T-run on the top strand. The rrnB T2 terminator terminates transcription on its own in vivo, tested on a longer T2 fragment than this form.",
-      "value": {
-        "mechanism": "intrinsic",
-        "rho_dependent": false,
-        "hairpin": "AAGGCCATCCTGACGGATGGCCTT",
-        "u_tract": "TTTT (two shared with the stem)"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6202587",
-        "doi": "10.1016/0378-1119(84)90137-9",
-        "quote": "It was also shown that the putative rrnB terminators, T1 and T2, each function separately in vivo.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "ai-assistant"
-      },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
       "id": "orientation",
       "type": "caveat",
-      "label": "Directional: the rrnB T2 terminator terminates less in the inverted orientation, so place it on the strand of the transcript to stop (measured on a subcloned T2 fragment, galK reporter, in vivo).",
+      "label": "A subcloned rrnB T2 terminator still terminates transcription in vivo when inverted, but less efficiently.",
       "value": {
         "inverted_orientation": "reduced termination",
         "assay": "galK reporter, in vivo"
@@ -165,35 +137,39 @@
       "source": {
         "pmid": "1718749",
         "doi": "10.1111/j.1432-1033.1991.tb16326.x",
-        "quote": "(c) The terminators are not symmetrical; in the inverted orientation T1 is practically inactive and T2 termination is reduced.",
+        "quote": "The in vivo terminating efficiency was assayed by measuring the galactokinase activity encoded by the downstream galK gene. ... (c) The terminators are not symmetrical; in the inverted orientation T1 is practically inactive and T2 termination is reduced.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "ai-assistant"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "orientation rule for placing the part",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
-      "id": "minimal_form",
-      "type": "caveat",
-      "label": "No termination efficiency is published for this 28 bp form, which lacks T2's native flanks and the fifth T of its U-tract. Minimal hairpin-plus-U-tract forms of rrnB, rrnD, rnpB T1 and tonB terminators terminated less than the same terminators in their native context, so expect it to be weaker than rrnBT2 or rrnBT1T2.",
+      "id": "mechanism__v2",
+      "type": "mechanism",
+      "label": "The rrnB T2 terminator, whose hairpin this part carries, works in vivo separately from T1.",
       "value": {
-        "termination_efficiency": "not measured for this span",
-        "expected_vs_native_context": "lower"
+        "mechanism": "intrinsic (predicted from sequence)",
+        "hairpin": "AAGGCCATCCTGACGGATGGCCTT"
       },
       "ontology": {},
       "source": {
-        "pmid": "23511967",
-        "doi": "10.1093/nar/gkt163",
-        "quote": "Such elements within extended terminators seem likely to function sequentially, as indicated by the lower measured TEs of the minimal rnpBT1, rrnB, rrnD and tonB terminators relative to their extended counterparts (Figure 4A and C).",
+        "pmid": "6202587",
+        "doi": "10.1016/0378-1119(84)90137-9",
+        "quote": "It was also shown that the putative rrnB terminators, T1 and T2, each function separately in vivo.",
         "quote_source": "primary",
-        "figure": "Fig 4A, 4C"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -201,9 +177,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user what is tested and what is not",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

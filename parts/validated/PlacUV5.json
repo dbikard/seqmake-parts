@@ -3,7 +3,7 @@
   "slug": "PlacUV5",
   "locus": "PlacUV5",
   "id": "PlacUV5",
-  "description": "PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele.",
+  "description": "Mutant lac promoter from E. coli that works without CAP, the activator the natural one relies on. This is only the core: without a lac operator next to it, LacI and IPTG have no effect.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -31,6 +31,27 @@
       "journal": "BMC Mol Biol. 2009;10:34",
       "pubmed_id": "19389224",
       "comment": "doi:10.1186/1471-2199-10-34"
+    },
+    {
+      "authors": "Rockwell P, Gottesman ME",
+      "title": "An Escherichia coli rpoB mutation that inhibits transcription of catabolite-sensitive operons.",
+      "journal": "J Mol Biol. 1991;222(2):189-96",
+      "pubmed_id": "1660071",
+      "comment": "doi:10.1016/0022-2836(91)90205-k"
+    },
+    {
+      "authors": "Maizels NM",
+      "title": "The nucleotide sequence of the lactose messenger ribonucleic acid transcribed from the UV5 promoter mutant of Escherichia coli.",
+      "journal": "Proc Natl Acad Sci U S A. 1973;70(12):3585-9",
+      "pubmed_id": "4587256",
+      "comment": "doi:10.1073/pnas.70.12.3585"
+    },
+    {
+      "authors": "Amann E, Brosius J, Ptashne M",
+      "title": "Vectors bearing a hybrid trp-lac promoter useful for regulated expression of cloned genes in Escherichia coli.",
+      "journal": "Gene. 1983;25(2-3):167-78",
+      "pubmed_id": "6363212",
+      "comment": "doi:10.1016/0378-1119(83)90222-6"
     }
   ],
   "features": [
@@ -49,14 +70,11 @@
           "lacUV5"
         ],
         "note": [
-          "PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele."
+          "Core lacUV5 promoter, from -35 through -10; transcribed without CAP or cAMP. No lac operator is included."
         ],
         "db_xref": [
           "SO:0000167",
           "GenBank:FJ347161"
-        ],
-        "regulated_by": [
-          "LacI"
         ],
         "variant_of": [
           "Plac"
@@ -111,11 +129,27 @@
           "lacUV5 -10 box, the perfect sigma70 consensus TATAAT."
         ],
         "citation": [
-          "[2]",
           "[1]"
         ],
         "db_xref": [
           "SO:0000175"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 27,
+      "end": 29,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "g28a, t29a"
+        ],
+        "parent": [
+          "PlacUV5"
+        ],
+        "note": [
+          "AA here, GT in Plac."
         ]
       }
     }
@@ -129,30 +163,33 @@
   },
   "functional_claims": [
     {
-      "id": "regulation",
+      "id": "regulation__v2",
       "type": "regulation",
-      "label": "LacI-repressible / IPTG-inducible; catabolite (CAP)-insensitive UV5 allele.",
+      "label": "The UV5 mutation allows transcription without CAP and cAMP. This 30 bp core has no lac operator: LacI repression and IPTG induction need one to be added.",
       "value": {
-        "regulation": "inducible",
-        "inducer": "IPTG",
-        "repressor": "LacI",
-        "note": "CAP-independent"
+        "regulation": "not repressed by LacI unless a lac operator is added",
+        "note": "CAP- and cAMP-independent; no lac operator in the 30 bp part"
       },
       "ontology": {},
       "source": {
-        "pmid": "1088926",
-        "quote": "PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele.",
-        "quote_source": "catalog-doc"
+        "pmid": "4587256",
+        "quote": "The UV5 promoter mutation allows transcription of the lac operon in the absence of catabolite activator protein and cAMP; lac repressor controls the synthesis of this RNA. [...] The UV5 lac mRNA initiates within the lac operator and copies the operator sequence.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "PlacUV5.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a user who clones only this part would get an unregulated promoter",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

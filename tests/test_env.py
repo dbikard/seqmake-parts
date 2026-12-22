@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
-from env import load_env, ncbi_params  # noqa: E402
+from env import client_name, http_headers, load_env, ncbi_params  # noqa: E402
 
 
 def test_load_env_sets_missing_keys_only(tmp_path, monkeypatch):
@@ -20,7 +20,20 @@ def test_load_env_sets_missing_keys_only(tmp_path, monkeypatch):
 
 
 def test_ncbi_params_adds_tool_and_key(monkeypatch):
+    monkeypatch.delenv("CATALOG_CLIENT", raising=False)
     monkeypatch.setenv("NCBI_API_KEY", "k")
-    assert ncbi_params({"db": "nuccore"}) == {"db": "nuccore", "tool": "seqmake-parts", "api_key": "k"}
+    assert ncbi_params({"db": "nuccore"}) == {"db": "nuccore", "tool": "sequence-record-client", "api_key": "k"}
     monkeypatch.delenv("NCBI_API_KEY")
     assert "api_key" not in ncbi_params()
+
+
+def test_requests_name_neither_the_project_nor_its_owner(monkeypatch):
+    monkeypatch.delenv("CATALOG_CLIENT", raising=False)
+    assert http_headers() == {"User-Agent": client_name()}
+    tools = Path(__file__).resolve().parent.parent / "tools"
+    for f in tools.glob("*.py"):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if "User-Agent" in line or line.startswith("TOOL ="):
+                assert "seqmake" not in line and "github.com" not in line, f"{f.name}: {line}"
+    monkeypatch.setenv("CATALOG_CLIENT", "my-lab/2")
+    assert ncbi_params()["tool"] == "my-lab"

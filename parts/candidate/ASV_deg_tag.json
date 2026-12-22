@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "slug": "ASV_deg_tag",
+  "locus": "ASV_deg_tag",
+  "id": "ASV_deg_tag",
+  "description": "Degradation tag for bacteria: a variant of the E. coli ssrA tag that ends in ASV instead of LAA. At the C-terminus of a protein such as GFP it makes the cell's proteases destroy it, so the signal follows changes in expression. In E. coli it acts more slowly than the LAA, LVA and AAV endings.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "AANDENYAASV",
+  "references": [
+    {
+      "authors": "Andersen JB, Sternberg C, Poulsen LK, Bjorn SP, Givskov M, Molin S",
+      "title": "New unstable variants of green fluorescent protein for studies of transient gene expression in bacteria.",
+      "journal": "Appl Environ Microbiol. 1998;64(6):2240-6",
+      "pubmed_id": "9603842",
+      "comment": "doi:10.1128/AEM.64.6.2240-2246.1998"
+    },
+    {
+      "authors": "Miller WG, Leveau JH, Lindow SE",
+      "title": "Improved gfp and inaZ broad-host-range promoter-probe vectors.",
+      "journal": "Mol Plant Microbe Interact. 2000;13(11):1243-50",
+      "pubmed_id": "11059491",
+      "comment": "doi:10.1094/MPMI.2000.13.11.1243"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 11,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ASV deg tag"
+        ],
+        "synonym": [
+          "ASV degradation tag",
+          "ssrA(ASV) tag",
+          "ssrA ASV"
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "GenBank:AF286459"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "variant_of": [
+          "LAA deg tag"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 8,
+      "end": 9,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "L9A"
+        ],
+        "parent": [
+          "ASV deg tag"
+        ],
+        "note": [
+          "Ala here, Leu in LAA deg tag."
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 9,
+      "end": 10,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "A10S"
+        ],
+        "parent": [
+          "ASV deg tag"
+        ],
+        "note": [
+          "Ser here, Ala in LAA deg tag."
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 10,
+      "end": 11,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "A11V"
+        ],
+        "parent": [
+          "ASV deg tag"
+        ],
+        "note": [
+          "Val here, Ala in LAA deg tag."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank AF286459 (promoter-probe vector pPROBE-gfp[ASV]; Miller et al. 2000) protein AAG29478.1, its last 11 residues, identical over 11 aa."
+  },
+  "variant_rationale": "A designed variant of the ssrA tag; its last residues are the point of the part.",
+  "functional_claims": [
+    {
+      "id": "gfp_half_life",
+      "type": "application",
+      "label": "GFP carrying the ASV tag had a half-life of about 110 min in E. coli.",
+      "value": {
+        "half_life": "about 110 min",
+        "protein": "GFPmut3*",
+        "host": "E. coli"
+      },
+      "source": {
+        "pmid": "9603842",
+        "quote": "Gfp(AAV) and Gfp(ASV) appear to have half-lives of approximately 60 and 110 min, respectively",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

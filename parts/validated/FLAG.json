@@ -3,7 +3,7 @@
   "slug": "FLAG",
   "locus": "FLAG",
   "id": "FLAG",
-  "description": "FLAG epitope tag (DYKDDDDK): an engineered 8-residue hydrophilic peptide used as an affinity/epitope tag, recognized by anti-FLAG M1/M2/M5 antibodies and N-terminally cleavable by enterokinase.",
+  "description": "Short tag for detecting and purifying a protein with anti-FLAG antibodies such as M2. You can elute the protein gently with free FLAG peptide. Enterokinase can cut the tag off when it is at the front of the protein.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -53,10 +53,10 @@
       "comment": "doi:10.1371/journal.pone.0250805"
     },
     {
-      "authors": "Nogi T, et al.",
-      "title": "Identification of Amino Acid Residues Responsible for the Binding to Anti-FLAG M2 Antibody Using a Phage Display Combinatorial Peptide Library",
-      "journal": "Applied Biochemistry and Biotechnology (2013)",
-      "pubmed_id": "",
+      "authors": "Srila W, Yamabhai M",
+      "title": "Identification of amino acid residues responsible for the binding to anti-FLAG™ M2 antibody using a phage display combinatorial peptide library.",
+      "journal": "Appl Biochem Biotechnol. 2013;171(3):583-9",
+      "pubmed_id": "23807489",
       "comment": "doi:10.1007/s12010-013-0326-8"
     }
   ],
@@ -129,8 +129,8 @@
   "functional_claims": [
     {
       "id": "function",
-      "type": "function",
-      "label": "FLAG is an engineered hydrophilic 8-aa epitope/affinity tag for detection and purification of recombinant proteins",
+      "type": "application",
+      "label": "FLAG is a small hydrophilic peptide used to help detect and purify recombinant proteins; in 1988 it was described at the N-terminus of lymphokines made in yeast or E. coli",
       "value": {
         "function": "epitope_affinity_tag",
         "design": "engineered_synthetic_peptide",
@@ -139,9 +139,9 @@
       },
       "source": {
         "doi": "10.1038/nbt1088-1204",
-        "quote": "A Short Polypeptide Marker Sequence Useful for Recombinant Protein Identification and Purification",
+        "quote": "A small hydrophilic peptide of eight amino acids (AspTyrLysAspAspAspAspLys) was engineered onto the N-terminus of a variety of recombinant lymphokines for the purpose of aiding in their detection and purification from yeast supernatants or E. coli extracts.",
         "quote_source": "primary",
-        "section": "title"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -149,14 +149,47 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "restates what the tag is",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
-      "id": "antibody_recognition",
+      "id": "minimal_epitope",
+      "type": "sequence_variant",
+      "label": "The motif DYKxxD contains the FLAG residues critical for binding of the anti-FLAG M2 antibody",
+      "value": {
+        "motif": "DYKxxD",
+        "antibody": "M2",
+        "method": "phage display peptide library"
+      },
+      "source": {
+        "pmid": "23807489",
+        "quote": "the motif DYKxxD encompasses the critical amino acid residues responsible for the binding of FLAG peptide to this antibody.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user which residues can be changed without losing M2 binding",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "antibody_recognition__v2",
       "type": "antibody_recognition",
-      "label": "FLAG is recognized by the anti-FLAG monoclonal antibodies M1 (Ca2+-dependent, N-terminal-specific), M2 (Ca2+-independent, position-insensitive) and M5",
+      "label": "FLAG is bound by the anti-FLAG antibodies M1 (needs bivalent cations, preferably Ca2+; eluted with chelators) and M2 and M5 (eluted with excess free FLAG peptide).",
       "value": {
         "antibodies": [
           "M1",
@@ -164,18 +197,20 @@
           "M5"
         ],
         "M1": {
-          "calcium_dependent": true,
-          "requires_free_N_terminus": true
+          "cation_dependent": true,
+          "elution": "chelating agents"
         },
         "M2": {
-          "calcium_dependent": false,
-          "position_insensitive": true
+          "elution": "free FLAG peptide"
+        },
+        "M5": {
+          "elution": "free FLAG peptide"
         }
       },
       "source": {
         "pmid": "11694294",
         "doi": "10.1016/s0165-022x(01)00213-5",
-        "quote": "The FLAG peptide, a versatile fusion tag for the purification of recombinant proteins",
+        "quote": "One antibody, denoted as M1, binds the peptide in the presence of bivalent metal cations, preferably Ca(+). Elution is effected by chelating agents. Another strategy is competitive elution with excess of free FLAG peptide. Antibodies M2 and M5 are applied in this procedure.",
         "quote_source": "primary",
         "section": "review of M1 Ca2+-dependent and M2/M5 peptide-competitive elution"
       },
@@ -184,25 +219,26 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which antibody and which elution to use",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
-      "id": "enterokinase_cleavage",
-      "type": "mechanism",
-      "label": "The C-terminal DDDDK of FLAG is an enterokinase (enteropeptidase) recognition site, allowing proteolytic removal of an N-terminal FLAG tag",
+      "id": "enterokinase_cleavage__v2",
+      "type": "tag_removal",
+      "label": "FLAG (DYKDDDDK) includes an enterokinase cleavage site.",
       "value": {
-        "protease": "enterokinase",
-        "recognition_motif": "DDDDK",
-        "cleaves_after": "K",
-        "use": "tag_removal"
+        "protease": "enterokinase"
       },
       "source": {
         "pmid": "11694294",
         "doi": "10.1016/s0165-022x(01)00213-5",
-        "quote": "enterokinase cleavage",
+        "quote": "A fusion tag, called FLAG and consisting of eight amino acids (AspTyrLysAspAspAspAspLys) including an enterokinase-cleavage site, was specifically designed for immunoaffinity chromatography.",
         "quote_source": "primary",
         "section": "tag removal"
       },
@@ -211,76 +247,48 @@
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "minimal_epitope",
-      "type": "sequence_variant",
-      "label": "The minimal anti-FLAG M2 epitope is DYK(D)/DYKxxD; residues D5 and D7 are dispensable for M2 binding",
-      "value": {
-        "minimal_motif": "DYKxxD",
-        "contact_residues": [
-          "D1",
-          "Y2",
-          "K3",
-          "D4",
-          "D6"
-        ],
-        "dispensable": [
-          "D5",
-          "D7"
-        ]
-      },
-      "source": {
-        "pmid": "38852931",
-        "doi": "10.1016/j.jmb.2024.168649",
-        "quote": "identifies D1, Y2, K3, D4, D6 as the five contact residues; FLAG adopts a 3_10 helix",
-        "quote_source": "primary",
-        "figure": "co-crystal structure analysis (PDB 8RMO)"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "protease that removes the tag",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
-      "id": "sulfation_caveat",
-      "type": "sequence_variant",
-      "label": "In the secretory pathway, Tyr2 of FLAG can be sulfated by TPST2 (SLC35B2-dependent), reducing anti-FLAG M2 and polyclonal detection of secreted/membrane proteins",
+      "id": "sulfation_caveat__v2",
+      "type": "post_translational",
+      "label": "On a misfolded cell-surface protein (CD55 C81A), M2 detected FLAG less well, probably because the tag is sulfated; detection on wild-type CD55 was not affected",
       "value": {
-        "modification": "tyrosine_sulfation",
-        "residue": "Y2",
+        "modification": "tyrosine sulfation (inferred)",
         "enzymes": [
           "TPST2",
           "SLC35B2"
         ],
-        "effect": "reduced_antibody_recognition",
-        "context": "secretory_pathway"
+        "effect": "reduced detection by M2",
+        "context": "misfolded CD55 (C81A) in HEK293 cells"
       },
       "source": {
         "pmid": "33951064",
         "doi": "10.1371/journal.pone.0250805",
-        "quote": "Sulfation of a FLAG tag mediated by SLC35B2 and TPST2 affects antibody recognition",
+        "quote": "These results suggest that a FLAG tag on the misfolded protein would be sulfated, causing a reduced detection by the M2 anti-FLAG antibody. ... Interestingly, FLAG detection was not affected in EGFP-FLAG-CD55 (WT) cells",
         "quote_source": "primary",
-        "section": "title"
+        "section": "abstract; discussion"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a failure mode for tagged secreted and membrane proteins",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

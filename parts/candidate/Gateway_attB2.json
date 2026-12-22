@@ -3,7 +3,7 @@
   "slug": "Gateway_attB2",
   "locus": "Gateway_attB2",
   "id": "Gateway_attB2",
-  "description": "Gateway attB2 minimal attachment site; 25 bp, the specificity-2 attB recombination site appended to a DNA fragment through the attB2 PCR primer tail. It recombines with attP2 (BP reaction) to move the fragment into a pDONR entry vector. An engineered lambda-derived site; the canonical sequence is from Hartley, Temple & Brasch 2000.",
+  "description": "Gateway site at the end of an insert. Add it to your reverse PCR primer, and the BP reaction joins it to attP2 to give an entry clone. It pairs with attP2 only, which is what fixes the direction of the insert.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -63,7 +63,7 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "Gateway attB2 is the minimal (~25 bp) specificity-2 attachment site appended to a PCR product via the attB2 primer tail; it recombines with attP2 (BP reaction, lambda Int + IHF) to insert the product into a pDONR entry vector.",
+      "label": "In the BP reaction, Int and IHF recombine attB2 on a PCR product with attP2 in the donor vector, giving an entry clone with attL2.",
       "value": {
         "reaction": "attB2 x attP2 -> attL2 + attR2",
         "reaction_name": "BP",
@@ -71,66 +71,80 @@
       },
       "ontology": {},
       "source": {
-        "pmid": "11076863",
-        "doi": "10.1101/gr.143000",
-        "quote_source": "catalog-doc"
+        "pmid": "18424799",
+        "quote": "In the BP reaction, the PCR product (or cloned gene) is flanked by the site-specific recombination sites attB1 and attB2, which recombine with the attP1 and attP2 sites in the donor vector. This recombination is mediated by an enzyme mixture consisting of Int and IHF proteins. The resultant product is an entry vector containing the cloned sequence flanked by new recombination sites attL1 and attL2.",
+        "quote_source": "primary",
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "secondary",
         "agent": "add-part"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user which partner site and reaction the part needs",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "specificity",
-      "type": "sequence_feature",
-      "label": "attB2 carries the specificity-2 central overlap and recombines only with the cognate attP2, giving the orthogonality that makes Gateway cloning directional.",
+      "type": "recognition_specificity",
+      "label": "attB2 is one of six Gateway attB variants; it recombines specifically with attP2 in the BP reaction.",
       "value": {
-        "specificity": "2",
-        "overlap": "GTACAAG"
+        "specificity": "2"
       },
       "ontology": {},
       "source": {
-        "pmid": "11076863",
-        "doi": "10.1101/gr.143000",
-        "quote_source": "catalog-doc"
+        "pmid": "31454364",
+        "quote": "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively",
+        "quote_source": "primary",
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "secondary",
         "agent": "add-part"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "cognate pairing decides which sites can be combined",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "application",
       "type": "application",
-      "label": "Added as a primer tail when amplifying a gene for Gateway entry: 5'-GGGGACCACTTTGTACAAGAAAGCTGGGT-[gene]; the 5' GGGG clamp protects the site during the recombination reaction.",
+      "label": "attB2 can be added to a PCR product with a primer tail, GGGGACCACTTTGTACAAGAAAGCTGGGT, placed 5' of the gene-specific bases.",
       "value": {
         "primer_tail": "GGGGACCACTTTGTACAAGAAAGCTGGGT"
       },
       "ontology": {},
       "source": {
-        "pmid": "11076863",
-        "doi": "10.1101/gr.143000",
-        "quote_source": "catalog-doc"
+        "pmid": "17880697",
+        "quote": "GGGGACCACTTTGTACAAGAAAGCTGGGTGACACATTTATTTGTATAGTTC",
+        "quote_source": "primary",
+        "section": "primer table (GFP attB2R)"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "secondary",
         "agent": "add-part"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "states how the site is placed in a primer or vector",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

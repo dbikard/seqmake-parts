@@ -3,7 +3,7 @@
   "slug": "Ac5_promoter",
   "locus": "Ac5_promoter",
   "id": "Ac5_promoter",
-  "description": "Ac5 promoter: the 2.5 kb region upstream of the Drosophila melanogaster actin 5C (Act5C) coding sequence, the cytoplasmic actin gene expressed in all growing tissues, which Drosophila expression vectors use for strong constitutive expression in cultured cells such as S2 and in flies. Against the reference genome (chromosome X 5,898,377-5,900,954) it lacks 68 bp about 600 bp from its 5' end, in deletions of 43, 20, 3 and 2 bp.",
+  "description": "Promoter of the fruit fly actin 5C gene, used for strong expression in cultured Drosophila cells such as S2. In the living fly, its activity depends on tissue and stage.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -16,6 +16,13 @@
       "journal": "Mol Cell Biol. 1990;10(1):206-16",
       "pubmed_id": "2104658",
       "comment": "doi:10.1128/mcb.10.1.206-216.1990"
+    },
+    {
+      "authors": "Chung YT, Keller EB",
+      "title": "Positive and negative regulatory elements mediating transcription from the Drosophila melanogaster actin 5C distal promoter.",
+      "journal": "Mol Cell Biol. 1990;10(12):6172-80",
+      "pubmed_id": "2123290",
+      "comment": "doi:10.1128/mcb.10.12.6172-6180.1990"
     }
   ],
   "features": [
@@ -41,7 +48,7 @@
           "GenBank:OL312704.1"
         ],
         "note": [
-          "Ac5 promoter: the 2.5 kb region upstream of the Drosophila melanogaster actin 5C (Act5C) coding sequence, the cytoplasmic actin gene expressed in all growing tissues, which Drosophila expression vectors use for strong constitutive expression in cultured cells such as S2 and in flies. Against the reference genome (chromosome X 5,898,377-5,900,954) it lacks 68 bp about 600 bp from its 5' end, in deletions of 43, 20, 3 and 2 bp."
+          "The 2.5 kb region upstream of the Act5C coding sequence. It holds the distal of the gene's two promoters, the one described as very strong in cultured cells and tissue- and stage-specific in the fly. Against the reference genome (chromosome X 5,898,377-5,900,954) it lacks 68 bp about 600 bp from its 5' end, in deletions of 43, 20, 3 and 2 bp."
         ],
         "citation": [
           "[1]"
@@ -58,19 +65,21 @@
   },
   "functional_claims": [
     {
-      "id": "constitutive_gene",
+      "id": "constitutive_gene__v2",
       "type": "regulation",
-      "label": "The actin 5C gene has two promoters; the proximal one controls constitutive actin synthesis in all growing tissues.",
+      "label": "In Drosophila S2 cells the distal actin 5C promoter extends to 522 bp upstream of the transcription start, with two remote activating regions about 2 kb upstream.",
       "value": {
-        "mode": "constitutive"
+        "promoter": "distal",
+        "promoter_upstream_end": "-522",
+        "remote_activating_regions": "about 2 kb upstream",
+        "assay": "transient CAT expression in Schneider line 2 cells"
       },
       "ontology": {},
       "source": {
-        "pmid": "2104658",
-        "doi": "10.1128/mcb.10.1.206-216.1990",
-        "quote": "The major cytoskeletal actin gene of Drosophila melanogaster, the actin 5C gene, has two promoters, the proximal one of which controls constitutive synthesis of actin in all growing tissues.",
+        "pmid": "2123290",
+        "quote": "The results showed that the upstream end of the promoter extends to 522 bp from the transcription start site. In addition, there are two remote activating regions about 2 kb upstream.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -78,10 +87,14 @@
         "agent": "add-part",
         "date": "2026-12-10"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the promoter identity decides the expected expression pattern",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

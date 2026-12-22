@@ -1,0 +1,534 @@
+"""What a plasmid was built to do, read from how its parts lie to each other: the
+guide between a promoter and a guide scaffold, the site where a guide is cloned,
+a cassette that Cre turns round, the piece an AAV or a lentivirus packages. Pure
+functions over an annotated record, like insights.py.
+
+Every statement follows from the order and direction of parts that are whole on
+the plasmid. Nothing here says that a design works.
+"""
+from __future__ import annotations
+
+import re
+
+from Bio.SeqFeature import SeqFeature, SimpleLocation
+
+from insights import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+
+COMPUTED = "Read by this page from the parts on either side; not a catalog part."
+# Enzymes that cut beside their site, used to clone guides without a trace.
+_TYPE_IIS = {"BbsI": "GAAGAC", "BsaI": "GGTCTC", "BsmBI": "CGTCTC", "SapI": "GCTCTTC", "AarI": "CACCTGC", "BfuAI": "ACCTGC"}
+_ITR = re.compile(r"^AAV2_(vector_)?ITR")
+_LOX = re.compile(r"^(lox|FRT)")
+
+
+def _rc(s: str) -> str:
+    return s[::-1].translate(str.maketrans("ACGTRYKMBDHV", "TGCAYRMKVHDB"))
+
+
+def _has_site(s: str) -> bool:
+    return any(x in s for e in _TYPE_IIS.values() for x in (e, _rc(e)))
+
+
+def _cloning_cut(s: str) -> list[str]:
+    """The enzymes that open a guide cloning site: their outermost sites lie at its two
+    ends. Sites that a gene in between happens to hold are not one."""
+    out = []
+    for e in _cutters(s):
+        at = [m.start() for x in (_TYPE_IIS[e], _rc(_TYPE_IIS[e])) for m in re.finditer(x, s)]
+        if min(at) <= 40 and max(at) >= len(s) - 46:
+            out.append(e)
+    return out
+
+
+class Frame:
+    """The record seen from one feature on: positions counted in its own direction."""
+
+    def __init__(self, rec):
+        self.n, self.seq = len(rec.seq), str(rec.seq).upper()
+        self.circular = rec.annotations.get("topology") == "circular"
+
+    def ends(self, f) -> tuple[int, int]:
+        """0-based start and end, clockwise."""
+        s, e = bounds(f, self.n)
+        return s - 1, e
+
+    def gap(self, a: int, b: int) -> int:
+        """Bases from position a clockwise to b; negative on a linear record when b comes first."""
+        return (b - a) % self.n if self.circular else b - a
+
+    def between(self, a, b) -> tuple[int, int] | None:
+        """The stretch from a's 3' end to b's 5' start in their direction, as a clockwise span."""
+        minus = a.location.strand == -1
+        lo, hi = (self.ends(b)[1], self.ends(a)[0]) if minus else (self.ends(a)[1], self.ends(b)[0])
+        if hi < lo:
+            if not self.circular:
+                return None
+            hi += self.n
+        return lo, hi
+
+    def text(self, lo: int, hi: int, strand) -> str:
+        s = (self.seq + self.seq)[lo:hi]
+        return _rc(s) if strand == -1 else s
+
+    def feature(self, lo: int, hi: int, strand, kind: str, label: str, note: str) -> SeqFeature:
+        lo, hi = lo % self.n, (hi - 1) % self.n + 1
+        loc = SimpleLocation(lo, hi, strand) if lo < hi else \
+            SimpleLocation(lo, self.n, strand) + SimpleLocation(0, hi, strand)
+        return SeqFeature(loc, type=kind, qualifiers={"label": [label], "note": [note, COMPUTED]})
+
+
+def _cutters(s: str) -> list[str]:
+    """Enzymes of _TYPE_IIS with a site in each direction, so that both ends are cut."""
+    return [e for e, site in _TYPE_IIS.items() if site in s and _rc(site) in s
+            and not (e == "BfuAI" and _TYPE_IIS["AarI"] in s)]
+
+
+def guides(rec, cards: dict) -> list[SeqFeature]:
+    """What lies between a promoter and the guide scaffold it drives, and between two CRISPR repeats."""
+    fr = Frame(rec)
+    whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
+    promoters = [f for f in top_parts(rec) if f.type == "promoter" or cards.get(slug_of(f), {}).get("feature_type") == "promoter"]
+    out = []
+    for g in whole:
+        slug = slug_of(g)
+        if "scaffold" in slug and "RNA" in slug:
+            near = [(sp[1] - sp[0], sp) for p in promoters if p.location.strand == g.location.strand
+                    and (sp := fr.between(p, g)) and 17 <= sp[1] - sp[0] <= 3000]
+            if not near:
+                continue
+            size, (lo, hi) = min(near)
+            s = fr.text(lo, hi, g.location.strand)
+            if cut := _cloning_cut(s):
+                out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
+                                      f"{_join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
+            elif 24 < size and not _has_site(s[-60:]) and not any(
+                    fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
+                    for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
+                    if (x[1] - x[0] if g.location.strand != -1 else x[0] - x[1]) >= 0):
+                if size <= 45:          # a base or more on either side: which twenty is the guide is not for us to say
+                    out.append(fr.feature(lo, hi, g.location.strand, "misc_RNA", f"guide within: {s}",
+                                          f"The {size} bases between the promoter and the scaffold; the guide is among them."))
+                    continue
+                a, b = (hi - 20, hi) if g.location.strand != -1 else (lo, lo + 20)
+                out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[-20:]}",
+                                      "The 20 bases in front of the scaffold, where the guide sits."))
+            elif size <= 24:
+                # U6 and T7 start on a G that often is added in front of a 20-base guide
+                add = 1 if size == 21 and s[0] == "G" else 0
+                a, b = (lo + add, hi) if g.location.strand != -1 else (lo, hi - add)
+                out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[add:]}",
+                                      f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
+    # a scaffold with other loops (MS2 stem loops) still starts as every SpCas9 scaffold does
+    for p in promoters:
+        minus = p.location.strand == -1
+        lo, hi = fr.ends(p)
+        ahead = fr.text((lo - 40) % fr.n, (lo - 40) % fr.n + 40, -1) if minus else fr.text(hi, hi + 40, 1)
+        m = re.match(r"([ACGT]{19,22}?)GTTT[ACGT]{1,2}GAGCTA", ahead)
+        if m and re.match(r"[hm]U6|7SK|H1_|U6|AtU6|dU6|zebrafish_U6|T7|PT7|J23119", slug_of(p)) and not _has_site(m[1]):
+            size = len(m[1])
+            a, b = (lo - size, lo) if minus else (hi, hi + size)
+            add = 1 if size == 21 and m[1][0] == "G" else 0
+            a, b = (a, b - add) if minus else (a + add, b)
+            if not any(fr.ends(x) == (a % fr.n, (b - 1) % fr.n + 1) or str(x.qualifiers["label"][0]).endswith(m[1][add:]) for x in out):
+                out.append(fr.feature(a, b, p.location.strand, "misc_RNA", f"guide: {m[1][add:]}",
+                                      f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
+    # a short hairpin RNA: stem, loop and stem again right behind the promoter, then the T run that ends it
+    for p in promoters:
+        if not re.match(r"[hm]?U6|7SK|H1_", slug_of(p)):
+            continue
+        minus = p.location.strand == -1
+        edge = fr.ends(p)[0] if minus else fr.ends(p)[1]
+        s = fr.text((edge - 100) % fr.n, (edge - 100) % fr.n + 100, -1) if minus else fr.text(edge, edge + 100, 1)
+        hit = None
+        for i in range(0, 14):
+            for size in range(29, 17, -1):
+                stem = s[i:i + size]
+                j = s.find(_rc(stem), i + size + 5, i + 2 * size + 24) if len(stem) == size else -1
+                if j > 0 and re.search("T{4,}", s[j + size:j + size + 12]):
+                    hit = (i, j + size, stem)
+                    break
+            if hit:
+                break
+        if hit:
+            i, j, stem = hit
+            a, b = (edge - j, edge - i) if minus else (edge + i, edge + j)
+            out.append(fr.feature(a, b, p.location.strand, "misc_RNA", f"shRNA: {stem}",
+                                  f"A hairpin behind the promoter: a stem of {len(stem)} bases and its loop, as in a short hairpin RNA."))
+    # Cas12a: the repeat comes first, and the guide runs from it to the next repeat, the
+    # terminator or the run of T that ends a polymerase III transcript
+    twelve = [f for f in whole if slug_of(f).endswith("Cas12a_direct_repeat")]
+    starts = [fr.ends(h) for h in whole if h.location.strand is not None]
+    for g in twelve:
+        minus = g.location.strand == -1
+        edge = fr.ends(g)[0] if minus else fr.ends(g)[1]
+        near = [d for a, b in starts if 16 <= (d := ((edge - b) if minus else (a - edge)) % fr.n) <= 60]
+        s = fr.text((edge - 60) % fr.n, (edge - 60) % fr.n + 60, -1) if minus else fr.text(edge, edge + 60, 1)
+        if cut := _cloning_cut(s[:min(near, default=60)]):
+            size = min(near, default=60)
+            a, b = (edge - size, edge) if minus else (edge, edge + size)
+            out.append(fr.feature(a, b, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
+                                  f"{_join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
+            continue
+        ends = [m.start() for m in re.finditer("T{5,}", s) if 18 <= m.start() <= 28] + [d for d in near if d <= 30]
+        if ends and not _has_site(s[:min(ends)]):
+            size = min(ends)
+            a, b = (edge - size, edge) if minus else (edge, edge + size)
+            out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[:size]}",
+                                  f"The {size} bases behind the Cas12a repeat, where the guide sits."))
+    repeats = [f for f in whole if re.search(r"_repeat|direct_repeat", slug_of(f)) and "Cas12a" not in slug_of(f) and "inverted" not in slug_of(f)
+               and cards.get(slug_of(f), {}).get("bp", 99) <= 50]
+    for a in repeats:
+        near = [(sp[1] - sp[0], sp) for b in repeats if b is not a and slug_of(a) == slug_of(b)
+                and b.location.strand == a.location.strand and (sp := fr.between(a, b)) and 18 <= sp[1] - sp[0] <= 60]
+        if near:
+            size, (lo, hi) = min(near)
+            s = fr.text(lo, hi, a.location.strand)
+            cut = _cloning_cut(s)
+            out.append(fr.feature(lo, hi, a.location.strand, "misc_feature",
+                                  f"spacer cloning site ({_join(cut[:2])})" if cut else f"spacer: {s}",
+                                  f"{_join(cut[:2])} cuts out these {size} bp; the spacer goes in their place." if cut
+                                  else f"The {size} bases between two repeats."))
+    return out
+
+
+def empty_sites(rec, found: list) -> list[dict]:
+    """No guide or spacer is cloned yet: the cloning site is still there."""
+    out = []
+    for f in found:
+        m = re.match(r"(guide|spacer) cloning site \((.+)\)", f.qualifiers["label"][0])
+        if m:
+            s, e = bounds(f, len(rec.seq))
+            out.append({"kind": "design", "tone": "found", "minor": False, "slug": "", "score": 80, "start": s, "end": e,
+                        "title": f"No {m[1]} is cloned here yet",
+                        "text": f"Cut with {m[2]} to take out these {_size(f):,} bp and put your {m[1]} in their place."})
+    return out
+
+
+def _coding_names(feats, fr, lo, hi, cards) -> list:
+    """The coding parts of 90 bp or more that lie from lo to hi (clockwise, hi may pass n)."""
+    out = []
+    for f in feats:
+        a, b = fr.ends(f)
+        b += fr.n if b <= a else 0
+        if any(lo <= a + d and b + d <= hi for d in (0, fr.n)) and _size(f) >= 90 \
+                and (f.type == "CDS" or cards.get(slug_of(f), {}).get("coding")):
+            out.append(f)
+    return out
+
+
+def switches(rec, cards: dict) -> list[dict]:
+    """Two pairs of unlike lox sites, each pair head to head, around a coding sequence: Cre turns it round."""
+    fr = Frame(rec)
+    sites: dict[str, list] = {}
+    parts = [f for f in rec.features if f.location is not None]
+    for f in top_parts(rec):
+        if _LOX.match(slug_of(f)) and not is_piece_of_part(f, cards):
+            sites.setdefault(slug_of(f), []).append(f)
+    pairs = [v for v in sites.values() if len(v) == 2 and v[0].location.strand != v[1].location.strand]
+    out = []
+    for i, v in enumerate(pairs):
+        for w in pairs[i + 1:]:
+            if slug_of(v[0])[:3] != slug_of(w[0])[:3]:
+                continue
+            # counted from the first site after the longest stretch without one, so the
+            # answer does not depend on where the file starts
+            four = sorted((*v, *w), key=lambda x: fr.ends(x)[0])
+            if fr.circular:
+                gap = [(fr.ends(four[k])[0] - fr.ends(four[k - 1])[1]) % fr.n for k in range(4)]
+                k = gap.index(max(gap))
+                four = four[k:] + four[:k]
+            zero = fr.ends(four[0])[0]
+            ends = [((s - zero) % fr.n + zero, (e - zero - 1) % fr.n + 1 + zero) for s, e in map(fr.ends, four)]
+            # the sites alternate: A B ... A B, or the inner pair would only turn itself
+            order = [slug_of(x) for x in four]
+            if order[0] == order[1] or order[0] == order[3]:
+                continue
+            lo, hi = ends[1][1], ends[2][0]
+            inside = [f for f in _coding_names(parts, fr, lo, hi, cards) if slug_of(f) or f.qualifiers.get("source") == ["fusion"]]
+            if not inside:
+                continue
+            big = max(inside, key=_size)
+            name = _names(cards.get(slug_of(big), {}), slug_of(big)) if slug_of(big) else _label(big)
+            # which way does the promoter in front of the switch point?
+            before = [f for f in parts if f.type == "promoter" and slug_of(f) and _size(f) > 60
+                      and 0 <= fr.gap(fr.ends(f)[1], ends[0][0]) <= 1500 and f.location.strand != -1]
+            after = [f for f in parts if f.type == "promoter" and slug_of(f) and _size(f) > 60
+                     and 0 <= fr.gap(ends[3][1], fr.ends(f)[0]) <= 1500 and f.location.strand == -1]
+            drive = 1 if before and not after else -1 if after and not before else 0
+            enzyme = "Cre" if order[0].startswith("lox") else "Flp"
+            if not drive or not big.location.strand:
+                continue
+            off = big.location.strand != drive
+            out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(big), "score": 90,
+                        "start": ends[0][0] + 1, "end": (ends[3][1] - 1) % fr.n + 1,
+                        "title": f"{enzyme} switches {name} {'on' if off else 'off'}",
+                        "text": f"{name} lies {'against' if off else 'along'} the direction of its promoter, between two unlike pairs of "
+                                f"{'lox' if enzyme == 'Cre' else 'FRT'} sites that face each other. {enzyme} turns it round and locks it there "
+                                f"(a {'DIO, or FLEX, ' if enzyme == 'Cre' else ''}switch)."})
+    return out[:1]
+
+
+def kind(rec, cards: dict, found=()) -> list[str]:
+    """What sort of vector it is, in short sentences."""
+    fr = Frame(rec)
+    whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
+    by = lambda rx: [f for f in whole if re.search(rx, slug_of(f))]
+    out = []
+    itr = by(_ITR.pattern)
+    if len(itr) == 2:
+        # the packaged side is the one without the bacterial origin
+        (a, b), (c, d) = (fr.ends(f) for f in itr)
+        ori = [fr.ends(f)[0] for f in whole if f.type == "rep_origin" and re.match(r"pUC|ColE1|p15A", slug_of(f))]
+        arcs = [(s, (e - s) % fr.n) for s, e in ((a, d), (c, b)) if fr.circular or e > s]
+        clear = [size for s, size in arcs if ori and not any((o - s) % fr.n < size for o in ori)]
+        out.append(f"An AAV vector: {clear[0]:,} bp from ITR to ITR." if len(clear) == 1 else "An AAV vector.")
+    ltr, psi = by(r"^HIV-1_.*(LTR|R-U5)"), by(r"^HIV-1_psi")
+    if len(ltr) >= 2 and psi:
+        sin = any("SIN" in slug_of(f) for f in ltr)
+        out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
+    # the first LTR of many retroviral vectors is cut short or a hybrid
+    elif len({fr.ends(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 250}) >= 2 \
+            and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
+        out.append("A retroviral transfer vector.")
+    if by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
+        out.append("A lentiviral packaging plasmid: it makes HIV-1 Gag and Pol.")
+    if by(r"^MoMLV_gag$") and by(r"^MoMLV_pol$"):
+        out.append("A retroviral packaging plasmid: it makes MoMLV Gag and Pol.")
+    if by(r"^AAV\d*_Rep78$") and by(r"^AAV\d+_cap$") and not itr:
+        out.append("An AAV packaging plasmid: it carries rep and cap.")
+    if by(r"^T-DNA_left") and by(r"^T-DNA_right"):
+        out.append("A binary vector for Agrobacterium: it carries both T-DNA borders.")
+    if by(r"^Gateway_attR1") and by(r"^Gateway_attR2"):
+        out.append("A Gateway destination vector.")
+    elif len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
+            (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):
+        out.append("A Gateway entry clone.")
+    if by(r"^polyhedrin_promoter"):
+        if by(r"^Tn7L") and by(r"^Tn7R"):
+            out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
+        elif any(re.search(r"^baculovirus_lef2", slug_of(f)) for f in whole):
+            out.append("A baculovirus transfer vector.")
+    if by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+        out.append("A T7 expression vector.")
+    for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1")):
+        if by(left) and by(right):
+            out.append(f"A {name} transposon vector: it carries both transposon ends.")
+    if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
+        out.append("An integrating vector for mycobacteria: it carries the attachment site and the integrase of phage L5.")
+    if told := _editor(rec, whole):
+        out.append(told)
+    if told := _crispr(whole, found):
+        out.append(told)
+    if not out and (told := _golden_gate_part(fr, whole)):
+        out.append(told)
+    if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and (name := _expresses(rec, whole, cards)):
+        out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
+    if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
+            and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
+        out.append(f"A plasmid for expression in yeast, from the {name}.")
+    if not out and (name := _expresses_in_coli(rec, whole, cards)):
+        out.append(f"A plasmid for expression in E. coli, from the {name}.")
+    return out
+
+
+# the overhangs of the MoClo, yeast toolkit and GreenGate standards
+_OVERHANGS = {"GGAG", "TGAC", "TCCC", "TACT", "CCAT", "AATG", "AGCC", "TTCG", "GCTT", "GGTA", "CGCT",
+              "CCCT", "ACCT", "AACA", "GGCT", "TCAG", "CTGC", "ACTA", "GTAT", "AACG", "TATG", "ATCC", "GCTG", "TACA", "GAGT", "CCGA"}
+
+
+def _golden_gate_part(fr, whole: list) -> str:
+    """Two sites of one enzyme in the whole plasmid that face each other, cut out a stretch
+    without the origin and leave two different overhangs of a cloning standard."""
+    if not fr.circular:
+        return ""
+    ring = fr.seq + fr.seq[:40]
+    ori = [fr.ends(f)[0] for f in whole if f.type == "rep_origin"]
+    for name, site, skip in (("BsaI", "GGTCTC", 1), ("BsmBI", "CGTCTC", 1), ("BbsI", "GAAGAC", 2)):
+        fwd = [m.start() for m in re.finditer(site, ring) if m.start() < fr.n]
+        rev = [m.start() for m in re.finditer(_rc(site), ring) if m.start() < fr.n]
+        if len(fwd) != 1 or len(rev) != 1:
+            continue
+        a = fwd[0] + 6 + skip               # the first base of the left overhang
+        b = rev[0] - skip - 4               # the first base of the right one
+        size = (b - a) % fr.n
+        left, right = fr.text(a, a + 4, 1), fr.text(b, b + 4, 1)
+        if 10 <= size <= 6000 and left != right and {left, right} <= _OVERHANGS and ori and not any((o - a) % fr.n < size for o in ori):
+            return f"A Golden Gate part: {name} cuts out {size + 4:,} bp with the overhangs {left} and {right}."
+    return ""
+
+
+_NUCLEASE = re.compile(r"^(d|n)?(Sp|Sa|Nme|As|Lb|En|Lw|Rfx|Psp)?(Cas9|cas9|Cas12a|Cas13\w*|CasRx|Cpf1)")
+
+
+_EDITORS = (("adenine base editor", r"TadA"), ("cytosine base editor", r"rAPOBEC1$|AID$"), ("prime editor", r"M-MLV_RT"),
+            ("CRISPR interference plasmid", r"KRAB"), ("CRISPR activation plasmid", r"VP64|Rta_AD"))
+
+
+def _editor(rec, whole: list) -> str:
+    """What a Cas protein is fused to, read in one frame, says what the plasmid is for."""
+    n = len(rec.seq)
+    name = lambda f: re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]).replace("cas9", "SpCas9")
+    for cas in whole:
+        if not re.match(r"n?cas9$|nCas9|dCas9|cas9|SaCas9|.*Cas12a$", slug_of(cas)) or _size(cas) < 2500:
+            continue
+        st = cas.location.strand
+        text = str(rec.seq if st == 1 else rec.seq.reverse_complement()).upper() * 2
+        first = lambda f: (bounds(f, n)[0] - 1) if st == 1 else n - bounds(f, n)[1]
+
+        def one_frame(f):
+            """Read in one frame with the Cas protein, no stop codon on the way."""
+            for a, b in ((f, cas), (cas, f)):
+                way = (first(b) - first(a)) % n
+                if way < 9000 and way % 3 == 0 and not {text[k:k + 3] for k in range(first(a), first(a) + way, 3)} & {"TAA", "TAG", "TGA"}:
+                    return True
+            return False
+        mates = [f for f in whole if f is not cas and f.location.strand == st and one_frame(f)]
+        cut = name(cas)
+        # behind a 2A peptide or a stop codon it is another protein
+        apart = [bounds(f, n)[0] for f in whole if re.match(r"[PTEF]2A", slug_of(f)) and f.location.strand == cas.location.strand]
+        c0 = bounds(cas, n)[0]
+        joined = lambda f: not any(min(bounds(f, n)[0], c0) < x < max(bounds(f, n)[0], c0) for x in apart)
+        for what, slugs in _EDITORS:
+            fused = [f for f in mates if re.match(slugs, slug_of(f)) and joined(f)]
+            dead = "dCas9" in slug_of(cas) or "H840A" in cut and "D10A" in cut
+            if fused and (dead or "CRISPR" not in what):
+                names = list(dict.fromkeys(name(f) for f in fused))
+                return f"{'An' if what[0] in 'aeiou' else 'A'} {what}: {' and '.join(names)} fused to {cut}."
+    return ""
+
+
+def _crispr(whole: list, found) -> str:
+    """The nuclease and the guide that are here, or the empty place for one."""
+    names = list(dict.fromkeys(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]) for f in whole
+                               if _NUCLEASE.match(slug_of(f)) and not re.search("scaffold|repeat", slug_of(f))))
+    names = ["SpCas9" if x == "cas9" else x for x in names]
+    labels = [str(f.qualifiers["label"][0]) for f in found]
+    here = [w for w, is_it in (("a guide RNA", any(x.startswith(("guide: ", "guide within")) for x in labels)),
+                               ("a spacer between CRISPR repeats", any(x.startswith("spacer: ") for x in labels)),
+                               ("an empty cloning site for a guide RNA", any(x.startswith("guide cloning") for x in labels)),
+                               ("an empty cloning site for a spacer", any(x.startswith("spacer cloning") for x in labels))) if is_it]
+    if not here:
+        return ""
+    return f"A CRISPR plasmid: it carries {', '.join(names + here[:-1]) + ' and ' + here[-1] if names or here[:-1] else here[-1]}."
+
+
+_COLI = {"Ptac": "lacI", "Ptrc": "lacI", "PT5_lacO": "lacI", "ParaBAD": "araC", "PrhaBAD": "rhaS", "PprpB": "prpR"}
+
+
+def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
+    """A strong regulated promoter with its regulator on the plasmid, reading into a protein."""
+    n, here = len(rec.seq), {slug_of(f) for f in whole}
+    for p in whole:
+        if _COLI.get(slug_of(p), "?") not in here:
+            continue
+        minus, (s, e) = p.location.strand == -1, bounds(p, n)
+        common = {"ParaBAD": "araBAD", "PrhaBAD": "rhaBAD", "PT5_lacO": "T5/lacO"}.get(slug_of(p), str(cards[slug_of(p)].get("name")).lstrip("P"))
+        # an insert no part explains fills the place behind the promoter
+        if min(((s - bounds(f, n)[1] if minus else bounds(f, n)[0] - e) - 1) % n for f in whole if f is not p) >= 300:
+            return f"{common} promoter"
+        for f in whole:
+            a, b = bounds(f, n)
+            if f.location.strand == p.location.strand and cards.get(slug_of(f), {}).get("coding") and not cards.get(slug_of(f), {}).get("marker") \
+                    and ((s - b if minus else a - e) - 1) % n <= 250 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR", "prpR"):
+                return f"{common} promoter"
+    return ""
+
+
+_POL3 = re.compile(r"^[hm]?U6|7SK|^H1_|^minP|^mCMV|minimal")
+
+
+def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str = r"polyA|^SV40_PA") -> str:
+    """The promoter of that host that reads through something other than a marker to a polyA
+    signal (yeast: a terminator), with no other promoter in between. Its name, or nothing."""
+    n = len(rec.seq)
+    circular = rec.annotations.get("topology") == "circular"
+    # most of a terminator is enough to say where the transcript ends
+    whole = whole + [f for f in top_parts(rec) if f not in whole and re.search(end, slug_of(f)) and _size(f) >= 150]
+    kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
+    for p in whole:
+        c = cards.get(slug_of(p), {})
+        if kind_of(p) != "promoter" or not {host, "s_cerevisiae" if host == "yeast" else host} & set(c.get("hosts", [])) or _POL3.search(slug_of(p)):
+            continue
+        strand, (s, e) = p.location.strand, bounds(p, n)
+
+        def ahead(f):
+            a, b = bounds(f, n)
+            d = a - 1 - e if strand == 1 else s - 1 - b
+            return d % n if circular else d
+        # the SV40 signal ends transcripts from either side
+        way = sorted((d, i) for i, f in enumerate(whole) if f is not p and (f.location.strand == strand or re.match("SV40_(poly|PA)", slug_of(f))) and 0 <= (d := ahead(f)) <= 9000)
+        between = []
+        for d, i in way:
+            f = whole[i]
+            if re.search(end, slug_of(f)):
+                if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") or cards.get(slug_of(g), {}).get("lacks")
+                                       or slug_of(g) == "DTA" for g in between):
+                    name = re.sub(r" \([^()]*\)$", "", str(c.get("name")))
+                    return name if "promoter" in name.lower() else f"{name} promoter"
+                break
+            if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)):
+                break
+            between.append(f)
+    return ""
+
+
+def unequal_itrs(rec, cards: dict) -> list[dict]:
+    itr = [f for f in top_parts(rec) if _ITR.match(slug_of(f)) and not is_piece_of_part(f, cards)]
+    short = [f for f in itr if slug_of(f) == "AAV2_vector_ITR_119bp"]
+    if len(itr) != 2 or len(short) != 1:
+        return []
+    s, e = bounds(short[0], len(rec.seq))
+    return [{"kind": "design", "tone": "found", "minor": False, "slug": slug_of(short[0]), "score": 50, "start": s, "end": e,
+             "title": "One ITR is 11 bp shorter than the other",
+             "text": "It lacks 11 bases of the inner hairpin, a form that many AAV vectors carry."}]
+
+
+def _is_read(f, rec) -> bool:
+    """The gene starts with ATG, or a frame that does runs into it without a stop codon: a
+    ccdB behind an insert that broke its frame harms nobody."""
+    n = len(rec.seq)
+    minus = f.location.strand == -1
+    s, e = bounds(f, n)
+    ring = str(rec.seq + rec.seq).upper()
+    first = ring[s - 1:s + 2] if not minus else _rc(ring[e - 3:e])
+    if first in ("ATG", "GTG", "TTG"):
+        return True
+    before = ring[(s - 1) % n + n - 900:(s - 1) % n + n] if not minus else _rc(ring[e % n:e % n + 900])
+    for i in range(len(before) - 3, -1, -3):
+        if before[i:i + 3] in ("TAA", "TAG", "TGA"):
+            return False
+        if before[i:i + 3] == "ATG":
+            return True
+    return False
+
+
+def needs(rec, cards: dict) -> list[dict]:
+    """What a replicon asks of the strain or the incubator, from the parts' sourced notes."""
+    out, n = [], len(rec.seq)
+    # an origin that keeps the plasmid in any E. coli strain
+    plain = any(re.match(r"pUC_ori|ColE1|p15A|pSC101|CloDF13|RSF_ori", slug_of(f)) for f in top_parts(rec)
+                if not is_piece_of_part(f, cards)) \
+        or {"RSF1010_oriV", "RSF1010_RepA", "RSF1010_RepB", "RepC_RSF1010"} <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
+    for f in top_parts(rec):
+        c = cards.get(slug_of(f), {})
+        if is_piece_of_part(f, cards):
+            continue
+        for need in c.get("needs", []):
+            label = str(f.qualifiers["label"][0])
+            if any(slug_of(g) in need.get("unless", ()) and not is_piece_of_part(g, cards) for g in top_parts(rec)):
+                continue
+            if slug_of(f) == "ccdB" and not _is_read(f, rec):
+                continue
+            if need.get("sole_origin") and plain:
+                continue
+            if need.get("with") and not any(slug_of(g) in need["with"] and not is_piece_of_part(g, cards) for g in top_parts(rec)):
+                continue
+            if need.get("and") and not any(slug_of(g) in need["and"] for g in top_parts(rec)):
+                continue
+            if need.get("with_change") and need["with_change"] not in label:
+                continue
+            s, e = bounds(f, n)
+            out.append({"kind": "need", "tone": "found" if need.get("minor") or need.get("told") else "check", "minor": bool(need.get("minor")), "slug": slug_of(f), "score": 45 if need.get("minor") else 80 if need.get("told") else 97, "start": s, "end": e,
+                        "title": need["title"], "text": need["text"], "source": need["source"], "url": need["url"]})
+    # one message per need, though an origin and its protein may both carry it
+    return list({x["title"]: x for x in out}.values())

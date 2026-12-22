@@ -3,7 +3,7 @@
   "slug": "lacZalpha",
   "locus": "lacZalpha",
   "id": "lacZalpha",
-  "description": "lacZ alpha region: residues 1-60 of E. coli beta-galactosidase, the alpha-donor segment carried by lacZ-alpha cloning vectors.",
+  "description": "The piece of beta-galactosidase behind blue/white screening. In a host that makes a defective enzyme, it restores activity and turns colonies blue on X-gal; an insert that breaks it leaves them white. This is the native E. coli segment, without a cloning site.",
   "molecule_type": "protein",
   "locus_annotations": {
     "topology": "linear"
@@ -99,57 +99,66 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "Alpha-complementation: the N-terminal alpha-donor region restores the segment missing from the M15 acceptor",
+      "label": "In alpha-complementation, the alpha-donor peptide restores the region that the M15 acceptor protein lacks, beta-galactosidase residues 11-41.",
       "value": {
         "mechanism": "alpha-complementation",
-        "acceptor": "lacZ deltaM15 (lacks beta-galactosidase residues 11-41)",
-        "donor_region_tested": "CNBr peptide, residues 3-92",
-        "residues_11_41_within_this_part": true,
-        "note": "The cited work tests a 3-92 donor peptide. It does not test this exact 1-60 form."
+        "acceptor": "M15 beta-galactosidase (lacks residues 11-41)",
+        "donor_tested": "CNBr peptide, residues 3-92",
+        "note": "This 1-60 segment, which includes residues 11-41, was not itself tested."
       },
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "pmid": "1093175",
         "doi": "10.1073/pnas.72.4.1254",
-        "section": "Abstract",
-        "quote": "a cyanogen bromide peptide derived from amino-acid residues 3-92 of beta-galactosidase ... was shown to have alpha-donor activity ... the deletion mutant strain M15 ... lacks residues 11-41 ... We conclude that the alpha-donor peptide restores the region missing in the M15 protein.",
-        "quote_source": "primary"
+        "quote": "find that it lacks residues 11-41 of betal-galactosidase. ... We conclude that the alpha-donor peptide restores the region missing in the M15 protein.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "annotate-part",
         "date": "2026-12-08"
-      }
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "says which acceptor strain deletion the part complements",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "supersedes": null
     },
     {
       "id": "structure",
       "type": "structure",
-      "label": "N-terminal ~50 residues are extended; 13-21 forms part of a subunit interface and 29-33 threads a domain-interface tunnel",
+      "label": "In intact beta-galactosidase the first 50 or so residues are largely extended; residues 13-21 contribute to a subunit interface and 29-33 pass through a tunnel formed by a domain interface.",
       "value": {
         "extended_region": "~1-50",
         "subunit_interface_segment": "13-21",
         "tunnel_segment": "29-33",
         "structural_rationale": "basis for alpha-complementation"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "pmid": "11045615",
         "doi": "10.1110/ps.9.9.1685",
-        "section": "Abstract",
         "quote": "The 50 or so residues at the amino terminus have a largely extended conformation and mostly lie across the surface of the protein. At the same time, however, segment 13-21 contributes to a subunit interface, and residues 29-33 pass through a \"tunnel\" formed by a domain interface. Taken together, the overall arrangement provides a structural basis for the phenomenon of alpha-complementation.",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "annotate-part",
         "date": "2026-12-08"
-      }
+      },
+      "usefulness": "medium",
+      "usefulness_rationale": "explains complementation but sets no operating parameter",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "supersedes": null
     }
   ]
 }

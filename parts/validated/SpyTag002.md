@@ -1,18 +1,25 @@
 # SpyTag002
 
-SpyTag002 is a second-generation 14-aa peptide tag (VPTIVMVDAYKRYK) that forms a spontaneous, irreversible isopeptide bond to its protein partner SpyCatcher002, reacting about 12-fold faster than the original SpyTag.
+SpyTag002 is a 14-residue peptide tag (VPTIVMVDAYKRYK) that forms a spontaneous, irreversible isopeptide bond with SpyCatcher002, about 12 times faster than the original SpyTag/SpyCatcher pair.
 
 ## Origin
-SpyTag002 was evolved from the original SpyTag (AHIVMVDAYKPTK), itself a fragment of the CnaB2 immunoglobulin-like domain of the *Streptococcus pyogenes* fibronectin-binding protein FbaB. Faster-reacting variants were obtained by phage-display selection of N- and C-terminal SpyTag libraries combined with rational design (an undesirable cysteine was reverted to alanine to avoid dimerization, and a terminal lysine was added). The resulting tag differs from SpyTag at 4 of 13 shared residues and carries one extra N-terminal residue (14 aa total). Its cognate partner SpyCatcher002 differs from SpyCatcher at 8 of 116 residues — seven selected for rate and one (GAMVDT to GAMVTT) to remove a SpyTag-like self-reactivity motif (PMID 29024296; parent system PMID 22366317).
+
+SpyTag002 was selected from phage-display libraries of SpyTag. In the fastest variant, a cysteine was changed back to alanine to avoid dimerization, and the C-terminal lysine of SpyTag, absent from the library, was put back. The result differs from SpyTag at 4 of 13 residues and has one extra residue at the N-terminus. Its partner SpyCatcher002 differs from SpyCatcher at 8 of 116 residues (PMID 29024296).
 
 ## Properties
-On mixing with SpyCatcher002, SpyTag002 forms a covalent intermolecular isopeptide (amide) bond with loss of water, following second-order kinetics. A single Asp-to-Ala (DA) substitution in the tag, or Glu77-to-Gln (EQ) in the catcher, abolishes the reaction. At 25 C and pH 7.0 the SpyTag002-MBP/SpyCatcher002 reaction proceeds at 2.0 x 10^4 M^-1 s^-1, about 12-fold faster than the original SpyTag/SpyCatcher (1.7 x 10^3 M^-1 s^-1); the pair remains backwards-compatible with the parental partners. The reaction is robust over a wide range of pH and temperature, is relatively insensitive to buffer salts, and tolerates common non-ionic detergents and over 3 M urea, reaching 97-99% completion (PMID 29024296). The non-covalent SpyTag002:SpyCatcher complex is also tight: SpyTag002 binds the non-reactive SpyCatcher variant SpyDock with a dissociation constant of about 73 nM by ITC (1:1 stoichiometry), roughly 10-fold tighter than the original SpyTag (PMID 30988307). A later successor, SpyTag003 (RGVPHIVMVDAYKRYK), reacts a further ~28-fold faster (PMID 31822621).
+
+- Rate constant: 2.0 × 10⁴ M⁻¹ s⁻¹ at 25 °C and pH 7.0, measured with an MBP fusion, against 1.7 × 10³ for SpyTag with SpyCatcher. SpyTag002 also reacts with the original SpyCatcher, at 1.0 × 10⁴ M⁻¹ s⁻¹ (PMID 29024296).
+- Mutating the reactive aspartate to alanine abolishes the reaction (PMID 29024296).
+- The reaction works over a wide range of pH and temperature, and tolerates common non-ionic detergents and over 3 M urea. SpyTag002-MBP reacted to 97% completion with excess SpyCatcher002 (PMID 29024296).
+- SpyTag002-MBP binds SpyDock, a non-reactive SpyCatcher variant, with a Kd of 73 nM, about 10 times more tightly than SpyTag-MBP (PMID 30988307).
+- SpyTag003 with SpyCatcher003 reacts 28 times faster than the 002 pair (PMID 31822621).
 
 ## Use
-SpyTag002 is a genetically encoded covalent module that can be fused at either the N- or C-terminus of a protein of interest. It is used for irreversible protein-protein conjugation, for specific covalent pulse-labeling and fluorescence imaging of surface proteins on living cells (demonstrated for bacterial outer-membrane dynamics via an intimin fusion), and for non-covalent affinity purification of tagged fusion proteins on immobilized SpyDock with imidazole elution. For affinity capture the tag must not have already reacted covalently with a SpyCatcher partner, which would make it unavailable for SpyDock binding (PMID 29024296; PMID 30988307).
+
+SpyTag002 reacts when fused at the N- or C-terminus. SpyTag002 fused to superfolder GFP labelled SpyCatcher002-tagged intimin on living *E. coli*, to follow outer-membrane dynamics (PMID 29024296). SpyTag002 fusions can also be purified on immobilized SpyDock (PMID 30988307).
 
 ## References
-- Keeble et al. 2017, *Angew Chem Int Ed Engl* — PMID [29024296](https://pubmed.ncbi.nlm.nih.gov/29024296/), DOI [10.1002/anie.201707623](https://doi.org/10.1002/anie.201707623)
-- Zakeri et al. 2012, *Proc Natl Acad Sci U S A* — PMID [22366317](https://pubmed.ncbi.nlm.nih.gov/22366317/), DOI [10.1073/pnas.1115485109](https://doi.org/10.1073/pnas.1115485109)
-- Khairil Anuar et al. 2019, *Nat Commun* — PMID [30988307](https://pubmed.ncbi.nlm.nih.gov/30988307/), DOI [10.1038/s41467-019-09678-w](https://doi.org/10.1038/s41467-019-09678-w)
-- Keeble et al. 2019, *Proc Natl Acad Sci U S A* — PMID [31822621](https://pubmed.ncbi.nlm.nih.gov/31822621/), DOI [10.1073/pnas.1909653116](https://doi.org/10.1073/pnas.1909653116)
+
+- [PMID 29024296](https://pubmed.ncbi.nlm.nih.gov/29024296/) · [doi:10.1002/anie.201707623](https://doi.org/10.1002/anie.201707623) — Keeble et al. 2017, *Angew Chem Int Ed*. SpyTag002/SpyCatcher002.
+- [PMID 30988307](https://pubmed.ncbi.nlm.nih.gov/30988307/) · [doi:10.1038/s41467-019-09678-w](https://doi.org/10.1038/s41467-019-09678-w) — Khairil Anuar et al. 2019, *Nat Commun*. Spy&Go purification with SpyDock.
+- [PMID 31822621](https://pubmed.ncbi.nlm.nih.gov/31822621/) · [doi:10.1073/pnas.1909653116](https://doi.org/10.1073/pnas.1909653116) — Keeble et al. 2019, *PNAS*. SpyTag003/SpyCatcher003.

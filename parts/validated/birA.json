@@ -3,7 +3,7 @@
   "slug": "birA",
   "locus": "birA",
   "id": "birA",
-  "description": "birA — E. coli bifunctional biotin-protein ligase / biotin-operon repressor (BirA, UniProt P06709), 321 aa; the parent enzyme of the AviTag biotinylation system and of the BioID/TurboID proximity-labeling ligases.",
+  "description": "E. coli enzyme that attaches biotin to one specific lysine of its target, used to biotinylate proteins carrying an AviTag. The proximity-labelling enzymes BioID, TurboID and miniTurbo were engineered from it.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -54,9 +54,9 @@
       "comment": "doi:10.1110/ps.22401"
     },
     {
-      "authors": "Lim KH, Huang H, Pralle A, Park S",
-      "title": "The wing of a winged helix-turn-helix transcription factor organizes the active site of BirA, a bifunctional repressor/ligase",
-      "journal": "J Biol Chem (2014)",
+      "authors": "Chakravartty V, Cronan JE",
+      "title": "The wing of a winged helix-turn-helix transcription factor organizes the active site of BirA, a bifunctional repressor/ligase.",
+      "journal": "J Biol Chem. 2013;288(50):36029-39",
       "pubmed_id": "24189073",
       "comment": "doi:10.1074/jbc.M113.525618"
     },
@@ -103,11 +103,18 @@
       "comment": "doi:10.1038/nbt.4201"
     },
     {
-      "authors": "Hwang J, Bhatt DK, Bhatt S, Bhatt P",
-      "title": "Altered Regulation of Escherichia coli Biotin Biosynthesis in BirA Superrepressor Mutant Strains",
-      "journal": "J Bacteriol (2012)",
+      "authors": "Chakravartty V, Cronan JE",
+      "title": "Altered regulation of Escherichia coli biotin biosynthesis in BirA superrepressor mutant strains.",
+      "journal": "J Bacteriol. 2012;194(5):1113-26",
       "pubmed_id": "22210766",
-      "comment": "doi:10.1128/jb.06549-11"
+      "comment": "doi:10.1128/JB.06549-11"
+    },
+    {
+      "authors": "Beckett D, Kovaleva E, Schatz PJ",
+      "title": "A minimal peptide substrate in biotin holoenzyme synthetase-catalyzed biotinylation.",
+      "journal": "Protein Sci. 1999;8(4):921-9",
+      "pubmed_id": "10211839",
+      "comment": "doi:10.1110/ps.8.4.921"
     }
   ],
   "features": [
@@ -128,7 +135,7 @@
           "BPL"
         ],
         "note": [
-          "Bifunctional biotin-[acetyl-CoA-carboxylase] ligase / biotin-operon repressor (BirA), E. coli K12; UniProt P06709, 321 aa, ~35.3 kDa. Three-domain architecture: an N-terminal winged helix-turn-helix DNA-binding domain, a central catalytic domain (seven-stranded mixed beta-sheet bearing the active site and the biotin-binding GRGRRG loop, here at residues 115-120, 1-based), and a C-terminal antiparallel beta-sheet domain. Catalyses biotinylation in two steps: biotin + ATP -> biotinoyl-5'-AMP, then transfer of biotin to a specific lysine of the acceptor substrate. Bio-5'-AMP also acts as corepressor, driving homodimerization and sequence-specific binding to the bioO operator to repress the biotin biosynthesis operon. Parent enzyme of the AviTag/BAP site-specific biotinylation system and of the engineered proximity-labeling ligases BioID (R118G), TurboID and miniTurbo."
+          "Bifunctional biotin-[acetyl-CoA-carboxylase] ligase / biotin-operon repressor of E. coli K12, ~35.3 kDa. Three-domain architecture: an N-terminal winged helix-turn-helix DNA-binding domain, a central catalytic domain (seven-stranded mixed beta-sheet bearing the active site and the biotin-binding GRGRRG loop, here at residues 115-120, 1-based), and a C-terminal antiparallel beta-sheet domain. Catalyses biotinylation in two steps: biotin + ATP -> biotinoyl-5'-AMP, then transfer of biotin to a specific lysine of the acceptor substrate. Bio-5'-AMP also acts as corepressor, driving homodimerization and sequence-specific binding to the bioO operator to repress the biotin biosynthesis operon. BioID carries R118G."
         ],
         "citation": [
           "[1]",
@@ -167,17 +174,16 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "BirA catalyses biotinylation in two steps: it condenses biotin with ATP to form biotinoyl-5'-AMP, then transfers biotin to a specific lysine of the acceptor substrate; bio-5'-AMP is also the corepressor of the biotin operon.",
+      "label": "BirA biotinylates in two steps: it condenses biotin with ATP to form biotinoyl-5'-AMP, then transfers the biotin to a specific lysine of the acceptor.",
       "value": {
-        "reaction": "biotin + ATP -> biotinoyl-5'-AMP (intermediate held in active site) -> biotin transferred to acceptor lysine",
-        "dual_function": "biotin-protein ligase AND bio-5'-AMP-dependent transcriptional repressor of the biotin biosynthesis operon"
+        "reaction": "biotin + ATP -> biotinoyl-5'-AMP (held in the active site) -> biotin transferred to a specific lysine"
       },
       "source": {
         "pmid": "22412018",
         "doi": "10.1083/jcb.201112098",
-        "quote": "Biotinylation by BirA is a two-step process. The first of these combines biotin and ATP to form biotinoyl-5'-AMP (bioAMP). This activated biotin is held within the BirA active site until it reacts with a specific lysine residue of the BAT sequence in the second step.",
+        "quote": "Biotinylation by BirA is a two-step process. The first of these combines biotin and ATP to form biotinoyl-5′-AMP",
         "quote_source": "primary",
-        "section": "Introduction"
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -185,30 +191,29 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Describes the core catalytic mechanism of BirA, which is essential for understanding how the part functions in biotinylation applications (AviTag, BioID, TurboID) — directly operationally relevant to anyone designing with this enzyme.",
-      "last_checked": "2026-06-22",
-      "comment": "The two-step reaction and biotinoyl-5'-AMP intermediate formation are fully supported. However, the claim's second component — that bio-5'-AMP is the corepressor of the biotin operon — is NOT addressed in the Roux 2012 paper. The paper notes BirA's repressor function but does not discuss the mechanistic role of bio-5'-AMP in repression. This claim likely draws on earlier primary literature (Barker & Campbell, or others cited in the part's references), not from Roux 2012."
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "structure",
       "type": "structure",
       "label": "BirA is a three-domain protein: an N-terminal alpha-helical helix-turn-helix DNA-binding domain, a central seven-stranded mixed beta-sheet catalytic/active-site domain, and a C-terminal antiparallel beta-sheet domain.",
       "value": {
-        "n_terminal": "alpha-helical helix-turn-helix DNA-binding domain",
-        "central": "seven-stranded mixed beta-sheet, alpha-helices on one face, solvent-exposed face carries the active site",
-        "c_terminal": "six-stranded antiparallel beta-sheet sandwich",
-        "pdb": "1BIB"
+        "n_terminal": "mostly alpha-helical, helix-turn-helix DNA-binding motif",
+        "central": "seven-stranded mixed beta-sheet with alpha-helices on one face; the other face contains the active site",
+        "c_terminal": "six-stranded antiparallel beta-sheet sandwich"
       },
       "source": {
         "pmid": "1409631",
         "doi": "10.1073/pnas.89.19.9257",
-        "quote": "The structure of BirA is highly asymmetric and consists of three domains. The N-terminal domain is mostly alpha-helical, contains a helix-turn-helix DNA-binding motif... The central domain consists of a seven-stranded mixed beta-sheet with alpha-helices covering one face. The other side of the sheet is largely solvent-exposed and contains the active site. The C-terminal domain comprises a six-stranded, antiparallel beta-sheet sandwich.",
+        "quote": "The structure of BirA is highly asymmetric and consists of three domains. The N-terminal domain is mostly alpha-helical, contains a helix-turn-helix DNA-binding motif, and is loosely connected to the remainder of the molecule. The central domain consists of a seven-stranded mixed beta-sheet with alpha-helices covering one face. The other side of the sheet is largely solvent-exposed and contains the active site. The C-terminal domain comprises a six-stranded, antiparallel beta-sheet sandwich.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -221,29 +226,22 @@
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "Describes operationally relevant domain architecture (DNA-binding vs catalytic domains) useful for understanding BirA variants like BioID/TurboID, but somewhat redundant with the feature note in the part description.",
-      "last_checked": "2026-06-22"
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "host_range",
       "type": "host_range",
-      "label": "BirA biotinylation is highly specific in eukaryotic cells because endogenous biotinylation is restricted to a few carboxylases; this makes the BirA + acceptor-peptide system functional across mammalian and other heterologous hosts.",
+      "label": "In mammalian cells biotinylation is restricted primarily to a few carboxylases, so streptavidin binding that does not depend on the biotin acceptor tag is minimal",
       "value": {
-        "native_host": "Escherichia coli",
-        "validated_hosts": [
-          "mammalian cells",
-          "yeast",
-          "flies (Drosophila)",
-          "worms (C. elegans)",
-          "bacteria"
-        ],
-        "basis": "background biotinylation is minimal in eukaryotes because biotin is a rare modification"
+        "context": "mammalian cells"
       },
       "source": {
         "pmid": "22412018",
         "doi": "10.1083/jcb.201112098",
-        "quote": "Because biotinylation is a rare modification, in mammalian cells it is restricted primarily to only a few carboxylases; BAT-independent binding is minimal.",
+        "quote": "Because biotinylation is a rare modification, in mammalian cells it is restricted primarily to only a few carboxylases (Chapman-Smith and Cronan, 1999); BAT-independent binding is minimal.",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -251,28 +249,28 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Directly addresses a critical selection parameter for BioID/BirA deployment: explains the mechanistic basis for low background biotinylation in eukaryotes (rare natural modification, restricted to carboxylases), which is operationally actionable for anyone choosing this system for proximity labeling in non-E. coli hosts.",
-      "last_checked": "2026-06-22",
-      "comment": "The asserted host list (yeast, Drosophila, C. elegans, bacteria) is NOT validated in this paper—only mammalian cells (HEK293, HeLa) are experimentally tested. The discussion section speculates BioID should work in \"essentially any accessible cell type, mammalian or otherwise\" but provides no experimental evidence for non-mammalian hosts; this is theoretical extrapolation, not empirical validation."
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "application",
       "type": "application",
-      "label": "BirA is the enzyme of the AviTag/BAP site-specific biotinylation system: co-expressed with (or applied to) a fused acceptor peptide, it biotinylates a single lysine, enabling avidin/streptavidin capture, detection, and immobilization.",
+      "label": "BirA biotinylates a 15-residue peptide fused to cell-surface proteins of mammalian cells, while endogenous proteins are not modified; streptavidin conjugates then bind the biotin",
       "value": {
-        "use": "site-specific in vivo or in vitro mono-biotinylation of an acceptor-peptide-tagged protein",
-        "cognate_substrate": "AviTag / biotin acceptor peptide (BAP); 15-aa GLNDIFEAQKIEWHE derived from the 13-residue consensus",
-        "downstream": "avidin/streptavidin affinity capture, detection, immobilization"
+        "use": "site-specific labelling of cell-surface proteins on mammalian cells",
+        "substrate": "15-residue acceptor peptide"
       },
       "source": {
         "pmid": "18323822",
         "doi": "10.1038/nprot.2008.20",
-        "quote": "Cell surface proteins tagged with a 15-amino acid peptide are biotinylated by Escherichia coli biotin ligase (BirA), whereas endogenous proteins are not modified. The biotin group then allows sensitive and stable binding by streptavidin conjugates. This protocol describes the optimal use of BirA and streptavidin for site-specific labeling.",
-        "quote_source": "primary"
+        "quote": "Cell surface proteins tagged with a 15-amino acid peptide are biotinylated by Escherichia coli biotin ligase (BirA), whereas endogenous proteins are not modified. The biotin group then allows sensitive and stable binding by streptavidin conjugates.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -285,25 +283,25 @@
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Specifies the paired use (BirA + AviTag), exact substrate sequence, operational details (in vivo/in vitro), and downstream applications (capture, detection, immobilization)—directly actionable for part selection and use in biotechnology workflows.",
-      "last_checked": "2026-06-22"
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "The R118G mutant (BirA*, used in BioID) is defective in self-association and DNA binding and binds bio-5'-AMP ~100-fold more weakly than wild type, so it prematurely releases reactive bio-5'-AMP and biotinylates neighbouring proteins promiscuously within ~20-30 nm.",
+      "label": "The R118G mutant (BirA*, used in BioID) is defective in self-association and DNA binding and binds bio-5'-AMP ~100-fold more weakly than wild type, so it releases reactive bio-5'-AMP prematurely and biotinylates nearby proteins promiscuously.",
       "value": {
         "mutation": "R118G",
         "name": "BirA* (BioID)",
-        "effect": "promiscuous proximity-dependent biotinylation; ~100-fold reduced bio-5'-AMP affinity; defective self-association and DNA binding",
-        "labeling_radius_nm": "~20-30",
+        "effect": "promiscuous proximity-dependent biotinylation; affinity for bio-5'-AMP two orders of magnitude lower; defective self-association and DNA binding",
         "position_verified": "residue 118 is R in this sequence (1-based)"
       },
       "source": {
         "pmid": "22412018",
         "doi": "10.1083/jcb.201112098",
-        "quote": "One such BirA mutant (R118G, hereafter called BirA*), which is defective in both self-association and DNA binding, displays an affinity for bioAMP two orders of magnitude less than that of the wild-type enzyme... roughly 50% of detected proteins likely reside within ∼20–30 nm of the nearest LaA molecule.",
+        "quote": "This requirement led us to certain BirA mutants that prematurely release the highly reactive yet labile bioAMP [...] One such BirA mutant (R118G, hereafter called BirA*), which is defective in both self-association and DNA binding (Kwon et al., 2000), displays an affinity for bioAMP two orders of magnitude less than that of the wild-type enzyme",
         "quote_source": "primary",
-        "section": "Introduction / Discussion"
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -316,31 +314,30 @@
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Selection-relevant variant with operationally actionable parameters: specifies the ~20-30 nm proximity-labeling radius (critical design specification), quantifies bio-5'-AMP affinity loss (100-fold), and explains functional consequence (promiscuous neighbor biotinylation) that directly guides experimental use of BioID.",
-      "last_checked": "2026-06-22"
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "sequence_variant_turboid",
       "type": "sequence_variant",
-      "label": "TurboID (35 kDa, 15 mutations vs wild-type BirA) and miniTurbo (28 kDa, N-terminal domain aa 1-63 deleted plus 13 mutations) are directed-evolution variants that catalyse proximity labeling far faster than BioID, enabling 10-minute biotin labeling in cells and organisms.",
+      "label": "TurboID (35 kDa) and miniTurbo (28 kDa, N-terminal domain deleted) are directed-evolution variants of BirA that label nearby proteins much faster than BioID, in 10 minutes in cells.",
       "value": {
         "TurboID": {
-          "size_kDa": 35,
-          "mutations_vs_WT": 15
+          "size_kDa": 35
         },
         "miniTurbo": {
           "size_kDa": 28,
-          "n_terminal_deletion": "aa 1-63",
-          "mutations_vs_WT": 13
+          "n_terminal_deletion": "aa 1-63"
         },
-        "labeling_time": "~10 minutes",
+        "labeling_time": "10 minutes in cells",
         "engineering": "yeast display-based directed evolution"
       },
       "source": {
         "pmid": "30125270",
         "doi": "10.1038/nbt.4201",
-        "quote": "Our engineering efforts yielded two promiscuous ligases: 35 kD TurboID, with 15 mutations relative to wild-type BirA; and 28 kD miniTurbo, with N-terminal domain deleted and 13 mutations relative to wild-type BirA... enable 10-minute PL in cells with non-toxic and easily deliverable biotin.",
+        "quote": "We used yeast display-based directed evolution to engineer two promiscuous mutants of biotin ligase, TurboID and miniTurbo, which catalyze PL with much greater efficiency than BioID or BioID2, and enable 10-min PL in cells with non-toxic and easily deliverable biotin. [...] 35 kD TurboID, with 15 mutations relative to wild-type BirA; and 28 kD miniTurbo, with N-terminal domain deleted",
         "quote_source": "primary",
-        "section": "Abstract / Results"
+        "section": "abstract; results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -348,18 +345,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Provides specific, quantitative parameters (size, mutation count, deletion range, labeling time) that directly inform design choices and help users select between TurboID/miniTurbo variants for experimental applications",
-      "last_checked": "2026-06-22",
-      "comment": "Could not access full primary text to verify exact mutation counts; Addgene plasmid databases (derivative sources of the original work) consistently list 14 TurboID mutations and 12 miniTurbo mutations, not 15 and 13 as claimed."
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "regulation",
       "type": "regulation",
-      "label": "Holo-BirA (with bound bio-5'-AMP) homodimerizes and binds the 40-bp bioO operator palindrome as a corepressor, repressing the biotin biosynthesis operon; bio-5'-AMP availability sets repressor activity.",
+      "label": "BirA with bound bio-5'-AMP, the corepressor, dimerizes, and two molecules bind cooperatively to the 40-bp imperfect palindrome of the biotin operator, repressing the biotin biosynthesis operon.",
       "value": {
         "role": "corepressor-activated transcriptional repressor of the biotin biosynthesis (bio) operon",
         "operator": "bioO (~40 bp palindrome), bound cooperatively by two holo-BirA monomers",
@@ -367,8 +364,9 @@
       },
       "source": {
         "pmid": "10529178",
-        "quote": "Eisenstein & Beckett (1999): the adenylate-bound protein assembles into dimers with an equilibrium constant of 11 microM; site-specific DNA binding and protein dimerization are obligatorily linked in the system. Abbott & Beckett (1993): the BirA-biotin operator (bioO) complex consists of two holo-repressor monomers per operator site; the operator is a 40 base pair imperfect inverted palindrome.",
-        "quote_source": "primary"
+        "quote": "The operator is a 40 base pair imperfect inverted palindrome and two holorepressor monomers bind cooperatively to the two operator half-sites. [...] while the free protein and the biotin complex exhibit no tendency to self-associate, the adenylate-bound protein assembles into dimers with an equilibrium constant of 11 microM.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -381,7 +379,8 @@
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Directly specifies the control logic (repressible regulation), the corepressor molecule (bio-5'-AMP) at physiologically relevant concentrations, the target operator (bioO with precise 40 bp size and binding stoichiometry), and the molecular prerequisite (homodimerization). This is essential operational knowledge for designers selecting or deploying BirA as a regulated transcriptional repressor.",
-      "last_checked": "2026-06-22"
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ],
   "uniprot_features": [
@@ -398,7 +397,7 @@
       "type": "binding",
       "start": 88,
       "end": 91,
-      "label": "Binding site",
+      "label": "Binding site (89-91)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -407,7 +406,7 @@
       "type": "binding",
       "start": 111,
       "end": 112,
-      "label": "Binding site",
+      "label": "Binding site (Q112)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -416,7 +415,7 @@
       "type": "binding",
       "start": 115,
       "end": 118,
-      "label": "Binding site",
+      "label": "Binding site (116-118)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -425,7 +424,7 @@
       "type": "binding",
       "start": 182,
       "end": 183,
-      "label": "Binding site",
+      "label": "Binding site (K183)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"

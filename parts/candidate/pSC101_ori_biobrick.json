@@ -3,7 +3,7 @@
   "slug": "pSC101_ori_biobrick",
   "locus": "pSC101_ori_biobrick",
   "id": "pSC101_ori_biobrick",
-  "description": "The SpeI-free BioBrick form of the pSC101 origin: the native origin with two changes (T22A, A23T) that remove the ACTAGT SpeI site at its bases 20-25.",
+  "description": "Low-copy origin of replication for E. coli, in the form used by the iGEM pSB4 plasmids. Two bases of the natural pSC101 origin are changed to remove a SpeI site. Like the natural origin, it needs the RepA protein.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -62,7 +62,7 @@
           "pSC101 ori (BioBrick form)"
         ],
         "note": [
-          "The SpeI-free BioBrick form of the pSC101 origin: the native origin with two changes (T22A, A23T) that remove the ACTAGT SpeI site at its bases 20-25. The iGEM Registry record of the pSC101 origin (BBa_I50042) describes it as carrying \"mutations introduced to eliminate a SpeI site\" and as \"the origin of replication in pSB4* series plasmids\"; the pSB4A5 backbone carries the same 223 bp. That record calls the origin \"supposed to have low copy number\", and the pSB4A5 record gives the plasmid's copy number as ~10-12 (citing Lutz & Bujard 1997). Copy-number mutations of pSC101 map in the rep101 gene, not in the origin (Armstrong et al. 1984); no source checked here ties a copy-number phenotype to these two bases, and none ties a temperature sensitivity to any form of this origin."
+          "T22A and A23T remove the ACTAGT SpeI site at bases 20-25 of the native origin. The iGEM Registry record of the pSC101 origin (BBa_I50042) describes it as carrying \"mutations introduced to eliminate a SpeI site\" and as \"the origin of replication in pSB4* series plasmids\"; the pSB4A5 backbone carries the same 223 bp. That record calls the origin \"supposed to have low copy number\", and the pSB4A5 record gives the plasmid's copy number as ~10-12 (citing Lutz & Bujard 1997). Copy-number mutations of pSC101 map in the rep101 gene, not in the origin (Armstrong et al. 1984); no source checked here ties a copy-number phenotype to these two bases, and none ties a temperature sensitivity to any form of this origin."
         ],
         "db_xref": [
           "SO:0000296"
@@ -194,6 +194,23 @@
           "[3]"
         ]
       }
+    },
+    {
+      "type": "misc_feature",
+      "start": 21,
+      "end": 23,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "t22a, a23t"
+        ],
+        "parent": [
+          "pSC101 ori (SpeI-free BioBrick form)"
+        ],
+        "note": [
+          "AT here, TA in pSC101 ori."
+        ]
+      }
     }
   ],
   "hosts": [
@@ -206,26 +223,32 @@
     {
       "id": "copy_number",
       "type": "copy_number",
-      "label": "Low-copy origin; RepA/iteron-controlled replication.",
+      "label": "The pSC101 origin is low-copy: with wild-type RepA, replication is limited to roughly 5 copies per cell.",
       "value": {
         "copy_number": "low",
+        "copies_per_cell": 5,
         "control": "RepA / iterons"
       },
       "ontology": {},
       "source": {
-        "pmid": "8376344",
-        "quote": "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101.",
-        "quote_source": "catalog-doc"
+        "pmid": "29371642",
+        "quote": "This “handcuffing” process acts as an effective negative control to limit replication of pSC101 to roughly ~5 copies/cell. ... pSC101 is a narrow host range, low-copy plasmid commonly used for genetically manipulating Escherichia coli.",
+        "quote_source": "primary",
+        "section": "introduction; abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "pSC101_ori.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what a replicon is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

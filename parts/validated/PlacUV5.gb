@@ -1,7 +1,7 @@
 LOCUS       PlacUV5                   30 bp    DNA              UNK 01-JAN-1980
-DEFINITION  PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a
-            point-mutant derivative of the natural E. coli lac promoter carrying
-            the catabolite-insensitive, promoter-up UV5 allele..
+DEFINITION  Mutant lac promoter from E. coli that works without CAP, the
+            activator the natural one relies on. This is only the core: without
+            a lac operator next to it, LacI and IPTG have no effect..
 ACCESSION   PlacUV5
 VERSION     PlacUV5
 KEYWORDS    .
@@ -28,6 +28,27 @@ REFERENCE   3
   JOURNAL   BMC Mol Biol. 2009;10:34
    PUBMED   19389224
   REMARK    doi:10.1186/1471-2199-10-34
+REFERENCE   4
+  AUTHORS   Rockwell P, Gottesman ME
+  TITLE     An Escherichia coli rpoB mutation that inhibits transcription of
+            catabolite-sensitive operons.
+  JOURNAL   J Mol Biol. 1991;222(2):189-96
+   PUBMED   1660071
+  REMARK    doi:10.1016/0022-2836(91)90205-k
+REFERENCE   5
+  AUTHORS   Maizels NM
+  TITLE     The nucleotide sequence of the lactose messenger ribonucleic acid
+            transcribed from the UV5 promoter mutant of Escherichia coli.
+  JOURNAL   Proc Natl Acad Sci U S A. 1973;70(12):3585-9
+   PUBMED   4587256
+  REMARK    doi:10.1073/pnas.70.12.3585
+REFERENCE   6
+  AUTHORS   Amann E, Brosius J, Ptashne M
+  TITLE     Vectors bearing a hybrid trp-lac promoter useful for regulated
+            expression of cloned genes in Escherichia coli.
+  JOURNAL   Gene. 1983;25(2-3):167-78
+   PUBMED   6363212
+  REMARK    doi:10.1016/0378-1119(83)90222-6
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/PlacUV5
             Catalog status: validated, sourced
@@ -37,13 +58,11 @@ FEATURES             Location/Qualifiers
                      /synonym="PlacUV5"
                      /synonym="lacUV5 promoter"
                      /synonym="lacUV5"
-                     /note="PlacUV5 — the 30 bp core lacUV5 promoter (-35
-                     through -10), a point-mutant derivative of the natural E.
-                     coli lac promoter carrying the catabolite-insensitive,
-                     promoter-up UV5 allele."
+                     /note="Core lacUV5 promoter, from -35 through -10;
+                     transcribed without CAP or cAMP. No lac operator is
+                     included."
                      /db_xref="SO:0000167"
                      /db_xref="GenBank:FJ347161"
-                     /regulated_by="LacI"
                      /variant_of="Plac"
                      /citation=[3]
      regulatory      1..6
@@ -59,9 +78,13 @@ FEATURES             Location/Qualifiers
                      /regulatory_class="minus_10_signal"
                      /note="lacUV5 -10 box, the perfect sigma70 consensus
                      TATAAT."
-                     /citation=[2]
                      /citation=[1]
                      /db_xref="SO:0000175"
+     misc_feature    28..29
+                     /label="g28a, t29a"
+                     /parent="PlacUV5"
+                     /note="AA here, GT in Plac."
+                     /db_xref="SO:0000110"
 ORIGIN
         1 tttacacttt atgcttccgg ctcgtataat
 //

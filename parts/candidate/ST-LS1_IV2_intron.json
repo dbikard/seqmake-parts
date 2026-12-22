@@ -3,7 +3,7 @@
   "slug": "ST-LS1_IV2_intron",
   "locus": "ST-LS1_IV2_intro",
   "id": "ST-LS1_IV2_intro",
-  "description": "IV2: the 189 bp second intron of the potato ST-LS1 gene in the portable form Vancanneyt et al. 1990 put into the GUS gene; it is spliced in plant cells but not in Agrobacterium, so a reporter or marker that carries it is expressed only after transfer to the plant.",
+  "description": "Potato intron placed inside a reporter or marker gene so that plant cells can express the gene but Agrobacterium cannot. The bacterium has no way to splice it out, so GUS activity shows that the gene has reached the plant and does not come from leftover bacteria.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -40,7 +40,7 @@
           "GenBank:X84105"
         ],
         "note": [
-          "IV2: the 189 bp second intron of the potato ST-LS1 gene in the portable form Vancanneyt et al. 1990 put into the GUS gene; it is spliced in plant cells but not in Agrobacterium, so a reporter or marker that carries it is expressed only after transfer to the plant. The intron in the potato gene (X04753) matches its internal 181 bp with three substitutions near the 3' splice site; the portable form's ends differ from the native ones."
+          "Second intron of the potato ST-LS1 gene in the portable form Vancanneyt et al. 1990 put into the GUS gene. The intron in the potato gene (X04753) matches its internal 181 bp with three substitutions near the 3' splice site; the portable form's ends differ from the native ones."
         ],
         "citation": [
           "[1]"
@@ -60,26 +60,31 @@
     {
       "id": "splicing",
       "type": "mechanism",
-      "label": "The portable ST-LS1 intron is spliced efficiently in transgenic plants; Agrobacterium carrying the intron-GUS gene shows no GUS activity",
+      "label": "Placed in the GUS gene, the intron is spliced efficiently in transgenic plants; no GUS activity is detected in Agrobacterium carrying the gene, because prokaryotes lack a splicing apparatus.",
       "value": {
-        "mechanism": "plant-specific splicing; no expression in prokaryotes"
+        "mechanism": "spliced in transgenic plants; no GUS activity in Agrobacterium"
       },
       "confidence": "high",
       "source": {
         "pmid": "2325623",
         "doi": "10.1007/BF00260489",
-        "section": "Abstract",
-        "quote": "In transgenic plants containing this chimaeric gene the intron is spliced efficiently, giving rise to GUS enzymatic activity. Mapping of the splice junction indicates the exact removal of the intron. No GUS activity is detected in agrobacteria containing this construct due to the lack of a eukaryotic splicing apparatus in prokaryotes.",
-        "quote_source": "primary"
+        "quote": "In transgenic plants containing this chimaeric gene the intron is spliced efficiently, giving rise to GUS enzymatic activity. ... No GUS activity is detected in agrobacteria containing this construct due to the lack of a eukaryotic splicing apparatus in prokaryotes.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "annotate-part",
         "date": "2026-12-10"
-      }
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to use the intron in plant reporters",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "supersedes": null
     }
   ]
 }

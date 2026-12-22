@@ -1,46 +1,24 @@
 # PCymRC
 
-CymR-repressible synthetic promoter: a σ70 core (−35/−10) flanked by two cumate
-operators (CuO). When no inducer is present, the CymR repressor occupies the
-operators and blocks RNA polymerase; the small molecule p-cumate binds CymR and
-lowers its operator affinity, de-repressing transcription.
+CymR-repressible synthetic promoter with two cumate operators (CuO), one overlapping the −35 and one just after the +1. CymR represses it; p-cumate relieves the repression.
 
 ## Origin
 
-The cumate regulatory module comes from the *cym*/*cmt* operons of *Pseudomonas
-putida* F1, where the repressor CymR controls genes for p-cymene/p-cumate catabolism
-and is induced by p-cumate but not p-cymene (Eaton 1997). PCymRC is a synthetic
-promoter built on that module — a σ70 core carrying two CymR operator sites, one over
-the −35 and one over the transcription start — characterized as one of a panel of
-small-molecule sensors optimized for *Escherichia coli* (Meyer 2018). The 90-bp
-sequence here is taken from that work (GenBank MH101728,
-the pAJM.657 deposit), with the two operators, −35, −10 and +1 following the deposited
-annotation.
+CymR is the repressor of the *cym* and *cmt* operons of *Pseudomonas putida* F1, which encode the breakdown of p-cymene and p-cumate. p-Cumate induces these operons; p-cymene does not ([PMID 9150211](https://pubmed.ncbi.nlm.nih.gov/9150211/)). PCymRC is the promoter of the cumate sensor in the *Escherichia coli* "Marionette" set of 12 small-molecule sensors ([PMID 30478458](https://pubmed.ncbi.nlm.nih.gov/30478458/), [PMID 42262082](https://pubmed.ncbi.nlm.nih.gov/42262082/)). Its sequence is that of plasmid pAJM.657 (GenBank MH101728).
 
 ## Properties
 
-- **Regulation:** repressed by CymR; **induced (de-repressed) by p-cumate**
-  (p-isopropylbenzoate).
-- **Architecture:** two cumate operators (CuO, the 26-bp inverted repeat of the *cmt*
-  operon; the deposit marks 32 bp each) flank a σ70 core; the upstream operator overlaps
-  the −35 and the downstream one starts just after the +1, so repressor binding
-  occludes initiation.
-- **Dynamic range:** the sensor panel it belongs to was engineered for >100-fold
-  induction with low background; a PCymRC-specific value is not broken out in the
-  source.
-- **Host:** characterized in *E. coli*.
+- **−35** `TTGTAT` and **−10** `TATAAT`, 17 bp apart; the −10 matches the sigma-70 consensus.
+- **Operators:** two identical 26-bp copies of CuO. The first covers four bases of the −35; the second starts one base after the +1 annotated in MH101728.
+- **Induction:** the 12 sensors of the set are reported to give more than 100-fold induction ([PMID 30478458](https://pubmed.ncbi.nlm.nih.gov/30478458/)).
+- **Hosts:** *E. coli* ([PMID 30478458](https://pubmed.ncbi.nlm.nih.gov/30478458/)) and *Burkholderia cenocepacia* ([PMID 42262082](https://pubmed.ncbi.nlm.nih.gov/42262082/)).
 
 ## Use
 
-Pair PCymRC with its cognate repressor CymR to place a gene under p-cumate control —
-an orthogonal chemical input that combines with other inducible systems for
-independent, multiplexed regulation. Induce with p-cumate.
+Supply CymR and induce with p-cumate. The choice of repressor matters: in *B. cenocepacia* and *E. coli*, the evolved CymR-AM gave higher basal expression with PCymRC than a version of it with two residues changed back to those of CymR ([PMID 42262082](https://pubmed.ncbi.nlm.nih.gov/42262082/)).
 
 ## References
 
-1. Meyer AJ, Segall-Shapiro TH, Glassey E, Zhang J, Voigt CA. *Escherichia coli
-   "Marionette" strains with 12 highly optimized small-molecule sensors.* Nat Chem
-   Biol 15(2):196–204 (2018). doi:10.1038/s41589-018-0168-3
-2. Eaton RW. *p-Cymene catabolic pathway in Pseudomonas putida F1: cloning and
-   characterization of DNA encoding conversion of p-cymene to p-cumate.* J Bacteriol
-   179(10):3171–3180 (1997). doi:10.1128/jb.179.10.3171-3180.1997
+- [PMID 30478458](https://pubmed.ncbi.nlm.nih.gov/30478458/) — Meyer AJ, Segall-Shapiro TH, Glassey E, Zhang J, Voigt CA. *Escherichia coli "Marionette" strains with 12 highly optimized small-molecule sensors.* Nat Chem Biol 2019;15(2):196–204.
+- [PMID 9150211](https://pubmed.ncbi.nlm.nih.gov/9150211/) — Eaton RW. *p-Cymene catabolic pathway in Pseudomonas putida F1: cloning and characterization of DNA encoding conversion of p-cymene to p-cumate.* J Bacteriol 1997;179(10):3171–3180.
+- [PMID 42262082](https://pubmed.ncbi.nlm.nih.gov/42262082/) — Tahir H, Karlic KI, Mwiti G, Scott NE. *Optimized cumate toolkit for tunable protein expression during in vitro and in vivo studies of Burkholderia cenocepacia.* Appl Environ Microbiol 2026;92(7):e0053226.

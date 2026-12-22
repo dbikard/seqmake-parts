@@ -3,7 +3,7 @@
   "slug": "VSVG_tag",
   "locus": "VSVG_tag",
   "id": "VSVG_tag",
-  "description": "VSVG_tag — 11-aa epitope tag (YTDIEMNRLGK) from the cytoplasmic tail of Vesicular stomatitis Indiana virus glycoprotein; detected by the P5D4 monoclonal antibody for immunodetection, immunoprecipitation, and affinity purification.",
+  "description": "Epitope tag from the tail of the vesicular stomatitis virus glycoprotein (VSV-G), recognised by the antibody P5D4. It is only a short piece, not the whole envelope protein used to package lentiviral vectors.",
   "molecule_type": "protein",
   "locus_annotations": {
     "topology": "linear"
@@ -64,7 +64,7 @@
           "YTDIEMNRLGK"
         ],
         "note": [
-          "11-aa epitope tag YTDIEMNRLGK, derived from the cytoplasmic tail (C-terminal residues 501–511) of Vesicular stomatitis Indiana virus glycoprotein (VSV-G). Recognised by the P5D4 monoclonal antibody, widely used for protein detection, immunoprecipitation, and affinity purification. The tag acts as a single binding epitope with no functional sub-elements."
+          "11-aa epitope tag YTDIEMNRLGK, derived from the cytoplasmic tail (C-terminal residues 501–511) of Vesicular stomatitis Indiana virus glycoprotein (VSV-G). Contains the epitope of the P5D4 monoclonal antibody, which includes the last five residues."
         ],
         "citation": [
           "[1]",
@@ -91,53 +91,21 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "The VSVG tag (YTDIEMNRLGK) is recognised by the P5D4 monoclonal antibody raised against the cytoplasmic domain of VSV-G, enabling immunodetection (Western blot, immunofluorescence, immunoprecipitation) and affinity purification of fusion proteins.",
-      "value": {
-        "mechanism": "epitope tag — P5D4 monoclonal antibody recognition",
-        "antibody": "P5D4",
-        "epitope": "YTDIEMNRLGK (VSV-G aa 501–511)",
-        "applications": [
-          "Western blot",
-          "immunofluorescence",
-          "immunoprecipitation",
-          "affinity purification"
-        ]
-      },
-      "source": {
-        "pmid": "3013626",
-        "doi": "10.1002/j.1460-2075.1986.tb04306.x",
-        "quote": "Microinjected antibodies against the cytoplasmic domain of vesicular stomatitis virus glycoprotein block its transport to the cell surface",
-        "quote_source": "primary",
-        "section": "Title/Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
       "id": "epitope_mapping",
-      "type": "mechanism",
-      "label": "The P5D4 monoclonal antibody was raised against the 15 C-terminal residues of VSV-G (aa 497–511) and its epitope maps to the five carboxy-terminal amino acids; the 11-aa YTDIEMNRLGK tag contains this minimal epitope.",
+      "type": "antibody_recognition",
+      "label": "P5D4, raised against the 15 C-terminal residues of VSV-G (497-511), binds an epitope that contains the last five of them; these are also the last five residues of this tag",
       "value": {
         "antibody": "P5D4",
-        "immunogen": "15 C-terminal residues of VSV-G (aa 497–511)",
-        "minimal_epitope": "five carboxy-terminal amino acids",
-        "tag_residues": "aa 501–511 of VSV-G"
+        "immunogen": "15 C-terminal residues of VSV-G (497-511)",
+        "epitope": "contains the five C-terminal residues (NRLGK)",
+        "tag_residues": "501-511 of VSV-G"
       },
       "source": {
         "pmid": "3013626",
         "doi": "10.1002/j.1460-2075.1986.tb04306.x",
-        "quote": "generation of P5D4 monoclonal antibody against the 15 C-terminal residues (497-511) of VSV-G and maps the P5D4 epitope to the five carboxy-terminal amino acids",
+        "quote": "Polyclonal and monoclonal antibodies were raised against a synthetic peptide containing the 15 carboxy-terminal amino acids (497-511) of vesicular stomatitis virus glycoprotein (VSV-G). [...] the monoclonal antibody (P5D4) reacted with one epitope containing the five carboxy-terminal amino acids.",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -145,81 +113,60 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "shows which end of the tag must stay intact",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "The VSVG tag has been validated for protein tagging in multiple hosts including mammalian cells and Saccharomyces cerevisiae, with utility in in vivo CNS gene transfer contexts.",
+      "id": "cytoplasmic_tail_origin__v2",
+      "type": "origin",
+      "label": "The tag is residues 501-511, the C-terminal end of the VSV-G precursor, in its cytoplasmic tail (489-511)",
       "value": {
-        "host_range": "broad",
-        "confirmed_hosts": [
-          "mammalian cells",
-          "Saccharomyces cerevisiae",
-          "rat CNS neurons (in vivo)"
-        ]
-      },
-      "source": {
-        "pmid": "19243080",
-        "doi": "10.1002/yea.1658",
-        "quote": "Small epitope-linker modules for PCR-based C-terminal tagging in Saccharomyces cerevisiae",
-        "quote_source": "primary",
-        "section": "Title"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "cytoplasmic_tail_origin",
-      "type": "mechanism",
-      "label": "The VSVG tag sequence is derived from the cytoplasmic tail of VSV-G, a region required for Golgi-to-plasma-membrane transport; when used as a short peptide tag it does not confer transmembrane anchoring.",
-      "value": {
-        "origin": "cytoplasmic tail of VSV-G glycoprotein (Indiana strain, San Juan)",
+        "origin": "cytoplasmic tail of VSV-G (Indiana strain, San Juan)",
         "uniprot": "P03522",
-        "residues": "501–511 of 511 aa",
-        "note": "As a free peptide tag it lacks the adjacent transmembrane domain and therefore does not anchor proteins to membranes."
+        "residues": "501-511 of 511 (precursor)"
       },
       "source": {
-        "pmid": "6352053",
-        "doi": "10.1016/0092-8674(83)90384-7",
-        "quote": "Altered cytoplasmic domains affect intracellular transport of the vesicular stomatitis virus glycoprotein",
+        "url": "https://rest.uniprot.org/uniprotkb/P03522.txt",
+        "quote": "TOPO_DOM 489..511 /note=\"Intravirion\"",
         "quote_source": "primary",
-        "section": "Title"
+        "section": "record"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "provenance; the native role does not affect use as a tag",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
-      "id": "antibody_cross_reactivity",
-      "type": "mechanism",
-      "label": "The P5D4 antibody specifically recognises VSVind.G (Indiana serotype) cytoplasmic tail; reactivity against G proteins from other vesiculovirus serotypes varies, confirming the YTDIEMNRLGK epitope as Indiana-serotype-specific.",
+      "id": "antibody_cross_reactivity__v2",
+      "type": "antibody_recognition",
+      "label": "The P5D4 antibody is not specific to the Indiana serotype: besides VSV Indiana G it also recognizes the intracellular domain of Cocal virus G.",
       "value": {
         "antibody": "P5D4",
-        "specificity": "VSVind.G (Indiana serotype) cytoplasmic tail",
-        "cross_reactivity": "variable across other vesiculovirus G proteins"
+        "recognises": [
+          "VSV Indiana G",
+          "Cocal virus G (intracellular domain)"
+        ]
       },
       "source": {
         "pmid": "30232190",
         "doi": "10.1128/JVI.00900-18",
-        "quote": "Characterizes monoclonal antibodies against VSVind.G and maps their epitopes; confirms P5D4 recognises the YTDIEMNRLGK (aa 501-511) epitope in the cytoplasmic tail",
+        "quote": "Furthermore, their relative expression levels were monitored by intracellular P5D4, which also recognizes the intracellular domain of COCV.G.",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -227,39 +174,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "yeast_pcr_tagging",
-      "type": "mechanism",
-      "label": "The VSVG tag is validated as one of 10 short epitope tags for PCR-based C-terminal protein tagging in S. cerevisiae, compatible with Western blot detection and affinity purification.",
-      "value": {
-        "application": "PCR-based C-terminal tagging",
-        "organism": "Saccharomyces cerevisiae",
-        "detection_methods": [
-          "Western blot",
-          "affinity purification"
-        ],
-        "tag_set": "one of 10 validated short epitope tags"
-      },
-      "source": {
-        "pmid": "19243080",
-        "doi": "10.1002/yea.1658",
-        "quote": "demonstrates VSV-G tag as one of 10 validated short epitope tags for PCR-based C-terminal protein tagging in yeast; validates its use in WB and affinity purification",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "cross-reactivity matters when other G proteins are present",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

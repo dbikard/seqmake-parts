@@ -31,13 +31,12 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from env import load_env, ncbi_params  # noqa: E402
+from env import http_headers, load_env, ncbi_params  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".source-cache"          # git-ignored; a polite local record store
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-HEADERS = {"User-Agent": "seqmake-parts/1.0 (+https://github.com/dbikard/seqmake-parts)"}
-TOOL = "seqmake-parts"
+HEADERS = http_headers()
 
 # Accessions as they appear in a provenance string or a db_xref.
 NUC = re.compile(r"\b(?:[A-Z]{1}\d{5}|[A-Z]{2}\d{6}|[A-Z]{2}_\d{6,9}|[A-Z]{4}\d{8})(?:\.\d+)?\b")
@@ -217,6 +216,11 @@ def verify(data: dict) -> tuple[str, str]:
                 return "ok", f"{acc} contains the {len(seq)} aa"
             if set(rec) <= set("ACGTUN") and any(seq in t for t in _frames(rec)):
                 return "ok", f"{acc} encodes the {len(seq)} aa"
+            # a gene over base 1 of a circular record, which the source text gives as a join
+            said = str((data.get("provenance") or {}).get("sequence_source") or "")
+            if set(rec) <= set("ACGTUN") and re.search(re.escape(acc) + r"[^;]*join\(", said) \
+                    and any(seq in t for t in _frames(rec + rec[:3 * len(seq)])):
+                return "ok", f"{acc} encodes the {len(seq)} aa, over base 1 of the circular record"
         else:
             circ = rec + rec[:len(seq)]
             fwd, rev = seq in circ, _rc(seq) in circ

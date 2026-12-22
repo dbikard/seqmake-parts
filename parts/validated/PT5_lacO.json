@@ -3,7 +3,7 @@
   "slug": "PT5_lacO",
   "locus": "PT5_lacO",
   "id": "PT5_lacO",
-  "description": "PT5/lacO is the bacteriophage-T5 sigma-70 promoter flanked by two lac operators, giving lacI-repressible, IPTG-inducible transcription (the pQE/Bujard expression module).",
+  "description": "The IPTG-inducible promoter of the pQE protein expression vectors. It comes from phage T5 but is read by E. coli's own RNA polymerase, so no T7 strain is needed. LacI, bound to its two lac operators, keeps it off until IPTG is added.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -52,6 +52,13 @@
       "journal": "Nucleic Acids Res. 1998;26(21):5007-8",
       "pubmed_id": "9776767",
       "comment": "doi:10.1093/nar/26.21.5007"
+    },
+    {
+      "authors": "Lanzer M, Bujard H",
+      "title": "Promoters largely determine the efficiency of repressor action.",
+      "journal": "Proc Natl Acad Sci U S A. 1988;85(23):8973-7",
+      "pubmed_id": "3057497",
+      "comment": "doi:10.1073/pnas.85.23.8973"
     }
   ],
   "features": [
@@ -71,7 +78,7 @@
           "T5 lac operator promoter"
         ],
         "note": [
-          "PT5/lacO is the bacteriophage-T5 sigma-70 promoter flanked by two lac operators, giving lacI-repressible, IPTG-inducible transcription (the pQE/Bujard expression module)."
+          "Phage T5 sigma-70 promoter with two lac operators, one in the -35/-10 spacer and one just after the -10."
         ],
         "citation": [
           "[1]",
@@ -151,7 +158,7 @@
           "PT5/lacO"
         ],
         "note": [
-          "lac operator O1 (catalog part lacO) with a1c and a2t at its outer bases, filling the -35/-10 spacer; the 17 bp core is intact."
+          "lac operator O1 (catalog part lacO) with a1c and a2t at its outer bases, filling the -35/-10 spacer and overlapping the last 3 bases of the -35 and the first base of the -10; the 17 bp core is intact."
         ],
         "citation": [
           "[3]",
@@ -176,7 +183,7 @@
           "PT5/lacO"
         ],
         "note": [
-          "lac operator O1, as the catalog part lacO (21 bp), 3' of the transcription start."
+          "lac operator O1, as the catalog part lacO (21 bp), starting 6 bp after the -10."
         ],
         "citation": [
           "[3]",
@@ -199,7 +206,7 @@
     {
       "id": "regulation",
       "type": "regulation",
-      "label": "LacI-repressible / IPTG-inducible (phage T5 promoter flanked by two lac operators).",
+      "label": "LacI represses the promoter and IPTG induces it, as with the T5 promoter with two lac operators of pQE30-type expression vectors.",
       "value": {
         "regulation": "inducible",
         "inducer": "IPTG",
@@ -207,19 +214,24 @@
       },
       "ontology": {},
       "source": {
-        "pmid": "2828874",
-        "quote": "PT5/lacO is the bacteriophage-T5 sigma-70 promoter flanked by two lac operators, giving lacI-repressible, IPTG-inducible transcription (the pQE/Bujard expression module).",
-        "quote_source": "catalog-doc"
+        "pmid": "19171063",
+        "quote": "a plasmid expression system with well established components, closely analogous to the widely employed pQE30 backbone (a commercial vector from Qiagen). It consists of the strong inducible T5 promoter under control of two lac-operator [...] In the presence of sufficient LacI, this system is extremely well repressed [...] number, clone number induced with IPTG",
+        "quote_source": "primary",
+        "section": "results"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "PT5_lacO.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "inducer and repressor set how it is used",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ]
 }

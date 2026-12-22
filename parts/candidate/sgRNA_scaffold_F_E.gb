@@ -1,9 +1,8 @@
 LOCUS       sgRNA_scaffold_F          86 bp    DNA     linear   UNK 01-JAN-1980
-DEFINITION  The SpCas9 sgRNA scaffold with the flip and extension (F+E) of Chen
-            et al. 2013: an A-U pair in the repeat:anti-repeat stem flipped to
-            remove a run of four T (a Pol III terminator) and the stem extended
-            by 5 bp; Chen et al. used it to image genomic loci with dCas9 in
-            living cells..
+DEFINITION  Modified guide RNA scaffold for S. pyogenes Cas9, first used to
+            image genomic sites in living cells with dCas9. It removes a run of
+            four T that can end transcription from promoters such as U6, and
+            lengthens one of the RNA's stems..
 ACCESSION   sgRNA_scaffold_F
 VERSION     sgRNA_scaffold_F
 KEYWORDS    .
@@ -27,16 +26,34 @@ FEATURES             Location/Qualifiers
                      /synonym="sgRNA (F+E)"
                      /synonym="optimized sgRNA scaffold"
                      /synonym="flip and extension sgRNA scaffold"
-                     /note="The SpCas9 sgRNA scaffold with the flip and
-                     extension (F+E) of Chen et al. 2013: an A-U pair in the
-                     repeat:anti-repeat stem flipped to remove a run of four T
-                     (a Pol III terminator) and the stem extended by 5 bp; Chen
-                     et al. used it to image genomic loci with dCas9 in living
-                     cells."
+                     /note="Flip and extension (F+E) of Chen et al. 2013: an A-U
+                     pair in the repeat:anti-repeat stem is flipped to remove
+                     the TTTT (a Pol III terminator), and the stem is extended
+                     by 5 bp."
                      /db_xref="SO:0000655"
                      /db_xref="GenBank:MF375491"
                      /citation=[1]
                      /variant_of="sgRNA scaffold"
+     misc_feature    5
+                     /label="t5a"
+                     /parent="sgRNA scaffold (F+E)"
+                     /note="A here, T in sgRNA scaffold."
+                     /db_xref="SO:0000110"
+     misc_feature    13..17
+                     /label="insTGCTG"
+                     /parent="sgRNA scaffold (F+E)"
+                     /note="TGCTG is not in sgRNA scaffold."
+                     /db_xref="SO:0000110"
+     misc_feature    21..25
+                     /label="insACAGC"
+                     /parent="sgRNA scaffold (F+E)"
+                     /note="ACAGC is not in sgRNA scaffold."
+                     /db_xref="SO:0000110"
+     misc_feature    36
+                     /label="a36t"
+                     /parent="sgRNA scaffold (F+E)"
+                     /note="T here, A in sgRNA scaffold."
+                     /db_xref="SO:0000110"
 ORIGIN
         1 gtttaagagc tatgctggaa acagcatagc aagtttaaat aaggctagtc cgttatcaac
        61 ttgaaaaagt ggcaccgagt cggtgc

@@ -1,10 +1,7 @@
 LOCUS       p15A                     546 bp    DNA              UNK 01-JAN-1980
-DEFINITION  The p15A origin: the 546 bp natural ColE1-type replication origin
-            from the RNA II promoter -35 to the RNA-to-DNA transition, whose
-            copy number is controlled by the divergent RNA I / RNA II antisense
-            system. Base 69 is C, as in the p15A, pACYC177 and pACYC184 deposits
-            (V00309 / X06402 / X06403; V00309 base 695 = G) and in the p15A
-            copies of current vectors; the retired p15A_ori record had T there..
+DEFINITION  Origin of replication for E. coli, used in the pACYC plasmids. It is
+            compatible with ColE1-type origins such as those of pBR322 and pUC,
+            so a p15A plasmid can share a cell with one of them..
 ACCESSION   p15A
 VERSION     p15A
 KEYWORDS    .
@@ -38,6 +35,13 @@ REFERENCE   4
   JOURNAL   Gene. 1991;102(1):75-8
    PUBMED   1840539
   REMARK    doi:10.1016/0378-1119(91)90541-i
+REFERENCE   5
+  AUTHORS   Chang AC, Cohen SN
+  TITLE     Construction and characterization of amplifiable multicopy DNA
+            cloning vehicles derived from the P15A cryptic miniplasmid.
+  JOURNAL   J Bacteriol. 1978;134(3):1141-56
+   PUBMED   149110
+  REMARK    doi:10.1128/jb.134.3.1141-1156.1978
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/p15A
             Catalog status: validated, sourced
@@ -49,18 +53,16 @@ FEATURES             Location/Qualifiers
                      /synonym="P15A rep"
                      /synonym="p15A ori (pSU38)"
                      /synonym="p15A origin (pSU38)"
-                     /note="The p15A origin: the 546 bp natural ColE1-type
-                     replication origin from the RNA II promoter -35 to the
-                     RNA-to-DNA transition, whose copy number is controlled by
-                     the divergent RNA I / RNA II antisense system. Base 69 is
-                     C, as in the p15A, pACYC177 and pACYC184 deposits (V00309 /
-                     X06402 / X06403; V00309 base 695 = G) and in the p15A
-                     copies of current vectors; the retired p15A_ori record had
-                     T there."
+                     /note="Natural ColE1-type origin from the RNA II promoter
+                     -35 to the RNA-to-DNA transition; the antisense RNA I
+                     inhibits formation of the RNA II primer. The sequence is
+                     identical in p15A, pACYC177 and pACYC184 (V00309, X06402,
+                     X06403). RNA II is transcribed on the plus strand of the
+                     part."
                      /db_xref="SO:0000296"
                      /db_xref="GenBank:V00309"
                      /db_xref="GenBank:X06403"
-     regulatory      complement(541..546)
+     regulatory      1..6
                      /label="RNA II primer promoter -35"
                      /parent="p15A"
                      /regulatory_class="minus_35_signal"
@@ -68,7 +70,7 @@ FEATURES             Location/Qualifiers
                      /db_xref="SO:0000176"
                      /citation=[1]
                      /citation=[2]
-     regulatory      complement(518..523)
+     regulatory      24..29
                      /label="RNA II primer promoter -10"
                      /parent="p15A"
                      /regulatory_class="minus_10_signal"
@@ -76,24 +78,24 @@ FEATURES             Location/Qualifiers
                      /db_xref="SO:0000175"
                      /citation=[1]
                      /citation=[2]
-     terminator      481..502
+     terminator      complement(45..66)
                      /label="RNA I terminator"
                      /parent="p15A"
-                     /note="Rho-independent terminator on the plus (RNA I)
+                     /note="Rho-independent terminator on the minus (RNA I)
                      strand: GC-rich inverted repeat (CCGCCCTGCAAGGCGG) forming
                      a stem-loop, followed by a poly-T/poly-U tract (TTT..."
                      /db_xref="SO:0000141"
                      /citation=[2]
                      /citation=[1]
 ORIGIN
-        1 tttccatagg ctccgccccc ctgacaagca tcacgaaatc tgacgctcaa atcagtggtg
-       61 gcgaaacccg acaggactat aaagatacca ggcgtttccc cctggcggct ccctcgtgcg
-      121 ctctcctgtt cctgcctttc ggtttaccgg tgtcattccg ctgttatggc cgcgtttgtc
-      181 tcattccacg cctgacactc agttccgggt aggcagttcg ctccaagctg gactgtatgc
-      241 acgaaccccc cgttcagtcc gaccgctgcg ccttatccgg taactatcgt cttgagtcca
-      301 acccggaaag acatgcaaaa gcaccactgg cagcagccac tggtaattga tttagaggag
-      361 ttagtcttga agtcatgcgc cggttaaggc taaactgaaa ggacaagttt tggtgactgc
-      421 gctcctccaa gccagttacc tcggttcaaa gagttggtag ctcagagaac cttcgaaaaa
-      481 ccgccctgca aggcggtttt ttcgttttca gagcaagaga ttacgcgcag accaaaacga
-      541 tctcaa
+        1 ttgagatcgt tttggtctgc gcgtaatctc ttgctctgaa aacgaaaaaa ccgccttgca
+       61 gggcggtttt tcgaaggttc tctgagctac caactctttg aaccgaggta actggcttgg
+      121 aggagcgcag tcaccaaaac ttgtcctttc agtttagcct taaccggcgc atgacttcaa
+      181 gactaactcc tctaaatcaa ttaccagtgg ctgctgccag tggtgctttt gcatgtcttt
+      241 ccgggttgga ctcaagacga tagttaccgg ataaggcgca gcggtcggac tgaacggggg
+      301 gttcgtgcat acagtccagc ttggagcgaa ctgcctaccc ggaactgagt gtcaggcgtg
+      361 gaatgagaca aacgcggcca taacagcgga atgacaccgg taaaccgaaa ggcaggaaca
+      421 ggagagcgca cgagggagcc gccaggggga aacgcctggt atctttatag tcctgtcggg
+      481 tttcgccacc actgatttga gcgtcagatt tcgtgatgct tgtcaggggg gcggagccta
+      541 tggaaa
 //

@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "slug": "XTEN_linker",
+  "locus": "XTEN_linker",
+  "id": "XTEN_linker",
+  "description": "Linker placed between two fused proteins. Cas9 base editors use it between the deaminase and Cas9. It is based on XTEN, a long unstructured polypeptide made to extend the life of protein drugs in blood.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "SGSETPGTSESATPES",
+  "references": [
+    {
+      "authors": "Guilinger JP, Thompson DB, Liu DR",
+      "title": "Fusion of catalytically inactive Cas9 to FokI nuclease improves the specificity of genome modification.",
+      "journal": "Nat Biotechnol. 2014;32(6):577-582",
+      "pubmed_id": "24770324",
+      "comment": "doi:10.1038/nbt.2909"
+    },
+    {
+      "authors": "Komor AC, Kim YB, Packer MS, Zuris JA, Liu DR",
+      "title": "Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage.",
+      "journal": "Nature. 2016;533(7603):420-4",
+      "pubmed_id": "27096365",
+      "comment": "doi:10.1038/nature17946"
+    },
+    {
+      "authors": "Schellenberger V, Wang CW, Geething NC, Spink BJ, Campbell A, To W, Scholle MD, Yin Y, Yao Y, Bogin O, Cleland JL, Silverman J, Stemmer WP",
+      "title": "A recombinant polypeptide extends the in vivo half-life of peptides and proteins in a tunable manner.",
+      "journal": "Nat Biotechnol. 2009;27(12):1186-90",
+      "pubmed_id": "19915550",
+      "comment": "doi:10.1038/nbt.1588"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 16,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "XTEN linker (16 aa)"
+        ],
+        "synonym": [
+          "XTEN linker",
+          "XTEN",
+          "XTEN16",
+          "SGSETPGTSESATPES"
+        ],
+        "note": [
+          "16 residues. Base editors often carry it with two SGGS repeats on each side, as a 32-residue linker."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "GenBank:OM472563"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank OM472563 (vector hyABE8e-SpRY, 2022) 5534..5581, which encodes these 16 aa exactly."
+  },
+  "functional_claims": [
+    {
+      "id": "application",
+      "type": "application",
+      "label": "Between FokI and dCas9, the 16-residue XTEN linker was among those giving the highest activity.",
+      "value": {
+        "fusion": "FokI-dCas9"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24770324",
+        "doi": "10.1038/nbt.2909",
+        "quote": "the highest levels of genomic GFP modification was observed for the proteins with a flexible 18-residue linker (GGS)6 and a 16-residue “XTEN” linker, which was based on a previously reported engineered protein with an open, extended conformation",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "when to choose it",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "base_editor",
+      "type": "application",
+      "label": "Between APOBEC1 and dCas9 it gave efficient deamination within a window of about five nucleotides.",
+      "value": {
+        "fusion": "APOBEC1-dCas9",
+        "window_nt": 5
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "27096365",
+        "doi": "10.1038/nature17946",
+        "quote": "The 16-residue XTEN linker13 offered a promising balance between these two characteristics, with an efficient deamination window of approximately five nt",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why base editors carry it",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

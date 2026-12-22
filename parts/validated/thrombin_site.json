@@ -3,7 +3,7 @@
   "slug": "thrombin_site",
   "locus": "thrombin_site",
   "id": "thrombin_site",
-  "description": "Engineered 6-residue thrombin recognition/cleavage site (LVPRGS) used to proteolytically remove affinity/solubility tags from recombinant fusion proteins; thrombin cleaves after the Arg (LVPR | GS), leaving a Gly-Ser N-terminal scar.",
+  "description": "Cutting site for the protease thrombin, used to remove a tag from a purified protein. Two residues, Gly-Ser, stay on the released protein. Check the product after cutting: thrombin can also cut at other sites in a protein.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -72,7 +72,7 @@
           "LVPRGS"
         ],
         "note": [
-          "Engineered 6-aa thrombin (factor IIa) recognition/cleavage site Leu-Val-Pro-Arg-Gly-Ser. Thrombin hydrolyses the peptide bond after the Arg (LVPR | GS), releasing the downstream protein with an N-terminal Gly-Ser scar. Derived from the natural human factor VIII thrombin site LVPRGF by a Phe->Ser substitution that creates a BamHI (GGATCC) cloning site; the canonical site of the pGEX-2T GST-fusion expression system. Source-verified to U13850.1 misc_feature 918..935 at 100% identity over all 6 residues."
+          "Engineered 6-aa thrombin (factor IIa) recognition/cleavage site Leu-Val-Pro-Arg-Gly-Ser. Thrombin hydrolyses the peptide bond after the Arg (LVPR | GS), releasing the downstream protein with an N-terminal Gly-Ser scar. The thrombin site of the GST fusion vector pGEX-2T (U13850 918-935), where the Gly-Ser codons hold the BamHI site (GGATCC)."
         ],
         "citation": [
           "[1]",
@@ -100,37 +100,8 @@
   },
   "functional_claims": [
     {
-      "id": "function",
-      "type": "function",
-      "label": "LVPRGS is an engineered thrombin (factor IIa) recognition/cleavage site used to proteolytically separate an affinity or solubility tag from a target protein in recombinant fusions",
-      "value": {
-        "function": "protease_cleavage_site",
-        "protease": "thrombin",
-        "ec_number": "3.4.21.5",
-        "design": "engineered_synthetic_peptide",
-        "length_aa": 6,
-        "use": "tag_removal"
-      },
-      "source": {
-        "pmid": "3047011",
-        "doi": "10.1016/0378-1119(88)90005-4",
-        "quote": "Single-step purification of polypeptides expressed in Escherichia coli as fusions with glutathione S-transferase",
-        "quote_source": "primary",
-        "section": "title; thrombin cleavage of the GST-fusion linker"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
       "id": "mechanism",
-      "type": "mechanism",
+      "type": "tag_removal",
       "label": "Thrombin cleaves the LVPRGS site after the Arg residue (LVPR | GS), releasing the downstream protein with an N-terminal Gly-Ser scar",
       "value": {
         "protease": "thrombin",
@@ -142,118 +113,136 @@
       "source": {
         "pmid": "21871965",
         "doi": "10.1016/j.pep.2011.08.005",
-        "quote": "Thrombin cleaves after the Arg of LVPR|GS, leaving Gly-Ser residues on the N-terminus of the released protein",
+        "quote": "The thrombin cleavage site most frequently used in fusion protein substrates (LVPR↓GS) has an interesting history. [...] a Gly-Ser dipeptide in the P1′ and P2′ positions, which would result in the retention of two nonnative residues on the N-terminus of the protein of interest following thrombin digestion",
         "quote_source": "primary",
-        "section": "thrombin recognition site and resulting scar"
+        "section": "thrombin section"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "cut position and scar",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "origin_engineering",
-      "type": "sequence_variant",
-      "label": "LVPRGS was engineered from the natural human factor VIII thrombin cleavage site LVPRGF by a Phe->Ser substitution at P2' that creates a BamHI (GGATCC) restriction site for convenient cloning",
+      "type": "origin",
+      "label": "LVPRGS is the thrombin site of the GST fusion vector pGEX-2T, where the Gly-Ser codons hold the BamHI site (GGATCC)",
       "value": {
-        "parent_site": "LVPRGF",
-        "parent_origin": "human_factor_VIII",
-        "substitution": "F6S",
-        "position": "P2_prime",
-        "rationale": "creates_BamHI_GGATCC_cloning_site"
+        "vector": "pGEX-2T",
+        "record": "GenBank U13850 918-935",
+        "dna": "CTGGTTCCGCGTGGATCC",
+        "bamhi_site": "GGATCC"
       },
       "source": {
-        "pmid": "21871965",
-        "doi": "10.1016/j.pep.2011.08.005",
-        "quote": "The thrombin site LVPRGS is derived from the factor VIII sequence LVPRGF, with the C-terminal Phe replaced by Ser to introduce a BamHI site",
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/U13850",
+        "quote": "misc_feature 918..935 /note=\"encodes thrombin recognition site\"",
         "quote_source": "primary",
-        "section": "overview of thrombin recognition sequence"
+        "section": "record"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "explains the BamHI site in the usual coding sequence",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "extended_specificity",
-      "type": "mechanism",
-      "label": "Thrombin's extended cleavage consensus is P2=Pro (dominant), P1=Arg (obligatory) and a small P1' residue, with P3'=Arg preferred; LVPRGS matches the core P2-Pro/P1-Arg/P1'-small determinants",
+      "type": "recognition_specificity",
+      "label": "Human thrombin prefers Pro at P2, Arg at P1, Ser/Ala/Gly/Thr at P1', a non-acidic residue at P2' and Arg at P3'; LVPRGS matches P2 to P2'",
       "value": {
-        "consensus": "P4-P4'",
         "P2": "Pro",
         "P1": "Arg",
-        "P1_prime": "small_residue",
-        "P3_prime": "Arg_preferred"
+        "P1_prime": [
+          "Ser",
+          "Ala",
+          "Gly",
+          "Thr"
+        ],
+        "P2_prime": "not acidic",
+        "P3_prime": "Arg"
       },
       "source": {
         "pmid": "22384068",
         "doi": "10.1371/journal.pone.0031756",
-        "quote": "The Extended Cleavage Specificity of Human Thrombin",
+        "quote": "The consensus recognition sequence was identified as, P2-Pro, P1-Arg, P1'-Ser/Ala/Gly/Thr, P2'-not acidic and P3'-Arg.",
         "quote_source": "primary",
-        "section": "title; phage-display determination of P4-P4' specificity"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "off_target_caveat",
-      "type": "mechanism",
-      "label": "Thrombin can cleave at cryptic/off-target sites within target proteins, so cleavage products require verification; this is a recognized limitation versus the more specific factor Xa and TEV proteases",
-      "value": {
-        "caveat": "off_target_cleavage",
-        "promiscuity": "higher_than_TEV",
-        "mitigation": "verify_cleavage_products"
-      },
-      "source": {
-        "pmid": "12963335",
-        "doi": "10.1016/s1046-5928(03)00168-2",
-        "quote": "A critical review of the methods for cleavage of fusion proteins with thrombin and factor Xa",
-        "quote_source": "primary",
-        "section": "title; off-target cleavage and verification"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "guides choice of flanking residues",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "lvprc_variant",
       "type": "sequence_variant",
-      "label": "A Gly->Cys variant at P1' (LVPRC) lets thrombin expose an N-terminal cysteine on the released protein, enabling downstream native chemical ligation",
+      "label": "Changing the site from LVPRG to LVPRC lets thrombin release a protein with an N-terminal cysteine, as needed for expressed protein ligation",
       "value": {
         "variant_motif": "LVPRC",
         "substitution": "G5C",
         "position": "P1_prime",
-        "application": "N-terminal_cysteine_for_native_chemical_ligation"
+        "application": "N-terminal cysteine for expressed protein ligation"
       },
       "source": {
         "pmid": "18331839",
         "doi": "10.1016/j.febslet.2008.02.078",
-        "quote": "N-terminal cysteinyl proteins can be prepared using thrombin cleavage",
+        "quote": "The technique requires the formation of a C-terminal alpha-thioester and an N-terminal Cys. [...] Proteins with N-terminal Cys can be obtained by the convenient modification of vectors with the putative thrombin cleavage site LVPRG to LVPRC.",
         "quote_source": "primary",
-        "section": "title; LVPRC variant demonstrated with Csk and Abl kinase domains"
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "gives an N-terminal cysteine for ligation",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "off_target_caveat__v2",
+      "type": "caveat",
+      "label": "Thrombin can also cut at other sites in the protein of interest, so the product should be characterised after cleavage",
+      "value": {
+        "caveat": "off_target_cleavage",
+        "mitigation": "characterise the cleaved protein"
+      },
+      "source": {
+        "pmid": "12963335",
+        "doi": "10.1016/s1046-5928(03)00168-2",
+        "quote": "It is emphasized that while these enzymes are quite specific for cleavage at the inserted cleavage site, proteolysis can frequently occur at other site(s) in the protein of interest. It is necessary to characterize the protein of interest after cleavage from the affinity label",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -261,9 +250,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a failure mode to check for",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

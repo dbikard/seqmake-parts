@@ -1,0 +1,36 @@
+name: Improve a part
+description: Something on a part is wrong, unclear or missing
+title: "[part] "
+labels: ["suggestion"]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Part
+      description: Its name, or the last segment of its page address (…/parts/<slug>/).
+      placeholder: e.g. J23119
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Description, story, sequence, a feature, a name, a reference…
+  - type: textarea
+    id: now
+    attributes:
+      label: What it says now
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What it should say, or what is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How do we know?
+      description: A PMID, a DOI, an accession with coordinates, or a link. "Not sure" is fine; we will look it up.
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out sequences you cannot share.

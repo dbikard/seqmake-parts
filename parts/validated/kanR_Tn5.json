@@ -3,7 +3,7 @@
   "slug": "kanR_Tn5",
   "locus": "kanR_Tn5",
   "id": "kanR_Tn5",
-  "description": "Tn5 aminoglycoside 3'-phosphotransferase type II (APH(3')-II / NPTII), a 264-aa kinase-fold enzyme that confers kanamycin and neomycin resistance by ATP-dependent phosphorylation of the aminoglycos...",
+  "description": "Kanamycin and neomycin resistance gene of transposon Tn5, also known as neo or nptII. It selects bacteria with kanamycin and mammalian cells with G418. This is the original Tn5 enzyme; many vectors carry a version with one amino acid changed, R177S.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -32,11 +32,17 @@
       "comment": "doi:10.1016/s0022-2836(03)00121-9"
     },
     {
-      "authors": "Marcos-Alcalde I, Lopez-Canut V, Tunon I, et al.",
-      "title": "Role of Asp190 in the Phosphorylation of the Antibiotic Kanamycin Catalyzed by the Aminoglycoside Phosphotransferase Enzyme: A Combined QM:QM and MD Study",
-      "journal": "J Phys Chem B",
+      "authors": "Abu-Saleh AAA, Sharma S, Yadav A, Poirier RA",
+      "title": "Role of Asp190 in the Phosphorylation of the Antibiotic Kanamycin Catalyzed by the Aminoglycoside Phosphotransferase Enzyme: A Combined QM:QM and MD Study.",
+      "journal": "J Phys Chem B. 2020;124(17):3494-3504",
       "pubmed_id": "32250119",
       "comment": "doi:10.1021/acs.jpcb.0c01604"
+    },
+    {
+      "authors": "Southern PJ, Berg P",
+      "title": "Transformation of mammalian cells to antibiotic resistance with a bacterial gene under control of the SV40 early region promoter.",
+      "journal": "J Mol Appl Genet. 1982;1(4):327-41",
+      "pubmed_id": "6286831"
     }
   ],
   "features": [
@@ -57,7 +63,7 @@
           "kanR (Tn5)"
         ],
         "note": [
-          "Tn5 aminoglycoside 3'-phosphotransferase type II (APH(3')-II / NPTII), a 264-aa kinase-fold enzyme that confers kanamycin and neomycin resistance by ATP-dependent phosphorylation of the aminoglycos..."
+          "Neomycin phosphotransferase II, APH(3')-II; it inactivates kanamycin and neomycin by phosphorylating them. Arg at residue 177."
         ],
         "db_xref": [
           "SO:0000316",
@@ -84,27 +90,39 @@
   "functional_claims": [
     {
       "id": "function",
-      "type": "function",
-      "label": "Confers kanamycin/neomycin resistance by phosphorylation (APH(3')-II / NPTII).",
+      "type": "selection_marker",
+      "label": "Phosphorylates kanamycin at its 3' position; gives resistance to kanamycin, neomycin, paromomycin, ribostamycin, butirosin and gentamicin B",
       "value": {
         "function": "antibiotic resistance",
-        "resists": "kanamycin / neomycin"
+        "resists": [
+          "kanamycin",
+          "neomycin",
+          "paromomycin",
+          "ribostamycin",
+          "butirosin",
+          "gentamicin B"
+        ]
       },
       "ontology": {},
       "source": {
-        "pmid": "6295884",
-        "quote": "Tn5 aminoglycoside 3'-phosphotransferase type II (APH(3')-II / NPTII), a 264-aa kinase-fold enzyme that confers kanamycin and neomycin resistance by ATP-dependent phosphorylation of the aminoglycos...",
-        "quote_source": "catalog-doc"
+        "url": "https://rest.uniprot.org/uniprotkb/P00552.txt",
+        "quote": "Resistance to kanamycin, neomycin, paromomycin, ribostamycin, butirosin and gentamicin B. [...] Reaction=kanamycin A + ATP = kanamycin 3'-phosphate + ADP + H(+);",
+        "quote_source": "primary",
+        "section": "record"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "kanR_Tn5.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "states the selectable phenotype",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     }
   ],
   "uniprot_features": [
@@ -112,7 +130,7 @@
       "type": "misc_feature",
       "start": 189,
       "end": 190,
-      "label": "Active site: Proton acceptor",
+      "label": "Active site: Proton acceptor (D190)",
       "so_term": "SO:0000110",
       "description": "Proton acceptor",
       "uniprot_type": "Active site"
@@ -121,7 +139,7 @@
       "type": "binding",
       "start": 194,
       "end": 195,
-      "label": "Binding site",
+      "label": "Binding site (N195)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"
@@ -130,7 +148,7 @@
       "type": "binding",
       "start": 207,
       "end": 208,
-      "label": "Binding site",
+      "label": "Binding site (D208)",
       "so_term": "SO:0000409",
       "description": "",
       "uniprot_type": "Binding site"

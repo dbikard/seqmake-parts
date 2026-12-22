@@ -5,6 +5,9 @@ per part), a documented SOP, and Python validation gates — so **any** coding a
 Codex, Cursor, Antigravity, Aider, …) or a human can contribute. CI runs the same gates on every PR,
 whoever authored it. Nothing here requires Claude.
 
+**Correcting one statement, or adding one part? [`FIXING.md`](FIXING.md) is all you need.** The rest of
+this page is for larger work.
+
 ## The contract (what makes a contribution valid)
 
 A part's authored source of truth is `parts/<status>/<slug>.json` (validated by
@@ -40,10 +43,14 @@ python tools/validate_parts.py     # schema + SO coverage + claim model/vocab
 python tools/build_gb.py           # regenerate each part's .gb from its JSON
 python tools/build_catalog.py      # regenerate catalog.json / index.json / llms.txt / downloads
 python tools/check_library.py      # library quality gate: unique names, declared overlaps, sizes
+python tools/check_descriptions.py # descriptions written for a person
 python tools/build_rdf.py          # catalog.ttl / catalog.jsonld
 pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl
 pytest tests/ -q
 ```
+
+(The tests of the annotation page need its engine: `pip install docs/assets/annotate/seqmake_annotate-*.whl`.
+Those that use a browser also need `playwright` and the built site; CI has both.)
 
 (`tools/check_all.py` runs the regenerate-and-gate sequence in one shot.) These are exactly what
 `.github/workflows/validate.yml` runs in CI — pass them locally and your PR passes.
@@ -52,6 +59,7 @@ pytest tests/ -q
 
 - `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand; `--from ACC:start..end[:-]` takes the bases from the deposit and records the span, `--pmid` adds PubMed-built references.
 - `tools/source_finder.py` — independent re-fetch + compare to source-verify a sequence.
+- `tools/verify_references.py` — compare every reference with PubMed or Crossref (title, authors, year); `--write` corrects.
 - `tools/verify_sources.py` — re-fetch each sourced part's cited records and check they contain it.
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
 - `tools/papers.py` — local full-text paper store (`add`/`resolve`/`render`/`coverage`/`request`) for
@@ -64,6 +72,8 @@ pytest tests/ -q
 - `tools/review_text.py` — pre-check of part text against the review criteria (report only); a
   reviewer then emits findings and `tools/apply_review.py --findings <file> [--write]` applies the
   text fixes, guarded (see [`REVIEW.md`](REVIEW.md)).
+- `tools/named_proteins.py` — regenerate `named_proteins.json`, the published relatives of our fluorescent proteins
+  (from FPbase) that the annotate page calls by their own names; run it after adding such a part.
 - `tools/completeness.py` — datasheet-gap audit (which parts are missing claims their peers have).
 - `tools/build_site.py` — regenerate the static site locally.
 

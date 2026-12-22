@@ -6,6 +6,23 @@ on:
     branches: [main]
 
 jobs:
+  # what the pages promise a visitor, tried in a real browser: the sequence stays there,
+  # the annotation works offline, the viewer and the suggestion form do what they say
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest playwright docs/assets/annotate/seqmake_annotate-*.whl
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/build_site.py && python tools/fetch_pyodide.py
+      - name: Browser tests (a skipped one fails the job)
+        run: |
+          pytest -q -rs tests/test_annotate_promises.py tests/test_suggest_form.py tests/test_viewer_in_page.py | tee out.txt
+          ! grep -q "skipped" out.txt
+
   validate:
     runs-on: ubuntu-latest
     steps:
@@ -19,7 +36,9 @@ jobs:
         run: python tools/check_requests.py
       - name: Link guard (relative Markdown links resolve)
         run: python tools/check_links.py
-      - run: pip install -r requirements.txt pytest
+      # the vendored seqmake-annotate wheel: tests/test_annotate_page.py runs the
+      # annotation page's Python side natively with it
+      - run: pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl
       - name: Validate canonical part JSON against the schema
         run: python tools/validate_parts.py
       - name: .gb must be regenerable from the canonical JSON
@@ -41,6 +60,8 @@ jobs:
           fi
       - name: Library quality gate (unique names, no undeclared duplicates or containment, types, sub-features, manifest)
         run: python tools/check_library.py
+      - name: Descriptions a person can read
+        run: python tools/check_descriptions.py
       - name: Rebuild RDF (catalog.ttl + catalog.jsonld)
         run: python tools/build_rdf.py
       - name: catalog RDF must be up to date

@@ -3,7 +3,7 @@
   "slug": "pUC_ori_589",
   "locus": "pUC_ori_589",
   "id": "pUC_ori_589",
-  "description": "pUC ori (589 bp form): the pUC form of the ColE1/pMB1 origin, ColE1 with C148T in RNA II, the point mutation that raises pUC's copy number several-fold above pBR322's at 37 °C; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries pUC ori, and the shared span of pUC origins cut short past the replication start, as in pX330, PX459, pAAV-hSyn-EGFP and pMD2.G.",
+  "description": "Shorter form of the high-copy pUC origin for E. coli, the stretch that vector maps label ori. It includes the base change behind the high copy number and stops where DNA synthesis starts. Many vectors, AAV and lentiviral backbones among them, carry only part of what follows.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -83,7 +83,7 @@
           "pUC origin (589 bp form)"
         ],
         "note": [
-          "pUC ori (589 bp form): the pUC form of the ColE1/pMB1 origin, ColE1 with C148T in RNA II, the point mutation that raises pUC's copy number several-fold above pBR322's at 37 °C; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries pUC ori, and the shared span of pUC origins cut short past the replication start, as in pX330, PX459, pAAV-hSyn-EGFP and pMD2.G. The commonest ColE1-type origin form without the pas: many pUC-type origins lack the whole pas, and many of those the DnaA box too, often in AAV and lentiviral backbones and Golden Gate level-0 plasmids. Most end a little past the replication start, not at 589 (pX330, PX459 and pAAV-hSyn-EGFP at base 650, pMD2.G at 765)."
+          "ColE1 (589 bp form) with C148T in RNA II, from the RNA II promoter -35 to the replication start, without the DnaA box and pas. Contained in every vector that carries pUC ori. The commonest ColE1-type origin form without the pas: many pUC-type origins lack the whole pas, and many of those the DnaA box too, often in AAV and lentiviral backbones and Golden Gate level-0 plasmids. Most end a little past the replication start, not at 589 (pX330, PX459 and pAAV-hSyn-EGFP at base 650, pMD2.G at 765)."
         ],
         "db_xref": [
           "SO:0000296",
@@ -124,87 +124,6 @@
         ],
         "citation": [
           "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 21,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RNA II promoter -10"
-        ],
-        "parent": [
-          "pUC ori (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "Top-strand -10 hexamer (CGTAAT) of the RNA II promoter, 15 bp downstream of the -35."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 177,
-      "end": 183,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -35"
-        ],
-        "parent": [
-          "pUC ori (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "-35 hexamer of the convergent RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 155,
-      "end": 161,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -10"
-        ],
-        "parent": [
-          "pUC ori (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "-10 hexamer of the RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[3]",
           "[2]"
         ]
       }
@@ -285,5 +204,80 @@
     "created_by": "add-part",
     "sequence_source": "M77789 (cloning vector pUC19; Yanisch-Perron et al. 1985) 1916..2504, identical over 589 bp; also L09137 (pUC19c) complement(867..1455). It is J01749 (pBR322) complement(2534..3122) with one change, G2975A."
   },
-  "functional_claims": []
+  "functional_claims": [
+    {
+      "id": "copy_number_measured",
+      "type": "copy_number",
+      "label": "A pUC-origin plasmid averaged 61 copies per cell in E. coli NEB 10-beta growing exponentially at 37 °C in M9 medium.",
+      "value": {
+        "copies": "61",
+        "unit": "per cell",
+        "plasmid": "pSB221 (pUC origin)",
+        "host": "E. coli NEB 10-beta",
+        "condition": "37 °C, M9 with glucose and casamino acids, exponential phase (OD600 about 0.1)",
+        "without_parts": [
+          "rop"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33674569",
+        "doi": "10.1038/s41467-021-21734-y",
+        "quote": "Then, the mean plasmid copy number per cell is calculated for each backbone: 4 (pSC101), 9 (p15A), 18 (pColE1), and 61 (pUC)",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "copy_number_measured_2",
+      "type": "copy_number",
+      "label": "A pUC19 derivative had about 270 copies per genome in E. coli in rich medium at OD600 1.0; the authors report that standard pUC19 agrees.",
+      "value": {
+        "copies": "about 270",
+        "unit": "per genome",
+        "plasmid": "pUC19 derivative with a second, uninduced copy of RNA I",
+        "host": "E. coli",
+        "condition": "37 °C, TB or H medium, OD600 of 1.0",
+        "without_parts": [
+          "rop"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35798738",
+        "doi": "10.1038/s41467-022-31422-0",
+        "quote": "When no IPTG was added to the cells we measured ~ 270 plasmids/genome, a number that agrees with what we have measured for the standard pUC19 plasmid",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    }
+  ]
 }

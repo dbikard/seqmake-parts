@@ -3,7 +3,7 @@
   "slug": "rep_pSC101",
   "locus": "rep_pSC101",
   "id": "rep_pSC101",
-  "description": "rep pSC101 (RepA, Rep101): the 316 aa wild-type replication initiator of pSC101, which binds the origin iterons and is required in trans for replication; the form ordinary pSC101-based low-copy vectors carry.",
+  "description": "Replication protein of ordinary pSC101 plasmids, which are low-copy vectors for E. coli. The plasmid cannot replicate without it. Single mutations in it raise the copy number or make replication temperature-sensitive, as in repA101ts.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -71,7 +71,7 @@
           "rep101"
         ],
         "note": [
-          "rep pSC101 (RepA, Rep101): the 316 aa wild-type replication initiator of pSC101, which binds the origin iterons and is required in trans for replication; the form ordinary pSC101-based low-copy vectors carry. It is UniProt P22308, with H257 and Y289. Replication-deficient, increased-copy-number and temperature-sensitive mutations of pSC101 all map inside this gene, not in the origin (Armstrong et al. 1984). The same protein is encoded by more than 1,500 GenBank records from Salmonella and E. coli isolates (identical-protein group of AAB59157.1) and by ordinary pSC101-derived vectors such as pWSK29 (AF016889) and pTH18cr (AB019609, whose record calls it 'wild type repA in pSC101'). The complete pSC101 sequence of Bernardi & Bernardi 1984 (X01654, RefSeq NC_002056, protein WP_010891056.1) reads R257 and H289 instead. That two-residue form is real DNA rather than a reading error, since independent vectors carry it base for base (for example the BioBrick backbone pSB4A5, EU496098, and the temperature-resistant pHSG415r, AB095956, whose record also calls it wild type), but apart from the pSC101 record itself every GenBank record carrying it is a cloning vector, and no record from a natural isolate does. Glutamate 93 sets copy number: E93K (the cop mutation) gives about 27 copies per chromosome, E93R about 240, and E93G an increase similar to E93K (Peterson & Phillips 2008). The temperature-sensitive replication allele, A56V, is the part repA101ts."
+          "Also called RepA or Rep101; the wild-type replication initiator, which binds the origin iterons and is required in trans. It is UniProt P22308, with H257 and Y289. Replication-deficient, increased-copy-number and temperature-sensitive mutations of pSC101 all map inside this gene, not in the origin (Armstrong et al. 1984). The same protein is encoded by more than 1,500 GenBank records from Salmonella and E. coli isolates (identical-protein group of AAB59157.1) and by ordinary pSC101-derived vectors such as pWSK29 (AF016889) and pTH18cr (AB019609, whose record calls it 'wild type repA in pSC101'). The complete pSC101 sequence of Bernardi & Bernardi 1984 (X01654, RefSeq NC_002056, protein WP_010891056.1) reads R257 and H289 instead. That two-residue form is real DNA rather than a reading error, since independent vectors carry it base for base (for example the BioBrick backbone pSB4A5, EU496098, and the temperature-resistant pHSG415r, AB095956, whose record also calls it wild type), but apart from the pSC101 record itself every GenBank record carrying it is a cloning vector, and no record from a natural isolate does. Glutamate 93 sets copy number: E93K (the cop mutation) gives about 27 copies per chromosome, E93R about 240, and E93G an increase similar to E93K (Peterson & Phillips 2008). The temperature-sensitive replication allele, A56V, is repA101ts."
         ],
         "db_xref": [
           "NCBI:AAB59157.1",
@@ -99,30 +99,35 @@
     {
       "id": "copy_number_e93",
       "type": "copy_number",
-      "label": "Substitutions at glutamate 93 raise copy number: E93K to about 27 copies per chromosome, E93R to about 240.",
+      "label": "Changing glutamate 93 raises the copy number of pSC101 from about 5 per cell to about 30 (E93K) or 240 (E93R).",
       "value": {
         "residue": "E93",
         "changes": {
-          "E93K": "about 27 copies per chromosome",
+          "E93K": "about 30 copies per cell",
           "E93R": "about 240 copies per cell"
-        }
+        },
+        "wild_type": "about 5 copies per cell"
       },
-      "confidence": "high",
+      "confidence": "medium",
       "source": {
-        "pmid": "18295880",
-        "doi": "10.1016/j.plasmid.2008.01.004",
-        "section": "Abstract",
-        "quote": "Replacement of glutamate at position 93 in RepA yields plasmids that replicate at medium (27 copies/cell) and high (approximately 240 copies/cell) copy numbers.",
-        "quote_source": "primary"
+        "pmid": "29371642",
+        "quote": "Substituting E93 of RepA for either lysine or arginine resulted in an increased copy number from ~5 copies/cell to ~30 and ~240 copies/cell, respectively10.",
+        "quote_source": "primary",
+        "section": "introduction"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "ai-assistant",
         "date": "2026-12-09"
-      }
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "lets the user pick a copy number by mutation",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text",
+      "supersedes": null
     }
   ]
 }

@@ -1,0 +1,1224 @@
+"""The annotation page (site/annotate/): the vendored engine wheel, the site build,
+the Pyodide fetcher, and the page's Python side run natively.
+
+The page's Python side needs seqmake-annotate; CI installs the vendored wheel,
+so those tests run there. Without it they are skipped."""
+import hashlib
+import importlib.util
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tools" / "site_templates" / "annotate"))
+
+import build_site  # noqa: E402
+from fetch_pyodide import closure  # noqa: E402
+
+WHEEL_DIR = ROOT / "docs" / "assets" / "annotate"
+SIDECAR = WHEEL_DIR / "seqmake-annotate.version.json"
+EXAMPLE = ROOT / "tools" / "site_templates" / "annotate" / "example-pUC19.fasta"
+HAVE_ENGINE = importlib.util.find_spec("seqmake.annotate") is not None \
+    if importlib.util.find_spec("seqmake") else False
+engine = pytest.mark.skipif(not HAVE_ENGINE, reason="seqmake-annotate is not installed")
+
+
+# ------------------------------------------------------------- vendored wheel
+
+def test_wheel_sidecar_has_provenance_and_matches_the_wheel():
+    meta = json.loads(SIDECAR.read_text(encoding="utf-8"))
+    for k in ("source", "wheel", "version", "commit", "built", "sha256"):
+        assert meta.get(k), f"sidecar is missing '{k}'"
+    wheel = WHEEL_DIR / meta["wheel"]
+    assert hashlib.sha256(wheel.read_bytes()).hexdigest() == meta["sha256"], (
+        "the vendored wheel does not match its sidecar: re-run tools/vendor_annotate_wheel.py")
+    assert sorted(p.name for p in WHEEL_DIR.glob("*.whl")) == [meta["wheel"]]
+
+
+# ------------------------------------------------------------- site build
+
+def test_build_annotate_writes_a_complete_page(tmp_path):
+    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    n = build_site.build_annotate(tmp_path, manifest)
+    d = tmp_path / "annotate"
+    cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))
+    assert (d / cfg["wheel"]).exists() and cfg["pyodide_dir"] == "../pyodide/"
+    # cache-safe URLs: the wheel's names its seqmake commit, the bundle's its content
+    meta = json.loads(SIDECAR.read_text(encoding="utf-8"))
+    assert cfg["wheel"] == f"wheels/{meta['commit'][:12]}/{meta['wheel']}"
+    assert re.fullmatch(r"catalog-[0-9a-f]{12}\.json", cfg["catalog"])
+    bundle = json.loads((d / cfg["catalog"]).read_text(encoding="utf-8"))
+    assert len(bundle["files"]) == n == manifest["n_parts"]
+    assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())
+    page = (d / "index.html").read_text(encoding="utf-8")
+    assert "{{" not in page and f"{n} parts" in page
+    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py", "example-pUC19.fasta"):
+        assert (d / f).exists()
+    assert "{{" not in (d / "sw.js").read_text(encoding="utf-8")
+    assert 'href="../annotate/"' in page   # the masthead links the page from the site root
+    # every request stays on the site: no http(s) script, stylesheet or font
+    assert "googleapis" not in page and "cdn." not in page
+    assert "cdn." not in (d / "worker.js").read_text(encoding="utf-8")
+
+
+def test_index_and_part_pages_link_the_annotate_page():
+    assert 'href="annotate/">Annotate</a>' in build_site.TEMPLATE.read_text(encoding="utf-8")
+    assert 'href="../../annotate/">Annotate</a>' in build_site._masthead()
+
+
+def test_pyodide_closure_follows_dependencies():
+    lock = {"packages": {
+        "biopython": {"depends": ["numpy"]}, "numpy": {"depends": []},
+        "pydantic": {"depends": ["pydantic_core", "typing-extensions"]},
+        "pydantic_core": {"depends": ["typing-extensions"]},
+        "typing-extensions": {"depends": []}, "micropip": {"depends": []}}}
+    assert closure(lock) == ["biopython", "numpy", "pydantic", "pydantic_core",
+                             "typing-extensions"]
+
+
+# ------------------------------------------------------------- the page's Python
+
+@pytest.fixture(scope="module")
+def page(tmp_path_factory):
+    import annotate_page
+    d = tmp_path_factory.mktemp("catalog")
+    manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+    bundle = build_site.catalog_bundle(manifest)
+    for name, text in bundle["files"].items():
+        (d / name).write_text(text, encoding="utf-8")
+    info = json.loads(annotate_page.init(str(d), json.dumps(bundle["parts"]), json.dumps(bundle["stories"])))
+    assert info["n_parts"] == manifest["n_parts"]
+    return annotate_page
+
+
+@engine
+def test_read_input_formats(page):
+    rec, notes, known = page.read_input(b">x y\nACGT\nacgu\n", "my plasmid.fasta")
+    assert str(rec.seq) == "ACGTACGT" and not known and rec.description == "my plasmid"
+    rec, _, known = page.read_input(b"acg tnn\n10 rykm", "")
+    assert str(rec.seq) == "ACGTNNRYKM" and rec.name == "sequence" and not known
+    gb = (b"LOCUS       demo          8 bp    DNA     circular SYN 01-JAN-2026\n"
+          b"FEATURES             Location/Qualifiers\n     misc_feature    1..4\n"
+          b"ORIGIN\n        1 acgtacgt\n//\n")
+    rec, notes, known = page.read_input(gb, "demo.gb")
+    assert known and rec.annotations["topology"] == "circular" and not rec.features
+    assert len(rec.annotations["own_features"]) == 1
+
+
+@engine
+@pytest.mark.parametrize("data,msg", [
+    (b"hello world!", "Not a DNA sequence"), (b"   ", "empty"),
+    (b"A" * 200_001, "up to 200,000 bp")])
+def test_bad_input_is_reported_not_raised(page, data, msg):
+    assert msg in json.loads(page.annotate(data, "", True))["error"]
+
+
+@engine
+def test_puc19_finds_its_parts(page):
+    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
+    slugs = {p["slug"] for p in r["parts"]}
+    assert {"Plac", "pUC_ori", "Pbla"} <= slugs
+    assert r["length"] == 2686 and r["topology"] == "circular"
+    assert r["genbank"].startswith("LOCUS") and "w3id.org/seqmake/parts/part/Plac" in r["genbank"]
+    mol = r["molecule"]
+    assert mol["length_bp"] == 2686 and len(mol["watson"]) == 2686
+    assert all("qualifiers" in f for f in mol["features"])
+    starts = [(p["start"], -p["end"]) for p in r["parts"]]
+    assert starts == sorted(starts) and all(p["start"] >= 1 for p in r["parts"])
+
+
+@engine
+def test_a_feature_across_the_origin_wraps(page):
+    seq = "".join(EXAMPLE.read_text().splitlines()[1:])
+    rotated = seq[1000:] + seq[:1000]       # pUC ori (685-1455) now spans the origin
+    r = json.loads(page.annotate(rotated.encode(), "", True))
+    ori = next(f for f in r["molecule"]["features"] if f["label"] == "pUC ori")
+    assert ori["start"] > ori["end"] and len(ori["segments"]) == 2
+
+
+_IUPAC_RE = {"A": "A", "C": "C", "G": "G", "T": "T", "R": "[AG]", "Y": "[CT]", "S": "[CG]",
+             "W": "[AT]", "K": "[GT]", "M": "[AC]", "B": "[CGT]", "D": "[AGT]", "H": "[ACT]",
+             "V": "[ACG]", "N": "[ACGT]"}
+
+
+@engine
+def test_puc19_restriction_sites(page):
+    """The page passes seqmake's scan (the app's sites) to the widget, less
+    enzymes with too many sites; each recognition span real, cuts as Biopython
+    places them."""
+    from Bio.Restriction import AllEnzymes, Analysis, RestrictionBatch
+    from Bio.Seq import Seq
+    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
+    sites = r["restriction_sites"]
+    by = {}
+    for d in sites:
+        by.setdefault(d["enzyme"], []).append(d)
+    assert all(d["n_cuts"] == len(by[d["enzyme"]]) for d in sites)
+    unique = {e: v[0] for e, v in by.items() if len(v) == 1}
+    mcs = ["EcoRI", "SacI", "KpnI", "BamHI", "XbaI", "SalI", "PstI", "SphI", "HindIII"]
+    assert all(e in unique for e in mcs)
+    starts = [unique[e]["recognition_start"] for e in mcs]
+    assert starts == sorted(starts)                 # the MCS reads in order
+    assert len(by) > len(unique)                    # multi-site enzymes are passed too
+    assert "BsaI" in by and "MspJI" not in by       # MspJI cuts 471 times: not passed
+    assert all(len(v) <= page.MAX_SITES_PER_ENZYME for v in by.values())
+    seq = "".join(EXAMPLE.read_text().splitlines()[1:]).upper()
+    full = Analysis(RestrictionBatch([AllEnzymes.get(e) for e in by]), Seq(seq), linear=False).full()
+    for e, v in by.items():
+        enz = AllEnzymes.get(e)
+        for d in v:
+            span = seq[d["recognition_start"]:d["recognition_end"]] if d["recognition_end"] > d["recognition_start"] \
+                else seq[d["recognition_start"]:] + seq[:d["recognition_end"]]
+            if d["strand"] == -1:
+                span = str(Seq(span).reverse_complement())
+            assert re.fullmatch("".join(_IUPAC_RE[c] for c in d["recognition_seq"]), span), e
+        if not enz.cut_twice():
+            # as sets: Biopython lists a cut twice when a degenerate site gives
+            # the same position on both strands (MspJI, FspEI, AbaSI)
+            assert {d["cut_watson"] + 1 for d in v} == set(full[enz]), e
+
+
+@engine
+def test_download_carries_common_names(page):
+    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
+    from Bio import SeqIO
+    import io
+    rec = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
+    pbla = next(f for f in rec.features if f.qualifiers.get("label") == ["Pbla"])
+    assert "AmpR promoter" in pbla.qualifiers.get("synonym", [])
+
+
+@engine
+def test_view_features_carry_common_names_for_the_hover_card(page):
+    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
+    pbla = next(f for f in r["molecule"]["features"] if f["label"] == "Pbla")
+    assert "AmpR promoter" in pbla["qualifiers"]["synonym"]
+
+
+# ------------------------------------------------------------- what the page tells
+
+PUC19 = "".join(EXAMPLE.read_text().splitlines()[1:]).upper()
+
+
+def _annotate(page, seq, name=""):
+    return json.loads(page.annotate(seq.encode() if isinstance(seq, str) else seq, name, True))
+
+
+def _amp(page):
+    g = next(p for p in _annotate(page, PUC19)["parts"] if p["slug"] == "blaTEM-116")
+    return g["start"] - 1, g["end"]
+
+
+@engine
+def test_an_intact_plasmid_gets_no_warning(page):
+    x = _annotate(page, PUC19)["insights"]
+    assert x["profile"]["markers"] == ["AmpR"] and x["profile"]["replicates_in"] == ["E. coli"]
+    assert not x["profile"]["shuttle"]
+    assert not [f for f in x["findings"] if f["tone"] == "check"]
+
+
+@engine
+def test_a_broken_resistance_gene_is_flagged_and_not_reported_as_carried(page):
+    a, b = _amp(page)
+    for broken in (PUC19[:a + 400] + PUC19[a + 401:],      # one base lost: a frameshift
+                   PUC19[:a] + PUC19[a + 300:]):           # an end lost
+        x = _annotate(page, broken)["insights"]
+        assert x["profile"]["markers"] == []
+        assert any(f["tone"] == "check" and "AmpR" in f["title"] for f in x["findings"])
+
+
+@engine
+def test_a_base_change_in_a_gene_is_reported_with_its_residue(page):
+    from Bio.Seq import Seq
+    a, b = _amp(page)
+    cds = str(Seq(PUC19[a:b]).reverse_complement())
+    i = 100 * 3
+    assert cds[i:i + 3] != "TGG"
+    changed = cds[:i] + "TGG" + cds[i + 3:]
+    x = _annotate(page, PUC19[:a] + str(Seq(changed).reverse_complement()) + PUC19[b:])["insights"]
+    f = next(f for f in x["findings"] if f["kind"] == "difference")
+    assert "101W" in f["text"] and not f["minor"] and f["slug"] == "blaTEM-116"
+
+
+@engine
+def test_the_files_own_features_are_compared_and_kept(page):
+    from Bio import SeqIO
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    from Bio.Seq import Seq
+    import io
+    a, b = _amp(page)
+    rec = SeqRecord(Seq(PUC19), id="mine", name="mine",
+                    annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [
+        SeqFeature(SimpleLocation(a, b, -1), type="CDS", qualifiers={"label": ["my amp gene"]}),
+        SeqFeature(SimpleLocation(1480, 1540, 1), type="misc_feature", qualifiers={"label": ["my region"]}),
+        SeqFeature(SimpleLocation(a, a + 90, -1), type="CDS", qualifiers={"label": ["blaTEM-116"]}),
+        SeqFeature(SimpleLocation(a + 200, a + 300, -1), type="CDS", qualifiers={"label": ["an epitope"]}),
+        SeqFeature(SimpleLocation(10, 30, 1), type="primer_bind", qualifiers={"label": ["my primer"]})]
+    buf = io.StringIO()
+    SeqIO.write(rec, buf, "genbank")
+    r = _annotate(page, buf.getvalue(), "mine.gb")
+    c = r["insights"]["map_check"]
+    # A short piece under our part's own name is our part; under another name it stays theirs.
+    assert [m["slug"] for m in c["matched"]] == ["blaTEM-116"] * 2
+    assert {m["yours"] for m in c["only_yours"]} == {"my region", "an epitope"}
+    assert "pUC_ori" in {m["slug"] for m in c["new"]}
+    out = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
+    labels = {f.qualifiers["label"][0] for f in out.features if f.qualifiers.get("label")}
+    assert {"my region", "my primer"} <= labels and "my amp gene" not in labels
+    primer = next(f for f in r["molecule"]["features"] if f["label"] == "my primer")
+    assert primer["qualifiers"]["tier"] == ["minor"]
+
+
+@engine
+def test_the_download_holds_no_internal_bookkeeping(page):
+    gb = _annotate(page, PUC19[:2000])["genbank"]
+    for word in ("library_tier", "part_status", "threshold", "by seqmake", "truncated_original"):
+        assert word not in gb
+
+
+@engine
+def test_what_the_page_never_loads_is_never_imported(page):
+    """The packages left out of the browser's Python (fetch_pyodide.UNUSED) are not
+    needed by an annotation."""
+    import subprocess
+    from fetch_pyodide import UNUSED
+    code = ("import sys, json; sys.path.insert(0, sys.argv[1]); import annotate_page as A; "
+            "A.init(sys.argv[2]); A.annotate(open(sys.argv[3], 'rb').read(), 'a.fasta'); "
+            "A.annotate(b'\\x09bad', 'a.dna'); print(json.dumps(sorted(sys.modules)))")
+    d = Path(page._catalog[0].path).parent if hasattr(page._catalog[0], "path") else None
+    if d is None:
+        import tempfile
+        d = Path(tempfile.mkdtemp())
+        src = ROOT / "parts" / "candidate" / "PT7.gb"
+        (d / "PT7.gb").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    out = subprocess.run([sys.executable, "-W", "ignore", "-c", code,
+                          str(ROOT / "tools" / "site_templates" / "annotate"), str(d), str(EXAMPLE)],
+                         capture_output=True, text=True, check=True).stdout
+    loaded = {m.replace(".", "/") + "/" for m in json.loads(out.splitlines()[-1])}
+    third_party = tuple(u for u in UNUSED if u.startswith(("Bio", "numpy", "pydantic")) and u.endswith("/"))
+    assert not [m for m in loaded if m.startswith(third_party)]
+
+
+def test_compiled_archives_are_deterministic_and_keep_the_modules():
+    import io
+    import zipfile
+    from fetch_pyodide import compile_archive
+    if sys.version_info[:2] != (3, 12):
+        pytest.skip("the browser's Python is 3.12")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("m/__init__.py", '"""Doc."""\nX = 1\n')
+        z.writestr("m/data.txt", "kept")
+        z.writestr("m/tests/test_a.py", "")
+    out = compile_archive(buf.getvalue())
+    assert out == compile_archive(buf.getvalue())
+    assert sorted(zipfile.ZipFile(io.BytesIO(out)).namelist()) == ["m/__init__.pyc", "m/data.txt"]
+
+
+@engine
+@pytest.mark.parametrize("data, name, says", [
+    (b"LOCUS       x   100 bp    DNA     circular SYN 01-JAN-2026\nFEATURES             Location/Qualifiers\n", "x.gb", "GenBank"),
+    (bytes(range(256)) * 9, "x.txt", "not a sequence file"),
+    (b"PK\x03\x04junk", "x.docx", "not a sequence file"),
+    (b"\t\x00\x00\x00\x0eSnapGenejunk", "x.dna", "SnapGene"),
+    (b">p\nMKLVFFAEDVGSNKGAIIGLMVGGVVIATVIVITLVMLKKK", "", "protein"),
+    (b"hello there, world!", "", "Not a DNA sequence"),
+    (b">only a name\n", "", "empty")])
+def test_unreadable_input_is_explained_not_a_crash(page, data, name, says):
+    assert says in json.loads(page.annotate(data, name, True))["error"]
+
+
+@engine
+def test_a_piece_shared_by_relatives_says_so(page):
+    import insights as I
+    assert any("ori" in n for n in I.also_in("pUC_ori", 1, 400, page._cards, page._seqs))
+    fake = {"A": ("", "MKLVINGTLLKLVINGTLLKL"), "B": ("", "XXVINGTLLKLVINGTLLKLXX")}
+    assert I.also_in("A", 10, 63, {}, fake) == ["B"]
+    assert I.also_in("A", 1, 63, {}, fake) == []
+
+
+@engine
+@pytest.mark.parametrize("strand", [1, -1])
+def test_an_exact_protein_is_not_named_as_a_piece_of_its_relative(page, monkeypatch, strand):
+    """In some reading frames the engine draws an exact EGFP as "sfGFP (S2R, S72A, R80Q)
+    (7-714)". Replay that mistake: the page must end up with EGFP."""
+    from Bio.Data import CodonTable
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    codon = {aa: c for c, aa in sorted(CodonTable.unambiguous_dna_by_id[11].forward_table.items())}
+    prot = json.loads(next(ROOT.glob("parts/*/EGFP.json")).read_text(encoding="utf-8"))["sequence"].rstrip("*")
+    left, right = "TTAACTAGCTAAGGCGCACC", "TAACTAGCTAAGCTTAATTAG"
+    rec, _, _ = page.read_input((left + "".join(codon[a] for a in prot) + right).encode(), "")
+    rec.annotations["topology"] = "linear"
+    if strand == -1:
+        rec = rec.reverse_complement(annotations=True, id=True, name=True, description=True)
+    wrong, real, calls = "sfGFP_S2R_S72A_R80Q", page.annotate_from_library, []
+    before, after = (len(left), len(right)) if strand == 1 else (len(right), len(left))
+
+    def engine_with_the_mistake(r, catalog):
+        calls.append(len(catalog))
+        if not any(str(p.permanent_id).endswith("/" + wrong) for p in catalog):
+            return real(r, catalog)
+        lo, hi = before + (9 if strand == 1 else 0), len(r.seq) - after - (0 if strand == 1 else 9)
+        r.features.append(SeqFeature(SimpleLocation(lo, hi, strand), type="misc_feature", qualifiers={
+            "label": ["sfGFP (S2R, S72A, R80Q) (7-714)"], "db_xref": [page.PART_IRI + wrong]}))
+
+    monkeypatch.setattr(page, "annotate_from_library", engine_with_the_mistake)
+    slugs = {page._part_slug(f) for f in page.annotate_record(rec).features}
+    assert "EGFP" in slugs and wrong not in slugs
+    assert len(calls) == 2
+
+
+@engine
+def test_a_true_piece_keeps_its_name(page):
+    """A short piece, or a piece with no exact whole protein around it, is left alone."""
+    rec, _, _ = page.read_input(EXAMPLE.read_bytes(), "pUC19.fasta")
+    rec.annotations["topology"] = "circular"
+    page.annotate_from_library(rec, page._catalog)
+    assert page._outranked(rec) == set()
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_an_exact_dna_part_is_not_named_as_a_piece_of_a_longer_form(page, flip):
+    """The pcDNA3 f1 origin is a part of its own, not "f1 ori (1-429)"."""
+    ori = json.loads(next(ROOT.glob("parts/*/f1_ori_pcDNA3.json")).read_text(encoding="utf-8"))["sequence"]
+    rec, _, _ = page.read_input(("TTGACCTAGGCATCAGTACC" * 3 + ori + "GGATCTTACGCATTGCACTA" * 3).encode(), "")
+    rec.annotations["topology"] = "linear"
+    if flip:
+        rec = rec.reverse_complement(annotations=True, id=True, name=True, description=True)
+    slugs = {page._part_slug(f) for f in page.annotate_record(rec).features}
+    assert "f1_ori_pcDNA3" in slugs and "f1_ori" not in slugs
+
+
+def test_a_copy_number_is_shown_only_where_it_was_measured_for_such_a_plasmid(monkeypatch):
+    import insights
+    from types import SimpleNamespace as NS
+    m = {"copies": "15-20", "unit": "per cell", "plasmid": "pA", "host": "E. coli", "condition": "", "without": [], "url": "u"}
+    cards = {"o": {"name": "o", "feature_type": "rep_origin", "hosts": ["e_coli"],
+                   "copies": [{**m, "with": ["rop"]}, {**m, "copies": "60", "with": [], "without": ["rop"]}]},
+             "rop": {"name": "rop", "feature_type": "CDS"}}
+    monkeypatch.setattr(insights, "top_parts", lambda rec: rec)
+    monkeypatch.setattr(insights, "is_piece_of_part", lambda f, cards: False)
+    monkeypatch.setattr(insights, "slug_of", lambda f: f.slug)
+    monkeypatch.setattr(insights, "is_minor", lambda f: False)
+    monkeypatch.setattr(insights, "_label", lambda f: f.slug)
+    got = lambda *slugs: [c["copies"] for c in insights.profile([NS(slug=s) for s in slugs], cards)["copies"]]
+    assert got("o", "rop") == ["15-20"] and got("o") == ["60"]
+
+
+def _part(slug):
+    from pathlib import Path
+    f = next((ROOT / "parts").glob(f"*/{slug}.json"))
+    return json.loads(f.read_text(encoding="utf-8"))["sequence"]
+
+
+def _filler(n, seed):
+    import random
+    r = random.Random(seed)
+    return "".join(r.choice("ACGT") for _ in range(n))
+
+
+@engine
+def test_a_guide_or_its_empty_cloning_site_is_shown(page):
+    front, back = _filler(300, 1) + _part("hU6"), _part("sgRNA_scaffold") + _filler(300, 2)
+    guide = "GACCTGAAGTTCATCTGCAC"
+    r = _annotate(page, front + "G" + guide + back)
+    assert f"guide: {guide}" in {f["label"] for f in r["molecule"]["features"]}
+    assert not [f for f in r["insights"]["findings"] if "cloned here yet" in f["title"]]
+    r = _annotate(page, front + "GGGTCTTCGAGAAGACCT" + back)
+    assert "guide cloning site (BbsI)" in {f["label"] for f in r["molecule"]["features"]}
+    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "design"] == ["No guide is cloned here yet"]
+
+
+@engine
+def test_the_map_says_what_the_vector_is_and_what_its_origin_needs(page):
+    from Bio.Seq import Seq
+    itr = _part("AAV2_vector_ITR")
+    insert = _filler(1500, 3)
+    r = _annotate(page, itr + insert + str(Seq(itr).reverse_complement()) + _filler(200, 4) + _part("pUC_ori"))
+    assert r["insights"]["profile"]["kind"] == [f"An AAV vector: {2 * len(itr) + 1500:,} bp from ITR to ITR."]
+    r = _annotate(page, _filler(200, 5) + _part("R6Kgamma_ori") + _filler(200, 6))
+    need = next(f for f in r["insights"]["findings"] if f["kind"] == "need")
+    assert "pir+" in need["title"] and need["url"].startswith("https://") and need["tone"] == "check"
+
+
+@engine
+def test_cre_switch_is_read_from_its_four_sites(page):
+    from Bio.Seq import Seq
+    rc = lambda s: str(Seq(s).reverse_complement())
+    lox, lox2272 = _part("loxP"), _part("lox2272")
+    gene = PUC19[slice(*_amp(page))]          # reads on the minus strand of pUC19
+    gap = _filler(40, 7)
+    body = lambda g: _filler(200, 8) + _part("CMV") + _filler(60, 9) + lox + gap + lox2272 + gap + g + gap + rc(lox) + gap + rc(lox2272) + _filler(200, 10)
+    title = lambda g: [f["title"] for f in _annotate(page, body(g))["insights"]["findings"] if f["kind"] == "design"]
+    assert len(title(gene)) == 1 and title(gene)[0].startswith("Cre switches") and title(gene)[0].endswith(" on")
+    assert title(rc(gene))[0].endswith(" off")
+    whole = body(gene)          # the answer does not depend on where the file starts, nor on its strand
+    for turn in range(150, len(whole), 450):
+        for s in (whole, rc(whole)):
+            r = _annotate(page, s[turn:] + s[:turn])
+            assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "design"] == title(gene), turn
+
+
+def test_page_notes_name_parts_and_sources_that_exist():
+    notes = json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8"))
+    slugs = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
+    for block in ("needs", "forms", "host_names"):
+        assert set(notes[block]) <= slugs
+    for need in (n for v in notes["needs"].values() for n in v):
+        assert need["source"] and need["url"].startswith("https://") and need["quote"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+@pytest.mark.parametrize("turn", [0, 500, 1300])
+def test_the_second_exon_of_a_gene_is_found(flip, turn):
+    import insights as I
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    prot = "MEPVDPRLEPWKHPGSQPKTACTNCYCKKCCFHCQVCFMTKALGISYGRKKRRQRRR"
+    code = {"M": "ATG", "E": "GAA", "P": "CCG", "V": "GTG", "D": "GAT", "R": "CGT", "L": "CTG", "W": "TGG", "K": "AAA", "H": "CAT",
+            "G": "GGC", "S": "AGC", "Q": "CAG", "T": "ACC", "A": "GCG", "C": "TGC", "N": "AAC", "Y": "TAT", "F": "TTT", "I": "ATT"}
+    gene = "".join(code[a] for a in prot)
+    dna = _filler(400, 1) + gene[:90] + "GTAAGT" + _filler(700, 2) + "TTTCAG" + gene[90:] + "TAA" + _filler(300, 3)
+    n, first, second = len(dna), (400, 490), (400 + 90 + 712, 400 + len(gene) + 712)
+    if flip:
+        dna = str(Seq(dna).reverse_complement())
+        first, second = (n - first[1], n - first[0]), (n - second[1], n - second[0])
+    dna = dna[turn:] + dna[:turn]
+    (a, b), (x, y) = [((p - turn) % n, (q - turn - 1) % n + 1) for p, q in (first, second)]
+    s = -1 if flip else 1
+    loc = SimpleLocation(a, b, s) if a < b else CompoundLocation(
+        [SimpleLocation(a, n, s), SimpleLocation(0, b, s)][::-1 if flip else 1])
+    f = SeqFeature(loc, type="misc_feature", qualifiers={"label": ["Tat (1-90)"]})
+    rec = SeqRecord(Seq(dna), annotations={"topology": "circular"})
+    got = I.split_gene(f, prot, rec)
+    # the residue at the junction is left out of the search: 3 bases inside the exon
+    assert got == ((x + 1, y - 3) if flip else (x + 4, y)) or turn, (got, x, y)
+    assert got and (got[1] - got[0] + 1) % n == 3 * (len(prot) - 31)
+    assert I.split_gene(f, prot[:30] + prot[30:][::-1], rec) is None
+
+
+@engine
+@pytest.mark.parametrize("turn", [0, 60, 900, 2500, 4000])
+@pytest.mark.parametrize("flip", [False, True])
+def test_an_aav_is_measured_wherever_its_file_starts(page, turn, flip):
+    itr, ori = _part("AAV2_vector_ITR"), _part("pUC_ori")
+    from Bio.Seq import Seq
+    seq = itr + _filler(1500, 21) + str(Seq(itr).reverse_complement()) + _filler(700, 22) + ori + _filler(300, 23)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq[turn:] + seq[:turn])
+    assert r["insights"]["profile"]["kind"] == [f"An AAV vector: {1500 + 2 * len(itr):,} bp from ITR to ITR."]
+
+
+@engine
+def test_a_feature_over_the_whole_circle_is_drawn_whole(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
+    n = len(puc)
+    for where in (f"join(1001..{n},1..1000)", f"complement(join(1001..{n},1..1000))", f"1..{n}"):
+        gb = (f"LOCUS       x {n} bp ds-DNA circular SYN 01-JAN-2020\nFEATURES             Location/Qualifiers\n"
+              f"     misc_feature    {where}\n                     /label=\"all of it\"\nORIGIN\n        1 {puc}\n//\n")
+        r = json.loads(page.annotate(gb.encode(), "x.gb", True))
+        assert "error" not in r
+        f = next(f for f in r["molecule"]["features"] if f["label"] == "all of it")
+        assert (f["start"], f["end"]) == (0, n)
+    ori = _part("pUC_ori")
+    r = _annotate(page, ori[200:] + ori[:200])      # a part that is the whole circle
+    assert [(p["slug"], p["start"], p["end"]) for p in r["parts"] if not p["minor"]][0] == ("pUC_ori", 1, len(ori))
+
+
+@engine
+@pytest.mark.parametrize("turn", [0, 300, 700, 2600, 4300])
+def test_a_repeat_has_its_true_length(page, turn):
+    unit = _filler(1000, 31)
+    seq = "A" + unit + "C" + _filler(1400, 32) + "G" + unit + "T" + _filler(1900, 33)
+    r = _annotate(page, seq[turn:] + seq[:turn])
+    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "repeat"] == ["The same 1,000 bp appear twice"]
+
+
+@engine
+def test_a_dimer_repeats_its_own_length(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
+    r = _annotate(page, puc * 2)
+    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "repeat"] == [f"The same {len(puc):,} bp appear twice"]
+
+
+@engine
+def test_an_undetermined_base_is_not_a_mutation(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:]).upper()
+    f = next(p for p in _annotate(page, puc)["parts"] if p["slug"].startswith("bla"))
+    at = f["start"] + 400
+    for n in (1, 30):
+        r = _annotate(page, puc[:at] + "N" * n + puc[at + n:])
+        assert not re.search(r"\d+X", json.dumps(r["insights"]["findings"])), n
+
+
+@engine
+def test_a_far_promoter_makes_no_cloning_site(page):
+    """Type IIS sites inside a gene upstream of a cloned guide are not where a guide goes."""
+    gene = _filler(900, 41) + "GAAGAC" + _filler(500, 42) + "GTCTTC" + _filler(700, 43)
+    seq = _part("hU6") + gene + "GACCTGAAGTTCATCTGCAC" + _part("sgRNA_scaffold") + _filler(800, 44)
+    assert "cloned here yet" not in json.dumps(_annotate(page, seq)["insights"]["findings"])
+
+
+@engine
+def test_the_visitors_primer_does_not_hide_a_part_of_the_same_name(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
+    n = len(puc)
+    minor = lambda r: {f["label"] for f in r["molecule"]["features"] if "tier" in f["qualifiers"] and f.get("parent")}
+    gb = (f"LOCUS       x {n} bp ds-DNA circular SYN 01-JAN-2020\nFEATURES             Location/Qualifiers\n"
+          f"     primer_bind     100..120\n                     /label=\"Plac\"\nORIGIN\n        1 {puc}\n//\n")
+    assert minor(json.loads(page.annotate(gb.encode(), "x.gb", True))) == minor(_annotate(page, puc))
+
+
+@engine
+def test_a_known_form_is_named_and_not_called_a_finding(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
+    # lac with the two changes of lacUV5, operator and all, is drawn as lacUV5
+    lac, uv5 = _part("Plac"), _part("PlacUV5")
+    assert lac[30:] and uv5 != lac[:30]
+    r = _annotate(page, _filler(300, 51) + uv5 + lac[30:] + _filler(300, 52))
+    drawn = {f["label"]: f for f in r["molecule"]["features"]}
+    assert "PlacUV5" in drawn and not any(k.startswith("Plac (") for k in drawn)
+    assert "lacO" in drawn and any(p["slug"] == "PlacUV5" for p in r["parts"])
+    assert not r["insights"]["findings"]
+    # a protein form with a sourced note keeps its plain name; the note stays behind the toggle
+    from Bio.Seq import Seq
+    a = _amp(page)
+    dna = str(Seq(puc[slice(*a)]).reverse_complement())      # TEM-116: V82I and A182V of TEM-1
+    tem181 = dna[:243] + "GTT" + dna[246:]
+    assert str(Seq(tem181).translate())[81] == "V"
+    r = _annotate(page, _filler(300, 53) + tem181 + _filler(300, 54))
+    assert "blaTEM-1" in {f["label"] for f in r["molecule"]["features"]}
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
+    assert f["minor"] and "TEM-181" in f["text"] and f["url"].startswith("https://")
+
+
+@engine
+def test_a_protein_fused_without_its_start_codon_keeps_its_name(page):
+    """EGFP behind T2A has no Met of its own, and must not be read as a piece of sfGFP."""
+    from Bio.Seq import Seq
+    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
+    code = lambda p: "".join(table[x] for x in p)
+    head = _part("bla")
+    seq = _filler(200, 61) + code(head + "GSGEGRGSLLTCGDVEENPGP" + _part("EGFP")[1:] + "*") + _filler(200, 62)
+    labels = {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
+    assert "EGFP" in labels and not any(x.startswith("sfGFP") for x in labels)
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+@pytest.mark.parametrize("turn", [0, 309])
+def test_a_tag_waiting_for_its_gene_is_drawn(page, flip, turn):
+    from Bio.Seq import Seq
+    seq = _filler(300, 71) + "TAA" + "CATCATCACCACCATCAC" + "TAG" + _filler(200, 72) + "TACCCATACGATGTTCCAGATTACGCT" + "TGA" + _filler(300, 73)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq[turn:] + seq[:turn])
+    got = {p["slug"]: (p["end"] - p["start"] + 1) % len(seq) for p in r["parts"] if not p["minor"]}
+    assert got.get("6xHis") == 18 and got.get("HA") == 27
+
+
+@engine
+def test_a_packaging_plasmid_is_called_that(page):
+    from Bio.Seq import Seq
+    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
+    code = lambda p: "".join(table[x] for x in p) + "TAA"
+    seq = _part("CMV") + code(_part("MoMLV_gag")) + _filler(100, 81) + "ATG" + code(_part("MoMLV_pol")) + _filler(300, 82)
+    assert _annotate(page, seq)["insights"]["profile"]["kind"] == ["A retroviral packaging plasmid: it makes MoMLV Gag and Pol."]
+
+
+def _coded(prot):
+    from Bio.Seq import Seq
+    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
+    return "".join(table[x] for x in prot) + "TAA"
+
+
+def _changed(slug, *changes):
+    q = list(_part(slug).rstrip("*"))
+    for t in changes:
+        assert q[int(t[1:-1]) - 1] == t[0]
+        q[int(t[1:-1]) - 1] = t[-1]
+    return "".join(q)
+
+
+@engine
+@pytest.mark.parametrize("prot, name", [
+    (lambda: _changed("YFP", "A207K"), "mEYFP"),
+    (lambda: _changed("YFP", "L69V", "K80R", "Q81R"), "Topaz"),
+])
+def test_a_published_relative_gets_its_own_name(page, prot, name):
+    r = _annotate(page, _part("CMV") + _filler(40, 91) + _coded(prot()) + _filler(300, 92))
+    assert name in {f["label"] for f in r["molecule"]["features"]}
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert f["title"].startswith(name + ",") and f["url"].startswith("https://www.fpbase.org/") and f["minor"]
+    assert not any("residue change" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_egfp_without_its_start_codon_is_egfp(page):
+    r = _annotate(page, _part("CMV") + _filler(40, 93) + "ATG" + "GGTTCT" * 3 + _coded(_changed("EGFP")[1:]) + _filler(300, 94))
+    assert "EGFP" in {p["slug"] for p in r["parts"]} and "GFP" not in {p["slug"] for p in r["parts"]}
+
+
+@engine
+def test_an_unpublished_change_is_still_called_a_change(page):
+    r = _annotate(page, _part("CMV") + _filler(40, 95) + _coded(_changed("YFP", "K167W")) + _filler(300, 96))
+    assert any(f["title"] == "YFP with 1 residue change" for f in r["insights"]["findings"])
+
+
+def test_named_proteins_fit_the_parts_they_are_written_against():
+    for name, p in json.loads((ROOT / "named_proteins.json").read_text())["proteins"].items():
+        _changed(p["part"], *p["changes"])
+        assert p["url"].startswith("https://www.fpbase.org/protein/"), name
+
+
+@engine
+def test_yeast_markers_are_named_with_what_the_medium_lacks(page):
+    p = _annotate(page, _part("pUC_ori") + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 97) + _part("PURA3") + _coded(_changed("URA3")) + _filler(200, 98))["insights"]["profile"]
+    assert p["markers"] == ["AmpR", "URA3"] and p["selects"]["URA3"] == ["yeast, without uracil"]
+
+
+@engine
+def test_a_marker_selects_where_its_promoter_is_read(page):
+    p = _annotate(page, _part("pUC_ori") + _filler(200, 99) + _part("mPGK_promoter") + _filler(20, 100) + _coded(_changed("HygR")) + _filler(300, 101))["insights"]["profile"]
+    assert p["selects"]["HygR"] == ["mammalian cells"]
+
+
+@engine
+def test_half_a_fluorescent_protein_is_called_that(page):
+    half = _changed("YFP")[:155]
+    r = _annotate(page, _part("CMV") + _filler(40, 102) + _coded(half + "GGGSGGGS") + _filler(300, 103))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece")
+    assert f["title"].startswith("The first part of ") and "BiFC" in f["text"] and f["url"]
+
+
+@engine
+def test_a_gene_behind_a_2a_peptide_is_read_from_there(page):
+    import random
+    r = random.Random(5)
+    gene = "".join(r.choice("ACDEFGHIKLNPQRSTVWY") for _ in range(220))     # no methionine
+    seq = _part("CMV") + _filler(20, 104) + _coded(_changed("EGFP"))[:-3] + _coded(_changed("T2A"))[:-3] + _coded(gene) + _filler(300, 105)
+    g = _annotate(page, seq)["insights"]["unexplained"][0]
+    assert gene in g["protein"] and g["into"]
+
+
+@engine
+def test_a_t7_expression_vector_says_which_strain_it_needs(page):
+    seq = _part("pUC_ori") + _filler(200, 106) + _part("T7lac") + _filler(400, 107) + _part("T7_terminator") + _filler(200, 108)
+    i = _annotate(page, seq)["insights"]
+    assert i["profile"]["kind"] == ["A T7 expression vector."]
+    f = next(f for f in i["findings"] if f["kind"] == "need")
+    assert "BL21(DE3)" in f["text"] and f["minor"]
+
+
+@engine
+def test_a_baculovirus_donor_is_called_that(page):
+    seq = _part("pUC_ori") + _part("Tn7R") + _filler(200, 111) + _part("polyhedrin_promoter") + _filler(300, 112) + _part("Tn7L") + _filler(200, 113)
+    kind = _annotate(page, seq)["insights"]["profile"]["kind"]
+    assert len(kind) == 1 and kind[0].startswith("A baculovirus donor plasmid")
+
+
+@engine
+@pytest.mark.parametrize("gene, told", [("EGFP", True), ("HygR", False)])
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_mammalian_expression_plasmid_is_called_that(page, gene, told, flip):
+    from Bio.Seq import Seq
+    seq = _part("pUC_ori") + _filler(200, 121) + _part("CMV") + _filler(40, 122) + _coded(_changed(gene)) + _filler(40, 123) + _part("bGH_polyA") + _filler(300, 124)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    for turn in (0, 1500, 2100):
+        kind = _annotate(page, seq[turn:] + seq[:turn])["insights"]["profile"]["kind"]
+        assert kind == (["A plasmid for expression in mammalian cells, from the CMV promoter."] if told else []), (turn, kind)
+
+
+@engine
+def test_a_scrap_with_a_change_is_not_drawn(page):
+    # the usual CMV minimal promoter, cut short: not the end of a TRE3G promoter
+    scrap = _part("TRE3G_promoter")[274:320]
+    assert scrap[6] == "A"
+    r = _annotate(page, _filler(300, 131) + scrap[:6] + "T" + scrap[7:] + _filler(300, 132))
+    assert not any(p["slug"].startswith("TRE3G") for p in r["parts"])
+
+
+@engine
+def test_a_relative_that_lost_its_first_codons_still_gets_its_name(page):
+    gene = _coded(_changed("GFP", "A65G", "L68V"))
+    r = _annotate(page, _filler(300, 141) + "ATGCGTATGCGT" + gene[6:] + _filler(300, 142))
+    assert any(f["label"].startswith("GFPmut3") for f in r["molecule"]["features"])
+    assert not any("GFP with introns" in f["label"] or f["label"].startswith("YFP") for f in r["molecule"]["features"])
+
+
+@engine
+def test_a_fusion_keeps_the_full_names_of_its_parts(page):
+    r = _annotate(page, _filler(300, 143) + _coded(_changed("ChR2_H134R"))[:-3] + _coded(_changed("YFP")) + _filler(300, 144))
+    assert any(f["label"].startswith("ChR2(H134R)-") for f in r["molecule"]["features"])
+
+
+@engine
+def test_the_weak_kanamycin_gene_is_told(page):
+    r = _annotate(page, _filler(300, 145) + _part("Pneo") + _coded(_changed("kanR_Tn5", "E182D")) + _filler(300, 146))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
+    assert "less resistant" in f["text"] and not f["minor"] and f["url"].endswith("/2159150/")
+
+
+@engine
+def test_a_known_gfp_with_the_common_q80r_keeps_its_name(page):
+    named = json.loads((ROOT / "named_proteins.json").read_text())["proteins"]["GFP (S65T)"]
+    q = _changed(named["part"], *named["changes"]).replace("HMKQHDFF", "HMKRHDFF")
+    r = _annotate(page, _filler(300, 151) + _coded(q) + _filler(300, 152))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert f["title"].startswith("GFP (S65T),") and "but for Q80R" in f["text"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_frame_does_not_start_inside_a_promoter(page, flip):
+    from Bio.Seq import Seq
+    cag = _part("CAG_promoter")
+    k = len(cag) - 60                       # an ATG in the promoter's intron, open into the gene behind it
+    cag = cag[:k] + "ATG" + cag[k + 3:]
+    tail = cag[k:].replace("TAG", "TCG").replace("TGA", "TCA").replace("TAA", "TCA")
+    gap = "GCC" * 4 + "G" * (-len(tail) % 3) + "GCCACC"
+    seq = _filler(300, 161) + cag[:k] + tail + gap + _coded("M" + "PKKKRKVGS" * 5 + _changed("iRFP713")) + _filler(300, 162)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    for turn in (0, 900, 2500):
+        s = seq[turn:] + seq[:turn]
+        r = _annotate(page, s)
+        for f in r["molecule"]["features"]:
+            if f["type"] == "CDS" and "iRFP713" in f["label"]:
+                x = Seq((s + s)[f["start"]:f["end"] if f["end"] > f["start"] else f["end"] + len(s)])
+                x = x if f["strand"] > 0 else x.reverse_complement()
+                assert str(x.translate()).startswith(("MPKKKRKV", "PKKKRKV", _changed("iRFP713")[:8])), (turn, f["label"])
+
+
+@engine
+def test_eight_histidines_are_called_that(page):
+    r = _annotate(page, _filler(300, 163) + "ATG" + "CATCAC" * 4 + _coded(_changed("EGFP")) + _filler(300, 164))
+    assert [p["label"] for p in r["parts"] if p["slug"] == "6xHis"] == ["8xHis"]
+
+
+@engine
+def test_short_stretches_are_not_hidden(page):
+    r = _annotate(page, _part("pUC_ori") + _filler(200, 165) + _part("CMV") + _coded(_changed("EGFP")) + _filler(150, 166))
+    assert [round(g["length"], -1) for g in r["insights"]["short_gaps"]] == [200, 150]
+
+
+@engine
+@pytest.mark.parametrize("turn", [0, 215, 330])
+def test_a_golden_gate_part_is_called_that(page, turn):
+    seq = _part("pUC_ori") + _filler(150, 167).replace("GGTCTC", "GGTCTA") + "GGTCTCAAATG" + "GCT" * 60 + "GCTTAGAGACC" + _filler(300, 170)
+    n = len(_part("pUC_ori"))
+    s = seq[n + turn:] + seq[:n + turn]
+    assert _annotate(page, s)["insights"]["profile"]["kind"] == ["A Golden Gate part: BsaI cuts out 188 bp with the overhangs AATG and GCTT."]
+
+
+@engine
+def test_cas9_dead_by_its_other_mutation_is_dcas9(page):
+    r = _annotate(page, _filler(300, 171) + _coded(_changed("nCas9_D10A", "N863A")) + _filler(300, 172))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert f["title"].startswith("dCas9 (D10A, N863A),") and f["source"] == "Addgene 61425"
+
+
+@engine
+def test_a_crispr_plasmid_says_what_it_carries(page):
+    guide = _part("hU6") + "GACCTTGACGATTGCAAGCT" + _part("sgRNA_scaffold")
+    kind = lambda s: _annotate(page, s)["insights"]["profile"]["kind"]
+    assert kind(_filler(300, 181) + guide + _filler(300, 182)) == ["A CRISPR plasmid: it carries a guide RNA."]
+    assert kind(_filler(300, 181) + guide + _filler(300, 182) + _coded(_changed("cas9")) + _filler(200, 183)) \
+        == ["A CRISPR plasmid: it carries SpCas9 and a guide RNA."]
+
+
+@engine
+def test_the_foki_halves_have_their_names(page):
+    r = _annotate(page, _filler(300, 191) + "ATG" + _coded(_changed("FokI_cleavage_domain", "Q103E", "I116L")) + _filler(300, 192))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert "(EL)" in f["title"] and "Q486E" in f["text"] and f["source"] == "PMID 22655075"
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_tag_behind_the_stop_codon_is_said_to_be_off_the_protein(page, flip):
+    from Bio.Seq import Seq
+    gene, his = "ATG" + _coded(_changed("EGFP")[1:]).removesuffix("TAA"), "CATCACCATCACCATCAC"
+    def finds(middle):
+        seq = _filler(300, 201) + gene + middle + his + "TAA" + _filler(300, 202)
+        seq = str(Seq(seq).reverse_complement()) if flip else seq
+        return [f["title"] + ": " + f["text"] for turn in (0, 320, 1040) for f in
+                _annotate(page, seq[turn:] + seq[:turn])["insights"]["findings"] if f["kind"] == "unfused"]
+    assert finds("GGTTCC") == []
+    assert finds("TAAGGTTCC" + "GCT") == ["The His tag (6xHis) is not on EGFP: EGFP ends at its stop codon, 9 bases before the tag."] * 3
+    assert finds("TAAGGTTCCATGGCT") == []
+
+
+@engine
+def test_a_long_fusion_name_leads_with_the_protein(page):
+    nls, cas = _changed("NLS_nucleoplasmin"), _changed("dCas9")
+    r = _annotate(page, _filler(300, 211) + "ATG" + _coded(nls + cas + _changed("VP64")) + _filler(300, 212))
+    top = [f for f in r["molecule"]["features"] if f["type"] == "CDS" and "VP64" in f["label"]]
+    assert [f["label"] for f in top] == ["dCas9-VP64"]
+    assert any(f["label"].startswith("NLS (nucleoplasmin)") for f in r["molecule"]["features"])
+    r = _annotate(page, _filler(300, 213) + "ATG" + "CATCAC" * 3 + _coded(_changed("MBP") + _changed("EGFP")) + _filler(300, 214))
+    assert any(f["label"].startswith("6xHis-") for f in r["molecule"]["features"])
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+@pytest.mark.parametrize("cut", [340, 341, 342])
+def test_a_gene_split_by_an_intron_is_whole(page, flip, cut):
+    from Bio.Seq import Seq
+    gene = "ATG" + _coded(_changed("HygR")[1:])
+    if not gene.endswith(("TAA", "TAG", "TGA")):
+        gene += "TAA"
+    seq = _filler(300, 221) + _part("NOS_promoter") + gene[:cut] + _part("CAT-1_intron") + gene[cut:] + _filler(300, 222)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq)
+    x = r["insights"]
+    assert "HygR" in x["profile"]["markers"] and not any(f["kind"] == "piece" and f["slug"] == "HygR" for f in x["findings"])
+    f = next(f for f in x["findings"] if f["kind"] == "spliced")
+    assert f["end"] - f["start"] + 1 in range(len(gene) + len(_part("CAT-1_intron")) - 6, len(gene) + len(_part("CAT-1_intron")) + 1)
+
+
+@engine
+def test_a_distant_origin_does_not_get_the_name_and_copy_number_of_another(page):
+    import random
+    rng, s = random.Random(5), list(_part("p15A"))
+    for i in rng.sample(range(len(s)), len(s) // 14):
+        s[i] = rng.choice([b for b in "ACGT" if b != s[i]])
+    r = _annotate(page, _filler(300, 223) + "".join(s) + _filler(300, 224))
+    p = r["insights"]["profile"]
+    assert not p["copies"] and all(o.startswith("an origin related to") for o in p["origins"])
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_protein_with_another_inserted_in_it_is_found_in_two_parts(page, flip):
+    from Bio.Seq import Seq
+    recode = {"L": "CTT", "V": "GTT", "G": "GGA", "S": "TCA", "T": "ACT", "A": "GCA", "P": "CCT", "R": "CGT"}
+    gfp = _changed("EGFP")
+    dna = lambda q: "".join(recode.get(a) or _coded(a)[:3] for a in q)
+    insert = "ADLEDNAETLNDNLKVIEKADNAAQVKDALTKMRAAALDAQKATPPKLEDKSPDSPEMKDFRHGFDILVGQIDDALKLANEGKVKEAQAAAEQLKTTRNAYHQKYR"
+    before, inside = _filler(300, 231), dna(gfp[:39]) + dna(insert) + dna(gfp[39:]) + "TAA"
+    seq = before + inside + _filler(300, 232)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq)
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "split")
+    assert f["title"] == f"EGFP is here in two parts, {3 * len(insert)} bp apart" and "read in the same protein" in f["text"]
+    assert not any("not on this plasmid" in f["text"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_histidines_inside_a_natural_protein_are_no_tag(page):
+    prot = "M" + "ADEKLVQWNTRSGIPF" * 4 + "H" * 9 + "KDELVQWNTRSGIPFA" * 14
+    r = _annotate(page, _filler(300, 233) + _coded(prot) + "TAA" + _filler(300, 234))
+    assert "6xHis" not in {p["slug"] for p in r["parts"]}
+    late = "M" + "ADEKLVQWNTRSGIPF" * 14 + "H" * 10 + "PPAPDRERYAQERPDTGRARAREQRWSRSPSEGREHATHRQ"      # Cav2.1 ends 40 residues on
+    assert "6xHis" not in {p["slug"] for p in _annotate(page, _filler(300, 233) + _coded(late) + _filler(300, 234))["parts"]}
+    tag = "M" + "ADEKLVQWNTRSGIPF" * 14 + "H" * 6 + "GSGSAWLEK"
+    assert "6xHis" in {p["slug"] for p in _annotate(page, _filler(300, 233) + _coded(tag) + _filler(300, 234))["parts"]}
+    r = _annotate(page, _filler(300, 233) + _coded("M" + "H" * 9 + prot[1:].replace("H", "")) + "TAA" + _filler(300, 234))
+    assert "6xHis" in {p["slug"] for p in r["parts"]}
+
+
+@engine
+def test_the_rest_is_called_missing_only_after_a_look(page):
+    text = lambda s: " ".join(f["text"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece")
+    t7 = "ATG" + _coded(_changed("T7_RNAP")[1:])
+    assert "The rest is not on this plasmid" in text(_filler(300, 241) + t7[:540] + "TAA" + _filler(300, 242))
+    dna = _part("WPRE")
+    assert "The rest is not on this plasmid" in text(_filler(300, 243) + dna[:300] + _filler(300, 244))
+    assert "The rest is not" not in text(_filler(300, 243) + dna[:300] + _filler(300, 244) + dna[330:] + _filler(80, 245))
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_gene_with_introns_is_one_gene(page, flip):
+    from Bio.Seq import Seq
+    gene = "ATG" + _coded(_changed("mCherry")[1:])
+    intron = "GTAAGTTTAAACATATATATACTAACTAACCCTGATTATTTAAATTTTCAG"
+    seq = _filler(300, 251) + gene[:166] + intron + gene[166:351] + intron + gene[351:545] + intron + gene[545:] + _filler(300, 252)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq)
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "spliced")
+    assert f["title"] == "mCherry with 3 introns" and f["end"] - f["start"] + 1 in (len(gene) + 150, len(gene) + 147)
+    assert not any(f["kind"] == "piece" and f["slug"].startswith("mCherry") for f in r["insights"]["findings"])
+
+
+@engine
+def test_the_core_says_which_gateway_site_it_is(page):
+    l1, l2 = _part("Gateway_attL1"), _part("Gateway_attL2")
+    r = _annotate(page, _filler(300, 261) + l1 + _filler(500, 262) + l2 + _filler(300, 263))
+    assert sorted(p["slug"] for p in r["parts"] if "attL" in p["slug"]) == ["Gateway_attL1", "Gateway_attL2"]
+
+
+@engine
+def test_the_last_residue_of_a_fused_protein_is_no_mutation(page):
+    q = _changed("HygR")
+    fused = _filler(300, 264) + "ATG" + _coded(q[1:-1] + "D" + "GSGSGS" + _changed("EGFP")) + _filler(300, 265)
+    assert not any(f["slug"] == "HygR" and f["kind"] == "difference" for f in _annotate(page, fused)["insights"]["findings"])
+
+
+@engine
+def test_two_copies_of_one_piece_count_once(page):
+    dna = _part("WPRE")
+    r = _annotate(page, _filler(300, 266) + dna[:250] + _filler(400, 267) + dna[:240] + _filler(300, 268))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece" and "similar" in f["title"])
+    assert "42%" in f["text"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_cas12a_guide_lies_behind_its_repeat(page, flip):
+    from Bio.Seq import Seq
+    seq = _filler(300, 271) + _part("hU6") + "T" + _part("AsCas12a_direct_repeat") + "GACCTTGACGATTGCAAGCTGAC" + "TTTTTTT" + _filler(300, 272)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq)
+    assert "guide: GACCTTGACGATTGCAAGCTGAC" in {f["label"] for f in r["molecule"]["features"]}
+    assert "a guide RNA" in r["insights"]["profile"]["kind"][0]
+
+
+@engine
+def test_the_nearest_relative_gives_the_name(page):
+    q = _changed("EGFP", "Q81K", "V164A", "I168V")
+    r = _annotate(page, _filler(300, 281) + "ATG" + _coded(q[1:]) + _filler(300, 282))
+    assert "EGFP" in {p["slug"] for p in r["parts"]} and not {"YFP", "Citrine", "GFP", "mCitrine"} & {p["slug"] for p in r["parts"]}
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_short_hairpin_is_read_behind_its_promoter(page, flip):
+    from Bio.Seq import Seq
+    stem = "GCAAGCTGACCCTGAAGTTCA"
+    seq = _filler(300, 283) + _part("hU6") + "CCGG" + stem + "CTCGAG" + str(Seq(stem).reverse_complement()) + "TTTTTGAATTC" + _filler(300, 284)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    assert f"shRNA: {stem}" in {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
+
+
+@engine
+def test_ccdb_that_is_not_read_asks_for_no_strain(page):
+    need = lambda s: any("ccdB" in f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "need")
+    ccdb = _coded(_changed("ccdB"))
+    assert need(_filler(300, 285) + ccdb + _filler(300, 286))
+    assert not need(_filler(300, 285) + "ATGGCTTAA" + "GGTGGT" + "GCT" + ccdb[3:] + _filler(300, 286))
+
+
+@engine
+def test_a_gene_that_ends_in_other_sequence_is_not_full_of_mutations(page):
+    q = _changed("lacI").rstrip("*")
+    r = _annotate(page, _filler(300, 291) + "ATG" + _coded(q[1:-8] + "FPDWKAWS") + _filler(300, 292))
+    f = next(f for f in r["insights"]["findings"] if f["slug"] == "lacI")
+    assert f["title"] == "lacI ends in another way" and "FPDWKA" in f["text"] and f["minor"]
+
+
+@engine
+@pytest.mark.parametrize("base,name", [("cas9", "SpG"), ("nCas9_D10A", "SpG (D10A)"), ("dCas9", "SpG (D10A, H840A)")])
+def test_a_published_cas9_variant_is_named(page, base, name):
+    q = _changed(base, "D1135L", "S1136W", "G1218K", "E1219Q", "R1335Q", "T1337R")
+    r = _annotate(page, _filler(300, 301) + "ATG" + _coded(q[1:]) + _filler(300, 302))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert f["title"].endswith(" here is " + name) and "NGN" in f["text"] and not f["minor"]
+
+
+@engine
+def test_what_a_cas9_is_fused_to_says_what_the_plasmid_is(page):
+    kind = lambda seq: " ".join(_annotate(page, seq)["insights"]["profile"]["kind"])
+    joined = lambda a, mid, b: _filler(300, 311) + "ATG" + _coded(_changed(a)[1:])[:-3] + mid + _coded(_changed(b)[1:]) + "TAA" + _filler(300, 312)
+    assert "An adenine base editor: TadA-8e fused to nCas9 D10A." in kind(joined("TadA-8e", "GGTGGTTCT", "nCas9_D10A"))
+    assert "base editor" not in kind(joined("TadA-8e", _coded(_changed("P2A"))[:-3], "nCas9_D10A"))
+    assert "interference" in kind(joined("dCas9", "GGTGGTTCT", "KRAB")) and "interference" not in kind(joined("cas9", "GGTGGTTCT", "KRAB"))
+
+
+def _open(aa, seed):
+    """A made-up protein of this length, coded without a stop."""
+    import random
+    r = random.Random(seed)
+    return "ATG" + "".join(r.choice(["GCT", "GAA", "CTG", "AAA", "GGT", "GAC", "ACC", "TTC", "CAG", "GTT"]) for _ in range(aa - 1))
+
+
+@engine
+def test_proteins_joined_by_2a_are_offered_one_by_one(page):
+    seq = _filler(300, 321) + _open(300, 1) + _coded(_changed("P2A"))[:-3] + _open(250, 2) + "TAA" + _part("pUC_ori") + _filler(300, 322)
+    gaps = _annotate(page, seq)["insights"]["unexplained"]
+    assert any(300 <= g["orf_aa"] <= 325 for g in gaps) and any(245 <= g["orf_aa"] <= 255 for g in gaps)
+
+
+@engine
+def test_a_frame_through_a_recombination_site_is_one_protein(page):
+    attb = _part("Gateway_attB2")
+
+    mid = next(x + attb + y for x in ("", "G", "GG") for y in ("", "C", "CC") if (len(x + attb + y)) % 3 == 0
+               and not {(x + attb + y)[i:i + 3] for i in range(0, len(x + attb + y) - 2, 3)} & {"TAA", "TAG", "TGA"})
+    gaps = _annotate(page, _filler(300, 323) + _open(300, 3) + mid + _open(280, 4)[3:] + "TAA" + _part("pUC_ori") + _filler(300, 324))["insights"]["unexplained"]
+    assert sum(g["orf_aa"] > 560 for g in gaps) >= 2
+
+
+@engine
+def test_the_acidic_run_of_a_protein_is_no_histidine_tag(page):
+    label = lambda s: {f["label"] for f in _annotate(page, s)["molecule"]["features"]}
+    seq = _filler(300, 325) + _open(300, 5) + "GAT" * 9 + _open(300, 6)[3:] + "TAA" + _filler(300, 326)
+    assert not any("His" in x for x in label(seq))
+
+
+@engine
+def test_a_guide_with_more_around_it_is_not_cut_to_twenty(page):
+    s = "GGCCCGAGGCACCGAGCGAGAATGGGAA"
+    seq = _filler(300, 327) + _part("mU6") + s + _part("SaCas9_sgRNA_scaffold") + "TTTTTT" + _filler(300, 328)
+    assert f"guide within: {s}" in {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
+
+
+@engine
+def test_a_regulated_promoter_with_its_regulator_is_an_expression_plasmid(page):
+    kind = lambda s: " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
+    unit = _filler(200, 341) + _part("Ptac") + _filler(40, 342) + _coded(_changed("GST")) + _filler(300, 343)
+    assert "expression in E. coli, from the tac promoter" in kind(unit + _coded(_changed("lacI")) + _filler(200, 344))
+    assert "expression" not in kind(unit)
+
+
+@engine
+def test_a_gene_and_its_mirror_frame_are_both_reported(page):
+    import random
+    r = random.Random(9)
+    body = "".join(r.choice(["GCC", "GAC", "GTC", "GGC", "ACC"]) for _ in range(298))     # open on both strands
+    g = _annotate(page, _filler(300, 351) + "ATG" + body + "CAT" + "TAA" + _part("pUC_ori") + _filler(300, 352))["insights"]["unexplained"][0]
+    assert g["orf_aa"] >= 290 and g["rival_aa"] >= 290
+
+
+@engine
+def test_a_long_piece_is_named_for_the_part_that_has_its_residues(page):
+    q = _changed("mEGFP").rstrip("*")
+    r = _annotate(page, _filler(300, 361) + "ATG" + _coded(q[1:225])[:-3] + "GGTGGTTCTGGTGGTTCTGGTTAA" + _filler(300, 362))
+    assert {p["slug"] for p in r["parts"] if "GFP" in p["slug"] or "Emerald" in p["slug"]} <= {"mEGFP", "EGFP"}
+
+
+@engine
+def test_the_fast_search_for_fused_parts_gives_what_the_engine_gives(page):
+    from types import SimpleNamespace as N
+    import random
+    r = random.Random(4)
+    aa = "ACDEFGHIKLMNPQRSTVWY"
+    prot = "M" + "".join(r.choice(aa) for _ in range(199))
+    near = "".join(r.choice(aa) if r.random() < 0.06 else x for x in prot)
+    orfs = [N(protein_seq=p, length_aa=len(p), start=0, end=3 * len(p) + 3, strand=s, segments=None)
+            for s in (1, -1) for p in (prot, "MKV" + prot + "GGS" + near, "MA" + near + "X" * 40, near[:150] + "GS" * 40)]
+    sets = page.engine._build_kmer_sets(orfs, page.engine._KMER_K)
+    part = N(protein_seq=prot)
+    ours = page._fusion_matches(orfs, sets, part, 9000)
+    assert ours and ours == page._engines_own(orfs, sets, part, 9000)
+
+
+@engine
+def test_a_tag_behind_the_stop_codon_of_an_insert_is_told(page):
+    told = lambda mid: [f["title"] for f in _annotate(page, _filler(300, 371) + _open(300, 7) + mid + "GGTAAGCCTATCCCTAACCCTCTCCTCGGTCTCGATTCTACG" + "TAA" + _filler(300, 372))["insights"]["findings"] if f["kind"] == "unfused"]
+    assert told("TAAGGTGGTGGTGGC") and not told("GGTGGTGGTGGC")
+
+
+@engine
+def test_half_of_a_split_protein_is_named_only_when_it_is_there(page):
+    labels = lambda p: [f["label"] for f in _annotate(page, _filler(300, 381) + _coded(_changed(p)) + _filler(300, 382))["molecule"]["features"]]
+    assert any(x.startswith("GFP1-10") for x in labels("GFP1-10"))
+    assert not any("1-10" in x for p in ("sfGFP", "mNeonGreen") for x in labels(p))
+
+
+@engine
+def test_a_broken_gene_is_not_called_another_form_in_one_frame(page):
+    gene = _coded(_changed("pC194_RepH"))
+    for at in (645, 300):
+        r = _annotate(page, _filler(300, 391) + gene[:at] + gene[at + 1:] + _filler(300, 392))
+        told = [f for f in r["insights"]["findings"] if f["slug"] == "pC194_RepH"]
+        assert [f["kind"] for f in told] == ["broken"], told
+
+
+def test_a_tandem_repeat_is_named_and_is_no_protein():
+    import insights as I
+    assert I.repeat_unit("CCCTAA" * 90) == ("CCCTAA", 90)
+    assert I.repeat_unit(_filler(600, 403)) is None and I.repeat_unit("A" * 300) is None
+
+
+@engine
+def test_a_frame_does_not_start_inside_its_promoter(page):
+    cmv = json.loads(next((ROOT / "parts").glob("*/CMV_pcDNA3_form.json")).read_text())["sequence"].upper()
+    for gap in ("GCTAGCCACC", "GCTAGCCACCG", "GCTAGCCACCGC"):
+        r = _annotate(page, _filler(300, 411) + cmv + gap + _open(300, 9) + "TAA" + _filler(300, 412))
+        assert max(g["orf_aa"] for g in r["insights"]["unexplained"]) <= 301
+
+
+@engine
+def test_a_promoter_that_drives_only_the_dta_toxin_makes_no_expression_plasmid(page):
+    part = lambda s: json.loads(next((ROOT / "parts").glob(f"*/{s}.json")).read_text())["sequence"].upper()
+    kind = lambda gene: _annotate(page, _filler(400, 421) + part("CMV_pcDNA3_form") + "GCCACC" + _coded(_changed(gene)) + "GCGGCCGC" + part("bGH_polyA") + _filler(400, 422))["insights"]["profile"]["kind"]
+    assert any("expression in mammalian" in k for k in kind("mCherry")) and not kind("DTA")
+
+
+@engine
+def test_a_2a_peptide_with_a_changed_residue_and_a_lac_operator_core_are_drawn(page):
+    seq = _filler(300, 431) + _coded("MATNFSLLRQAGDVEENPGP")[:-3] + _coded(_changed("EGFP")) + _filler(200, 432) + "CCTTGTGAGCGGATAACAAAG" + _filler(200, 433)
+    for q in (seq, str(__import__("Bio.Seq", fromlist=["Seq"]).Seq(seq).reverse_complement())):
+        labels = [f["label"] for f in _annotate(page, q)["molecule"]["features"]]
+        assert "P2A [K8R]" in labels and any(x.startswith("lacO") for x in labels), labels
+
+
+@engine
+def test_a_start_codon_read_backwards_is_no_kozak_sequence(page):
+    from Bio.Seq import Seq
+    gene = "GCAGGCACC" + "ATGGCGGCG" + _coded("G" + _changed("mCherry"))
+    r = _annotate(page, _filler(300, 441) + gene + _filler(300, 442))
+    assert not any("ozak" in f["label"] and f["strand"] == -1 for f in r["molecule"]["features"])
+
+
+@engine
+def test_an_insertion_sequence_is_told(page):
+    seq = json.loads(next((ROOT / "parts").glob("*/IS10R.json")).read_text())["sequence"].upper()
+    told = [f for f in _annotate(page, _filler(300, 451) + seq + _filler(300, 452))["insights"]["findings"] if f["slug"] == "IS10R"]
+    assert [(f["minor"], f["tone"]) for f in told] == [(False, "found")] and "IS10" in told[0]["title"]
+
+
+@engine
+def test_the_chromophore_decides_between_gfp_and_cfp(page):
+    labels = [f["label"] for f in _annotate(page, _filler(300, 461) + _coded(_changed("CFP", "W67Y", "Q81R", "F100S", "I147N", "L232H")) + _filler(300, 462))["molecule"]["features"]]
+    assert not any(x.startswith("CFP") for x in labels) and any("GFP" in x for x in labels), labels
+
+
+@engine
+def test_the_partner_of_a_fusion_is_no_change_of_the_protein(page):
+    q = _changed("mScarlet-I", "K163H").rstrip("*")
+    r = _annotate(page, _filler(300, 471) + _coded(q[:-6] + "ACLPDQLTEEQIAEFKEAFS" + "GSDTWWNPQRSTVHIKLACDE" * 6) + _filler(300, 472))
+    assert not any("M227A" in f["text"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_modified_cas9_is_still_told_to_be_a_nickase(page):
+    q = _changed("cas9", "D10A").rstrip("*")
+    q = q[:1100] + "GSGSGSWWNPQRSTVHIKLACDEGS" + q[1130:]
+    labels = [f["label"] for f in _annotate(page, _filler(300, 481) + _coded(q) + _filler(300, 482))["molecule"]["features"]]
+    assert any(x.startswith("nCas9") for x in labels), labels
+
+
+@engine
+def test_a_resistance_gene_without_a_start_codon_selects_nothing(page):
+    gene = _coded(_changed("PuroR"))
+    r = lambda x: _annotate(page, _filler(300, 491) + x + _filler(300, 492))["insights"]
+    good, bad = r(gene), r("TAAGGTGGC" + gene[3:])
+    assert good["profile"]["markers"] and not bad["profile"]["markers"]
+    assert any("no start codon" in f["title"] for f in bad["findings"]) and not any("no start codon" in f["title"] for f in good["findings"])
+
+
+@engine
+def test_the_calmodulin_of_gcamp_is_not_drawn_on_its_own(page):
+    labels = lambda p: [f["label"] for f in _annotate(page, _filler(300, 501) + _coded(_changed(p)) + _filler(300, 502))["molecule"]["features"]]
+    assert not any(x.startswith("Calmodulin (human)") for x in labels("GCaMP6s"))
+    assert any(x.startswith("Calmodulin (human)") for x in labels("Calmodulin_human"))
+
+
+@engine
+def test_a_gfp_in_two_exons_is_named_for_the_relative_that_fits_both(page):
+    gene = _coded(_changed("EGFP"))
+    dna = _filler(300, 611) + gene[:630] + "GTAAGT" + _filler(2100, 612) + "TTTCAG" + gene[630:] + _filler(300, 613)
+    r = _annotate(page, dna)
+    split = [f for f in r["insights"]["findings"] if f["kind"] == "split"]
+    assert [f["slug"] for f in split] == ["EGFP"] and "carries" not in split[0]["text"]
+    assert not any(x["label"].startswith("CFP") for x in r["molecule"]["features"])

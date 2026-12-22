@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "slug": "L5_integrase",
+  "locus": "L5_integrase",
+  "id": "L5_integrase",
+  "description": "Phage enzyme that inserts a plasmid carrying L5 attP into the chromosome of mycobacteria, including M. tuberculosis and BCG. It can also cut the plasmid out again. Vectors that keep the integrase gene can therefore be lost when there is no selection.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MARRGWGSLKTQRSGRIQASYVNPQDGVRYYALQTYDNKMDAEAWLAGEKRLIEMETWTPPQDRAKKAAASAITLEEYTRKWLVERDLADGTRDLYSGHAERRIYPVLGEVAVTEMTPALVRAWWAGMGRKHPTARRHAYNVLRAVMNTAVEDKLIAENPCRIEQKAADERDVEALTPEELDIVAAEIFEHYRIAAYILAWTSLRFGELIELRRKDIVDDGMTMKLRVRRGASRVGNKIVVGNAKTVRSKRPVTVPPHVAEMIRAHMKDRTKMNKGPEAFLVTTTQGNRLSKSAFTKSLKRGYAKIGRPELRIHDLRAVGATFAAQAGATTKELMARLGHTTPRMAMKYQMASEARDEAIAEAMSKLAKTS",
+  "references": [
+    {
+      "authors": "Lee MH, Pascopella L, Jacobs WR, Hatfull GF",
+      "title": "Site-specific integration of mycobacteriophage L5: integration-proficient vectors for Mycobacterium smegmatis, Mycobacterium tuberculosis, and bacille Calmette-Guérin.",
+      "journal": "Proc Natl Acad Sci U S A. 1991;88(8):3111-5",
+      "pubmed_id": "1901654",
+      "comment": "doi:10.1073/pnas.88.8.3111"
+    },
+    {
+      "authors": "Lewis JA, Hatfull GF",
+      "title": "Control of directionality in L5 integrase-mediated site-specific recombination.",
+      "journal": "J Mol Biol. 2003;326(3):805-21",
+      "pubmed_id": "12581642",
+      "comment": "doi:10.1016/s0022-2836(02)01475-4"
+    },
+    {
+      "authors": "Springer B, Sander P, Sedlacek L, Ellrott K, Böttger EC",
+      "title": "Instability and site-specific excision of integration-proficient mycobacteriophage L5 plasmids: development of stably maintained integrative vectors.",
+      "journal": "Int J Med Microbiol. 2001;290(8):669-75",
+      "pubmed_id": "11310445",
+      "comment": "doi:10.1016/S1438-4221(01)80004-7"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 371,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "L5 integrase"
+        ],
+        "synonym": [
+          "L5 Int",
+          "Int-L5",
+          "mycobacteriophage L5 integrase",
+          "L5 gp33"
+        ],
+        "note": [
+          "Tyrosine recombinase, product of gene 33 of mycobacteriophage L5. It needs the host protein mIHF, and excision also depends on the phage protein Xis. Its gene starts with TTG. The GenBank entry M65194 starts the protein at an internal ATG, 39 codons further on."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:P22884",
+          "NCBI:CAA79409.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "cognate": [
+          "L5_attP"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P22884 (VINT_BPML5, integrase of mycobacteriophage L5), the whole 371 aa; encoded by GenBank Z18946 (phage L5 genome) complement(24254..25369), protein CAA79409.1."
+  },
+  "functional_claims": [
+    {
+      "id": "integration",
+      "type": "application",
+      "label": "Plasmids with the L5 int gene and attP integrate into the chromosome of M. smegmatis and also transform M. tuberculosis and BCG.",
+      "value": {
+        "hosts": [
+          "Mycobacterium smegmatis",
+          "Mycobacterium tuberculosis",
+          "BCG"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1901654",
+        "doi": "10.1073/pnas.88.8.3111",
+        "quote": "We have identified the int gene and attP site of L5, characterized the chromosomal attachment site (attB), and constructed plasmid vectors that efficiently transform M. smegmatis through stable site-specific integration of the plasmid into the bacterial genome. These integration-proficient plasmids also efficiently transform slow-growing mycobacteria such as the pathogen Mycobacterium tuberculosis and the vaccine strain bacille Calmette-Guérin (BCG).",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "says where the vectors work",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "vector_loss",
+      "type": "caveat",
+      "label": "Integrated vectors are lost at high frequency when they carry the integrase; with attP on the vector and the integrase supplied in trans they are stably maintained.",
+      "value": {
+        "stable_when": "integrase supplied in trans"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11310445",
+        "doi": "10.1016/S1438-4221(01)80004-7",
+        "quote": "We here demonstrate that integration-proficient vectors are lost from the mycobacterial genome in high frequency. Loss of integrated vectors occurred in recA+ and in recA-strains, indicating a RecA-independent mechanism. Loss of the integrated vector was prevented when integrase gene function was carried on a separate plasmid that is unable to replicate in mycobacteria, indicating that excision is a function of integrase. By providing attP in cis and integrase function in trans, vectors integrating at the attB site are stably maintained, even when carrying genes that deleteriously affect the host.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "decides between one-plasmid and two-plasmid designs",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "directionality",
+      "type": "mechanism",
+      "label": "Integration occurs efficiently without the phage protein Xis, while excision depends on it; both need the host protein mIHF.",
+      "value": {
+        "cofactor": "mIHF",
+        "excision_factor": "Xis"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "12581642",
+        "doi": "10.1016/s0022-2836(02)01475-4",
+        "quote": "Both the integrative and excisive site-specific recombination events are catalyzed by the phage-encoded tyrosine integrase (Int-L5) and require the host-encoded protein, mIHF. The directionality of these recombination events is determined by a second phage-encoded protein, Excise, the product of gene 36 (Xis-L5); integration occurs efficiently in the absence of Xis-L5 while excision is dependent upon it",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "what the enzyme needs",
+      "last_checked": "2026-12-22"
+    }
+  ],
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 72,
+      "end": 151,
+      "label": "Core-binding (CB)",
+      "so_term": "SO:0000417",
+      "description": "Core-binding (CB)",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "protein_domain",
+      "start": 170,
+      "end": 362,
+      "label": "Tyr recombinase",
+      "so_term": "SO:0000417",
+      "description": "Tyr recombinase",
+      "uniprot_type": "Domain"
+    },
+    {
+      "type": "misc_feature",
+      "start": 204,
+      "end": 205,
+      "label": "Active site (R205)",
+      "so_term": "SO:0000110",
+      "description": "",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 244,
+      "end": 245,
+      "label": "Active site (K245)",
+      "so_term": "SO:0000110",
+      "description": "",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 313,
+      "end": 314,
+      "label": "Active site (H314)",
+      "so_term": "SO:0000110",
+      "description": "",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 316,
+      "end": 317,
+      "label": "Active site (R317)",
+      "so_term": "SO:0000110",
+      "description": "",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 339,
+      "end": 340,
+      "label": "Active site (H340)",
+      "so_term": "SO:0000110",
+      "description": "",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 348,
+      "end": 349,
+      "label": "Active site: O-(3'-phospho-DNA)-tyrosine intermediate (Y349)",
+      "so_term": "SO:0000110",
+      "description": "O-(3'-phospho-DNA)-tyrosine intermediate",
+      "uniprot_type": "Active site"
+    }
+  ],
+  "uniprot_import": {
+    "fetched": "2026-12-22",
+    "accession": "UniProt:P22884",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 107
+  }
+}

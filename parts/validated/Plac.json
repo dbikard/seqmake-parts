@@ -3,7 +3,7 @@
   "slug": "Plac",
   "locus": "Plac",
   "id": "Plac",
-  "description": "The wild-type E. coli lac core promoter (Plac): -35/-10/+1 plus the complete LacI operator O1, in 57 bp.",
+  "description": "The natural E. coli lac promoter with its operator: the repressor LacI holds it off and IPTG turns it on. The binding site for the activator CAP, just upstream in the genome, is not included.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -24,6 +24,20 @@
       "journal": "Proc Natl Acad Sci USA",
       "pubmed_id": "4587255",
       "comment": "doi:10.1073/pnas.70.12.3581"
+    },
+    {
+      "authors": "Lorimer DD, Cao JL, Revzin A",
+      "title": "Specific sequences downstream from -6 are not essential for proper and efficient in vitro utilization of the Escherichia coli lactose promoter.",
+      "journal": "J Mol Biol. 1990;216(2):275-87",
+      "pubmed_id": "2254929",
+      "comment": "doi:10.1016/s0022-2836(05)80319-5"
+    },
+    {
+      "authors": "Maizels NM",
+      "title": "The nucleotide sequence of the lactose messenger ribonucleic acid transcribed from the UV5 promoter mutant of Escherichia coli.",
+      "journal": "Proc Natl Acad Sci U S A. 1973;70(12):3585-9",
+      "pubmed_id": "4587256",
+      "comment": "doi:10.1073/pnas.70.12.3585"
     }
   ],
   "features": [
@@ -40,7 +54,7 @@
           "lac promoter"
         ],
         "note": [
-          "The wild-type E. coli lac core promoter (Plac): -35/-10/+1 plus the complete LacI operator O1, in 57 bp."
+          "Core promoter: -35, -10, +1 and the complete LacI operator O1."
         ],
         "db_xref": [
           "SO:0000167"
@@ -118,7 +132,7 @@
           "Plac"
         ],
         "note": [
-          "Transcription start site, predominant +1A, lying 6-8 bp downstream of the -10 box (index 36 = 7 bp past the last -10 base)."
+          "Transcription start site: the first A of the lac operator, the 7th base after the -10 box."
         ],
         "citation": [
           "[1]"
@@ -164,27 +178,33 @@
     {
       "id": "regulation",
       "type": "regulation",
-      "label": "LacI-repressible / IPTG-inducible lac core promoter.",
+      "label": "LacI represses the lac promoter, and IPTG relieves this repression.",
       "value": {
         "regulation": "inducible",
         "inducer": "IPTG",
-        "repressor": "LacI"
+        "repressor": "LacI",
+        "note": "the CAP site is not in this part"
       },
       "ontology": {},
       "source": {
-        "pmid": "1088926",
-        "quote": "The wild-type E. coli lac core promoter (Plac): -35/-10/+1 plus the complete LacI operator O1, in 57 bp.",
-        "quote_source": "catalog-doc"
+        "pmid": "1385795",
+        "quote": "from the P(lac) promoter, controlled by the IPTG-inducible LacI repressor",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "Plac.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "repressor and inducer are the operating parameters",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

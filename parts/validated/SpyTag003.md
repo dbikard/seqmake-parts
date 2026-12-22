@@ -1,21 +1,30 @@
 # SpyTag003
 
-SpyTag003 is a 16-amino-acid peptide (RGVPHIVMVDAYKRYK), the third-generation reactive Spy peptide, that forms a spontaneous, irreversible covalent (isopeptide) bond to its protein partner SpyCatcher003 at a rate approaching the diffusion limit.
+SpyTag003 is a 16-residue peptide (RGVPHIVMVDAYKRYK) that forms a spontaneous, irreversible isopeptide bond with SpyCatcher003 at a rate approaching the diffusion limit.
 
 ## Origin
-SpyTag003 descends from the SpyTag/SpyCatcher system, which was created by splitting the CnaB2 immunoglobulin-like adhesin domain of the fibronectin-binding protein FbaB from *Streptococcus pyogenes* - a domain stabilised by a spontaneous internal Lys-Asp isopeptide bond. Splitting CnaB2 gave the 13-residue SpyTag peptide and the 116-residue SpyCatcher protein, which re-associate and reform that bond between molecules ([Zakeri 2012](https://doi.org/10.1073/pnas.1115485109)). Through library-based evolution and rational design the pair was accelerated stepwise (generations 001, 002, 003). SpyTag003 was obtained from SpyTag002 by appending an N-terminal Arg-Gly (RG) dipeptide - which adds positive charge complementing acidic residues on the Catcher - and introducing the T112H mutation (CnaB2 numbering); it is matched with SpyCatcher003 ([Keeble 2019](https://doi.org/10.1073/pnas.1909653116)). The canonical sequence was deposited as protein QGX07220.1 / nucleotide MN433888.1.
+
+SpyTag003 was made from SpyTag002 by the mutation T112H (CnaB2 numbering), which restores a histidine present in SpyTag, and by adding Arg-Gly at the N-terminus. The added positive charge faces a patch of negative residues on the catcher, and both changes increased the reaction rate (PMID 31822621). The Spy system comes from the CnaB2 domain of the *Streptococcus pyogenes* protein FbaB (PMID 22366317, PMID 24161952).
 
 ## Properties
-On simple mixing, SpyTag003's reactive Asp (CnaB2 Asp117) forms an intermolecular isopeptide (amide) bond to Lys31 of SpyCatcher003, catalysed by SpyCatcher Glu77 (an E77A mutation abolishes the reaction). The peptide contains no cysteine and the pair shows no detectable side reactions or self-reactivity. The second-order rate constant is 5.5 +/- 0.6 x 10^5 M^-1 s^-1 - about 400-fold faster than the original SpyTag/SpyCatcher (1.4 x 10^3 M^-1 s^-1) and 28-fold faster than SpyTag002/SpyCatcher002 - placing it within the 10^5-10^6 M^-1 s^-1 range taken as the onset of diffusion-controlled protein-protein interaction. Reaction half-time is under 30 s at 10 microM and under 5 min even with both partners at ~10 nM, reaching >90% completion at 10 nM in 15 min and >99% completion when one partner is in excess. The covalent reaction is effectively of infinite affinity; the docking step alone, measured on a reaction-dead Asp-to-Ala (DA) variant, has a noncovalent K<sub>d</sub> of 21 +/- 4 nM by surface plasmon resonance (kinetic estimates 3 and 13 nM) - too tight to measure by ITC ([Keeble 2019](https://doi.org/10.1073/pnas.1909653116)).
+
+All from PMID 31822621:
+
+- Rate constant with SpyCatcher003: 5.5 × 10⁵ M⁻¹ s⁻¹, about 400 times faster than SpyTag/SpyCatcher and 28 times faster than SpyTag002/SpyCatcher002.
+- With both partners at 10 nM, the reaction passed 90% completion in 15 min. With one partner in small excess, it passed 99%.
+- No side reactions were detected, and neither partner contains cysteine.
+- A non-reactive Asp-to-Ala mutant still binds SpyCatcher003, with a Kd of 21 nM (surface plasmon resonance).
+- SpyTag003 also reacts with earlier SpyCatcher versions.
+
+In a loop of the enzyme Gre2p, SpyTag003 reacted much more slowly, at 156 M⁻¹ s⁻¹, than the loop-adapted DogTag/DogCatcher pair, at 850 M⁻¹ s⁻¹ (PMID 34324879).
 
 ## Use
-SpyTag003 can be fused at the N-terminus, C-terminus or an internal position of a target protein (its engineered N-terminal RG extension is integral to its reactivity) and reacts rapidly and specifically with SpyCatcher003 across diverse contexts: *Escherichia coli*, human cells, and additional model-organism lysates. It enables fast, sensitive detection by flow cytometry and Western blotting, cell-surface labelling within 1 min on live mammalian cells, and intracellular reconstitution of split proteins (demonstrated by restoring talin function in the cytoplasm). Further applications include irreversible anchoring on beads or biomaterials, oligomerisation on plug-and-display vaccine scaffolds, and affinity purification of SpyTag003 fusions via an immobilised non-reactive SpyCatcher (Spy&Go / SpyDock), reported at ~92% purity ([Keeble 2019](https://doi.org/10.1073/pnas.1909653116); [Khairil Anuar 2019](https://doi.org/10.1073/pnas.1901876116)). Because the tag is inert alone, it is always deployed with its cognate SpyCatcher003; it is back-compatible with earlier SpyCatcher generations, and orthogonal covalent pairs (SnoopTag/SnoopCatcher, DogTag/DogCatcher) allow multi-way assembly.
+
+A SpyTag003 fusion labelled SpyCatcher003 on the surface of live human cells within 1 min. Labelled SpyCatcher003 detected a SpyTag003 fusion on Western blots of *E. coli*, yeast, *Drosophila* and human cell lysates. In mouse fibroblasts, the pair rejoined two halves of split talin in the cytosol and restored cell adhesion and migration. SpyTag003 fusions were purified from lysate to 92% purity on the non-reactive catcher SpyDock (PMID 31822621).
 
 ## References
-- Keeble et al. 2019, PNAS - [PMID 31822621](https://pubmed.ncbi.nlm.nih.gov/31822621/) - [doi:10.1073/pnas.1909653116](https://doi.org/10.1073/pnas.1909653116)
-- Zakeri et al. 2012, PNAS - [PMID 22366317](https://pubmed.ncbi.nlm.nih.gov/22366317/) - [doi:10.1073/pnas.1115485109](https://doi.org/10.1073/pnas.1115485109)
-- Li et al. 2014, J Mol Biol - [PMID 24161952](https://pubmed.ncbi.nlm.nih.gov/24161952/) - [doi:10.1016/j.jmb.2013.10.021](https://doi.org/10.1016/j.jmb.2013.10.021)
-- Keeble et al. 2017, Angew Chem Int Ed - [PMID 29024296](https://pubmed.ncbi.nlm.nih.gov/29024296/) - [doi:10.1002/anie.201707623](https://doi.org/10.1002/anie.201707623)
-- Khairil Anuar et al. 2019, PNAS - [PMID 30988307](https://pubmed.ncbi.nlm.nih.gov/30988307/) - [doi:10.1073/pnas.1901876116](https://doi.org/10.1073/pnas.1901876116)
-- Tan et al. 2021, Nat Commun - [PMID 33483491](https://pubmed.ncbi.nlm.nih.gov/33483491/) - [doi:10.1038/s41467-020-20654-7](https://doi.org/10.1038/s41467-020-20654-7)
-- Keeble & Howarth 2020, Chem Sci - [doi:10.1039/D0SC01878C](https://doi.org/10.1039/D0SC01878C)
+
+- [PMID 31822621](https://pubmed.ncbi.nlm.nih.gov/31822621/) · [doi:10.1073/pnas.1909653116](https://doi.org/10.1073/pnas.1909653116) — Keeble et al. 2019, *PNAS*. SpyTag003/SpyCatcher003.
+- [PMID 22366317](https://pubmed.ncbi.nlm.nih.gov/22366317/) · [doi:10.1073/pnas.1115485109](https://doi.org/10.1073/pnas.1115485109) — Zakeri et al. 2012, *PNAS*. SpyTag and SpyCatcher.
+- [PMID 24161952](https://pubmed.ncbi.nlm.nih.gov/24161952/) · [doi:10.1016/j.jmb.2013.10.021](https://doi.org/10.1016/j.jmb.2013.10.021) — Li et al. 2014, *J Mol Biol*. Crystal structure of the complex and minimal SpyCatcher.
+- [PMID 34324879](https://pubmed.ncbi.nlm.nih.gov/34324879/) · [doi:10.1016/j.chembiol.2021.07.005](https://doi.org/10.1016/j.chembiol.2021.07.005) — Keeble et al. 2022, *Cell Chem Biol*. DogTag/DogCatcher; SpyTag003 in protein loops.

@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "slug": "BydvJ",
+  "locus": "BydvJ",
+  "id": "BydvJ",
+  "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. Its sequence differs from RiboJ, so both can be used in one circuit with less risk of recombination.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "AGGGTGTCTCAAGGTGCGTACCTTGACTGATGAGTCCGAAAGGACGAAACACCCCTCTACAAATAATTTTGTTTAA",
+  "references": [
+    {
+      "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+      "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+      "journal": "Nat Commun. 2020;11(1):5001",
+      "pubmed_id": "33020480",
+      "comment": "doi:10.1038/s41467-020-18630-2"
+    },
+    {
+      "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+      "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+      "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+      "pubmed_id": "23034349",
+      "comment": "doi:10.1038/nbt.2401"
+    },
+    {
+      "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+      "title": "Programming Escherichia coli to function as a digital display.",
+      "journal": "Mol Syst Biol. 2020;16(3):e9401",
+      "pubmed_id": "32141239",
+      "comment": "doi:10.15252/msb.20199401"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_RNA",
+      "start": 0,
+      "end": 76,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "BydvJ"
+        ],
+        "synonym": [
+          "BydvJ insulator",
+          "BydvJ ribozyme insulator"
+        ],
+        "note": [
+          "Ribozyme-based insulator of the RiboJ kind: a self-cleaving ribozyme followed by the 23-nt hairpin sequence common to these insulators (last 23 bases)."
+        ],
+        "db_xref": [
+          "SO:0000655",
+          "GenBank:MN982375"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "stem_loop",
+      "start": 53,
+      "end": 76,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "BydvJ hairpin"
+        ],
+        "parent": [
+          "BydvJ"
+        ],
+        "db_xref": [
+          "SO:0000313"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "note": [
+          "23-nt hairpin sequence shared by the RiboJ-type insulators."
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "MN982375 (Cloning vector JS_segA_C, complete sequence) 3140..3215, identical over 76 bp, which its record labels BydvJ."
+  },
+  "functional_claims": [
+    {
+      "id": "cleavage_efficiency",
+      "type": "mechanism",
+      "label": "BydvJ cleaved with an efficiency of 0.90 in a large genetic circuit in E. coli (RiboJ 0.89).",
+      "value": {
+        "efficiency": 0.9,
+        "host": "E. coli",
+        "context": "genetic circuit, RNA-seq"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33020480",
+        "doi": "10.1038/s41467-020-18630-2",
+        "quote": "Ribozymes Cleavage efficiency (ηi)c ... bydvJ 0.90",
+        "quote_source": "primary",
+        "section": "table 1"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "source_read": "full_text",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "antisense_promoter",
+      "type": "caveat",
+      "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+      "value": {
+        "location": "23-nt hairpin",
+        "direction": "antisense"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33020480",
+        "doi": "10.1038/s41467-020-18630-2",
+        "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a σ70 binding motif",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "source_read": "full_text",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "reuse",
+      "type": "application",
+      "label": "Repeating the same insulator within one design can lead to homologous recombination; using different insulators avoids the repeat.",
+      "value": {
+        "use": "several insulators in one circuit"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23034349",
+        "doi": "10.1038/nbt.2401",
+        "quote": "Reusing the same 75-bp insulator for each circuit in a program could result in evolutionary instability27. The reuse of DNA sequences in multiple locations of a design can lead to homologous recombination.",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "source_read": "full_text",
+      "last_checked": "2026-12-22"
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ]
+}

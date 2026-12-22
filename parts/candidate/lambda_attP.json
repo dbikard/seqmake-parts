@@ -3,7 +3,7 @@
   "slug": "lambda_attP",
   "locus": "lambda_attP",
   "id": "lambda_attP",
-  "description": "Bacteriophage lambda attP (POP'): the 243 bp minimal phage attachment site, positions -160 to +82 around the common core (Hsu et al. 1980), which lambda Int and IHF recombine with the bacterial attB.",
+  "description": "Attachment site of phage lambda. On a plasmid, it lets lambda integrase and the host protein IHF insert that plasmid into the E. coli chromosome at attB. This is the shortest version shown to work fully.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -222,7 +222,7 @@
           "lambda attP"
         ],
         "note": [
-          "The 15 bp common core (plus strand 5'-GCTTTTTTATACTAA-3', positions -7 to +7) shared identically by attP, attB, attL and attR. The two pairs of core-type (junction-type) Int cleavage sites (C/C' and B/B') flank this core; strand exchange occurs here."
+          "The 15 bp common core (plus strand 5'-GCTTTTTTATACTAA-3', positions -7 to +7) shared identically by attP, attB, attL and attR. In attP the core-type Int binding sites C and C' overlap its ends; strand exchange occurs within it."
         ],
         "db_xref": [
           "SO:0000342"
@@ -323,19 +323,11 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "Recombination substrate for bacteriophage lambda integrase (Int), a tyrosine recombinase. Int plus the host bending protein IHF assemble an intasome on attP that recombines with attB; the ~240 bp attP encodes 16 protein-binding sites (arm-type and core-type Int sites, three IHF sites, Xis and Fis sites) that drive a highly directional, tightly regulated integration reaction via a Holliday-junction intermediate.",
+      "label": "Recombination by lambda Int is highly directional and depends on accessory DNA-bending proteins acting on 240 bp of DNA that encode 16 protein-binding sites.",
       "value": {
-        "recombinase_family": "tyrosine recombinase (lambda Int family)",
         "cognate_protein": "lambda Int",
-        "accessory_factors": [
-          "IHF",
-          "Xis (excision/directionality)",
-          "Fis (excision)"
-        ],
         "binding_sites": 16,
-        "functional_length_bp": 240,
-        "common_core": "15 bp (overlap TTTATAC)",
-        "cognate_site": "lambda_attB"
+        "functional_length_bp": 240
       },
       "ontology": {},
       "source": {
@@ -343,7 +335,7 @@
         "doi": "10.1128/microbiolspec.MDNA3-0051-2014",
         "quote": "Int carries out a reaction that is highly directional, tightly regulated, and depends upon an ensemble of accessory DNA bending proteins acting on 240 bp of DNA encoding 16 protein binding sites.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -351,9 +343,13 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "factors and length the site needs",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "sequence_feature",
@@ -370,7 +366,7 @@
         "doi": "10.1073/pnas.77.6.3220",
         "quote": "In order to recombine with the bacterial attachment site (attB), the phage attachment site must retain about 250 base pairs of its original sequence. On the left side, the essential sequence extends beyond 106 base pairs from the center of the 15-base-pair common core sequence but not beyond 152 base pairs. On the right side the required sequence extends beyond 68 base pairs but not beyond 99 base pairs from the center of the core.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -378,9 +374,13 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "sets how far the site can be trimmed",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "minimal_site",
@@ -406,59 +406,29 @@
         "agent": "claude-code"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Functions as a single-copy chromosomal integration site in Escherichia coli and related bacteria when supplied with lambda Int: a CRIM plasmid carrying this attP integrates at the chromosomal lambda attB by site-specific recombination and is stably maintained without selection; Xis-mediated excision is reversible.",
-      "value": {
-        "host": "Escherichia coli and related bacteria",
-        "integration": "single-copy at chromosomal lambda attB",
-        "requires": "lambda Int (IHF host-supplied; Xis for excision)",
-        "stability": "stable without antibiotic selection after integration"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "11591683",
-        "doi": "10.1128/JB.183.21.6384-6393.2001",
-        "quote": "They can be integrated in single copies into the chromosomes of Escherichia coli and related bacteria ... CRIM plasmids are integrated into the chromosome by site-specific recombination at one of five different phage attachment sites ... Following integration, integrants are stably maintained in the absence of antibiotic selection.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "defines how far the site can be trimmed",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "mechanism_ihf_bend",
       "type": "mechanism",
-      "label": "The three IHF sites (H', H1, H2) impose sharp protein-induced DNA bends that condense attP into the recombinogenic intasome. IHF bound at H' bends DNA by >160 degrees (a DNA U-turn), contacting only the minor groove and phosphate backbone and relying on indirect readout of an A-tract.",
+      "label": "In a crystal structure, IHF bends a 35 bp DNA, 30 bases of which match the H' site region of this attP, by more than 160 degrees.",
       "value": {
-        "ihf_sites": [
-          "H'",
-          "H1",
-          "H2"
-        ],
         "bend_angle_deg": ">160",
-        "structure": "PDB 1IHF (IHF + 35 bp lambda H' DNA)",
-        "readout": "indirect (minor groove / A-tract)"
+        "structure": "PDB 1IHF (IHF + 35 bp DNA)"
       },
       "ontology": {},
       "source": {
         "pmid": "8980235",
         "doi": "10.1016/s0092-8674(00)81824-3",
-        "quote": "Here, we report the crystal structure of IHF complexed with 35 bp of DNA. The DNA is wrapped around the protein and bent by >160 degrees ... IHF contacts the DNA exclusively via the phosphodiester backbone and the minor groove and relies heavily on indirect readout to recognize its binding sequence.",
+        "quote": "The DNA is wrapped around the protein and bent by >160 degrees, thus reversing the direction of the helix axis within a very short distance.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -466,9 +436,13 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "low",
+      "usefulness_rationale": "structural background, no parameter to set",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

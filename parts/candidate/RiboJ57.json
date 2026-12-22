@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "slug": "RiboJ57",
+  "locus": "RiboJ57",
+  "id": "RiboJ57",
+  "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. In one large circuit RiboJ57 cut poorly and was judged nonfunctional, while RiboJ10 and RiboJ53 cut well.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "AGAAGTCAATTAATGTGCTTTTAATTCTGATGAGTCGGTGACGACGAAACTTCCTCTACAAATAATTTTGTTTAA",
+  "references": [
+    {
+      "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+      "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+      "journal": "Nat Commun. 2020;11(1):5001",
+      "pubmed_id": "33020480",
+      "comment": "doi:10.1038/s41467-020-18630-2"
+    },
+    {
+      "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+      "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+      "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+      "pubmed_id": "23034349",
+      "comment": "doi:10.1038/nbt.2401"
+    },
+    {
+      "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+      "title": "Programming Escherichia coli to function as a digital display.",
+      "journal": "Mol Syst Biol. 2020;16(3):e9401",
+      "pubmed_id": "32141239",
+      "comment": "doi:10.15252/msb.20199401"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_RNA",
+      "start": 0,
+      "end": 75,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "RiboJ57"
+        ],
+        "synonym": [
+          "RiboJ57 insulator",
+          "RiboJ57 ribozyme insulator"
+        ],
+        "note": [
+          "Ribozyme-based insulator of the RiboJ kind: a self-cleaving ribozyme followed by the 23-nt hairpin sequence common to these insulators (last 23 bases)."
+        ],
+        "db_xref": [
+          "SO:0000655",
+          "GenBank:MN956903"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "stem_loop",
+      "start": 52,
+      "end": 75,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "RiboJ57 hairpin"
+        ],
+        "parent": [
+          "RiboJ57"
+        ],
+        "db_xref": [
+          "SO:0000313"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "note": [
+          "23-nt hairpin sequence shared by the RiboJ-type insulators."
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "MN956903 (Cloning vector JS_segA_C, complete sequence) 6007..6081, identical over 75 bp, which its record labels RiboJ57."
+  },
+  "functional_claims": [
+    {
+      "id": "nonfunctional",
+      "type": "caveat",
+      "label": "RiboJ57 was nonfunctional in the BetI gate of a large circuit under all conditions; it is AU-rich and folds weakly.",
+      "value": {
+        "context": "BetI gate"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33020480",
+        "doi": "10.1038/s41467-020-18630-2",
+        "quote": "The exception is riboJ57 in the BetI gate, which we find to be nonfunctional under all conditions. This ribozyme differs from the others in that it is AU-rich and has a smaller folding ΔG and is thus vulnerable to context effects",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "source_read": "full_text",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "cleavage_efficiency",
+      "type": "mechanism",
+      "label": "RiboJ57 cleaved with an efficiency of 0.48 in a large genetic circuit in E. coli (RiboJ 0.89).",
+      "value": {
+        "efficiency": 0.48,
+        "host": "E. coli",
+        "context": "genetic circuit, RNA-seq"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33020480",
+        "doi": "10.1038/s41467-020-18630-2",
+        "quote": "Ribozymes Cleavage efficiency (ηi)c ... riboJ57 0.48",
+        "quote_source": "primary",
+        "section": "table 1"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "source_read": "full_text",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "antisense_promoter",
+      "type": "caveat",
+      "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+      "value": {
+        "location": "23-nt hairpin",
+        "direction": "antisense"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33020480",
+        "doi": "10.1038/s41467-020-18630-2",
+        "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a σ70 binding motif",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "source_read": "full_text",
+      "last_checked": "2026-12-22"
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ]
+}

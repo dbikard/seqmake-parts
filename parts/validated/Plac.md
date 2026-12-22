@@ -1,19 +1,18 @@
-The wild-type *E. coli* lac core promoter (Plac): -35/-10/+1 plus the complete LacI operator O1, in 57 bp.
+The wild-type *E. coli* lac core promoter (Plac): -35, -10, +1 and the complete LacI operator O1, in 57 bp. It does not include the CAP site.
 
 ## Origin
-Plac is the natural *E. coli* lac control region. This 57-bp part (E. coli MG1655, U00096 complement(366323..366379)) spans the lac core promoter from the -35 hexamer through the complete O1 operator, mapped in the classic lac control-region work ([PMID 1088926](https://pubmed.ncbi.nlm.nih.gov/1088926/)). It carries the wild-type, non-consensus -10 (TATGTT) rather than the lacUV5 up-mutation (TATAAT), so it is the native (catabolite-sensitive) promoter rather than the lacUV5 derivative.
+Plac is the promoter of the *E. coli* *lac* operon. The promoter-operator region, with its sites for RNA polymerase, CAP and the lac repressor, was sequenced by Dickson et al. in 1975 ([PMID 1088926](https://pubmed.ncbi.nlm.nih.gov/1088926/)). This part is E. coli MG1655, U00096 complement(366323..366379).
 
 ## Properties
-- **-35** TTTACA (seq[0:6]), wild-type lac hexamer.
-- **-10** TATGTT (seq[24:30]), weak/non-consensus Pribnow box; the WT-vs-lacUV5 diagnostic.
-- **+1 TSS** A at index 36, 7 bp downstream of the -10 box (within the documented 6-8 bp window).
-- **lacO** AATTGTGAGCGGATAACAATT (seq[36:57]) — the lac operator O1, the catalog part `lacO`: the 21 bp LacI binding site as the lac operon record J01636 delimits it. Gilbert & Maxam 1973 published 24 bp of the protected region, these 21 bp plus TGG upstream ([PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/)). O1 overlaps the +1, as expected.
-
-The upstream CAP/CRP activator site lies upstream of the -35 and is **not** included in this part.
+- **-35** `TTTACA` (bases 1-6) and **-10** `TATGTT` (bases 25-30), 18 bp apart. Each differs from the sigma-70 consensus, the -35 at one base and the -10 at two. The lacUV5 promoter has `TATAAT` at the -10.
+- **+1** at base 37, the first base of the operator.
+- **lacO** `AATTGTGAGCGGATAACAATT` (bases 37-57): the lac operator O1, which LacI binds. Gilbert and Maxam sequenced 24 bp of the DNA that the repressor protects: these 21 bp and the three before them, TGG ([PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/)).
 
 ## Use
-Drives transcription from the lac promoter; repressible by LacI via the O1 operator and (in its full genomic context) activated by CAP/cAMP. Because the CAP site is absent (it lies upstream of the -35, outside this part), CAP/cAMP activation does not apply here; O1 is complete, so LacI repression is intact. The part reaches only to +1, so it contributes essentially no transcribed 5' UTR — pair with a downstream RBS/5' UTR part for expression.
+LacI represses the promoter and IPTG relieves the repression. Transcription from the wild-type *lac* promoter in vitro depends on CAP and cAMP ([PMID 2254929](https://pubmed.ncbi.nlm.nih.gov/2254929/)). The CAP site lies upstream of the -35, outside this part, so do not expect full *lac* promoter activity from these 57 bp alone; lacUV5 is transcribed without CAP and cAMP ([PMID 4587256](https://pubmed.ncbi.nlm.nih.gov/4587256/)). Transcripts start with the 21 bases of the operator. The part has no ribosome-binding site.
 
 ## References
-- [PMID 1088926](https://pubmed.ncbi.nlm.nih.gov/1088926/) — Dickson RC, Abelson J, Barnes WM, Reznikoff WS. *Genetic regulation: the Lac control region.* Science. (-35/-10/spacer/+1/operator map; natural lac origin.)
-- [PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/) — Gilbert W, Maxam A. *The nucleotide sequence of the lac operator.* Proc Natl Acad Sci USA. (O1 = TGGAATTGTGAGCGGATAACAATT.)
+- [PMID 1088926](https://pubmed.ncbi.nlm.nih.gov/1088926/) — Dickson RC, Abelson J, Barnes WM, Reznikoff WS 1975. *Genetic regulation: the Lac control region.* Science.
+- [PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/) — Gilbert W, Maxam A 1973. *The nucleotide sequence of the lac operator.* Proc Natl Acad Sci USA.
+- [PMID 2254929](https://pubmed.ncbi.nlm.nih.gov/2254929/) — Lorimer DD, Cao JL, Revzin A 1990. *Specific sequences downstream from -6 are not essential for proper and efficient in vitro utilization of the Escherichia coli lactose promoter.* J Mol Biol.
+- [PMID 4587256](https://pubmed.ncbi.nlm.nih.gov/4587256/) — Maizels NM 1973. *The nucleotide sequence of the lactose messenger ribonucleic acid transcribed from the UV5 promoter mutant of Escherichia coli.* Proc Natl Acad Sci USA.

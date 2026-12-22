@@ -1,25 +1,29 @@
 # BC2 tag
 
-BC2_tag is a 12-aa linear epitope tag (PDRKAAVSHWQQ) from the N-terminal region of human beta-catenin that is bound by the BC2 nanobody with low-nanomolar affinity for protein purification, immunodetection, and super-resolution imaging.
+A 12-residue epitope tag (PDRKAAVSHWQQ), identical to residues 16-27 of human beta-catenin and bound by the BC2 nanobody (BC2-Nb).
 
 ## Origin
-BC2T is a natural linear epitope corresponding to residues 16–27 of human beta-catenin (UniProt P35222), repurposed as a minimal affinity/detection tag. It was defined together with its cognate single-domain antibody, the BC2 nanobody (BC2-Nb), which recognizes this short linear stretch rather than a conformational epitope (PMID 26791954).
+
+BC2-Nb came from alpacas immunized with human beta-catenin, and was found to bind the linear peptide PDRKAAVSHWQQ ([PMID 25595278](https://pubmed.ncbi.nlm.nih.gov/25595278/)). Braun et al. developed the peptide and nanobody into a capture and detection system ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
 
 ## Properties
-- Recognized by BC2-Nb with a dissociation constant of ~1.4 nM (surface plasmon resonance).
-- Binds by an unusual "headlock" mode: the peptide adopts an extended beta-strand that becomes part of a beta-sheet in the nanobody, so most of the affinity comes from sequence-independent backbone hydrogen bonds, and a nanobody salt bridge clamps the bound peptide. Crystal structures of the free nanobody (2.0 A) and of the nanobody/peptide complex (1.0 A) were solved.
-- Specificity is set by only four side chains — R3, A6, S8 and W10, with W10 invariable and most critical — while the other eight positions tolerate substitution, so the tag can be re-engineered (e.g. charge changes, added tryptophan for A280 readout, or a cleavage site) without losing binding.
-- Recognized equally well at the N- or C-terminus; an N-terminal tag can be partially removed by proteolysis during lysis.
-- Because the sequence comes from beta-catenin, phosphorylation of the residue at tag position 8 (Ser23 of beta-catenin) disfavors binding, so the nanobody prefers the non-/hypo-phosphorylated form — relevant mainly when tagging endogenous beta-catenin.
+
+- **Affinity:** Kd about 1.4 nM, by surface plasmon resonance ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
+- **Binding mode:** the peptide forms a strand of a beta-sheet in the nanobody, held by backbone hydrogen bonds. A salt bridge between Arg106 and Glu44 of the nanobody closes over it ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
+- **Specificity:** only Arg3, Ala6, Ser8 and Trp10 of the tag determine specificity; the other eight positions can be replaced without affecting binding ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
+- **Position:** N- and C-terminal tags on GFP were captured equally well. An extra unbound band suggested that some N-terminal tag is removed by proteolysis on lysis ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
+- **Phosphorylation:** phosphorylating Ser8 of the tag (Ser23 of beta-catenin) abolishes binding ([PMID 25595278](https://pubmed.ncbi.nlm.nih.gov/25595278/)).
 
 ## Use
-- One-step affinity purification on a BC2-Nb matrix, with gentle competitive elution by free BC2 peptide that releases natively folded protein (~60–80% recovery at 0.1–1 mM peptide). Capture is robust to harsh conditions (2% SDS, 4 M urea, up to 1.5 M GdmCl).
-- Direct Western-blot detection and immunofluorescence using dye-labeled BC2-Nb, with no secondary antibody; the small epitope and small binder minimize steric hindrance and linkage error.
-- Dense, low-linkage-error labeling for dSTORM super-resolution imaging via a bivalent BC2-Nb, in mammalian and yeast cells including endogenous CRISPR-tagged loci (PMID 29500346).
-- An engineered, re-surfaced variant, Spot-tag (PDRVRAVSHWSS; four substitutions), is recognized by the same nanobody lineage and is held as a separate catalog part. Affinity can also be tuned on the binder side (e.g. nanobody variant 44D, ~100-fold lower affinity) to enable mild elution at high recovery.
+
+- **Purification:** immobilized BC2-Nb captures tagged GFP even in 2% SDS, 4 M urea or 1.5 M guanidinium chloride. Free peptide at 0.1 or 1 mM released about 60% or 80% of it, still fluorescent ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
+- **Weaker binder:** a mutant nanobody, 44D (Kd 1.4 x 10^-7 M), allowed 94% recovery at pH 3.5 ([PMID 35780707](https://pubmed.ncbi.nlm.nih.gov/35780707/)).
+- **Detection:** dye-labelled BC2-Nb works in Western blots and immunofluorescence without a secondary antibody ([PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/)).
+- **dSTORM:** a bivalent BC2-Nb labelled tagged proteins in mammalian and yeast cells, including endogenous beta-actin tagged by CRISPR ([PMID 29500346](https://pubmed.ncbi.nlm.nih.gov/29500346/)).
 
 ## References
-- Braun MB et al. Peptides in headlock – a novel high-affinity and versatile peptide-binding nanobody for proteomics and microscopy. Sci Rep 2016. PMID [26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/) · doi [10.1038/srep19211](https://doi.org/10.1038/srep19211)
-- Virant D et al. A peptide tag-specific nanobody enables high-quality labeling for dSTORM imaging. Nat Commun 2018. PMID [29500346](https://pubmed.ncbi.nlm.nih.gov/29500346/) · doi [10.1038/s41467-018-03191-2](https://doi.org/10.1038/s41467-018-03191-2)
-- Traenkle B et al. Monitoring interactions and dynamics of endogenous beta-catenin with intracellular nanobodies in living cells. Mol Cell Proteomics 2015. PMID [25595278](https://pubmed.ncbi.nlm.nih.gov/25595278/) · doi [10.1074/mcp.M114.044016](https://doi.org/10.1074/mcp.M114.044016)
-- Ren J et al. An engineered peptide tag-specific nanobody for immunoaffinity chromatography application enabling efficient product recovery at mild conditions. J Chromatogr A 2022. PMID [35780707](https://pubmed.ncbi.nlm.nih.gov/35780707/) · doi [10.1016/j.chroma.2022.463274](https://doi.org/10.1016/j.chroma.2022.463274)
+
+- [PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/) | [doi:10.1038/srep19211](https://doi.org/10.1038/srep19211) — Braun et al., *Sci Rep* 2016. The BC2 tag, structures and capture system.
+- [PMID 25595278](https://pubmed.ncbi.nlm.nih.gov/25595278/) | [doi:10.1074/mcp.M114.044016](https://doi.org/10.1074/mcp.M114.044016) — Traenkle et al., *Mol Cell Proteomics* 2015. Origin and epitope of BC2-Nb.
+- [PMID 29500346](https://pubmed.ncbi.nlm.nih.gov/29500346/) | [doi:10.1038/s41467-018-03191-2](https://doi.org/10.1038/s41467-018-03191-2) — Virant et al., *Nat Commun* 2018. dSTORM with bivalent BC2-Nb.
+- [PMID 35780707](https://pubmed.ncbi.nlm.nih.gov/35780707/) | [doi:10.1016/j.chroma.2022.463274](https://doi.org/10.1016/j.chroma.2022.463274) — Ren et al., *J Chromatogr A* 2022. The 44D nanobody mutant.

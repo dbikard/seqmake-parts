@@ -3,7 +3,7 @@
   "slug": "Gateway_attB1_ORFeome",
   "locus": "Gateway_attB1_ORFeome",
   "id": "Gateway_attB1_ORFeome",
-  "description": "Gateway attB1 in the form expression clones made from ORFeome entry clones carry; 25 bp, identical to Gateway attB1 except at positions 20, 21 and 25 (GTTGGCA in place of GCAGGCT at 19-25), bases that come from the ORFeome attB1 primer tail.",
+  "description": "The attB1 site found in expression clones made from ORFeome entry clones. Three bases near one end differ from the usual attB1, because the ORFeome PCR primers were different. Remember this when you design primers or check the sequence.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -69,6 +69,40 @@
           "Gateway_attP1"
         ]
       }
+    },
+    {
+      "type": "misc_feature",
+      "start": 19,
+      "end": 21,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "c20t, a21t"
+        ],
+        "parent": [
+          "Gateway attB1 (ORFeome)"
+        ],
+        "note": [
+          "TT here, CA in Gateway attB1."
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 24,
+      "end": 25,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "t25a"
+        ],
+        "parent": [
+          "Gateway attB1 (ORFeome)"
+        ],
+        "note": [
+          "A here, T in Gateway attB1."
+        ]
+      }
     }
   ],
   "hosts": [
@@ -78,31 +112,5 @@
     "sequence_source": "GQ340758 (cloning vector pCMV-HIF-1a-FLAG, a Gateway expression clone, 2009) 716..740, identical over 25 bp; the earliest GenBank deposit carrying this form exactly.",
     "asserting_agent": "add-part"
   },
-  "functional_claims": [
-    {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "The ORFeome form of attB1 is the site left upstream of the ORF when an ORFeome entry clone is recombined into an expression vector by LR; its changed bases lie outside the 7 bp overlap, so it keeps specificity 1.",
-      "value": {
-        "reaction": "attL1 (ORFeome) x attR1 -> attB1 (ORFeome) + attP1",
-        "reaction_name": "LR",
-        "specificity": "1"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "15489335",
-        "doi": "10.1101/gr.2973604",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    }
-  ]
+  "functional_claims": []
 }

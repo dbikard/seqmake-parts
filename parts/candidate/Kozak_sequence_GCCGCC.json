@@ -3,7 +3,7 @@
   "slug": "Kozak_sequence_GCCGCC",
   "locus": "Kozak_sequence_G",
   "id": "Kozak_sequence_G",
-  "description": "Vertebrate translation-initiation context around a start codon, positions -6 to +4 (GCCGCC ATG G): the consensus GCCRCCATGG with G at -3.",
+  "description": "Kozak sequence with a G instead of an A three bases before the start codon, for translation in vertebrate cells. Both bases fit the Kozak consensus, but A is the more common one in vertebrate mRNAs.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -36,7 +36,7 @@
           "Kozak sequence (GCCGCC)"
         ],
         "note": [
-          "Vertebrate translation-initiation context around a start codon, positions -6 to +4 (GCCGCC ATG G): the consensus GCCRCCATGG with G at -3."
+          "Positions -6 to +4 (GCCGCC ATG G) of the consensus GCCRCCATGG, with G at -3."
         ],
         "db_xref": [
           "SO:0000139"
@@ -46,6 +46,23 @@
         ],
         "variant_of": [
           "Kozak sequence"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 3,
+      "end": 4,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "a4g"
+        ],
+        "parent": [
+          "Kozak sequence (GCCGCC)"
+        ],
+        "note": [
+          "G here, A in Kozak sequence."
         ]
       }
     }
@@ -60,29 +77,34 @@
   "functional_claims": [
     {
       "id": "function",
-      "type": "function",
-      "label": "Optimal sequence context for translation initiation by eukaryotic ribosomes",
+      "type": "mechanism",
+      "label": "This form fits (GCC)GCC(A/G)CCAUGG, the context reported as optimal for initiation from mutagenesis of a preproinsulin gene.",
       "value": {
         "function": "translation initiation context",
         "optimal_context": "(GCC)GCCRCCAUGG",
         "this_part_matches": "GCCGCCATGG = gccRccATGG core with R=G at -3"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "pmid": "3681984",
         "doi": "10.1016/0022-2836(87)90418-9",
-        "section": "Abstract",
-        "quote": "the optimal context for initiation being (GCC)GCCA/GCCAUGG",
-        "quote_source": "primary"
+        "quote": "the optimal context for initiation being (GCC)GCCA/GCCAUGG.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "annotate-part",
         "date": "2026-12-08"
-      }
+      },
+      "usefulness": "medium",
+      "usefulness_rationale": "states what the part does and which consensus it matches",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "supersedes": null
     },
     {
       "id": "caveat",
@@ -93,22 +115,27 @@
         "most_common_at_minus3": "A",
         "note": "G is still a purine, so it satisfies the dominant -3 rule"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "pmid": "3313277",
         "doi": "10.1093/nar/15.20.8125",
-        "section": "Abstract",
         "quote": "97% of vertebrate mRNAs have a purine, most often A, in that position.",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
         "agent": "annotate-part",
         "date": "2026-12-08"
-      }
+      },
+      "usefulness": "medium",
+      "usefulness_rationale": "helps choose between the A and G forms",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "supersedes": null
     }
   ]
 }

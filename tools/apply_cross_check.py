@@ -36,6 +36,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from merge_part import _fresh_id  # the one __vN claim-id convention
+
 ROOT = Path(__file__).resolve().parent.parent
 PART_DIRS = [ROOT / "parts" / "validated", ROOT / "parts" / "candidate"]
 
@@ -83,15 +85,6 @@ def _parse_field(field: str | None) -> tuple[str | None, str | None]:
     return (None, None)
 
 
-def _fresh_id(base: str, taken: set[str]) -> str:
-    if base not in taken:
-        return base
-    n = 2
-    while f"{base}__v{n}" in taken:
-        n += 1
-    return f"{base}__v{n}"
-
-
 def _set_verified_quote(claim: dict, quote: str) -> None:
     """Upgrade a claim's quote to the verbatim primary sentence the verifier read."""
     src = claim.setdefault("source", {})
@@ -99,15 +92,46 @@ def _set_verified_quote(claim: dict, quote: str) -> None:
     src["quote_source"] = "primary"
 
 
-def _apply_source_fix(claim: dict, change: dict) -> str | None:
-    """Apply a whitelisted source metadata correction (pmid/doi/section/...). Returns
-    a human note describing what changed, or None."""
+def _source_changes(change: dict) -> dict:
+    """The source fields a verdict corrects, in any of the shapes verifiers use:
+    ``{field, to}``, ``{"source.pmid": ...}`` or ``{"source": {...}}``."""
+    out = {k: v for k, v in (change.get("source") or {}).items()} if isinstance(change.get("source"), dict) else {}
+    out |= {k[len("source."):]: v for k, v in change.items() if k.startswith("source.")}
     root, key = _parse_field(change.get("field"))
-    to = change.get("to")
-    if root == "source" and key in SOURCE_FIELDS and to is not None:
-        claim.setdefault("source", {})[key] = to
-        return f"source.{key}->{to}"
-    return None
+    if root == "source" and change.get("to") is not None:
+        out[key] = change["to"]
+    if change.get("quote"):
+        out["quote"] = change["quote"]
+    return {k: v for k, v in out.items() if k in SOURCE_FIELDS | {"quote"} and isinstance(v, str)}
+
+
+def _apply_source_fix(claim: dict, change: dict, evidence_quote: str = "") -> str | None:
+    """Apply a source correction. A claim re-pointed to another paper keeps nothing of
+    the old one: not its DOI, section or figure, and not a passage quoted from it.
+    Returns a human note describing what changed, or None."""
+    new = _source_changes(change)
+    src = claim.setdefault("source", {})
+    # filling in a missing DOI is not another paper; changing one that is there is
+    if any(new.get(k) and src.get(k) and new[k] != src[k] for k in ("pmid", "doi")) \
+            or ((new.get("pmid") or new.get("doi")) and not (src.get("pmid") or src.get("doi"))):
+        claim["source"] = src = {}
+        new.setdefault("quote", evidence_quote)
+    if new.get("quote"):
+        src["quote_source"] = "primary"
+    src.update({k: v for k, v in new.items() if v})
+    return ", ".join(f"source.{k}->{v}" for k, v in new.items() if k in SOURCE_FIELDS) or None
+
+
+def _settle_quote(claim: dict, verdict: dict) -> None:
+    """A passage the verifier did not find word for word in the paper is not shown as
+    the paper's: the passage they did copy replaces it, or it is marked as our words."""
+    src = claim.get("source") or {}
+    if verdict.get("quote_check") == "verbatim_in_primary" or not src.get("quote"):
+        return
+    if verdict.get("evidence_quote"):
+        _set_verified_quote(claim, verdict["evidence_quote"])
+    elif verdict.get("source_accessed") == "full_text":
+        src["quote_source"] = "catalog-doc"
 
 
 def _corrected_label_value(claim: dict, change: dict) -> tuple[str, dict] | None:
@@ -170,6 +194,9 @@ def _annotate_axes(claim: dict, verdict: dict, date: str) -> None:
     if verdict.get("claim_type_changed") and verdict.get("claim_type"):
         claim["type"] = verdict["claim_type"]
     claim["last_checked"] = date
+    if verdict.get("source_accessed"):
+        claim["source_read"] = {"full_text": "full_text", "abstract_only": "abstract"}.get(
+            verdict["source_accessed"], "none")
 
 
 def _verified_ok(verdict: dict) -> bool:
@@ -185,6 +212,9 @@ def _non_verified_status(verdict: dict, claim: dict, *, write: bool,
     if verdict.get("source_accessed") in UNREACHABLE:
         if file_requests:
             _file_request(claim, verdict, write=write, report=report)
+        return "sources-pending"
+    if verdict.get("verdict") == "confirmed":        # right, but read in a review only
+        claim["comment"] = "Confirmed by the cited review; the primary paper has not been read."
         return "sources-pending"
     return "flagged"
 
@@ -225,6 +255,12 @@ def apply_verdict(rec: dict, verdict: dict, *, date: str, write: bool,
                 new["type"] = verdict["claim_type"]
             if quote:
                 _set_verified_quote(new, quote)
+            elif new.get("source", {}).get("quote_source") == "catalog-doc":
+                new["source"].pop("quote", None)      # our old wording says what was wrong
+                new["source"].pop("quote_source")
+            fixnote = _apply_source_fix(new, verdict.get("proposed_change") or {}, quote)
+            if fixnote:
+                report.append(f"{head}: {fixnote}")
             new["supersedes"] = cid
             new["superseded_by"] = None
             new["analysis_status"] = ("verified" if verified
@@ -246,7 +282,7 @@ def apply_verdict(rec: dict, verdict: dict, *, date: str, write: bool,
 
     # ---- fix_metadata: in-place, reversible ----
     if action == "fix_metadata":
-        fixnote = _apply_source_fix(claim, verdict.get("proposed_change") or {})
+        fixnote = _apply_source_fix(claim, verdict.get("proposed_change") or {}, quote)
         if verified and quote:
             _set_verified_quote(claim, quote)
             claim["analysis_status"] = "verified"
@@ -256,6 +292,8 @@ def apply_verdict(rec: dict, verdict: dict, *, date: str, write: bool,
                 verdict, claim, write=write, report=report,
                 file_requests=file_requests)
             claim["cross_checked"] = False
+            if not fixnote:
+                _settle_quote(claim, verdict)
             if verdict.get("uncertainty_note"):
                 claim["comment"] = verdict["uncertainty_note"]
         report.append(f"{head}: {claim['analysis_status']}"
@@ -264,6 +302,7 @@ def apply_verdict(rec: dict, verdict: dict, *, date: str, write: bool,
 
     # ---- downgrade_comment: keep, lower confidence, attach note ----
     if action == "downgrade_comment":
+        _settle_quote(claim, verdict)
         claim["comment"] = verdict.get("uncertainty_note") or claim.get("comment")
         claim["analysis_status"] = _non_verified_status(
             verdict, claim, write=write, report=report, file_requests=file_requests)

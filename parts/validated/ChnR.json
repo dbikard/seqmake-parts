@@ -3,7 +3,7 @@
   "slug": "ChnR",
   "locus": "ChnR",
   "id": "ChnR",
-  "description": "AraC/XylS-family transcriptional activator ChnR; cyclohexanone-responsive regulator cognate to the PchnB promoter (Acinetobacter johnsonii chn cluster).",
+  "description": "Regulator for cyclohexanone-inducible expression: when cyclohexanone is added, it turns on the chnB promoter, and the two are used as a pair. It comes from Acinetobacter and also works in E. coli.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -17,6 +17,27 @@
       "journal": "J Bacteriol 170(2):781-789 (1988)",
       "pubmed_id": "3338974",
       "comment": "doi:10.1128/jb.170.2.781-789.1988"
+    },
+    {
+      "authors": "Iwaki H, Hasegawa Y, Teraoka M, Tokuyama T, Bergeron H, Lau PC",
+      "title": "Identification of a transcriptional activator (ChnR) and a 6-oxohexanoate dehydrogenase (ChnE) in the cyclohexanol catabolic pathway in Acinetobacter sp. Strain NCIMB 9871 and localization of the genes that encode them.",
+      "journal": "Appl Environ Microbiol. 1999;65(11):5158-62",
+      "pubmed_id": "10543838",
+      "comment": "doi:10.1128/AEM.65.11.5158-5162.1999"
+    },
+    {
+      "authors": "Steigedal M, Valla S",
+      "title": "The Acinetobacter sp. chnB promoter together with its cognate positive regulator ChnR is an attractive new candidate for metabolic engineering applications in bacteria.",
+      "journal": "Metab Eng. 2008;10(2):121-9",
+      "pubmed_id": "17950643",
+      "comment": "doi:10.1016/j.ymben.2007.08.002"
+    },
+    {
+      "authors": "Benedetti I, Nikel PI, de Lorenzo V",
+      "title": "Data on the standardization of a cyclohexanone-responsive expression system for Gram-negative bacteria.",
+      "journal": "Data Brief. 2016;6:738-44",
+      "pubmed_id": "26870759",
+      "comment": "doi:10.1016/j.dib.2016.01.022"
     }
   ],
   "features": [
@@ -34,7 +55,7 @@
           "ChnR activator"
         ],
         "note": [
-          "AraC/XylS-family transcriptional activator ChnR; cyclohexanone-responsive regulator cognate to the PchnB promoter (Acinetobacter johnsonii chn cluster)."
+          "AraC/XylS-family transcriptional activator from the Acinetobacter johnsonii chn cluster."
         ],
         "citation": [
           "[1]"
@@ -56,29 +77,35 @@
   },
   "functional_claims": [
     {
-      "id": "regulation",
+      "id": "regulation__v2",
       "type": "regulation",
-      "label": "Cyclohexanone-responsive AraC/XylS-family activator of the PchnB promoter.",
+      "label": "AraC/XylS-type activator of chnB expression; in E. coli, cyclohexanone raised the activity of a chnB::lacZ fusion 22-fold",
       "value": {
         "role": "activator",
         "target": "PchnB",
-        "inducer": "cyclohexanone"
+        "inducer": "cyclohexanone",
+        "fold_induction": 22
       },
       "ontology": {},
       "source": {
-        "pmid": "3338974",
-        "quote": "AraC/XylS-family transcriptional activator ChnR; cyclohexanone-responsive regulator cognate to the PchnB promoter (Acinetobacter johnsonii chn cluster).",
-        "quote_source": "catalog-doc"
+        "pmid": "10543838",
+        "quote": "We identified chnR, a gene encoding an AraC-XylS type of transcriptional activator that regulates the expression of chnB, the structural gene for cyclohexanone monooxygenase (CHMO) in Acinetobacter sp. strain NCIMB 9871. ... A transcriptional chnB::lacZ fusion experiment revealed that cyclohexanone induces chnB expression in E. coli, in which a 22-fold increase in activity was observed.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
         "from": "ChnR.md",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "low",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "role, target promoter and inducer",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

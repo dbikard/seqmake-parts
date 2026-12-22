@@ -3,7 +3,7 @@
   "slug": "RSF1010_oriT",
   "locus": "RSF1010_oriT",
   "id": "RSF1010_oriT",
-  "description": "RSF1010 oriT: the origin of conjugative transfer of the broad-host-range IncQ plasmid RSF1010, the 88 bp segment to which Derbyshire and Willetts localised oriT by deletion analysis. It carries the nic site that MobA cuts, between part positions 31 and 32 (AAGTGCG|CCCT), and just 5' of it the inverted repeat (arms at positions 1-10 and 14-23) that MobA binds together with the 8 bases up to the nick. In cis it lets a plasmid be mobilised by the RSF1010 Mob proteins with the transfer apparatus of a conjugative helper plasmid.",
+  "description": "Origin of transfer of the broad-host-range plasmid RSF1010. It lets a plasmid be moved by conjugation when the RSF1010 Mob proteins and a conjugative helper plasmid are also present.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -67,7 +67,7 @@
           "GenBank:X04830"
         ],
         "note": [
-          "RSF1010 oriT: the origin of conjugative transfer of the broad-host-range IncQ plasmid RSF1010, the 88 bp segment to which Derbyshire and Willetts localised oriT by deletion analysis. It carries the nic site that MobA cuts, between part positions 31 and 32 (AAGTGCG|CCCT), and just 5' of it the inverted repeat (arms at positions 1-10 and 14-23) that MobA binds together with the 8 bases up to the nick. In cis it lets a plasmid be mobilised by the RSF1010 Mob proteins with the transfer apparatus of a conjugative helper plasmid."
+          "IncQ plasmid; the 88 bp segment to which Derbyshire and Willetts localised oriT by deletion analysis. MobA cuts the nic site between part positions 31 and 32 (AAGTGCG|CCCT); just 5' of it lies the inverted repeat (arms at positions 1-10 and 14-23) that MobA binds together with the 8 bases up to the nick."
         ],
         "citation": [
           "[1]",
@@ -141,8 +141,8 @@
   "functional_claims": [
     {
       "id": "orit_localised",
-      "type": "mechanism",
-      "label": "Deletion analysis localised the RSF1010 oriT to an 80-88 bp segment that contains the relaxation nick site and a 10 bp inverted repeat at one end.",
+      "type": "sequence_feature",
+      "label": "Subcloning and deletions localised the RSF1010 oriT to an 80-88 bp segment; a 10 bp inverted repeat lies at one end of the 88 bp segment.",
       "value": {
         "element": "oriT",
         "length_bp": 88
@@ -151,9 +151,9 @@
       "source": {
         "pmid": "3033437",
         "doi": "10.1007/BF00326551",
-        "quote": "By successive subcloning and construction of deletions, the oriT region was localised on an 80-88 bp segment of DNA. This segment was contained within the HaeII fragment of RSF1010 that is known to include the relaxation nick site.",
+        "quote": "By successive subcloning and construction of deletions, the oriT region was localised on an 80-88 bp segment of DNA. ... A striking 10 bp inverted repeat at one end of the 88 bp oriT segment may be important for recognition of oriT",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -162,17 +162,20 @@
         "date": "2026-12-10"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "gives the size of a working oriT",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "nick_position",
-      "type": "mechanism",
-      "label": "The RSF1010 Mob proteins nick oriT in vitro at the position cleaved in vivo during transfer, between nucleotides 3138 and 3139 of the RSF1010 r strand; MobA stays linked to the 5' end.",
+      "type": "sequence_feature",
+      "label": "Purified RSF1010 Mob proteins nick oriT in vitro at the position cleaved in vivo during transfer, between nucleotides 3138 and 3139 of the r strand.",
       "value": {
-        "nick": "RSF1010 3138/3139 (r strand)",
-        "relaxase": "MobA"
+        "nick": "RSF1010 3138/3139 (r strand)"
       },
       "ontology": {},
       "source": {
@@ -180,7 +183,7 @@
         "doi": "10.1093/nar/20.1.41",
         "quote": "The nick site has been shown by DNA sequencing to lie at the position cleaved in vivo during transfer, between nucleotides 3138/3139 in the r strand of RSF1010.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -189,25 +192,29 @@
         "date": "2026-12-10"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "gives the exact transfer start",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "mobA_minimal_substrate",
       "type": "mechanism",
-      "label": "MobA alone cleaves single-stranded oriT DNA; its minimal substrate is AAGTGCGCCCT, cut on the 3' side of the G at position 7, with MobA covalently linked through Tyr24.",
+      "label": "MobA alone cleaves single-stranded oriT DNA; its recognition sequence lies within AAGTGCGCCCT, cut 3' of the G at position 7, and MobA becomes covalently linked to the DNA through Tyr24.",
       "value": {
-        "minimal_substrate": "AAGTGCGCCCT",
+        "oligonucleotide": "AAGTGCGCCCT",
         "active_residue": "Tyr24"
       },
       "ontology": {},
       "source": {
         "pmid": "8223650",
         "doi": "10.1111/j.1432-1033.1993.tb18323.x",
-        "quote": "The results identify the MobA recognition sequence within the 11-residue oligonucleotide AAGTGCGC-CCT which is cleaved at the 3' side of the G at position 7.",
+        "quote": "The results identify the MobA recognition sequence within the 11-residue oligonucleotide AAGTGCGC-CCT which is cleaved at the 3' side of the G at position 7. ... identifies Tyr24 as the residue linked to DNA in the covalent complex.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -216,14 +223,18 @@
         "date": "2026-12-10"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "minimal nic region",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "mobA_binding",
       "type": "binding_affinity",
-      "label": "MobA forms a stable complex specific for the nicked oriT strand; binding needs both the inverted repeat and the eight bases between it and the cleavage site.",
+      "label": "MobA forms a stable complex with the one oriT strand it cleaves; binding needs both the inverted repeat and the eight bases between it and the cleavage site.",
       "value": {
         "partner": "MobA",
         "complex_half_life_min": 95
@@ -234,7 +245,7 @@
         "doi": "10.1093/nar/21.19.4563",
         "quote": "Both the inverted repeat within oriT, and the eight bases between this repeat and the site cleaved by MobA, are required for binding by the protein.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -243,9 +254,13 @@
         "date": "2026-12-10"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "minimal region needed for MobA",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

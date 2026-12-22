@@ -37,7 +37,12 @@ Agreed (2026-12-03):
   dropped, and a carrier worth naming goes in the `.md` Use section as an
   example carrier. Never a lab, a person or a lab-internal plasmid.
 
-Proposed (for the owner to accept or reject): `description-one-sentence`,
+- **`description-for-a-reader`** (2026-12-22): the description tells a biologist what the
+  part is, what it is for and what is worth knowing in use, in one to three short
+  sentences without database talk (AUTHORING.md, "Writing a description").
+  `tools/check_descriptions.py` is the gate for what a machine can see of it.
+
+Proposed (for the owner to accept or reject):
 `text-matches-record`, `sequence-source-complete`, `no-lab-or-person`,
 `no-curation-log`, `md-sections`, `cited-in-references`, `claims-sourced`,
 `note-concise`. Their rules and examples are in the criteria file.

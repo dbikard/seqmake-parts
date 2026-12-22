@@ -34,7 +34,7 @@ def test_index_part_set_and_fields_mirror_manifest():
     for entry in INDEX["parts"]:
         src = by_slug[entry["slug"]]
         # The claim count is the agent's trust/coverage signal -- it must be exact.
-        assert entry["n_claims"] == len(src.get("functional_claims", [])), entry["slug"]
+        assert entry["n_claims"] == sum(not c.get("superseded_by") for c in src.get("functional_claims", [])), entry["slug"]
         for field in ("name", "feature_type", "kind", "so_term", "status"):
             assert entry[field] == src[field], (entry["slug"], field)
 

@@ -1,31 +1,27 @@
 # Spot tag
 
-12-aa affinity/epitope tag (PDRVRAVSHWSS) recognized with sub-nanomolar affinity by the BC2 nanobody; enables immunodetection, affinity purification, and super-resolution microscopy labeling across diverse cell types.
+A 12-residue peptide tag (PDRVRAVSHWSS) bound by the BC2 nanobody, used to detect and pull down fusion proteins.
 
 ## Origin
 
-Spot-tag is an affinity-optimized synthetic variant of the BC2-tag (PDRKAAVSHWQQ), which corresponds to residues 16–27 of human β-catenin (UniProt P35222). The BC2 epitope and its cognate VHH nanobody were first described by Braun et al. 2016 (PMID 26791954), who determined the crystal structure of the nanobody–peptide complex (PDB 5IVN) and established a "headlock" binding mechanism in which CDR3 Arg106 forms a salt bridge with Asp1 of the tag and packs tightly against the core of the peptide. The affinity-optimized Spot-tag variant (PDRVRAVSHWSS), differing from BC2-tag at four positions (K4V, A5R, Q11S, Q12S), was first publicly disclosed as SEQ ID NO:33 (pTag1) in patent US20170137467A1 (filed 2016-11-16, published 2017-05-18; Rothbauer et al., ChromoTek GmbH). The substitutions roughly double the affinity (KD ~0.7 nM for Spot-tag vs. ~1.4 nM for BC2-tag with the BC2 nanobody).
+Spot-tag is a variant of the BC2-tag (PDRKAAVSHWQQ), which is residues 16–27 of human β-catenin (UniProt P35222) and was described together with its nanobody (PMID 26791954). It differs from the BC2-tag at four positions: K4V, A5R, Q11S and Q12S. The sequence appears as pTag1 (SEQ ID NO:33) in patent US20170137467A1.
 
 ## Properties
 
-- Sequence: PDRVRAVSHWSS (12 amino acids)
-- Cognate binder: BC2 VHH nanobody; binding via headlock mechanism (CDR3 Arg106/Asp1 salt bridge; PDB 5IVN for BC2-tag complex)
-- KD ~0.7 nM (Spot-tag/BC2 nanobody; patent US20170137467A1)
-- Small, non-repetitive, and derived from a human protein sequence, minimizing steric perturbation and potential immunogenicity in mammalian systems
-- Compatible with N-terminal, C-terminal, and internal fusion contexts
+- Affinity: KD 0.7 nM for the BC2 nanobody, against 2.6 nM for the BC2-tag in the same assay (biolayer interferometry on synthetic peptides; patent US20170137467A1).
+- Binding: in the crystal structure of the BC2-tag complex, the peptide forms a β-strand within a nanobody β-sheet. Arg106 and Glu44, both in the nanobody, form a salt bridge over the peptide, the "headlock" (PMID 26791954).
+- Specificity: the side chains of R3, A6, S8 and W10 matter for recognition of the BC2-tag; the other eight positions could be replaced (PMID 26791954). Spot-tag keeps those four residues.
 
 ## Use
 
-Spot-tag has been applied to:
-- dSTORM single-molecule super-resolution microscopy of cytoskeletal and membrane proteins in mammalian cells and yeast, using a bivalent BC2 nanobody format site-specifically conjugated to organic fluorophores (Virant et al. 2018, PMID 29500346)
-- Protein detection and localization in plant cells (*Arabidopsis thaliana*) via whole-mount protocols, demonstrated with the KIN7.3 microtubule motor (Mentzelopoulou et al. 2024, PMID 38779764)
-- Affinity purification and pull-down via nanobody-conjugated resins (patent US20170137467A1)
-
-The tag's small size (12 aa) is advantageous where larger fusion partners (e.g., fluorescent proteins) would interfere with target protein function or localization.
+- Pull-down: N-terminally tagged Pol3 was recovered from yeast lysates on Spot-Trap magnetic beads (PMID 34226278).
+- Super-resolution microscopy: Spot-tagged vimentin was imaged by STED and dSTORM with dye-labelled Spot nanobodies. The tag was placed at the N-terminus, between the rod and tail domains, or at the C-terminus (PMID 35213220).
+- Plants: Spot-tagging located the kinesin KIN7.3 without disturbing its native localization. The authors report that it works only in fixed cells and may give a noisy background (PMID 38779764).
 
 ## References
 
-- Braun et al. 2016 — BC2-tag origin, nanobody headlock mechanism, KD, crystal structure. [PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/) | [DOI 10.1038/srep19211](https://doi.org/10.1038/srep19211)
-- Virant et al. 2018 — BC2-tag/Spot-tag system in dSTORM super-resolution microscopy. [PMID 29500346](https://pubmed.ncbi.nlm.nih.gov/29500346/) | [DOI 10.1038/s41467-018-03191-2](https://doi.org/10.1038/s41467-018-03191-2)
-- Mentzelopoulou et al. 2024 — Spot-tag in plant cells. [PMID 38779764](https://pubmed.ncbi.nlm.nih.gov/38779764/) | [DOI 10.1111/ppl.14351](https://doi.org/10.1111/ppl.14351)
-- Rothbauer et al. (inventors) — Patent disclosing Spot-tag pTag1 sequence (SEQ ID NO:33). [US20170137467A1](https://patents.google.com/patent/US20170137467A1/en)
+- [PMID 26791954](https://pubmed.ncbi.nlm.nih.gov/26791954/) · [doi:10.1038/srep19211](https://doi.org/10.1038/srep19211) — Braun et al. 2016, *Sci Rep*. BC2-tag, its nanobody and the crystal structure.
+- [PMID 34226278](https://pubmed.ncbi.nlm.nih.gov/34226278/) · [doi:10.26508/lsa.202101138](https://doi.org/10.26508/lsa.202101138) — Shimada et al. 2021, *Life Sci Alliance*. Spot-tagged Pol3 recovered from yeast.
+- [PMID 35213220](https://pubmed.ncbi.nlm.nih.gov/35213220/) · [doi:10.1126/sciadv.abm2696](https://doi.org/10.1126/sciadv.abm2696) — Nunes Vicente et al. 2022, *Sci Adv*. Spot-tagged vimentin in super-resolution microscopy.
+- [PMID 38779764](https://pubmed.ncbi.nlm.nih.gov/38779764/) · [doi:10.1111/ppl.14351](https://doi.org/10.1111/ppl.14351) — Mentzelopoulou et al. 2024, *Physiol Plant*. Spot-tagging in plant cells.
+- [US20170137467A1](https://patents.google.com/patent/US20170137467A1/en) — Rothbauer et al. Epitope tag sequence and affinity.

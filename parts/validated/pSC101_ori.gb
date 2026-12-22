@@ -1,7 +1,8 @@
 LOCUS       pSC101_ori               223 bp    DNA              UNK 01-JAN-1980
-DEFINITION  The pSC101 origin of replication: the ~220 bp low-copy,
-            iteron-driven cis origin that controls RepA-initiated replication of
-            the narrow-host-range plasmid pSC101..
+DEFINITION  Low-copy origin of replication for E. coli, about 4 to 5 copies per
+            cell. It needs the plasmid's own initiator protein, RepA. The
+            temperature sensitivity of some pSC101 plasmids comes from the gene
+            for that protein, not from this origin..
 ACCESSION   pSC101_ori
 VERSION     pSC101_ori
 KEYWORDS    .
@@ -43,6 +44,28 @@ REFERENCE   5
   JOURNAL   J Mol Biol. 1984;175(3):331-348
    PUBMED   6327996
   REMARK    doi:10.1016/0022-2836(84)90352-8
+REFERENCE   6
+  AUTHORS   Biek DP, Cohen SN
+  TITLE     Propagation of pSC101 plasmids defective in binding of integration
+            host factor.
+  JOURNAL   J Bacteriol. 1992;174(3):785-92
+   PUBMED   1310092
+  REMARK    doi:10.1128/jb.174.3.785-792.1992
+REFERENCE   7
+  AUTHORS   Hasnain S, Thomas CM
+  TITLE     Construction of a novel gene bank of Bacillus subtilis using a low
+            copy number vector in Escherichia coli.
+  JOURNAL   J Gen Microbiol. 1986;132(7):1863-74
+   PUBMED   3098899
+  REMARK    doi:10.1099/00221287-132-7-1863
+REFERENCE   8
+  AUTHORS   Manen D, Pougeon M, Damay P, Geiselmann J
+  TITLE     A sensitive reporter gene system using bacterial luciferase based on
+            a series of plasmid cloning vectors compatible with derivatives of
+            pBR322.
+  JOURNAL   Gene. 1997;186(2):197-200
+   PUBMED   9074496
+  REMARK    doi:10.1016/s0378-1119(96)00702-0
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/pSC101_ori
             Catalog status: validated, sourced
@@ -52,13 +75,10 @@ FEATURES             Location/Qualifiers
                      /synonym="pSC101 ori"
                      /synonym="pSC101 origin"
                      /synonym="oriV pSC101"
-                     /note="The pSC101 origin of replication: the ~220 bp
-                     low-copy, iteron-driven cis origin that controls
-                     RepA-initiated replication of the narrow-host-range plasmid
-                     pSC101. Temperature sensitivity of pSC101 replication maps
-                     to the rep101 gene (RepA A56V, the part repA101ts), not to
-                     this origin (Armstrong et al. 1984), so no form of this
-                     origin carries a 'ts' claim."
+                     /note="About 220 bp with three iterons; RepA can be
+                     supplied in cis or in trans. Temperature sensitivity of
+                     pSC101 replication maps to the rep101 gene, not to this
+                     origin (Armstrong et al. 1984)."
                      /db_xref="SO:0000296"
                      /db_xref="GenBank:NC_002056"
                      /citation=[4]
@@ -67,7 +87,7 @@ FEATURES             Location/Qualifiers
                      /label="RepA iteron 1"
                      /parent="pSC101 ori"
                      /note="First of three tandem ~18 bp direct-repeat iterons
-                     (shared 17 bp core TGTAAATTCTGCTAGAC)."
+                     (TGTAAATTCTGCTAGAC, shared exactly with iteron 2)."
                      /db_xref="SO:0000410"
                      /citation=[1]
                      /citation=[2]
@@ -89,18 +109,19 @@ FEATURES             Location/Qualifiers
                      /db_xref="SO:0000410"
                      /citation=[1]
      misc_feature    150..183
-                     /label="AT-rich bending region"
+                     /label="AT-rich region"
                      /parent="pSC101 ori"
-                     /note="AT-rich tract (82.4% AT) lying between the iterons
-                     and the DnaA box."
+                     /note="AT-rich tract (82.4% AT) between the iterons and the
+                     DnaA box; its first bases overlap the IHF site (K00042
+                     547..558)."
                      /db_xref="SO:0000110"
                      /citation=[2]
                      /citation=[1]
      protein_bind    complement(212..220)
                      /label="DnaA"
                      /parent="pSC101 ori"
-                     /note="DnaA-box-like motif on the reverse strand (revcomp
-                     of seq[211:220] = TTATACACA; near the DnaA consensus
+                     /note="DnaA box on the reverse strand (revcomp of
+                     seq[211:220] = TTATACACA; matches the DnaA consensus
                      TTAT[C/A]CACA)."
                      /db_xref="SO:0000410"
                      /citation=[1]

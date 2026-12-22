@@ -3,7 +3,7 @@
   "slug": "ColE1_AT_589",
   "locus": "ColE1_AT_589",
   "id": "ColE1_AT_589",
-  "description": "ColE1 (vector form, 589 bp): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start.",
+  "description": "Shorter form of the E. coli origin found in the published sequence of the vector pEX2; it stops where DNA synthesis starts. It differs from the pBR322 origin at two neighbouring bases, which follow the 1979 reading of that sequence, later revised.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -51,6 +51,20 @@
       "journal": "Eur J Biochem. 1979;97(2):435-43",
       "pubmed_id": "380993",
       "comment": "doi:10.1111/j.1432-1033.1979.tb13131.x"
+    },
+    {
+      "authors": "Sutcliffe JG",
+      "title": "Complete nucleotide sequence of the Escherichia coli plasmid pBR322.",
+      "journal": "Cold Spring Harb Symp Quant Biol. 1979;43 Pt 1:77-90",
+      "pubmed_id": "383387",
+      "comment": "doi:10.1101/sqb.1979.043.01.013"
+    },
+    {
+      "authors": "Heusterspreute M, Davison J",
+      "title": "Restriction site bank vectors. II. DNA sequence analysis of plasmid pJRD158.",
+      "journal": "DNA. 1984;3(3):259-68",
+      "pubmed_id": "6086259",
+      "comment": "doi:10.1089/dna.1.1984.3.259"
     }
   ],
   "features": [
@@ -69,7 +83,7 @@
           "pMB1 (vector form, 589 bp)"
         ],
         "note": [
-          "ColE1 (vector form, 589 bp): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start. Those copies end at varied positions (596, 605 and others), not at 589. It replicates at normal copy number without the DnaA box and pas (Chiang et al. 1991)."
+          "The first 589 bp of ColE1 (vector form), with t393a/a394t in RNA II, from the RNA II promoter -35 to the replication start, without the DnaA box and pas. Contained in every vector that carries ColE1 (vector form)."
         ],
         "db_xref": [
           "SO:0000296",
@@ -106,87 +120,6 @@
         ],
         "citation": [
           "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 21,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RNA II promoter -10"
-        ],
-        "parent": [
-          "ColE1 (vector form, 589 bp)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "Top-strand -10 hexamer (CGTAAT) of the RNA II promoter, 15 bp downstream of the -35."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 177,
-      "end": 183,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -35"
-        ],
-        "parent": [
-          "ColE1 (vector form, 589 bp)"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "-35 hexamer of the convergent RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 155,
-      "end": 161,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -10"
-        ],
-        "parent": [
-          "ColE1 (vector form, 589 bp)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "-10 hexamer of the RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[3]",
           "[2]"
         ]
       }
@@ -252,7 +185,7 @@
           "ColE1 (vector form, 589 bp)"
         ],
         "note": [
-          "The two bases where ColE1 (vector form) differs from ColE1 (pBR322): A and T here, T and A in pBR322 (A2730T and T2729A on pBR322's top strand). They lie inside RNA II, downstream of RNA I."
+          "The two bases where ColE1 (vector form) differs from ColE1 (pBR322): A and T here, T and A in pBR322 (A2730T and T2729A on pBR322's top strand). They lie inside RNA II, downstream of RNA I. The two bases are those of the 1979 pBR322 sequence, since revised (GenBank J01749, old_sequence 2729..2730)."
         ]
       }
     }
@@ -265,72 +198,51 @@
   },
   "functional_claims": [
     {
-      "id": "copy_number",
-      "type": "copy_number",
-      "label": "High-copy ColE1/pMB1 origin; copy number set by the RNA I/RNA II antisense system.",
-      "value": {
-        "copy_number": "high",
-        "control": "RNA I / RNA II antisense"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6156450",
-        "quote": "Copy number is set by the RNA I:RNA II antisense system.",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "ColE1_AT_589.md",
-        "agent": "ai-assistant"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Differs from ColE1 (589 bp form) at two adjacent bases, t393a and a394t (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I: the change that defines ColE1 (vector form), whose first 589 bp this is. That form is carried by about 1,200 GenBank deposits (1985-2025), the earliest X01803 (1985), so the change is benign.",
+      "label": "Differs from ColE1 (589 bp form) at two adjacent bases inside RNA II, t393a and a394t; the pBR322 record J01749 lists these as an older reading of the sequence, since revised",
       "value": {
         "vs_canonical": "ColE1 (589 bp form) (pBR322 J01749 complement(2534..3122))",
         "differences_bp": 2,
         "positions": "393-394 (1-based): t393a, a394t",
-        "earliest_deposit": "X01803 (1985)",
-        "interpretation": "benign (widespread in cloning vectors)"
+        "old_sequence": "J01749 2729..2730"
       },
       "ontology": {},
       "source": {
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/X03174",
-        "quote": "X03174 complement(3772..4542) and X01803 complement(970..1740) are ColE1 (771 bp) except t393a/a394t; about 1,200 GenBank deposits (about 365 submitters, 1985-2025) carry exactly this 771 bp form, plus 12,678 ORFeome pENTR223 entry clones.",
-        "quote_source": "catalog-doc"
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/J01749",
+        "quote": "/note=\"revision according to (17)\"",
+        "quote_source": "primary",
+        "section": "record, old_sequence 2729..2730"
       },
       "provenance": {
         "method": "bioinformatic-blast",
         "from": "NCBI nt search for the exact 771 bp sequence (2026-12-03)",
         "agent": "ai-assistant"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells users the change is expected",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
       "id": "boundaries",
-      "type": "origin",
-      "label": "Spans X03174 3954-4542 (minus strand), the span of pBR322 (J01749) 2534-3122: from the RNA II promoter -35 to the RNA-to-DNA transition, ending one base before the three consecutive nucleotides (dA, dA, dC; pBR322 2533-2531) at which DNA synthesis starts, as ColE1 (589 bp form).",
+      "type": "sequence_feature",
+      "label": "This part is bases 3954-4542, minus strand, of the pEX2 record (GenBank X03174)",
       "value": {
-        "reference": "GenBank X03174; pBR322 J01749",
-        "span": "X03174 3954-4542 (complement); pBR322 2534-3122 (complement)",
-        "length_bp": 589,
-        "start": "RNA II promoter -35",
-        "end": "RNA-to-DNA transition: the base before the DNA start nucleotides (pBR322 2533-2531)"
+        "reference": "GenBank X03174",
+        "span": "3954-4542 (complement)",
+        "length_bp": 589
       },
       "ontology": {},
       "source": {
-        "pmid": "325558",
-        "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues.",
-        "quote_source": "primary"
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/X03174",
+        "quote": "Cloning vector pEX2.",
+        "quote_source": "primary",
+        "section": "record"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -338,36 +250,43 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "tells the user where the short form ends relative to the DNA start",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
     },
     {
-      "id": "in_vivo_without_pas",
-      "type": "caveat",
-      "label": "Works without the pas and DnaA box in vivo: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli.",
+      "id": "copy_number__v2",
+      "type": "copy_number",
+      "label": "RNA I of ColE1, a transcript of about 108 nucleotides, inhibits formation of the replication primer in vitro",
       "value": {
-        "requirement": "in vivo",
-        "effect_on_copy_number": "none detected",
-        "host": "Escherichia coli"
+        "inhibitor": "RNA I",
+        "effect": "inhibits primer formation",
+        "context": "in vitro, ColE1"
       },
       "ontology": {},
       "source": {
-        "pmid": "1708087",
-        "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C, or after inactivation of DnaA by a shift to 42 degrees C in a dnaA46 host, or after oversupply of DnaA, indicating that these sites are not involved in a rate-limiting step for replication in vivo.",
+        "pmid": "6165011",
+        "quote": "Transcription from the other site produces a RNA approximately 108 nucleotides long (species I or RNA I). ... If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
+        "method": "transcribed-from-doc",
+        "from": "ColE1_AT_589.md",
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth."
+      "usefulness": "high",
+      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

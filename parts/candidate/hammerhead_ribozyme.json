@@ -3,7 +3,7 @@
   "slug": "hammerhead_ribozyme",
   "locus": "hammerhead_ribozyme",
   "id": "hammerhead_ribozyme",
-  "description": "hammerhead ribozyme: the 37 nt constant part of the hammerhead ribozyme that ribozyme-flanked guide RNA cassettes place 5' of a guide (HH-gRNA-HDV, RGR), the catalytic core with stems II and III. The 6 nt just before it are written as the reverse complement of the guide's first 6 nt, so that they pair with the guide to form stem I; the ribozyme then cleaves itself off exactly at the guide's 5' end, freeing a guide made from any promoter, including RNA polymerase II promoters.",
+  "description": "Self-cutting RNA placed just before a CRISPR guide RNA to free its 5' end, so the guide can be made from any promoter. The 6 bases in front of it must be the reverse complement of the first 6 bases of your guide.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -46,7 +46,7 @@
           "GenBank:KJ796498.1"
         ],
         "note": [
-          "hammerhead ribozyme: the 37 nt constant part of the hammerhead ribozyme that ribozyme-flanked guide RNA cassettes place 5' of a guide (HH-gRNA-HDV, RGR), the catalytic core with stems II and III. The 6 nt just before it are written as the reverse complement of the guide's first 6 nt, so that they pair with the guide to form stem I; the ribozyme then cleaves itself off exactly at the guide's 5' end, freeing a guide made from any promoter, including RNA polymerase II promoters."
+          "The 37 nt constant part of the 5' hammerhead ribozyme of ribozyme-flanked guide cassettes (HH-gRNA-HDV, RGR): the catalytic core with stems II and III. The 6 variable nt before it pair with the guide to form stem I, and cleavage falls exactly at the guide's 5' end. RNA polymerase II promoters can be used."
         ],
         "citation": [
           "[1]",
@@ -65,10 +65,10 @@
   "functional_claims": [
     {
       "id": "rgr_self_processing",
-      "type": "mechanism",
+      "type": "application",
       "label": "Transcripts with ribozymes at both ends of a guide RNA cleave themselves to release the guide, which then directs Cas9 cleavage in vitro and in yeast.",
       "value": {
-        "partner": "HDV ribozyme 3' of the guide"
+        "design": "RGR: ribozyme sequences at both ends of the guide RNA"
       },
       "ontology": {},
       "source": {
@@ -76,7 +76,7 @@
         "doi": "10.1111/jipb.12152",
         "quote": "We design an artificial gene named RGR that, once transcribed, generates an RNA molecule with ribozyme sequences at both ends of the designed gRNA. We show that the primary transcripts of RGR undergo self-catalyzed cleavage to generate the desired gRNA, which can efficiently guide sequence-specific cleavage of DNA targets both in vitro and in yeast.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -85,9 +85,13 @@
         "date": "2026-12-10"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "names the use in guide RNA release",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

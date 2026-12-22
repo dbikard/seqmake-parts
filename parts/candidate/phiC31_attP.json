@@ -3,7 +3,7 @@
   "slug": "phiC31_attP",
   "locus": "phiC31_attP",
   "id": "phiC31_attP",
-  "description": "phiC31 attP: the 39 bp minimal phage attachment site of Streptomyces phage phiC31, recombined with attB by the phiC31 large serine integrase without host factors; it holds the attP inverted repeat and the TTG crossover region it shares with attB.",
+  "description": "The phage half of the phiC31 integration system, in its shortest fully active form. The phiC31 integrase recombines it with attB and needs no other protein, in E. coli as in human cells. The enzyme alone does not reverse the reaction.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -161,22 +161,21 @@
   "functional_claims": [
     {
       "id": "mechanism",
-      "type": "mechanism",
-      "label": "phiC31 attP is the integrase target recognized by the phiC31 large serine integrase, which recombines attP x attB to integrate DNA unidirectionally with no required host accessory factors.",
+      "type": "recognition_specificity",
+      "label": "In vitro, phiC31 integrase alone recombines attP with attB; it does not recombine attL with attR.",
       "value": {
         "recombinase": "phiC31 integrase",
-        "recombinase_family": "large serine integrase (resolvase/invertase family)",
+        "recombinase_family": "resolvase/invertase family",
         "reaction": "attP x attB -> attL + attR",
-        "directionality": "unidirectional (excision requires a recombination directionality factor)",
-        "host_factors_required": "none"
+        "host_factors_required": "none in vitro"
       },
       "ontology": {},
       "source": {
         "pmid": "9576912",
         "doi": "10.1073/pnas.95.10.5505",
-        "quote": "In vitro site-specific integration of bacteriophage DNA catalyzed by a recombinase of the resolvase/invertase family",
+        "quote": "In the in vitro assay only buffer, purified integrase, and DNAs encoding attP and attB were required. ... No recombination was observed between attB/attB, attP/attP, attL/R, or any combination of attB or attP with attL or attR",
         "quote_source": "primary",
-        "section": "in vitro integration with purified integrase"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -184,28 +183,30 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "host independence and one-way reaction",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "minimal_site",
       "type": "sequence_feature",
-      "label": "The minimal fully active phiC31 attP is 39 bp (attP39B), and the minimal attB is 34 bp, defined by truncation in an intramolecular integration assay in E. coli.",
+      "label": "The minimal phiC31 attP is 39 bp and the minimal attB 34 bp, as defined in a plasmid assay of intramolecular integration.",
       "value": {
         "minimal_attP_bp": 39,
         "minimal_attB_bp": 34,
-        "assay": "intramolecular integration in E. coli (lacZ excision)",
-        "activity_of_attP39B_pct": 100.0,
-        "activity_of_attP38_pct": 73.4
+        "assay": "intramolecular integration, plasmid assay"
       },
       "ontology": {},
       "source": {
         "pmid": "10801973",
         "doi": "10.1073/pnas.090527097",
-        "quote": "From this analysis, we conclude that the minimal size of attP is 39 bp, subject to the same caveats discussed previously for attB.",
+        "quote": "A plasmid assay system was constructed that measured intramolecular integration of attP into attB. ... This assay system was also used to define the minimal sizes of attB and attP at 34 bp and 39 bp, respectively.",
         "quote_source": "primary",
-        "section": "Results, Determination of Minimal Sizes of attB and attP; Fig. 3"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -213,27 +214,32 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "sets the shortest usable site",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
-      "id": "host_range",
+      "id": "host_range__v2",
       "type": "host_range",
-      "label": "phiC31 integrase plus this attP function across a broad host range, including efficient site-specific integration in mammalian (human) cells.",
+      "label": "phiC31 integrase recombines attP with attB in E. coli (100% efficiency) and in human cells (>50%) in a plasmid assay",
       "value": {
-        "native_host": "Streptomyces (phiC31 is a Streptomyces temperate phage)",
+        "native_host": "Streptomyces",
         "demonstrated_hosts": [
-          "mammalian/human cells",
-          "heterologous bacterial chromosomal landing pads"
+          "Escherichia coli",
+          "human cells"
         ]
       },
       "ontology": {},
       "source": {
         "pmid": "10801973",
         "doi": "10.1073/pnas.090527097",
-        "quote": "A phage integrase directs efficient site-specific integration in human cells",
-        "quote_source": "primary"
+        "quote": "A plasmid assay system was constructed that measured intramolecular integration of attP into attB. This assay was used to demonstrate that in the presence of the phiC31 integrase, precise unidirectional integration occurs with an efficiency of 100% in Escherichia coli and >50% in human cells.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -241,9 +247,13 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "says where the site works",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

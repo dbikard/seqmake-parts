@@ -51,7 +51,8 @@ A part is a **candidate** (a bare sequence + minimal info) until it becomes a
 references and functional_claims — *and* gains a curated `.md`; then it moves to
 `parts/validated/` and is **validated**. `tools/validate_parts.py` enforces the
 *machine-checkable* part of that bar: sourced provenance, an SO-typed main
-feature, ≥1 cited reference, ≥1 functional_claim with a cited source, and a
+feature, ≥1 cited reference, ≥1 functional_claim with a cited source (or a
+page that cites one: never write a claim to fill the slot), and a
 non-empty `.md`. Located sub-features are an authoring expectation, not gated.
 The authoring agent writes that `.md`, so a full `/add-part` run yields a validated
 part directly; a part dropped in with only a sequence stays a candidate. Independently,
@@ -149,6 +150,10 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   the manifest's `category` group parts by a display category derived from the SO
   term (`tools/part_categories.py`); a part bringing a new SO term adds it there
   (`tests/test_part_categories.py` fails until it does).
+- **Start a name with what the part is.** Lists and maps cut long names at the end,
+  so the organism goes last, in parentheses, and only where it is needed:
+  `tracrRNA (S. pyogenes)`, `beta-globin intron (rabbit)`, not `S. pyogenes
+  tracrRNA`. A name in common use keeps its form (`HIV-1 RRE`, `lambda attP`).
 - **Carry all relevant synonyms.** Record every name the part is known by —
   literature names, registry IDs (iGEM / Addgene / SEVA), related-plasmid or gene
   names, and common abbreviations — in the main feature's `synonym` qualifier
@@ -196,6 +201,17 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   or by a sub-feature labelled with that part's name over the copy — use the link
   when the sub-feature's label carries position information worth keeping
   (`lac operator O4`, `tetO2`).
+- **A variant annotates its changes.** A part that declares `variant_of` carries one
+  `misc_feature` per change from that part: `V84I` in a protein, `c148t` in DNA,
+  `delTATA` / `insGCC` for a few letters lost or gained. `tools/variant_features.py
+  --write` computes them from the two sequences, and `tools/check_library.py`
+  proves them: undoing the annotated changes must give the original back. The
+  link runs from the derived form to its original (blaTEM-116 is a variant of
+  blaTEM-1), whichever is more common. When the literature numbers residues
+  differently, the label takes its number and the note gives the residue in this
+  part. Say what a change does only with a source that shows it. A form that is
+  only longer or shorter, or too different to align beyond doubt, has none (the
+  tool lists those). Differences recorded against UniProt are annotated too.
 - **Operators are parts; inside a larger part they are derived from them.**
   Every operator is its own part, spanning the sequence its regulator recognises
   (a repeat, not a footprint: `phO` is Abbas et al.'s 24 bp inverted repeat, not
@@ -443,8 +459,8 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    ```bash
    python tools/check_all.py
    ```
-   It runs, in order: the content / requests / link guards, JSON-schema
-   validation (`validate_parts.py`), regeneration of every generated artifact
+   It runs these, independent ones concurrently (`-j` sets how many at once): the
+   content / requests / link guards, JSON-schema validation (`validate_parts.py`), regeneration of every generated artifact
    (`build_gb.py` → `build_catalog.py` → `build_rdf.py`) with a staleness check,
    the library quality gate (`check_library.py`), the SHACL shapes (`pyshacl`),
    and the tests (`pytest`). Run any one directly
@@ -452,7 +468,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 8. **Promote to validated.** When the record clears the completeness bar (sourced
    provenance, SO-typed main feature, located sub-features where the part has
    internal structure, ≥1 cited reference, ≥1 functional_claim with a cited
-   source), move the `.json` to `parts/validated/` and write the curated
+   source or a page that cites one), move the `.json` to `parts/validated/` and write the curated
    `parts/validated/<slug>.md` (sections: Origin, Properties, Use, References) — the
    agent writes this, so a fully-researched part is validated, not left a candidate.
    Re-run step 7 (`validate_parts.py` enforces the bar). Leave a part in
@@ -540,3 +556,72 @@ failures need a human.
   ]
 }
 ```
+
+## Writing a description
+
+The description is the first thing a person reads under the part's name, often the only one. It is written
+for a biologist at the bench who has just found this part on a plasmid and asks: what is this, what does it do
+for me, is there something I should know?
+
+1. **First sentence: what it is and what it is for**, in everyday lab words. Not the name again (it stands right
+   above), not where it starts and ends.
+2. **Then what matters in use**, one or two sentences: the host, the inducer or antibody or enzyme it needs, what it
+   is compatible with, what goes wrong. Pick what a user would decide on; leave out what they would not.
+3. **A form of another part says how it differs in consequence** ("half as strong", "lacks the SacI site"), or that
+   the difference is not known to matter. If someone could confuse it with a sibling, say which is which.
+4. **Short.** One to three sentences, 60 to 360 characters, none over 32 words. One idea per sentence.
+5. **No database talk.** No accession numbers, base or residue ranges, sizes in parentheses, "record", "deposit",
+   "this part", "canonical", quotations, or author-and-year citations: size, source, claims and references each have
+   their place on the page. A mutation that defines the part (`V84I`) may be named.
+6. **Explain a term or do without it.** "Its copy number is held down by a small antisense RNA" rather than "controlled
+   by the divergent RNA I / RNA II antisense system".
+7. **Only what a source on the page supports.** Easier words must not say more than the source: no "strong",
+   "most used" or "tightly regulated" without one. When little is known, say little.
+8. **Details move, they are not lost.** Boundaries, base differences, deposits and doubts go to the main feature's
+   `note` or to `provenance.sequence_source`.
+
+| Instead of | Write |
+|---|---|
+| The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the deposits V00309 / X06402 / X06403. | Origin of replication for E. coli, used in the pACYC plasmids. It is compatible with ColE1-type origins such as those of pBR322 and pUC, so a p15A plasmid can share a cell with one of them. |
+| CBA promoter: the chicken beta-actin promoter (278 bp) as vectors carry it, the promoter of the CAG composite without its CMV enhancer or intron; its G tract at positions 107-122 has 16 G where the chicken gene record has 14. | Promoter of the chicken beta-actin gene, used to express genes in mammalian cells. It is one piece of the CAG promoter, which adds the CMV enhancer in front and an intron behind. |
+| HIV-1 cPPT/CTS: the central polypurine tract and central termination sequence in pol, where plus-strand synthesis initiates centrally [...] (Charneau et al. 1994) [...] | HIV-1 element that raises gene transfer by lentiviral vectors. During reverse transcription it leaves a short overlap in the DNA, the central flap. The flap was reported to help the DNA enter the nucleus, though studies disagree about its role. |
+
+`tools/check_descriptions.py` checks what a machine can (rules 1, 4 and 5); the rest is for the reader.
+
+## Copy number of an origin
+
+An origin gives the copy number measured for a plasmid that carries it, as a `copy_number` claim with this
+`value`, the most representative measurement first:
+
+```json
+{"copies": "15-20", "unit": "per cell", "plasmid": "pXYZ", "host": "E. coli", "condition": "37 °C, LB, exponential"}
+```
+
+`copies` and `unit` are the source's own (never convert per chromosome into per cell). The same origin
+differs several-fold between plasmids, so a value without its plasmid is not a copy number. When a value
+holds only with, or without, another part, say so: `"with_parts": ["rop"]` or `"without_parts": ["rop"]`;
+the annotate page then shows it only on a plasmid that fits. Nothing measured: no claim.
+
+## Part stories
+
+`stories/<key>.json` tells where a part came from: a one-line hook and two to four sentences,
+shown on the part's page and to anyone whose plasmid carries it. The bar is the same as for a claim,
+and stricter in one way: **every sentence, the hook included, quotes the passage it rests on**, from
+a source its author opened, and a second agent or person checks each sentence against that source
+before it is merged. Never write one from memory. `common_name` is what a bench biologist calls the
+part, and `names` lists the slugs it is a name of. Shape: `schema/story.schema.json`; checked by
+`tests/test_stories.py`.
+
+**True or gone.** A story must survive a specialist reading it. In doubt, delete the sentence; a
+short story, or none, costs nothing. Before a story is merged, someone who did not write it:
+
+1. reads it blind, before opening any source, and writes down what each sentence asserts *and
+   implies* (a cause, "only", "first", what the part does by itself), and whether that is known to be so;
+2. opens each source and compares word by word. A quote that exists proves little: the usual errors
+   are a dropped qualifier, a cause the authors did not give, a number without its condition, two
+   papers merged, and a finding on a relative or a longer fragment credited to this part. An abstract
+   supports only what the abstract says;
+3. searches once for evidence against each doubtful point.
+
+`tools/check_story_quotes.py` looks up every quote in PubMed and PubMed Central (needs the network).
+The same two readings apply to a part's description, notes and `.md` page.

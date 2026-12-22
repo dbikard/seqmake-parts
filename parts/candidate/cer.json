@@ -3,7 +3,7 @@
   "slug": "cer",
   "locus": "cer",
   "id": "cer",
-  "description": "cer, the multimer resolution site of plasmid ColE1 (284 bp): XerC/XerD site-specific recombination between two cer copies, with the accessory proteins ArgR and PepA, converts plasmid dimers and multimers to monomers and so keeps a multicopy plasmid stably inherited. Added to vectors that lack it to prevent multimer accumulation.",
+  "description": "DNA site from plasmid ColE1 that keeps multicopy plasmids stable. E. coli's own proteins recombine two copies of it to split plasmid dimers and multimers back into single plasmids. It is added to vectors that lack such a site.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -60,7 +60,7 @@
           "GenBank:AY753576"
         ],
         "note": [
-          "ColE1 cer in the form vectors carry. XerC and XerD bind the two halves of the recombination core; the accessory ArgR/PepA region upstream is needed for resolution of dimers but not for recombination itself."
+          "ColE1 cer in the form vectors carry. XerC and XerD bind the two halves of the recombination core; the accessory region upstream binds ArgR and PepA."
         ],
         "citation": [
           "[1]",
@@ -82,7 +82,7 @@
     {
       "id": "multimer_resolution",
       "type": "mechanism",
-      "label": "cer is a ColE1 recombination site that converts plasmid dimers to monomers; without it dimers and higher multimers accumulate and the plasmid becomes unstable.",
+      "label": "cer takes part in converting ColE1 dimers to monomers; uncontrolled accumulation of dimers and higher oligomers would otherwise make the plasmid unstable.",
       "value": {
         "function": "plasmid multimer resolution"
       },
@@ -92,7 +92,7 @@
         "doi": "10.1002/j.1460-2075.1988.tb02884.x",
         "quote": "Plasmid ColE1 specifies a recombination site (cer) which participates in the conversion of plasmid dimers to monomers. The uncontrolled accumulation of dimers (and higher oligomeric forms) would otherwise lead to plasmid instability.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -100,46 +100,17 @@
         "agent": "add-part"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "proteins",
-      "type": "mechanism",
-      "label": "cer is a 280 bp site acted on by four host proteins: the recombinases XerC and XerD and the accessory proteins ArgR and PepA.",
-      "value": {
-        "recombinases": [
-          "XerC",
-          "XerD"
-        ],
-        "accessory": [
-          "ArgR",
-          "PepA"
-        ],
-        "length_bp": 280
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "7770060",
-        "doi": "10.1007/BF00293154",
-        "quote": "In the case of the Escherichia coli plasmid ColE1, the recombination site, cer, is a 280 bp DNA sequence which is acted on by the products of the argR, pepA, xerC and xerD genes.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "add-part"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "reason to include the site",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "xer_halves",
-      "type": "binding_affinity",
+      "type": "mechanism",
       "label": "XerC and XerD bind separate halves of the recombination site and both act catalytically.",
       "value": {
         "XerC": "one half-site",
@@ -151,7 +122,7 @@
         "doi": "10.1016/0092-8674(93)80076-q",
         "quote": "The XerC and XerD proteins show 37% identity and bind to separate halves of the recombination site. Both proteins act catalytically in the recombination reaction.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -159,14 +130,18 @@
         "agent": "add-part"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "both recombinases are needed",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "argR",
       "type": "mechanism",
-      "label": "ArgR binds cer DNA in the presence of arginine, which is required for cer recombination.",
+      "label": "The host arginine repressor, ArgR, is essential for recombination at cer, and it binds cer DNA in the presence of arginine.",
       "value": {
         "protein": "ArgR",
         "cofactor": "arginine"
@@ -175,9 +150,9 @@
       "source": {
         "pmid": "3149585",
         "doi": "10.1002/j.1460-2075.1988.tb03338.x",
-        "quote": "The argR protein binds to cer DNA both in vivo and in vitro in the presence of arginine.",
+        "quote": "The arginine repressor is essential for plasmid-stabilizing site-specific recombination at the ColE1 cer locus. ... The argR protein binds to cer DNA both in vivo and in vitro in the presence of arginine.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "title; abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -185,24 +160,63 @@
         "agent": "add-part"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "host factor needed for the site to work",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "left_boundary",
       "type": "caveat",
-      "label": "The accessory (left-hand) region of cer is needed for dimer resolution: deletions of up to 60 bp there abolish resolution though the site still recombines, so a cer trimmed at that end will not resolve multimers.",
+      "label": "Deletions that remove up to 60 bp next to the left-hand boundary of cer no longer convert plasmid dimers to monomers, but still recombine with a wild-type site.",
       "value": {
-        "region": "left-hand ~60 bp"
+        "region": "up to 60 bp adjacent to the left-hand boundary"
       },
       "ontology": {},
       "source": {
         "pmid": "3294000",
         "doi": "10.1002/j.1460-2075.1988.tb02884.x",
-        "quote": "Exonuclease III-generated deletions have been used to define the left-hand boundary of the cer site. Deletions which have lost up to 60 bp adjacent to the boundary no longer mediate the conversion of plasmid dimers to monomers, but still recombine with a wild-type site.",
+        "quote": "Deletions which have lost up to 60 bp adjacent to the boundary no longer mediate the conversion of plasmid dimers to monomers, but still recombine with a wild-type site.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "failure mode when the site is trimmed",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "proteins__v2",
+      "type": "mechanism",
+      "label": "cer is a 280 bp site acted on by four host proteins, the products of argR, pepA, xerC and xerD.",
+      "value": {
+        "proteins": [
+          "ArgR",
+          "PepA",
+          "XerC",
+          "XerD"
+        ],
+        "length_bp": 280
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "7770060",
+        "doi": "10.1007/BF00293154",
+        "quote": "In the case of the Escherichia coli plasmid ColE1, the recombination site, cer, is a 280 bp DNA sequence which is acted on by the products of the argR, pepA, xerC and xerD genes.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -210,9 +224,13 @@
         "agent": "add-part"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "host genes the site needs",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

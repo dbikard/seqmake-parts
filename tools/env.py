@@ -10,7 +10,19 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOOL = "seqmake-parts"
+# What the networked tools call themselves. Generic on purpose: a request to an outside
+# service names neither the project nor whoever runs the tool, unless they set
+# CATALOG_CLIENT (in the environment or .env).
+GENERIC_CLIENT = "sequence-record-client/1.0"
+
+
+def client_name() -> str:
+    load_env()
+    return os.environ.get("CATALOG_CLIENT", "").strip() or GENERIC_CLIENT
+
+
+def http_headers() -> dict[str, str]:
+    return {"User-Agent": client_name()}
 
 
 def load_env(path: Path | None = None) -> dict[str, str]:
@@ -39,7 +51,7 @@ def ncbi_params(params: dict | None = None) -> dict:
     """E-utilities parameters with the tool name and, when set, ``NCBI_API_KEY``
     (which raises NCBI's limit from 3 to 10 requests per second)."""
     out = dict(params or {})
-    out.setdefault("tool", TOOL)
+    out.setdefault("tool", client_name().split("/")[0].split(" ")[0])
     key = os.environ.get("NCBI_API_KEY", "").strip()
     if key:
         out["api_key"] = key

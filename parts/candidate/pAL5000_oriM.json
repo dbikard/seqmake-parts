@@ -3,7 +3,7 @@
   "slug": "pAL5000_oriM",
   "locus": "pAL5000_oriM",
   "id": "pAL5000_oriM",
-  "description": "oriM, the replication region of the Mycobacterium fortuitum plasmid pAL5000 (1896 bp) as E. coli-mycobacterium shuttle vectors carry it: the cis-acting origin with the replication genes repA and repB whose products it needs (Stolt & Stoker 1996). It replicates plasmids in mycobacteria, not in E. coli.",
+  "description": "Lets plasmids replicate in mycobacteria; it comes from a Mycobacterium fortuitum plasmid and includes the two replication genes it needs. It does not work in E. coli, so shuttle vectors carry a second origin.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -54,7 +54,7 @@
           "GenBank:AY899293"
         ],
         "note": [
-          "oriM, the replication region of the Mycobacterium fortuitum plasmid pAL5000 (1896 bp) as E. coli-mycobacterium shuttle vectors carry it: the cis-acting origin with the replication genes repA and repB whose products it needs (Stolt & Stoker 1996). It replicates plasmids in mycobacteria, not in E. coli."
+          "The cis-acting origin of pAL5000 with the genes repA and repB, whose products it needs (Stolt & Stoker 1996), in the form E. coli-mycobacterium shuttle vectors carry."
         ],
         "citation": [
           "[1]",
@@ -120,5 +120,40 @@
     "sequence_source": "GenBank AY899293 (expression vector pRT105, 2005) 3771..5666, the oldest public deposit carrying it exactly; also pRT106 (AY899294) and pRT108 (AY899296). 38 public synthetic-construct records carry it exactly (NCBI BLAST, 2026-12-10), against 15 carrying the native pAL5000 sequence.",
     "closest_deposit": "GenBank M23557 (pAL5000 complete sequence; Rauzier et al. 1988) 4308..4837 and 1..1366 (the region spans the record's origin), with 20 substitutions; U33186 (pSUM36, 1995) 2926..4821 (minus strand) carries that native sequence exactly."
   },
-  "functional_claims": []
+  "functional_claims": [
+    {
+      "id": "copy_number_measured",
+      "type": "copy_number",
+      "label": "The pAL5000 plasmid pMN437 had 23.5 ± 1.5 copies per chromosome in Mycobacterium smegmatis mc²155 at 37 °C, by quantitative PCR.",
+      "value": {
+        "copies": "23.5 ± 1.5",
+        "unit": "per chromosome",
+        "plasmid": "pMN437 (pAL5000 origin)",
+        "host": "Mycobacterium smegmatis mc²155",
+        "condition": "37 °C, Middlebrook 7H9 medium, OD600 of 1.0"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "20692326",
+        "doi": "10.1016/j.gene.2010.07.012",
+        "quote": "the copy number of this pAL5000 plasmid was 23.5 +/− 1.5",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    }
+  ]
 }

@@ -31,6 +31,8 @@ name on many plasmids. This gate checks, over the canonical ``parts/*/*.json``:
               source) or ``predicted``; a predicted -35/-10 pair is exactly the
               one ``promoter_boxes.py`` derives from the part's sequence, and
               its labels end in ``(predicted)``;
+  variant     a part that is a variant of another annotates every change, and
+              undoing the annotated changes gives the original back;
   status      a validated part is sourced: its record names the deposit the
               sequence came from (``provenance.sequence_source``). Whether that
               deposit really contains the sequence is checked by
@@ -52,6 +54,7 @@ import sys
 from itertools import combinations
 from pathlib import Path
 
+from Bio.Seq import Seq
 from Bio.Align import PairwiseAligner, substitution_matrices
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -72,6 +75,8 @@ MIN_DNA_BP = 20
 
 # Real elements shorter than MIN_DNA_BP: an operator or an RBS is this short.
 ALLOW_SHORT = {
+    "AsCas12a direct repeat": "19 nt Cas12a repeat as it stays in the processed guide RNA",
+    "FnCas12a direct repeat": "19 nt Cas12a repeat as it stays in the processed guide RNA",
     "B0034 RBS": "12 bp iGEM RBS (BBa_B0034); an RBS is this short",
     "B0030 RBS": "15 bp iGEM RBS (BBa_B0030); an RBS is this short",
     "I-SceI site": "18 bp homing-endonuclease recognition site",
@@ -96,9 +101,18 @@ ALLOW_SHORT = {
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "IS5": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
+           "mobile element, not the gene",
+    "IS10R": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
+             "mobile element, not the gene",
     "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",
     "WPRE": "post-transcriptional RNA element whose sequence spans part of the "
             "woodchuck hepatitis virus X gene; used and typed as an RNA element",
+    "secY antisense (S. aureus)": "antisense RNA to secY: its other strand is the secY reading frame",
+    "HIV-1 RRE env fragment": "piece of the HIV-1 env reading frame that holds the RRE; used as an RNA export "
+                              "element, no protein is expressed from it",
+    "WPRE (WHV8)": "post-transcriptional RNA element whose sequence spans part of the woodchuck hepatitis "
+                   "virus X gene; used and typed as an RNA element",
     "MoMLV gag 5' region": "5' end of the MoMLV gag reading frame kept as part of the extended packaging "
                            "signal; vectors remove or mutate the start codon and do not express it",
     "MoMLV env splice acceptor region": "3' end of the MoMLV pol reading frame carrying the env splice "
@@ -107,6 +121,11 @@ ALLOW_ORF = {
                      "minus strand is chance, not a coding sequence",
     "gypsy insulator": "Su(Hw) binding region of the gypsy 5' untranslated region (M12927); the "
                        "stop-free frame on its minus strand runs through the TGCATA repeats, not a gene",
+    "MET17 promoter": "yeast MET17 upstream region; on its minus strand lies YLR302C, an uncharacterised "
+                      "reading frame that yeast annotation places over the promoter",
+    "OsU3 promoter": "rice U3 snRNA gene promoter; the stop-free frame on its minus strand is chance, not a gene",
+    "AOX1 3' fragment": "homology downstream of AOX1 that targets the cassette; its minus strand holds the end "
+                       "of the neighbouring gene, which the vector does not express",
 }
 # Validated parts awaiting a deposit. Each was validated before a sourced record
 # was required: it cites the literature for its element but names no deposit that
@@ -122,6 +141,11 @@ GRANDFATHERED_UNSOURCED = {
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
+    frozenset(("CMV/human beta-globin chimeric intron", "beta-globin intron (human)")):
+        "a chimera: its last 347 bp are the end of the human intron, its splice donor is CMV "
+        "intron A's, so it is not a variant of the human intron",
+    frozenset(("MeCP2 repression domain", "6xHis")):
+        "seven histidines in a row are part of natural MeCP2 (UniProt Q00566), not a tag",
     frozenset(("Pxyl/tet", "PtetA")):
         "the 58 bp synthetic pRAB promoter (Helle et al. 2011) carries a one-base variant of "
         "the 29 bp PtetA at its 5' end; both are attested promoters and neither is composed "
@@ -137,8 +161,26 @@ ALLOW_PAIRS: dict[frozenset, str] = {
     frozenset(("GFP", "YFP")):
         "two distinct published Aequorea GFP variants (GFP here is gfpmut2; YFP is "
         "EYFP, a variant_of EGFP): 98.3% identical, neither derived from the other",
+    frozenset(("GFP", "GFPmut3")):
+        "two mutants from the same screen of wild-type Aequorea GFP (GFP here is gfpmut2; Cormack et al. "
+        "1996): 99.2% identical, neither derived from the other",
+    frozenset(("GFPmut3", "YFP")):
+        "two published variants of Aequorea GFP (YFP is EYFP, a variant_of EGFP): 98.3% identical, "
+        "neither derived from the other",
 }
 
+ALLOW_PAIRS[frozenset(("SOX2 (human)", "Sox2 (mouse)"))] = (
+    "the same protein of two species, 98% identical; neither is made from the other")
+ALLOW_PAIRS[frozenset(("mCerulean", "mTurquoise2"))] = (
+    "two cyan proteins that descend from ECFP by separate routes; neither is made from the other")
+for _sensor in ("GCaMP6s", "jGCaMP7f"):
+    ALLOW_PAIRS[frozenset(("Calmodulin (human)", _sensor))] = (
+        "the calcium sensor holds an engineered calmodulin with several changes, not a copy of the natural protein")
+ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))] = (
+    "two Gateway specificities that do not recombine with each other: the few core bases that "
+    "differ are what tells them apart, and neither derives from the other")
+for _pair in (("Gateway attR3", "Gateway attR5"), ("Gateway attR4", "Gateway attR5")):
+    ALLOW_PAIRS[frozenset(_pair)] = ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))]
 # Gateway attL and attR sites are the products of BP recombination (attB x attP):
 # each keeps one attP arm and the common core, about 90% of its length, and takes
 # the rest from attB. That arm is shared by every lambda-derived attP, so an attL
@@ -151,7 +193,8 @@ _ATT_PRODUCT = ("a Gateway attL/attR is a BP recombination product (attB x attP)
 ALLOW_PAIRS.update({
     frozenset((site, attp)): _ATT_PRODUCT
     for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2",
-                 "Gateway attR1", "Gateway attR2")
+                 "Gateway attR1", "Gateway attR2", "Gateway attL3", "Gateway attL4",
+                 "Gateway attR3", "Gateway attR4", "Gateway attL5", "Gateway attR5")
     for attp in ("Gateway attP1", "Gateway attP2", "lambda attP")
 })
 
@@ -223,7 +266,13 @@ def _copies(outer: dict, inner: dict) -> list[int]:
     """Start of every copy of ``inner`` in ``outer`` (both strands for DNA)."""
     so, si = outer["seq"], inner["seq"]
     pats = {si} if inner["protein"] else {si, _rc(si)}
-    return sorted(i for i in range(len(so) - len(si) + 1) if so[i:i + len(si)] in pats)
+    out = set()
+    for pat in pats:
+        i = so.find(pat)
+        while i >= 0:
+            out.add(i)
+            i = so.find(pat, i + 1)
+    return sorted(out)
 
 
 def _child_declares(outer: dict, inner: dict, at: int) -> bool:
@@ -317,6 +366,7 @@ def check_overlaps(parts: list[dict]) -> list[str]:
     k = {False: 12, True: 5}
     kms = {id(p): _kmers(p["seq"], k[p["protein"]]) | (set() if p["protein"]
            else _kmers(_rc(p["seq"]), 12)) for p in parts}
+    own = {id(p): _kmers(p["seq"], k[p["protein"]]) for p in parts}
     for a, b in combinations(parts, 2):
         if a["protein"] != b["protein"]:
             continue
@@ -334,7 +384,7 @@ def check_overlaps(parts: list[dict]) -> list[str]:
         if inside:
             ident = 1.0
         else:
-            ki = _kmers(si, k[inner["protein"]])
+            ki = own[id(inner)]
             if not ki or len(ki & kms[id(outer)]) < 0.5 * len(ki):
                 continue
             ident = identity_over_shorter(si, so, inner["protein"])
@@ -455,13 +505,6 @@ def _label_base(label: str) -> str:
     return label[:m.start()] if m else label
 
 
-def _is_operator(p: dict) -> bool:
-    q = p["main"]["qualifiers"]
-    if p["type"] != "protein_bind" or re.search(r"att[BPLR]\d?\b", p["name"]):
-        return False   # att sites carry SO:0000057 today; they are not operators
-    return "SO:0000057" in q.get("db_xref", []) or any("operator" in n for n in p["names"])
-
-
 def check_operators(parts: list[dict]) -> list[str]:
     """A sub-feature named after a catalog part is derived from that part
     (operators first, David 2026-12-02; every named child since): it has the
@@ -486,6 +529,10 @@ def check_operators(parts: list[dict]) -> list[str]:
             got = p["seq"][f["start"]:f["end"]]
             if f.get("strand") == -1:
                 got = got.translate(_COMP)[::-1]
+            if op["protein"] and not p["protein"]:      # a gene in a DNA part: compare what it encodes
+                got = str(Seq(got[:len(got) // 3 * 3]).translate(table=11)).rstrip("*")
+                if op["seq"].startswith("M"):           # any start codon reads as Met
+                    got = "M" + got[1:]
             where = f"[child] {p['name']}: '{label}' [{f['start']},{f['end']})"
             if f["type"] != op["type"]:
                 out.append(f"{where} is typed {f['type']}, its part {op['name']} {op['type']}")
@@ -647,12 +694,29 @@ def check_retired(root: Path = ROOT) -> list[str]:
     return out
 
 
+def check_variants(root: Path = ROOT) -> list[str]:
+    """Every change that makes a part a variant is annotated: undoing the annotated changes gives the
+    original back (tools/variant_features.py), and so does each difference recorded from UniProt."""
+    from variant_features import is_change, load, problem
+    out, parts = [], load(root)
+    for slug, p in parts.items():
+        if why := problem(p, parts):
+            out.append(f"[variant] {slug}: {why} (tools/variant_features.py --write adds what is missing)")
+        marked = {i for f in p["features"] if is_change((f["qualifiers"].get("label") or [""])[0])
+                  for i in range(f["start"], f["end"])}
+        for v in (p.get("uniprot_import") or {}).get("variants") or []:
+            if v["pos"] - 1 not in marked:
+                out.append(f"[variant] {slug}: {v['uniprot']}{v['pos']}{v['part']} against UniProt is not annotated")
+    return out
+
+
 def findings(root: Path = ROOT) -> list[str]:
     parts = load_parts(root)
     return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
             + check_status(parts) + check_sources(parts) + check_name_tokens(parts)
-            + check_terminator_strand(parts) + check_operators(parts) + check_retired(root))
+            + check_terminator_strand(parts) + check_operators(parts) + check_variants(root)
+            + check_retired(root))
 
 
 def main() -> int:

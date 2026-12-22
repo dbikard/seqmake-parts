@@ -3,7 +3,7 @@
   "slug": "CAG_promoter",
   "locus": "CAG_promoter",
   "id": "CAG_promoter",
-  "description": "CAG promoter: the synthetic CAG promoter of pCAGGS, the human cytomegalovirus immediate-early enhancer joined to the chicken beta-actin promoter, first exon and a chicken beta-actin/rabbit beta-globin chimeric intron, ending in rabbit beta-globin exon 3.",
+  "description": "Strong synthetic promoter for mammalian cells and mice. It combines the CMV enhancer, the chicken beta-actin promoter and a hybrid intron. In lentiviral vectors its strength varied less between cell types than that of the CMV promoter.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -282,53 +282,20 @@
   },
   "functional_claims": [
     {
-      "id": "strength_ubiquitous",
-      "type": "strength",
-      "label": "pCAGGS's promoter is a ubiquitously strong promoter based on the chicken beta-actin promoter; its vector selected L-cell and CHO transfectants producing IL-2 at levels comparable with gene amplification.",
-      "value": {
-        "class": "strong, ubiquitous",
-        "hosts": [
-          "mouse L cells",
-          "CHO cells"
-        ]
-      },
-      "source": {
-        "pmid": "1660837",
-        "doi": "10.1016/0378-1119(91)90434-d",
-        "quote": "The vector is composed of a ubiquitously strong promoter based on the beta-actin promoter",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "last_checked": "2026-12-03"
-    },
-    {
       "id": "ag_promoter_globin_acceptor",
       "type": "mechanism",
-      "label": "Replacing the 3' splice sequence of the 1.3 kb chicken beta-actin promoter region (5' flank to exon 2) with the rabbit beta-globin one raised expression about 2.5-fold; this hybrid is the AG promoter, which was stronger than the SV40 early promoter and the RSV LTR in mouse L cells.",
+      "label": "Replacing the 3' splice sequence of the chicken beta-actin promoter with that of rabbit beta-globin raised beta-galactosidase synthesis about 2.5-fold; the hybrid is called the AG promoter.",
       "value": {
-        "construct": "AG promoter (chicken beta-actin 5' region + rabbit beta-globin 3' splice sequence)",
+        "construct": "AG promoter (chicken beta-actin promoter + rabbit beta-globin 3' splice sequence)",
         "fold_gain_from_globin_acceptor": "~2.5",
-        "compared_with": [
-          "SV40 early promoter",
-          "RSV LTR"
-        ],
-        "assay": "transient lacZ expression, mouse L cells"
+        "assay": "beta-galactosidase synthesis"
       },
       "source": {
         "pmid": "2551778",
         "doi": "10.1016/0378-1119(89)90209-6",
-        "quote": "replacement of the 3' splice sequence in this promoter by that derived from the rabbit beta-globin gene resulted in a approximately 2.5-fold enhancement in the synthesis of beta-galactosidase (beta Gal)",
+        "quote": "replacement of the 3' splice sequence in this promoter by that derived from the rabbit beta-globin gene resulted in a approximately 2.5-fold enhancement in the synthesis of beta-galactosidase (beta Gal). ... this hybrid promoter, which we designate the AG promoter",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -336,15 +303,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "medium",
+      "usefulness_rationale": "explains the role of the globin splice acceptor in the part",
+      "source_read": "abstract"
     },
     {
       "id": "ubiquitous_transgenic",
       "type": "host_range",
-      "label": "A chicken beta-actin promoter/CMV enhancer transgene drives EGFP in all mouse tissues except erythrocytes and hair.",
+      "label": "In transgenic mice with EGFP under a chicken beta-actin promoter and CMV enhancer, all tissues except erythrocytes and hair were green.",
       "value": {
         "host": "transgenic mouse",
         "pattern": "all tissues except erythrocytes and hair"
@@ -352,39 +322,44 @@
       "source": {
         "pmid": "9175875",
         "doi": "10.1016/s0014-5793(97)00313-x",
-        "quote": "All of the tissues from these transgenic lines, with the exception of erythrocytes and hair, were green under excitation light.",
+        "quote": "We produced transgenic mouse lines with an 'enhanced' GFP (EGFP) cDNA under the control of a chicken beta-actin promoter and cytomegalovirus enhancer. All of the tissues from these transgenic lines, with the exception of erythrocytes and hair, were green under excitation light.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03"
+      "last_checked": "2026-12-22",
+      "usefulness": "high",
+      "usefulness_rationale": "shows breadth of expression in vivo",
+      "source_read": "abstract"
     },
     {
-      "id": "composition",
-      "type": "origin",
-      "label": "The CAG promoter of pCAGGS is the AG promoter (chicken beta-actin promoter with the chicken beta-actin/rabbit beta-globin chimeric intron) preceded by the human cytomegalovirus immediate-early enhancer.",
+      "id": "strength_ubiquitous__v2",
+      "type": "strength",
+      "label": "In lentiviral vectors tested in eight mammalian cell types, the CAG promoter was consistently strong, like EF1A; the CMV promoter varied most between cell types.",
       "value": {
-        "components": [
-          "CMV immediate-early enhancer",
-          "chicken beta-actin promoter and exon 1",
-          "chicken beta-actin/rabbit beta-globin chimeric intron",
-          "rabbit beta-globin exon 3 (5' part)"
+        "class": "strong",
+        "tested_in": "eight mammalian cell types",
+        "compared_with": [
+          "SV40",
+          "CMV",
+          "UBC",
+          "EF1A",
+          "PGK"
         ]
       },
       "source": {
-        "pmid": "1660837",
-        "doi": "10.1016/0378-1119(91)90434-d",
-        "quote": "a ubiquitously strong promoter based on the beta-actin promoter",
+        "pmid": "20485554",
+        "quote": "By contrast, EF1A and CAGG promoters are consistent strong in all the cell types, with EF1A being slightly stronger in some cell types and slightly weaker in others. ... While there is cell type to cell type variability for all the promoters, CMV promoter is the most variable ... Eight mammalian cell types and two Drosophila cell types were used in the analysis.",
         "quote_source": "primary",
-        "section": "Abstract (full text needed for the construction)"
+        "section": "results; figure legend"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -392,13 +367,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "last_checked": "2026-12-03",
-      "comment": "The abstract names only a beta-actin-based promoter; the CMV enhancer fusion is described in the full text, which is not openly accessible (requested in sourcing/REQUESTS.md). The segment identities are checked here by alignment to K03104, X00182 and V00882.",
+      "last_checked": "2026-12-22",
       "usefulness": "medium",
-      "usefulness_rationale": "Defines the composite (enhancer + promoter + chimeric intron), which explains the part boundaries and its relation to the CMV and CBA parts."
+      "usefulness_rationale": "strong and ubiquitous is a selection criterion, but no number is given",
+      "source_read": "full_text"
     }
   ]
 }

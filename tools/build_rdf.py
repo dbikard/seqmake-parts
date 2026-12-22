@@ -296,6 +296,7 @@ def add_functional_claims(g: Graph, part: dict) -> int:
     if not json_path.exists():
         return 0
     claims = json.loads(json_path.read_text(encoding="utf-8")).get("functional_claims", [])
+    claims = [c for c in claims if not c.get("superseded_by")]    # replaced wordings stay in the JSON only
     p = PART[part["slug"]]
     for c in claims:
         cu = PART[f"{part['slug']}_claim_{c['id']}"]
@@ -316,13 +317,10 @@ def add_functional_claims(g: Graph, part: dict) -> int:
             g.add((cu, CAT.lastChecked, Literal(c["last_checked"], datatype=XSD.date)))
         if c.get("comment"):
             g.add((cu, RDFS.comment, Literal(c["comment"])))
-        if c.get("supersedes"):
-            g.add((cu, CAT.supersedes,
-                   PART[f"{part['slug']}_claim_{c['supersedes']}"]))
         val = c.get("value") or {}
         # Lossless value + typed convenience predicates for the common kinds.
         g.add((cu, CAT.claimValue, Literal(json.dumps(val, sort_keys=True))))
-        if c["type"] in ("repression_dynamic_range", "induction_dynamic_range") \
+        if c["type"] in ("dynamic_range", "repression_dynamic_range", "induction_dynamic_range") \
                 and isinstance(val.get("fold"), (int, float)):
             g.add((cu, CAT.foldChange, Literal(val["fold"], datatype=XSD.decimal)))
         if val.get("inducer"):
@@ -353,9 +351,6 @@ def add_functional_claims(g: Graph, part: dict) -> int:
                           ("from", CAT.fromDoc)):
             if prov.get(key):
                 g.add((act, pred, Literal(prov[key])))
-        if c.get("supersedes"):
-            g.add((cu, CAT.supersedes,
-                   PART[f"{part['slug']}_claim_{c['supersedes']}"]))
     return len(claims)
 
 

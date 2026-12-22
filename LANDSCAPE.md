@@ -22,7 +22,7 @@ small, deeply **curated, machine-readable knowledge base** optimized for the one
 thing the platforms treat as a free-text afterthought: the **functional
 knowledge** about a part (what induces it, its dynamic range, host range,
 mechanism) carried as typed, individually **provenance-tracked, confidence-rated,
-review-tiered claims**. The strategic position is *complementary, not
+checked claims**. The strategic position is *complementary, not
 competitive*: we should be a high-quality, FAIR data **source** that the
 incumbents' search portals index and the standards (SBOL3/RDF) let everyone
 federate — not another server to run.
@@ -93,8 +93,8 @@ choices that distinguish it from everything in the table above:
    strength class, host range, mechanism). Every claim is *self-describing*: it
    travels with its **source** (PMID/DOI plus a verbatim quote and a
    figure/table/page locator), its **extraction provenance** (method, asserting
-   agent, source doc), a **confidence**, and a **review tier**
-   (`ai-generated → ai-cross-checked → expert-reviewed`), with a `supersedes`
+   agent, source doc), a **confidence**, and whether a **second agent has checked
+   it against the source** (`pending`, `verified`, `flagged`), with a `supersedes`
    pointer for corrections. This is the nanopublication idea applied to parts
    characterization — and it is the thing the incumbents leave in prose.
 
@@ -120,7 +120,7 @@ choices that distinguish it from everything in the table above:
 5. **AI-authored, but transparent about it.** The KB is openly experimental and
    AI-generated, and turns that into a discipline: a deterministic generator +
    validation gate around a stochastic author, and per-claim trust metadata so a
-   reader checks the source, confidence, and review tier rather than trusting the
+   reader checks the source, confidence, and check status rather than trusting the
    record wholesale. None of the incumbents surface trust at the granularity of a
    single fact.
 
@@ -176,7 +176,7 @@ taken while it was still open.
 - **Own the characterization/provenance layer the field under-serves.** The
   BioParts authors list "provenance tracking" as roadmap; SBOL models structure
   better than characterization. A well-modeled, queryable, nanopub-shaped claims
-  layer with confidence and review tiers is a genuinely differentiated
+  layer with confidence and check status is a genuinely differentiated
   contribution the ecosystem lacks.
 - **AI-agent-native consumption.** A SPARQL-queryable graph where every
   functional fact carries source + confidence is exactly what an LLM/agent needs
@@ -191,9 +191,9 @@ taken while it was still open.
   is being dismissed on count by anyone who misreads the category.
 - **Curation throughput is the bottleneck.** The whole value proposition rests
   on the claims layer, which RDF.md candidly notes is "plumbing + exemplars" with
-  bulk extraction still to do, and review tiers that must be *earned*. If
-  expert-reviewed coverage stays thin, we're a nicely-modeled but largely
-  `ai-generated` dataset — credible only as far as the transparency carries it.
+  bulk extraction still to do, and a check status that must be *earned*. While
+  most claims are unchecked, we're a nicely-modeled but largely
+  unverified AI-written dataset — credible only as far as the transparency carries it.
 - **No deposition / collaboration / sample logistics.** Deliberate, but it means
   we're useless for the lab-inventory and physical-DNA jobs ICE/Addgene own. We
   must be explicit that we are an *upstream knowledge source*, not a LIMS.
@@ -217,10 +217,10 @@ taken while it was still open.
 3. **Prioritize the SynBioHub bridge** (already future work in RDF.md): a
    one-way SBOL3 publish from the generated graph buys federation and reach while
    git stays the editable source.
-4. **Invest the marginal effort in the claims layer and review tiers, not in
-   part count.** Depth of verified, expert-reviewed functional knowledge is the
+4. **Invest the marginal effort in the claims layer and in checking it, not in
+   part count.** Depth of verified functional knowledge is the
    moat; breadth is a race we lose by design. Drive bulk claim extraction and
-   move exemplars up the `ai-generated → expert-reviewed` ladder.
+   check each claim against its source.
 5. **Lean into agent-citable knowledge** as a distinct use case the platforms
    don't serve: "functional facts an AI can quote with a source, a confidence,
    and a review status."

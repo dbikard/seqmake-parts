@@ -3,7 +3,7 @@
   "slug": "Pbla",
   "locus": "Pbla",
   "id": "Pbla",
-  "description": "Pbla (P3), the constitutive sigma-70 beta-lactamase (bla/AmpR) promoter from pBR322; 70 bp, minus strand of J01749.",
+  "description": "The promoter that drives ampicillin resistance (bla) in pBR322. It is always on in E. coli and comes originally from transposon Tn3.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -58,7 +58,7 @@
           "beta-lactamase promoter"
         ],
         "note": [
-          "Constitutive sigma-70 promoter (P3) of the beta-lactamase gene (bla / AmpR) from pBR322; 70 bp, minus strand of J01749. Drives bla transcription in the direction opposite the conventional pBR322 numbering. Suboptimal -35/-10 hexamers give weak-to-moderate constitutive strength."
+          "Constitutive sigma-70 promoter (P3) of the beta-lactamase gene (bla / AmpR) from pBR322; 70 bp, minus strand of J01749. Drives bla transcription in the direction opposite the conventional pBR322 numbering. Neither its -35 nor its -10 hexamer matches the sigma-70 consensus."
         ],
         "db_xref": [
           "SO:0000167"
@@ -84,7 +84,7 @@
           "minus_35_signal"
         ],
         "note": [
-          "sigma-70 -35 hexamer (TTCAAA); matches consensus TTGACA at 4/6 positions. DNase I footprinting (Russell & Bennett 1981) and S1 mapping (Brosius et al. 1982) experimentally place this element. Spacer to -10 = 17 bp (optimal)."
+          "sigma-70 -35 hexamer (TTCAAA); matches consensus TTGACA at 4/6 positions. 17 bp before the -10."
         ],
         "db_xref": [
           "SO:0000176"
@@ -111,7 +111,7 @@
           "minus_10_signal"
         ],
         "note": [
-          "sigma-70 -10 (Pribnow) hexamer (GACAAT); the canonical 6-mer of the GACAATA 7-mer assigned by Russell & Bennett (1981) DNase I footprinting / in vitro transcription and confirmed by Brosius et al. (1982) S1 mapping. Spacer from -35 = 17 bp."
+          "sigma-70 -10 hexamer (GACAAT); matches the consensus TATAAT at 4/6 positions, 17 bp after the -35."
         ],
         "db_xref": [
           "SO:0000175"
@@ -132,69 +132,19 @@
   },
   "functional_claims": [
     {
-      "id": "regulation",
-      "type": "regulation",
-      "label": "Constitutive sigma-70 promoter; no known cognate regulator.",
-      "value": {
-        "regulation": "constitutive",
-        "sigma_factor": "sigma70"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6269053",
-        "quote": "Characterization of the beta-lactamase promoter of pBR322",
-        "quote_source": "primary",
-        "section": "DNase I footprinting / in vitro transcription"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
-      "id": "strength_class",
-      "type": "strength_class",
-      "label": "Weak-to-moderate constitutive strength; both -35 (TTCAAA) and -10 (GACAAT) hexamers are suboptimal vs the sigma-70 consensus.",
-      "value": {
-        "strength": "weak-moderate",
-        "minus_35": "TTCAAA",
-        "minus_10": "GACAAT"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6326054",
-        "quote": "a single GC->AT substitution creates an improved -35/-10 match, indicating the wild-type elements are suboptimal",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
-    },
-    {
       "id": "tss",
       "type": "sequence_feature",
-      "label": "Transcription start site mapped ~35 bp upstream of the bla ATG, defining promoter P3.",
+      "label": "Transcription from this promoter starts 35 bases before the ATG of bla in pBR322 (S1 mapping); the part ends one base before that start.",
       "value": {
         "feature": "TSS",
-        "note": "~35 bp from ATG; P3 of the two bla promoters"
+        "note": "35 bases before the bla ATG in pBR322; just outside this part"
       },
       "ontology": {},
       "source": {
         "pmid": "6178738",
-        "quote": "Precise location of two promoters for the beta-lactamase gene of pBR322. S1 mapping of RNA",
+        "quote": "The natural promoter lies near the coding sequence of the beta-lactamase gene, initiating transcription at -35 bases before the ATG initiation codon",
         "quote_source": "primary",
-        "section": "S1 nuclease mapping"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -202,9 +152,13 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "start of the transcript",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }

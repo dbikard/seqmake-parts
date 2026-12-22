@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "slug": "tRNA-Tyr_SUP4",
+  "locus": "tRNA-Tyr_SUP4",
+  "id": "tRNA-Tyr_SUP4",
+  "description": "Yeast tyrosine tRNA gene. Placed in front of a guide RNA it serves as the promoter, because RNA polymerase III recognises signals inside the tRNA itself. The yeast CRISPR plasmid pCAS uses it this way.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CTCTCGGTAGCCAAGTTGGTTTAAGGCGCAAGACTGTAATTTATCACTACGAAATCTTGAGATCGGGCGTTCGACTCGCCCCCGGGAGA",
+  "references": [
+    {
+      "authors": "Ryan OW, Skerker JM, Maurer MJ, Li X, Tsai JC, Poddar S, Lee ME, DeLoache W, Dueber JE, Arkin AP, Cate JH",
+      "title": "Selection of chromosomal DNA libraries using a multiplex CRISPR system.",
+      "journal": "Elife. 2014;3",
+      "pubmed_id": "25139909",
+      "comment": "doi:10.7554/eLife.03703"
+    },
+    {
+      "authors": "Goodman HM, Olson MV, Hall BD",
+      "title": "Nucleotide sequence of a mutant eukaryotic gene: the yeast tyrosine-inserting ochre suppressor SUP4-o.",
+      "journal": "Proc Natl Acad Sci U S A. 1977;74(12):5453-7",
+      "pubmed_id": "341157",
+      "comment": "doi:10.1073/pnas.74.12.5453"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_RNA",
+      "start": 0,
+      "end": 89,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tRNA-Tyr (S. cerevisiae)"
+        ],
+        "synonym": [
+          "SUP4",
+          "tRNA-Tyr promoter",
+          "tY(GUA)J2",
+          "tRNATyr promoter"
+        ],
+        "db_xref": [
+          "SO:0000655",
+          "GenBank:NC_001142"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "note": [
+          "The whole gene, with its 14 bp intron. The ochre suppressor SUP4-o, a marker of yeast artificial chromosomes, differs by one base in the anticodon (g to t). Guide RNA vectors such as pCAS keep 43 or 44 bp of the natural upstream sequence in front of it, not included here."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "s_cerevisiae"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NC_001142 (S. cerevisiae S288C chromosome X) complement(542956..543044), the SUP4 gene, identical over 89 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "guide_promoter",
+      "type": "application",
+      "label": "As the promoter of a ribozyme-guide RNA fusion, this tRNA gave efficient Cas9 editing at nearly every target tried in diploid S288C yeast.",
+      "value": {
+        "use": "RNA polymerase III promoter for sgRNA",
+        "host": "S. cerevisiae S288C (diploid)"
+      },
+      "source": {
+        "pmid": "25139909",
+        "quote": "We also assessed target sequence bias by targeting 11 unlinked yeast genes in diploid S288C yeast cells using tRNATyr as the RNA polymerase III promoter (Supplementary file 2A). We found that targeting was highly efficient for every genomic target except LEU2",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "strain_dependence",
+      "type": "caveat",
+      "label": "As a guide RNA promoter it was inefficient in the polyploid industrial strain ATCC4124.",
+      "value": {
+        "host": "S. cerevisiae ATCC4124"
+      },
+      "source": {
+        "pmid": "25139909",
+        "quote": "Notably, tRNATyr was inefficient at targeting in ATCC4124 though it was effective in S288C diploid",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

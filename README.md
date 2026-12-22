@@ -1,31 +1,36 @@
 # SeqMake Parts
 
-> A machine-readable, provenance-tracked knowledge base of standard biological
-> parts. Part of the **SeqMake** tooling family; IRIs live under
-> [`w3id.org/seqmake/parts`](w3id/README.md). Not to be confused with JBEI's
-> [BioParts](https://bioparts.org) search portal — see
-> [`LANDSCAPE.md`](LANDSCAPE.md) for how the two differ.
+**What is on your plasmid?** [Paste a sequence](https://dbikard.github.io/seqmake-parts/annotate/)
+and get a map of its known parts, what is unusual about your copy, and where each
+part came from, with the papers. It runs in your browser and the sequence stays on
+your computer, unless you click a BLAST link, which sends that stretch to NCBI.
 
-**607 parts** for molecular cloning and synthetic biology (promoters, CDSs,
+Behind it is an open knowledge base of standard biological parts, each traced to the
+public record its sequence comes from. Browse it at
+**https://dbikard.github.io/seqmake-parts/**, or take the whole of it as GenBank,
+FASTA, JSON or RDF.
+
+**923 parts** for molecular cloning and synthetic biology (promoters, CDSs,
 terminators, RBSs, operators, origins, markers, tags, regulators), each an
 annotated record with Sequence Ontology typing and located sub-features.
 
-- **602 of 607 sequences are traced to a named public source**, with the record
-  and coordinates written on the part: for 583 a database deposit (a GenBank or
+- **922 of 923 sequences are traced to a named public source**, with the record
+  and coordinates written on the part: for 903 a database deposit (a GenBank or
   UniProt record, an Addgene plasmid, an iGEM part, an FPbase or PDB entry), for the others a paper's
   supplement or a patent, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
-- **504 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 469 of them with the supporting passage quoted. A second agent
-  re-reads the cited source to cross-check a claim; 30 have been cross-checked so
-  far (21 confirmed, 9 flagged).
-- **Parts that were wrong are retired, not deleted**: 28 retired parts keep a page
+- **806 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 806 of them with the supporting passage quoted. A second agent
+  re-reads the cited source to cross-check a claim; 801 have been cross-checked so
+  far (801 confirmed, 0 flagged).
+- **Parts that were wrong are retired, not deleted**: 29 retired parts keep a page
   at their permanent IRI saying why, and what replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
 
-**Browse:** https://dbikard.github.io/seqmake-parts/ · **Found a problem?** Use
-the *Report a problem* button on any part page.
+**Found a problem, or a part we miss?** Use the *Suggest an improvement* button on
+any part page, or [open an issue](https://github.com/dbikard/seqmake-parts/issues/new/choose).
+To make the change yourself, or have your AI agent make it: [`FIXING.md`](FIXING.md), one page.
 
 > [!WARNING]
 > **AI-generated, under active development.** The records were written by AI
@@ -41,7 +46,10 @@ SPARQL-queryable and federates with UniProt. Protein parts **link out to UniProt
 rather than duplicating its annotation.
 
 **Query:** see [`QUERIES.md`](QUERIES.md) and [`RDF.md`](RDF.md). **Cite:** see
-[`CITATION.cff`](CITATION.cff).
+[`CITATION.cff`](CITATION.cff). Permanent links live under
+[`w3id.org/seqmake/parts`](w3id/README.md). Not to be confused with JBEI's
+[BioParts](https://bioparts.org) search portal: [`LANDSCAPE.md`](LANDSCAPE.md) says
+how the two differ.
 
 ## What's here
 
@@ -52,9 +60,8 @@ Parts are split by curation status:
 - **Candidate** parts (`parts/candidate/`) are awaiting a curated documentation
   page.
 
-Every part is browsable on the website: validated parts show their curated prose,
-candidates get a lightweight auto-generated page (sequence viewer, sub-features,
-and downloads).
+Every part has a page on the website: sequence viewer with its sub-features,
+its curated text, functional claims, references and downloads.
 
 ```
 parts/validated/<name>.json canonical part record (authored source of truth)
@@ -66,9 +73,10 @@ catalog.json                machine-readable manifest (every part + its metadata
 catalog.ttl / .jsonld       RDF projection of the catalog (SBOL3 + Sequence Ontology + SBO)
 schema/part.schema.json     JSON Schema for a canonical part record
 tools/build_gb.py           regenerates the .gb files from the canonical .json
-tools/build_catalog.py      regenerates catalog.json + the website pages
+tools/build_catalog.py      regenerates catalog.json, index.json, llms.txt + the per-part downloads
 tools/build_rdf.py          regenerates catalog.ttl + catalog.jsonld
-docs/                       generated website source (mkdocs Material)
+tools/build_site.py         builds the website into site/ (templates: tools/site_templates/)
+docs/assets/                vendored viewer widget, fonts and annotation engine
 ```
 
 ## Using the catalog
@@ -105,9 +113,9 @@ HTTP — no plugin required. An agent should **narrow, then fetch**:
   references); `.gb` / `.fasta` / `.ttl` alongside. Or pull the whole
   [`catalog.json`](https://w3id.org/seqmake/parts/catalog.json) at once.
 
-Every functional claim carries its **source, confidence, and review status** —
+Every functional claim carries its **source, confidence, and whether it has been checked against that source** —
 an agent should surface those and verify against the cited literature, not
-assert. All records are currently `ai-generated`.
+assert. AI agents wrote all of the records.
 
 ## How this fits the ecosystem
 

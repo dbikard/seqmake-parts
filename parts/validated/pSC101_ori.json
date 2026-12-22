@@ -3,7 +3,7 @@
   "slug": "pSC101_ori",
   "locus": "pSC101_ori",
   "id": "pSC101_ori",
-  "description": "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101.",
+  "description": "Low-copy origin of replication for E. coli, about 4 to 5 copies per cell. It needs the plasmid's own initiator protein, RepA. The temperature sensitivity of some pSC101 plasmids comes from the gene for that protein, not from this origin.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -45,6 +45,27 @@
       "journal": "J Mol Biol. 1984;175(3):331-348",
       "pubmed_id": "6327996",
       "comment": "doi:10.1016/0022-2836(84)90352-8"
+    },
+    {
+      "authors": "Biek DP, Cohen SN",
+      "title": "Propagation of pSC101 plasmids defective in binding of integration host factor.",
+      "journal": "J Bacteriol. 1992;174(3):785-92",
+      "pubmed_id": "1310092",
+      "comment": "doi:10.1128/jb.174.3.785-792.1992"
+    },
+    {
+      "authors": "Hasnain S, Thomas CM",
+      "title": "Construction of a novel gene bank of Bacillus subtilis using a low copy number vector in Escherichia coli.",
+      "journal": "J Gen Microbiol. 1986;132(7):1863-74",
+      "pubmed_id": "3098899",
+      "comment": "doi:10.1099/00221287-132-7-1863"
+    },
+    {
+      "authors": "Manen D, Pougeon M, Damay P, Geiselmann J",
+      "title": "A sensitive reporter gene system using bacterial luciferase based on a series of plasmid cloning vectors compatible with derivatives of pBR322.",
+      "journal": "Gene. 1997;186(2):197-200",
+      "pubmed_id": "9074496",
+      "comment": "doi:10.1016/s0378-1119(96)00702-0"
     }
   ],
   "features": [
@@ -63,7 +84,7 @@
           "oriV pSC101"
         ],
         "note": [
-          "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101. Temperature sensitivity of pSC101 replication maps to the rep101 gene (RepA A56V, the part repA101ts), not to this origin (Armstrong et al. 1984), so no form of this origin carries a 'ts' claim."
+          "About 220 bp with three iterons; RepA can be supplied in cis or in trans. Temperature sensitivity of pSC101 replication maps to the rep101 gene, not to this origin (Armstrong et al. 1984)."
         ],
         "db_xref": [
           "SO:0000296",
@@ -88,7 +109,7 @@
           "pSC101 ori"
         ],
         "note": [
-          "First of three tandem ~18 bp direct-repeat iterons (shared 17 bp core TGTAAATTCTGCTAGAC)."
+          "First of three tandem ~18 bp direct-repeat iterons (TGTAAATTCTGCTAGAC, shared exactly with iteron 2)."
         ],
         "db_xref": [
           "SO:0000410"
@@ -153,13 +174,13 @@
       "strand": 1,
       "qualifiers": {
         "label": [
-          "AT-rich bending region"
+          "AT-rich region"
         ],
         "parent": [
           "pSC101 ori"
         ],
         "note": [
-          "AT-rich tract (82.4% AT) lying between the iterons and the DnaA box."
+          "AT-rich tract (82.4% AT) between the iterons and the DnaA box; its first bases overlap the IHF site (K00042 547..558)."
         ],
         "db_xref": [
           "SO:0000110"
@@ -183,7 +204,7 @@
           "pSC101 ori"
         ],
         "note": [
-          "DnaA-box-like motif on the reverse strand (revcomp of seq[211:220] = TTATACACA; near the DnaA consensus TTAT[C/A]CACA)."
+          "DnaA box on the reverse strand (revcomp of seq[211:220] = TTATACACA; matches the DnaA consensus TTAT[C/A]CACA)."
         ],
         "db_xref": [
           "SO:0000410"
@@ -204,28 +225,115 @@
   },
   "functional_claims": [
     {
-      "id": "copy_number",
+      "id": "copy_number_measured",
       "type": "copy_number",
-      "label": "Low-copy origin; RepA/iteron-controlled replication.",
+      "label": "pBbS8k-RFP, a pSC101-origin vector, had about 5 copies per cell in E. coli in LB; single RepA mutations raised this to between about 31 and 113.",
       "value": {
-        "copy_number": "low",
-        "control": "RepA / iterons"
+        "copies": "about 5",
+        "unit": "per cell",
+        "plasmid": "pBbS8k-RFP (wild-type RepA)",
+        "host": "E. coli",
+        "condition": "LB with kanamycin, 37 °C, OD600 of about 0.3",
+        "without_parts": [
+          "repA101ts"
+        ]
       },
       "ontology": {},
       "source": {
-        "pmid": "8376344",
-        "quote": "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101.",
-        "quote_source": "catalog-doc"
+        "pmid": "29371642",
+        "doi": "10.1038/s41598-018-20016-w",
+        "quote": "Single mutations resulted in copy numbers ranging from ~31 to ~113 copies/cell, compared to ~5 copies/cell in wild-type pSC101 plasmids.",
+        "quote_source": "primary",
+        "section": "full text"
       },
       "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "pSC101_ori.md",
-        "agent": "ai-assistant"
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "copy_number_measured_2",
+      "type": "copy_number",
+      "label": "A pSC101-origin plasmid averaged 4 copies per cell in E. coli NEB 10-beta growing exponentially at 37 °C in M9 medium.",
+      "value": {
+        "copies": "4",
+        "unit": "per cell",
+        "plasmid": "pSC101-origin plasmid",
+        "host": "E. coli NEB 10-beta",
+        "condition": "37 °C, M9 with glucose and casamino acids, exponential phase (OD600 about 0.1)",
+        "without_parts": [
+          "repA101ts"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33674569",
+        "doi": "10.1038/s41467-021-21734-y",
+        "quote": "Then, the mean plasmid copy number per cell is calculated for each backbone: 4 (pSC101), 9 (p15A), 18 (pColE1), and 61 (pUC)",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "copy_number_measured_3",
+      "type": "copy_number",
+      "label": "pCT571, which replicates from its pSC101 replicon, had six to eight copies per chromosome equivalent in E. coli.",
+      "value": {
+        "copies": "6 to 8",
+        "unit": "per chromosome",
+        "plasmid": "pCT571 (pSC101 replicon, plus RK2 oriV)",
+        "host": "E. coli",
+        "condition": "without the RK2 trfA gene product",
+        "without_parts": [
+          "repA101ts"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3098899",
+        "doi": "10.1099/00221287-132-7-1863",
+        "quote": "It contains the pSC101 replicon and replicates normally at six to eight copies per chromosome equivalent in E. coli.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "copy number is what an origin is chosen by",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     }
   ]
 }
