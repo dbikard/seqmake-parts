@@ -2278,6 +2278,33 @@ part:ChR2 a sbol:Component ;
     cat:slug "ChR2" ;
     cat:sourceAccession "UniProt:Q8RUT8" .
 
+part:ChR2_H134R a sbol:Component ;
+    rdfs:label "ChR2(H134R)" ;
+    dcterms:description "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely." ;
+    dcterms:references pubmed:16360690,
+        pubmed:18160630,
+        pubmed:22183142 ;
+    dcterms:title "ChR2(H134R)" ;
+    sbol:displayId "ChR2_H134R" ;
+    sbol:hasFeature part:ChR2_H134R_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ChR2_H134R_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AER29835.1> ;
+    skos:altLabel "ChR2 H134R",
+        "ChR2/H134R",
+        "channelrhodopsin-2 H134R",
+        "hChR2(H134R)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:ChR2_H134R_claim_photocurrent,
+        part:ChR2_H134R_claim_slow_closing ;
+    cat:host "mammalian" ;
+    cat:slug "ChR2_H134R" ;
+    cat:sourceAccession "NCBI:AER29835.1" .
+
 part:Che9c_gp60 a sbol:Component ;
     rdfs:label "gp60 (Che9c)" ;
     dcterms:description "Exonuclease of a mycobacteriophage, the counterpart of E. coli RecE. Together with gp61 it lets mycobacteria recombine linear double-stranded DNA into their genome. High expression is toxic to Mycobacterium smegmatis." ;
@@ -3503,6 +3530,8 @@ part:GCaMP6f a sbol:Component ;
         pubmed:36922596 ;
     dcterms:title "GCaMP6f" ;
     sbol:displayId "GCaMP6f" ;
+    sbol:hasFeature part:GCaMP6f_feature_0,
+        part:GCaMP6f_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:GCaMP6f_sequence ;
     sbol:role so:0000316 ;
@@ -3518,6 +3547,61 @@ part:GCaMP6f a sbol:Component ;
         "zebrafish" ;
     cat:slug "GCaMP6f" ;
     cat:sourceAccession "NCBI:QPB69191" .
+
+part:GCaMP6m a sbol:Component ;
+    rdfs:label "GCaMP6m" ;
+    dcterms:description "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. Its speed and sensitivity lie between those of GCaMP6s, the slowest and most sensitive, and GCaMP6f, the fastest." ;
+    dcterms:references pubmed:23868258 ;
+    dcterms:title "GCaMP6m" ;
+    sbol:displayId "GCaMP6m" ;
+    sbol:hasFeature part:GCaMP6m_feature_0,
+        part:GCaMP6m_feature_1,
+        part:GCaMP6m_feature_2,
+        part:GCaMP6m_feature_3,
+        part:GCaMP6m_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:GCaMP6m_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AXK50356.1> ;
+    skos:altLabel "GCaMP6 medium",
+        "GCaMP6m calcium indicator" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:GCaMP6m_claim_kinetics ;
+    cat:host "insect",
+        "mammalian",
+        "zebrafish" ;
+    cat:slug "GCaMP6m" ;
+    cat:sourceAccession "NCBI:AXK50356.1" .
+
+part:GCaMP6s a sbol:Component ;
+    rdfs:label "GCaMP6s" ;
+    dcterms:description "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. It is the most sensitive and slowest of the three GCaMP6 sensors; GCaMP6f is the fastest." ;
+    dcterms:references pubmed:23868258 ;
+    dcterms:title "GCaMP6s" ;
+    sbol:displayId "GCaMP6s" ;
+    sbol:hasFeature part:GCaMP6s_feature_0,
+        part:GCaMP6s_feature_1,
+        part:GCaMP6s_feature_2,
+        part:GCaMP6s_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:GCaMP6s_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/BFI92434.1> ;
+    skos:altLabel "GCaMP6 slow",
+        "GCaMP6s calcium indicator" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:GCaMP6s_claim_kinetics ;
+    cat:host "insect",
+        "mammalian",
+        "zebrafish" ;
+    cat:slug "GCaMP6s" ;
+    cat:sourceAccession "NCBI:BFI92434.1" .
 
 part:GFP a sbol:Component ;
     rdfs:label "GFP" ;
@@ -4463,6 +4547,32 @@ part:HSV_TK_polyA_genomic a sbol:Component ;
     cat:slug "HSV_TK_polyA_genomic" ;
     cat:sourceAccession "GenBank:V00470" .
 
+part:HSV_TK_polyA_region a sbol:Component ;
+    rdfs:label "HSV TK polyA region" ;
+    dcterms:description "Poly(A) region that ends the neomycin resistance gene in the pEGFP vectors, for mammalian cells. It is the end of the thymidine kinase gene of herpes simplex virus 1. Most of its length is not needed for efficient polyadenylation." ;
+    dcterms:references pubmed:2879221,
+        pubmed:3018551,
+        pubmed:6258156 ;
+    dcterms:title "HSV TK polyA region" ;
+    sbol:displayId "HSV_TK_polyA_region" ;
+    sbol:hasFeature part:HSV_TK_polyA_region_feature_0,
+        part:HSV_TK_polyA_region_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:HSV_TK_polyA_region_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U55762> ;
+    skos:altLabel "HSV TK poly(A) region",
+        "HSV TK terminator",
+        "HSV thymidine kinase polyA region" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:HSV_TK_polyA_region_claim_minimal ;
+    cat:host "mammalian" ;
+    cat:slug "HSV_TK_polyA_region" ;
+    cat:sourceAccession "GenBank:U55762" .
+
 part:HSV_TK_promoter a sbol:Component ;
     rdfs:label "HSV TK promoter" ;
     dcterms:description "Weak constitutive promoter for mammalian cells, from the thymidine kinase gene of herpes simplex virus. It is used for selection markers and for control reporters." ;
@@ -4738,6 +4848,28 @@ part:Ig-kappa_leader a sbol:Component ;
     cat:slug "Ig-kappa_leader" ;
     cat:sourceAccession "UniProt:P01661" .
 
+part:KLF4_human a sbol:Component ;
+    rdfs:label "KLF4 (human)" ;
+    dcterms:description "Zinc-finger transcription factor. It is one of the four proteins that together turn adult human skin cells into stem cells (iPS cells). The other three are OCT4, SOX2 and c-MYC." ;
+    dcterms:references pubmed:18035408 ;
+    dcterms:title "KLF4 (human)" ;
+    sbol:displayId "KLF4_human" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:KLF4_human_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAH29923.1> ;
+    skos:altLabel "KLF4",
+        "Krueppel-like factor 4 (human)",
+        "human KLF4" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:KLF4_human_claim_reprogramming ;
+    cat:host "mammalian" ;
+    cat:slug "KLF4_human" ;
+    cat:sourceAccession "NCBI:AAH29923.1" .
+
 part:KRAB a sbol:Component ;
     rdfs:label "KRAB" ;
     dcterms:description "Domain that shuts genes down in mammalian cells. Fused to a protein that finds the target, such as dCas9, TetR or a zinc finger, it represses the nearby gene. It comes from the human protein ZNF10, also called KOX1." ;
@@ -4760,6 +4892,61 @@ part:KRAB a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "KRAB" ;
     cat:sourceAccession "UniProt:P21506" .
+
+part:KRas_tail a sbol:Component ;
+    rdfs:label "KRas4B membrane tail" ;
+    dcterms:description "Membrane anchor from the end of human KRas4B. Fused to the end of a protein, such as a fluorescent protein, it takes that protein to the plasma membrane. Nothing may follow it, because the cell modifies its last four amino acids." ;
+    dcterms:references pubmed:1756714,
+        pubmed:2208277 ;
+    dcterms:title "KRas4B membrane tail" ;
+    sbol:displayId "KRas_tail" ;
+    sbol:hasFeature part:KRas_tail_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:KRas_tail_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NP_004976.2> ;
+    skos:altLabel "CAAX (KRas)",
+        "K-Ras CAAX",
+        "KRas CAAX",
+        "KRas membrane targeting sequence",
+        "KRas4B CAAX" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:KRas_tail_claim_targeting ;
+    cat:host "insect",
+        "mammalian",
+        "zebrafish" ;
+    cat:slug "KRas_tail" ;
+    cat:sourceAccession "NCBI:NP_004976.2" .
+
+part:Klf4_mouse a sbol:Component ;
+    rdfs:label "Klf4 (mouse)" ;
+    dcterms:description "Zinc-finger transcription factor. It is one of the four proteins that together turn mouse fibroblasts into stem cells (iPS cells). The other three are Oct4, Sox2 and c-Myc." ;
+    dcterms:references pubmed:16904174 ;
+    dcterms:title "Klf4 (mouse)" ;
+    sbol:displayId "Klf4_mouse" ;
+    sbol:hasFeature part:Klf4_mouse_feature_0,
+        part:Klf4_mouse_feature_1,
+        part:Klf4_mouse_feature_2,
+        part:Klf4_mouse_feature_3,
+        part:Klf4_mouse_feature_4,
+        part:Klf4_mouse_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Klf4_mouse_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q60793> ;
+    skos:altLabel "Krueppel-like factor 4 (mouse)",
+        "mouse Klf4" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Klf4_mouse_claim_reprogramming ;
+    cat:host "mammalian" ;
+    cat:slug "Klf4_mouse" ;
+    cat:sourceAccession "UniProt:Q60793" .
 
 part:Kozak_sequence a sbol:Component ;
     rdfs:label "Kozak sequence" ;
@@ -6030,6 +6217,71 @@ part:OCS_terminator a sbol:Component ;
     cat:host "plants" ;
     cat:slug "OCS_terminator" ;
     cat:sourceAccession "GenBank:CP007228" .
+
+part:OCT4_human a sbol:Component ;
+    rdfs:label "OCT4 (human)" ;
+    dcterms:description "Transcription factor of stem cells. It is one of the four proteins that together turn adult human skin cells into stem cells (iPS cells). The other three are SOX2, KLF4 and c-MYC." ;
+    dcterms:references pubmed:18035408 ;
+    dcterms:title "OCT4 (human)" ;
+    sbol:displayId "OCT4_human" ;
+    sbol:hasFeature part:OCT4_human_feature_0,
+        part:OCT4_human_feature_1,
+        part:OCT4_human_feature_2,
+        part:OCT4_human_feature_3,
+        part:OCT4_human_feature_4,
+        part:OCT4_human_feature_5,
+        part:OCT4_human_feature_6,
+        part:OCT4_human_feature_7,
+        part:OCT4_human_feature_8,
+        part:OCT4_human_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:OCT4_human_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q01860> ;
+    skos:altLabel "OCT3/4",
+        "OCT4",
+        "Oct-4",
+        "POU5F1",
+        "POU5F1 (human)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:OCT4_human_claim_reprogramming ;
+    cat:host "mammalian" ;
+    cat:slug "OCT4_human" ;
+    cat:sourceAccession "UniProt:Q01860" .
+
+part:Oct4_mouse a sbol:Component ;
+    rdfs:label "Oct4 (mouse)" ;
+    dcterms:description "Transcription factor of stem cells. It is one of the four proteins that together turn mouse fibroblasts into stem cells (iPS cells). The other three are Sox2, Klf4 and c-Myc." ;
+    dcterms:references pubmed:16904174 ;
+    dcterms:title "Oct4 (mouse)" ;
+    sbol:displayId "Oct4_mouse" ;
+    sbol:hasFeature part:Oct4_mouse_feature_0,
+        part:Oct4_mouse_feature_1,
+        part:Oct4_mouse_feature_2,
+        part:Oct4_mouse_feature_3,
+        part:Oct4_mouse_feature_4,
+        part:Oct4_mouse_feature_5,
+        part:Oct4_mouse_feature_6,
+        part:Oct4_mouse_feature_7,
+        part:Oct4_mouse_feature_8 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Oct4_mouse_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P20263> ;
+    skos:altLabel "Pou5f1 (mouse)",
+        "mouse Oct3/4",
+        "mouse Oct4" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Oct4_mouse_claim_reprogramming ;
+    cat:host "mammalian" ;
+    cat:slug "Oct4_mouse" ;
+    cat:sourceAccession "UniProt:P20263" .
 
 part:OmpA_signal_peptide a sbol:Component ;
     rdfs:label "OmpA signal peptide" ;
@@ -7717,6 +7969,31 @@ part:SNR52_promoter a sbol:Component ;
     cat:slug "SNR52_promoter" ;
     cat:sourceAccession "GenBank:NC_001137" .
 
+part:SOX2_human a sbol:Component ;
+    rdfs:label "SOX2 (human)" ;
+    dcterms:description "Transcription factor of stem cells. It is one of the four proteins that together turn adult human skin cells into stem cells (iPS cells). The other three are OCT4, KLF4 and c-MYC." ;
+    dcterms:references pubmed:18035408 ;
+    dcterms:title "SOX2 (human)" ;
+    sbol:displayId "SOX2_human" ;
+    sbol:hasFeature part:SOX2_human_feature_0,
+        part:SOX2_human_feature_1,
+        part:SOX2_human_feature_2,
+        part:SOX2_human_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SOX2_human_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P48431> ;
+    skos:altLabel "SOX2",
+        "human SOX2" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SOX2_human_claim_reprogramming ;
+    cat:host "mammalian" ;
+    cat:slug "SOX2_human" ;
+    cat:sourceAccession "UniProt:P48431" .
+
 part:SP6_promoter a sbol:Component ;
     rdfs:label "SP6 promoter" ;
     dcterms:description "Promoter for making RNA in vitro from cloned DNA, for example probes or mRNA. Use it with the RNA polymerase of phage SP6; the T7 and T3 enzymes have promoters of their own." ;
@@ -8029,6 +8306,26 @@ part:Shine-Dalgarno_sequence a sbol:Component ;
     cat:host "bacteria",
         "e_coli" ;
     cat:slug "Shine-Dalgarno_sequence" .
+
+part:Sox2_mouse a sbol:Component ;
+    rdfs:label "Sox2 (mouse)" ;
+    dcterms:description "Transcription factor of stem cells. It is one of the four proteins that together turn mouse fibroblasts into stem cells (iPS cells). The other three are Oct4, Klf4 and c-Myc." ;
+    dcterms:references pubmed:16904174 ;
+    dcterms:title "Sox2 (mouse)" ;
+    sbol:displayId "Sox2_mouse" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Sox2_mouse_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NP_035573.3> ;
+    skos:altLabel "mouse Sox2" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Sox2_mouse_claim_reprogramming ;
+    cat:host "mammalian" ;
+    cat:slug "Sox2_mouse" ;
+    cat:sourceAccession "NCBI:NP_035573.3" .
 
 part:SpecR a sbol:Component ;
     rdfs:label "ant(9)-Ib" ;
@@ -9310,12 +9607,14 @@ part:VSV-G_envelope_glycoprotein a sbol:Component ;
 
 part:WPRE a sbol:Component ;
     rdfs:label "WPRE" ;
-    dcterms:description "Raises the expression of a transgene when placed after its coding sequence, five- to eightfold in tests with retroviral and lentiviral vectors. It acts in the RNA and works only in the sense orientation. It comes from woodchuck hepatitis virus." ;
+    dcterms:description "Raises the expression of a transgene when placed after its coding sequence, five- to eightfold in tests with retroviral and lentiviral vectors. It acts in the RNA and works only in the sense orientation. It comes from woodchuck hepatitis virus, but lacks the start codon of the viral X gene." ;
     dcterms:references pubmed:10074136,
         pubmed:17579192,
         pubmed:9573279 ;
     dcterms:title "WPRE" ;
     sbol:displayId "WPRE" ;
+    sbol:hasFeature part:WPRE_feature_0,
+        part:WPRE_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:WPRE_sequence ;
     sbol:role so:0001979 ;
@@ -9330,6 +9629,29 @@ part:WPRE a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "WPRE" ;
     cat:sourceAccession "GenBank:EF186078" .
+
+part:WPRE_WHV8 a sbol:Component ;
+    rdfs:label "WPRE (WHV8)" ;
+    dcterms:description "RNA element from woodchuck hepatitis virus, placed behind a gene in viral vectors to raise its expression. This natural sequence still holds the start codon of the viral X gene, so cells can make a piece of X protein from it. The more common WPRE lacks that start codon." ;
+    dcterms:references pubmed:19262615,
+        pubmed:9573279 ;
+    dcterms:title "WPRE (WHV8)" ;
+    sbol:displayId "WPRE_WHV8" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:WPRE_WHV8_sequence ;
+    sbol:role so:0001979 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J04514> ;
+    skos:altLabel "WPRE (natural sequence)",
+        "woodchuck hepatitis virus 8 posttranscriptional regulatory element" ;
+    cat:category "viral" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:WPRE_WHV8_claim_equivalent,
+        part:WPRE_WHV8_claim_x_protein ;
+    cat:host "mammalian" ;
+    cat:slug "WPRE_WHV8" ;
+    cat:sourceAccession "GenBank:J04514" .
 
 part:Xenopus_beta-globin_3_UTR a sbol:Component ;
     rdfs:label "beta-globin 3' UTR (Xenopus)" ;
@@ -10008,6 +10330,28 @@ part:bom_pET a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "bom_pET" .
 
+part:c-MYC_human a sbol:Component ;
+    rdfs:label "c-MYC (human)" ;
+    dcterms:description "Transcription factor that drives cell growth. It is one of the four proteins that together turn adult human skin cells into stem cells (iPS cells). The other three are OCT4, SOX2 and KLF4." ;
+    dcterms:references pubmed:18035408 ;
+    dcterms:title "c-MYC (human)" ;
+    sbol:displayId "c-MYC_human" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:c-MYC_human_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAA59880.1> ;
+    skos:altLabel "MYC (human)",
+        "c-MYC proto-oncogene (human)",
+        "human c-Myc" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:c-MYC_human_claim_reprogramming ;
+    cat:host "mammalian" ;
+    cat:slug "c-MYC_human" ;
+    cat:sourceAccession "NCBI:AAA59880.1" .
+
 part:c-Myc_NLS a sbol:Component ;
     rdfs:label "c-Myc NLS" ;
     dcterms:description "Nuclear localisation signal from the human protein c-Myc. Fuse it to a protein to send that protein into the nucleus." ;
@@ -10030,6 +10374,27 @@ part:c-Myc_NLS a sbol:Component ;
         "s_cerevisiae" ;
     cat:slug "c-Myc_NLS" ;
     cat:sourceAccession "UniProt:P01106" .
+
+part:c-Myc_mouse a sbol:Component ;
+    rdfs:label "c-Myc (mouse)" ;
+    dcterms:description "Transcription factor that drives cell growth. It is one of the four proteins that together turn mouse fibroblasts into stem cells (iPS cells). The other three are Oct4, Sox2 and Klf4." ;
+    dcterms:references pubmed:16904174 ;
+    dcterms:title "c-Myc (mouse)" ;
+    sbol:displayId "c-Myc_mouse" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:c-Myc_mouse_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NP_001170823.1> ;
+    skos:altLabel "Myc (mouse)",
+        "mouse c-Myc" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:c-Myc_mouse_claim_reprogramming ;
+    cat:host "mammalian" ;
+    cat:slug "c-Myc_mouse" ;
+    cat:sourceAccession "NCBI:NP_001170823.1" .
 
 part:cI a sbol:Component ;
     rdfs:label "cI" ;
@@ -11009,6 +11374,65 @@ part:hGH_polyA a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "hGH_polyA" .
 
+part:hM3D_Gq a sbol:Component ;
+    rdfs:label "hM3D(Gq)" ;
+    dcterms:description "Designer receptor (DREADD) that switches neurons on when the drug clozapine-N-oxide (CNO) is given. It is the human M3 muscarinic receptor with two amino acids changed. Its counterpart hM4D(Gi) silences neurons." ;
+    dcterms:references pubmed:17360345,
+        pubmed:19607790 ;
+    dcterms:title "hM3D(Gq)" ;
+    sbol:displayId "hM3D_Gq" ;
+    sbol:hasFeature part:hM3D_Gq_feature_0,
+        part:hM3D_Gq_feature_1,
+        part:hM3D_Gq_feature_2,
+        part:hM3D_Gq_feature_3,
+        part:hM3D_Gq_feature_4,
+        part:hM3D_Gq_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hM3D_Gq_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P20309> ;
+    skos:altLabel "Gq DREADD",
+        "hM3D",
+        "hM3Dq",
+        "hM3Dq DREADD" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hM3D_Gq_claim_activation ;
+    cat:host "mammalian" ;
+    cat:slug "hM3D_Gq" ;
+    cat:sourceAccession "UniProt:P20309" .
+
+part:hM4D_Gi a sbol:Component ;
+    rdfs:label "hM4D(Gi)" ;
+    dcterms:description "Designer receptor (DREADD) that silences neurons when the drug clozapine-N-oxide (CNO) is given. It is the human M4 muscarinic receptor with two amino acids changed. Its counterpart hM3D(Gq) switches neurons on." ;
+    dcterms:references pubmed:17360345 ;
+    dcterms:title "hM4D(Gi)" ;
+    sbol:displayId "hM4D_Gi" ;
+    sbol:hasFeature part:hM4D_Gi_feature_0,
+        part:hM4D_Gi_feature_1,
+        part:hM4D_Gi_feature_2,
+        part:hM4D_Gi_feature_3,
+        part:hM4D_Gi_feature_4,
+        part:hM4D_Gi_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hM4D_Gi_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P08173> ;
+    skos:altLabel "Gi DREADD",
+        "hM4D",
+        "hM4Di",
+        "hM4Di DREADD" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hM4D_Gi_claim_silencing ;
+    cat:host "mammalian" ;
+    cat:slug "hM4D_Gi" ;
+    cat:sourceAccession "UniProt:P08173" .
+
 part:hPGK a sbol:Component ;
     rdfs:label "hPGK" ;
     dcterms:description "Promoter for expression in mammalian cells, from the human phosphoglycerate kinase gene PGK1. Vectors may carry this one or its mouse counterpart, mPGK; the two are different sequences." ;
@@ -11428,6 +11852,35 @@ part:incC a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "incC" ;
     cat:sourceAccession "GenBank:J01724" .
+
+part:jGCaMP7f a sbol:Component ;
+    rdfs:label "jGCaMP7f" ;
+    dcterms:description "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. It was developed from the GCaMP6 sensors to detect single nerve impulses better." ;
+    dcterms:references pubmed:31209382 ;
+    dcterms:title "jGCaMP7f" ;
+    sbol:displayId "jGCaMP7f" ;
+    sbol:hasFeature part:jGCaMP7f_feature_0,
+        part:jGCaMP7f_feature_1,
+        part:jGCaMP7f_feature_2,
+        part:jGCaMP7f_feature_3,
+        part:jGCaMP7f_feature_4,
+        part:jGCaMP7f_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:jGCaMP7f_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/QCW12732.1> ;
+    skos:altLabel "GCaMP7f",
+        "GCaMP7f calcium indicator" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:jGCaMP7f_claim_spikes ;
+    cat:host "insect",
+        "mammalian",
+        "zebrafish" ;
+    cat:slug "jGCaMP7f" ;
+    cat:sourceAccession "NCBI:QCW12732.1" .
 
 part:kanR_Tn5 a sbol:Component ;
     rdfs:label "aph(3')-IIa" ;
@@ -12040,6 +12493,59 @@ part:mCherry a sbol:Component ;
     cat:host "any" ;
     cat:slug "mCherry" ;
     cat:sourceAccession "UniProt:A0A2U3DNX3" .
+
+part:mCherry2 a sbol:Component ;
+    rdfs:label "mCherry2" ;
+    dcterms:description "Monomeric red fluorescent protein improved from mCherry, with nearly the same colors. It is less toxic to E. coli than mCherry. The purified protein is slightly brighter, but in bacteria and mammalian cells it is not substantially brighter." ;
+    dcterms:references pubmed:28241009 ;
+    dcterms:title "mCherry2" ;
+    sbol:displayId "mCherry2" ;
+    sbol:hasFeature part:mCherry2_feature_0,
+        part:mCherry2_feature_1,
+        part:mCherry2_feature_2,
+        part:mCherry2_feature_3,
+        part:mCherry2_feature_4,
+        part:mCherry2_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:mCherry2_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/XXQ18378.1> ;
+    skos:altLabel "mCherry 2",
+        "mCherry-K92N/K138C/K139R/S147T/N196D/T202L" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:mCherry2_claim_cytotoxicity,
+        part:mCherry2_claim_spectrum ;
+    cat:host "any" ;
+    cat:slug "mCherry2" ;
+    cat:sourceAccession "NCBI:XXQ18378.1" .
+
+part:mEGFP a sbol:Component ;
+    rdfs:label "mEGFP" ;
+    dcterms:description "Monomeric form of EGFP, a green fluorescent protein used to label other proteins. A single change, A206K, keeps it from pairing up with itself at high concentration, which can cause artefacts in imaging. It hardly affects the color." ;
+    dcterms:references pubmed:11988576,
+        pubmed:22869113,
+        pubmed:8707053 ;
+    dcterms:title "mEGFP" ;
+    sbol:displayId "mEGFP" ;
+    sbol:hasFeature part:mEGFP_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:mEGFP_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AYN72675.1> ;
+    skos:altLabel "EGFP A206K",
+        "EGFP-A206K",
+        "monomeric EGFP" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:mEGFP_claim_monomeric ;
+    cat:host "any" ;
+    cat:slug "mEGFP" ;
+    cat:sourceAccession "NCBI:AYN72675.1" .
 
 part:mEos2 a sbol:Component ;
     rdfs:label "mEos2" ;
@@ -19609,6 +20115,59 @@ part:CaURA3_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ChR2_H134R_claim_photocurrent a cat:FunctionalClaim ;
+    rdfs:label "In hippocampal neurons H134R raises the steady-state current of channelrhodopsin-2 2.4-fold and its peak current 1.7-fold." ;
+    dcterms:references pubmed:18160630 ;
+    prov:wasDerivedFrom pubmed:18160630 ;
+    prov:wasGeneratedBy part:ChR2_H134R_claim_photocurrent_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"change\": \"H134R\", \"host\": \"hippocampal neurons\", \"peak_current_fold\": 1.73, \"steady_state_current_fold\": 2.37}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "H134R mutation in ChR2 expressed under the synapsin I promoter gives rise to a 2.37 ± 0.07- (p < 0.005) fold enhancement in steady state current and 1.73 ± 0.10 (p < 0.005) fold enhancement in peak current" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why it is chosen over wild type" .
+
+part:ChR2_H134R_claim_photocurrent_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:ChR2_H134R_claim_slow_closing a cat:FunctionalClaim ;
+    rdfs:label "Channelrhodopsin-2 with H134R closes more slowly, which makes spike timing less precise." ;
+    dcterms:references pubmed:22183142 ;
+    prov:wasDerivedFrom pubmed:22183142 ;
+    prov:wasGeneratedBy part:ChR2_H134R_claim_slow_closing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"change\": \"H134R\", \"off_kinetics\": \"slower\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "at position 134 (H134R) doubled current size by delayed channel closure, but the doubled off-kinetics led to impaired temporal precision" ;
+    cat:sourceQuoteFrom "secondary" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the cost of the larger current" .
+
+part:ChR2_H134R_claim_slow_closing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "secondary" ;
+    cat:method "ai-extraction" .
+
+part:ChR2_H134R_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "H134R" ;
+    sbol:displayId "ChR2_H134R_feature_0" ;
+    sbol:hasLocation part:ChR2_H134R_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:ChR2_H134R_feature_0_range a sbol:Range ;
+    sbol:end 134 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ChR2_H134R_sequence ;
+    sbol:start 134 .
+
 part:ChR2_sequence a sbol:Sequence ;
     sbol:displayId "ChR2_sequence" ;
     sbol:elements "MDYGGALSAVGRELLFVTNPVVVNGSVLVPEDQCYCAGWIESRGTNGAQTASNVLQWLAAGFSILLLMFYAYQTWKSTCGWEEIYVCAIEMVKVILEFFFEFKNPSMLYLATGHRVQWLRYAEWLLTCPVILIHLSNLTGLSNDYSRRTMGLLVSDIGTIVWGATSAMATGYVKVIFFCLGLCYGANTFFHAAKAYIEGYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV" ;
@@ -22512,11 +23071,181 @@ part:GCN4_v4_peptide_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:GCaMP6f_sequence a sbol:Sequence ;
-    sbol:displayId "GCaMP6f_sequence" ;
-    sbol:elements "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFKIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKEEFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:GCaMP6f_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "cpEGFP" ;
+    sbol:displayId "GCaMP6f_feature_0" ;
+    sbol:hasLocation part:GCaMP6f_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6f_feature_0_range a sbol:Range ;
+    sbol:end 301 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6f_sequence ;
+    sbol:start 61 .
+
+part:GCaMP6f_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "calmodulin" ;
+    sbol:displayId "GCaMP6f_feature_1" ;
+    sbol:hasLocation part:GCaMP6f_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6f_feature_1_range a sbol:Range ;
+    sbol:end 450 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6f_sequence ;
+    sbol:start 304 .
+
+part:GCaMP6m_claim_kinetics a cat:FunctionalClaim ;
+    rdfs:label "GCaMP6m is the GCaMP6 sensor with medium kinetics." ;
+    dcterms:references pubmed:23868258 ;
+    prov:wasDerivedFrom pubmed:23868258 ;
+    prov:wasGeneratedBy part:GCaMP6m_claim_kinetics_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"kinetics\": \"medium\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "we chose three ultrasensitive GCaMP6 sensors (GCaMP6s, 6m, 6f; for slow, medium and fast kinetics, respectively) for characterization in vivo." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "speed is the choice between the three" .
+
+part:GCaMP6m_claim_kinetics_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:GCaMP6m_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "cpEGFP" ;
+    sbol:displayId "GCaMP6m_feature_0" ;
+    sbol:hasLocation part:GCaMP6m_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6m_feature_0_range a sbol:Range ;
+    sbol:end 301 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6m_sequence ;
+    sbol:start 61 .
+
+part:GCaMP6m_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "calmodulin" ;
+    sbol:displayId "GCaMP6m_feature_1" ;
+    sbol:hasLocation part:GCaMP6m_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6m_feature_1_range a sbol:Range ;
+    sbol:end 450 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6m_sequence ;
+    sbol:start 304 .
+
+part:GCaMP6m_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "E317A" ;
+    sbol:displayId "GCaMP6m_feature_2" ;
+    sbol:hasLocation part:GCaMP6m_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6m_feature_2_range a sbol:Range ;
+    sbol:end 317 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6m_sequence ;
+    sbol:start 317 .
+
+part:GCaMP6m_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "M378G" ;
+    sbol:displayId "GCaMP6m_feature_3" ;
+    sbol:hasLocation part:GCaMP6m_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6m_feature_3_range a sbol:Range ;
+    sbol:end 378 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6m_sequence ;
+    sbol:start 378 .
+
+part:GCaMP6m_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "K379S" ;
+    sbol:displayId "GCaMP6m_feature_4" ;
+    sbol:hasLocation part:GCaMP6m_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6m_feature_4_range a sbol:Range ;
+    sbol:end 379 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6m_sequence ;
+    sbol:start 379 .
+
+part:GCaMP6s_claim_kinetics a cat:FunctionalClaim ;
+    rdfs:label "GCaMP6s is the GCaMP6 sensor with slow kinetics." ;
+    dcterms:references pubmed:23868258 ;
+    prov:wasDerivedFrom pubmed:23868258 ;
+    prov:wasGeneratedBy part:GCaMP6s_claim_kinetics_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"kinetics\": \"slow\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "we chose three ultrasensitive GCaMP6 sensors (GCaMP6s, 6m, 6f; for slow, medium and fast kinetics, respectively) for characterization in vivo." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "speed is the choice between the three" .
+
+part:GCaMP6s_claim_kinetics_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:GCaMP6s_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "cpEGFP" ;
+    sbol:displayId "GCaMP6s_feature_0" ;
+    sbol:hasLocation part:GCaMP6s_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6s_feature_0_range a sbol:Range ;
+    sbol:end 301 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6s_sequence ;
+    sbol:start 61 .
+
+part:GCaMP6s_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "calmodulin" ;
+    sbol:displayId "GCaMP6s_feature_1" ;
+    sbol:hasLocation part:GCaMP6s_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6s_feature_1_range a sbol:Range ;
+    sbol:end 450 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6s_sequence ;
+    sbol:start 304 .
+
+part:GCaMP6s_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "K78H" ;
+    sbol:displayId "GCaMP6s_feature_2" ;
+    sbol:hasLocation part:GCaMP6s_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6s_feature_2_range a sbol:Range ;
+    sbol:end 78 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6s_sequence ;
+    sbol:start 78 .
+
+part:GCaMP6s_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "E317A" ;
+    sbol:displayId "GCaMP6s_feature_3" ;
+    sbol:hasLocation part:GCaMP6s_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:GCaMP6s_feature_3_range a sbol:Range ;
+    sbol:end 317 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GCaMP6s_sequence ;
+    sbol:start 317 .
 
 part:GFP11_sequence a sbol:Sequence ;
     sbol:displayId "GFP11_sequence" ;
@@ -27625,6 +28354,53 @@ part:HSV_TK_polyA_genomic_feature_0_range a sbol:Range ;
     sbol:sequence part:HSV_TK_polyA_genomic_sequence ;
     sbol:start 30 .
 
+part:HSV_TK_polyA_region_claim_minimal a cat:FunctionalClaim ;
+    rdfs:label "Processing at the normal site stayed efficient when everything more than 44 or 46 bp behind the first AATAAA was removed." ;
+    dcterms:references pubmed:3018551 ;
+    prov:wasDerivedFrom pubmed:3018551 ;
+    prov:wasGeneratedBy part:HSV_TK_polyA_region_claim_minimal_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"downstream_bp\": \"44-46\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Efficient processing and polyadenylation at the normal site still occurred when all sequences more than 44 or 46 base pairs (bp) downstream from the first AATAAA were removed" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how much of the region is needed" .
+
+part:HSV_TK_polyA_region_claim_minimal_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:HSV_TK_polyA_region_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "HSV TK polyA signal" ;
+    sbol:displayId "HSV_TK_polyA_region_feature_0" ;
+    sbol:hasLocation part:HSV_TK_polyA_region_feature_0_range ;
+    sbol:role so:0000141 .
+
+part:HSV_TK_polyA_region_feature_0_range a sbol:Range ;
+    sbol:end 105 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:HSV_TK_polyA_region_sequence ;
+    sbol:start 58 .
+
+part:HSV_TK_polyA_region_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2879221 ;
+    dcterms:title "AATAAA" ;
+    sbol:displayId "HSV_TK_polyA_region_feature_1" ;
+    sbol:hasLocation part:HSV_TK_polyA_region_feature_1_range ;
+    sbol:role so:0000551 .
+
+part:HSV_TK_polyA_region_feature_1_range a sbol:Range ;
+    sbol:end 67 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:HSV_TK_polyA_region_sequence ;
+    sbol:start 62 .
+
 part:HSV_TK_polyA_sequence a sbol:Sequence ;
     sbol:displayId "HSV_TK_polyA_sequence" ;
     sbol:elements "CGGCAATAAAAAGACAGAATAAAACGCACGGTGTTGGGTCGTTTGTTC" ;
@@ -28492,11 +29268,167 @@ part:J23119_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:KLF4_human_claim_reprogramming a cat:FunctionalClaim ;
+    rdfs:label "KLF4, with three other factors, reprograms adult human dermal fibroblasts to induced pluripotent stem cells." ;
+    dcterms:references pubmed:18035408 ;
+    prov:wasDerivedFrom pubmed:18035408 ;
+    prov:wasGeneratedBy part:KLF4_human_claim_reprogramming_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"factors\": [\"Oct3/4\", \"Sox2\", \"Klf4\", \"c-Myc\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Here, we demonstrate the generation of iPS cells from adult human dermal fibroblasts with the same four factors: Oct3/4, Sox2, Klf4, and c-Myc." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason it is on plasmids" .
+
+part:KLF4_human_claim_reprogramming_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:KLF4_human_sequence a sbol:Sequence ;
+    sbol:displayId "KLF4_human_sequence" ;
+    sbol:elements "MAVSDALLPSFSTFASGPAGREKTLRQAGAPNNRWREELSHMKRLPPVLPGRPYDLAAATVATDLESGGAGAACGGSNLAPLPRRETEEFNDLLDLDFILSNSLTHPPESVAATVSSSASASSSSSPSSSGPASAPSTCSFTYPIRAGNDPGVAPGGTGGGLLYGRESAPPPTAPFNLADINDVSPSGGFVAELLRPELDPVYIPPQQPQPPGGGLMGKFVLKASLSAPGSEYGSPSVISVSKGSPDGSHPVVVAPYNGGPPRTCPKIKQEAVSSCTHLGAGPPLSNGHRPAAHDFPLGRQLPSRTTPTLGLEEVLSSRDCHPALPLPPGFHPHPGPNYPSFLPDQMQPQVPPLHYQELMPPGSCMPEEPKPKRGRRSWPRKRTATHTCDYAGCGKTYTKSSHLKAHLRTHTGEKPYHCDWDGCGWKFARSDELTRHYRKHTGHRPFQCQKCDRAFSRSDHLALHMKRHF" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:KRAB_sequence a sbol:Sequence ;
     sbol:displayId "KRAB_sequence" ;
     sbol:elements "RTLVTFKDVFVDFTREEWKLLDTAQQIVYRNVMLENYKNLVSLGYQLTKPDVILRLEKGEEP" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:KRas_tail_claim_targeting a cat:FunctionalClaim ;
+    rdfs:label "The polybasic domain and CAAX motif at the end of K-Ras4B are enough to take an unrelated cytosolic protein to the plasma membrane." ;
+    dcterms:references pubmed:1756714 ;
+    prov:wasDerivedFrom pubmed:1756714 ;
+    prov:wasGeneratedBy part:KRas_tail_claim_targeting_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "domain_function" ;
+    cat:claimValue "{\"location\": \"plasma membrane\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "We now show that these C-terminal sequences are sufficient to target a heterologous cytosolic protein to the plasma membrane." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what the tag does" .
+
+part:KRas_tail_claim_targeting_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:KRas_tail_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "CAAX box" ;
+    sbol:displayId "KRas_tail_feature_0" ;
+    sbol:hasLocation part:KRas_tail_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:KRas_tail_feature_0_range a sbol:Range ;
+    sbol:end 14 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:KRas_tail_sequence ;
+    sbol:start 11 .
+
+part:Klf4_mouse_claim_reprogramming a cat:FunctionalClaim ;
+    rdfs:label "Klf4, with three other factors, reprograms mouse fibroblasts to induced pluripotent stem cells." ;
+    dcterms:references pubmed:16904174 ;
+    prov:wasDerivedFrom pubmed:16904174 ;
+    prov:wasGeneratedBy part:Klf4_mouse_claim_reprogramming_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"factors\": [\"Oct3/4\", \"Sox2\", \"Klf4\", \"c-Myc\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "we demonstrate induction of pluripotent stem cells from mouse embryonic or adult fibroblasts by introducing four factors, Oct3/4, Sox2, c-Myc, and Klf4, under ES cell culture conditions." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason it is on plasmids" .
+
+part:Klf4_mouse_claim_reprogramming_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Klf4_mouse_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Zinc finger: C2H2-type 1" ;
+    sbol:displayId "Klf4_mouse_feature_0" ;
+    sbol:hasLocation part:Klf4_mouse_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:Klf4_mouse_feature_0_range a sbol:Range ;
+    sbol:end 424 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Klf4_mouse_sequence ;
+    sbol:start 400 .
+
+part:Klf4_mouse_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Zinc finger: C2H2-type 2" ;
+    sbol:displayId "Klf4_mouse_feature_1" ;
+    sbol:hasLocation part:Klf4_mouse_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:Klf4_mouse_feature_1_range a sbol:Range ;
+    sbol:end 454 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Klf4_mouse_sequence ;
+    sbol:start 430 .
+
+part:Klf4_mouse_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Zinc finger: C2H2-type 3" ;
+    sbol:displayId "Klf4_mouse_feature_2" ;
+    sbol:hasLocation part:Klf4_mouse_feature_2_range ;
+    sbol:role so:0000417 .
+
+part:Klf4_mouse_feature_2_range a sbol:Range ;
+    sbol:end 482 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Klf4_mouse_sequence ;
+    sbol:start 460 .
+
+part:Klf4_mouse_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Motif: 9aaTAD" ;
+    sbol:displayId "Klf4_mouse_feature_3" ;
+    sbol:hasLocation part:Klf4_mouse_feature_3_range ;
+    sbol:role so:0000417 .
+
+part:Klf4_mouse_feature_3_range a sbol:Range ;
+    sbol:end 107 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Klf4_mouse_sequence ;
+    sbol:start 99 .
+
+part:Klf4_mouse_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S251)" ;
+    sbol:displayId "Klf4_mouse_feature_4" ;
+    sbol:hasLocation part:Klf4_mouse_feature_4_range ;
+    sbol:role so:0001089 .
+
+part:Klf4_mouse_feature_4_range a sbol:Range ;
+    sbol:end 251 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Klf4_mouse_sequence ;
+    sbol:start 251 .
+
+part:Klf4_mouse_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: 5-glutamyl polyglutamate (E381)" ;
+    sbol:displayId "Klf4_mouse_feature_5" ;
+    sbol:hasLocation part:Klf4_mouse_feature_5_range ;
+    sbol:role so:0001089 .
+
+part:Klf4_mouse_feature_5_range a sbol:Range ;
+    sbol:end 381 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Klf4_mouse_sequence ;
+    sbol:start 381 .
 
 part:Kozak_sequence_GCCGCC_claim_caveat a cat:FunctionalClaim ;
     rdfs:label "This form has G at -3, while A is the most common -3 purine in vertebrate mRNAs" ;
@@ -30524,6 +31456,148 @@ part:OCS_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:OCT4_human_claim_reprogramming a cat:FunctionalClaim ;
+    rdfs:label "OCT4, with three other factors, reprograms adult human dermal fibroblasts to induced pluripotent stem cells." ;
+    dcterms:references pubmed:18035408 ;
+    prov:wasDerivedFrom pubmed:18035408 ;
+    prov:wasGeneratedBy part:OCT4_human_claim_reprogramming_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"factors\": [\"Oct3/4\", \"Sox2\", \"Klf4\", \"c-Myc\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Here, we demonstrate the generation of iPS cells from adult human dermal fibroblasts with the same four factors: Oct3/4, Sox2, Klf4, and c-Myc." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason it is on plasmids" .
+
+part:OCT4_human_claim_reprogramming_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:OCT4_human_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "POU-specific" ;
+    sbol:displayId "OCT4_human_feature_0" ;
+    sbol:hasLocation part:OCT4_human_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:OCT4_human_feature_0_range a sbol:Range ;
+    sbol:end 212 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 138 .
+
+part:OCT4_human_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Motif: 9aaTAD" ;
+    sbol:displayId "OCT4_human_feature_1" ;
+    sbol:hasLocation part:OCT4_human_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:OCT4_human_feature_1_range a sbol:Range ;
+    sbol:end 12 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 4 .
+
+part:OCT4_human_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (R157)" ;
+    sbol:displayId "OCT4_human_feature_2" ;
+    sbol:hasLocation part:OCT4_human_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:OCT4_human_feature_2_range a sbol:Range ;
+    sbol:end 157 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 157 .
+
+part:OCT4_human_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (Q164)" ;
+    sbol:displayId "OCT4_human_feature_3" ;
+    sbol:hasLocation part:OCT4_human_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:OCT4_human_feature_3_range a sbol:Range ;
+    sbol:end 164 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 164 .
+
+part:OCT4_human_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine; by MAPK (S111)" ;
+    sbol:displayId "OCT4_human_feature_4" ;
+    sbol:hasLocation part:OCT4_human_feature_4_range ;
+    sbol:role so:0001089 .
+
+part:OCT4_human_feature_4_range a sbol:Range ;
+    sbol:end 111 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 111 .
+
+part:OCT4_human_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphothreonine (T235)" ;
+    sbol:displayId "OCT4_human_feature_5" ;
+    sbol:hasLocation part:OCT4_human_feature_5_range ;
+    sbol:role so:0001089 .
+
+part:OCT4_human_feature_5_range a sbol:Range ;
+    sbol:end 235 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 235 .
+
+part:OCT4_human_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S236)" ;
+    sbol:displayId "OCT4_human_feature_6" ;
+    sbol:hasLocation part:OCT4_human_feature_6_range ;
+    sbol:role so:0001089 .
+
+part:OCT4_human_feature_6_range a sbol:Range ;
+    sbol:end 236 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 236 .
+
+part:OCT4_human_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S289)" ;
+    sbol:displayId "OCT4_human_feature_7" ;
+    sbol:hasLocation part:OCT4_human_feature_7_range ;
+    sbol:role so:0001089 .
+
+part:OCT4_human_feature_7_range a sbol:Range ;
+    sbol:end 289 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 289 .
+
+part:OCT4_human_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S290)" ;
+    sbol:displayId "OCT4_human_feature_8" ;
+    sbol:hasLocation part:OCT4_human_feature_8_range ;
+    sbol:role so:0001089 .
+
+part:OCT4_human_feature_8_range a sbol:Range ;
+    sbol:end 290 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 290 .
+
+part:OCT4_human_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S355)" ;
+    sbol:displayId "OCT4_human_feature_9" ;
+    sbol:hasLocation part:OCT4_human_feature_9_range ;
+    sbol:role so:0001089 .
+
+part:OCT4_human_feature_9_range a sbol:Range ;
+    sbol:end 355 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:OCT4_human_sequence ;
+    sbol:start 355 .
+
 part:OLLAS_tag a sbol:Component ;
     rdfs:label "OLLAS tag" ;
     dcterms:description "Epitope tag recognised by the rat antibody OLLA-2 (L2). It works at either end of a protein or inside it. On Western blots, OLLA-2 detected it with at least 100-fold more sensitivity than anti-FLAG M2 and anti-V5 detected their own tags." ;
@@ -30597,6 +31671,136 @@ part:OLLAS_tag_sequence a sbol:Sequence ;
     sbol:elements "SGFANELGPRLMGK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Oct4_mouse_claim_reprogramming a cat:FunctionalClaim ;
+    rdfs:label "Oct4, with three other factors, reprograms mouse fibroblasts to induced pluripotent stem cells." ;
+    dcterms:references pubmed:16904174 ;
+    prov:wasDerivedFrom pubmed:16904174 ;
+    prov:wasGeneratedBy part:Oct4_mouse_claim_reprogramming_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"factors\": [\"Oct3/4\", \"Sox2\", \"Klf4\", \"c-Myc\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "we demonstrate induction of pluripotent stem cells from mouse embryonic or adult fibroblasts by introducing four factors, Oct3/4, Sox2, c-Myc, and Klf4, under ES cell culture conditions." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason it is on plasmids" .
+
+part:Oct4_mouse_claim_reprogramming_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Oct4_mouse_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "POU-specific" ;
+    sbol:displayId "Oct4_mouse_feature_0" ;
+    sbol:hasLocation part:Oct4_mouse_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:Oct4_mouse_feature_0_range a sbol:Range ;
+    sbol:end 205 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 131 .
+
+part:Oct4_mouse_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Motif: 9aaTAD" ;
+    sbol:displayId "Oct4_mouse_feature_1" ;
+    sbol:hasLocation part:Oct4_mouse_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:Oct4_mouse_feature_1_range a sbol:Range ;
+    sbol:end 12 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 4 .
+
+part:Oct4_mouse_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (R150)" ;
+    sbol:displayId "Oct4_mouse_feature_2" ;
+    sbol:hasLocation part:Oct4_mouse_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:Oct4_mouse_feature_2_range a sbol:Range ;
+    sbol:end 150 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 150 .
+
+part:Oct4_mouse_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (Q157)" ;
+    sbol:displayId "Oct4_mouse_feature_3" ;
+    sbol:hasLocation part:Oct4_mouse_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:Oct4_mouse_feature_3_range a sbol:Range ;
+    sbol:end 157 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 157 .
+
+part:Oct4_mouse_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine; by MAPK (S106)" ;
+    sbol:displayId "Oct4_mouse_feature_4" ;
+    sbol:hasLocation part:Oct4_mouse_feature_4_range ;
+    sbol:role so:0001089 .
+
+part:Oct4_mouse_feature_4_range a sbol:Range ;
+    sbol:end 106 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 106 .
+
+part:Oct4_mouse_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphothreonine (T228)" ;
+    sbol:displayId "Oct4_mouse_feature_5" ;
+    sbol:hasLocation part:Oct4_mouse_feature_5_range ;
+    sbol:role so:0001089 .
+
+part:Oct4_mouse_feature_5_range a sbol:Range ;
+    sbol:end 228 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 228 .
+
+part:Oct4_mouse_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S229)" ;
+    sbol:displayId "Oct4_mouse_feature_6" ;
+    sbol:hasLocation part:Oct4_mouse_feature_6_range ;
+    sbol:role so:0001089 .
+
+part:Oct4_mouse_feature_6_range a sbol:Range ;
+    sbol:end 229 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 229 .
+
+part:Oct4_mouse_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S282)" ;
+    sbol:displayId "Oct4_mouse_feature_7" ;
+    sbol:hasLocation part:Oct4_mouse_feature_7_range ;
+    sbol:role so:0001089 .
+
+part:Oct4_mouse_feature_7_range a sbol:Range ;
+    sbol:end 282 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 282 .
+
+part:Oct4_mouse_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine; by MAPK8 and MAPK9 (S347)" ;
+    sbol:displayId "Oct4_mouse_feature_8" ;
+    sbol:hasLocation part:Oct4_mouse_feature_8_range ;
+    sbol:role so:0001089 .
+
+part:Oct4_mouse_feature_8_range a sbol:Range ;
+    sbol:end 347 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Oct4_mouse_sequence ;
+    sbol:start 347 .
 
 part:OmpA_signal_peptide_sequence a sbol:Sequence ;
     sbol:displayId "OmpA_signal_peptide_sequence" ;
@@ -34406,6 +35610,76 @@ part:SNR52_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:SOX2_human_claim_reprogramming a cat:FunctionalClaim ;
+    rdfs:label "SOX2, with three other factors, reprograms adult human dermal fibroblasts to induced pluripotent stem cells." ;
+    dcterms:references pubmed:18035408 ;
+    prov:wasDerivedFrom pubmed:18035408 ;
+    prov:wasGeneratedBy part:SOX2_human_claim_reprogramming_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"factors\": [\"Oct3/4\", \"Sox2\", \"Klf4\", \"c-Myc\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Here, we demonstrate the generation of iPS cells from adult human dermal fibroblasts with the same four factors: Oct3/4, Sox2, Klf4, and c-Myc." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason it is on plasmids" .
+
+part:SOX2_human_claim_reprogramming_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SOX2_human_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Motif: 9aaTAD" ;
+    sbol:displayId "SOX2_human_feature_0" ;
+    sbol:hasLocation part:SOX2_human_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:SOX2_human_feature_0_range a sbol:Range ;
+    sbol:end 280 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SOX2_human_sequence ;
+    sbol:start 272 .
+
+part:SOX2_human_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: N6-methyllysine (K42)" ;
+    sbol:displayId "SOX2_human_feature_1" ;
+    sbol:hasLocation part:SOX2_human_feature_1_range ;
+    sbol:role so:0001089 .
+
+part:SOX2_human_feature_1_range a sbol:Range ;
+    sbol:end 42 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SOX2_human_sequence ;
+    sbol:start 42 .
+
+part:SOX2_human_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: N6-methyllysine (K117)" ;
+    sbol:displayId "SOX2_human_feature_2" ;
+    sbol:hasLocation part:SOX2_human_feature_2_range ;
+    sbol:role so:0001089 .
+
+part:SOX2_human_feature_2_range a sbol:Range ;
+    sbol:end 117 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SOX2_human_sequence ;
+    sbol:start 117 .
+
+part:SOX2_human_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S251)" ;
+    sbol:displayId "SOX2_human_feature_3" ;
+    sbol:hasLocation part:SOX2_human_feature_3_range ;
+    sbol:role so:0001089 .
+
+part:SOX2_human_feature_3_range a sbol:Range ;
+    sbol:end 251 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SOX2_human_sequence ;
+    sbol:start 251 .
+
 part:SP6_promoter_sequence a sbol:Sequence ;
     sbol:displayId "SP6_promoter_sequence" ;
     sbol:elements "ATTTAGGTGACACTATAGA" ;
@@ -34587,7 +35861,7 @@ part:SV40_NLS_sequence a sbol:Sequence ;
 
 part:SV40_PA_terminator_sequence a sbol:Sequence ;
     sbol:displayId "SV40_PA_terminator_sequence" ;
-    sbol:elements "TTGTTTATTGCAGCTTATAATGGTTACAAATAAAGCAATAGCATCACAAATTTCACAAATAAAGCATTTTTTTCACTGCATTCTAGTTGTGGTTTGTCCAAACTCATCAATGTATCTTAT" ;
+    sbol:elements "TTGTTTATTGCAGCTTATAATGGTTACAAATAAAGCAATAGCATCACAAATTTCACAAATAAAGCATTTTTTTCACTGCATTCTAGTTGTGGTTTGTCCAAACTCATCAATGTATCTTA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -35494,6 +36768,34 @@ part:SnoopTag_claim_sequence_variant__v2_provenance a prov:Activity ;
 part:SnoopTag_sequence a sbol:Sequence ;
     sbol:displayId "SnoopTag_sequence" ;
     sbol:elements "KLGDIEFIKVNK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Sox2_mouse_claim_reprogramming a cat:FunctionalClaim ;
+    rdfs:label "Sox2, with three other factors, reprograms mouse fibroblasts to induced pluripotent stem cells." ;
+    dcterms:references pubmed:16904174 ;
+    prov:wasDerivedFrom pubmed:16904174 ;
+    prov:wasGeneratedBy part:Sox2_mouse_claim_reprogramming_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"factors\": [\"Oct3/4\", \"Sox2\", \"Klf4\", \"c-Myc\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "we demonstrate induction of pluripotent stem cells from mouse embryonic or adult fibroblasts by introducing four factors, Oct3/4, Sox2, c-Myc, and Klf4, under ES cell culture conditions." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason it is on plasmids" .
+
+part:Sox2_mouse_claim_reprogramming_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Sox2_mouse_sequence a sbol:Sequence ;
+    sbol:displayId "Sox2_mouse_sequence" ;
+    sbol:elements "MYNMMETELKPPGPQQASGGGGGGGNATAAATGGNQKNSPDRVKRPMNAFMVWSRGQRRKMAQENPKMHNSEISKRLGAEWKLLSETEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTKTLMKKDKYTLPGGLLAPGGNSMASGVGVGAGLGAGVNQRMDSYAHMNGWSNGSYSMMQEQLGYPQHPGLNAHGAAQMQPMHRYDVSALQYNSMTSSQTYMNGSPTYSMSYSQQGTPGMALGSMGSVVKSEASSSPPVVTSSSHSRAPCQAGDLRDMISMYLPGAEVPEPAAPSRLHMAQHYQSGPVPGTAINGTLPLSHM" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -39347,11 +40649,79 @@ part:VSVG_tag_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:WPRE_sequence a sbol:Sequence ;
-    sbol:displayId "WPRE_sequence" ;
-    sbol:elements "AATCAACCTCTGGATTACAAAATTTGTGAAAGATTGACTGGTATTCTTAACTATGTTGCTCCTTTTACGCTATGTGGATACGCTGCTTTAATGCCTTTGTATCATGCTATTGCTTCCCGTATGGCTTTCATTTTCTCCTCCTTGTATAAATCCTGGTTGCTGTCTCTTTATGAGGAGTTGTGGCCCGTTGTCAGGCAACGTGGCGTGGTGTGCACTGTGTTTGCTGACGCAACCCCCACTGGTTGGGGCATTGCCACCACCTGTCAGCTCCTTTCCGGGACTTTCGCTTTCCCCCTCCCTATTGCCACGGCGGAACTCATCGCCGCCTGCCTTGCCCGCTGCTGGACAGGGGCTCGGCTGTTGGGCACTGACAATTCCGTGGTGTTGTCGGGGAAATCATCGTCCTTTCCTTGGCTGCTCGCCTGTGTTGCCACCTGGATTCTGCGCGGGACGTCCTTCTGCTACGTCCCTTCGGCCCTCAATCCAGCGGACCTTCCTTCCCGCGGCCTGCTGCCGGCTCTGCGGCCTCTTCCGCGTCTTCGCCTTCGCCCTCAGACGAGTCGGATCTCCCTTTGGGCCGCCTCCCCGC" ;
+part:WPRE_WHV8_claim_equivalent a cat:FunctionalClaim ;
+    rdfs:label "The WPRE was needed for high transgene expression, and the native form and mutated derivatives worked equally well." ;
+    dcterms:references pubmed:19262615 ;
+    prov:wasDerivedFrom pubmed:19262615 ;
+    prov:wasGeneratedBy part:WPRE_WHV8_claim_equivalent_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "expression_yield" ;
+    cat:claimValue "{\"native_vs_mutated\": \"equivalent\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "The WPRE was required to express high levels of the transgene and for that, the native form or mutated derivatives functioned equivalently." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "either form can be used for expression" .
+
+part:WPRE_WHV8_claim_equivalent_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:WPRE_WHV8_claim_x_protein a cat:FunctionalClaim ;
+    rdfs:label "The native element can be translated into a polypeptide of the viral X reading frame; mutating its start codon stops this." ;
+    dcterms:references pubmed:19262615 ;
+    prov:wasDerivedFrom pubmed:19262615 ;
+    prov:wasGeneratedBy part:WPRE_WHV8_claim_x_protein_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"encodes\": \"truncated WHV X peptide\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "the element was capable of translating a polypeptide. This capability was abrogated by mutating the WHX ORF translation start." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why most lentiviral vectors use a changed WPRE" .
+
+part:WPRE_WHV8_claim_x_protein_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:WPRE_WHV8_sequence a sbol:Sequence ;
+    sbol:displayId "WPRE_WHV8_sequence" ;
+    sbol:elements "AATCAACCTCTGGATTACAAAATTTGTGAAAGATTGACTGGTATTCTTAACTATGTTGCTCCTTTTACGCTATGTGGATACGCTGCTTTAATGCCTTTGTATCATGCTATTGCTTCCCGTATGGCTTTCATTTTCTCCTCCTTGTATAAATCCTGGTTGCTGTCTCTTTATGAGGAGTTGTGGCCCGTTGTCAGGCAACGTGGCGTGGTGTGCACTGTGTTTGCTGACGCAACCCCCACTGGTTGGGGCATTGCCACCACCTGTCAGCTCCTTTCCGGGACTTTCGCTTTCCCCCTCCCTATTGCCACGGCGGAACTCATCGCCGCCTGCCTTGCCCGCTGCTGGACAGGGGCTCGGCTGTTGGGCACTGACAATTCCGTGGTGTTGTCGGGGAAGCTGACGTCCTTTCCATGGCTGCTCGCCTGTGTTGCCACCTGGATTCTGCGCGGGACGTCCTTCTGCTACGTCCCTTCGGCCCTCAATCCAGCGGACCTTCCTTCCCGCGGCCTGCTGCCGGCTCTGCGGCCTCTTCCGCGTCTTCGCCTTCGCCCTCAGACGAGTCGGATCTCCCTTTGGGCCGCCTCCCCGC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:WPRE_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "g396a, c397t, t398c, g399a, a400t" ;
+    sbol:displayId "WPRE_feature_0" ;
+    sbol:hasLocation part:WPRE_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:WPRE_feature_0_range a sbol:Range ;
+    sbol:end 400 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:WPRE_sequence ;
+    sbol:start 396 .
+
+part:WPRE_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "a411t" ;
+    sbol:displayId "WPRE_feature_1" ;
+    sbol:hasLocation part:WPRE_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:WPRE_feature_1_range a sbol:Range ;
+    sbol:end 411 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:WPRE_sequence ;
+    sbol:start 411 .
 
 part:Xenopus_beta-globin_3_UTR_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:7433108 ;
@@ -40812,9 +42182,65 @@ part:bom_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:c-MYC_human_claim_reprogramming a cat:FunctionalClaim ;
+    rdfs:label "c-MYC, with three other factors, reprograms adult human dermal fibroblasts to induced pluripotent stem cells." ;
+    dcterms:references pubmed:18035408 ;
+    prov:wasDerivedFrom pubmed:18035408 ;
+    prov:wasGeneratedBy part:c-MYC_human_claim_reprogramming_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"factors\": [\"Oct3/4\", \"Sox2\", \"Klf4\", \"c-Myc\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Here, we demonstrate the generation of iPS cells from adult human dermal fibroblasts with the same four factors: Oct3/4, Sox2, Klf4, and c-Myc." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason it is on plasmids" .
+
+part:c-MYC_human_claim_reprogramming_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:c-MYC_human_sequence a sbol:Sequence ;
+    sbol:displayId "c-MYC_human_sequence" ;
+    sbol:elements "MPLNVSFTNRNYDLDYDSVQPYFYCDEEENFYQQQQQSELQPPAPSEDIWKKFELLPTPPLSPSRRSGLCSPSYVAVTPFSLRGDNDGGGGSFSTADQLEMVTELLGGDMVNQSFICDPDDETFIKNIIIQDCMWSGFSAAAKLVSEKLASYQAARKDSGSPNPARGHSVCSTSSLYLQDLSAAASECIDPSVVFPYPLNDSSSPKSCASQDSSAFSPSSDSLLSSTESSPQGSPEPLVLHEETPPTTSSDSEEEQEDEEEIDVVSVEKRQAPGKRSESGSPSAGGHSKPPHSPLVLKRCHVSTHQHNYAAPPSTRKDYPAAKRVKLDSVRVLRQISNNRKCTSPRSSDTEENVKRRTHNVLERQRRNELKRSFFALRDQIPELENNEKAPKVVILKKATAYILSVQAEEQKLISEEDLLRKRREQLKHKLEQLRNSCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:c-Myc_NLS_sequence a sbol:Sequence ;
     sbol:displayId "c-Myc_NLS_sequence" ;
     sbol:elements "PAAKRVKLD" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:c-Myc_mouse_claim_reprogramming a cat:FunctionalClaim ;
+    rdfs:label "c-Myc, with three other factors, reprograms mouse fibroblasts to induced pluripotent stem cells." ;
+    dcterms:references pubmed:16904174 ;
+    prov:wasDerivedFrom pubmed:16904174 ;
+    prov:wasGeneratedBy part:c-Myc_mouse_claim_reprogramming_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"factors\": [\"Oct3/4\", \"Sox2\", \"Klf4\", \"c-Myc\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "we demonstrate induction of pluripotent stem cells from mouse embryonic or adult fibroblasts by introducing four factors, Oct3/4, Sox2, c-Myc, and Klf4, under ES cell culture conditions." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason it is on plasmids" .
+
+part:c-Myc_mouse_claim_reprogramming_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:c-Myc_mouse_sequence a sbol:Sequence ;
+    sbol:displayId "c-Myc_mouse_sequence" ;
+    sbol:elements "MPLNVNFTNRNYDLDYDSVQPYFICDEEENFYHQQQQSELQPPAPSEDIWKKFELLPTPPLSPSRRSGLCSPSYVAVATSFSPREDDDGGGGNFSTADQLEMMTELLGGDMVNQSFICDPDDETFIKNIIIQDCMWSGFSAAAKLVSEKLASYQAARKDSTSLSPARGHSVCSTSSLYLQDLTAAASECIDPSVVFPYPLNDSSSPKSCTSSDSTAFSPSSDSLLSSESSPRASPEPLVLHEETPPTTSSDSEEEQEDEEEIDVVSVEKRQTPAKRSESGSSPSRGHSKPPHSPLVLKRCHVSTHQHNYAAPPSTRKDYPAAKRAKLDSGRVLKQISNNRKCSSPRSSDTEENDKRRTHNVLERQRRNELKRSFFALRDQIPELENNEKAPKVVILKKATAYILSIQADEHKLTSEKDLLRKRREQLKHKLEQLRNSGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -42460,6 +43886,194 @@ part:hGH_polyA_feature_0_range a sbol:Range ;
     sbol:sequence part:hGH_polyA_sequence ;
     sbol:start 81 .
 
+part:hM3D_Gq_claim_activation a cat:FunctionalClaim ;
+    rdfs:label "Clozapine-N-oxide activates hippocampal neurons in mice that express hM3Dq." ;
+    dcterms:references pubmed:19607790 ;
+    prov:wasDerivedFrom pubmed:19607790 ;
+    prov:wasGeneratedBy part:hM3D_Gq_claim_activation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "ligand" ;
+    cat:claimValue "{\"effect\": \"activation\", \"ligand\": \"clozapine-N-oxide\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "peripheral administration of CNO activated hippocampal neurons selectively in hM3Dq-expressing mice." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the drug and the effect" .
+
+part:hM3D_Gq_claim_activation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hM3D_Gq_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Y149C" ;
+    sbol:displayId "hM3D_Gq_feature_0" ;
+    sbol:hasLocation part:hM3D_Gq_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:hM3D_Gq_feature_0_range a sbol:Range ;
+    sbol:end 149 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM3D_Gq_sequence ;
+    sbol:start 149 .
+
+part:hM3D_Gq_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "A239G" ;
+    sbol:displayId "hM3D_Gq_feature_1" ;
+    sbol:hasLocation part:hM3D_Gq_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:hM3D_Gq_feature_1_range a sbol:Range ;
+    sbol:end 239 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM3D_Gq_sequence ;
+    sbol:start 239 .
+
+part:hM3D_Gq_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Motif: Basolateral sorting signal" ;
+    sbol:displayId "hM3D_Gq_feature_2" ;
+    sbol:hasLocation part:hM3D_Gq_feature_2_range ;
+    sbol:role so:0000417 .
+
+part:hM3D_Gq_feature_2_range a sbol:Range ;
+    sbol:end 281 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM3D_Gq_sequence ;
+    sbol:start 275 .
+
+part:hM3D_Gq_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphoserine (S385)" ;
+    sbol:displayId "hM3D_Gq_feature_3" ;
+    sbol:hasLocation part:hM3D_Gq_feature_3_range ;
+    sbol:role so:0001089 .
+
+part:hM3D_Gq_feature_3_range a sbol:Range ;
+    sbol:end 385 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM3D_Gq_sequence ;
+    sbol:start 385 .
+
+part:hM3D_Gq_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Disulfide bond (C141-C221)" ;
+    sbol:displayId "hM3D_Gq_feature_4" ;
+    sbol:hasLocation part:hM3D_Gq_feature_4_range ;
+    sbol:role so:0001088 .
+
+part:hM3D_Gq_feature_4_range a sbol:Range ;
+    sbol:end 221 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM3D_Gq_sequence ;
+    sbol:start 141 .
+
+part:hM3D_Gq_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Disulfide bond (C517-C520)" ;
+    sbol:displayId "hM3D_Gq_feature_5" ;
+    sbol:hasLocation part:hM3D_Gq_feature_5_range ;
+    sbol:role so:0001088 .
+
+part:hM3D_Gq_feature_5_range a sbol:Range ;
+    sbol:end 520 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM3D_Gq_sequence ;
+    sbol:start 517 .
+
+part:hM4D_Gi_claim_silencing a cat:FunctionalClaim ;
+    rdfs:label "In hippocampal neurons the Gi-coupled designer receptor hM4D induces membrane hyperpolarization and neuronal silencing." ;
+    dcterms:references pubmed:17360345 ;
+    prov:wasDerivedFrom pubmed:17360345 ;
+    prov:wasGeneratedBy part:hM4D_Gi_claim_silencing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "ligand" ;
+    cat:claimValue "{\"effect\": \"silencing\", \"ligand\": \"clozapine-N-oxide\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "We also expressed a G(i)-coupled designer receptor in hippocampal neurons (hM(4)D) and demonstrated its ability to induce membrane hyperpolarization and neuronal silencing." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the effect on neurons" .
+
+part:hM4D_Gi_claim_silencing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hM4D_Gi_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Y113C" ;
+    sbol:displayId "hM4D_Gi_feature_0" ;
+    sbol:hasLocation part:hM4D_Gi_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:hM4D_Gi_feature_0_range a sbol:Range ;
+    sbol:end 113 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM4D_Gi_sequence ;
+    sbol:start 113 .
+
+part:hM4D_Gi_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "A203G" ;
+    sbol:displayId "hM4D_Gi_feature_1" ;
+    sbol:hasLocation part:hM4D_Gi_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:hM4D_Gi_feature_1_range a sbol:Range ;
+    sbol:end 203 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM4D_Gi_sequence ;
+    sbol:start 203 .
+
+part:hM4D_Gi_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphothreonine (T459)" ;
+    sbol:displayId "hM4D_Gi_feature_2" ;
+    sbol:hasLocation part:hM4D_Gi_feature_2_range ;
+    sbol:role so:0001089 .
+
+part:hM4D_Gi_feature_2_range a sbol:Range ;
+    sbol:end 459 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM4D_Gi_sequence ;
+    sbol:start 459 .
+
+part:hM4D_Gi_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphothreonine (T463)" ;
+    sbol:displayId "hM4D_Gi_feature_3" ;
+    sbol:hasLocation part:hM4D_Gi_feature_3_range ;
+    sbol:role so:0001089 .
+
+part:hM4D_Gi_feature_3_range a sbol:Range ;
+    sbol:end 463 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM4D_Gi_sequence ;
+    sbol:start 463 .
+
+part:hM4D_Gi_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Modified residue: Phosphothreonine (T477)" ;
+    sbol:displayId "hM4D_Gi_feature_4" ;
+    sbol:hasLocation part:hM4D_Gi_feature_4_range ;
+    sbol:role so:0001089 .
+
+part:hM4D_Gi_feature_4_range a sbol:Range ;
+    sbol:end 477 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM4D_Gi_sequence ;
+    sbol:start 477 .
+
+part:hM4D_Gi_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Disulfide bond (C105-C185)" ;
+    sbol:displayId "hM4D_Gi_feature_5" ;
+    sbol:hasLocation part:hM4D_Gi_feature_5_range ;
+    sbol:role so:0001088 .
+
+part:hM4D_Gi_feature_5_range a sbol:Range ;
+    sbol:end 185 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hM4D_Gi_sequence ;
+    sbol:start 105 .
+
 part:hPEST a sbol:Component ;
     rdfs:label "hPEST" ;
     dcterms:description "Degradation tag for mammalian cells, added to the end of a reporter to shorten its life. The signal then follows changes in expression more closely. Destabilised luciferases such as luc2P and NlucP carry it." ;
@@ -42952,6 +44566,100 @@ part:incC_feature_4_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:incC_sequence ;
     sbol:start 230 .
+
+part:jGCaMP7f_claim_spikes a cat:FunctionalClaim ;
+    rdfs:label "jGCaMP7f improves the detection of individual spikes." ;
+    dcterms:references pubmed:31209382 ;
+    prov:wasDerivedFrom pubmed:31209382 ;
+    prov:wasGeneratedBy part:jGCaMP7f_claim_spikes_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"use\": \"individual spikes\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "The resulting jGCaMP7 sensors provide improved detection of individual spikes (jGCaMP7s,f)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what it was made for" .
+
+part:jGCaMP7f_claim_spikes_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:jGCaMP7f_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "cpEGFP" ;
+    sbol:displayId "jGCaMP7f_feature_0" ;
+    sbol:hasLocation part:jGCaMP7f_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:jGCaMP7f_feature_0_range a sbol:Range ;
+    sbol:end 301 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:jGCaMP7f_sequence ;
+    sbol:start 61 .
+
+part:jGCaMP7f_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "calmodulin" ;
+    sbol:displayId "jGCaMP7f_feature_1" ;
+    sbol:hasLocation part:jGCaMP7f_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:jGCaMP7f_feature_1_range a sbol:Range ;
+    sbol:end 450 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:jGCaMP7f_sequence ;
+    sbol:start 304 .
+
+part:jGCaMP7f_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "E317L" ;
+    sbol:displayId "jGCaMP7f_feature_2" ;
+    sbol:hasLocation part:jGCaMP7f_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:jGCaMP7f_feature_2_range a sbol:Range ;
+    sbol:end 317 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:jGCaMP7f_sequence ;
+    sbol:start 317 .
+
+part:jGCaMP7f_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "R381T" ;
+    sbol:displayId "jGCaMP7f_feature_3" ;
+    sbol:hasLocation part:jGCaMP7f_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:jGCaMP7f_feature_3_range a sbol:Range ;
+    sbol:end 381 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:jGCaMP7f_sequence ;
+    sbol:start 381 .
+
+part:jGCaMP7f_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "T383S" ;
+    sbol:displayId "jGCaMP7f_feature_4" ;
+    sbol:hasLocation part:jGCaMP7f_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:jGCaMP7f_feature_4_range a sbol:Range ;
+    sbol:end 383 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:jGCaMP7f_sequence ;
+    sbol:start 383 .
+
+part:jGCaMP7f_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "G392R" ;
+    sbol:displayId "jGCaMP7f_feature_5" ;
+    sbol:hasLocation part:jGCaMP7f_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:jGCaMP7f_feature_5_range a sbol:Range ;
+    sbol:end 392 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:jGCaMP7f_sequence ;
+    sbol:start 392 .
 
 part:kanR_Tn5_R177S_feature_0 a sbol:SequenceFeature ;
     dcterms:title "R177S" ;
@@ -44166,6 +45874,122 @@ part:mCMV_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:mCherry2_claim_cytotoxicity a cat:FunctionalClaim ;
+    rdfs:label "E. coli expressing mCherry2 grew about as fast as E. coli expressing EGFP, unlike E. coli expressing mCherry." ;
+    dcterms:references pubmed:28241009 ;
+    prov:wasDerivedFrom pubmed:28241009 ;
+    prov:wasGeneratedBy part:mCherry2_claim_cytotoxicity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "expression_yield" ;
+    cat:claimValue "{\"host\": \"E. coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "showed similar growth rates with bacteria expressing EGFP in the time frame of this test, suggesting they had lower cytotoxicity than mCherry." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why to prefer it over mCherry in bacteria" .
+
+part:mCherry2_claim_cytotoxicity_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:mCherry2_claim_spectrum a cat:FunctionalClaim ;
+    rdfs:label "Excitation 589 nm and emission 610 nm, close to mCherry; the purified protein is slightly brighter." ;
+    dcterms:references pubmed:28241009 ;
+    prov:wasDerivedFrom pubmed:28241009 ;
+    prov:wasGeneratedBy part:mCherry2_claim_spectrum_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"emission_nm\": 610, \"excitation_nm\": 589}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "is a further engineered variant of mCherry that retains similar excitation and emission maxima (λex = 589 nm and λem = 610 nm) but has slightly higher brightness" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "filter choice" .
+
+part:mCherry2_claim_spectrum_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:mCherry2_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "K92N" ;
+    sbol:displayId "mCherry2_feature_0" ;
+    sbol:hasLocation part:mCherry2_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:mCherry2_feature_0_range a sbol:Range ;
+    sbol:end 97 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mCherry2_sequence ;
+    sbol:start 97 .
+
+part:mCherry2_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "K138C" ;
+    sbol:displayId "mCherry2_feature_1" ;
+    sbol:hasLocation part:mCherry2_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:mCherry2_feature_1_range a sbol:Range ;
+    sbol:end 143 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mCherry2_sequence ;
+    sbol:start 143 .
+
+part:mCherry2_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "K139R" ;
+    sbol:displayId "mCherry2_feature_2" ;
+    sbol:hasLocation part:mCherry2_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:mCherry2_feature_2_range a sbol:Range ;
+    sbol:end 144 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mCherry2_sequence ;
+    sbol:start 144 .
+
+part:mCherry2_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "S147T" ;
+    sbol:displayId "mCherry2_feature_3" ;
+    sbol:hasLocation part:mCherry2_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:mCherry2_feature_3_range a sbol:Range ;
+    sbol:end 152 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mCherry2_sequence ;
+    sbol:start 152 .
+
+part:mCherry2_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "N196D" ;
+    sbol:displayId "mCherry2_feature_4" ;
+    sbol:hasLocation part:mCherry2_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:mCherry2_feature_4_range a sbol:Range ;
+    sbol:end 201 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mCherry2_sequence ;
+    sbol:start 201 .
+
+part:mCherry2_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "T202L" ;
+    sbol:displayId "mCherry2_feature_5" ;
+    sbol:hasLocation part:mCherry2_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:mCherry2_feature_5_range a sbol:Range ;
+    sbol:end 207 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mCherry2_sequence ;
+    sbol:start 207 .
+
 part:mCherry_feature_0 a sbol:SequenceFeature ;
     dcterms:title "V7I" ;
     sbol:displayId "mCherry_feature_0" ;
@@ -44273,6 +46097,40 @@ part:mCherry_feature_8_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:mCherry_sequence ;
     sbol:start 201 .
+
+part:mEGFP_claim_monomeric a cat:FunctionalClaim ;
+    rdfs:label "A206K makes variants of Aequorea GFP monomeric, with minimal effect on their spectroscopic properties." ;
+    dcterms:references pubmed:22869113 ;
+    prov:wasDerivedFrom pubmed:22869113 ;
+    prov:wasGeneratedBy part:mEGFP_claim_monomeric_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"change\": \"A206K\", \"state\": \"monomer\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "To ensure a truly monomeric state, an A206K mutation has been introduced into most of its widely used variants, with minimal effect on the spectroscopic properties." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason to choose it over EGFP" .
+
+part:mEGFP_claim_monomeric_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:mEGFP_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "A206K" ;
+    sbol:displayId "mEGFP_feature_0" ;
+    sbol:hasLocation part:mEGFP_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:mEGFP_feature_0_range a sbol:Range ;
+    sbol:end 207 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mEGFP_sequence ;
+    sbol:start 207 .
 
 part:mEos2_sequence a sbol:Sequence ;
     sbol:displayId "mEos2_sequence" ;
@@ -50184,6 +52042,12 @@ part:CaMV_35S_promoter_pBI121_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ChR2_H134R_sequence a sbol:Sequence ;
+    sbol:displayId "ChR2_H134R_sequence" ;
+    sbol:elements "MDYGGALSAVGRELLFVTNPVVVNGSVLVPEDQCYCAGWIESRGTNGAQTASNVLQWLAAGFSILLLMFYAYQTWKSTCGWEEIYVCAIEMVKVILEFFFEFKNPSMLYLATGHRVQWLRYAEWLLTCPVILIRLSNLTGLSNDYSRRTMGLLVSDIGTIVWGATSAMATGYVKVIFFCLGLCYGANTFFHAAKAYIEGYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ChnR a sbol:Component ;
     rdfs:label "ChnR" ;
     dcterms:description "Regulator for cyclohexanone-inducible expression: when cyclohexanone is added, it turns on the chnB promoter, and the two are used as a pair. It comes from Acinetobacter and also works in E. coli." ;
@@ -50548,6 +52412,12 @@ part:HSV_TK_polyA_genomic_sequence a sbol:Sequence ;
 part:HygR_sequence a sbol:Sequence ;
     sbol:displayId "HygR_sequence" ;
     sbol:elements "MKKPELTATSVEKFLIEKFDSVSDLMQLSEGEESRAFSFDVGGRGYVLRVNSCADGFYKDRYVYRHFASAALPIPEVLDIGEFSESLTYCISRRAQGVTLQDLPETELPAVLQPVAEAMDAIAAADLSQTSGFGPFGPQGIGQYTTWRDFICAIADPHVYHWQTVMDDTVSASVAQALDELMLWAEDCPEVRHLVHADFGSNNVLTDNGRITAVIDWSEAMFGDSQYEVANIFFWRPWLACMEQQTRYFERRHPELAGSPRLRAYMLRIGLDQLYQSLVDGNFDDAAWAQGRCDAIVRSGAGTVGRTQIARRSAAVWTDGCVEVLADSGNRRPSTRPRAKE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:KRas_tail_sequence a sbol:Sequence ;
+    sbol:displayId "KRas_tail_sequence" ;
+    sbol:elements "KKKKKKSKTKCVIM" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -51152,6 +53022,12 @@ part:lux_box_sub_LuxR a sbol:SubComponent ;
     sbol:displayId "lux_box_sub_LuxR" ;
     sbol:instanceOf part:LuxR .
 
+part:mEGFP_sequence a sbol:Sequence ;
+    sbol:displayId "mEGFP_sequence" ;
+    sbol:elements "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:mRFP1_sequence a sbol:Sequence ;
     sbol:displayId "mRFP1_sequence" ;
     sbol:elements "MASSEDVIKEFMRFKVRMEGSVNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFQYGSKAYVKHPADIPDYLKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGEFIYKVKLRGTNFPSDGPVMQKKTMGWEASTERMYPEDGALKGEIKMRLKLKDGGHYDAEVKTTYMAKKPVQLPGAYKTDIKLDITSHNEDYTIVEQYERAEGRHSTGA" ;
@@ -51388,6 +53264,12 @@ part:FLP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:GCaMP6f_sequence a sbol:Sequence ;
+    sbol:displayId "GCaMP6f_sequence" ;
+    sbol:elements "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFKIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKEEFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Gateway_attB1_ORFeome_sequence a sbol:Sequence ;
     sbol:displayId "Gateway_attB1_ORFeome_sequence" ;
     sbol:elements "ACAAGTTTGTACAAAAAAGTTGGCA" ;
@@ -51409,6 +53291,12 @@ part:HIV-1_SIN-18_LTR_sequence a sbol:Sequence ;
 part:HIV-1_SIN_LTR_Miyoshi_sequence a sbol:Sequence ;
     sbol:displayId "HIV-1_SIN_LTR_Miyoshi_sequence" ;
     sbol:elements "TGGAAGGGCTAATTCACTCCCAACGAAGACAAGATATCCTTGATCTGTGGATCTACCACACACAAGGCTACTTCCCTGATTGGCAGAACTACACACCAGGGCCAGGGATCAGATATCCACTGACCTTTGGATGGTGCTACAAGCTAGTACCAGTTGAGCAAGAGAAGGTAGAAGAAGCCAATGAAGGAGAGAACACCCGCTTGTTACACCCTGTGAGCCTGCATGGGATGGATGACCCGGAGAGAGAAGTATTAGAGTGGAGGTTTGACAGCCGCCTAGCATTTCATCACATGGCCCGAGAGCTGCATCCGGACTGTACTGGGTCTCTCTGGTTAGACCAGATCTGAGCCTGGGAGCTCTCTGGCTAACTAGGGAACCCACTGCTTAAGCCTCAATAAAGCTTGCCTTGAGTGCTTCAAGTAGTGTGTGCCCGTCTGTTGTGTGACTCTGGTAACTAGAGATCCCTCAGACCCTTTTAGTCAGTGTGGAAAATCTCTAGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:HSV_TK_polyA_region_sequence a sbol:Sequence ;
+    sbol:displayId "HSV_TK_polyA_region_sequence" ;
+    sbol:elements "GGGGGAGGCTAACTGAAACACGGAAGGAGACAATACCGGAAGGAACCCGCGCTATGACGGCAATAAAAAGACAGAATAAAACGCACGGTGTTGGGTCGTTTGTTCATAAACGCGGGGTTCGGTCCCAGGGCTGGCACTCTGTCGATACCCCACCGAGACCCCATTGGGGCCAATACGCCCGCGTTTCTTCCTTTTCCCCACCCCACCCCCCAAGTTCGGGTGAAGGCCCAGGGCTCGCAGCCAACGTCGGGGCGGCAGGCCCTGCCATAGCC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -51487,6 +53375,12 @@ part:Twin_Strep_tag_sequence a sbol:Sequence ;
 part:UBQ10_promoter_sequence a sbol:Sequence ;
     sbol:displayId "UBQ10_promoter_sequence" ;
     sbol:elements "CGACGAGTCAGTAATAAACGGCGTCAAAGTGGTTGCAGCCGGCACACACGAGTCGTGTTTATCAACTCAAAGCACAAATACTTTTCCTCAACCTAAAAATAAGGCAATTAGCCAAAAACAACTTTGCGTGTAAACAACGCTCAATACACGTGTCATTTTATTATTAGCTATTGCTTCACCGCCTTAGCTTTCTCGTGACCTAGTCGTCCTCGTCTTTTCTTCTTCTTCTTCTATAAAACAATACCCAAAGAGCTCTTCTTCTTCACAATTCAGATTTCAATTTCTCAAAATCTTAAAAACTTTCTCTCAATTCTCTCTACCGTGATCAAGGTAAATTTCTGTGTTCCTTATTCTCTCAAAATCTTCGATTTTGTTTTCGTTCGATCCCAATTTCGTATATGTTCTTTGGTTTAGATTCTGTTAATCTTAGATCGAAGACGATTTTCTGGGTTTGATCGTTAGATATCATCTTAATTCTCGATTAGGGTTTCATAGATATCATCCGATTTGTTCAAATAATTTGAGTTTTGTCGAATAATTACTCTTCGATTTGTGATTTCTATCTAGATCTGGTGTTAGTTTCTAGTTTGTGCGATCGAATTTGTCGATTAATCTGAGTTTTTCTGATTAACAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:WPRE_sequence a sbol:Sequence ;
+    sbol:displayId "WPRE_sequence" ;
+    sbol:elements "AATCAACCTCTGGATTACAAAATTTGTGAAAGATTGACTGGTATTCTTAACTATGTTGCTCCTTTTACGCTATGTGGATACGCTGCTTTAATGCCTTTGTATCATGCTATTGCTTCCCGTATGGCTTTCATTTTCTCCTCCTTGTATAAATCCTGGTTGCTGTCTCTTTATGAGGAGTTGTGGCCCGTTGTCAGGCAACGTGGCGTGGTGTGCACTGTGTTTGCTGACGCAACCCCCACTGGTTGGGGCATTGCCACCACCTGTCAGCTCCTTTCCGGGACTTTCGCTTTCCCCCTCCCTATTGCCACGGCGGAACTCATCGCCGCCTGCCTTGCCCGCTGCTGGACAGGGGCTCGGCTGTTGGGCACTGACAATTCCGTGGTGTTGTCGGGGAAATCATCGTCCTTTCCTTGGCTGCTCGCCTGTGTTGCCACCTGGATTCTGCGCGGGACGTCCTTCTGCTACGTCCCTTCGGCCCTCAATCCAGCGGACCTTCCTTCCCGCGGCCTGCTGCCGGCTCTGCGGCCTCTTCCGCGTCTTCGCCTTCGCCCTCAGACGAGTCGGATCTCCCTTTGGGCCGCCTCCCCGC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -51981,6 +53875,12 @@ part:EFS_vector_form_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:GCaMP6s_sequence a sbol:Sequence ;
+    sbol:displayId "GCaMP6s_sequence" ;
+    sbol:elements "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:PA1lacO-1_sequence a sbol:Sequence ;
     sbol:displayId "PA1lacO-1_sequence" ;
     sbol:elements "AAAATTTATCAAAAAGAGTGTTGACTTGTGAGCGGATAACAATGATACTTAGATTCAATTGTGAGCGGATAACAATTTCACACA" ;
@@ -52021,6 +53921,12 @@ part:Pxyl_tet_core_t24c_sequence a sbol:Sequence ;
     sbol:displayId "Pxyl_tet_core_t24c_sequence" ;
     sbol:elements "TTGACACTCTATCATTGATAGAGCATAAT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SOX2_human_sequence a sbol:Sequence ;
+    sbol:displayId "SOX2_human_sequence" ;
+    sbol:elements "MYNMMETELKPPGPQQTSGGGGGNSTAAAAGGNQKNSPDRVKRPMNAFMVWSRGQRRKMAQENPKMHNSEISKRLGAEWKLLSETEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTKTLMKKDKYTLPGGLLAPGGNSMASGVGVGAGLGAGVNQRMDSYAHMNGWSNGSYSMMQDQLGYPQHPGLNAHGAAQMQPMHRYDVSALQYNSMTSSQTYMNGSPTYSMSYSQQGTPGMALGSMGSVVKSEASSSPPVVTSSSHSRAPCQAGDLRDMISMYLPGAEVPEPAAPSRLHMSQHYQSGPVPGTAINGTLPLSHM" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:T7lac_sequence a sbol:Sequence ;
@@ -52116,6 +54022,12 @@ part:EF1a_lentiGuide_sequence a sbol:Sequence ;
 part:FLPe_sequence a sbol:Sequence ;
     sbol:displayId "FLPe_sequence" ;
     sbol:elements "MSQFDILCKTPPKVLVRQFVERFERPSGEKIASCAAELTYLCWMITHNGTAIKRATFMSYNTIISNSLSFDIVNKSLQFKYKTQKATILEASLKKLIPAWEFTIIPYNGQKHQSDITDIVSSLQLQFESSEEADKGNSHSKKMLKALLSEGESIWEITEKILNSFEYTSRFTKTKTLYQFLFLATFINCGRFSDIKNVDPKSFKLVQNKYLGVIIQCLVTETKTSVSRHIYFFSARGRIDPLVYLDEFLRNSEPVLKRVNRTGNSSSNKQEYQLLKDNLVRSYNKALKKNAPYPIFAIKNGPKSHIGRHLMTSFLSMKGLTELTNVVGNWSDKRASAVARTTYTHQITAIPDHYFALVSRYYAYDPISKEMIALKDETNPIEEWQHIEQLKGSAEGSIRYPAWNGIISQEVLDYLSSYINRRI" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:GCaMP6m_sequence a sbol:Sequence ;
+    sbol:displayId "GCaMP6m_sequence" ;
+    sbol:elements "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFKIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKGSYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -52279,6 +54191,12 @@ part:HSV_TK_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Klf4_mouse_sequence a sbol:Sequence ;
+    sbol:displayId "Klf4_mouse_sequence" ;
+    sbol:elements "MRQPPGESDMAVSDALLPSFSTFASGPAGREKTLRPAGAPTNRWREELSHMKRLPPLPGRPYDLAATVATDLESGGAGAACSSNNPALLARRETEEFNDLLDLDFILSNSLTHQESVAATVTTSASASSSSSPASSGPASAPSTCSFSYPIRAGGDPGVAASNTGGGLLYSRESAPPPTAPFNLADINDVSPSGGFVAELLRPELDPVYIPPQQPQPPGGGLMGKFVLKASLTTPGSEYSSPSVISVSKGSPDGSHPVVVAPYSGGPPRMCPKIKQEAVPSCTVSRSLEAHLSAGPQLSNGHRPNTHDFPLGRQLPTRTTPTLSPEELLNSRDCHPGLPLPPGFHPHPGPNYPPFLPDQMQSQVPSLHYQELMPPGSCLPEEPKPKRGRRSWPRKRTATHTCDYAGCGKTYTKSSHLKAHLRTHTGEKPYHCDWDGCGWKFARSDELTRHYRKHTGHRPFQCQKCDRAFSRSDHLALHMKRHF" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:PSV40_sequence a sbol:Sequence ;
     sbol:displayId "PSV40_sequence" ;
     sbol:elements "GTGTGTCAGTTAGGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCAGGTGTGGAAAGTCCCCAGGCTCCCCAGCAGGCAGAAGTATGCAAAGCATGCATCTCAATTAGTCAGCAACCATAGTCCCGCCCCTAACTCCGCCCATCCCGCCCCTAACTCCGCCCAGTTCCGCCCATTCTCCGCCCCATGGCTGACTAATTTTTTTTATTTATGCAGAGGCCGAGGCCGCCTCGGCCTCTGAGCTATTCCAGAAGTAGTGAGGAGGCTTTTTTGGAGGCCTAGGCTTTTGCAAA" ;
@@ -52321,10 +54239,34 @@ part:f1_ori_pW1336_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hM3D_Gq_sequence a sbol:Sequence ;
+    sbol:displayId "hM3D_Gq_sequence" ;
+    sbol:elements "MTLHNNSTTSPLFPNISSSWIHSPSDAGLPPGTVTHFGSYNVSRAAGNFSSPDGTTDDPLGGHTVWQVVFIAFLTGILALVTIIGNILVIVSFKVNKQLKTVNNYFLLSLACADLIIGVISMNLFTTYIIMNRWALGNLACDLWLAIDCVASNASVMNLLVISFDRYFSITRPLTYRAKRTTKRAGVMIGLAWVISFVLWAPAILFWQYFVGKRTVPPGECFIQFLSEPTITFGTAIAGFYMPVTIMTILYWRIYKETEKRTKELAGLQASGTEAETENFVHPTGSSRSCSSYELQQQSMKRSNRRKYGRCHFWFTTKSWKPSSEQMDQDHSSSDSWNNNDAAASLENSASSDEEDIGSETRAIYSIVLKLPGHSTILNSTKLPSSDNLQVPEEELGMVDLERKADKLQAQKSVDDGGSFPKSFSKLPIQLESAVDTAKTSDVNSSVGKSTATLPLSFKEATLAKRFALKTRSQITKRKRMSLVKEKKAAQTLSAILLAFIITWTPYNIMVLVNTFCDSCIPKTFWNLGYWLCYINSTVNPVCYALCNKTFRTTFKMLLLCQCDKKKRRKQQYQQRQSVIFHKRAPEQAL" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:hM4D_Gi_sequence a sbol:Sequence ;
+    sbol:displayId "hM4D_Gi_sequence" ;
+    sbol:elements "MANFTPVNGSSGNQSVRLVTSSSHNRYETVEMVFIATVTGSLSLVTVVGNILVMLSIKVNRQLQTVNNYFLFSLACADLIIGAFSMNLYTVYIIKGYWPLGAVVCDLWLALDCVVSNASVMNLLIISFDRYFCVTKPLTYPARRTTKMAGLMIAAAWVLSFVLWAPAILFWQFVVGKRTVPDNQCFIQFLSNPAVTFGTAIAGFYLPVVIMTVLYIHISLASRSRVHKHRPEGPKEKKAKTLAFLKSPLMKQSVKKPPPGEAAREELRNGKLEEAPPPALPPPPRPVADKDTSNESSSGSATQNTKERPATELSTTEATTPAMPAPPLQPRALNPASRWSKIQIVTKQTGNECVTAIEIVPATPAGMRPAANVARKFASIARNQVRKKRQMAARERKVTRTIFAILLAFILTWTPYNVMVLVNTFCQSCIPDTVWSIGYWLCYVNSTINPACYALCNATFKKTFRHLLLCQYRNIGTAR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:jGCaMP7f_sequence a sbol:Sequence ;
+    sbol:displayId "jGCaMP7f_sequence" ;
+    sbol:elements "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFKIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKELFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYTDSEEEIREAFRVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:lambda_attP_sequence a sbol:Sequence ;
     sbol:displayId "lambda_attP_sequence" ;
     sbol:elements "GCGCTAATGCTCTGTTACAGGTCACTAATACCATCTAAGTAGTTGATTCATAGTGACTGCATATGTTGTGTTTTACAGTATTATGTAGTCTGTTTTTTATGCAAAATCTAATTTAATATATTGATATTTATATCATTTTACGTTTCTCGTTCAGCTTTTTTATACTAAGTTGGCATTATAAAAAAGCATTGCTTATCAATTTGTTGCAACGAACAGGTCACTATCAGTCAAAATAAAATCATT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:mCherry2_sequence a sbol:Sequence ;
+    sbol:displayId "mCherry2_sequence" ;
+    sbol:elements "MVSKGEEDNMAIIKEFMRFKVHMEGSVNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFMYGSKAYVKHPADIPDYLKLSFPEGFNWERVMNFEDGGVVTVTQDSSLQDGEFIYKVKLRGTNFPSDGPVMQCRTMGWEASTERMYPEDGALKGEIKQRLKLKDGGHYDAEVKTTYKAKKPVQLPGAYNVDIKLDILSHNEDYTIVEQYERAEGRHSTGGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:pSC101_ori_biobrick_sequence a sbol:Sequence ;
@@ -52539,6 +54481,12 @@ part:BlastR_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Oct4_mouse_sequence a sbol:Sequence ;
+    sbol:displayId "Oct4_mouse_sequence" ;
+    sbol:elements "MAGHLASDFAFSPPPGGGDGSAGLEPGWVDPRTWLSFQGPPGGPGIGPGSEVLGISPCPPAYEFCGGMAYCGPQVGLGLVPQVGVETLQPEGQAGARVESNSEGTSSEPCADRPNAVKLEKVEPTPEESQDMKALQKELEQFAKLLKQKRITLGYTQADVGLTLGVLFGKVFSQTTICRFEALQLSLKNMCKLRPLLEKWVEEADNNENLQEICKSETLVQARKRKRTSIENRVRWSLETMFLKCPKPSLQQITHIANQLGLEKDVVRVWFCNRRQKGKRSSIEYSQREEYEATGTPFPGGAVSFPLPPGPHFGTPGYGSPHFTTLYSVPFPEGEAFPSVPVTALGSPMHSN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:St3Cas9_sequence a sbol:Sequence ;
     sbol:displayId "St3Cas9_sequence" ;
     sbol:elements "MTKPYSIGLDIGTNSVGWAVTTDNYKVPSKKMKVLGNTSKKYIKKNLLGVLLFDSGITAEGRRLKRTARRRYTRRRNRILYLQEIFSTEMATLDDAFFQRLDDSFLVPDDKRDSKYPIFGNLVEEKAYHDEFPTIYHLRKYLADSTKKADLRLVYLALAHMIKYRGHFLIEGEFNSKNNDIQKNFQDFLDTYNAIFESDLSLENSKQLEEIVKDKISKLEKKDRILKLFPGEKNSGIFSEFLKLIVGNQADFRKCFNLDEKASLHFSKESYDEDLETLLGYIGDDYSDVFLKAKKLYDAILLSGFLTVTDNETEAPLSSAMIKRYNEHKEDLALLKEYIRNISLKTYNEVFKDDTKNGYAGYIDGKTNQEDFYVYLKKLLAEFEGADYFLEKIDREDFLRKQRTFDNGSIPYQIHLQEMRAILDKQAKFYPFLAKNKERIEKILTFRIPYYVGPLARGNSDFAWSIRKRNEKITPWNFEDVIDKESSAEAFINRMTSFDLYLPEEKVLPKHSLLYETFNVYNELTKVRFIAESMRDYQFLDSKQKKDIVRLYFKDKRKVTDKDIIEYLHAIYGYDGIELKGIEKQFNSSLSTYHDLLNIINDKEFLDDSSNEAIIEEIIHTLTIFEDREMIKQRLSKFENIFDKSVLKKLSRRHYTGWGKLSAKLINGIRDEKSGNTILDYLIDDGISNRNFMQLIHDDALSFKKKIQKAQIIGDEDKGNIKEVVKSLPGSPAIKKGILQSIKIVDELVKVMGGRKPESIVVEMARENQYTNQGKSNSQQRLKRLEKSLKELGSKILKENIPAKLSKIDNNALQNDRLYLYYLQNGKDMYTGDDLDIDRLSNYDIDHIIPQAFLKDNSIDNKVLVSSASNRGKSDDVPSLEVVKKRKTFWYQLLKSKLISQRKFDNLTKAERGGLSPEDKAGFIQRQLVETRQITKHVARLLDEKFNNKKDENNRAVRTVKIITLKSTLVSQFRKDFELYKVREINDFHHAHDAYLNAVVASALLKKYPKLEPEFVYGDYPKYNSFRERKSATEKVYFYSNIMNIFKKSISLADGRVIERPLIEVNEETGESVWNKESDLATVRRVLSYPQVNVVKKVEEQNHGLDRGKPKGLFNANLSSKPKPNSNENLVGAKEYLDPKKYGGYAGISNSFTVLVKGTIEKGAKKKITNVLEFQGISILDRINYRKDKLNFLLEKGYKDIELIIELPKYSLFELSDGSRRMLASILSTNNKRGEIHKGNQIFLSQKFVKLLYHAKRISNTINENHRKYVENHKKEFEELFYYILEFNENYVGAKKNGKLLNSAFQSWQNHSIDELCSSFIGPTGSERKGLFELTSRGSAADFEFLGVKIPRYRDYTPSSLLKDATLIHQSVTGLYETRIDLAKLGEG" ;
@@ -52560,6 +54508,12 @@ part:186_attP_sequence a sbol:Sequence ;
 part:GUS_sequence a sbol:Sequence ;
     sbol:displayId "GUS_sequence" ;
     sbol:elements "MLRPVETPTREIKKLDGLWAFSLDRENCGIDQRWWESALQESRAIAVPGSFNDQFADADIRNYAGNVWYQREVFIPKGWAGQRIVLRFDAVTHYGKVWVNNQEVMEHQGGYTPFEADVTPYVIAGKSVRITVCVNNELNWQTIPPGMVITDENGKKKQSYFHDFFNYAGIHRSVMLYTTPNTWVDDITVVTHVAQDCNHASVDWQVVANGDVSVELRDADQQVVATGQGTSGTLQVVNPHLWQPGEGYLYELCVTAKSQTECDIYPLRVGIRSVAVKGEQFLINHKPFYFTGFGRHEDADLRGKGFDNVLMVHDHALMDWIGANSYRTSHYPYAEEMLDWADEHGIVVIDETAAVGFNLSLGIGFEAGNKPKELYSEEAVNGETQQAHLQAIKELIARDKNHPSVVMWSIANEPDTRPQGAREYFAPLAEATRKLDPTRPITCVNVMFCDAHTDTISDLFDVLCLNRYYGWYVQSGDLETAEKVLEKELLAWQEKLHQPIIITEYGVDTLAGLHSMYTDMWSEEYQCAWLDMYHRVFDRVSAVVGEQVWNFADFATSQGILRVGGNKKGIFTRDRKPKSAAFLLQKRWTGMNFGEKPQQGGKQ" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:OCT4_human_sequence a sbol:Sequence ;
+    sbol:displayId "OCT4_human_sequence" ;
+    sbol:elements "MAGHLASDFAFSPPPGGGGDGPGGPEPGWVDPRTWLSFQGPPGGPGIGPGVGPGSEVWGIPPCPPPYEFCGGMAYCGPQVGVGLVPQGGLETSQPEGEAGVGVESNSDGASPEPCTVTPGAVKLEKEKLEQNPEESQDIKALQKELEQFAKLLKQKRITLGYTQADVGLTLGVLFGKVFSQTTICRFEALQLSFKNMCKLRPLLQKWVEEADNNENLQEICKAETLVQARKRKRTSIENRVRGNLENLFLQCPKPTLQQISHIAQQLGLEKDVVRVWFCNRRQKGKRSSSDYAQREDFEAAGSPFSGGPVSFPLAPGPHFGTPGYGSPHFTALYSSVPFPEGEAFPPVSVTTLGSPMHSN" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

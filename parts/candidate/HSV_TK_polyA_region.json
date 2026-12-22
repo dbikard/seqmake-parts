@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "slug": "HSV_TK_polyA_region",
+  "locus": "HSV_TK_polyA_region",
+  "id": "HSV_TK_polyA_region",
+  "description": "Poly(A) region that ends the neomycin resistance gene in the pEGFP vectors, for mammalian cells. It is the end of the thymidine kinase gene of herpes simplex virus 1. Most of its length is not needed for efficient polyadenylation.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GGGGGAGGCTAACTGAAACACGGAAGGAGACAATACCGGAAGGAACCCGCGCTATGACGGCAATAAAAAGACAGAATAAAACGCACGGTGTTGGGTCGTTTGTTCATAAACGCGGGGTTCGGTCCCAGGGCTGGCACTCTGTCGATACCCCACCGAGACCCCATTGGGGCCAATACGCCCGCGTTTCTTCCTTTTCCCCACCCCACCCCCCAAGTTCGGGTGAAGGCCCAGGGCTCGCAGCCAACGTCGGGGCGGCAGGCCCTGCCATAGCC",
+  "references": [
+    {
+      "authors": "McKnight SL",
+      "title": "The nucleotide sequence and transcript map of the herpes simplex virus thymidine kinase gene.",
+      "journal": "Nucleic Acids Res. 1980;8(24):5949-64",
+      "pubmed_id": "6258156",
+      "comment": "doi:10.1093/nar/8.24.5949"
+    },
+    {
+      "authors": "Cole CN, Stacy TP",
+      "title": "Identification of sequences in the herpes simplex virus thymidine kinase gene required for efficient processing and polyadenylation.",
+      "journal": "Mol Cell Biol. 1985;5(8):2104-13",
+      "pubmed_id": "3018551",
+      "comment": "doi:10.1128/mcb.5.8.2104-2113.1985"
+    },
+    {
+      "authors": "Zhang F, Denome RM, Cole CN",
+      "title": "Fine-structure analysis of the processing and polyadenylation region of the herpes simplex virus type 1 thymidine kinase gene by using linker scanning, internal deletion, and insertion mutations.",
+      "journal": "Mol Cell Biol. 1986;6(12):4611-23",
+      "pubmed_id": "2879221",
+      "comment": "doi:10.1128/mcb.6.12.4611-4623.1986"
+    }
+  ],
+  "features": [
+    {
+      "type": "terminator",
+      "start": 0,
+      "end": 272,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "HSV TK polyA region"
+        ],
+        "synonym": [
+          "HSV thymidine kinase polyA region",
+          "HSV TK terminator",
+          "HSV TK poly(A) region"
+        ],
+        "note": [
+          "HSV-1 thymidine kinase gene, V00470 1425..1697: the last 16 bases of the coding sequence with the stop codon, the poly(A) signals and 167 bp behind the HSV TK polyA signal. The GGG at V00470 1511-1513 is GG here. Cole and Stacy 1985 found that 44 to 46 bp behind the first AATAAA suffice, and that with 7 bp less processing at the normal site drops; the HSV TK polyA signal part keeps 38 bp. The ends are those shared by the vectors, not mapped boundaries."
+        ],
+        "db_xref": [
+          "SO:0000141",
+          "GenBank:U55762"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "variant_of": [
+          "HSV TK polyA signal"
+        ]
+      }
+    },
+    {
+      "type": "terminator",
+      "start": 57,
+      "end": 105,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "HSV TK polyA signal"
+        ],
+        "parent": [
+          "HSV TK polyA region"
+        ],
+        "note": [
+          "The HSV TK polyA signal part, the core of this longer form."
+        ],
+        "db_xref": [
+          "SO:0000141"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 61,
+      "end": 67,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "AATAAA"
+        ],
+        "parent": [
+          "HSV TK polyA region"
+        ],
+        "note": [
+          "The first of two AATAAA. Without it no mRNA was polyadenylated in the normal region; replacing the second had no effect (Zhang et al. 1986)."
+        ],
+        "db_xref": [
+          "SO:0000551"
+        ],
+        "regulatory_class": [
+          "polyA_signal_sequence"
+        ],
+        "citation": [
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank U55762 (pEGFP-N1; Kitts 1996) 3598..3869, identical over 272 bp; also U19276 (pGFP-1, 1995) 3011..3282. The virus record V00470 1425..1697 has one G more; L19899 differs at one base."
+  },
+  "functional_claims": [
+    {
+      "id": "minimal",
+      "type": "sequence_feature",
+      "label": "Processing at the normal site stayed efficient when everything more than 44 or 46 bp behind the first AATAAA was removed.",
+      "value": {
+        "downstream_bp": "44-46"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3018551",
+        "doi": "10.1128/mcb.5.8.2104-2113.1985",
+        "quote": "Efficient processing and polyadenylation at the normal site still occurred when all sequences more than 44 or 46 base pairs (bp) downstream from the first AATAAA were removed",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how much of the region is needed",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}
