@@ -181,7 +181,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         if len(big) == 1:
             title = f"A piece of {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}, "
-                    f"{_pct(total)} of it. The rest is not on this plasmid.")
+                    f"{_pct(total)} of it." + ("" if _rest_is_here(rec, seqs.get(slug), a, b) else " The rest is not on this plasmid."))
             if slug in whole_slugs:
                 title = f"An extra piece of {name}"
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
@@ -803,6 +803,27 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             if raw in map(str, g.qualifiers.get("parent", [])):
                 g.qualifiers["parent"] = [label]
     return out
+
+
+def _rest_is_here(rec, part, a: int, b: int) -> bool:
+    """A good part of what a piece lacks can be read elsewhere, as DNA or as protein: then
+    the page does not say that it is missing."""
+    if not part or not any(part):
+        return True                     # not known: say nothing
+    dna, prot = str(part[0]).upper(), (part[1] or "").rstrip("*")
+    ring = str(rec.seq).upper()
+    ring += ring[:30] if rec.annotations.get("topology") == "circular" else ""
+    both = ring + "N" + ring[::-1].translate(str.maketrans("ACGT", "TGCA"))
+    def share(whole, rest, k, text):
+        words = [whole[i:i + k] for i in rest if i >= 0 and i + k <= len(whole)]
+        return sum(w in text for w in words) / len(words) if words else 0
+    out = lambda size, k, lo, hi: [i for i in range(0, size - k + 1, 3) if i + k <= lo or i >= hi]
+    if dna and share(dna, out(len(dna), 15, a - 1, b), 15, both) > 0.2:
+        return True
+    if prot and (not dna or len(prot) * 3 >= len(dna) - 6):
+        read = "*".join(str((rec.seq[:0] + both[k:len(both) - (len(both) - k) % 3]).translate()) for k in range(3))
+        return share(prot, out(len(prot), 7, (a - 1) // 3, b // 3), 7, read) > 0.2
+    return False
 
 
 def _stops_after(f, rec) -> bool:

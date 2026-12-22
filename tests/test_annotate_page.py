@@ -919,3 +919,13 @@ def test_histidines_inside_a_natural_protein_are_no_tag(page):
     assert "6xHis" not in {p["slug"] for p in r["parts"]}
     r = _annotate(page, _filler(300, 233) + _coded("M" + "H" * 9 + prot[1:].replace("H", "")) + "TAA" + _filler(300, 234))
     assert "6xHis" in {p["slug"] for p in r["parts"]}
+
+
+@engine
+def test_the_rest_is_called_missing_only_after_a_look(page):
+    text = lambda s: " ".join(f["text"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece")
+    t7 = "ATG" + _coded(_changed("T7_RNAP")[1:])
+    assert "The rest is not on this plasmid" in text(_filler(300, 241) + t7[:540] + "TAA" + _filler(300, 242))
+    dna = _part("WPRE")
+    assert "The rest is not on this plasmid" in text(_filler(300, 243) + dna[:300] + _filler(300, 244))
+    assert "The rest is not" not in text(_filler(300, 243) + dna[:300] + _filler(300, 244) + dna[330:] + _filler(80, 245))
