@@ -810,7 +810,7 @@ def _rest_is_here(rec, part, a: int, b: int) -> bool:
     the page does not say that it is missing."""
     if not part or not any(part):
         return True                     # not known: say nothing
-    dna, prot = str(part[0]).upper(), (part[1] or "").rstrip("*")
+    dna, prot = str(part[0]).partition("|")[0].upper(), (part[1] or "").rstrip("*")
     ring = str(rec.seq).upper()
     ring += ring[:30] if rec.annotations.get("topology") == "circular" else ""
     both = ring + "N" + ring[::-1].translate(str.maketrans("ACGT", "TGCA"))
