@@ -424,6 +424,12 @@ def _filler(n, seed):
     return "".join(r.choice("ACGT") for _ in range(n))
 
 
+def _protein(n, seed):
+    import random
+    r = random.Random(seed)
+    return "".join(r.choice("ADEFGHIKLNPQRSTVWY") for _ in range(n))
+
+
 @engine
 def test_a_guide_or_its_empty_cloning_site_is_shown(page):
     front, back = _filler(300, 1) + _part("hU6"), _part("sgRNA_scaffold") + _filler(300, 2)
@@ -1460,7 +1466,7 @@ def test_the_last_third_of_a_fluorescent_protein_behind_a_linker_is_bifc(page):
 
 @engine
 def test_a_his_tag_behind_an_open_leader_stays(page):
-    s = _filler(300, 901) + "ATG" + _coded("ADEKLVQWNTRSGIPF" * 3) + "ATGCATCATCATCATCATCAC" + _coded("GSTM" + "ADEKLVQWNTRSGIPF" * 20) + "TAA" + _filler(300, 902)
+    s = _filler(300, 901) + "ATG" + _coded("ADEKLVQWNTRSGIPF" * 3)[:-3] + "ATGCATCATCATCATCATCAC" + _coded("GSTM" + "ADEKLVQWNTRSGIPF" * 20) + "TAA" + _filler(300, 902)
     assert any(f["label"].startswith("6xHis") for f in _annotate(page, s)["molecule"]["features"])
 
 
@@ -1478,3 +1484,39 @@ def test_a_circularly_permuted_gfp_is_not_another_form_of_it(page):
     assert not any("form of" in f["title"] for f in r["insights"]["findings"])
     assert any(f["title"].startswith("A circularly permuted") for f in r["insights"]["findings"])
     assert not any("another form" in f["label"] for f in r["molecule"]["features"])
+
+
+@engine
+def test_an_open_frame_before_a_gene_is_no_fusion(page):
+    s = _filler(300, 941) + "ATG" + _coded(_protein(400, 7) + _changed("EGFP")) + _filler(900, 942)
+    r = _annotate(page, s)
+    gap = next(g for g in r["insights"]["unexplained"] if g["into"])
+    assert gap["opens"] and any(f["kind"] == "open_before" for f in r["insights"]["findings"])
+    r = _annotate(page, s.replace(_coded(_changed("EGFP")), _coded(_changed("EGFP")[1:])))        # no start codon of its own
+    assert not any(f["kind"] == "open_before" for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_second_his_tag_behind_the_stop_is_not_told_of_a_tagged_protein(page):
+    h = "CATCATCATCATCATCAC"
+    s = _filler(300, 951) + "ATG" + h + _coded(_changed("EGFP")) + "TAAGCTTGCA" + h + "TGA" + _filler(900, 952)
+    assert not any(f["kind"] == "unfused" for f in _annotate(page, s)["insights"]["findings"])
+
+
+@engine
+def test_the_shared_end_of_a_small_part_gets_no_name(page):
+    r = _annotate(page, _filler(600, 961) + _part("RiboJ54")[-24:] + _filler(600, 962))
+    assert not any("RiboJ" in f["label"] for f in r["molecule"]["features"])
+
+
+@engine
+def test_a_circle_without_an_origin_says_so(page):
+    told = lambda s: any(f["kind"] == "no_origin" for f in _annotate(page, s)["insights"]["findings"])
+    assert told(_filler(2500, 971)) and not told(_filler(1500, 972) + _part("p15A"))
+
+
+@engine
+def test_a_tag_or_a_gene_of_the_file_before_the_protein_makes_a_fusion(page):
+    s = _filler(300, 941) + "ATG" + "GATTACAAGGATGACGACGATAAG" + _coded(_protein(400, 7) + _changed("EGFP")) + _filler(900, 942)
+    r = _annotate(page, s)
+    assert not any(f["kind"] == "open_before" for f in r["insights"]["findings"])
