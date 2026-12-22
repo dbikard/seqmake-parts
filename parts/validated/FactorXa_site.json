@@ -116,20 +116,17 @@
     {
       "id": "recognition_specificity",
       "type": "recognition_specificity",
-      "label": "IEGR is a Factor Xa P4-P1 recognition site; the protease cleaves on the C-terminal side of the P1 Arg (after the terminal R)",
+      "label": "Factor Xa recognises IEGR and cuts after the arginine",
       "value": {
-        "protease": "Factor Xa (coagulation factor Xa, EC 3.4.21.6)",
+        "protease": "Factor Xa",
         "recognition_motif": "Ile-Glu-Gly-Arg (IEGR)",
-        "positions": "P4-P3-P2-P1",
-        "cleavage_position": "after P1 Arg (IEGR|X)",
-        "preferred_consensus": "Ile-Glu/Asp-Gly-Arg (IEGR / IDGR)"
+        "cleavage_position": "after the Arg (IEGR|X)"
       },
       "source": {
-        "pmid": "18296445",
-        "doi": "10.1074/jbc.M708843200",
-        "quote": "The active site of fXa recognizes substrate sequences (P4–P3–P2–P1): IEGR and IDGR in prothrombin; PQGR in factor VII; and EKGR in the autolysis loop of fXa",
+        "pmid": "6330564",
+        "quote": "We then cleaved the hybrid specifically at the single arginine, using blood coagulation factor Xa and thus liberated the authentic beta-globin chain. As factor Xa is specific for the tetrapeptide Ile-Glu-Gly-Arg",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -143,12 +140,12 @@
       "usefulness": "high",
       "usefulness_rationale": "cut position",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "function",
       "type": "tag_removal",
-      "label": "Engineered into a fusion-protein linker, IEGR allows site-specific proteolytic release of the passenger from its tag by Factor Xa",
+      "label": "IEGR inserted between a lambda cII protein fragment and human beta-globin let factor Xa release authentic beta-globin from the hybrid protein made in E. coli",
       "value": {
         "function": "site_specific_protease_cleavage_site",
         "use": "tag_removal_from_fusion_protein",
@@ -158,9 +155,9 @@
       "source": {
         "pmid": "6330564",
         "doi": "10.1038/309810a0",
-        "quote": "We then cleaved the hybrid specifically at the single arginine, using blood coagulation factor Xa and thus liberated the authentic beta-globin chain.",
+        "quote": "we have inserted the sequence Ile-Glu-Gly-Arg between the 31 amino-terminal residues of lambda cII protein and Val 1 of human beta-globin, and produced this hybrid in high yield in E. coli. We then cleaved the hybrid specifically at the single arginine, using blood coagulation factor Xa and thus liberated the authentic beta-globin chain.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -179,18 +176,18 @@
     {
       "id": "natural_origin",
       "type": "origin",
-      "label": "IEGR is the natural P4-P1 sequence preceding a Factor Xa cleavage site in human prothrombin",
+      "label": "In prothrombin, IEGR ends at R271, one of the two residues cut by prothrombinase (factor Xa with cofactor Va) to make thrombin",
       "value": {
-        "origin_protein": "human prothrombin (UniProt P00734, THRB_HUMAN)",
-        "context": "Factor Xa cleavage site at Arg; the natural flanking context is DEDSDRAIEGRTATS",
-        "note": "Prothrombin is physiologically activated by Factor Xa; the IEGR/IDGR motifs at its activation cleavage sites are the biological template for the engineered tag"
+        "origin_protein": "human prothrombin (UniProt P00734)",
+        "residues": "311-314 of the precursor",
+        "cleavage_residue": "R271 (mature numbering)"
       },
       "source": {
         "pmid": "34265300",
         "doi": "10.1016/j.jbc.2021.100955",
-        "quote": "In this study, we engineered constructs where the sequences 261 DEDSDRAIEGRTATSEYQT 279 and 310 RELLESYIDGRIVEGSDAE 328 were swapped between the R271 and R320 sites.",
+        "quote": "Activation of prothrombin requires cleavage at two residues, R271 and R320 ... the sequences 261DEDSDRAIEGRTATSEYQT279 and 310RELLESYIDGRIVEGSDAE328 were swapped between the R271 and R320 sites.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -204,7 +201,7 @@
       "usefulness": "low",
       "usefulness_rationale": "history of the motif",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "context_dependence__v2",
@@ -227,13 +224,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "a failure mode to check for",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

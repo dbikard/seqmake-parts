@@ -102,20 +102,18 @@
     {
       "id": "affinity_purification",
       "type": "affinity_matrix",
-      "label": "Binds glutathione resin for one-step affinity purification of fusion proteins",
+      "label": "GST fusion proteins are captured on immobilised glutathione and eluted under mild, non-denaturing conditions with reduced glutathione",
       "value": {
         "function": "affinity_purification",
         "ligand": "glutathione",
-        "matrix": "glutathione-agarose",
-        "elution": "reduced glutathione",
-        "organism": "Schistosoma japonicum"
+        "matrix": "immobilised glutathione",
+        "elution": "reduced glutathione"
       },
       "source": {
-        "pmid": "3047011",
-        "doi": "10.1016/0378-1119(88)90005-4",
-        "quote": "can be purified from crude bacterial lysates under non-denaturing conditions by affinity chromatography on immobilised glutathione.",
+        "pmid": "20978970",
+        "quote": "The fusion protein is captured by immobilized glutathione and impurities are washed away. The fusion protein then is eluted under mild, non-denaturing conditions using reduced glutathione.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -123,8 +121,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "names the resin",
@@ -135,18 +133,13 @@
     {
       "id": "protease_removal",
       "type": "tag_removal",
-      "label": "Tag removed by thrombin or factor Xa cleavage at linker sites engineered into pGEX vectors",
+      "label": "GST can be cut off through a protease site placed between GST and the target protein; this part has no such site",
       "value": {
-        "proteases": [
-          "thrombin",
-          "factor Xa"
-        ],
-        "note": "Cleavage sites are in the linker, not within GST itself; separate catalog parts thrombin_site and enterokinase_site encode the recognition sequences"
+        "site_location": "between GST and the target protein, not in GST"
       },
       "source": {
-        "pmid": "3047011",
-        "doi": "10.1016/0378-1119(88)90005-4",
-        "quote": "The vectors have been engineered so that the GST carrier can be cleaved from fusion proteins by digestion with site-specific proteases such as thrombin or blood coagulation factor Xa",
+        "pmid": "20978970",
+        "quote": "the removal of the GST affinity tag is accomplished by using a site-specific protease recognition sequence located between the GST moiety and the target protein.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -167,7 +160,7 @@
     {
       "id": "oligomeric_state__v2",
       "type": "biophysics",
-      "label": "Homodimer that unfolds in two states, from folded dimer to unfolded monomer, with deltaG(H2O) 26.0 +/- 1.7 kcal/mol from urea unfolding",
+      "label": "GST is a homodimer; its urea unfolding is a two-state process from folded dimer to unfolded monomer, with ΔG(H2O) = 26.0 ± 1.7 kcal/mol",
       "value": {
         "oligomeric_state": "homodimer",
         "unfolding_model": "two-state",
@@ -178,7 +171,7 @@
       "source": {
         "pmid": "9041642",
         "doi": "10.1002/pro.5560060216",
-        "quote": "The stability of the protein was found to be dependent on its concentration, with a delta G degree (H2O) = 26.0 +/- 1.7 kcal/mol.",
+        "quote": "The unfolding data indicate the absence of thermodynamically stable intermediates and that the unfolding/refolding transition is a two-state process involving folded native dimer and unfolded monomer. The stability of the protein was found to be dependent on its concentration, with a delta G degree (H2O) = 26.0 +/- 1.7 kcal/mol.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -188,19 +181,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "dimerisation affects fusions",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "solubility_partner__v2",
       "type": "solubility",
-      "label": "GST can act as a chaperone that helps folding, and the fusion protein is often soluble, but which fusions stay soluble is unpredictable.",
+      "label": "GST fusion proteins are often soluble, but which ones will be is unpredictable",
       "value": {
         "effect": "often soluble fusions",
         "caveat": "unpredictable; larger proteins with complex folding tend to accumulate in inclusion bodies"
@@ -208,9 +200,9 @@
       "source": {
         "pmid": "20978970",
         "doi": "10.1007/978-1-60761-913-0_14",
-        "quote": "The use of GST as a fusion tag is desirable because it can act as a chaperone to facilitate protein folding, and frequently the fusion protein can be expressed as a soluble protein rather than in inclusion bodies.",
+        "quote": "frequently the fusion protein can be expressed as a soluble protein rather than in inclusion bodies. ... it is unpredictable which fusion proteins will remain soluble and which will accumulate in occlusion bodies.",
         "quote_source": "primary",
-        "section": "introduction"
+        "section": "abstract; full text"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -218,13 +210,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "whether the tag helps solubility",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     }
   ],

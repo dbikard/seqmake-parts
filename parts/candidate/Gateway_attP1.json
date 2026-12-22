@@ -105,49 +105,18 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "Gateway attP1 is the donor-vector attachment site for in vitro lambda-integrase (Int + IHF) site-specific recombination; the BP reaction recombines attB1 with attP1 to give attL1 + attR1, capturing an attB1-flanked DNA into the donor backbone as an entry clone.",
-      "value": {
-        "recombinase": "lambda Int (tyrosine recombinase)",
-        "host_factor": "IHF",
-        "reaction": "attB1 x attP1 -> attL1 + attR1",
-        "reaction_name": "BP"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "11076863",
-        "doi": "10.1101/gr.143000",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
-      "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "tells the user which partner site and reaction the part needs",
-      "last_checked": "2026-12-22",
-      "comment": "Full text of the cited paper was not reachable (publisher refused, no text in PMC XML); the claim carries no quote, only a catalog-doc marker.",
-      "source_read": "abstract"
-    },
-    {
       "id": "specificity",
       "type": "recognition_specificity",
-      "label": "The attP1 central 7 bp overlap (specificity 1) recombines only with the cognate attB1; this engineered orthogonality between specificity-1 and specificity-2 sites enforces directional, ordered Gateway cloning.",
+      "label": "Seven nucleotides of attP1 confer its recombination specificity.",
       "value": {
-        "specificity": "1",
-        "overlap": "GTACAAA"
+        "specificity": "1"
       },
       "ontology": {},
       "source": {
-        "pmid": "11076863",
-        "doi": "10.1101/gr.143000",
-        "quote_source": "catalog-doc"
+        "pmid": "17878951",
+        "quote": "point mutations were introduced into the 7 nucleotides of the attP1 and attP2 recombination sites of pDONR-221 that confer the specificity of the recombination (Fig. 4B)",
+        "quote_source": "primary",
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -155,55 +124,28 @@
         "agent": "add-part"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "cognate pairing decides which sites can be combined",
       "last_checked": "2026-12-22",
       "comment": "Full text of the cited paper was not reachable (publisher refused, no text in PMC XML); the claim carries no quote, only a catalog-doc marker.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "derivation",
-      "type": "mechanism",
-      "label": "Gateway att sites are engineered derivatives of the bacteriophage lambda att/Int system; attP1 retains the lambda attP arm-type Int sites and IHF sites flanking the common core, with the central overlap altered to set specificity.",
-      "value": {
-        "parent_system": "bacteriophage lambda att/Int"
-      },
-      "ontology": {},
-      "source": {
-        "quote_source": "primary",
-        "pmid": "11076863",
-        "quote": "The attP sites in pDONR203 correspond to λ coordinates 27586 through 27818."
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
-      "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "historical derivation",
-      "last_checked": "2026-12-22",
-      "comment": "The replacement text read here does not list the individual arm-type Int and IHF sites; those rest on lambda papers.",
-      "source_read": "none"
+      "source_read": "full_text"
     },
     {
       "id": "application",
       "type": "application",
-      "label": "Used as the donor (pDONR) site in Gateway cloning: a gene amplified with attB primer tails is captured by BP recombination into a pDONR vector (which carries attP1 and attP2) to make a reusable entry clone.",
+      "label": "Donor vectors carry attP1 and attP2; a PCR product flanked by attB1 and attB2 recombines with them to give an entry clone with the insert between attL1 and attL2.",
       "value": {
         "role": "donor-vector (pDONR) site"
       },
       "ontology": {},
       "source": {
-        "pmid": "11076863",
-        "doi": "10.1101/gr.143000",
-        "quote_source": "catalog-doc"
+        "pmid": "18424799",
+        "quote": "In the BP reaction, the PCR product (or cloned gene) is flanked by the site-specific recombination sites attB1 and attB2, which recombine with the attP1 and attP2 sites in the donor vector. This recombination is mediated by an enzyme mixture consisting of Int and IHF proteins. The resultant product is an entry vector containing the cloned sequence flanked by new recombination sites attL1 and attL2.",
+        "quote_source": "primary",
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -211,14 +153,14 @@
         "agent": "add-part"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "states how the site is placed in a primer or vector",
       "last_checked": "2026-12-22",
       "comment": "Full text of the cited paper was not reachable (publisher refused, no text in PMC XML); the claim carries no quote, only a catalog-doc marker.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     }
   ]
 }

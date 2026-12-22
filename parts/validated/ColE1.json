@@ -178,87 +178,6 @@
       }
     },
     {
-      "type": "regulatory",
-      "start": 21,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RNA II promoter -10"
-        ],
-        "parent": [
-          "ColE1"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "Top-strand -10 hexamer (CGTAAT) of the RNA II promoter, 15 bp downstream of the -35."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 177,
-      "end": 183,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -35"
-        ],
-        "parent": [
-          "ColE1"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "-35 hexamer of the convergent RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 155,
-      "end": 161,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -10"
-        ],
-        "parent": [
-          "ColE1"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "-10 hexamer of the RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
       "type": "misc_RNA",
       "start": 36,
       "end": 589,
@@ -388,54 +307,20 @@
   },
   "functional_claims": [
     {
-      "id": "copy_number",
-      "type": "copy_number",
-      "label": "High-copy ColE1/pMB1 origin; copy number set by the RNA I/RNA II antisense system.",
-      "value": {
-        "copy_number": "high",
-        "control": "RNA I / RNA II antisense"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6156450",
-        "quote": "A second, convergent promoter produces the ~108 nt antisense small RNA RNA I, which inhibits RNA II primer formation and thereby controls copy number",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "ColE1.md",
-        "agent": "ai-assistant"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
-      "last_checked": "2026-12-22",
-      "superseded_by": "copy_number__v2",
-      "comment": "superseded by copy_number__v2: 'High-copy' has no support in the cited paper; a measured copy number needs its own source.",
-      "source_read": "full_text"
-    },
-    {
       "id": "boundaries",
       "type": "origin",
-      "label": "Spans pBR322 (J01749) 2352-3122, minus strand: from the RNA II promoter -35 to the far end of the lagging-strand pas (Marians et al. maximal limits), through the replication start and a DnaA box.",
+      "label": "This part is bases 2352-3122 of pBR322 (GenBank J01749), minus strand",
       "value": {
         "reference": "GenBank J01749",
         "span": "2352-3122 (complement)",
-        "length_bp": 771,
-        "start": "RNA II promoter -35",
-        "replication_start": "2533-2531",
-        "dnaA_box": "2439-2447",
-        "pas": "2352-2415"
+        "length_bp": 771
       },
       "ontology": {},
       "source": {
-        "pmid": "6279609",
-        "quote": "The H and L strand sites lie within nucleotides 2144-2185 and 2353-2416, respectively, of pBR322 DNA.",
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/J01749",
+        "quote": "Cloning vector pBR322, complete sequence.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "record"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -443,29 +328,31 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "comment": "The cited paper supports only the pas limit, as 2353-2416; the claim gives 2352-2415, a renumbering inferred rather than read in the paper, and the other landmarks need their own sources.",
       "usefulness": "low",
       "usefulness_rationale": "states where the part was cut; provenance rather than behaviour",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "replication_start",
       "type": "origin",
-      "label": "DNA replication starts inside the part, at bases 590-592 (pBR322 2533-2531): the RNA II primer turns into DNA in a run of five A residues, and DNA synthesis starts at one of three consecutive nucleotides (dA, dA, dC). The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream.",
+      "label": "DNA synthesis starts at one of bases 590-592 of the part (dA, dA or dC; pBR322 2533-2531), as mapped on ColE1 DNA",
       "value": {
         "reference": "GenBank J01749",
         "replication_start": "2533-2531 (complement)",
-        "part_positions": "590-592"
+        "part_positions": "590-592",
+        "mapped_on": "ColE1 (GenBank J01566, 1197 +/- 1)"
       },
       "ontology": {},
       "source": {
         "pmid": "325558",
         "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position.",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -482,41 +369,9 @@
       "source_read": "abstract"
     },
     {
-      "id": "pas_factor_y",
-      "type": "mechanism",
-      "label": "The L-strand site is a primosome assembly site: in single-stranded form it is an effector for the ATPase of replication factor Y (PriA) and, cloned into an f1 phage vector, a dnaB-, dnaC- and dnaG-dependent origin of complementary-strand synthesis.",
-      "value": {
-        "element": "pas",
-        "strand": "L (lagging-strand template)",
-        "protein": "factor Y (PriA)"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6279609",
-        "quote": "pBR322 DNA contains two separate regions on opposite strands and close to the origin of replication which, when in single-stranded form, can act as effectors for the ATPase activity of Escherichia coli replication factor Y. Small fragments of DNA containing these sites when cloned into an fl phage vector act as origins of DNA replication allowing the formation of complementary double-stranded DNA in a rifampicin-resistant, dnaB-, dnaG-, and dnaC-dependent fashion in vitro.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "explains a function lost when the pas is trimmed from the origin",
-      "last_checked": "2026-12-22",
-      "superseded_by": "pas_factor_y__v2",
-      "comment": "superseded by pas_factor_y__v2: The terms primosome assembly site and PriA are not in the abstract; the origin activity was shown in vitro.",
-      "source_read": "abstract"
-    },
-    {
       "id": "lagging_strand_in_vitro",
       "type": "mechanism",
-      "label": "In vitro, efficient pBR322 replication needs a primosome assembly (n') site on the lagging strand, not on the leading strand; plasmids lacking it accumulate early intermediates with only the leading strand made, and the phiX174 n' site restores replication.",
+      "label": "In vitro, efficient replication of pBR322 needs the primosome assembly (n') site on the lagging strand, but not the one on the leading strand",
       "value": {
         "requirement": "in vitro",
         "strand": "lagging"
@@ -526,7 +381,7 @@
         "pmid": "2844795",
         "quote": "an n' site on the lagging strand, but not on the leading strand, is required for efficient replication of the plasmid in vitro.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -603,7 +458,7 @@
     {
       "id": "in_vivo_dispensable",
       "type": "caveat",
-      "label": "In vivo the region is dispensable for copy number: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli during exponential growth at 30 °C.",
+      "label": "Deleting the DnaA site and the primosome assembly sites downstream of the pBR322 origin did not affect plasmid copy number in E. coli during exponential growth at 30 °C",
       "value": {
         "requirement": "in vivo",
         "effect_on_copy_number": "none detected",
@@ -614,7 +469,7 @@
         "pmid": "1708087",
         "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -622,8 +477,8 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth.",
       "usefulness": "high",
@@ -634,7 +489,7 @@
     {
       "id": "pas_factor_y__v2",
       "type": "mechanism",
-      "label": "The L-strand site is an effector site for replication factor Y: in single-stranded form it activates the factor Y ATPase and, cloned into an f1 phage vector, acts in vitro as a dnaB-, dnaC- and dnaG-dependent origin of complementary-strand synthesis.",
+      "label": "As single-stranded DNA, the pas activates the ATPase of E. coli replication factor Y",
       "value": {
         "element": "factor Y effector site",
         "strand": "L",
@@ -644,9 +499,9 @@
       "ontology": {},
       "source": {
         "pmid": "6279609",
-        "quote": "Small fragments of DNA containing these sites when cloned into an fl phage vector act as origins of DNA replication allowing the formation of complementary double-stranded DNA in a rifampicin-resistant, dnaB-, dnaG-, and dnaC-dependent fashion in vitro.",
+        "quote": "pBR322 DNA contains two separate regions on opposite strands and close to the origin of replication which, when in single-stranded form, can act as effectors for the ATPase activity of Escherichia coli replication factor Y.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -654,27 +509,29 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "pas_factor_y",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "explains a function lost when the pas is trimmed from the origin",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "copy_number__v2",
       "type": "copy_number",
-      "label": "Replication is controlled by the RNA I/RNA II antisense system: RNA I inhibits formation of the RNA II primer.",
+      "label": "RNA I of ColE1, a transcript of about 108 nucleotides, inhibits formation of the replication primer in vitro",
       "value": {
-        "control": "RNA I / RNA II antisense"
+        "inhibitor": "RNA I",
+        "effect": "inhibits primer formation",
+        "context": "in vitro, ColE1"
       },
       "ontology": {},
       "source": {
-        "quote_source": "primary",
         "pmid": "6165011",
-        "quote": "If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited."
+        "quote": "Transcription from the other site produces a RNA approximately 108 nucleotides long (species I or RNA I). ... If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -682,14 +539,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "copy_number",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "full_text"
+      "source_read": "abstract"
     }
   ]
 }

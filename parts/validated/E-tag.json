@@ -74,7 +74,6 @@
         "synonym": [
           "E-tag",
           "E tag",
-          "anti-E tag",
           "GAPVPYPDPLEPR",
           "E epitope tag"
         ],
@@ -108,75 +107,6 @@
   },
   "functional_claims": [
     {
-      "id": "epitope_detection",
-      "type": "antibody_recognition",
-      "label": "Detection/affinity epitope recognized by anti-E-tag monoclonal antibody",
-      "value": {
-        "function": "epitope_tag",
-        "applications": [
-          "western_blot",
-          "affinity_purification",
-          "phage_display_tracking",
-          "ELISA"
-        ],
-        "vector": "pCANTAB 5E",
-        "fusion_position": "C-terminal",
-        "host_range": "Escherichia coli expression and M13 phage display"
-      },
-      "source": {
-        "pmid": "11849927",
-        "doi": "10.1016/s0956-5663(01)00292-5",
-        "quote": "purification of recombinant proteins via the carboxyl-terminal E-tag (Malone, 1994)",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the antibody the tag needs",
-      "last_checked": "2026-12-22",
-      "superseded_by": "epitope_detection__v2",
-      "comment": "superseded by epitope_detection__v2: Western blot, ELISA, tracking of phage display, the C-terminal position and \"monoclonal\" are not in the abstract; the full text is paywalled.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "scfv_linker_stability",
-      "type": "application",
-      "label": "E-tag also serves a structural/linker role with favorable stability in scFv constructs",
-      "value": {
-        "role": "linker_and_detection",
-        "context": "single-chain variable fragment (scFv) antibodies",
-        "evidence": "molecular dynamics simulation indicating favorable stability as an scFv linker"
-      },
-      "source": {
-        "pmid": "27113782",
-        "doi": "10.1016/j.jtbi.2016.04.016",
-        "quote": "In silico analysis of three different tag polypeptides with dual roles in scFv antibodies",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "possible use as linker and tag in one",
-      "last_checked": "2026-12-22",
-      "superseded_by": "scfv_linker_stability__v2",
-      "comment": "superseded by scfv_linker_stability__v2: No protein was made or tested according to the abstract.",
-      "source_read": "abstract"
-    },
-    {
       "id": "anti_e_tag_antibody_cost_limitation",
       "type": "caveat",
       "label": "Large-scale production of scFv fragments from pCANTAB 5E is restricted by the cost of the anti-E-tag antibody and of the inducer IPTG",
@@ -196,8 +126,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "a reason to choose another purification tag",
@@ -225,43 +155,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "epitope_detection",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "the antibody the tag needs",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "abstract"
-    },
-    {
-      "id": "scfv_linker_stability__v2",
-      "type": "application",
-      "label": "In molecular dynamics simulations only, an scFv model with E-tag as the VH-VL linker was more stable than models with a His-tag or c-Myc linker; not tested experimentally in this study.",
-      "value": {
-        "role": "linker_and_detection",
-        "context": "scFv antibodies",
-        "evidence": "molecular dynamics simulation"
-      },
-      "source": {
-        "pmid": "27113782",
-        "doi": "10.1016/j.jtbi.2016.04.016",
-        "quote": "Based on MD simulation analysis, the model containing E-tag sequence as a linker indicated more stability compared to other molecules.",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "scfv_linker_stability",
-      "usefulness": "medium",
-      "usefulness_rationale": "possible use as linker and tag in one",
-      "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

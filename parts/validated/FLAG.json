@@ -130,7 +130,7 @@
     {
       "id": "function",
       "type": "application",
-      "label": "FLAG is an engineered hydrophilic 8-aa epitope/affinity tag for detection and purification of recombinant proteins",
+      "label": "FLAG is a small hydrophilic peptide used to help detect and purify recombinant proteins; in 1988 it was described at the N-terminus of lymphokines made in yeast or E. coli",
       "value": {
         "function": "epitope_affinity_tag",
         "design": "engineered_synthetic_peptide",
@@ -141,7 +141,7 @@
         "doi": "10.1038/nbt1088-1204",
         "quote": "A small hydrophilic peptide of eight amino acids (AspTyrLysAspAspAspAspLys) was engineered onto the N-terminus of a variety of recombinant lymphokines for the purpose of aiding in their detection and purification from yeast supernatants or E. coli extracts.",
         "quote_source": "primary",
-        "section": "title"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -158,62 +158,19 @@
       "source_read": "abstract"
     },
     {
-      "id": "enterokinase_cleavage",
-      "type": "tag_removal",
-      "label": "The C-terminal DDDDK of FLAG is an enterokinase (enteropeptidase) recognition site, allowing proteolytic removal of an N-terminal FLAG tag",
-      "value": {
-        "protease": "enterokinase",
-        "recognition_motif": "DDDDK",
-        "cleaves_after": "K",
-        "use": "tag_removal"
-      },
-      "source": {
-        "pmid": "11694294",
-        "doi": "10.1016/s0165-022x(01)00213-5",
-        "quote": "enterokinase cleavage",
-        "quote_source": "primary",
-        "section": "tag removal"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "protease that removes the tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "enterokinase_cleavage__v2",
-      "comment": "superseded by enterokinase_cleavage__v2: The abstract does not give DDDDK as the motif, the cut after Lys, or use for removing an N-terminal tag.",
-      "source_read": "abstract"
-    },
-    {
       "id": "minimal_epitope",
       "type": "sequence_variant",
-      "label": "The motif DYKxxD contains the FLAG residues critical for binding of the anti-FLAG M2 antibody.",
+      "label": "The motif DYKxxD contains the FLAG residues critical for binding of the anti-FLAG M2 antibody",
       "value": {
-        "minimal_motif": "DYKxxD",
-        "contact_residues": [
-          "D1",
-          "Y2",
-          "K3",
-          "D4",
-          "D6"
-        ],
-        "dispensable": [
-          "D5",
-          "D7"
-        ]
+        "motif": "DYKxxD",
+        "antibody": "M2",
+        "method": "phage display peptide library"
       },
       "source": {
-        "pmid": "38852931",
-        "doi": "10.1016/j.jmb.2024.168649",
-        "quote": "Five of the eight FLAG peptide residues form direct interactions with paratope residues.",
+        "pmid": "23807489",
+        "quote": "the motif DYKxxD encompasses the critical amino acid residues responsible for the binding of FLAG peptide to this antibody.",
         "quote_source": "primary",
-        "figure": "co-crystal structure analysis (PDB 8RMO)"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -221,8 +178,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "tells the user which residues can be changed without losing M2 binding",
@@ -264,13 +221,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "which antibody and which elution to use",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
@@ -293,35 +249,33 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "enterokinase_cleavage",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "protease that removes the tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "sulfation_caveat__v2",
       "type": "post_translational",
-      "label": "On misfolded GPI-anchored proteins at the cell surface, tyrosine sulfation (TPST2, dependent on SLC35B2) reduces detection of FLAG by anti-FLAG M2 and a polyclonal antibody; FLAG on wild-type CD55 was not affected, and another monoclonal antibody was insensitive",
+      "label": "On a misfolded cell-surface protein (CD55 C81A), M2 detected FLAG less well, probably because the tag is sulfated; detection on wild-type CD55 was not affected",
       "value": {
         "modification": "tyrosine sulfation (inferred)",
-        "residue": "Y2",
         "enzymes": [
           "TPST2",
           "SLC35B2"
         ],
-        "effect": "reduced antibody recognition",
-        "context": "misfolded GPI-anchored proteins in the secretory pathway"
+        "effect": "reduced detection by M2",
+        "context": "misfolded CD55 (C81A) in HEK293 cells"
       },
       "source": {
         "pmid": "33951064",
         "doi": "10.1371/journal.pone.0250805",
-        "quote": "These results suggest that a FLAG tag on the misfolded protein would be sulfated, causing a reduced detection by the M2 anti-FLAG antibody.",
+        "quote": "These results suggest that a FLAG tag on the misfolded protein would be sulfated, causing a reduced detection by the M2 anti-FLAG antibody. ... Interestingly, FLAG detection was not affected in EGFP-FLAG-CD55 (WT) cells",
         "quote_source": "primary",
-        "section": "title"
+        "section": "abstract; discussion"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -329,13 +283,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "a failure mode for tagged secreted and membrane proteins",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     }
   ]

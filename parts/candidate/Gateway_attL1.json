@@ -102,7 +102,7 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "Gateway attL1 is an entry-clone attachment site for in vitro lambda-integrase site-specific recombination: it is made by the BP reaction (attB1 x attP1 -> attL1 + attR1), and the LR reaction (lambda Int + IHF + Xis) recombines it with attR1 to give attB1 + attP1, transferring the insert into a destination vector.",
+      "label": "In the LR reaction, Int, IHF and Xis recombine attL1 of an entry clone with attR1 of a destination vector, leaving attB1 beside the insert.",
       "value": {
         "recombinase": "lambda Int (tyrosine recombinase)",
         "host_factor": "IHF",
@@ -112,9 +112,10 @@
       },
       "ontology": {},
       "source": {
-        "pmid": "11076863",
-        "doi": "10.1101/gr.143000",
-        "quote_source": "catalog-doc"
+        "pmid": "18424799",
+        "quote": "To transfer the insert into an expression vector, the attL1 and attL2 sites recombine with the attR1 and attR2 sites, generating the newly formed recombination sites attB1 and attB2. This reaction is mediated by an enzyme mixture containing Int, IHF and Xis.",
+        "quote_source": "primary",
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -122,28 +123,28 @@
         "agent": "add-part"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "tells the user which partner site and reaction the part needs",
       "last_checked": "2026-12-22",
       "comment": "Full text of the cited paper was not reachable (publisher refused, no text in PMC XML); the claim carries no quote, only a catalog-doc marker.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "specificity",
       "type": "recognition_specificity",
-      "label": "attL1 carries the specificity-1 7 bp overlap and recombines only with the cognate attR1, so an insert flanked by attL1 and attL2 moves into a destination vector in a fixed orientation.",
+      "label": "attL1 is one of six Gateway attL variants; it recombines specifically with attR1 in the LR reaction.",
       "value": {
-        "specificity": "1",
-        "overlap": "GTACAAA"
+        "specificity": "1"
       },
       "ontology": {},
       "source": {
-        "pmid": "11076863",
-        "doi": "10.1101/gr.143000",
-        "quote_source": "catalog-doc"
+        "pmid": "31454364",
+        "quote": "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively",
+        "quote_source": "primary",
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -151,42 +152,14 @@
         "agent": "add-part"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "cognate pairing decides which sites can be combined",
       "last_checked": "2026-12-22",
       "comment": "Full text of the cited paper was not reachable (publisher refused, no text in PMC XML); the claim carries no quote, only a catalog-doc marker.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "derivation",
-      "type": "mechanism",
-      "label": "attL1 keeps the lambda attP P' arm (arm-type Int sites and the IHF H' site) next to the common core, the architecture of the lambda attL site (B-O-P') that the excisive LR reaction requires.",
-      "value": {
-        "parent_system": "bacteriophage lambda att/Int"
-      },
-      "ontology": {},
-      "source": {
-        "quote_source": "primary",
-        "pmid": "11076863",
-        "quote": "Cryptic attL, attR, and attP sites are unlikely to occur even in large genomes because of the number and arrangement of binding sites for Int, Xis, and IHF required (Landy 1989) for functionality."
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "add-part"
-      },
-      "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "mechanistic background",
-      "last_checked": "2026-12-22",
-      "comment": "The B-O-P' architecture and the IHF H' site were not verified in a source read here.",
-      "source_read": "none"
+      "source_read": "full_text"
     }
   ]
 }

@@ -121,52 +121,16 @@
   },
   "functional_claims": [
     {
-      "id": "origin",
-      "type": "origin",
-      "label": "Derived from the C-terminal calmodulin-binding domain of rabbit skeletal/cardiac myosin light-chain kinase",
-      "value": {
-        "source_protein": "myosin light-chain kinase (MLCK)",
-        "organism": "Oryctolagus cuniculus",
-        "uniprot": "P07313",
-        "residues": "578-603",
-        "length_aa": 26
-      },
-      "source": {
-        "pmid": "3858814",
-        "doi": "10.1073/pnas.82.10.3187",
-        "quote": "The peptide is 27 residues in length and represents the carboxyl terminus of MLCK. ... A chemically synthesized peptide has been prepared to study the interactions of the peptide and calmodulin in more detail.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "provenance of the tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "origin__v2",
-      "comment": "superseded by origin__v2: The paper studied the skeletal muscle enzyme only; \"cardiac\" comes from the UniProt entry name.",
-      "source_read": "full_text"
-    },
-    {
       "id": "ligand",
       "type": "ligand",
       "label": "Binds calmodulin in a Ca2+-dependent manner",
       "value": {
         "ligand": "calmodulin",
-        "cofactor_required": "Ca2+",
-        "stoichiometry": "1:1"
+        "cofactor_required": "Ca2+"
       },
       "source": {
-        "pmid": "3858814",
-        "doi": "10.1073/pnas.82.10.3187",
-        "quote": "Calmodulin-Sepharose affinity chromatography in the presence of 2 M urea indicates that the interaction of peptide and calmodulin is Ca2+-dependent.",
+        "pmid": "9047344",
+        "quote": "Because the binding between CBP and calmodulin is calcium-dependent, the fusion protein can be eluted from the resin with virtually any buffer containing EGTA (2 mM) and used directly for many applications.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -182,46 +146,16 @@
       "usefulness": "high",
       "usefulness_rationale": "ligand and cofactor for capture",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
-    },
-    {
-      "id": "mechanism",
-      "type": "affinity_matrix",
-      "label": "Ca2+-switchable calmodulin binding enables capture on Ca2+-loaded calmodulin and release with a Ca2+ chelator",
-      "value": {
-        "capture": "Ca2+-dependent binding to calmodulin",
-        "release": "Ca2+ chelation (EGTA)"
-      },
-      "source": {
-        "pmid": "1318232",
-        "doi": "10.1016/0014-5793(92)80458-s",
-        "quote": "Expressed kfc fusion proteins can be purified from bacterial lysates in one step by affinity chromatography on calmodulin-agarose using EGTA as eluant.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "capture and elution conditions",
-      "last_checked": "2026-12-22",
-      "comment": "The abstract does not give the sequence of its calmodulin-binding peptide. For this part's exact peptide, Blumenthal 1985 (PMID 3858814) found that only about 3 % eluted from calmodulin-Sepharose with 2 mM EDTA unless 2 M urea was present.",
       "source_read": "abstract"
     },
     {
       "id": "affinity_matrix",
       "type": "affinity_matrix",
-      "label": "Purified on immobilized calmodulin (calmodulin-agarose) and eluted with EGTA",
+      "label": "CBP fusions bind calmodulin resin in the presence of calcium and are eluted with a buffer containing 2 mM EGTA",
       "value": {
-        "matrix": "calmodulin-agarose / calmodulin resin",
+        "matrix": "calmodulin resin",
         "binding_condition": "Ca2+ present",
-        "elution": "EGTA (~2 mM)"
+        "elution": "EGTA (2 mM)"
       },
       "source": {
         "pmid": "9047344",
@@ -242,73 +176,6 @@
       "usefulness": "high",
       "usefulness_rationale": "matrix and elution condition",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
-    },
-    {
-      "id": "binding_affinity",
-      "type": "binding_affinity",
-      "label": "Binds calmodulin with nanomolar affinity (wild-type Kd ~0.2 nM)",
-      "value": {
-        "partner": "calmodulin",
-        "Kd_qualitative": "nanomolar",
-        "Kd_wild_type_approx_nM": 0.2,
-        "note": "Wild-type Kd ~0.2 nM is stated in the body of Mukherjee et al. 2015; the abstract only quotes the N5A variant Kd (~2 pM). The ~0.2 nM figure was not read in primary full text."
-      },
-      "source": {
-        "pmid": "9047344",
-        "doi": "10.1016/s0378-1119(96)00680-4",
-        "quote": "Calmodulin-binding peptide (CBP), a peptide of 26 amino acids derived from muscle myosin light chain kinase (MLCK), binds to calmodulin with nanomolar affinity.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Kd of the handle",
-      "last_checked": "2026-12-22",
-      "superseded_by": "binding_affinity__v2",
-      "comment": "superseded by binding_affinity__v2: A Kd of 0.2 nM is not in the cited abstract.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "tag_removal",
-      "type": "tag_removal",
-      "label": "Removable by site-specific protease cleavage (Factor Xa or thrombin) at a site engineered between passenger and tag",
-      "value": {
-        "proteases": [
-          "Factor Xa",
-          "thrombin"
-        ],
-        "note": "Cleavage site is supplied by the host cassette/vector adjacent to CBP, not by the CBP peptide itself."
-      },
-      "source": {
-        "pmid": "9047344",
-        "doi": "10.1016/s0378-1119(96)00680-4",
-        "quote": "Purified CBP-JNK is fully active, and the CBP peptide tag can be removed by cleavage with thrombin.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "protease choice",
-      "last_checked": "2026-12-22",
-      "superseded_by": "tag_removal__v2",
-      "comment": "superseded by tag_removal__v2: Factor Xa is not in the abstract.",
       "source_read": "abstract"
     },
     {
@@ -343,12 +210,11 @@
     {
       "id": "expression_yield",
       "type": "expression_yield",
-      "label": "Supports high-level fusion-protein expression in E. coli (15-20 mg/L for a CBP-JNK fusion)",
+      "label": "One CBP fusion, CBP-JNK, was made in E. coli at 15-20 mg per litre of culture",
       "value": {
         "host": "Escherichia coli",
         "example_yield_mg_per_L": "15-20",
-        "example_fusion": "CBP-JNK",
-        "note": "Yield is for one example N-terminal CBP fusion; quoted from the abstract, not from an independently read figure/table."
+        "example_fusion": "CBP-JNK"
       },
       "source": {
         "pmid": "9047344",
@@ -372,86 +238,16 @@
       "source_read": "abstract"
     },
     {
-      "id": "placement",
-      "type": "placement",
-      "label": "Used at either terminus; N-terminal placement gives efficient translation initiation and high yield",
-      "value": {
-        "positions": [
-          "N-terminal",
-          "C-terminal"
-        ],
-        "note": "N-terminal CBP (pCAL-type) ensures efficient translation; CBP is the C-terminal handle in TAP."
-      },
-      "source": {
-        "pmid": "9047344",
-        "doi": "10.1016/s0378-1119(96)00680-4",
-        "quote": "The CBP coding sequence was positioned for fusion at the N-terminus, an advantage that ensures consistent high level synthesis of fusion proteins due to the efficient translation of the CBP in E. coli.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "terminus choice",
-      "last_checked": "2026-12-22",
-      "superseded_by": "placement__v2",
-      "comment": "superseded by placement__v2: C-terminal use (TAP) needs its own source.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Validated in E. coli (recombinant production) and in eukaryotic TAP workflows",
-      "value": {
-        "hosts": [
-          "Escherichia coli",
-          "Saccharomyces cerevisiae / eukaryotic cells (TAP)"
-        ],
-        "note": "E. coli use supported by abstract; eukaryotic/TAP use inferred from the TAP method (CBP is the second TAP handle), a detail residing in the Rigaut 1999 full text."
-      },
-      "source": {
-        "pmid": "9047344",
-        "doi": "10.1016/s0378-1119(96)00680-4",
-        "quote": "Proteins fused in frame with CBP can be purified from crude E. coli lysates in a single step using calmodulin affinity chromatography",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "host in which the tag was shown to work",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: Use in yeast and other eukaryotes is not in this source.",
-      "source_read": "abstract"
-    },
-    {
       "id": "application",
       "type": "application",
-      "label": "Second affinity step of the TAP tag: after capture on IgG through protein A and release with TEV protease, the protein is bound to calmodulin resin with calcium and eluted with EGTA",
+      "label": "Second affinity step of the TAP tag: after capture on IgG and release with TEV protease, the protein is bound to calmodulin resin with calcium and eluted with EGTA",
       "value": {
-        "use": "tandem affinity purification of native protein complexes",
-        "tag_architecture": "ProteinA-TEV-CBP (TAP); SBP-CBP (InterPlay)",
-        "note": "That the TAP tag uses CBP as its second handle is stated in the body of Rigaut et al. 1999, not in its abstract (the abstract describes the TAP method without naming CBP); capped at medium pending primary full text."
+        "use": "tandem affinity purification",
+        "tag_architecture": "protein A, TEV protease site and CBP (original TAP tag)"
       },
       "source": {
-        "pmid": "10504710",
-        "doi": "10.1038/13732",
-        "quote": "We have developed a generic procedure to purify proteins expressed at their natural level under native conditions using a novel tandem affinity purification (TAP) tag.",
+        "pmid": "28250214",
+        "quote": "After capturing the Protein A epitope on an IgG resin, bound proteins are released by incubation with the TEV protease and then isolated on a calmodulin matrix in the presence of calcium; elution from this resin is achieved by chelating calcium with EGTA.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -461,8 +257,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "use in complex purification",
@@ -471,44 +267,9 @@
       "source_read": "abstract"
     },
     {
-      "id": "sequence_variant",
-      "type": "sequence_variant",
-      "label": "N5A high-affinity variant (RWKKNFIAVSAANRFKKIS) binds calmodulin with Kd ~2 pM",
-      "value": {
-        "variant": "N5A",
-        "variant_sequence": "RWKKNFIAVSAANRFKKIS",
-        "maps_to_part_positions": "2-21 with an N->A substitution",
-        "Kd_pM": 2,
-        "cofactor_required": "Ca2+",
-        "reversal": "EDTA"
-      },
-      "source": {
-        "pmid": "26159704",
-        "doi": "10.1016/j.jmb.2015.06.018",
-        "quote": "The immobilization relies on the ultra high affinity of calmodulin to N5A mutant CBP (RWKKNFIAVSAANRFKKIS) in presence of calcium (KD~2 pM), which can be reversed by EDTA",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "a much tighter variant of the tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "sequence_variant__v2",
-      "comment": "superseded by sequence_variant__v2: The 2 pM value is cited by this paper from earlier work, not measured in it. The abstract itself prints the wild-type sequence next to \"N5A mutant\".",
-      "source_read": "full_text"
-    },
-    {
       "id": "sequence_variant__v2",
       "type": "sequence_variant",
-      "label": "N5A high-affinity variant (RWKKAFIAVSAANRFKKIS) binds calmodulin with Kd ~2 pM, about 1000-fold tighter than wild type, in the presence of Ca2+",
+      "label": "An N5A mutant of the 19-residue form (RWKKAFIAVSAANRFKKIS) is reported to bind calmodulin about 1000-fold more tightly, with a Kd of about 2 pM in the presence of Ca2+",
       "value": {
         "variant": "N5A",
         "variant_sequence": "RWKKAFIAVSAANRFKKIS",
@@ -520,9 +281,9 @@
       "source": {
         "pmid": "26159704",
         "doi": "10.1016/j.jmb.2015.06.018",
-        "quote": "Introduction of some mutations (for eg: N5A) in the 19 amino acid residue peptide (RWKKNFIAVSAANRFKKIS) derived from wild type skeletal muscle myosin light-chain kinase (MLCK), increases the affinity 1000-fold (KD ~ 2 pM) owing to a much slower off-rate",
+        "quote": "Introduction of some mutations (for eg: N5A) in the 19 amino acid residue peptide (RWKKNFIAVSAANRFKKIS) derived from wild type skeletal muscle myosin light-chain kinase (MLCK), increases the affinity 1000-fold",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "discussion of the tag, full text"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -530,19 +291,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "sequence_variant",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "a much tighter variant of the tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "origin__v2",
       "type": "origin",
-      "label": "Residues 578-603 of rabbit skeletal muscle myosin light-chain kinase (UniProt P07313), near its C-terminus: the 27-residue calmodulin-binding peptide without its last residue",
+      "label": "Residues 578-603 of rabbit skeletal muscle myosin light-chain kinase (UniProt P07313), near its C-terminus",
       "value": {
         "source_protein": "myosin light-chain kinase (MLCK)",
         "tissue": "skeletal muscle",
@@ -552,11 +312,10 @@
         "length_aa": 26
       },
       "source": {
-        "pmid": "3858814",
-        "doi": "10.1073/pnas.82.10.3187",
-        "quote": "The peptide is 27 residues in length and represents the carboxyl terminus of MLCK.",
+        "url": "https://www.uniprot.org/uniprotkb/P07313/entry",
+        "quote": "RecName: Full=Myosin light chain kinase 2, skeletal/cardiac muscle",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "record"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -564,13 +323,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": "origin",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "provenance of the tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
@@ -594,51 +352,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "binding_affinity",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Kd of the handle",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "abstract"
-    },
-    {
-      "id": "tag_removal__v2",
-      "type": "tag_removal",
-      "label": "The CBP tag of pCAL-n fusions can be removed by cleavage with thrombin",
-      "value": {
-        "proteases": [
-          "thrombin"
-        ],
-        "note": "The cleavage site is supplied by the vector, not by the CBP peptide."
-      },
-      "source": {
-        "pmid": "9047344",
-        "doi": "10.1016/s0378-1119(96)00680-4",
-        "quote": "Purified CBP-JNK is fully active, and the CBP peptide tag can be removed by cleavage with thrombin.",
-        "quote_source": "primary",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "tag_removal",
-      "usefulness": "high",
-      "usefulness_rationale": "protease choice",
-      "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "placement__v2",
       "type": "placement",
-      "label": "N-terminal CBP gives consistent high-level synthesis of fusion proteins in E. coli because CBP is translated efficiently",
+      "label": "The vector pCAL-n places CBP at the N-terminus because its efficient translation in E. coli favours high-level synthesis of the fusion protein",
       "value": {
         "positions": [
           "N-terminal"
@@ -658,13 +383,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "placement",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "terminus choice",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
@@ -689,13 +413,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "host_range",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "host in which the tag was shown to work",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

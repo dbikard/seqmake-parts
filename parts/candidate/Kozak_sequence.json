@@ -77,7 +77,7 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "Flanking context modulates AUG recognition by scanning eukaryotic ribosomes; a purine at -3 is dominant",
+      "label": "Bases around the AUG modulate initiation by eukaryotic ribosomes; in tests on a preproinsulin gene, a purine at -3 had the dominant effect.",
       "value": {
         "optimal_context": "ACCATGG",
         "dominant_position": "-3 (purine)",
@@ -92,9 +92,9 @@
       "source": {
         "pmid": "3943125",
         "doi": "10.1016/0092-8674(86)90762-2",
-        "section": "Abstract",
-        "quote": "A purine in position -3 (i.e., 3 nucleotides upstream from the ATG codon) has a dominant effect",
-        "quote_source": "primary"
+        "quote": "A purine in position -3 (i.e., 3 nucleotides upstream from the ATG codon) has a dominant effect; when a pyrimidine replaces the purine in position -3, translation becomes more sensitive to changes in positions -1, -2, and +4.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "cross_checked": true,
       "analysis_status": "verified",
@@ -107,12 +107,13 @@
       "usefulness": "high",
       "usefulness_rationale": "ranks the positions to keep",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "abstract",
+      "supersedes": null
     },
     {
       "id": "strength",
       "type": "strength",
-      "label": "Single-base changes in the initiation context alter protein yield over about a 20-fold range",
+      "label": "Mutations within ACCATGG changed the proinsulin yield of a cloned preproinsulin gene over a 20-fold range.",
       "value": {
         "range_fold": 20,
         "readout": "proinsulin yield from a cloned preproinsulin gene",
@@ -122,11 +123,12 @@
       "source": {
         "pmid": "3943125",
         "doi": "10.1016/0092-8674(86)90762-2",
-        "section": "Abstract",
-        "quote": "Mutations within that sequence modulate the yield of proinsulin over a 20-fold range."
+        "quote": "Mutations within that sequence modulate the yield of proinsulin over a 20-fold range.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "sources-pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
@@ -134,12 +136,15 @@
         "date": "2026-12-08"
       },
       "usefulness": "high",
-      "usefulness_rationale": "strength slot: how much the context changes expression (about 20-fold)"
+      "usefulness_rationale": "strength slot: how much the context changes expression (about 20-fold)",
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "mechanism_plus4",
       "type": "mechanism",
-      "label": "G at +4 augments AUG selection; +5 and +6 generally have no effect",
+      "label": "In a toeprinting assay, G at +4 strongly augmented selection of the AUG compared with A or C; changes at +5 and +6 generally had no effect.",
       "value": {
         "position": "+4",
         "effect": "G strongly augments selection of the AUG compared with A or C at +4",
@@ -153,9 +158,9 @@
       "source": {
         "pmid": "9171361",
         "doi": "10.1093/emboj/16.9.2482",
-        "section": "Abstract",
-        "quote": "Thus the primary sequence context that augments the recognition of AUG start codons does not appear generally to extend beyond G in position +4.",
-        "quote_source": "primary"
+        "quote": "Six different flanking codons starting with G (GCG, GCU, GCC, GCA, GAU and GGA) strongly augmented selection of AUG#1 when compared with matched mRNAs that had A or C instead of G in position +4.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "cross_checked": true,
       "analysis_status": "verified",
@@ -168,23 +173,24 @@
       "usefulness": "high",
       "usefulness_rationale": "tells the user which downstream positions matter",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "abstract",
+      "supersedes": null
     },
     {
       "id": "caveat_plus5_u",
       "type": "caveat",
-      "label": "The +4 G enhancement fails when U follows at +5 (augGUA)",
+      "label": "In a toeprinting assay, the enhancement by G at +4 failed when U followed at +5 (augGUA).",
       "value": {
-        "failure_context": "augGU (U at +5)",
-        "design_consequence": "The +4 G is the first base of codon 2, so the coding sequence downstream must start codon 2 with G, and a GU dinucleotide at +4/+5 negates the benefit"
+        "failure_context": "augGUA (U at +5)",
+        "assay": "primer extension (toeprinting)"
       },
       "confidence": "high",
       "source": {
         "pmid": "9171361",
         "doi": "10.1093/emboj/16.9.2482",
-        "section": "Abstract",
         "quote": "Augmentation by G in position +4 failed only when it was combined with U in position +5, as in the sequence augGUA.",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "cross_checked": true,
       "analysis_status": "verified",
@@ -197,12 +203,13 @@
       "usefulness": "high",
       "usefulness_rationale": "a failure mode to avoid at codon 2",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "abstract",
+      "supersedes": null
     },
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Vertebrate consensus (GCC)GCCRCCATGG; this part is its -6 to +4 core with R = A",
+      "label": "In a survey of 699 vertebrate mRNAs the consensus was (GCC)GCC(A/G)CCATGG, and 97% had a purine at -3, most often A.",
       "value": {
         "consensus": "(GCC)GCCA/GCCATGG",
         "this_part": "GCCACCATGG (-6 to +4, A at -3)",
@@ -213,9 +220,9 @@
       "source": {
         "pmid": "3313277",
         "doi": "10.1093/nar/15.20.8125",
-        "section": "Abstract",
-        "quote": "(GCC) GCCA/GCCATGG emerges as the consensus sequence for initiation of translation in vertebrates.",
-        "quote_source": "primary"
+        "quote": "(GCC) GCCA/GCCATGG emerges as the consensus sequence for initiation of translation in vertebrates. The most highly conserved position in that motif is the purine in position -3 (three nucleotides upstream from the ATG codon); 97% of vertebrate mRNAs have a purine, most often A, in that position.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "cross_checked": true,
       "analysis_status": "verified",
@@ -228,7 +235,8 @@
       "usefulness": "high",
       "usefulness_rationale": "places the part against the consensus",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "abstract",
+      "supersedes": null
     },
     {
       "id": "sequence_variant_upstream_gcc",
@@ -242,9 +250,9 @@
       "source": {
         "pmid": "3681984",
         "doi": "10.1016/0022-2836(87)90418-9",
-        "section": "Abstract",
-        "quote": "the optimal context for initiation being (GCC)GCCA/GCCAUGG.",
-        "quote_source": "primary"
+        "quote": "The analysis of a new set of mutants now reveals that sequences slightly farther upstream are also influential, the optimal context for initiation being (GCC)GCCA/GCCAUGG.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "cross_checked": true,
       "analysis_status": "verified",
@@ -257,41 +265,8 @@
       "usefulness": "high",
       "usefulness_rationale": "offers a longer context to use",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Defined in and functional for vertebrate and mammalian translation",
-      "value": {
-        "organisms": [
-          "mammalian cells",
-          "vertebrates (consensus)"
-        ],
-        "basis": "Mutagenesis in mammalian cells (PMID 3681984); survey of 699 vertebrate mRNAs (PMID 3313277)",
-        "not_established_here": "Other eukaryotic lineages, whose preferred initiation contexts were not tested in these sources"
-      },
-      "confidence": "high",
-      "source": {
-        "pmid": "3681984",
-        "doi": "10.1016/0022-2836(87)90418-9",
-        "section": "Title/Abstract",
-        "quote": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells."
-      },
-      "cross_checked": false,
-      "analysis_status": "flagged",
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "annotate-part",
-        "date": "2026-12-08"
-      },
-      "usefulness": "medium",
-      "usefulness_rationale": "says where the context applies",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: The vertebrate survey (PMID 3313277) is not in this source.",
-      "source_read": "abstract"
+      "source_read": "abstract",
+      "supersedes": null
     },
     {
       "id": "caveat_upstream_aug",
@@ -304,11 +279,12 @@
       "source": {
         "pmid": "3943125",
         "doi": "10.1016/0092-8674(86)90762-2",
-        "section": "Abstract",
-        "quote": "Single base substitutions around an upstream, out-of-frame ATG codon affect the efficiency with which it acts as a barrier to initiating at the downstream start site for preproinsulin."
+        "quote": "Single base substitutions around an upstream, out-of-frame ATG codon affect the efficiency with which it acts as a barrier to initiating at the downstream start site for preproinsulin.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
-      "cross_checked": false,
-      "analysis_status": "sources-pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
@@ -316,30 +292,30 @@
         "date": "2026-12-08"
       },
       "usefulness": "high",
-      "usefulness_rationale": "design rule: keep the 5' leader free of upstream ATGs"
+      "usefulness_rationale": "design rule: keep the 5' leader free of upstream ATGs",
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
     },
     {
       "id": "host_range__v2",
       "type": "host_range",
-      "label": "Enhances translation in mammalian cells; the consensus CC(A/G)CCAUGG was derived from mRNAs of higher eukaryotes",
+      "label": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
       "value": {
         "organisms": [
-          "mammalian cells",
-          "vertebrates (consensus)"
-        ],
-        "basis": "Mutagenesis in mammalian cells (PMID 3681984); survey of 699 vertebrate mRNAs (PMID 3313277)",
-        "not_established_here": "Other eukaryotic lineages, whose preferred initiation contexts were not tested in these sources"
+          "mammalian cells"
+        ]
       },
       "confidence": "high",
       "source": {
         "pmid": "3681984",
         "doi": "10.1016/0022-2836(87)90418-9",
-        "section": "Title/Abstract",
         "quote": "At least six nucleotides preceding the AUG initiator codon enhance translation in mammalian cells.",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "title"
       },
-      "cross_checked": false,
-      "analysis_status": "sources-pending",
+      "cross_checked": true,
+      "analysis_status": "verified",
       "provenance": {
         "method": "ai-extraction",
         "from": "abstract",
@@ -349,8 +325,7 @@
       "usefulness": "medium",
       "usefulness_rationale": "says where the context applies",
       "last_checked": "2026-12-22",
-      "supersedes": "host_range",
-      "superseded_by": null,
+      "supersedes": null,
       "source_read": "abstract"
     }
   ]

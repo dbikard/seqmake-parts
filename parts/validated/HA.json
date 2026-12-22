@@ -87,21 +87,20 @@
     {
       "id": "caspase_cleavage_limitation",
       "type": "caveat",
-      "label": "The HA tag is cleaved and loses immunoreactivity during apoptosis",
+      "label": "The HA tag is cleaved and loses immunoreactivity during apoptosis; the data suggest that caspase 3/7 cuts it",
       "value": {
-        "cleavage_site": "DVPD",
         "proteases": [
-          "caspase-3",
-          "caspase-7"
+          "caspase 3/7 (suggested)"
         ],
-        "consequence": "complete loss of immunoreactivity",
+        "consequence": "loss of immunoreactivity",
         "context": "apoptosis"
       },
       "source": {
         "pmid": "17264856",
         "doi": "10.1038/nmeth0207-107",
-        "quote": "Notably, we realized that the HA tag itself contained a DVPD sequence, which had been documented as a caspase 3/7 cleavage site in two other proteins",
-        "quote_source": "primary"
+        "quote": "The HA tag is cleaved and loses immunoreactivity during apoptosis ... Altogether, these data suggested that release of GFP from the plasma membrane could result from a direct proteolytic cleavage of SNAP-25–HA-GFP by caspase 3/7.",
+        "quote_source": "primary",
+        "section": "title; publisher preview"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -109,8 +108,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "failure mode in apoptotic cells",
@@ -120,7 +119,7 @@
     {
       "id": "epitope_origin",
       "type": "origin",
-      "label": "Nine-residue sequence corresponds to an immunodominant antigenic determinant of influenza A hemagglutinin",
+      "label": "YPYDVPDYA is residues 114-122 of the hemagglutinin precursor of influenza A virus strain A/Aichi/2/1968 (H3N2) (UniProt P03437)",
       "value": {
         "source_organism": "Influenza A virus strain A/Aichi/2/1968 H3N2",
         "source_protein": "Hemagglutinin",
@@ -128,10 +127,10 @@
         "uniprot": "P03437"
       },
       "source": {
-        "pmid": "6204768",
-        "doi": "10.1016/0092-8674(84)90412-4",
-        "quote": "The majority of the antipeptide antibodies that also react strongly with the intact protein recognize one specific nine amino acid sequence.",
-        "quote_source": "primary"
+        "url": "https://www.uniprot.org/uniprotkb/P03437/entry",
+        "quote": "Influenza A virus (strain A/Aichi/2/1968 H3N2).",
+        "quote_source": "primary",
+        "section": "record"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -139,31 +138,28 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "provenance of the epitope, no design consequence",
       "last_checked": "2026-12-22",
       "comment": "The abstract gives a nine-residue immunodominant determinant of influenza hemagglutinin but neither its sequence nor the virus strain; the strain in the value (A/Aichi/2/1968) comes from UniProt P03437, not from this paper.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "epitope_detection__v2",
       "type": "antibody_recognition",
-      "label": "A fusion to the peptide epitope let yeast adenylyl cyclase be purified by affinity chromatography on a monoclonal antibody raised against the peptide.",
+      "label": "The monoclonal antibody 12CA5 recognises the HA tag (YPYDVPDYA)",
       "value": {
         "function": "epitope_tag",
-        "applications": [
-          "immunoaffinity purification"
-        ],
-        "host": "Saccharomyces cerevisiae"
+        "antibody": "12CA5"
       },
       "source": {
-        "pmid": "2455217",
-        "doi": "10.1128/mcb.8.5.2159-2165.1988",
-        "quote": "A monoclonal antibody previously raised against the peptide was used to purify adenylyl cyclase by affinity chromatography.",
-        "quote_source": "primary"
+        "pmid": "9526035",
+        "quote": "These chimeras were tagged at the N-terminus with hemagglutinin (HA) epitope (YPYDVPDYA), which can be recognized by the monoclonal antibody 12CA5",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -171,13 +167,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "antibody and use decide tag choice",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

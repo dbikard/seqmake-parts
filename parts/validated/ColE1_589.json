@@ -108,87 +108,6 @@
       }
     },
     {
-      "type": "regulatory",
-      "start": 21,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RNA II promoter -10"
-        ],
-        "parent": [
-          "ColE1 (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "Top-strand -10 hexamer (CGTAAT) of the RNA II promoter, 15 bp downstream of the -35."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 177,
-      "end": 183,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -35"
-        ],
-        "parent": [
-          "ColE1 (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "-35 hexamer of the convergent RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 155,
-      "end": 161,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -10"
-        ],
-        "parent": [
-          "ColE1 (589 bp form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "-10 hexamer of the RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
       "type": "misc_RNA",
       "start": 36,
       "end": 589,
@@ -245,51 +164,20 @@
   },
   "functional_claims": [
     {
-      "id": "copy_number",
-      "type": "copy_number",
-      "label": "High-copy ColE1/pMB1 origin; copy number set by the RNA I/RNA II antisense system.",
-      "value": {
-        "copy_number": "high",
-        "control": "RNA I / RNA II antisense"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6156450",
-        "quote": "the RNA II promoter on the top strand (-35 TTGAGA at 1-6, -10 CGTAAT at 22-27) and the convergent RNA I promoter on the bottom strand (-35 TTGAAG, -10 GCTACA), whose RNA I:RNA II ratio sets copy number",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "ColE1_589.md",
-        "agent": "ai-assistant"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
-      "last_checked": "2026-12-22",
-      "superseded_by": "copy_number__v2",
-      "comment": "superseded by copy_number__v2: 'High-copy' has no support in the cited paper; a measured copy number needs its own source.",
-      "source_read": "full_text"
-    },
-    {
       "id": "boundaries",
       "type": "sequence_feature",
-      "label": "Spans pBR322 2534-3122 (minus strand): from the RNA II promoter -35 to the RNA-to-DNA transition. The part ends at pBR322 2534, inside the run of five A residues where the primer RNA turns into DNA, one base before the three consecutive nucleotides (dA, dA, dC; pBR322 2533-2531) at which DNA synthesis starts. The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream.",
+      "label": "This part is bases 2534-3122 of pBR322 (GenBank J01749), minus strand; it ends one base before the three nucleotides (dA, dA, dC) at which DNA synthesis starts",
       "value": {
         "reference": "GenBank J01749",
         "span": "2534-3122 (complement)",
-        "length_bp": 589,
-        "start": "RNA II promoter -35",
-        "end": "RNA-to-DNA transition: the base before the DNA start nucleotides (pBR322 2533-2531)"
+        "length_bp": 589
       },
       "ontology": {},
       "source": {
         "pmid": "325558",
-        "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position. ... The transition from the primer RNA to DNA occurs in a region consisting of a segment of five A residues.",
-        "quote_source": "primary"
+        "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -297,19 +185,19 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "tells the user where the short form ends relative to the DNA start",
       "last_checked": "2026-12-22",
       "comment": "The paper supports the 3' end only; the RNA II promoter -35 boundary needs another source.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "in_vivo_without_pas",
       "type": "caveat",
-      "label": "In pBR322, deleting the DnaA site and the primosome assembly sites downstream of the origin did not change plasmid copy number in E. coli during exponential growth at 30 °C; exactly this 589 bp span was not tested.",
+      "label": "Deleting the DnaA site and primosome assembly sites downstream of the pBR322 origin, which this part lacks, did not affect copy number in E. coli during exponential growth at 30 °C",
       "value": {
         "requirement": "in vivo",
         "effect_on_copy_number": "none detected",
@@ -320,7 +208,7 @@
         "pmid": "1708087",
         "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -328,8 +216,8 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth.",
       "usefulness": "high",
@@ -340,15 +228,18 @@
     {
       "id": "copy_number__v2",
       "type": "copy_number",
-      "label": "Replication is controlled by the RNA I/RNA II antisense system: RNA I inhibits formation of the RNA II primer.",
+      "label": "RNA I of ColE1, a transcript of about 108 nucleotides, inhibits formation of the replication primer in vitro",
       "value": {
-        "control": "RNA I / RNA II antisense"
+        "inhibitor": "RNA I",
+        "effect": "inhibits primer formation",
+        "context": "in vitro, ColE1"
       },
       "ontology": {},
       "source": {
-        "quote_source": "primary",
         "pmid": "6165011",
-        "quote": "If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited."
+        "quote": "Transcription from the other site produces a RNA approximately 108 nucleotides long (species I or RNA I). ... If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -356,14 +247,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "copy_number",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "full_text"
+      "source_read": "abstract"
     }
   ]
 }

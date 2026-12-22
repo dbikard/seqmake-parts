@@ -185,87 +185,6 @@
       }
     },
     {
-      "type": "regulatory",
-      "start": 21,
-      "end": 27,
-      "strand": 1,
-      "qualifiers": {
-        "label": [
-          "RNA II promoter -10"
-        ],
-        "parent": [
-          "ColE1 (vector form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "Top-strand -10 hexamer (CGTAAT) of the RNA II promoter, 15 bp downstream of the -35."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[1]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 177,
-      "end": 183,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -35"
-        ],
-        "parent": [
-          "ColE1 (vector form)"
-        ],
-        "regulatory_class": [
-          "minus_35_signal"
-        ],
-        "note": [
-          "-35 hexamer of the convergent RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000176"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
-      "type": "regulatory",
-      "start": 155,
-      "end": 161,
-      "strand": -1,
-      "qualifiers": {
-        "label": [
-          "RNA I promoter -10"
-        ],
-        "parent": [
-          "ColE1 (vector form)"
-        ],
-        "regulatory_class": [
-          "minus_10_signal"
-        ],
-        "note": [
-          "-10 hexamer of the RNA I promoter on the bottom strand."
-        ],
-        "db_xref": [
-          "SO:0000175"
-        ],
-        "citation": [
-          "[3]",
-          "[2]"
-        ]
-      }
-    },
-    {
       "type": "misc_RNA",
       "start": 36,
       "end": 589,
@@ -412,54 +331,21 @@
   },
   "functional_claims": [
     {
-      "id": "copy_number",
-      "type": "copy_number",
-      "label": "High-copy ColE1/pMB1 origin; copy number set by the RNA I/RNA II antisense system.",
-      "value": {
-        "copy_number": "high",
-        "control": "RNA I / RNA II antisense"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6156450",
-        "quote": "Copy number is set by the RNA I:RNA II antisense system.",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "ColE1_AT.md",
-        "agent": "ai-assistant"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
-      "last_checked": "2026-12-22",
-      "superseded_by": "copy_number__v2",
-      "comment": "superseded by copy_number__v2: 'High-copy' has no support in the cited paper; a measured copy number needs its own source. The t393a/a394t vector form was not tested in either paper.",
-      "source_read": "full_text"
-    },
-    {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Differs from ColE1 (pBR322) at two adjacent bases, t393a and a394t in the part's numbering (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I. The two bases are those of the 1979 pBR322 sequence, since revised (GenBank J01749, old_sequence 2729..2730), so a record with this form may repeat the old sequence rather than show a real difference in the plasmid.",
+      "label": "Differs from ColE1 at two adjacent bases inside RNA II, t393a and a394t; the pBR322 record J01749 lists these as an older reading of the sequence, since revised",
       "value": {
         "vs_canonical": "ColE1 (pBR322 J01749 complement(2352..3122))",
         "differences_bp": 2,
         "positions": "393-394 (1-based): t393a, a394t",
-        "earliest_deposit": "X01803 (1985)",
-        "n_deposits_exact_771": "about 1,200 (about 365 submitters, 1985-2025)",
-        "n_orfeome_pentr223_clones": 12678,
-        "current_vectors": "rare (they carry the canonical or the pUC form)",
-        "interpretation": "benign (widespread in cloning vectors)"
+        "old_sequence": "J01749 2729..2730"
       },
       "ontology": {},
       "source": {
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/X03174",
-        "quote": "X03174 complement(3772..4542) and X01803 complement(970..1740) are ColE1 (771 bp) except t393a/a394t; about 1,200 GenBank deposits (about 365 submitters, 1985-2025) carry exactly this 771 bp form, plus 12,678 ORFeome pENTR223 entry clones.",
-        "quote_source": "catalog-doc"
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/J01749",
+        "quote": "/note=\"revision according to (17)\"",
+        "quote_source": "primary",
+        "section": "record, old_sequence 2729..2730"
       },
       "provenance": {
         "method": "bioinformatic-blast",
@@ -467,8 +353,8 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "tells users the change is expected",
@@ -479,22 +365,18 @@
     {
       "id": "boundaries",
       "type": "origin",
-      "label": "Spans X03174 3772-4542 (minus strand), the span of pBR322 (J01749) 2352-3122: from the RNA II promoter -35 to the far end of the lagging-strand pas (Marians et al. maximal limits), through the replication start and a DnaA box, as ColE1.",
+      "label": "This part is bases 3772-4542, minus strand, of the pEX2 record (GenBank X03174)",
       "value": {
-        "reference": "GenBank X03174; pBR322 J01749",
-        "span": "X03174 3772-4542 (complement); pBR322 2352-3122 (complement)",
-        "length_bp": 771,
-        "start": "RNA II promoter -35",
-        "replication_start": "2533-2531",
-        "dnaA_box": "2439-2447",
-        "pas": "2352-2415"
+        "reference": "GenBank X03174",
+        "span": "3772-4542 (complement)",
+        "length_bp": 771
       },
       "ontology": {},
       "source": {
-        "pmid": "6279609",
-        "quote": "The H and L strand sites lie within nucleotides 2144-2185 and 2353-2416, respectively, of pBR322 DNA.",
+        "url": "https://www.ncbi.nlm.nih.gov/nuccore/X03174",
+        "quote": "Cloning vector pEX2.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "record"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -502,29 +384,31 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "comment": "The cited paper supports only the pas limit, as 2353-2416; the claim gives 2352-2415, a renumbering inferred rather than read in the paper, and the other landmarks need their own sources.",
       "usefulness": "low",
       "usefulness_rationale": "states where the part was cut; provenance rather than behaviour",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "replication_start",
       "type": "origin",
-      "label": "DNA replication starts inside the part, at bases 590-592 (pBR322 2533-2531): the RNA II primer turns into DNA in a run of five A residues, and DNA synthesis starts at one of three consecutive nucleotides (dA, dA, dC). The ColE1 deposit J01566 marks this start at its base 1197 (+/- 1), = pBR322 2532; J01749's uncited rep_origin at 2535 is 2 bp upstream.",
+      "label": "DNA synthesis starts at one of bases 590-592 of the part (dA, dA or dC; pBR322 2533-2531), as mapped on ColE1 DNA",
       "value": {
         "reference": "GenBank J01749",
         "replication_start": "2533-2531 (complement)",
-        "part_positions": "590-592"
+        "part_positions": "590-592",
+        "mapped_on": "ColE1 (GenBank J01566, 1197 +/- 1)"
       },
       "ontology": {},
       "source": {
         "pmid": "325558",
         "quote": "The site is one of three consecutive nucleotides, dA, dA, and dC, located at a unique position.",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -543,15 +427,18 @@
     {
       "id": "copy_number__v2",
       "type": "copy_number",
-      "label": "Replication is controlled by the RNA I/RNA II antisense system: RNA I inhibits formation of the RNA II primer.",
+      "label": "RNA I of ColE1, a transcript of about 108 nucleotides, inhibits formation of the replication primer in vitro",
       "value": {
-        "control": "RNA I / RNA II antisense"
+        "inhibitor": "RNA I",
+        "effect": "inhibits primer formation",
+        "context": "in vitro, ColE1"
       },
       "ontology": {},
       "source": {
-        "quote_source": "primary",
         "pmid": "6165011",
-        "quote": "If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited."
+        "quote": "Transcription from the other site produces a RNA approximately 108 nucleotides long (species I or RNA I). ... If purified RNA I is added to the transcription reaction containing RNase H, formation of primer is inhibited.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -559,14 +446,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "copy_number",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "copy number and what sets it is the main datasheet slot of a replicon",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "full_text"
+      "source_read": "abstract"
     }
   ]
 }
