@@ -677,7 +677,7 @@ def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
     for f in sorted(top_parts(rec), key=rank):
         slug = slug_of(f)
         st = stories.get(slug)
-        if not st or is_piece_of_part(f, cards) or st["key"] in seen:
+        if not st or is_piece_of_part(f, cards) or st["key"] in seen or f.qualifiers.get("unfused"):
             continue
         # one end of Tn5 stands in every vector with its kanamycin gene: only a pair is a transposon
         if slug == "Tn5_inside_end" and sum(slug_of(g).startswith("Tn5") for g in top_parts(rec)) < 2:
@@ -889,6 +889,55 @@ def waiting_tags(rec, cards: dict, seqs: dict) -> None:
                                          *([f"original_label: {name}"] if label != name else [])]}
                 coding.append(f)
                 rec.features.append(f)
+
+
+def unfused_tags(rec, cards: dict) -> list[dict]:
+    """A short tag behind the stop codon of the gene in front of it, in no frame that starts
+    in between: it is on the plasmid, but not on that protein."""
+    n = len(rec.seq)
+    circular = rec.annotations.get("topology") == "circular"
+    ring = str(rec.seq).upper()
+    back = ring[::-1].translate(str.maketrans("ACGT", "TGCA"))
+    stops = ("TAA", "TAG", "TGA")
+    genes = [f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("feature_type") == "CDS" and _size(f) >= 300
+             and not is_piece_of_part(f, cards) and not re.match("ccdB|sacB|lacZ|cat", slug_of(f))]     # those a cloning takes out
+    out = []
+    for f in top_parts(rec):
+        c = cards.get(slug_of(f), {})
+        if c.get("feature_type") != "protein_domain" or _size(f) > 135 or is_piece_of_part(f, cards):
+            continue
+        st = f.location.strand
+        s, e = bounds(f, n)
+        first = lambda g: bounds(g, n)[0] - 1 if st == 1 else n - bounds(g, n)[1]      # 0-based start, read along its strand
+        tag, text = first(f), ring if st == 1 else back
+        near = [(d, g) for g in genes if g.location.strand == st
+                and 0 <= (d := (tag - first(g) - _size(g)) % n) <= 300 and (circular or tag >= first(g) + _size(g))]
+        if not near:
+            continue
+        d, g = min(near, key=lambda x: x[0])
+        text = text + text if circular else text
+        a = first(g)
+        end = next((i for i in range(a, a + _size(g) + d + 3, 3) if text[i:i + 3] in stops), None)
+        if end is None or end < a + _size(g) - 6:       # reads through to the tag, or a broken gene
+            continue
+        at = a + _size(g) + d                           # the tag's first base
+        if end + 3 > at:
+            continue
+        # from the tag back to the gene's stop: a start codon of its own makes it another protein's tag
+        own = False
+        for i in range(at, end, -3):
+            if text[i:i + 3] in stops:
+                break
+            own = own or text[i:i + 3] in ("ATG", "GTG", "TTG")
+        if own:
+            continue
+        tag_name, gene = _names(c, slug_of(f)), _names(cards.get(slug_of(g), {}), slug_of(g))
+        f.qualifiers["unfused"] = ["yes"]
+        out.append({"kind": "unfused", "tone": "found", "minor": True, "slug": slug_of(f), "start": s, "end": e, "score": 45,
+                    "title": f"The {tag_name} is not on {gene}",
+                    "text": f"{gene} ends at its stop codon, {at - end - 3:,} bases before the tag." if at - end - 3 else
+                            f"{gene} ends at its stop codon, right before the tag."})
+    return out
 
 
 def defined_variants(rec, cards: dict, seqs: dict) -> None:
@@ -1251,7 +1300,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     left = unexplained(rec, own, cards, guides)
     broken = broken_markers(rec, cards)
     taken = {f["slug"] for f in broken}
-    finds = broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) \
+    finds = unfused_tags(rec, cards) + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) \
         + repeats(rec, cards) + differences(rec, cards) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     tidy(rec, cards)

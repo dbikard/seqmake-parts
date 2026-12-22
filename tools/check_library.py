@@ -99,6 +99,8 @@ ALLOW_SHORT = {
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "IS10R": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
+             "mobile element, not the gene",
     "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",
     "WPRE": "post-transcriptional RNA element whose sequence spans part of the "
             "woodchuck hepatitis virus X gene; used and typed as an RNA element",
@@ -159,6 +161,8 @@ ALLOW_PAIRS: dict[frozenset, str] = {
 
 ALLOW_PAIRS[frozenset(("SOX2 (human)", "Sox2 (mouse)"))] = (
     "the same protein of two species, 98% identical; neither is made from the other")
+ALLOW_PAIRS[frozenset(("mCerulean", "mTurquoise2"))] = (
+    "two cyan proteins that descend from ECFP by separate routes; neither is made from the other")
 ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))] = (
     "two Gateway specificities that do not recombine with each other: the few core bases that "
     "differ are what tells them apart, and neither derives from the other")

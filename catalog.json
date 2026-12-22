@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 830,
+  "n_parts": 852,
   "n_validated": 79,
-  "n_candidate": 751,
+  "n_candidate": 773,
   "n_documented": 79,
-  "n_sourced": 829,
-  "n_functional_claims": 632,
+  "n_sourced": 851,
+  "n_functional_claims": 666,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -1091,6 +1091,181 @@
       "functional_claims": []
     },
     {
+      "name": "3xP3 promoter",
+      "display_name": "3xP3 promoter",
+      "marker": null,
+      "slug": "3xP3_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:DQ269206",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "insect"
+      ],
+      "synonyms": [
+        "3xP3",
+        "3xP3-hsp70 promoter",
+        "3xP3 eye promoter",
+        "P3 artificial promoter"
+      ],
+      "collections": [],
+      "description": "Eye promoter for transgenic insects. Placed in front of a fluorescent protein, it makes the eyes glow, which shows the animals that carry the transgene. It has three binding sites for the eye regulator Pax-6, followed by a fruit fly heat shock core promoter.",
+      "length": 199,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "P3 site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 0,
+          "end": 11,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "P3 site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 16,
+          "end": 27,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "P3 site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 31,
+          "end": 42,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "TATA box",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000174",
+          "so_name": "TATA_box",
+          "start": 82,
+          "end": 90,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "+1",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000315",
+          "so_name": "TSS",
+          "start": 115,
+          "end": 116,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Berghammer AJ, Klingler M, Wimmer EA",
+          "title": "A universal marker for transgenic insects.",
+          "journal": "Nature. 1999;402(6760):370-1",
+          "pmid": "10586872",
+          "doi": "10.1038/46463",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10586872/"
+        },
+        {
+          "authors": "Horn C, Jaunich B, Wimmer EA",
+          "title": "Highly sensitive, fluorescent transformation marker for Drosophila transgenesis.",
+          "journal": "Dev Genes Evol. 2000;210(12):623-9",
+          "pmid": "11151299",
+          "doi": "10.1007/s004270000111",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11151299/"
+        },
+        {
+          "authors": "Sheng G, Thouvenot E, Schmucker D, Wilson DS, Desplan C",
+          "title": "Direct regulation of rhodopsin 1 by Pax-6/eyeless in Drosophila: evidence for a conserved function in photoreceptors.",
+          "journal": "Genes Dev. 1997;11(9):1122-31",
+          "pmid": "9159393",
+          "doi": "10.1101/gad.11.9.1122",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9159393/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "DQ269206 (P element transformation vector pTARG, the oldest exact GenBank deposit found) 724..922, identical over 199 bp; also EF362407 423..621.",
+      "functional_claims": [
+        {
+          "id": "expression",
+          "type": "regulation",
+          "label": "3xP3 drives reporter expression in the eyes of transgenic Drosophila; as a marker 3xP3-EGFP outperforms mini-white.",
+          "value": {
+            "tissue": "eye",
+            "host": "Drosophila"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11151299",
+            "doi": "10.1007/s004270000111",
+            "quote": "the eye-specific expression of green fluorescent protein, driven by the 3xP3-EGFP marker, outperforms the commonly used \"mini\"-white transformation marker in Drosophila germline transformation experiments",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the promoter is used for",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "p3_binding",
+          "type": "mechanism",
+          "label": "The homeodomain of Eyeless, the fly Pax-6, binds the palindromic P3 site.",
+          "value": {
+            "binds": "Eyeless (Pax-6)"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9159393",
+            "doi": "10.1101/gad.11.9.1122",
+            "quote": "We show that the HD of Ey binds to a palindromic HD binding site P3/RCS1 in the rh1 promoter, which is essential for rh1 expression.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why the promoter works in eyes",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "5'HS5 insulator (human beta-globin)",
       "display_name": "5'HS5 insulator (human beta-globin)",
       "marker": null,
@@ -1190,6 +1365,203 @@
       "sourced": true,
       "sequence_source": "J01695 (E. coli rrnB operon; Brosius et al. 1981) 6246..6365, identical over 120 bp; the same 120 bp are U13872 (pTrc99A) 409..528, annotated 'rrnB 5S ribosomal RNA'.",
       "functional_claims": []
+    },
+    {
+      "name": "5xQUAS",
+      "display_name": "5xQUAS",
+      "marker": null,
+      "slug": "5xQUAS",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": "GenBank:HM068613",
+      "so_term": "SO:0000410",
+      "so_name": "protein_binding_site",
+      "category": "binding",
+      "hosts": [
+        "insect",
+        "mammalian"
+      ],
+      "synonyms": [
+        "QUAS",
+        "5X QUAS",
+        "QF upstream activating sequence"
+      ],
+      "collections": [],
+      "description": "Five binding sites for the fungal activator QF, in a row. Placed in front of a minimal promoter, they switch a transgene on where QF, or another form of it such as QF2, is present. GAL4 barely acts on them, so the Q system and GAL4 can be used together.",
+      "length": 92,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "QF binding site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 0,
+          "end": 16,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "QF binding site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 18,
+          "end": 34,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "QF binding site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 38,
+          "end": 54,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "QF binding site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 58,
+          "end": 74,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "QF binding site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 76,
+          "end": 92,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Potter CJ, Tasic B, Russler EV, Liang L, Luo L",
+          "title": "The Q system: a repressible binary system for transgene expression, lineage tracing, and mosaic analysis.",
+          "journal": "Cell. 2010;141(3):536-48",
+          "pmid": "20434990",
+          "doi": "10.1016/j.cell.2010.02.025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20434990/"
+        },
+        {
+          "authors": "Baum JA, Geever R, Giles NH",
+          "title": "Expression of qa-1F activator protein: identification of upstream binding sites in the qa gene cluster and localization of the DNA-binding domain.",
+          "journal": "Mol Cell Biol. 1987;7(3):1256-66",
+          "pmid": "2951591",
+          "doi": "10.1128/mcb.7.3.1256-1266.1987",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2951591/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "HM068613 (cloning vector pQUAST, Potter et al. 2010) 3047..3138, identical over 92 bp, inside the span the record annotates as 5XQUAS; also MK424955 5289..5380.",
+      "functional_claims": [
+        {
+          "id": "activation",
+          "type": "dynamic_range",
+          "label": "In human HeLa cells QF raised expression from QUAS about 24,000-fold.",
+          "value": {
+            "fold": 24000,
+            "activator": "QF",
+            "host": "HeLa"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20434990",
+            "doi": "10.1016/j.cell.2010.02.025",
+            "quote": "QF induced expression from QUAS by \u223c24,000-fold, compared to \u223c1000-fold induction of UAS by GAL4",
+            "quote_source": "primary",
+            "section": "Results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how strongly QF switches it on",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "cross_talk",
+          "type": "orthogonality",
+          "label": "GAL4 activated QUAS about 200-fold less than UAS in fly S2 cells.",
+          "value": {
+            "activator": "GAL4",
+            "fold_less_than_UAS": 200
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20434990",
+            "doi": "10.1016/j.cell.2010.02.025",
+            "quote": "GAL4 activation of QUAS was \u223c200 fold less than that of UAS",
+            "quote_source": "primary",
+            "section": "Results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "whether it can be combined with GAL4/UAS",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "site",
+          "type": "sequence_feature",
+          "label": "The activator binds a conserved 16 bp sequence, found at 13 sites of the qa gene cluster.",
+          "value": {
+            "site_bp": 16
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2951591",
+            "doi": "10.1128/mcb.7.3.1256-1266.1987",
+            "quote": "The activator binds to 13 sites in the gene cluster that are characterized by a conserved 16-base-pair sequence of partial dyad symmetry.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "size of the binding site",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "5xUAS",
@@ -3431,6 +3803,60 @@
         "sequence_match": true,
         "uniprot_entry_version": 45
       }
+    },
+    {
+      "name": "ACT1 terminator",
+      "display_name": "ACT1 terminator",
+      "marker": null,
+      "slug": "ACT1_terminator",
+      "feature_type": "terminator",
+      "kind": "dna",
+      "source_accession": "GenBank:L00026",
+      "so_term": "SO:0000141",
+      "so_name": "terminator",
+      "category": "terminator",
+      "hosts": [
+        "s_cerevisiae"
+      ],
+      "synonyms": [
+        "tACT1",
+        "ACT1t",
+        "ACT1 terminator (S. cerevisiae)"
+      ],
+      "collections": [],
+      "description": "Terminator for genes expressed in baker's yeast, taken from the yeast actin gene ACT1. It is placed behind the stop codon of the gene.",
+      "length": 286,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Gallwitz D, Seidel R",
+          "title": "Molecular cloning of the actin gene from yeast Saccharomyces cerevisiae.",
+          "journal": "Nucleic Acids Res. 1980;8(5):1043-59",
+          "pmid": "7003553",
+          "doi": "10.1093/nar/8.5.1043",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7003553/"
+        },
+        {
+          "authors": "Hochrein L, Machens F, Gremmels J, Schulz K, Messerschmidt K, Mueller-Roeber B",
+          "title": "AssemblX: a user-friendly toolkit for rapid and reliable multi-gene assemblies.",
+          "journal": "Nucleic Acids Res. 2017;45(10):e80",
+          "pmid": "28130422",
+          "doi": "10.1093/nar/gkx034",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28130422/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "L00026 (Saccharomyces cerevisiae actin gene ACT1) 2112..2397, identical over 286 bp; also KY132001 (cloning vector pPC_015_GFP) 5786..6071, which annotates it as the ACT1 terminator.",
+      "functional_claims": []
     },
     {
       "name": "AcV5 tag",
@@ -15784,6 +16210,93 @@
       }
     },
     {
+      "name": "Citrine",
+      "display_name": "Citrine",
+      "marker": null,
+      "slug": "Citrine",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AAV97899.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "Citrine YFP",
+        "YFP Q69M",
+        "EYFP Q69M"
+      ],
+      "collections": [],
+      "description": "Yellow fluorescent protein that differs from EYFP by one change, Q69M. It is less sensitive to acid, does not react to chloride and bleaches more slowly than earlier yellow proteins. It is excited at 516 nm and emits at 529 nm.",
+      "length": 239,
+      "protein_length_aa": 239,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Q69M",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 69,
+          "end": 70,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Griesbeck O, Baird GS, Campbell RE, Zacharias DA, Tsien RY",
+          "title": "Reducing the environmental sensitivity of yellow fluorescent protein. Mechanism and applications.",
+          "journal": "J Biol Chem. 2001;276(31):29188-94",
+          "pmid": "11387331",
+          "doi": "10.1074/jbc.M102815200",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11387331/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI000049DA43, the whole 239 aa; the same protein as NCBI AAV97899 (GenBank AY818369, cloning vector pSAT6-Citrine-N1, 2005).",
+      "functional_claims": [
+        {
+          "id": "environment",
+          "type": "biophysics",
+          "label": "Q69M gives Citrine a lower pKa, no sensitivity to chloride and twice the photostability of earlier YFPs.",
+          "value": {
+            "mutation": "Q69M",
+            "pKa": 5.7
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11387331",
+            "doi": "10.1074/jbc.M102815200",
+            "quote": "the mutation Q69M confers a much lower pK(a) (5.7) than for previous YFPs, indifference to chloride, twice the photostability of previous YFPs, and much better expression at 37 degrees C and in organelles",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to prefer it over EYFP",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "CloDF13 ori",
       "display_name": "CloDF13 ori",
       "marker": null,
@@ -19665,6 +20178,222 @@
         "variant_rationale": "Catalytically-dead SpCas9 (D10A, H840A): binds DNA guided by sgRNA but does not cleave; the defining feature of the part, so the variant sequence is kept rather than normalized to wild-type Cas9.",
         "uniprot_entry_version": 149
       }
+    },
+    {
+      "name": "DddA C-half (G1397 split)",
+      "display_name": "DddA C-half (G1397 split)",
+      "marker": null,
+      "slug": "DddA_G1397_C-half",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P0DUH5",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "DddAtox-C (G1397)",
+        "DddA-C",
+        "G1397-C DddAtox",
+        "DddAtox G1397-C"
+      ],
+      "collections": [],
+      "description": "Short C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the N-terminal piece meets it on the target. Each piece is fused to a TALE protein, and the pair edits C to T, even in mitochondrial DNA.",
+      "length": 30,
+      "protein_length_aa": 30,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Mok BY, de Moraes MH, Zeng J, Bosch DE, Kotrys AV, Raguram A, Hsu F, Radey MC, Peterson SB, Mootha VK, Mougous JD, Liu DR",
+          "title": "A bacterial cytidine deaminase toxin enables CRISPR-free mitochondrial base editing.",
+          "journal": "Nature. 2020;583(7817):631-637",
+          "pmid": "32641830",
+          "doi": "10.1038/s41586-020-2477-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32641830/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P0DUH5 (DDDA_BURC1, double-stranded DNA deaminase toxin A) residues 1398..1427, identical over 30 aa.",
+      "functional_claims": [
+        {
+          "id": "split",
+          "type": "mechanism",
+          "label": "The split halves of DddA are inactive and non-toxic until DNA-binding proteins bring them together on the target.",
+          "value": {
+            "needs": "other half"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "32641830",
+            "doi": "10.1038/s41586-020-2477-4",
+            "quote": "We engineered split-DddA halves that are non-toxic and inactive until brought together on target DNA by adjacently bound programmable DNA-binding proteins.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why both halves are needed",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "split_site",
+          "type": "application",
+          "label": "Among seven split sites tested, G1333 and G1397 edited best.",
+          "value": {
+            "best_splits": [
+              "G1333",
+              "G1397"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "32641830",
+            "doi": "10.1038/s41586-020-2477-4",
+            "quote": "Among the seven splits tested, splits at G1333 and G1397 yielded the highest editing efficiencies of 22%\u201348%",
+            "quote_source": "primary",
+            "section": "Results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which split to choose",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "DddA N-half (G1397 split)",
+      "display_name": "DddA N-half (G1397 split)",
+      "marker": null,
+      "slug": "DddA_G1397_N-half",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P0DUH5",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "DddAtox-N (G1397)",
+        "DddA-N",
+        "G1397-N DddAtox",
+        "DddAtox G1397-N"
+      ],
+      "collections": [],
+      "description": "One half of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the C-terminal half meets it on the target. Each half is fused to a TALE protein, and the pair edits C to T, even in mitochondrial DNA.",
+      "length": 108,
+      "protein_length_aa": 108,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Mok BY, de Moraes MH, Zeng J, Bosch DE, Kotrys AV, Raguram A, Hsu F, Radey MC, Peterson SB, Mootha VK, Mougous JD, Liu DR",
+          "title": "A bacterial cytidine deaminase toxin enables CRISPR-free mitochondrial base editing.",
+          "journal": "Nature. 2020;583(7817):631-637",
+          "pmid": "32641830",
+          "doi": "10.1038/s41586-020-2477-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32641830/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P0DUH5 (DDDA_BURC1, double-stranded DNA deaminase toxin A) residues 1290..1397, identical over 108 aa.",
+      "functional_claims": [
+        {
+          "id": "split",
+          "type": "mechanism",
+          "label": "The split halves of DddA are inactive and non-toxic until DNA-binding proteins bring them together on the target.",
+          "value": {
+            "needs": "other half"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "32641830",
+            "doi": "10.1038/s41586-020-2477-4",
+            "quote": "We engineered split-DddA halves that are non-toxic and inactive until brought together on target DNA by adjacently bound programmable DNA-binding proteins.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why both halves are needed",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "split_site",
+          "type": "application",
+          "label": "Among seven split sites tested, G1333 and G1397 edited best.",
+          "value": {
+            "best_splits": [
+              "G1333",
+              "G1397"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "32641830",
+            "doi": "10.1038/s41586-020-2477-4",
+            "quote": "Among the seven splits tested, splits at G1333 and G1397 yielded the highest editing efficiencies of 22%\u201348%",
+            "quote_source": "primary",
+            "section": "Results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which split to choose",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "Dendra2",
@@ -37478,6 +38207,184 @@
       ]
     },
     {
+      "name": "IS10R",
+      "display_name": "IS10R",
+      "marker": null,
+      "slug": "IS10R",
+      "feature_type": "mobile_element",
+      "kind": "dna",
+      "source_accession": "GenBank:J01829",
+      "so_term": "SO:0000973",
+      "so_name": "insertion_sequence",
+      "category": "mobile_end",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "IS10-right",
+        "IS10",
+        "IS10-R",
+        "insertion sequence IS10"
+      ],
+      "collections": [],
+      "description": "Jumping DNA element, one of the two ends of transposon Tn10. Some laboratory E. coli strains carry it, and it can hop into a plasmid during cloning. If your plasmid has it unexpectedly, check which gene or promoter it interrupts.",
+      "length": 1329,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "IS10 outside end",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000481",
+          "so_name": "terminal_inverted_repeat",
+          "start": 0,
+          "end": 23,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "IS10 transposase",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
+          "start": 107,
+          "end": 1316,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "IS10 inside end",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000481",
+          "so_name": "terminal_inverted_repeat",
+          "start": 1306,
+          "end": 1329,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Halling SM, Simons RW, Way JC, Walsh RB, Kleckner N",
+          "title": "DNA sequence organization of IS10-right of Tn10 and comparison with IS10-left.",
+          "journal": "Proc Natl Acad Sci U S A. 1982;79(8):2608-12",
+          "pmid": "6283536",
+          "doi": "10.1073/pnas.79.8.2608",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6283536/"
+        },
+        {
+          "authors": "Kovar\u00edk A, Matzke MA, Matzke AJ, Koulakov\u00e1 B",
+          "title": "Transposition of IS10 from the host Escherichia coli genome to a plasmid may lead to cloning artefacts.",
+          "journal": "Mol Genet Genomics. 2001;266(2):216-22",
+          "pmid": "11683262",
+          "doi": "10.1007/s004380100542",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11683262/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "J01829 (transposon Tn10, IS10-right; Halling et al. 1982) 1..1329, the whole record, identical over 1329 bp.",
+      "functional_claims": [
+        {
+          "id": "artefact",
+          "type": "caveat",
+          "label": "IS10 may jump from the E. coli genome into a plasmid during cloning, particularly into large BAC vectors.",
+          "value": {
+            "host": "E. coli"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11683262",
+            "doi": "10.1007/s004380100542",
+            "quote": "Our data suggest that transposition of IS10 elements may accompany cloning steps, particularly into large BAC vectors.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why it appears in plasmid maps",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "strains",
+          "type": "host_range",
+          "label": "Common E. coli cloning strains contain IS10, some of them reported to be free of Tn10.",
+          "value": {
+            "host": "E. coli cloning strains"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11683262",
+            "doi": "10.1007/s004380100542",
+            "quote": "revealed the presence of IS10 sequences in E. coli strains commonly used for DNA cloning, including some reported to be Tn10-free",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where the insertion comes from",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "size",
+          "type": "structure",
+          "label": "IS10-right is 1,329 bp long, with nearly perfect 23 bp inverted repeats at its ends.",
+          "value": {
+            "length_bp": 1329,
+            "inverted_repeat_bp": 23
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6283536",
+            "doi": "10.1073/pnas.79.8.2608",
+            "quote": "IS10-right is 1,329 base pairs long. Like most IS elements, it has short (23-base pair) nearly perfect inverted repeats at its termini.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "recognise a complete copy",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "J23100",
       "display_name": "J23100",
       "marker": null,
@@ -41718,6 +42625,124 @@
       "functional_claims": []
     },
     {
+      "name": "LEF-2 (AcMNPV)",
+      "display_name": "LEF-2 (AcMNPV)",
+      "marker": null,
+      "slug": "LEF-2_AcMNPV",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P41418",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "insect"
+      ],
+      "synonyms": [
+        "lef2",
+        "lef-2",
+        "late expression factor 2",
+        "LEF-2",
+        "AcMNPV LEF-2"
+      ],
+      "collections": [],
+      "description": "Baculovirus gene for a late expression factor, near the polyhedrin gene. In cell assays it was needed for DNA replication and for expression from the polyhedrin promoter. Some transfer vectors carry the whole gene as part of a homology arm; others have only its end.",
+      "length": 210,
+      "protein_length_aa": 210,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Passarelli AL, Miller LK",
+          "title": "Three baculovirus genes involved in late and very late gene expression: ie-1, ie-n, and lef-2.",
+          "journal": "J Virol. 1993;67(4):2149-58",
+          "pmid": "8445724",
+          "doi": "10.1128/JVI.67.4.2149-2158.1993",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8445724/"
+        },
+        {
+          "authors": "Lu A, Miller LK",
+          "title": "The roles of eighteen baculovirus late expression factor genes in transcription and DNA replication.",
+          "journal": "J Virol. 1995;69(2):975-82",
+          "pmid": "7815565",
+          "doi": "10.1128/JVI.69.2.975-982.1995",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7815565/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P41418 (LEF2_NPVAC, primase-associated factor LEF-2), the whole 210 aa.",
+      "functional_claims": [
+        {
+          "id": "late_expression",
+          "type": "function",
+          "label": "In transient expression assays, lef-2 was required for expression from the vp39 and polyhedrin promoters.",
+          "value": {
+            "promoters": [
+              "vp39",
+              "polyhedrin"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8445724",
+            "doi": "10.1128/JVI.67.4.2149-2158.1993",
+            "quote": "a third gene identified in this region was specifically required for expression from the vp39 and polh promoters",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "what the gene does",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "replication",
+          "type": "function",
+          "label": "lef-2 is among the genes essential for plasmid replication in a baculovirus replication assay.",
+          "value": {
+            "process": "DNA replication"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7815565",
+            "doi": "10.1128/JVI.69.2.975-982.1995",
+            "quote": "ie-1, lef-1, lef-2, lef-3, p143, and p35 were essential for plasmid replication",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "what the gene does",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "lef2/ORF603 recombination region (baculovirus)",
       "display_name": "lef2/ORF603 recombination region (baculovirus)",
       "marker": null,
@@ -44614,6 +45639,170 @@
       }
     },
     {
+      "name": "mCerulean",
+      "display_name": "mCerulean",
+      "marker": null,
+      "slug": "mCerulean",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AJN91096.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "monomeric Cerulean",
+        "Cerulean A206K"
+      ],
+      "collections": [],
+      "description": "Monomeric form of Cerulean, a cyan fluorescent protein brighter than ECFP. It serves as the donor in FRET pairs with a yellow fluorescent protein. It is excited at 433 nm and emits at 475 nm.",
+      "length": 239,
+      "protein_length_aa": 239,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "S72A",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 72,
+          "end": 73,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Y145A",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 145,
+          "end": 146,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "H148D",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 148,
+          "end": 149,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "A206K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 206,
+          "end": 207,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Rizzo MA, Springer GH, Granada B, Piston DW",
+          "title": "An improved cyan fluorescent protein variant useful for FRET.",
+          "journal": "Nat Biotechnol. 2004;22(4):445-9",
+          "pmid": "14990965",
+          "doi": "10.1038/nbt945",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14990965/"
+        },
+        {
+          "authors": "Zacharias DA, Violin JD, Newton AC, Tsien RY",
+          "title": "Partitioning of lipid-modified monomeric GFPs into membrane microdomains of live cells.",
+          "journal": "Science. 2002;296(5569):913-6",
+          "pmid": "11988576",
+          "doi": "10.1126/science.1068539",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11988576/"
+        },
+        {
+          "authors": "von Stetten D, Noirclerc-Savoye M, Goedhart J, Gadella TW Jr, Royant A",
+          "title": "Structure of a fluorescent protein from Aequorea victoria bearing the obligate-monomer mutation A206K.",
+          "journal": "Acta Crystallogr Sect F Struct Biol Cryst Commun. 2012;68(Pt 8):878-82",
+          "pmid": "22869113",
+          "doi": "10.1107/S1744309112028667",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22869113/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI00019977C1, the whole 239 aa; the same protein as NCBI AJN91096 (mCerulean).",
+      "functional_claims": [
+        {
+          "id": "brightness",
+          "type": "biophysics",
+          "label": "Cerulean, the form without A206K, is 2.5-fold brighter than ECFP.",
+          "value": {
+            "fold": 2.5,
+            "relative_to": "ECFP"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "14990965",
+            "doi": "10.1038/nbt945",
+            "quote": "Cerulean is 2.5-fold brighter than ECFP",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to prefer it over ECFP",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "monomeric",
+          "type": "biophysics",
+          "label": "A206K makes variants of Aequorea GFP monomeric, with minimal effect on their spectroscopic properties.",
+          "value": {
+            "state": "monomer",
+            "change": "A206K"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "22869113",
+            "doi": "10.1107/S1744309112028667",
+            "quote": "To ensure a truly monomeric state, an A206K mutation has been introduced into most of its widely used variants, with minimal effect on the spectroscopic properties.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it over Cerulean",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "mCherry",
       "display_name": "mCherry",
       "marker": null,
@@ -44925,6 +46114,110 @@
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "why to prefer it over mCherry in bacteria",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "mCitrine",
+      "display_name": "mCitrine",
+      "marker": null,
+      "slug": "mCitrine",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AYN72677.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "monomeric Citrine",
+        "Citrine A206K"
+      ],
+      "collections": [],
+      "description": "Monomeric yellow fluorescent protein used to label other proteins. It is Citrine with one more change, A206K, that suppresses the tendency to pair up. It is excited at 516 nm and emits at 529 nm.",
+      "length": 239,
+      "protein_length_aa": 239,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "A206K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 206,
+          "end": 207,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Griesbeck O, Baird GS, Campbell RE, Zacharias DA, Tsien RY",
+          "title": "Reducing the environmental sensitivity of yellow fluorescent protein. Mechanism and applications.",
+          "journal": "J Biol Chem. 2001;276(31):29188-94",
+          "pmid": "11387331",
+          "doi": "10.1074/jbc.M102815200",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11387331/"
+        },
+        {
+          "authors": "Zacharias DA, Violin JD, Newton AC, Tsien RY",
+          "title": "Partitioning of lipid-modified monomeric GFPs into membrane microdomains of live cells.",
+          "journal": "Science. 2002;296(5569):913-6",
+          "pmid": "11988576",
+          "doi": "10.1126/science.1068539",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11988576/"
+        },
+        {
+          "authors": "von Stetten D, Noirclerc-Savoye M, Goedhart J, Gadella TW Jr, Royant A",
+          "title": "Structure of a fluorescent protein from Aequorea victoria bearing the obligate-monomer mutation A206K.",
+          "journal": "Acta Crystallogr Sect F Struct Biol Cryst Commun. 2012;68(Pt 8):878-82",
+          "pmid": "22869113",
+          "doi": "10.1107/S1744309112028667",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22869113/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI00021E3126, the whole 239 aa; the same protein as NCBI AYN72677 (monomeric citrine).",
+      "functional_claims": [
+        {
+          "id": "monomeric",
+          "type": "biophysics",
+          "label": "A206K makes variants of Aequorea GFP monomeric, with minimal effect on their spectroscopic properties.",
+          "value": {
+            "state": "monomer",
+            "change": "A206K"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "22869113",
+            "doi": "10.1107/S1744309112028667",
+            "quote": "To ensure a truly monomeric state, an A206K mutation has been introduced into most of its widely used variants, with minimal effect on the spectroscopic properties.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it over Citrine",
           "last_checked": "2026-12-22"
         }
       ]
@@ -46369,6 +47662,90 @@
       "functional_claims": []
     },
     {
+      "name": "mKO2",
+      "display_name": "mKO2",
+      "marker": null,
+      "slug": "mKO2",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:WZE63149.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "monomeric Kusabira Orange 2",
+        "Kusabira Orange 2",
+        "mKusabira-Orange2"
+      ],
+      "collections": [],
+      "description": "Monomeric orange fluorescent protein from a stony coral. The Fucci sensors use it to mark cells in the G1 phase of the cell cycle. It is excited at 551 nm and emits at 565 nm.",
+      "length": 218,
+      "protein_length_aa": 218,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Sakaue-Sawano A, Kurokawa H, Morimura T, Hanyu A, Hama H, Osawa H, Kashiwagi S, Fukami K, Miyata T, Miyoshi H, Imamura T, Ogawa M, Masai H, Miyawaki A",
+          "title": "Visualizing spatiotemporal dynamics of multicellular cell-cycle progression.",
+          "journal": "Cell. 2008;132(3):487-98",
+          "pmid": "18267078",
+          "doi": "10.1016/j.cell.2007.12.033",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18267078/"
+        },
+        {
+          "authors": "Karasawa S, Araki T, Nagai T, Mizuno H, Miyawaki A",
+          "title": "Cyan-emitting and orange-emitting fluorescent proteins as a donor/acceptor pair for fluorescence resonance energy transfer.",
+          "journal": "Biochem J. 2004;381(Pt 1):307-12",
+          "pmid": "15065984",
+          "doi": "10.1042/BJ20040321",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15065984/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI0001A65C6E (patent sequences), the whole 218 aa; the same protein as NCBI WZE63149 (GenBank OR754220, vector pTD-NBP3510-mKO2).",
+      "functional_claims": [
+        {
+          "id": "fucci",
+          "type": "application",
+          "label": "The Fucci probes color the nuclei of cells in G1 red and those of cells in S/G2/M green.",
+          "value": {
+            "use": "cell cycle reporter"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18267078",
+            "doi": "10.1016/j.cell.2007.12.033",
+            "quote": "These probes effectively label individual G1 phase nuclei red and those in S/G2/M phases green.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "best known use",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "mNeonGreen",
       "display_name": "mNeonGreen",
       "marker": null,
@@ -47084,6 +48461,122 @@
       "sourced": true,
       "sequence_source": "J02263.1 (Moloney murine sarcoma virus clone 124 genome; Van Beveren et al. 1981) 653..986, identical over 334 bp, the oldest exact deposit; the record's current version V01185.1 reads AT for TA at 89-90. Also M28248 (retroviral vector pLXSN; Miller & Rosman 1989) 826..1159, which the record annotates as Mo-MuSV DNA, and the other LN-series vector records (M28245-M28247).",
       "functional_claims": []
+    },
+    {
+      "name": "mOrange2",
+      "display_name": "mOrange2",
+      "marker": null,
+      "slug": "mOrange2",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:ABC66096.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "monomeric Orange2"
+      ],
+      "collections": [],
+      "description": "Monomeric orange fluorescent protein used to label other proteins, much more photostable than its parent mOrange. It is less bright than mOrange and matures more slowly. It is excited at 549 nm and emits at 565 nm.",
+      "length": 236,
+      "protein_length_aa": 236,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Shaner NC, Lin MZ, McKeown MR, Steinbach PA, Hazelwood KL, Davidson MW, Tsien RY",
+          "title": "Improving the photostability of bright monomeric orange and red fluorescent proteins.",
+          "journal": "Nat Methods. 2008;5(6):545-51",
+          "pmid": "18454154",
+          "doi": "10.1038/nmeth.1209",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18454154/"
+        },
+        {
+          "authors": "Shaner NC, Campbell RE, Steinbach PA, Giepmans BN, Palmer AE, Tsien RY",
+          "title": "Improved monomeric red, orange and yellow fluorescent proteins derived from Discosoma sp. red fluorescent protein.",
+          "journal": "Nat Biotechnol. 2004;22(12):1567-72",
+          "pmid": "15558047",
+          "doi": "10.1038/nbt1037",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15558047/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI protein ABC66096.1 (GenBank DQ336159, monomeric orange fluorescent protein 2; Shaner et al. 2008), identical over 236 aa.",
+      "functional_claims": [
+        {
+          "id": "photostability",
+          "type": "biophysics",
+          "label": "mOrange2 is 25-fold more photostable than mOrange.",
+          "value": {
+            "improved": "photostability",
+            "fold": 25,
+            "relative_to": "mOrange"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18454154",
+            "doi": "10.1038/nmeth.1209",
+            "quote": "The resulting variants, TagRFP-T and mOrange2, are 9-fold and 25-fold more photostable than their respective ancestors",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to prefer it over the parent",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "brightness",
+          "type": "biophysics",
+          "label": "mOrange2 is 30% less bright than mOrange and takes 4.5 hours instead of 2.5 to half mature.",
+          "value": {
+            "decrease_percent": 30,
+            "relative_to": "mOrange",
+            "maturation_half_time_h": 4.5,
+            "mOrange_maturation_half_time_h": 2.5
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18454154",
+            "doi": "10.1038/nmeth.1209",
+            "quote": "together corresponding to a 30% decrease in brightness compared to mOrange. It also exhibits slightly shifted excitation and emission peaks (549nm and 565nm) and an increased maturation half-time (4.5 hours versus 2.5 hours)",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the cost of its photostability",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "mPGK polyA signal",
@@ -48585,6 +50078,119 @@
           "last_checked": "2026-12-22",
           "source_read": "abstract",
           "supersedes": null
+        }
+      ]
+    },
+    {
+      "name": "mVenus",
+      "display_name": "mVenus",
+      "marker": null,
+      "slug": "mVenus",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AAZ65844.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "monomeric Venus",
+        "Venus A206K"
+      ],
+      "collections": [],
+      "description": "Monomeric yellow fluorescent protein used to label other proteins and as the acceptor in FRET pairs. It is Venus with one more change, A206K, that suppresses the tendency to pair up. It is excited at 515 nm and emits at 527 nm.",
+      "length": 239,
+      "protein_length_aa": 239,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "A206K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 206,
+          "end": 207,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Nagai T, Ibata K, Park ES, Kubota M, Mikoshiba K, Miyawaki A",
+          "title": "A variant of yellow fluorescent protein with fast and efficient maturation for cell-biological applications.",
+          "journal": "Nat Biotechnol. 2002;20(1):87-90",
+          "pmid": "11753368",
+          "doi": "10.1038/nbt0102-87",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11753368/"
+        },
+        {
+          "authors": "Zacharias DA, Violin JD, Newton AC, Tsien RY",
+          "title": "Partitioning of lipid-modified monomeric GFPs into membrane microdomains of live cells.",
+          "journal": "Science. 2002;296(5569):913-6",
+          "pmid": "11988576",
+          "doi": "10.1126/science.1068539",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11988576/"
+        },
+        {
+          "authors": "Kremers GJ, Goedhart J, van Munster EB, Gadella TW Jr",
+          "title": "Cyan and yellow super fluorescent proteins with improved brightness, protein folding, and FRET F\u00f6rster radius.",
+          "journal": "Biochemistry. 2006;45(21):6570-80",
+          "pmid": "16716067",
+          "doi": "10.1021/bi0516273",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16716067/"
+        },
+        {
+          "authors": "von Stetten D, Noirclerc-Savoye M, Goedhart J, Gadella TW Jr, Royant A",
+          "title": "Structure of a fluorescent protein from Aequorea victoria bearing the obligate-monomer mutation A206K.",
+          "journal": "Acta Crystallogr Sect F Struct Biol Cryst Commun. 2012;68(Pt 8):878-82",
+          "pmid": "22869113",
+          "doi": "10.1107/S1744309112028667",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22869113/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI000067AC5A, the whole 239 aa; the same protein as NCBI AAZ65844 (GenBank DQ092360, fluorescent protein mVenus; Kremers et al. 2006).",
+      "functional_claims": [
+        {
+          "id": "monomeric",
+          "type": "biophysics",
+          "label": "A206K makes variants of Aequorea GFP monomeric, with minimal effect on their spectroscopic properties.",
+          "value": {
+            "state": "monomer",
+            "change": "A206K"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "22869113",
+            "doi": "10.1107/S1744309112028667",
+            "quote": "To ensure a truly monomeric state, an A206K mutation has been introduced into most of its widely used variants, with minimal effect on the spectroscopic properties.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it over Venus",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -51017,6 +52623,140 @@
       "sourced": true,
       "sequence_source": "GenBank U75930 (Orgyia pseudotsugata MNPV genome) 129944..130073.",
       "functional_claims": []
+    },
+    {
+      "name": "ORF1629 recombination region (baculovirus)",
+      "display_name": "ORF1629 recombination region (baculovirus)",
+      "marker": null,
+      "slug": "baculovirus_ORF1629_recombination_region",
+      "feature_type": "misc_recomb",
+      "kind": "dna",
+      "source_accession": "GenBank:EF372394",
+      "so_term": "SO:0000298",
+      "so_name": "recombination_feature",
+      "category": "recombination",
+      "hosts": [
+        "insect"
+      ],
+      "synonyms": [
+        "baculovirus ORF1629 recombination region",
+        "baculovirus recombination region (ORF1629)",
+        "ORF1629",
+        "AcMNPV polyhedrin downstream flank"
+      ],
+      "collections": [],
+      "description": "One of the two homology arms of baculovirus transfer vectors, on the far side of your gene. It holds the end of ORF1629, a gene the virus needs. With viral DNA cut to lack this end, only viruses that recombined with the vector grow well.",
+      "length": 706,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "polyhedrin 3' UTR",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000205",
+          "so_name": "three_prime_UTR",
+          "start": 88,
+          "end": 461,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "3' part of ORF1629",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 117,
+          "end": 706,
+          "strand": -1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Kitts PA, Possee RD",
+          "title": "A method for producing recombinant baculovirus expression vectors at high frequency.",
+          "journal": "Biotechniques. 1993;14(5):810-7",
+          "pmid": "8512707",
+          "doi": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8512707/"
+        },
+        {
+          "authors": "Vialard JE, Richardson CD",
+          "title": "The 1,629-nucleotide open reading frame located downstream of the Autographa californica nuclear polyhedrosis virus polyhedrin gene encodes a nucleocapsid-associated phosphoprotein.",
+          "journal": "J Virol. 1993;67(10):5859-66",
+          "pmid": "8371345",
+          "doi": "10.1128/JVI.67.10.5859-5866.1993",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8371345/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank EF372394 (expression vector pOPING, 2007) 3157..3862, identical over 706 bp; NC_001623 (AcMNPV) 5170..5875 differs at one base.",
+      "functional_claims": [
+        {
+          "id": "rescue",
+          "type": "application",
+          "label": "Recombination with the vector repairs the essential gene next to polyhedrin, so recombinant viruses have the advantage.",
+          "value": {
+            "selects": "recombinant virus"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8512707",
+            "quote": "recombination between a transfer vector and the restricted viral DNA can restore the integrity of the essential gene",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why the vector carries this piece",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "product",
+          "type": "origin",
+          "label": "ORF1629 encodes a phosphoprotein of the viral nucleocapsid.",
+          "value": {
+            "protein": "p78/83"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8371345",
+            "doi": "10.1128/JVI.67.10.5859-5866.1993",
+            "quote": "encodes a nucleocapsid-associated phosphoprotein",
+            "quote_source": "primary",
+            "section": "title"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "title",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "low",
+          "usefulness_rationale": "what the gene is",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "ori2",
@@ -56857,6 +58597,82 @@
       "sourced": true,
       "sequence_source": "V00359 (transposon Tn903; Oka et al. 1981) 1063..1161, identical over 99 bp, ending directly before the aph start codon (CDS 1162..1977); the oldest exact deposit (V00621, Tn903, same date; then the pACYC177 and pUC4K records X06402 and X06404, 1988). In Tn903 the two bases upstream are TT; vectors that carry the cassette place a different junction there. HQ908071 (pBAM1; Martinez-Garcia et al. 2011) 3266..3364 carries it identically.",
       "functional_claims": []
+    },
+    {
+      "name": "PKI nuclear export signal",
+      "display_name": "PKI nuclear export signal",
+      "marker": null,
+      "slug": "PKI_NES",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P61925",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "PKI NES",
+        "PKIalpha NES",
+        "PKI\u03b1 NES",
+        "LALKLAGLDI"
+      ],
+      "collections": [],
+      "description": "Nuclear export signal from the human protein PKI, an inhibitor of protein kinase A. Fused to another protein, it has that protein exported quickly from the nucleus.",
+      "length": 10,
+      "protein_length_aa": 10,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Wen W, Meinkoth JL, Tsien RY, Taylor SS",
+          "title": "Identification of a signal for rapid export of proteins from the nucleus.",
+          "journal": "Cell. 1995;82(3):463-73",
+          "pmid": "7634336",
+          "doi": "10.1016/0092-8674(95)90435-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7634336/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P61925 (IPKA_HUMAN, cAMP-dependent protein kinase inhibitor alpha) residues 38..47, identical over 10 aa.",
+      "functional_claims": [
+        {
+          "id": "export",
+          "type": "domain_function",
+          "label": "The ten residues LALKLAGLDI are sufficient for nuclear export.",
+          "value": {
+            "location": "cytoplasm"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7634336",
+            "doi": "10.1016/0092-8674(95)90435-2",
+            "quote": "A sequence containing only residues 37-46, LALKLAGLDI, is also sufficient for nuclear export.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the minimal signal",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "PL",
@@ -63574,6 +65390,119 @@
       "sourced": true,
       "sequence_source": "Addgene 124769 (pFD116; Depardieu & Bikard 2020) 4644..4672, identical over 29 bp; also Addgene 125546 (pFD152) 4981..5009. Addgene 124769 names it 'Ptet'. No GenBank record carries this form; the published Pxyl/tet differs from it at position 24.",
       "functional_claims": []
+    },
+    {
+      "name": "QF2",
+      "display_name": "QF2",
+      "marker": null,
+      "slug": "QF2",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:UOF75596.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "insect"
+      ],
+      "synonyms": [
+        "QF2 transactivator",
+        "QF2 activator"
+      ],
+      "collections": [],
+      "description": "Transcription activator of the Q system, used like GAL4 to switch on genes placed behind QUAS sites. It is the fungal activator QF without its middle domain, which made QF toxic to flies. In flies the repressor QS blocks it, and quinic acid lifts the block.",
+      "length": 350,
+      "protein_length_aa": 350,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Riabinina O, Luginbuhl D, Marr E, Liu S, Wu MN, Luo L, Potter CJ",
+          "title": "Improved and expanded Q-system reagents for genetic manipulations.",
+          "journal": "Nat Methods. 2015;12(3):219-22, 5 p following 222",
+          "pmid": "25581800",
+          "doi": "10.1038/nmeth.3250",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25581800/"
+        },
+        {
+          "authors": "Potter CJ, Tasic B, Russler EV, Liang L, Luo L",
+          "title": "The Q system: a repressible binary system for transgene expression, lineage tracing, and mosaic analysis.",
+          "journal": "Cell. 2010;141(3):536-48",
+          "pmid": "20434990",
+          "doi": "10.1016/j.cell.2010.02.025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20434990/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI protein UOF75596.1 (GenBank MW266121 1..1053, Q-system transcription factor), identical over 350 aa.",
+      "functional_claims": [
+        {
+          "id": "toxicity",
+          "type": "caveat",
+          "label": "Removing the QF middle domain keeps full activity and removes the main cause of QF toxicity in flies.",
+          "value": {
+            "removed": "middle domain"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25581800",
+            "doi": "10.1038/nmeth.3250",
+            "quote": "the QF middle domain is dispensable for full QF activity, yet is the major source of QF toxicity in vivo",
+            "quote_source": "primary",
+            "section": "main text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to use QF2 and not QF",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "repressor",
+          "type": "repressor",
+          "label": "QS suppresses QF2 in flies.",
+          "value": {
+            "repressor": "QS",
+            "host": "Drosophila"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25581800",
+            "doi": "10.1038/nmeth.3250",
+            "quote": "QF2 and QF2w are efficiently suppressed by QS in vivo",
+            "quote_source": "primary",
+            "section": "main text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full-text",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how to switch it off",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "R6Kgamma ori",
@@ -74901,6 +76830,82 @@
       "functional_claims": []
     },
     {
+      "name": "T-DNA right border (octopine)",
+      "display_name": "T-DNA right border (octopine)",
+      "marker": null,
+      "slug": "T-DNA_right_border_octopine",
+      "feature_type": "repeat_region",
+      "kind": "dna",
+      "source_accession": "GenBank:X00493",
+      "so_term": "SO:0000314",
+      "so_name": "direct_repeat",
+      "category": "mobile_end",
+      "hosts": [
+        "plants"
+      ],
+      "synonyms": [
+        "octopine T-DNA right border",
+        "TR-DNA right border",
+        "octopine RB"
+      ],
+      "collections": [],
+      "description": "Right edge of the T-DNA, the stretch that Agrobacterium transfers into plant cells, in the version from octopine-type Ti plasmids. Some binary vectors, such as the pLSU and pLX series, carry it instead of the more usual nopaline version.",
+      "length": 25,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Barker RF, Idler KB, Thompson DV, Kemp JD",
+          "title": "Nucleotide sequence of the T-DNA region from theA grobacterium tumefaciens octopine Ti plasmid pTi15955.",
+          "journal": "Plant Mol Biol. 1983;2(6):335-50",
+          "pmid": "24318453",
+          "doi": "10.1007/BF01578595",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24318453/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "X00493 (Agrobacterium tumefaciens octopine Ti plasmid pTi15955 T-DNA region; Barker et al. 1983) 23758..23782, identical over 25 bp; also HQ608521 (binary vector pLSU-1) 4500..4524 and KY825137 (pLX-B2) 653..677.",
+      "functional_claims": [
+        {
+          "id": "position",
+          "type": "sequence_feature",
+          "label": "In pTi15955 this repeat is the right end of the whole T-DNA region, at base 23,782.",
+          "value": {
+            "plasmid": "pTi15955",
+            "ends_at": 23782
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "24318453",
+            "doi": "10.1007/BF01578595",
+            "quote": "Two imperfect 24 base repeats border the T-DNA sequence; the left starts at position 909 and the right ends at position 23 782",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which natural border it is",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "T2A",
       "display_name": "T2A",
       "marker": null,
@@ -76601,6 +78606,365 @@
       "sourced": true,
       "sequence_source": "NCBI protein BBB44440.1 (TagBFP CDS of cloning vector pMulti-PITCh-FPA, 2018), identical over 233 aa. The protein is described by Subach et al. 2008.",
       "functional_claims": []
+    },
+    {
+      "name": "TagRFP",
+      "display_name": "TagRFP",
+      "marker": null,
+      "slug": "TagRFP",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:BAI43881.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "TagRFP red fluorescent protein",
+        "tagRFP"
+      ],
+      "collections": [],
+      "description": "Bright monomeric red fluorescent protein from a sea anemone, used to label other proteins. It is excited at 555 nm and emits at 584 nm.",
+      "length": 237,
+      "protein_length_aa": 237,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Merzlyak EM, Goedhart J, Shcherbo D, Bulina ME, Shcheglov AS, Fradkov AF, Gaintzeva A, Lukyanov KA, Lukyanov S, Gadella TW, Chudakov DM",
+          "title": "Bright monomeric red fluorescent protein with an extended fluorescence lifetime.",
+          "journal": "Nat Methods. 2007;4(7):555-7",
+          "pmid": "17572680",
+          "doi": "10.1038/nmeth1062",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17572680/"
+        },
+        {
+          "authors": "Shaner NC, Lin MZ, McKeown MR, Steinbach PA, Hazelwood KL, Davidson MW, Tsien RY",
+          "title": "Improving the photostability of bright monomeric orange and red fluorescent proteins.",
+          "journal": "Nat Methods. 2008;5(6):545-51",
+          "pmid": "18454154",
+          "doi": "10.1038/nmeth.1209",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18454154/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI protein BAI43881.1 (GenBank AB524012 2052..2765, Gateway binary vector R4L1pGWB459, 2009), identical over 237 aa; also UniParc UPI0001B325BF.",
+      "functional_claims": [
+        {
+          "id": "properties",
+          "type": "biophysics",
+          "label": "TagRFP is a bright monomer whose chromophore matures completely and whose fluorescence resists acid.",
+          "value": {
+            "oligomer": "monomer"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "17572680",
+            "doi": "10.1038/nmeth1062",
+            "quote": "a monomeric red fluorescent protein, which is characterized by high brightness, complete chromophore maturation, prolonged fluorescence lifetime and high pH-stability",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to choose it",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "TagRFP-T",
+      "display_name": "TagRFP-T",
+      "marker": null,
+      "slug": "TagRFP-T",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:ACD03281.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "TagRFP S158T",
+        "TagRFPT"
+      ],
+      "collections": [],
+      "description": "Monomeric red fluorescent protein made from TagRFP by one change, S158T. It bleaches much more slowly than TagRFP but is slightly less bright. It is excited at 555 nm and emits at 584 nm.",
+      "length": 244,
+      "protein_length_aa": 244,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "S158T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 161,
+          "end": 162,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Shaner NC, Lin MZ, McKeown MR, Steinbach PA, Hazelwood KL, Davidson MW, Tsien RY",
+          "title": "Improving the photostability of bright monomeric orange and red fluorescent proteins.",
+          "journal": "Nat Methods. 2008;5(6):545-51",
+          "pmid": "18454154",
+          "doi": "10.1038/nmeth.1209",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18454154/"
+        },
+        {
+          "authors": "Merzlyak EM, Goedhart J, Shcherbo D, Bulina ME, Shcheglov AS, Fradkov AF, Gaintzeva A, Lukyanov KA, Lukyanov S, Gadella TW, Chudakov DM",
+          "title": "Bright monomeric red fluorescent protein with an extended fluorescence lifetime.",
+          "journal": "Nat Methods. 2007;4(7):555-7",
+          "pmid": "17572680",
+          "doi": "10.1038/nmeth1062",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17572680/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI protein ACD03281.1 (GenBank EU582019, monomeric red fluorescent protein TagRFP-T; Shaner et al. 2008), identical over 244 aa.",
+      "functional_claims": [
+        {
+          "id": "photostability",
+          "type": "biophysics",
+          "label": "TagRFP-T is 9-fold more photostable than TagRFP.",
+          "value": {
+            "improved": "photostability",
+            "fold": 9,
+            "relative_to": "TagRFP"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18454154",
+            "doi": "10.1038/nmeth.1209",
+            "quote": "The resulting variants, TagRFP-T and mOrange2, are 9-fold and 25-fold more photostable than their respective ancestors",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to prefer it over the parent",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "tradeoff",
+          "type": "biophysics",
+          "label": "TagRFP-T is slightly less bright and more sensitive to acid than TagRFP.",
+          "value": {
+            "relative_to": "TagRFP",
+            "pKa": 4.6,
+            "TagRFP_pKa": 3.1
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18454154",
+            "doi": "10.1038/nmeth.1209",
+            "quote": "the benefit of increased photostability should offset the small decrease in brightness and increase in acid sensitivity in most applications",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the cost of its photostability",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "TALE C-terminal domain",
+      "display_name": "TALE C-terminal domain",
+      "marker": null,
+      "slug": "TALE_C-terminal_domain",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P14727",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "TALE C-terminal region",
+        "TALE C-terminal scaffold",
+        "TALEN C-terminal domain",
+        "TAL effector C-terminal domain"
+      ],
+      "collections": [],
+      "description": "Back part of a designed TALE protein, placed after the repeats that read the DNA target. The enzyme or activator that acts on the DNA is fused behind it. TALE base editors end it here, while some TALE nucleases keep another 23 residues.",
+      "length": 40,
+      "protein_length_aa": 40,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Miller JC, Tan S, Qiao G, Barlow KA, Wang J, Xia DF, Meng X, Paschon DE, Leung E, Hinkley SJ, Dulay GP, Hua KL, Ankoudinova I, Cost GJ, Urnov FD, Zhang HS, Holmes MC, Zhang L, Gregory PD, Rebar EJ",
+          "title": "A TALE nuclease architecture for efficient genome editing.",
+          "journal": "Nat Biotechnol. 2011;29(2):143-8",
+          "pmid": "21179091",
+          "doi": "10.1038/nbt.1755",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21179091/"
+        },
+        {
+          "authors": "Zhang F, Cong L, Lodato S, Kosuri S, Church GM, Arlotta P",
+          "title": "Efficient construction of sequence-specific TAL effectors for modulating mammalian transcription.",
+          "journal": "Nat Biotechnol. 2011;29(2):149-53",
+          "pmid": "21248753",
+          "doi": "10.1038/nbt.1775",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21248753/"
+        },
+        {
+          "authors": "Mok BY, de Moraes MH, Zeng J, Bosch DE, Kotrys AV, Raguram A, Hsu F, Radey MC, Peterson SB, Mootha VK, Mougous JD, Liu DR",
+          "title": "A bacterial cytidine deaminase toxin enables CRISPR-free mitochondrial base editing.",
+          "journal": "Nature. 2020;583(7817):631-637",
+          "pmid": "32641830",
+          "doi": "10.1038/s41586-020-2477-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32641830/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P14727 (AVRB3_XANEU, TAL effector AvrBs3) residues 887..926, identical over 40 aa.",
+      "functional_claims": []
+    },
+    {
+      "name": "TALE N-terminal domain",
+      "display_name": "TALE N-terminal domain",
+      "marker": null,
+      "slug": "TALE_N-terminal_domain",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P14727",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "TALE N-terminal region",
+        "TALE N-terminal scaffold",
+        "TALEN N-terminal domain",
+        "TAL effector N-terminal domain"
+      ],
+      "collections": [],
+      "description": "Front part of a designed TALE protein, placed before the repeats that read the DNA target. It is used in TALE nucleases and gene activators. This shortened form leaves out the first part of the natural protein.",
+      "length": 135,
+      "protein_length_aa": 135,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Miller JC, Tan S, Qiao G, Barlow KA, Wang J, Xia DF, Meng X, Paschon DE, Leung E, Hinkley SJ, Dulay GP, Hua KL, Ankoudinova I, Cost GJ, Urnov FD, Zhang HS, Holmes MC, Zhang L, Gregory PD, Rebar EJ",
+          "title": "A TALE nuclease architecture for efficient genome editing.",
+          "journal": "Nat Biotechnol. 2011;29(2):143-8",
+          "pmid": "21179091",
+          "doi": "10.1038/nbt.1755",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21179091/"
+        },
+        {
+          "authors": "Zhang F, Cong L, Lodato S, Kosuri S, Church GM, Arlotta P",
+          "title": "Efficient construction of sequence-specific TAL effectors for modulating mammalian transcription.",
+          "journal": "Nat Biotechnol. 2011;29(2):149-53",
+          "pmid": "21248753",
+          "doi": "10.1038/nbt.1775",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21248753/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P14727 (AVRB3_XANEU, TAL effector AvrBs3) residues 154..288, identical over 135 aa.",
+      "functional_claims": [
+        {
+          "id": "truncation",
+          "type": "application",
+          "label": "Shortened TALE proteins joined to the FokI cleavage domain cut DNA efficiently.",
+          "value": {
+            "fused_to": "FokI cleavage domain"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21179091",
+            "doi": "10.1038/nbt.1755",
+            "quote": "We identify TALE truncation variants that efficiently cleave DNA when linked to the catalytic domain of FokI",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why vectors carry a shortened TALE",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "tbb-2 3' UTR",
@@ -80480,6 +82844,134 @@
           "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "tRNA-Pyl",
+      "display_name": "tRNA-Pyl",
+      "marker": null,
+      "slug": "tRNA-Pyl",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:AE008384",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "mammalian"
+      ],
+      "synonyms": [
+        "pylT",
+        "tRNA(Pyl)",
+        "tRNA-Pyl(CUA)",
+        "pyrrolysine tRNA",
+        "PylT (M. mazei)"
+      ],
+      "collections": [],
+      "description": "Transfer RNA that reads the UAG stop codon. Together with a pyrrolysyl-tRNA synthetase it puts an unnatural amino acid where a gene has UAG. The normal synthetases of E. coli leave it alone.",
+      "length": 72,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "anticodon",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 30,
+          "end": 33,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Blight SK, Larue RC, Mahapatra A, Longstaff DG, Chang E, Zhao G, Kang PT, Green-Church KB, Chan MK, Krzycki JA",
+          "title": "Direct charging of tRNA(CUA) with pyrrolysine in vitro and in vivo.",
+          "journal": "Nature. 2004;431(7006):333-5",
+          "pmid": "15329732",
+          "doi": "10.1038/nature02895",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15329732/"
+        },
+        {
+          "authors": "Odoi KA, Huang Y, Rezenom YH, Liu WR",
+          "title": "Nonsense and sense suppression abilities of original and derivative Methanosarcina mazei pyrrolysyl-tRNA synthetase-tRNA(Pyl) pairs in the Escherichia coli BL21(DE3) cell strain.",
+          "journal": "PLoS One. 2013;8(3):e57035",
+          "pmid": "23520461",
+          "doi": "10.1371/journal.pone.0057035",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23520461/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "AE008384 (Methanosarcina mazei Goe1 genome) complement(1729209..1729280), identical over 72 bp; also the vector pBARN-MmtRNAPylCUA, PX848776 158..229.",
+      "functional_claims": [
+        {
+          "id": "suppression",
+          "type": "function",
+          "label": "In E. coli, tRNA(Pyl) with anticodon CUA suppresses amber codons strongly when PylRS and its substrate are present.",
+          "value": {
+            "codon": "UAG",
+            "host": "E. coli"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23520461",
+            "doi": "10.1371/journal.pone.0057035",
+            "quote": "tRNA(CUA)(Pyl) is orthogonal in E. coli and able to induce strong amber suppression when it is co-expressed with pyrrolysyl-tRNA synthetase (PylRS) and charged with a PylRS substrate",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the tRNA does",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "charging",
+          "type": "mechanism",
+          "label": "PylS attaches pyrrolysine to this type of tRNA directly.",
+          "value": {
+            "synthetase": "PylS"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "15329732",
+            "doi": "10.1038/nature02895",
+            "quote": "PylS activates pyrrolysine with ATP and ligates pyrrolysine to tRNA(CUA) in vitro in reactions specific for pyrrolysine.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which partner it needs",
           "last_checked": "2026-12-22"
         }
       ]
@@ -85948,7 +88440,7 @@
     {
       "id": "promoter",
       "label": "Promoters",
-      "n_parts": 167
+      "n_parts": 168
     },
     {
       "id": "operator",
@@ -85963,17 +88455,17 @@
     {
       "id": "cds",
       "label": "Coding sequences",
-      "n_parts": 279
+      "n_parts": 289
     },
     {
       "id": "protein_tag_domain",
       "label": "Protein tags and domains",
-      "n_parts": 94
+      "n_parts": 99
     },
     {
       "id": "terminator",
       "label": "Terminators and polyA signals",
-      "n_parts": 61
+      "n_parts": 62
     },
     {
       "id": "origin",
@@ -85983,12 +88475,12 @@
     {
       "id": "recombination",
       "label": "Recombination sites",
-      "n_parts": 42
+      "n_parts": 43
     },
     {
       "id": "binding",
       "label": "Binding sites",
-      "n_parts": 7
+      "n_parts": 8
     },
     {
       "id": "viral",
@@ -85998,7 +88490,7 @@
     {
       "id": "mobile_end",
       "label": "Transposon and T-DNA ends",
-      "n_parts": 17
+      "n_parts": 19
     },
     {
       "id": "cloning",
@@ -86008,7 +88500,7 @@
     {
       "id": "rna",
       "label": "RNA elements",
-      "n_parts": 26
+      "n_parts": 27
     },
     {
       "id": "intron",
@@ -86021,13 +88513,13 @@
       "id": "bacteria",
       "label": "Bacteria",
       "broader": null,
-      "n_parts": 139
+      "n_parts": 140
     },
     {
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 261
+      "n_parts": 263
     },
     {
       "id": "yeast",
@@ -86039,19 +88531,19 @@
       "id": "s_cerevisiae",
       "label": "S. cerevisiae",
       "broader": "yeast",
-      "n_parts": 43
+      "n_parts": 44
     },
     {
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 223
+      "n_parts": 228
     },
     {
       "id": "insect",
       "label": "Insect cells",
       "broader": null,
-      "n_parts": 48
+      "n_parts": 53
     },
     {
       "id": "zebrafish",
@@ -86063,7 +88555,7 @@
       "id": "plants",
       "label": "Plants",
       "broader": null,
-      "n_parts": 56
+      "n_parts": 57
     },
     {
       "id": "in_vitro",
@@ -86075,7 +88567,7 @@
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 171
+      "n_parts": 181
     }
   ],
   "retired": [

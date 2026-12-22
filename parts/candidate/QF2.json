@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "slug": "QF2",
+  "locus": "QF2",
+  "id": "QF2",
+  "description": "Transcription activator of the Q system, used like GAL4 to switch on genes placed behind QUAS sites. It is the fungal activator QF without its middle domain, which made QF toxic to flies. In flies the repressor QS blocks it, and quinic acid lifts the block.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MPPKRKTLNAAAEANAHADGHADGNADGHVANTAASSNNARFADLTNIDTPGLGPTTTTLLVEPARSKRQRVSRACDQCRAAREKCDGIQPACFPCVSQGRSCTYQASPKKRGVQTGYIRTLELALAWMFENVARSEDALHNLLVRDAGQGSALLVGKDSPAAERLHARWATSRVNKSITRLLRQLELPPTATATASIMPHVMEQPLSTSINPVNDRFNGIPNPTPYNSDAALDAITQTNDYGSVNTHGILSTYPPPATHLNEASVALAPGGAPPRPPPPYVDSTTNHPPYHSNLVPMANFGYSTVDYDAMVDDLASIEYTDAVDVDPQFMTNLGFVPGCNFSDINTYEQ",
+  "references": [
+    {
+      "authors": "Riabinina O, Luginbuhl D, Marr E, Liu S, Wu MN, Luo L, Potter CJ",
+      "title": "Improved and expanded Q-system reagents for genetic manipulations.",
+      "journal": "Nat Methods. 2015;12(3):219-22, 5 p following 222",
+      "pubmed_id": "25581800",
+      "comment": "doi:10.1038/nmeth.3250"
+    },
+    {
+      "authors": "Potter CJ, Tasic B, Russler EV, Liang L, Luo L",
+      "title": "The Q system: a repressible binary system for transgene expression, lineage tracing, and mosaic analysis.",
+      "journal": "Cell. 2010;141(3):536-48",
+      "pubmed_id": "20434990",
+      "comment": "doi:10.1016/j.cell.2010.02.025"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 350,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "QF2"
+        ],
+        "synonym": [
+          "QF2 transactivator",
+          "QF2 activator"
+        ],
+        "note": [
+          "Residues 1-183 (DNA-binding domain) and 650-816 (activation domain) of Neurospora crassa QA-1F, UniProt P11638, joined directly; residue 812 is Asn here, Ser in UniProt."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:UOF75596.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "insect"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI protein UOF75596.1 (GenBank MW266121 1..1053, Q-system transcription factor), identical over 350 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "toxicity",
+      "type": "caveat",
+      "label": "Removing the QF middle domain keeps full activity and removes the main cause of QF toxicity in flies.",
+      "value": {
+        "removed": "middle domain"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25581800",
+        "doi": "10.1038/nmeth.3250",
+        "quote": "the QF middle domain is dispensable for full QF activity, yet is the major source of QF toxicity in vivo",
+        "quote_source": "primary",
+        "section": "main text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full-text",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why to use QF2 and not QF",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "repressor",
+      "type": "repressor",
+      "label": "QS suppresses QF2 in flies.",
+      "value": {
+        "repressor": "QS",
+        "host": "Drosophila"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25581800",
+        "doi": "10.1038/nmeth.3250",
+        "quote": "QF2 and QF2w are efficiently suppressed by QS in vivo",
+        "quote_source": "primary",
+        "section": "main text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full-text",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how to switch it off",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

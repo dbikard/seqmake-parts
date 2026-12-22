@@ -650,8 +650,8 @@ def _changed(slug, *changes):
 
 @engine
 @pytest.mark.parametrize("prot, name", [
-    (lambda: _changed("YFP", "Q70M"), "Citrine"),
-    (lambda: _changed("CFP", "S73A", "Y146A", "H149D", "A207K"), "mCerulean"),
+    (lambda: _changed("YFP", "A207K"), "mEYFP"),
+    (lambda: _changed("YFP", "L69V", "K80R", "Q81R"), "Topaz"),
 ])
 def test_a_published_relative_gets_its_own_name(page, prot, name):
     r = _annotate(page, _part("CMV") + _filler(40, 91) + _coded(prot()) + _filler(300, 92))
@@ -669,7 +669,7 @@ def test_egfp_without_its_start_codon_is_egfp(page):
 
 @engine
 def test_an_unpublished_change_is_still_called_a_change(page):
-    r = _annotate(page, _part("CMV") + _filler(40, 95) + _coded(_changed("YFP", "Q70W")) + _filler(300, 96))
+    r = _annotate(page, _part("CMV") + _filler(40, 95) + _coded(_changed("YFP", "K167W")) + _filler(300, 96))
     assert any(f["title"] == "YFP with 1 residue change" for f in r["insights"]["findings"])
 
 
@@ -839,3 +839,18 @@ def test_the_foki_halves_have_their_names(page):
     r = _annotate(page, _filler(300, 191) + "ATG" + _coded(_changed("FokI_cleavage_domain", "Q103E", "I116L")) + _filler(300, 192))
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
     assert "(EL)" in f["title"] and "Q486E" in f["text"] and f["source"] == "PMID 22655075"
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_tag_behind_the_stop_codon_is_said_to_be_off_the_protein(page, flip):
+    from Bio.Seq import Seq
+    gene, his = "ATG" + _coded(_changed("EGFP")[1:]).removesuffix("TAA"), "CATCACCATCACCATCAC"
+    def finds(middle):
+        seq = _filler(300, 201) + gene + middle + his + "TAA" + _filler(300, 202)
+        seq = str(Seq(seq).reverse_complement()) if flip else seq
+        return [f["title"] + ": " + f["text"] for turn in (0, 320, 1040) for f in
+                _annotate(page, seq[turn:] + seq[:turn])["insights"]["findings"] if f["kind"] == "unfused"]
+    assert finds("GGTTCC") == []
+    assert finds("TAAGGTTCC" + "GCT") == ["The His tag (6xHis) is not on EGFP: EGFP ends at its stop codon, 9 bases before the tag."] * 3
+    assert finds("TAAGGTTCCATGGCT") == []
