@@ -2265,6 +2265,19 @@ def near_elements(rec, cards: dict, seqs: dict) -> None:
             rec.features.remove(f)
 
 
+def drop_inner_relatives(rec, cards: dict) -> None:
+    """A protein with changes inside a larger catalog protein that is here unchanged is that
+    protein's own domain: the calmodulin of GCaMP is told by GCaMP."""
+    parts = top_parts(rec)
+    for f in parts:
+        raw = str(f.qualifiers["label"][0])
+        if not cards.get(slug_of(f), {}).get("coding") or not re.search(r"\[(\d+ changes|[A-Z]\d+[A-Z].*)\]", raw) or _size(f) < 150:
+            continue
+        if any(g is not f and g.location.strand == f.location.strand and slug_of(g) != slug_of(f) and cards.get(slug_of(g), {}).get("coding")
+               and str(g.qualifiers["label"][0]) == cards[slug_of(g)].get("name") and _size(g) > 1.2 * _size(f) and _overlap(f, g) >= 0.98 * _size(f) for g in parts):
+            rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
+
+
 def cut_tails(rec, seqs: dict) -> None:
     """A changed protein is drawn as far as it is that protein."""
     from Bio.SeqFeature import SimpleLocation
@@ -2311,6 +2324,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     whole = [x for x in whole if not (x["title"].startswith("Another form of") and x["slug"] in gone)]
     named = true_names(rec, cards, seqs or {})
     cut_tails(rec, seqs or {})
+    drop_inner_relatives(rec, cards)
     full_names(rec, cards)
     true_starts(rec, cards)
     eight_histidines(rec)

@@ -1201,3 +1201,10 @@ def test_a_resistance_gene_without_a_start_codon_selects_nothing(page):
     good, bad = r(gene), r("TAAGGTGGC" + gene[3:])
     assert good["profile"]["markers"] and not bad["profile"]["markers"]
     assert any("no start codon" in f["title"] for f in bad["findings"]) and not any("no start codon" in f["title"] for f in good["findings"])
+
+
+@engine
+def test_the_calmodulin_of_gcamp_is_not_drawn_on_its_own(page):
+    labels = lambda p: [f["label"] for f in _annotate(page, _filler(300, 501) + _coded(_changed(p)) + _filler(300, 502))["molecule"]["features"]]
+    assert not any(x.startswith("Calmodulin (human)") for x in labels("GCaMP6s"))
+    assert any(x.startswith("Calmodulin (human)") for x in labels("Calmodulin_human"))
