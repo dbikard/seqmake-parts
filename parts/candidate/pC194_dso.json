@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "slug": "pC194_dso",
+  "locus": "pC194_dso",
+  "id": "pC194_dso",
+  "description": "pC194 dso: the double-strand (plus) origin of the Staphylococcus aureus plasmid pC194 (55 bp), where rolling-circle replication starts and ends. The initiator RepH, supplied from the same or another plasmid, nicks one strand here. pC194-based shuttle vectors for Gram-positive bacteria carry it next to the gene of RepH.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "TTCTTTCTTATCTTGATAATAAGGGTAACTATTGCCGGCGAGGCTAGTTACCCTT",
+  "references": [
+    {
+      "authors": "Gros MF, te Riele H, Ehrlich SD",
+      "title": "Rolling circle replication of single-stranded DNA plasmid pC194.",
+      "journal": "EMBO J. 1987;6(12):3863-9",
+      "pubmed_id": "3123220",
+      "comment": "doi:10.1002/j.1460-2075.1987.tb02724.x"
+    },
+    {
+      "authors": "Gros MF, te Riele H, Ehrlich SD",
+      "title": "Replication origin of a single-stranded DNA plasmid pC194.",
+      "journal": "EMBO J. 1989;8(9):2711-6",
+      "pubmed_id": "2583127",
+      "comment": "doi:10.1002/j.1460-2075.1989.tb08412.x"
+    },
+    {
+      "authors": "Horinouchi S, Weisblum B",
+      "title": "Nucleotide sequence and functional map of pC194, a plasmid that specifies inducible chloramphenicol resistance.",
+      "journal": "J Bacteriol. 1982;150(2):815-25",
+      "pubmed_id": "6950931",
+      "comment": "doi:10.1128/jb.150.2.815-825.1982"
+    },
+    {
+      "authors": "Alonso JC, Tailor RH",
+      "title": "Initiation of plasmid pC194 replication and its control in Bacillus subtilis.",
+      "journal": "Mol Gen Genet. 1987;210(3):476-84",
+      "pubmed_id": "3123890",
+      "comment": "doi:10.1007/BF00327200"
+    }
+  ],
+  "features": [
+    {
+      "type": "rep_origin",
+      "start": 0,
+      "end": 55,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "pC194 dso"
+        ],
+        "synonym": [
+          "pC194 double-strand origin",
+          "pC194 plus origin",
+          "pC194 ori",
+          "pC194 origin of replication"
+        ],
+        "note": [
+          "Read in the direction of leading-strand synthesis. Deletions from both sides and the cloned 55 bp segment define the extent (Gros et al. 1987): 15 bp before the nick and 40 bp after it. The full 55 bp are needed to start replication; 36 bp are enough to end it (Gros et al. 1989)."
+        ],
+        "db_xref": [
+          "SO:0000296",
+          "GenBank:V01277"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "stem_loop",
+      "start": 7,
+      "end": 19,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "nick-site hairpin"
+        ],
+        "parent": [
+          "pC194 dso"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "note": [
+          "Small palindrome (5 bp stem, 2-base loop) that contains the nick site."
+        ],
+        "db_xref": [
+          "SO:0000313"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 14,
+      "end": 16,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "RepH nick site"
+        ],
+        "parent": [
+          "pC194 dso"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "note": [
+          "RepH cuts this strand between these two bases (positions -1 and +1)."
+        ],
+        "db_xref": [
+          "SO:0000410"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "stem_loop",
+      "start": 20,
+      "end": 55,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "large hairpin"
+        ],
+        "parent": [
+          "pC194 dso"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "note": [
+          "Large palindrome (14 bp of stem with a 2-base bulge, 5-base loop); a deletion that removes part of it strongly lowers origin activity."
+        ],
+        "db_xref": [
+          "SO:0000313"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "V01277 (Staphylococcus aureus plasmid pC194; Horinouchi and Weisblum 1982), complement of 956..1010, identical over 55 bp; the sequence is printed in full in Fig. 2A of Gros et al. (1989)."
+  },
+  "functional_claims": [
+    {
+      "id": "minimal_origin",
+      "type": "mechanism",
+      "label": "A 55 bp segment has origin activity when the replication protein is supplied in trans.",
+      "value": {
+        "length_bp": 55,
+        "requires": "RepH in trans"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3123220",
+        "quote": "We show here that a 55 bp region of one such plasmid, pC194, has origin activity when complemented in trans by the plasmid replication protein.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "initiation_vs_termination",
+      "type": "mechanism",
+      "label": "Starting replication needs the whole 55 bp; termination is fully efficient on 36 bp.",
+      "value": {
+        "initiation_bp": 55,
+        "termination_bp": 36
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2583127",
+        "quote": "The complete wild-type 55 bp origin was necessary for initiation, while termination occurred with full efficiency at a shortened 36 bp origin",
+        "quote_source": "primary",
+        "section": "Discussion"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    },
+    {
+      "id": "incompatibility_group",
+      "type": "incompatibility_group",
+      "label": "pC194 carries incompatibility group 8 determinants (Inc8A).",
+      "value": {
+        "group": "Inc8"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3123890",
+        "quote": "The minimal replicon specifies a positive, RepH, and a negative, Inc8A, trans-acting product and their target sites.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "medium",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null
+    }
+  ]
+}
