@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "slug": "BioID",
+  "locus": "BioID",
+  "id": "BioID",
+  "description": "Promiscuous form of the E. coli biotin ligase BirA, for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. TurboID, a later version, works much faster.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MKDNTVPLKLIALLANGEFHSGEQLGETLGMSRAAINKHIQTLRDWGVDVFTVPGKGYSLPEPIQLLNAKQILGQLDGGSVAVLPVIDSTNQYLLDRIGELKSGDACIAEYQQAGRGGRGRKWFSPFGANLYLSMFWRLEQGPAAAIGLSLVIGIVMAEVLRKLGADKVRVKWPNDLYLQDRKLAGILVELTGKTGDAAQIVIGAGINMAMRRVEESVVNQGWITLQEAGINLDRNTLAAMLIRELRAALELFEQEGLAPYLSRWEKLDNFINRPVKLIIGDKEIFGISRGIDKQGALLLEQDGIIKPWMGGEISLRSAEK",
+  "references": [
+    {
+      "authors": "Roux KJ, Kim DI, Raida M, Burke B",
+      "title": "A promiscuous biotin ligase fusion protein identifies proximal and interacting proteins in mammalian cells.",
+      "journal": "J Cell Biol. 2012;196(6):801-10",
+      "pubmed_id": "22412018",
+      "comment": "doi:10.1083/jcb.201112098"
+    },
+    {
+      "authors": "Choi-Rhee E, Schulman H, Cronan JE",
+      "title": "Promiscuous protein biotinylation by Escherichia coli biotin protein ligase.",
+      "journal": "Protein Sci. 2004;13(11):3043-50",
+      "pubmed_id": "15459338",
+      "comment": "doi:10.1110/ps.04911804"
+    },
+    {
+      "authors": "Branon TC, Bosch JA, Sanchez AD, Udeshi ND, Svinkina T, Carr SA, Feldman JL, Perrimon N, Ting AY",
+      "title": "Efficient proximity labeling in living cells and organisms with TurboID.",
+      "journal": "Nat Biotechnol. 2018;36(9):880-887",
+      "pubmed_id": "30125270",
+      "comment": "doi:10.1038/nbt.4201"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 321,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "BioID (biotin ligase)"
+        ],
+        "synonym": [
+          "BioID",
+          "BirA R118G",
+          "promiscuous biotin ligase"
+        ],
+        "note": [
+          "BirA with the single change R118G, which makes it release the activated biotin early; the BioID paper calls it BirA*."
+        ],
+        "db_xref": [
+          "SO:0000316"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "variant_of": [
+          "birA"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 117,
+      "end": 118,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "R118G"
+        ],
+        "parent": [
+          "BioID (biotin ligase)"
+        ],
+        "note": [
+          "Gly here, Arg in birA."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian",
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniParc UPI00085CF6AE, the whole 321 aa; E. coli BirA (UniProt P06709) with R118G."
+  },
+  "functional_claims": [
+    {
+      "id": "function",
+      "type": "function",
+      "label": "The fusion attaches biotin to proteins that are near neighbors of its partner.",
+      "value": {
+        "activity": "proximity-dependent biotinylation"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "22412018",
+        "doi": "10.1083/jcb.201112098",
+        "quote": "BioID features proximity-dependent biotinylation of proteins that are near-neighbors of the fusion protein.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what the part does",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "mutation",
+      "type": "sequence_variant",
+      "label": "R118G lowers the affinity of BirA for activated biotin about a hundredfold.",
+      "value": {
+        "mutation": "R118G"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "22412018",
+        "doi": "10.1083/jcb.201112098",
+        "quote": "One such BirA mutant (R118G, hereafter called BirA*), which is defective in both self-association and DNA binding (Kwon et al., 2000), displays an affinity for bioAMP two orders of magnitude less than that of the wild-type enzyme",
+        "quote_source": "primary",
+        "section": "introduction"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why it labels neighbors",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

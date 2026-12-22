@@ -735,3 +735,12 @@ def test_a_mammalian_expression_plasmid_is_called_that(page, gene, told, flip):
     for turn in (0, 1500, 2100):
         kind = _annotate(page, seq[turn:] + seq[:turn])["insights"]["profile"]["kind"]
         assert kind == (["A plasmid for expression in mammalian cells, from the CMV promoter."] if told else []), (turn, kind)
+
+
+@engine
+def test_a_scrap_with_a_change_is_not_drawn(page):
+    # the usual CMV minimal promoter, cut short: not the end of a TRE3G promoter
+    scrap = _part("TRE3G_promoter")[274:320]
+    assert scrap[6] == "A"
+    r = _annotate(page, _filler(300, 131) + scrap[:6] + "T" + scrap[7:] + _filler(300, 132))
+    assert not any(p["slug"].startswith("TRE3G") for p in r["parts"])

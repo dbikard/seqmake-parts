@@ -816,6 +816,9 @@ def drop_outmatched(rec, cards: dict) -> None:
     gone = [f for f in parts if not cards.get(slug_of(f), {}).get("coding") and rate(f) > 0.05
             and any(g is not f and _size(g) > _size(f) and rate(g) < rate(f)
                     and _overlap(f, g) >= 0.8 * _size(f) for g in parts)]
+    # a scrap that is not even exact (the TATA box of any CMV promoter, as the end of TRE3G)
+    gone += [f for f in parts if is_piece_of_part(f, cards) and not cards.get(slug_of(f), {}).get("coding")
+             and _size(f) < min(100, 0.25 * cards.get(slug_of(f), {}).get("bp", 0)) and rate(f) > 0]
     names = {str(f.qualifiers["label"][0]) for f in gone}
     rec.features = [f for f in rec.features if not any(f is g for g in gone)
                     and not names & set(map(str, f.qualifiers.get("parent", [])))]
