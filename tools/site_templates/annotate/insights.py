@@ -105,7 +105,7 @@ def _names(card: dict, fallback: str) -> str:
     """What a biologist calls it first, the catalog's precise name after it."""
     name = card.get("name") or fallback
     common = re.sub(r" \([^()]*\)$", "", card.get("common") or "")     # one bracket is enough
-    return f"{common} ({name})" if common and _key(common) != _key(name) else name
+    return f"{common} ({name})" if common and not _key(name).startswith(_key(common)) else name
 
 
 def _join(items: list[str]) -> str:
@@ -406,7 +406,7 @@ _HOST = {"e_coli": "E. coli", "bacteria": "other bacteria", "s_cerevisiae": "S. 
 
 def profile(rec, cards: dict) -> dict:
     """Where it replicates and what selects for it, from whole parts only."""
-    hosts, origins, markers, copies = [], [], [], []
+    hosts, origins, markers, copies, selects = [], [], [], [], {}
     present = {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
         if is_piece_of_part(f, cards) or (is_minor(f) and f.type == "rep_origin"):
@@ -429,7 +429,10 @@ def profile(rec, cards: dict) -> dict:
                     hosts.append(where)
         if c.get("marker") and c["marker"] not in markers:
             markers.append(c["marker"])
-    return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers,
+            selects[c["marker"]] = [x for x, hs in (("bacteria", {"e_coli", "bacteria"}), ("yeast", {"yeast", "s_cerevisiae"}),
+                                                    ("mammalian cells", {"mammalian"}), ("plants", {"plants"}),
+                                                    ("insect cells", {"insect"})) if hs & set(c.get("hosts", []))]
+    return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers, "selects": selects,
             "shuttle": "E. coli" in hosts and any(h not in ("E. coli", "other bacteria") for h in hosts)}
 
 

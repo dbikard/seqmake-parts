@@ -251,14 +251,14 @@
     const nParts = new Set(r.parts.filter((q) => !q.minor).map((q) => q.slug)).size;
     $("rmeta").innerHTML = [`${num(r.length)} bp`, r.topology, plural(nParts, "catalog part")]
       .map((s) => `<span>${esc(s)}</span>`).join("");
-    const facts = p.kind.map(esc);
+    const facts = p.kind.map(esc);      // then where it replicates, and what selects for it: a gene that works in one kind of cell says which
     if (p.replicates_in.length) facts.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
     for (const c of p.copies || []) {
       const bare = (s) => s.replace(/ \(.*\)$/, "");      // the part's page gives the conditions
       const where = bare(c.plasmid) + (c.host ? ` in ${c.host}` : "");
       facts.push(`Copy number with the ${esc(bare(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>).`);
     }
-    if (p.markers.length) facts.push(`Carries <b>${esc(list(p.markers))}</b>.`);
+    if (p.markers.length) facts.push(`Selection: ${list(p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length === 1 ? ` (${esc(list(p.selects[m]))})` : ""}`))}.`);
     $("rfacts").innerHTML = facts.join(" ");
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join("");
     $("rnotes").hidden = !r.notes.length;
