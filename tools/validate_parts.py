@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from so_terms import so_for  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schema" / "part.schema.json"
+PARTS = ROOT / "parts"
 CLAIM_TYPES = ROOT / "schema" / "claim_types.json"
 HOSTS = ROOT / "schema" / "hosts.json"
 
@@ -62,8 +64,10 @@ def _completeness_problems(name: str, data: dict) -> list[str]:
               if (c.get("source") or {}).get("pmid")
               or (c.get("source") or {}).get("doi")
               or (c.get("source") or {}).get("url")]
-    if not claims:
-        out.append(f"{name}: validated part needs >=1 functional_claim with a cited source")
+    # The written page may say it instead: a part must never carry a claim for the sake of one.
+    page = PARTS / "validated" / f"{Path(name).stem}.md"
+    if not claims and not (page.exists() and re.search(r"PMID|doi", page.read_text(encoding="utf-8"))):
+        out.append(f"{name}: validated part needs >=1 functional_claim with a cited source, or a page that cites one")
     # SO typing of the main (and every) feature is enforced for *all* parts by
     # _so_coverage_problems, so it is not repeated here.
     return out

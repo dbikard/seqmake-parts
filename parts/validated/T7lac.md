@@ -1,18 +1,23 @@
-Engineered **T7lac** regulatory region: the bacteriophage T7 phi10 (class III) promoter immediately followed by a lac operator O1, giving LacI-controllable, low-basal expression from T7 RNA polymerase.
+# T7lac
+
+T7lac is a T7 promoter followed by a lac operator: T7 RNA polymerase transcribes from it, and the lac repressor (LacI) strongly represses it until an inducer is added.
 
 ## Origin
-This is the canonical **T7lac** promoter described by Dubendorff & Studier ([PMID 1902522](https://pubmed.ncbi.nlm.nih.gov/1902522/)), the configuration used throughout the pET expression system. It joins the standard T7 phi10 promoter consensus (TAATACGACTCACTATAG) to the natural 21 bp lac operator O1 (AATTGTGAGCGGATAACAATT) positioned so the operator center lies ~15 bp downstream of the T7 +1 start. The 62 bp part is the form pET-type vectors carry: 19 bp of upstream vector sequence, from the G of the BglII site (AGATCT), before the promoter.
+
+Dubendorff & Studier placed a lac operator at different positions relative to a T7 promoter. With the operator centred 15 bp downstream of the RNA start, LacI strongly repressed transcription, and they named this combination T7lac. They used it in the pET-10 and pET-11 vector series (PMID 1902522). This 62 bp part starts at the G of a BglII site (AGATCT) and has 19 bp of vector sequence before the promoter.
 
 ## Properties
-- **T7 promoter (idx 19-37, +):** 18 bp phi10 class III consensus, recognized by single-subunit T7 RNA polymerase, not by host sigma-70 holoenzyme. The upstream ~13 bp (TAATACGACTCAC, idx 19-32) form the polymerase recognition/binding domain.
-- **+1 start (idx 36-39, +):** transcription initiates at the 3' G of the consensus; class III promoters favor a G/poly(G) run with a purine/GTP preference (here the GGGG run at idx 36-39). See [PMID 10956032](https://pubmed.ncbi.nlm.nih.gov/10956032/).
-- **lacO (idx 40-61, +):** the natural 21 bp lac operator O1 (catalog part `lacO`); its central GCGG is contacted by the LacI hinge helices in the minor groove ([PMID 8638105](https://pubmed.ncbi.nlm.nih.gov/8638105/)). Bound LacI blocks the adjacent T7 promoter, suppressing basal transcription.
+
+- T7 promoter: TAATACGACTCACTATAG, ending at the +1 G. T7 RNA polymerase must start with a purine and strongly prefers GTP to ATP (PMID 10956032). Here the transcript starts with GGGG.
+- lac operator: AATTGTGAGCGGATAACAATT (21 bp), within the 24 bp operator sequence determined by Gilbert & Maxam (PMID 4587255). Its centre is at +15.
+- Without repressor, or with repressor plus inducer, T7 RNA polymerase initiates very actively from T7lac (PMID 1902522).
 
 ## Use
-Drives tightly regulated T7-polymerase transcription in expression hosts that supply T7 RNAP in trans (e.g. lambdaDE3 lysogens). LacI bound at the operator lowers leaky basal expression; adding IPTG relieves repression and allows full T7-driven transcription. Requires a LacI source (host or lacIq on the plasmid) to function as a regulated promoter.
+
+T7lac is used in strains with an inducible T7 RNA polymerase gene, such as BL21(DE3). The pET-10 and pET-11 vectors carry *lacI*, which supplies enough repressor for the promoter copies on the plasmid and for the chromosomal polymerase gene. Basal expression is very low and induced expression stays high, so genes very toxic to *E. coli* can be maintained and expressed. T7 lysozyme lowers basal expression further (PMID 1902522).
 
 ## References
-- [PMID 1902522](https://pubmed.ncbi.nlm.nih.gov/1902522/) — Dubendorff & Studier 1991, defining T7lac paper (operator placement, LacI repression, IPTG derepression).
-- [PMID 10956032](https://pubmed.ncbi.nlm.nih.gov/10956032/) — Imburgio et al. 2000, T7 promoter recognition, binding vs. initiation domains, +1 start-site selection.
-- [PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/) — Gilbert & Maxam 1973, original lac operator sequence.
-- [PMID 8638105](https://pubmed.ncbi.nlm.nih.gov/8638105/) — Lewis et al. 1996, LacI/operator crystal structure (central GCGG, hinge-helix contacts).
+
+- [PMID 1902522](https://pubmed.ncbi.nlm.nih.gov/1902522/) · [doi:10.1016/0022-2836(91)90856-2](https://doi.org/10.1016/0022-2836(91)90856-2) — Dubendorff & Studier 1991, *J Mol Biol*. The T7lac promoter.
+- [PMID 10956032](https://pubmed.ncbi.nlm.nih.gov/10956032/) · [doi:10.1021/bi000365w](https://doi.org/10.1021/bi000365w) — Imburgio et al. 2000, *Biochemistry*. T7 promoter variants and start site selection.
+- [PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/) · [doi:10.1073/pnas.70.12.3581](https://doi.org/10.1073/pnas.70.12.3581) — Gilbert & Maxam 1973, *PNAS*. Sequence of the lac operator.

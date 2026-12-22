@@ -5,7 +5,13 @@
 const CACHE = "annotate-{{BUILD}}";
 const HEAVY = /\/(pyodide|wheels|fonts)\/|\/catalog-[0-9a-f]+\.json$/;   // named by content or version
 
-self.addEventListener("install", () => self.skipWaiting());
+// what the page needs besides the engine: kept before the page says it is ready
+const PAGE = ["./", "page.js", "worker.js", "../assets/site.css", "../assets/seqmake-part-view.js", "../assets/suggest.js"];
+
+self.addEventListener("install", (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGE)));
+});
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith("annotate-") && k !== CACHE) await caches.delete(k);
   await self.clients.claim();

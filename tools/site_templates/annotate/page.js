@@ -43,7 +43,7 @@
       else if (m.type === "ready") {
         ready = true;
         cards = m.info.parts || {};
-        if (!busy) say(`Ready. ${num(m.info.n_parts)} parts loaded.`);
+        kept.then(() => { if (!busy && !shown) say(`Ready. ${num(m.info.n_parts)} parts loaded.`); });
       } else if (m.type === "result") {
         if (m.id !== lastId) return;
         busy = false; refresh();
@@ -60,6 +60,9 @@
     worker.onerror = () => { busy = false; refresh(); say("The annotation engine could not start. Try reloading the page, or another browser.", true); };
     worker.postMessage({ type: "boot" });
   }
+  // "Ready" promises that the page works offline: wait until its files are kept
+  const kept = !("serviceWorker" in navigator) ? Promise.resolve()
+    : Promise.race([navigator.serviceWorker.ready, new Promise((ok) => setTimeout(ok, 8000))]);
   say("Loading the annotation engine…");
   if (typeof WebAssembly !== "object") {
     say("This browser cannot run the annotation engine. A current Firefox, Chrome, Edge or Safari can.", true);
@@ -71,7 +74,7 @@
     if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) {
       navigator.serviceWorker.addEventListener("controllerchange", once);
       navigator.serviceWorker.register("sw.js").catch(once);
-      setTimeout(once, 800);
+      setTimeout(once, 2000);
     } else {
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
       once();

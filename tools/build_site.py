@@ -714,7 +714,8 @@ def build_annotate(out: Path, manifest: dict) -> int:
         "pyodide_dir": "../pyodide/", "wheel": wheel_rel,
         "catalog": bundle_rel}, indent=1) + "\n", encoding="utf-8")
     # the offline cache is per build: anything that changes what it holds renames it
-    build = hashlib.sha256((d / "config.json").read_bytes() + (ROOT / "tools" / "fetch_pyodide.py").read_bytes()
+    own = [d / "page.js", d / "worker.js", d / "sw.js", *sorted((out / "assets").glob("*.*"))]
+    build = hashlib.sha256(b"".join(f.read_bytes() for f in own) + (d / "config.json").read_bytes() + (ROOT / "tools" / "fetch_pyodide.py").read_bytes()
                            + PYODIDE_VERSION.encode()).hexdigest()[:12]
     sw = (d / "sw.js").read_text(encoding="utf-8")
     (d / "sw.js").write_text(sw.replace("{{BUILD}}", build), encoding="utf-8")
