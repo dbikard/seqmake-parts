@@ -550,3 +550,17 @@ a source its author opened, and a second agent or person checks each sentence ag
 before it is merged. Never write one from memory. `common_name` is what a bench biologist calls the
 part, and `names` lists the slugs it is a name of. Shape: `schema/story.schema.json`; checked by
 `tests/test_stories.py`.
+
+**True or gone.** A story must survive a specialist reading it. In doubt, delete the sentence; a
+short story, or none, costs nothing. Before a story is merged, someone who did not write it:
+
+1. reads it blind, before opening any source, and writes down what each sentence asserts *and
+   implies* (a cause, "only", "first", what the part does by itself), and whether that is known to be so;
+2. opens each source and compares word by word. A quote that exists proves little: the usual errors
+   are a dropped qualifier, a cause the authors did not give, a number without its condition, two
+   papers merged, and a finding on a relative or a longer fragment credited to this part. An abstract
+   supports only what the abstract says;
+3. searches once for evidence against each doubtful point.
+
+`tools/check_story_quotes.py` looks up every quote in PubMed and PubMed Central (needs the network).
+The same two readings apply to a part's description, notes and `.md` page.
