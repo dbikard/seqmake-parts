@@ -100,7 +100,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             s = fr.text(lo, hi, g.location.strand)
             if cut := _cloning_cut(s):
                 out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
-                                      f"{_join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
+                                      f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
             elif 24 < size and not _has_site(s[-60:]) and not any(
                     fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
                     for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
@@ -115,6 +115,8 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             elif size <= 24:
                 # U6 and T7 start on a G that often is added in front of a 20-base guide
                 add = 1 if size == 21 and s[0] == "G" else 0
+                if size == 22 and s[:2] in ("TG", "TT") and any(slug_of(p) == "mU6" and fr.between(p, g) == (lo, hi) for p in promoters):
+                    add = 2             # the last bases of the promoter, which the catalog part leaves out
                 a, b = (lo + add, hi) if g.location.strand != -1 else (lo, hi - add)
                 out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[add:]}",
                                       f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
@@ -167,7 +169,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             size = min(near, default=60)
             a, b = (edge - size, edge) if minus else (edge, edge + size)
             out.append(fr.feature(a, b, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
-                                  f"{_join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
+                                  f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
             continue
         ends = [m.start() for m in re.finditer("T{5,}", s) if 18 <= m.start() <= 28] + [d for d in near if d <= 30]
         if ends and not _has_site(s[:min(ends)]):
@@ -186,7 +188,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             cut = _cloning_cut(s)
             out.append(fr.feature(lo, hi, a.location.strand, "misc_feature",
                                   f"spacer cloning site ({_join(cut[:2])})" if cut else f"spacer: {s}",
-                                  f"{_join(cut[:2])} cuts out these {size} bp; the spacer goes in their place." if cut
+                                  f"{' or '.join(cut[:2])} cuts out these {size} bp; the spacer goes in their place." if cut
                                   else f"The {size} bases between two repeats."))
     return out
 
@@ -200,7 +202,7 @@ def empty_sites(rec, found: list) -> list[dict]:
             s, e = bounds(f, len(rec.seq))
             out.append({"kind": "design", "tone": "found", "minor": False, "slug": "", "score": 80, "start": s, "end": e,
                         "title": f"No {m[1]} is cloned here yet",
-                        "text": f"Cut with {m[2]} to take out these {_size(f):,} bp and put your {m[1]} in their place."})
+                        "text": f"Cut with {m[2].replace(' and ', ' or ')} to take out these {_size(f):,} bp and put your {m[1]} in their place."})
     return out
 
 
@@ -265,6 +267,12 @@ def switches(rec, cards: dict) -> list[dict]:
                         "text": f"{name} lies {'against' if off else 'along'} the direction of its promoter, between two unlike pairs of "
                                 f"{'lox' if enzyme == 'Cre' else 'FRT'} sites that face each other. {enzyme} turns it round and locks it there "
                                 f"(a {'DIO, or FLEX, ' if enzyme == 'Cre' else ''}switch)."})
+    if len({slug_of(f)[:3] for v in pairs for f in v}) > 1 or {"lox", "FRT"} <= {k[:3] for k in sites} and out:
+        both = [v for v in pairs]
+        if not out or not both:
+            return []
+        return [{**out[0], "title": "A switch for Cre and Flp", "text": "Sites for both recombinases stand here head to head: what is made depends on "
+                 "which of the two enzymes the cell has."}]
     return out[:1]
 
 
@@ -283,14 +291,16 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         clear = [size for s, size in arcs if ori and not any((o - s) % fr.n < size for o in ori)]
         out.append(f"An AAV vector: {clear[0]:,} bp from ITR to ITR." if len(clear) == 1 else "An AAV vector.")
     ltr, psi = by(r"^HIV-1_.*(LTR|R-U5)"), by(r"^HIV-1_psi")
-    if len(ltr) >= 2 and psi:
+    if len(ltr) >= 2 and psi and by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
+        out.append("An HIV-1 provirus: both LTRs, the packaging signal, gag and pol are all here.")
+    elif len(ltr) >= 2 and psi:
         sin = any("SIN" in slug_of(f) for f in ltr)
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
     # the first LTR of many retroviral vectors is cut short or a hybrid
     elif len({fr.ends(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 250}) >= 2 \
             and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
         out.append("A retroviral transfer vector.")
-    if by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
+    if by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$") and not (len(ltr) >= 2 and psi):
         out.append("A lentiviral packaging plasmid: it makes HIV-1 Gag and Pol.")
     if by(r"^MoMLV_gag$") and by(r"^MoMLV_pol$"):
         out.append("A retroviral packaging plasmid: it makes MoMLV Gag and Pol.")
@@ -302,7 +312,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append("A Gateway destination vector.")
     elif len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
             (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):
-        out.append("A Gateway entry clone.")
+        out.append("A Gateway entry plasmid: what lies between its att sites moves into a destination vector.")
     if by(r"^polyhedrin_promoter"):
         if by(r"^Tn7L") and by(r"^Tn7R"):
             out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
@@ -325,7 +335,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out):
         cassettes = []
         if name := _expresses(rec, whole, cards):
-            tet = name.startswith("CMV") and any(re.match(r"CMV", slug_of(f)) and not re.match(r"CMV_enh", slug_of(f)) and any(
+            tet = name == "CMV promoter" and any(re.match(r"CMV", slug_of(f)) and not re.match(r"CMV_enh", slug_of(f)) and any(
                 (g := fr.between(f, o)) and g[1] - g[0] <= 60 for o in whole if slug_of(o) in ("tetO2", "tetO")) for f in whole)
             cassettes.append(f"mammalian cells ({name}{' with Tet operators behind it' if tet else ''})")
         if any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
@@ -341,7 +351,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append(f"It has an expression cassette for {_join(cassettes)}.")
     # with a baculovirus promoter the Tn7 ends serve the bacmid
     if by(r"^Tn7L$") and not by(r"^(polyhedrin|p10)_promoter") and any(re.match(r"Tn7R", slug_of(f)) and _size(f) >= 80 for f in top_parts(rec)):
-        out.append("A mini-Tn7 vector: it carries both transposon ends.")
+        out.append("It carries both ends of transposon Tn7, which move what lies between them into an attTn7 site.")
     return out
 
 
@@ -367,6 +377,8 @@ def _golden_gate_part(fr, whole: list) -> str:
         size = (b - a) % fr.n
         left, right = fr.text(a, a + 4, 1), fr.text(b, b + 4, 1)
         if 10 <= size <= 6000 and left != right and {left, right} <= _OVERHANGS and ori and not any((o - a) % fr.n < size for o in ori):
+            if any((bounds(f, fr.n)[0] - 1 - a) % fr.n < size for f in whole if re.match("ccdB|lacZ|sacB|cat|CmR", slug_of(f))):
+                return f"An empty Golden Gate vector: {name} cuts out {size + 4:,} bp and leaves the overhangs {left} and {right}."
             return f"A Golden Gate part: {name} cuts out {size + 4:,} bp with the overhangs {left} and {right}."
     return ""
 
@@ -375,7 +387,7 @@ _NUCLEASE = re.compile(r"^(d|n)?(Sp|Sa|Nme|As|Lb|En|Lw|Rfx|Psp)?(Cas9|cas9|Cas12
 
 
 _EDITORS = (("adenine base editor", r"TadA"), ("cytosine base editor", r"rAPOBEC1$|AID$"), ("prime editor", r"M-MLV_RT"),
-            ("CRISPR interference plasmid", r"KRAB"), ("CRISPR activation plasmid", r"VP64|Rta_AD"))
+            ("CRISPR silencing plasmid", r"KRAB"), ("CRISPR activation plasmid", r"VP64|Rta_AD"))
 
 
 def _editor(rec, whole: list) -> str:
@@ -406,6 +418,9 @@ def _editor(rec, whole: list) -> str:
             fused = [f for f in mates if re.match(slugs, slug_of(f)) and joined(f)]
             dead = "dCas9" in slug_of(cas) or "H840A" in cut and "D10A" in cut
             if fused and (dead or "CRISPR" not in what):
+                # TadA variants that edit cytosine: a changed TadA, or one that comes with an inhibitor of uracil repair
+                if what.startswith("adenine") and (any("[" in str(f.qualifiers["label"][0]) for f in fused) or any(slug_of(f) == "UGI" for f in whole)):
+                    what = "base editor"
                 names = list(dict.fromkeys(name(f) for f in fused))
                 return f"{'An' if what[0] in 'aeiou' else 'A'} {what}: {' and '.join(names)} fused to {cut}."
     return ""
@@ -462,7 +477,7 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
     # most of a terminator is enough to say where the transcript ends
     whole = whole + [f for f in top_parts(rec) if f not in whole and re.search(end, slug_of(f)) and _size(f) >= 150]
     kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
-    names, empty = [], False
+    names, seen, empty = [], [], False
     for p in whole:
         c = cards.get(slug_of(p), {})
         if slug_of(p).startswith("3xP3"):     # it lights up the eyes of transgenic insects: a marker, whatever is behind it
@@ -483,7 +498,10 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
             if re.search(end, slug_of(f)):
                 if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") or cards.get(slug_of(g), {}).get("lacks")
                                        or slug_of(g) == "DTA" for g in between):
-                    name = re.sub(r" \([^()]*\)$", "", str(c.get("name")))
+                    if any(_overlap(p, g) > 0.5 * min(_size(p), _size(g)) for g in seen):
+                        break           # the same promoter under two names
+                    seen.append(p)
+                    name = re.sub(r"^P(?=SV40)", "", re.sub(r" \([^()]*\)$", "", str(c.get("name"))))
                     names.append(name if "promoter" in name.lower() else f"{name} promoter")
                 elif d <= 150 and host == "yeast":
                     empty = True        # a cassette still waiting for its gene: which promoter matters is not ours to say
@@ -491,13 +509,14 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
             if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)) and cards.get(slug_of(f), {}).get("hosts") != ["e_coli"]:
                 break
             between.append(f)
-    return names[0] if names and not empty else ""
+    names = sorted(dict.fromkeys(names))
+    return "" if not names or empty else names[0] if len(names) == 1 else _join([re.sub(" promoter$", "", x) for x in names]) + " promoters"
 
 
 def unequal_itrs(rec, cards: dict) -> list[dict]:
     itr = [f for f in top_parts(rec) if _ITR.match(slug_of(f)) and not is_piece_of_part(f, cards)]
     short = [f for f in itr if slug_of(f) == "AAV2_vector_ITR_119bp"]
-    if len(itr) != 2 or len(short) != 1:
+    if len(itr) != 2 or len(short) != 1 or {slug_of(f): _size(f) for f in itr} != {"AAV2_vector_ITR_119bp": 119, "AAV2_vector_ITR": 130}:
         return []
     s, e = bounds(short[0], len(rec.seq))
     return [{"kind": "design", "tone": "found", "minor": False, "slug": slug_of(short[0]), "score": 50, "start": s, "end": e,
@@ -523,6 +542,8 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
     makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
               and re.match(r"(tTA|rtTA|TetOn)", s)]
     s, e = rows[0][0][0] + 1, fr.ends(rows[0][-1][1])[1]
+    if len(rows[0]) > 14:               # an array to mark a place on a chromosome: no promoter
+        return []
     return [{"kind": "design", "tone": "found", "minor": False, "slug": "tetO2" if "tetO2" in cards else "", "score": 58, "start": s, "end": e,
              "title": "A Tet promoter: " + (f"{makers[0]}, the activator it needs, is here too" if makers else "it needs an activator that is not on this plasmid"),
              "text": f"{len(rows[0])} Tet operators stand in a row here. The gene behind them is made where the activator tTA or rtTA is present: tTA works without "
@@ -555,6 +576,8 @@ def needs(rec, cards: dict) -> list[dict]:
     # an origin that keeps the plasmid in any E. coli strain
     plain = any(re.match(r"pUC_ori|ColE1|p15A|pSC101|CloDF13|RSF_ori", slug_of(f)) for f in top_parts(rec)
                 if not is_piece_of_part(f, cards)) \
+        or any(need <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
+               for need in ({"pBBR1_oriV", "pBBR1_Rep"}, {"ori2", "repE"}, {"RK2_oriV", "trfA"})) \
         or {"RSF1010_oriV", "RSF1010_RepA", "RSF1010_RepB", "RepC_RSF1010"} <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
@@ -564,8 +587,11 @@ def needs(rec, cards: dict) -> list[dict]:
             label = str(f.qualifiers["label"][0])
             if any(slug_of(g) in need.get("unless", ()) and not is_piece_of_part(g, cards) for g in top_parts(rec)):
                 continue
-            if slug_of(f) == "ccdB" and not _is_read(f, rec):
-                continue
+            if slug_of(f) == "ccdB" and (not _is_read(f, rec) or any(
+                    re.match("ParaBAD|PrhaBAD|PtetA?$|Ptet", slug_of(p)) and p.location.strand == f.location.strand
+                    and ((bounds(f, n)[0] - bounds(p, n)[1] if f.location.strand == 1 else bounds(p, n)[0] - bounds(f, n)[1]) - 1) % n <= 200
+                    for p in top_parts(rec))):
+                continue                # silent until induced: a counterselection marker
             if need.get("sole_origin") and plain:
                 continue
             if need.get("with") and not any(slug_of(g) in need["with"] and not is_piece_of_part(g, cards) for g in top_parts(rec)):

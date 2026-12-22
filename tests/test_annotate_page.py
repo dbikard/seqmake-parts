@@ -691,6 +691,8 @@ def test_yeast_markers_are_named_with_what_the_medium_lacks(page):
 @engine
 def test_a_marker_selects_where_its_promoter_is_read(page):
     p = _annotate(page, _part("pUC_ori") + _filler(200, 99) + _part("mPGK_promoter") + _filler(20, 100) + _coded(_changed("HygR")) + _filler(300, 101))["insights"]["profile"]
+    assert p["selects"]["HygR"] == []        # the only marker of an E. coli plasmid must work there too
+    p = _annotate(page, _part("pUC_ori") + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 99) + _part("mPGK_promoter") + _filler(20, 100) + _coded(_changed("HygR")) + _filler(300, 101))["insights"]["profile"]
     assert p["selects"]["HygR"] == ["mammalian cells"]
 
 
@@ -1023,7 +1025,7 @@ def test_what_a_cas9_is_fused_to_says_what_the_plasmid_is(page):
     joined = lambda a, mid, b: _filler(300, 311) + "ATG" + _coded(_changed(a)[1:])[:-3] + mid + _coded(_changed(b)[1:]) + "TAA" + _filler(300, 312)
     assert "An adenine base editor: TadA-8e fused to nCas9 D10A." in kind(joined("TadA-8e", "GGTGGTTCT", "nCas9_D10A"))
     assert "base editor" not in kind(joined("TadA-8e", _coded(_changed("P2A"))[:-3], "nCas9_D10A"))
-    assert "interference" in kind(joined("dCas9", "GGTGGTTCT", "KRAB")) and "interference" not in kind(joined("cas9", "GGTGGTTCT", "KRAB"))
+    assert "silencing" in kind(joined("dCas9", "GGTGGTTCT", "KRAB")) and "interference" not in kind(joined("cas9", "GGTGGTTCT", "KRAB"))
 
 
 def _open(aa, seed):
@@ -1390,3 +1392,28 @@ def test_every_expression_cassette_is_named(page):
         + _part("PrhaBAD") + _filler(12, 824) + "ATG" + _coded(_changed("mCherry")[1:]) + "TAA" + _filler(300, 825)
     kind = _annotate(page, s)["insights"]["profile"]["kind"]
     assert any("mammalian cells (CMV promoter) and E. coli (rhaBAD promoter)" in k for k in kind), kind
+
+
+def test_the_chance_of_a_long_match_is_computed_without_overflow():
+    import math
+    import annotate_page
+    own = lambda m, k, n: 2.0 * n * sum(math.comb(m, i) * 0.75 ** i * 0.25 ** (m - i) for i in range(k + 1))
+    assert math.isclose(annotate_page._chance(60, 5, 9000), own(60, 5, 9000), rel_tol=1e-9)
+    assert annotate_page._chance(5257, 900, 15000) < 1e-9
+
+
+@engine
+def test_a_provirus_is_no_transfer_vector(page):
+    s = _filler(300, 831) + _part("HIV-1_5p_LTR") if any((ROOT / "parts").glob("*/HIV-1_5p_LTR.json")) else ""
+    if not s:
+        pytest.skip("the LTR has another name")
+    s += _part("HIV-1_psi") + _coded(_changed("HIV-1_gag")) + _filler(60, 832) + _coded(_changed("HIV-1_pol")) + _filler(60, 833) + _part("HIV-1_5p_LTR") + _filler(300, 834)
+    kind = " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
+    assert "transfer vector" not in kind and "packaging plasmid" not in kind
+
+
+@engine
+def test_the_same_marker_twice_selects_in_both_cells(page):
+    s = _part("pUC_ori") + _part("Pbla") + _coded(_changed("kanR_Tn903")) + "TAA" + _filler(1300, 841) + _part("PURA3") + _coded(_changed("kanR_Tn903")) + "TAA" + _filler(300, 842)
+    p = _annotate(page, s)["insights"]["profile"]
+    assert p["markers"].count("KanR") == 1 and len(p["selects"]["KanR"]) != 1

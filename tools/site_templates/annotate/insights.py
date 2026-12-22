@@ -722,6 +722,31 @@ def _leads_to(promoter, gene, n: int, most: int = 1000) -> bool:
     return ((c - b if gene.location.strand == 1 else a - d) % n) <= most
 
 
+def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
+    """The kinds of cell in which this copy of a resistance gene selects; empty when that is
+    not known, None when it is no marker here (cat as a reporter)."""
+    n, own = len(rec.seq), _cells(c)
+    promoters = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and not is_piece_of_part(g, cards)]
+    near = [g for g in promoters if _leads_to(g, f, n, 300)]
+    if own == ["bacteria"] and re.match("cat|CmR", slug_of(f)) and "bacteria" not in {x for g in near for x in _cells(cards[slug_of(g)])} \
+            and any(re.search("poly_?A|SV40_PA", slug_of(g)) and _leads_to(f, g, n, 1200) for g in top_parts(rec)):
+        return None
+    if any(slug_of(g) == "PpHIS4" for g in top_parts(rec)) and slug_of(f).startswith("kanR_Tn903"):
+        return []                       # it also selects Pichia with many copies
+    if own == ["mammalian cells"] and any(_cells(cards[slug_of(g)]) == ["insect cells"] for g in promoters):
+        return []                       # vectors of fly cells use the same genes
+    here = {x for g in promoters if _leads_to(g, f, n) for x in _cells(cards[slug_of(g)])}
+    if near and "bacteria" not in own and not here & set(own):
+        # behind a promoter of other cells the gene selects those; behind one whose cells are not known, nothing is said
+        return sorted(here) if here and "bacteria" not in here else []
+    if near and "plants" not in own and all(_cells(cards[slug_of(g)]) == ["plants"] for g in near):
+        return ["plants"]
+    told = [x for x in own if x in here] or own
+    if "plants" in told and len(told) > 1 and _transferred(f, rec, cards) is False:
+        told = [x for x in told if x != "plants"]
+    return told
+
+
 def profile(rec, cards: dict) -> dict:
     """Where it replicates and what selects for it, from whole parts only."""
     hosts, origins, markers, copies, selects = [], [], [], [], {}
@@ -736,6 +761,10 @@ def profile(rec, cards: dict) -> dict:
         if re.search(r"\[(frame broken|stop codon)\]", _label(f)) and "frame" not in (c.get("forms") or {}):
             continue
         name = _names(c, slug)
+        if slug == "RK2_oriV" and "trfA" not in present:
+            continue                    # it does nothing without TrfA (see its need)
+        if c.get("host_name") and (c.get("feature_type") != "rep_origin" or not c.get("hosts")) and c["host_name"] not in hosts:
+            hosts.append(c["host_name"])        # a replication protein that says where the plasmid lives
         related = "related" in getattr(f, "qualifiers", {})
         if related:
             name = f"an origin related to the {name}"
@@ -754,24 +783,19 @@ def profile(rec, cards: dict) -> dict:
                 where = c.get("host_name") if h == "bacteria" and c.get("host_name") else _HOST.get(h)
                 if where and where not in hosts:
                     hosts.append(where)
-        if c.get("marker") and c["marker"] not in markers:
-            markers.append(c["marker"])
-            selects[c["marker"]] = _cells(c)
-            # a gene that works in several kinds of cell selects where its promoter is read
-            here = {x for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter"
-                    and _leads_to(g, f, len(rec.seq)) for x in _cells(cards[slug_of(g)])} & set(selects[c["marker"]])
-            # behind a promoter of plants alone, with none of bacteria, the gene selects plants
-            before = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and not is_piece_of_part(g, cards)
-                      and _leads_to(g, f, len(rec.seq), 300)]
-            if before and "plants" not in _cells(c) and all(_cells(cards[slug_of(g)]) == ["plants"] for g in before):
-                selects[c["marker"]] = ["plants"]
-            if here:
-                selects[c["marker"]] = [x for x in selects[c["marker"]] if x in here]
-            if "plants" in selects[c["marker"]] and len(selects[c["marker"]]) > 1 and _transferred(f, rec, cards) is False:
-                selects[c["marker"]] = [x for x in selects[c["marker"]] if x != "plants"]
+        if c.get("marker") and (told := _selected(rec, f, c, cards)) is not None:
+            if c["marker"] not in markers:
+                markers.append(c["marker"])
+                selects[c["marker"]] = told
+            else:                       # a second copy, behind another promoter
+                was = selects[c["marker"]]
+                selects[c["marker"]] = [*was, *(x for x in told if x not in was)] if was and told else []
         if c.get("lacks") and name not in markers:
             markers.append(name)
             selects[name] = [f"yeast, without {c['lacks']}"]
+    # a plasmid of E. coli is selected there by one of its genes: when none is known to do it, say nothing of cells
+    if "E. coli" in hosts and markers and not any("bacteria" in x for x in selects.values()):
+        selects = {k: (v if v and v[0].startswith("yeast, without") else []) for k, v in selects.items()}
     return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers, "selects": selects,
             "shuttle": "E. coli" in hosts and any(h not in ("E. coli", "other bacteria") for h in hosts)}
 
