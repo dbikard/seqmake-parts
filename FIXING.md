@@ -7,7 +7,7 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
 ## Fix a statement
 
 1. **Get your own copy.** `gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`, then
-   `git switch -c fix-<part>`. In a Python environment (3.11 or later):
+   `git switch -c fix-<part>`. In a Python 3.12 environment (the version the checks use):
    `pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl`.
 2. **Find the text.** `grep -rl "<some words of it>" parts stories`
 
