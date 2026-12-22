@@ -130,7 +130,7 @@ GRANDFATHERED_UNSOURCED = {
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
-    frozenset(("CMV/human beta-globin chimeric intron", "human beta-globin intron")):
+    frozenset(("CMV/human beta-globin chimeric intron", "beta-globin intron (human)")):
         "a chimera: its last 347 bp are the end of the human intron, its splice donor is CMV "
         "intron A's, so it is not a variant of the human intron",
     frozenset(("MeCP2 repression domain", "6xHis")):

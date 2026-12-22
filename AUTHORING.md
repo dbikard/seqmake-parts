@@ -150,6 +150,10 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   the manifest's `category` group parts by a display category derived from the SO
   term (`tools/part_categories.py`); a part bringing a new SO term adds it there
   (`tests/test_part_categories.py` fails until it does).
+- **Start a name with what the part is.** Lists and maps cut long names at the end,
+  so the organism goes last, in parentheses, and only where it is needed:
+  `tracrRNA (S. pyogenes)`, `beta-globin intron (rabbit)`, not `S. pyogenes
+  tracrRNA`. A name in common use keeps its form (`HIV-1 RRE`, `lambda attP`).
 - **Carry all relevant synonyms.** Record every name the part is known by —
   literature names, registry IDs (iGEM / Addgene / SEVA), related-plasmid or gene
   names, and common abbreviations — in the main feature's `synonym` qualifier
