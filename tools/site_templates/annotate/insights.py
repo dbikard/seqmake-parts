@@ -244,9 +244,12 @@ def differences(rec, cards: dict) -> list[dict]:
         if hit:
             text += f" {'The change is in' if k == 1 else 'The changes touch'} its {_join(hit[:3])}."
         if broken:
+            start_only = not any(re.search(r"^[A-Z]\d+\*$|^fs@", t) for t in residues)
+            title, why = ((f"The start codon of {name} is changed", " Worth checking.") if start_only else
+                          (f"The reading frame of {name} is interrupted",
+                           " The protein would stop early or change after that point. Worth checking."))
             seen[key] = {"kind": "broken", "tone": "check", "score": 98, "slug": slug, "start": s, "end": e,
-                         "title": f"The reading frame of {name} is interrupted", "minor": False, "text": text
-                         + " The protein would stop early or change after that point. Worth checking."}
+                         "title": title, "minor": False, "text": text + why}
             continue
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
                      "title": f"{name} with {k} {what} change{'s' if k != 1 else ''}", "text": text,
