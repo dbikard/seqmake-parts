@@ -1148,3 +1148,19 @@ def test_a_promoter_that_drives_only_the_dta_toxin_makes_no_expression_plasmid(p
     part = lambda s: json.loads(next((ROOT / "parts").glob(f"*/{s}.json")).read_text())["sequence"].upper()
     kind = lambda gene: _annotate(page, _filler(400, 421) + part("CMV_pcDNA3_form") + "GCCACC" + _coded(_changed(gene)) + "GCGGCCGC" + part("bGH_polyA") + _filler(400, 422))["insights"]["profile"]["kind"]
     assert any("expression in mammalian" in k for k in kind("mCherry")) and not kind("DTA")
+
+
+@engine
+def test_a_2a_peptide_with_a_changed_residue_and_a_lac_operator_core_are_drawn(page):
+    seq = _filler(300, 431) + _coded("MATNFSLLRQAGDVEENPGP")[:-3] + _coded(_changed("EGFP")) + _filler(200, 432) + "CCTTGTGAGCGGATAACAAAG" + _filler(200, 433)
+    for q in (seq, str(__import__("Bio.Seq", fromlist=["Seq"]).Seq(seq).reverse_complement())):
+        labels = [f["label"] for f in _annotate(page, q)["molecule"]["features"]]
+        assert "P2A [K8R]" in labels and any(x.startswith("lacO") for x in labels), labels
+
+
+@engine
+def test_a_start_codon_read_backwards_is_no_kozak_sequence(page):
+    from Bio.Seq import Seq
+    gene = "GCAGGCACC" + "ATGGCGGCG" + _coded("G" + _changed("mCherry"))
+    r = _annotate(page, _filler(300, 441) + gene + _filler(300, 442))
+    assert not any("ozak" in f["label"] and f["strand"] == -1 for f in r["molecule"]["features"])

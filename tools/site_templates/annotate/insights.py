@@ -826,6 +826,9 @@ def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
         st = stories.get(slug)
         if not st or is_piece_of_part(f, cards) or st["key"] in seen or f.qualifiers.get("unfused") or f.qualifiers.get("related"):
             continue
+        # the first residues of a whole lacZ gene are no fragment for blue/white screening
+        if st["key"] == "lacZalpha" and any(g is not f and _size(g) > 2500 and slug_of(g).startswith("lacZ") and _overlap(f, g) >= 0.9 * _size(f) for g in top_parts(rec)):
+            continue
         # one end of Tn5 stands in every vector with its kanamycin gene: only a pair is a transposon
         if slug == "Tn5_inside_end" and sum(slug_of(g).startswith("Tn5") for g in top_parts(rec)) < 2:
             continue
@@ -2134,8 +2137,82 @@ def tidy(rec, cards: dict) -> None:
                                 *([f"original_label: {name}"] if new != name else [])]
 
 
+def near_elements(rec, cards: dict, seqs: dict) -> None:
+    """Short elements the exact search misses: a 2A peptide with up to three changed residues
+    and its end intact, a lac operator with the 17 bases of its core. And one it draws too
+    many: a Kozak sequence opposite the start of a long frame, which is that start read backwards."""
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    n = len(rec.seq)
+    circular = rec.annotations.get("topology") == "circular"
+    fwd = str(rec.seq).upper()
+    texts = {1: fwd, -1: str(Seq(fwd).reverse_complement())}
+    twos = {s: seqs[s][1].rstrip("*") for s in ("P2A", "T2A", "E2A", "F2A") if s in seqs and s in cards}
+
+    def draw(slug, label, a, b, strand, kind):
+        lo, hi = (a, b) if strand == 1 else (n - b, n - a)
+        g = SeqFeature(SimpleLocation(lo, hi, strand), type=kind)
+        if any(slug_of(f) == slug and _overlap(f, g) for f in rec.features):
+            return
+        g.qualifiers = {"label": [label], "db_xref": [PART_IRI + slug]}
+        rec.features.append(g)
+
+    for strand, text in texts.items():
+        for k in range(3):
+            read = str(Seq(text[k:n - (n - k) % 3]).translate())
+            for m in re.finditer("NPGP", read) if twos else ():
+                end, best = m.end(), None
+                for slug, q in twos.items():
+                    got = read[max(0, end - len(q)):end]
+                    diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y] if len(got) == len(q) else None
+                    if diff is not None and len(diff) <= 3 and (best is None or len(diff) < len(best[1])):
+                        best = (slug, diff, len(q))
+                if best and best[1]:
+                    slug, diff, size = best
+                    a, b = k + 3 * (end - size), k + 3 * end
+                    lo, hi = (a, b) if strand == 1 else (n - b, n - a)
+                    if not any(slug_of(f) in twos and _overlap(f, SeqFeature(SimpleLocation(lo, hi, strand))) for f in rec.features):
+                        draw(slug, f"{cards[slug].get('name', slug)} [{', '.join(diff)}]", a, b, strand, "protein_domain")
+    core = "TTGTGAGCGGATAACAA"
+    if "lacO" in cards and core in seqs.get("lacO", ("",))[0].partition("|")[0].upper():
+        for strand, text in texts.items():
+            for m in re.finditer(core, text):
+                a, b = (m.start(), m.end()) if strand == 1 else (n - m.end(), n - m.start())
+                if not any(re.match(r"lacO|lac[ _]?operator|symmetric lac", slug_of(f) or str(f.qualifiers.get("label", [""])[0]), re.I) and _overlap(f, SeqFeature(SimpleLocation(a, b, 1))) >= 15 for f in rec.features):
+                    draw("lacO", f"{cards['lacO'].get('name', 'lacO')} (3-19)", m.start(), m.end(), strand, "protein_bind")
+    # the engine does not count a change of the very last residue
+    for f in top_parts(rec):
+        raw, q = str(f.qualifiers["label"][0]), (seqs.get(slug_of(f)) or ("", ""))[1].rstrip("*")
+        m = re.fullmatch(r"(.+) \[([A-Z]\d+[A-Z](?:, [A-Z]\d+[A-Z])*)\]", raw)
+        if not m or len(q) < 60 or _size(f) not in (3 * len(q), 3 * len(q) + 3):
+            continue
+        got = str(f.extract(rec.seq).translate()).rstrip("*")
+        if len(got) == len(q) and got[-1] != q[-1] and f"{q[-1]}{len(q)}{got[-1]}" not in m[2]:
+            new = f"{m[1]} [{m[2]}, {q[-1]}{len(q)}{got[-1]}]"
+            for g in rec.features:
+                if raw in map(str, g.qualifiers.get("parent", [])):
+                    g.qualifiers["parent"] = [new]
+            f.qualifiers["label"] = [new]
+
+    def codons(strand, at):
+        text = texts[strand] + (texts[strand] if circular else "")
+        return next((i // 3 for i in range(0, len(text) - at - 2, 3) if text[at + i:at + i + 3] in ("TAA", "TAG", "TGA")), (len(text) - at) // 3)
+    for f in [f for f in rec.features if "kozak" in slug_of(f).lower()]:
+        s, e = bounds(f, n)
+        if s > e:
+            continue
+        st = f.location.strand
+        a = s - 1 if st == 1 else n - e                 # its first base, read along its strand
+        mine = [a + i for i in range(0, e - s + 6) if texts[st][a + i:a + i + 3] == "ATG"]
+        o = n - e if st == 1 else s - 1                 # the same place on the other strand
+        other = [max(0, o - 6) + i for i in range(0, e - s + 12) if texts[-st][max(0, o - 6) + i:max(0, o - 6) + i + 3] == "ATG"]
+        if other and max(codons(-st, x) for x in other) >= 100 and max((codons(st, x) for x in mine), default=0) < 30:
+            rec.features.remove(f)
+
+
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
     import design as D
+    near_elements(rec, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
     drop_outmatched(rec, cards)
     defined_variants(rec, cards, seqs or {})
