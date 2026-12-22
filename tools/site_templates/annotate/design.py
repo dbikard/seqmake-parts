@@ -272,6 +272,9 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append(told)
     if not any(x.startswith("A ") and "CRISPR" not in x for x in out) and (name := _expresses(rec, whole, cards)):
         out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
+    if not any(x.startswith("A ") and "CRISPR" not in x for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
+            and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
+        out.append(f"A plasmid for expression in yeast, from the {name}.")
     return out
 
 
@@ -322,15 +325,15 @@ def _crispr(whole: list, found) -> str:
 _POL3 = re.compile(r"^[hm]?U6|7SK|^H1_|^minP|^mCMV|minimal")
 
 
-def _expresses(rec, whole: list, cards: dict) -> str:
-    """The mammalian promoter that reads through something other than a resistance gene to a
-    polyA signal, with no other promoter in between. Its name, or nothing."""
+def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str = r"polyA|^SV40_PA") -> str:
+    """The promoter of that host that reads through something other than a marker to a polyA
+    signal (yeast: a terminator), with no other promoter in between. Its name, or nothing."""
     n = len(rec.seq)
     circular = rec.annotations.get("topology") == "circular"
     kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
     for p in whole:
         c = cards.get(slug_of(p), {})
-        if kind_of(p) != "promoter" or "mammalian" not in c.get("hosts", []) or _POL3.search(slug_of(p)):
+        if kind_of(p) != "promoter" or not {host, "s_cerevisiae" if host == "yeast" else host} & set(c.get("hosts", [])) or _POL3.search(slug_of(p)):
             continue
         strand, (s, e) = p.location.strand, bounds(p, n)
 
@@ -342,8 +345,8 @@ def _expresses(rec, whole: list, cards: dict) -> str:
         between = []
         for d, i in way:
             f = whole[i]
-            if re.search(r"polyA|^SV40_PA", slug_of(f)):
-                if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") for g in between):
+            if re.search(end, slug_of(f)):
+                if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") or cards.get(slug_of(g), {}).get("lacks") for g in between):
                     name = re.sub(r" \([^()]*\)$", "", str(c.get("name")))
                     return name if "promoter" in name.lower() else f"{name} promoter"
                 break
@@ -369,7 +372,8 @@ def needs(rec, cards: dict) -> list[dict]:
     out, n = [], len(rec.seq)
     # an origin that keeps the plasmid in any E. coli strain
     plain = any(re.match(r"pUC_ori|ColE1|p15A|pSC101|CloDF13|RSF_ori", slug_of(f)) for f in top_parts(rec)
-                if not is_piece_of_part(f, cards))
+                if not is_piece_of_part(f, cards)) \
+        or {"RSF1010_oriV", "RSF1010_RepA", "RSF1010_RepB", "RepC_RSF1010"} <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
         if is_piece_of_part(f, cards):

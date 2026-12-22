@@ -854,3 +854,68 @@ def test_a_tag_behind_the_stop_codon_is_said_to_be_off_the_protein(page, flip):
     assert finds("GGTTCC") == []
     assert finds("TAAGGTTCC" + "GCT") == ["The His tag (6xHis) is not on EGFP: EGFP ends at its stop codon, 9 bases before the tag."] * 3
     assert finds("TAAGGTTCCATGGCT") == []
+
+
+@engine
+def test_a_long_fusion_name_leads_with_the_protein(page):
+    nls, cas = _changed("NLS_nucleoplasmin"), _changed("dCas9")
+    r = _annotate(page, _filler(300, 211) + "ATG" + _coded(nls + cas + _changed("VP64")) + _filler(300, 212))
+    top = [f for f in r["molecule"]["features"] if f["type"] == "CDS" and "VP64" in f["label"]]
+    assert [f["label"] for f in top] == ["dCas9-VP64"]
+    assert any(f["label"].startswith("NLS (nucleoplasmin)") for f in r["molecule"]["features"])
+    r = _annotate(page, _filler(300, 213) + "ATG" + "CATCAC" * 3 + _coded(_changed("MBP") + _changed("EGFP")) + _filler(300, 214))
+    assert any(f["label"].startswith("6xHis-") for f in r["molecule"]["features"])
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+@pytest.mark.parametrize("cut", [340, 341, 342])
+def test_a_gene_split_by_an_intron_is_whole(page, flip, cut):
+    from Bio.Seq import Seq
+    gene = "ATG" + _coded(_changed("HygR")[1:])
+    if not gene.endswith(("TAA", "TAG", "TGA")):
+        gene += "TAA"
+    seq = _filler(300, 221) + _part("NOS_promoter") + gene[:cut] + _part("CAT-1_intron") + gene[cut:] + _filler(300, 222)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq)
+    x = r["insights"]
+    assert "HygR" in x["profile"]["markers"] and not any(f["kind"] == "piece" and f["slug"] == "HygR" for f in x["findings"])
+    f = next(f for f in x["findings"] if f["kind"] == "spliced")
+    assert f["end"] - f["start"] + 1 in range(len(gene) + len(_part("CAT-1_intron")) - 6, len(gene) + len(_part("CAT-1_intron")) + 1)
+
+
+@engine
+def test_a_distant_origin_does_not_get_the_name_and_copy_number_of_another(page):
+    import random
+    rng, s = random.Random(5), list(_part("p15A"))
+    for i in rng.sample(range(len(s)), len(s) // 14):
+        s[i] = rng.choice([b for b in "ACGT" if b != s[i]])
+    r = _annotate(page, _filler(300, 223) + "".join(s) + _filler(300, 224))
+    p = r["insights"]["profile"]
+    assert not p["copies"] and all(o.startswith("an origin related to") for o in p["origins"])
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_protein_with_another_inserted_in_it_is_found_in_two_parts(page, flip):
+    from Bio.Seq import Seq
+    recode = {"L": "CTT", "V": "GTT", "G": "GGA", "S": "TCA", "T": "ACT", "A": "GCA", "P": "CCT", "R": "CGT"}
+    gfp = _changed("EGFP")
+    dna = lambda q: "".join(recode.get(a) or _coded(a)[:3] for a in q)
+    insert = "ADLEDNAETLNDNLKVIEKADNAAQVKDALTKMRAAALDAQKATPPKLEDKSPDSPEMKDFRHGFDILVGQIDDALKLANEGKVKEAQAAAEQLKTTRNAYHQKYR"
+    before, inside = _filler(300, 231), dna(gfp[:39]) + dna(insert) + dna(gfp[39:]) + "TAA"
+    seq = before + inside + _filler(300, 232)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq)
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "split")
+    assert f["title"] == f"EGFP is here in two parts, {3 * len(insert)} bp apart" and "inserted in the protein" in f["text"]
+    assert not any("not on this plasmid" in f["text"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_histidines_inside_a_natural_protein_are_no_tag(page):
+    prot = "M" + "ADEKLVQWNTRSGIPF" * 4 + "H" * 9 + "KDELVQWNTRSGIPFA" * 14
+    r = _annotate(page, _filler(300, 233) + _coded(prot) + "TAA" + _filler(300, 234))
+    assert "6xHis" not in {p["slug"] for p in r["parts"]}
+    r = _annotate(page, _filler(300, 233) + _coded("M" + "H" * 9 + prot[1:].replace("H", "")) + "TAA" + _filler(300, 234))
+    assert "6xHis" in {p["slug"] for p in r["parts"]}

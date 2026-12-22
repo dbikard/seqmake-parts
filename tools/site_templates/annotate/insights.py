@@ -147,7 +147,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     by_slug: dict[str, list] = {}
     for f in parts:
         c = cards.get(slug_of(f), {})
-        if not is_piece_of_part(f, cards) or c.get("mcs") or _covered(f, mask) > 0.3:
+        if not is_piece_of_part(f, cards) or c.get("mcs") or _covered(f, mask) > 0.3 or f.qualifiers.get("split"):
             continue
         by_slug.setdefault(slug_of(f), []).append(f)
     out = []
@@ -167,7 +167,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             lost = [x for x in lost if x]
             if c.get("coding") and c.get("feature_type") == "CDS" and len(big) == 1 and lost and slug not in whole_slugs:
                 out.append({"kind": "piece", "tone": "found", "slug": slug, "start": s, "end": e,
-                            "minor": max(a - 1, c["bp"] - b) < 30,
+                            "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
                             "score": 66, "title": f"{name} without its {_join(lost)} bases",
                             "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
             continue
@@ -193,6 +193,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text = ("Fluorescent proteins are split near here for complementation assays (BiFC): the two halves light up "
                         "when the proteins they are fused to meet.")
                 cite = {"source": "PMID 11983170", "url": "https://pubmed.ncbi.nlm.nih.gov/11983170/"}
+            if c.get("feature_type") == "CDS" and a <= 3 and b < c["bp"] - 30 and _stops_after(f, rec):
+                text += " It starts at the start codon and a stop codon follows: a shortened gene, complete in itself."
             others = also_in(slug, a, b, cards, seqs)
             if others:
                 text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
@@ -296,6 +298,8 @@ def differences(rec, cards: dict) -> list[dict]:
         usual = not broken and (bool(form) or all(forms.get(t, {}).get("usual") for t in tokens))
         s, e = bounds(f, n)
         what = "residue" if residues else "base"
+        if "(split by an intron)" in raw:
+            continue
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
         k = int(count.group(1)) if count else len(tokens)
         text = (f"Your copy carries {_join(tokens)}." if not count
@@ -315,7 +319,7 @@ def differences(rec, cards: dict) -> list[dict]:
                          "title": title, "minor": False, "text": text + why}
             continue
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
-                     "title": f"{name} with {k} {what} change{'s' if k != 1 else ''}", "text": text,
+                     "title": f"{name} with {k} {'difference' if count and not residues else what + ' change'}{'s' if k != 1 else ''}", "text": text,
                      "minor": usual or at_start or not (residues or {"-35", "-10"} & {h[-3:] for h in hit}),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
         if cite.get("url"):
@@ -556,12 +560,15 @@ def profile(rec, cards: dict) -> dict:
         if "[frame broken]" in _label(f) and "frame" not in (c.get("forms") or {}):
             continue
         name = _names(c, slug)
+        related = "related" in getattr(f, "qualifiers", {})
+        if related:
+            name = f"an origin related to the {name}"
         if (c.get("feature_type") == "rep_origin" or slug.startswith("CEN")) \
                 and not _NOT_A_REPLICON.match(slug):
             if name not in origins:
                 origins.append(name)
                 # a value measured with rop is not one for a plasmid that lost it
-                fits = [m for m in c.get("copies") or [] if present.issuperset(m["with"]) and present.isdisjoint(m["without"])]
+                fits = [m for m in c.get("copies") or [] if not related and present.issuperset(m["with"]) and present.isdisjoint(m["without"])]
                 copies += [{**m, "origin": name} for m in fits[:1]]
             for h in c.get("hosts", []):
                 where = c.get("host_name") if h == "bacteria" and c.get("host_name") else _HOST.get(h)
@@ -575,6 +582,8 @@ def profile(rec, cards: dict) -> dict:
                     and _leads_to(g, f, len(rec.seq)) for x in _cells(cards[slug_of(g)])} & set(selects[c["marker"]])
             if here:
                 selects[c["marker"]] = [x for x in selects[c["marker"]] if x in here]
+            if "plants" in selects[c["marker"]] and len(selects[c["marker"]]) > 1 and _transferred(f, rec, cards) is False:
+                selects[c["marker"]] = [x for x in selects[c["marker"]] if x != "plants"]
         if c.get("lacks") and name not in markers:
             markers.append(name)
             selects[name] = [f"yeast, without {c['lacks']}"]
@@ -666,18 +675,21 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
 # ------------------------------------------------------------------ all of it
 
 def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
-    """The sourced stories of the whole parts on this plasmid, once each: genes and
-    origins first, then promoters and the rest, small sites last."""
+    """The sourced stories of the whole parts on this plasmid, once each: what sets it apart
+    first (its genes), then the markers and origins that many plasmids share, then promoters
+    and the rest, small sites last."""
     def rank(f):
         c = cards.get(slug_of(f), {})
         kind = c.get("category", "")
-        first = 0 if c.get("marker") or f.type == "rep_origin" else 1 if c.get("feature_type") == "CDS" else 2
+        # lacI and the like serve the backbone; a gene that is not a marker is why the plasmid was made
+        first = 1 if c.get("marker") or f.type == "rep_origin" or slug_of(f) in ("lacI", "lacIq", "lacZalpha", "rop") \
+            else 0 if c.get("feature_type") == "CDS" else 2
         return (3 if kind == "operator" or _size(f) < 25 else first, min(spans(f)))
     out, seen = [], set()
     for f in sorted(top_parts(rec), key=rank):
         slug = slug_of(f)
         st = stories.get(slug)
-        if not st or is_piece_of_part(f, cards) or st["key"] in seen or f.qualifiers.get("unfused"):
+        if not st or is_piece_of_part(f, cards) or st["key"] in seen or f.qualifiers.get("unfused") or f.qualifiers.get("related"):
             continue
         # one end of Tn5 stands in every vector with its kanamycin gene: only a pair is a transposon
         if slug == "Tn5_inside_end" and sum(slug_of(g).startswith("Tn5") for g in top_parts(rec)) < 2:
@@ -791,6 +803,26 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             if raw in map(str, g.qualifiers.get("parent", [])):
                 g.qualifiers["parent"] = [label]
     return out
+
+
+def _stops_after(f, rec) -> bool:
+    """A stop codon within three codons behind a piece, in its frame."""
+    n, minus = len(rec.seq), f.location.strand == -1
+    s, e = bounds(f, n)
+    size = _size(f) - _size(f) % 3
+    ring = rec.seq + rec.seq
+    a = s - 1
+    dna = (ring[a:a + _size(f) + 12] if not minus else ring[(s - 13) % n:(s - 13) % n + _size(f) + 12].reverse_complement())
+    return "*" in str(dna[size:size + 12].translate())
+
+
+def _runs_in(f, rec) -> bool:
+    """The frame of a piece is open for 60 bases before it: a gene fused behind another one."""
+    n = len(rec.seq)
+    s, e = bounds(f, n)
+    ring = rec.seq + rec.seq
+    dna = ring[(s - 61) % n:(s - 61) % n + 60] if f.location.strand != -1 else ring[e:e + 60].reverse_complement()
+    return "*" not in str(dna.translate())
 
 
 def split_gene(f, prot: str, rec) -> tuple[int, int] | None:
@@ -1098,7 +1130,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
         others = sorted(x[0] for x in fits if x[0] != name)
         also = f", also called {_join(others)}" if others else ""
         listed = paper_numbers(residues, c) or residues
-        told = f" It differs from {_names(c, slug)} by {_join(listed)}." if len(residues) <= 6 and not re.match(r"\d+ ", residues[0]) else ""
+        told = f" It differs from {'GFPmut2, the GFP of the catalog,' if slug == 'GFP' else _names(c, slug)} by {_join(listed)}." if len(residues) <= 6 and not re.match(r"\d+ ", residues[0]) else ""
         finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 40,
                       "title": f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}",
                       "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
@@ -1204,6 +1236,34 @@ def eight_histidines(rec) -> None:
                 f.qualifiers["label"] = [f"{6 + left + right}xHis"]
 
 
+def lead_with_the_protein(rec, cards: dict) -> None:
+    """The map cuts long names: "NLS (nucleoplasmin)-dCas9-VP64" would read "NLS (nucleopl...".
+    A long fusion is called by its proteins; its small tags are drawn on their own, and the
+    note keeps the whole order."""
+    small = {c.get("name") for c in cards.values() if c.get("feature_type") == "protein_domain" and 0 < (c.get("bp") or 0) <= 100}
+    small |= {f"{k}xHis" for k in range(6, 20)}
+    for f in rec.features:
+        raw = str((f.qualifiers.get("label") or [""])[0])
+        if f.type != "CDS" or slug_of(f) or len(raw) <= 20 or not any(raw.startswith(f"{x}-") for x in small if x):
+            continue
+        rest = raw
+        while hit := next((x for x in sorted(filter(None, small), key=len, reverse=True) if rest.startswith(f"{x}-")), None) \
+                or (m := re.match(r"(\[[1-5]?\d aa\]|…)-", rest)) and m[1]:
+            rest = rest[len(hit) + 1:]
+        if rest in small or rest.startswith("[") or len(raw) - len(rest) <= 10:      # short enough to leave the protein in sight
+            continue
+        labels = {str(g.qualifiers["label"][0]) for g in rec.features if g.qualifiers.get("label")}
+        if rest in labels:                          # the protein alone has that name on this map
+            rest += " fusion"
+        if rest in labels:
+            continue
+        for g in rec.features:
+            if raw in map(str, g.qualifiers.get("parent", [])):
+                g.qualifiers["parent"] = [rest]
+        f.qualifiers["label"] = [rest]
+        f.qualifiers["note"] = [*f.qualifiers.get("note", []), f"In order: {raw}"]
+
+
 def full_names(rec, cards: dict) -> None:
     """The name of a fusion leaves out what stands in brackets right behind a part's name:
     ChR2(H134R) fused to YFP is not ChR2-YFP."""
@@ -1224,6 +1284,270 @@ def full_names(rec, cards: dict) -> None:
             f.qualifiers["label"] = [new]
 
 
+def other_origins(rec, cards: dict) -> None:
+    """An origin that differs from the catalog's at more than one base in twenty is another
+    origin of its family (ColA read as p15A), with a copy number and partners of its own."""
+    for f in top_parts(rec):
+        raw = str(f.qualifiers["label"][0])
+        count = re.search(r"\((\d+) changes\)", raw)
+        if f.type == "rep_origin" and count and int(count[1]) > 0.05 * _size(f):
+            f.qualifiers["related"] = ["yes"]
+            new = f"related to {raw}"
+            for g in rec.features:
+                if raw in map(str, g.qualifiers.get("parent", [])):
+                    g.qualifiers["parent"] = [new]
+            f.qualifiers["label"] = [new]
+
+
+def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
+    """A gene split by an intron the catalog knows (HygR of plant vectors): the piece drawn
+    is one exon. When the rest of the protein is read on the other side of the intron, the
+    gene is whole and is drawn from its start to its end."""
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SimpleLocation
+    n, out = len(rec.seq), []
+    introns = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "intron"]
+    for f in list(top_parts(rec)):
+        slug = slug_of(f)
+        c, q = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1]
+        if not introns or not q or c.get("feature_type") != "CDS" or not is_piece_of_part(f, cards) or f not in rec.features:
+            continue
+        q = q.rstrip("*")
+        st, (s, e) = f.location.strand, bounds(f, n)
+        for g in introns:
+            a, b = bounds(g, n)
+            if g.location.strand != st or max(a, s) <= min(b, e) or min(abs(a - e), abs(s - b)) > 60:
+                continue
+            ahead = (b < s) == (st == 1)                    # the intron lies before this exon
+            lo, hi = (s, min(n, b + 3 * len(q) + 30)) if a > e else (max(1, a - 3 * len(q) - 30), e)
+            if a > e:
+                other = (b + 1 - 60, hi)
+            else:
+                other = (lo, a - 1 + 60)
+            piece = rec.seq[max(0, other[0] - 1):other[1]]
+            piece = piece if st == 1 else piece.reverse_complement()
+            mine = rec.seq[s - 1:e] if st == 1 else rec.seq[s - 1:e].reverse_complement()
+            here = max((str(mine[k:len(mine) - (len(mine) - k) % 3].translate()) for k in range(3)),
+                       key=lambda x: sum(x[i:i + 8] in q for i in range(0, len(x) - 8, 8)))
+            core = here[3:-3].rstrip("*")
+            at = q.find(core)
+            if len(core) < 20 or at < 0:
+                continue
+            rest = q[:at - 3] if ahead else q[at + len(core) + 3:]
+            # the last codons before the splice site may be split by it
+            want = rest[:-12] if ahead else rest[12:]
+            if len(want) < 12:
+                continue
+            for k in range(3):
+                read = str(piece[k:len(piece) - (len(piece) - k) % 3].translate())
+                j = read.find(want)
+                if j < 0:
+                    continue
+                x = k + 3 * j                                # where it starts in ``piece``, along the strand
+                y = x + 3 * len(want) + (0 if ahead else 3)
+                p0, p1 = max(0, other[0] - 1), min(n, other[1])
+                u, v = (p0 + x, p0 + y) if st == 1 else (p1 - y, p1 - x)
+                left, right = min(u, s - 1), max(v, e)
+                raw = str(f.qualifiers["label"][0])
+                f.location = SimpleLocation(left, right, st)
+                f.qualifiers["label"] = [f"{c.get('name', slug)} (split by an intron)"]
+                f.qualifiers.pop("truncated", None)
+                f.type = "gene"
+                names = {raw}
+                rec.features = [h for h in rec.features if h is f or not names & set(map(str, h.qualifiers.get("parent", [])))]
+                out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": slug, "start": left + 1, "end": right, "score": 50,
+                            "title": f"{_names(c, slug)} is split by an intron",
+                            "text": f"The {_names(cards.get(slug_of(g), {}), slug_of(g))} lies inside the gene. Joined, the two exons encode the whole protein."})
+                break
+            else:
+                continue
+            break
+    return out
+
+
+def _transferred(f, rec, cards: dict) -> bool | None:
+    """Between the T-DNA borders, on the side without a bacterial origin; None without two borders."""
+    n = len(rec.seq)
+    rb = [bounds(g, n)[0] for g in top_parts(rec) if slug_of(g).startswith("T-DNA_right_border") and not is_piece_of_part(g, cards)]
+    lb = [bounds(g, n)[0] for g in top_parts(rec) if slug_of(g).startswith("T-DNA_left_border") and not is_piece_of_part(g, cards)]
+    origins = [bounds(g, n)[0] for g in top_parts(rec) if g.type == "rep_origin" and "bacteria" in " ".join(cards.get(slug_of(g), {}).get("hosts", []) + ["bacteria"])
+               and not _NOT_A_REPLICON.match(slug_of(g)) and not is_piece_of_part(g, cards)]
+    if len(rb) != 1 or len(lb) != 1 or not origins:
+        return None
+    a, b = min(rb[0], lb[0]), max(rb[0], lb[0])
+    inner = [a < x < b for x in origins]
+    if len(set(inner)) > 1:
+        return None
+    return (a < bounds(f, n)[0] < b) != inner[0]
+
+
+def _set_span(f, lo: int, hi: int, n: int) -> None:
+    """Put a feature on the 0-based stretch lo..hi, which may pass the end of a circle."""
+    from Bio.SeqFeature import CompoundLocation, SimpleLocation
+    st, lo, hi = f.location.strand, lo % n, (hi - 1) % n + 1
+    f.location = SimpleLocation(lo, hi, st) if lo < hi else CompoundLocation(
+        [SimpleLocation(lo, n, st), SimpleLocation(0, hi, st)][::1 if st == 1 else -1])
+
+
+def trim_pieces(rec, cards: dict, seqs: dict) -> list[dict]:
+    """A piece of a gene found by its protein may run on into its neighbours, and the rest of
+    the protein may lie elsewhere on the plasmid (a protein with another one inserted in it):
+    cut the first to what matches, look for the second, and say what is there."""
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    n, out = len(rec.seq), []
+    parts = top_parts(rec)
+    for f in list(parts):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*")
+        span = piece_range(raw)
+        if not span or len(q) < 80 or c.get("feature_type") != "CDS" or _size(f) < 90:
+            continue
+        dna = f.extract(rec.seq)
+        best = None
+        for k in range(3):
+            t = str(dna[k:len(dna) - (len(dna) - k) % 3].translate())
+            hits = [(i, p) for i in range(len(t) - 7) if (p := q.find(t[i:i + 8])) >= 0]
+            if hits and (best is None or len(hits) > len(best[2])):
+                best = (k, t, hits)
+        if not best:
+            continue
+        k, t, hits = best
+        (i, p), (j, r) = hits[0], hits[-1]
+        while i > 0 and p > 0 and t[i - 1] == q[p - 1]:
+            i, p = i - 1, p - 1
+        j, r = j + 8, r + 8
+        while j < len(t) and r < len(q) and t[j] == q[r]:
+            j, r = j + 1, r + 1
+        # changed residues near an end are no reason to cut it: only a stretch that is another protein's
+        def foreign(a, b):
+            m = min(len(a), len(b))
+            return len(a) >= 5 and sum(x == y for x, y in zip(a[-m:] if m else "", b[-m:] if m else "")) < 0.4 * len(a)
+        cut5 = i if foreign(t[:i], q[:p]) else 0
+        tail = t[j:].rstrip("*")
+        cut3 = len(tail) if foreign(tail[::-1], q[r:][::-1][-len(tail) or None:]) and foreign(tail, (q[r:] + " " * len(tail))[:len(tail)]) else 0
+        if cut5 or cut3:
+            a = k + 3 * i if cut5 else 0
+            b = _size(f) - (k + 3 * j) if cut3 else 0
+            s, e = bounds(f, n)
+            lo = s - 1 + (a if f.location.strand == 1 else b)
+            _set_span(f, lo, lo + _size(f) - a - b, n)
+            span = (3 * p + 1 if cut5 else span[0], 3 * r if cut3 else span[1])
+            old = raw
+            raw = re.sub(r"\(\d+-\d+\)", f"({span[0]}-{span[1]})", raw, count=1)
+            s, e = bounds(f, n)
+            keep = []
+            for g in rec.features:
+                if old in map(str, g.qualifiers.get("parent", [])):
+                    if _overlap(f, g) < _size(g):
+                        continue
+                    g.qualifiers["parent"] = [raw]
+                keep.append(g)
+            rec.features = keep
+            f.qualifiers["label"] = [raw]
+            f.qualifiers["truncated"] = ["yes"]
+        # the rest of the protein, exact, somewhere else
+        if any(g is not f and slug_of(g) == slug for g in parts):
+            continue
+        head, end = q[:max(0, span[0] // 3)], q[(span[1] + 2) // 3:]
+        rest, first = (head, 0) if len(head) >= len(end) else (end, len(q) - len(end))
+        if len(rest) < 20:
+            continue
+        found = _read_elsewhere(rec, rest)
+        if not found or found[3] < 0.6 * len(rest):
+            continue
+        lo, hi, at, size = found
+        st = f.location.strand
+        a, b = 3 * (first + at) + 1, 3 * (first + at + size)
+        name = _names(c, slug)
+        g = SeqFeature(SimpleLocation(lo, hi, _strand_of(rec, lo, hi, rest[at:at + size])), type="misc_feature")
+        g.qualifiers = {"label": [f"{c.get('name', slug)} ({a}-{b})"], "db_xref": [PART_IRI + slug], "truncated": ["yes"], "split": ["yes"]}
+        if any(_overlap(g, h) >= 0.5 * _size(g) for h in parts):
+            continue
+        rec.features.append(g)
+        f.qualifiers["split"] = ["yes"]
+        s, e = bounds(f, n)
+        gap = min((s - 1 - hi) % n, (lo - e) % n)
+        near = g.location.strand == st and gap <= 3000
+        changed = [f"{q[p + x]}{p + x + 1}{t[i + x]}" for x in range(min(j - i, r - p)) if t[i + x] != q[p + x]] if j - i == r - p else []
+        told = ""
+        if 0 < len(changed) <= 5:
+            told = f" It carries {_join(paper_numbers(changed, c) or changed)}."
+        x, y = sorted([(lo + 1, hi, a, b), (s, e, span[0], span[1])], key=lambda v: v[2])
+        out.append({"kind": "split", "tone": "found", "minor": False, "slug": slug, "start": s, "end": e, "score": 70,
+                    "title": f"{name} is here in two parts" + (f", {gap:,} bp apart" if near else ""),
+                    "text": f"Its residues {x[2] // 3 + 1}\u2013{x[3] // 3} are at {x[0]:,}\u2013{x[1]:,}, its residues "
+                            f"{y[2] // 3 + 1}\u2013{y[3] // 3} at {y[0]:,}\u2013{y[1]:,}."
+                            + (" What lies between them is inserted in the protein." if near and _open_between(rec, f, g) else "") + told})
+    return out
+
+
+def _read_elsewhere(rec, prot: str):
+    """The longest exact run (12 residues or more) of ``prot`` in the six frames: (lo, hi, where in ``prot``, residues)."""
+    n, best = len(rec.seq), None
+    for st, s in ((1, rec.seq), (-1, rec.seq.reverse_complement())):
+        for k in range(3):
+            t = str(s[k:n - (n - k) % 3].translate())
+            for p in range(0, len(prot) - 11, 4):
+                i = t.find(prot[p:p + 12])
+                if i < 0:
+                    continue
+                a, b, u = p, p + 12, i
+                while a > 0 and u > 0 and t[u - 1] == prot[a - 1]:
+                    a, u = a - 1, u - 1
+                while b < len(prot) and u + b - a < len(t) and t[u + b - a] == prot[b]:
+                    b += 1
+                x, y = k + 3 * u, k + 3 * (u + b - a)
+                if best is None or b - a > best[3]:
+                    best = (x, y, a, b - a) if st == 1 else (n - y, n - x, a, b - a)
+    return best
+
+
+def _strand_of(rec, lo: int, hi: int, prot: str) -> int:
+    return 1 if str(rec.seq[lo:hi].translate()) == prot else -1
+
+
+def _open_between(rec, f, g) -> bool:
+    """One reading frame runs through both pieces."""
+    n = len(rec.seq)
+    (a, b), (c, d) = sorted((bounds(f, n), bounds(g, n)))
+    if a > b or c > d or (d - a + 1) % 3:
+        return False
+    dna = rec.seq[a - 1:d] if f.location.strand == 1 else rec.seq[a - 1:d].reverse_complement()
+    return "*" not in str(dna.translate())[:-1]
+
+
+def natural_histidines(rec, cards: dict) -> None:
+    """Six histidines well inside a long reading frame, with no known part near them, are
+    residues of that protein (FoxG1 has eleven), not a tag someone added."""
+    n = len(rec.seq)
+    parts = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("coding") and slug_of(g) != "6xHis"]
+    gone = []
+    for f in top_parts(rec):
+        if slug_of(f) != "6xHis" or f.location.strand not in (1, -1):
+            continue
+        s, e = bounds(f, n)
+        if s > e or any(min((bounds(g, n)[0] - e) % n, (s - bounds(g, n)[1]) % n) < 180 or _overlap(f, g) for g in parts):
+            continue
+        plus = f.location.strand == 1
+        ring = str(rec.seq if plus else rec.seq.reverse_complement()).upper()
+        at = s - 1 if plus else n - e
+        stops = ("TAA", "TAG", "TGA")
+        up = at
+        first = None
+        while up - 3 >= 0 and ring[up - 3:up] not in stops:
+            up -= 3
+            if ring[up:up + 3] == "ATG":
+                first = up
+        down = at
+        while down + 3 <= n and ring[down:down + 3] not in stops:
+            down += 3
+        if first is not None and down + 3 <= n and at - first >= 90 and down - at >= 240 and down - first >= 600:
+            # a tag sits at the end of a protein: thirty residues or more on both sides is inside it
+            gone.append(f)
+    names = {str(f.qualifiers["label"][0]) for f in gone}
+    rec.features = [f for f in rec.features if not any(f is g for g in gone) and not names & set(map(str, f.qualifiers.get("parent", [])))]
+
+
 def without_introns(rec, cards: dict) -> None:
     """A gene with introns is found by its protein too, on a copy that has none: that copy
     is the plain gene, which is drawn beside it."""
@@ -1233,6 +1557,34 @@ def without_introns(rec, cards: dict) -> None:
     names = {str(f.qualifiers["label"][0]) for f in gone}
     rec.features = [f for f in rec.features if not any(f is g for g in gone)
                     and not names & set(map(str, f.qualifiers.get("parent", [])))]
+
+
+def drop_scraps(rec, cards: dict) -> None:
+    """Less than 60 bases and less than 40% of a promoter: the operator or the linker it shares
+    with other promoters, not a piece of it."""
+    gone = [f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("feature_type") == "promoter" and is_piece_of_part(f, cards)
+            and _size(f) < 60 and _size(f) < 0.4 * (cards[slug_of(f)].get("bp") or 1)]
+    # a longer scrap that is nothing but operators: those stay, under their own name
+    for f in top_parts(rec):
+        if f in gone or cards.get(slug_of(f), {}).get("feature_type") != "promoter" or not is_piece_of_part(f, cards) or _size(f) >= 100:
+            continue
+        raw = str(f.qualifiers["label"][0])
+        ops = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", [])) and g.type == "protein_bind"]
+        if ops and sum(map(_size, ops)) >= 0.6 * _size(f):
+            gone.append(f)
+            taken = {str(g.qualifiers["label"][0]) for g in rec.features if g.qualifiers.get("label")}
+            for g in ops:
+                lab = re.sub(r" [\[(].*$|_\d+$", "", str(g.qualifiers["label"][0]))
+                own = next((s for s, c in cards.items() if c.get("name") == lab), "")
+                if own:
+                    new, k = lab, 1
+                    while new in taken:
+                        k += 1
+                        new = f"{lab}_{k}"
+                    taken.add(new)
+                    g.qualifiers = {"label": [new], "db_xref": [PART_IRI + own]}
+    names = {str(f.qualifiers["label"][0]) for f in gone}
+    rec.features = [f for f in rec.features if not any(f is g for g in gone) and not names & set(map(str, f.qualifiers.get("parent", [])))]
 
 
 def tidy(rec, cards: dict) -> None:
@@ -1286,6 +1638,9 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     drop_outmatched(rec, cards)
     defined_variants(rec, cards, seqs or {})
     whole = whole_genes(rec, cards, seqs or {})
+    split = spliced_genes(rec, cards, seqs or {})
+    whole += trim_pieces(rec, cards, seqs or {})
+    natural_histidines(rec, cards)
     name_changes(rec, cards, seqs or {})
     without_introns(rec, cards)
     named = true_names(rec, cards, seqs or {})
@@ -1296,11 +1651,14 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         for k in ("label", "parent"):
             if f.qualifiers.get(k):
                 f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", str(x)) for x in f.qualifiers[k]]
+    lead_with_the_protein(rec, cards)
     guides = D.guides(rec, cards)
+    drop_scraps(rec, cards)
+    other_origins(rec, cards)
     left = unexplained(rec, own, cards, guides)
     broken = broken_markers(rec, cards)
     taken = {f["slug"] for f in broken}
-    finds = unfused_tags(rec, cards) + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) \
+    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) \
         + repeats(rec, cards) + differences(rec, cards) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     tidy(rec, cards)
