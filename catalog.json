@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 976,
+  "n_parts": 978,
   "n_validated": 77,
-  "n_candidate": 899,
+  "n_candidate": 901,
   "n_documented": 77,
-  "n_sourced": 975,
-  "n_functional_claims": 881,
+  "n_sourced": 977,
+  "n_functional_claims": 885,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -80080,6 +80080,78 @@
       }
     },
     {
+      "name": "RNR2 promoter",
+      "display_name": "RNR2 promoter",
+      "marker": null,
+      "slug": "RNR2_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:MG897154",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "s_cerevisiae"
+      ],
+      "synonyms": [
+        "pRNR2",
+        "PRNR2",
+        "ScRNR2 promoter"
+      ],
+      "collections": [],
+      "description": "Yeast promoter of medium strength, from the gene for a ribonucleotide reductase subunit. It drives Cas9 in the yeast CRISPR plasmid pCAS, because Cas9 made from strong promoters reduced the fitness of the cells.",
+      "length": 700,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Ryan OW, Skerker JM, Maurer MJ, Li X, Tsai JC, Poddar S, Lee ME, DeLoache W, Dueber JE, Arkin AP, Cate JH",
+          "title": "Selection of chromosomal DNA libraries using a multiplex CRISPR system.",
+          "journal": "Elife. 2014;3",
+          "pmid": "25139909",
+          "doi": "10.7554/eLife.03703",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25139909/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank MG897154 (cloning vector pXIPHOS, 2018) 1352..2051, identical over 700 bp; also MG680557 (vector pKOPIS) 1589..2288.",
+      "functional_claims": [
+        {
+          "id": "strength",
+          "type": "strength",
+          "label": "An intermediate-strength promoter: Cas9 expressed from it left yeast with near wild-type fitness.",
+          "value": {
+            "class": "intermediate",
+            "host": "S. cerevisiae"
+          },
+          "source": {
+            "pmid": "25139909",
+            "quote": "We used an intermediate strength promoter, PRNR2, to express Cas9 for genome targeting experiments, because Cas9 (Cas9-NLS-His8x) expression from the PRNR2 promoter resulted in yeast strains with near wild type fitness",
+            "quote_source": "primary",
+            "section": "Results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high"
+        }
+      ]
+    },
+    {
       "name": "rop",
       "display_name": "rop",
       "marker": null,
@@ -80436,6 +80508,175 @@
       "sourced": true,
       "sequence_source": "V00339 (E. coli rpoBC operon) 11274..11388, identical over 115 bp; it starts 21 bp before the rpoC stop codon (11295..11297, part positions 22-24); the oldest exact deposit, then M38288 (rpoC 3' end, 1990). The E. coli K-12 MG1655 genome U00096.3 carries it identically at 4189550..4189664.",
       "functional_claims": []
+    },
+    {
+      "name": "RPR1 promoter",
+      "display_name": "RPR1 promoter",
+      "marker": null,
+      "slug": "RPR1_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:M27035",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "s_cerevisiae"
+      ],
+      "synonyms": [
+        "pRPR1",
+        "RPR1p",
+        "RPR1 Pol III promoter"
+      ],
+      "collections": [],
+      "description": "Yeast promoter for small RNAs such as guide RNAs, read by RNA polymerase III. Part of the promoter lies inside the transcript, so the RNA starts with a leader that belongs to the promoter. Some CRISPRi vectors carry a form with a tet operator in it.",
+      "length": 407,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "+1",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000315",
+          "so_name": "TSS",
+          "start": 323,
+          "end": 324,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "RPR1 leader",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 323,
+          "end": 407,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Lee JY, Evans CF, Engelke DR",
+          "title": "Expression of RNase P RNA in Saccharomyces cerevisiae is controlled by an unusual RNA polymerase III promoter.",
+          "journal": "Proc Natl Acad Sci U S A. 1991;88(16):6986-90",
+          "pmid": "1871114",
+          "doi": "10.1073/pnas.88.16.6986",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1871114/"
+        },
+        {
+          "authors": "Good PD, Engelke DR",
+          "title": "Yeast expression vectors using RNA polymerase III promoters.",
+          "journal": "Gene. 1994;151(1-2):209-14",
+          "pmid": "7828876",
+          "doi": "10.1016/0378-1119(94)90658-0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7828876/"
+        },
+        {
+          "authors": "Smith JD, Suresh S, Schlecht U, Wu M, Wagih O, Peltz G, Davis RW, Steinmetz LM, Parts L, St Onge RP",
+          "title": "Quantitative CRISPR interference screens in yeast identify chemical-genetic interactions and new rules for guide RNA design.",
+          "journal": "Genome Biol. 2016;17:45",
+          "pmid": "26956608",
+          "doi": "10.1186/s13059-016-0900-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26956608/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "M27035 (Saccharomyces cerevisiae RNase P RNA gene RPR1) 1..407, identical over 407 bp.",
+      "functional_claims": [
+        {
+          "id": "leader",
+          "type": "sequence_feature",
+          "label": "At least two sequences inside the transcribed leader are essential for RPR1 expression; upstream sequences affect how efficient it is.",
+          "value": {
+            "essential": "leader (A box and B box)"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1871114",
+            "doi": "10.1073/pnas.88.16.6986",
+            "quote": "at least two sequences contained within the 5' leader region are essential for expression in vivo, while sequences farther upstream influence efficiency",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "do not cut the leader off"
+        },
+        {
+          "id": "polymerase",
+          "type": "mechanism",
+          "label": "RPR1 is transcribed by RNA polymerase III.",
+          "value": {
+            "polymerase": "RNA polymerase III"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1871114",
+            "doi": "10.1073/pnas.88.16.6986",
+            "quote": "the gene is transcribed in vivo by RNA polymerase III",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which transcripts it suits"
+        },
+        {
+          "id": "expression_vectors",
+          "type": "application",
+          "label": "In a series of yeast shuttle vectors, small RNAs are expressed behind the RPR1 leader or a pre-tRNA leader.",
+          "value": {
+            "product": "small RNAs"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7828876",
+            "doi": "10.1016/0378-1119(94)90658-0",
+            "quote": "Transcripts have structured pre-tRNA or RPR1 leaders fused to RNA corresponding to inserted sequences.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "use as an expression promoter"
+        }
+      ]
     },
     {
       "name": "RPS5A promoter (Arabidopsis)",
@@ -104487,7 +104728,7 @@
     {
       "id": "promoter",
       "label": "Promoters",
-      "n_parts": 189
+      "n_parts": 191
     },
     {
       "id": "operator",
@@ -104578,7 +104819,7 @@
       "id": "s_cerevisiae",
       "label": "S. cerevisiae",
       "broader": "yeast",
-      "n_parts": 51
+      "n_parts": 53
     },
     {
       "id": "mammalian",

@@ -9340,6 +9340,28 @@ part:RK2_oriV a sbol:Component ;
     cat:slug "RK2_oriV" ;
     cat:sourceAccession "GenBank:AJ606312" .
 
+part:RNR2_promoter a sbol:Component ;
+    rdfs:label "RNR2 promoter" ;
+    dcterms:description "Yeast promoter of medium strength, from the gene for a ribonucleotide reductase subunit. It drives Cas9 in the yeast CRISPR plasmid pCAS, because Cas9 made from strong promoters reduced the fitness of the cells." ;
+    dcterms:references pubmed:25139909 ;
+    dcterms:title "RNR2 promoter" ;
+    sbol:displayId "RNR2_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:RNR2_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MG897154> ;
+    skos:altLabel "PRNR2",
+        "ScRNR2 promoter",
+        "pRNR2" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:RNR2_promoter_claim_strength ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "RNR2_promoter" ;
+    cat:sourceAccession "GenBank:MG897154" .
+
 part:RPBSA_promoter a sbol:Component ;
     rdfs:label "RPBSA promoter" ;
     dcterms:description "Synthetic promoter that is always on in mammalian cells. The pSBbi Sleeping Beauty vectors use it to express their selection marker and fluorescent protein, next to an EF-1 alpha promoter that drives the gene of interest." ;
@@ -9359,6 +9381,34 @@ part:RPBSA_promoter a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "RPBSA_promoter" ;
     cat:sourceAccession "GenBank:MG437034" .
+
+part:RPR1_promoter a sbol:Component ;
+    rdfs:label "RPR1 promoter" ;
+    dcterms:description "Yeast promoter for small RNAs such as guide RNAs, read by RNA polymerase III. Part of the promoter lies inside the transcript, so the RNA starts with a leader that belongs to the promoter. Some CRISPRi vectors carry a form with a tet operator in it." ;
+    dcterms:references pubmed:1871114,
+        pubmed:26956608,
+        pubmed:7828876 ;
+    dcterms:title "RPR1 promoter" ;
+    sbol:displayId "RPR1_promoter" ;
+    sbol:hasFeature part:RPR1_promoter_feature_0,
+        part:RPR1_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:RPR1_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M27035> ;
+    skos:altLabel "RPR1 Pol III promoter",
+        "RPR1p",
+        "pRPR1" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:RPR1_promoter_claim_expression_vectors,
+        part:RPR1_promoter_claim_leader,
+        part:RPR1_promoter_claim_polymerase ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "RPR1_promoter" ;
+    cat:sourceAccession "GenBank:M27035" .
 
 part:RPS5A_promoter a sbol:Component ;
     rdfs:label "RPS5A promoter (Arabidopsis)" ;
@@ -43853,6 +43903,32 @@ part:RK2_oriV_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:RNR2_promoter_claim_strength a cat:FunctionalClaim ;
+    rdfs:label "An intermediate-strength promoter: Cas9 expressed from it left yeast with near wild-type fitness." ;
+    dcterms:references pubmed:25139909 ;
+    prov:wasDerivedFrom pubmed:25139909 ;
+    prov:wasGeneratedBy part:RNR2_promoter_claim_strength_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"class\": \"intermediate\", \"host\": \"S. cerevisiae\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We used an intermediate strength promoter, PRNR2, to express Cas9 for genome targeting experiments, because Cas9 (Cas9-NLS-His8x) expression from the PRNR2 promoter resulted in yeast strains with near wild type fitness" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" .
+
+part:RNR2_promoter_claim_strength_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:RNR2_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "RNR2_promoter_sequence" ;
+    sbol:elements "AGTCGAACAAGAAGCAGGCAAAGTTTAGAGCACTGCCCCTCCGCACTCAAAAAAGAAAAAACTAGGAGGAAAATAAAATTCTCAACCACACAAACACATAAACACATACAAATACAAATACAAGCTTATTTACTTGACATCGCGCGATCTTCCACTATTCAGCGCCGTCCGCCCTCTCTCGTGTTTTTTGTTTACGCGACAACTATGCGAAATCCGGAGCAACGGGCAACCGTTTGGGGAAAGACCACACCCACGCGCGATCGCCATGGCAACGAGGTCGCACACGCCCCACACCCAGACCTCCCTGCGAGCGGGCATGGGTACAATGTCCCCGTTGCCACAGACACCACTTCGTAGCACAGCGCAGAGCGTAGCGTGTTGTTGCTGCTGACAAAAGAAAATTTTTCTTAGCAAAGCAAAGGAGGGGAAGCACGGGCAGATAGCACCGTACCATACCCTTGGAAACTCGAAATGAACGAAGCAGGAAATGAGAGAATGAGAGTTTTGTAGGTATATATAGCGGTAGTGTTTGCGCGTTACCATCATCTTCTGGATCTATCTATTGTTCTTTTCCTCATCACTTTCCCCTTTTTCGCTCTTCTTCTTGTCTTTTATTTCTTTCTTTTTTTTAATTGTTCCCTCGATTGGCTATCTACCAAAGAATCCAAACTTAATACACGTATTTATTTGTCCAATTACC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:RP4_oriT a sbol:Component ;
     rdfs:label "RP4 oriT" ;
     dcterms:description "Origin of transfer of plasmid RP4. It lets a plasmid be moved by conjugation from E. coli to other bacteria, and even to yeast, when the donor strain supplies the RP4 transfer proteins." ;
@@ -43888,6 +43964,93 @@ part:RPBSA_promoter_sequence a sbol:Sequence ;
     sbol:elements "CGAGACCCTGTCTCACAAAATAAAGTAAGCCCGGACTGAGTGCGGAAAGGCGGGCCTGGCGGGTCTGGTCTCCCCATGCGGGCCACCAGAGGCCCTGCAGCCTTCAGTCGCTTGAAGGGGTAATGGCGCTTCCACTCACAAACATGGCGGACAGAGCGTGTGAACGAGATGAACAGCCCCTCAAAAATATGGCCGCCGAGGCTGGACGGCCGTGCCCCAGCAGCACCGCCTCCGCGCCCCACGTGATCTCTCGCCGGGCACAGCGCTGACCGCGGAGGTCCAACCGGAAGAATGTCCGGATTGGACATTCGGAAGAGGGCCCGCCTTCCCTGGGGAATCTCTGCGCACGCGCAGAACGCTTCGACCAATGAAAACACAGGAAGCCGTCCGCGCAACCGCGTTGCGTCACTTCTGCCGCCCCTGTTTCAAGGTATATAGCCGTAGACGGAACTTCGCCTTTCTCTCGGCCTTAGCGCCATTTTTTTGGGTGAGTGTTTTTTGGTTCCTGCGTTGGGATTCCGTGTACAATCCATAGACATCTGACCTCGGCACTTAGCATCATCACAGCAAACTAACTGTAGCCTTTCTCTCTTTCCCTGTAGAAACCTCTGC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:RPR1_promoter_claim_expression_vectors a cat:FunctionalClaim ;
+    rdfs:label "In a series of yeast shuttle vectors, small RNAs are expressed behind the RPR1 leader or a pre-tRNA leader." ;
+    dcterms:references pubmed:7828876 ;
+    prov:wasDerivedFrom pubmed:7828876 ;
+    prov:wasGeneratedBy part:RPR1_promoter_claim_expression_vectors_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"product\": \"small RNAs\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Transcripts have structured pre-tRNA or RPR1 leaders fused to RNA corresponding to inserted sequences." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "use as an expression promoter" .
+
+part:RPR1_promoter_claim_expression_vectors_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:RPR1_promoter_claim_leader a cat:FunctionalClaim ;
+    rdfs:label "At least two sequences inside the transcribed leader are essential for RPR1 expression; upstream sequences affect how efficient it is." ;
+    dcterms:references pubmed:1871114 ;
+    prov:wasDerivedFrom pubmed:1871114 ;
+    prov:wasGeneratedBy part:RPR1_promoter_claim_leader_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"essential\": \"leader (A box and B box)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "at least two sequences contained within the 5' leader region are essential for expression in vivo, while sequences farther upstream influence efficiency" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "do not cut the leader off" .
+
+part:RPR1_promoter_claim_leader_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:RPR1_promoter_claim_polymerase a cat:FunctionalClaim ;
+    rdfs:label "RPR1 is transcribed by RNA polymerase III." ;
+    dcterms:references pubmed:1871114 ;
+    prov:wasDerivedFrom pubmed:1871114 ;
+    prov:wasGeneratedBy part:RPR1_promoter_claim_polymerase_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"polymerase\": \"RNA polymerase III\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the gene is transcribed in vivo by RNA polymerase III" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which transcripts it suits" .
+
+part:RPR1_promoter_claim_polymerase_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:RPR1_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "+1" ;
+    sbol:displayId "RPR1_promoter_feature_0" ;
+    sbol:hasLocation part:RPR1_promoter_feature_0_range ;
+    sbol:role so:0000315 .
+
+part:RPR1_promoter_feature_0_range a sbol:Range ;
+    sbol:end 324 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:RPR1_promoter_sequence ;
+    sbol:start 324 .
+
+part:RPR1_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "RPR1 leader" ;
+    sbol:displayId "RPR1_promoter_feature_1" ;
+    sbol:hasLocation part:RPR1_promoter_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:RPR1_promoter_feature_1_range a sbol:Range ;
+    sbol:end 407 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:RPR1_promoter_sequence ;
+    sbol:start 324 .
 
 part:RPS5A_promoter_claim_expression a cat:FunctionalClaim ;
     rdfs:label "In Arabidopsis the promoter is active at all developmental stages from the egg cell on, meristems included." ;
@@ -69405,6 +69568,12 @@ part:PtetR_pRAB_sequence a sbol:Sequence ;
 part:Ptrc_sequence a sbol:Sequence ;
     sbol:displayId "Ptrc_sequence" ;
     sbol:elements "TTGACAATTAATCATCCGGCTCGTATAATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:RPR1_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "RPR1_promoter_sequence" ;
+    sbol:elements "GATCTGCCAATTGAACATAACATGGTAGTTACATATACTAGTAATATGGTTCGGCACACATTAAAAGTATAAAAACTATCTGAATTACGAATTACATATATTGGTCATAAAAATCAATCAATCATCGTGTGTTTTATATGTCTCTTATCTAAGTATAAGAATATCCATAGTTAATATTCACTTACGCTACCTTTTAACCTGTAATCATTGTCAACAGGATATGTTAACGACCCACATTGATAAACGCTAGTATTTCTTTTTCCTCTTCTTATTGGCCGGCTGTCTCTATACTCCCCTATAGTCTGTTTCTTTTCGTTTCGATTGTTTTACGTTTGAGGCCTCGTGGCGCACATGGTACGCTGTGGTGCTCGCGGCTGGGAACGAAACTCTGGGAGCTGCGATTGGCA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
