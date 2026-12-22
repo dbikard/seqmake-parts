@@ -251,6 +251,8 @@ def needs(rec, cards: dict) -> list[dict]:
             continue
         for need in c.get("needs", []):
             label = str(f.qualifiers["label"][0])
+            if any(slug_of(g) in need.get("unless", ()) and not is_piece_of_part(g, cards) for g in top_parts(rec)):
+                continue
             if need.get("sole_origin") and plain:
                 continue
             if need.get("with_change") and need["with_change"] not in label:

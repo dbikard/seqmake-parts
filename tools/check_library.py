@@ -152,6 +152,9 @@ ALLOW_PAIRS: dict[frozenset, str] = {
         "EYFP, a variant_of EGFP): 98.3% identical, neither derived from the other",
 }
 
+ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))] = (
+    "two Gateway specificities that do not recombine with each other: the few core bases that "
+    "differ are what tells them apart, and neither derives from the other")
 # Gateway attL and attR sites are the products of BP recombination (attB x attP):
 # each keeps one attP arm and the common core, about 90% of its length, and takes
 # the rest from attB. That arm is shared by every lambda-derived attP, so an attL
@@ -164,7 +167,8 @@ _ATT_PRODUCT = ("a Gateway attL/attR is a BP recombination product (attB x attP)
 ALLOW_PAIRS.update({
     frozenset((site, attp)): _ATT_PRODUCT
     for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2",
-                 "Gateway attR1", "Gateway attR2")
+                 "Gateway attR1", "Gateway attR2", "Gateway attL3", "Gateway attL4",
+                 "Gateway attR3", "Gateway attR4")
     for attp in ("Gateway attP1", "Gateway attP2", "lambda attP")
 })
 

@@ -80,6 +80,8 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0000421": "mobile_end",          # three_prime_terminal_inverted_repeat
     "SO:0000101": "mobile_end",          # transposable_element (transposon ends)
     "SO:0000314": "mobile_end",          # direct_repeat (T-DNA borders)
+    "SO:0000805": "cloning",             # engineered_foreign_region (cloning stuffer)
+    "SO:0001041": "viral",               # viral_sequence
     "SO:0001954": "cloning",             # restriction_enzyme_region (MCS)
     "SO:0000655": "rna",                 # ncRNA
     "SO:0000188": "intron",              # intron
