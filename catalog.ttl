@@ -109,10 +109,14 @@ collection:gateway-att-sites a sbol:Collection ;
         part:Gateway_attL1,
         part:Gateway_attL1_ORFeome,
         part:Gateway_attL2,
+        part:Gateway_attL3,
+        part:Gateway_attL4,
         part:Gateway_attP1,
         part:Gateway_attP2,
         part:Gateway_attR1,
-        part:Gateway_attR2 .
+        part:Gateway_attR2,
+        part:Gateway_attR3,
+        part:Gateway_attR4 .
 
 collection:phage-att-sites a sbol:Collection ;
     dcterms:description "Phage-borne attP attachment sites from phylogenetically distinct, mutually orthogonal site-specific recombination systems, each recognized by its own dedicated integrase and not cross-reacting with the others: phiC31 attP (Streptomyces phage phiC31; a large serine integrase that needs no host factors and gives highly directional integration), and the tyrosine-integrase attP sites of coliphages lambda, 186 (a P2-family system that also uses the Apl directionality factor), phi80, and HK022 (which use the host integration host factor IHF, and an excisionase for the reverse reaction). Each attP is the phage half of an attP x attB recombination pair; the cognate bacterial attB sites (in the host chromosome, or a pseudo-attB in non-native hosts for phiC31) are being added. The collection also holds the attP/attB pairs of the large serine integrases of mycobacteriophage Bxb1 and lactococcal phage TP901-1, an orthogonal pair widely used in recombinase logic gates and memory circuits. These orthogonal sites are widely used as landing pads for stable, single-copy genomic integration." ;
@@ -1343,6 +1347,33 @@ part:AsLOV2 a sbol:Component ;
     cat:host "any" ;
     cat:slug "AsLOV2" ;
     cat:sourceAccession "UniProt:O49003" .
+
+part:AtU6-26_promoter a sbol:Component ;
+    rdfs:label "AtU6-26 promoter" ;
+    dcterms:description "Promoter from an Arabidopsis U6 gene, used to express CRISPR guide RNAs in plants. RNA polymerase III reads it and makes short RNAs." ;
+    dcterms:references pubmed:2362802,
+        pubmed:25432517 ;
+    dcterms:title "AtU6-26 promoter" ;
+    sbol:displayId "AtU6-26_promoter" ;
+    sbol:hasFeature part:AtU6-26_promoter_feature_0,
+        part:AtU6-26_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:AtU6-26_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NC_003074.8> ;
+    skos:altLabel "Arabidopsis U6-26 promoter",
+        "AtU6 promoter",
+        "U6-26 promoter",
+        "U6-26p",
+        "pAtU6-26" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:AtU6-26_promoter_claim_polymerase ;
+    cat:host "plants" ;
+    cat:slug "AtU6-26_promoter" ;
+    cat:sourceAccession "NCBI:NC_003074.8" .
 
 part:B0015_terminator a sbol:Component ;
     rdfs:label "B0015 terminator" ;
@@ -2774,6 +2805,54 @@ part:EBNA1 a sbol:Component ;
     cat:slug "EBNA1" ;
     cat:sourceAccession "UniProt:P03211" .
 
+part:EC1.1_promoter a sbol:Component ;
+    rdfs:label "EC1.1 promoter" ;
+    dcterms:description "Promoter of the Arabidopsis egg cell gene EC1.1, used to express Cas9 in the egg cell. Behind the EC1.2 enhancer, as in pHEE401E, it gives many more edited plants in the first generation than either egg cell promoter alone." ;
+    dcterms:references pubmed:23180860,
+        pubmed:26193878 ;
+    dcterms:title "EC1.1 promoter" ;
+    sbol:displayId "EC1.1_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:EC1.1_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NC_003070.9> ;
+    skos:altLabel "AT1G76750 promoter",
+        "EC1.1p",
+        "egg cell-specific promoter EC1.1" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:EC1.1_promoter_claim_fusion,
+        part:EC1.1_promoter_claim_terminator ;
+    cat:host "plants" ;
+    cat:slug "EC1.1_promoter" ;
+    cat:sourceAccession "NCBI:NC_003070.9" .
+
+part:EC1.2_enhancer a sbol:Component ;
+    rdfs:label "EC1.2 enhancer" ;
+    dcterms:description "Enhancer from the promoter of the Arabidopsis egg cell gene EC1.2. It is placed in front of the EC1.1 promoter to express Cas9 in the egg cell, as in pHEE401E. The pair can give plants that are edited throughout, not mosaic, in the first generation." ;
+    dcterms:references pubmed:23180860,
+        pubmed:26193878 ;
+    dcterms:title "EC1.2 enhancer" ;
+    sbol:displayId "EC1.2_enhancer" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:EC1.2_enhancer_sequence ;
+    sbol:role so:0000165 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KY489666> ;
+    skos:altLabel "DD45 enhancer",
+        "EC1.2 promoter enhancer",
+        "EC1.2en",
+        "egg cell enhancer (EC1.2)" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:EC1.2_enhancer_claim_fusion ;
+    cat:host "plants" ;
+    cat:slug "EC1.2_enhancer" ;
+    cat:sourceAccession "GenBank:KY489666" .
+
 part:ECK120010818 a sbol:Component ;
     rdfs:label "ECK120010818" ;
     dcterms:description "Natural transcription terminator from the E. coli genome, found downstream of the RNase P RNA gene rnpB. In one gene circuit it was placed in reverse after a second terminator, ECK120033736, and the pair completely blocked antisense transcription." ;
@@ -3483,6 +3562,35 @@ part:GFP11 a sbol:Component ;
     cat:host "any" ;
     cat:slug "GFP11" ;
     cat:sourceAccession "GenBank:OL456171.1" .
+
+part:GFP_Fire_introns a sbol:Component ;
+    rdfs:label "GFP with introns (C. elegans)" ;
+    dcterms:description "Green fluorescent protein gene of the Fire lab worm vectors such as pPD95_75, made for expression in C. elegans. Three short synthetic introns interrupt it. Bacteria cannot splice them out." ;
+    dcterms:references pubmed:8244003 ;
+    dcterms:title "GFP with introns (C. elegans)" ;
+    sbol:displayId "GFP_Fire_introns" ;
+    sbol:hasFeature part:GFP_Fire_introns_feature_0,
+        part:GFP_Fire_introns_feature_1,
+        part:GFP_Fire_introns_feature_2,
+        part:GFP_Fire_introns_feature_3,
+        part:GFP_Fire_introns_feature_4,
+        part:GFP_Fire_introns_feature_5,
+        part:GFP_Fire_introns_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:GFP_Fire_introns_sequence ;
+    sbol:role so:0000704 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JX013635> ;
+    skos:altLabel "Fire lab GFP",
+        "GFP (Fire vectors)",
+        "GFP with synthetic introns",
+        "gfp (S65C) with introns" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:GFP_Fire_introns_claim_introns ;
+    cat:slug "GFP_Fire_introns" ;
+    cat:sourceAccession "GenBank:JX013635" .
 
 part:GUS a sbol:Component ;
     rdfs:label "GUS" ;
@@ -8605,6 +8713,57 @@ part:TRP1_promoter a sbol:Component ;
     cat:slug "TRP1_promoter" ;
     cat:sourceAccession "GenBank:EF036510" .
 
+part:TRV_RNA2_3_region a sbol:Component ;
+    rdfs:label "TRV RNA2 3' region" ;
+    dcterms:description "End of tobacco rattle virus RNA2, as in the plant gene silencing vector pTRV2. The piece of the plant gene to silence is cloned just in front of it." ;
+    dcterms:references pubmed:11169199,
+        pubmed:12028572,
+        pubmed:12220268 ;
+    dcterms:title "TRV RNA2 3' region" ;
+    sbol:displayId "TRV_RNA2_3_region" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TRV_RNA2_3_region_sequence ;
+    sbol:role so:0001041 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF406991> ;
+    skos:altLabel "TRV RNA2 3' part",
+        "TRV2 3' region",
+        "pTRV2 3' viral sequence",
+        "tobacco rattle virus RNA2 3' sequence" ;
+    cat:category "viral" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:TRV_RNA2_3_region_claim_vigs ;
+    cat:host "plants" ;
+    cat:slug "TRV_RNA2_3_region" ;
+    cat:sourceAccession "GenBank:AF406991" .
+
+part:TRV_RNA2_5_region a sbol:Component ;
+    rdfs:label "TRV RNA2 5' region" ;
+    dcterms:description "Front part of tobacco rattle virus RNA2, with the coat protein gene, as in the plant gene silencing vector pTRV2. A piece of the plant gene to silence is cloned behind it. The virus needs its RNA1 too, which comes from a second plasmid such as pTRV1." ;
+    dcterms:references pubmed:11169199,
+        pubmed:12028572,
+        pubmed:12220268 ;
+    dcterms:title "TRV RNA2 5' region" ;
+    sbol:displayId "TRV_RNA2_5_region" ;
+    sbol:hasFeature part:TRV_RNA2_5_region_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TRV_RNA2_5_region_sequence ;
+    sbol:role so:0001041 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF406991> ;
+    skos:altLabel "TRV RNA2 5' part",
+        "TRV2 5' region",
+        "pTRV2 5' viral sequence",
+        "tobacco rattle virus RNA2 5' sequence" ;
+    cat:category "viral" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:TRV_RNA2_5_region_claim_vigs ;
+    cat:host "plants" ;
+    cat:slug "TRV_RNA2_5_region" ;
+    cat:sourceAccession "GenBank:AF406991" .
+
 part:TagBFP a sbol:Component ;
     rdfs:label "TagBFP" ;
     dcterms:description "Monomeric blue fluorescent protein, used to label cells and proteins. It was engineered from the red fluorescent protein TagRFP." ;
@@ -10237,6 +10396,32 @@ part:cer a sbol:Component ;
     cat:slug "cer" ;
     cat:sourceAccession "GenBank:AY753576" .
 
+part:cmlc2_promoter a sbol:Component ;
+    rdfs:label "cmlc2 promoter (zebrafish)" ;
+    dcterms:description "Promoter of the zebrafish heart muscle gene cmlc2, now called myl7. Transgenesis vectors such as those of the Tol2kit use it to make the heart fluoresce, which shows which fish carry the transgene." ;
+    dcterms:references pubmed:12950077,
+        pubmed:17937395 ;
+    dcterms:title "cmlc2 promoter (zebrafish)" ;
+    sbol:displayId "cmlc2_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cmlc2_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KC800697> ;
+    skos:altLabel "cardiac myosin light chain 2 promoter (zebrafish)",
+        "cmlc2 promoter",
+        "cmlc2p",
+        "myl7 promoter",
+        "zebrafish myl7 promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:cmlc2_promoter_claim_heart,
+        part:cmlc2_promoter_claim_minimal ;
+    cat:host "zebrafish" ;
+    cat:slug "cmlc2_promoter" ;
+    cat:sourceAccession "GenBank:KC800697" .
+
 part:codA a sbol:Component ;
     rdfs:label "codA" ;
     dcterms:description "Counter-selection marker for bacteria and mammalian cells: it turns the prodrug 5-fluorocytosine into toxic 5-fluorouracil, so cells that keep the gene die. It is the cytosine deaminase of E. coli." ;
@@ -10306,6 +10491,33 @@ part:dCas9 a sbol:Component ;
     cat:host "any" ;
     cat:slug "dCas9" ;
     cat:sourceAccession "UniProt:Q99ZW2" .
+
+part:dU6-2_promoter a sbol:Component ;
+    rdfs:label "dU6-2 promoter" ;
+    dcterms:description "Promoter for expressing CRISPR guide RNAs in fruit flies. It comes from one of the three neighboring Drosophila U6 genes and is read by RNA polymerase III. In a side-by-side test of Drosophila U6 promoters, the one from U6:3 worked best." ;
+    dcterms:references pubmed:24002648,
+        pubmed:25002478,
+        pubmed:3027083 ;
+    dcterms:title "dU6-2 promoter" ;
+    sbol:displayId "dU6-2_promoter" ;
+    sbol:hasFeature part:dU6-2_promoter_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:dU6-2_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NT_033777.3> ;
+    skos:altLabel "Drosophila U6-2 promoter",
+        "U6.2 promoter (Drosophila)",
+        "U6:96Ab promoter",
+        "dU6:2 promoter",
+        "snRNA:U6:96Ab promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:dU6-2_promoter_claim_strength ;
+    cat:host "insect" ;
+    cat:slug "dU6-2_promoter" ;
+    cat:sourceAccession "NCBI:NT_033777.3" .
 
 part:dU6-3_promoter a sbol:Component ;
     rdfs:label "dU6-3 promoter" ;
@@ -12398,6 +12610,50 @@ part:msfGFP a sbol:Component ;
     cat:host "any" ;
     cat:slug "msfGFP" ;
     cat:sourceAccession "NCBI:AYN72676.1" .
+
+part:myo-2_promoter a sbol:Component ;
+    rdfs:label "myo-2 promoter (C. elegans)" ;
+    dcterms:description "Promoter of a C. elegans pharynx muscle myosin gene. With a fluorescent protein behind it, as in pCFJ90, the pharynx lights up and shows which worms carry the plasmid." ;
+    dcterms:references pubmed:18953339,
+        pubmed:8244003 ;
+    dcterms:title "myo-2 promoter (C. elegans)" ;
+    sbol:displayId "myo-2_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:myo-2_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NC_003284.9> ;
+    skos:altLabel "Pmyo-2",
+        "myo-2 promoter",
+        "myo-2p" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:myo-2_promoter_claim_tissue ;
+    cat:slug "myo-2_promoter" ;
+    cat:sourceAccession "NCBI:NC_003284.9" .
+
+part:myo-3_promoter a sbol:Component ;
+    rdfs:label "myo-3 promoter (C. elegans)" ;
+    dcterms:description "Promoter of a C. elegans body wall muscle myosin gene. It is used to express a protein in the body wall muscles, or a fluorescent marker there that shows which worms carry the plasmid." ;
+    dcterms:references pubmed:18953339,
+        pubmed:8244003 ;
+    dcterms:title "myo-3 promoter (C. elegans)" ;
+    sbol:displayId "myo-3_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:myo-3_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NC_003283.11> ;
+    skos:altLabel "Pmyo-3",
+        "myo-3 promoter",
+        "myo-3p" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:myo-3_promoter_claim_tissue ;
+    cat:slug "myo-3_promoter" ;
+    cat:sourceAccession "NCBI:NC_003283.11" .
 
 part:myr a sbol:Component ;
     rdfs:label "myr" ;
@@ -14701,6 +14957,30 @@ part:tL3 a sbol:Component ;
     cat:slug "tL3" ;
     cat:sourceAccession "GenBank:J02459" .
 
+part:tRNA-Gly_Drosophila a sbol:Component ;
+    rdfs:label "tRNA-Gly (Drosophila)" ;
+    dcterms:description "Glycine tRNA of the fruit fly, placed in front of a CRISPR guide RNA on plasmids such as pCFD5. The cell cuts the tRNA out of the transcript, which frees the guide, so one promoter can express several guides." ;
+    dcterms:references pubmed:25733849,
+        pubmed:27595403 ;
+    dcterms:title "tRNA-Gly (Drosophila)" ;
+    sbol:displayId "tRNA-Gly_Drosophila" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tRNA-Gly_Drosophila_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NT_033779.5> ;
+    skos:altLabel "Drosophila tRNA-Gly",
+        "dtRNA-Gly",
+        "tRNA-Gly(GCC) (Drosophila)",
+        "tRNA:Gly-GCC (Drosophila)" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:tRNA-Gly_Drosophila_claim_multiplexing ;
+    cat:host "insect" ;
+    cat:slug "tRNA-Gly_Drosophila" ;
+    cat:sourceAccession "NCBI:NT_033779.5" .
+
 part:tRNA-Tyr_SUP4 a sbol:Component ;
     rdfs:label "tRNA-Tyr (S. cerevisiae)" ;
     dcterms:description "Yeast tyrosine tRNA gene. Placed in front of a guide RNA it serves as the promoter, because RNA polymerase III recognises signals inside the tRNA itself. The yeast CRISPR plasmid pCAS uses it this way." ;
@@ -15093,6 +15373,81 @@ part:ubiquitin a sbol:Component ;
     cat:slug "ubiquitin" ;
     cat:sourceAccession "UniProt:P0CG48" .
 
+part:unc-119_C_briggsae a sbol:Component ;
+    rdfs:label "unc-119 (C. briggsae)" ;
+    dcterms:description "Marker for C. elegans transformation, found on vectors for single-copy insertion such as pCFJ150. It comes from the related worm C. briggsae and cures C. elegans unc-119 mutants, which are almost paralyzed. It is much shorter than the C. elegans gene." ;
+    dcterms:references pubmed:18953339,
+        pubmed:8996090 ;
+    dcterms:title "unc-119 (C. briggsae)" ;
+    sbol:displayId "unc-119_C_briggsae" ;
+    sbol:hasFeature part:unc-119_C_briggsae_feature_0,
+        part:unc-119_C_briggsae_feature_1,
+        part:unc-119_C_briggsae_feature_2,
+        part:unc-119_C_briggsae_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:unc-119_C_briggsae_sequence ;
+    sbol:role so:0000704 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "C. briggsae unc-119",
+        "C. briggsae unc-119(+)",
+        "Cbr-unc-119",
+        "Cbr-unc-119(+)",
+        "cb-unc-119" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:unc-119_C_briggsae_claim_rescue,
+        part:unc-119_C_briggsae_claim_starvation ;
+    cat:slug "unc-119_C_briggsae" .
+
+part:unc-119_C_elegans a sbol:Component ;
+    rdfs:label "unc-119 (C. elegans)" ;
+    dcterms:description "C. elegans gene used as a marker for worm transformation. In an unc-119 mutant host, animals that take up the plasmid move normally again. The C. briggsae copy does the same job and is much shorter." ;
+    dcterms:references pubmed:8582641,
+        pubmed:8996090 ;
+    dcterms:title "unc-119 (C. elegans)" ;
+    sbol:displayId "unc-119_C_elegans" ;
+    sbol:hasFeature part:unc-119_C_elegans_feature_0,
+        part:unc-119_C_elegans_feature_1,
+        part:unc-119_C_elegans_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:unc-119_C_elegans_sequence ;
+    sbol:role so:0000704 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NC_003281.10> ;
+    skos:altLabel "Cel-unc-119",
+        "unc-119",
+        "unc-119 rescue",
+        "unc-119(+)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:unc-119_C_elegans_claim_rescue ;
+    cat:slug "unc-119_C_elegans" ;
+    cat:sourceAccession "NCBI:NC_003281.10" .
+
+part:unc-54_3_UTR a sbol:Component ;
+    rdfs:label "unc-54 3' UTR" ;
+    dcterms:description "End of the C. elegans muscle myosin gene unc-54, placed behind the coding sequence in worm expression vectors such as the Fire lab vectors." ;
+    dcterms:references pubmed:2121610,
+        pubmed:8244003 ;
+    dcterms:title "unc-54 3' UTR" ;
+    sbol:displayId "unc-54_3_UTR" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:unc-54_3_UTR_sequence ;
+    sbol:role so:0000205 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NC_003279.8> ;
+    skos:altLabel "C. elegans unc-54 3' UTR",
+        "unc-54 3'UTR",
+        "unc-54 terminator" ;
+    cat:category "translation" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:unc-54_3_UTR_claim_essential ;
+    cat:slug "unc-54_3_UTR" ;
+    cat:sourceAccession "NCBI:NC_003279.8" .
+
 part:ura4 a sbol:Component ;
     rdfs:label "ura4" ;
     dcterms:description "Selection marker for fission yeast (Schizosaccharomyces pombe), used in vectors and for gene disruption. It lets ura4 mutant cells grow without uracil." ;
@@ -15119,6 +15474,37 @@ part:ura4 a sbol:Component ;
     cat:host "yeast" ;
     cat:slug "ura4" ;
     cat:sourceAccession "UniProt:P14965" .
+
+part:vermilion a sbol:Component ;
+    rdfs:label "vermilion" ;
+    dcterms:description "Eye-color marker for making transgenic flies, found on plasmids such as pCFD3 and the VALIUM vectors. Use it in a vermilion mutant host, where a working copy restores the eye pigment. The gene encodes the enzyme that starts the pathway to that pigment." ;
+    dcterms:references pubmed:1923781,
+        pubmed:19487563,
+        pubmed:25002478 ;
+    dcterms:title "vermilion" ;
+    sbol:displayId "vermilion" ;
+    sbol:hasFeature part:vermilion_feature_0,
+        part:vermilion_feature_1,
+        part:vermilion_feature_2,
+        part:vermilion_feature_3,
+        part:vermilion_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:vermilion_sequence ;
+    sbol:role so:0000704 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/GU931382> ;
+    skos:altLabel "v (Drosophila)",
+        "v+",
+        "vermilion (Drosophila)",
+        "vermilion gene",
+        "vermilion marker" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:vermilion_claim_marker ;
+    cat:host "insect" ;
+    cat:slug "vermilion" ;
+    cat:sourceAccession "GenBank:GU931382" .
 
 part:white a sbol:Component ;
     rdfs:label "white" ;
@@ -15165,6 +15551,30 @@ part:yeast_ubiquitin a sbol:Component ;
     cat:host "yeast" ;
     cat:slug "yeast_ubiquitin" ;
     cat:sourceAccession "UniProt:P0CG63" .
+
+part:zebrafish_U6a_promoter a sbol:Component ;
+    rdfs:label "U6a promoter (zebrafish)" ;
+    dcterms:description "Zebrafish U6 promoter for expressing CRISPR guide RNAs in fish. RNA polymerase III reads it. It is one of five zebrafish U6 promoters that can be combined on one plasmid to express several guides." ;
+    dcterms:references pubmed:23030845,
+        pubmed:25752963,
+        pubmed:25855067 ;
+    dcterms:title "U6a promoter (zebrafish)" ;
+    sbol:displayId "zebrafish_U6a_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:zebrafish_U6a_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "drU6a promoter",
+        "pU6a",
+        "zU6a promoter",
+        "zebrafish U6 promoter",
+        "zebrafish U6a promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:zebrafish_U6a_promoter_claim_multiplex ;
+    cat:host "zebrafish" ;
+    cat:slug "zebrafish_U6a_promoter" .
 
 part:13xMyc_sequence a sbol:Sequence ;
     sbol:displayId "13xMyc_sequence" ;
@@ -17249,6 +17659,54 @@ part:AsLOV2_sequence a sbol:Sequence ;
     sbol:elements "LATTLERIEKNFVITDPRLPDNPIIFASDSFLQLTEYSREEILGRNCRFLQGPETDRATVRKIRDAIDNQTEVTVQLINYTKSGKKFWNLFHLQPMRDQKGDVQYFIGVQLDGTEHVRDAAEREGVMLIKKTAENIDEAAKEL" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:AtU6-26_promoter_claim_polymerase a cat:FunctionalClaim ;
+    rdfs:label "U6 snRNA genes of Arabidopsis are transcribed by RNA polymerase III." ;
+    dcterms:references pubmed:2362802 ;
+    prov:wasDerivedFrom pubmed:2362802 ;
+    prov:wasGeneratedBy part:AtU6-26_promoter_claim_polymerase_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"polymerase\": \"RNA polymerase III\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "U6 snRNA genes of Arabidopsis are transcribed by RNA polymerase III" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "title" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "short RNAs only, ends at a run of T" .
+
+part:AtU6-26_promoter_claim_polymerase_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:AtU6-26_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2362802 ;
+    dcterms:title "upstream sequence element (USE)" ;
+    sbol:displayId "AtU6-26_promoter_feature_0" ;
+    sbol:hasLocation part:AtU6-26_promoter_feature_0_range ;
+    sbol:role so:0005836 .
+
+part:AtU6-26_promoter_feature_0_range a sbol:Range ;
+    sbol:end 370 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AtU6-26_promoter_sequence ;
+    sbol:start 360 .
+
+part:AtU6-26_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2362802 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "AtU6-26_promoter_feature_1" ;
+    sbol:hasLocation part:AtU6-26_promoter_feature_1_range ;
+    sbol:role so:0000174 .
+
+part:AtU6-26_promoter_feature_1_range a sbol:Range ;
+    sbol:end 402 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:AtU6-26_promoter_sequence ;
+    sbol:start 395 .
 
 part:AviTag a sbol:Component ;
     rdfs:label "AviTag" ;
@@ -20781,6 +21239,84 @@ part:EBNA1_feature_7_range a sbol:Range ;
     sbol:sequence part:EBNA1_sequence ;
     sbol:start 393 .
 
+part:EC1.1_promoter_claim_fusion a cat:FunctionalClaim ;
+    rdfs:label "The EC1.1 promoter behind the EC1.2 enhancer gave many more edited first-generation plants than either egg cell promoter alone." ;
+    dcterms:references pubmed:26193878 ;
+    prov:wasDerivedFrom pubmed:26193878 ;
+    prov:wasGeneratedBy part:EC1.1_promoter_claim_fusion_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"combination\": \"EC1.2 enhancer + EC1.1 promoter\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "the composite promoter generated by fusing two egg cell-specific promoters resulted in much higher efficiency of mutation in the T1 generation compared with the single promoters" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why the two pieces are used together" .
+
+part:EC1.1_promoter_claim_fusion_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:EC1.1_promoter_claim_terminator a cat:FunctionalClaim ;
+    rdfs:label "With egg cell promoters the terminator behind Cas9 matters: the editing efficiency depended on a suitable one." ;
+    dcterms:references pubmed:26193878 ;
+    prov:wasDerivedFrom pubmed:26193878 ;
+    prov:wasGeneratedBy part:EC1.1_promoter_claim_terminator_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"depends_on\": \"terminator\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "the efficiency of the egg cell-specific promoter-controlled CRISPR/Cas9 system depended on the presence of a suitable terminator" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "warns against swapping the terminator" .
+
+part:EC1.1_promoter_claim_terminator_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:EC1.1_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "EC1.1_promoter_sequence" ;
+    sbol:elements "AACGCCTATCATGAATTAGCTCTACTAAATCTAGCAACCTTTCAAATTTGCAGTATTGCAGGTGTCTCTGTGTCTTTAAAATAGTTGCCTTATGATTTCTTCGGTTTCAAGATGATCAAATAGTTATAGATTTCATGCTCACACATGCTCATTAGATGTGTACATACTTTACTTACCCAAATCTATTTTCTCGCAAAGATTTTGATGGTAAAGCTGATTTGGTTCTATTGAACTAAATCAAACGAGTTTCAGACTGAGTGATTCTAATCCGGCCCATTAGCCCCTAAACAGACCCACTAATTACGCAGCTTTTAATAGAGTAATTACACCTAGTTTACCCACTAAACCACTAAGCACTAATTATCTCACAATCTAATGAGCTTCCCTCGTAATTACTTGGGCTTTCACTCTACCATTTATTTGTAACAGTCAAGTCTCTACTGTCTCTATATAAACTCTCTAAAGTTAACACACAATTCTCATCACAAACAAATCAACCAAAGCAACTTCTACTCTTTCTTCTTTCGACCTTATCAATCTGTTGAGAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:EC1.2_enhancer_claim_fusion a cat:FunctionalClaim ;
+    rdfs:label "Fusing the EC1.2 enhancer to the EC1.1 promoter gave many more edited first-generation plants than either egg cell promoter alone." ;
+    dcterms:references pubmed:26193878 ;
+    prov:wasDerivedFrom pubmed:26193878 ;
+    prov:wasGeneratedBy part:EC1.2_enhancer_claim_fusion_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"combination\": \"EC1.2 enhancer + EC1.1 promoter\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "the composite promoter generated by fusing two egg cell-specific promoters resulted in much higher efficiency of mutation in the T1 generation compared with the single promoters" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why the two pieces are used together" .
+
+part:EC1.2_enhancer_claim_fusion_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:EC1.2_enhancer_sequence a sbol:Sequence ;
+    sbol:displayId "EC1.2_enhancer_sequence" ;
+    sbol:elements "GAATAAAAGCATTTGCGTTTGGTTTATCATTGCGTTTATACAAGGACAGAGATCCACTGAGCTGGAATAGCTTAAAACCATTATCAGAACAAAATAAACCATTTTTTGTTAAGAATCAGAGCATAGTAAACAACAGAAACAACCTAAGAGAGGTAACTTGTCCAAGAAGATAGCTAATTATATCTATTTTATAAAAGTTATCATAGTTTGTAAGTCACAAAAGATGCAAATAACAGAGAAACTAGGAGACTTGAGAATATACATTCTTGTATATTTGTATTCGAGATTGTGAAAATTTGACCATAAGTTTAAATTCTTAAAAAGATATATCTGATCTAGGTGATGGTTATAGACTGTAATTTTACCACATGTTTAATGATGGATAGTGACACACATGACACATCGACAACACTATAGCATCTTATTTAGATTACAACATGAAATTTTTCTGTAATACATGTCTTTGTACATAATTTAAAAGTAATTCCTAAGAAATATATTTATACAAGGAGTTTAAAGAAAACATAGCATAAAGTTCAATGAGTAGTAAAAACCATATACAGTATATAGCATAAAGTTCAATGAGTTTATTACAAAAGCATTGGTTCACTTTCTGTAACACGACGTTAAACCTTCGTCTCCAATAGGAGCGCTACTGATTCAACATGCCAATATATACTAAATACGTTTCTACAGTCAAATGCTTTAACGTTTCATGATTAAGTGACTATTTACCGTCAATCCTTTCCCATTCCTCCCACTAATCCAACTTTTTAATTACTCTTAAATCACCACTAAGCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ECK120010818_sequence a sbol:Sequence ;
     sbol:displayId "ECK120010818_sequence" ;
     sbol:elements "GTCAGTTTCACCTGTTTTACGTAAAAACCCGCTTCGGCGGGTTTTTACTTTTGG" ;
@@ -21988,6 +22524,112 @@ part:GFP11_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:GFP_Fire_introns_claim_introns a cat:FunctionalClaim ;
+    rdfs:label "An intron near the 5′ end raises expression in C. elegans, apparently whatever its sequence; this was shown with the unc-54 gene, not with GFP." ;
+    dcterms:references pubmed:8244003 ;
+    prov:wasDerivedFrom pubmed:8244003 ;
+    prov:wasGeneratedBy part:GFP_Fire_introns_claim_introns_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"effect\": \"intron raises expression\", \"shown_with\": \"unc-54\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "an intron near the 5' end augments expression levels. The general intron stimulation is apparently independent of intron sequence" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "why the introns are there" .
+
+part:GFP_Fire_introns_claim_introns_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:GFP_Fire_introns_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "GFP exon 1" ;
+    sbol:displayId "GFP_Fire_introns_feature_0" ;
+    sbol:hasLocation part:GFP_Fire_introns_feature_0_range ;
+    sbol:role so:0000147 .
+
+part:GFP_Fire_introns_feature_0_range a sbol:Range ;
+    sbol:end 171 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GFP_Fire_introns_sequence ;
+    sbol:start 1 .
+
+part:GFP_Fire_introns_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "GFP exon 2" ;
+    sbol:displayId "GFP_Fire_introns_feature_1" ;
+    sbol:hasLocation part:GFP_Fire_introns_feature_1_range ;
+    sbol:role so:0000147 .
+
+part:GFP_Fire_introns_feature_1_range a sbol:Range ;
+    sbol:end 376 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GFP_Fire_introns_sequence ;
+    sbol:start 223 .
+
+part:GFP_Fire_introns_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "GFP exon 3" ;
+    sbol:displayId "GFP_Fire_introns_feature_2" ;
+    sbol:hasLocation part:GFP_Fire_introns_feature_2_range ;
+    sbol:role so:0000147 .
+
+part:GFP_Fire_introns_feature_2_range a sbol:Range ;
+    sbol:end 591 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GFP_Fire_introns_sequence ;
+    sbol:start 428 .
+
+part:GFP_Fire_introns_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "GFP exon 4" ;
+    sbol:displayId "GFP_Fire_introns_feature_3" ;
+    sbol:hasLocation part:GFP_Fire_introns_feature_3_range ;
+    sbol:role so:0000147 .
+
+part:GFP_Fire_introns_feature_3_range a sbol:Range ;
+    sbol:end 870 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GFP_Fire_introns_sequence ;
+    sbol:start 643 .
+
+part:GFP_Fire_introns_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "synthetic intron 1" ;
+    sbol:displayId "GFP_Fire_introns_feature_4" ;
+    sbol:hasLocation part:GFP_Fire_introns_feature_4_range ;
+    sbol:role so:0000188 .
+
+part:GFP_Fire_introns_feature_4_range a sbol:Range ;
+    sbol:end 222 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GFP_Fire_introns_sequence ;
+    sbol:start 172 .
+
+part:GFP_Fire_introns_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "synthetic intron 2" ;
+    sbol:displayId "GFP_Fire_introns_feature_5" ;
+    sbol:hasLocation part:GFP_Fire_introns_feature_5_range ;
+    sbol:role so:0000188 .
+
+part:GFP_Fire_introns_feature_5_range a sbol:Range ;
+    sbol:end 427 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GFP_Fire_introns_sequence ;
+    sbol:start 377 .
+
+part:GFP_Fire_introns_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "synthetic intron 3" ;
+    sbol:displayId "GFP_Fire_introns_feature_6" ;
+    sbol:hasLocation part:GFP_Fire_introns_feature_6_range ;
+    sbol:role so:0000188 .
+
+part:GFP_Fire_introns_feature_6_range a sbol:Range ;
+    sbol:end 642 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:GFP_Fire_introns_sequence ;
+    sbol:start 592 .
+
 part:GFP_sequence a sbol:Sequence ;
     sbol:displayId "GFP_sequence" ;
     sbol:elements "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFAYGLQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK" ;
@@ -22903,6 +23545,124 @@ part:Gateway_attL2_feature_0_range a sbol:Range ;
     sbol:sequence part:Gateway_attL2_sequence ;
     sbol:start 81 .
 
+part:Gateway_attL3 a sbol:Component ;
+    rdfs:label "Gateway attL3" ;
+    dcterms:description "Gateway site at the end of the insert in entry clones that supply the last of several fragments, such as the p3E clones of the Tol2kit. The LR reaction recombines it with attR3 of the destination vector. It does not react with sites of another number." ;
+    dcterms:references pubmed:11076863,
+        pubmed:15489333,
+        pubmed:31454364 ;
+    dcterms:title "Gateway attL3" ;
+    sbol:displayId "Gateway_attL3" ;
+    sbol:hasFeature part:Gateway_attL3_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attL3_sequence ;
+    sbol:role so:0000944 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JN717246> ;
+    skos:altLabel "Gateway_attL3",
+        "MultiSite Gateway attL3",
+        "attL3" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Gateway_attL3_claim_specificity ;
+    cat:host "in_vitro" ;
+    cat:slug "Gateway_attL3" ;
+    cat:sourceAccession "GenBank:JN717246" .
+
+part:Gateway_attL3_claim_specificity a cat:FunctionalClaim ;
+    rdfs:label "attL3 recombines only with attR3 in the LR reaction." ;
+    dcterms:references pubmed:31454364 ;
+    prov:wasDerivedFrom pubmed:31454364 ;
+    prov:wasGeneratedBy part:Gateway_attL3_claim_specificity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"specificity\": \"3\", \"system\": \"MultiSite Gateway\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "cognate pairing decides which sites can be combined" .
+
+part:Gateway_attL3_claim_specificity_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Gateway_attL3_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "att core / 7 bp overlap (specificity 3)" ;
+    sbol:displayId "Gateway_attL3_feature_0" ;
+    sbol:hasLocation part:Gateway_attL3_feature_0_range ;
+    sbol:role so:0000342 .
+
+part:Gateway_attL3_feature_0_range a sbol:Range ;
+    sbol:end 95 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attL3_sequence ;
+    sbol:start 81 .
+
+part:Gateway_attL4 a sbol:Component ;
+    rdfs:label "Gateway attL4" ;
+    dcterms:description "Gateway site at the start of the insert in entry clones that supply the first of several fragments, such as the p5E clones of the Tol2kit. The LR reaction recombines it with attR4 of the destination vector. It does not react with sites of another number." ;
+    dcterms:references pubmed:11076863,
+        pubmed:15489333,
+        pubmed:31454364 ;
+    dcterms:title "Gateway attL4" ;
+    sbol:displayId "Gateway_attL4" ;
+    sbol:hasFeature part:Gateway_attL4_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attL4_sequence ;
+    sbol:role so:0000944 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JN689239> ;
+    skos:altLabel "Gateway_attL4",
+        "MultiSite Gateway attL4",
+        "attL4" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Gateway_attL4_claim_specificity ;
+    cat:host "in_vitro" ;
+    cat:slug "Gateway_attL4" ;
+    cat:sourceAccession "GenBank:JN689239" .
+
+part:Gateway_attL4_claim_specificity a cat:FunctionalClaim ;
+    rdfs:label "attL4 recombines only with attR4 in the LR reaction." ;
+    dcterms:references pubmed:31454364 ;
+    prov:wasDerivedFrom pubmed:31454364 ;
+    prov:wasGeneratedBy part:Gateway_attL4_claim_specificity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"specificity\": \"4\", \"system\": \"MultiSite Gateway\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "cognate pairing decides which sites can be combined" .
+
+part:Gateway_attL4_claim_specificity_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Gateway_attL4_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "att core / 7 bp overlap (specificity 4)" ;
+    sbol:displayId "Gateway_attL4_feature_0" ;
+    sbol:hasLocation part:Gateway_attL4_feature_0_range ;
+    sbol:role so:0000342 .
+
+part:Gateway_attL4_feature_0_range a sbol:Range ;
+    sbol:end 95 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attL4_sequence ;
+    sbol:start 81 .
+
 part:Gateway_attP1_claim_application a cat:FunctionalClaim ;
     rdfs:label "Donor vectors carry attP1 and attP2; a PCR product flanked by attB1 and attB2 recombines with them to give an entry clone with the insert between attL1 and attL2." ;
     dcterms:references pubmed:18424799 ;
@@ -23224,6 +23984,124 @@ part:Gateway_attR2_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:Gateway_attR2_sequence ;
     sbol:start 6 .
+
+part:Gateway_attR3 a sbol:Component ;
+    rdfs:label "Gateway attR3" ;
+    dcterms:description "Site on Gateway destination vectors for assembling several fragments at once, such as R4-R3 vectors. The LR reaction recombines it with attL3 of an entry clone and leaves attB3 behind. It does not react with sites of another number." ;
+    dcterms:references pubmed:11076863,
+        pubmed:15489333,
+        pubmed:31454364 ;
+    dcterms:title "Gateway attR3" ;
+    sbol:displayId "Gateway_attR3" ;
+    sbol:hasFeature part:Gateway_attR3_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attR3_sequence ;
+    sbol:role so:0000945 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AB752378> ;
+    skos:altLabel "Gateway_attR3",
+        "MultiSite Gateway attR3",
+        "attR3" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Gateway_attR3_claim_specificity ;
+    cat:host "in_vitro" ;
+    cat:slug "Gateway_attR3" ;
+    cat:sourceAccession "GenBank:AB752378" .
+
+part:Gateway_attR3_claim_specificity a cat:FunctionalClaim ;
+    rdfs:label "attR3 recombines only with attL3 in the LR reaction." ;
+    dcterms:references pubmed:31454364 ;
+    prov:wasDerivedFrom pubmed:31454364 ;
+    prov:wasGeneratedBy part:Gateway_attR3_claim_specificity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"specificity\": \"3\", \"system\": \"MultiSite Gateway\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "cognate pairing decides which sites can be combined" .
+
+part:Gateway_attR3_claim_specificity_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Gateway_attR3_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "att core / 7 bp overlap (specificity 3)" ;
+    sbol:displayId "Gateway_attR3_feature_0" ;
+    sbol:hasLocation part:Gateway_attR3_feature_0_range ;
+    sbol:role so:0000342 .
+
+part:Gateway_attR3_feature_0_range a sbol:Range ;
+    sbol:end 19 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attR3_sequence ;
+    sbol:start 5 .
+
+part:Gateway_attR4 a sbol:Component ;
+    rdfs:label "Gateway attR4" ;
+    dcterms:description "Site on Gateway destination vectors for assembling several fragments at once, such as R4-R3 vectors. The LR reaction recombines it with attL4 of an entry clone and leaves attB4 behind. It does not react with sites of another number." ;
+    dcterms:references pubmed:11076863,
+        pubmed:15489333,
+        pubmed:31454364 ;
+    dcterms:title "Gateway attR4" ;
+    sbol:displayId "Gateway_attR4" ;
+    sbol:hasFeature part:Gateway_attR4_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attR4_sequence ;
+    sbol:role so:0000945 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AB364163> ;
+    skos:altLabel "Gateway_attR4",
+        "MultiSite Gateway attR4",
+        "attR4" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Gateway_attR4_claim_specificity ;
+    cat:host "in_vitro" ;
+    cat:slug "Gateway_attR4" ;
+    cat:sourceAccession "GenBank:AB364163" .
+
+part:Gateway_attR4_claim_specificity a cat:FunctionalClaim ;
+    rdfs:label "attR4 recombines only with attL4 in the LR reaction." ;
+    dcterms:references pubmed:31454364 ;
+    prov:wasDerivedFrom pubmed:31454364 ;
+    prov:wasGeneratedBy part:Gateway_attR4_claim_specificity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"specificity\": \"4\", \"system\": \"MultiSite Gateway\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "cognate pairing decides which sites can be combined" .
+
+part:Gateway_attR4_claim_specificity_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Gateway_attR4_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "att core / 7 bp overlap (specificity 4)" ;
+    sbol:displayId "Gateway_attR4_feature_0" ;
+    sbol:hasLocation part:Gateway_attR4_feature_0_range ;
+    sbol:role so:0000342 .
+
+part:Gateway_attR4_feature_0_range a sbol:Range ;
+    sbol:end 19 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attR4_sequence ;
+    sbol:start 5 .
 
 part:GmR a sbol:Component ;
     rdfs:label "aac(3)-Ia" ;
@@ -37073,6 +37951,68 @@ part:TRP1_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TRV_RNA2_3_region_claim_vigs a cat:FunctionalClaim ;
+    rdfs:label "A tobacco rattle virus vector silences plant genes in Nicotiana benthamiana and in tomato." ;
+    dcterms:references pubmed:12220268 ;
+    prov:wasDerivedFrom pubmed:12220268 ;
+    prov:wasGeneratedBy part:TRV_RNA2_3_region_claim_vigs_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"use\": \"virus-induced gene silencing\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "a tobacco rattle virus (TRV)-based vector can be used in virus-induced gene silencing (VIGS) to study gene function in Nicotiana benthamiana. Here we show that recombinant TRV infects tomato plants and induces efficient gene silencing." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the purpose of the vector" .
+
+part:TRV_RNA2_3_region_claim_vigs_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:TRV_RNA2_3_region_sequence a sbol:Sequence ;
+    sbol:displayId "TRV_RNA2_3_region_sequence" ;
+    sbol:elements "ATGTCCCGAAGACATTAAACTACGGTTCTTTAAGTAGATCCGTGTCTGAAGTTTTAGGTTCAATTTAAACCTACGAGATTGACATTCTCGACTGATCTTGATTGATCGGTAAGTCTTTTGTAATTTAATTTTCTTTTTGATTTTATTTTAAATTGTTATCTGTTTCTGTGTATAGACTGTTTGAGATCGGCGTTTGGCCGACTCATTGTCTTACCATAGGGGAACGGACTTTGTTTGTGTTGTTATTTTATTTGTATTTTATTAAAATTCTCAACGATCTGAAAAAGCCTCGCGGCTAAGAGATTGTTGGGGGGTGAGTAAGTACTTTTAAAGTGATGATGGTTACAAAGGCAAAAGGGGTAAAACCCCTCGCCTACGTAAGCGTTATTACGCCC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:TRV_RNA2_5_region_claim_vigs a cat:FunctionalClaim ;
+    rdfs:label "A tobacco rattle virus vector silences plant genes in Nicotiana benthamiana and in tomato." ;
+    dcterms:references pubmed:12220268 ;
+    prov:wasDerivedFrom pubmed:12220268 ;
+    prov:wasGeneratedBy part:TRV_RNA2_5_region_claim_vigs_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"use\": \"virus-induced gene silencing\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "a tobacco rattle virus (TRV)-based vector can be used in virus-induced gene silencing (VIGS) to study gene function in Nicotiana benthamiana. Here we show that recombinant TRV infects tomato plants and induces efficient gene silencing." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the purpose of the vector" .
+
+part:TRV_RNA2_5_region_claim_vigs_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:TRV_RNA2_5_region_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "TRV coat protein" ;
+    sbol:displayId "TRV_RNA2_5_region_feature_0" ;
+    sbol:hasLocation part:TRV_RNA2_5_region_feature_0_range ;
+    sbol:role so:0000316 .
+
+part:TRV_RNA2_5_region_feature_0_range a sbol:Range ;
+    sbol:end 1175 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TRV_RNA2_5_region_sequence ;
+    sbol:start 561 .
+
 part:TagBFP_sequence a sbol:Sequence ;
     sbol:displayId "TagBFP_sequence" ;
     sbol:elements "MSELIKENMHMKLYMEGTVDNHHFKCTSEGEGKPYEGTQTMRIKVVEGGPLPFAFDILATSFLYGSKTFINHTQGIPDFFKQSFPEGFTWERVTTYEDGGVLTATQDTSLQDGCLIYNVKIRGVNFTSNGPVMQKKTLGWEAFTETLYPADGGLEGRNDMALKLVGGSHLIANIKTTYRSKKPAKNLKMPGVYYVDYRLERIKEANNETYVEQHEVAVARYCDLPSKLGHKLN" ;
@@ -40498,6 +41438,56 @@ part:chitin-binding_domain_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:cmlc2_promoter_claim_heart a cat:FunctionalClaim ;
+    rdfs:label "The Tol2kit destination vector uses cmlc2:EGFP as its transgenesis marker." ;
+    dcterms:references pubmed:17937395 ;
+    prov:wasDerivedFrom pubmed:17937395 ;
+    prov:wasGeneratedBy part:cmlc2_promoter_claim_heart_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"role\": \"transgenesis marker\", \"tissue\": \"heart\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "It includes a destination vector with a cmlc2:EGFP (enhanced green fluorescent protein) transgenesis marker" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells the user where to look for the signal" .
+
+part:cmlc2_promoter_claim_heart_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:cmlc2_promoter_claim_minimal a cat:FunctionalClaim ;
+    rdfs:label "A short piece of the promoter, from -210 to +34, is enough for expression only in the heart." ;
+    dcterms:references pubmed:12950077 ;
+    prov:wasDerivedFrom pubmed:12950077 ;
+    prov:wasGeneratedBy part:cmlc2_promoter_claim_minimal_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"minimal_fragment\": \"-210 to +34\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "the fragment consisting of nucleotides from -210 to 34 (-210/34) was sufficient to drive heart-specific expression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "a shorter promoter can be used" .
+
+part:cmlc2_promoter_claim_minimal_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:cmlc2_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "cmlc2_promoter_sequence" ;
+    sbol:elements "AAAGCTTAAATCAGTTGTGTTAAATAAGAGACATTCAAAATAAATGTAAATGAGCTCTCCAAATCAGCAGACTTAACATTCTTTAAAATGATTGATTCAATAGTGATAAAAATCAGGCATAGCCAGTTGTAACTTTAGATAAATTACAGAAAATGTCAAATACAGAGAACCGATTCTTTTTTATGATACATCCAAGCACACATTTAACACAATCCAGGCAAACCCCGAATTTCACAGTCACAAGCACTGTTTGTACAAGAGCTTTGCCTAAGGACACACAGTCTCTATAAGTCCAGGTCGTTGGTTTCACTCTTATTTTAAACATGTGACATTTTTCCTGCCATCCTGTCTTAGGCTGCTGTTTGCTTCATTCCATGTCACATTAAATTCCTCAGTAGCACCTTTTACACACACAGCCAATCTTTTCCAGAAAATTCAATTGCTTTGAAGAGATAATGTGTGAACAAATCCATTTAGAAAAGGAAAATTAAGAATTTGTAAAATCATCTGTAAATTGTTGGCATTCTTCTGTATATGAACATCACATCATTTACAGGTAAAGGTCTGGTCATTAATTATATGACAATTTACTGGTATTATTTTGTGAAAGGGGCTATTTTCAATGCGTTCATCCATCCTTTTCATCCCTCAAATCTCTCATTCACGTCCCCCTCCCCATCTGCACACTTTATCTCATTTTCCACCCTGCTGGAATCTGAGCACTTGTGCAGTTATCAGGGCTCCTGTATTTAGGAGGCTCTGGGTGTCCATGTAGGGGACGAACAGAAACACTGCAGACCTTTATAGAAGAACAATTGATAAGAGTCCTCATACATAAAGACTCCATTAGTAAGCCAGTGACCCAGGAGCCCAGACCAACAGCAAAGCAGACAGTGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:codA_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Active site: Proton donor (E218)" ;
     sbol:displayId "codA_feature_0" ;
@@ -40761,6 +41751,41 @@ part:dCas9_feature_9_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:dCas9_sequence ;
     sbol:start 1328 .
+
+part:dU6-2_promoter_claim_strength a cat:FunctionalClaim ;
+    rdfs:label "The same guide RNA works to different extents from different Drosophila U6 promoters; U6:3 gave the strongest effect." ;
+    dcterms:references pubmed:25002478 ;
+    prov:wasDerivedFrom pubmed:25002478 ;
+    prov:wasGeneratedBy part:dU6-2_promoter_claim_strength_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"comparison\": \"U6:3 most potent\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "We also demonstrate differential activity of the same gRNA expressed from different U6 snRNA promoters, with the previously untested U6:3 promoter giving the most potent effect." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "decides which U6 promoter to pick" .
+
+part:dU6-2_promoter_claim_strength_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:dU6-2_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3027083 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "dU6-2_promoter_feature_0" ;
+    sbol:hasLocation part:dU6-2_promoter_feature_0_range ;
+    sbol:role so:0000174 .
+
+part:dU6-2_promoter_feature_0_range a sbol:Range ;
+    sbol:end 378 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:dU6-2_promoter_sequence ;
+    sbol:start 370 .
 
 part:dU6-3_promoter_sequence a sbol:Sequence ;
     sbol:displayId "dU6-3_promoter_sequence" ;
@@ -43753,6 +44778,62 @@ part:msfGFP_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:msfGFP_sequence ;
     sbol:start 206 .
+
+part:myo-2_promoter_claim_tissue a cat:FunctionalClaim ;
+    rdfs:label "The upstream sequence of myo-2 drives expression in the muscles of the pharynx." ;
+    dcterms:references pubmed:8244003 ;
+    prov:wasDerivedFrom pubmed:8244003 ;
+    prov:wasGeneratedBy part:myo-2_promoter_claim_tissue_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"tissue\": \"pharyngeal muscle\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "myo-1 and myo-2 are expressed in the pharyngeal muscles; unc-54 and myo-3 are expressed in body wall muscles. [...] sequences upstream of the coding region are tissue-specific promoters, as shown by their ability to drive expression of a reporter gene (lacZ) in the appropriate muscle type" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells the user where to look for the signal" .
+
+part:myo-2_promoter_claim_tissue_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:myo-2_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "myo-2_promoter_sequence" ;
+    sbol:elements "CATTTTATATCTGAGTAGTATCCTTTGCTTTAAATGTCCATAAAACTAATTTTATAATCAATAAAACAACGTTTGTAAATCAACTGAGTTTACAAGTAGAGACATTGAGGGATACTTTCACTATGCTAAAGTGATAATCGACCAAATAATAACTTCACTTTGGTATTTATTCCTGTCTTATAAATGTTATGTATGAATTAAATTCATATGCATATGGCTCACTCTGACAATTTTTAATAATCTTCCAGATCAATATTGACTACCGATGCGGGTGGTCTTTTGCTTTGAATTCTGCTGAACTTTACACCCCGAACAGCAATGTGTGCTTCAGCCTAAAAAAAAGTAAGTGTGTTAATCAGTGCCCCCGATTCTTCATTTTTTGCCCCTCTCTCCCGTTTCGTCGGCAAAAGAAGAGAAAATAAAGATAAGTCTCAAGATAGGTTGGTAATCGCTAAAGTGGTTGTGTGGATAAGAGTAGCAAAATGGCAGGAAGAGCACTTTGCGCGCACACACTGTACTCATTGTTCTGGATAAAATTCTCTCGTTGTTTGCCGTCGGATGTCTGCCTCTCTGCATTGAGCCGGCTTCTTCACTATCTTTAGTTAACCTAAAATGCCGTTTCTTTTCTCGTATCCCCACTATCCCGTTGAGGTTCTCTGCTCTCTTCGCTCCCTACCGCCAGCGAGCAACTATCCGTGGGGGCGCCTTGCTCGGAAGATGGGGGGGAAGAAAGAAGATTTTTGCTATTTGCACTTGAGAAAGAGACTTTTCCTGCGTCGATGGTTAGAGAACAGTGTGCAGACACTTTTCAGCTACCTAGAATTACAATTGGATATCCCCGCCTCCCAATCCACCCACCCAGGGAAAAAGAAGGGCTCGCCGAAAATCAAAGTTATCTCCAGGCTCGCGCATCCCACCGAGCGGTTGACTTCTCTCCACCACTTTTCATTTTAACCCTCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:myo-3_promoter_claim_tissue a cat:FunctionalClaim ;
+    rdfs:label "The upstream sequence of myo-3 drives expression in the body wall muscles." ;
+    dcterms:references pubmed:8244003 ;
+    prov:wasDerivedFrom pubmed:8244003 ;
+    prov:wasGeneratedBy part:myo-3_promoter_claim_tissue_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"tissue\": \"body wall muscle\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "myo-1 and myo-2 are expressed in the pharyngeal muscles; unc-54 and myo-3 are expressed in body wall muscles. [...] sequences upstream of the coding region are tissue-specific promoters, as shown by their ability to drive expression of a reporter gene (lacZ) in the appropriate muscle type" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells the user where to look for the signal" .
+
+part:myo-3_promoter_claim_tissue_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:myo-3_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "myo-3_promoter_sequence" ;
+    sbol:elements "CGGCTATAATAAGTTCTTGAATAAAATAATTTTCCCGACAAAACATGAGTATTTCTTTCGAAAATAAAAGTGCAGGCTAATTAGAGATTATTCTGTAATTAACTGCATAATTTGTCACGTGCCATAGTTTTACATTCCACTACGTCATAGTTCTTAAAATACTAATCTCCTGAAAATAGAAGTAGGTGAAGAAAGTTTAATTATCAGTTCTAAAATGACAATTGATCTTTGGAATATGTTCTGAAACTACCGATCATTGAACAGATGCTATTTGAATGATATAGAATTGTATATTTGCAATTTCTGAAACGCGTTCTTAAAGGCACACAGATTAATTCAAAAGGGTCTGGCCGCAAAAAGGTTTATGGTGGCCGATTTTGAGTTTTGTGTGTGATTGCTTTTTCACAATCAGTGTTTTCAGGATTATGTGATGAACTAGATCTTCAAGTTTCGTTACATTTCATATGTTTTCGGAACTCACGAAGTACATATTGGGTATTGTGCTCAAAAAATTCAGCAATCAGCTTCGCTCCGCTGACTTTAGAACCCAAAAAAATAGTATGGCCAAACTGACTGTGTTACGATCATTTCAATTTTTCAATACATATTTAAGATTTCTAAGAGTAAGAAGGTCAAAAACTGTTCTGGAATACATATATATTTTTCAGGTTACAATTAGTCAAAAAGTGCACTGAAATATACGTTTTAATTTCACGAATAACCCAATTAGTTCAATGTATTTTTGGTCAACCAACGTTAAAGTTTGGCTTCCAACCAATTATCATTTCTGATCAACCACAATGTTTTTTCTTTATCTGCAAGTTAATTTTTTATTTTTATCCAGATGTTTGGCATATTTTTCAATTCTTCACTAGCGCCCACTTCTTGCACTTCCGGCGCCCTGAATCTAATGCATCTGTTGCAAGAATTGAAAGACCAATCAACACATTGTTTTCTTCACGAGATACTGAAGAAAATGAATAAAAACAGAGAAAAAGAGCCATGTGATTAGTGACAACTGTTGCTAACAGATACCATAGCTTGGACTTGGTACGTGATGGCAACGTATGGGTCAACAAAAATGATTGCAGAGGGGGTGCAAAACAGTCAAGTCGAGAAAATATGAAAAACAGAAAACAAAGAACAGAAAAATGGGTTTGAGAGTCAGTATAATTTATAAAAGAAAAATTGTACATAGAAATTAACCATTTTTGTAGAAGAAGTTATTTTTCAAGCATCGTTAAAAATTATTCAAAGCACCTTATTTCATATTTAATTTTAAACATGGTTAAATGAACAACACGGTGCGCAATCAGGAAAACTTGAAATCTGAAACTGTTGTTGTGATCTTCTTCGCAACTGTTCAGATAGCACTAGTGTAATGTTAAGAGTGCGCGAATATAATGGAATATAATGGATCACACCTCCTGCCATCAGGTAAACGTCTCTGTTATCACATATTTCCAACTATTAAATTTTTACCTTTTACAGTTTTACATTTTTTTGAAAAAAGTAACTTTTTGTCTTCAAAATCCCTGACGAAAATATCAAATATTTTAATCGAGACTGCAGAGGAACCGATTGATGATTTGGAAAATCCAGCTTTACCTGTGTAAGAACTGAAAAGTTTCATAACCCTAGGGTATTCCCAGTTACATTCCCCACTGGCTAACAATAGCACCCAGTTTTTCATCACCTTTCTTCAAATTTCTCGGCGATTTGTTAAAAACAAAATTTGTGTCCCTTCTCTGATATCTCTATGTCTCTAAACACAAGTTCATCGGAAAACGAAGGAGGGTAGGTGTTGGTTGGGCTCCCGAAGTGAAAATAGAAGAGCAAGAATAGAATATTAGAGAGAGAGTGCAGAGAGGGCGGGATAGCTCCCGGGATTCCGTTTTCTTCTTCTTTATCTTCAACGATGATGTGTGTGCGTGTTGTATAGATTCTGTTGCTCCCCCACAACTCGCTCCGAAGGCTCAATACAATTCAATTGATATTGGAGGAGAGCCTACCGGAGTGGGAGGATAAGAAGAAACATAAGAAGAAGAAGAAGAAGAAGCATGCTTCTGGTTTTTGATGCTATGAAAACGGCACAAAAAGATGATTGAGGTCCCTTTTCAATACCTTCTCTCATCTTTCAAATCCCATTGAAACCTAAAACTTCTCACCACGCTTTACCATTGTTCTCCAAAAACTTATAGCAATGTCTATAACTTTTTTATCTCTGAAAAGCAGTGTTCCATTTTTCTTTTTCCTATTTTATTTCAATTGTTTCTCACATTTCGTTTGGATTCTTTGCTTGTCAACCAGCTTCTTCTTCCACTTTTACCGTCTAATTTTCAGGGCAGGGAGCCATCAAACCCACGACCACTAGATCCATCTAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:myr_sequence a sbol:Sequence ;
     sbol:displayId "myr_sequence" ;
@@ -47846,6 +48927,34 @@ part:tL3_feature_1_range a sbol:Range ;
     sbol:sequence part:tL3_sequence ;
     sbol:start 82 .
 
+part:tRNA-Gly_Drosophila_claim_multiplexing a cat:FunctionalClaim ;
+    rdfs:label "Between guide RNAs in one transcript, tRNAs are cut out by the cell and free each guide, so one promoter can drive several guides." ;
+    dcterms:references pubmed:27595403 ;
+    prov:wasDerivedFrom pubmed:27595403 ;
+    prov:wasGeneratedBy part:tRNA-Gly_Drosophila_claim_multiplexing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"organism\": \"Drosophila\", \"use\": \"multiplex sgRNA expression\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "The system, which is based on liberation of sgRNAs by processing flanking tRNAs, permits highly efficient multiplexing of Cas9-based mutagenesis." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason the tRNA is on the plasmid" .
+
+part:tRNA-Gly_Drosophila_claim_multiplexing_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:tRNA-Gly_Drosophila_sequence a sbol:Sequence ;
+    sbol:displayId "tRNA-Gly_Drosophila_sequence" ;
+    sbol:elements "GCATCGGTGGTTCAGTGGTAGAATGCTCGCCTGCCACGCGGGCGGCCCGGGTTCGATTCCCGGCCGATGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:tRNA-Tyr_SUP4_claim_guide_promoter a cat:FunctionalClaim ;
     rdfs:label "As the promoter of a ribozyme-guide RNA fusion, this tRNA gave efficient Cas9 editing at nearly every target tried in diploid S288C yeast." ;
     dcterms:references pubmed:25139909 ;
@@ -48631,6 +49740,184 @@ part:ubiquitin_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:unc-119_C_briggsae_claim_rescue a cat:FunctionalClaim ;
+    rdfs:label "Genomic clones of the C. briggsae gene completely cure the unc-119 phenotype of C. elegans mutants." ;
+    dcterms:references pubmed:8996090 ;
+    prov:wasDerivedFrom pubmed:8996090 ;
+    prov:wasGeneratedBy part:unc-119_C_briggsae_claim_rescue_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "selection_marker" ;
+    cat:claimValue "{\"host\": \"C. elegans unc-119 mutant\", \"phenotype\": \"rescued\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Genomic clones containing the C. briggsae gene are able to completely rescue the unc-119 phenotype in transgenic C. elegans mutants." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the host the marker needs" .
+
+part:unc-119_C_briggsae_claim_rescue_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:unc-119_C_briggsae_claim_starvation a cat:FunctionalClaim ;
+    rdfs:label "In unc-119(ed3) worms, which cannot form dauer larvae when starved, the C. briggsae gene lets only the transformed animals survive starvation." ;
+    dcterms:references pubmed:18953339 ;
+    prov:wasDerivedFrom pubmed:18953339 ;
+    prov:wasGeneratedBy part:unc-119_C_briggsae_claim_starvation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"unc-119(ed3)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "unc-119(ed3) mutant animals are small, almost paralyzed, have small brood sizes and are incapable of forming dauer larvae when starved [...] after inducing gene conversion the only animals capable of surviving starvation will be animals carrying the extrachromosomal array or those that integrated the unc-119(+) gene" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how the selection is done" .
+
+part:unc-119_C_briggsae_claim_starvation_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:unc-119_C_briggsae_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Cbr-unc-119 5' UTR intron" ;
+    sbol:displayId "unc-119_C_briggsae_feature_0" ;
+    sbol:hasLocation part:unc-119_C_briggsae_feature_0_range ;
+    sbol:role so:0000188 .
+
+part:unc-119_C_briggsae_feature_0_range a sbol:Range ;
+    sbol:end 968 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:unc-119_C_briggsae_sequence ;
+    sbol:start 794 .
+
+part:unc-119_C_briggsae_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Cbr-unc-119 intron 1" ;
+    sbol:displayId "unc-119_C_briggsae_feature_1" ;
+    sbol:hasLocation part:unc-119_C_briggsae_feature_1_range ;
+    sbol:role so:0000188 .
+
+part:unc-119_C_briggsae_feature_1_range a sbol:Range ;
+    sbol:end 1143 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:unc-119_C_briggsae_sequence ;
+    sbol:start 1046 .
+
+part:unc-119_C_briggsae_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Cbr-unc-119 intron 2" ;
+    sbol:displayId "unc-119_C_briggsae_feature_2" ;
+    sbol:hasLocation part:unc-119_C_briggsae_feature_2_range ;
+    sbol:role so:0000188 .
+
+part:unc-119_C_briggsae_feature_2_range a sbol:Range ;
+    sbol:end 1298 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:unc-119_C_briggsae_sequence ;
+    sbol:start 1256 .
+
+part:unc-119_C_briggsae_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Cbr-unc-119 intron 3" ;
+    sbol:displayId "unc-119_C_briggsae_feature_3" ;
+    sbol:hasLocation part:unc-119_C_briggsae_feature_3_range ;
+    sbol:role so:0000188 .
+
+part:unc-119_C_briggsae_feature_3_range a sbol:Range ;
+    sbol:end 1727 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:unc-119_C_briggsae_sequence ;
+    sbol:start 1677 .
+
+part:unc-119_C_elegans_claim_rescue a cat:FunctionalClaim ;
+    rdfs:label "DNA clones that cover the gene cure the unc-119 mutant phenotype in transgenic worms." ;
+    dcterms:references pubmed:8582641 ;
+    prov:wasDerivedFrom pubmed:8582641 ;
+    prov:wasGeneratedBy part:unc-119_C_elegans_claim_rescue_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "selection_marker" ;
+    cat:claimValue "{\"host\": \"unc-119 mutant\", \"phenotype\": \"rescued\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "DNA clones covering the region can rescue the mutant phenotype in transgenic animals" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the host the marker needs" .
+
+part:unc-119_C_elegans_claim_rescue_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:unc-119_C_elegans_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "unc-119 intron 1" ;
+    sbol:displayId "unc-119_C_elegans_feature_0" ;
+    sbol:hasLocation part:unc-119_C_elegans_feature_0_range ;
+    sbol:role so:0000188 .
+
+part:unc-119_C_elegans_feature_0_range a sbol:Range ;
+    sbol:end 3315 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:unc-119_C_elegans_sequence ;
+    sbol:start 2248 .
+
+part:unc-119_C_elegans_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "unc-119 intron 2" ;
+    sbol:displayId "unc-119_C_elegans_feature_1" ;
+    sbol:hasLocation part:unc-119_C_elegans_feature_1_range ;
+    sbol:role so:0000188 .
+
+part:unc-119_C_elegans_feature_1_range a sbol:Range ;
+    sbol:end 3497 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:unc-119_C_elegans_sequence ;
+    sbol:start 3428 .
+
+part:unc-119_C_elegans_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "unc-119 intron 3" ;
+    sbol:displayId "unc-119_C_elegans_feature_2" ;
+    sbol:hasLocation part:unc-119_C_elegans_feature_2_range ;
+    sbol:role so:0000188 .
+
+part:unc-119_C_elegans_feature_2_range a sbol:Range ;
+    sbol:end 4365 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:unc-119_C_elegans_sequence ;
+    sbol:start 3879 .
+
+part:unc-54_3_UTR_claim_essential a cat:FunctionalClaim ;
+    rdfs:label "In rescue experiments with unc-54 itself, sequences in the 3′ non-coding region were essential for activity." ;
+    dcterms:references pubmed:8244003 ;
+    prov:wasDerivedFrom pubmed:8244003 ;
+    prov:wasGeneratedBy part:unc-54_3_UTR_claim_essential_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"element\": \"3' non-coding region\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "sequences within the 3' non-coding region are essential for activity" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "do not leave the 3′ end out of a worm transgene" .
+
+part:unc-54_3_UTR_claim_essential_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:unc-54_3_UTR_sequence a sbol:Sequence ;
+    sbol:displayId "unc-54_3_UTR_sequence" ;
+    sbol:elements "CATCTCGCGCCCGTGCCTCTGACTTCTAAGTCCAATTACTCTTCAACATCCCTACATGCTCTTTCTCCCTGTGCTCCCACCCCCTATTTTTGTTATTATCAAAAAACTTCTCTTAATTTCTTTGTTTTTTAGCTTCTTTTAAGTCACCTCTAACAATGAAATTGTGTAGATTCAAAAATAGAATTAATTCGTAATAAAAAGTCGAAAAAAATTGTGCTCCCTCCCCCCATTAATAATAATTCTATCCCAAAATCTACACAATGTTCTGTGTACACTTCTTATGTTTTTTACTTCTGATAAATTTTTTTGAAACATCATAGAAAAAACCGCACACAAAATACCTTATCATATGTTACGTTTCAGTTTATGACCGCAATTTTTATTTCTTCGCACGTCTGGGCCTCTCATGACGTCAAATCATGCTCATCGTGAAAAAGTTTTGGAGTATTTTTGGAATTTTTCAATCAAGTGAAAGTTTATGAAATTAATTTTCCTGCTTTTGCTTTTTGGGGTTTCCCCTATTGTTTGTCAAGATTTCGAGGACGGCGTTTTTCTTGCTAAAATCACAAGTATTGATGAGCACGATGCAAGAAAGATCGGAAGAAGGTTTGGGTTTGAGGCTCAGTGGAAGGTGAGTAGAAGTTGATAATTTGAAAGTGGAGTAGTGTCTATGGGGTTTTTGCCTTAAATGACAGAATACATTCCCAATATACCAAACATAACTGTTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ura4_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Active site: Proton donor (K95)" ;
     sbol:displayId "ura4_feature_0" ;
@@ -48703,6 +49990,88 @@ part:ura4_feature_5_range a sbol:Range ;
     sbol:sequence part:ura4_sequence ;
     sbol:start 233 .
 
+part:vermilion_claim_marker a cat:FunctionalClaim ;
+    rdfs:label "The VALIUM vectors for transgenic RNAi in flies carry vermilion as their selectable marker." ;
+    dcterms:references pubmed:19487563 ;
+    prov:wasDerivedFrom pubmed:19487563 ;
+    prov:wasGeneratedBy part:vermilion_claim_marker_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"organism\": \"Drosophila melanogaster\", \"role\": \"transformation marker\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "a vector that contains vermilion as a selectable marker, an attB sequence to allow for phiC31-targeted integration at genomic attP landing sites" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells the user how transformants are recognised" .
+
+part:vermilion_claim_marker_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:vermilion_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "vermilion intron 1" ;
+    sbol:displayId "vermilion_feature_0" ;
+    sbol:hasLocation part:vermilion_feature_0_range ;
+    sbol:role so:0000188 .
+
+part:vermilion_feature_0_range a sbol:Range ;
+    sbol:end 315 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:vermilion_sequence ;
+    sbol:start 243 .
+
+part:vermilion_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "vermilion intron 2" ;
+    sbol:displayId "vermilion_feature_1" ;
+    sbol:hasLocation part:vermilion_feature_1_range ;
+    sbol:role so:0000188 .
+
+part:vermilion_feature_1_range a sbol:Range ;
+    sbol:end 536 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:vermilion_sequence ;
+    sbol:start 477 .
+
+part:vermilion_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "vermilion intron 3" ;
+    sbol:displayId "vermilion_feature_2" ;
+    sbol:hasLocation part:vermilion_feature_2_range ;
+    sbol:role so:0000188 .
+
+part:vermilion_feature_2_range a sbol:Range ;
+    sbol:end 724 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:vermilion_sequence ;
+    sbol:start 671 .
+
+part:vermilion_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "vermilion intron 4" ;
+    sbol:displayId "vermilion_feature_3" ;
+    sbol:hasLocation part:vermilion_feature_3_range ;
+    sbol:role so:0000188 .
+
+part:vermilion_feature_3_range a sbol:Range ;
+    sbol:end 1422 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:vermilion_sequence ;
+    sbol:start 1332 .
+
+part:vermilion_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "vermilion intron 5" ;
+    sbol:displayId "vermilion_feature_4" ;
+    sbol:hasLocation part:vermilion_feature_4_range ;
+    sbol:role so:0000188 .
+
+part:vermilion_feature_4_range a sbol:Range ;
+    sbol:end 1592 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:vermilion_sequence ;
+    sbol:start 1517 .
+
 part:white_sequence a sbol:Sequence ;
     sbol:displayId "white_sequence" ;
     sbol:elements "MGQEDQELLIRGGSKHPSAEHLNNGDSGAASQSCINQGFGQAKNYGTLRPPSPPEDSGSGSGQLAENLTYAWHNMDIFGAVNQPGSGWRQLVNRTRGLFCNERHIPAPRKHLLKNVCGVAYPGELLAVMGSSGAGKTTLLNALAFRSPQGIQVSPSGMRLLNGQPVDAKEMQARCAYVQQDDLFIGSLTAREHLIFQAMVRMPRHLTYRQRVARVDQVIQELSLSKCQHTIIGVPGRVKGLSGGERKRLAFASEALTDPPLLICDEPTSGLDSFTAHSVVQVLKKLSQKGKTVILTIHQPSSELFELFDKILLMAEGRVAFLGTPSEAVDFFSYVGAQCPTNYNPADFYVQVLAVVPGREIESRDRIAKICDNFAISKVARDMEQLLATKNLEKPLEQPENGYTYKATWFMQFRAVLWRSWLSVLKEPLLVKVRLIQTTMVAILIGLIFLGQQLTQVGVMNINGAIFLFLTNMTFQNVFATINVFTSELPVFMREARSRLYRCDTYFLGKTIAELPLFLTVPLVFTAIAYPMIGLRAGVLHFFNCLALVTLVANVSTSFGYLISCASSSTSMALSVGPPVIIPFLLFGGFFLNSGSVPVYLKWLSYLSWFRYANEGLLINQWADVEPGEISCTSSNTTCPSSGKVILETLNFSAADLPLDYVGLAILIVSFRVLAYLALRLRARRKE" ;
@@ -48713,6 +50082,34 @@ part:yeast_ubiquitin_sequence a sbol:Sequence ;
     sbol:displayId "yeast_ubiquitin_sequence" ;
     sbol:elements "MQIFVKTLTGKTITLEVESSDTIDNVKSKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:zebrafish_U6a_promoter_claim_multiplex a cat:FunctionalClaim ;
+    rdfs:label "Five zebrafish U6 promoters express guide RNAs and allow several genes to be mutated at once." ;
+    dcterms:references pubmed:25855067 ;
+    prov:wasDerivedFrom pubmed:25855067 ;
+    prov:wasGeneratedBy part:zebrafish_U6a_promoter_claim_multiplex_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"organism\": \"zebrafish\", \"use\": \"multiplex sgRNA expression\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "We describe five distinct zebrafish U6 promoters for sgRNA expression and demonstrate efficient multiplex biallelic inactivation of tyrosinase and insulin receptor a and b" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "lets the user combine guides without repeating a promoter" .
+
+part:zebrafish_U6a_promoter_claim_multiplex_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:zebrafish_U6a_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "zebrafish_U6a_promoter_sequence" ;
+    sbol:elements "GCGTCTTTTGTTCTGGTCTTCAAGGAGGGGGGAAATGTTCTGCGCATGCCTGTGGGGGAGGGAGAAGGACACGTCACTGAAAACGTCCCTGCATCACACCGAGACACCCAATCACTCAAGCCAAGACCAGATAATTTTGCATATGCTTTACAGTTTGAAAATTACCACGGTAATCCCTCACACAAACTCTGGATTTGAGATCCTTCAGGTTTTATCAGTTTGCAGGTTTATGTCACCATGATATAGGGTCAGACTTGATCTAAGGGAGCTGAATAAGTGGTTTAGTCACTCACCACCTCCCAAAAACATACCCAGAAGTCCCTGGTATATATAGCTCTCCCTCCAGCTCTTGGTTCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:2micron_ori_pRS420_sequence a sbol:Sequence ;
@@ -49018,6 +50415,18 @@ part:Gateway_attL2_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Gateway_attL3_sequence a sbol:Sequence ;
+    sbol:displayId "Gateway_attL3_sequence" ;
+    sbol:elements "CAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTTTTATAATGCCAACTTTGTATAATAAAGTTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Gateway_attL4_sequence a sbol:Sequence ;
+    sbol:displayId "Gateway_attL4_sequence" ;
+    sbol:elements "CAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTTTTATAATGCCAACTTTGTATAGAAAAGTTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Gateway_attP1 a sbol:Component ;
     rdfs:label "Gateway attP1" ;
     dcterms:description "Site on Gateway donor vectors such as pDONR221. In the BP reaction it recombines only with attB1, at one end of your PCR product, and becomes attL1 in the entry clone." ;
@@ -49093,6 +50502,18 @@ part:Gateway_attR1_sequence a sbol:Sequence ;
 part:Gateway_attR2_sequence a sbol:Sequence ;
     sbol:displayId "Gateway_attR2_sequence" ;
     sbol:elements "ACCACTTTGTACAAGAAAGCTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Gateway_attR3_sequence a sbol:Sequence ;
+    sbol:displayId "Gateway_attR3_sequence" ;
+    sbol:elements "CAACTTTGTATAATAAAGTTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Gateway_attR4_sequence a sbol:Sequence ;
+    sbol:displayId "Gateway_attR4_sequence" ;
+    sbol:elements "CAACTTTGTATAGAAAAGTTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -49495,6 +50916,12 @@ part:TP901-1_attB_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TRV_RNA2_5_region_sequence a sbol:Sequence ;
+    sbol:displayId "TRV_RNA2_5_region_sequence" ;
+    sbol:elements "ATAAAACATTGCACCTATGGTGTTGCCCTGGCTGGGGTATGTCAGTGATCGCAGTAGAATGTACTAATTGACAAGTTGGAGAATACGGTAGAACGTCCTTATCCAACACAGCCTTTATCCCTCTCCCTGACGAGGTTTTTGTCAGTGTAATATTTCTTTTTGAACTATCCAGCTTAGTACCGTACGGGAAAGTGACTGGTGTGCTTATCTTTGAAATGTTACTTTGGGTTTCGGTTCTTTAGGTTAGTAAGAAAGCACTTGTCTTCTCATACAAAGGAAAACCTGAGACGTATCGCTTACGAAAGTAGCAATGAAAGAAAGGTGGTGGTTTTAATCGCTACCGCAAAAACGATGGGGTCGTTTTAATTAACTTCTCCTACGCAAGCGTCTAAACGGACGTTGGGGTTTTGCTAGTTTCTTTAGAGAAAACTAGCTAAGTCTTTAATGTTATCATTAGAGATGGCATAAATATAATACTTGTGTCTGCTGATAAGATCATTTTAATTTGGACGATTAGACTTGTTGAACTACAGGTTACTGAATCACTTGCGCTAATCAACATGGGAGATATGTACGATGAATCATTTGACAAGTCGGGCGGTCCTGCTGACTTGATGGACGATTCTTGGGTGGAATCAGTTTCGTGGAAAGATCTGTTGAAGAAGTTACACAGCATAAAATTTGCACTACAGTCTGGTAGAGATGAGATCACTGGGTTACTAGCGGCACTGAATAGACAGTGTCCTTATTCACCATATGAGCAGTTTCCAGATAAGAAGGTGTATTTCCTTTTAGACTCACGGGCTAACAGTGCTCTTGGTGTGATTCAGAACGCTTCAGCGTTCAAGAGACGAGCTGATGAGAAGAATGCAGTGGCGGGTGTTACAAATATTCCTGCGAATCCAAACACAACGGTTACGACGAACCAAGGGAGTACTACTACTACCAAGGCGAACACTGGCTCGACTTTGGAAGAAGACTTGTACACTTATTACAAATTCGATGATGCCTCTACAGCTTTCCACAAATCTCTAACTTCGTTAGAGAACATGGAGTTGAAGAGTTATTACCGAAGGAACTTTGAGAAAGTATTCGGGATTAAGTTTGGTGGAGCAGCTGCTAGTTCATCTGCACCGCCTCCAGCGAGTGGAGGTCCGATACGTCCTAATCCCTAGGGATTTAAGGACGTGAACTCTGTTGAGATCTCTGTGAAATTCAGAGGGTGGGTGATACCATATTCACTGATGCCATTAGCGACATCTAAATAGGGCTAATTGTGACTAATTTGAGGGAATTTCCTTTACCATTGACGTCAGTGTCGTTGGTAGCATTTGAGTTTCGCAATGCACGAATTACTTAGGAAGTGGCTTGACGACACTAATGTGTTATTGTTAGATAATGGTTTGGTGGTCAAGGTACGTAGTAGAGTCCCACATATTCGCACGTATGAAGTAATTGGAAAGTTGTCAGTTTTTGATAATTCACTGGGAGATGATACGCTGTTTGAGGGAAAAGTAGAGAACGTATTTGTTTTTATGTTCAGGCGGTTCTTGTGTGTCAACAAAGATGGACATTGTTACTCAAGGAAGCACGATGAGCTTTATTATTACGGACGAGTGGACTTAGATTCTGTGAGTAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:TetA_sequence a sbol:Sequence ;
     sbol:displayId "TetA_sequence" ;
     sbol:elements "MKSNNALIVILGTVTLDAVGIGLVMPVLPGLLRDIVHSDSIASHYGVLLALYALMQFLCAPVLGALSDRFGRRPVLLASLLGATIDYAIMATTPVLWILYAGRIVAGITGATGAVAGAYIADITDGEDRARHFGLMSACFGVGMVAGPVAGGLLGAISLHAPFLAAAVLNGLNLLLGCFLMQESHKGERRPMPLRAFNPVSSFRWARGMTIVAALMTVFFIMQLVGQVPAALWVIFGEDRFRWSATMIGLSLAVFGILHALAQAFVTGPATKRFGEKQAIIAGMAADALGYVLLAFATRGWMAFPIMILLASGGIGMPALQAMLSRQVDDDHQGQLQGSLAALTSLTSIIGPLIVTAIYAASASTWNGLAWIVGAALYLVCLPALRRGAWSRATST" ;
@@ -49623,6 +51050,12 @@ part:cat_Gram_sequence a sbol:Sequence ;
     sbol:displayId "cat_Gram_sequence" ;
     sbol:elements "MNFNKIDLDNWKRKEIFNHYLNQQTTFSITTEIDISVLYRNIKQEGYKFYPAFIFLVTRVINSNTAFRTGYNSDGELGYWDKLEPLYTIFDGVSKTFSGIWTPVKNDFKEFYDLYLSDVEKYNGSGKLFPKTPIPENAFSLSIIPWTSFTGFNLNINNNSNYLLPIITAGKFINKGNSIYLPLSLQVHHSVCDGYHAGLFMNSIQELSDRPNDWLL" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:dU6-2_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "dU6-2_promoter_sequence" ;
+    sbol:elements "GTTCGACTTGCAGCCTGAAATACGGCACGAGTAGGAAAAGCCGAGTCAAATGCCGAATGCAGAGTCTCATTACAGCACAATCAACTCAAGAAAAACTCGACACTTTTTTACCATTTGCACTTAAATCCTTTTTTATTCGTTATGTATACTTTTTTTGGTCCCTAACCAAAACAAAACCAAACTCTCTTAGTCGTGCCTCTATATTTAAAACTATCAATTTATTATAGTCAATAAATCGAACTGTGTTTTCAACAAACGAACAATAGGACACTTTGATTCTAAAGGAAATTTTGAAAATCTTAAGCAGAGGGTTCTTAAGACCATTTGCCAATTCTTATAATTCTCAACTGCTCTTTCCTGATGTTGATCATTTATATAGGTATGTTTTCCTCAATACTTCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:gpdA_promoter_sequence a sbol:Sequence ;
@@ -49934,6 +51367,12 @@ part:AAV2_Rep52_sequence a sbol:Sequence ;
 part:Ad5_psi_sequence a sbol:Sequence ;
     sbol:displayId "Ad5_psi_sequence" ;
     sbol:elements "GTGTACACAGGAAGTGACAATTTTCGCGCGGTTTTAGGCGGATGTTGTAGTAAATTTGGGCGTAACCGAGTAAGATTTGGCCATTTTCGCGGGAAAACTGAATAAGAGGAAGTGAAATCTGAATAATTTTGTGTTACTCATAGCGCGTAAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:AtU6-26_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "AtU6-26_promoter_sequence" ;
+    sbol:elements "TCGACTTGCCTTCCGCACAATACATCATTTCTTCTTAGCTTTTTTTCTTCTTCTTCGTTCATACAGTTTTTTTTTGTTTATCAGCTTACATTTTCTTGAACCGTAGCTTTCGTTTTCTTCTTTTTAACTTTCCATTCGGAGTTTTTGTATCTTGTTTCATAGTTTGTCCCAGGATTAGAATGATTAGGCATCGAACCTTCAAGAATTTGATTGAATAAAACATCTTCATTCTTAAGATATGAAGATAATCTTCAAAAGGCCCCTGGGAATCTGAAAGAAGAGAAGCAGGCCCATTTATATGGGAAAGAACAATAGTATTTCTTATATAGGCCCATTTAAGTTGAAAACAATCTTCAAAAGTCCCACATCGCTTAGATAAGAAAACGAAGCTGAGTTTATATACAGCTAGAGTCGAAGTAGTGATTG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -50506,6 +51945,12 @@ part:sfGFP_S2R_S72A_R80Q_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:unc-119_C_elegans_sequence a sbol:Sequence ;
+    sbol:displayId "unc-119_C_elegans_sequence" ;
+    sbol:elements "AGTAAAAGAAGTAGAATTTTATAGTTTTTTTTCTGTTTGAAAAATTCTCCCCATCAATGTTCTTTCAAATAAATACATCACTAATGCAAAGTATTCTATAACCTCATATCTAAATTCTTCAAAATCTTAACATATCTTATCATTGCTTTAAGTCAAACGTAACATTAAAAAAAATGTTTTGGAAAATGTGTCAAGTCTCTCAAAATTCAGTTTTTTAAACCACTCCTATAGTCCTATAGTCCTATAGTTACCCATGAAATCCTTATATATTACTGTAAAATGTTTCAAAAACCATTGGCAAATTGCCAGAACTGAAAATTTCCGGCAAATTGGGGAACCGGCAAATTGCCAATTTGCTGAATTTGCCGGAAAAACGGTAATTGCCGAAAGTTTTTGACACGAAAATGGCAAATTGTGGTTTTAAAATTTTTTTTTTTGGAAATTTCAGAATTTCAATTTTAATCGGCAAAACTGTAGGCATCCTAAGAATGTTCCTACATCTATTTTGAAAAGTAAGCGAATTCTATGAAAATGTCTAAAGAAAATGGGGAAACAATTTCAAAAAGGCACAGTTTCAAGTGTTTCCGAATTATACTAAATCCCTCTAAAAACTTCCGGCAAATTGATATCCGTAAAAGAGCAAATCCGCATTTTTGCCGAAAATTAAAATTTCCGACAAATCGGCAAACCGGCAATTTGGCGAAATTTGCCGGAAGGCAATTGCCGCCCACCCCTGTTCCAGAGGTTCAAACTGGTAGCAAAGCTCAAAATTTCTCAAATTCTCCAATTTTTTTTTGAATTTTGGCAGTGTACCAAAATGACATTCAGTCATATTGGTTTATTATAGATTTATTTAGATAAAATCCTAAATGATTCTACCTTTAAAGATGCCCACTTTAAAAGTAATGACTCAAACTTCAAATTGCTCTAAGATTCTATTGAATTACCATCTTTTCCTCTCATTTTCTCTCACTGTCTATTTCATCACAAATTCATCCCTCTCTCCCTCTCTTTCTCTCTCCCTCTCTCTCTTTCTCTTTGCTCATCATCTGTCATTTTGTCCGTTCCTCTCTCTGCGCCCTCAGCGTTCCCCACACTCTCTCGCTTCTCTTTTCCTAGACGTCTTCTTTTTTCATCTTCTTCAGCCCTTTTTCGCCATTTTCCATCTCTGTCAATCATTACGGACGACCCCCATTAATTTTTGGATGTGCTCTGCGAGCAAGAGCACACGGAACTCATTTATTTTTTGTTGGAATTTCTTTTTCATTTTAGTTAGTTAAAAGGTTATTCAGTGCAAAAATTGATTTTTTGCTCTTTTGGTACATTAGAGGGGTTTGAAAGTTTTCCATAAAAAGGGTTTCCGGAGTAAAAAATCTAAAAATTTTTACAAACATTTCCAAAAATTTTGGGAACATATCTTTTCAAAAACTCAAAAAAAAACGCAAACATCATAAATTTAATCAATTAATTGGATGCGTTCAAATATTTTAAAAATATTTTTGAATTGCATATTTCTTTACTCATAAAAAAATTATTAATGTTTAAGTAAAAAAAATATTTCAGGATTTTAAACAAAAACTGTAAATCCCATAAAACAGTGTTATTTTTTAGTTATTTTTAGTAATTATTTGTGAATTAAAAACACATTTTTTTTCAAAATATTCCTTGAATAAATAAAATTGAAAGTGAATTCAAAATATTTCACCAATTTTACAAAATTTGAAAATTTGAAAAAATATTTTCTACCAAATTGTGCTCAAAAAATATTATTAAGTTCCCAGGAAATTTATGATGAAAACTTGGAATATTTTTGGTAAAATTTTCTCAAAAAATTGAAAGTTGTCAAAAACACACTAACACTATACCTCGCGGCATAGAAAAAACTGGTGGCCGAATTTTTTAAACCAATTTAAATTAAATATATTTTTGCACTTTGTACAAAAAAATTTGAAGTTCCCAGGAAATTCATACGGAAATATTTTCCAGAACTTTTATAATTTTTATTTTAATTCTCAAAATTTACAATAAAAACTTGGAAACCTGAAATTTGCTTAAAGAATAACCCTATCCCCCACGGCCTAGAAAATACTGGTGGCCGAATTTTTTCCGCAGCCACACCACCTCTAATCTCCAGAGCACTCTCCAAAATTCCCATAATCCCCAAAATTTTCAGCTACAACAGCATATATGAAGGCAGAGCAACAACAACAATCGATCGCACCCGGCTCGGCAACCTTCCCGTCTCAGGTGAGGAAGACGCAGAGAAATGAGAGAGAGAGCGTGTTTATGCACGCAGTATACTAACTCCTGATATCCAATTTCATATATCGATATGCTTGCTTTCTTTTCTTCTACGTTGAAATTGTTTGAACTTTTCTCAAAAAACGCGGATTTTAGAGAGACTTAGAGTTGCTCCAAATAAATTTAATTTGCAATTTTGCACTTACTATTAGAATCTACTTTTATAGCGCTAAAATGACCGAATAACACAGTAGATTTTAAAAGAAAATTTTAAAAATTATTTTTTTGTGCAGTCAAATTTCGCTAGTTTTTGCCACTCATTTTTGAACATTTGTATATGTGCCTTTCGGTGGTTCAATCAGGGGTGGCACGTGGTGTCAGAGTGTTCCATTTCGGTTTGATCTACGTTGATCTACAAAAAATGCGGGAGAAGAGACGCAGAGTTCTCAACTGATTTCACATGGTTATGAACCAGGGGTGTTCGGCAAATTTGCCGTTTGCCGAGCTGGGCAAATTTTGAGATTTGCCGCACACCCCTTTTATGAACGTGCTGACGTCACATCTTTTTGGACAAAGAATTCCCGCATTTTTTGTATATCAAACCGTGATGGGACAGCCTGGCACCACGTGGGGTTGGCGGCAAATGATTTTTTCCGACAAATCGGCAAATTGGCAAATTGCCGGAATTTAAAGTTTCTGGCAAATTGTTGATTTGCCGAAAAAAAATTTCAAAAAGGCACAGTTTTAAGTGTTTCCGTCTTATAAAATATTTCTCTAAAAATTTCCGGAAAACGGAAAATTGCCGGAAATACAAAGTTTCGTCAAATCGGCAAACCTGCAATTTGCCGAACGGCAACTGCCGCCAACACCTGGTTCCCAAAAAAGCGTGCACTGTTTGAATATTAAAAAAAAAATTCACACAAAAATAATAAATTGAAATAGGCTAAATTCACATCTATGTACAAAAATTGCATGCCAGCACCGGTCAATTTTCTCAATTACTTTTTGTCTATTTTTGCCGAACATAATTTGCTGTTTCCTTGGCAGAATACAGAAAACTCTTTTTTTTTTCAGATGCCCCGACCCCCACCGGTAACCGAACAGGCTATAACCACCGAGGCGGAGCTTCTCGCGAAAAATCAAATTACACCAAATGATGTGCTAGCTCTTCCAGGAATCACTCAAGGTAAGTGAATATTTGCTCTATTGATAAACGCGCCGTGTACTCCACGTGGACAAACATATCAAATTTTCAGGATTCCTATGCTCCCCATCGGCAAACGTCTATAACATTGAGTTCACCAAATTCCAAATCCGTGACCTCGACACGGAACACGTGCTCTTCGAAATTGCAAAACCGGAAAATGAGACGGAAGAGAATCTGCAGGCGCAAGCCGAATCGGCAAGATATGTCCGATATCGATTTGCGCCGAATTTTCTGAAATTAAAGACGGTCGGCGCGACGGTCGAGTTCAAGGTCGGCGATGTGCCGATCACACATTTTCGAATGATTGAACGGCACTTTTTCAAGGATCGTTTATTGAAATGCTTTGATTTTGAATTTGGATTCTGTATGCCAAATTCGAGAAACAACTGTGAACATATCTATGAATTTCCACAACTTTCACAACAACTCAGTGAGTTTGAAGCGGGAAAAATTATTTGAGCTCATTTTGTCAATAGAGCGAATTTTCTAGGTTTTTAAAAATAAAATAAATATTGACAAAAAGCTGCCCTACAGTAGTTCAAAATGTGAAAACTTGGAGGAAATTCGAGTTTTCTCTGAGAAGTTTTTGGCGGGTAATTCAAATTTTCTGAGAAAAAAATTAGCCGCGAGAATTCAAATTTTCTGAGAAAATTATTTGACGGGAAATTCAAAATTTCTGGAAATGTATTGAACATTTGAGAAATTTTGTTAAAAACTACATTAAACCGATAAAAAAGTTCGCAAATTTTTTTTAAGTGCTCATGGTGCATCGAAGAGAAGAATTCTTGCCAAAACTAGCCCATGAAATTAAAAATTATCGCGGAAAAAAACTGACTAATTGGAAAGTAAAATGAAATTTGCAAAAAAAAAATATGTTTTTTTGTTGTAAAATTAAAAAAAAAACTGTATATTTTCAGTGGACGACATGATCAATAATCCAAACGAGACCCGCTCCGATAGCTTCTATTTTGTGGAGAATAAGCTCGTAATGCACAATAAGGCCGACTACTCGTATGATGCATAATTTCCCGCCGATGGAATAAAACTAATAATTTTTCTCGCAATTTATAGAAATCATGTGATTTTCCTACCGCTAAATTTAAAATTTCCTAATTTTTCACTATATTTCTCACAAAATGCATTCCGAAAACTCTCATTTTTCAGCTTTTCAATACAAATCCCAATAAATGATTTTTCAAATATAATGTTCTCAATTGATATGTTTTATTTGAATGTTGGAAAAAACCATAAAATTAAAAAAAACTTGAATTATTCAAAAATAATTCGGCCCTTTTACAAAAAATTATCATAAAAATTAAATTTGGAAAATCTGTGATTTGTCGCTTTGCCGGAAGTTTCCAATTCCGGCAACTAACCGATTTGCCGATTAGCTAGAAATTTCAATTCCGACAATGTGCCGCTTTGCCGATTTGCCGGAAATTTCCAATTCCGGCAATTAACGGACTTGCCGATTAGCTAGAAATTTAACTTTAGATAAAACTTCTCAACAAAATCAAATTGGAAAGTCAGCGATTTGCCGCTTTGCCGGAAGTTTTCAGTTCCGGCATCTAACCGATTTGCCGATTTGCCAAAAATGTCAATTCCGAAAAACTGCCGATTTGCCGCTTTGTCGGAAATTTCAATTCCGACAAATTGCCGATTTGCCGATTTGCCGAACATTCCAATTCCGACCATTTGTCGATTTGCCGGAAGTTACCAATTCCGGCAACTAACGGATTTGCCGATTTGCCGGAAAAAAATTGTTTGTCGCCAACCCTGATTTAAATGACTAATCATGTTGCAAAAGATAACTGCTTGCATCAAAAATCCGATCATTGGCATTCCCAACATCTTCTTCATCCAAAACACCACCCTTTTCTTCCACTAATCATGAATTCCCGACCAATTGTTATCAGTAGGAGAAGCCTCCTTTTATCTCATTATCAGCAATTGCCTTCTTCTTCTTCTTCTTTGAATACCATTTGAATGGAGATATCATTTACATAAATCTGCCGCCGAGATTGTGAAGCAGGAGGAAAAGCTGAAGATACTGATATTATATGTATATTTCATTATTCTTTTTCCACAAAATTTTCCGACATTTAATTCCACTTCACTTTCATCGTCTCTTTTTCCCCCATTGTCGCCCCCACTCATTTGTCTTCTTCTTCAAATACGGGTCAATCACTTTCCGTTTTTTATTCATTTTTTGTTATGTTCGGCTTAACAAATTTGAAGTATTGTTAAAATTCTCTAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:CFP_sequence a sbol:Sequence ;
     sbol:displayId "CFP_sequence" ;
     sbol:elements "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTWGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYISHNVYITADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITLGMDELYK" ;
@@ -50636,6 +52081,12 @@ part:tetR_sequence a sbol:Sequence ;
     sbol:displayId "tetR_sequence" ;
     sbol:elements "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGS" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:unc-119_C_briggsae_sequence a sbol:Sequence ;
+    sbol:displayId "unc-119_C_briggsae_sequence" ;
+    sbol:elements "CTTTGAGCCAATTTATCCAAGTCCTTGTAAAAAGTATTCGAAAATTGTTAACGGATAAAATGTTTATTATAATATCAAAAACAATTTGTCAGTTGACCACTTTTTGATATATTTGACAGAAACCGGGATGAATTGGCTCAAAGTTAGGGCGCCCTTCTATTACAGGGTTTCTGATAACAAACCGGTTATTAACTCCCAACAAGGGATGATTTCAATTCATCATGCTCAAATTGACCCAAATTAAGTTACATGACAAATTCATCGCCCTTTTCAACTCTTCTTGGCTCATCATCTGTTATTCTGTTCCTATTCTGTCTGCACCCTATACCCCTTTGCATACTCTCTCGTCATTCCTTTCTTGGATAGTGTCTTCTTCTCCCCAGCTCTGCTACTTCTATGACTTGCGCCCGCTGCTTTTCCGCTCGTTCCTCTCCTCTCTGACGTCTTCTTCTGCTTCTTTTCTCCTTCCTTTTTCCCTTCTCAATCTTCCTCTTTTTCCCATTTCTGTCAATCATTCGAAGAAGAAGAAGAAGAAGACCCTCATTCATTTCATTTTTTTTTCTGTCGGTGTGTGCTGCTCGGTTAAGAGTGAGCTCTCTATTCCACGTCTTCTTCTTTTTCTTCTTCGATTCGAATCAATCACTCCACCAAAACGCATTCGTTTTTGGGATTCACCCCGCGGTTCGCAATAGGTTTCTTTTTCAAATTATTAGCGTTATAAATAGAAAAATGGTGGAGTTTCAATAAAAATGATAATTTACAAAGTGTATTTTGATTACATGTACTCAAAAAGGTTGAAATTTTTCATACCAGTTTTCCGGAAATCCATCTGATATCATTATCGTATTTTTCTTTTTAAAAATGTTTTCAAAAAAAAACAAAATATAGCTGGTTATTTGGCACCCTCTAATTACCATTTTCCTGTCACACCACACTCTTTTCCTTCTTCCACTTCTTTCCGTTTTCAGCCGCTTCCAACCAAACCGATATGAAAGCCGAGCAACAACGATCGATTCCACCCGGCTCGGCGACCTTCCCGTCGCAGGTGAGACTCAGAAAACTAGAGAAACCGCTCAACTAACTCTTGATATCCGATTTCATTCTTTTCTCTTTTCTTTTTGTTGAACTTTTCCATATTTCCAGATGCCACGGCCACCACCAAGCACCGAACAAGGAATCACAACGGAATCGGAGCTTGCGAAGAAAGCTCAAATCACTCCGAACGACGTTTTAGCACTTCCGGGAATCACTCAAGGTATCTTGCTCCCTTTGGATTTCAGTTTAAAACATAAATTTAGGATTCTTATGCTCCCCATCTGCGAACATCTATAACATCGAGTTCACCAAGTTCCAAATCCGTGATCTGGACACTGAGCAAGTGCTTTTCGAGATCGCCAAACCGGAGAACGATCAGGAGAATGATGAGTCGCCACAGGAGTCGGCAAGATACGTGCGTTATAGATTTGCTCCAAACTTTTTGAAACTCAAAACGGTCGGAGCAACTGTGGAATTCAAAGTAGGAGACATCCCAATCCATCATTTCCGAATGATCGAACGTCACTTCTTCAAAGATCGCCTTCTGAAGTGTTTTGACTTTGAATTCGGATTCTGTATTCCGAATTCACGAAACAACTGTGAACATATCTATGAGTTCCCTCAACTCTCTCAACAACTCAGTGAGTCATTATTCTAAAAAGTACAATTCAAAAGACTAATCTCTTTTTCAGTGGACGACATGATCAACAATCCAAACGAGACTCGTTCTGACAGCTTCTATTTCGTCGATAACAAACTCGTCATGCACAACAAAGCCGACTACTCATATGATGCATAAATATTTAATACAAAAATGTTCTGGATAATTATTCTGTCGAATAGAAAAAAAACTCCAAATGTGATTAAATTCCAATAATTCCTGTCTAGTTTGTTCCTTCCCCTTCCCCTTCTCATGTTCAATGCATTCCTAAGCTTTTCAGTTCCCCCCTTGTTTCTATATTTTTTCGCTGTCCTGTCACACTCGCTAAAAACACTAATCACACGGAAATCTGTTTTCAATAAAAACTCCAACTTTAACTCATTTTCAATTTCAACTGAAAGATTTTTTCATTAGAGAATGTC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:CMV_pEGFP_form_sequence a sbol:Sequence ;
@@ -50786,6 +52237,12 @@ part:tracrRNA_S_pyogenes_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:vermilion_sequence a sbol:Sequence ;
+    sbol:displayId "vermilion_sequence" ;
+    sbol:elements "ATTTGTGTGCGCCGCACTTTCACCTCAAGTGATTGATAATTCCCAGCCTATCTGGCAGTGCCCATCGCCCAGATCACCGACTGTGCAATCAGTCGGAACTGGAGCTCTCTCGCTCTGTTATCGGTTCGCTGGGGTCTCATCTCCGGTCCGCTGGCGGAGATCAGTTCGCCAGCATCCGCCGCTCGAGGAGTCACGATCTGATCTGAGCTGTGCACCATGAGCTGTCCCTATGCAGGAAACGGGTGAGCACCAGCACGTGCTGTCCAGGAATGCCAATCGATCTTCAGTTCTGCGATTCAATTCAAACCCATACAGAAACGATCACGATGATTCGGCGGTGCCATTAACCACGGAAGTGGGCAAAATCTATGGAGAGTATCTGATGCTGGACAAACTGCTGGATGCCCAGTGTATGCTGTCCGAGGAGGACAAGCGACCCGTGCACGATGAGCATCTGTTCATCATCACGCACCAGGGTGAGTAGGTTTACAACTTTGATGACAACACTCAATGGCATTTAAGTACCTTCGCCACAGCCTACGAGCTTTGGTTCAAGCAGATCATCTTTGAGTTCGACTCCATACGAGACATGTTGGATGCAGAGGTCATCGATGAAACCAAGACGCTGGAGATTGTCAAGCGACTGAACCGAGTGGTTCTGATTCTAAAAGTGAGTGCTTTCTGAATCTCTTACCAAAATCCGTTTATAACTTCCTTTGTACAGCTCCTGGTGGACCAAGTGCCCATTCTGGAGACCATGACCCCGCTAGACTTCATGGACTTCCGCAAGTACCTGGCACCCGCATCTGGTTTTCAGTCGCTGCAGTTCCGTTTGATCGAGAACAAGCTGGGAGTTCTGACAGAGCAGCGGGTGAGATACAACCAGAAGTACTCGGATGTCTTTAGCGACGAGGAGGCGCGGAACTCGATTCGCAACTCGGAGAAAGATCCCTCGCTACTGGAGCTAGTGCAGCGATGGCTGGAGAGGACGCCCGGACTGGAGGAGAGTGGCTTCAACTTCTGGGCCAAGTTTCAGGAGAGCGTCGATCGATTCCTGGAGGCGCAGGTACAGAGCGCCATGGAGGAGCCCGTGGAGAAGGCGAAAAACTACCGCCTCATGGACATTGAGAAGCGACGCGAGGTGTATCGCTCCATCTTTGATCCGGCAGTGCACGATGCACTGGTGCGTCGTGGGGATCGCCGGTTTAGCCATCGTGCCCTTCAGGGAGCCATCATGATCACCTTCTATAGGGATGAACCCAGGTTCAGCCAACCACACCAGTTGCTCACCCTGCTCATGGACATCGACTCGTTAATAACCAAGTGGAGATGTAAGTATTGCATTCTTTGATACTCTTTTATAAATATATCTTATGTTTAAGACTGGTTTTCCTAACCAAATACTTTCTATTCCCGCCGCAGACAATCACGTGATCATGGTGCAACGCATGATTGGATCCCAACAGTTGGGCACTGGTGGCTCGTCTGGATATCAATATCTGCGCTCCACTCTCAGGTGATCATCGCAGATGTGATTATATCGGGGATCAATGAACTCAAACTGTTCTCCCTTTGTTTTTTTTTGGTTTCAGTGATCGGTACAAGGTGTTTCTGGATCTGTTCAATCTGTCCACTTTTCTGATTCCCCGCGAGGCGATTCCACCGCTGGACGAGACCATTCGCAAGAAACTGATCAACAAAAGTGTCTGACAATCGGCAGGGTATCCAATTCGTCAATGTTTGGCTATGCGTTGTTTGTTCTGCCTACTGTTTTGTCGTTTTGGTGTAATAAAATTACTTGTTTAGTCTTTGTTATCACATTTGATGTGTTCCTTTTCTTTATGTCTGACATATAATACATATAACATAACAAAATAAAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ColE1_sequence a sbol:Sequence ;
     sbol:displayId "ColE1_sequence" ;
     sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTCCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAAAACGCCAGCAACGCGGCCTTTTTACGGTTCCTGGCCTTTTGCTGGCCTTTTGCTCACATGTTCTTTCCTGCGTTATCCCCTGATTCTGTGGATAACCGTATTACCGCCTTTGAGTGAGCTGATACCGCTCGCCGCAGCCGAACGACCGAGCGCAGCGAGTCAGTGAGCGAGGAAGCGGAAGA" ;
@@ -50916,6 +52373,12 @@ part:Cre_sequence a sbol:Sequence ;
     sbol:displayId "Cre_sequence" ;
     sbol:elements "MSNLLTVHQNLPALPVDATSDEVRKNLMDMFRDRQAFSEHTWKMLLSVCRSWAAWCKLNNRKWFPAEPEDVRDYLLYLQARGLAVKTIQQHLGQLNMLHRRSGLPRPSDSNAVSLVMRRIRKENVDAGERAKQALAFERTDFDQVRSLMENSDRCQDIRNLAFLGIAYNTLLRIAEIARIRVKDISRTDGGRMLIHIGRTKTLVSTAGVEKALSLGVTKLVERWISVSGVADDPNNYLFCRVRKNGVAAPSATSQLSTRALEGIFEATHRLIYGAKDDSGQRYLAWSGHSARVGAARDMARAGVSIPEIMQAGGWTNVNIVMNYIRNLDSETGAMVRLLEDGD" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:GFP_Fire_introns_sequence a sbol:Sequence ;
+    sbol:displayId "GFP_Fire_introns_sequence" ;
+    sbol:elements "ATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGGTAAGTTTAAACATATATATACTAACTAACCCTGATTATTTAAATTTTCAGCCAACACTTGTCACTACTTTCTGTTATGGTGTTCAATGCTTCTCGAGATACCCAGATCATATGAAACGGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTAAGTTTAAACAGTTCGGTACTAACTAACCATACATATTTAAATTTTCAGGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTGTAAGTTTAAACATGATTTTACTAACTAACTAATCTGATTTAAATTTTCAGAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGACCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:PSV40_T270_sequence a sbol:Sequence ;

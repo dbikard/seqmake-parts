@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "slug": "Gateway_attR3",
+  "locus": "Gateway_attR3",
+  "id": "Gateway_attR3",
+  "description": "Site on Gateway destination vectors for assembling several fragments at once, such as R4-R3 vectors. The LR reaction recombines it with attL3 of an entry clone and leaves attB3 behind. It does not react with sites of another number.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CAACTTTGTATAATAAAGTTGAACGAGAAACGTAAAATGATATAAATATCAATATATTAAATTAGATTTTGCATAAAAAACAGACTACATAATACTGTAAAACACAACATATCCAGTCACTATG",
+  "references": [
+    {
+      "authors": "Cheo DL, Titus SA, Byrd DR, Hartley JL, Temple GF, Brasch MA",
+      "title": "Concerted assembly and cloning of multiple DNA segments using in vitro site-specific recombination: functional analysis of multi-segment expression clones.",
+      "journal": "Genome Res 2004;14(10B):2111-20",
+      "pubmed_id": "15489333",
+      "comment": "doi:10.1101/gr.2512204"
+    },
+    {
+      "authors": "Hartley JL, Temple GF, Brasch MA",
+      "title": "DNA cloning using in vitro site-specific recombination.",
+      "journal": "Genome Res 2000;10(11):1788-95",
+      "pubmed_id": "11076863",
+      "comment": "doi:10.1101/gr.143000"
+    },
+    {
+      "authors": "Yoshimatsu S, Sone T, Nakajima M, Sato T, Okochi R, Ishikawa M, Nakamura M, Sasaki E, Shiozawa S, Okano H",
+      "title": "A versatile toolbox for knock-in gene targeting based on the Multisite Gateway technology.",
+      "journal": "PLoS One 2019;14(8):e0221164",
+      "pubmed_id": "31454364",
+      "comment": "doi:10.1371/journal.pone.0221164"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_bind",
+      "start": 0,
+      "end": 124,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Gateway attR3"
+        ],
+        "synonym": [
+          "attR3",
+          "Gateway_attR3",
+          "MultiSite Gateway attR3"
+        ],
+        "note": [
+          "Gateway attR site of specificity 3. pDEST R4-R3 type vectors such as pDestTol2CG2 and pCFJ150 carry a form with A at position 6 (CAACTATG)."
+        ],
+        "db_xref": [
+          "SO:0000945",
+          "GenBank:AB752378"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "collection": [
+          "gateway-att-sites"
+        ],
+        "cognate": [
+          "Gateway_attL3"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 4,
+      "end": 19,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "att core / 7 bp overlap (specificity 3)"
+        ],
+        "parent": [
+          "Gateway attR3"
+        ],
+        "db_xref": [
+          "SO:0000342"
+        ],
+        "note": [
+          "Common core TTTGTATAATAAAGT; the bases that differ from the attR1/attL1 core set the specificity."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "in_vitro"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "AB752378 (Gateway recycling vector pRED418, 2012) complement(1569..1692), identical over 124 bp; one of the oldest of 84 exact GenBank deposits."
+  },
+  "functional_claims": [
+    {
+      "id": "specificity",
+      "type": "recognition_specificity",
+      "label": "attR3 recombines only with attL3 in the LR reaction.",
+      "value": {
+        "specificity": "3",
+        "system": "MultiSite Gateway"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "31454364",
+        "quote": "each of these attBx or attLx (x: 1−6) is specifically recombined with the corresponding attPx or attRx by BP or LR reaction, respectively",
+        "quote_source": "primary",
+        "section": "introduction",
+        "doi": "10.1371/journal.pone.0221164"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "cognate pairing decides which sites can be combined",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}
