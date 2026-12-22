@@ -113,21 +113,19 @@
   },
   "functional_claims": [
     {
-      "id": "boundaries",
+      "id": "boundaries__v2",
       "type": "sequence_feature",
-      "label": "Spans lambda 31262-31347 (minus strand): from the base after the exo stop codon to the termination point after the CCUUUCU 3' end, which Luk & Szybalski mapped by S1 nuclease (the end is experimental). The start is not mapped by truncation: it is where the conventional \"lambda tL3 terminator\" annotation starts, 63 bp upstream of the hairpin (provisional).",
+      "label": "The part ends at the tL3 termination point, just after the last U of the CCUUUCU 3' end of the RNA, as mapped with S1 nuclease.",
       "value": {
-        "reference": "GenBank J02459",
-        "span": "31262-31347 (complement)",
-        "length_bp": 88,
-        "start": "after the exo stop codon",
-        "end": "termination point (S1-mapped)"
+        "end": "termination point (S1-mapped)",
+        "rna_3_end": "CCUUUCU"
       },
       "ontology": {},
       "source": {
         "pmid": "6213446",
-        "quote": "an 81% G+C-rich region of 2X8-bp symmetry (\"stem\") with a 5-bp intervening \"loop\", partially overlapping and followed by a sequence transcribed into the pyrimidine-rich CCUUUCU-OH 3' terminus of the RNA. The termination point that follows the last U was determined by the S1 mapping technique.",
-        "quote_source": "primary"
+        "quote": "a sequence transcribed into the pyrimidine-rich CCUUUCU-OH 3' terminus of the RNA. The termination point that follows the last U was determined by the S1 mapping technique.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -135,47 +133,12 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "documents the ends of the part",
       "last_checked": "2026-12-22",
-      "superseded_by": "boundaries__v2",
-      "comment": "superseded by boundaries__v2: The span and the length in the claim do not agree unless the 2 bp insertion is stated.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "boundaries__v2",
-      "type": "sequence_feature",
-      "label": "Corresponds to lambda 31262-31347 (minus strand, 86 bp) plus 2 bp at part positions 43-44 that are absent from the lambda reference and present in pKD13 (AY048744). The 3' end is the termination point after CCUUUCU, mapped by S1 nuclease; the start, after the exo stop codon, is conventional and not mapped.",
-      "value": {
-        "reference": "GenBank J02459",
-        "span": "31262-31347 (complement)",
-        "insertion_vs_reference": "2 bp at part 43-44",
-        "length_bp": 88,
-        "end": "termination point (S1-mapped)",
-        "start": "after the exo stop codon (conventional)"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6213446",
-        "quote": "The termination point that follows the last U was determined by the S1 mapping technique.",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "bioinformatic-alignment",
-        "from": "pairwise alignment to GenBank NC_001416 + PMID 6213446 abstract",
-        "agent": "ai-assistant"
-      },
-      "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "boundaries",
-      "usefulness": "medium",
-      "usefulness_rationale": "documents the ends of the part",
-      "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

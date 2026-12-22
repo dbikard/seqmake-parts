@@ -3,7 +3,7 @@
   "slug": "phi80_attP",
   "locus": "phi80_attP",
   "id": "phi80_attP",
-  "description": "Bacteriophage phi80 attP attachment site; 480 bp, source-verified 100% to AY048738.1. Recombination substrate for the phi80 tyrosine integrase.",
+  "description": "Bacteriophage phi80 attP attachment site; 480 bp, the site at which the phi80 integrase inserts the phage into the E. coli chromosome.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -235,26 +235,25 @@
   ],
   "provenance": {
     "migrated_from": "genbank",
-    "sequence_source": "AY048738.1 (CRIM plasmid pAH162, Haldimann & Wanner 2001), complement(361..840), 100% over 480 bp",
+    "sequence_source": "AY048738.1 (CRIM plasmid pAH162, Haldimann & Wanner 2001), complement(358..837), 100% over 480 bp",
     "asserting_agent": "annotate-part-workflow"
   },
   "functional_claims": [
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "Recombination substrate for phi80 integrase acting with E. coli IHF",
+      "label": "The E. coli host factor IHF binds phi80 attP on one side of the common core, at a site analogous to the H2 site of lambda attP.",
       "value": {
-        "mechanism": "phi80 attP is the phage attachment site recombined by the phi80 tyrosine integrase (Int) together with the host integration host factor (IHF). Int and IHF assemble on the attP arms (Int arm-type sites and a single IHF site in the P arm, analogous to lambda H2) to bring the 17 bp common core into the recombinogenic intasome; site-specific strand exchange across the core integrates phi80 (or an attP-bearing plasmid) into the cognate chromosomal attB site.",
-        "recombinase": "phi80 integrase (Int), tyrosine recombinase family",
-        "host_factor": "E. coli IHF"
+        "host_factor": "E. coli IHF",
+        "binding_site": "one side of the common core, analogous to lambda H2"
       },
       "ontology": {},
       "source": {
         "pmid": "2984205",
         "doi": "10.1074/jbc.260.7.4468",
-        "quote": "IHF binds to a site to the left of the common core in the phi 80 and P22 phage att sites (attP) and to a site to the right of the core in P22 attP and attB (the bacterial att site).",
+        "quote": "IHF binds to a site to the left of the common core in the phi 80 and P22 phage att sites (attP) ... An IHF site analogous to lambda H2 is present in both phi 80 and P22 attP",
         "quote_source": "primary",
-        "section": "Title/Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -262,8 +261,8 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "recombinase and host factor",
@@ -272,57 +271,21 @@
       "source_read": "abstract"
     },
     {
-      "id": "sequence_feature",
-      "type": "sequence_feature",
-      "label": "17 bp common core ACACTTTCTTAAATTGT shared with attB",
-      "value": {
-        "element": "common core / crossover region",
-        "length_bp": 17,
-        "core_sequence_minus_strand": "ACACTTTCTTAAATTGT",
-        "shared_with": "phi80_attB",
-        "note": "Identical 17 bp segment in attP and attB; strand exchange occurs within it."
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "23042999",
-        "doi": "10.1128/JB.01353-12",
-        "quote": "phi80 17 bp core sequence ACACTTTCTTAAATTGT at phi80 genome position 24623-24639.",
-        "quote_source": "catalog-doc",
-        "section": "Abstract/Genome annotation"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "low",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the core is where strand exchange occurs",
-      "last_checked": "2026-12-22",
-      "superseded_by": "sequence_feature__v2",
-      "comment": "superseded by sequence_feature__v2: The core looks shifted by 3 bp; corrected from the two part sequences, not from the paper, whose full text I could not open. Leong et al. 1985 (PMID 2984205, in the part references) is the source to check.",
-      "source_read": "abstract"
-    },
-    {
       "id": "host_range",
       "type": "host_range",
-      "label": "Functions for site-specific integration in E. coli",
+      "label": "An attP phi80 plasmid (pAH162 derivative) was integrated by phi80 integrase at a phi80 attB site in the E. coli chromosome.",
       "value": {
         "hosts": [
           "Escherichia coli"
         ],
-        "context": "Validated as an integration site for phi80 Int-mediated chromosomal integration in E. coli, both natively (phi80 prophage) and as the attP element of conditional-replication integration (CRIM) plasmids and one-step cloning-and-integration vectors."
+        "context": "pAH162 derivative, phi80 Int supplied by the helper plasmid pAH123"
       },
       "ontology": {},
       "source": {
-        "pmid": "11591683",
-        "doi": "10.1128/JB.183.21.6384-6393.2001",
-        "quote": "Plasmids carrying a longer att φ80 site (such as pAH153 and pAH162) integrated efficiently",
+        "pmid": "30993221",
+        "quote": "The CRIM helper plasmid pAH123 containing the thermoinducible φ80-Int gene was used to provide φ80-mediated integration (Haldimann and Wanner, 2001). ... The plasmid pAH162 λattL-TcR-λattR-2Ter-bcd was integrated by the φ80-Int system into MG1655 φ80-attB trs5-7 Δφ80-attBnative using the TcR marker for selection",
         "quote_source": "primary",
-        "section": "Title/Abstract"
+        "section": "Materials and methods 2.6.2"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -337,40 +300,6 @@
       "usefulness_rationale": "shows this long form is the one that works",
       "last_checked": "2026-12-22",
       "source_read": "full_text"
-    },
-    {
-      "id": "application",
-      "type": "application",
-      "label": "Standalone attP for single-copy chromosomal integration",
-      "value": {
-        "application": "Deployed as a standalone attP element to direct single-copy integration of a plasmid into the E. coli chromosome at the phi80 attB locus, using a supplied phi80 Int (e.g. CRIM helper plasmids and one-step clonetegration vectors).",
-        "independent_contexts": [
-          "Haldimann & Wanner 2001 CRIM (pAH162)",
-          "St-Pierre et al. 2013 clonetegration"
-        ]
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "24050148",
-        "doi": "10.1021/sb400021j",
-        "quote": "We describe \"clonetegration\", a method for integrating DNA into prokaryotic chromosomes that approaches the simplicity of cloning DNA within extrachromosomal vectors.",
-        "quote_source": "primary",
-        "section": "Title/Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "names a use of the part",
-      "last_checked": "2026-12-22",
-      "comment": "phi80 attP is not named in the abstract.",
-      "source_read": "abstract"
     },
     {
       "id": "sequence_feature__v2",
@@ -388,7 +317,7 @@
         "doi": "10.1074/jbc.260.7.4468",
         "quote": "The sizes of the homologous core regions of the att sites vary greatly: P22 has a 46-base pair core, while phi 80 and lambda have 17- and 15-base pair cores, respectively.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -396,13 +325,12 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "sequence_feature",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "the core is where strand exchange occurs",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "comment": "The abstract gives the length of the core; its bases are the 17 bp shared by the phi80 attP and attB sequences of the catalog.",
       "source_read": "abstract"
     }

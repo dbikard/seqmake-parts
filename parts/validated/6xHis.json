@@ -96,96 +96,19 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "affinity_matrix",
-      "label": "Adjacent histidine residues chelate immobilized divalent transition-metal ions (Ni2+, Co2+, Cu2+, Zn2+) on an IMAC matrix, enabling single-step affinity purification; protein is eluted by imidazole competition or low pH.",
-      "value": {
-        "mechanism": "immobilized-metal affinity chromatography (IMAC)",
-        "metal_ions": [
-          "Ni2+",
-          "Co2+",
-          "Cu2+",
-          "Zn2+"
-        ],
-        "matrices": [
-          "NTA",
-          "IDA"
-        ],
-        "elution": [
-          "imidazole",
-          "low pH"
-        ]
-      },
-      "source": {
-        "pmid": "3443622",
-        "doi": "10.1016/s0021-9673(00)93969-4",
-        "quote": "metal chelate adsorbent selective for proteins and peptides containing neighbouring histidine residues",
-        "quote_source": "primary",
-        "section": "Title/Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "matrix and metal",
-      "last_checked": "2026-12-22",
-      "superseded_by": "mechanism__v2",
-      "comment": "superseded by mechanism__v2: Other metals and the elution conditions are not in the abstract.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "purification_use",
-      "type": "application",
-      "label": "Genetic fusion of the polyhistidine peptide to a recombinant protein permits one-step IMAC purification of the fusion product.",
-      "value": {
-        "application": "recombinant-protein affinity purification",
-        "fusion": "N- or C-terminal genetic fusion"
-      },
-      "source": {
-        "doi": "10.1038/nbt1188-1321",
-        "quote": "Genetic Approach to Facilitate Purification of Recombinant Proteins with a Novel Metal Chelate Adsorbent",
-        "quote_source": "primary",
-        "section": "Title"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the main use of the tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "purification_use__v2",
-      "comment": "superseded by purification_use__v2: \"One-step\" and fusion at either terminus are not in the abstract, which also does not give the number of histidines.",
-      "source_read": "abstract"
-    },
-    {
       "id": "host_range",
       "type": "conditions",
-      "label": "Purification of polyhistidine fusions on immobilized metal works in denaturing buffers such as 8 M urea or 6 M guanidine-HCl, so insoluble or membrane-bound proteins can be purified.",
+      "label": "Immobilized metal affinity chromatography of polyhistidine fusions tolerates 8 M urea or 6 M guanidine-HCl, which allows purification of insoluble or membrane-bound proteins.",
       "value": {
-        "host_range": "broad",
         "conditions": [
-          "native",
-          "denaturing"
+          "denaturing (8 M urea or 6 M guanidine-HCl)"
         ]
       },
       "source": {
-        "pmid": "12536251",
-        "doi": "10.1007/s00253-002-1158-6",
-        "quote": "the His-tag ... small size, works under denaturing conditions, low cost",
-        "quote_source": "catalog-doc",
-        "section": "Review of tag protein fusions"
+        "pmid": "24510596",
+        "quote": "IMAC is amenable to denaturing agents (i.e., 8 M urea, 6 M guanidine·HCl, ionic and nonionic detergents, and low concentrations of reducing agents) for the purification of insoluble or membrane-bound proteins.",
+        "quote_source": "primary",
+        "section": "Polyhistidine"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -193,47 +116,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "use under denaturing conditions",
       "last_checked": "2026-12-22",
       "comment": "The abstract only lists the His-tag among the systems reviewed; hosts and denaturing conditions need the paywalled full text.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "sequence_variant",
-      "type": "sequence_variant",
-      "label": "Common length variants of the polyhistidine tag exist (e.g. 8xHis, 10xHis); the 6xHis form (HHHHHH) is the canonical minimal tag.",
-      "value": {
-        "canonical": "HHHHHH",
-        "variants": [
-          "8xHis (HHHHHHHH)",
-          "10xHis (HHHHHHHHHH)"
-        ]
-      },
-      "source": {
-        "pmid": "24510596",
-        "doi": "10.1002/0471140864.ps0909s73",
-        "quote": "6xHis tag ... metal ion choices (Ni2+, Co2+, Cu2+, Zn2+), matrix types (NTA vs IDA), placement",
-        "quote_source": "catalog-doc",
-        "section": "Overview of affinity tags"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "length is a real choice when picking a His tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "sequence_variant__v2",
-      "comment": "superseded by sequence_variant__v2: Source is a review.",
       "source_read": "full_text"
     },
     {
@@ -252,7 +141,7 @@
         "doi": "10.1002/0471140864.ps0909s73",
         "quote": "The polyhistidine affinity tag, also known as the His-tag or His6, usually consists of six consecutive histidine residues, but can vary in length from two to ten histidine residues.",
         "quote_source": "primary",
-        "section": "Overview of affinity tags"
+        "section": "Polyhistidine"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -260,13 +149,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "sequence_variant",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "length is a real choice when picking a His tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
@@ -280,9 +168,9 @@
       },
       "source": {
         "doi": "10.1038/nbt1188-1321",
-        "quote": "Subsequent expression in E. coli resulted in the production of hybrid proteins that could be purified by immobilized metal ion affinity chromatography, followed by removal of the histidine affinity peptide with carboxypeptidase A.",
+        "quote": "DNA elements coding for adjacent histidines were fused to the mouse dihydrofolate reductase gene. Subsequent expression in E. coli resulted in the production of hybrid proteins that could be purified by immobilized metal ion affinity chromatography",
         "quote_source": "primary",
-        "section": "Title"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -290,19 +178,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "purification_use",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "the main use of the tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "mechanism__v2",
       "type": "affinity_matrix",
-      "label": "Neighbouring histidine residues bind Ni2+ held on a nitrilotriacetic acid (NTA) resin, the basis of metal chelate affinity purification; the resin also chelates Cu2+ strongly and is superior to iminodiacetic acid.",
+      "label": "A nitrilotriacetic acid (NTA) resin charged with Ni2+ is selective for proteins and peptides containing neighbouring histidine residues.",
       "value": {
         "mechanism": "metal chelate affinity chromatography",
         "metal_ions_tested_for_binding": [
@@ -315,9 +202,9 @@
       "source": {
         "pmid": "3443622",
         "doi": "10.1016/s0021-9673(00)93969-4",
-        "quote": "Charged with Ni2+, it was evaluated for the ability to bind peptides and proteins containing neighbouring histidine residues.",
+        "quote": "New metal chelate adsorbent selective for proteins and peptides containing neighbouring histidine residues. ... Charged with Ni2+, it was evaluated for the ability to bind peptides and proteins containing neighbouring histidine residues. The remarkable specificity found makes it an attractive addition to the range of adsorbents for metal chelate affinity chromatography.",
         "quote_source": "primary",
-        "section": "Title/Abstract"
+        "section": "title; abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -325,13 +212,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "mechanism",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "matrix and metal",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

@@ -9,7 +9,7 @@
   "n_candidate": 625,
   "n_documented": 79,
   "n_sourced": 703,
-  "n_functional_claims": 466,
+  "n_functional_claims": 458,
   "parts": [
     {
       "name": "13xMyc",
@@ -976,96 +976,19 @@
       "sequence_source": "PDB 1KTR Chain B (Kaufmann et al., J.Mol.Biol. 2002, PMID 12054774), \"Oligohistidine peptide Antigen\", synthetic construct (taxon:32630), sequence HHHHHH, identity 100% over 6 aa; independently fetched via RCSB FASTA API and compared byte-for-byte to the stored sequence.",
       "functional_claims": [
         {
-          "id": "mechanism",
-          "type": "affinity_matrix",
-          "label": "Adjacent histidine residues chelate immobilized divalent transition-metal ions (Ni2+, Co2+, Cu2+, Zn2+) on an IMAC matrix, enabling single-step affinity purification; protein is eluted by imidazole competition or low pH.",
-          "value": {
-            "mechanism": "immobilized-metal affinity chromatography (IMAC)",
-            "metal_ions": [
-              "Ni2+",
-              "Co2+",
-              "Cu2+",
-              "Zn2+"
-            ],
-            "matrices": [
-              "NTA",
-              "IDA"
-            ],
-            "elution": [
-              "imidazole",
-              "low pH"
-            ]
-          },
-          "source": {
-            "pmid": "3443622",
-            "doi": "10.1016/s0021-9673(00)93969-4",
-            "quote": "metal chelate adsorbent selective for proteins and peptides containing neighbouring histidine residues",
-            "quote_source": "primary",
-            "section": "Title/Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "matrix and metal",
-          "last_checked": "2026-12-22",
-          "superseded_by": "mechanism__v2",
-          "comment": "superseded by mechanism__v2: Other metals and the elution conditions are not in the abstract.",
-          "source_read": "abstract"
-        },
-        {
-          "id": "purification_use",
-          "type": "application",
-          "label": "Genetic fusion of the polyhistidine peptide to a recombinant protein permits one-step IMAC purification of the fusion product.",
-          "value": {
-            "application": "recombinant-protein affinity purification",
-            "fusion": "N- or C-terminal genetic fusion"
-          },
-          "source": {
-            "doi": "10.1038/nbt1188-1321",
-            "quote": "Genetic Approach to Facilitate Purification of Recombinant Proteins with a Novel Metal Chelate Adsorbent",
-            "quote_source": "primary",
-            "section": "Title"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "the main use of the tag",
-          "last_checked": "2026-12-22",
-          "superseded_by": "purification_use__v2",
-          "comment": "superseded by purification_use__v2: \"One-step\" and fusion at either terminus are not in the abstract, which also does not give the number of histidines.",
-          "source_read": "abstract"
-        },
-        {
           "id": "host_range",
           "type": "conditions",
-          "label": "Purification of polyhistidine fusions on immobilized metal works in denaturing buffers such as 8 M urea or 6 M guanidine-HCl, so insoluble or membrane-bound proteins can be purified.",
+          "label": "Immobilized metal affinity chromatography of polyhistidine fusions tolerates 8 M urea or 6 M guanidine-HCl, which allows purification of insoluble or membrane-bound proteins.",
           "value": {
-            "host_range": "broad",
             "conditions": [
-              "native",
-              "denaturing"
+              "denaturing (8 M urea or 6 M guanidine-HCl)"
             ]
           },
           "source": {
-            "pmid": "12536251",
-            "doi": "10.1007/s00253-002-1158-6",
-            "quote": "the His-tag ... small size, works under denaturing conditions, low cost",
-            "quote_source": "catalog-doc",
-            "section": "Review of tag protein fusions"
+            "pmid": "24510596",
+            "quote": "IMAC is amenable to denaturing agents (i.e., 8 M urea, 6 M guanidine\u00b7HCl, ionic and nonionic detergents, and low concentrations of reducing agents) for the purification of insoluble or membrane-bound proteins.",
+            "quote_source": "primary",
+            "section": "Polyhistidine"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -1073,47 +996,13 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "low",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "use under denaturing conditions",
           "last_checked": "2026-12-22",
           "comment": "The abstract only lists the His-tag among the systems reviewed; hosts and denaturing conditions need the paywalled full text.",
-          "source_read": "abstract"
-        },
-        {
-          "id": "sequence_variant",
-          "type": "sequence_variant",
-          "label": "Common length variants of the polyhistidine tag exist (e.g. 8xHis, 10xHis); the 6xHis form (HHHHHH) is the canonical minimal tag.",
-          "value": {
-            "canonical": "HHHHHH",
-            "variants": [
-              "8xHis (HHHHHHHH)",
-              "10xHis (HHHHHHHHHH)"
-            ]
-          },
-          "source": {
-            "pmid": "24510596",
-            "doi": "10.1002/0471140864.ps0909s73",
-            "quote": "6xHis tag ... metal ion choices (Ni2+, Co2+, Cu2+, Zn2+), matrix types (NTA vs IDA), placement",
-            "quote_source": "catalog-doc",
-            "section": "Overview of affinity tags"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "secondary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "medium",
-          "usefulness_rationale": "length is a real choice when picking a His tag",
-          "last_checked": "2026-12-22",
-          "superseded_by": "sequence_variant__v2",
-          "comment": "superseded by sequence_variant__v2: Source is a review.",
           "source_read": "full_text"
         },
         {
@@ -1132,7 +1021,7 @@
             "doi": "10.1002/0471140864.ps0909s73",
             "quote": "The polyhistidine affinity tag, also known as the His-tag or His6, usually consists of six consecutive histidine residues, but can vary in length from two to ten histidine residues.",
             "quote_source": "primary",
-            "section": "Overview of affinity tags"
+            "section": "Polyhistidine"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -1140,13 +1029,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "sequence_variant",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "length is a real choice when picking a His tag",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         },
         {
@@ -1160,9 +1048,9 @@
           },
           "source": {
             "doi": "10.1038/nbt1188-1321",
-            "quote": "Subsequent expression in E. coli resulted in the production of hybrid proteins that could be purified by immobilized metal ion affinity chromatography, followed by removal of the histidine affinity peptide with carboxypeptidase A.",
+            "quote": "DNA elements coding for adjacent histidines were fused to the mouse dihydrofolate reductase gene. Subsequent expression in E. coli resulted in the production of hybrid proteins that could be purified by immobilized metal ion affinity chromatography",
             "quote_source": "primary",
-            "section": "Title"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -1170,19 +1058,18 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "purification_use",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "the main use of the tag",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "abstract"
         },
         {
           "id": "mechanism__v2",
           "type": "affinity_matrix",
-          "label": "Neighbouring histidine residues bind Ni2+ held on a nitrilotriacetic acid (NTA) resin, the basis of metal chelate affinity purification; the resin also chelates Cu2+ strongly and is superior to iminodiacetic acid.",
+          "label": "A nitrilotriacetic acid (NTA) resin charged with Ni2+ is selective for proteins and peptides containing neighbouring histidine residues.",
           "value": {
             "mechanism": "metal chelate affinity chromatography",
             "metal_ions_tested_for_binding": [
@@ -1195,9 +1082,9 @@
           "source": {
             "pmid": "3443622",
             "doi": "10.1016/s0021-9673(00)93969-4",
-            "quote": "Charged with Ni2+, it was evaluated for the ability to bind peptides and proteins containing neighbouring histidine residues.",
+            "quote": "New metal chelate adsorbent selective for proteins and peptides containing neighbouring histidine residues. ... Charged with Ni2+, it was evaluated for the ability to bind peptides and proteins containing neighbouring histidine residues. The remarkable specificity found makes it an attractive addition to the range of adsorbents for metal chelate affinity chromatography.",
             "quote_source": "primary",
-            "section": "Title/Abstract"
+            "section": "title; abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -1205,13 +1092,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "mechanism",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "matrix and metal",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "abstract"
         }
       ]
@@ -2628,38 +2514,6 @@
       "sequence_source": "UniProt:P17501 (FUS_NPVAC, AcMNPV major envelope glycoprotein GP64, Swiss-Prot reviewed, sequence version 2, 512 aa), residues 432-440 (SWKDASGWS), identical over 9 aa: the natural sequence the tag corresponds to. The tag is written SWKDASGWS in its users' methods (Afzal et al. 2026, PMID 42413037).",
       "functional_claims": [
         {
-          "id": "antibody_recognition",
-          "type": "antibody_recognition",
-          "label": "The AcV5 monoclonal antibody, raised against AcMNPV structural proteins, recognises the GP64 envelope glycoprotein (and cross-reacts with OpMNPV GP64).",
-          "value": {
-            "antibody": "AcV5 (mouse monoclonal)",
-            "antigen": "AcMNPV GP64 envelope glycoprotein",
-            "cross_reacts_with": "OpMNPV GP64"
-          },
-          "source": {
-            "pmid": "2658304",
-            "doi": "10.1016/0042-6822(89)90445-5",
-            "quote": "a cross-reacting monoclonal antibody (AcV5) (A. W. Hohmann and P. Faulkner, 1983, Virology, 125, 432-444) directed against the gp64 protein of the Autographa californica multicapsid nuclear polyhedrosis virus (AcMNPV)",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "last_checked": "2026-12-22",
-          "usefulness": "medium",
-          "usefulness_rationale": "names the antibody for the tag",
-          "superseded_by": "antibody_recognition__v2",
-          "comment": "superseded by antibody_recognition__v2: The immunogen, the mouse origin and binding to this 9 aa peptide are not in the abstract.",
-          "source_read": "abstract"
-        },
-        {
           "id": "detection_sensitivity",
           "type": "detection",
           "label": "On Western blots, less than 250 pg of AcV5-tagged EGFP gives a strong signal with the AcV5 antibody, with no cross-reacting proteins in extracts of a broad range of crop plants.",
@@ -2673,7 +2527,7 @@
             "doi": "10.2144/03353st01",
             "quote": "using less than 250 pg AcV5-tagged EGFP produces a strong signal on Western blots with no cross-reactivity of proteins from a broad range of plants of agronomic importance",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -2706,7 +2560,7 @@
             "doi": "10.2144/03353st01",
             "quote": "Whether it is attached to the carbooxyl terminal end of enhanced green fluorescent protein (EGFP) or the Bacillus thuringiensis endotoxin Cry3A, these proteins remain functional.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -2738,9 +2592,9 @@
           "source": {
             "pmid": "16441352",
             "doi": "10.1111/j.1365-313X.2005.02617.x",
-            "quote": "Antibodies detecting the FLAG, HA, cMyc and AcV5 tags show relatively little cross-reaction with endogenous proteins in a variety of monocotyledonous and dicotyledonous plants",
+            "quote": "We also describe a set of \"pEarleyGate\" plasmid vectors for Agrobacterium-mediated plant transformation that translationally fuse FLAG, HA, cMyc, AcV5 or tandem affinity purification epitope tags onto target proteins, with or without an adjacent fluorescent protein. ... Antibodies detecting the FLAG, HA, cMyc and AcV5 tags show relatively little cross-reaction with endogenous proteins in a variety of monocotyledonous and dicotyledonous plants",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -2757,36 +2611,6 @@
           "source_read": "abstract"
         },
         {
-          "id": "origin_gp64",
-          "type": "origin",
-          "label": "The AcV5 tag sequence SWKDASGWS is identical to residues 432-440 of AcMNPV GP64 (UniProt P17501), the antigen of the AcV5 antibody.",
-          "value": {
-            "natural_source": "AcMNPV GP64 (UniProt P17501)",
-            "residues": "432-440",
-            "sequence": "SWKDASGWS"
-          },
-          "source": {
-            "pmid": "14513553",
-            "doi": "10.2144/03353st01",
-            "quote": "Here we describe the new epitope antibody AcV5.",
-            "quote_source": "primary",
-            "section": "Abstract (full text needed for the epitope definition)"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null,
-          "last_checked": "2026-12-03",
-          "comment": "The identity of SWKDASGWS with P17501 432-440 is checked against UniProt; that the tag was defined from this GP64 epitope needs the full text of Lawrence et al. 2003 (requested in sourcing/REQUESTS.md).",
-          "usefulness": "low",
-          "usefulness_rationale": "Identity/origin: says where the tag sequence comes from; it does not change how the tag is chosen or used."
-        },
-        {
           "id": "antibody_recognition__v2",
           "type": "antibody_recognition",
           "label": "The AcV5 monoclonal antibody recognises the GP64 envelope glycoprotein of AcMNPV and cross-reacts with OpMNPV GP64.",
@@ -2798,9 +2622,9 @@
           "source": {
             "pmid": "2658304",
             "doi": "10.1016/0042-6822(89)90445-5",
-            "quote": "a cross-reacting monoclonal antibody (AcV5) (A. W. Hohmann and P. Faulkner, 1983, Virology, 125, 432-444) directed against the gp64 protein of the Autographa californica multicapsid nuclear polyhedrosis virus (AcMNPV)",
+            "quote": "a cross-reacting monoclonal antibody (AcV5) (A. W. Hohmann and P. Faulkner, 1983, Virology, 125, 432-444) directed against the gp64 protein of the Autographa californica multicapsid nuclear polyhedrosis virus (AcMNPV) was used to screen a lambda gt11 expression library of OpMNPV",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -2808,13 +2632,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "antibody_recognition",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "last_checked": "2026-12-22",
           "usefulness": "medium",
           "usefulness_rationale": "names the antibody for the tag",
-          "superseded_by": null,
           "source_read": "abstract"
         }
       ]
@@ -3864,72 +3687,6 @@
       "sequence_source": "PDB 6I2G chain B, entity 2 (\"ALFA-tag peptide\", synthetic construct, PSRLEEELRRRLTEP 15 aa; ALFA tag core SRLEEELRRRLTE = positions 2-14, 100% identity over all 13 aa; deposited 2018-11-01, released 2019-09-25; G\u00f6tzke H et al., The ALFA-tag is a highly versatile tool for nanobody-based bioscience applications, Nat Commun 10:4403, 2019, PMID 31562305, doi:10.1038/s41467-019-12301-7)",
       "functional_claims": [
         {
-          "id": "affinity_binding",
-          "type": "binding_affinity",
-          "label": "ALFA tag is bound by the NbALFA nanobody with Kd = 26 pM, one of the highest affinities reported for an epitope tag/binder pair.",
-          "value": {
-            "binder": "NbALFA",
-            "binder_type": "nanobody",
-            "Kd": "26 pM",
-            "measurement_method": "isothermal titration calorimetry and surface plasmon resonance"
-          },
-          "source": {
-            "pmid": "31562305",
-            "doi": "10.1038/s41467-019-12301-7",
-            "quote": "NbALFA binds ALFA-tag with a Kd of 26 pM",
-            "quote_source": "primary",
-            "section": "Results"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "Kd decides whether binding is reversible in purification",
-          "last_checked": "2026-12-22",
-          "superseded_by": "affinity_binding__v2",
-          "comment": "superseded by affinity_binding__v2: Isothermal titration calorimetry is not used in the paper.",
-          "source_read": "full_text"
-        },
-        {
-          "id": "affinity_purification",
-          "type": "affinity_matrix",
-          "label": "Fusion proteins bearing the ALFA tag can be purified by NbALFA-coupled affinity resin; a cold-elutable NbALFACE variant (Kd ~100 nM) enables gentle elution at 4\u00b0C under physiological buffer.",
-          "value": {
-            "application": "affinity purification",
-            "resin_binder": "NbALFA or NbALFACE",
-            "NbALFACE_Kd": "~100 nM",
-            "elution_condition": "4\u00b0C, physiological buffer (NbALFACE)"
-          },
-          "source": {
-            "pmid": "33673130",
-            "doi": "10.3389/fbioe.2021.622993",
-            "quote": "efficient elution at 4\u00b0C in physiological buffer",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "resin and elution conditions",
-          "last_checked": "2026-12-22",
-          "superseded_by": "affinity_purification__v2",
-          "comment": "superseded by affinity_purification__v2: No Kd for NbALFA-CE appears in the main text; \"100 nM\" there is the concentration of ALFA-tagged protein loaded, and the only Kd values are about 25 pM (NbALFA) and 11 nM (NbALFA-PE).",
-          "source_read": "full_text"
-        },
-        {
           "id": "position_independence",
           "type": "placement",
           "label": "The ALFA tag can be placed at the N- or C-terminus of a protein, or between two separately folded domains.",
@@ -3946,7 +3703,7 @@
             "doi": "10.1038/s41467-019-12301-7",
             "quote": "The ALFA-tag is compatible with protein function and can be placed at the N- or C-terminus of a POI, or even in between two separately folded domains.",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "introduction"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -3954,8 +3711,8 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "tells the user where the tag can go",
@@ -3963,179 +3720,9 @@
           "source_read": "full_text"
         },
         {
-          "id": "host_range",
-          "type": "host_range",
-          "label": "The ALFA tag has been validated in diverse hosts including E. coli, mammalian cells, S. cerevisiae, C. elegans, P. pacificus, and M. tuberculosis.",
-          "value": {
-            "host_range": "broad",
-            "validated_hosts": [
-              "Escherichia coli",
-              "mammalian cells",
-              "Saccharomyces cerevisiae",
-              "Caenorhabditis elegans",
-              "Pristionchus pacificus",
-              "Mycobacterium tuberculosis"
-            ]
-          },
-          "source": {
-            "pmid": "31562305",
-            "doi": "10.1038/s41467-019-12301-7",
-            "quote": "highly versatile tool for nanobody-based bioscience applications",
-            "quote_source": "primary",
-            "section": "Title"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "medium",
-          "usefulness_rationale": "tells the user in which hosts the tag was used",
-          "last_checked": "2026-12-22",
-          "superseded_by": "host_range__v2",
-          "comment": "superseded by host_range__v2: Four of the six listed hosts are absent from this paper.",
-          "source_read": "full_text"
-        },
-        {
-          "id": "imaging_detection",
-          "type": "application",
-          "label": "The ALFA tag supports immunofluorescence imaging and super-resolution microscopy via NbALFA conjugated to fluorescent dyes or proteins.",
-          "value": {
-            "application": "protein detection and imaging",
-            "methods": [
-              "immunofluorescence",
-              "super-resolution microscopy (STORM/PALM/PAINT)"
-            ],
-            "binder": "NbALFA-fluorophore conjugate or NbALFA-fluorescent protein fusion"
-          },
-          "source": {
-            "pmid": "31562305",
-            "doi": "10.1038/s41467-019-12301-7",
-            "quote": "versatile tool for nanobody-based bioscience applications",
-            "quote_source": "primary",
-            "section": "Results/Applications"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "medium",
-          "usefulness_rationale": "names imaging methods shown with the tag",
-          "last_checked": "2026-12-22",
-          "superseded_by": "imaging_detection__v2",
-          "comment": "superseded by imaging_detection__v2: The value lists STORM and PALM, which the paper did not use for this tag.",
-          "source_read": "full_text"
-        },
-        {
-          "id": "crispr_compatible",
-          "type": "application",
-          "label": "At 13 aa (39 bp coding), the ALFA tag is small enough for CRISPR-mediated knock-in at endogenous loci without disrupting protein function.",
-          "value": {
-            "application": "CRISPR knock-in endogenous tagging",
-            "tag_size_aa": 13,
-            "tag_size_bp": 39
-          },
-          "source": {
-            "pmid": "36497133",
-            "doi": "10.3390/cells11233875",
-            "quote": "CRISPR-mediated insertion of the ALFA-tag does not perturb protein function",
-            "quote_source": "primary",
-            "section": "Results"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "evidence for endogenous tagging",
-          "last_checked": "2026-12-22",
-          "superseded_by": "crispr_compatible__v2",
-          "comment": "superseded by crispr_compatible__v2: The paper inserted two copies, not one, and only in nematodes; the stored quote is not in the paper.",
-          "source_read": "full_text"
-        },
-        {
-          "id": "light_control",
-          "type": "binding_affinity",
-          "label": "A photocaged NbALFA variant (ALFA-Pb, Tyr42ONBY substitution) reduces affinity to Kd 3.2\u20137.9 \u00b5M in the dark and restores near-wild-type affinity (~183\u2013346 pM) after 365 nm UV irradiation, enabling light-controlled binding to the ALFA tag.",
-          "value": {
-            "variant": "NbALFA Tyr42ONBY (ALFA-Pb)",
-            "Kd_dark": "3.2\u20137.9 \u00b5M",
-            "Kd_activated": "~183\u2013346 pM",
-            "activation_wavelength": "365 nm UV"
-          },
-          "source": {
-            "pmid": "35411584",
-            "doi": "10.1002/cbic.202200079",
-            "quote": "photocaged variant with Tyr42ONBY has Kd 3.2\u20137.9 \u00b5M inactive, restores to ~183\u2013346 pM after 365 nm UV irradiation",
-            "quote_source": "primary",
-            "section": "Results"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "medium",
-          "usefulness_rationale": "an option for light-gated binding",
-          "last_checked": "2026-12-22",
-          "superseded_by": "light_control__v2",
-          "comment": "superseded by light_control__v2: 183 pM is weaker than the 26 pM reported for the nanobody, by a different method.",
-          "source_read": "full_text"
-        },
-        {
-          "id": "split_tag",
-          "type": "application",
-          "label": "A split ALFA tag/NbALFA system enables proximity proteomics and protein localization studies, demonstrated in mycobacteria using TurboID-NbALFA.",
-          "value": {
-            "application": "proximity proteomics and protein localization",
-            "system": "split ALFA tag / NbALFA-TurboID",
-            "organism": "Mycobacterium tuberculosis"
-          },
-          "source": {
-            "pmid": "40576343",
-            "doi": "10.1128/mbio.00971-25",
-            "quote": "split ALFA tag-nanobody system for protein localization and proximity proteomics in mycobacteria",
-            "quote_source": "primary",
-            "section": "Title/Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "medium",
-          "usefulness_rationale": "a concrete use beyond purification",
-          "last_checked": "2026-12-22",
-          "superseded_by": "split_tag__v2",
-          "comment": "superseded by split_tag__v2: 'Split' here means tag and nanobody expressed separately, not a tag cut in two.",
-          "source_read": "full_text"
-        },
-        {
           "id": "light_control__v2",
           "type": "binding_affinity",
-          "label": "A photocaged NbALFA (ALFA-Pb, Tyr42ONBY) binds the ALFA tag with Kd 3.2-7.9 \u00b5M in the dark and 183 pM after 365 nm irradiation, against 346 pM for the wild-type nanobody in the same assay",
+          "label": "A photocaged NbALFA binds the ALFA tag only in the micromolar range (Kd 3.2-7.9 \u00b5M) until 365 nm light restores picomolar binding.",
           "value": {
             "variant": "NbALFA Tyr42ONBY (ALFA-Pb)",
             "Kd_dark": "7.9 \u00b5M (MST), 3.2 \u00b5M (flow cytometry)",
@@ -4146,9 +3733,9 @@
           "source": {
             "pmid": "35411584",
             "doi": "10.1002/cbic.202200079",
-            "quote": "values were 183\u00b16 pM for the decaged ALFA\u2010Pb and 346\u00b15 pM for an unirradiated ALFA\u2010Nb control (Figure 2E).",
+            "quote": "MST measurements revealed a Kd of 7.9\u00b10.1 \u03bcM. ... this data was used to calculate a Kd of 3.2\u00b10.1 \u03bcM ... values were 183\u00b16 pM for the decaged ALFA\u2010Pb and 346\u00b15 pM for an unirradiated ALFA\u2010Nb control (Figure 2E).",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "results"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -4156,13 +3743,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "light_control",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "an option for light-gated binding",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         },
         {
@@ -4176,9 +3762,9 @@
           "source": {
             "pmid": "40576343",
             "doi": "10.1128/mbio.00971-25",
-            "quote": "Finally, the conditional expression of the NBALFA fused to TurboID for proximity proteomics allowed the identification of known partner proteins of the RNA polymerase complex and the PKS13 mycolic acid biosynthesis protein.",
+            "quote": "Insertion of the ALFA epitope tag on the target protein, coupled with conditional expression of the NBALFA fused to a fluorescent protein, faithfully recapitulates cytosolic and membrane protein localization by fluorescent microscopy in living cells. ... Finally, the conditional expression of the NBALFA fused to TurboID for proximity proteomics allowed the identification of known partner proteins of the RNA polymerase complex and the PKS13 mycolic acid biosynthesis protein.",
             "quote_source": "primary",
-            "section": "Title/Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -4186,30 +3772,29 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "split_tag",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "a concrete use beyond purification",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         },
         {
           "id": "affinity_purification__v2",
           "type": "affinity_matrix",
-          "label": "ALFA-tagged proteins can be purified in one step on ALFA Selector CE, a resin carrying the NbALFA-CE nanobody, and eluted at 4 C in physiological buffer with free ALFA peptide.",
+          "label": "ALFA-tagged proteins can be purified in one step on ALFA Selector CE, a resin carrying the NbALFA-CE nanobody, and eluted at 4 \u00b0C in physiological buffer with free ALFA peptide.",
           "value": {
             "application": "affinity purification",
             "resin": "ALFA Selector CE (NbALFA-CE)",
-            "elution": "ALFA peptide (200 uM batch, 1 mM on column), 4 C, PBS"
+            "elution": "ALFA peptide in PBS, 4 \u00b0C"
           },
           "source": {
             "pmid": "33673130",
-            "doi": "10.3389/fbioe.2021.622993",
-            "quote": "We found candidates combining a fast capture of ALFA-tagged proteins with an efficient competitive elution at 4 \u00b0C in physiological buffer.",
+            "doi": "10.3390/biom11020269",
+            "quote": "We found candidates combining a fast capture of ALFA-tagged proteins with an efficient competitive elution at 4 \u00b0C in physiological buffer. ... a resin presenting the cold-elutable NbALFACE, is an ideal tool for the one-step purification of sensitive protein complexes or temperature-labile enzymes.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -4217,13 +3802,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "affinity_purification",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "resin and elution conditions",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         },
         {
@@ -4243,9 +3827,9 @@
           "source": {
             "pmid": "36497133",
             "doi": "10.3390/cells11233875",
-            "quote": "For all genes, we added two copies of the ALFA-tag sequence, resulting in an addition of 78 nucleotides to the coding region of the gene of interest that translated into an extra 26 amino acids in the protein.",
+            "quote": "For all genes, we added two copies of the ALFA-tag sequence, resulting in an addition of 78 nucleotides to the coding region of the gene of interest that translated into an extra 26 amino acids in the protein. ... CRISPR-engineering worked efficiently for all five targeted genes with all the resulting lines being viable. ... the worms containing ALFA-tagged proteins were without any visible abnormal phenotype.",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "results 3.1"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -4253,13 +3837,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "crispr_compatible",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "evidence for endogenous tagging",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         },
         {
@@ -4277,7 +3860,7 @@
             "doi": "10.1038/s41467-019-12301-7",
             "quote": "SPR assays indicated that the affinity of NbALFA to an ALFA-tagged target was ~26 pM (Supplementary Fig. 6).",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "results"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -4285,19 +3868,18 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "affinity_binding",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "Kd decides whether binding is reversible in purification",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         },
         {
           "id": "host_range__v2",
           "type": "host_range",
-          "label": "The ALFA tag works in E. coli and in mammalian cell lines (COS-7, HeLa, 3T3).",
+          "label": "The ALFA tag is functional in prokaryotic and eukaryotic hosts, irrespective of its position on the target protein.",
           "value": {
             "validated_hosts": [
               "Escherichia coli",
@@ -4307,9 +3889,9 @@
           "source": {
             "pmid": "31562305",
             "doi": "10.1038/s41467-019-12301-7",
-            "quote": "ALFA-tag forms a small and stable \u03b1-helix that is functional irrespective of its position on the target protein in prokaryotic and eukaryotic hosts.",
+            "quote": "The ALFA-tag forms a small and stable \u03b1-helix that is functional irrespective of its position on the target protein in prokaryotic and eukaryotic hosts.",
             "quote_source": "primary",
-            "section": "Title"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -4317,13 +3899,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "host_range",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "tells the user in which hosts the tag was used",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         },
         {
@@ -4341,9 +3922,9 @@
           "source": {
             "pmid": "31562305",
             "doi": "10.1038/s41467-019-12301-7",
-            "quote": "we imaged cells transfected with ALFA-vimentin by either STED microscopy17 or 3D DNA-PAINT26 using NbALFA directly coupled to a STEDable fluorophore or a short single-stranded oligonucleotide, respectively (Fig. 1e, f).",
+            "quote": "we imaged cells transfected with ALFA-vimentin by either STED microscopy17 or 3D DNA-PAINT26 using NbALFA directly coupled to a STEDable fluorophore or a short single-stranded oligonucleotide, respectively (Fig. 1e, f). ... This shows that NbALFA expressed in the cytoplasm of mammalian cells can be used for targeting ALFA-tagged proteins in living cells.",
             "quote_source": "primary",
-            "section": "Results/Applications"
+            "section": "results; Fig. 1 legend"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -4351,13 +3932,12 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "imaging_detection",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "names imaging methods shown with the tag",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         }
       ]
@@ -6755,19 +6335,20 @@
         {
           "id": "mechanism",
           "type": "mechanism",
-          "label": "BirA biotinylates the single lysine of AviTag (Lys10) in two steps: it makes biotinyl-5'-AMP from biotin and ATP, then transfers the biotin to the lysine side chain through an amide bond.",
+          "label": "With biotin and ATP, the biotin ligase BirA biotinylates the central lysine of AviTag (Lys10).",
           "value": {
-            "enzyme": "BirA (biotin holoenzyme synthetase)",
-            "biotinylated_residue": "Lys11 (K10 in original Schatz 1993 numbering)",
-            "mechanism": "ATP-dependent enzymatic biotinylation; biotin transferred from biotin-AMP intermediate to epsilon-amine of lysine",
-            "specificity": "single-site, sequence-specific; BirA does not biotinylate other cellular lysines under standard conditions"
+            "enzyme": "BirA (biotin ligase)",
+            "biotinylated_residue": "Lys10",
+            "cofactors": [
+              "biotin",
+              "ATP"
+            ]
           },
           "source": {
-            "pmid": "10211839",
-            "doi": "10.1110/ps.8.4.921",
-            "quote": "In the first step, the enzyme catalyzes formation of an activated intermediate, biotinyl-59-adenylate (bio-59-AMP) from biotin and ATP. Subsequent nucleophilic attack at the activated carboxylate of biotin results in formation of the amide between the biotin moiety and the target lysine residue.",
+            "pmid": "38662671",
+            "quote": "purified recombinant AviTag fusion proteins can undergo in vitro biotinylation on the central lysine residue in the AviTag by incubation with BirA, biotin, and ATP",
             "quote_source": "primary",
-            "section": "Title/Abstract"
+            "section": "introduction"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -6775,29 +6356,27 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "Specifies the enzymatic partner (BirA), the exact biotinylated residue (Lys11/K10), the reaction cofactor (ATP), and the intermediate species (biotin-AMP), plus specificity claim - all operationally actionable for choosing this tag and understanding how to apply it in vivo or in vitro.",
-          "last_checked": "2026-06-22"
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
         },
         {
           "id": "origin",
           "type": "origin",
-          "label": "AviTag is a synthetic 15-residue peptide, optimized for faster biotinylation from the 13-residue BirA consensus that Schatz found by peptide-library screening in 1993.",
+          "label": "AviTag is a 15-residue peptide derived from the 13-residue BirA substrate found by Schatz and coworkers, further optimized for faster biotinylation.",
           "value": {
-            "parent": "13-aa BirA consensus peptide (Schatz 1993)",
-            "design": "in vitro peptide library screening followed by kinetic optimization to 15-mer",
-            "organism_source": "fully synthetic; no natural protein parent",
-            "original_name": "Biotin Acceptor Peptide (BAP); 'AviTag' is a commercial synonym"
+            "parent": "13-aa BirA substrate peptide (Schatz 1993)",
+            "design": "optimized to improve the rate of biotinylation"
           },
           "source": {
-            "pmid": "7764094",
-            "doi": "10.1038/nbt1093-1138",
-            "quote": "Selection of the modified peptides on this binding protein produced an extensive family of biotinylation substrate peptides that define a consensus sequence spanning a region of 13 amino acids.",
+            "pmid": "25560075",
+            "quote": "These are based on those first described by Schatz and coworkers (48,5), who found a 13 amino acid peptide to be the minimal substrate peptide for BirA (LX\u00a7IFEAQKIEWR, where X = any and \u00a7 = any but not L, V, I, W, F or Y). This sequence was further optimized to improve the rate of biotinylation, resulting in AviTag (GLNDIFEAQKIEWHE).",
             "quote_source": "primary",
-            "section": "Title"
+            "section": "note 2"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -6805,32 +6384,29 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "low",
           "usefulness_rationale": "Historical/bibliographic claim restating provenance. Does not discriminate AviTag from competitors, does not inform operational parameters (inducer, host, conditions, kinetics), and is generic to the part's identity. Useful primarily for citations rather than choice/operation.",
-          "last_checked": "2026-06-22"
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
         },
         {
           "id": "application",
           "type": "application",
-          "label": "AviTag-fused cell-surface proteins can be biotinylated on living mammalian cells by BirA added to the medium, then labelled with streptavidin conjugates such as quantum dots.",
+          "label": "Cell-surface proteins carrying AviTag can be biotinylated on living mammalian cells by BirA added to the medium, then labelled with streptavidin-conjugated quantum dots.",
           "value": {
             "applications": [
-              "streptavidin/avidin affinity purification (one-step capture after in vivo or in vitro biotinylation)",
-              "live-cell surface protein labeling with streptavidin or monovalent streptavidin probes",
-              "single-molecule imaging and quantum dot targeting",
-              "chromatin immunoprecipitation (ChIP) of biotinylated nuclear proteins",
-              "protein immobilization on streptavidin-coated surfaces"
+              "labelling of cell-surface proteins with streptavidin-conjugated quantum dots"
             ]
           },
           "source": {
             "pmid": "15897449",
             "doi": "10.1073/pnas.0503125102",
-            "quote": "We show that mammalian cell surface proteins tagged with AP can be biotinylated by biotin ligase added to the medium ... The biotin group then serves as a handle for targeting streptavidin-conjugated quantum dots (QDs). ... We targeted QDs to cell surface cyan fluorescent protein and epidermal growth factor receptor in HeLa cells and to AMPA receptors in neurons.",
+            "quote": "We show that mammalian cell surface proteins tagged with AP can be biotinylated by biotin ligase added to the medium, while endogenous proteins remain unmodified. The biotin group then serves as a handle for targeting streptavidin-conjugated quantum dots (QDs).",
             "quote_source": "primary",
-            "section": "Title"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -6838,32 +6414,32 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "The applications listed are concrete, discriminating, and operationally actionable. A designer would specifically choose AviTag over alternatives based on need for QD targeting, live-cell labeling, ChIP, or affinity capture. Each application addresses a distinct use case.",
-          "last_checked": "2026-06-22"
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
         },
         {
           "id": "host_range",
           "type": "host_range",
-          "label": "With BirA present, AviTag fusions have been biotinylated in bacteria, yeast, insect cells and mammalian cells, and in vitro with purified BirA.",
+          "label": "AviTag fusions can be biotinylated in vivo in bacteria, yeast, insect or mammalian cells by co-expressing BirA, or in vitro with BirA, biotin and ATP.",
           "value": {
             "validated_in": [
-              "Escherichia coli (in vivo, co-expression of BirA)",
-              "Spodoptera frugiperda insect cells (in vivo, baculovirus BirA co-expression; PMID:9750126)",
-              "mammalian cell surface (extracellular BirA application; PMID:15897449)",
-              "cell-free in vitro (purified BirA; PMID:25560075)"
-            ],
-            "notes": "BirA must be co-expressed or added exogenously; endogenous mammalian biotin ligases do not efficiently biotinylate the peptide"
+              "bacteria",
+              "yeast",
+              "insect cells",
+              "mammalian cells",
+              "in vitro (BirA, biotin, ATP)"
+            ]
           },
           "source": {
-            "pmid": "9750126",
-            "doi": "10.1006/abio.1998.2770",
-            "quote": "Site-specific, enzymatic biotinylation of recombinant proteins in Spodoptera frugiperda cells using biotin acceptor peptides",
-            "quote_source": "catalog-doc",
-            "section": "Title"
+            "pmid": "38662671",
+            "quote": "The protein of interest can be cloned with an AviTag on either end, and subsequently biotinylated in vivo through co-expression with BirA and biotin in bacteria [9\u201311], yeast [12\u201314], insect [15], or mammalian cells [16, 17]. Alternatively, purified recombinant AviTag fusion proteins can undergo in vitro biotinylation on the central lysine residue in the AviTag by incubation with BirA, biotin, and ATP",
+            "quote_source": "primary",
+            "section": "introduction"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -6871,33 +6447,33 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "low",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "Host range is a core datasheet_slot for protein tags \u2014 directly informs designer choice of expression system and deployment conditions. Knowing which organisms/contexts support biotinylation is operationally critical.",
-          "last_checked": "2026-06-22",
-          "comment": "PMID 9750126 is solely about Spodoptera frugiperda insect cells; it does not demonstrate biotinylation in bacteria, mammalian cells, or in vitro systems. The claim's other hosts (mammalian, in vitro) are supported by OTHER PMIDs (15897449, 25560075) not the asserted_source. The asserted quote is the paper's title (self-referential), not a claim within the paper about broad host range."
+          "last_checked": "2026-12-22",
+          "comment": "PMID 9750126 is solely about Spodoptera frugiperda insect cells; it does not demonstrate biotinylation in bacteria, mammalian cells, or in vitro systems. The claim's other hosts (mammalian, in vitro) are supported by OTHER PMIDs (15897449, 25560075) not the asserted_source. The asserted quote is the paper's title (self-referential), not a claim within the paper about broad host range.",
+          "source_read": "full_text"
         },
         {
           "id": "placement",
           "type": "placement",
-          "label": "AviTag can be fused at the N-terminus, C-terminus, or as an internal loop insertion; accessibility to BirA is required and surface exposure is critical for efficient in vivo biotinylation.",
+          "label": "AviTag can be added at the N-terminus, at the C-terminus or in an exposed loop of a protein.",
           "value": {
             "positions": [
               "N-terminal",
               "C-terminal",
-              "internal loop"
+              "exposed loop"
             ],
-            "accessibility_requirement": "BirA requires access to the lysine side-chain; buried or sterically occluded tags are poorly biotinylated",
-            "linker_recommended": true
+            "linker": "a flexible two-residue GS linker is suggested"
           },
           "source": {
             "pmid": "25560075",
             "doi": "10.1007/978-1-4939-2272-7_12",
-            "quote": "AviTag can conveniently be added genetically at the N-terminus, C-terminus, or in exposed loops of a target protein ... We would suggest including a flexible two residue GS linker between the AviTag and the target protein ... For Dicer, Lau et al. describe several functional and some nonfunctional peptide insertion sites, advising insertion in short loops disordered in the crystal structure or less highly conserved.",
+            "quote": "AviTag can conveniently be added genetically at the N-terminus, C-terminus, or in exposed loops of a target protein.",
             "quote_source": "primary",
-            "section": "Abstract/Methods"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -6910,45 +6486,13 @@
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "Placement constraints are directly operationally actionable: a designer must decide where (N, C, or internal loop) to insert AviTag in their fusion construct; accessibility/surface exposure requirement is a risk-reducing caveat; linker recommendation is a specific parameter to optimize yield.",
-          "last_checked": "2026-06-22"
-        },
-        {
-          "id": "expression_yield",
-          "type": "expression_yield",
-          "label": "Reported BirA biotinylation efficiencies are 50-80% in vivo and 80-100% in vitro.",
-          "value": {
-            "in_vitro_efficiency_pct": "80-100",
-            "in_vivo_efficiency_pct": "50-80",
-            "limiting_factors": [
-              "BirA concentration",
-              "intracellular biotin availability",
-              "tag accessibility"
-            ]
-          },
-          "source": {
-            "pmid": "38662671",
-            "doi": "10.1371/journal.pone.0297122",
-            "quote": "The efficiency of enzymatic biotinylation with BirA varies between 50\u201380% in vivo, or 80\u2013100% in vitro",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "secondary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "Fills a critical operational datasheet slot for protein_tag selection: quantifies the biotinylation efficiency achievable by two standard modes (in vitro vs in vivo), which directly guides engineers' choice of method and planning for downstream applications (purification yield, quantitative requirements)",
-          "last_checked": "2026-06-22"
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
         },
         {
           "id": "sequence_variant",
           "type": "sequence_variant",
-          "label": "The acceptor peptides BAP1070 and BAP1108 are biotinylated more slowly than AviTag (half-saturation in 680 and 720 min against 15 min in HEK293T cells) and are used to detect proteins close to a BirA fusion.",
+          "label": "In HEK293T cells, the acceptor peptides BAP1070 and BAP1108 are biotinylated far more slowly than AviTag: half-saturation in 680 and 720 min, against 15 min.",
           "value": {
             "canonical_15mer": "GLNDIFEAQKIEWHE",
             "precursor_13mer": "Schatz 1993 consensus (PMID:7764094)",
@@ -6971,7 +6515,7 @@
             "doi": "10.3390/life12020300",
             "quote": "The time of half-saturation was 45 (BAP1070) and 48 times (BAP1108) greater in comparison with parallel cotransfections of BirA-GFP and AviTag-GFP (680 and 720 min vs. 15 min).",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "results"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -6979,63 +6523,29 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "Provides quantitative kinetic comparison (45-48x fold difference) and application context (PUB proximity assays), directly relevant for designers choosing between AviTag and slower variants for proximity-based detection",
-          "last_checked": "2026-06-22"
-        },
-        {
-          "id": "binding_affinity",
-          "type": "binding_affinity",
-          "label": "Biotinylated AviTag binds streptavidin with femtomolar affinity (Kd ~10^-15 M); monovalent streptavidin (mSA) is the preferred detection partner to avoid receptor crosslinking.",
-          "value": {
-            "ligand": "streptavidin (tetrameric or monovalent)",
-            "Kd_streptavidin": "~10^-15 M (femtomolar)",
-            "preferred_partner": "monovalent streptavidin (mSA) to prevent receptor crosslinking in live-cell applications",
-            "note": "Affinity is for biotin-streptavidin interaction; AviTag provides the site-specific biotin handle"
-          },
-          "source": {
-            "pmid": "16554831",
-            "doi": "10.1038/nmeth861",
-            "quote": "A monovalent streptavidin with a single femtomolar biotin binding site",
-            "quote_source": "catalog-doc",
-            "section": "Title"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "secondary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "Discriminates AviTag via femtomolar biotin-streptavidin affinity; specifies actionable monovalent streptavidin partner to prevent receptor crosslinking in live-cell applications; quantitative and risk-reducing (addresses failure mode)",
-          "last_checked": "2026-06-22",
-          "superseded_by": "binding_affinity__v2",
-          "comment": "superseded by binding_affinity__v2: Measured Kd is 4.8 \u00d7 10\u207b\u00b9\u2074 M, not the claimed ~10\u207b\u00b9\u2075 M; both are femtomolar but claim overstates affinity by ~10-fold"
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
         },
         {
           "id": "caveat",
           "type": "caveat",
-          "label": "Biotinylation of AviTag fusions is often incomplete, and the unbiotinylated protein is hard to separate; a resin carrying an antibody to unbiotinylated AviTag (AviTrap) removes it.",
+          "label": "BirA biotinylation of AviTag proteins can be incomplete; a resin with an antibody against non-biotinylated AviTag (AviTrap) traps the unmodified protein.",
           "value": {
             "failure_modes": [
-              "incomplete in vivo biotinylation (50-80%), leaving unbiotinylated target that co-purifies",
-              "BirA may biotinylate accessible endogenous lysines if overexpressed or if the tag is in a crowded environment",
-              "high intracellular biotin supplementation required for efficient in vivo labeling",
-              "tag must be surface-exposed for live-cell BirA-mediated labeling"
+              "incomplete biotinylation leaves non-biotinylated protein in the sample"
             ]
           },
           "source": {
             "pmid": "38662671",
             "doi": "10.1371/journal.pone.0297122",
-            "quote": "The efficiency of enzymatic biotinylation with BirA varies between 50\u201380% in vivo, or 80\u2013100% in vitro [20]. Optimizing the reaction conditions or strategically placing the AviTag at different ends of the protein has been shown to improve the efficiency, but complete biotinylation is almost impossible to achieve.",
+            "quote": "due to the incomplete biotinylation reactions and the lack of a purification method specific for the biotinylated proteins, it is challenging to purify the biotinylated sample when mixed with the non-biotinylated byproduct. ... After a ten-minute incubation with the resin that is conjugated with the antibody, the non-biotinylated AviTagged protein is trapped on the resin while the fully biotinylated material freely passes through.",
             "quote_source": "primary",
-            "section": "Title/Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7043,43 +6553,13 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "Describes a quantitative limitation and failure mode (incomplete biotinylation with specific efficiency range) that directly affects how the tag performs in practice. Actionable for designers choosing between in vivo vs in vitro biotinylation strategies. High risk-reduction value.",
-          "last_checked": "2026-06-22"
-        },
-        {
-          "id": "binding_affinity__v2",
-          "type": "binding_affinity",
-          "label": "Wild-type and monovalent streptavidin bind biotin with Kd values of about 4 x 10^-14 and 4.8 x 10^-14 M; monovalent streptavidin avoids cross-linking of biotinylated surface proteins.",
-          "value": {
-            "ligand": "streptavidin (tetrameric or monovalent)",
-            "Kd_streptavidin": "~4.8 \u00d7 10^-14 M (femtomolar)",
-            "preferred_partner": "monovalent streptavidin (mSA) to prevent receptor crosslinking in live-cell applications",
-            "note": "Affinity is for biotin-streptavidin interaction; AviTag provides the site-specific biotin handle"
-          },
-          "source": {
-            "pmid": "16554831",
-            "doi": "10.1038/nmeth861",
-            "quote": "The investigators measured a dissociation constant (Kd) of 4.8 \u00d7 10\u207b\u00b9\u2074 \u00b1 0.5 \u00d7 10\u207b\u00b9\u2074 M for their monovalent variant, comparable to wild-type streptavidin's 4.0 \u00d7 10\u207b\u00b9\u2074 M",
-            "quote_source": "primary",
-            "section": "Title"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "secondary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
-          "supersedes": "binding_affinity",
-          "usefulness": "high",
-          "usefulness_rationale": "Discriminates AviTag via femtomolar biotin-streptavidin affinity; specifies actionable monovalent streptavidin partner to prevent receptor crosslinking in live-cell applications; quantitative and risk-reducing (addresses failure mode)",
-          "last_checked": "2026-06-22",
-          "superseded_by": null
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
         }
       ]
     },
@@ -7538,9 +7018,9 @@
           "source": {
             "pmid": "26791954",
             "doi": "10.1038/srep19211",
-            "quote": "We have shown that the BC2-Nb binds BC2-epitope-tagged proteins with a KD of ~1.4 nM",
+            "quote": "performed surface plasmon resonance (SPR) measurements using the GFPBC2T construct. ... We have shown that the BC2-Nb binds BC2-epitope-tagged proteins with a KD of ~1.4 nM",
             "quote_source": "primary",
-            "section": "Discussion"
+            "section": "results; discussion"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7559,7 +7039,7 @@
         {
           "id": "mechanism",
           "type": "mechanism",
-          "label": "BC2-Nb binds BC2T in an extended beta-strand conformation that becomes part of a beta-sheet in the nanobody ('headlock' binding): affinity comes from many backbone hydrogen bonds, while a salt bridge (Nb Arg106\u2013Glu44) clamps the bound peptide in place.",
+          "label": "The bound BC2 tag forms a beta-strand within a beta-sheet of the nanobody; backbone hydrogen bonds give affinity, and an Arg106-Glu44 salt bridge of the nanobody clamps the peptide.",
           "value": {
             "binding_mode": "headlock \u2014 peptide forms a beta-strand integrated into the nanobody beta-sheet",
             "affinity_source": "backbone hydrogen bonds (sequence-independent)",
@@ -7569,9 +7049,9 @@
           "source": {
             "pmid": "26791954",
             "doi": "10.1038/srep19211",
-            "quote": "Numerous backbone hydrogen bonds provide affinity, and a salt bridge between Arg106 of CDR3 and Glu44 of FR2 embraces the bound peptide in a headlock-like fashion.",
+            "quote": "the BC2 peptide adopts a \u03b2-strand conformation that is part of a \u03b2-sheet structure formed by the CDR3 and the framework regions. Numerous backbone hydrogen bonds provide affinity, and a salt bridge between Arg106 of CDR3 and Glu44 of FR2 embraces the bound peptide in a headlock-like fashion.",
             "quote_source": "primary",
-            "section": "Discussion"
+            "section": "discussion"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7590,7 +7070,7 @@
         {
           "id": "sequence_feature",
           "type": "sequence_feature",
-          "label": "Specificity for BC2-Nb is determined by only four BC2T side chains \u2014 R3, A6, S8 and W10 (W10 invariable and most critical); the other eight positions can be substituted without loss of binding, making the tag re-engineerable.",
+          "label": "Each of positions 1, 2, 4, 5, 7, 9, 11 and 12 of the BC2 tag can be replaced without affecting BC2 nanobody binding; R3, A6, S8 and above all W10 determine specificity.",
           "value": {
             "specificity_determining_residues": [
               "R3",
@@ -7614,9 +7094,9 @@
           "source": {
             "pmid": "26791954",
             "doi": "10.1038/srep19211",
-            "quote": "Our analysis shows that BC2T residues at positions 1, 2, 4, 5, 7, 9, 11, and 12 can be replaced without affecting the epitope binding properties (Supplementary Table 2).",
+            "quote": "Our analysis shows that BC2T residues at positions 1, 2, 4, 5, 7, 9, 11, and 12 can be replaced without affecting the epitope binding properties (Supplementary Table 2). ... revealed a small set of four specificity-determining residues, of which W10 is the most critical.",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "results; discussion"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7635,7 +7115,7 @@
         {
           "id": "affinity_matrix",
           "type": "affinity_matrix",
-          "label": "BC2-tagged proteins can be purified in one step on a BC2-Nb affinity matrix and gently eluted in natively folded form by competition with free BC2 peptide (~60\u201380% recovery at 0.1\u20131 mM); capture also tolerates harsh conditions (2% SDS, 4 M urea, 1.5 M GdmCl).",
+          "label": "Proteins with a BC2 tag bind immobilized BC2 nanobody, even in 2% SDS, 4 M urea or 1.5 M GdmCl, and are eluted by free BC2 peptide (about 60% at 0.1 mM, 80% at 1 mM).",
           "value": {
             "matrix": "BC2-Nb covalently coupled to a solid support",
             "elution": "competitive elution with free BC2 peptide (PDRKAAVSHWQQ), 0.1\u20131 mM",
@@ -7645,9 +7125,9 @@
           "source": {
             "pmid": "26791954",
             "doi": "10.1038/srep19211",
-            "quote": "Notably, competitive elution was highly efficient as ~60% and ~80% of GFPBC2T were detected in elution fractions after addition of 0.1 mM and 1 mM BC2 peptide, respectively",
+            "quote": "We observed that the BC2 nanotrap efficiently precipitates its antigen in the presence of 2% SDS, 4 M Urea or up to 1.5 M GdmCl (Fig. 3b). ... competitive elution was highly efficient as ~60% and ~80% of GFPBC2T were detected in elution fractions after addition of 0.1 mM and 1 mM BC2 peptide, respectively",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "results"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7666,21 +7146,21 @@
         {
           "id": "placement",
           "type": "placement",
-          "label": "The BC2 tag is recognized equally well at the N- or C-terminus of a fusion protein; N-terminal placement can be susceptible to partial proteolytic removal during lysis.",
+          "label": "The BC2 nanobody recognizes the tag equally well at the N- or C-terminus; an extra band seen with N-terminally tagged GFP suggests that the tag may be cleaved off during lysis.",
           "value": {
             "positions_tested": [
               "N-terminal",
               "C-terminal"
             ],
-            "position_dependence": "none for recognition; both work",
-            "caveat": "N-terminal tag can be partially proteolyzed on cell lysis"
+            "position_dependence": "none for recognition",
+            "caveat": "N-terminal tag might be removed by proteolysis on lysis (one protein, GFP)"
           },
           "source": {
             "pmid": "26791954",
             "doi": "10.1038/srep19211",
-            "quote": "For N-terminally BC2-tagged GFP we observed an additional band in the non-bound fraction. This indicates that the BC2 tag might be proteolytically removed upon cellular lysis",
+            "quote": "Positional cloning revealed that the N- or the C-terminally localized BC2 tag is equally well recognized by the BC2 nanotrap. For N-terminally BC2-tagged GFP we observed an additional band in the non-bound fraction. This indicates that the BC2 tag might be proteolytically removed upon cellular lysis",
             "quote_source": "primary",
-            "section": "Discussion"
+            "section": "discussion"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7711,9 +7191,9 @@
           "source": {
             "pmid": "26791954",
             "doi": "10.1038/srep19211",
-            "quote": "In addition to its capacity to precipitate BC2-tagged proteins, the fluorescently modified BC2-Nb directly detects BC2-tagged proteins in Western blots without the need of a secondary antibody.",
+            "quote": "the fluorescently labeled nanobody visualizes subcellular structures in different cellular compartments. ... the fluorescently modified BC2-Nb directly detects BC2-tagged proteins in Western blots without the need of a secondary antibody.",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "abstract; discussion"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7730,56 +7210,23 @@
           "source_read": "full_text"
         },
         {
-          "id": "post_translational",
-          "type": "post_translational",
-          "label": "Because BC2T derives from beta-catenin, phosphorylation of Ser23 (position 8 of the tag, S8) by the canonical destruction complex disfavors BC2-Nb binding; the nanobody preferentially recognizes the non-/hypo-phosphorylated form.",
-          "value": {
-            "modification": "phosphorylation of Ser23 (S8 of BC2T)",
-            "consequence": "reduced BC2-Nb binding; preference for non-phosphorylated peptide",
-            "relevance": "matters mainly when tagging endogenous beta-catenin; the S8 hydroxyl is one of the four specificity-determining contacts"
-          },
-          "source": {
-            "pmid": "25595278",
-            "doi": "10.1074/mcp.M114.044016",
-            "quote": "the chromobody signal allowed us to trace the accumulation of diffusible, hypo-phosphorylated \u03b2-catenin",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "phosphorylation is a failure mode of the tag",
-          "last_checked": "2026-12-22",
-          "superseded_by": "post_translational__v2",
-          "comment": "superseded by post_translational__v2: Shown with a synthetic peptide, not with a tagged protein.",
-          "source_read": "full_text"
-        },
-        {
           "id": "application_dstorm",
           "type": "application",
-          "label": "A bivalent BC2-Nb (bivBC2-Nb) enables dense, low-linkage-error fluorophore labeling of BC2-tagged targets for dSTORM super-resolution imaging in mammalian and yeast cells, including endogenous, CRISPR-tagged loci.",
+          "label": "A bivalent BC2 nanobody labels BC2-tagged proteins densely enough for dSTORM super-resolution imaging in mammalian and yeast cells, including endogenous proteins tagged at their own locus.",
           "value": {
             "application": "dSTORM super-resolution microscopy",
             "reagent": "bivalent BC2-Nb (bivBC2-Nb)",
             "hosts": [
               "mammalian cells",
               "yeast (S. pombe)"
-            ],
-            "feature": "minimal linkage error; demonstrated on endogenous CRISPR-tagged proteins"
+            ]
           },
           "source": {
             "pmid": "29500346",
             "doi": "10.1038/s41467-018-03191-2",
-            "quote": "bivBC2-Nb staining results in a close-grained fluorophore labeling with minimal linkage errors.",
+            "quote": "BC2-tagging of ectopically introduced or endogenous proteins does not interfere with the examined structures and bivBC2-Nb staining results in a close-grained fluorophore labeling with minimal linkage errors. This allowed us to perform high-quality dSTORM imaging of various targets in mammalian and yeast cells.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7798,7 +7245,7 @@
         {
           "id": "sequence_variant_44d",
           "type": "affinity_matrix",
-          "label": "Engineering the BC2 nanobody (not the tag) \u2014 e.g. the 44D variant \u2014 lowers affinity for BC2T ~100-fold (Kd ~1.4\u00d710\u207b\u2077 M), allowing one-step immunoaffinity purification of BC2T-tagged proteins with product recovery up to ~94\u201395% under mild elution.",
+          "label": "A resin with 44D, a BC2 nanobody mutant with about 100-fold lower affinity, gave 94% recovery of BC2-tagged eGFP at pH 3.5, against at best 84% (at pH 2) with the original.",
           "value": {
             "engineered_element": "BC2-Nb (binder), variant 44D",
             "Kd_44D": "~1.4e-7 M (vs ~1.4e-9 M wild type)",
@@ -7808,9 +7255,9 @@
           "source": {
             "pmid": "35780707",
             "doi": "10.1016/j.chroma.2022.463274",
-            "quote": "Protein recovery reached 94% at pH 3.5 for 44D-based resin, while the resin based on original BC2-Nb could only achieve its highest recovery of 84% at pH 2.",
+            "quote": "The site-directed mutation led to the equilibrium dissociation constant (KD) of BC2-Nb changing from 1.4 \u00d7 10-9 M to 1.4 \u00d7 10-7 M (44D). ... Protein recovery reached 94% at pH 3.5 for 44D-based resin, while the resin based on original BC2-Nb could only achieve its highest recovery of 84% at pH 2.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7839,9 +7286,9 @@
           "source": {
             "pmid": "26791954",
             "doi": "10.1038/srep19211",
-            "quote": "One of these, referred to as BC2-Nb, recognizes a short linear epitope corresponding to residues 16\u201327 of \u03b2-catenin.",
+            "quote": "recognizes a short linear epitope corresponding to residues 16\u201327 of \u03b2-catenin.",
             "quote_source": "primary",
-            "section": "Introduction"
+            "section": "introduction"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -7855,38 +7302,6 @@
           "usefulness": "low",
           "usefulness_rationale": "provenance",
           "last_checked": "2026-12-22",
-          "source_read": "full_text"
-        },
-        {
-          "id": "post_translational__v2",
-          "type": "post_translational",
-          "label": "Phosphorylation of the serine at position 8 of the tag (Ser23 of beta-catenin, a described GSK3-beta target) completely abolishes binding of the BC2 nanobody.",
-          "value": {
-            "modification": "phosphorylation of Ser23 (S8 of BC2T)",
-            "kinase": "GSK3-beta",
-            "consequence": "no BC2-Nb binding",
-            "evidence": "peptide binding assay, Fig. 3C"
-          },
-          "source": {
-            "pmid": "25595278",
-            "doi": "10.1074/mcp.M114.044016",
-            "quote": "This modification completely abolishes binding of BC2 suggesting that this nanobody recognizes \u03b2-catenin only when Ser23 is not phosphorylated",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": "post_translational",
-          "usefulness": "high",
-          "usefulness_rationale": "phosphorylation is a failure mode of the tag",
-          "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "full_text"
         }
       ]
@@ -9286,7 +8701,8 @@
           "source": {
             "pmid": "8159161",
             "quote": "Aspergillus terreus produces a unique enzyme, blasticidin S deaminase, which catalyzes the deamination of blasticidin S (BS), and in consequence confers high resistance to the antibiotic.",
-            "quote_source": "primary"
+            "quote_source": "primary",
+            "section": "abstract"
           },
           "provenance": {
             "method": "transcribed-from-doc",
@@ -9848,58 +9264,20 @@
       "sequence_source": "GenBank JQ994232 (expression vector pPyCAG_BstXI_IB) 724..2447, identical over 1724 bp, the oldest exact deposit; also identical to KX529075 (cloning vector pAxCALRL) 4..1727, which annotates the CMV enhancer and chicken beta-actin segments.",
       "functional_claims": [
         {
-          "id": "strength_ubiquitous",
-          "type": "strength",
-          "label": "pCAGGS's promoter is a ubiquitously strong promoter based on the chicken beta-actin promoter; its vector selected L-cell and CHO transfectants producing IL-2 at levels comparable with gene amplification.",
-          "value": {
-            "class": "strong, ubiquitous",
-            "hosts": [
-              "mouse L cells",
-              "CHO cells"
-            ]
-          },
-          "source": {
-            "pmid": "1660837",
-            "doi": "10.1016/0378-1119(91)90434-d",
-            "quote": "The vector is composed of a ubiquitously strong promoter based on the beta-actin promoter",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "last_checked": "2026-12-22",
-          "usefulness": "medium",
-          "usefulness_rationale": "strong and ubiquitous is a selection criterion, but no number is given",
-          "superseded_by": "strength_ubiquitous__v2",
-          "comment": "superseded by strength_ubiquitous__v2: IL-2 yield reflects selection of transfectants with more than 300 vector copies, so it is not a measure of promoter strength.",
-          "source_read": "abstract"
-        },
-        {
           "id": "ag_promoter_globin_acceptor",
           "type": "mechanism",
-          "label": "Replacing the 3' splice sequence of the 1.3 kb chicken beta-actin promoter region (5' flank to exon 2) with the rabbit beta-globin one raised expression about 2.5-fold; this hybrid is the AG promoter. The beta-actin region before the replacement was already stronger than the SV40 early promoter and the RSV LTR in mouse L cells.",
+          "label": "Replacing the 3' splice sequence of the chicken beta-actin promoter with that of rabbit beta-globin raised beta-galactosidase synthesis about 2.5-fold; the hybrid is called the AG promoter.",
           "value": {
-            "construct": "AG promoter (chicken beta-actin 5' region + rabbit beta-globin 3' splice sequence)",
+            "construct": "AG promoter (chicken beta-actin promoter + rabbit beta-globin 3' splice sequence)",
             "fold_gain_from_globin_acceptor": "~2.5",
-            "compared_with": [
-              "SV40 early promoter",
-              "RSV LTR"
-            ],
-            "assay": "transient lacZ expression, mouse L cells"
+            "assay": "beta-galactosidase synthesis"
           },
           "source": {
             "pmid": "2551778",
             "doi": "10.1016/0378-1119(89)90209-6",
-            "quote": "replacement of the 3' splice sequence in this promoter by that derived from the rabbit beta-globin gene resulted in a approximately 2.5-fold enhancement in the synthesis of beta-galactosidase (beta Gal).",
+            "quote": "replacement of the 3' splice sequence in this promoter by that derived from the rabbit beta-globin gene resulted in a approximately 2.5-fold enhancement in the synthesis of beta-galactosidase (beta Gal). ... this hybrid promoter, which we designate the AG promoter",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -9907,8 +9285,8 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "high",
-          "analysis_status": "pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "last_checked": "2026-12-22",
           "usefulness": "medium",
@@ -9918,7 +9296,7 @@
         {
           "id": "ubiquitous_transgenic",
           "type": "host_range",
-          "label": "A chicken beta-actin promoter/CMV enhancer transgene drives EGFP in all mouse tissues except erythrocytes and hair.",
+          "label": "In transgenic mice with EGFP under a chicken beta-actin promoter and CMV enhancer, all tissues except erythrocytes and hair were green.",
           "value": {
             "host": "transgenic mouse",
             "pattern": "all tissues except erythrocytes and hair"
@@ -9926,9 +9304,9 @@
           "source": {
             "pmid": "9175875",
             "doi": "10.1016/s0014-5793(97)00313-x",
-            "quote": "All of the tissues from these transgenic lines, with the exception of erythrocytes and hair, were green under excitation light.",
+            "quote": "We produced transgenic mouse lines with an 'enhanced' GFP (EGFP) cDNA under the control of a chicken beta-actin promoter and cytomegalovirus enhancer. All of the tissues from these transgenic lines, with the exception of erythrocytes and hair, were green under excitation light.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -9945,55 +9323,25 @@
           "source_read": "abstract"
         },
         {
-          "id": "composition",
-          "type": "origin",
-          "label": "The CAG promoter of pCAGGS is the AG promoter (chicken beta-actin promoter with the chicken beta-actin/rabbit beta-globin chimeric intron) preceded by the human cytomegalovirus immediate-early enhancer.",
-          "value": {
-            "components": [
-              "CMV immediate-early enhancer",
-              "chicken beta-actin promoter and exon 1",
-              "chicken beta-actin/rabbit beta-globin chimeric intron",
-              "rabbit beta-globin exon 3 (5' part)"
-            ]
-          },
-          "source": {
-            "pmid": "1660837",
-            "doi": "10.1016/0378-1119(91)90434-d",
-            "quote": "a ubiquitously strong promoter based on the beta-actin promoter",
-            "quote_source": "primary",
-            "section": "Abstract (full text needed for the construction)"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-engine"
-          },
-          "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": null,
-          "last_checked": "2026-12-03",
-          "comment": "The abstract names only a beta-actin-based promoter; the CMV enhancer fusion is described in the full text, which is not openly accessible (requested in sourcing/REQUESTS.md). The segment identities are checked here by alignment to K03104, X00182 and V00882.",
-          "usefulness": "medium",
-          "usefulness_rationale": "Defines the composite (enhancer + promoter + chimeric intron), which explains the part boundaries and its relation to the CMV and CBA parts."
-        },
-        {
           "id": "strength_ubiquitous__v2",
           "type": "strength",
-          "label": "The CAG-type promoter is described as a ubiquitously strong promoter based on the beta-actin promoter; with high-G418 selection for vector copy number, it gave stable IL-2 production in mouse L cells and CHO cells.",
+          "label": "In lentiviral vectors tested in eight mammalian cell types, the CAG promoter was consistently strong, like EF1A; the CMV promoter varied most between cell types.",
           "value": {
-            "class": "strong, ubiquitous",
-            "hosts": [
-              "mouse L cells",
-              "CHO cells"
+            "class": "strong",
+            "tested_in": "eight mammalian cell types",
+            "compared_with": [
+              "SV40",
+              "CMV",
+              "UBC",
+              "EF1A",
+              "PGK"
             ]
           },
           "source": {
-            "pmid": "1660837",
-            "doi": "10.1016/0378-1119(91)90434-d",
-            "quote": "The vector is composed of a ubiquitously strong promoter based on the beta-actin promoter",
+            "pmid": "20485554",
+            "quote": "By contrast, EF1A and CAGG promoters are consistent strong in all the cell types, with EF1A being slightly stronger in some cell types and slightly weaker in others. ... While there is cell type to cell type variability for all the promoters, CMV promoter is the most variable ... Eight mammalian cell types and two Drosophila cell types were used in the analysis.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "results; figure legend"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -10001,14 +9349,13 @@
             "agent": "annotate-part-engine"
           },
           "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "strength_ubiquitous",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "last_checked": "2026-12-22",
           "usefulness": "medium",
           "usefulness_rationale": "strong and ubiquitous is a selection criterion, but no number is given",
-          "superseded_by": null,
-          "source_read": "abstract"
+          "source_read": "full_text"
         }
       ]
     },
@@ -41912,7 +41259,7 @@
         "pE194 origin of replication"
       ],
       "collections": [],
-      "description": "pE194 dso: the double-strand (plus) origin region of the Staphylococcus aureus plasmid pE194 (66 bp), where the initiator RepF starts rolling-circle replication. It holds the nick site. Its ends are provisional: the shortest segments shown to work as an origin are longer (about 250 bp). It lies upstream of the cop and repF genes and is carried by pE194-based shuttle vectors for Gram-positive bacteria.",
+      "description": "pE194 dso: the double-strand (plus) origin region of the Staphylococcus aureus plasmid pE194 (66 bp), where the initiator RepF starts rolling-circle replication. It holds the nick site. Its ends are provisional: the segments shown to work as an origin are longer (265 bp in one study). It lies upstream of the cop and repF genes and is carried by pE194-based shuttle vectors for Gram-positive bacteria.",
       "length": 66,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -41987,7 +41334,7 @@
             "pmid": "2198265",
             "quote": "to demonstrate that pE194 replicates by a rolling-circle mechanism; the initiation nick site was localized to an 8-base-pair sequence",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -41999,23 +41346,24 @@
           "cross_checked": true,
           "supersedes": null,
           "last_checked": "2026-12-22",
-          "source_read": "full_text",
+          "source_read": "abstract",
           "usefulness": "medium"
         },
         {
           "id": "requires_repf",
           "type": "mechanism",
-          "label": "The origin works on a plasmid without repF when RepF is supplied in trans.",
+          "label": "The pE194 origin, mapped to a 265 bp interval, can direct replication of another plasmid when RepF is supplied in trans.",
           "value": {
             "requires": "RepF",
-            "in_trans": true
+            "in_trans": true,
+            "origin_interval_bp": 265
           },
           "ontology": {},
           "source": {
             "pmid": "2496117",
-            "quote": "Replication was dependent upon RepF protein supplied in trans.",
+            "quote": "The pE194 replication origin was localized to a 265-base-pair interval by analyzing the ability of purified pE194 restriction fragments to direct replication of heterologous plasmids. Replication was dependent upon RepF protein supplied in trans.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -42027,7 +41375,7 @@
           "cross_checked": true,
           "supersedes": null,
           "last_checked": "2026-12-22",
-          "source_read": "full_text",
+          "source_read": "abstract",
           "usefulness": "high"
         }
       ]
@@ -42193,7 +41541,7 @@
         "RepF (pE194ts)"
       ],
       "collections": [],
-      "description": "RepF of pE194ts, a mutant of the Staphylococcus aureus plasmid pE194 that cannot replicate above 37 \u00b0C, whereas pE194 replicates up to about 43 \u00b0C (199 aa). It is the pE194 replication initiator with one residue changed, G58D. Many temperature-sensitive shuttle and delivery vectors for Gram-positive bacteria carry it, such as pBursa.",
+      "description": "RepF of pE194ts, a mutant of the Staphylococcus aureus plasmid pE194 whose replication is temperature-sensitive (199 aa). It is the pE194 replication initiator with one residue changed, G58D. Many temperature-sensitive shuttle and delivery vectors for Gram-positive bacteria carry it, such as pBursa.",
       "length": 199,
       "protein_length_aa": 199,
       "regulated_by": [],
@@ -42246,16 +41594,19 @@
         {
           "id": "permissive_temperature",
           "type": "conditions",
-          "label": "pE194ts, the plasmid that carries this RepF, does not replicate above 37 \u00b0C; pE194 replicates up to about 43 \u00b0C.",
+          "label": "The pE194ts replicon of the shuttle vector pBT2 is stably inherited in staphylococci at 30 \u00b0C but not at about 42 \u00b0C.",
           "value": {
-            "max_temperature_c": 37
+            "permissive_temperature_c": 30,
+            "non_permissive_temperature_c": 42,
+            "plasmid": "pBT2 (pE194ts replicon)",
+            "host": "staphylococci"
           },
           "ontology": {},
           "source": {
-            "pmid": "2443486",
-            "quote": "Wild-type pE194 cannot replicate above about 43\u00b0C. However, pE194ts cannot replicate above 37\u00b0C.",
+            "pmid": "23378573",
+            "quote": "The pBT2 vector backbone, which carries a cat gene and the temperature sensitive pE194ts replicon, permits stable inheritance in staphylococci at 30 \u00b0C. Chromosomal integration of pBT2-derived knockout plasmids is expedited by a thermal upshift to temperatures of about 42 \u00b0C, which are non-permissive for pBT2.",
             "quote_source": "primary",
-            "section": "Results"
+            "section": "Plasmids: allelic replacement"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -42469,7 +41820,7 @@
       "collections": [
         "phage-att-sites"
       ],
-      "description": "Bacteriophage phi80 attP attachment site; 480 bp, source-verified 100% to AY048738.1. Recombination substrate for the phi80 tyrosine integrase.",
+      "description": "Bacteriophage phi80 attP attachment site; 480 bp, the site at which the phi80 integrase inserts the phage into the E. coli chromosome.",
       "length": 480,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -42637,24 +41988,23 @@
         2
       ],
       "sourced": true,
-      "sequence_source": "AY048738.1 (CRIM plasmid pAH162, Haldimann & Wanner 2001), complement(361..840), 100% over 480 bp",
+      "sequence_source": "AY048738.1 (CRIM plasmid pAH162, Haldimann & Wanner 2001), complement(358..837), 100% over 480 bp",
       "functional_claims": [
         {
           "id": "mechanism",
           "type": "mechanism",
-          "label": "Recombination substrate for phi80 integrase acting with E. coli IHF",
+          "label": "The E. coli host factor IHF binds phi80 attP on one side of the common core, at a site analogous to the H2 site of lambda attP.",
           "value": {
-            "mechanism": "phi80 attP is the phage attachment site recombined by the phi80 tyrosine integrase (Int) together with the host integration host factor (IHF). Int and IHF assemble on the attP arms (Int arm-type sites and a single IHF site in the P arm, analogous to lambda H2) to bring the 17 bp common core into the recombinogenic intasome; site-specific strand exchange across the core integrates phi80 (or an attP-bearing plasmid) into the cognate chromosomal attB site.",
-            "recombinase": "phi80 integrase (Int), tyrosine recombinase family",
-            "host_factor": "E. coli IHF"
+            "host_factor": "E. coli IHF",
+            "binding_site": "one side of the common core, analogous to lambda H2"
           },
           "ontology": {},
           "source": {
             "pmid": "2984205",
             "doi": "10.1074/jbc.260.7.4468",
-            "quote": "IHF binds to a site to the left of the common core in the phi 80 and P22 phage att sites (attP) and to a site to the right of the core in P22 attP and attB (the bacterial att site).",
+            "quote": "IHF binds to a site to the left of the common core in the phi 80 and P22 phage att sites (attP) ... An IHF site analogous to lambda H2 is present in both phi 80 and P22 attP",
             "quote_source": "primary",
-            "section": "Title/Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -42662,8 +42012,8 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "recombinase and host factor",
@@ -42672,57 +42022,21 @@
           "source_read": "abstract"
         },
         {
-          "id": "sequence_feature",
-          "type": "sequence_feature",
-          "label": "17 bp common core ACACTTTCTTAAATTGT shared with attB",
-          "value": {
-            "element": "common core / crossover region",
-            "length_bp": 17,
-            "core_sequence_minus_strand": "ACACTTTCTTAAATTGT",
-            "shared_with": "phi80_attB",
-            "note": "Identical 17 bp segment in attP and attB; strand exchange occurs within it."
-          },
-          "ontology": {},
-          "source": {
-            "pmid": "23042999",
-            "doi": "10.1128/JB.01353-12",
-            "quote": "phi80 17 bp core sequence ACACTTTCTTAAATTGT at phi80 genome position 24623-24639.",
-            "quote_source": "catalog-doc",
-            "section": "Abstract/Genome annotation"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-workflow"
-          },
-          "confidence": "low",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "the core is where strand exchange occurs",
-          "last_checked": "2026-12-22",
-          "superseded_by": "sequence_feature__v2",
-          "comment": "superseded by sequence_feature__v2: The core looks shifted by 3 bp; corrected from the two part sequences, not from the paper, whose full text I could not open. Leong et al. 1985 (PMID 2984205, in the part references) is the source to check.",
-          "source_read": "abstract"
-        },
-        {
           "id": "host_range",
           "type": "host_range",
-          "label": "Functions for site-specific integration in E. coli",
+          "label": "An attP phi80 plasmid (pAH162 derivative) was integrated by phi80 integrase at a phi80 attB site in the E. coli chromosome.",
           "value": {
             "hosts": [
               "Escherichia coli"
             ],
-            "context": "Validated as an integration site for phi80 Int-mediated chromosomal integration in E. coli, both natively (phi80 prophage) and as the attP element of conditional-replication integration (CRIM) plasmids and one-step cloning-and-integration vectors."
+            "context": "pAH162 derivative, phi80 Int supplied by the helper plasmid pAH123"
           },
           "ontology": {},
           "source": {
-            "pmid": "11591683",
-            "doi": "10.1128/JB.183.21.6384-6393.2001",
-            "quote": "Plasmids carrying a longer att \u03c680 site (such as pAH153 and pAH162) integrated efficiently",
+            "pmid": "30993221",
+            "quote": "The CRIM helper plasmid pAH123 containing the thermoinducible \u03c680-Int gene was used to provide \u03c680-mediated integration (Haldimann and Wanner, 2001). ... The plasmid pAH162 \u03bbattL-TcR-\u03bbattR-2Ter-bcd was integrated by the \u03c680-Int system into MG1655 \u03c680-attB trs5-7 \u0394\u03c680-attBnative using the TcR marker for selection",
             "quote_source": "primary",
-            "section": "Title/Abstract"
+            "section": "Materials and methods 2.6.2"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -42737,40 +42051,6 @@
           "usefulness_rationale": "shows this long form is the one that works",
           "last_checked": "2026-12-22",
           "source_read": "full_text"
-        },
-        {
-          "id": "application",
-          "type": "application",
-          "label": "Standalone attP for single-copy chromosomal integration",
-          "value": {
-            "application": "Deployed as a standalone attP element to direct single-copy integration of a plasmid into the E. coli chromosome at the phi80 attB locus, using a supplied phi80 Int (e.g. CRIM helper plasmids and one-step clonetegration vectors).",
-            "independent_contexts": [
-              "Haldimann & Wanner 2001 CRIM (pAH162)",
-              "St-Pierre et al. 2013 clonetegration"
-            ]
-          },
-          "ontology": {},
-          "source": {
-            "pmid": "24050148",
-            "doi": "10.1021/sb400021j",
-            "quote": "We describe \"clonetegration\", a method for integrating DNA into prokaryotic chromosomes that approaches the simplicity of cloning DNA within extrachromosomal vectors.",
-            "quote_source": "primary",
-            "section": "Title/Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-workflow"
-          },
-          "confidence": "low",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "medium",
-          "usefulness_rationale": "names a use of the part",
-          "last_checked": "2026-12-22",
-          "comment": "phi80 attP is not named in the abstract.",
-          "source_read": "abstract"
         },
         {
           "id": "sequence_feature__v2",
@@ -42788,7 +42068,7 @@
             "doi": "10.1074/jbc.260.7.4468",
             "quote": "The sizes of the homologous core regions of the att sites vary greatly: P22 has a 46-base pair core, while phi 80 and lambda have 17- and 15-base pair cores, respectively.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -42796,13 +42076,12 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "low",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "sequence_feature",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "the core is where strand exchange occurs",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "comment": "The abstract gives the length of the core; its bases are the 17 bp shared by the phi80 attP and attB sequences of the catalog.",
           "source_read": "abstract"
         }
@@ -43132,21 +42411,20 @@
         {
           "id": "mechanism",
           "type": "recognition_specificity",
-          "label": "phiC31 attP is the integrase target recognized by the phiC31 large serine integrase, which recombines attP x attB to integrate DNA unidirectionally with no required host accessory factors.",
+          "label": "In vitro, phiC31 integrase alone recombines attP with attB; it does not recombine attL with attR.",
           "value": {
             "recombinase": "phiC31 integrase",
-            "recombinase_family": "large serine integrase (resolvase/invertase family)",
+            "recombinase_family": "resolvase/invertase family",
             "reaction": "attP x attB -> attL + attR",
-            "directionality": "unidirectional (excision requires a recombination directionality factor)",
-            "host_factors_required": "none"
+            "host_factors_required": "none in vitro"
           },
           "ontology": {},
           "source": {
             "pmid": "9576912",
             "doi": "10.1073/pnas.95.10.5505",
-            "quote": "Furthermore, for recombination between attP and attB, the enzyme does not require any accessory proteins or supercoiled substrates.",
+            "quote": "In the in vitro assay only buffer, purified integrase, and DNAs encoding attP and attB were required. ... No recombination was observed between attB/attB, attP/attP, attL/R, or any combination of attB or attP with attL or attR",
             "quote_source": "primary",
-            "section": "in vitro integration with purified integrase"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -43160,26 +42438,24 @@
           "usefulness": "high",
           "usefulness_rationale": "host independence and one-way reaction",
           "last_checked": "2026-12-22",
-          "source_read": "full_text"
+          "source_read": "abstract"
         },
         {
           "id": "minimal_site",
           "type": "sequence_feature",
-          "label": "The minimal fully active phiC31 attP is 39 bp (attP39B), and the minimal attB is 34 bp, defined by truncation in an intramolecular integration assay in E. coli.",
+          "label": "The minimal phiC31 attP is 39 bp and the minimal attB 34 bp, as defined in a plasmid assay of intramolecular integration.",
           "value": {
             "minimal_attP_bp": 39,
             "minimal_attB_bp": 34,
-            "assay": "intramolecular integration in E. coli (lacZ excision)",
-            "activity_of_attP39B_pct": 100.0,
-            "activity_of_attP38_pct": 73.4
+            "assay": "intramolecular integration, plasmid assay"
           },
           "ontology": {},
           "source": {
             "pmid": "10801973",
             "doi": "10.1073/pnas.090527097",
-            "quote": "This assay system was also used to define the minimal sizes of attB and attP at 34 bp and 39 bp, respectively.",
+            "quote": "A plasmid assay system was constructed that measured intramolecular integration of attP into attB. ... This assay system was also used to define the minimal sizes of attB and attP at 34 bp and 39 bp, respectively.",
             "quote_source": "primary",
-            "section": "Results, Determination of Minimal Sizes of attB and attP; Fig. 3"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -43187,47 +42463,13 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "sets the shortest usable site",
           "last_checked": "2026-12-22",
           "comment": "The activities (100% and 73.4%), the name attP39B and the asserted quote need the full text.",
-          "source_read": "abstract"
-        },
-        {
-          "id": "host_range",
-          "type": "host_range",
-          "label": "phiC31 integrase plus this attP function across a broad host range, including efficient site-specific integration in mammalian (human) cells.",
-          "value": {
-            "native_host": "Streptomyces (phiC31 is a Streptomyces temperate phage)",
-            "demonstrated_hosts": [
-              "mammalian/human cells",
-              "heterologous bacterial chromosomal landing pads"
-            ]
-          },
-          "ontology": {},
-          "source": {
-            "pmid": "10801973",
-            "doi": "10.1073/pnas.090527097",
-            "quote": "A phage integrase directs efficient site-specific integration in human cells",
-            "quote_source": "primary"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "annotate-part-workflow"
-          },
-          "confidence": "high",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "says where the site works",
-          "last_checked": "2026-12-22",
-          "superseded_by": "host_range__v2",
-          "comment": "superseded by host_range__v2: Chromosomal landing pads in other bacteria are not covered.",
           "source_read": "abstract"
         },
         {
@@ -43245,8 +42487,9 @@
           "source": {
             "pmid": "10801973",
             "doi": "10.1073/pnas.090527097",
-            "quote": "in the presence of the phiC31 integrase, precise unidirectional integration occurs with an efficiency of 100% in Escherichia coli and >50% in human cells.",
-            "quote_source": "primary"
+            "quote": "A plasmid assay system was constructed that measured intramolecular integration of attP into attB. This assay was used to demonstrate that in the presence of the phiC31 integrase, precise unidirectional integration occurs with an efficiency of 100% in Escherichia coli and >50% in human cells.",
+            "quote_source": "primary",
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -43254,13 +42497,12 @@
             "agent": "annotate-part-workflow"
           },
           "confidence": "high",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "host_range",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "says where the site works",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "abstract"
         }
       ]
@@ -46660,16 +45902,18 @@
         {
           "id": "copy_number",
           "type": "copy_number",
-          "label": "Low-copy origin; RepA/iteron-controlled replication.",
+          "label": "The pSC101 origin is low-copy: with wild-type RepA, replication is limited to roughly 5 copies per cell.",
           "value": {
             "copy_number": "low",
+            "copies_per_cell": 5,
             "control": "RepA / iterons"
           },
           "ontology": {},
           "source": {
-            "pmid": "8376344",
-            "quote": "The minimal replication origin (ori) of the plasmid pSC101 was defined as an about 220-bp region under the condition that the Rep (or RepA) protein, a plasmid-encoded initiator protein, was supplied in trans.",
-            "quote_source": "primary"
+            "pmid": "29371642",
+            "quote": "This \u201chandcuffing\u201d process acts as an effective negative control to limit replication of pSC101 to roughly ~5 copies/cell. ... pSC101 is a narrow host range, low-copy plasmid commonly used for genetically manipulating Escherichia coli.",
+            "quote_source": "primary",
+            "section": "introduction; abstract"
           },
           "provenance": {
             "method": "transcribed-from-doc",
@@ -46677,14 +45921,14 @@
             "agent": "ai-assistant"
           },
           "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "copy number is what a replicon is chosen by",
           "last_checked": "2026-12-22",
           "comment": "Low copy is not stated in the text I could read, and no number is given. The SmaI/BglII replacement of bases 32-43 is not tested.",
-          "source_read": "abstract"
+          "source_read": "full_text"
         }
       ]
     },
@@ -46832,16 +46076,18 @@
         {
           "id": "copy_number",
           "type": "copy_number",
-          "label": "Low-copy origin; RepA/iteron-controlled replication.",
+          "label": "The pSC101 origin is low-copy: with wild-type RepA, replication is limited to roughly 5 copies per cell.",
           "value": {
             "copy_number": "low",
+            "copies_per_cell": 5,
             "control": "RepA / iterons"
           },
           "ontology": {},
           "source": {
-            "pmid": "8376344",
-            "quote": "The minimal replication origin (ori) of the plasmid pSC101 was defined as an about 220-bp region under the condition that the Rep (or RepA) protein, a plasmid-encoded initiator protein, was supplied in trans.",
-            "quote_source": "primary"
+            "pmid": "29371642",
+            "quote": "This \u201chandcuffing\u201d process acts as an effective negative control to limit replication of pSC101 to roughly ~5 copies/cell. ... pSC101 is a narrow host range, low-copy plasmid commonly used for genetically manipulating Escherichia coli.",
+            "quote_source": "primary",
+            "section": "introduction; abstract"
           },
           "provenance": {
             "method": "transcribed-from-doc",
@@ -46849,14 +46095,14 @@
             "agent": "ai-assistant"
           },
           "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "copy number is what a replicon is chosen by",
           "last_checked": "2026-12-22",
           "comment": "Low copy is not stated in the text I could read, and no number is given. The two-base BioBrick change is not tested.",
-          "source_read": "abstract"
+          "source_read": "full_text"
         }
       ]
     },
@@ -47013,7 +46259,8 @@
           "source": {
             "pmid": "31297101",
             "quote": "the two pMV158-family RC replicons (pMV158 and pSH71) most often employed for the construction of promiscuous fluorescent labeling vectors (Figure 1) are functional not only in virtually all LAB tested but also in E. coli",
-            "quote_source": "primary"
+            "quote_source": "primary",
+            "section": "introduction"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -47029,49 +46276,20 @@
           "usefulness": "high"
         },
         {
-          "id": "requires_repa",
-          "type": "mechanism",
-          "label": "Replication needs RepA, which acts in trans (shown for pWV01).",
-          "value": {
-            "requires": "RepA",
-            "in_trans": true
-          },
-          "ontology": {},
-          "source": {
-            "pmid": "1840693",
-            "quote": "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication.",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "ai-assistant"
-          },
-          "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
-          "supersedes": null,
-          "last_checked": "2026-12-22",
-          "source_read": "abstract",
-          "usefulness": "high"
-        },
-        {
           "id": "copy_number",
           "type": "copy_number",
-          "label": "pGK12, a vector with the closely related pWV01 replicon, has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis.",
+          "label": "The copy number of the parental plasmid pSH71 was estimated at 200 per cell in lactic acid bacteria.",
           "value": {
-            "plasmid": "pGK12 (pWV01 replicon)",
-            "e_coli": 60,
-            "b_subtilis": 5,
-            "l_lactis": 3
+            "plasmid": "pSH71",
+            "copies_per_cell": 200,
+            "host": "lactic acid bacteria"
           },
           "ontology": {},
           "source": {
-            "pmid": "6095756",
-            "quote": "It was stably maintained in B. subtilis at a copy number of approximately 5. pGK12 also transformed Escherichia coli competent cells to Cmr and Emr. The copy number in E. coli was about 60. Moreover, pGK12 transformed protoplasts of Streptococcus lactis. In this host both resistance genes are expressed. pGK12 is stably maintained in S. lactis at a copy number of 3.",
+            "pmid": "33573129",
+            "quote": "The PCN for the parental pSH71 was estimated as 200 copies per LAB cell [96].",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "pSH71-Based Origin of Replication"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -47083,7 +46301,7 @@
           "cross_checked": true,
           "supersedes": null,
           "last_checked": "2026-12-22",
-          "source_read": "abstract",
+          "source_read": "full_text",
           "usefulness": "high"
         }
       ]
@@ -47496,7 +46714,7 @@
             "pmid": "6956881",
             "quote": "The origin was located to within 168 base pairs by two methods",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -47508,7 +46726,7 @@
           "cross_checked": true,
           "supersedes": null,
           "last_checked": "2026-12-22",
-          "source_read": "full_text",
+          "source_read": "abstract",
           "usefulness": "medium"
         },
         {
@@ -47524,7 +46742,7 @@
             "pmid": "2926812",
             "quote": "Deletion analysis showed that a sequence of about 70 base-pairs is required for full ori function, including the ability to compete with a co-resident wild-type origin for the trans-acting RepC protein. A shorter sequence of 43 base-pairs is sufficient for origin function in the absence of competition.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -47550,9 +46768,9 @@
           "ontology": {},
           "source": {
             "pmid": "6657777",
-            "quote": "The plasmid has a copy number of about 20 per cell, and belongs to the incompatibility group inc3.",
+            "quote": "pT181 is a naturally occurring Staphylococcus aureus plasmid, encoding inducible resistance to tetracycline. The plasmid has a copy number of about 20 per cell, and belongs to the incompatibility group inc3.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -47578,9 +46796,9 @@
           "ontology": {},
           "source": {
             "pmid": "1693440",
-            "quote": "Inc3B incompatibility is expressed by the leading strand replication origin and is due to competition for RepC.",
+            "quote": "Plasmid pT181 is a small multicopy plasmid from Staphylococcus aureus that belongs to incompatibility group 3 and expresses two distinct types of incompatibility, Inc3A and Inc3B. ... Inc3B incompatibility is expressed by the leading strand replication origin and is due to competition for RepC.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -49508,7 +48726,7 @@
             "pmid": "1840693",
             "quote": "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -49526,7 +48744,7 @@
         {
           "id": "copy_number",
           "type": "copy_number",
-          "label": "pGK12, a vector with the pWV01 replicon, has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis.",
+          "label": "pGK12, a vector made from pWV01, has a copy number of about 60 in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis.",
           "value": {
             "plasmid": "pGK12 (pWV01 replicon)",
             "e_coli": 60,
@@ -49536,9 +48754,9 @@
           "ontology": {},
           "source": {
             "pmid": "6095756",
-            "quote": "It was stably maintained in B. subtilis at a copy number of approximately 5. pGK12 also transformed Escherichia coli competent cells to Cmr and Emr. The copy number in E. coli was about 60. Moreover, pGK12 transformed protoplasts of Streptococcus lactis. In this host both resistance genes are expressed. pGK12 is stably maintained in S. lactis at a copy number of 3.",
+            "quote": "The cryptic Streptococcus cremoris Wg2 plasmid pWV01 (1.5 megadaltons) was genetically marked with the chloramphenicol resistance (Cmr) gene from pC194. ... It was stably maintained in B. subtilis at a copy number of approximately 5. ... The copy number in E. coli was about 60. ... pGK12 is stably maintained in S. lactis at a copy number of 3.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -50850,24 +50068,24 @@
         {
           "id": "copy_number_e93",
           "type": "copy_number",
-          "label": "Substitutions at glutamate 93 raise copy number: E93K to about 27 copies per chromosome, E93R to about 240.",
+          "label": "Changing glutamate 93 raises the copy number of pSC101 from about 5 per cell to about 30 (E93K) or 240 (E93R).",
           "value": {
             "residue": "E93",
             "changes": {
-              "E93K": "about 27 copies per chromosome",
+              "E93K": "about 30 copies per cell",
               "E93R": "about 240 copies per cell"
-            }
+            },
+            "wild_type": "about 5 copies per cell"
           },
           "confidence": "medium",
           "source": {
-            "pmid": "18295880",
-            "doi": "10.1016/j.plasmid.2008.01.004",
-            "section": "Abstract",
-            "quote": "Replacement of glutamate at position 93 in RepA yields plasmids that replicate at medium (27 copies/cell) and high (approximately 240 copies/cell) copy numbers.",
-            "quote_source": "primary"
+            "pmid": "29371642",
+            "quote": "Substituting E93 of RepA for either lysine or arginine resulted in an increased copy number from ~5 copies/cell to ~30 and ~240 copies/cell, respectively10.",
+            "quote_source": "primary",
+            "section": "introduction"
           },
-          "cross_checked": false,
-          "analysis_status": "sources-pending",
+          "cross_checked": true,
+          "analysis_status": "verified",
           "provenance": {
             "method": "ai-extraction",
             "from": "abstract",
@@ -50878,7 +50096,8 @@
           "usefulness_rationale": "lets the user pick a copy number by mutation",
           "last_checked": "2026-12-22",
           "comment": "The pairing E93K = 27 and E93R = 240 needs the full text; the abstract counts copies per cell, not per chromosome.",
-          "source_read": "abstract"
+          "source_read": "full_text",
+          "supersedes": null
         }
       ]
     },
@@ -51038,7 +50257,7 @@
         {
           "id": "sequence_variant",
           "type": "sequence_variant",
-          "label": "Differs from wild-type rep pSC101 at one residue, A56V (repA base C167T); the deposited isogenic ts and temperature-resistant vectors differ only at this base.",
+          "label": "One residue differs from wild-type pSC101 RepA: A56V (repA base C167T). The ts vector pTH18cs1 and its temperature-resistant partner pTH18cr differ only at this base.",
           "value": {
             "differs_from": "rep pSC101",
             "changes": [
@@ -51048,9 +50267,9 @@
           "source": {
             "pmid": "10607913",
             "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB019610",
-            "section": "AB019610 (pTH18cs1) CDS 1907..2857 'repAts1 in pHSG1', variation 2073 replace c; AB019609 (pTH18cr) 'wild type repA in pSC101'",
+            "quote": "They are isogenic apart from the ts mutations in the repA gene",
             "quote_source": "primary",
-            "quote": "They are isogenic apart from the ts mutations in the repA gene"
+            "section": "abstract"
           },
           "provenance": {
             "method": "record comparison",
@@ -51068,37 +50287,6 @@
           "source_read": "full_text"
         },
         {
-          "id": "temperature_sensitive_replication",
-          "type": "conditions",
-          "label": "Replication is temperature-sensitive: plasmids are stable at 30 C but not above 37 C or 41.5 C, depending on host strain.",
-          "value": {
-            "permissive": "30 C",
-            "restrictive": "above 37 C or 41.5 C, host-dependent"
-          },
-          "confidence": "medium",
-          "source": {
-            "pmid": "10607913",
-            "doi": "10.1016/s0378-1119(99)00434-5",
-            "section": "Abstract",
-            "quote": "These plasmids are fairly stable when inherited at 30 degrees C, but not above 37 degrees C or 41.5 degrees C, depending on the repA mutations and host strains.",
-            "quote_source": "primary"
-          },
-          "cross_checked": false,
-          "analysis_status": "flagged",
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "abstract",
-            "agent": "ai-assistant",
-            "date": "2026-12-09"
-          },
-          "usefulness": "high",
-          "usefulness_rationale": "permissive and restrictive temperatures",
-          "last_checked": "2026-12-22",
-          "superseded_by": "temperature_sensitive_replication__v2",
-          "comment": "superseded by temperature_sensitive_replication__v2: The abstract does not say which limit applies to the A56V (ts-Rep) allele.",
-          "source_read": "abstract"
-        },
-        {
           "id": "copy_number_30c",
           "type": "copy_number",
           "label": "At 30 C the ts-replication pTH18 plasmids hold about 14 copies per chromosome, against 5 for the isogenic temperature-resistant ones.",
@@ -51112,9 +50300,9 @@
           "source": {
             "pmid": "10607913",
             "doi": "10.1016/s0378-1119(99)00434-5",
-            "section": "Abstract",
             "quote": "The copy numbers of the ts-Rep, tr and ts-Seg plasmids were 14, 5 and 1 per chromosome at 30 degrees C, respectively.",
-            "quote_source": "primary"
+            "quote_source": "primary",
+            "section": "abstract"
           },
           "cross_checked": true,
           "analysis_status": "verified",
@@ -51127,12 +50315,13 @@
           "usefulness": "high",
           "usefulness_rationale": "copy number at the permissive temperature",
           "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "source_read": "abstract",
+          "supersedes": null
         },
         {
           "id": "temperature_sensitive_replication__v2",
           "type": "conditions",
-          "label": "Replication is temperature-sensitive: plasmids are fairly stable at 30 C but not above 37 C or 41.5 C, depending on the repA mutation and the host strain.",
+          "label": "Vectors of the pTH18/pTH19 set, some with this RepA, are fairly stable at 30 \u00b0C but not above 37 \u00b0C or 41.5 \u00b0C, depending on the repA mutation and the host strain.",
           "value": {
             "permissive": "30 C",
             "restrictive": "above 37 C or 41.5 C, depending on repA mutation and host strain"
@@ -51141,12 +50330,12 @@
           "source": {
             "pmid": "10607913",
             "doi": "10.1016/s0378-1119(99)00434-5",
-            "section": "Abstract",
-            "quote": "These plasmids are fairly stable when inherited at 30 degrees C, but not above 37 degrees C or 41.5 degrees C, depending on the repA mutations and host strains.",
-            "quote_source": "primary"
+            "quote": "pTH18cs1, pTH19cs1, pTH18ks1 and pTH19ks1 are temperature-sensitive (ts) in DNA replication (ts-Rep) ... These plasmids are fairly stable when inherited at 30 degrees C, but not above 37 degrees C or 41.5 degrees C, depending on the repA mutations and host strains.",
+            "quote_source": "primary",
+            "section": "abstract"
           },
-          "cross_checked": false,
-          "analysis_status": "sources-pending",
+          "cross_checked": true,
+          "analysis_status": "verified",
           "provenance": {
             "method": "ai-extraction",
             "from": "abstract",
@@ -51156,8 +50345,7 @@
           "usefulness": "high",
           "usefulness_rationale": "permissive and restrictive temperatures",
           "last_checked": "2026-12-22",
-          "supersedes": "temperature_sensitive_replication",
-          "superseded_by": null,
+          "supersedes": null,
           "source_read": "abstract"
         }
       ]
@@ -52114,14 +51302,14 @@
         {
           "id": "copy_number__v2",
           "type": "copy_number",
-          "label": "The name rop, for \"repressor of primer\", comes from a 1982 report that its product represses transcription from the primer promoter",
+          "label": "The name rop stands for \"repressor of primer\": in 1982 its product was proposed to act on the start of transcription of the primer RNA.",
           "value": {
             "role": "negative regulator",
             "cognate_origin": "ColE1/pMB1"
           },
           "source": {
             "pmid": "6183660",
-            "quote": "Transcription from the RNA primer promoter, however, is repressed by the product of a trans-acting plasmid gene product, which we have designated rop (for repressor of primer).",
+            "quote": "a trans-acting plasmid gene product, which we have designated rop (for repressor of primer) ... We propose that this polypeptide is the rop gene product and that it regulates plasmid DNA replication by modulating the initiation of transcription of the primer RNA precursor.",
             "quote_source": "primary",
             "section": "abstract"
           },
@@ -53132,43 +52320,9 @@
       "sequence_source": "J01695 (E. coli rrnB operon, Brosius et al. 1981) 6544..6571, identical over 28 bp; also U00096.3 (E. coli K-12 MG1655) 4171935..4171962.",
       "functional_claims": [
         {
-          "id": "mechanism",
-          "type": "mechanism",
-          "label": "Intrinsic (Rho-independent) terminator core: the rrnB T2 GC-rich hairpin followed by a T-run on the top strand. The rrnB T2 terminator terminates transcription on its own in vivo, tested on a longer T2 fragment than this form.",
-          "value": {
-            "mechanism": "intrinsic",
-            "rho_dependent": false,
-            "hairpin": "AAGGCCATCCTGACGGATGGCCTT",
-            "u_tract": "TTTT (two shared with the stem)"
-          },
-          "ontology": {},
-          "source": {
-            "pmid": "6202587",
-            "doi": "10.1016/0378-1119(84)90137-9",
-            "quote": "It was also shown that the putative rrnB terminators, T1 and T2, each function separately in vivo.",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "ai-assistant"
-          },
-          "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
-          "supersedes": null,
-          "usefulness": "medium",
-          "usefulness_rationale": "tells the user what is tested and what is not",
-          "last_checked": "2026-12-22",
-          "superseded_by": "mechanism__v2",
-          "comment": "superseded by mechanism__v2: Rho independence is inferred from the sequence, and this 28 bp form was not tested.",
-          "source_read": "abstract"
-        },
-        {
           "id": "orientation",
           "type": "caveat",
-          "label": "Directional: the rrnB T2 terminator terminates less in the inverted orientation, so place it on the strand of the transcript to stop (measured on a subcloned T2 fragment, galK reporter, in vivo).",
+          "label": "A subcloned rrnB T2 terminator still terminates transcription in vivo when inverted, but less efficiently.",
           "value": {
             "inverted_orientation": "reduced termination",
             "assay": "galK reporter, in vivo"
@@ -53177,9 +52331,9 @@
           "source": {
             "pmid": "1718749",
             "doi": "10.1111/j.1432-1033.1991.tb16326.x",
-            "quote": "(c) The terminators are not symmetrical; in the inverted orientation T1 is practically inactive and T2 termination is reduced.",
+            "quote": "The in vivo terminating efficiency was assayed by measuring the galactokinase activity encoded by the downstream galK gene. ... (c) The terminators are not symmetrical; in the inverted orientation T1 is practically inactive and T2 termination is reduced.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -53196,44 +52350,12 @@
           "source_read": "abstract"
         },
         {
-          "id": "minimal_form",
-          "type": "caveat",
-          "label": "No termination efficiency is published for this 28 bp form, which lacks T2's native flanks and the fifth T of its U-tract. Minimal hairpin-plus-U-tract forms of rrnB, rrnD, rnpB T1 and tonB terminators terminated less than the same terminators in their native context, so expect it to be weaker than rrnBT2 or rrnBT1T2.",
-          "value": {
-            "termination_efficiency": "not measured for this span",
-            "expected_vs_native_context": "lower"
-          },
-          "ontology": {},
-          "source": {
-            "pmid": "23511967",
-            "doi": "10.1093/nar/gkt163",
-            "quote": "Such elements within extended terminators seem likely to function sequentially, as indicated by the lower measured TEs of the minimal rnpBT1 , rrnB , rrnD and tonB terminators relative to their extended counterparts ( Figure 4 A and C).",
-            "quote_source": "primary",
-            "figure": "Fig 4A, 4C"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "primary",
-            "agent": "ai-assistant"
-          },
-          "confidence": "high",
-          "analysis_status": "verified",
-          "cross_checked": true,
-          "supersedes": null,
-          "usefulness": "high",
-          "usefulness_rationale": "warns that the short form may leak",
-          "last_checked": "2026-12-22",
-          "source_read": "full_text"
-        },
-        {
           "id": "mechanism__v2",
           "type": "mechanism",
-          "label": "Carries the GC-rich hairpin and T-run of the rrnB T2 terminator, a structure typical of intrinsic terminators. T2 terminates on its own in vivo; this 28 bp core was not itself tested in the cited work.",
+          "label": "The rrnB T2 terminator, whose hairpin this part carries, works in vivo separately from T1.",
           "value": {
             "mechanism": "intrinsic (predicted from sequence)",
-            "hairpin": "AAGGCCATCCTGACGGATGGCCTT",
-            "u_tract": "TTTT (two shared with the stem)",
-            "derived_from": "part sequence"
+            "hairpin": "AAGGCCATCCTGACGGATGGCCTT"
           },
           "ontology": {},
           "source": {
@@ -53241,7 +52363,7 @@
             "doi": "10.1016/0378-1119(84)90137-9",
             "quote": "It was also shown that the putative rrnB terminators, T1 and T2, each function separately in vivo.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -53249,13 +52371,12 @@
             "agent": "ai-assistant"
           },
           "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "mechanism",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "tells the user what is tested and what is not",
           "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "abstract"
         }
       ]
@@ -53315,9 +52436,9 @@
           "ontology": {},
           "source": {
             "pmid": "115888",
-            "quote": "termination of transcription occurs at a locus beginning 28 base pairs after the tRNATrp gene.",
+            "quote": "In vitro transcription of restriction endonuclease fragments containing the distal portion of rrnC indicates that termination of transcription occurs at a locus beginning 28 base pairs after the tRNATrp gene.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -56959,9 +56080,9 @@
       "sequence_source": "GenBank X04619 (E. coli mini-F plasmid sop region; Mori et al. 1986), bases 2931-3448, identical over 518 bp: the region the record annotates as sop C region; the same bases are in M12987 (mini-F, Helsberg et al. 1986) 8717-9234 and in the pBeloBAC11 vector U51113 6318-6835.",
       "functional_claims": [
         {
-          "id": "partition_repeats",
+          "id": "partition_repeats__v2",
           "type": "mechanism",
-          "label": "The sopC region has twelve 43 bp direct repeats without spacers, each with a pair of 7 bp inverted repeats, and these repeats are needed for plasmid partition and IncD incompatibility.",
+          "label": "Deletions in the sopC region showed that its 43 bp direct repeats play an important role in plasmid partition and IncD incompatibility.",
           "value": {
             "repeats": 12,
             "repeat_length_bp": 43
@@ -56970,9 +56091,9 @@
           "source": {
             "pmid": "3029390",
             "doi": "10.1016/0022-2836(86)90459-6",
-            "quote": "Twelve 43 base-pair direct repeats exist in the sopC region without any spacer regions, and one pair of seven base-pair inverted repeats exists in each of the direct repeats. Analysis of deletions in the sopC region showed that the direct repeats play an important role in plasmid partition and IncD incompatibility.",
+            "quote": "Twelve 43 base-pair direct repeats exist in the sopC region without any spacer regions ... Analysis of deletions in the sopC region showed that the direct repeats play an important role in plasmid partition and IncD incompatibility.",
             "quote_source": "primary",
-            "section": "Abstract"
+            "section": "abstract"
           },
           "provenance": {
             "method": "ai-extraction",
@@ -56981,46 +56102,12 @@
             "date": "2026-12-10"
           },
           "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "what the site consists of",
           "last_checked": "2026-12-22",
-          "superseded_by": "partition_repeats__v2",
-          "comment": "superseded by partition_repeats__v2: \"Needed\" goes beyond \"play an important role\".",
-          "source_read": "abstract"
-        },
-        {
-          "id": "partition_repeats__v2",
-          "type": "mechanism",
-          "label": "The sopC region has twelve 43 bp direct repeats without spacers, each with a pair of 7 bp inverted repeats; the repeats play an important role in plasmid partition and IncD incompatibility.",
-          "value": {
-            "repeats": 12,
-            "repeat_length_bp": 43
-          },
-          "ontology": {},
-          "source": {
-            "pmid": "3029390",
-            "doi": "10.1016/0022-2836(86)90459-6",
-            "quote": "Analysis of deletions in the sopC region showed that the direct repeats play an important role in plasmid partition and IncD incompatibility.",
-            "quote_source": "primary",
-            "section": "Abstract"
-          },
-          "provenance": {
-            "method": "ai-extraction",
-            "from": "abstract",
-            "agent": "add-part",
-            "date": "2026-12-10"
-          },
-          "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "partition_repeats",
-          "usefulness": "high",
-          "usefulness_rationale": "what the site consists of",
-          "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "abstract"
         }
       ]
@@ -64116,21 +63203,19 @@
       "closest_deposit": "Bacteriophage lambda tL3; lambda (J02459 / NC_001416) 31262-31347, complement, plus 2 bp (part 43-44) not in the lambda reference but present in pKD13 (GenBank AY048744 1386..1473, identical to the part over all 88 bp). The 3' end is base 31262, where NC_001416 ends the tL3-terminated pL mRNA.",
       "functional_claims": [
         {
-          "id": "boundaries",
+          "id": "boundaries__v2",
           "type": "sequence_feature",
-          "label": "Spans lambda 31262-31347 (minus strand): from the base after the exo stop codon to the termination point after the CCUUUCU 3' end, which Luk & Szybalski mapped by S1 nuclease (the end is experimental). The start is not mapped by truncation: it is where the conventional \"lambda tL3 terminator\" annotation starts, 63 bp upstream of the hairpin (provisional).",
+          "label": "The part ends at the tL3 termination point, just after the last U of the CCUUUCU 3' end of the RNA, as mapped with S1 nuclease.",
           "value": {
-            "reference": "GenBank J02459",
-            "span": "31262-31347 (complement)",
-            "length_bp": 88,
-            "start": "after the exo stop codon",
-            "end": "termination point (S1-mapped)"
+            "end": "termination point (S1-mapped)",
+            "rna_3_end": "CCUUUCU"
           },
           "ontology": {},
           "source": {
             "pmid": "6213446",
-            "quote": "an 81% G+C-rich region of 2X8-bp symmetry (\"stem\") with a 5-bp intervening \"loop\", partially overlapping and followed by a sequence transcribed into the pyrimidine-rich CCUUUCU-OH 3' terminus of the RNA. The termination point that follows the last U was determined by the S1 mapping technique.",
-            "quote_source": "primary"
+            "quote": "a sequence transcribed into the pyrimidine-rich CCUUUCU-OH 3' terminus of the RNA. The termination point that follows the last U was determined by the S1 mapping technique.",
+            "quote_source": "primary",
+            "section": "abstract"
           },
           "provenance": {
             "method": "bioinformatic-alignment",
@@ -64138,47 +63223,12 @@
             "agent": "ai-assistant"
           },
           "confidence": "medium",
-          "analysis_status": "flagged",
-          "cross_checked": false,
+          "analysis_status": "verified",
+          "cross_checked": true,
           "supersedes": null,
           "usefulness": "medium",
           "usefulness_rationale": "documents the ends of the part",
           "last_checked": "2026-12-22",
-          "superseded_by": "boundaries__v2",
-          "comment": "superseded by boundaries__v2: The span and the length in the claim do not agree unless the 2 bp insertion is stated.",
-          "source_read": "abstract"
-        },
-        {
-          "id": "boundaries__v2",
-          "type": "sequence_feature",
-          "label": "Corresponds to lambda 31262-31347 (minus strand, 86 bp) plus 2 bp at part positions 43-44 that are absent from the lambda reference and present in pKD13 (AY048744). The 3' end is the termination point after CCUUUCU, mapped by S1 nuclease; the start, after the exo stop codon, is conventional and not mapped.",
-          "value": {
-            "reference": "GenBank J02459",
-            "span": "31262-31347 (complement)",
-            "insertion_vs_reference": "2 bp at part 43-44",
-            "length_bp": 88,
-            "end": "termination point (S1-mapped)",
-            "start": "after the exo stop codon (conventional)"
-          },
-          "ontology": {},
-          "source": {
-            "pmid": "6213446",
-            "quote": "The termination point that follows the last U was determined by the S1 mapping technique.",
-            "quote_source": "primary"
-          },
-          "provenance": {
-            "method": "bioinformatic-alignment",
-            "from": "pairwise alignment to GenBank NC_001416 + PMID 6213446 abstract",
-            "agent": "ai-assistant"
-          },
-          "confidence": "medium",
-          "analysis_status": "sources-pending",
-          "cross_checked": false,
-          "supersedes": "boundaries",
-          "usefulness": "medium",
-          "usefulness_rationale": "documents the ends of the part",
-          "last_checked": "2026-12-22",
-          "superseded_by": null,
           "source_read": "abstract"
         }
       ]
@@ -66373,9 +65423,9 @@
           "source": {
             "pmid": "1319065",
             "doi": "10.1073/pnas.89.12.5547",
-            "section": "Abstract",
-            "quote": "This transactivator stimulates transcription from a minimal promoter sequence derived from the human cytomegalovirus promoter IE combined with tet operator sequences.",
-            "quote_source": "primary"
+            "quote": "By fusing the tet repressor with the activating domain of virion protein 16 of herpes simplex virus, a tetracycline-controlled transactivator (tTA) was generated that is constitutively expressed in HeLa cells. This transactivator stimulates transcription from a minimal promoter sequence derived from the human cytomegalovirus promoter IE combined with tet operator sequences.",
+            "quote_source": "primary",
+            "section": "abstract"
           },
           "cross_checked": true,
           "analysis_status": "verified",
@@ -66388,23 +65438,25 @@
           "usefulness": "high",
           "usefulness_rationale": "how the transactivator works",
           "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "source_read": "abstract",
+          "supersedes": null
         },
         {
           "id": "range",
           "type": "dynamic_range",
-          "label": "tTA-dependent luciferase expression can be regulated over up to five orders of magnitude by tetracycline (0-1 ug/ml)",
+          "label": "In a HeLa cell line making tTA, tetracycline (0-1 \u00b5g/ml) regulated luciferase from a tTA-dependent promoter over up to five orders of magnitude.",
           "value": {
-            "fold": 100000,
-            "inducer": "tetracycline (represses)"
+            "fold": "up to 100000",
+            "inducer": "tetracycline (represses)",
+            "system": "HeLa cell line, integrated luciferase gene"
           },
           "confidence": "high",
           "source": {
             "pmid": "1319065",
             "doi": "10.1073/pnas.89.12.5547",
-            "section": "Abstract",
-            "quote": "Depending on the concentration of the antibiotic in the culture medium (0-1 microgram/ml), the luciferase activity can be regulated over up to five orders of magnitude.",
-            "quote_source": "primary"
+            "quote": "Upon integration of a luciferase gene controlled by a tTA-dependent promoter into a tTA-producing HeLa cell line, high levels of luciferase expression were monitored. These activities are sensitive to tetracycline. Depending on the concentration of the antibiotic in the culture medium (0-1 microgram/ml), the luciferase activity can be regulated over up to five orders of magnitude.",
+            "quote_source": "primary",
+            "section": "abstract"
           },
           "cross_checked": true,
           "analysis_status": "verified",
@@ -66417,7 +65469,8 @@
           "usefulness": "high",
           "usefulness_rationale": "range and inducer concentration",
           "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "source_read": "abstract",
+          "supersedes": null
         }
       ]
     },

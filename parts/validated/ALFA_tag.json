@@ -106,72 +106,6 @@
   },
   "functional_claims": [
     {
-      "id": "affinity_binding",
-      "type": "binding_affinity",
-      "label": "ALFA tag is bound by the NbALFA nanobody with Kd = 26 pM, one of the highest affinities reported for an epitope tag/binder pair.",
-      "value": {
-        "binder": "NbALFA",
-        "binder_type": "nanobody",
-        "Kd": "26 pM",
-        "measurement_method": "isothermal titration calorimetry and surface plasmon resonance"
-      },
-      "source": {
-        "pmid": "31562305",
-        "doi": "10.1038/s41467-019-12301-7",
-        "quote": "NbALFA binds ALFA-tag with a Kd of 26 pM",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Kd decides whether binding is reversible in purification",
-      "last_checked": "2026-12-22",
-      "superseded_by": "affinity_binding__v2",
-      "comment": "superseded by affinity_binding__v2: Isothermal titration calorimetry is not used in the paper.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "affinity_purification",
-      "type": "affinity_matrix",
-      "label": "Fusion proteins bearing the ALFA tag can be purified by NbALFA-coupled affinity resin; a cold-elutable NbALFACE variant (Kd ~100 nM) enables gentle elution at 4°C under physiological buffer.",
-      "value": {
-        "application": "affinity purification",
-        "resin_binder": "NbALFA or NbALFACE",
-        "NbALFACE_Kd": "~100 nM",
-        "elution_condition": "4°C, physiological buffer (NbALFACE)"
-      },
-      "source": {
-        "pmid": "33673130",
-        "doi": "10.3389/fbioe.2021.622993",
-        "quote": "efficient elution at 4°C in physiological buffer",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "resin and elution conditions",
-      "last_checked": "2026-12-22",
-      "superseded_by": "affinity_purification__v2",
-      "comment": "superseded by affinity_purification__v2: No Kd for NbALFA-CE appears in the main text; \"100 nM\" there is the concentration of ALFA-tagged protein loaded, and the only Kd values are about 25 pM (NbALFA) and 11 nM (NbALFA-PE).",
-      "source_read": "full_text"
-    },
-    {
       "id": "position_independence",
       "type": "placement",
       "label": "The ALFA tag can be placed at the N- or C-terminus of a protein, or between two separately folded domains.",
@@ -188,7 +122,7 @@
         "doi": "10.1038/s41467-019-12301-7",
         "quote": "The ALFA-tag is compatible with protein function and can be placed at the N- or C-terminus of a POI, or even in between two separately folded domains.",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -196,8 +130,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "tells the user where the tag can go",
@@ -205,179 +139,9 @@
       "source_read": "full_text"
     },
     {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "The ALFA tag has been validated in diverse hosts including E. coli, mammalian cells, S. cerevisiae, C. elegans, P. pacificus, and M. tuberculosis.",
-      "value": {
-        "host_range": "broad",
-        "validated_hosts": [
-          "Escherichia coli",
-          "mammalian cells",
-          "Saccharomyces cerevisiae",
-          "Caenorhabditis elegans",
-          "Pristionchus pacificus",
-          "Mycobacterium tuberculosis"
-        ]
-      },
-      "source": {
-        "pmid": "31562305",
-        "doi": "10.1038/s41467-019-12301-7",
-        "quote": "highly versatile tool for nanobody-based bioscience applications",
-        "quote_source": "primary",
-        "section": "Title"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "tells the user in which hosts the tag was used",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: Four of the six listed hosts are absent from this paper.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "imaging_detection",
-      "type": "application",
-      "label": "The ALFA tag supports immunofluorescence imaging and super-resolution microscopy via NbALFA conjugated to fluorescent dyes or proteins.",
-      "value": {
-        "application": "protein detection and imaging",
-        "methods": [
-          "immunofluorescence",
-          "super-resolution microscopy (STORM/PALM/PAINT)"
-        ],
-        "binder": "NbALFA-fluorophore conjugate or NbALFA-fluorescent protein fusion"
-      },
-      "source": {
-        "pmid": "31562305",
-        "doi": "10.1038/s41467-019-12301-7",
-        "quote": "versatile tool for nanobody-based bioscience applications",
-        "quote_source": "primary",
-        "section": "Results/Applications"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "names imaging methods shown with the tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "imaging_detection__v2",
-      "comment": "superseded by imaging_detection__v2: The value lists STORM and PALM, which the paper did not use for this tag.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "crispr_compatible",
-      "type": "application",
-      "label": "At 13 aa (39 bp coding), the ALFA tag is small enough for CRISPR-mediated knock-in at endogenous loci without disrupting protein function.",
-      "value": {
-        "application": "CRISPR knock-in endogenous tagging",
-        "tag_size_aa": 13,
-        "tag_size_bp": 39
-      },
-      "source": {
-        "pmid": "36497133",
-        "doi": "10.3390/cells11233875",
-        "quote": "CRISPR-mediated insertion of the ALFA-tag does not perturb protein function",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "evidence for endogenous tagging",
-      "last_checked": "2026-12-22",
-      "superseded_by": "crispr_compatible__v2",
-      "comment": "superseded by crispr_compatible__v2: The paper inserted two copies, not one, and only in nematodes; the stored quote is not in the paper.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "light_control",
-      "type": "binding_affinity",
-      "label": "A photocaged NbALFA variant (ALFA-Pb, Tyr42ONBY substitution) reduces affinity to Kd 3.2–7.9 µM in the dark and restores near-wild-type affinity (~183–346 pM) after 365 nm UV irradiation, enabling light-controlled binding to the ALFA tag.",
-      "value": {
-        "variant": "NbALFA Tyr42ONBY (ALFA-Pb)",
-        "Kd_dark": "3.2–7.9 µM",
-        "Kd_activated": "~183–346 pM",
-        "activation_wavelength": "365 nm UV"
-      },
-      "source": {
-        "pmid": "35411584",
-        "doi": "10.1002/cbic.202200079",
-        "quote": "photocaged variant with Tyr42ONBY has Kd 3.2–7.9 µM inactive, restores to ~183–346 pM after 365 nm UV irradiation",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "an option for light-gated binding",
-      "last_checked": "2026-12-22",
-      "superseded_by": "light_control__v2",
-      "comment": "superseded by light_control__v2: 183 pM is weaker than the 26 pM reported for the nanobody, by a different method.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "split_tag",
-      "type": "application",
-      "label": "A split ALFA tag/NbALFA system enables proximity proteomics and protein localization studies, demonstrated in mycobacteria using TurboID-NbALFA.",
-      "value": {
-        "application": "proximity proteomics and protein localization",
-        "system": "split ALFA tag / NbALFA-TurboID",
-        "organism": "Mycobacterium tuberculosis"
-      },
-      "source": {
-        "pmid": "40576343",
-        "doi": "10.1128/mbio.00971-25",
-        "quote": "split ALFA tag-nanobody system for protein localization and proximity proteomics in mycobacteria",
-        "quote_source": "primary",
-        "section": "Title/Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "a concrete use beyond purification",
-      "last_checked": "2026-12-22",
-      "superseded_by": "split_tag__v2",
-      "comment": "superseded by split_tag__v2: 'Split' here means tag and nanobody expressed separately, not a tag cut in two.",
-      "source_read": "full_text"
-    },
-    {
       "id": "light_control__v2",
       "type": "binding_affinity",
-      "label": "A photocaged NbALFA (ALFA-Pb, Tyr42ONBY) binds the ALFA tag with Kd 3.2-7.9 µM in the dark and 183 pM after 365 nm irradiation, against 346 pM for the wild-type nanobody in the same assay",
+      "label": "A photocaged NbALFA binds the ALFA tag only in the micromolar range (Kd 3.2-7.9 µM) until 365 nm light restores picomolar binding.",
       "value": {
         "variant": "NbALFA Tyr42ONBY (ALFA-Pb)",
         "Kd_dark": "7.9 µM (MST), 3.2 µM (flow cytometry)",
@@ -388,9 +152,9 @@
       "source": {
         "pmid": "35411584",
         "doi": "10.1002/cbic.202200079",
-        "quote": "values were 183±6 pM for the decaged ALFA‐Pb and 346±5 pM for an unirradiated ALFA‐Nb control (Figure 2E).",
+        "quote": "MST measurements revealed a Kd of 7.9±0.1 μM. ... this data was used to calculate a Kd of 3.2±0.1 μM ... values were 183±6 pM for the decaged ALFA‐Pb and 346±5 pM for an unirradiated ALFA‐Nb control (Figure 2E).",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -398,13 +162,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "light_control",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "an option for light-gated binding",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
@@ -418,9 +181,9 @@
       "source": {
         "pmid": "40576343",
         "doi": "10.1128/mbio.00971-25",
-        "quote": "Finally, the conditional expression of the NBALFA fused to TurboID for proximity proteomics allowed the identification of known partner proteins of the RNA polymerase complex and the PKS13 mycolic acid biosynthesis protein.",
+        "quote": "Insertion of the ALFA epitope tag on the target protein, coupled with conditional expression of the NBALFA fused to a fluorescent protein, faithfully recapitulates cytosolic and membrane protein localization by fluorescent microscopy in living cells. ... Finally, the conditional expression of the NBALFA fused to TurboID for proximity proteomics allowed the identification of known partner proteins of the RNA polymerase complex and the PKS13 mycolic acid biosynthesis protein.",
         "quote_source": "primary",
-        "section": "Title/Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -428,30 +191,29 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "split_tag",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "a concrete use beyond purification",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "affinity_purification__v2",
       "type": "affinity_matrix",
-      "label": "ALFA-tagged proteins can be purified in one step on ALFA Selector CE, a resin carrying the NbALFA-CE nanobody, and eluted at 4 C in physiological buffer with free ALFA peptide.",
+      "label": "ALFA-tagged proteins can be purified in one step on ALFA Selector CE, a resin carrying the NbALFA-CE nanobody, and eluted at 4 °C in physiological buffer with free ALFA peptide.",
       "value": {
         "application": "affinity purification",
         "resin": "ALFA Selector CE (NbALFA-CE)",
-        "elution": "ALFA peptide (200 uM batch, 1 mM on column), 4 C, PBS"
+        "elution": "ALFA peptide in PBS, 4 °C"
       },
       "source": {
         "pmid": "33673130",
-        "doi": "10.3389/fbioe.2021.622993",
-        "quote": "We found candidates combining a fast capture of ALFA-tagged proteins with an efficient competitive elution at 4 °C in physiological buffer.",
+        "doi": "10.3390/biom11020269",
+        "quote": "We found candidates combining a fast capture of ALFA-tagged proteins with an efficient competitive elution at 4 °C in physiological buffer. ... a resin presenting the cold-elutable NbALFACE, is an ideal tool for the one-step purification of sensitive protein complexes or temperature-labile enzymes.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -459,13 +221,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "affinity_purification",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "resin and elution conditions",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
@@ -485,9 +246,9 @@
       "source": {
         "pmid": "36497133",
         "doi": "10.3390/cells11233875",
-        "quote": "For all genes, we added two copies of the ALFA-tag sequence, resulting in an addition of 78 nucleotides to the coding region of the gene of interest that translated into an extra 26 amino acids in the protein.",
+        "quote": "For all genes, we added two copies of the ALFA-tag sequence, resulting in an addition of 78 nucleotides to the coding region of the gene of interest that translated into an extra 26 amino acids in the protein. ... CRISPR-engineering worked efficiently for all five targeted genes with all the resulting lines being viable. ... the worms containing ALFA-tagged proteins were without any visible abnormal phenotype.",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "results 3.1"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -495,13 +256,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "crispr_compatible",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "evidence for endogenous tagging",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
@@ -519,7 +279,7 @@
         "doi": "10.1038/s41467-019-12301-7",
         "quote": "SPR assays indicated that the affinity of NbALFA to an ALFA-tagged target was ~26 pM (Supplementary Fig. 6).",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -527,19 +287,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "affinity_binding",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Kd decides whether binding is reversible in purification",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "host_range__v2",
       "type": "host_range",
-      "label": "The ALFA tag works in E. coli and in mammalian cell lines (COS-7, HeLa, 3T3).",
+      "label": "The ALFA tag is functional in prokaryotic and eukaryotic hosts, irrespective of its position on the target protein.",
       "value": {
         "validated_hosts": [
           "Escherichia coli",
@@ -549,9 +308,9 @@
       "source": {
         "pmid": "31562305",
         "doi": "10.1038/s41467-019-12301-7",
-        "quote": "ALFA-tag forms a small and stable α-helix that is functional irrespective of its position on the target protein in prokaryotic and eukaryotic hosts.",
+        "quote": "The ALFA-tag forms a small and stable α-helix that is functional irrespective of its position on the target protein in prokaryotic and eukaryotic hosts.",
         "quote_source": "primary",
-        "section": "Title"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -559,13 +318,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "host_range",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "tells the user in which hosts the tag was used",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
@@ -583,9 +341,9 @@
       "source": {
         "pmid": "31562305",
         "doi": "10.1038/s41467-019-12301-7",
-        "quote": "we imaged cells transfected with ALFA-vimentin by either STED microscopy17 or 3D DNA-PAINT26 using NbALFA directly coupled to a STEDable fluorophore or a short single-stranded oligonucleotide, respectively (Fig. 1e, f).",
+        "quote": "we imaged cells transfected with ALFA-vimentin by either STED microscopy17 or 3D DNA-PAINT26 using NbALFA directly coupled to a STEDable fluorophore or a short single-stranded oligonucleotide, respectively (Fig. 1e, f). ... This shows that NbALFA expressed in the cytoplasm of mammalian cells can be used for targeting ALFA-tagged proteins in living cells.",
         "quote_source": "primary",
-        "section": "Results/Applications"
+        "section": "results; Fig. 1 legend"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -593,13 +351,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "imaging_detection",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "names imaging methods shown with the tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     }
   ]

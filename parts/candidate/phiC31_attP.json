@@ -162,21 +162,20 @@
     {
       "id": "mechanism",
       "type": "recognition_specificity",
-      "label": "phiC31 attP is the integrase target recognized by the phiC31 large serine integrase, which recombines attP x attB to integrate DNA unidirectionally with no required host accessory factors.",
+      "label": "In vitro, phiC31 integrase alone recombines attP with attB; it does not recombine attL with attR.",
       "value": {
         "recombinase": "phiC31 integrase",
-        "recombinase_family": "large serine integrase (resolvase/invertase family)",
+        "recombinase_family": "resolvase/invertase family",
         "reaction": "attP x attB -> attL + attR",
-        "directionality": "unidirectional (excision requires a recombination directionality factor)",
-        "host_factors_required": "none"
+        "host_factors_required": "none in vitro"
       },
       "ontology": {},
       "source": {
         "pmid": "9576912",
         "doi": "10.1073/pnas.95.10.5505",
-        "quote": "Furthermore, for recombination between attP and attB, the enzyme does not require any accessory proteins or supercoiled substrates.",
+        "quote": "In the in vitro assay only buffer, purified integrase, and DNAs encoding attP and attB were required. ... No recombination was observed between attB/attB, attP/attP, attL/R, or any combination of attB or attP with attL or attR",
         "quote_source": "primary",
-        "section": "in vitro integration with purified integrase"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -190,26 +189,24 @@
       "usefulness": "high",
       "usefulness_rationale": "host independence and one-way reaction",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "minimal_site",
       "type": "sequence_feature",
-      "label": "The minimal fully active phiC31 attP is 39 bp (attP39B), and the minimal attB is 34 bp, defined by truncation in an intramolecular integration assay in E. coli.",
+      "label": "The minimal phiC31 attP is 39 bp and the minimal attB 34 bp, as defined in a plasmid assay of intramolecular integration.",
       "value": {
         "minimal_attP_bp": 39,
         "minimal_attB_bp": 34,
-        "assay": "intramolecular integration in E. coli (lacZ excision)",
-        "activity_of_attP39B_pct": 100.0,
-        "activity_of_attP38_pct": 73.4
+        "assay": "intramolecular integration, plasmid assay"
       },
       "ontology": {},
       "source": {
         "pmid": "10801973",
         "doi": "10.1073/pnas.090527097",
-        "quote": "This assay system was also used to define the minimal sizes of attB and attP at 34 bp and 39 bp, respectively.",
+        "quote": "A plasmid assay system was constructed that measured intramolecular integration of attP into attB. ... This assay system was also used to define the minimal sizes of attB and attP at 34 bp and 39 bp, respectively.",
         "quote_source": "primary",
-        "section": "Results, Determination of Minimal Sizes of attB and attP; Fig. 3"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -217,47 +214,13 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "sets the shortest usable site",
       "last_checked": "2026-12-22",
       "comment": "The activities (100% and 73.4%), the name attP39B and the asserted quote need the full text.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "phiC31 integrase plus this attP function across a broad host range, including efficient site-specific integration in mammalian (human) cells.",
-      "value": {
-        "native_host": "Streptomyces (phiC31 is a Streptomyces temperate phage)",
-        "demonstrated_hosts": [
-          "mammalian/human cells",
-          "heterologous bacterial chromosomal landing pads"
-        ]
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "10801973",
-        "doi": "10.1073/pnas.090527097",
-        "quote": "A phage integrase directs efficient site-specific integration in human cells",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "says where the site works",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: Chromosomal landing pads in other bacteria are not covered.",
       "source_read": "abstract"
     },
     {
@@ -275,8 +238,9 @@
       "source": {
         "pmid": "10801973",
         "doi": "10.1073/pnas.090527097",
-        "quote": "in the presence of the phiC31 integrase, precise unidirectional integration occurs with an efficiency of 100% in Escherichia coli and >50% in human cells.",
-        "quote_source": "primary"
+        "quote": "A plasmid assay system was constructed that measured intramolecular integration of attP into attB. This assay was used to demonstrate that in the presence of the phiC31 integrase, precise unidirectional integration occurs with an efficiency of 100% in Escherichia coli and >50% in human cells.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -284,13 +248,12 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "host_range",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "says where the site works",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]
