@@ -199,6 +199,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 cite = {"source": "PMID 11983170", "url": "https://pubmed.ncbi.nlm.nih.gov/11983170/"}
             if c.get("feature_type") == "CDS" and a <= 3 and b < c["bp"] - 30 and _stops_after(f, rec):
                 text += " It starts at the start codon and a stop codon follows: a shortened gene, complete in itself."
+            if c.get("coding") and a > 60 and b >= c["bp"] - 3 and (whole_frame := _frame_before(f, rec)) >= 60:
+                text += f" It is the end of a reading frame of {whole_frame + _size(f) // 3:,} residues."
             others = also_in(slug, a, b, cards, seqs)
             if others:
                 text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
@@ -348,6 +350,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             text += " " + " ".join(dict.fromkeys(known))
         elif hit:
             text += f" {'The change is in' if k == 1 else 'The changes touch'} its {_join(hit[:3])}."
+        if slug == "loxP" and any("spacer" in x for x in hit):
+            text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
         if broken:
             start_only = not any(re.search(r"^[A-Z]\d+\*$|^fs@", t) for t in residues)
             title, why = ((f"The start codon of {name} is changed", " Worth checking.") if start_only else
@@ -907,6 +911,20 @@ def _stops_after(f, rec) -> bool:
     a = s - 1
     dna = (ring[a:a + _size(f) + 12] if not minus else ring[(s - 13) % n:(s - 13) % n + _size(f) + 12].reverse_complement())
     return "*" in str(dna[size:size + 12].translate())
+
+
+def _frame_before(f, rec) -> int:
+    """Codons from the first ATG of the frame that runs into this piece to the piece."""
+    n = len(rec.seq)
+    s, e = bounds(f, n)
+    text = str(rec.seq if f.location.strand != -1 else rec.seq.reverse_complement()).upper() * 2
+    at = n + (s - 1 if f.location.strand != -1 else n - e)
+    at -= n if at + 3 > len(text) else 0
+    first, i = 0, 1
+    while at - 3 * i >= max(0, at - n) and text[at - 3 * i:at - 3 * i + 3] not in ("TAA", "TAG", "TGA"):
+        first = i if text[at - 3 * i:at - 3 * i + 3] == "ATG" else first
+        i += 1
+    return first
 
 
 def _runs_in(f, rec) -> bool:

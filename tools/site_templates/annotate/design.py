@@ -418,6 +418,8 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
     signal (yeast: a terminator), with no other promoter in between. Its name, or nothing."""
     n = len(rec.seq)
     circular = rec.annotations.get("topology") == "circular"
+    # most of a terminator is enough to say where the transcript ends
+    whole = whole + [f for f in top_parts(rec) if f not in whole and re.search(end, slug_of(f)) and _size(f) >= 150]
     kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
     for p in whole:
         c = cards.get(slug_of(p), {})
@@ -429,7 +431,8 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
             a, b = bounds(f, n)
             d = a - 1 - e if strand == 1 else s - 1 - b
             return d % n if circular else d
-        way = sorted((d, i) for i, f in enumerate(whole) if f is not p and f.location.strand == strand and 0 <= (d := ahead(f)) <= 9000)
+        # the SV40 signal ends transcripts from either side
+        way = sorted((d, i) for i, f in enumerate(whole) if f is not p and (f.location.strand == strand or re.match("SV40_(poly|PA)", slug_of(f))) and 0 <= (d := ahead(f)) <= 9000)
         between = []
         for d, i in way:
             f = whole[i]
