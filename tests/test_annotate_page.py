@@ -1312,3 +1312,29 @@ def test_the_fc_is_numbered_as_antibody_papers_do(page):
     import insights
     card = {"numbering": json.loads((ROOT / "page_notes.json").read_text())["numbering"]["IgG1_Fc_human"]["offsets"]}
     assert insights.paper_numbers(["K106W", "E113S"], card) == ["K326W", "E333S"]
+
+
+@engine
+def test_trc_is_not_a_changed_tac(page):
+    from Bio.Seq import Seq
+    trc = _part("Ptrc") + "TGTGG" + _part("lacO")
+    for s in (trc, str(Seq(trc).reverse_complement())):
+        labels = [f["label"] for f in _annotate(page, _filler(300, 821) + s + _filler(300, 822))["molecule"]["features"]]
+        assert "Ptrc" in labels and "lacO" in labels and not any("Ptac" in x or "ins" in x for x in labels), labels
+    assert "Ptac" in [f["label"] for f in _annotate(page, _filler(300, 821) + _part("Ptac") + _filler(300, 822))["molecule"]["features"]]
+
+
+@engine
+def test_a_long_row_of_gal4_sites_is_one_feature(page):
+    unit = "CGGAGTACTGTCCTCCGAG"
+    rows = [f["label"] for f in _annotate(page, _filler(300, 831) + unit * 12 + _filler(300, 832))["molecule"]["features"] if "UAS" in f["label"]]
+    assert rows == ["12xUAS"], rows
+
+
+@engine
+def test_the_back_of_a_gene_is_no_fusion_partner(page):
+    from Bio.Seq import Seq
+    a, b = _changed("SYFP2")[1:], _changed("mScarlet-I3")[1:]
+    s = _filler(300, 841) + str(Seq(_coded(a)).reverse_complement()) + _coded(b) + _filler(300, 842)
+    labels = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert not any(x.startswith("[") for x in labels), labels

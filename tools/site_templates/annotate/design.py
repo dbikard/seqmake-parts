@@ -332,6 +332,9 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append(f"A plasmid for expression in insect cells, from the {name}.")
     if not out and (name := _expresses_in_coli(rec, whole, cards)):
         out.append(f"A plasmid for expression in E. coli, from the {name}.")
+    # with a baculovirus promoter the Tn7 ends serve the bacmid
+    if by(r"^Tn7L$") and not by(r"^(polyhedrin|p10)_promoter") and any(re.match(r"Tn7R", slug_of(f)) and _size(f) >= 80 for f in top_parts(rec)):
+        out.append("A mini-Tn7 vector: it carries both transposon ends.")
     return out
 
 
@@ -435,7 +438,7 @@ def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
         for f in whole:
             a, b = bounds(f, n)
             if f.location.strand == p.location.strand and cards.get(slug_of(f), {}).get("coding") and not cards.get(slug_of(f), {}).get("marker") \
-                    and ((s - b if minus else a - e) - 1) % n <= 250 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR", "prpR"):
+                    and ((s - b if minus else a - e) - 1) % n <= 280 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR", "prpR"):
                 return f"{common} promoter"
     return ""
 

@@ -392,7 +392,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if known:
             text += " " + " ".join(dict.fromkeys(known))
         elif hit:
-            text += f" {'The change is in' if k == 1 else 'The changes touch'} its {_join(hit[:3])}."
+            text += f" {'The change is in' if k == 1 else 'The changes touch'} its {_join(hit[:3])}.".replace(" / 7 bp overlap", "")
         if slug == "loxP" and any("spacer" in x for x in hit):
             text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
         if broken:
@@ -1496,13 +1496,18 @@ def true_starts(rec, cards: dict) -> None:
             a, b = bounds(g, n)
             if g.location.strand == f.location.strand and (first - a) % n < _size(g):
                 cut = max(cut, ((b - s) % n if plus else (e - a) % n) + 1)
-        if not cut or cut > 1500 or cut >= size:
-            continue
         inside = [g for g in rec.features if g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding")
                   and g.location.strand == f.location.strand and _overlap(f, g) >= 0.9 * _size(g)]
         room = min(((bounds(g, n)[0] - s) % n if plus else (e - bounds(g, n)[1]) % n for g in inside), default=size - 90)
+        # what lies before the first protein is the back of a gene read the other way: no protein
+        before = SimpleLocation(s - 1, s - 1 + room) if plus else SimpleLocation(e - room, e)
+        back = inside and room >= 60 and 0 <= before.start and before.end <= n and any(
+            g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and g.location.strand == -f.location.strand
+            and max(0, min(bounds(g, n)[1], before.end) - max(bounds(g, n)[0] - 1, before.start)) >= 0.6 * room for g in rec.features)
+        if not back and (not cut or cut > 1500 or cut >= size):
+            continue
         read = str(f.extract(rec.seq)).upper()
-        at = next((k for k in range(cut + (-cut % 3), room + 1, 3) if read[k:k + 3] == "ATG"), None)
+        at = room if back else next((k for k in range(cut + (-cut % 3), room + 1, 3) if read[k:k + 3] == "ATG"), None)
         if at is None:
             continue
         x, y = (s - 1 + at, s - 1 + size) if plus else (s - 1, s - 1 + size - at)
@@ -2254,7 +2259,7 @@ def tidy(rec, cards: dict) -> None:
     for f in parts:
         c, raw = cards.get(slug_of(f), {}), str(f.qualifiers["label"][0])
         name = c.get("name")
-        if not name or re.sub(r"_\d+$", "", raw) == name or is_piece_of_part(f, cards):
+        if not name or re.sub(r"_\d+$", "", raw) == name or is_piece_of_part(f, cards) or re.match(r"\d+xUAS", raw):
             continue
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         real = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", t)]
@@ -2393,6 +2398,62 @@ def halves_of_b0015(rec, cards: dict, seqs: dict) -> None:
             break
 
 
+def trc_not_tac(rec, cards: dict, seqs: dict) -> None:
+    """trc is tac with one more base between its two boxes. Read as tac with an insertion it
+    would have the wrong name: it is trc, and the operator behind it stands on its own."""
+    trc = (seqs.get("Ptrc") or ("",))[0].partition("|")[0].upper()
+    n = len(rec.seq)
+    for f in top_parts(rec) if trc else ():
+        if slug_of(f) != "Ptac" or not str(f.extract(rec.seq)).upper().startswith(trc):
+            continue
+        raw = str(f.qualifiers["label"][0])
+        if any(slug_of(g) == "Ptrc" and _overlap(f, g) >= 0.9 * len(trc) for g in top_parts(rec)):
+            _free_children(rec, raw)
+            rec.features = [g for g in rec.features if g is not f]
+            continue
+        _free_children(rec, raw)
+        s, e = bounds(f, n)
+        start = s - 1 if f.location.strand == 1 else (e - len(trc)) % n
+        _set_span(f, start, start + len(trc), n)
+        f.qualifiers["db_xref"] = [PART_IRI + "Ptrc"]
+        f.qualifiers.pop("note", None)
+        f.qualifiers["synonym"] = ["trc promoter"]
+        rename(rec, f, cards["Ptrc"].get("name", "Ptrc"))
+
+
+def _free_children(rec, raw: str) -> None:
+    """Sub-features that are parts themselves stay on the map without their parent; the rest go with it."""
+    kids = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", []))]
+    rec.features = [g for g in rec.features if not any(g is k for k in kids) or slug_of(g)]
+    for g in kids:
+        g.qualifiers.pop("parent", None)
+
+
+def one_row_of_uas(rec) -> None:
+    """Copies of 5xUAS that lie over each other are one longer row of Gal4 sites."""
+    n = len(rec.seq)
+    rows = sorted((f for f in top_parts(rec) if slug_of(f) == "5xUAS" and len(f.location.parts) == 1), key=lambda f: bounds(f, n)[0])
+    while rows:
+        row = [rows.pop(0)]
+        end = bounds(row[0], n)[1]
+        while rows and bounds(rows[0], n)[0] <= end:
+            row.append(rows.pop(0))
+            end = max(end, bounds(row[-1], n)[1])
+        if len(row) == 1:
+            continue
+        start, text = bounds(row[0], n)[0] - 1, str(rec.seq).upper()
+        while re.fullmatch("CGG.{11}CCG", text[end + 2:end + 19]):       # sites left over at either end of the row
+            end += 19
+        while start >= 19 and re.fullmatch("CGG.{11}CCG", text[start - 19:start - 2]):
+            start -= 19
+        sites = len(re.findall("(?=CGG.{11}CCG)", str(rec.seq[start:end]).upper()))
+        for g in row[1:]:
+            _free_children(rec, str(g.qualifiers["label"][0]))
+        rec.features = [g for g in rec.features if not any(g is x for x in row[1:])]
+        _set_span(row[0], start, end, n)
+        rename(rec, row[0], f"{sites}xUAS")
+
+
 def drop_inner_relatives(rec, cards: dict) -> None:
     """A protein with changes inside a larger catalog protein that is here unchanged is that
     protein's own domain: the calmodulin of GCaMP is told by GCaMP."""
@@ -2454,6 +2515,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     cut_tails(rec, seqs or {})
     drop_inner_relatives(rec, cards)
     halves_of_b0015(rec, cards, seqs or {})
+    trc_not_tac(rec, cards, seqs or {})
     full_names(rec, cards)
     true_starts(rec, cards)
     fill_fusions(rec, cards)
@@ -2467,6 +2529,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     guides = D.guides(rec, cards)
     drop_scraps(rec, cards)
     other_origins(rec, cards)
+    one_row_of_uas(rec)
     left = unexplained(rec, own, cards, guides)
     broken = broken_markers(rec, cards)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
