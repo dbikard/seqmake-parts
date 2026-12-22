@@ -1523,7 +1523,7 @@ part:CMV_human_beta-globin_chimeric_intron a sbol:Component ;
 
 part:CMV_intron_A a sbol:Component ;
     rdfs:label "CMV intron A" ;
-    dcterms:description "First intron of the human cytomegalovirus major immediate-early gene, 827 bp from splice donor to splice acceptor. Placed between the CMV promoter and a coding sequence, it raises expression of several secreted proteins in mammalian cells." ;
+    dcterms:description "First intron of the human cytomegalovirus major immediate-early gene, 824 bp from splice donor to splice acceptor. Placed between the CMV promoter and a coding sequence, it raises expression of several secreted proteins in mammalian cells." ;
     dcterms:references pubmed:1650459,
         pubmed:6317889 ;
     dcterms:title "CMV intron A" ;
@@ -1532,7 +1532,7 @@ part:CMV_intron_A a sbol:Component ;
     sbol:hasSequence part:CMV_intron_A_sequence ;
     sbol:role so:0000188 ;
     sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/X17403> ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M60321> ;
     skos:altLabel "CMV IE intron A",
         "CMV immediate-early intron A",
         "hCMV intron A",
@@ -1542,7 +1542,7 @@ part:CMV_intron_A a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "CMV_intron_A" ;
-    cat:sourceAccession "NCBI:X17403" .
+    cat:sourceAccession "GenBank:M60321" .
 
 part:CMV_pEGFP_form a sbol:Component ;
     rdfs:label "CMV (pEGFP form)" ;
@@ -11821,61 +11821,11 @@ part:pSG5_Rep a sbol:Component ;
     cat:slug "pSG5_Rep" ;
     cat:sourceAccession "NCBI:WZW71080" .
 
-part:pSH71_ori a sbol:Component ;
-    rdfs:label "pSH71 ori" ;
-    dcterms:description "pSH71 ori: replication origin region of the Lactococcus lactis plasmid pSH71, of the pWV01 and pMV158 family (813 bp, up to the start of repA). It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG), and needs the initiator RepA. Vectors with this type of replicon replicate in lactic acid bacteria and in Escherichia coli." ;
-    dcterms:references pubmed:1840693,
-        pubmed:2198265,
-        pubmed:29717009,
-        pubmed:31297101,
-        pubmed:6095756 ;
-    dcterms:title "pSH71 ori" ;
-    sbol:displayId "pSH71_ori" ;
-    sbol:hasFeature part:pSH71_ori_feature_0,
-        part:pSH71_ori_feature_1 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:pSH71_ori_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KC112384> ;
-    skos:altLabel "pLZ12 ori",
-        "pSH71 origin" ;
-    cat:category "origin" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:pSH71_ori_claim_copy_number,
-        part:pSH71_ori_claim_host_range,
-        part:pSH71_ori_claim_requires_repa ;
-    cat:host "bacteria",
-        "e_coli" ;
-    cat:slug "pSH71_ori" ;
-    cat:sourceAccession "GenBank:KC112384" .
-
-part:pSH71_ori_core a sbol:Component ;
-    rdfs:label "pSH71 ori (core)" ;
-    dcterms:description "pSH71 ori (core): the 513 bp of the pSH71 replication origin region next to repA. It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG). Like the longer pSH71 ori, it needs the initiator RepA to replicate. Its ends are provisional: they come from comparing sequences, not from experiments." ;
-    dcterms:references pubmed:1840693,
-        pubmed:2198265,
-        pubmed:29717009,
-        pubmed:31297101,
-        pubmed:6095756 ;
-    dcterms:title "pSH71 ori (core)" ;
-    sbol:displayId "pSH71_ori_core" ;
-    sbol:hasFeature part:pSH71_ori_core_feature_0 ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:pSH71_ori_core_sequence ;
-    sbol:role so:0000296 ;
-    sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KC112384> ;
-    skos:altLabel "pLZ12 ori core",
-        "pSH71 ori core" ;
-    cat:category "origin" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "bacteria",
-        "e_coli" ;
-    cat:slug "pSH71_ori_core" ;
-    cat:sourceAccession "GenBank:KC112384" .
+part:pSH71_ori_core rdfs:label "pSH71 ori (core)" ;
+    dcterms:isReplacedBy part:pSH71_ori ;
+    owl:deprecated true ;
+    skos:historyNote "A shorter span of the same origin; pSH71 ori now holds the 787 bp that the pNZ8048 family of vectors shares." ;
+    cat:retired "2026-12-22"^^xsd:date .
 
 part:pSa_ori a sbol:Component ;
     rdfs:label "pSa ori" ;
@@ -16761,7 +16711,7 @@ part:CMV_human_beta-globin_chimeric_intron_sequence a sbol:Sequence ;
 
 part:CMV_intron_A_sequence a sbol:Sequence ;
     sbol:displayId "CMV_intron_A_sequence" ;
-    sbol:elements "GTAAGTACCGCCTATAGAGTCTATAGGCCCACCCCCTTGGCTTCTTATGCATGCTATACTGTTTTTGGCTTGGGGTCTATACACCCCCGCTTCCTCATGTTATAGGTGATGGTATAGCTTAGCCTATAGGTGTGGGTTATTGACCATTATTGACCACTCCCCTATTGGTGACGATACTTTCCATTACTAATCCATAACATGGCTCTTTGCCACAACTCTCTTTATTGGCTATATGCCAATACACTGTCCTTCAGAGACTGACACGGACTCTGTATTTTTACAGGATGGGGTCTCATTTATTATTTACAAATTCACATATACAACACCACCGTCCCCAGTGCCCGCAGTTTTTATTAAACATAACGTGGGATCTCCACGCGAATCTCGGGTACGTGTTCCGGACATGGGCTCTTCTCCGGTAGCGGCGGAGCTTCTACATCCGAGCCCTGCTCCCATGCCTCCAGCGACTCATGGTCGCTCGGCAGCTCCTTGCTCCTAACAGTGGAGGCCAGACTTAGGCACAGCACGATGCCCACCACCACCAGTGTGCCGCACAAGGCCGTGGCGGTAGGGTATGTGTCTGAAAATGAGCTCGGGGAGCGGGCTTGCACCGCTGACGCATTTGGAAGACTTAAGGCAGCGGCAGAAGAAGATGCAGGCAGCTGAGTTGTTGTGTTCTGATAAGAGTCAGAGGTAACTCCCGTTGCGGTGCTGTTAACGGTGGAGGGCAGTGTAGTCTGAGCAGTACTCGTTGCTGCCGCGCGCGCCACCAGACATAATAGCTGACAGACTAACAGACTGTTCCTTTCCATGGGTCTTTTCTGCAG" ;
+    sbol:elements "GTAAGTACCGCCTATAGACTCTATAGGCACACCCCTTTGGCTCTTATGCATGCTATACTGTTTTTGGCTTGGGGCCTATACACCCCCGCTCCTTATGCTATAGGTGATGGTATAGCTTAGCCTATAGGTGTGGGTTATTGACCATTATTGACCACTCCCCTATTGGTGACGATACTTTCCATTACTAATCCATAACATGGCTCTTTGCCACAACTATCTCTATTGGCTATATGCCAATACTCTGTCCTTCAGAGACTGACACGGACTCTGTATTTTTACAGGATGGGGTCCCATTTATTATTTACAAATTCACATATACAACAACGCCGTCCCCCGTGCCCGCAGTTTTTATTAAACATAGCGTGGGATCTCCACGCGAATCTCGGGTACGTGTTCCGGACATGGGCTCTTCTCCGGTAGCGGCGGAGCTTCCACATCCGAGCCCTGGTCCCATGCCTCCAGCGGCTCATGGTCGCTCGGCAGCTCCTTGCTCCTAACAGTGGAGGCCAGACTTAGGCACAGCACAATGCCCACCACCACCAGTGTGCCGCACAAGGCCGTGGCGGTAGGGTATGTGTCTGAAAATGAGCTCGGAGATTGGGCTCGCACCGTGACGCAGATGGAAGACTTAAGGCAGCGGCAGAAGAAGATGCAGGCAGCTGAGTTGTTGTATTCTGATAAGAGTCAGAGGTAACTCCCGTTGCGGTGCTGTTAACGGTGGAGGGCAGTGTAGTCTGAGCAGTACTCGTTGCTGCCGCGCGCGCCACCAGACATAATAGCTGACAGACTAACAGACTGTTCCTTTCCATGGGTCTTTTCTGCAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -40169,6 +40119,38 @@ part:pSG5_Rep_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pSH71_ori a sbol:Component ;
+    rdfs:label "pSH71 ori" ;
+    dcterms:description "pSH71 ori: replication origin region of the Lactococcus lactis plasmid pSH71, of the pWV01 and pMV158 family (787 bp, up to the start of repA). It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG), and needs the initiator RepA. Vectors with this type of replicon replicate in lactic acid bacteria and in Escherichia coli." ;
+    dcterms:references pubmed:1840693,
+        pubmed:2198265,
+        pubmed:29717009,
+        pubmed:31297101,
+        pubmed:6095756 ;
+    dcterms:title "pSH71 ori" ;
+    sbol:displayId "pSH71_ori" ;
+    sbol:hasFeature part:pSH71_ori_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pSH71_ori_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KR072508> ;
+    skos:altLabel "pLZ12 ori",
+        "pLZ12 ori core",
+        "pSH71 ori (core)",
+        "pSH71 ori core",
+        "pSH71 origin" ;
+    cat:category "origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pSH71_ori_claim_copy_number,
+        part:pSH71_ori_claim_host_range,
+        part:pSH71_ori_claim_requires_repa ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "pSH71_ori" ;
+    cat:sourceAccession "GenBank:KR072508" .
+
 part:pSH71_ori_claim_copy_number a cat:FunctionalClaim ;
     rdfs:label "pGK12, a vector with the closely related pWV01 replicon, has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis." ;
     dcterms:references pubmed:6095756 ;
@@ -40231,45 +40213,19 @@ part:pSH71_ori_claim_requires_repa_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
-part:pSH71_ori_core_feature_0 a sbol:SequenceFeature ;
+part:pSH71_ori_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:1840693,
         pubmed:31297101 ;
     dcterms:title "copG (ORF C)" ;
-    sbol:displayId "pSH71_ori_core_feature_0" ;
-    sbol:hasLocation part:pSH71_ori_core_feature_0_range ;
-    sbol:role so:0000316 .
-
-part:pSH71_ori_core_feature_0_range a sbol:Range ;
-    sbol:end 447 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pSH71_ori_core_sequence ;
-    sbol:start 286 .
-
-part:pSH71_ori_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "pSH71 ori (core)" ;
     sbol:displayId "pSH71_ori_feature_0" ;
     sbol:hasLocation part:pSH71_ori_feature_0_range ;
-    sbol:role so:0000296 .
-
-part:pSH71_ori_feature_0_range a sbol:Range ;
-    sbol:end 813 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pSH71_ori_sequence ;
-    sbol:start 301 .
-
-part:pSH71_ori_feature_1 a sbol:SequenceFeature ;
-    dcterms:references pubmed:1840693,
-        pubmed:31297101 ;
-    dcterms:title "copG (ORF C)" ;
-    sbol:displayId "pSH71_ori_feature_1" ;
-    sbol:hasLocation part:pSH71_ori_feature_1_range ;
     sbol:role so:0000316 .
 
-part:pSH71_ori_feature_1_range a sbol:Range ;
-    sbol:end 747 ;
+part:pSH71_ori_feature_0_range a sbol:Range ;
+    sbol:end 722 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:pSH71_ori_sequence ;
-    sbol:start 586 .
+    sbol:start 561 .
 
 part:pSa_ori_sequence a sbol:Sequence ;
     sbol:displayId "pSa_ori_sequence" ;
@@ -44031,9 +43987,9 @@ part:pRO1600_Rep_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:pSH71_ori_core_sequence a sbol:Sequence ;
-    sbol:displayId "pSH71_ori_core_sequence" ;
-    sbol:elements "AAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTGAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAATTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATTATATC" ;
+part:pSH71_ori_sequence a sbol:Sequence ;
+    sbol:displayId "pSH71_ori_sequence" ;
+    sbol:elements "AAATCGTTTCTGAGACGTTTTAGCGTTTATTTCGTTTAGTTATCGGCATAATCGTTAAAACAGGCGTTATCGTAGCGTAAAAGCCCTTGAGCGTAGCGTGCTTTGCAGCGAAGATGTTGTCTGTTAGATTATGAAAGCCGATGACTGAATGAAATAATAAGCGCAGCGTCCTTCTATTTCGGTTGGAGGAGGCTCAAGGGAGTTTGAGGGAATGAAATTCCCTCATGGGTTTGATTTTAAAAATTGCTTGCAATTTTGCCGAGCGGTAGCGCTGGAAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTGAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAATTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATATATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -44293,12 +44249,6 @@ part:oriP_sequence a sbol:Sequence ;
 part:pAL5000_oriM_sequence a sbol:Sequence ;
     sbol:displayId "pAL5000_oriM_sequence" ;
     sbol:elements "GTGAGCCCACCAGCTCCGTAAGTTCGGGTGCTGTGTGGCTCGTACCCGCGCATTCAGGCGGCAGGGGGTCTAACGGGTCTAAGGCGGCGTGTACGGCCGCCACAGCGGCTCTTAGCGGCCCGGAAACGTCCTCGAAACGACGCATGTGTTCCTCCTGGTTGGTACAGGTGGTTGGGGGTGCTCGGCTGTCGCTGGTGTTTCATCATCAGGGCTCGACGGGAGAGCGGGGGAGTGTGCAGTTGTGGGGTGGCCCCTCAGCGAAATATCTGACTTGGAGCTCGTGTCGGACCATACACCGGTGATTAATCGTGGTTTATTATCAAGCGTGAGCCACGTCGCCGACGAATTTGAGCAGCTCTGGCTGCCGTACTGGTCCCTGGCAAGCGACGATCTGCTCGAGGGGATCTACCGCCAAAGCCGCGCGTCGGCCCTAGGCCGCCGGTACATCGAGGCGAACCCAACAGCGCTGGCAAACCTGCTGGTCGTGGACGTAGACCATCCAGACGCAGCGCTCCGAGCGCTCAGCGCCCGGGGGTCCCATCCGCTGCCCAACGCGATCGTGGGCAATCGCGCCAACGGCCACGCACACGCAGTGTGGGCACTCAACGCCCCTGTTCCACGCACCGAATACGCGCGGCGTAAGCCGCTCGCATACATGGCGGCGTGCGCCGAAGGCCTTCGGCGCGCCGTCGATGGCGACCGCAGTTACTCAGGCCTCATGACCAAAAACCCCGGCCACATCGCCTGGGAAACGGAATGGCTCCACTCAGATCTCTACACACTCAGCCACATCGAGGCCGAGCTCGGCGCGAACATGCCACCGCCGCGCTGGCGTCAGCAGACCACGTACAAAGCGGCTCCGACGCCGCTAGGGCGGAATTGCGCACTGTTCGATTCCGTCAGGTTGTGGGCCTATCTTCCCGCCCTCATGCGGATCTACCTGCCGACCCGGAACGTGGACGGACTCGGCCGCGCGATCTATGCCGAGTGCCACGCGCGAAACGCCGAATTTCCGTGCAACGACGTGTGTCCCGGACCGCTACCGGACAGCGAGGTCCGCGCCATCGCCAACAGCATTTGGCGTTGGATCACAACCAAGTCGCGCATTTGGGCGGACGGGATCGTGGTCTACGAGGCCACACTCAGTGCGCGCCATGCGGCCATCTCGCGGAAGGGCGCAGCAGCGCGCACGGCGGCGAGCACAGTTGCGCGGCGCGCAAAGTCCGCGTCAGCCATGGAGGCATTGCTATGAGCGACGGCTACAGCGACGGCTACAGCGACGGCTACAACTGGCAGCCGACTGTCCGCAAAAAGCGGCGCGTGACCGCCGCCGAAGGCGCTCGAATCACCGGACTATCCGAACGCCACGTCGTCCGGCTCGTGGCGCAGGAACGCAGCGAGTGGTTCGCCGAGCAGGCTGCACGCCGCGAACGCATCCGCGCCTATCACGACGACGAGGGCCACTCTTGGCCGCAAACGGCCAAACATTTCGGGCTGCATCTGGACACCGTTAAGCGACTCGGCTATCGGGCGAGGAAAGAGCGTGCGGCAGAACAGGAAGCGGCTCAAAAGGCCCACAACGAAGCCGACAATCCACCGCTGTTCTAACGCAATTGGGGAGCGGGTGTCGCGGGGGTTCCGTGGGGGGTTCCGTTGCAACGGGTCGGACAGGTAAAAGTCCTGGTAGACGCTAGTTTTCTGGTTTGGGCCATGCCTGTCTCGTTGCGTGTTTCGTTGCGTCCGTTTTGAATACCAGCCAGACGAGACGGGGTTCTACGAATCTTGGTCGATACCAAGCCATTTCCGCTGAATATCGTGGAGCTCACCGCCAGAATCGGTGGTTGTGGTGATGTACGTGGCGAACTCCGTTGTAGTGCTTGTGGTGGCATCCGTGGC" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:pSH71_ori_sequence a sbol:Sequence ;
-    sbol:displayId "pSH71_ori_sequence" ;
-    sbol:elements "TCGATTTTTTATTAAAACGTCTCAAAATCGTTTCTGAGACGTTTTAGCGTTTATTTCGTTTAGTTATCGGCATAATCGTTAAAACAGGCGTTATCGTAGCGTAAAAGCCCTTGAGCGTAGCGTGGCTTTGCAGCGAAGATGTTGTCTGTTAGATTATGAAAGCCGATGACTGAATGAAATAATAAGCGCAGCGTCCTTCTATTTCGGTTGGAGGAGGCTCAAGGGAGTTTGAGGGAATGAAATTCCCTCATGGGTTTGATTTTAAAAATTGCTTGCAATTTTGCCGAGCGGTAGCGCTGGAAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTGAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAATTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATTATATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
