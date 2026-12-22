@@ -94,6 +94,7 @@ def main() -> int:
         ("SHACL shapes", ["pyshacl", "-s", "tools/shapes.ttl", "-i", "rdfs", "catalog.ttl"]),
         *test_gates(),
         tool("library quality gate", "check_library.py"),
+        tool("descriptions a person can read", "check_descriptions.py"),
     ]
     if subprocess.run(["git", "rev-parse", "--verify", "-q", "main"], cwd=ROOT,
                       capture_output=True).returncode == 0:

@@ -407,5 +407,64 @@ def test_a_copy_number_is_shown_only_where_it_was_measured_for_such_a_plasmid(mo
     monkeypatch.setattr(insights, "is_piece_of_part", lambda f, cards: False)
     monkeypatch.setattr(insights, "slug_of", lambda f: f.slug)
     monkeypatch.setattr(insights, "is_minor", lambda f: False)
+    monkeypatch.setattr(insights, "_label", lambda f: f.slug)
     got = lambda *slugs: [c["copies"] for c in insights.profile([NS(slug=s) for s in slugs], cards)["copies"]]
     assert got("o", "rop") == ["15-20"] and got("o") == ["60"]
+
+
+def _part(slug):
+    from pathlib import Path
+    f = next((ROOT / "parts").glob(f"*/{slug}.json"))
+    return json.loads(f.read_text(encoding="utf-8"))["sequence"]
+
+
+def _filler(n, seed):
+    import random
+    r = random.Random(seed)
+    return "".join(r.choice("ACGT") for _ in range(n))
+
+
+@engine
+def test_a_guide_or_its_empty_cloning_site_is_shown(page):
+    front, back = _filler(300, 1) + _part("hU6"), _part("sgRNA_scaffold") + _filler(300, 2)
+    guide = "GACCTGAAGTTCATCTGCAC"
+    r = _annotate(page, front + "G" + guide + back)
+    assert f"guide: {guide}" in {f["label"] for f in r["molecule"]["features"]}
+    assert not [f for f in r["insights"]["findings"] if "cloned here yet" in f["title"]]
+    r = _annotate(page, front + "GGGTCTTCGAGAAGACCT" + back)
+    assert "guide cloning site (BbsI)" in {f["label"] for f in r["molecule"]["features"]}
+    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "design"] == ["No guide is cloned here yet"]
+
+
+@engine
+def test_the_map_says_what_the_vector_is_and_what_its_origin_needs(page):
+    from Bio.Seq import Seq
+    itr = _part("AAV2_vector_ITR")
+    insert = _filler(1500, 3)
+    r = _annotate(page, itr + insert + str(Seq(itr).reverse_complement()) + _filler(200, 4) + _part("pUC_ori"))
+    assert r["insights"]["profile"]["kind"] == [f"An AAV vector: {2 * len(itr) + 1500:,} bp from ITR to ITR."]
+    r = _annotate(page, _filler(200, 5) + _part("R6Kgamma_ori") + _filler(200, 6))
+    need = next(f for f in r["insights"]["findings"] if f["kind"] == "need")
+    assert "pir+" in need["title"] and need["url"].startswith("https://") and need["tone"] == "check"
+
+
+@engine
+def test_cre_switch_is_read_from_its_four_sites(page):
+    from Bio.Seq import Seq
+    rc = lambda s: str(Seq(s).reverse_complement())
+    lox, lox2272 = _part("loxP"), _part("lox2272")
+    gene = PUC19[slice(*_amp(page))]          # reads on the minus strand of pUC19
+    gap = _filler(40, 7)
+    body = lambda g: _filler(200, 8) + _part("CMV") + _filler(60, 9) + lox + gap + lox2272 + gap + g + gap + rc(lox) + gap + rc(lox2272) + _filler(200, 10)
+    title = lambda g: [f["title"] for f in _annotate(page, body(g))["insights"]["findings"] if f["kind"] == "design"]
+    assert len(title(gene)) == 1 and title(gene)[0].startswith("Cre switches") and title(gene)[0].endswith(" on")
+    assert title(rc(gene))[0].endswith(" off")
+
+
+def test_page_notes_name_parts_and_sources_that_exist():
+    notes = json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8"))
+    slugs = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
+    for block in ("needs", "forms", "host_names"):
+        assert set(notes[block]) <= slugs
+    for need in (n for v in notes["needs"].values() for n in v):
+        assert need["source"] and need["url"].startswith("https://") and need["quote"]

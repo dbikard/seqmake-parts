@@ -413,6 +413,8 @@ def profile(rec, cards: dict) -> dict:
             continue
         slug = slug_of(f)
         c = cards.get(slug, {})
+        if "[frame broken]" in _label(f) and "frame" not in (c.get("forms") or {}):
+            continue
         name = _names(c, slug)
         if (c.get("feature_type") == "rep_origin" or slug.startswith("CEN")) \
                 and not _NOT_A_REPLICON.match(slug):

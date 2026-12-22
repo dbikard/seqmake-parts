@@ -584,7 +584,7 @@ for me, is there something I should know?
 |---|---|
 | The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the deposits V00309 / X06402 / X06403. | Origin of replication for E. coli, used in the pACYC plasmids. It is compatible with ColE1-type origins such as those of pBR322 and pUC, so a p15A plasmid can share a cell with one of them. |
 | CBA promoter: the chicken beta-actin promoter (278 bp) as vectors carry it, the promoter of the CAG composite without its CMV enhancer or intron; its G tract at positions 107-122 has 16 G where the chicken gene record has 14. | Promoter of the chicken beta-actin gene, used to express genes in mammalian cells. It is one piece of the CAG promoter, which adds the CMV enhancer in front and an intron behind. |
-| HIV-1 cPPT/CTS: the central polypurine tract and central termination sequence in pol, where plus-strand synthesis initiates centrally [...] (Charneau et al. 1994) [...] | HIV-1 element that helps a lentiviral vector enter the nucleus and raises the number of cells it transduces. |
+| HIV-1 cPPT/CTS: the central polypurine tract and central termination sequence in pol, where plus-strand synthesis initiates centrally [...] (Charneau et al. 1994) [...] | HIV-1 element that raises gene transfer by lentiviral vectors. During reverse transcription it leaves a short overlap in the DNA, the central flap. The flap was reported to help the DNA enter the nucleus, though studies disagree about its role. |
 
 `tools/check_descriptions.py` checks what a machine can (rules 1, 4 and 5); the rest is for the reader.
 

@@ -85,7 +85,7 @@ def test_precheck_flags_history_extracted_and_bare_description():
     assert ("no-change-history", "provenance.sequence_source") in crit
     assert ("no-change-history", "md#Origin") in crit
     assert ("provenance-in-sequence-source", "features[0].note") in crit
-    assert ("description-one-sentence", "description") in crit
+    assert ("description-for-a-reader", "description") in crit
     hist = [f for f in out if f["field"] == "provenance.sequence_source"
             and f["criterion"] == "no-change-history"]
     assert hist[0]["current"] == ("The part read T at position 9 until 2026-11, "
@@ -181,7 +181,7 @@ def test_apply_skips_proposed_criteria_and_report_only(tmp_path):
     d = _catalog(tmp_path)
     before = (d / "GAL1.json").read_text()
     fs = _findings(tmp_path,
-                   _f(criterion="description-one-sentence", field="description",
+                   _f(criterion="no-curation-log", field="description",
                       current="GAL1.", proposed="The yeast GAL1 promoter."),
                    _f(proposed=None))
     assert _run(tmp_path, fs, "--write") == 0

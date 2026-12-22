@@ -29,6 +29,8 @@ import re
 import sys
 from pathlib import Path
 
+from check_descriptions import problems
+
 ROOT = Path(__file__).resolve().parent.parent
 CRITERIA_FILE = ROOT / "schema" / "review_criteria.json"
 PART_DIRS = (ROOT / "parts" / "validated", ROOT / "parts" / "candidate")
@@ -195,18 +197,12 @@ def check_part(rec: dict, md_text: str | None, status: str) -> list[dict]:
             for m in rx.finditer(text):
                 add("no-curation-log", field, text, m, "logs a curation step")
 
-    # description: one sentence saying what the part is
+    # description: written for a person
     desc = (rec.get("description") or "").strip()
     q0 = ((rec.get("features") or [{}])[0].get("qualifiers") or {})
     label = (q0.get("label") or [slug])[0]
-    bare = desc.rstrip(".").strip() in (label, slug)
-    if bare or len(desc.split()) < 4 or desc.endswith("..") or len(desc) > 300:
-        why = ("is only the part's name" if bare else
-               "ends in '..'" if desc.endswith("..") else
-               "is longer than one sentence" if len(desc) > 300 else
-               "has fewer than four words")
-        out.append(_f(slug, "description-one-sentence", "description", desc or "(empty)",
-                      f"description {why}"))
+    for why in problems(label, desc):
+        out.append(_f(slug, "description-for-a-reader", "description", desc or "(empty)", why))
 
     # sequence_source names a deposit and a span
     src = (rec.get("provenance") or {}).get("sequence_source") or ""

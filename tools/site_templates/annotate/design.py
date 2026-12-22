@@ -221,12 +221,17 @@ def unequal_itrs(rec, cards: dict) -> list[dict]:
 def needs(rec, cards: dict) -> list[dict]:
     """What a replicon asks of the strain or the incubator, from the parts' sourced notes."""
     out, n = [], len(rec.seq)
+    # an origin that keeps the plasmid in any E. coli strain
+    plain = any(re.match(r"pUC_ori|ColE1|p15A|pSC101|CloDF13|RSF_ori", slug_of(f)) for f in top_parts(rec)
+                if not is_piece_of_part(f, cards))
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
         if is_piece_of_part(f, cards):
             continue
         for need in c.get("needs", []):
             label = str(f.qualifiers["label"][0])
+            if need.get("sole_origin") and plain:
+                continue
             if need.get("with_change") and need["with_change"] not in label:
                 continue
             s, e = bounds(f, n)
