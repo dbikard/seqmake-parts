@@ -446,9 +446,7 @@
       },
       "skos:altLabel": [
         "13Myc",
-        "13x Myc",
-        "13xMyc tag",
-        "13xMyc epitope tag"
+        "13x Myc"
       ]
     },
     {
@@ -3230,11 +3228,7 @@
       "sbol:type": {
         "@id": "https://identifiers.org/SBO:0000251"
       },
-      "skos:altLabel": [
-        "AMA1 replicator",
-        "Aspergillus AMA1",
-        "AMA1 origin"
-      ]
+      "skos:altLabel": "Aspergillus AMA1"
     },
     {
       "@id": "part:AMA1_sequence",
@@ -8546,15 +8540,31 @@
       "cat:slug": "CEN4",
       "cat:sourceAccession": "NCBI:M13000",
       "dcterms:description": "Centromere of Saccharomyces cerevisiae chromosome IV, 339 bp, with the three conserved centromere elements. It keeps a plasmid with a yeast replication origin at low copy number and stable through mitosis.",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:3537685"
-      },
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3537685"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3909105"
+        }
+      ],
       "dcterms:title": "CEN4",
       "rdfs:label": "CEN4",
       "rdfs:seeAlso": {
         "@id": "https://www.ncbi.nlm.nih.gov/protein/M13000"
       },
       "sbol:displayId": "CEN4",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:CEN4_feature_0"
+        },
+        {
+          "@id": "part:CEN4_feature_1"
+        },
+        {
+          "@id": "part:CEN4_feature_2"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -8574,10 +8584,82 @@
       ]
     },
     {
+      "@id": "part:CEN4_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "CDEI",
+      "sbol:displayId": "CEN4_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:CEN4_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CEN4_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 46,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CEN4_sequence"
+      },
+      "sbol:start": 37
+    },
+    {
+      "@id": "part:CEN4_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "CDEII",
+      "sbol:displayId": "CEN4_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:CEN4_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CEN4_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 122,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CEN4_sequence"
+      },
+      "sbol:start": 47
+    },
+    {
+      "@id": "part:CEN4_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "CDEIII",
+      "sbol:displayId": "CEN4_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:CEN4_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CEN4_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 147,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CEN4_sequence"
+      },
+      "sbol:start": 123
+    },
+    {
       "@id": "part:CEN4_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "CEN4_sequence",
-      "sbol:elements": "AACTCTAAGAGGTGATACTTATTTACTGTAAAACTGTGACGATAAAACCGGAAGGAAGAATAAGAAAACTCGAACTGATCTATAATGCCTATTTTCTGTAAAGAGTTTAAGCTATGAAAGCCTCGGCATTTTGGCCGCTCCTAGGTAGTGCTTTTTTTCCAAGGACAAAACAGTTTCTTTTTCTTGAGCAGGTTTTATGTTTCGGTAATCATAAACAATAAATAAATTATTTCATTTATGTTTAAAAATAAAAAATAAAAAAGTATTTTAAATTTTTAAAAAAGTTGATTATAAGCATGTGACCTTTTGCAAGCAATTAAATTTTGCAATTTGTGATTT",
+      "sbol:elements": "AAATCACAAATTGCAAAATTTAATTGCTTGCAAAAGGTCACATGCTTATAATCAACTTTTTTAAAAATTTAAAATACTTTTTTATTTTTTATTTTTAAACATAAATGAAATAATTTATTTATTGTTTATGATTACCGAAACATAAAACCTGCTCAAGAAAAAGAAACTGTTTTGTCCTTGGAAAAAAAGCACTACCTAGGAGCGGCCAAAATGCCGAGGCTTTCATAGCTTAAACTCTTTACAGAAAATAGGCATTATAGATCAGTTCGAGTTTTCTTATTCTTCCTTCCGGTTTTATCGTCACAGTTTTACAGTAAATAAGTATCACCTCTTAGAGTT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -8937,10 +9019,15 @@
       "cat:host": "mammalian",
       "cat:slug": "CMV_intron_A",
       "cat:sourceAccession": "NCBI:X17403",
-      "dcterms:description": "First intron of the human cytomegalovirus major immediate-early gene, 844 bp from splice donor to splice acceptor. Placed between the CMV promoter and a coding sequence, it raises expression of several secreted proteins in mammalian cells.",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:1650459"
-      },
+      "dcterms:description": "First intron of the human cytomegalovirus major immediate-early gene, 827 bp from splice donor to splice acceptor. Placed between the CMV promoter and a coding sequence, it raises expression of several secreted proteins in mammalian cells.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1650459"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6317889"
+        }
+      ],
       "dcterms:title": "CMV intron A",
       "rdfs:label": "CMV intron A",
       "rdfs:seeAlso": {
@@ -8970,7 +9057,7 @@
       "@id": "part:CMV_intron_A_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "CMV_intron_A_sequence",
-      "sbol:elements": "GTAAGTACCGCCTATAGAGTCTATAGGCCCACCCCCTTGGCTTCTTATGCATGCTATACTGTTTTTGGCTTGGGGTCTATACACCCCCGCTTCCTCATGTTATAGGTGATGGTATAGCTTAGCCTATAGGTGTGGGTTATTGACCATTATTGACCACTCCCCTATTGGTGACGATACTTTCCATTACTAATCCATAACATGGCTCTTTGCCACAACTCTCTTTATTGGCTATATGCCAATACACTGTCCTTCAGAGACTGACACGGACTCTGTATTTTTACAGGATGGGGTCTCATTTATTATTTACAAATTCACATATACAACACCACCGTCCCCAGTGCCCGCAGTTTTTATTAAACATAACGTGGGATCTCCACGCGAATCTCGGGTACGTGTTCCGGACATGGGCTCTTCTCCGGTAGCGGCGGAGCTTCTACATCCGAGCCCTGCTCCCATGCCTCCAGCGACTCATGGTCGCTCGGCAGCTCCTTGCTCCTAACAGTGGAGGCCAGACTTAGGCACAGCACGATGCCCACCACCACCAGTGTGCCGCACAAGGCCGTGGCGGTAGGGTATGTGTCTGAAAATGAGCTCGGGGAGCGGGCTTGCACCGCTGACGCATTTGGAAGACTTAAGGCAGCGGCAGAAGAAGATGCAGGCAGCTGAGTTGTTGTGTTCTGATAAGAGTCAGAGGTAACTCCCGTTGCGGTGCTGTTAACGGTGGAGGGCAGTGTAGTCTGAGCAGTACTCGTTGCTGCCGCGCGCGCCACCAGACATAATAGCTGACAGACTAACAGACTGTTCCTTTCCATGGGTCTTTTCTGCAGTCACCGTCCTTGACACG",
+      "sbol:elements": "GTAAGTACCGCCTATAGAGTCTATAGGCCCACCCCCTTGGCTTCTTATGCATGCTATACTGTTTTTGGCTTGGGGTCTATACACCCCCGCTTCCTCATGTTATAGGTGATGGTATAGCTTAGCCTATAGGTGTGGGTTATTGACCATTATTGACCACTCCCCTATTGGTGACGATACTTTCCATTACTAATCCATAACATGGCTCTTTGCCACAACTCTCTTTATTGGCTATATGCCAATACACTGTCCTTCAGAGACTGACACGGACTCTGTATTTTTACAGGATGGGGTCTCATTTATTATTTACAAATTCACATATACAACACCACCGTCCCCAGTGCCCGCAGTTTTTATTAAACATAACGTGGGATCTCCACGCGAATCTCGGGTACGTGTTCCGGACATGGGCTCTTCTCCGGTAGCGGCGGAGCTTCTACATCCGAGCCCTGCTCCCATGCCTCCAGCGACTCATGGTCGCTCGGCAGCTCCTTGCTCCTAACAGTGGAGGCCAGACTTAGGCACAGCACGATGCCCACCACCACCAGTGTGCCGCACAAGGCCGTGGCGGTAGGGTATGTGTCTGAAAATGAGCTCGGGGAGCGGGCTTGCACCGCTGACGCATTTGGAAGACTTAAGGCAGCGGCAGAAGAAGATGCAGGCAGCTGAGTTGTTGTGTTCTGATAAGAGTCAGAGGTAACTCCCGTTGCGGTGCTGTTAACGGTGGAGGGCAGTGTAGTCTGAGCAGTACTCGTTGCTGCCGCGCGCGCCACCAGACATAATAGCTGACAGACTAACAGACTGTTCCTTTCCATGGGTCTTTTCTGCAG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -13787,9 +13874,14 @@
       "cat:slug": "DsRed-Express2",
       "cat:sourceAccession": "NCBI:ACJ05619.1",
       "dcterms:description": "Red fluorescent protein (225 aa) derived from the coral protein DsRed, with excitation at 554 nm and emission at 591 nm. It matures rapidly, is tetrameric and has minimal cytotoxicity, so it suits whole-cell labelling.",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:18953349"
-      },
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:18953349"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19344508"
+        }
+      ],
       "dcterms:title": "DsRed-Express2",
       "rdfs:label": "DsRed-Express2",
       "rdfs:seeAlso": {
@@ -13810,8 +13902,7 @@
       },
       "skos:altLabel": [
         "DsRed Express2",
-        "DsRedExpress2",
-        "E2 (DsRed)"
+        "DsRedExpress2"
       ]
     },
     {
@@ -14146,7 +14237,6 @@
       },
       "skos:altLabel": [
         "ERAV 2A",
-        "E2A peptide",
         "equine rhinitis A virus 2A",
         "2A peptide (ERAV)"
       ]
@@ -16270,7 +16360,7 @@
       "cat:host": "mammalian",
       "cat:slug": "FMDV_IRES",
       "cat:sourceAccession": "NCBI:MF801600",
-      "dcterms:description": "Internal ribosome entry site from the 5' untranslated region of foot-and-mouth disease virus RNA, 445 bp. In a bicistronic mRNA it starts translation of the second coding sequence independently of the cap.",
+      "dcterms:description": "Internal ribosome entry site from the 5' untranslated region of foot-and-mouth disease virus (type C) RNA, 445 bp. In a bicistronic mRNA it starts translation of the second coding sequence independently of the cap.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2170677"
@@ -29104,6 +29194,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:23849981"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7891684"
         }
       ],
       "dcterms:title": "KRAB",
@@ -29125,7 +29218,6 @@
         "@id": "https://identifiers.org/SBO:0000252"
       },
       "skos:altLabel": [
-        "KRAB domain",
         "KOX1 KRAB",
         "ZNF10 KRAB",
         "Kruppel-associated box"
@@ -30671,7 +30763,6 @@
       "skos:altLabel": [
         "LbCpf1",
         "Lachnospiraceae Cas12a",
-        "LbCas12a nuclease",
         "Cas12a (Lb)"
       ]
     },
@@ -31173,8 +31264,7 @@
       "skos:altLabel": [
         "LwCas13a",
         "Leptotrichia wadei Cas13a",
-        "LwaC2c2",
-        "LwC2c2"
+        "LwaC2c2"
       ]
     },
     {
@@ -34578,8 +34668,7 @@
       },
       "skos:altLabel": [
         "Oryza sativa TIR1",
-        "rice TIR1",
-        "OsTIR1 F-box protein"
+        "rice TIR1"
       ]
     },
     {
@@ -44313,8 +44402,7 @@
       "skos:altLabel": [
         "CasRx",
         "Cas13d (Rfx)",
-        "Ruminococcus flavefaciens Cas13d",
-        "CasRx nuclease"
+        "Ruminococcus flavefaciens Cas13d"
       ]
     },
     {
@@ -65052,9 +65140,17 @@
       "cat:slug": "ecDHFR_DD",
       "cat:sourceAccession": "NCBI:MK913854",
       "dcterms:description": "Destabilising domain made from Escherichia coli dihydrofolate reductase, with R12Y, G67S and Y100I (159 aa). A protein fused to it is degraded by the proteasome unless trimethoprim is present, which stabilises the fusion.",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:20851347"
-      },
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:20851347"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23991108"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:36122928"
+        }
+      ],
       "dcterms:title": "ecDHFR DD",
       "rdfs:label": "ecDHFR DD",
       "rdfs:seeAlso": {
@@ -67692,7 +67788,7 @@
       "cat:host": "insect",
       "cat:slug": "hsp70_polyA_signal",
       "cat:sourceAccession": "NCBI:JN993988",
-      "dcterms:description": "Polyadenylation region of the Drosophila melanogaster heat shock gene Hsp70Ab, 430 bp. It starts directly after the stop codon and holds the 3' untranslated region and the AATAAA signal; fly expression vectors carry it.",
+      "dcterms:description": "Polyadenylation region of the Drosophila melanogaster heat shock gene Hsp70Ab, 430 bp. It starts directly after the stop codon and holds the 3' untranslated region, the AATAAA signal and downstream sequence; fly expression vectors carry it.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:6255408"
       },
@@ -72130,8 +72226,7 @@
       },
       "sbol:type": {
         "@id": "https://identifiers.org/SBO:0000252"
-      },
-      "skos:altLabel": "mEos2 fluorescent protein"
+      }
     },
     {
       "@id": "part:mEos2_sequence",
