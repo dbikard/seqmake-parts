@@ -943,3 +943,25 @@ def test_a_gene_with_introns_is_one_gene(page, flip):
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "spliced")
     assert f["title"] == "mCherry with 3 introns" and f["end"] - f["start"] + 1 in (len(gene) + 150, len(gene) + 147)
     assert not any(f["kind"] == "piece" and f["slug"].startswith("mCherry") for f in r["insights"]["findings"])
+
+
+@engine
+def test_the_core_says_which_gateway_site_it_is(page):
+    l1, l2 = _part("Gateway_attL1"), _part("Gateway_attL2")
+    r = _annotate(page, _filler(300, 261) + l1 + _filler(500, 262) + l2 + _filler(300, 263))
+    assert sorted(p["slug"] for p in r["parts"] if "attL" in p["slug"]) == ["Gateway_attL1", "Gateway_attL2"]
+
+
+@engine
+def test_the_last_residue_of_a_fused_protein_is_no_mutation(page):
+    q = _changed("HygR")
+    fused = _filler(300, 264) + "ATG" + _coded(q[1:-1] + "D" + "GSGSGS" + _changed("EGFP")) + _filler(300, 265)
+    assert not any(f["slug"] == "HygR" and f["kind"] == "difference" for f in _annotate(page, fused)["insights"]["findings"])
+
+
+@engine
+def test_two_copies_of_one_piece_count_once(page):
+    dna = _part("WPRE")
+    r = _annotate(page, _filler(300, 266) + dna[:250] + _filler(400, 267) + dna[:240] + _filler(300, 268))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece" and "separate" in f["title"])
+    assert "42%" in f["text"]

@@ -158,7 +158,11 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             continue
         big.sort(key=_size, reverse=True)
         f = big[0]
-        total = min(1.0, sum(map(_size, big)) / c["bp"])
+        held = set()                    # two copies of the same stretch count once
+        for g in big:
+            u, v = piece_range(str(g.qualifiers["label"][0])) or (0, 0)
+            held.update(range(u, v + 1))
+        total = min(1.0, len(held) / c["bp"])
         a, b = piece_range(str(f.qualifiers["label"][0]))
         name = _names(c, slug)
         s, e = bounds(f, n)
@@ -205,6 +209,9 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             title = f"{len(big)} separate pieces of {name}"
             text = (f"They sit at {where} and together make up {_pct(total)} of the part."
                     + (" A complete copy is also on this plasmid." if slug in whole_slugs else ""))
+        if slug in whole_slugs and "LTR" in slug and len(big) == 1:
+            title = f"A shorter copy of the {name}"
+            text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of it. The whole one is also on this plasmid.")
         score = 40 + min(30, _size(f) / 20) + (12 if c.get("coding") else 0) \
             - (15 if slug in whole_slugs else 0) - (14 if is_minor(f) else 0)
         # a second LTR cut short is how many retroviral vectors are built, no leftover
@@ -903,10 +910,10 @@ def waiting_tags(rec, cards: dict, seqs: dict) -> None:
     chance match in a plasmid: they are drawn wherever they are encoded."""
     from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
     tags = sorted(((q, s) for s, (_, q) in seqs.items() if q and cards.get(s, {}).get("feature_type") == "protein_domain"
-                   and (8 <= len(q) <= 30 or q == "HHHHHH")), key=lambda x: -len(x[0]))
+                   and (8 <= len(q) <= 45 or q == "HHHHHH")), key=lambda x: -len(x[0]))
     n = len(rec.seq)
     circular = rec.annotations.get("topology") == "circular"
-    ring = rec.seq + rec.seq[:90] if circular and n > 90 else rec.seq
+    ring = rec.seq + rec.seq[:135] if circular and n > 135 else rec.seq
     m = len(ring)
     reads = [(strand, k, str(s[k:len(s) - (len(s) - k) % 3].translate()))
              for strand, s in ((1, ring), (-1, ring.reverse_complement())) for k in range(3)]
@@ -1442,7 +1449,7 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
             def spliced(x, y):          # GT...AG, and no reading frame through it
                 gap = ring[x:y]
                 return y - x >= 40 and "GT" in ring[max(0, x - 6):x + 8] and "AG" in ring[y - 8:y + 6] \
-                    and (len(gap) % 3 or "*" in str(Seq(gap).translate()))
+                    and (len(gap) % 3 or "*" in str(Seq(gap).translate()) or bool(re.search("TTT[CT]AG", ring[y - 12:y + 6])))
             if not all(spliced(u[1], v[0]) for u, v in zip(exons, exons[1:])):
                 continue
             if len(exons) > 1 and done >= len(q) - 2 and (best is None or same > best[0]):
@@ -1661,11 +1668,93 @@ def without_introns(rec, cards: dict) -> None:
                     and not names & set(map(str, f.qualifiers.get("parent", [])))]
 
 
+def right_gateway_sites(rec, cards: dict) -> None:
+    """attL1 and attL2 share most of their length: the bases of the core say which one it is."""
+    for f in top_parts(rec):
+        m = re.fullmatch(r"Gateway_att([LRBP])([12])", slug_of(f))
+        if not m:
+            continue
+        s = str(f.extract(rec.seq)).upper()
+        s += "|" + s[::-1].translate(str.maketrans("ACGT", "TGCA"))
+        one, two = "TTTTGTACAAA" in s, "CTTGTACAAAG" in s
+        if one == two or (one and m[2] == "1") or (two and m[2] == "2"):
+            continue
+        slug = f"Gateway_att{m[1]}{'2' if two else '1'}"
+        if slug in cards and not is_piece_of_part(f, cards):
+            f.qualifiers["db_xref"] = [PART_IRI + slug if str(x).endswith("/" + slug_of(f)) else x for x in f.qualifiers.get("db_xref", [])]
+            rename(rec, f, cards[slug]["name"])
+
+
+def only_ends(rec, cards: dict, seqs: dict) -> None:
+    """Changes that belong to the joint, not to the part: the last residue of a protein that
+    is fused to another one, and the first residues of a tag right behind an intron."""
+    n = len(rec.seq)
+    circular = rec.annotations.get("topology") == "circular"
+    ring = str(rec.seq).upper()
+    back = ring[::-1].translate(str.maketrans("ACGT", "TGCA"))
+    for f in top_parts(rec):
+        c, prot = cards.get(slug_of(f), {}), (seqs.get(slug_of(f)) or ("", ""))[1].rstrip("*")
+        raw = str(f.qualifiers["label"][0])
+        _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
+        if not prot or dna or not residues or is_piece_of_part(f, cards):
+            continue
+        s, e = bounds(f, n)
+        text, at = (ring, s - 1) if f.location.strand == 1 else (back, n - e)
+        text += text if circular else ""
+        after = text[at + _size(f):at + _size(f) + 3]
+        keep = []
+        for t in residues:
+            m = re.fullmatch(r"([A-Z])(\d+)([A-Z])", t)
+            i = int(m[2]) if m else 0
+            if m and i == len(prot) and after not in ("TAA", "TAG", "TGA", ""):
+                continue
+            # the first two residues of a tag are often those of the linker or the exon before it
+            if m and i <= 2 and len(prot) <= 45 and c.get("feature_type") != "CDS":
+                continue
+            here = at + 3 * (i - 1) - max(0, 3 * len(prot) - _size(f))      # the first residues may lie in the exon before
+            if m and i <= 3 and text[here:here + 3] in ("CAG", "TAG") and text[max(0, here - 4):here].count("T") >= 3 \
+                    and any("GT" in text[max(0, here - k):max(0, here - k) + 2] for k in range(40, 200)):
+                continue
+            keep.append(t)
+        if len(keep) < len(residues):
+            f.qualifiers["note"] = [*f.qualifiers.get("note", []), f"At the joint with what lies beside it: {', '.join(t for t in residues if t not in keep)}."]
+            rename(rec, f, c["name"] + (f" [{', '.join(keep)}]" if keep else ""))
+
+
+def complete_domains(rec, cards: dict, seqs: dict) -> None:
+    """A tag drawn as a piece although every residue of it is here."""
+    n = len(rec.seq)
+    ring = rec.seq + rec.seq
+    for f in top_parts(rec):
+        c, q = cards.get(slug_of(f), {}), (seqs.get(slug_of(f)) or ("", ""))[1].rstrip("*")
+        span = piece_range(str(f.qualifiers["label"][0]))
+        if not span or not 8 <= len(q) <= 80 or c.get("feature_type") == "CDS" or (span[0] - 1) % 3:
+            continue
+        s, e = bounds(f, n)
+        size = 3 * len(q)
+        lo = s - 1 - (span[0] - 1) if f.location.strand == 1 else e + span[0] - 1 - size
+        if (lo < 0 or lo + size > n) and rec.annotations.get("topology") != "circular":
+            continue
+        dna = ring[lo % n:lo % n + size]
+        got = str((dna if f.location.strand == 1 else dna.reverse_complement()).translate())
+        diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y]
+        if len(got) == len(q) and len(diff) <= 0.15 * len(q) and "*" not in got:
+            _set_span(f, lo, lo + size, n)
+            for k in ("truncated", "partial_match", "truncated_original_type", "tier"):
+                f.qualifiers.pop(k, None)
+            rename(rec, f, c["name"] + (f" [{', '.join(diff)}]" if diff else ""))
+
+
 def drop_scraps(rec, cards: dict) -> None:
     """Less than 60 bases and less than 40% of a promoter: the operator or the linker it shares
     with other promoters, not a piece of it."""
     gone = [f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("feature_type") == "promoter" and is_piece_of_part(f, cards)
             and _size(f) < 60 and _size(f) < 0.4 * (cards[slug_of(f)].get("bp") or 1)]
+    # a splice acceptor without its splice site is a stretch of exon or intron
+    for f in top_parts(rec):
+        span = piece_range(str(f.qualifiers["label"][0]))
+        if span and re.search("splice_(acceptor|donor)", slug_of(f)) and span[1] - span[0] + 1 < 0.8 * (cards.get(slug_of(f), {}).get("bp") or 1):
+            gone.append(f)
     # a longer scrap that is nothing but operators: those stay, under their own name
     for f in top_parts(rec):
         if f in gone or cards.get(slug_of(f), {}).get("feature_type") != "promoter" or not is_piece_of_part(f, cards) or _size(f) >= 100:
@@ -1744,7 +1833,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     split += exon_chains(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
     natural_histidines(rec, cards)
+    complete_domains(rec, cards, seqs or {})
+    right_gateway_sites(rec, cards)
     name_changes(rec, cards, seqs or {})
+    only_ends(rec, cards, seqs or {})
     without_introns(rec, cards)
     named = true_names(rec, cards, seqs or {})
     full_names(rec, cards)
