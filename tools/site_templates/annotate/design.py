@@ -128,6 +128,28 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             if not any(fr.ends(x) == (a % fr.n, (b - 1) % fr.n + 1) or str(x.qualifiers["label"][0]).endswith(m[1][add:]) for x in out):
                 out.append(fr.feature(a, b, p.location.strand, "misc_RNA", f"guide: {m[1][add:]}",
                                       f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
+    # a short hairpin RNA: stem, loop and stem again right behind the promoter, then the T run that ends it
+    for p in promoters:
+        if not re.match(r"[hm]?U6|7SK|H1_", slug_of(p)):
+            continue
+        minus = p.location.strand == -1
+        edge = fr.ends(p)[0] if minus else fr.ends(p)[1]
+        s = fr.text((edge - 100) % fr.n, (edge - 100) % fr.n + 100, -1) if minus else fr.text(edge, edge + 100, 1)
+        hit = None
+        for i in range(0, 14):
+            for size in range(29, 17, -1):
+                stem = s[i:i + size]
+                j = s.find(_rc(stem), i + size + 5, i + 2 * size + 24) if len(stem) == size else -1
+                if j > 0 and re.search("T{4,}", s[j + size:j + size + 12]):
+                    hit = (i, j + size, stem)
+                    break
+            if hit:
+                break
+        if hit:
+            i, j, stem = hit
+            a, b = (edge - j, edge - i) if minus else (edge + i, edge + j)
+            out.append(fr.feature(a, b, p.location.strand, "misc_RNA", f"shRNA: {stem}",
+                                  f"A hairpin behind the promoter: a stem of {len(stem)} bases and its loop, as in a short hairpin RNA."))
     # Cas12a: the repeat comes first, and the guide runs from it to the next repeat, the
     # terminator or the run of T that ends a polymerase III transcript
     twelve = [f for f in whole if slug_of(f).endswith("Cas12a_direct_repeat")]
@@ -261,7 +283,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         sin = any("SIN" in slug_of(f) for f in ltr)
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
     # the first LTR of many retroviral vectors is cut short or a hybrid
-    elif len({fr.ends(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 300}) >= 2 \
+    elif len({fr.ends(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 250}) >= 2 \
             and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
         out.append("A retroviral transfer vector.")
     if by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
@@ -301,9 +323,9 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     return out
 
 
-# the overhangs of the MoClo and yeast toolkit standards
+# the overhangs of the MoClo, yeast toolkit and GreenGate standards
 _OVERHANGS = {"GGAG", "TGAC", "TCCC", "TACT", "CCAT", "AATG", "AGCC", "TTCG", "GCTT", "GGTA", "CGCT",
-              "CCCT", "AACG", "TATG", "ATCC", "GCTG", "TACA", "GAGT", "CCGA"}
+              "CCCT", "ACCT", "AACA", "GGCT", "TCAG", "CTGC", "ACTA", "GTAT", "AACG", "TATG", "ATCC", "GCTG", "TACA", "GAGT", "CCGA"}
 
 
 def _golden_gate_part(fr, whole: list) -> str:
@@ -390,6 +412,25 @@ def unequal_itrs(rec, cards: dict) -> list[dict]:
              "text": "It lacks 11 bases of the inner hairpin, a form that many AAV vectors carry."}]
 
 
+def _is_read(f, rec) -> bool:
+    """The gene starts with ATG, or a frame that does runs into it without a stop codon: a
+    ccdB behind an insert that broke its frame harms nobody."""
+    n = len(rec.seq)
+    minus = f.location.strand == -1
+    s, e = bounds(f, n)
+    ring = str(rec.seq + rec.seq).upper()
+    first = ring[s - 1:s + 2] if not minus else _rc(ring[e - 3:e])
+    if first in ("ATG", "GTG", "TTG"):
+        return True
+    before = ring[(s - 1) % n + n - 900:(s - 1) % n + n] if not minus else _rc(ring[e % n:e % n + 900])
+    for i in range(len(before) - 3, -1, -3):
+        if before[i:i + 3] in ("TAA", "TAG", "TGA"):
+            return False
+        if before[i:i + 3] == "ATG":
+            return True
+    return False
+
+
 def needs(rec, cards: dict) -> list[dict]:
     """What a replicon asks of the strain or the incubator, from the parts' sourced notes."""
     out, n = [], len(rec.seq)
@@ -404,6 +445,8 @@ def needs(rec, cards: dict) -> list[dict]:
         for need in c.get("needs", []):
             label = str(f.qualifiers["label"][0])
             if any(slug_of(g) in need.get("unless", ()) and not is_piece_of_part(g, cards) for g in top_parts(rec)):
+                continue
+            if slug_of(f) == "ccdB" and not _is_read(f, rec):
                 continue
             if need.get("sole_origin") and plain:
                 continue

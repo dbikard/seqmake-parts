@@ -963,7 +963,7 @@ def test_the_last_residue_of_a_fused_protein_is_no_mutation(page):
 def test_two_copies_of_one_piece_count_once(page):
     dna = _part("WPRE")
     r = _annotate(page, _filler(300, 266) + dna[:250] + _filler(400, 267) + dna[:240] + _filler(300, 268))
-    f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece" and "separate" in f["title"])
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece" and "similar" in f["title"])
     assert "42%" in f["text"]
 
 
@@ -976,3 +976,28 @@ def test_a_cas12a_guide_lies_behind_its_repeat(page, flip):
     r = _annotate(page, seq)
     assert "guide: GACCTTGACGATTGCAAGCTGAC" in {f["label"] for f in r["molecule"]["features"]}
     assert "a guide RNA" in r["insights"]["profile"]["kind"][0]
+
+
+@engine
+def test_the_nearest_relative_gives_the_name(page):
+    q = _changed("EGFP", "Q81K", "V164A", "I168V")
+    r = _annotate(page, _filler(300, 281) + "ATG" + _coded(q[1:]) + _filler(300, 282))
+    assert "EGFP" in {p["slug"] for p in r["parts"]} and not {"YFP", "Citrine", "GFP", "mCitrine"} & {p["slug"] for p in r["parts"]}
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_short_hairpin_is_read_behind_its_promoter(page, flip):
+    from Bio.Seq import Seq
+    stem = "GCAAGCTGACCCTGAAGTTCA"
+    seq = _filler(300, 283) + _part("hU6") + "CCGG" + stem + "CTCGAG" + str(Seq(stem).reverse_complement()) + "TTTTTGAATTC" + _filler(300, 284)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    assert f"shRNA: {stem}" in {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
+
+
+@engine
+def test_ccdb_that_is_not_read_asks_for_no_strain(page):
+    need = lambda s: any("ccdB" in f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "need")
+    ccdb = _coded(_changed("ccdB"))
+    assert need(_filler(300, 285) + ccdb + _filler(300, 286))
+    assert not need(_filler(300, 285) + "ATGGCTTAA" + "GGTGGT" + "GCT" + ccdb[3:] + _filler(300, 286))

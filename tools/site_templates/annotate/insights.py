@@ -192,7 +192,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                         "A complete copy is also on this plasmid.")
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
-            if c.get("relatives") and (a <= 9 and 460 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
+            if c.get("relatives") and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
                 title = f"{'The first' if a <= 9 else 'The last'} part of {name}, about {'two thirds' if a <= 9 else 'one third'}"
                 text = ("Fluorescent proteins are split near here for complementation assays (BiFC): the two halves light up "
                         "when the proteins they are fused to meet.")
@@ -206,8 +206,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                          f" {len(others)} other parts have the same stretch, among them {_join(others[:2])}.")
         else:
             where = _join([f"{x:,}–{y:,}" for x, y in (bounds(g, n) for g in big[:4])])
-            title = f"{len(big)} separate pieces of {name}"
-            text = (f"They sit at {where} and together make up {_pct(total)} of the part."
+            twice = len(held) < 0.75 * sum(map(_size, big))         # mostly the same stretch each time
+            title = f"{len(big)} {'similar' if twice else 'separate'} pieces of {name}"
+            text = (f"They sit at {where} and " + (f"match much the same stretch of the part, {_pct(total)} of it." if twice else
+                                                   f"together make up {_pct(total)} of the part.")
                     + (" A complete copy is also on this plasmid." if slug in whole_slugs else ""))
         if slug in whole_slugs and "LTR" in slug and len(big) == 1:
             title = f"A shorter copy of the {name}"
@@ -325,9 +327,12 @@ def differences(rec, cards: dict) -> list[dict]:
             seen[key] = {"kind": "broken", "tone": "check", "score": 98, "slug": slug, "start": s, "end": e,
                          "title": title, "minor": False, "text": text + why}
             continue
+        # a component's changes are those of the whole it belongs to, which is told on its own
+        within = any(g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and not is_piece_of_part(g, cards)
+                     and _size(g) > 1.1 * _size(f) and _overlap(f, g) >= 0.95 * _size(f) for g in top_parts(rec))
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
-                     "title": f"{name} with {k} {'difference' if count and not residues else what + ' change'}{'s' if k != 1 else ''}", "text": text,
-                     "minor": usual or at_start or not (residues or {"-35", "-10"} & {h[-3:] for h in hit}),
+                     "title": f"{name} with {k} {'difference' if not residues and (count or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}", "text": text,
+                     "minor": usual or at_start or within or not (residues or {"-35", "-10"} & {h[-3:] for h in hit}),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
         if cite.get("url"):
             seen[key] |= {"source": cite["source"], "url": cite["url"]}
@@ -385,7 +390,10 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 if mate is None:
                     continue
                 fused = _names(cards[slug_of(mate)], slug_of(mate))
-            fits.append((inside * (1.4 if _expressed(rec, o.strand, segs, cards or {}) else 1), inside, o, fused))
+            # a tag or a cleavage site in the same frame speaks for it as well
+            tagged = any(f.location.strand == o.strand and (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 18
+                         and _in_orf(f, segs) and str(f.extract(rec.seq).translate()) in o.protein_seq for f in top_parts(rec))
+            fits.append((inside * (1.4 if tagged else 1) * (1.4 if _expressed(rec, o.strand, segs, cards or {}) else 1), inside, o, fused))
         if fits:
             _, most, best, partner = max(fits, key=lambda x: x[0])
         size, protein = (best.length_aa, best.protein_seq) if best else (0, "")
@@ -577,6 +585,10 @@ def profile(rec, cards: dict) -> dict:
                 # a value measured with rop is not one for a plasmid that lost it
                 fits = [m for m in c.get("copies") or [] if not related and present.issuperset(m["with"]) and present.isdisjoint(m["without"])]
                 copies += [{**m, "origin": name} for m in fits[:1]]
+                # a replication protein with a changed residue may set another copy number
+                if not re.match("pUC|ColE1|p15A|CloDF|RSF_ori|ColA", slug) and any(
+                        re.match("rep|Rep|trfA|RSF1010_Rep|pir", slug_of(g)) and "[" in _label(g) for g in top_parts(rec)):
+                    copies = [m for m in copies if m["origin"] != name]
             for h in c.get("hosts", []):
                 where = c.get("host_name") if h == "bacteria" and c.get("host_name") else _HOST.get(h)
                 if where and where not in hosts:
@@ -1092,6 +1104,42 @@ def rename(rec, f, name: str) -> str:
     if new != name:
         f.qualifiers["note"] = [*f.qualifiers.get("note", []), f"original_label: {name}"]
     return new
+
+
+def nearest_part(rec, cards: dict, seqs: dict) -> None:
+    """The engine may draw a protein as one relative with eleven changes when another is
+    nearer (EGFP found as Citrine): the part with the fewest changed residues gives the name."""
+    names = {s: q.rstrip("*") for s, (_, q) in seqs.items() if q and len(q) > 100 and cards.get(s, {}).get("coding")}
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c = cards.get(slug, {})
+        plain, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
+        span = piece_range(raw)
+        nearly = bool(span) and span[0] <= 12 and span[1] >= c.get("bp", 0) - 16
+        if slug not in names or dna or not (nearly or residues and not is_piece_of_part(f, cards)):
+            continue
+        dna_ = f.extract(rec.seq)
+        k = (1 - span[0]) % 3 if span else 0
+        got = str(dna_[k:len(dna_) - (len(dna_) - k) % 3].translate()).rstrip("*")
+        if len(got) < 100 or "*" in got:
+            continue
+
+        def apart(q):
+            """Fewest changed residues between the two, a few at either end aside, and the shift."""
+            return min((sum(x != y for x, y in zip(got[max(0, -d) + 3:-3], q[max(0, d) + 3:])) + abs(len(q) - d - len(got)) // 4, abs(d), d) for d in range(-3, 6))
+        here = apart(names[slug])
+        best = min(((apart(q), s) for s, q in names.items() if abs(len(q) - len(got)) <= 6), default=None)
+        if not best or best[0][0] >= here[0] or best[0][0] > 0.05 * len(got):
+            continue
+        (_, _, d), new = best
+        q = names[new]
+        diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[max(0, d):], got[max(0, -d):]), max(0, d) + 1) if x != y and 3 < i <= len(q) - 3]
+        f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + new if str(x).endswith("/" + slug) else x
+                                   for x in f.qualifiers.get("db_xref", [])]
+        _drop_changes(rec, raw)
+        _is_whole(f)
+        _rename_in_fusion(rec, f, plain, cards[new]["name"])
+        rename(rec, f, cards[new]["name"] + (f" [{', '.join(diff)}]" if 0 < len(diff) <= 5 else f" [{len(diff)} changes]" if diff else ""))
 
 
 def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -1703,10 +1751,14 @@ def only_ends(rec, cards: dict, seqs: dict) -> None:
         text += text if circular else ""
         after = text[at + _size(f):at + _size(f) + 3]
         keep = []
+        gone = {int(m[1]) for t in residues if (m := re.fullmatch(r"[A-Z](\d+)[A-Z]", t))}
+        last = len(prot)                # changes that run up to the joint without a break belong to it
+        while last in gone and last > len(prot) - 5:
+            last -= 1
         for t in residues:
             m = re.fullmatch(r"([A-Z])(\d+)([A-Z])", t)
             i = int(m[2]) if m else 0
-            if m and i == len(prot) and after not in ("TAA", "TAG", "TGA", ""):
+            if m and i > last and after not in ("TAA", "TAG", "TGA", ""):
                 continue
             # the first two residues of a tag are often those of the linker or the exon before it
             if m and i <= 2 and len(prot) <= 45 and c.get("feature_type") != "CDS":
@@ -1738,7 +1790,8 @@ def complete_domains(rec, cards: dict, seqs: dict) -> None:
         dna = ring[lo % n:lo % n + size]
         got = str((dna if f.location.strand == 1 else dna.reverse_complement()).translate())
         diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y]
-        if len(got) == len(q) and len(diff) <= 0.15 * len(q) and "*" not in got:
+        ends = sum(x != y for x, y in [*zip(q[:3], got[:3]), *zip(q[-3:], got[-3:])])
+        if len(got) == len(q) and len(diff) <= 0.15 * len(q) and "*" not in got and ends < 2:
             _set_span(f, lo, lo + size, n)
             for k in ("truncated", "partial_match", "truncated_original_type", "tier"):
                 f.qualifiers.pop(k, None)
@@ -1803,6 +1856,8 @@ def tidy(rec, cards: dict) -> None:
             continue
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         real = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", t)]
+        if real and re.match(r"lox|FRT|.*_att[BP]|Gateway_att", slug_of(f)):
+            continue                    # one base decides what such a site recombines with
         count = re.match(r"(\d+) ", real[0]) if real else None
         if not c.get("coding") and count and int(count[1]) > 0.05 * _size(f):
             continue                    # a relative of the part, not the part: the name keeps saying so
@@ -1838,6 +1893,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     name_changes(rec, cards, seqs or {})
     only_ends(rec, cards, seqs or {})
     without_introns(rec, cards)
+    nearest_part(rec, cards, seqs or {})
     named = true_names(rec, cards, seqs or {})
     full_names(rec, cards)
     true_starts(rec, cards)
@@ -1856,6 +1912,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) \
         + repeats(rec, cards) + differences(rec, cards) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
+    # genes of conjugation, left over in many vectors that never use them: no alarm
+    for f in finds:
+        if f["kind"] == "broken" and f["tone"] == "check" and re.match(r"tra[A-Z]|.*[Mm]ob", f["slug"]):
+            f |= {"tone": "found", "minor": True, "score": 30, "text": f["text"].replace(" Worth checking.", "")}
     tidy(rec, cards)
     check, unmatched = map_check(rec, own, cards)
     finds.sort(key=lambda f: -f["score"])
