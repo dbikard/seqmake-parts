@@ -1679,3 +1679,18 @@ def test_two_arms_around_an_intron_are_a_hairpin(page):
     assert len(found) == 1 and found[0]["start"] == 701 and "same 300 bp" in found[0]["text"], found
     s = _filler(700, 1102) + arm + _part("pdk_intron") + arm + _filler(1800, 1103)
     assert not [f for f in _annotate(page, s)["insights"]["findings"] if "hairpin" in f["title"]]
+
+
+@engine
+def test_two_like_lox_sites_in_one_direction(page):
+    ori, lox, poly = _part("pUC_ori"), _part("loxP"), _part("bGH_polyA")
+    gene = _coded(_changed("mCherry")) + "TAA"
+    say = lambda s: [(f["title"], f["text"]) for f in _annotate(page, s)["insights"]["findings"] if "loxP" in f["text"]]
+    stop = _part("CMV") + _filler(30, 1201) + lox + _filler(200, 1202) + poly + _filler(100, 1203) + lox + _filler(20, 1204) + gene
+    (title, text), = say(stop + _filler(500, 1205) + ori + _filler(500, 1206))
+    assert title == "Cre switches mCherry on" and "reads on into mCherry" in text
+    (title, text), = say(_filler(300, 1207) + lox + _filler(50, 1208) + gene + _filler(50, 1209) + lox + _filler(500, 1205) + ori + _filler(500, 1206))
+    assert title == "Cre removes mCherry", title
+    # facing each other they turn the stretch round: nothing is removed
+    back = str(__import__("Bio.Seq", fromlist=["Seq"]).Seq(lox).reverse_complement())
+    assert not [t for t, _ in say(_filler(300, 1207) + lox + gene + back + _filler(500, 1205) + ori + _filler(500, 1206)) if "removes" in t]

@@ -300,6 +300,70 @@ def switches(rec, cards: dict) -> list[dict]:
     return out[:1]
 
 
+def floxed(rec, cards: dict) -> list[dict]:
+    """Two like lox or FRT sites in the same direction: the recombinase cuts out what lies between.
+    With poly(A) signals there and a protein behind, that is a stop cassette."""
+    fr = Frame(rec)
+    whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
+    drawn = [f for f in rec.features if f.location is not None and f.location.strand is not None]
+    sites: dict[str, list] = {}
+    for f in top_parts(rec):
+        if _LOX.match(slug_of(f)):
+            sites.setdefault(slug_of(f), []).append(f)
+    out = []
+    for slug, pair in sites.items():
+        if len(pair) != 2 or pair[0].location.strand != pair[1].location.strand or any(is_piece_of_part(f, cards) for f in pair):
+            continue
+        (a, b), (c, d) = sorted(map(fr.ends, pair))
+        arcs = [(b, c, a, d)] + ([(d, a + fr.n, c, b)] if fr.circular else [])
+        # the plasmid needs its origin: what is cut out is the side without it
+        oris = [fr.ends(f)[0] for f in whole if f.type == "rep_origin" and re.match(r"pUC|ColE1|p15A|pBR322|pMB1|pSC101|R6K|CloDF13|RSF1030", slug_of(f))]
+        free = [x for x in arcs if oris and not any((o - x[0]) % fr.n < x[1] - x[0] for o in oris)]
+        if len(free) != 1:
+            continue
+        lo, hi, start, end = free[0]
+        within = lambda f: any(lo <= fr.ends(f)[0] + k and fr.ends(f)[0] + k + _size(f) <= hi for k in (0, fr.n))
+        name = str(cards.get(slug, {}).get("name") or slug)
+        enzyme = "Cre" if slug.startswith("lox") else "Flp"
+        size = hi - lo
+        inside = []
+        for f in sorted(_coding_names(whole, fr, lo, hi, cards), key=lambda f: (fr.ends(f)[0] - lo) % fr.n):
+            nm = _names(cards.get(slug_of(f), {}), slug_of(f))
+            if _size(f) >= 300 and nm not in inside:
+                inside.append(nm)
+        told = None
+        for way in (1, -1):
+            stops = [f for f in whole if f.location.strand == way and re.search(r"polyA|^SV40_PA", slug_of(f)) and within(f)]
+            if not stops or any(f.type == "promoter" and f.location.strand == way and within(f) for f in drawn):
+                continue
+            ahead = lambda f: fr.gap(end, fr.ends(f)[0]) if way == 1 else fr.gap(fr.ends(f)[1], start)
+            behind = [(ahead(f), -_size(f), f) for f in drawn if f.location.strand == way and _size(f) >= 90 and 0 <= ahead(f) <= 400
+                      and (f.type == "CDS" or cards.get(slug_of(f), {}).get("coding"))]
+            before = lambda f: fr.gap(fr.ends(f)[1], start) if way == 1 else fr.gap(end, fr.ends(f)[0])
+            driven = any(f.type == "promoter" and f.location.strand == way and _size(f) > 60 and 0 <= before(f) <= 1500 for f in drawn)
+            if behind:
+                g = min(behind, key=lambda x: x[:2])[2]
+                gene = _names(cards.get(slug_of(g), {}), slug_of(g)) if slug_of(g) else _label(g)
+                n = len(stops)
+                told = (f"{enzyme} switches {gene} on" if driven else f"A stop cassette in front of {gene}", slug_of(g),
+                        f"{'A poly(A) signal stands' if n == 1 else f'{n} poly(A) signals stand'} between two {name} sites, in front of {gene}. "
+                        f"{enzyme} cuts out these {size:,} bp{f', with {_join(inside)}' if 0 < len(inside) <= 3 else ''}{f', and the promoter in front of them then reads on into {gene}' if driven else ''}.")
+        if not told:
+            what = _join(inside[:3]) if 0 < len(inside) <= 3 else f"{size:,} bp"
+            told = (f"{enzyme} removes {what}", "", f"Two {name} sites in the same direction stand on either side of {what if inside and len(inside) <= 3 else 'this stretch'}. "
+                    f"{enzyme} cuts out the {size:,} bp between them, and one {name} stays.")
+        out.append({"kind": "design", "tone": "found", "minor": False, "slug": told[1], "score": 85, "start": start + 1, "end": (end - 1) % fr.n + 1,
+                    "title": told[0], "text": told[2], "arc": (lo, hi)})
+    # a site of one pair inside the other pair: one recombination excludes the other
+    crossed = len(out) == 2 and any((out[1]["start"] - 1 + k > out[0]["arc"][0] and out[1]["start"] - 1 + k < out[0]["arc"][1])
+                                    != (out[1]["end"] + k > out[0]["arc"][0] and out[1]["end"] + k < out[0]["arc"][1]) for k in (0, fr.n))
+    for x in out:
+        x.pop("arc")
+        if crossed:
+            x["text"] += " The two pairs of sites overlap, so recombination at one pair removes a site of the other."
+    return out
+
+
 def kind(rec, cards: dict, found=()) -> list[str]:
     """What sort of vector it is, in short sentences."""
     fr = Frame(rec)
@@ -344,7 +408,8 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus transfer vector.")
     if by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
-    for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1")):
+    for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1"),
+                              (r"^SB_left_ITR", r"^SB_right_ITR", "Sleeping Beauty")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
