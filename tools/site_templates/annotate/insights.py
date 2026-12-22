@@ -1099,6 +1099,20 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
         near = [(d, g) for g in genes if g.location.strand == st
                 and 0 <= (d := (tag - first(g) - _size(g)) % n) <= 300 and (circular or tag >= first(g) + _size(g))]
         if not near:
+            # behind an insert no part explains: a stop codon in its own frame, and no start codon after it
+            if not re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I) and "ATG" not in {text[tag + k:tag + k + 3] for k in range(0, _size(f), 3)} \
+                    and not any("intron" in _label(g) or cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec)):
+                ring2 = text * 3 if circular else text
+                i = tag + (n if circular else 0) - 3
+                while i >= 0 and i > tag + (n if circular else 0) - 600 and ring2[i:i + 3] not in (*stops, "ATG", "GTG", "TTG"):
+                    i -= 3
+                away = tag + (n if circular else 0) - i - 3
+                if i >= 0 and ring2[i:i + 3] in stops and away <= 600:
+                    f.qualifiers["unfused"] = ["yes"]
+                    out.append({"kind": "unfused", "tone": "found", "minor": True, "slug": slug_of(f), "start": s, "end": e, "score": 44,
+                                "title": f"The {_names(c, slug_of(f))} is not on a protein here",
+                                "text": f"In its reading frame a stop codon lies {away:,} bases before it, and no start codon in between."
+                                        if away else "A stop codon lies right before it."})
             continue
         d, g = min(near, key=lambda x: x[0])
         text = text + text if circular else text

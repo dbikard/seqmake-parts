@@ -1105,3 +1105,9 @@ def test_the_fast_search_for_fused_parts_gives_what_the_engine_gives(page):
     part = N(protein_seq=prot)
     ours = page._fusion_matches(orfs, sets, part, 9000)
     assert ours and ours == page._engines_own(orfs, sets, part, 9000)
+
+
+@engine
+def test_a_tag_behind_the_stop_codon_of_an_insert_is_told(page):
+    told = lambda mid: [f["title"] for f in _annotate(page, _filler(300, 371) + _open(300, 7) + mid + "GGTAAGCCTATCCCTAACCCTCTCCTCGGTCTCGATTCTACG" + "TAA" + _filler(300, 372))["insights"]["findings"] if f["kind"] == "unfused"]
+    assert told("TAAGGTGGTGGTGGC") and not told("GGTGGTGGTGGC")
