@@ -929,3 +929,17 @@ def test_the_rest_is_called_missing_only_after_a_look(page):
     dna = _part("WPRE")
     assert "The rest is not on this plasmid" in text(_filler(300, 243) + dna[:300] + _filler(300, 244))
     assert "The rest is not" not in text(_filler(300, 243) + dna[:300] + _filler(300, 244) + dna[330:] + _filler(80, 245))
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_gene_with_introns_is_one_gene(page, flip):
+    from Bio.Seq import Seq
+    gene = "ATG" + _coded(_changed("mCherry")[1:])
+    intron = "GTAAGTTTAAACATATATATACTAACTAACCCTGATTATTTAAATTTTCAG"
+    seq = _filler(300, 251) + gene[:166] + intron + gene[166:351] + intron + gene[351:545] + intron + gene[545:] + _filler(300, 252)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq)
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "spliced")
+    assert f["title"] == "mCherry with 3 introns" and f["end"] - f["start"] + 1 in (len(gene) + 150, len(gene) + 147)
+    assert not any(f["kind"] == "piece" and f["slug"].startswith("mCherry") for f in r["insights"]["findings"])

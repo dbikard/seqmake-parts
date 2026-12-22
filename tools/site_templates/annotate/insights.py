@@ -298,7 +298,7 @@ def differences(rec, cards: dict) -> list[dict]:
         usual = not broken and (bool(form) or all(forms.get(t, {}).get("usual") for t in tokens))
         s, e = bounds(f, n)
         what = "residue" if residues else "base"
-        if "(split by an intron)" in raw:
+        if "(split by an intron)" in raw or "(with introns)" in raw:
             continue
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
         k = int(count.group(1)) if count else len(tokens)
@@ -1388,6 +1388,85 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
     return out
 
 
+def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
+    """A gene written with several introns, as worm vectors have it: exon after exon of one
+    protein, from its start to its end, on one strand. The pieces become the gene."""
+    from Bio.Seq import Seq
+    n, out = len(rec.seq), []
+    text = {1: str(rec.seq).upper(), -1: str(rec.seq.reverse_complement()).upper()}
+    if rec.annotations.get("topology") == "circular":
+        text = {k: v + v[:6000] for k, v in text.items()}
+    for f in list(top_parts(rec)):
+        slug, st = slug_of(f), f.location.strand
+        c, own = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*")
+        span = piece_range(str(f.qualifiers["label"][0]))
+        if c.get("feature_type") != "CDS" or len(own) < 100 or not span or span[0] > 9 or not any(f is g for g in rec.features):
+            continue
+        s, e = bounds(f, n)
+        start = (s - 1 if st == 1 else n - e) - (span[0] - 1)
+        if start < 0:
+            continue
+        ring = text[st][start:start + 3 * len(own) + 3000]
+        reads = [str(Seq(ring[k:len(ring) - (len(ring) - k) % 3]).translate()) for k in range(3)]
+        family = [slug] + [k for k, (_, q) in seqs.items() if k != slug and q and q[4:24] == own[4:24] and abs(len(q.rstrip("*")) - len(own)) < 12]
+        best = None
+        for name in family:
+            q = seqs[name][1].rstrip("*")
+            done, at, exons, same = 1, 0, [], 0
+            while done < len(q) - 2:
+                hit = None
+                for skip in range(0, 3):                    # up to two residues lie across the splice sites
+                    word = q[done + skip:done + skip + 7]
+                    if len(word) < min(7, len(q) - done - skip) or len(word) < 3:
+                        break
+                    for k in range(3):
+                        i = reads[k].find(word, max(0, (at - k) // 3))
+                        if i >= 0 and k + 3 * i - at <= 1100 and (hit is None or k + 3 * i < hit[0]):
+                            hit = (k + 3 * i, k, i, skip)
+                    if hit:
+                        break
+                if hit is None:
+                    break
+                x, k, i, skip = hit
+                r, j = done + skip, 0
+                miss = 0
+                while r + j < len(q) and i + j < len(reads[k]):
+                    if reads[k][i + j] != q[r + j]:
+                        if reads[k][i + j + 1:i + j + 5] != q[r + j + 1:r + j + 5] or r + j + 5 > len(q):
+                            break
+                        miss += 1                           # a changed residue inside an exon
+                    j += 1
+                exons.append((x, x + 3 * j))
+                same += j - miss
+                done, at = r + j, x + 3 * j
+            def spliced(x, y):          # GT...AG, and no reading frame through it
+                gap = ring[x:y]
+                return y - x >= 40 and "GT" in ring[max(0, x - 6):x + 8] and "AG" in ring[y - 8:y + 6] \
+                    and (len(gap) % 3 or "*" in str(Seq(gap).translate()))
+            if not all(spliced(u[1], v[0]) for u, v in zip(exons, exons[1:])):
+                continue
+            if len(exons) > 1 and done >= len(q) - 2 and (best is None or same > best[0]):
+                best = (same, name, exons, len(q))
+        if not best or best[0] < 0.95 * best[3]:
+            continue
+        same, name, exons, size = best
+        lo, hi = start, start + exons[-1][1]
+        lo, hi = (lo, hi) if st == 1 else (n - hi, n - lo)
+        card = cards[name]
+        others = [g for g in top_parts(rec) if g is not f and cards.get(slug_of(g), {}).get("coding") and is_piece_of_part(g, cards)]
+        f.qualifiers = {"label": [f"{card.get('name', name)} (with introns)"], "db_xref": [PART_IRI + name]}
+        f.type = "gene"
+        _set_span(f, lo, hi, n)
+        gone = [g for g in others if _overlap(f, g) >= 0.9 * _size(g)]
+        names = {str(g.qualifiers["label"][0]) for g in gone}
+        rec.features = [g for g in rec.features if not any(g is x for x in gone) and not names & set(map(str, g.qualifiers.get("parent", [])))]
+        a, b = bounds(f, n)
+        out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": name, "start": a, "end": b, "score": 50,
+                    "title": f"{_names(card, name)} with {len(exons) - 1} intron{'s' if len(exons) > 2 else ''}",
+                    "text": f"Its {len(exons)} exons, joined, encode the whole protein."})
+    return out
+
+
 def _transferred(f, rec, cards: dict) -> bool | None:
     """Between the T-DNA borders, on the side without a bacterial origin; None without two borders."""
     n = len(rec.seq)
@@ -1662,6 +1741,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     defined_variants(rec, cards, seqs or {})
     whole = whole_genes(rec, cards, seqs or {})
     split = spliced_genes(rec, cards, seqs or {})
+    split += exon_chains(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
     natural_histidines(rec, cards)
     name_changes(rec, cards, seqs or {})
