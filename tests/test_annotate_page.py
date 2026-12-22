@@ -917,6 +917,10 @@ def test_histidines_inside_a_natural_protein_are_no_tag(page):
     prot = "M" + "ADEKLVQWNTRSGIPF" * 4 + "H" * 9 + "KDELVQWNTRSGIPFA" * 14
     r = _annotate(page, _filler(300, 233) + _coded(prot) + "TAA" + _filler(300, 234))
     assert "6xHis" not in {p["slug"] for p in r["parts"]}
+    late = "M" + "ADEKLVQWNTRSGIPF" * 14 + "H" * 10 + "PPAPDRERYAQERPDTGRARAREQRWSRSPSEGREHATHRQ"      # Cav2.1 ends 40 residues on
+    assert "6xHis" not in {p["slug"] for p in _annotate(page, _filler(300, 233) + _coded(late) + _filler(300, 234))["parts"]}
+    tag = "M" + "ADEKLVQWNTRSGIPF" * 14 + "H" * 6 + "GSGSAWLEK"
+    assert "6xHis" in {p["slug"] for p in _annotate(page, _filler(300, 233) + _coded(tag) + _filler(300, 234))["parts"]}
     r = _annotate(page, _filler(300, 233) + _coded("M" + "H" * 9 + prot[1:].replace("H", "")) + "TAA" + _filler(300, 234))
     assert "6xHis" in {p["slug"] for p in r["parts"]}
 

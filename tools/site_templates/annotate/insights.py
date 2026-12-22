@@ -1844,11 +1844,18 @@ def trim_pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         # the rest of the protein, exact, somewhere else
         if any(g is not f and slug_of(g) == slug for g in parts):
             continue
+        head, end = q[:max(0, span[0] // 3)], q[(span[1] + 2) // 3:]
+        rest, first = (head, 0) if len(head) >= len(end) else (end, len(q) - len(end))
+        if len(rest) < 20:
+            continue
+        found = _read_elsewhere(rec, rest)
+        if not found or found[3] < 0.6 * len(rest):
+            continue
         # relatives of one length differ by a few residues: the one that fits what is read here gives the name
         if j - i == r - p and t[i:j] != q[p:r]:
             off = lambda s: sum(x != y for x, y in zip(t[i:j], s[p:r]))
             kin = [(off(s), o, s) for o, v in seqs.items() if o != slug and cards.get(o, {}).get("feature_type") == "CDS"
-                   and len(s := (v or ("", ""))[1].rstrip("*")) == len(q) and s[r:r + 20] == q[r:r + 20]]
+                   and len(s := (v or ("", ""))[1].rstrip("*")) == len(q) and s[first:first + len(rest)] == rest]
             if kin and min(kin)[0] < off(q):
                 _, slug, q = min(kin)
                 c, old = cards[slug], raw
@@ -1857,13 +1864,6 @@ def trim_pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     if old in map(str, g.qualifiers.get("parent", [])):
                         g.qualifiers["parent"] = [raw]
                 f.qualifiers["label"], f.qualifiers["db_xref"] = [raw], [PART_IRI + slug]
-        head, end = q[:max(0, span[0] // 3)], q[(span[1] + 2) // 3:]
-        rest, first = (head, 0) if len(head) >= len(end) else (end, len(q) - len(end))
-        if len(rest) < 20:
-            continue
-        found = _read_elsewhere(rec, rest)
-        if not found or found[3] < 0.6 * len(rest):
-            continue
         lo, hi, at, size = found
         st = f.location.strand
         a, b = 3 * (first + at) + 1, 3 * (first + at + size)
@@ -1975,7 +1975,7 @@ def natural_histidines(rec, cards: dict) -> None:
         down = at
         while down + 3 <= n and ring[down:down + 3] not in stops:
             down += 3
-        if first is not None and down + 3 <= n and at - first >= 90 and down - at >= 240 and down - first >= 600:
+        if first is not None and down + 3 <= n and at - first >= 90 and down - at >= _size(f) + 90 and down - first >= 600:
             # a tag sits at the end of a protein: thirty residues or more on both sides is inside it
             gone.append(f)
     names = {str(f.qualifiers["label"][0]) for f in gone}
