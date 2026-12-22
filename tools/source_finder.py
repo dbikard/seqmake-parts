@@ -11,7 +11,7 @@ Automates the manual sourcing loop the ColE1 work exposed:
   reference accessions you pass (canonical plasmids): report ``% identity``, the diff
   **positions in part coordinates**, and whether they sit at the **edge** (a boundary
   question -> refine the boundaries) or **internal** (a real variant -> consider a
-  sibling part, like ``ColE1_AT``). A part whose exact sequence matches only odd/modern
+  sibling part, like ``pUC_ori``). A part whose exact sequence matches only odd/modern
   vectors but diverges from the canonical reference is flagged as likely non-canonical.
 
 Pure analysis (``divergence`` / ``classify_location`` / ``pick_best``) is unit-tested;
