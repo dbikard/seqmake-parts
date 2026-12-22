@@ -1404,10 +1404,8 @@ def test_the_chance_of_a_long_match_is_computed_without_overflow():
 
 @engine
 def test_a_provirus_is_no_transfer_vector(page):
-    s = _filler(300, 831) + _part("HIV-1_5p_LTR") if any((ROOT / "parts").glob("*/HIV-1_5p_LTR.json")) else ""
-    if not s:
-        pytest.skip("the LTR has another name")
-    s += _part("HIV-1_psi") + _coded(_changed("HIV-1_gag")) + _filler(60, 832) + _coded(_changed("HIV-1_pol")) + _filler(60, 833) + _part("HIV-1_5p_LTR") + _filler(300, 834)
+    s = _filler(300, 831) + _part("HIV-1_LTR")
+    s += _part("HIV-1_psi") + _coded(_changed("HIV-1_gag")) + _filler(60, 832) + _coded(_changed("HIV-1_pol")) + _filler(60, 833) + _part("HIV-1_LTR") + _filler(300, 834)
     kind = " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
     assert "transfer vector" not in kind and "packaging plasmid" not in kind
 
@@ -1417,3 +1415,65 @@ def test_the_same_marker_twice_selects_in_both_cells(page):
     s = _part("pUC_ori") + _part("Pbla") + _coded(_changed("kanR_Tn903")) + "TAA" + _filler(1300, 841) + _part("PURA3") + _coded(_changed("kanR_Tn903")) + "TAA" + _filler(300, 842)
     p = _annotate(page, s)["insights"]["profile"]
     assert p["markers"].count("KanR") == 1 and len(p["selects"]["KanR"]) != 1
+
+
+@engine
+def test_the_protein_behind_a_2a_peptide_is_no_fusion(page):
+    js = (ROOT / "tools/site_templates/annotate/page.js").read_text()
+    assert "a protein of its own, which the 2A peptide separates" in js
+
+
+@engine
+def test_an_origin_without_its_replication_protein_gives_no_host(page):
+    p = _annotate(page, _part("pUC_ori") + _filler(200, 851) + _part("RK2_oriV") + _filler(300, 852))["insights"]
+    assert p["profile"]["replicates_in"] == ["E. coli"] and any("TrfA" in f["title"] for f in p["findings"])
+
+
+@engine
+def test_a_blue_egfp_is_egfp_with_one_change(page):
+    gene = _changed("EGFP")
+    r = _annotate(page, _filler(300, 861) + "ATG" + _coded(gene[1:66] + "H" + gene[67:]) + "TAA" + _filler(300, 862))
+    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "difference"] == ["EGFP with 1 residue change"]
+
+
+@engine
+def test_a_marker_with_other_dna_inside_is_no_selection(page):
+    gene = "ATG" + _coded(_changed("bla")[1:]) + "TAA"
+    r = _annotate(page, _part("pUC_ori") + _part("Pbla") + gene[:400] + _filler(121, 871) + gene[400:] + _filler(300, 872))["insights"]
+    assert "AmpR" not in r["profile"]["markers"]
+
+
+@engine
+def test_the_linker_before_a_fused_protein_is_no_mutation(page):
+    egfp = _changed("EGFP")
+    r = _annotate(page, _filler(300, 881) + "ATG" + _coded("ADEKLVQWNTRSGIPF" * 9 + "NYEYYV" + egfp[5:]) + "TAA" + _filler(300, 882))
+    assert not any("change" in f["title"] for f in r["insights"]["findings"] if f.get("slug") == "EGFP")
+
+
+@engine
+def test_the_last_third_of_a_fluorescent_protein_behind_a_linker_is_bifc(page):
+    venus = _changed("Venus")
+    r = _annotate(page, _filler(300, 891) + "ATG" + _coded("ADEKLVQWNTRSGIPF" * 9 + "GGGGSGGGGS" + venus[155:]) + "TAA" + _filler(300, 892))
+    told = [f for f in r["insights"]["findings"] if f["kind"] == "piece"]
+    assert len(told) == 1 and told[0]["title"].startswith("The last part of") and "carries" not in told[0]["text"], told
+
+
+@engine
+def test_a_his_tag_behind_an_open_leader_stays(page):
+    s = _filler(300, 901) + "ATG" + _coded("ADEKLVQWNTRSGIPF" * 3) + "ATGCATCATCATCATCATCAC" + _coded("GSTM" + "ADEKLVQWNTRSGIPF" * 20) + "TAA" + _filler(300, 902)
+    assert any(f["label"].startswith("6xHis") for f in _annotate(page, s)["molecule"]["features"])
+
+
+@engine
+def test_tac_without_its_operator_is_not_trc(page):
+    r = _annotate(page, _filler(300, 911) + "GAGCTGTTGACAATTAATCATCGGCTCGTATAATGTGTGG" + _filler(300, 912))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert any(x.startswith("Ptac") for x in labels) and not any("trc" in x for x in labels), labels
+
+
+@engine
+def test_a_circularly_permuted_gfp_is_not_another_form_of_it(page):
+    q = _changed("EGFP")
+    r = _annotate(page, _filler(900, 921) + "ATG" + _coded("RSGIPFADEKLVQWNT" * 4 + q[144:] + "GGTGGS" + q[1:144] + "ADEKLVQWNTRSGIPF" * 4) + "TAA" + _filler(900, 922))
+    assert not any("form of" in f["title"] for f in r["insights"]["findings"])
+    assert not any("another form" in f["label"] for f in r["molecule"]["features"])
