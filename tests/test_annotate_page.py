@@ -1617,3 +1617,10 @@ def test_an_origin_whose_core_is_whole_is_an_origin(page):
     assert r["insights"]["profile"]["origins"]
     r = _annotate(page, _filler(300, 997) + _part("R6Kgamma_ori")[100:317] + _filler(1800, 998))
     assert not r["insights"]["profile"]["origins"]
+
+
+@engine
+def test_a_piece_of_another_form_is_not_drawn_under_a_whole_one(page):
+    r = _annotate(page, _filler(300, 1001) + _part("CaMV_35S_promoter_enhanced") + _filler(900, 1002))
+    drawn = [f["label"] for f in r["molecule"]["features"] if "35S" in f["label"]]
+    assert not any("0.8 kb" in x for x in drawn), drawn

@@ -315,6 +315,20 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         told[(slug, y if plus else x + 1)] = (here, there)
 
 
+def drop_other_forms(rec, cards: dict) -> None:
+    """A piece of one form of an element, on the bases of another form that is here whole
+    (the long 35S promoter under the enhanced one), says nothing more."""
+    base = lambda f: str(cards.get(slug_of(f), {}).get("name", "")).partition(" (")[0]
+    parts = top_parts(rec)
+    whole = [g for g in parts if not is_piece_of_part(g, cards)]
+    for f in parts:
+        if cards.get(slug_of(f), {}).get("coding") or not is_piece_of_part(f, cards) or not base(f):
+            continue
+        if any(slug_of(g) != slug_of(f) and base(g) == base(f) and g.location.strand == f.location.strand and _overlap(f, g) >= 0.6 * _size(f) for g in whole):
+            raw = str(f.qualifiers["label"][0])
+            rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
+
+
 def chance_histidines(rec, own: list, cards: dict) -> None:
     """Six histidines outside every gene: a tag has a start codon shortly before it or a stop codon
     shortly behind, and does not lie in a promoter of the file or in a long run of ACC repeats."""
@@ -356,4 +370,5 @@ def before_naming(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
 def after_naming(rec, own: list, cards: dict, seqs: dict) -> None:
     recount(rec, cards, seqs)
     own_starts(rec, cards, seqs)
+    drop_other_forms(rec, cards)
     chance_histidines(rec, own, cards)
