@@ -236,6 +236,19 @@ def _inside_unchanged(f, rec, cards: dict) -> bool:
                and _overlap(f, g) == _size(f) for g in rec.features)
 
 
+def paper_numbers(residues: list, c: dict) -> list[str]:
+    """The changes as papers number them, where that is known for all of them and differs
+    from counting residues of the protein: EGFP's extra valine makes V163A residue 164."""
+    out = []
+    for t in residues:
+        m = re.fullmatch(r"([A-Z])(\d+)([A-Z*])", t)
+        off = next((o for lo, hi, o in c.get("numbering", []) if m and lo <= int(m[2]) <= hi), None)
+        if off is None:
+            return []
+        out.append(f"{m[1]}{int(m[2]) - off}{m[3]}")
+    return out if out != residues else []
+
+
 def differences(rec, cards: dict) -> list[dict]:
     """Whole parts whose sequence differs from the catalog's, and which annotated
     element the changes fall in."""
@@ -278,6 +291,8 @@ def differences(rec, cards: dict) -> list[dict]:
         k = int(count.group(1)) if count else len(tokens)
         text = (f"Your copy carries {_join(tokens)}." if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions.")
+        if not count and (papers := paper_numbers(residues, c)):
+            text += f" Papers number {'it' if len(residues) == 1 else 'them'} {_join(papers)}."
         if known:
             text += " " + " ".join(dict.fromkeys(known))
         elif hit:

@@ -714,7 +714,8 @@ def page_notes(slug: str) -> dict:
     """What page_notes.json holds on a part: what its replicon needs, its known forms, its host in words."""
     if not _NOTES:
         _NOTES.update(json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8")))
-    found = {"needs": _NOTES["needs"].get(slug), "forms": _NOTES["forms"].get(slug), "host_name": _NOTES["host_names"].get(slug)}
+    found = {"needs": _NOTES["needs"].get(slug), "forms": _NOTES["forms"].get(slug), "host_name": _NOTES["host_names"].get(slug),
+             "numbering": _NOTES.get("numbering", {}).get(slug, {}).get("offsets")}
     return {k: [{x: y for x, y in n.items() if x != "quote"} for n in v] if k == "needs" else v for k, v in found.items() if v}
 
 
