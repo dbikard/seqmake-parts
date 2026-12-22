@@ -12,6 +12,7 @@ site, and the sequence is only ever in the worker's memory.
 """
 from __future__ import annotations
 
+import copy
 import io
 import json
 import re
@@ -297,6 +298,51 @@ def for_download(rec: SeqRecord) -> SeqRecord:
     return out
 
 
+def _outranked(rec: SeqRecord) -> set[str]:
+    """The slugs of proteins drawn only as an inexact piece where another catalog
+    protein lies whole and exact: the engine can call an exact EGFP "sfGFP (7-714)"."""
+    drawn: dict[str, list] = {}
+    for f in rec.features:
+        if (slug := _part_slug(f)) and _seqs.get(slug, ("", ""))[1]:
+            drawn.setdefault(slug, []).append(f)
+    def beaten(slug: str, f) -> bool:
+        size = len(f.location)
+        if f.type != "misc_feature" or size % 3 or size < 300:
+            return False
+        around = _in_frame(rec, f, 20)
+        return _seqs[slug][1] not in around and any(
+            len(q) * 3 >= 0.9 * size and q in around for s, (_, q) in _seqs.items() if q and s != slug)
+
+    return {slug for slug, feats in drawn.items() if all(beaten(slug, f) for f in feats)}
+
+
+def _in_frame(rec: SeqRecord, f, codons: int) -> str:
+    """What a coding feature and ``codons`` more on each side of it encode, in its frame."""
+    n = len(rec.seq)
+    lo, hi = I.bounds(f, n)
+    lo -= 1
+    if hi <= lo:
+        hi += n
+    if rec.annotations.get("topology") == "circular":
+        dna = Seq("".join(str(rec.seq[i % n]) for i in range(lo - 3 * codons, hi + 3 * codons)))
+    else:
+        dna = rec.seq[lo - 3 * min(codons, lo // 3):hi + 3 * min(codons, (n - hi) // 3)]
+    return str((dna.reverse_complement() if f.location.strand == -1 else dna).translate())
+
+
+def annotate_record(rec: SeqRecord) -> SeqRecord:
+    """The record annotated against the catalog; where an inexact piece of one protein
+    hid another that is there whole, again without the first."""
+    blank, left_out = copy.deepcopy(rec), set()
+    annotate_from_library(rec, _catalog)
+    while (worse := _outranked(rec)) and len(left_out) < 6:
+        left_out |= worse
+        rec = copy.deepcopy(blank)
+        annotate_from_library(rec, [p for p in _catalog
+                                    if str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1] not in left_out])
+    return rec
+
+
 def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
     """Annotate the visitor's input; returns JSON for the page. ``circular``
     applies when the input does not say (FASTA, bare bases)."""
@@ -311,7 +357,7 @@ def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
     if _catalog is None:
         return json.dumps({"error": "The catalog is not loaded yet."})
     own = rec.annotations.pop("own_features", [])
-    annotate_from_library(rec, _catalog)
+    rec = annotate_record(rec)
     rows = parts_table(rec)
     found = I.insights(rec, own, _cards, _stories, _seqs)
     n_ours = sum(f.type != "source" for f in rec.features)

@@ -338,3 +338,26 @@ def test_a_piece_shared_by_relatives_says_so(page):
     fake = {"A": ("", "MKLVINGTLLKLVINGTLLKL"), "B": ("", "XXVINGTLLKLVINGTLLKLXX")}
     assert I.also_in("A", 10, 63, {}, fake) == ["B"]
     assert I.also_in("A", 1, 63, {}, fake) == []
+
+
+@engine
+def test_an_exact_protein_is_not_named_as_a_piece_of_its_relative(page):
+    """The engine alone calls EGFP "sfGFP (S2R, S72A, R80Q) (7-714)" when the reading
+    frame opens upstream of it; a true piece keeps its name."""
+    from Bio.Data import CodonTable
+    back = {}
+    for codon, aa in sorted(CodonTable.unambiguous_dna_by_id[11].forward_table.items()):
+        back[aa] = codon
+    def gene(slug, start=0):
+        seq = json.loads(next(ROOT.glob(f"parts/*/{slug}.json")).read_text(encoding="utf-8"))["sequence"].rstrip("*")
+        return "".join(back[a] for a in seq[start:])
+    left, right = "TTAACTAGCTAAGGCGCACCGGTATGGCTAGCGGT", "TAACTAGCTAAGCTTAATTAG"
+    names = lambda dna: {r["slug"] for r in json.loads(page.annotate((left + dna + right).encode(), "", False))["parts"]}
+    assert "EGFP" in names(gene("EGFP"))
+    assert any(n.startswith("sfGFP") for n in names(gene("sfGFP", 60)))
+    rec, _, _ = page.read_input((left + gene("EGFP") + right).encode(), "")
+    rec.annotations["topology"] = "linear"
+    f = next(f for f in page.annotate_record(rec).features if page._part_slug(f) == "EGFP")
+    assert page._in_frame(rec, f, 3).startswith("ASG" + "MVSKGEE")
+    minus = rec.reverse_complement(annotations=True)
+    assert "EGFP" in {page._part_slug(f) for f in page.annotate_record(minus).features}
