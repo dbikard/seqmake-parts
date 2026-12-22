@@ -75,13 +75,18 @@ def test_functional_claims_are_projected_with_provenance():
     assert (fold, CAT.foldChange, rdflib.Literal(85, datatype=rdflib.XSD.decimal)) in g
 
 
-def test_replaced_claims_are_not_projected():
-    g, _ = load_graph()
-    parts = [json.loads(f.read_text(encoding="utf-8")) for f in ROOT.glob("parts/*/*.json")]
-    old = [(p["slug"], c["id"]) for p in parts for c in p["functional_claims"] if c.get("superseded_by")]
-    assert old
-    for slug, cid in old:
-        assert (None, CAT.hasFunctionalClaim, PART[f"{slug}_claim_{cid}"]) not in g
+def test_replaced_claims_are_not_projected(tmp_path, monkeypatch):
+    import build_rdf
+    part = json.loads(next(ROOT.glob("parts/*/PphlF.json")).read_text(encoding="utf-8"))
+    kept = part["functional_claims"][0]
+    part["functional_claims"] = [kept, {**kept, "id": "old_wording", "superseded_by": kept["id"]}]
+    (tmp_path / "parts/candidate").mkdir(parents=True)
+    (tmp_path / "parts/candidate/PphlF.json").write_text(json.dumps(part), encoding="utf-8")
+    monkeypatch.setattr(build_rdf, "ROOT", tmp_path)
+    g = rdflib.Graph()
+    build_rdf.add_functional_claims(g, {"slug": "PphlF", "status": "candidate"})
+    assert (None, CAT.hasFunctionalClaim, PART[f"PphlF_claim_{kept['id']}"]) in g
+    assert (None, CAT.hasFunctionalClaim, PART["PphlF_claim_old_wording"]) not in g
 
 
 def test_serialization_is_deterministic():

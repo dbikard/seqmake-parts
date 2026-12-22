@@ -542,6 +542,20 @@ failures need a human.
 }
 ```
 
+## Copy number of an origin
+
+An origin gives the copy number measured for a plasmid that carries it, as a `copy_number` claim with this
+`value`, the most representative measurement first:
+
+```json
+{"copies": "15-20", "unit": "per cell", "plasmid": "pXYZ", "host": "E. coli", "condition": "37 °C, LB, exponential"}
+```
+
+`copies` and `unit` are the source's own (never convert per chromosome into per cell). The same origin
+differs several-fold between plasmids, so a value without its plasmid is not a copy number. When a value
+holds only with, or without, another part, say so: `"with_parts": ["rop"]` or `"without_parts": ["rop"]`;
+the annotate page then shows it only on a plasmid that fits. Nothing measured: no claim.
+
 ## Part stories
 
 `stories/<key>.json` tells where a part came from: a one-line hook and two to four sentences,

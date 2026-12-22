@@ -92,6 +92,31 @@ def current_claims(p: dict) -> list[dict]:
     return [c for c in p.get("functional_claims") or [] if not c.get("superseded_by")]
 
 
+def copy_numbers(p: dict) -> list[dict]:
+    """The measured copy numbers of an origin, the most representative first. Each belongs to the
+    plasmid, host and condition it was measured in: another plasmid with this origin can differ."""
+    out = []
+    for c in current_claims(p):
+        v = c.get("value") or {}
+        if c.get("type") != "copy_number" or not v.get("copies") or not v.get("plasmid"):
+            continue
+        src = c.get("source") or {}
+        url = (f"https://pubmed.ncbi.nlm.nih.gov/{src['pmid']}/" if src.get("pmid")
+               else f"https://doi.org/{src['doi']}" if src.get("doi") else src.get("url", ""))
+        out.append({k: v.get(k) or "" for k in ("copies", "unit", "plasmid", "host", "condition")}
+                   | {"with": v.get("with_parts") or [], "without": v.get("without_parts") or [], "url": url,
+                      "source": f"PMID {src['pmid']}" if src.get("pmid") else src.get("doi") or _record_name(url)})
+    return out
+
+
+def _copy_row(p: dict) -> str:
+    lines = "".join(
+        f'<li><b>{E(c["copies"])}</b> {E(c["unit"])} · {E(", ".join(x for x in (c["plasmid"] + " in " + c["host"], c["condition"]) if x))}'
+        f' ({_a(c["url"], E(c["source"]))})</li>' for c in copy_numbers(p))
+    return (f'<ul class="copies">{lines}</ul><div class="cnote">Measured on the plasmid named: another plasmid '
+            'with this origin can differ.</div>') if lines else ""
+
+
 def lede(p: dict) -> str:
     """The description as it reads under the part's name: without "<name>: " in front."""
     d = (p.get("description") or "").strip()
@@ -380,7 +405,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
                     file=f"parts/{part.get('status')}/{slug}.json", now=desc)}
     {story_html(slug)}
     {_mol_mount(mol)}
-    {syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Collection", collections)}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
+    {_row("Copy number", _copy_row(part))}{syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Collection", collections)}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
     {doc_html(slug, part.get("description") or "")}
     {_source_html(part)}
     {claims_html}{refs_html}
@@ -400,7 +425,10 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
       <noscript><a class="dlbtn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></div>
   </div>
 </section>
+<script>/* a phone has no room for the details beside the sequence, and the page gives them anyway */
+const narrowView=innerWidth<600?document.querySelector("[data-part-view]"):null;if(narrowView)narrowView.removeAttribute("data-part-view");</script>
 <script src="{asset_dir}/seqmake-part-view.js"></script>
+<script>if(narrowView)SeqmakePartView.mount(narrowView,JSON.parse(narrowView.querySelector("script").textContent),{{height:380,panels:["sequence"]}});</script>
 <script src="{asset_dir}/suggest.js"></script>
 <script>
 (function(){{const KEY="seqmake-parts-theme";try{{const t=localStorage.getItem(KEY);if(t)document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}
@@ -688,7 +716,7 @@ def part_card(p: dict) -> dict:
             "category": _category(p) or "other", "mcs": p.get("so_term") == "SO:0001954" or p["slug"].startswith("MCS_"),
             "marker": p.get("marker") or "",
             "common": common_name(p), "hosts": p.get("hosts") or [],
-            "status": p.get("status"), "sourced": bool(p.get("sourced")),
+            "copies": copy_numbers(p), "status": p.get("status"), "sourced": bool(p.get("sourced")),
             "about": _first_sentence(p.get("description", ""))}
 
 

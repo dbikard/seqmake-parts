@@ -381,7 +381,8 @@ _HOST = {"e_coli": "E. coli", "bacteria": "other bacteria", "s_cerevisiae": "S. 
 
 def profile(rec, cards: dict) -> dict:
     """Where it replicates and what selects for it, from whole parts only."""
-    hosts, origins, markers = [], [], []
+    hosts, origins, markers, copies = [], [], [], []
+    present = {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
         if is_piece_of_part(f, cards):
             continue
@@ -392,12 +393,15 @@ def profile(rec, cards: dict) -> dict:
                 and not _NOT_A_REPLICON.match(slug):
             if name not in origins:
                 origins.append(name)
+                # a value measured with rop is not one for a plasmid that lost it
+                fits = [m for m in c.get("copies") or [] if present.issuperset(m["with"]) and present.isdisjoint(m["without"])]
+                copies += [{**m, "origin": name} for m in fits[:1]]
             for h in c.get("hosts", []):
                 if _HOST.get(h) and _HOST[h] not in hosts:
                     hosts.append(_HOST[h])
         if c.get("marker") and c["marker"] not in markers:
             markers.append(c["marker"])
-    return {"replicates_in": hosts, "origins": origins, "markers": markers,
+    return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers,
             "shuttle": "E. coli" in hosts and any(h not in ("E. coli", "other bacteria") for h in hosts)}
 
 

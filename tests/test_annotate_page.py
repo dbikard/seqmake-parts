@@ -391,3 +391,17 @@ def test_an_exact_dna_part_is_not_named_as_a_piece_of_a_longer_form(page, flip):
         rec = rec.reverse_complement(annotations=True, id=True, name=True, description=True)
     slugs = {page._part_slug(f) for f in page.annotate_record(rec).features}
     assert "f1_ori_pcDNA3" in slugs and "f1_ori" not in slugs
+
+
+def test_a_copy_number_is_shown_only_where_it_was_measured_for_such_a_plasmid(monkeypatch):
+    import insights
+    from types import SimpleNamespace as NS
+    m = {"copies": "15-20", "unit": "per cell", "plasmid": "pA", "host": "E. coli", "condition": "", "without": [], "url": "u"}
+    cards = {"o": {"name": "o", "feature_type": "rep_origin", "hosts": ["e_coli"],
+                   "copies": [{**m, "with": ["rop"]}, {**m, "copies": "60", "with": [], "without": ["rop"]}]},
+             "rop": {"name": "rop", "feature_type": "CDS"}}
+    monkeypatch.setattr(insights, "top_parts", lambda rec: rec)
+    monkeypatch.setattr(insights, "is_piece_of_part", lambda f, cards: False)
+    monkeypatch.setattr(insights, "slug_of", lambda f: f.slug)
+    got = lambda *slugs: [c["copies"] for c in insights.profile([NS(slug=s) for s in slugs], cards)["copies"]]
+    assert got("o", "rop") == ["15-20"] and got("o") == ["60"]
