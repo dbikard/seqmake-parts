@@ -216,6 +216,11 @@ def verify(data: dict) -> tuple[str, str]:
                 return "ok", f"{acc} contains the {len(seq)} aa"
             if set(rec) <= set("ACGTUN") and any(seq in t for t in _frames(rec)):
                 return "ok", f"{acc} encodes the {len(seq)} aa"
+            # a gene over base 1 of a circular record, which the source text gives as a join
+            said = str((data.get("provenance") or {}).get("sequence_source") or "")
+            if set(rec) <= set("ACGTUN") and re.search(re.escape(acc) + r"[^;]*join\(", said) \
+                    and any(seq in t for t in _frames(rec + rec[:3 * len(seq)])):
+                return "ok", f"{acc} encodes the {len(seq)} aa, over base 1 of the circular record"
         else:
             circ = rec + rec[:len(seq)]
             fwd, rev = seq in circ, _rc(seq) in circ

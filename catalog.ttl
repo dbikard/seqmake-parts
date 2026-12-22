@@ -1688,6 +1688,30 @@ part:CRISPR_leader_S_pyogenes a sbol:Component ;
     cat:slug "CRISPR_leader_S_pyogenes" ;
     cat:sourceAccession "NCBI:MK214496" .
 
+part:CRISPR_repeat_E_coli a sbol:Component ;
+    rdfs:label "CRISPR repeat (E. coli type I-E)" ;
+    dcterms:description "Repeat of the E. coli K-12 CRISPR arrays, the type I-E system of the Cascade complex. A spacer between two copies becomes a guide for Cascade, and new spacers are added by Cas1 and Cas2. Cas9 plasmids carry a different repeat." ;
+    dcterms:references pubmed:18703739,
+        pubmed:22402487,
+        pubmed:2656660 ;
+    dcterms:title "CRISPR repeat (E. coli type I-E)" ;
+    sbol:displayId "CRISPR_repeat_E_coli" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CRISPR_repeat_E_coli_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U00096> ;
+    skos:altLabel "Cascade crRNA repeat",
+        "E. coli CRISPR repeat",
+        "type I-E CRISPR repeat" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:CRISPR_repeat_E_coli_claim_length ;
+    cat:host "e_coli" ;
+    cat:slug "CRISPR_repeat_E_coli" ;
+    cat:sourceAccession "GenBank:U00096" .
+
 part:CRISPR_repeat_S_pyogenes a sbol:Component ;
     rdfs:label "CRISPR repeat (S. pyogenes)" ;
     dcterms:description "Repeat of the natural Cas9 CRISPR array of Streptococcus pyogenes. To make guides from an array, place each spacer between two repeats: tracrRNA pairs with them, and RNase III then helps cut out the individual guide RNAs." ;
@@ -4404,6 +4428,30 @@ part:LuxE a sbol:Component ;
     cat:slug "LuxE" ;
     cat:sourceAccession "NCBI:ADI49665.1" .
 
+part:LuxI a sbol:Component ;
+    rdfs:label "LuxI" ;
+    dcterms:description "Enzyme from Vibrio fischeri that makes the quorum-sensing signal 3-oxo-C6-homoserine lactone (3OC6-HSL, AHL). Cells that carry it send the signal to neighbours, where LuxR senses it and turns on the lux promoter." ;
+    dcterms:references pubmed:20090747,
+        pubmed:8790360 ;
+    dcterms:title "LuxI" ;
+    sbol:displayId "LuxI" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:LuxI_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P12747> ;
+    skos:altLabel "AHL synthase (LuxI)",
+        "Vibrio fischeri LuxI",
+        "luxI" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:LuxI_claim_product ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "LuxI" ;
+    cat:sourceAccession "UniProt:P12747" .
+
 part:LuxIA_terminator a sbol:Component ;
     rdfs:label "LuxIA terminator" ;
     dcterms:description "Transcription terminator that works in both directions, from the lux operon of the glowing bacterium Vibrio fischeri. It is the iGEM part BBa_B0011, and the double terminator B0014 contains it." ;
@@ -4587,6 +4635,29 @@ part:MCS_pEGFP-C1_N1 a sbol:Component ;
     cat:slug "MCS_pEGFP-C1_N1" ;
     cat:sourceAccession "GenBank:U19281" .
 
+part:MCS_pUC12_13 a sbol:Component ;
+    rdfs:label "MCS (pUC12/13)" ;
+    dcterms:description "Cloning site of pUC12 and pUC13, also used in pGEM-1 and the pSP64 and pSP65 vectors. It holds HindIII, PstI, SalI, XbaI, BamHI, SmaI, SacI and EcoRI sites, with pUC12 in the opposite direction. It lacks the SphI and KpnI sites of the pUC18/19 site." ;
+    dcterms:references pubmed:6295879,
+        pubmed:6310323 ;
+    dcterms:title "MCS (pUC12/13)" ;
+    sbol:displayId "MCS_pUC12_13" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MCS_pUC12_13_sequence ;
+    sbol:role so:0001954 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/L09130> ;
+    skos:altLabel "M13mp10/11 polylinker",
+        "pUC12 MCS",
+        "pUC13 MCS",
+        "pUC13 polylinker" ;
+    cat:category "cloning" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "MCS_pUC12_13" ;
+    cat:sourceAccession "GenBank:L09130" .
+
 part:MCS_pUC18_19 a sbol:Component ;
     rdfs:label "MCS (pUC18/19)" ;
     dcterms:description "Multiple cloning site of pUC18 and pUC19, from EcoRI to HindIII, inside the lacZα gene. An insert that interrupts lacZα can be spotted by blue/white screening. The two plasmids carry the site in opposite directions." ;
@@ -4609,6 +4680,28 @@ part:MCS_pUC18_19 a sbol:Component ;
     cat:documented false ;
     cat:host "any" ;
     cat:slug "MCS_pUC18_19" .
+
+part:MCS_pUC8_9 a sbol:Component ;
+    rdfs:label "MCS (pUC8/9)" ;
+    dcterms:description "Cloning site of pUC8 and pUC9, also used in pKK223-3, pEMBL8 and some pCAMBIA vectors. It holds EcoRI, SmaI, BamHI, SalI, PstI and HindIII sites; pUC9 has it in the opposite direction. It lacks the SacI, KpnI, XbaI and SphI sites of the pUC18/19 site." ;
+    dcterms:references pubmed:6295879 ;
+    dcterms:title "MCS (pUC8/9)" ;
+    sbol:displayId "MCS_pUC8_9" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MCS_pUC8_9_sequence ;
+    sbol:role so:0001954 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/L08959> ;
+    skos:altLabel "M13mp8/9 polylinker",
+        "pUC8 MCS",
+        "pUC8 polylinker",
+        "pUC9 MCS" ;
+    cat:category "cloning" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "MCS_pUC8_9" ;
+    cat:sourceAccession "GenBank:L08959" .
 
 part:MESV_psi a sbol:Component ;
     rdfs:label "MESV psi" ;
@@ -8789,6 +8882,39 @@ part:bet a sbol:Component ;
     cat:slug "bet" ;
     cat:sourceAccession "UniProt:P03698" .
 
+part:bgaB a sbol:Component ;
+    rdfs:label "bgaB" ;
+    dcterms:description "Heat-stable beta-galactosidase from Bacillus stearothermophilus, used as a blue/white marker in Gram-positive bacteria. In the allelic-exchange vector pMAD, colonies that carry the plasmid are blue on X-Gal and those that have lost it are white." ;
+    dcterms:references pubmed:15528558,
+        pubmed:3086288 ;
+    dcterms:title "bgaB" ;
+    sbol:displayId "bgaB" ;
+    sbol:hasFeature part:bgaB_feature_0,
+        part:bgaB_feature_1,
+        part:bgaB_feature_2,
+        part:bgaB_feature_3,
+        part:bgaB_feature_4,
+        part:bgaB_feature_5,
+        part:bgaB_feature_6,
+        part:bgaB_feature_7,
+        part:bgaB_feature_8,
+        part:bgaB_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:bgaB_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P19668> ;
+    skos:altLabel "BgaB",
+        "beta-galactosidase I (B. stearothermophilus)",
+        "thermostable beta-galactosidase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:bgaB_claim_screen ;
+    cat:host "bacteria" ;
+    cat:slug "bgaB" ;
+    cat:sourceAccession "UniProt:P19668" .
+
 part:bla a sbol:Component ;
     rdfs:label "blaTEM-1" ;
     dcterms:description "Ampicillin resistance gene of pBR322. The enzyme, a beta-lactamase, destroys ampicillin and other penicillins. Vectors such as pUC carry a close relative, blaTEM-116, which differs by two amino acids." ;
@@ -9042,6 +9168,33 @@ part:cas1 a sbol:Component ;
     cat:slug "cas1" ;
     cat:sourceAccession "UniProt:Q99ZW1" .
 
+part:cas1_Eco a sbol:Component ;
+    rdfs:label "cas1 (E. coli type I-E)" ;
+    dcterms:description "Enzyme that inserts new spacers into the CRISPR array of E. coli K-12, as a complex with Cas2. The pair is also used to store chosen DNA sequences in a cell's genome." ;
+    dcterms:references pubmed:22402487,
+        pubmed:24793649,
+        pubmed:27284167 ;
+    dcterms:title "cas1 (E. coli type I-E)" ;
+    sbol:displayId "cas1_Eco" ;
+    sbol:hasFeature part:cas1_Eco_feature_0,
+        part:cas1_Eco_feature_1,
+        part:cas1_Eco_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cas1_Eco_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q46896> ;
+    skos:altLabel "Cas1 (E. coli)",
+        "EcCas1",
+        "ygbT" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:cas1_Eco_claim_complex ;
+    cat:host "e_coli" ;
+    cat:slug "cas1_Eco" ;
+    cat:sourceAccession "UniProt:Q46896" .
+
 part:cas1_Nme a sbol:Component ;
     rdfs:label "cas1 (Nme)" ;
     dcterms:description "CRISPR protein of Neisseria meningitidis, predicted to add new spacers to the CRISPR array together with Cas2. Blocking DNA that matches an existing spacer does not need it: that takes Cas9." ;
@@ -9086,6 +9239,30 @@ part:cas2 a sbol:Component ;
     cat:host "any" ;
     cat:slug "cas2" ;
     cat:sourceAccession "UniProt:Q99ZW0" .
+
+part:cas2_Eco a sbol:Component ;
+    rdfs:label "cas2 (E. coli type I-E)" ;
+    dcterms:description "Partner of Cas1 in adding new spacers to the CRISPR array of E. coli K-12. The two proteins work as a complex, which is also used to store chosen DNA sequences in a cell's genome." ;
+    dcterms:references pubmed:22402487,
+        pubmed:24793649,
+        pubmed:27284167 ;
+    dcterms:title "cas2 (E. coli type I-E)" ;
+    sbol:displayId "cas2_Eco" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cas2_Eco_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P45956> ;
+    skos:altLabel "Cas2 (E. coli)",
+        "EcCas2",
+        "ygbF" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:cas2_Eco_claim_complex ;
+    cat:host "e_coli" ;
+    cat:slug "cas2_Eco" ;
+    cat:sourceAccession "UniProt:P45956" .
 
 part:cas2_Nme a sbol:Component ;
     rdfs:label "cas2 (Nme)" ;
@@ -9938,6 +10115,32 @@ part:his_operon_terminator a sbol:Component ;
     cat:slug "his_operon_terminator" ;
     cat:sourceAccession "GenBank:GU933126" .
 
+part:hok_sok a sbol:Component ;
+    rdfs:label "hok/sok (plasmid R1)" ;
+    dcterms:description "Plasmid-addiction cassette from plasmid R1 that keeps a plasmid in a growing culture without selection. Cells that lose the plasmid are killed: the unstable antisense RNA Sok disappears first, and the long-lived hok messenger is then translated into a toxin." ;
+    dcterms:references pubmed:1370544,
+        pubmed:3312951,
+        pubmed:7536849 ;
+    dcterms:title "hok/sok (plasmid R1)" ;
+    sbol:displayId "hok_sok" ;
+    sbol:hasFeature part:hok_sok_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hok_sok_sequence ;
+    sbol:role so:0000704 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X05813> ;
+    skos:altLabel "hok-sok",
+        "hok/sok",
+        "parB (plasmid R1)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hok_sok_claim_minimal_region,
+        part:hok_sok_claim_post_segregational_killing ;
+    cat:host "e_coli" ;
+    cat:slug "hok_sok" ;
+    cat:sourceAccession "GenBank:X05813" .
+
 part:hsp70_minimal_promoter a sbol:Component ;
     rdfs:label "hsp70 minimal promoter" ;
     dcterms:description "Core promoter from a fruit fly heat shock gene. In pUAST-type vectors it sits behind GAL4 binding sites (UAS), so expression of your gene follows GAL4. It lacks the elements that respond to heat shock." ;
@@ -10434,6 +10637,26 @@ part:lacZalpha a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "lacZalpha" ;
     cat:sourceAccession "UniProt:P00722" .
+
+part:lacZalpha_pGEX a sbol:Component ;
+    rdfs:label "lacZα (pGEX)" ;
+    dcterms:description "Start of beta-galactosidase that sits between the lacI gene and the tac promoter of pGEX vectors, a leftover with its own lac promoter. The gene to express is not cloned into it, so it gives no blue/white test for the insert." ;
+    dcterms:references pubmed:3047011 ;
+    dcterms:title "lacZα (pGEX)" ;
+    sbol:displayId "lacZalpha_pGEX" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lacZalpha_pGEX_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U13853> ;
+    skos:altLabel "lacZα (pGEX vectors)",
+        "pGEX lacZ alpha" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "e_coli" ;
+    cat:slug "lacZalpha_pGEX" ;
+    cat:sourceAccession "GenBank:U13853" .
 
 part:lacZalpha_pUC18 a sbol:Component ;
     rdfs:label "lacZα (pUC18)" ;
@@ -11747,6 +11970,32 @@ part:pCI_chimeric_intron a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "pCI_chimeric_intron" .
 
+part:pE194_Pre a sbol:Component ;
+    rdfs:label "pE194 Pre" ;
+    dcterms:description "Recombination protein of the Staphylococcus aureus plasmid pE194, left over on shuttle vectors made from it. It joins plasmids that share a short site called RSA, and it is not needed to maintain the plasmid." ;
+    dcterms:references pubmed:2768188,
+        pubmed:3584064,
+        pubmed:6279574 ;
+    dcterms:title "pE194 Pre" ;
+    sbol:displayId "pE194_Pre" ;
+    sbol:hasFeature part:pE194_Pre_feature_0,
+        part:pE194_Pre_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pE194_Pre_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03857> ;
+    skos:altLabel "Pre (pE194)",
+        "pE194 mob",
+        "plasmid recombination enzyme (pE194)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pE194_Pre_claim_recombination ;
+    cat:host "bacteria" ;
+    cat:slug "pE194_Pre" ;
+    cat:sourceAccession "UniProt:P03857" .
+
 part:pE194_RepF a sbol:Component ;
     rdfs:label "pE194 RepF" ;
     dcterms:description "Protein that starts replication of pE194, a Staphylococcus aureus plasmid used in vectors for Gram-positive bacteria. Replication is naturally sensitive to heat, which helps when a delivery vector has to be lost afterwards. The mutant pE194ts carries a changed version." ;
@@ -12005,6 +12254,33 @@ part:pSC101_ori_vector a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "pSC101_ori_vector" ;
     cat:sourceAccession "GenBank:U66313" .
+
+part:pSC101_par a sbol:Component ;
+    rdfs:label "pSC101 par" ;
+    dcterms:description "Partition site of plasmid pSC101, found next to the origin on low-copy vectors. It keeps the plasmid from being lost as cells divide, and works only on the plasmid that carries it. DNA gyrase binds to it; it is not an origin of replication." ;
+    dcterms:references pubmed:2844527,
+        pubmed:6090432,
+        pubmed:6248248,
+        pubmed:6357952,
+        pubmed:7899092 ;
+    dcterms:title "pSC101 par" ;
+    sbol:displayId "pSC101_par" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pSC101_par_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/NC_002056> ;
+    skos:altLabel "pSC101 par locus",
+        "pSC101 partition locus",
+        "par (pSC101)" ;
+    cat:category "binding" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pSC101_par_claim_gyrase,
+        part:pSC101_par_claim_stability ;
+    cat:host "e_coli" ;
+    cat:slug "pSC101_par" ;
+    cat:sourceAccession "GenBank:NC_002056" .
 
 part:pSG5_Rep a sbol:Component ;
     rdfs:label "pSG5 Rep" ;
@@ -13167,6 +13443,27 @@ part:rrnBT2_28 a sbol:Component ;
         part:rrnBT2_28_claim_orientation ;
     cat:host "e_coli" ;
     cat:slug "rrnBT2_28" ;
+    cat:sourceAccession "GenBank:J01695" .
+
+part:rrnB_5S a sbol:Component ;
+    rdfs:label "5S rRNA gene (E. coli rrnB)" ;
+    dcterms:description "Gene for the small 5S ribosomal RNA of E. coli, a passenger on expression vectors. It came along with the rrnB terminators T1 and T2 behind the cloning site of pKK223-3, pTrc99A and pBAD vectors." ;
+    dcterms:references pubmed:7028991 ;
+    dcterms:title "5S rRNA gene (E. coli rrnB)" ;
+    sbol:displayId "rrnB_5S" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:rrnB_5S_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01695> ;
+    skos:altLabel "rrfB",
+        "rrnB 5S",
+        "rrnB 5S rRNA" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "e_coli" ;
+    cat:slug "rrnB_5S" ;
     cat:sourceAccession "GenBank:J01695" .
 
 part:rrnC_terminator a sbol:Component ;
@@ -17178,6 +17475,34 @@ part:COX8_presequence_sequence a sbol:Sequence ;
 part:CRISPR_leader_S_pyogenes_sequence a sbol:Sequence ;
     sbol:displayId "CRISPR_leader_S_pyogenes_sequence" ;
     sbol:elements "TATTTCTTAATAACTAAAAATATGGTATAATACTCTTAATAAATGCAGTAATACAGGGGCTTTTCAAGACTGAAGTCTAGCTGAGACAAATAGTGCGATTACGAAATTTTTTAGACAAAAATAGTCTACGAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CRISPR_repeat_E_coli_claim_length a cat:FunctionalClaim ;
+    rdfs:label "The repeat is a highly conserved 29 bp sequence that holds an inverted repeat of 7 bp and recurs 32 or 33 bp apart." ;
+    dcterms:references pubmed:2656660 ;
+    prov:wasDerivedFrom pubmed:2656660 ;
+    prov:wasGeneratedBy part:CRISPR_repeat_E_coli_claim_length_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"inverted_repeat_bp\": 7, \"length_bp\": 29, \"spacing_bp\": \"32-33\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "a highly conserved sequence of 29 base pairs, containing an inverted repeat of seven base pairs that appears 14 times, 32 or 33 base pairs apart" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "sets the length of repeat and spacer" .
+
+part:CRISPR_repeat_E_coli_claim_length_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CRISPR_repeat_E_coli_sequence a sbol:Sequence ;
+    sbol:displayId "CRISPR_repeat_E_coli_sequence" ;
+    sbol:elements "GAGTTCCCCGCGCCAGCGGGGATAAACCG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -25212,6 +25537,68 @@ part:LuxIA_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:LuxI_claim_product a cat:FunctionalClaim ;
+    rdfs:label "In V. fischeri luxI directs the synthesis of N-(3-oxohexanoyl) homoserine lactone and hexanoyl homoserine lactone; a purified fusion of LuxI makes the latter from S-adenosylmethionine and hexanoyl-ACP." ;
+    dcterms:references pubmed:8790360 ;
+    prov:wasDerivedFrom pubmed:8790360 ;
+    prov:wasGeneratedBy part:LuxI_claim_product_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"products\": [\"N-(3-oxohexanoyl) homoserine lactone\", \"hexanoyl homoserine lactone\"], \"substrates\": [\"S-adenosylmethionine\", \"acyl-ACP\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "In V. fischeri, luxi directs the synthesis of N-(3-oxohexanoyl) homoserine lactone and hexanoyl homoserine lactone. The purified maltose binding protein-LuxI fusion protein catalyzes the synthesis of hexanoyl homoserine lactone from hexanoyl-ACP and SAM." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the signal the enzyme makes" .
+
+part:LuxI_claim_product_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:LuxI_sequence a sbol:Sequence ;
+    sbol:displayId "LuxI_sequence" ;
+    sbol:elements "MTIMIKKSDFLAIPSEEYKGILSLRYQVFKQRLEWDLVVENNLESDEYDNSNAEYIYACDDTENVSGCWRLLPTTGDYMLKSVFPELLGQQSAPKDPNIVELSRFAVGKNSSKINNSASEITMKLFEAIYKHAVSQGITEYVTVTSTAIERFLKRIKVPCHRIGDKEIHVLGDTKSVVLSMPINEQFKKAVLN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:LuxR_claim_activation a cat:FunctionalClaim ;
+    rdfs:label "Purified LuxR binds lux box DNA only when 3OC6-HSL is added, and then enables E. coli RNA polymerase to start transcription at the luxI promoter." ;
+    dcterms:references pubmed:14729687 ;
+    prov:wasDerivedFrom pubmed:14729687 ;
+    prov:wasGeneratedBy part:LuxR_claim_activation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"effect\": \"activation of the luxI promoter\", \"signal\": \"N-(3-oxohexanoyl) homoserine lactone\", \"site\": \"lux box\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Purified LuxR binds specifically and with high affinity to DNA containing a lux box. This binding requires addition of 3OC6-HSL to the assay reactions [...] When bound to the lux box at the luxI promoter in vitro, LuxR-3OC6-HSL enables E. coli RNA polymerase to initiate transcription from the luxI promoter." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the signal the sensor needs" .
+
+part:LuxR_claim_activation_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:LuxR_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "HTH luxR-type" ;
+    sbol:displayId "LuxR_feature_0" ;
+    sbol:hasLocation part:LuxR_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:LuxR_feature_0_range a sbol:Range ;
+    sbol:end 241 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:LuxR_sequence ;
+    sbol:start 176 .
+
 part:LwaCas13a_sequence a sbol:Sequence ;
     sbol:displayId "LwaCas13a_sequence" ;
     sbol:elements "MKVTKVDGISHKKYIEEGKLVKSTSEENRTSERLSELLSIRLDIYIKNPDNASEEENRIRRENLKKFFSNKVLHLKDSVLYLKNRKEKNAVQDKNYSEEDISEYDLKNKNSFSVLKKILLNEDVNSEELEIFRKDVEAKLNKINSLKYSFEENKANYQKINENNVEKVGGKSKRNIIYDYYRESAKRNDYINNVQEAFDKLYKKEDIEKLFFLIENSKKHEKYKIREYYHKIIGRKNDKENFAKIIYEEIQNVNNIKELIEKIPDMSELKKSQVFYKYYLDKEELNDKNIKYAFCHFVEIEMSQLLKNYVYKRLSNISNDKIKRIFEYQNLKKLIENKLLNKLDTYVRNCGKYNYYLQVGEIATSDFIARNRQNEAFLRNIIGVSSVAYFSLRNILETENENDITGRMRGKTVKNNKGEEKYVSGEVDKIYNENKQNEVKENLKMFYSYDFNMDNKNEIEDFFANIDEAISSIRHGIVHFNLELEGKDIFAFKNIAPSEISKKMFQNEINEKKLKLKIFKQLNSANVFNYYEKDVIIKYLKNTKFNFVNKNIPFVPSFTKLYNKIEDLRNTLKFFWSVPKDKEEKDAQIYLLKNIYYGEFLNKFVKNSKVFFKITNEVIKINKQRNQKTGHYKYQKFENIEKTVPVEYLAIIQSREMINNQDKEEKNTYIDFIQQIFLKGFIDYLNKNNLKYIESNNNNDNNDIFSKIKIKKDNKEKYDKILKNYEKHNRNKEIPHEINEFVREIKLGKILKYTENLNMFYLILKLLNHKELTNLKGSLEKYQSANKEETFSDELELINLLNLDNNRVTEDFELEANEIGKFLDFNENKIKDRKELKKFDTNKIYFDGENIIKHRAFYNIKKYGMLNLLEKIADKAKYKISLKELKEYSNKKNEIEKNYTMQQNLHRKYARPKKDEKFNDEDYKEYEKAIGNIQKYTHLKNKVEFNELNLLQGLLLKILHRLVGYTSIWERDLRFRLKGEFPENHYIEEIFNFDNSKNVKYKSGQIVEKYINFYKELYKDNVEKRSIYSDKKVKKLKQEKKDLYIRNYIAHFNYIPHAEISLLEVLENLRKLLSYDRKLKNAIMKSIVDILKEYGFVATFKIGADKKIEIQTLESEKIVHLKNLKKKKLMTDRNSEELCELVKVMFEYKALE" ;
@@ -25492,9 +25879,21 @@ part:MCS_pEGFP-C1_N1_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:MCS_pUC12_13_sequence a sbol:Sequence ;
+    sbol:displayId "MCS_pUC12_13_sequence" ;
+    sbol:elements "AAGCTTGGGCTGCAGGTCGACTCTAGAGGATCCCCGGGCGAGCTCGAATTC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:MCS_pUC18_19_sequence a sbol:Sequence ;
     sbol:displayId "MCS_pUC18_19_sequence" ;
     sbol:elements "GAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:MCS_pUC8_9_sequence a sbol:Sequence ;
+    sbol:displayId "MCS_pUC8_9_sequence" ;
+    sbol:elements "GAATTCCCGGGGATCCGTCGACCTGCAGCCAAGCTT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -27873,6 +28272,102 @@ part:Pliar70_sequence a sbol:Sequence ;
     sbol:elements "GTTGTCACATTTTTTTAATCGCGGCCAGGTATAATTGCACGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Plux a sbol:Component ;
+    rdfs:label "Plux" ;
+    dcterms:description "Promoter of the Vibrio fischeri lux operon, switched on by LuxR together with the quorum-sensing signal 3OC6-HSL (AHL). LuxR has to be supplied from another gene; the signal is added to the medium or made by LuxI." ;
+    dcterms:references pubmed:14729687,
+        pubmed:18083819,
+        pubmed:3697093 ;
+    dcterms:title "Plux" ;
+    sbol:displayId "Plux" ;
+    sbol:hasFeature part:Plux_feature_0,
+        part:Plux_sub_LuxR ;
+    sbol:hasInteraction part:Plux_interaction_LuxR ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Plux_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF170104> ;
+    skos:altLabel "PluxI",
+        "lux pR",
+        "lux promoter",
+        "luxI promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Plux_claim_inducer,
+        part:Plux_claim_position ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:regulatedBy part:LuxR ;
+    cat:slug "Plux" ;
+    cat:sourceAccession "GenBank:AF170104" .
+
+part:Plux_claim_inducer a cat:FunctionalClaim ;
+    rdfs:label "With LuxR bound at the lux box, 3OC6-HSL lets E. coli RNA polymerase start transcription at this promoter in vitro." ;
+    dcterms:references pubmed:14729687 ;
+    prov:wasDerivedFrom pubmed:14729687 ;
+    prov:wasGeneratedBy part:Plux_claim_inducer_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "inducer" ;
+    cat:claimValue "{\"inducer\": \"N-(3-oxohexanoyl) homoserine lactone\", \"mode\": \"activation\", \"regulator\": \"LuxR\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:inducer "N-(3-oxohexanoyl) homoserine lactone" ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "When bound to the lux box at the luxI promoter in vitro, LuxR-3OC6-HSL enables E. coli RNA polymerase to initiate transcription from the luxI promoter." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the inducer" .
+
+part:Plux_claim_inducer_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Plux_claim_position a cat:FunctionalClaim ;
+    rdfs:label "The lux box is a 20 bp inverted repeat centred 42.5 bp upstream of the transcription start of the lux operon." ;
+    dcterms:references pubmed:18083819 ;
+    prov:wasDerivedFrom pubmed:18083819 ;
+    prov:wasGeneratedBy part:Plux_claim_position_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"centre\": -42.5, \"length_bp\": 20}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "LuxR binds to a 20-base-pair inverted repeat, the lux box, which is centered 42.5 base pairs upstream of the transcriptional start of the lux operon." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "gives the site its place in the promoter" .
+
+part:Plux_claim_position_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Plux_feature_0_range a sbol:Range ;
+    sbol:end 20 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Plux_sequence ;
+    sbol:start 1 .
+
+part:Plux_interaction_LuxR a sbol:Interaction ;
+    sbol:displayId "Plux_interaction_LuxR" ;
+    sbol:hasParticipation part:Plux_interaction_LuxR_p_agent,
+        part:Plux_interaction_LuxR_p_target ;
+    sbol:type sbo:0000170 .
+
+part:Plux_interaction_LuxR_p_agent a sbol:Participation ;
+    sbol:participant part:Plux_sub_LuxR ;
+    sbol:role sbo:0000459 .
+
+part:Plux_interaction_LuxR_p_target a sbol:Participation ;
+    sbol:participant part:Plux_feature_0 ;
+    sbol:role sbo:0000643 .
 
 part:Pm a sbol:Component ;
     rdfs:label "Pm" ;
@@ -35757,6 +36252,148 @@ part:bet_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:bgaB_claim_screen a cat:FunctionalClaim ;
+    rdfs:label "pMAD expresses bgaB constitutively, so transformants can be screened on X-Gal plates." ;
+    dcterms:references pubmed:15528558 ;
+    prov:wasDerivedFrom pubmed:15528558 ;
+    prov:wasGeneratedBy part:bgaB_claim_screen_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"substrate\": \"X-Gal\", \"vector\": \"pMAD\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "This vector carries a constitutively expressed transcriptional fusion with the bgaB gene encoding a thermostable β-galactosidase from Bacillus stearothermophilus, allowing the easy screening of transformants on X-Gal" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the use of the gene on vectors" .
+
+part:bgaB_claim_screen_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:bgaB_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Active site: Proton donor (E148)" ;
+    sbol:displayId "bgaB_feature_0" ;
+    sbol:hasLocation part:bgaB_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:bgaB_feature_0_range a sbol:Range ;
+    sbol:end 148 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 148 .
+
+part:bgaB_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Active site: Nucleophile (E303)" ;
+    sbol:displayId "bgaB_feature_1" ;
+    sbol:hasLocation part:bgaB_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:bgaB_feature_1_range a sbol:Range ;
+    sbol:end 303 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 303 .
+
+part:bgaB_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (R109)" ;
+    sbol:displayId "bgaB_feature_2" ;
+    sbol:hasLocation part:bgaB_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:bgaB_feature_2_range a sbol:Range ;
+    sbol:end 109 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 109 .
+
+part:bgaB_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (C113)" ;
+    sbol:displayId "bgaB_feature_3" ;
+    sbol:hasLocation part:bgaB_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:bgaB_feature_3_range a sbol:Range ;
+    sbol:end 113 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 113 .
+
+part:bgaB_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (N147)" ;
+    sbol:displayId "bgaB_feature_4" ;
+    sbol:hasLocation part:bgaB_feature_4_range ;
+    sbol:role so:0000409 .
+
+part:bgaB_feature_4_range a sbol:Range ;
+    sbol:end 147 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 147 .
+
+part:bgaB_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (C156)" ;
+    sbol:displayId "bgaB_feature_5" ;
+    sbol:hasLocation part:bgaB_feature_5_range ;
+    sbol:role so:0000409 .
+
+part:bgaB_feature_5_range a sbol:Range ;
+    sbol:end 156 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 156 .
+
+part:bgaB_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (C158)" ;
+    sbol:displayId "bgaB_feature_6" ;
+    sbol:hasLocation part:bgaB_feature_6_range ;
+    sbol:role so:0000409 .
+
+part:bgaB_feature_6_range a sbol:Range ;
+    sbol:end 158 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 158 .
+
+part:bgaB_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (C161)" ;
+    sbol:displayId "bgaB_feature_7" ;
+    sbol:hasLocation part:bgaB_feature_7_range ;
+    sbol:role so:0000409 .
+
+part:bgaB_feature_7_range a sbol:Range ;
+    sbol:end 161 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 161 .
+
+part:bgaB_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (W311)" ;
+    sbol:displayId "bgaB_feature_8" ;
+    sbol:hasLocation part:bgaB_feature_8_range ;
+    sbol:role so:0000409 .
+
+part:bgaB_feature_8_range a sbol:Range ;
+    sbol:end 311 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 311 .
+
+part:bgaB_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (351-354)" ;
+    sbol:displayId "bgaB_feature_9" ;
+    sbol:hasLocation part:bgaB_feature_9_range ;
+    sbol:role so:0000409 .
+
+part:bgaB_feature_9_range a sbol:Range ;
+    sbol:end 354 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:bgaB_sequence ;
+    sbol:start 351 .
+
 part:birA a sbol:Component ;
     rdfs:label "birA" ;
     dcterms:description "E. coli enzyme that attaches biotin to one specific lysine of its target, used to biotinylate proteins carrying an AviTag. The proximity-labelling enzymes BioID, TurboID and miniTurbo were engineered from it." ;
@@ -36258,6 +36895,64 @@ part:cI_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:cas1_Eco_claim_complex a cat:FunctionalClaim ;
+    rdfs:label "Cas1 and Cas2 of E. coli form a stable complex that is essential for acquiring new spacers." ;
+    dcterms:references pubmed:24793649 ;
+    prov:wasDerivedFrom pubmed:24793649 ;
+    prov:wasGeneratedBy part:cas1_Eco_claim_complex_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"partners\": [\"Cas1\", \"Cas2\"], \"process\": \"spacer acquisition\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Cas1 and Cas2 from Escherichia coli form a stable complex that is essential for spacer acquisition" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "it does not work alone" .
+
+part:cas1_Eco_claim_complex_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cas1_Eco_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (E141)" ;
+    sbol:displayId "cas1_Eco_feature_0" ;
+    sbol:hasLocation part:cas1_Eco_feature_0_range ;
+    sbol:role so:0000409 .
+
+part:cas1_Eco_feature_0_range a sbol:Range ;
+    sbol:end 141 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cas1_Eco_sequence ;
+    sbol:start 141 .
+
+part:cas1_Eco_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (H208)" ;
+    sbol:displayId "cas1_Eco_feature_1" ;
+    sbol:hasLocation part:cas1_Eco_feature_1_range ;
+    sbol:role so:0000409 .
+
+part:cas1_Eco_feature_1_range a sbol:Range ;
+    sbol:end 208 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cas1_Eco_sequence ;
+    sbol:start 208 .
+
+part:cas1_Eco_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (D221)" ;
+    sbol:displayId "cas1_Eco_feature_2" ;
+    sbol:hasLocation part:cas1_Eco_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:cas1_Eco_feature_2_range a sbol:Range ;
+    sbol:end 221 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cas1_Eco_sequence ;
+    sbol:start 221 .
+
 part:cas1_Nme_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Binding site (E148)" ;
     sbol:displayId "cas1_Nme_feature_0" ;
@@ -36329,6 +37024,34 @@ part:cas1_feature_2_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:cas1_sequence ;
     sbol:start 220 .
+
+part:cas2_Eco_claim_complex a cat:FunctionalClaim ;
+    rdfs:label "Cas1 and Cas2 of E. coli form a stable complex that is essential for acquiring new spacers." ;
+    dcterms:references pubmed:24793649 ;
+    prov:wasDerivedFrom pubmed:24793649 ;
+    prov:wasGeneratedBy part:cas2_Eco_claim_complex_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"partners\": [\"Cas1\", \"Cas2\"], \"process\": \"spacer acquisition\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Cas1 and Cas2 from Escherichia coli form a stable complex that is essential for spacer acquisition" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "it does not work alone" .
+
+part:cas2_Eco_claim_complex_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cas2_Eco_sequence a sbol:Sequence ;
+    sbol:displayId "cas2_Eco_sequence" ;
+    sbol:elements "MSMLVVVTENVPPRLRGRLAIWLLEVRAGVYVGDVSAKIREMIWEQIAGLAEEGNVVMAWATNTETGFEFQTFGLNRRTPVDLDGLRLVSFLPV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:cas2_Nme_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Binding site (D14)" ;
@@ -37874,6 +38597,63 @@ part:his_operon_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hok_sok_claim_minimal_region a cat:FunctionalClaim ;
+    rdfs:label "At most 580 bp are needed for the stabilising activity." ;
+    dcterms:references pubmed:3312951 ;
+    prov:wasDerivedFrom pubmed:3312951 ;
+    prov:wasGeneratedBy part:hok_sok_claim_minimal_region_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"length_bp\": 580}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "the minimal region exerting stabilizing activity comprises at most 580 bp" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "sets the ends of the cassette" .
+
+part:hok_sok_claim_minimal_region_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:hok_sok_claim_post_segregational_killing a cat:FunctionalClaim ;
+    rdfs:label "The locus stabilises a plasmid by killing cells that have lost it; the stable hok mRNA is translated once Sok RNA has decayed." ;
+    dcterms:references pubmed:7536849 ;
+    prov:wasDerivedFrom pubmed:7536849 ;
+    prov:wasGeneratedBy part:hok_sok_claim_post_segregational_killing_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"antitoxin\": \"Sok antisense RNA\", \"toxin\": \"Hok\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "The hok/sok system of plasmid R1 mediates plasmid stabilization by killing of plasmid-free cells. The Hok mRNA is very stable and can be translated into Hok killer protein. Translation of the Hok mRNA is inhibited by the small unstable Sok antisense RNA. [...] The rapid decay of Sok RNA explains the onset of Hok synthesis in newborn plasmid-free segregants." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why it is on a plasmid" .
+
+part:hok_sok_claim_post_segregational_killing_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:hok_sok_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3312951 ;
+    dcterms:title "hok" ;
+    sbol:displayId "hok_sok_feature_0" ;
+    sbol:hasLocation part:hok_sok_feature_0_range ;
+    sbol:role so:0000316 .
+
+part:hok_sok_feature_0_range a sbol:Range ;
+    sbol:end 462 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hok_sok_sequence ;
+    sbol:start 304 .
+
 part:hsp70_minimal_promoter_sequence a sbol:Sequence ;
     sbol:displayId "hsp70_minimal_promoter_sequence" ;
     sbol:elements "CCGGAGTATAAATAGAGGCGCTTCGTCTACGGAGCGACAATTCAATTCAAACAAGCAAAGTGAACACGTCGCTAAGCGAAAGCTAAGCAAATAAACAAGCGCAGCTGAACAAGCTAAACAATCTGCAGTAAAGTGCAAGTTAAAGTGAATCAATTAAAAGTAACCAGCAACCAAGTAAATCAACTGCAACTACTGAAATCTGCCAAGAAGTAATTATTGAATACAAGAAGAGAACTCTG" ;
@@ -38555,6 +39335,12 @@ part:lacZalpha_claim_structure_provenance a prov:Activity ;
     cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
+part:lacZalpha_pGEX_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pGEX_sequence" ;
+    sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGVGITLSTARCTNASGVRQPSEAVVWLCRS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:lacZalpha_pUC18_claim_mechanism a cat:FunctionalClaim ;
     rdfs:label "In alpha-complementation, the alpha-donor peptide restores the region that the M15 acceptor protein lacks, beta-galactosidase residues 11-41." ;
     dcterms:references pubmed:1093175 ;
@@ -39217,6 +40003,76 @@ part:luc_plus_feature_4_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:luc_plus_sequence ;
     sbol:start 550 .
+
+part:lux_box a sbol:Component ;
+    rdfs:label "lux box" ;
+    dcterms:description "Binding site of the quorum-sensing activator LuxR, from the promoter of the Vibrio fischeri lux operon. LuxR occupies it when the signal 3OC6-HSL (AHL) is present, and then switches that promoter on." ;
+    dcterms:references pubmed:10633117,
+        pubmed:14729687,
+        pubmed:18083819 ;
+    dcterms:title "lux box" ;
+    sbol:displayId "lux_box" ;
+    sbol:hasFeature part:lux_box_regulated_region,
+        part:lux_box_sub_LuxR ;
+    sbol:hasInteraction part:lux_box_interaction_LuxR ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lux_box_sequence ;
+    sbol:role so:0000057 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF170104> ;
+    skos:altLabel "LuxR binding site",
+        "luxbox" ;
+    cat:category "operator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:lux_box_claim_position ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:regulatedBy part:LuxR ;
+    cat:slug "lux_box" ;
+    cat:sourceAccession "GenBank:AF170104" .
+
+part:lux_box_claim_position a cat:FunctionalClaim ;
+    rdfs:label "The lux box is a 20 bp inverted repeat centred 42.5 bp upstream of the transcription start of the lux operon." ;
+    dcterms:references pubmed:18083819 ;
+    prov:wasDerivedFrom pubmed:18083819 ;
+    prov:wasGeneratedBy part:lux_box_claim_position_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"centre\": -42.5, \"length_bp\": 20}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "LuxR binds to a 20-base-pair inverted repeat, the lux box, which is centered 42.5 base pairs upstream of the transcriptional start of the lux operon." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "gives the site its place in the promoter" .
+
+part:lux_box_claim_position_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:lux_box_interaction_LuxR a sbol:Interaction ;
+    sbol:displayId "lux_box_interaction_LuxR" ;
+    sbol:hasParticipation part:lux_box_interaction_LuxR_p_agent,
+        part:lux_box_interaction_LuxR_p_target ;
+    sbol:type sbo:0000170 .
+
+part:lux_box_interaction_LuxR_p_agent a sbol:Participation ;
+    sbol:participant part:lux_box_sub_LuxR ;
+    sbol:role sbo:0000459 .
+
+part:lux_box_interaction_LuxR_p_target a sbol:Participation ;
+    sbol:participant part:lux_box_regulated_region ;
+    sbol:role sbo:0000643 .
+
+part:lux_box_sequence a sbol:Sequence ;
+    sbol:displayId "lux_box_sequence" ;
+    sbol:elements "ACCTGTAGGATCGTACAGGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:mCMV_promoter_sequence a sbol:Sequence ;
     sbol:displayId "mCMV_promoter_sequence" ;
@@ -40509,6 +41365,52 @@ part:pCI_chimeric_intron_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pE194_Pre_claim_recombination a cat:FunctionalClaim ;
+    rdfs:label "Pre acts in trans at the 24 bp core of RSA, a site found on pT181 and pE194; the recombination does not need RecA." ;
+    dcterms:references pubmed:3584064 ;
+    prov:wasDerivedFrom pubmed:3584064 ;
+    prov:wasGeneratedBy part:pE194_Pre_claim_recombination_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"core_bp\": 24, \"recA\": \"independent\", \"site\": \"RSA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "One of these sites, RSA, is present on two small multicopy plasmids, pT181 and pE194; it consists of 24 base pairs of identity in the two plasmids, the \"core,\" flanked by some 50 base pairs of decreasing homology. Here we show that recombination at RSA is recA independent and is mediated by a plasmid-encoded, trans-acting protein, Pre (plasmid recombination)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what the leftover gene does" .
+
+part:pE194_Pre_claim_recombination_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pE194_Pre_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (Y45)" ;
+    sbol:displayId "pE194_Pre_feature_0" ;
+    sbol:hasLocation part:pE194_Pre_feature_0_range ;
+    sbol:role so:0000409 .
+
+part:pE194_Pre_feature_0_range a sbol:Range ;
+    sbol:end 45 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pE194_Pre_sequence ;
+    sbol:start 45 .
+
+part:pE194_Pre_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (Y115)" ;
+    sbol:displayId "pE194_Pre_feature_1" ;
+    sbol:hasLocation part:pE194_Pre_feature_1_range ;
+    sbol:role so:0000409 .
+
+part:pE194_Pre_feature_1_range a sbol:Range ;
+    sbol:end 115 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pE194_Pre_sequence ;
+    sbol:start 115 .
+
 part:pE194_RepF_claim_required_for_replication a cat:FunctionalClaim ;
     rdfs:label "Replication from the pE194 origin depends on RepF, which can act in trans." ;
     dcterms:references pubmed:2496117 ;
@@ -41153,6 +42055,56 @@ part:pSC101_ori_vector_feature_7_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:pSC101_ori_vector_sequence ;
     sbol:start 42 .
+
+part:pSC101_par_claim_gyrase a cat:FunctionalClaim ;
+    rdfs:label "par is a specific binding site for DNA gyrase." ;
+    dcterms:references pubmed:2844527 ;
+    prov:wasDerivedFrom pubmed:2844527 ;
+    prov:wasGeneratedBy part:pSC101_par_claim_gyrase_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"binds\": \"DNA gyrase\", \"relative_affinity\": \"40-fold over nonspecific DNA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "gyrase has a 40-fold higher affinity for the 100-bp par sequence than for nonspecific DNA" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "how it works" .
+
+part:pSC101_par_claim_gyrase_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pSC101_par_claim_stability a cat:FunctionalClaim ;
+    rdfs:label "In the 375 bp par fragment, deleting 69 bp from the EcoRI end does not impair plasmid stability; deleting 199 to 251 bp makes the plasmid unstable." ;
+    dcterms:references pubmed:6090432 ;
+    prov:wasDerivedFrom pubmed:6090432 ;
+    prov:wasGeneratedBy part:pSC101_par_claim_stability_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"tolerated_deletion_bp\": 69, \"unstable_deletion_bp\": \"199-251\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "One of the deletions extended 69 base pairs from the EcoRI site without impairing plasmid stability. The other five deletions caused the plasmid to be unstable and extended 199 to 251 base pairs from the EcoRI site." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "sets the left end and shows what the site does" .
+
+part:pSC101_par_claim_stability_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pSC101_par_sequence a sbol:Sequence ;
+    sbol:displayId "pSC101_par_sequence" ;
+    sbol:elements "AATGACCTGTCACGGGATAATCCGAAGTGGTCAGACTGGAAAATCAGAGGGCAGGAACTGCTGAACAGCAAAAAGTCAGATAGCACCACATAGCAGACCCGCCATAAAACGCCCTGAGAAGCCCGTGACGGGCTTTTCTTGTATTATGGGTAGTTTCCTTGCATGAATCCATAAAAGGCGCCTGTAGTGCCATTTACCCCCATTCACTGCCAGAGCCGTGAGCGCAGCGAACTGAATGTCACGAAAAAGACAGCGACTCAGGTGCCTGATGGTCGGAGACAAAAGGAATATTCAGCGATTTGCCCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:pSG5_Rep_sequence a sbol:Sequence ;
     sbol:displayId "pSG5_Rep_sequence" ;
@@ -43400,6 +44352,12 @@ part:rrnBT2_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:rrnB_5S_sequence a sbol:Sequence ;
+    sbol:displayId "rrnB_5S_sequence" ;
+    sbol:elements "TGCCTGGCGGCAGTAGCGCGGTGGTCCCACCTGACCCCATGCCGAACTCAGAAGTGAAACGCCGTAGCGCCGATGGTAGTGTGGGGTCTCCCCATGCGAGAGTAGGGAACTGCCAGGCAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:rrnC_terminator_claim_termination_site a cat:FunctionalClaim ;
     rdfs:label "Transcription of rrnC terminates in vitro at a locus beginning 28 bp after the tRNA-Trp gene, inside the U-rich end of this part." ;
     dcterms:references pubmed:115888 ;
@@ -44854,6 +45812,12 @@ part:Kozak_sequence_GCCGCC_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:LuxR_sequence a sbol:Sequence ;
+    sbol:displayId "LuxR_sequence" ;
+    sbol:elements "MKNINADDTYRIINKIKACRSNNDINQCLSDMTKMVHCEYYLLAIIYPHSMVKSDISILDNYPKKWRQYYDDANLIKYDPIVDYSNSNHSPINWNIFENNAVNKKSPNVIKEAKTSGLITGFSFPIHTANNGFGMLSFAHSEKDNYIDSLFLHACMNIPLIVPSLVDNYRKINIANNKSNNDLTKREKECLAWACEGKSSWDISKILGCSERTVTFHLTNAQMKLNTTNRCQSISKAILTGAIDCPYFKN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:MBP a sbol:Component ;
     rdfs:label "MBP" ;
     dcterms:description "Fusion tag from E. coli that helps proteins stay soluble and purifies them on amylose resin, with maltose to elute. It lacks its natural secretion signal, so the fusion stays in the cytoplasm. To cut it off, you need a protease site after it." ;
@@ -45021,6 +45985,23 @@ part:Plac_feature_3 a sbol:SequenceFeature ;
 part:Plac_sub_lacI a sbol:SubComponent ;
     sbol:displayId "Plac_sub_lacI" ;
     sbol:instanceOf part:lacI .
+
+part:Plux_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:18083819 ;
+    dcterms:title "lux box" ;
+    sbol:displayId "Plux_feature_0" ;
+    sbol:hasLocation part:Plux_feature_0_range ;
+    sbol:role so:0000057 .
+
+part:Plux_sequence a sbol:Sequence ;
+    sbol:displayId "Plux_sequence" ;
+    sbol:elements "ACCTGTAGGATCGTACAGGTTTACGCAAGAAAATGGTTTGTTATAGTCGAATAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Plux_sub_LuxR a sbol:SubComponent ;
+    sbol:displayId "Plux_sub_LuxR" ;
+    sbol:instanceOf part:LuxR .
 
 part:Pm_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:12023029,
@@ -45332,6 +46313,12 @@ part:hU6_pX330_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hok_sok_sequence a sbol:Sequence ;
+    sbol:displayId "hok_sok_sequence" ;
+    sbol:elements "AACAAACTCCGGGAGGCAGCGTGATGCGGCAACAATCACACGGATTTCCCGTGAACGGTCTGAATGAGCGGATTATTTTCAGGGAAAGTGAGTGTGGTCAGCGTGCAGGTATATGGGCTATGATGTGCCCGGCGCTTGAGGCTTTCTGCCTCATGACGTGAAGGTGGTTTGTTGCCGTGTTGTGTGGCAGAAAGAAGATAGCCCCGTAGTAAGTTAATTTTCATTAACCACCACGAGGCATCCCTATGTCTAGTCCACATCAGGATAGCCTCTTACCGCGCTTTGCGCAAGGAGAAGAAGGCCATGAAACTACCACGAAGTTCCCTTGTCTGGTGTGTGTTGATCGTGTGTCTCACACTGTTGATATTCACTTATCTGACACGAAAATCGCTGTGCGAGATTCGTTACAGAGACGGACACAGGGAGGTGGCGGCTTTCATGGCTTACGAATCCGGTAAGTAGCAACCTGGAGGCGGGCGCAGGCCCGCCTTTTCAGGACTGATGCTGGTCTGACTACTGAAGCGCCTTTATAAAGGGGCTGCTGGTTCGCCGGTAGCCCCTTTCTCCTTGCTGATGTTGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:hyg_sequence a sbol:Sequence ;
     sbol:displayId "hyg_sequence" ;
     sbol:elements "MTQESLLLLDRIDSDDSYASLRNDQEFWEPLARRALEELGLPVPPVLRVPGESTNPVLVGEPDPVIKLFGEHWCGPESLASESEAYAVLADAPVPVPRLLGRGELRPGTGAWPWPYLVMSRMTGTTWRSAMDGTTDRNALLALARELGRVLGRLHRVPLTGNTVLTPHSEVFPELLRERRAATVEDHRGWGYLSPRLLDRLEDWLPDVDTLLAGREPRFVHGDLHGTNIFVDLAATEVTGIVDFTDVYAGDSRYSLVQLHLNAFRGDREILAALLDGAQWKRTEDFARELLAFTFLHDFEVFEETPLDLSGFTDPEELAQFLWGPPDTAPGA" ;
@@ -45393,6 +46380,14 @@ part:lambda_cos_1_sequence a sbol:Sequence ;
     sbol:elements "GACATGAGGTTGCCCCGTATTCAGTGTCGCTGATTTGTATTGTCTGAAGTTGTTTTTACGTTAAGTTGATGCAGATCAATTAATACGATACCTGCGTCATAATTGATTATTTGACGTGGTTTGATGGCCTCCACGCACGTTGTGATATGTAGATGATAATCATTATCACTTTACGGGTCCTTTCCGGTGATCCGACAGGTTACGGGGCGGCGACCTCGCGGGTTTTCGCTATTTATGAAAATTTTCCGGTTTAAGGCGTTTCCGTTCTTCTTCGTCATAACTTAATGTTTTTATTTAAAATACCCTCTGAAAAGAAAGGAAACGACAGGTGCTGAAAGCGAGGCTTTTTGGCCTCTGTCGTTTCCTTTCTCTGTTTTTGTCCGTGGAATGAACAATGGAAGTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:lux_box_regulated_region a sbol:SequenceFeature ;
+    sbol:displayId "lux_box_regulated_region" ;
+    sbol:role so:0000057 .
+
+part:lux_box_sub_LuxR a sbol:SubComponent ;
+    sbol:displayId "lux_box_sub_LuxR" ;
+    sbol:instanceOf part:LuxR .
 
 part:mRFP1_sequence a sbol:Sequence ;
     sbol:displayId "mRFP1_sequence" ;
@@ -45774,6 +46769,12 @@ part:pAL5000_oriM_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pE194_Pre_sequence a sbol:Sequence ;
+    sbol:displayId "pE194_Pre_sequence" ;
+    sbol:elements "MSHSILRVARVKGSSNTNGIQRHNQRENKNYNNKDINHEETYKNYDLINAQNIKYKDKIDETIDENYSGKRKIRSDAIRHVDGLVTSDKDFFDDLSGEEIERFFKDSLEFLENEYGKENMLYATVHLDERVPHMHFGFVPLTEDGRLSAKEQLGNKKDFTQLQDRFNEYVNEKGYELERGTSKEVTEREHKAMDQYKKDTVFHKQELQEVKDELQKANKQLQSGIEHMRSTKPFDYENERTGLFSGREETGRKILTADEFERLQETISSAERIVDDYENIKSTDYYTENQELKKRRESLKEVVNTWKEGYHEKSKEVNKLKRENDSLNEQLNVSEKFQASTVTLYRAARANFPGFEKGFNRLKEKFFNDSKFERVGQFMDVVQDNVQKVDRKREKQRTDDLEM" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:piggyBac_left_end_sequence a sbol:Sequence ;
     sbol:displayId "piggyBac_left_end_sequence" ;
     sbol:elements "CCCTAGAAAGATAGTCTGCGTAAAATTGACGCATG" ;
@@ -45927,6 +46928,33 @@ part:IS1_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:LuxR a sbol:Component ;
+    rdfs:label "LuxR" ;
+    dcterms:description "Quorum-sensing activator of the Vibrio fischeri light genes, used as a sensor for a diffusible signal in synthetic circuits. Once it binds 3-oxo-C6-homoserine lactone (3OC6-HSL, AHL), it attaches to the lux box and turns on the lux promoter. The signal is added to the medium or made in the cell by LuxI." ;
+    dcterms:references pubmed:14729687,
+        pubmed:18083819,
+        pubmed:2762291 ;
+    dcterms:title "LuxR" ;
+    sbol:displayId "LuxR" ;
+    sbol:hasFeature part:LuxR_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:LuxR_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P12746> ;
+    skos:altLabel "Vibrio fischeri LuxR",
+        "luxR" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:LuxR_claim_activation ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:regulates part:Plux,
+        part:lux_box ;
+    cat:slug "LuxR" ;
+    cat:sourceAccession "UniProt:P12746" .
+
 part:NusA_sequence a sbol:Sequence ;
     sbol:displayId "NusA_sequence" ;
     sbol:elements "MNKEILAVVEAVSNEKALPREKIFEALESALATATKKKYEQEIDVRVQIDRKSGDFDTFRRWLVVDEVTQPTKEITLEAARYEDESLNLGDYVEDQIESVTFDRITTQTAKQVIVQKVREAERAMVVDQFREHEGEIITGVVKKVNRDNISLDLGNNAEAVILREDMLPRENFRPGDRVRGVLYSVRPEARGAQLFVTRSKPEMLIELFRIEVPEIGEEVIEIKAAARDPGSRAKIAVKTNDKRIDPVGACVGMRGARVQAVSTELGGERIDIVLWDDNPAQFVINAMAPADVASIVVDEDKHTMDIAVEAGNLAQAIGRNGQNVRLASQLSGWELNVMTVDDLQAKHQAEAHAAIDTFTKYLDIDEDFATVLVEEGFSTLEELAYVPMKELLEIEGLDEPTVEALRERAKNALATIAQAQEESLGDNKPADDLLNLEGVDRDLAFKLAARGVCTLEDLAEQGIDDLADIEGLTDEKAGALIMAARNICWFGDEA" ;
@@ -46007,6 +47035,12 @@ part:T7_RNAP_sequence a sbol:Sequence ;
 part:cI857_ind1_sequence a sbol:Sequence ;
     sbol:displayId "cI857_ind1_sequence" ;
     sbol:elements "MSTKKKPLTQEQLEDARRLKAIYEKKKNELGLSQESVADKMGMGQSGVGALFNGINALNAYNAALLTKILKVSVEEFSPSIAREIYEMYEAVSMQPSLRSEYEYPVFSHVQAGMFSPKLRTFTKGDAERWVSTTKKASDSAFWLEVEGNSMTAPTGSKPSFPDGMLILVDPEQAVEPGDFCIARLGGDEFTFKKLIRDSGQVFLQPLNPQYPMIPCNESCSVVGKVIASQWPEETFG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:cas1_Eco_sequence a sbol:Sequence ;
+    sbol:displayId "cas1_Eco_sequence" ;
+    sbol:elements "MTWLPLNPIPLKDRVSMIFLQYGQIDVIDGAFVLIDKTGIRTHIPVGSVACIMLEPGTRVSHAAVRLAAQVGTLLVWVGEAGVRVYASGQPGGARSDKLLYQAKLALDEDLRLKVVRKMFELRFGEPAPARRSVEQLRGIEGSRVRATYALLAKQYGVTWNGRRYDPKDWEKGDTINQCISAATSCLYGVTEAAILAAGYAPAIGFVHTGKPLSFVYDIADIIKFDTVVPKAFEIARRNPGEPDREVRLACRDIFRSSKTLAKLIPLIEDVLAAGEIQPPAPPEDAQPVAIPLPVSLGDAGHRSS" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -46692,6 +47726,12 @@ part:TRE3GV_sequence a sbol:Sequence ;
     sbol:displayId "TRE3GV_sequence" ;
     sbol:elements "GAGTTTACTCCCTATCAGTGATAGAGAACGTATGAAGAGTTTACTCCCTATCAGTGATAGAGAACGTATGCAGACTTTACTCCCTATCAGTGATAGAGAACGTATAAGGAGTTTACTCCCTATCAGTGATAGAGAACGTATGACCAGTTTACTCCCTATCAGTGATAGAGAACGTATCTACAGTTTACTCCCTATCAGTGATAGAGAACGTATATCCAGTTTACTCCCTATCAGTGATAGAGAACGTATGTCGAGGTAGGCGTGTACGGTGGGCGCCTATAAAAGCAGAGCTCGTTTAGTGAACCGTCAGATCGCCTGGAGCAATTCCACAACACTTTTGTCTTATACTT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:bgaB_sequence a sbol:Sequence ;
+    sbol:displayId "bgaB_sequence" ;
+    sbol:elements "MNVLSSICYGGDYNPEQWPEEIWYEDAKLMQKAGVNLVSLGIFSWSKIEPSDGVFDFEWLDKVIDILYDHGVYINLGTATATTPAWFVKKYPDSLPIDESGVILSFGSRQHYCPNHPQLITHIKRLVRAIAERYKNHPALKMWHVNNEYACHVSKCFCENCAVAFRKWLKERYKTIDELNERWGTNFWGQRYNHWDEINPPRKAPTFINPSQELDYYRFMNDSILKLFLTEKEILREVTPDIPVSTNFMGSFKPLNYFQWAQHVDIVTWDSYPDPREGLPIQHAMMNDLMRSLRKGQPFILMEQVTSHVNWRDINVPKPPGVMRLWSYATIARGADGIMFFQWRQSRAGAEKFHGAMVPHFLNENNRIYREVTQLGQELKKLDCLVGSRIKAEVAIIFDWENWWAVELSSKPHNKLRYIPIVEAYYRELYKRNIAVDFVRPSDDLTKYKVVIAPMLYMVKEGEDENLRQFVANGGTLIVSFFSGIVDENDRVHLGGYPGPLRDILGIFVEEFVPYPETKVNKIYSNDGEYDCTTWADIIRLEGAEPLATFKGDWYAGLPAVTRNCYGKGEGIYVGTYPDSNYLGRLLEQVFAKHHINPILEVAENVEVQQRETDEWKYLIIINHNDYEVTLSLPEDKIYQNMIDGKCFRGGELRIQGVDVAVLREHDEAGKV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:dCas9_sequence a sbol:Sequence ;
