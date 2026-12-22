@@ -1273,3 +1273,21 @@ def test_a_whole_sv40_origin_inside_the_promoter_has_a_plain_name(page):
     r = _annotate(page, _filler(300, 771) + _part("PSV40_T270") + _filler(300, 772))
     names = [f["label"] for f in r["molecule"]["features"] if "SV40 ori" in f["label"]]
     assert names == ["SV40 ori (pcDNA3)"]
+
+
+@engine
+def test_a_protein_that_ends_in_kdel_stays_in_the_er(page):
+    told = lambda p: [f for f in _annotate(page, _filler(300, 781) + _coded(p) + _filler(300, 782))["insights"]["findings"] if "KDEL" in f["title"]]
+    gfp = _changed("EGFP")
+    f, = told(gfp + "GSGSKDEL")
+    assert f["end"] - f["start"] == 11 and f["url"].endswith("3545499/")
+    assert not told(gfp + "GSGSKDELAS") and not told(gfp)
+
+
+@engine
+def test_chance_scraps_of_a_leader_and_a_second_origin_form_are_not_drawn(page):
+    labels = lambda s: [f["label"] for f in _annotate(page, _filler(300, 791) + s + _filler(300, 792))["molecule"]["features"]]
+    assert not any("TMV" in x for x in labels(_part("TMV_omega")[18:36]))
+    assert any("TMV" in x for x in labels(_part("TMV_omega")))
+    one = [x for x in labels(_part("pUC_ori")) if x.startswith("pUC ori")]
+    assert one == ["pUC ori"], one

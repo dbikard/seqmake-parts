@@ -1640,7 +1640,12 @@ def other_origins(rec, cards: dict) -> None:
         if cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" and (count or is_piece_of_part(f, cards)) and any(
                 g is not f and g.type == "rep_origin" and slug_of(g) != slug_of(f) and not is_piece_of_part(g, cards) and "changes)" not in str(g.qualifiers["label"][0])
                 and _overlap(f, g) >= 0.6 * _size(f) for g in top_parts(rec)):
-            f.qualifiers["tier"] = ["minor"]
+            rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
+            continue
+        # the 589 bp form lies inside the full one: once is enough
+        if slug_of(f).endswith("_589") and any(g is not f and slug_of(g) + "_589" == slug_of(f) and not is_piece_of_part(g, cards)
+                                               and _overlap(f, g) >= 0.95 * _size(f) for g in top_parts(rec)):
+            rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
             continue
         if f.type == "rep_origin" and count and int(count[1]) > 0.05 * _size(f):
             f.qualifiers["related"] = ["yes"]
@@ -1967,6 +1972,38 @@ def _open_between(rec, f, g) -> bool:
     return "*" not in str(dna.translate())[:-1]
 
 
+def held_in_the_er(rec, cards: dict) -> list[dict]:
+    """A protein of the catalog whose reading frame ends in KDEL: the signal is four residues, too short for a part, and changes where the protein goes."""
+    n, out, seen = len(rec.seq), [], set()
+    ring = {1: str(rec.seq).upper() * 2, -1: str(rec.seq.reverse_complement()).upper() * 2}
+    for f in top_parts(rec):
+        c = cards.get(slug_of(f), {})
+        if not c.get("coding") or c.get("marker") or f.location.strand not in (1, -1) or is_piece_of_part(f, cards) or _size(f) < 60 or _size(f) % 3:
+            continue
+        s, e = bounds(f, n)
+        strand = f.location.strand
+        at, text = (s - 1 if strand == 1 else (n - e) % n), ring[strand]
+        k = at + _size(f)
+        if text[k - 3:k] in ("TAA", "TAG", "TGA"):
+            k -= 3
+        while k + 3 <= at + n and text[k:k + 3] not in ("TAA", "TAG", "TGA"):
+            k += 3
+        if k + 3 > at + n or k - at - _size(f) > 6000:
+            continue
+        tail = str(type(rec.seq)(text[k - 12:k]).translate())
+        if tail != "KDEL":
+            continue
+        lo = (k - 12) % n if strand == 1 else (n - k) % n
+        if lo in seen:
+            continue
+        seen.add(lo)
+        out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(f), "score": 60, "start": lo + 1, "end": (lo + 11) % n + 1,
+                    "title": "This protein ends in KDEL, the signal that keeps proteins in the ER",
+                    "text": f"The reading frame of {_names(c, slug_of(f))} ends in these four residues. They hold a protein in the endoplasmic reticulum once it has entered it.",
+                    "source": "PMID 3545499", "url": "https://pubmed.ncbi.nlm.nih.gov/3545499/"})
+    return out
+
+
 def natural_histidines(rec, cards: dict) -> None:
     """Six histidines well inside a long reading frame, with no known part near them, are
     residues of that protein (FoxG1 has eleven), not a tag someone added."""
@@ -2121,7 +2158,7 @@ def drop_scraps(rec, cards: dict) -> None:
             and _size(f) < 60 and _size(f) < 0.4 * (cards[slug_of(f)].get("bp") or 1)]
     # one 21 bp repeat of the SV40 origin, beside a whole one; an intein that shares half of the RecA mini-intein is another one
     gone += [f for f in top_parts(rec) if is_piece_of_part(f, cards)
-             and (slug_of(f).startswith("SV40_ori") and _size(f) < 40 or slug_of(f) == "Mtu_RecA_mini-intein_CM" and _size(f) < 400)]
+             and (slug_of(f).startswith("SV40_ori") and _size(f) < 40 or slug_of(f) == "TMV_omega" and _size(f) < 30 or slug_of(f) == "Mtu_RecA_mini-intein_CM" and _size(f) < 400)]
     # a splice acceptor without its splice site is a stretch of exon or intron
     for f in top_parts(rec):
         span = piece_range(str(f.qualifiers["label"][0]))
@@ -2422,7 +2459,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken = broken_markers(rec, cards)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
-    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) \
+    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) \
         + repeats(rec, cards) + differences(rec, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     # genes of conjugation, left over in many vectors that never use them: no alarm
