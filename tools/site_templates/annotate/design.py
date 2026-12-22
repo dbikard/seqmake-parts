@@ -12,7 +12,7 @@ import re
 
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 
-from insights import _join, _label, _names, _size, bounds, is_piece_of_part, slug_of, top_parts
+from insights import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
 # Enzymes that cut beside their site, used to clone guides without a trace.
@@ -105,6 +105,10 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                     fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
                     for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
                     if (x[1] - x[0] if g.location.strand != -1 else x[0] - x[1]) >= 0):
+                if size <= 45:          # a base or more on either side: which twenty is the guide is not for us to say
+                    out.append(fr.feature(lo, hi, g.location.strand, "misc_RNA", f"guide within: {s}",
+                                          f"The {size} bases between the promoter and the scaffold; the guide is among them."))
+                    continue
                 a, b = (hi - 20, hi) if g.location.strand != -1 else (lo, lo + 20)
                 out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[-20:]}",
                                       "The 20 bases in front of the scaffold, where the guide sits."))
@@ -311,13 +315,15 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
         out.append("An integrating vector for mycobacteria: it carries the attachment site and the integrase of phage L5.")
+    if told := _editor(rec, whole):
+        out.append(told)
     if told := _crispr(whole, found):
         out.append(told)
     if not out and (told := _golden_gate_part(fr, whole)):
         out.append(told)
-    if not any(x.startswith("A ") and "CRISPR" not in x for x in out) and (name := _expresses(rec, whole, cards)):
+    if not any(x.startswith("A ") and not re.search("CRISPR|editor", x) for x in out) and (name := _expresses(rec, whole, cards)):
         out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
-    if not any(x.startswith("A ") and "CRISPR" not in x for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
+    if not any(x.startswith("A ") and not re.search("CRISPR|editor", x) for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
             and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
         out.append(f"A plasmid for expression in yeast, from the {name}.")
     return out
@@ -352,13 +358,50 @@ def _golden_gate_part(fr, whole: list) -> str:
 _NUCLEASE = re.compile(r"^(d|n)?(Sp|Sa|Nme|As|Lb|En|Lw|Rfx|Psp)?(Cas9|cas9|Cas12a|Cas13\w*|CasRx|Cpf1)")
 
 
+_EDITORS = (("adenine base editor", r"TadA"), ("cytosine base editor", r"rAPOBEC1$|AID$"), ("prime editor", r"M-MLV_RT"),
+            ("CRISPR interference plasmid", r"KRAB"), ("CRISPR activation plasmid", r"VP64|Rta_AD"))
+
+
+def _editor(rec, whole: list) -> str:
+    """What a Cas protein is fused to, read in one frame, says what the plasmid is for."""
+    n = len(rec.seq)
+    name = lambda f: re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]).replace("cas9", "SpCas9")
+    for cas in whole:
+        if not re.match(r"n?cas9$|nCas9|dCas9|cas9|SaCas9|.*Cas12a$", slug_of(cas)) or _size(cas) < 2500:
+            continue
+        st = cas.location.strand
+        text = str(rec.seq if st == 1 else rec.seq.reverse_complement()).upper() * 2
+        first = lambda f: (bounds(f, n)[0] - 1) if st == 1 else n - bounds(f, n)[1]
+
+        def one_frame(f):
+            """Read in one frame with the Cas protein, no stop codon on the way."""
+            for a, b in ((f, cas), (cas, f)):
+                way = (first(b) - first(a)) % n
+                if way < 9000 and way % 3 == 0 and not {text[k:k + 3] for k in range(first(a), first(a) + way, 3)} & {"TAA", "TAG", "TGA"}:
+                    return True
+            return False
+        mates = [f for f in whole if f is not cas and f.location.strand == st and one_frame(f)]
+        cut = name(cas)
+        # behind a 2A peptide or a stop codon it is another protein
+        apart = [bounds(f, n)[0] for f in whole if re.match(r"[PTEF]2A", slug_of(f)) and f.location.strand == cas.location.strand]
+        c0 = bounds(cas, n)[0]
+        joined = lambda f: not any(min(bounds(f, n)[0], c0) < x < max(bounds(f, n)[0], c0) for x in apart)
+        for what, slugs in _EDITORS:
+            fused = [f for f in mates if re.match(slugs, slug_of(f)) and joined(f)]
+            dead = "dCas9" in slug_of(cas) or "H840A" in cut and "D10A" in cut
+            if fused and (dead or "CRISPR" not in what):
+                names = list(dict.fromkeys(name(f) for f in fused))
+                return f"{'An' if what[0] in 'aeiou' else 'A'} {what}: {' and '.join(names)} fused to {cut}."
+    return ""
+
+
 def _crispr(whole: list, found) -> str:
     """The nuclease and the guide that are here, or the empty place for one."""
     names = list(dict.fromkeys(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]) for f in whole
                                if _NUCLEASE.match(slug_of(f)) and not re.search("scaffold|repeat", slug_of(f))))
     names = ["SpCas9" if x == "cas9" else x for x in names]
     labels = [str(f.qualifiers["label"][0]) for f in found]
-    here = [w for w, is_it in (("a guide RNA", any(x.startswith("guide: ") for x in labels)),
+    here = [w for w, is_it in (("a guide RNA", any(x.startswith(("guide: ", "guide within")) for x in labels)),
                                ("a spacer between CRISPR repeats", any(x.startswith("spacer: ") for x in labels)),
                                ("an empty cloning site for a guide RNA", any(x.startswith("guide cloning") for x in labels)),
                                ("an empty cloning site for a spacer", any(x.startswith("spacer cloning") for x in labels))) if is_it]

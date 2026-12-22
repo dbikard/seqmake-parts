@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 861,
+  "n_parts": 872,
   "n_validated": 79,
-  "n_candidate": 782,
+  "n_candidate": 793,
   "n_documented": 79,
-  "n_sourced": 860,
-  "n_functional_claims": 683,
+  "n_sourced": 871,
+  "n_functional_claims": 715,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -11998,6 +11998,170 @@
         "sequence_match": true,
         "uniprot_entry_version": 84
       }
+    },
+    {
+      "name": "BydvJ",
+      "display_name": "BydvJ",
+      "marker": null,
+      "slug": "BydvJ",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MN982375",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "BydvJ insulator",
+        "BydvJ ribozyme insulator"
+      ],
+      "collections": [],
+      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. Its sequence differs from RiboJ, so both can be used in one circuit with less risk of recombination.",
+      "length": 76,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "BydvJ hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 53,
+          "end": 76,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+          "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+          "journal": "Nat Commun. 2020;11(1):5001",
+          "pmid": "33020480",
+          "doi": "10.1038/s41467-020-18630-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33020480/"
+        },
+        {
+          "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+          "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+          "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+          "pmid": "23034349",
+          "doi": "10.1038/nbt.2401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23034349/"
+        },
+        {
+          "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+          "title": "Programming Escherichia coli to function as a digital display.",
+          "journal": "Mol Syst Biol. 2020;16(3):e9401",
+          "pmid": "32141239",
+          "doi": "10.15252/msb.20199401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32141239/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "MN982375 (Cloning vector JS_segA_C, complete sequence) 3140..3215, identical over 76 bp, which its record labels BydvJ.",
+      "functional_claims": [
+        {
+          "id": "cleavage_efficiency",
+          "type": "mechanism",
+          "label": "BydvJ cleaved with an efficiency of 0.90 in a large genetic circuit in E. coli (RiboJ 0.89).",
+          "value": {
+            "efficiency": 0.9,
+            "host": "E. coli",
+            "context": "genetic circuit, RNA-seq"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "Ribozymes Cleavage efficiency (\u03b7i)c ... bydvJ 0.90",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "antisense_promoter",
+          "type": "caveat",
+          "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+          "value": {
+            "location": "23-nt hairpin",
+            "direction": "antisense"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a \u03c370 binding motif",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "reuse",
+          "type": "application",
+          "label": "Repeating the same insulator within one design can lead to homologous recombination; using different insulators avoids the repeat.",
+          "value": {
+            "use": "several insulators in one circuit"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23034349",
+            "doi": "10.1038/nbt.2401",
+            "quote": "Reusing the same 75-bp insulator for each circuit in a program could result in evolutionary instability27. The reuse of DNA sequences in multiple locations of a design can lead to homologous recombination.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "c-MYC (human)",
@@ -48153,6 +48317,116 @@
       "functional_claims": []
     },
     {
+      "name": "mex-5 promoter",
+      "display_name": "mex-5 promoter",
+      "marker": null,
+      "slug": "mex-5_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "RefSeq:NC_003282.8",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [],
+      "synonyms": [
+        "Pmex-5",
+        "mex-5p",
+        "mex-5 promoter (C. elegans)"
+      ],
+      "collections": [],
+      "description": "C. elegans promoter that expresses transgenes in the worm's germline and early embryo. Put the transgene in as a single-copy insertion, because extrachromosomal arrays are silenced in the germline.",
+      "length": 486,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Zeiser E, Fr\u00f8kj\u00e6r-Jensen C, Jorgensen E, Ahringer J",
+          "title": "MosSCI and gateway compatible plasmid toolkit for constitutive and inducible expression of transgenes in the C. elegans germline.",
+          "journal": "PLoS One. 2011;6(5):e20082",
+          "pmid": "21637852",
+          "doi": "10.1371/journal.pone.0020082",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21637852/"
+        },
+        {
+          "authors": "Varshney N, Green R, Desai AO, Moghareh S, Green D, Desai A, Oegema K",
+          "title": "A tissue-targeted auxin-inducible degradation toolkit for C. elegans embryogenesis.",
+          "journal": "bioRxiv. 2026 (preprint)",
+          "pmid": "42926721",
+          "doi": "10.64898/2026.10.07.757239",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42926721/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NC_003282.8 (C. elegans chromosome IV, RefSeq) 13353244..13353729, the 486 bp directly upstream of the mex-5 start codon, identical over 486 bp.",
+      "functional_claims": [
+        {
+          "id": "germline",
+          "type": "application",
+          "label": "A 486 bp mex-5 promoter fragment drives robust germline-specific expression in C. elegans.",
+          "value": {
+            "tissue": "germline",
+            "organism": "Caenorhabditis elegans"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21637852",
+            "doi": "10.1371/journal.pone.0020082",
+            "quote": "As regulatory 5\u2032 element for constitutive transgene expression in the germline we chose the mex-5 promoter. A small 486 bp mex-5 promoter fragment had previously been shown to drive robust germline specific gene expression in strains made by microparticle bombardment",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "single_copy",
+          "type": "caveat",
+          "label": "Extrachromosomal arrays are silenced in the germline, so Pmex-5 transgenes are inserted in single copy.",
+          "value": {
+            "use": "single-copy insertion"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "42926721",
+            "doi": "10.64898/2026.10.07.757239",
+            "quote": "Because extrachromosomal arrays are silenced in the germline (Kelly et al., 1997) two independent single-copy insertions of the Pmex-5 germline promoter-driven TIR1F79G\u2014 mCh::H2B operon were generated",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "Mhc intron",
       "display_name": "Mhc intron",
       "marker": null,
@@ -54987,6 +55261,166 @@
           "usefulness_rationale": "copy control decides compatibility and dose",
           "last_checked": "2026-12-22",
           "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "P19 (TBSV)",
+      "display_name": "P19 (TBSV)",
+      "marker": null,
+      "slug": "P19_TBSV",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AIN46616.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "plants"
+      ],
+      "synonyms": [
+        "P19",
+        "TBSV P19",
+        "p19 silencing suppressor",
+        "RNA silencing suppressor P19"
+      ],
+      "collections": [],
+      "description": "Viral protein that blocks RNA silencing in plants. It is co-expressed with a gene of interest in agroinfiltrated Nicotiana benthamiana leaves to raise protein yield. Leave it out of RNA knock-down experiments: it blocks RNAi, and Cas13 knock-down too.",
+      "length": 172,
+      "protein_length_aa": 172,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Silhavy D, Moln\u00e1r A, Lucioli A, Szittya G, Hornyik C, Tavazza M, Burgy\u00e1n J",
+          "title": "A viral protein suppresses RNA silencing and binds silencing-generated, 21- to 25-nucleotide double-stranded RNAs.",
+          "journal": "EMBO J. 2002;21(12):3070-80",
+          "pmid": "12065420",
+          "doi": "10.1093/emboj/cdf312",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12065420/"
+        },
+        {
+          "authors": "Zheng N, Xia R, Yang C, Yin B, Li Y, Duan C, Liang L, Guo H, Xie Q",
+          "title": "Boosted expression of the SARS-CoV nucleocapsid protein in tobacco and its immunogenicity in mice.",
+          "journal": "Vaccine. 2009;27(36):5001-7",
+          "pmid": "19523911",
+          "doi": "10.1016/j.vaccine.2009.05.073",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19523911/"
+        },
+        {
+          "authors": "Sharma VK, Marla S, Cook DE",
+          "title": "Plant viral suppressors HcPro and P19 inhibit CRISPR-Cas13-mediated transcript interference.",
+          "journal": "Stress Biol. 2026;6(1)",
+          "pmid": "42804049",
+          "doi": "10.1007/s44154-026-00339-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42804049/"
+        },
+        {
+          "authors": "Gookin TE, Assmann SM",
+          "title": "Significant reduction of BiFC non-specific assembly facilitates in planta assessment of heterotrimeric G-protein interactors.",
+          "journal": "Plant J. 2014;80(3):553-67",
+          "pmid": "25187041",
+          "doi": "10.1111/tpj.12639",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25187041/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI AIN46616.1 (binary vector pDOE-04, GenBank KM507045), identical over 172 aa.",
+      "functional_claims": [
+        {
+          "id": "expression_boost",
+          "type": "application",
+          "label": "Co-expressed P19 of tomato bushy stunt virus raised transient expression of a recombinant protein in N. benthamiana leaves.",
+          "value": {
+            "host": "Nicotiana benthamiana",
+            "use": "transient expression by agroinfiltration"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19523911",
+            "doi": "10.1016/j.vaccine.2009.05.073",
+            "quote": "the post-transcriptional gene silencing suppressor p19 protein from tomato bushy stunt virus substantially enhanced the transient expression of recombinant SARS-CoV nucleocapsid (rN) protein in Nicotiana benthamiana",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "mechanism",
+          "type": "mechanism",
+          "label": "Tombusvirus P19 binds the 21-25 nt double-stranded RNAs made by silencing.",
+          "value": {
+            "binds": "21-25 nt dsRNA"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "12065420",
+            "doi": "10.1093/emboj/cdf312",
+            "quote": "In vitro, p19 binds PTGS-generated, 21\u201325 nt dsRNAs and 21-nt synthetic dsRNAs with 2-nt 3\u2032 overhanging end(s), while it barely interacts with single-stranded (ss) RNAs, long dsRNAs or blunt-ended 21-nt dsRNAs.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "abstract",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "blocks_cas13",
+          "type": "caveat",
+          "label": "In N. benthamiana leaves P19 also blocked transcript knock-down by Cas13.",
+          "value": {
+            "incompatible_with": "Cas13 transcript knock-down",
+            "host": "Nicotiana benthamiana"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "42804049",
+            "doi": "10.1007/s44154-026-00339-9",
+            "quote": "expression of two viral suppressors of RNAi, HcPro and P19, unexpectedly blocked Cas13-mediated transcript silencing in addition to Cas13-independent RNAi-like silencing",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -68457,7 +68891,7 @@
         1
       ],
       "sourced": true,
-      "sequence_source": "KM234313 (measurement vector pYeaR, 2015) 136..210, identical over 75 bp: the earliest GenBank deposit carrying RiboJ exactly as Lou et al. 2012 define it (sTRSV hammerhead ribozyme plus 23-nt hairpin); the same 75 bp are in KM234314 to KM234318. Earlier broad-host-range deposits (KM017873, 2014) carry a form that differs in the hairpin.",
+      "sequence_source": "KM234313 (measurement vector pYeaR, 2015) 135..209, identical over 75 bp: the earliest GenBank deposit carrying RiboJ exactly as Lou et al. 2012 define it (sTRSV hammerhead ribozyme plus 23-nt hairpin); the same 75 bp are in KM234314 to KM234318. Earlier broad-host-range deposits (KM017873, 2014) carry a form that differs in the hairpin.",
       "functional_claims": [
         {
           "id": "composition",
@@ -68556,6 +68990,826 @@
           "usefulness_rationale": "do not mutate the catalytic core",
           "last_checked": "2026-12-22",
           "source_read": "full_text"
+        }
+      ]
+    },
+    {
+      "name": "RiboJ10",
+      "display_name": "RiboJ10",
+      "marker": null,
+      "slug": "RiboJ10",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MN982374",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "RiboJ10 insulator",
+        "RiboJ10 ribozyme insulator"
+      ],
+      "collections": [],
+      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. Its sequence differs from RiboJ, so both can be used in one circuit with less risk of recombination.",
+      "length": 75,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "RiboJ10 hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 52,
+          "end": 75,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+          "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+          "journal": "Nat Commun. 2020;11(1):5001",
+          "pmid": "33020480",
+          "doi": "10.1038/s41467-020-18630-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33020480/"
+        },
+        {
+          "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+          "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+          "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+          "pmid": "23034349",
+          "doi": "10.1038/nbt.2401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23034349/"
+        },
+        {
+          "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+          "title": "Programming Escherichia coli to function as a digital display.",
+          "journal": "Mol Syst Biol. 2020;16(3):e9401",
+          "pmid": "32141239",
+          "doi": "10.15252/msb.20199401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32141239/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "MN982374 (Cloning vector JS_segC_C, complete sequence) 2906..2980, identical over 75 bp, which its record labels RiboJ10.",
+      "functional_claims": [
+        {
+          "id": "cleavage_efficiency",
+          "type": "mechanism",
+          "label": "RiboJ10 cleaved with an efficiency of 0.87 in a large genetic circuit in E. coli (RiboJ 0.89).",
+          "value": {
+            "efficiency": 0.87,
+            "host": "E. coli",
+            "context": "genetic circuit, RNA-seq"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "Ribozymes Cleavage efficiency (\u03b7i)c ... riboJ10 0.87",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "antisense_promoter",
+          "type": "caveat",
+          "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+          "value": {
+            "location": "23-nt hairpin",
+            "direction": "antisense"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a \u03c370 binding motif",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "reuse",
+          "type": "application",
+          "label": "Repeating the same insulator within one design can lead to homologous recombination; using different insulators avoids the repeat.",
+          "value": {
+            "use": "several insulators in one circuit"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23034349",
+            "doi": "10.1038/nbt.2401",
+            "quote": "Reusing the same 75-bp insulator for each circuit in a program could result in evolutionary instability27. The reuse of DNA sequences in multiple locations of a design can lead to homologous recombination.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "RiboJ51",
+      "display_name": "RiboJ51",
+      "marker": null,
+      "slug": "RiboJ51",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MN982375",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "RiboJ51 insulator",
+        "RiboJ51 ribozyme insulator"
+      ],
+      "collections": [],
+      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. Its sequence differs from RiboJ, so both can be used in one circuit with less risk of recombination.",
+      "length": 75,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "RiboJ51 hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 52,
+          "end": 75,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+          "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+          "journal": "Nat Commun. 2020;11(1):5001",
+          "pmid": "33020480",
+          "doi": "10.1038/s41467-020-18630-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33020480/"
+        },
+        {
+          "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+          "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+          "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+          "pmid": "23034349",
+          "doi": "10.1038/nbt.2401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23034349/"
+        },
+        {
+          "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+          "title": "Programming Escherichia coli to function as a digital display.",
+          "journal": "Mol Syst Biol. 2020;16(3):e9401",
+          "pmid": "32141239",
+          "doi": "10.15252/msb.20199401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32141239/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "MN982375 (Cloning vector JS_segA_C, complete sequence) 6969..7043, identical over 75 bp, which its record labels RiboJ51.",
+      "functional_claims": [
+        {
+          "id": "cleavage_efficiency",
+          "type": "mechanism",
+          "label": "RiboJ51 cleaved with an efficiency of 0.85 in a large genetic circuit in E. coli (RiboJ 0.89).",
+          "value": {
+            "efficiency": 0.85,
+            "host": "E. coli",
+            "context": "genetic circuit, RNA-seq"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "Ribozymes Cleavage efficiency (\u03b7i)c ... riboJ51 0.85",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "antisense_promoter",
+          "type": "caveat",
+          "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+          "value": {
+            "location": "23-nt hairpin",
+            "direction": "antisense"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a \u03c370 binding motif",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "reuse",
+          "type": "application",
+          "label": "Repeating the same insulator within one design can lead to homologous recombination; using different insulators avoids the repeat.",
+          "value": {
+            "use": "several insulators in one circuit"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23034349",
+            "doi": "10.1038/nbt.2401",
+            "quote": "Reusing the same 75-bp insulator for each circuit in a program could result in evolutionary instability27. The reuse of DNA sequences in multiple locations of a design can lead to homologous recombination.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "RiboJ53",
+      "display_name": "RiboJ53",
+      "marker": null,
+      "slug": "RiboJ53",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MN982375",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "RiboJ53 insulator",
+        "RiboJ53 ribozyme insulator"
+      ],
+      "collections": [],
+      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. Its sequence differs from RiboJ, so both can be used in one circuit with less risk of recombination.",
+      "length": 75,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "RiboJ53 hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 52,
+          "end": 75,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+          "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+          "journal": "Nat Commun. 2020;11(1):5001",
+          "pmid": "33020480",
+          "doi": "10.1038/s41467-020-18630-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33020480/"
+        },
+        {
+          "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+          "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+          "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+          "pmid": "23034349",
+          "doi": "10.1038/nbt.2401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23034349/"
+        },
+        {
+          "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+          "title": "Programming Escherichia coli to function as a digital display.",
+          "journal": "Mol Syst Biol. 2020;16(3):e9401",
+          "pmid": "32141239",
+          "doi": "10.15252/msb.20199401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32141239/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "MN982375 (Cloning vector JS_segA_C, complete sequence) 2192..2266, identical over 75 bp, which its record labels RiboJ53.",
+      "functional_claims": [
+        {
+          "id": "cleavage_efficiency",
+          "type": "mechanism",
+          "label": "RiboJ53 cleaved with an efficiency of 0.91 in a large genetic circuit in E. coli (RiboJ 0.89).",
+          "value": {
+            "efficiency": 0.91,
+            "host": "E. coli",
+            "context": "genetic circuit, RNA-seq"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "Ribozymes Cleavage efficiency (\u03b7i)c ... riboJ53 0.91",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "antisense_promoter",
+          "type": "caveat",
+          "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+          "value": {
+            "location": "23-nt hairpin",
+            "direction": "antisense"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a \u03c370 binding motif",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "reuse",
+          "type": "application",
+          "label": "Repeating the same insulator within one design can lead to homologous recombination; using different insulators avoids the repeat.",
+          "value": {
+            "use": "several insulators in one circuit"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23034349",
+            "doi": "10.1038/nbt.2401",
+            "quote": "Reusing the same 75-bp insulator for each circuit in a program could result in evolutionary instability27. The reuse of DNA sequences in multiple locations of a design can lead to homologous recombination.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "RiboJ54",
+      "display_name": "RiboJ54",
+      "marker": null,
+      "slug": "RiboJ54",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MN982375",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "RiboJ54 insulator",
+        "RiboJ54 ribozyme insulator"
+      ],
+      "collections": [],
+      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. Its sequence differs from RiboJ, so both can be used in one circuit with less risk of recombination.",
+      "length": 75,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "RiboJ54 hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 52,
+          "end": 75,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+          "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+          "journal": "Nat Commun. 2020;11(1):5001",
+          "pmid": "33020480",
+          "doi": "10.1038/s41467-020-18630-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33020480/"
+        },
+        {
+          "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+          "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+          "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+          "pmid": "23034349",
+          "doi": "10.1038/nbt.2401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23034349/"
+        },
+        {
+          "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+          "title": "Programming Escherichia coli to function as a digital display.",
+          "journal": "Mol Syst Biol. 2020;16(3):e9401",
+          "pmid": "32141239",
+          "doi": "10.15252/msb.20199401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32141239/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "MN982375 (Cloning vector JS_segA_C, complete sequence) 4206..4280, identical over 75 bp, which its record labels RiboJ54.",
+      "functional_claims": [
+        {
+          "id": "cleavage_efficiency",
+          "type": "mechanism",
+          "label": "RiboJ54 cleaved with an efficiency of 0.84 in a large genetic circuit in E. coli (RiboJ 0.89).",
+          "value": {
+            "efficiency": 0.84,
+            "host": "E. coli",
+            "context": "genetic circuit, RNA-seq"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "Ribozymes Cleavage efficiency (\u03b7i)c ... riboJ54 0.84",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "antisense_promoter",
+          "type": "caveat",
+          "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+          "value": {
+            "location": "23-nt hairpin",
+            "direction": "antisense"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a \u03c370 binding motif",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "reuse",
+          "type": "application",
+          "label": "Repeating the same insulator within one design can lead to homologous recombination; using different insulators avoids the repeat.",
+          "value": {
+            "use": "several insulators in one circuit"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23034349",
+            "doi": "10.1038/nbt.2401",
+            "quote": "Reusing the same 75-bp insulator for each circuit in a program could result in evolutionary instability27. The reuse of DNA sequences in multiple locations of a design can lead to homologous recombination.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "RiboJ57",
+      "display_name": "RiboJ57",
+      "marker": null,
+      "slug": "RiboJ57",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MN956903",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "RiboJ57 insulator",
+        "RiboJ57 ribozyme insulator"
+      ],
+      "collections": [],
+      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. In one large circuit RiboJ57 cut poorly and was judged nonfunctional, while RiboJ10 and RiboJ53 cut well.",
+      "length": 75,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "RiboJ57 hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 52,
+          "end": 75,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+          "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+          "journal": "Nat Commun. 2020;11(1):5001",
+          "pmid": "33020480",
+          "doi": "10.1038/s41467-020-18630-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33020480/"
+        },
+        {
+          "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+          "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+          "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+          "pmid": "23034349",
+          "doi": "10.1038/nbt.2401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23034349/"
+        },
+        {
+          "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+          "title": "Programming Escherichia coli to function as a digital display.",
+          "journal": "Mol Syst Biol. 2020;16(3):e9401",
+          "pmid": "32141239",
+          "doi": "10.15252/msb.20199401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32141239/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "MN956903 (Cloning vector JS_segA_C, complete sequence) 6007..6081, identical over 75 bp, which its record labels RiboJ57.",
+      "functional_claims": [
+        {
+          "id": "nonfunctional",
+          "type": "caveat",
+          "label": "RiboJ57 was nonfunctional in the BetI gate of a large circuit under all conditions; it is AU-rich and folds weakly.",
+          "value": {
+            "context": "BetI gate"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "The exception is riboJ57 in the BetI gate, which we find to be nonfunctional under all conditions. This ribozyme differs from the others in that it is AU-rich and has a smaller folding \u0394G and is thus vulnerable to context effects",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "cleavage_efficiency",
+          "type": "mechanism",
+          "label": "RiboJ57 cleaved with an efficiency of 0.48 in a large genetic circuit in E. coli (RiboJ 0.89).",
+          "value": {
+            "efficiency": 0.48,
+            "host": "E. coli",
+            "context": "genetic circuit, RNA-seq"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "Ribozymes Cleavage efficiency (\u03b7i)c ... riboJ57 0.48",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "antisense_promoter",
+          "type": "caveat",
+          "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+          "value": {
+            "location": "23-nt hairpin",
+            "direction": "antisense"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a \u03c370 binding motif",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
         }
       ]
     },
@@ -72076,6 +73330,198 @@
       "sourced": true,
       "sequence_source": "GenBank X02730 (Bacillus subtilis sacB gene) 18..463, the 446 bp that end at the base before the sacB start codon.",
       "functional_claims": []
+    },
+    {
+      "name": "SarJ",
+      "display_name": "SarJ",
+      "marker": null,
+      "slug": "SarJ",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MN982375",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "SarJ insulator",
+        "SarJ ribozyme insulator"
+      ],
+      "collections": [],
+      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA. Its sequence differs from RiboJ, so both can be used in one circuit with less risk of recombination.",
+      "length": 79,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "SarJ hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 56,
+          "end": 79,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Espah Borujeni A, Zhang J, Doosthosseini H, Nielsen AAK, Voigt CA",
+          "title": "Genetic circuit characterization by inferring RNA polymerase movement and ribosome usage.",
+          "journal": "Nat Commun. 2020;11(1):5001",
+          "pmid": "33020480",
+          "doi": "10.1038/s41467-020-18630-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33020480/"
+        },
+        {
+          "authors": "Lou C, Stanton B, Chen YJ, Munsky B, Voigt CA",
+          "title": "Ribozyme-based insulator parts buffer synthetic circuits from genetic context.",
+          "journal": "Nat Biotechnol. 2012;30(11):1137-42",
+          "pmid": "23034349",
+          "doi": "10.1038/nbt.2401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23034349/"
+        },
+        {
+          "authors": "Shin J, Zhang S, Der BS, Nielsen AA, Voigt CA",
+          "title": "Programming Escherichia coli to function as a digital display.",
+          "journal": "Mol Syst Biol. 2020;16(3):e9401",
+          "pmid": "32141239",
+          "doi": "10.15252/msb.20199401",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32141239/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "MN982375 (Cloning vector JS_segA_C, complete sequence) 5169..5247, identical over 79 bp, which its record labels SarJ.",
+      "functional_claims": [
+        {
+          "id": "insulation",
+          "type": "application",
+          "label": "SarJ passed the screen for insulators that keep the ratio of two genes the same under the pTAC and pBAD promoters.",
+          "value": {
+            "screen": "pTAC and pBAD"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23034349",
+            "doi": "10.1038/nbt.2401",
+            "quote": "Each ribozyme-based insulator was tested for its ability to produce the same ratio of CI-GFP to GFP, whether under the control of pTAC or pBAD (Table 1). ... Out of this library, five additional insulators were identified: LtsvJ28, SccJ29, SarJ30, PlmJ31 and VtmoJ32 (Supplementary Fig. 9). These insulators are statistically equally effective.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "cleavage_efficiency",
+          "type": "mechanism",
+          "label": "SarJ cleaved with an efficiency of 0.94 in a large genetic circuit in E. coli (RiboJ 0.89).",
+          "value": {
+            "efficiency": 0.94,
+            "host": "E. coli",
+            "context": "genetic circuit, RNA-seq"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "Ribozymes Cleavage efficiency (\u03b7i)c ... sarJ 0.94",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "antisense_promoter",
+          "type": "caveat",
+          "label": "The hairpin shared by the RiboJ-type insulators holds a strong antisense promoter, found in E. coli.",
+          "value": {
+            "location": "23-nt hairpin",
+            "direction": "antisense"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "33020480",
+            "doi": "10.1038/s41467-020-18630-2",
+            "quote": "While the RiboJ sequence varies, this hairpin is always the same sequence, inside of which we discovered a strong antisense promoter at a \u03c370 binding motif",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "reuse",
+          "type": "application",
+          "label": "Repeating the same insulator within one design can lead to homologous recombination; using different insulators avoids the repeat.",
+          "value": {
+            "use": "several insulators in one circuit"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23034349",
+            "doi": "10.1038/nbt.2401",
+            "quote": "Reusing the same 75-bp insulator for each circuit in a program could result in evolutionary instability27. The reuse of DNA sequences in multiple locations of a design can lead to homologous recombination.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "SAT1",
@@ -80565,6 +82011,191 @@
       }
     },
     {
+      "name": "Tet-On 3G",
+      "display_name": "Tet-On 3G",
+      "marker": null,
+      "slug": "TetOn3G",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:QHJ90342.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "Tet-On 3G transactivator",
+        "TetOn3G",
+        "rtTA-V10",
+        "rtTA3G",
+        "Tet3G"
+      ],
+      "collections": [],
+      "description": "Activator of third-generation Tet-On vectors: with doxycycline it binds tet operators and switches on promoters such as TRE3G in mammalian cells. It is more active than rtTA-Advanced and gave no background without doxycycline in transiently transfected cells.",
+      "length": 248,
+      "protein_length_aa": 248,
+      "regulated_by": [],
+      "regulates": [
+        {
+          "name": "TRE3GS promoter",
+          "slug": "TRE3GS_promoter",
+          "documented": false
+        }
+      ],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "G12S",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 11,
+          "end": 12,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "F67S",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 66,
+          "end": 67,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "R171K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 170,
+          "end": 171,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Das AT, Tenenbaum L, Berkhout B",
+          "title": "Tet-On Systems For Doxycycline-inducible Gene Expression.",
+          "journal": "Curr Gene Ther. 2016;16(3):156-67",
+          "pmid": "27216914",
+          "doi": "10.2174/1566523216666160524144041",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27216914/"
+        },
+        {
+          "authors": "Zhou X, Vink M, Klaver B, Berkhout B, Das AT",
+          "title": "Optimization of the Tet-On system for regulated gene expression through viral evolution.",
+          "journal": "Gene Ther. 2006;13(19):1382-90",
+          "pmid": "16724096",
+          "doi": "10.1038/sj.gt.3302780",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16724096/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI QHJ90342.1 (Xenopus transgenesis vector pDXTR, GenBank MN044710), identical over 248 aa, which its record names Tet-On 3G.",
+      "functional_claims": [
+        {
+          "id": "v10_identity",
+          "type": "sequence_variant",
+          "label": "Tet-On 3G is the rtTA variant V10: F67S and R171K added to rtTA with F86Y and A209T.",
+          "value": {
+            "mutations": [
+              "F67S",
+              "F86Y",
+              "R171K",
+              "A209T"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "27216914",
+            "doi": "10.2174/1566523216666160524144041",
+            "quote": "The rtTA activity and dox-sensitivity of rtTAF86Y+A209T (named rtTA-V1; Fig. 2) ... A combination of F67S and R171K was also observed (V10). ... V10 (a.k.a. Tet-On 3G)",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "no_background",
+          "type": "leakiness",
+          "label": "In transient transfection Tet-On 3G gave no background without doxycycline and better fold induction than rtTA-Advanced or the V16 variant.",
+          "value": {
+            "context": "transient transfection",
+            "background": "none detected"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "27216914",
+            "doi": "10.2174/1566523216666160524144041",
+            "quote": "The V10 variant did not show any background activity and, as a consequence, showed superior fold-induction rates (Fig. 5C).",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "activity_vs_advanced",
+          "type": "strength",
+          "label": "Stably integrated, Tet-On 3G drives more expression than rtTA-Advanced (M2) and less than the V16 variant.",
+          "value": {
+            "context": "lentiviral integration",
+            "order": "V16 > Tet-On 3G > rtTA-Advanced"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "27216914",
+            "doi": "10.2174/1566523216666160524144041",
+            "quote": "V16 demonstrated highest, V10 intermediate and M2 lowest dox-induced activity (Fig. 5E)",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
       "name": "tetA(A)",
       "display_name": "tetA(A) (TcR)",
       "marker": "TcR",
@@ -83771,6 +85402,215 @@
       "sourced": true,
       "sequence_source": "KY053834 (plasmid pMM265, M\u00fcller et al.; 2017, the oldest exact GenBank deposit) complement(58..436), identical over 379 bp.",
       "functional_claims": []
+    },
+    {
+      "name": "TRE3GS promoter",
+      "display_name": "TRE3GS promoter",
+      "marker": null,
+      "slug": "TRE3GS_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:LP969660",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "TRE3GS",
+        "PTRE3GS",
+        "pTRE3GS"
+      ],
+      "collections": [],
+      "description": "Doxycycline-inducible promoter of the Tet-On 3G system, for mammalian cells. The cells must also make the Tet-On 3G activator, which switches it on when doxycycline is present. It has the same operators as TRE3G but another minimal promoter.",
+      "length": 368,
+      "protein_length_aa": null,
+      "regulated_by": [
+        {
+          "name": "Tet-On 3G",
+          "slug": "TetOn3G",
+          "documented": false
+        }
+      ],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "tetO2",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000057",
+          "so_name": "operator",
+          "start": 8,
+          "end": 27,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "tetO2",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000057",
+          "so_name": "operator",
+          "start": 44,
+          "end": 63,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "tetO2",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000057",
+          "so_name": "operator",
+          "start": 80,
+          "end": 99,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "tetO2",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000057",
+          "so_name": "operator",
+          "start": 116,
+          "end": 135,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "tetO2",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000057",
+          "so_name": "operator",
+          "start": 152,
+          "end": 171,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "tetO2",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000057",
+          "so_name": "operator",
+          "start": 188,
+          "end": 207,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "tetO2",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000057",
+          "so_name": "operator",
+          "start": 224,
+          "end": 243,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Oike A, Kobayashi EH, Yamamoto Y, Hamada H, Takahashi S, Shimizu T, Kitamura A, Sekiya A, Kobayashi N, Shibata S, Endo S, Sato T, Kubota N, Kikutake C, Suyama M, Arima T, Okae H",
+          "title": "Development of a robust method to derive human trophoblast stem cells from late-gestation placentas and its application to preeclampsia.",
+          "journal": "Proc Natl Acad Sci U S A. 2026;123(24):e2537884123",
+          "pmid": "42275472",
+          "doi": "10.1073/pnas.2537884123",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42275472/"
+        },
+        {
+          "authors": "Jha RK, Kouzine F, Wang B, Phelan JD, Das SK, Lewis BA, Levens D",
+          "title": "Dynamic Supercoiling Sponsors Transcription Amplification by MYC.",
+          "journal": "bioRxiv. 2026 (preprint)",
+          "pmid": "41659653",
+          "doi": "10.64898/2026.01.19.700398",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41659653/"
+        },
+        {
+          "authors": "Zhang S, Roeder RG",
+          "title": "Resistance of estrogen receptor function to BET bromodomain inhibition is mediated by transcriptional coactivator cooperativity.",
+          "journal": "Nat Struct Mol Biol. 2025;32(1):98-112",
+          "pmid": "39251822",
+          "doi": "10.1038/s41594-024-01384-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39251822/"
+        },
+        {
+          "authors": "Randolph LN, Bao X, Zhou C, Lian X",
+          "title": "An all-in-one, Tet-On 3G inducible PiggyBac system for human pluripotent stem cells and derivatives.",
+          "journal": "Sci Rep. 2017;7(1):1549",
+          "pmid": "28484230",
+          "doi": "10.1038/s41598-017-01684-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28484230/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "LP969660 (sequence 13 of patent WO2017207992) 1..368, the whole record, identical over 368 bp, which its record names TRE3GS promoter.",
+      "functional_claims": [
+        {
+          "id": "inducer",
+          "type": "inducer",
+          "label": "The Tet-On 3G activator switches on genes behind TRE3GS when doxycycline is present.",
+          "value": {
+            "inducer": "doxycycline",
+            "activator": "Tet-On 3G"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "42275472",
+            "doi": "10.1073/pnas.2537884123",
+            "quote": "The Tet-On 3G protein induces transcription of genes downstream of the TRE3GS promoter in a Dox-dependent manner.",
+            "quote_source": "primary",
+            "section": "figure legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        },
+        {
+          "id": "background",
+          "type": "leakiness",
+          "label": "In human MCF10A cells carrying a TRE3GS-mCherry reporter and Tet-On 3G, no fluorescent cells were seen without doxycycline.",
+          "value": {
+            "cells": "MCF10A",
+            "delivery": "lentiviral integration",
+            "background": "no fluorescent cells detected"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "41659653",
+            "doi": "10.64898/2026.01.19.700398",
+            "quote": "The complete absence of fluorescent cells without doxycycline and tamoxifen treatments confirmed the very low output of the unactivated TRE3GS promoter (Fig. 1B).",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "source_read": "full_text",
+          "last_checked": "2026-12-22"
+        }
+      ]
     },
     {
       "name": "TRE3GV",
@@ -89770,7 +91610,7 @@
     {
       "id": "promoter",
       "label": "Promoters",
-      "n_parts": 168
+      "n_parts": 170
     },
     {
       "id": "operator",
@@ -89785,7 +91625,7 @@
     {
       "id": "cds",
       "label": "Coding sequences",
-      "n_parts": 292
+      "n_parts": 294
     },
     {
       "id": "protein_tag_domain",
@@ -89830,7 +91670,7 @@
     {
       "id": "rna",
       "label": "RNA elements",
-      "n_parts": 30
+      "n_parts": 37
     },
     {
       "id": "intron",
@@ -89843,13 +91683,13 @@
       "id": "bacteria",
       "label": "Bacteria",
       "broader": null,
-      "n_parts": 143
+      "n_parts": 150
     },
     {
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 265
+      "n_parts": 272
     },
     {
       "id": "yeast",
@@ -89867,7 +91707,7 @@
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 229
+      "n_parts": 231
     },
     {
       "id": "insect",
@@ -89885,7 +91725,7 @@
       "id": "plants",
       "label": "Plants",
       "broader": null,
-      "n_parts": 57
+      "n_parts": 58
     },
     {
       "id": "in_vitro",

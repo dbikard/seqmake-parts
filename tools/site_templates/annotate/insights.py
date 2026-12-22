@@ -211,7 +211,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             text = (f"They sit at {where} and " + (f"match much the same stretch of the part, {_pct(total)} of it." if twice else
                                                    f"together make up {_pct(total)} of the part.")
                     + (" A complete copy is also on this plasmid." if slug in whole_slugs else ""))
-        if slug in whole_slugs and "LTR" in slug and len(big) == 1:
+        if slug in whole_slugs and "LTR" in slug and len(big) == 1 and any(
+                slug_of(g) == slug and not is_piece_of_part(g, cards) and _size(g) >= 0.97 * c.get("bp", 0) for g in top_parts(rec)):
             title = f"A shorter copy of the {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of it. The whole one is also on this plasmid.")
         score = 40 + min(30, _size(f) / 20) + (12 if c.get("coding") else 0) \
@@ -398,7 +399,8 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     shorter than MIN_GAP_BP counts too when such a frame spans it."""
     n = len(rec.seq)
     seq = str(rec.seq).upper()
-    orfs = detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs
+    orfs = [p for o in detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs for p in _at_2a(rec, o)]
+    big = coverage_mask([f for f in top_parts(rec) if _size(f) >= 90], n)
     coding = [f for f in top_parts(rec) if (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 90]
     out = []
     for a, b in gaps(rec, known, least=MIN_FUSED_BP):
@@ -408,7 +410,9 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
             segs = o.segments or [(o.start, o.end)]
             inside = sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in segs for d in (0, n))
             fused = ""
-            if inside < 0.8 * o.length_bp:      # it leaves the stretch: only into a part read in the same frame
+            # a frame through several stretches with only short sites and tags between them is one protein
+            through = inside >= 0.5 * (b - a) and sum(big[i % n] for s, e in segs for i in range(s, e, 3)) < 0.03 * o.length_bp
+            if inside < 0.8 * o.length_bp and not through:      # it leaves the stretch: only into a part read in the same frame
                 if inside < max(MIN_FUSED_BP, 0.5 * (b - a)):
                     continue
                 # of several parts in the frame, the one next to the stretch
@@ -443,6 +447,27 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     "seq": (seq + seq)[a:b], "into": partner, "runs_on": on,
                     "orf_aa": size, "protein": protein})
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
+
+
+def _at_2a(rec, o) -> list:
+    """A frame with 2A peptides makes several proteins: each is a frame of its own."""
+    from types import SimpleNamespace
+    if len(o.segments or []) > 1:
+        return [o]
+    lo, hi = (o.segments or [(o.start, o.end)])[0]
+    ends = sorted(bounds(f, len(rec.seq))[1 if o.strand == 1 else 0] - (0 if o.strand == 1 else 1) for f in top_parts(rec)
+                  if re.match(r"[PTEF]2A", slug_of(f)) and f.location.strand == o.strand and _in_orf(f, [(lo, hi)])
+                  and str(f.extract(rec.seq).translate()) in o.protein_seq)
+    if not ends:
+        return [o]
+    out = []
+    edges = [lo, *ends, hi]
+    for s, e in zip(edges, edges[1:]):
+        at = (s - lo if o.strand == 1 else hi - e) // 3
+        prot = o.protein_seq[at:at + (e - s) // 3].rstrip("*")
+        if len(prot) >= 30:
+            out.append(SimpleNamespace(start=s, end=e, segments=[(s, e)], strand=o.strand, length_bp=e - s, length_aa=len(prot), protein_seq=prot))
+    return out
 
 
 def short_gaps(rec, own=(), known=()) -> list[dict]:
@@ -1236,7 +1261,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
         listed = paper_numbers(residues, c) or residues
         told = f" It differs from {'GFPmut2, the GFP of the catalog,' if slug == 'GFP' else _names(c, slug)} by {_join(listed)}." if len(residues) <= 6 and not re.match(r"\d+ ", residues[0]) else ""
         finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": not what, "score": 60 if what else 40,
-                      "title": f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}{' ' + what if what else ''}",
+                      "title": f"{_names(c, slug)} here is {name}" if what else f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}{' ' + what if what else ''}",
                       "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)
@@ -1707,10 +1732,30 @@ def natural_histidines(rec, cards: dict) -> None:
     n = len(rec.seq)
     parts = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("coding") and slug_of(g) != "6xHis"]
     gone = []
+    both = [str(rec.seq).upper(), str(rec.seq.reverse_complement()).upper()]
+
+    def protein(text, at):
+        """Residues from the first ATG of the frame at this base to its stop."""
+        lo = first = at
+        while lo - 3 >= 0 and text[lo - 3:lo] not in ("TAA", "TAG", "TGA"):
+            lo -= 3
+            first = lo if text[lo:lo + 3] == "ATG" else first
+        hi = at
+        while hi + 3 <= n and text[hi:hi + 3] not in ("TAA", "TAG", "TGA"):
+            hi += 3
+        return (hi - first) // 3 if text[first:first + 3] == "ATG" else 0
     for f in top_parts(rec):
         if slug_of(f) != "6xHis" or f.location.strand not in (1, -1):
             continue
         s, e = bounds(f, n)
+        if s < e and not any(g.location.strand == f.location.strand and min((bounds(g, n)[0] - e) % n, (s - bounds(g, n)[1]) % n) < 180 for g in parts):
+            here, there = (s - 1, n - e) if f.location.strand == 1 else (n - e, s - 1)
+            i = 0 if f.location.strand == 1 else 1
+            own = protein(both[i], here)
+            # the acidic run of a protein (FGFR1) reads as histidines on the other strand
+            if max(protein(both[1 - i], there + k) for k in range(3)) > max(300, 2 * own):
+                gone.append(f)
+                continue
         if s > e or any(min((bounds(g, n)[0] - e) % n, (s - bounds(g, n)[1]) % n) < 180 or _overlap(f, g) for g in parts):
             continue
         plus = f.location.strand == 1
@@ -1783,6 +1828,8 @@ def only_ends(rec, cards: dict, seqs: dict) -> None:
         last = len(prot)                # changes that run up to the joint without a break belong to it
         while last in gone and last > len(prot) - 5:
             last -= 1
+        if last < len(prot) and last - 1 in gone:       # one residue that is the same by chance
+            last -= 2
         for t in residues:
             m = re.fullmatch(r"([A-Z])(\d+)([A-Z])", t)
             i = int(m[2]) if m else 0

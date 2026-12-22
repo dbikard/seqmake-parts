@@ -1017,4 +1017,51 @@ def test_a_published_cas9_variant_is_named(page, base, name):
     q = _changed(base, "D1135L", "S1136W", "G1218K", "E1219Q", "R1335Q", "T1337R")
     r = _annotate(page, _filler(300, 301) + "ATG" + _coded(q[1:]) + _filler(300, 302))
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
-    assert f["title"].startswith(name + ",") and "NGN" in f["text"] and not f["minor"]
+    assert f["title"].endswith(" here is " + name) and "NGN" in f["text"] and not f["minor"]
+
+
+@engine
+def test_what_a_cas9_is_fused_to_says_what_the_plasmid_is(page):
+    kind = lambda seq: " ".join(_annotate(page, seq)["insights"]["profile"]["kind"])
+    joined = lambda a, mid, b: _filler(300, 311) + "ATG" + _coded(_changed(a)[1:])[:-3] + mid + _coded(_changed(b)[1:]) + "TAA" + _filler(300, 312)
+    assert "An adenine base editor: TadA-8e fused to nCas9 D10A." in kind(joined("TadA-8e", "GGTGGTTCT", "nCas9_D10A"))
+    assert "base editor" not in kind(joined("TadA-8e", _coded(_changed("P2A"))[:-3], "nCas9_D10A"))
+    assert "interference" in kind(joined("dCas9", "GGTGGTTCT", "KRAB")) and "interference" not in kind(joined("cas9", "GGTGGTTCT", "KRAB"))
+
+
+def _open(aa, seed):
+    """A made-up protein of this length, coded without a stop."""
+    import random
+    r = random.Random(seed)
+    return "ATG" + "".join(r.choice(["GCT", "GAA", "CTG", "AAA", "GGT", "GAC", "ACC", "TTC", "CAG", "GTT"]) for _ in range(aa - 1))
+
+
+@engine
+def test_proteins_joined_by_2a_are_offered_one_by_one(page):
+    seq = _filler(300, 321) + _open(300, 1) + _coded(_changed("P2A"))[:-3] + _open(250, 2) + "TAA" + _part("pUC_ori") + _filler(300, 322)
+    gaps = _annotate(page, seq)["insights"]["unexplained"]
+    assert any(300 <= g["orf_aa"] <= 325 for g in gaps) and any(245 <= g["orf_aa"] <= 255 for g in gaps)
+
+
+@engine
+def test_a_frame_through_a_recombination_site_is_one_protein(page):
+    attb = _part("Gateway_attB2")
+
+    mid = next(x + attb + y for x in ("", "G", "GG") for y in ("", "C", "CC") if (len(x + attb + y)) % 3 == 0
+               and not {(x + attb + y)[i:i + 3] for i in range(0, len(x + attb + y) - 2, 3)} & {"TAA", "TAG", "TGA"})
+    gaps = _annotate(page, _filler(300, 323) + _open(300, 3) + mid + _open(280, 4)[3:] + "TAA" + _part("pUC_ori") + _filler(300, 324))["insights"]["unexplained"]
+    assert sum(g["orf_aa"] > 560 for g in gaps) >= 2
+
+
+@engine
+def test_the_acidic_run_of_a_protein_is_no_histidine_tag(page):
+    label = lambda s: {f["label"] for f in _annotate(page, s)["molecule"]["features"]}
+    seq = _filler(300, 325) + _open(300, 5) + "GAT" * 9 + _open(300, 6)[3:] + "TAA" + _filler(300, 326)
+    assert not any("His" in x for x in label(seq))
+
+
+@engine
+def test_a_guide_with_more_around_it_is_not_cut_to_twenty(page):
+    s = "GGCCCGAGGCACCGAGCGAGAATGGGAA"
+    seq = _filler(300, 327) + _part("mU6") + s + _part("SaCas9_sgRNA_scaffold") + "TTTTTT" + _filler(300, 328)
+    assert f"guide within: {s}" in {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
