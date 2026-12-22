@@ -127,6 +127,8 @@ GRANDFATHERED_UNSOURCED = {
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
+    frozenset(("MeCP2 repression domain", "6xHis")):
+        "seven histidines in a row are part of natural MeCP2 (UniProt Q00566), not a tag",
     frozenset(("Pxyl/tet", "PtetA")):
         "the 58 bp synthetic pRAB promoter (Helle et al. 2011) carries a one-base variant of "
         "the 29 bp PtetA at its 5' end; both are attested promoters and neither is composed "
