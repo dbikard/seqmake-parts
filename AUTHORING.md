@@ -557,6 +557,37 @@ failures need a human.
 }
 ```
 
+## Writing a description
+
+The description is the first thing a person reads under the part's name, often the only one. It is written
+for a biologist at the bench who has just found this part on a plasmid and asks: what is this, what does it do
+for me, is there something I should know?
+
+1. **First sentence: what it is and what it is for**, in everyday lab words. Not the name again (it stands right
+   above), not where it starts and ends.
+2. **Then what matters in use**, one or two sentences: the host, the inducer or antibody or enzyme it needs, what it
+   is compatible with, what goes wrong. Pick what a user would decide on; leave out what they would not.
+3. **A form of another part says how it differs in consequence** ("half as strong", "lacks the SacI site"), or that
+   the difference is not known to matter. If someone could confuse it with a sibling, say which is which.
+4. **Short.** One to three sentences, 60 to 360 characters, none over 32 words. One idea per sentence.
+5. **No database talk.** No accession numbers, base or residue ranges, sizes in parentheses, "record", "deposit",
+   "this part", "canonical", quotations, or author-and-year citations: size, source, claims and references each have
+   their place on the page. A mutation that defines the part (`V84I`) may be named.
+6. **Explain a term or do without it.** "Its copy number is held down by a small antisense RNA" rather than "controlled
+   by the divergent RNA I / RNA II antisense system".
+7. **Only what a source on the page supports.** Easier words must not say more than the source: no "strong",
+   "most used" or "tightly regulated" without one. When little is known, say little.
+8. **Details move, they are not lost.** Boundaries, base differences, deposits and doubts go to the main feature's
+   `note` or to `provenance.sequence_source`.
+
+| Instead of | Write |
+|---|---|
+| The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the deposits V00309 / X06402 / X06403. | Origin of replication for E. coli, used in the pACYC plasmids. It is compatible with ColE1-type origins such as those of pBR322 and pUC, so a p15A plasmid can share a cell with one of them. |
+| CBA promoter: the chicken beta-actin promoter (278 bp) as vectors carry it, the promoter of the CAG composite without its CMV enhancer or intron; its G tract at positions 107-122 has 16 G where the chicken gene record has 14. | Promoter of the chicken beta-actin gene, used to express genes in mammalian cells. It is one piece of the CAG promoter, which adds the CMV enhancer in front and an intron behind. |
+| HIV-1 cPPT/CTS: the central polypurine tract and central termination sequence in pol, where plus-strand synthesis initiates centrally [...] (Charneau et al. 1994) [...] | HIV-1 element that helps a lentiviral vector enter the nucleus and raises the number of cells it transduces. |
+
+`tools/check_descriptions.py` checks what a machine can (rules 1, 4 and 5); the rest is for the reader.
+
 ## Copy number of an origin
 
 An origin gives the copy number measured for a plasmid that carries it, as a `copy_number` claim with this

@@ -257,13 +257,16 @@ def test_the_files_own_features_are_compared_and_kept(page):
     rec.features = [
         SeqFeature(SimpleLocation(a, b, -1), type="CDS", qualifiers={"label": ["my amp gene"]}),
         SeqFeature(SimpleLocation(1480, 1540, 1), type="misc_feature", qualifiers={"label": ["my region"]}),
+        SeqFeature(SimpleLocation(a, a + 90, -1), type="CDS", qualifiers={"label": ["blaTEM-116"]}),
+        SeqFeature(SimpleLocation(a + 200, a + 300, -1), type="CDS", qualifiers={"label": ["an epitope"]}),
         SeqFeature(SimpleLocation(10, 30, 1), type="primer_bind", qualifiers={"label": ["my primer"]})]
     buf = io.StringIO()
     SeqIO.write(rec, buf, "genbank")
     r = _annotate(page, buf.getvalue(), "mine.gb")
     c = r["insights"]["map_check"]
-    assert [m["slug"] for m in c["matched"]] == ["blaTEM-116"]
-    assert [m["yours"] for m in c["only_yours"]] == ["my region"]
+    # A short piece under our part's own name is our part; under another name it stays theirs.
+    assert [m["slug"] for m in c["matched"]] == ["blaTEM-116"] * 2
+    assert {m["yours"] for m in c["only_yours"]} == {"my region", "an epitope"}
     assert "pUC_ori" in {m["slug"] for m in c["new"]}
     out = SeqIO.read(io.StringIO(r["genbank"]), "genbank")
     labels = {f.qualifiers["label"][0] for f in out.features if f.qualifiers.get("label")}

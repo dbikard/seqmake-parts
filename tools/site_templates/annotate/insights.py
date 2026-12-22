@@ -451,6 +451,16 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
         row = {"yours": own_label(f), "type": f.type, "start": s, "end": e}
         if best is None:
             inside = next((g for g in ours if _overlap(f, g) >= 0.8 * _size(f)), None)
+            c = cards.get(slug_of(inside), {}) if inside is not None else {}
+            names = {_key(x) for x in [_label(inside), c.get("name", ""), c.get("common", ""),
+                                       *c.get("all_names", [])] if x} if inside is not None else set()
+            mine = _key(row["yours"])
+            if c and mine in names | {k + _key(f.type) for k in names}:
+                # The same element, drawn shorter in the file ("CMV promoter" without its enhancer).
+                ours_hit.add(id(inside))
+                matched.append({**row, "ours": _label(inside), "common": _names(c, "") or _label(inside),
+                                "slug": slug_of(inside), "same_name": True})
+                continue
             row["inside"] = _label(inside) if inside is not None else ""
             only_yours.append(row)
             keep.append(f)
