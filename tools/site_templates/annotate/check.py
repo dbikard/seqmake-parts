@@ -251,7 +251,7 @@ def recount(rec, cards: dict, seqs: dict) -> None:
                     continue
             if len(got) != len(q) or "*" in got or not span and _plain(raw) != c.get("name", slug):
                 continue                # a relative with a name of its own is compared where it gets it
-            true = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y and i > 1 and y != "X"]
+            true = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y and (i > 1 or q[0] != "M" and len(q) >= 40) and y != "X"]
             # the last residue before another protein or a linker belongs to the joint
             if true and int(true[-1][1:-1]) == len(q) and _goes_on(rec, f, n):
                 true.pop()
@@ -357,7 +357,7 @@ def drop_other_forms(rec, cards: dict) -> None:
     for f in parts:
         if cards.get(slug_of(f), {}).get("coding") or not is_piece_of_part(f, cards) or not base(f):
             continue
-        if any(slug_of(g) != slug_of(f) and base(g) == base(f) and g.location.strand == f.location.strand and _overlap(f, g) >= 0.6 * _size(f) for g in whole):
+        if any(slug_of(g) != slug_of(f) and (base(g) == base(f) or slug_of(f).startswith("lambda_att") and slug_of(g).startswith("Gateway_att")) and g.location.strand == f.location.strand and _overlap(f, g) >= 0.6 * _size(f) for g in whole):
             raw = str(f.qualifiers["label"][0])
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
 

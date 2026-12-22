@@ -580,9 +580,9 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     fused = other
                 # it has a start codon of its own: an open frame before it does not make a fusion
                 ms, me = bounds(mate, n)
-                if str(mate.extract(rec.seq)[:3]).upper() in ("ATG", "GTG", "TTG") and not is_piece_of_part(mate, cards or {}) \
+                if str(mate.extract(rec.seq)[:3]).upper() in ("ATG", "GTG", "TTG") and (piece_range(_label(mate)) or (1, 0))[0] == 1 \
                         and ((ms - b) % n if o.strand == 1 else (a - me) % n) < 100:
-                    before = segs[0][0] % n + 1 if o.strand == 1 else (segs[-1][1] - 1) % n + 1
+                    before = o.start % n + 1 if o.strand == 1 else (o.end - 1) % n + 1
                     # unless a tag, another known protein or a gene of the visitor's file is read in that frame
                     ahead = lambda f: f is not mate and f.location is not None and f.location.strand == o.strand and _in_orf(f, segs) \
                         and ((ms - bounds(f, n)[1]) if o.strand == 1 else (bounds(f, n)[0] - me)) % n < o.length_bp
@@ -613,6 +613,9 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
         unit = repeat_unit((seq + seq)[a:b])
         if unit:
             size, protein, partner, on, rival, opens = 0, "", "", False, 0, 0
+        here = None if best is None or on or not size else best
+        held = sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in (here.segments or [(here.start, here.end)]) for d in (0, n)) if here else 0
+        orf = [here.start % n + 1, (here.end - 1) % n + 1][::here.strand] if here else None
         said = []                   # what the visitor's file calls it, if anything
         for f in sorted(own, key=_size, reverse=True):
             inside = sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in spans(f) for d in (0, n))
@@ -621,9 +624,11 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     and name != f.type and name not in said:
                 said.append(name)
         out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4],
-                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(best) and not partner and not on and 3 * size > b - a + 3, "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
+                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= 0.9 * (b - a), "orf": orf, "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
                     "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
                     **({"repeat": unit[0], "times": unit[1]} if unit else {})})
+    for g in out:
+        g["frame"] = frame_text(g)
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
 
 
@@ -672,15 +677,45 @@ def _expressed(rec, strand, segs, cards: dict) -> bool:
     return False
 
 
+def frame_text(g: dict) -> str:
+    """What is said of the reading frame of a stretch: where it starts and stops and what is
+    read with it, nothing on what it may be for. ``g`` is a row of ``unexplained``."""
+    n, into, at = g["orf_aa"], g["into"], g.get("orf")
+    where = f", from {at[0]:,} to {at[1]:,}," if at else ""
+    if g.get("repeat"):
+        flip = g["repeat"][::-1].translate(str.maketrans("ACGT", "TGCA"))
+        return f"The {len(g['repeat'])} bases {g['repeat']} ({flip} on the other strand), repeated {g['times']} times."
+    if not n:
+        return "No open reading frame of 100 codons or more lies wholly inside it."
+    two_a = re.search(r"\b[PTEF]2A\b", into or "")
+    if g["runs_on"]:
+        return (f"The reading frame goes on behind the {into}, for {n:,} codons: a protein of its own, which the 2A peptide separates from the one before." if two_a
+                else f"The reading frame of {into} goes on into this stretch, for {n:,} codons: they are read as one protein.")
+    if into:
+        if two_a:
+            return f"An open reading frame of {n:,} codons{where} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."
+        if g["opens"]:
+            return f"An open reading frame of {n:,} codons{where} leads from this stretch into {into}, which has a start codon of its own."
+        return f"An open reading frame of {n:,} codons{where} holds {'' if g['whole'] else 'part of '}this stretch and {into}: they are read as one protein."
+    if g["rival_aa"]:
+        return f"Two long open reading frames {'reach into' if g['beyond'] else 'lie in'} it, one on each strand, of {n:,} and {g['rival_aa']:,} codons."
+    return (f"An open reading frame of {n:,} codons{where} lies partly in it." if g["beyond"]
+            else f"An open reading frame in it{where} would encode {n:,} amino acids.")
+
+
 def _runs_on(rec, a: int, b: int, cards: dict) -> tuple[str, str] | None:
     """The reading frame of a coding part that ends at the edge of the stretch, read on to its
-    stop codon: (protein, name of the part)."""
+    stop codon: (protein, name of the part). The part must be read itself, from a start codon:
+    the nuclear signal in the tail of SV40 large T antigen, left behind many inserts, is not."""
+    read_here = detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs
     n = len(rec.seq)
     ring = rec.seq + rec.seq if rec.annotations.get("topology") == "circular" else rec.seq
-    best = None
+    best, closest = None, 0
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
         if not c.get("coding") or _size(f) % 3 or str(f.extract(rec.seq)[-3:]).upper() in ("TAA", "TAG", "TGA"):
+            continue
+        if not any(o.strand == f.location.strand and _in_orf(f, o.segments or [(o.start, o.end)]) and str(f.extract(rec.seq).translate()) in o.protein_seq for o in read_here):
             continue
         s, e = bounds(f, n)
         if f.location.strand == 1:
@@ -690,8 +725,13 @@ def _runs_on(rec, a: int, b: int, cards: dict) -> tuple[str, str] | None:
             at = next((x for x in (s - 1, s - 1 + n) if -3 <= x - b <= 60), None)
             dna = str(ring[max(0, at - 6000):at].reverse_complement()) if at is not None else ""
         read = _translate(rec, dna).partition("*")[0]
-        if len(read) >= MIN_ORF_AA and 3 * len(read) <= (b - a) + 600 and (best is None or len(read) > len(best[0])):
-            best = (read, _names(c, slug_of(f)))
+        # behind this signal: the tail of large T antigen itself, which vectors keep between the small t intron and the poly(A) signal
+        if at is None or slug_of(f) == "SV40_NLS" and read.startswith("EDPKDFP"):
+            continue
+        # of several parts in one frame, the one next to the stretch: behind a 2A peptide it is another protein
+        far = abs(a - at) if f.location.strand == 1 else abs(at - b)
+        if len(read) >= MIN_ORF_AA and 3 * len(read) <= (b - a) + 600 and (best is None or far < closest):
+            best, closest = (read, _names(c, slug_of(f))), far
     return best
 
 
@@ -989,6 +1029,10 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                 if s > score:
                     best, score = g, s
         # the file's gene is a third longer than ours: a fusion, which the page does not know better
+        if best is not None and not cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f) and _size(f) > _size(best) + 300 \
+                and not any(x[:3] == y[:3] for x in _words(own_label(f)) if x not in ("the", "promoter", "terminator") for y in _words(
+                    " ".join([_label(best), *cards.get(slug_of(best), {}).get("all_names", [])])) if len(y) > 2):
+            best = None                 # the GAL3 promoter of the file holds ARS1: it is more than that
         if best is not None and f.type == "CDS" and cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f):
             best = None
         s, e = bounds(f, n)
@@ -2492,7 +2536,7 @@ def drop_scraps(rec, cards: dict) -> None:
     for f in top_parts(rec):
         m = re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", str(f.qualifiers["label"][0]))
         if m and not cards.get(slug_of(f), {}).get("coding") and cards.get(slug_of(f), {}).get("feature_type") != "rep_origin" \
-                and (int(m[1]) if m[1] else m[2].count(",") + 1) > _size(f) / 20:
+                and (int(m[1]) if m[1] else m[2].count(",") + 1) > _size(f) / (9 if _size(f) >= 300 and cards[slug_of(f)].get("feature_type") == "promoter" else 20):
             gone.append(f)
     gone += [f for f in top_parts(rec) if slug_of(f).startswith("TRV_RNA2") and re.search(r"\(\d+-\d+\) \(", str(f.qualifiers["label"][0]))]
     # under 30 bases, or under 40 and less than half of a part that is no gene and no site: what it shares with a relative

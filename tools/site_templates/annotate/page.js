@@ -225,12 +225,7 @@
     $("shortgaps").textContent = short.length ? `${all.length ? "Shorter stretches" : "Short stretches"} without a known part: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.` : "";
     $("gaps").innerHTML = all.map((g, i) => {
       const prot = g.orf_aa > 0, both = prot && g.rival_aa > 0;
-      const flip = (s) => [...s].reverse().map((b) => ({ A: "T", C: "G", G: "C", T: "A" })[b] || b).join("");
-      const what = g.repeat ? `The ${g.repeat.length} bases ${esc(g.repeat)} (${esc(flip(g.repeat))} on the other strand), repeated ${num(g.times)} times.` : prot ? /\b[PTEF]2A\b/.test(g.into) && g.runs_on ? `The reading frame goes on behind the ${esc(g.into)}, for ${num(g.orf_aa)} codons: a protein of its own, which the 2A peptide separates from the one before.` : g.runs_on ? `The reading frame of ${esc(g.into)} runs on into this stretch, for ${num(g.orf_aa)} codons: probably a fusion protein.`
-        : /\b[PTEF]2A\b/.test(g.into) ? `An open reading frame of ${num(g.orf_aa)} codons covers this stretch and the ${esc(g.into)}, which separates the proteins on either side of it.`
-        : g.into ? `An open reading frame of ${num(g.orf_aa)} codons ${g.opens ? `covers this stretch and runs on into ${esc(g.into)}, which has a start codon of its own.` : `covers this stretch and ${esc(g.into)}: probably a fusion protein.`}`
-        : g.rival_aa ? `Two long open reading frames lie in it, one on each strand, of ${num(g.orf_aa)} and ${num(g.rival_aa)} codons.`
-        : g.beyond ? `An open reading frame of ${num(g.orf_aa)} codons covers part of it and goes on beyond it.` : `An open reading frame in it would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more lies wholly inside it.";
+      const what = esc(g.frame);
       const said = g.yours.length ? ` Your file calls it ${esc(list(g.yours))}.` : "";
       return `<div class="gap" data-i="${i}"><b>${range(g)}</b><span>${num(g.length)} bp.${said} ${what}</span>`
         + `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`

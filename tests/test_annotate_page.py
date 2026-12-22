@@ -1425,8 +1425,9 @@ def test_the_same_marker_twice_selects_in_both_cells(page):
 
 @engine
 def test_the_protein_behind_a_2a_peptide_is_no_fusion(page):
-    js = (ROOT / "tools/site_templates/annotate/page.js").read_text()
-    assert "a protein of its own, which the 2A peptide separates" in js
+    from insights import frame_text
+    row = {"orf_aa": 200, "into": "T2A", "runs_on": True, "orf": None}
+    assert "a protein of its own, which the 2A peptide separates" in frame_text(row)
 
 
 @engine
@@ -1640,3 +1641,30 @@ def test_residues_missing_from_the_end_of_a_protein_are_told(page):
     q = _changed("mScarlet-I")
     r = _annotate(page, _filler(300, 1005) + _coded(q[:-10]) + _filler(900, 1006))
     assert any(re.search("without its last (10 residues|30 bases|33 bases)", f["title"]) for f in r["insights"]["findings"]), r["insights"]["findings"]
+
+
+@engine
+def test_what_is_said_of_a_reading_frame_is_where_it_starts_and_stops(page):
+    # wholly in the stretch, over the origin of numbering, and the tail of large T antigen
+    gene = _coded("M" + _protein(200, 1030))
+    # serine and leucine codons that are stops on the other strand, so that only one frame is open
+    gene = "TAACTAGCTAA" + "".join({"S": "TCA", "L": "TTA"}.get(a, gene[3 * i:3 * i + 3]) for i, a in enumerate("M" + _protein(200, 1030))) + gene[603:]
+    r = _annotate(page, _filler(289, 1011) + gene + _filler(400, 1012))
+    g = r["insights"]["unexplained"][0]
+    gene = gene[11:]
+    assert g["orf"] == [301, 300 + len(gene)] and "in it, from 301 to" in g["frame"], g["frame"]
+    s = gene[200:] + _filler(689, 1012) + "TAACTAGCTAA" + gene[:200]
+    g = _annotate(page, s)["insights"]["unexplained"][0]
+    assert g["orf"] == [len(s) - 199, len(gene) - 200], g["frame"]
+    tail = "EDPKDFPSELLSFLSHAVFSNRTLACFAIYTTKEKAALLYKKIMEKYSVTFISRHNSYNHNILFFLTPHRHRVSAINNYAQKLCTFSFLICKGVNKEYLMYSALTRDPFSVIEESLPGGLKEHDFNPE"
+    r = _annotate(page, _filler(300, 1013) + _coded("MPSSDDEATADSQHSTPPKKKRKV" + tail) + _filler(900, 1014))
+    assert not any("read as one protein" in g["frame"] for g in r["insights"]["unexplained"])
+
+
+@engine
+def test_the_guide_site_is_what_lies_between_the_sticky_ends(page):
+    # AtU6-26 with BbsI sites: the promoter's last bases stay on the vector
+    s = _part("AtU6-26_promoter") + "TCCCTTCGTTGTCTTCGAGAAGACCT" + _part("sgRNA_scaffold")
+    r = _annotate(page, _filler(300, 1015) + s + _filler(900, 1016))
+    f = next(f for f in r["insights"]["findings"] if f["title"].startswith("No guide"))
+    assert "these 18 bp" in f["text"] and "TTCG in front" in f["text"] and "GTTT behind" in f["text"], f["text"]

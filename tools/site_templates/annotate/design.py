@@ -29,6 +29,21 @@ def _has_site(s: str) -> bool:
     return any(x in s for e in _TYPE_IIS.values() for x in (e, _rc(e)))
 
 
+_CUTS = {"BbsI": (2, 6), "BsaI": (1, 5), "BsmBI": (1, 5), "SapI": (1, 4), "AarI": (4, 8), "BfuAI": (4, 8)}
+
+
+def _cut_out(s: str, enzymes: list[str]) -> tuple[int, int]:
+    """The stretch of ``s`` that the insert replaces: between the sticky ends that the enzymes
+    leave on the vector. Some bases of the promoter's end often stay in place."""
+    edges = []
+    for e in enzymes:
+        near, far = _CUTS[e]
+        site = _TYPE_IIS[e]
+        edges.append((max(0, s.find(_rc(site)) - near), min(len(s), s.rfind(site) + len(site) + near)))
+    a, b = min(x for x, _ in edges), max(y for _, y in edges)
+    return (a, b) if a < b else (0, len(s))
+
+
 def _cloning_cut(s: str) -> list[str]:
     """The enzymes that open a guide cloning site: their outermost sites lie at its two
     ends. Sites that a gene in between happens to hold are not one."""
@@ -99,8 +114,16 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             size, (lo, hi) = min(near)
             s = fr.text(lo, hi, g.location.strand)
             if cut := _cloning_cut(s):
+                x, y = _cut_out(s, cut[:2])
+                near_, far_ = _CUTS[cut[0]]
+                p, q = s.find(_rc(_TYPE_IIS[cut[0]])), s.rfind(_TYPE_IIS[cut[0]]) + len(_TYPE_IIS[cut[0]])
+                wide = fr.text(lo - 12, hi + 12, g.location.strand) if lo >= 12 and hi + 12 <= fr.n else ""
+                sticky = (wide[12 + p - far_:12 + p - near_], wide[12 + q + near_:12 + q + far_]) if wide else ()
+                lo, hi = (lo + x, lo + y) if g.location.strand != -1 else (hi - y, hi - x)
+                size = hi - lo
                 out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
-                                      f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
+                                      f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."
+                                      + (f" {cut[0]} leaves the sticky ends {sticky[0]} in front of the guide and {sticky[1]} behind it." if sticky else "")))
             elif 24 < size and not _has_site(s[-60:]) and not any(
                     fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
                     for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
@@ -202,7 +225,8 @@ def empty_sites(rec, found: list) -> list[dict]:
             s, e = bounds(f, len(rec.seq))
             out.append({"kind": "design", "tone": "found", "minor": False, "slug": "", "score": 80, "start": s, "end": e,
                         "title": f"No {m[1]} is cloned here yet",
-                        "text": f"Cut with {m[2].replace(' and ', ' or ')} to take out these {_size(f):,} bp and put your {m[1]} in their place."})
+                        "text": f"Cut with {m[2].replace(' and ', ' or ')} to take out these {_size(f):,} bp and put your {m[1]} in their place."
+                                + (" " + x[1] if (x := re.search(r"(\w+ leaves the sticky ends .*)", str(f.qualifiers.get("note", [""])[0]))) else "")})
     return out
 
 
