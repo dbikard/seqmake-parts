@@ -721,6 +721,8 @@ def page_notes(slug: str) -> dict:
     if not _NAMED:
         for name, p in json.loads((ROOT / "named_proteins.json").read_text(encoding="utf-8"))["proteins"].items():
             _NAMED.setdefault(p["part"], []).append([name, " ".join(p["changes"]), p["url"]])
+        for name, p in _NOTES["named"].items():
+            _NAMED.setdefault(p["part"], []).append([name, " ".join(p["changes"]), p["url"]])
     found["relatives"] = _NAMED.get(slug)
     return {k: [{x: y for x, y in n.items() if x != "quote"} for n in v] if k == "needs" else v for k, v in found.items() if v}
 

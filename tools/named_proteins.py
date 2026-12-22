@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 API = "https://www.fpbase.org/api/proteins/?format=json"
 MOST_CHANGES = 14
 # a name that is only a mutation of another name, or no name at all, says nothing to a reader
-PLAIN = re.compile(r"(?!.*[-_/ ][A-Z]?\d+[A-Z]?$)[A-Za-z0-9.\-]{4,}")
+PLAIN = re.compile(r"(?!.*[-_/ ][A-Z]?\d+[A-Z]?$)[A-Za-z0-9.\-]{4,}|GFP \(S65T\)")
 
 
 def changes(ours: str, theirs: str) -> list[str] | None:

@@ -219,11 +219,14 @@
         renamed.map((x) => `<tr><td>${esc(x.yours)}</td><td>${x.slug ? link(x.slug, names(x.slug, x.ours)) : esc(x.ours)}</td>${pos(x)}</tr>`));
   }
 
-  function gaps(all) {
-    $("sgap").hidden = !all.length;
+  function gaps(all, short) {
+    $("sgap").hidden = !all.length && !short.length;
+    $("shortgaps").hidden = !short.length;
+    $("shortgaps").textContent = short.length ? `${all.length ? "Shorter stretches" : "Short stretches"} without a known part: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.` : "";
     $("gaps").innerHTML = all.map((g, i) => {
       const prot = g.orf_aa > 0;
-      const what = prot ? g.into ? `An open reading frame of ${num(g.orf_aa)} codons runs from here into ${esc(g.into)}: probably a fusion protein.`
+      const what = prot ? g.runs_on ? `The reading frame of ${esc(g.into)} runs on into this stretch, for ${num(g.orf_aa)} codons: probably a fusion protein.`
+        : g.into ? `An open reading frame of ${num(g.orf_aa)} codons covers this stretch and ${esc(g.into)}: probably a fusion protein.`
         : `The longest open reading frame would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more.";
       const said = g.yours.length ? ` Your file calls it ${esc(list(g.yours))}.` : "";
       return `<div class="gap" data-i="${i}"><b>${range(g)}</b><span>${num(g.length)} bp.${said} ${what}</span>`
@@ -260,15 +263,15 @@
     const facts = p.kind.map(esc);      // then where it replicates, and what selects for it: a gene that works in one kind of cell says which
     if (p.replicates_in.length) facts.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
     for (const c of p.copies || []) {
-      const bare = (s) => s.replace(/ \(.*\)$/, "");      // the part's page gives the conditions
-      const where = bare(c.plasmid) + (c.host ? ` in ${c.host}` : "");
+      const bare = (s) => s.replace(/ \(.*\)$/, "");
+      const where = bare(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
       facts.push(`Copy number with the ${esc(bare(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>).`);
     }
     if (p.markers.length) facts.push(`Selection: ${list(p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length === 1 ? ` (${esc(list(p.selects[m]))})` : ""}`))}.`);
     $("rfacts").innerHTML = facts.join(" ");
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join("");
     $("rnotes").hidden = !r.notes.length;
-    strip(r); findings(x.findings); stories(x.stories); fileCheck(x.map_check); gaps(x.unexplained); partsTable(r.parts);
+    strip(r); findings(x.findings); stories(x.stories); fileCheck(x.map_check); gaps(x.unexplained, x.short_gaps || []); partsTable(r.parts);
     // the map draws no narrower than this: on a phone, draw it at that size and shrink it
     const view = $("view"), room = view.parentElement.clientWidth, need = 520;
     const k = room < need ? room / need : 1;

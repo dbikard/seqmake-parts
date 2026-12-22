@@ -25,6 +25,10 @@ def _rc(s: str) -> str:
     return s[::-1].translate(str.maketrans("ACGTRYKMBDHV", "TGCAYRMKVHDB"))
 
 
+def _has_site(s: str) -> bool:
+    return any(x in s for e in _TYPE_IIS.values() for x in (e, _rc(e)))
+
+
 def _cloning_cut(s: str) -> list[str]:
     """The enzymes that open a guide cloning site: their outermost sites lie at its two
     ends. Sites that a gene in between happens to hold are not one."""
@@ -97,11 +101,32 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             if cut := _cloning_cut(s):
                 out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
                                       f"{_join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
+            elif 24 < size and not _has_site(s[-60:]) and not any(
+                    fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
+                    for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
+                    if (x[1] - x[0] if g.location.strand != -1 else x[0] - x[1]) >= 0):
+                a, b = (hi - 20, hi) if g.location.strand != -1 else (lo, lo + 20)
+                out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[-20:]}",
+                                      "The 20 bases in front of the scaffold, where the guide sits."))
             elif size <= 24:
                 # U6 and T7 start on a G that often is added in front of a 20-base guide
                 add = 1 if size == 21 and s[0] == "G" else 0
                 a, b = (lo + add, hi) if g.location.strand != -1 else (lo, hi - add)
                 out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[add:]}",
+                                      f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
+    # a scaffold with other loops (MS2 stem loops) still starts as every SpCas9 scaffold does
+    for p in promoters:
+        minus = p.location.strand == -1
+        lo, hi = fr.ends(p)
+        ahead = fr.text((lo - 40) % fr.n, (lo - 40) % fr.n + 40, -1) if minus else fr.text(hi, hi + 40, 1)
+        m = re.match(r"([ACGT]{19,22}?)GTTT[ACGT]{1,2}GAGCTA", ahead)
+        if m and re.match(r"[hm]U6|7SK|H1_|U6|AtU6|dU6|zebrafish_U6|T7|PT7|J23119", slug_of(p)) and not _has_site(m[1]):
+            size = len(m[1])
+            a, b = (lo - size, lo) if minus else (hi, hi + size)
+            add = 1 if size == 21 and m[1][0] == "G" else 0
+            a, b = (a, b - add) if minus else (a + add, b)
+            if not any(fr.ends(x) == (a % fr.n, (b - 1) % fr.n + 1) or str(x.qualifiers["label"][0]).endswith(m[1][add:]) for x in out):
+                out.append(fr.feature(a, b, p.location.strand, "misc_RNA", f"guide: {m[1][add:]}",
                                       f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
     repeats = [f for f in whole if re.search(r"_repeat|direct_repeat", slug_of(f)) and "inverted" not in slug_of(f)
                and cards.get(slug_of(f), {}).get("bp", 99) <= 50]
@@ -214,7 +239,9 @@ def kind(rec, cards: dict) -> list[str]:
     if len(ltr) >= 2 and psi:
         sin = any("SIN" in slug_of(f) for f in ltr)
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
-    elif len(by(r"^(MSCV|MoMLV|MoMuLV).*LTR")) >= 2 and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
+    # the first LTR of many retroviral vectors is cut short or a hybrid
+    elif len({fr.ends(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 300}) >= 2 \
+            and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
         out.append("A retroviral transfer vector.")
     if by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
         out.append("A lentiviral packaging plasmid: it makes HIV-1 Gag and Pol.")
@@ -239,12 +266,40 @@ def kind(rec, cards: dict) -> list[str]:
     for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
+    if not out and (told := _golden_gate_part(fr, whole)):
+        out.append(told)
     if not out and (name := _expresses(rec, whole, cards)):
         out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
     return out
 
 
-_POL3 = re.compile(r"[hm]?U6|7SK|H1_|minP|mCMV|beta-globin_minimal|minimal")
+# the overhangs of the MoClo and yeast toolkit standards
+_OVERHANGS = {"GGAG", "TGAC", "TCCC", "TACT", "CCAT", "AATG", "AGCC", "TTCG", "GCTT", "GGTA", "CGCT",
+              "CCCT", "AACG", "TATG", "ATCC", "GCTG", "TACA", "GAGT", "CCGA"}
+
+
+def _golden_gate_part(fr, whole: list) -> str:
+    """Two sites of one enzyme in the whole plasmid that face each other, cut out a stretch
+    without the origin and leave two different overhangs of a cloning standard."""
+    if not fr.circular:
+        return ""
+    ring = fr.seq + fr.seq[:40]
+    ori = [fr.ends(f)[0] for f in whole if f.type == "rep_origin"]
+    for name, site, skip in (("BsaI", "GGTCTC", 1), ("BsmBI", "CGTCTC", 1), ("BbsI", "GAAGAC", 2)):
+        fwd = [m.start() for m in re.finditer(site, ring) if m.start() < fr.n]
+        rev = [m.start() for m in re.finditer(_rc(site), ring) if m.start() < fr.n]
+        if len(fwd) != 1 or len(rev) != 1:
+            continue
+        a = fwd[0] + 6 + skip               # the first base of the left overhang
+        b = rev[0] - skip - 4               # the first base of the right one
+        size = (b - a) % fr.n
+        left, right = fr.text(a, a + 4, 1), fr.text(b, b + 4, 1)
+        if 10 <= size <= 6000 and left != right and {left, right} <= _OVERHANGS and ori and not any((o - a) % fr.n < size for o in ori):
+            return f"A Golden Gate part: {name} cuts out {size + 4:,} bp with the overhangs {left} and {right}."
+    return ""
+
+
+_POL3 = re.compile(r"^[hm]?U6|7SK|^H1_|^minP|^mCMV|minimal")
 
 
 def _expresses(rec, whole: list, cards: dict) -> str:
@@ -255,7 +310,7 @@ def _expresses(rec, whole: list, cards: dict) -> str:
     kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
     for p in whole:
         c = cards.get(slug_of(p), {})
-        if kind_of(p) != "promoter" or "mammalian" not in c.get("hosts", []) or _POL3.match(slug_of(p)):
+        if kind_of(p) != "promoter" or "mammalian" not in c.get("hosts", []) or _POL3.search(slug_of(p)):
             continue
         strand, (s, e) = p.location.strand, bounds(p, n)
 

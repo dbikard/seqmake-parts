@@ -744,3 +744,82 @@ def test_a_scrap_with_a_change_is_not_drawn(page):
     assert scrap[6] == "A"
     r = _annotate(page, _filler(300, 131) + scrap[:6] + "T" + scrap[7:] + _filler(300, 132))
     assert not any(p["slug"].startswith("TRE3G") for p in r["parts"])
+
+
+@engine
+def test_a_relative_that_lost_its_first_codons_still_gets_its_name(page):
+    gene = _coded(_changed("GFP", "A65G", "L68V"))
+    r = _annotate(page, _filler(300, 141) + "ATGCGTATGCGT" + gene[6:] + _filler(300, 142))
+    assert any(f["title"].startswith("GFPmut3,") for f in r["insights"]["findings"])
+    assert not any("GFP with introns" in f["label"] or f["label"].startswith("YFP") for f in r["molecule"]["features"])
+
+
+@engine
+def test_a_fusion_keeps_the_full_names_of_its_parts(page):
+    r = _annotate(page, _filler(300, 143) + _coded(_changed("ChR2_H134R"))[:-3] + _coded(_changed("YFP")) + _filler(300, 144))
+    assert any(f["label"].startswith("ChR2(H134R)-") for f in r["molecule"]["features"])
+
+
+@engine
+def test_the_weak_kanamycin_gene_is_told(page):
+    r = _annotate(page, _filler(300, 145) + _part("Pneo") + _coded(_changed("kanR_Tn5", "E182D")) + _filler(300, 146))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
+    assert "less resistant" in f["text"] and not f["minor"] and f["url"].endswith("/2159150/")
+
+
+@engine
+def test_a_known_gfp_with_the_common_q80r_keeps_its_name(page):
+    named = json.loads((ROOT / "named_proteins.json").read_text())["proteins"]["GFP (S65T)"]
+    q = _changed(named["part"], *named["changes"]).replace("HMKQHDFF", "HMKRHDFF")
+    r = _annotate(page, _filler(300, 151) + _coded(q) + _filler(300, 152))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert f["title"].startswith("GFP (S65T),") and "but for Q80R" in f["text"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_frame_does_not_start_inside_a_promoter(page, flip):
+    from Bio.Seq import Seq
+    cag = _part("CAG_promoter")
+    k = len(cag) - 60                       # an ATG in the promoter's intron, open into the gene behind it
+    cag = cag[:k] + "ATG" + cag[k + 3:]
+    tail = cag[k:].replace("TAG", "TCG").replace("TGA", "TCA").replace("TAA", "TCA")
+    gap = "GCC" * 4 + "G" * (-len(tail) % 3) + "GCCACC"
+    seq = _filler(300, 161) + cag[:k] + tail + gap + _coded("M" + "PKKKRKVGS" * 5 + _changed("iRFP713")) + _filler(300, 162)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    for turn in (0, 900, 2500):
+        s = seq[turn:] + seq[:turn]
+        r = _annotate(page, s)
+        for f in r["molecule"]["features"]:
+            if f["type"] == "CDS" and "iRFP713" in f["label"]:
+                x = Seq((s + s)[f["start"]:f["end"] if f["end"] > f["start"] else f["end"] + len(s)])
+                x = x if f["strand"] > 0 else x.reverse_complement()
+                assert str(x.translate()).startswith(("MPKKKRKV", "PKKKRKV", _changed("iRFP713")[:8])), (turn, f["label"])
+
+
+@engine
+def test_eight_histidines_are_called_that(page):
+    r = _annotate(page, _filler(300, 163) + "ATG" + "CATCAC" * 4 + _coded(_changed("EGFP")) + _filler(300, 164))
+    assert [p["label"] for p in r["parts"] if p["slug"] == "6xHis"] == ["8xHis"]
+
+
+@engine
+def test_short_stretches_are_not_hidden(page):
+    r = _annotate(page, _part("pUC_ori") + _filler(200, 165) + _part("CMV") + _coded(_changed("EGFP")) + _filler(150, 166))
+    assert [round(g["length"], -1) for g in r["insights"]["short_gaps"]] == [200, 150]
+
+
+@engine
+@pytest.mark.parametrize("turn", [0, 215, 330])
+def test_a_golden_gate_part_is_called_that(page, turn):
+    seq = _part("pUC_ori") + _filler(150, 167).replace("GGTCTC", "GGTCTA") + "GGTCTCAAATG" + "GCT" * 60 + "GCTTAGAGACC" + _filler(300, 170)
+    n = len(_part("pUC_ori"))
+    s = seq[n + turn:] + seq[:n + turn]
+    assert _annotate(page, s)["insights"]["profile"]["kind"] == ["A Golden Gate part: BsaI cuts out 188 bp with the overhangs AATG and GCTT."]
+
+
+@engine
+def test_cas9_dead_by_its_other_mutation_is_dcas9(page):
+    r = _annotate(page, _filler(300, 171) + _coded(_changed("nCas9_D10A", "N863A")) + _filler(300, 172))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert f["title"].startswith("dCas9 (D10A, N863A),") and f["source"] == "Addgene 61425"
