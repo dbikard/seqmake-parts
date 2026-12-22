@@ -164,6 +164,7 @@ SO_EXPLICIT: dict[str, str] = {
     "SO:0000243": "internal_ribosome_entry_site",
     "SO:0002047": "transcription_pause_site",
     "SO:0000436": "ARS",
+    "SO:0000577": "centromere",           # OLS4, 2026-12-22
     "SO:0000848": "LTR_component",
     "SO:0000422": "U5_LTR_region",
     "SO:0000423": "R_LTR_region",

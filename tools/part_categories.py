@@ -55,6 +55,7 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0002047": "terminator",          # transcription_pause_site
     "SO:0000296": "origin",              # origin_of_replication
     "SO:0000436": "origin",              # ARS
+    "SO:0000577": "origin",              # centromere (keeps a yeast plasmid, with an ARS)
     "SO:0000724": "origin",              # oriT
     "SO:0000942": "recombination",       # attP_site
     "SO:0000943": "recombination",       # attB_site
@@ -106,6 +107,7 @@ SO_CHIP: dict[str, str] = {
     "SO:0000551": "polyA signal",
     "SO:0002047": "Pause site",
     "SO:0000436": "ARS",
+    "SO:0000577": "Centromere",
     "SO:0000724": "oriT",
     "SO:0000286": "LTR", "SO:0000425": "LTR", "SO:0000426": "LTR", "SO:0000848": "LTR part",
     "SO:0000715": "Packaging signal",
