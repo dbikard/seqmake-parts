@@ -241,7 +241,7 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             got = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*")
             if "*" not in got and not span and 0 <= len(q) - len(got) <= 15 and _plain(raw) == c.get("name", slug) and _cut_tail(rec, f, got, q, n, cards):
                 continue
-            if "*" not in got and not span and len(got) >= 50 and 4 <= len(q) - len(got) <= 0.2 * len(q) and _plain(raw) == c.get("name", slug):
+            if "*" not in got and not span and len(got) >= 50 and 0.05 * len(q) <= len(q) - len(got) <= 0.2 * len(q) and _plain(raw) == c.get("name", slug):
                 off, d = min((sum(x != y for x, y in zip(got[1:], q[d + 1:])), d) for d in range(len(q) - len(got) + 1))
                 if off <= 0.05 * len(got):          # drawn as the whole protein, though an end is missing
                     f.type = "misc_feature"
