@@ -42,11 +42,14 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
 
 ## Add a missing part
 
-1. Look for it first: `grep -il "<name>" parts/*/*.json`. It may be there under another name.
+1. Look for it first: `grep -il "<name>" parts/*/*.json`. It may be there under another name, and its
+   parent or a sibling may be there: search the family name too (`BFP` for mTagBFP2).
 2. Find the deposit its bases come from (GenBank, UniProt), then
-   `python tools/new_part.py --help`; `--from ACCESSION:start..end` takes the bases from the deposit
-   and records the source.
-3. Say in one or two sentences what it is, with a reference. [`AUTHORING.md`](AUTHORING.md) has the
+   `python tools/new_part.py --help`; `--from` takes the bases from the deposit and records the source:
+   `ACCESSION:start..end` for DNA, `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein (a coding part
+   is stored as its protein). If it is nearly identical to a part we have, add `--variant-of <that part>`.
+3. Say in one or two sentences what it is, with a reference; nothing more is required. If several forms
+   circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
    rules on names, variants and overlaps; read "The model" before you choose the ends.
 4. Then steps 5 and 6 above.
 

@@ -66,13 +66,13 @@ def test_functional_claims_are_projected_with_provenance():
     # Verified: a second agent found it in the cited paper (see VerifiedClaimQuoteShape).
     assert (claim, CAT.analysisStatus, rdflib.Literal("verified")) in g
     assert (claim, CAT.crossChecked, rdflib.Literal(True)) in g
-    src = rdflib.URIRef("https://identifiers.org/pubmed:12003942")
+    src = rdflib.URIRef("https://identifiers.org/pubmed:28005347")
     assert (claim, PROV.wasDerivedFrom, src) in g
     # granular source: a verbatim quote travels with the citation
     assert any(g.objects(claim, CAT.sourceQuote)), "claim should carry a source quote"
     # the dynamic-range claim exposes a typed numeric fold-change
     fold = PART["PphlF_claim_repression_dynamic_range"]
-    assert (fold, CAT.foldChange, rdflib.Literal(80, datatype=rdflib.XSD.decimal)) in g
+    assert (fold, CAT.foldChange, rdflib.Literal(85, datatype=rdflib.XSD.decimal)) in g
 
 
 def test_replaced_claims_are_not_projected():

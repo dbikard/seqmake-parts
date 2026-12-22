@@ -49,13 +49,16 @@ _RC = str.maketrans("ACGTNacgtn", "TGCANtgcan")
 
 def parse_from(spec: str) -> tuple[str, str, int | None, int | None, int]:
     """``J01749:2352..2447:-`` -> ("nuccore", "J01749", 2352, 2447, -1);
-    ``UniProt:P0A9F3`` -> ("uniprot", "P0A9F3", None, None, 1)."""
+    ``UniProt:P0A9F3`` -> ("uniprot", "P0A9F3", None, None, 1);
+    ``NCBI:AAA24053.1`` (an NCBI protein) -> ("protein", "AAA24053.1", None, None, 1)."""
     spec = spec.strip()
     if spec.lower().startswith("uniprot:"):
         return "uniprot", spec.split(":", 1)[1], None, None, 1
+    if spec.lower().startswith("ncbi:"):
+        return "protein", spec.split(":", 1)[1], None, None, 1
     m = _SPAN.match(spec)
     if not m:
-        raise ValueError(f"--from wants ACC:start..end[:-] or UniProt:ACC, got {spec!r}")
+        raise ValueError(f"--from wants ACC:start..end[:-], UniProt:ACC or NCBI:PROTEIN_ACC, got {spec!r}")
     return ("nuccore", m["acc"], int(m["s"]), int(m["e"]), -1 if m["strand"] == "-" else 1)
 
 
@@ -70,7 +73,7 @@ def slice_record(record: str, start: int, end: int, strand: int) -> str:
 
 def source_text(acc: str, start: int | None, end: int | None, strand: int, n: int) -> str:
     if start is None:
-        return f"UniProt {acc}, the whole {n} aa sequence."
+        return f"{acc if acc.startswith('NCBI') else 'UniProt ' + acc}, the whole {n} aa sequence."
     rc = ", reverse complement" if strand == -1 else ""
     return (f"GenBank {acc}, bases {start}-{end}{rc}, {n} bp, fetched from the record by "
             f"tools/new_part.py --from. FILL IN: what this span is and why these ends.")
@@ -185,7 +188,7 @@ def main() -> None:
     g.add_argument("--sequence-file", help="read the sequence from this file")
     g.add_argument("--from", dest="from_", metavar="ACC:START..END[:-]",
                    help="fetch the bases from a GenBank record (1-based, inclusive; :- reverse "
-                        "complement), or UniProt:ACC for a whole protein")
+                        "complement), UniProt:ACC or NCBI:PROTEIN_ACC for a whole protein")
     ap.add_argument("--pmid", action="append", default=[],
                     help="add a reference built from this PubMed record (repeatable)")
     ap.add_argument("--status", choices=["candidate", "validated"], default="candidate")
@@ -193,6 +196,8 @@ def main() -> None:
     ap.add_argument("--note", default="")
     ap.add_argument("--source-accession", default="",
                     help="UniProt:Pxxxxx / NCBI:... for a coding part")
+    ap.add_argument("--variant-of", action="append", default=[],
+                    help="the catalog part this one is a variant of (repeatable)")
     ap.add_argument("--regulated-by", action="append", default=[])
     ap.add_argument("--collection", action="append", default=[])
     ap.add_argument("--host", action="append", default=[],
@@ -221,9 +226,11 @@ def main() -> None:
         if not record:
             sys.exit(f"could not fetch {acc}")
         seq = record if start is None else slice_record(record, start, end, strand)
-        source = source_text(acc, start, end, strand, len(seq))
+        source = source_text(("NCBI protein " if kind == "protein" else "") + acc, start, end, strand, len(seq))
         if kind == "uniprot" and not args.source_accession:
             args.source_accession = f"UniProt:{acc}"
+        if kind == "protein" and not args.source_accession:
+            args.source_accession = f"NCBI:{acc}"
     else:
         seq = (Path(args.sequence_file).read_text(encoding="utf-8")
                if args.sequence_file else args.sequence)
@@ -234,6 +241,8 @@ def main() -> None:
         collections=args.collection, typing=typing, hosts=args.host)
     if source:
         data["provenance"]["sequence_source"] = source
+    if args.variant_of:
+        data["features"][0]["qualifiers"]["variant_of"] = args.variant_of
     if args.pmid:
         data["references"] = fetch_references(args.pmid)
     if data["molecule_type"] == "protein" and not args.source_accession:
