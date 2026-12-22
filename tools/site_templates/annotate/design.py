@@ -321,9 +321,9 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append(told)
     if not out and (told := _golden_gate_part(fr, whole)):
         out.append(told)
-    if not any(x.startswith("A ") and not re.search("CRISPR|editor", x) for x in out) and (name := _expresses(rec, whole, cards)):
+    if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and (name := _expresses(rec, whole, cards)):
         out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
-    if not any(x.startswith("A ") and not re.search("CRISPR|editor", x) for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
+    if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
             and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
         out.append(f"A plasmid for expression in yeast, from the {name}.")
     if not out and (name := _expresses_in_coli(rec, whole, cards)):

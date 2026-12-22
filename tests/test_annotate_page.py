@@ -908,7 +908,7 @@ def test_a_protein_with_another_inserted_in_it_is_found_in_two_parts(page, flip)
     seq = str(Seq(seq).reverse_complement()) if flip else seq
     r = _annotate(page, seq)
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "split")
-    assert f["title"] == f"EGFP is here in two parts, {3 * len(insert)} bp apart" and "inserted in the protein" in f["text"]
+    assert f["title"] == f"EGFP is here in two parts, {3 * len(insert)} bp apart" and "read in the same protein" in f["text"]
     assert not any("not on this plasmid" in f["text"] for f in r["insights"]["findings"])
 
 
@@ -1171,3 +1171,33 @@ def test_an_insertion_sequence_is_told(page):
     seq = json.loads(next((ROOT / "parts").glob("*/IS10R.json")).read_text())["sequence"].upper()
     told = [f for f in _annotate(page, _filler(300, 451) + seq + _filler(300, 452))["insights"]["findings"] if f["slug"] == "IS10R"]
     assert [(f["minor"], f["tone"]) for f in told] == [(False, "found")] and "IS10" in told[0]["title"]
+
+
+@engine
+def test_the_chromophore_decides_between_gfp_and_cfp(page):
+    labels = [f["label"] for f in _annotate(page, _filler(300, 461) + _coded(_changed("CFP", "W67Y", "Q81R", "F100S", "I147N", "L232H")) + _filler(300, 462))["molecule"]["features"]]
+    assert not any(x.startswith("CFP") for x in labels) and any("GFP" in x for x in labels), labels
+
+
+@engine
+def test_the_partner_of_a_fusion_is_no_change_of_the_protein(page):
+    q = _changed("mScarlet-I", "K163H").rstrip("*")
+    r = _annotate(page, _filler(300, 471) + _coded(q[:-6] + "ACLPDQLTEEQIAEFKEAFS" + "GSDTWWNPQRSTVHIKLACDE" * 6) + _filler(300, 472))
+    assert not any("M227A" in f["text"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_modified_cas9_is_still_told_to_be_a_nickase(page):
+    q = _changed("cas9", "D10A").rstrip("*")
+    q = q[:1100] + "GSGSGSWWNPQRSTVHIKLACDEGS" + q[1130:]
+    labels = [f["label"] for f in _annotate(page, _filler(300, 481) + _coded(q) + _filler(300, 482))["molecule"]["features"]]
+    assert any(x.startswith("nCas9") for x in labels), labels
+
+
+@engine
+def test_a_resistance_gene_without_a_start_codon_selects_nothing(page):
+    gene = _coded(_changed("PuroR"))
+    r = lambda x: _annotate(page, _filler(300, 491) + x + _filler(300, 492))["insights"]
+    good, bad = r(gene), r("TAAGGTGGC" + gene[3:])
+    assert good["profile"]["markers"] and not bad["profile"]["markers"]
+    assert any("no start codon" in f["title"] for f in bad["findings"]) and not any("no start codon" in f["title"] for f in good["findings"])
