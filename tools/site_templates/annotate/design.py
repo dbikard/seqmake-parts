@@ -438,6 +438,8 @@ def _crispr(whole: list, found) -> str:
                                ("a spacer between CRISPR repeats", any(x.startswith("spacer: ") for x in labels)),
                                ("an empty cloning site for a guide RNA", any(x.startswith("guide cloning") for x in labels)),
                                ("an empty cloning site for a spacer", any(x.startswith("spacer cloning") for x in labels))) if is_it]
+    if not here and names and any(re.search("sgRNA_scaffold", slug_of(f)) for f in whole):
+        here = ["a guide RNA scaffold"]
     if not here:
         return ""
     return f"A CRISPR plasmid: it carries {', '.join(names + here[:-1]) + ' and ' + here[-1] if names or here[:-1] else here[-1]}."
