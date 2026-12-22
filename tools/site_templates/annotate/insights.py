@@ -2421,6 +2421,36 @@ def trc_not_tac(rec, cards: dict, seqs: dict) -> None:
         rename(rec, f, cards["Ptrc"].get("name", "Ptrc"))
 
 
+def exact_sibling(rec, cards: dict, seqs: dict) -> None:
+    """A protein drawn as one part with changes that is another part to the last residue is
+    that other part: human ubiquitin is not a yeast one with three changes."""
+    n = len(rec.seq)
+    exact = {}
+    for s, (_, q) in seqs.items():
+        q = (q or "").rstrip("*")
+        if len(q) >= 60 and cards.get(s, {}).get("coding"):
+            exact.setdefault(q, s)
+            exact.setdefault(q.removeprefix("M"), s)
+    for f in list(rec.features):
+        c, slug = cards.get(slug_of(f), {}), slug_of(f)
+        raw = str((f.qualifiers.get("label") or [""])[0])
+        if not c.get("coding") or not re.search(r" \[[^\]]+\](_\d+)?$", raw) or f.location is None or f.location.strand not in (1, -1) or _size(f) % 3 or is_piece_of_part(f, cards):
+            continue
+        read = str(f.extract(rec.seq).translate()).rstrip("*")
+        other = exact.get(read) or exact.get(read[1:])      # inside a fusion the first Met is often another residue
+        if not other or other == slug:
+            continue
+        rec.features = [g for g in rec.features if g is f or slug_of(g) or raw not in map(str, g.qualifiers.get("parent", []))]
+        name = cards[other].get("name", other)
+        f.qualifiers["db_xref"] = [PART_IRI + other]
+        for k in ("note", "synonym", "citation"):
+            f.qualifiers.pop(k, None)
+        _is_whole(f)
+        _rename_in_fusion(rec, f, raw, name)
+        _rename_in_fusion(rec, f, c.get("name", slug), name)
+        rename(rec, f, name)
+
+
 def _free_children(rec, raw: str) -> None:
     """Sub-features that are parts themselves stay on the map without their parent; the rest go with it."""
     kids = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", []))]
@@ -2515,6 +2545,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     cut_tails(rec, seqs or {})
     drop_inner_relatives(rec, cards)
     halves_of_b0015(rec, cards, seqs or {})
+    exact_sibling(rec, cards, seqs or {})
     trc_not_tac(rec, cards, seqs or {})
     full_names(rec, cards)
     true_starts(rec, cards)

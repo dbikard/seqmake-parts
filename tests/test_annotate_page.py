@@ -1344,3 +1344,12 @@ def test_the_back_of_a_gene_is_no_fusion_partner(page):
 def test_a_staphylococcal_origin_beside_an_e_coli_one_makes_a_shuttle_vector(page):
     p = _annotate(page, _filler(300, 851) + _part("pT181_dso") + _filler(500, 852) + _part("pUC_ori") + _filler(300, 853))["insights"]["profile"]
     assert p["shuttle"] and "Staphylococcus aureus" in p["replicates_in"]
+
+
+@engine
+def test_a_protein_that_is_exactly_another_part_takes_its_name(page):
+    for slug in ("ubiquitin", "yeast_ubiquitin", "plant_ubiquitin"):
+        r = _annotate(page, _filler(300, 861) + _coded(_changed(slug)) + _filler(300, 862))
+        told = [(f["label"], f["qualifiers"]["db_xref"][0].rsplit("/", 1)[1]) for f in r["molecule"]["features"] if "ubiquitin" in f["label"]]
+        assert [s for _, s in told] == [slug] and "[" not in told[0][0], told
+        assert not any("ubiquitin" in f["slug"] for f in r["insights"]["findings"])
