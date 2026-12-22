@@ -361,6 +361,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         k = int(count.group(1)) if count else len(tokens)
         text = (f"Your copy carries {_join(tokens)}." if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions.")
+        if count and not residues and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
+            text += f" It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}."
         if count and c.get("coding") and (told := _all_changes(f, rec, (seqs or {}).get(slug))):
             text = f"Your copy carries {_join(paper_numbers(told, c) or told)}."
             # all of them side by side at one end: a gene that ends, or starts, in other sequence
@@ -1516,6 +1518,30 @@ def true_starts(rec, cards: dict) -> None:
         f.qualifiers["label"] = [new]
 
 
+def fill_fusions(rec, cards: dict) -> None:
+    """A fusion's name leaves a protein that is here in another form as a number of residues
+    ("[1374 aa]"): when one protein drawn inside fills that place, its name goes there."""
+    for f in [f for f in rec.features if f.qualifiers.get("label") and re.search(r"\[\d+ aa\]", str(f.qualifiers["label"][0]))]:
+        raw = str(f.qualifiers["label"][0])
+        room = [m for m in re.finditer(r"(?<![^-])\[(\d+) aa\](?![^-])", raw) if int(m[1]) >= 100]
+        inside = [g for g in rec.features if g is not f and _size(g) < _size(f) and g.location.strand == f.location.strand
+                  and _overlap(f, g) == _size(g) and cards.get(slug_of(g), {}).get("coding")]
+        fits = []
+        for m in room:
+            for g in inside:
+                name = re.sub(r" (\[[^\]]*\]|\(\d+-\d+\))$", "", re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])))
+                if 0.9 * int(m[1]) <= _size(g) / 3 <= int(m[1]) and name not in raw:
+                    fits.append((m, name))
+        if len(fits) != 1:
+            continue
+        m, name = fits[0]
+        new = raw[:m.start()] + name + raw[m.end():]
+        for g in rec.features:
+            if raw in map(str, g.qualifiers.get("parent", [])):
+                g.qualifiers["parent"] = [new if x == raw else x for x in map(str, g.qualifiers["parent"])]
+        f.qualifiers["label"] = [new]
+
+
 def eight_histidines(rec) -> None:
     """A run of histidines is called by its length."""
     from Bio.SeqFeature import SimpleLocation
@@ -2340,6 +2366,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     drop_inner_relatives(rec, cards)
     full_names(rec, cards)
     true_starts(rec, cards)
+    fill_fusions(rec, cards)
     eight_histidines(rec)
     for f in rec.features:              # "...(4 dropped)..." reads as if something were lost
         for k in ("label", "parent"):

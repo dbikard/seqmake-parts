@@ -322,10 +322,14 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     if not out and (told := _golden_gate_part(fr, whole)):
         out.append(told)
     if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and (name := _expresses(rec, whole, cards)):
-        out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
+        tet = name.startswith("CMV") and any(re.match(r"CMV", slug_of(f)) and not re.match(r"CMV_enh", slug_of(f)) and any(
+            (g := fr.between(f, o)) and g[1] - g[0] <= 60 for o in whole if slug_of(o) in ("tetO2", "tetO")) for f in whole)
+        out.append(f"A plasmid for expression in mammalian cells, from the {name}{' with Tet operators behind it' if tet else ''}.")
     if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
             and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
         out.append(f"A plasmid for expression in yeast, from the {name}.")
+    if not out and (name := _expresses(rec, whole, cards, "insect")):
+        out.append(f"A plasmid for expression in insect cells, from the {name}.")
     if not out and (name := _expresses_in_coli(rec, whole, cards)):
         out.append(f"A plasmid for expression in E. coli, from the {name}.")
     return out
@@ -403,7 +407,9 @@ def _crispr(whole: list, found) -> str:
                                if _NUCLEASE.match(slug_of(f)) and not re.search("scaffold|repeat", slug_of(f))))
     names = ["SpCas9" if x == "cas9" else x for x in names]
     labels = [str(f.qualifiers["label"][0]) for f in found]
-    here = [w for w, is_it in (("a guide RNA", any(x.startswith(("guide: ", "guide within")) for x in labels)),
+    n = sum(x.startswith(("guide: ", "guide within")) for x in labels)
+    count = {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
+    here = [w for w, is_it in ((count, n),
                                ("a spacer between CRISPR repeats", any(x.startswith("spacer: ") for x in labels)),
                                ("an empty cloning site for a guide RNA", any(x.startswith("guide cloning") for x in labels)),
                                ("an empty cloning site for a spacer", any(x.startswith("spacer cloning") for x in labels))) if is_it]
@@ -447,6 +453,8 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
     kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
     for p in whole:
         c = cards.get(slug_of(p), {})
+        if slug_of(p).startswith("3xP3"):     # it lights up the eyes of transgenic insects: a marker, whatever is behind it
+            continue
         if kind_of(p) != "promoter" or not {host, "s_cerevisiae" if host == "yeast" else host} & set(c.get("hosts", [])) or _POL3.search(slug_of(p)):
             continue
         strand, (s, e) = p.location.strand, bounds(p, n)

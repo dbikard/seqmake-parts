@@ -1225,3 +1225,25 @@ def test_a_gfp_in_two_exons_is_named_for_the_relative_that_fits_both(page):
     split = [f for f in r["insights"]["findings"] if f["kind"] == "split"]
     assert [f["slug"] for f in split] == ["EGFP"] and "carries" not in split[0]["text"]
     assert not any(x["label"].startswith("CFP") for x in r["molecule"]["features"])
+
+
+@engine
+def test_the_kind_line_counts_guides_and_names_tet_operators(page):
+    guide = lambda seed: _part("hU6") + _filler(20, seed).replace("TTTT", "ACGA") + _part("sgRNA_scaffold") + "TTTTTT" + _filler(200, seed + 1)
+    kind = lambda s: " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
+    assert "a guide RNA" in kind(_filler(300, 701) + guide(702)) and "two guide RNAs" in kind(_filler(300, 701) + guide(702) + guide(712))
+    cds, end = "GCCACC" + _coded(_changed("EGFP")), _filler(20, 703) + _part("bGH_polyA")
+    ops = _part("tetO2") + "GA" + _part("tetO2")
+    assert "from the CMV promoter." in kind(_filler(300, 704) + _part("CMV") + _filler(20, 705) + cds + end)
+    assert "with Tet operators behind it" in kind(_filler(300, 704) + _part("CMV") + "G" + ops + _filler(20, 705) + cds + end)
+
+
+@engine
+def test_a_changed_protein_in_a_fusion_is_named_there(page):
+    cas = list(_changed("nCas9_D10A"))
+    for i in range(300, 330, 2):
+        cas[i] = "A" if cas[i] != "A" else "S"
+    prot = _changed("TadA-8e") + "SGGSSGGSSGSETPGTSESATPESSGGSSGGS" + "".join(cas)[1:] + "GGSG" + "PKKKRKV"
+    r = _annotate(page, _filler(300, 721) + _coded(prot) + _filler(300, 722))
+    names = [f["label"] for f in r["molecule"]["features"] if "TadA-8e" in f["label"]]
+    assert any("nCas9 D10A" in x for x in names) and not any(re.search(r"\[1\d{3} aa\]", x) for x in names), names
