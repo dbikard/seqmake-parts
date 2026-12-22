@@ -1247,3 +1247,11 @@ def test_a_changed_protein_in_a_fusion_is_named_there(page):
     r = _annotate(page, _filler(300, 721) + _coded(prot) + _filler(300, 722))
     names = [f["label"] for f in r["molecule"]["features"] if "TadA-8e" in f["label"]]
     assert any("nCas9 D10A" in x for x in names) and not any(re.search(r"\[1\d{3} aa\]", x) for x in names), names
+
+
+@engine
+def test_the_first_half_of_b0015_is_rrnb_t1(page):
+    b = _part("B0015_terminator")
+    names = lambda s: {f["label"] for f in _annotate(page, _filler(300, 741) + s + _filler(300, 742))["molecule"]["features"]}
+    assert "rrnBT1 (1-47)" in names(b[:55]) and not any(x.startswith("B0015") for x in names(b[:55]))
+    assert "B0015 terminator" in names(b)

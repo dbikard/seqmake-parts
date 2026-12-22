@@ -2304,6 +2304,32 @@ def near_elements(rec, cards: dict, seqs: dict) -> None:
             rec.features.remove(f)
 
 
+def halves_of_b0015(rec, cards: dict, seqs: dict) -> None:
+    """B0015 is made of two older terminators, rrnB T1 and T7Te. A piece that is mostly one of
+    them is that terminator: most vectors have it from elsewhere."""
+    whole = (seqs.get("B0015_terminator") or ("",))[0].partition("|")[0].upper()
+    n = len(rec.seq)
+    for f in top_parts(rec) if whole else ():
+        raw = str(f.qualifiers["label"][0])
+        span = piece_range(raw)
+        if slug_of(f) != "B0015_terminator" or not span or _size(f) != span[1] - span[0] + 1 or len(f.location.parts) > 1:
+            continue
+        for slug in ("rrnBT1", "T7Te"):
+            s = (seqs.get(slug) or ("",))[0].partition("|")[0].upper()
+            at = whole.find(s) if s and slug in cards else -1
+            lo, hi = max(span[0], at + 1), min(span[1], at + len(s))
+            if at < 0 or hi - lo + 1 < 0.8 * _size(f) or hi - lo + 1 < 20:
+                continue
+            a, b = lo - span[0], span[1] - hi
+            start = bounds(f, n)[0] - 1 + (a if f.location.strand == 1 else b)
+            _set_span(f, start, start + hi - lo + 1, n)
+            x, y = lo - at, hi - at
+            name = cards[slug].get("name", slug)
+            f.qualifiers["db_xref"] = [PART_IRI + slug]
+            rename(rec, f, name if (x, y) == (1, len(s)) else f"{name} ({x}-{y})")
+            break
+
+
 def drop_inner_relatives(rec, cards: dict) -> None:
     """A protein with changes inside a larger catalog protein that is here unchanged is that
     protein's own domain: the calmodulin of GCaMP is told by GCaMP."""
@@ -2364,6 +2390,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     named = true_names(rec, cards, seqs or {})
     cut_tails(rec, seqs or {})
     drop_inner_relatives(rec, cards)
+    halves_of_b0015(rec, cards, seqs or {})
     full_names(rec, cards)
     true_starts(rec, cards)
     fill_fusions(rec, cards)
