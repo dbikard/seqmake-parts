@@ -334,6 +334,9 @@
           "@id": "part:HK022_attP"
         },
         {
+          "@id": "part:L5_attP"
+        },
+        {
           "@id": "part:TP901-1_attB"
         },
         {
@@ -7245,6 +7248,99 @@
       ]
     },
     {
+      "@id": "part:AsCas12a_direct_repeat",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:AsCas12a_direct_repeat_claim_array_processing"
+      },
+      "cat:host": "any",
+      "cat:slug": "AsCas12a_direct_repeat",
+      "cat:sourceAccession": "GenBank:AWUR01000016",
+      "dcterms:description": "Constant part of the guide RNA for the nuclease AsCas12a (AsCpf1): a hairpin, followed directly by the spacer that matches your target. With one copy before each spacer, Cas12a itself cuts a long transcript into separate guides. The FnCas12a repeat differs by a single base.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:26422227"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:27918548"
+        }
+      ],
+      "dcterms:title": "AsCas12a direct repeat",
+      "rdfs:label": "AsCas12a direct repeat",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AWUR01000016"
+      },
+      "sbol:displayId": "AsCas12a_direct_repeat",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:AsCas12a_direct_repeat_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "AsCpf1 direct repeat",
+        "AsCas12a DR",
+        "AsCpf1 DR",
+        "AsCas12a crRNA repeat"
+      ]
+    },
+    {
+      "@id": "part:AsCas12a_direct_repeat_claim_array_processing",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"enzyme\": \"AsCas12a\", \"substrate\": \"crRNA array\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We confirmed that Cpf1 alone is sufficient for array processing using an artificial CRISPR pre-crRNA array consisting of four spacers separated by direct repeats (DRs) from the CRISPR locus of Francisella novicida (FnCpf1) and two Cpf1 orthologs with activity in mammalian cells, Acidaminococcus Cpf1 (AsCpf1) and Lachnospiraceae Cpf1 (LbCpf1)",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "why one transcript can carry several guides",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:27918548"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:27918548"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:AsCas12a_direct_repeat_claim_array_processing_provenance"
+      },
+      "rdfs:label": "Cas12a alone processes an artificial array of spacers separated by direct repeats, shown for FnCas12a, AsCas12a and LbCas12a."
+    },
+    {
+      "@id": "part:AsCas12a_direct_repeat_claim_array_processing_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:AsCas12a_direct_repeat_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "AsCas12a_direct_repeat_sequence",
+      "sbol:elements": "AATTTCTACTCTTGTAGAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:AsCas12a_feature_0",
       "@type": "sbol:SequenceFeature",
       "dcterms:title": "Active site: For pre-crRNA processing (H800)",
@@ -12824,6 +12920,146 @@
       }
     },
     {
+      "@id": "part:COMP_pentamerization_domain",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:COMP_pentamerization_domain_claim_pentamer"
+        },
+        {
+          "@id": "part:COMP_pentamerization_domain_claim_avidity"
+        }
+      ],
+      "cat:host": [
+        "mammalian",
+        "insect"
+      ],
+      "cat:slug": "COMP_pentamerization_domain",
+      "cat:sourceAccession": "UniProt:P35444",
+      "dcterms:description": "Helix from a rat cartilage protein that joins five copies of a fusion protein into one complex. Five copies bind a partner together, so weak interactions, for example between cell-surface proteins, become easier to detect.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8137922"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8864111"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18296487"
+        }
+      ],
+      "dcterms:title": "COMP pentamerization domain (rat)",
+      "rdfs:label": "COMP pentamerization domain (rat)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P35444"
+      },
+      "sbol:displayId": "COMP_pentamerization_domain",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:COMP_pentamerization_domain_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "COMP coiled coil",
+        "COMPcc",
+        "COMP helix",
+        "rat COMP",
+        "COMP pentamerization helix"
+      ]
+    },
+    {
+      "@id": "part:COMP_pentamerization_domain_claim_avidity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"assay\": \"AVEXIS\", \"improvement\": \"at least 250-fold\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Increasing the avidity of prey proteins through pentamerization improved the sensitivity of detection over monomeric prey proteins by at least 250-fold",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the gain to expect",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18296487"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18296487"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:COMP_pentamerization_domain_claim_avidity_provenance"
+      },
+      "rdfs:label": "In the AVEXIS assay, making the prey protein pentameric improved detection at least 250-fold over the monomer."
+    },
+    {
+      "@id": "part:COMP_pentamerization_domain_claim_avidity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:COMP_pentamerization_domain_claim_pentamer",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "domain_function",
+      "cat:claimValue": "{\"fragment\": \"20-83\", \"oligomer\": \"pentamer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "The fragment forms pentamers similar to the assembly domain of the native protein. Its five chains can be covalently linked in vitro by oxidation of cysteines 68 and 71.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what the domain does to a fusion protein",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8137922"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:8137922"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:COMP_pentamerization_domain_claim_pentamer_provenance"
+      },
+      "rdfs:label": "The N-terminal fragment of rat COMP, residues 20-83, forms pentamers whose chains can be linked through cysteines 68 and 71."
+    },
+    {
+      "@id": "part:COMP_pentamerization_domain_claim_pentamer_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:COMP_pentamerization_domain_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "COMP_pentamerization_domain_sequence",
+      "sbol:elements": "DLAPQMLRELQETNAALQDVRELLRHRVKEITFLKNTVMECDACG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:COX8_presequence",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -14860,6 +15096,143 @@
       "sbol:elements": "MEKKITGYTTVDISQWHRKEHFEAFQSVAQCTYNQTVQLDITAFLKTVKKNKHKFYPAFIHILARLMNAHPEFRMAMKDGELVIWDSVHPCYTVFHEQTETFSSLWSEYHDDFRQFLHIYSQDVACYGENLAYFPKGFIENMFFVSANPWVSFTSFDLNVANMDNFFAPVFTMGKYYTQGDKVLMPLAIQVHHAVCDGFHVGRMLNELQQYCDEWQGGA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:ColA_ori",
+      "@type": "sbol:Component",
+      "cat:category": "origin",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:ColA_ori_claim_compatibility"
+        },
+        {
+          "@id": "part:ColA_ori_claim_family"
+        }
+      ],
+      "cat:host": "e_coli",
+      "cat:slug": "ColA_ori",
+      "cat:sourceAccession": "GenBank:NC_001373",
+      "dcterms:description": "Origin of replication for E. coli, used in the pCOLADuet vectors. It comes from a natural colicin plasmid and is related to ColE1. A plasmid with it can share a cell with the other Duet vectors, for example to co-express several proteins.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2832701"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3006099"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:24988485"
+        }
+      ],
+      "dcterms:title": "ColA ori",
+      "rdfs:label": "ColA ori",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/NC_001373"
+      },
+      "sbol:displayId": "ColA_ori",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ColA_ori_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000296"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "COLA ori",
+        "ColA origin",
+        "COLA origin",
+        "pCOLA ori",
+        "ColA replicon"
+      ]
+    },
+    {
+      "@id": "part:ColA_ori_claim_compatibility",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "incompatibility_group",
+      "cat:claimValue": "{\"compatible_with\": [\"pETDuet-1\", \"pCDFDuet-1\", \"pRSFDuet-1\", \"pACYCDuet-1\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "The compatible vectors pETDuet-1, pCDFDuet-1, pRSFDuet-1, pACYCDuet-1, and pCOLADue-1 were purchased from Novagen",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Materials and Methods",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "decides which plasmids can share a cell",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24988485"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:24988485"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ColA_ori_claim_compatibility_provenance"
+      },
+      "rdfs:label": "pCOLADuet-1 is compatible with pETDuet-1, pCDFDuet-1, pRSFDuet-1 and pACYCDuet-1."
+    },
+    {
+      "@id": "part:ColA_ori_claim_compatibility_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ColA_ori_claim_family",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "origin",
+      "cat:claimValue": "{\"related_to\": [\"ColE1\", \"CloDF13\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "The replication region of ColA coding for RNAI and RNAII is highly homologous to that of ColE1 and Clo DF13.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "places the origin in its family",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2832701"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2832701"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ColA_ori_claim_family_provenance"
+      },
+      "rdfs:label": "The ColA replication region coding for RNA I and RNA II is highly homologous to those of ColE1 and CloDF13."
+    },
+    {
+      "@id": "part:ColA_ori_claim_family_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ColA_ori_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ColA_ori_sequence",
+      "sbol:elements": "TTGAGATCCTTTTACGATCGTCGTAATCTCCTGCTCTGTAAACGAAAAAACCGCCTGGGGAGGCGGTTTGATCGAAGGTTAAGTCAGTTGGGGAACTGCTTAACCTGGTAACTGGCTTTAGTGGAGCGCAGATACCAAATACTGTCCTTTCAGTGTAGCCTCTGTTAGGCCACCACTTCAAGACTCTCGATATCTAAATCCACTAATTCTCAGTTACCAATGGCTGCTGCCAGTGGCGTTTTGTCGTGTCTTTCCGGGTTGGACTCAAGATGATAGTTACCGGATAAGGCGCAGCAGTCGGGCTGAACGGGGGGTTCTTGCACACAGCCCAGCTTGGAGCGAACTGTCTACACGGAACGGGACGTGGTGATTTGGGTAAAGCCTCCACCACAACACGGACGCCGCAGGACGGGAACAGGAGAGCGCAAGAGGGAGCCATCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCACTGATTTGAGCGTCAGATTTCGTGATGTTCGTCAGGGGGGCGGAGCCTATGGAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -17182,6 +17555,195 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "CspRecT_sequence",
       "sbol:elements": "MNQIVKFTDDSGLAVQVTPDDVRRYICENATEKEVGLFLQLCQTQRLNPFVKDAYLVKYGGAPASMITSYQVFNRRACRDANYDGIKSGVVVLRDGDVVHKRGAACYKKAGEELIGGWAEVRFKDGRETAYAEVALDDYSTGKSNWAKMPGVMIEKCAKAAAWRLAFPDTFQGMYAAEEMDQAQQPEQVRAQAEQPVDLQPIRELFKPYCEHFGITPAEGMTAVCGAVGAEGMHSMTEQQARRARAWMEEEMAAPAVEAEYEVVDEGEVF",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Csy4",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Csy4_claim_recognition"
+        },
+        {
+          "@id": "part:Csy4_claim_multiplex_grna"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "Csy4",
+      "cat:sourceAccession": "UniProt:Q02MM2",
+      "dcterms:description": "RNA-cutting enzyme from the bacterium Pseudomonas aeruginosa. It cuts a long transcript into separate guide RNAs when each guide is flanked by Csy4 sites. The cell must make this protein as well as the transcript.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:20829488"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:24770325"
+        }
+      ],
+      "dcterms:title": "Csy4",
+      "rdfs:label": "Csy4",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q02MM2"
+      },
+      "sbol:displayId": "Csy4",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:Csy4_feature_0"
+        },
+        {
+          "@id": "part:Csy4_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Csy4_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Cas6f",
+        "Csy4 endoribonuclease",
+        "Csy4 ribonuclease",
+        "CRISPR-associated endonuclease Csy4"
+      ]
+    },
+    {
+      "@id": "part:Csy4_claim_multiplex_grna",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"application\": \"multiplexed gRNA expression\", \"host\": \"human cells\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Co-expression of these two gRNAs (each flanked by Csy4 recognition sites) together with Csy4 and wild-type Cas9 nuclease in human cells led to the introduction of indel mutations at both EGFP target sites as well as deletion of the sequence between these",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the main use of the enzyme",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24770325"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:24770325"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Csy4_claim_multiplex_grna_provenance"
+      },
+      "rdfs:label": "In human cells, two guide RNAs flanked by Csy4 sites and expressed with Csy4 and Cas9 gave indels at both targets and deletion of the DNA between them."
+    },
+    {
+      "@id": "part:Csy4_claim_multiplex_grna_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Csy4_claim_recognition",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"substrate\": \"CRISPR repeat stem-loop\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "A 1.8 angstrom crystal structure of Csy4 bound to its cognate RNA reveals that Csy4 makes sequence-specific interactions in the major groove of the crRNA repeat stem-loop. Together with electrostatic contacts to the phosphate backbone, these enable Csy4 to bind selectively and cleave pre-crRNAs using phylogenetically conserved serine and histidine residues in the active site.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "what it cuts",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:20829488"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:20829488"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Csy4_claim_recognition_provenance"
+      },
+      "rdfs:label": "Csy4 contacts the stem-loop of the CRISPR repeat in its major groove, sequence-specifically, and cleaves the RNA with conserved serine and histidine residues."
+    },
+    {
+      "@id": "part:Csy4_claim_recognition_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Csy4_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: Proton acceptor (H29)",
+      "sbol:displayId": "Csy4_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Csy4_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Csy4_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 29,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Csy4_sequence"
+      },
+      "sbol:start": 29
+    },
+    {
+      "@id": "part:Csy4_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Substrate binding (S148)",
+      "sbol:displayId": "Csy4_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:Csy4_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Csy4_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 148,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Csy4_sequence"
+      },
+      "sbol:start": 148
+    },
+    {
+      "@id": "part:Csy4_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Csy4_sequence",
+      "sbol:elements": "MDHYLDIRLRPDPEFPPAQLMSVLFGKLHQALVAQGGDRIGVSFPDLDESRSRLGERLRIHASADDLRALLARPWLEGLRDHLQFGEPAVVPHPTPYRQVSRVQAKSNPERLRRRLMRRHDLSEEEARKRIPDTVARALDLPFVTLRSQSTGQHFRLFIRHGPLQVTAEEGGFTCYGLSKGGFVPWF",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -22692,6 +23254,139 @@
       "sbol:elements": "IEGR",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:FnCas12a_direct_repeat",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:FnCas12a_direct_repeat_claim_mature_form"
+        },
+        {
+          "@id": "part:FnCas12a_direct_repeat_claim_array_processing"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "FnCas12a_direct_repeat",
+      "cat:sourceAccession": "GenBank:CP000439",
+      "dcterms:description": "Constant part of the guide RNA for the nuclease FnCas12a (FnCpf1): a hairpin, followed directly by the spacer that matches your target. With one copy before each spacer, Cas12a itself cuts a long transcript into separate guides. The AsCas12a repeat differs by a single base.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:26422227"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:27918548"
+        }
+      ],
+      "dcterms:title": "FnCas12a direct repeat",
+      "rdfs:label": "FnCas12a direct repeat",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/CP000439"
+      },
+      "sbol:displayId": "FnCas12a_direct_repeat",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:FnCas12a_direct_repeat_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "FnCpf1 direct repeat",
+        "FnCas12a DR",
+        "FnCpf1 DR",
+        "FnCas12a crRNA repeat"
+      ]
+    },
+    {
+      "@id": "part:FnCas12a_direct_repeat_claim_array_processing",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"enzyme\": \"FnCas12a\", \"substrate\": \"crRNA array\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We confirmed that Cpf1 alone is sufficient for array processing using an artificial CRISPR pre-crRNA array consisting of four spacers separated by direct repeats (DRs) from the CRISPR locus of Francisella novicida (FnCpf1) and two Cpf1 orthologs with activity in mammalian cells, Acidaminococcus Cpf1 (AsCpf1) and Lachnospiraceae Cpf1 (LbCpf1)",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "why one transcript can carry several guides",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:27918548"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:27918548"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:FnCas12a_direct_repeat_claim_array_processing_provenance"
+      },
+      "rdfs:label": "Cas12a alone processes an artificial array of spacers separated by direct repeats, shown for FnCas12a, AsCas12a and LbCas12a."
+    },
+    {
+      "@id": "part:FnCas12a_direct_repeat_claim_array_processing_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:FnCas12a_direct_repeat_claim_mature_form",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"repeat_nt\": 19, \"spacer_nt\": \"23-25\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Each mature crRNA begins with 19 nt of the direct repeat followed by 23\u201325 nt of the spacer sequence",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the length to put in a guide",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26422227"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:26422227"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:FnCas12a_direct_repeat_claim_mature_form_provenance"
+      },
+      "rdfs:label": "Each mature FnCas12a crRNA begins with 19 nt of the direct repeat, followed by 23-25 nt of spacer."
+    },
+    {
+      "@id": "part:FnCas12a_direct_repeat_claim_mature_form_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:FnCas12a_direct_repeat_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "FnCas12a_direct_repeat_sequence",
+      "sbol:elements": "AATTTCTACTGTTGTAGAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -40809,6 +41504,708 @@
       }
     },
     {
+      "@id": "part:L5_attP",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:L5_attP_claim_minimal_site"
+        },
+        {
+          "@id": "part:L5_attP_claim_arm_sites"
+        }
+      ],
+      "cat:host": "bacteria",
+      "cat:slug": "L5_attP",
+      "cat:sourceAccession": "GenBank:Z18946",
+      "dcterms:description": "Phage half of the L5 integration system of mycobacterial vectors. The L5 integrase recombines it with the matching site in the chromosome, and the whole plasmid is inserted there. The integrase can come from the same plasmid or from another one.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9054972"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10869430"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8808947"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11310445"
+        }
+      ],
+      "dcterms:title": "L5 attP",
+      "rdfs:label": "L5 attP",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/Z18946"
+      },
+      "sbol:displayId": "L5_attP",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:L5_attP_feature_0"
+        },
+        {
+          "@id": "part:L5_attP_feature_1"
+        },
+        {
+          "@id": "part:L5_attP_feature_2"
+        },
+        {
+          "@id": "part:L5_attP_feature_3"
+        },
+        {
+          "@id": "part:L5_attP_feature_4"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:L5_attP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000942"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "L5_attP",
+        "mycobacteriophage L5 attP",
+        "L5 attachment site"
+      ]
+    },
+    {
+      "@id": "part:L5_attP_claim_arm_sites",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"required_sites\": [\"P1\", \"P2\", \"P4\", \"P5\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Only four of the arm-type sites are required for integrative recombination: P1/P2 arranged as a pair to the left of the core and P4/P5 as a pair to the right of the core",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "which bases must stay intact",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10869430"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10869430"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:L5_attP_claim_arm_sites_provenance"
+      },
+      "rdfs:label": "Four arm-type integrase sites are required for integration: P1/P2 left of the core and P4/P5 right of it."
+    },
+    {
+      "@id": "part:L5_attP_claim_arm_sites_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:L5_attP_claim_minimal_site",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"sufficient_bp\": 252}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We show that a 252 bp segment of attP DNA is sufficient for efficient integrative recombination and that int can be provided in trans for simple and efficient transformation of the mycobacteria.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what a vector must carry",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9054972"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9054972"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:L5_attP_claim_minimal_site_provenance"
+      },
+      "rdfs:label": "A 252 bp segment of attP is sufficient for efficient integration, and the integrase can be supplied in trans."
+    },
+    {
+      "@id": "part:L5_attP_claim_minimal_site_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:L5_attP_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9054972"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10869430"
+        }
+      ],
+      "dcterms:title": "L5 Int arm-type site P5",
+      "sbol:displayId": "L5_attP_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:L5_attP_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:L5_attP_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 10,
+      "sbol:orientation": {
+        "@id": "sbol:reverseComplement"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_attP_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:L5_attP_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9054972"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10869430"
+        }
+      ],
+      "dcterms:title": "L5 Int arm-type site P4",
+      "sbol:displayId": "L5_attP_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:L5_attP_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:L5_attP_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 21,
+      "sbol:orientation": {
+        "@id": "sbol:reverseComplement"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_attP_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:L5_attP_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8808947"
+      },
+      "dcterms:title": "L5 common core (43 bp)",
+      "sbol:displayId": "L5_attP_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:L5_attP_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000342"
+      }
+    },
+    {
+      "@id": "part:L5_attP_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 115,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_attP_sequence"
+      },
+      "sbol:start": 73
+    },
+    {
+      "@id": "part:L5_attP_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9054972"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10869430"
+        }
+      ],
+      "dcterms:title": "L5 Int arm-type site P2",
+      "sbol:displayId": "L5_attP_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:L5_attP_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:L5_attP_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 235,
+      "sbol:orientation": {
+        "@id": "sbol:reverseComplement"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_attP_sequence"
+      },
+      "sbol:start": 226
+    },
+    {
+      "@id": "part:L5_attP_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9054972"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10869430"
+        }
+      ],
+      "dcterms:title": "L5 Int arm-type site P1",
+      "sbol:displayId": "L5_attP_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:L5_attP_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:L5_attP_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 246,
+      "sbol:orientation": {
+        "@id": "sbol:reverseComplement"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_attP_sequence"
+      },
+      "sbol:start": 237
+    },
+    {
+      "@id": "part:L5_attP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "L5_attP_sequence",
+      "sbol:elements": "AAGAGTCGCACAAGAGTTGCAGACCCCTGGAAAGAAAAATGGCCAGAGGGCGAAAACACCCTCTGACCAGCGGAGCGGGCGACGGGAATCGAACCCGCGTAGCTAGTTTGGAAGAATGGGTGTCTGCCGACCACATATGGGCCGGTCAAGATAGGTTTTTACCCCCTCTCGGCTGCATCCTCTAAGTGGAAAGAAATTGCAGGTCGTAGAAGCGCGTTGAAGCCTGAGAGTTGCACAGGAGTTGCA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:L5_integrase",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:L5_integrase_claim_integration"
+        },
+        {
+          "@id": "part:L5_integrase_claim_vector_loss"
+        },
+        {
+          "@id": "part:L5_integrase_claim_directionality"
+        }
+      ],
+      "cat:host": "bacteria",
+      "cat:slug": "L5_integrase",
+      "cat:sourceAccession": "UniProt:P22884",
+      "dcterms:description": "Phage enzyme that inserts a plasmid carrying L5 attP into the chromosome of mycobacteria, including M. tuberculosis and BCG. It can also cut the plasmid out again. Vectors that keep the integrase gene can therefore be lost when there is no selection.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1901654"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:12581642"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:11310445"
+        }
+      ],
+      "dcterms:title": "L5 integrase",
+      "rdfs:label": "L5 integrase",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P22884"
+      },
+      "sbol:displayId": "L5_integrase",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:L5_integrase_feature_0"
+        },
+        {
+          "@id": "part:L5_integrase_feature_1"
+        },
+        {
+          "@id": "part:L5_integrase_feature_2"
+        },
+        {
+          "@id": "part:L5_integrase_feature_3"
+        },
+        {
+          "@id": "part:L5_integrase_feature_4"
+        },
+        {
+          "@id": "part:L5_integrase_feature_5"
+        },
+        {
+          "@id": "part:L5_integrase_feature_6"
+        },
+        {
+          "@id": "part:L5_integrase_feature_7"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "L5 Int",
+        "Int-L5",
+        "mycobacteriophage L5 integrase",
+        "L5 gp33"
+      ]
+    },
+    {
+      "@id": "part:L5_integrase_claim_directionality",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"cofactor\": \"mIHF\", \"excision_factor\": \"Xis\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Both the integrative and excisive site-specific recombination events are catalyzed by the phage-encoded tyrosine integrase (Int-L5) and require the host-encoded protein, mIHF. The directionality of these recombination events is determined by a second phage-encoded protein, Excise, the product of gene 36 (Xis-L5); integration occurs efficiently in the absence of Xis-L5 while excision is dependent upon it",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "what the enzyme needs",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:12581642"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:12581642"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:L5_integrase_claim_directionality_provenance"
+      },
+      "rdfs:label": "Integration occurs efficiently without the phage protein Xis, while excision depends on it; both need the host protein mIHF."
+    },
+    {
+      "@id": "part:L5_integrase_claim_directionality_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:L5_integrase_claim_integration",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"hosts\": [\"Mycobacterium smegmatis\", \"Mycobacterium tuberculosis\", \"BCG\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We have identified the int gene and attP site of L5, characterized the chromosomal attachment site (attB), and constructed plasmid vectors that efficiently transform M. smegmatis through stable site-specific integration of the plasmid into the bacterial genome. These integration-proficient plasmids also efficiently transform slow-growing mycobacteria such as the pathogen Mycobacterium tuberculosis and the vaccine strain bacille Calmette-Gu\u00e9rin (BCG).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "says where the vectors work",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1901654"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:1901654"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:L5_integrase_claim_integration_provenance"
+      },
+      "rdfs:label": "Plasmids with the L5 int gene and attP integrate into the chromosome of M. smegmatis and also transform M. tuberculosis and BCG."
+    },
+    {
+      "@id": "part:L5_integrase_claim_integration_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:L5_integrase_claim_vector_loss",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"stable_when\": \"integrase supplied in trans\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We here demonstrate that integration-proficient vectors are lost from the mycobacterial genome in high frequency. Loss of integrated vectors occurred in recA+ and in recA-strains, indicating a RecA-independent mechanism. Loss of the integrated vector was prevented when integrase gene function was carried on a separate plasmid that is unable to replicate in mycobacteria, indicating that excision is a function of integrase. By providing attP in cis and integrase function in trans, vectors integrating at the attB site are stably maintained, even when carrying genes that deleteriously affect the host.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "decides between one-plasmid and two-plasmid designs",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:11310445"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:11310445"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:L5_integrase_claim_vector_loss_provenance"
+      },
+      "rdfs:label": "Integrated vectors are lost at high frequency when they carry the integrase; with attP on the vector and the integrase supplied in trans they are stably maintained."
+    },
+    {
+      "@id": "part:L5_integrase_claim_vector_loss_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:L5_integrase_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Core-binding (CB)",
+      "sbol:displayId": "L5_integrase_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:L5_integrase_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:L5_integrase_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 151,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:start": 73
+    },
+    {
+      "@id": "part:L5_integrase_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Tyr recombinase",
+      "sbol:displayId": "L5_integrase_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:L5_integrase_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:L5_integrase_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 362,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:start": 171
+    },
+    {
+      "@id": "part:L5_integrase_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site (R205)",
+      "sbol:displayId": "L5_integrase_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:L5_integrase_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:L5_integrase_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 205,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:start": 205
+    },
+    {
+      "@id": "part:L5_integrase_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site (K245)",
+      "sbol:displayId": "L5_integrase_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:L5_integrase_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:L5_integrase_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 245,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:start": 245
+    },
+    {
+      "@id": "part:L5_integrase_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site (H314)",
+      "sbol:displayId": "L5_integrase_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:L5_integrase_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:L5_integrase_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 314,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:start": 314
+    },
+    {
+      "@id": "part:L5_integrase_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site (R317)",
+      "sbol:displayId": "L5_integrase_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:L5_integrase_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:L5_integrase_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 317,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:start": 317
+    },
+    {
+      "@id": "part:L5_integrase_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site (H340)",
+      "sbol:displayId": "L5_integrase_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:L5_integrase_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:L5_integrase_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 340,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:start": 340
+    },
+    {
+      "@id": "part:L5_integrase_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: O-(3'-phospho-DNA)-tyrosine intermediate (Y349)",
+      "sbol:displayId": "L5_integrase_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:L5_integrase_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:L5_integrase_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 349,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:L5_integrase_sequence"
+      },
+      "sbol:start": 349
+    },
+    {
+      "@id": "part:L5_integrase_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "L5_integrase_sequence",
+      "sbol:elements": "MARRGWGSLKTQRSGRIQASYVNPQDGVRYYALQTYDNKMDAEAWLAGEKRLIEMETWTPPQDRAKKAAASAITLEEYTRKWLVERDLADGTRDLYSGHAERRIYPVLGEVAVTEMTPALVRAWWAGMGRKHPTARRHAYNVLRAVMNTAVEDKLIAENPCRIEQKAADERDVEALTPEELDIVAAEIFEHYRIAAYILAWTSLRFGELIELRRKDIVDDGMTMKLRVRRGASRVGNKIVVGNAKTVRSKRPVTVPPHVAEMIRAHMKDRTKMNKGPEAFLVTTTQGNRLSKSAFTKSLKRGYAKIGRPELRIHDLRAVGATFAAQAGATTKELMARLGHTTPRMAMKYQMASEARDEAIAEAMSKLAKTS",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:LAA_deg_tag",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -41945,6 +43342,99 @@
         "Lachnospiraceae Cas12a",
         "Cas12a (Lb)"
       ]
+    },
+    {
+      "@id": "part:LbCas12a_direct_repeat",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:LbCas12a_direct_repeat_claim_array_processing"
+      },
+      "cat:host": "any",
+      "cat:slug": "LbCas12a_direct_repeat",
+      "cat:sourceAccession": "GenBank:JNKS01000011",
+      "dcterms:description": "Constant part of the guide RNA for the nuclease LbCas12a (LbCpf1): a hairpin, followed directly by the spacer that matches your target. With one copy before each spacer, Cas12a itself cuts a long transcript into separate guides.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:26422227"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:27918548"
+        }
+      ],
+      "dcterms:title": "LbCas12a direct repeat",
+      "rdfs:label": "LbCas12a direct repeat",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/JNKS01000011"
+      },
+      "sbol:displayId": "LbCas12a_direct_repeat",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:LbCas12a_direct_repeat_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "LbCpf1 direct repeat",
+        "LbCas12a DR",
+        "LbCpf1 DR",
+        "LbCas12a crRNA repeat"
+      ]
+    },
+    {
+      "@id": "part:LbCas12a_direct_repeat_claim_array_processing",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"enzyme\": \"LbCas12a\", \"substrate\": \"crRNA array\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We confirmed that Cpf1 alone is sufficient for array processing using an artificial CRISPR pre-crRNA array consisting of four spacers separated by direct repeats (DRs) from the CRISPR locus of Francisella novicida (FnCpf1) and two Cpf1 orthologs with activity in mammalian cells, Acidaminococcus Cpf1 (AsCpf1) and Lachnospiraceae Cpf1 (LbCpf1)",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "why one transcript can carry several guides",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:27918548"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:27918548"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:LbCas12a_direct_repeat_claim_array_processing_provenance"
+      },
+      "rdfs:label": "Cas12a alone processes an artificial array of spacers separated by direct repeats, shown for FnCas12a, AsCas12a and LbCas12a."
+    },
+    {
+      "@id": "part:LbCas12a_direct_repeat_claim_array_processing_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:LbCas12a_direct_repeat_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "LbCas12a_direct_repeat_sequence",
+      "sbol:elements": "AATTTCTACTAAGTGTAGAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:LbCas12a_sequence",
@@ -57457,6 +58947,283 @@
       "sbol:elements": "CGAGACCCTGTCTCACAAAATAAAGTAAGCCCGGACTGAGTGCGGAAAGGCGGGCCTGGCGGGTCTGGTCTCCCCATGCGGGCCACCAGAGGCCCTGCAGCCTTCAGTCGCTTGAAGGGGTAATGGCGCTTCCACTCACAAACATGGCGGACAGAGCGTGTGAACGAGATGAACAGCCCCTCAAAAATATGGCCGCCGAGGCTGGACGGCCGTGCCCCAGCAGCACCGCCTCCGCGCCCCACGTGATCTCTCGCCGGGCACAGCGCTGACCGCGGAGGTCCAACCGGAAGAATGTCCGGATTGGACATTCGGAAGAGGGCCCGCCTTCCCTGGGGAATCTCTGCGCACGCGCAGAACGCTTCGACCAATGAAAACACAGGAAGCCGTCCGCGCAACCGCGTTGCGTCACTTCTGCCGCCCCTGTTTCAAGGTATATAGCCGTAGACGGAACTTCGCCTTTCTCTCGGCCTTAGCGCCATTTTTTTGGGTGAGTGTTTTTTGGTTCCTGCGTTGGGATTCCGTGTACAATCCATAGACATCTGACCTCGGCACTTAGCATCATCACAGCAAACTAACTGTAGCCTTTCTCTCTTTCCCTGTAGAAACCTCTGC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:RSF1010_MobA",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:RSF1010_MobA_claim_relaxase_domain"
+        },
+        {
+          "@id": "part:RSF1010_MobA_claim_primase_domain"
+        }
+      ],
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "RSF1010_MobA",
+      "cat:sourceAccession": "UniProt:P07112",
+      "dcterms:description": "Enzyme that starts the transfer of the broad-host-range plasmid RSF1010 from one bacterium to another, by nicking it at its origin of transfer. The end of the protein is the primase RepB, which is also made separately and which the plasmid needs to replicate.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2653965"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17157875"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:26381189"
+        }
+      ],
+      "dcterms:title": "RSF1010 MobA",
+      "rdfs:label": "RSF1010 MobA",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P07112"
+      },
+      "sbol:displayId": "RSF1010_MobA",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:RSF1010_MobA_feature_0"
+        },
+        {
+          "@id": "part:RSF1010_MobA_feature_1"
+        },
+        {
+          "@id": "part:RSF1010_MobA_feature_2"
+        },
+        {
+          "@id": "part:RSF1010_MobA_feature_3"
+        },
+        {
+          "@id": "part:RSF1010_MobA_feature_4"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:RSF1010_MobA_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "MobA (RSF1010)",
+        "MobA/RepB",
+        "RSF1010 mobilization protein A",
+        "R1162 MobA",
+        "RSF1010 relaxase"
+      ]
+    },
+    {
+      "@id": "part:RSF1010_MobA_claim_primase_domain",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "domain_function",
+      "cat:claimValue": "{\"also_made_as\": \"RepB'\", \"domain\": \"primase\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "This primase makes up the C-terminal part of MobA, a multifunctional protein with the relaxase as a separate N-terminal domain. The primase is also translated separately as the protein RepB'.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "deleting all of mobA would remove the replication primase",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26381189"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:26381189"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:RSF1010_MobA_claim_primase_domain_provenance"
+      },
+      "rdfs:label": "The C-terminal part of MobA is the plasmid's primase, which is also translated separately as RepB'."
+    },
+    {
+      "@id": "part:RSF1010_MobA_claim_primase_domain_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:RSF1010_MobA_claim_relaxase_domain",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "domain_function",
+      "cat:claimValue": "{\"domain\": \"relaxase\", \"residues\": \"1-186\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "The nicking, or relaxase, activity has been localized to the 186 residue N-terminal domain, called minMobA.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "which part does the mobilization",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17157875"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17157875"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:RSF1010_MobA_claim_relaxase_domain_provenance"
+      },
+      "rdfs:label": "The nicking (relaxase) activity of MobA lies in its N-terminal domain of 186 residues."
+    },
+    {
+      "@id": "part:RSF1010_MobA_claim_relaxase_domain_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Active site: O-(5'-phospho-DNA)-tyrosine intermediate; for relaxase activity (Y25)",
+      "sbol:displayId": "RSF1010_MobA_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:RSF1010_MobA_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 25,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:RSF1010_MobA_sequence"
+      },
+      "sbol:start": 25
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site (H112)",
+      "sbol:displayId": "RSF1010_MobA_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:RSF1010_MobA_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 112,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:RSF1010_MobA_sequence"
+      },
+      "sbol:start": 112
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site (H120)",
+      "sbol:displayId": "RSF1010_MobA_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:RSF1010_MobA_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 120,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:RSF1010_MobA_sequence"
+      },
+      "sbol:start": 120
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Binding site (H122)",
+      "sbol:displayId": "RSF1010_MobA_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:RSF1010_MobA_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000409"
+      }
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 122,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:RSF1010_MobA_sequence"
+      },
+      "sbol:start": 122
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Site: Involved in DNA binding (R70)",
+      "sbol:displayId": "RSF1010_MobA_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:RSF1010_MobA_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:RSF1010_MobA_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 70,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:RSF1010_MobA_sequence"
+      },
+      "sbol:start": 70
+    },
+    {
+      "@id": "part:RSF1010_MobA_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "RSF1010_MobA_sequence",
+      "sbol:elements": "MAIYHLTAKTGSRSGGQSARAKADYIQREGKYARDMDEVLHAESGHMPEFVERPADYWDAADLYERANGRLFKEVEFALPVELTLDQQKALASEFAQHLTGAERLPYTLAIHAGGGENPHCHLMISERINDGIERPAAQWFKRYNGKTPEKGGAQKTEALKPKAWLEQTREAWADHANRALERAGHDARIDHRTLEAQGIERLPGVHLGPNVVEMEGRGIRTDRADVALNIDTANAQIIDLQEYREAIDHERNRQSEEIQRHQRVSGADRTAGPEHGDTGRRSPAGHEPDPAGQRGAGGGVAESPAPDRGGMGGAGQRVAGGSRRGEQRRAERPERVAGVALEAMANRDAGFHDAYGGAADRIVALARPDATDNRGRLDLAALGGPMKNDRTLQAIGRQLKAMGCERFDIGVRDATTGQMMNREWSAAEVLQNTPWLKRMNAQGNDVYIRPAEQERHGLVLVDDLSEFDLDDMKAEGREPALVVETSPKNYQAWVKVADAAGGELRGQIARTLASEYDADPASADSRHYGRLAGFTNRKDKHTTRAGYQPWVLLRESKGKTATAGPALVQQAGQQIEQAQRQQEKARRLASLELPERQLSRHRRTALDEYRSEMAGLVKRFGDDLSKCDFIAAQKLASRGRSAEEIGKAMAEASPALAERKPGHEADYIERTVSKVMGLPSVQLARAELARAPAPRQRGMDRGGPDFSM",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"

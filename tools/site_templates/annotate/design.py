@@ -128,7 +128,28 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             if not any(fr.ends(x) == (a % fr.n, (b - 1) % fr.n + 1) or str(x.qualifiers["label"][0]).endswith(m[1][add:]) for x in out):
                 out.append(fr.feature(a, b, p.location.strand, "misc_RNA", f"guide: {m[1][add:]}",
                                       f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
-    repeats = [f for f in whole if re.search(r"_repeat|direct_repeat", slug_of(f)) and "inverted" not in slug_of(f)
+    # Cas12a: the repeat comes first, and the guide runs from it to the next repeat, the
+    # terminator or the run of T that ends a polymerase III transcript
+    twelve = [f for f in whole if slug_of(f).endswith("Cas12a_direct_repeat")]
+    starts = [fr.ends(h) for h in whole if h.location.strand is not None]
+    for g in twelve:
+        minus = g.location.strand == -1
+        edge = fr.ends(g)[0] if minus else fr.ends(g)[1]
+        near = [d for a, b in starts if 16 <= (d := ((edge - b) if minus else (a - edge)) % fr.n) <= 60]
+        s = fr.text((edge - 60) % fr.n, (edge - 60) % fr.n + 60, -1) if minus else fr.text(edge, edge + 60, 1)
+        if cut := _cloning_cut(s[:min(near, default=60)]):
+            size = min(near, default=60)
+            a, b = (edge - size, edge) if minus else (edge, edge + size)
+            out.append(fr.feature(a, b, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
+                                  f"{_join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
+            continue
+        ends = [m.start() for m in re.finditer("T{5,}", s) if 18 <= m.start() <= 28] + [d for d in near if d <= 30]
+        if ends and not _has_site(s[:min(ends)]):
+            size = min(ends)
+            a, b = (edge - size, edge) if minus else (edge, edge + size)
+            out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[:size]}",
+                                  f"The {size} bases behind the Cas12a repeat, where the guide sits."))
+    repeats = [f for f in whole if re.search(r"_repeat|direct_repeat", slug_of(f)) and "Cas12a" not in slug_of(f) and "inverted" not in slug_of(f)
                and cards.get(slug_of(f), {}).get("bp", 99) <= 50]
     for a in repeats:
         near = [(sp[1] - sp[0], sp) for b in repeats if b is not a and slug_of(a) == slug_of(b)
@@ -266,6 +287,8 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
+    if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
+        out.append("An integrating vector for mycobacteria: it carries the attachment site and the integrase of phage L5.")
     if told := _crispr(whole, found):
         out.append(told)
     if not out and (told := _golden_gate_part(fr, whole)):

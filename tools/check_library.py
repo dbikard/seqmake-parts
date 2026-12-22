@@ -75,6 +75,8 @@ MIN_DNA_BP = 20
 
 # Real elements shorter than MIN_DNA_BP: an operator or an RBS is this short.
 ALLOW_SHORT = {
+    "AsCas12a direct repeat": "19 nt Cas12a repeat as it stays in the processed guide RNA",
+    "FnCas12a direct repeat": "19 nt Cas12a repeat as it stays in the processed guide RNA",
     "B0034 RBS": "12 bp iGEM RBS (BBa_B0034); an RBS is this short",
     "B0030 RBS": "15 bp iGEM RBS (BBa_B0030); an RBS is this short",
     "I-SceI site": "18 bp homing-endonuclease recognition site",

@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "slug": "Csy4",
+  "locus": "Csy4",
+  "id": "Csy4",
+  "description": "RNA-cutting enzyme from the bacterium Pseudomonas aeruginosa. It cuts a long transcript into separate guide RNAs when each guide is flanked by Csy4 sites. The cell must make this protein as well as the transcript.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MDHYLDIRLRPDPEFPPAQLMSVLFGKLHQALVAQGGDRIGVSFPDLDESRSRLGERLRIHASADDLRALLARPWLEGLRDHLQFGEPAVVPHPTPYRQVSRVQAKSNPERLRRRLMRRHDLSEEEARKRIPDTVARALDLPFVTLRSQSTGQHFRLFIRHGPLQVTAEEGGFTCYGLSKGGFVPWF",
+  "references": [
+    {
+      "authors": "Haurwitz RE, Jinek M, Wiedenheft B, Zhou K, Doudna JA",
+      "title": "Sequence- and structure-specific RNA processing by a CRISPR endonuclease.",
+      "journal": "Science. 2010;329(5997):1355-8",
+      "pubmed_id": "20829488",
+      "comment": "doi:10.1126/science.1192272"
+    },
+    {
+      "authors": "Tsai SQ, Wyvekens N, Khayter C, Foden JA, Thapar V, Reyon D, Goodwin MJ, Aryee MJ, Joung JK",
+      "title": "Dimeric CRISPR RNA-guided FokI nucleases for highly specific genome editing.",
+      "journal": "Nat Biotechnol. 2014;32(6):569-76",
+      "pubmed_id": "24770325",
+      "comment": "doi:10.1038/nbt.2908"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 187,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Csy4"
+        ],
+        "synonym": [
+          "Cas6f",
+          "Csy4 endoribonuclease",
+          "Csy4 ribonuclease",
+          "CRISPR-associated endonuclease Csy4"
+        ],
+        "note": [
+          "CRISPR-associated endoribonuclease of the type I-F system of P. aeruginosa UCBPP-PA14. It cuts after the last base of the Csy4 site hairpin."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:Q02MM2"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "cognate": [
+          "Csy4_site"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt Q02MM2 (CAS6_PSEAB, CRISPR-associated endonuclease Cas6/Csy4 of Pseudomonas aeruginosa UCBPP-PA14), the whole 187 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "recognition",
+      "type": "mechanism",
+      "label": "Csy4 contacts the stem-loop of the CRISPR repeat in its major groove, sequence-specifically, and cleaves the RNA with conserved serine and histidine residues.",
+      "value": {
+        "substrate": "CRISPR repeat stem-loop"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "20829488",
+        "doi": "10.1126/science.1192272",
+        "quote": "A 1.8 angstrom crystal structure of Csy4 bound to its cognate RNA reveals that Csy4 makes sequence-specific interactions in the major groove of the crRNA repeat stem-loop. Together with electrostatic contacts to the phosphate backbone, these enable Csy4 to bind selectively and cleave pre-crRNAs using phylogenetically conserved serine and histidine residues in the active site.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "what it cuts",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "multiplex_grna",
+      "type": "application",
+      "label": "In human cells, two guide RNAs flanked by Csy4 sites and expressed with Csy4 and Cas9 gave indels at both targets and deletion of the DNA between them.",
+      "value": {
+        "application": "multiplexed gRNA expression",
+        "host": "human cells"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24770325",
+        "doi": "10.1038/nbt.2908",
+        "quote": "Co-expression of these two gRNAs (each flanked by Csy4 recognition sites) together with Csy4 and wild-type Cas9 nuclease in human cells led to the introduction of indel mutations at both EGFP target sites as well as deletion of the sequence between these",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the main use of the enzyme",
+      "last_checked": "2026-12-22"
+    }
+  ],
+  "uniprot_features": [
+    {
+      "type": "misc_feature",
+      "start": 28,
+      "end": 29,
+      "label": "Active site: Proton acceptor (H29)",
+      "so_term": "SO:0000110",
+      "description": "Proton acceptor",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 147,
+      "end": 148,
+      "label": "Site: Substrate binding (S148)",
+      "so_term": "SO:0000110",
+      "description": "Substrate binding",
+      "uniprot_type": "Site"
+    }
+  ],
+  "uniprot_import": {
+    "fetched": "2026-12-22",
+    "accession": "UniProt:Q02MM2",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 82
+  }
+}

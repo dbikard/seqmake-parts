@@ -965,3 +965,14 @@ def test_two_copies_of_one_piece_count_once(page):
     r = _annotate(page, _filler(300, 266) + dna[:250] + _filler(400, 267) + dna[:240] + _filler(300, 268))
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece" and "separate" in f["title"])
     assert "42%" in f["text"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_cas12a_guide_lies_behind_its_repeat(page, flip):
+    from Bio.Seq import Seq
+    seq = _filler(300, 271) + _part("hU6") + "T" + _part("AsCas12a_direct_repeat") + "GACCTTGACGATTGCAAGCTGAC" + "TTTTTTT" + _filler(300, 272)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq)
+    assert "guide: GACCTTGACGATTGCAAGCTGAC" in {f["label"] for f in r["molecule"]["features"]}
+    assert "a guide RNA" in r["insights"]["profile"]["kind"][0]

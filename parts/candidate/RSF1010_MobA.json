@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "slug": "RSF1010_MobA",
+  "locus": "RSF1010_MobA",
+  "id": "RSF1010_MobA",
+  "description": "Enzyme that starts the transfer of the broad-host-range plasmid RSF1010 from one bacterium to another, by nicking it at its origin of transfer. The end of the protein is the primase RepB, which is also made separately and which the plasmid needs to replicate.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MAIYHLTAKTGSRSGGQSARAKADYIQREGKYARDMDEVLHAESGHMPEFVERPADYWDAADLYERANGRLFKEVEFALPVELTLDQQKALASEFAQHLTGAERLPYTLAIHAGGGENPHCHLMISERINDGIERPAAQWFKRYNGKTPEKGGAQKTEALKPKAWLEQTREAWADHANRALERAGHDARIDHRTLEAQGIERLPGVHLGPNVVEMEGRGIRTDRADVALNIDTANAQIIDLQEYREAIDHERNRQSEEIQRHQRVSGADRTAGPEHGDTGRRSPAGHEPDPAGQRGAGGGVAESPAPDRGGMGGAGQRVAGGSRRGEQRRAERPERVAGVALEAMANRDAGFHDAYGGAADRIVALARPDATDNRGRLDLAALGGPMKNDRTLQAIGRQLKAMGCERFDIGVRDATTGQMMNREWSAAEVLQNTPWLKRMNAQGNDVYIRPAEQERHGLVLVDDLSEFDLDDMKAEGREPALVVETSPKNYQAWVKVADAAGGELRGQIARTLASEYDADPASADSRHYGRLAGFTNRKDKHTTRAGYQPWVLLRESKGKTATAGPALVQQAGQQIEQAQRQQEKARRLASLELPERQLSRHRRTALDEYRSEMAGLVKRFGDDLSKCDFIAAQKLASRGRSAEEIGKAMAEASPALAERKPGHEADYIERTVSKVMGLPSVQLARAELARAPAPRQRGMDRGGPDFSM",
+  "references": [
+    {
+      "authors": "Scholz P, Haring V, Wittmann-Liebold B, Ashman K, Bagdasarian M, Scherzinger E",
+      "title": "Complete nucleotide sequence and gene organization of the broad-host-range plasmid RSF1010.",
+      "journal": "Gene. 1989;75(2):271-88",
+      "pubmed_id": "2653965",
+      "comment": "doi:10.1016/0378-1119(89)90273-4"
+    },
+    {
+      "authors": "Monzingo AF, Ozburn A, Xia S, Meyer RJ, Robertus JD",
+      "title": "The structure of the minimal relaxase domain of MobA at 2.1 A resolution.",
+      "journal": "J Mol Biol. 2007;366(1):165-78",
+      "pubmed_id": "17157875",
+      "comment": "doi:10.1016/j.jmb.2006.11.031"
+    },
+    {
+      "authors": "Meyer R",
+      "title": "Mapping Type IV Secretion Signals on the Primase Encoded by the Broad-Host-Range Plasmid R1162 (RSF1010).",
+      "journal": "J Bacteriol. 2015;197(20):3245-54",
+      "pubmed_id": "26381189",
+      "comment": "doi:10.1128/JB.00443-15"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 709,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "RSF1010 MobA"
+        ],
+        "synonym": [
+          "MobA (RSF1010)",
+          "MobA/RepB",
+          "RSF1010 mobilization protein A",
+          "R1162 MobA",
+          "RSF1010 relaxase"
+        ],
+        "note": [
+          "Relaxase of the IncQ plasmid RSF1010, joined in one reading frame to the primase RepB (residues 387-709), which also has a start codon of its own. The relaxase domain is the first 186 residues, and Tyr25 becomes linked to the nicked DNA. The gene mobB overlaps it in another frame."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:P07112",
+          "NCBI:AAA26445.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "component": [
+          "RSF1010 RepB"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "M28829 (plasmid RSF1010; Scholz et al. 1989) CDS 3250..5379, protein AAA26445.1, identical over 709 aa to UniProt P07112."
+  },
+  "functional_claims": [
+    {
+      "id": "relaxase_domain",
+      "type": "domain_function",
+      "label": "The nicking (relaxase) activity of MobA lies in its N-terminal domain of 186 residues.",
+      "value": {
+        "domain": "relaxase",
+        "residues": "1-186"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "17157875",
+        "doi": "10.1016/j.jmb.2006.11.031",
+        "quote": "The nicking, or relaxase, activity has been localized to the 186 residue N-terminal domain, called minMobA.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "which part does the mobilization",
+      "last_checked": "2026-12-22"
+    },
+    {
+      "id": "primase_domain",
+      "type": "domain_function",
+      "label": "The C-terminal part of MobA is the plasmid's primase, which is also translated separately as RepB'.",
+      "value": {
+        "domain": "primase",
+        "also_made_as": "RepB'"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "26381189",
+        "doi": "10.1128/JB.00443-15",
+        "quote": "This primase makes up the C-terminal part of MobA, a multifunctional protein with the relaxase as a separate N-terminal domain. The primase is also translated separately as the protein RepB'.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "deleting all of mobA would remove the replication primase",
+      "last_checked": "2026-12-22"
+    }
+  ],
+  "uniprot_features": [
+    {
+      "type": "misc_feature",
+      "start": 24,
+      "end": 25,
+      "label": "Active site: O-(5'-phospho-DNA)-tyrosine intermediate; for relaxase activity (Y25)",
+      "so_term": "SO:0000110",
+      "description": "O-(5'-phospho-DNA)-tyrosine intermediate; for relaxase activity",
+      "uniprot_type": "Active site"
+    },
+    {
+      "type": "binding",
+      "start": 111,
+      "end": 112,
+      "label": "Binding site (H112)",
+      "so_term": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 119,
+      "end": 120,
+      "label": "Binding site (H120)",
+      "so_term": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "binding",
+      "start": 121,
+      "end": 122,
+      "label": "Binding site (H122)",
+      "so_term": "SO:0000409",
+      "description": "",
+      "uniprot_type": "Binding site"
+    },
+    {
+      "type": "misc_feature",
+      "start": 69,
+      "end": 70,
+      "label": "Site: Involved in DNA binding (R70)",
+      "so_term": "SO:0000110",
+      "description": "Involved in DNA binding",
+      "uniprot_type": "Site"
+    }
+  ],
+  "uniprot_import": {
+    "fetched": "2026-12-22",
+    "accession": "UniProt:P07112",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 126
+  }
+}
