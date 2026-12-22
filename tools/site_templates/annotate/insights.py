@@ -624,7 +624,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     and name != f.type and name not in said:
                 said.append(name)
         out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4],
-                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= 0.9 * (b - a), "orf": orf, "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
+                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= 0.9 * (b - a), "orf": orf, "split": getattr(here, "split", ""), "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
                     "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
                     **({"repeat": unit[0], "times": unit[1]} if unit else {})})
     for g in out:
@@ -645,11 +645,13 @@ def _at_2a(rec, o) -> list:
         return [o]
     out = []
     edges = [lo, *ends, hi]
-    for s, e in zip(edges, edges[1:]):
+    for k, (s, e) in enumerate(zip(edges, edges[1:])):
+        first, last = (k == 0, k == len(edges) - 2)[::o.strand]
         at = (s - lo if o.strand == 1 else hi - e) // 3
         prot = o.protein_seq[at:at + (e - s) // 3].rstrip("*")
         if len(prot) >= 30:
-            out.append(SimpleNamespace(start=s, end=e, segments=[(s, e)], strand=o.strand, length_bp=e - s, length_aa=len(prot), protein_seq=prot))
+            out.append(SimpleNamespace(start=s, end=e, segments=[(s, e)], strand=o.strand, length_bp=e - s, length_aa=len(prot), protein_seq=prot,
+                                       split="up to" if first else "behind" if last else "between"))
     return out
 
 
@@ -682,6 +684,9 @@ def frame_text(g: dict) -> str:
     read with it, nothing on what it may be for. ``g`` is a row of ``unexplained``."""
     n, into, at = g["orf_aa"], g["into"], g.get("orf")
     where = f", from {at[0]:,} to {at[1]:,}," if at else ""
+    # a 2A peptide ends one protein and starts the next: each is a piece of the frame
+    one = f"An open reading frame of {n:,} codons{where}" if not g.get("split") else \
+        f"A piece of an open reading frame, {n:,} codons{where.rstrip(',')} ({'between two 2A peptides' if g['split'] == 'between' else g['split'] + ' a 2A peptide'}),"
     if g.get("repeat"):
         flip = g["repeat"][::-1].translate(str.maketrans("ACGT", "TGCA"))
         return f"The {len(g['repeat'])} bases {g['repeat']} ({flip} on the other strand), repeated {g['times']} times."
@@ -693,14 +698,14 @@ def frame_text(g: dict) -> str:
                 else f"The reading frame of {into} goes on into this stretch, for {n:,} codons: they are read as one protein.")
     if into:
         if two_a:
-            return f"An open reading frame of {n:,} codons{where} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."
+            return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."
         if g["opens"]:
-            return f"An open reading frame of {n:,} codons{where} leads from this stretch into {into}, which has a start codon of its own."
-        return f"An open reading frame of {n:,} codons{where} holds {'' if g['whole'] else 'part of '}this stretch and {into}: they are read as one protein."
+            return f"{one} leads from this stretch into {into}, which has a start codon of its own."
+        return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and {into}: they are read as one protein."
     if g["rival_aa"]:
         return f"Two long open reading frames {'reach into' if g['beyond'] else 'lie in'} it, one on each strand, of {n:,} and {g['rival_aa']:,} codons."
-    return (f"An open reading frame of {n:,} codons{where} lies partly in it." if g["beyond"]
-            else f"An open reading frame in it{where} would encode {n:,} amino acids.")
+    return (f"{one} lies partly in it." if g["beyond"]
+            else f"{one} lies in it." if g.get("split") else f"An open reading frame in it{where} would encode {n:,} amino acids.")
 
 
 def _runs_on(rec, a: int, b: int, cards: dict) -> tuple[str, str] | None:
