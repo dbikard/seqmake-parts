@@ -461,7 +461,8 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
         for d, i in way:
             f = whole[i]
             if re.search(end, slug_of(f)):
-                if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") or cards.get(slug_of(g), {}).get("lacks") for g in between):
+                if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") or cards.get(slug_of(g), {}).get("lacks")
+                                       or slug_of(g) == "DTA" for g in between):
                     name = re.sub(r" \([^()]*\)$", "", str(c.get("name")))
                     return name if "promoter" in name.lower() else f"{name} promoter"
                 break

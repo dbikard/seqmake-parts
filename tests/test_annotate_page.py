@@ -1118,3 +1118,33 @@ def test_half_of_a_split_protein_is_named_only_when_it_is_there(page):
     labels = lambda p: [f["label"] for f in _annotate(page, _filler(300, 381) + _coded(_changed(p)) + _filler(300, 382))["molecule"]["features"]]
     assert any(x.startswith("GFP1-10") for x in labels("GFP1-10"))
     assert not any("1-10" in x for p in ("sfGFP", "mNeonGreen") for x in labels(p))
+
+
+@engine
+def test_a_broken_gene_is_not_called_another_form_in_one_frame(page):
+    gene = _coded(_changed("pC194_RepH"))
+    for at in (645, 300):
+        r = _annotate(page, _filler(300, 391) + gene[:at] + gene[at + 1:] + _filler(300, 392))
+        told = [f for f in r["insights"]["findings"] if f["slug"] == "pC194_RepH"]
+        assert [f["kind"] for f in told] == ["broken"], told
+
+
+def test_a_tandem_repeat_is_named_and_is_no_protein():
+    import insights as I
+    assert I.repeat_unit("CCCTAA" * 90) == ("CCCTAA", 90)
+    assert I.repeat_unit(_filler(600, 403)) is None and I.repeat_unit("A" * 300) is None
+
+
+@engine
+def test_a_frame_does_not_start_inside_its_promoter(page):
+    cmv = json.loads(next((ROOT / "parts").glob("*/CMV_pcDNA3_form.json")).read_text())["sequence"].upper()
+    for gap in ("GCTAGCCACC", "GCTAGCCACCG", "GCTAGCCACCGC"):
+        r = _annotate(page, _filler(300, 411) + cmv + gap + _open(300, 9) + "TAA" + _filler(300, 412))
+        assert max(g["orf_aa"] for g in r["insights"]["unexplained"]) <= 301
+
+
+@engine
+def test_a_promoter_that_drives_only_the_dta_toxin_makes_no_expression_plasmid(page):
+    part = lambda s: json.loads(next((ROOT / "parts").glob(f"*/{s}.json")).read_text())["sequence"].upper()
+    kind = lambda gene: _annotate(page, _filler(400, 421) + part("CMV_pcDNA3_form") + "GCCACC" + _coded(_changed(gene)) + "GCGGCCGC" + part("bGH_polyA") + _filler(400, 422))["insights"]["profile"]["kind"]
+    assert any("expression in mammalian" in k for k in kind("mCherry")) and not kind("DTA")

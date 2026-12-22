@@ -413,6 +413,42 @@ def gaps(rec, own=(), least: int = MIN_GAP_BP) -> list[tuple[int, int]]:
     return [(a, b) for a, b in runs if b - a >= least]
 
 
+def repeat_unit(seq: str) -> tuple[str, int] | None:
+    """The unit of 2 to 12 bases that a stretch repeats over most of its length, and how often:
+    telomere repeats are no gene, though one of their frames is open."""
+    for k in range(2, 13):
+        if len(seq) > 60 and sum(x == y for x, y in zip(seq, seq[k:])) >= 0.8 * (len(seq) - k):
+            words: dict = {}
+            for i in range(len(seq) - k + 1):
+                words[seq[i:i + k]] = words.get(seq[i:i + k], 0) + 1
+            unit = max(words, key=words.get)
+            turns = [unit[i:] + unit[:i] for i in range(k)]
+            unit = next((u for u in turns if u in ("TTAGGG", "CCCTAA")), unit)
+            return (unit, seq.count(unit)) if len(set(unit)) > 1 else None
+    return None
+
+
+def _past_promoters(rec, o, cards: dict):
+    """A frame drawn from an ATG inside the promoter that reads into it starts at the first ATG
+    behind the promoter (and behind a T7 promoter that follows it)."""
+    from types import SimpleNamespace
+    if len(o.segments or []) > 1:
+        return o
+    lo, hi = (o.segments or [(o.start, o.end)])[0]
+    n, at = len(rec.seq), 0
+    spots = sorted((bounds(f, n)[0] - 1 - lo, bounds(f, n)[1] - lo) if o.strand == 1 else (hi - bounds(f, n)[1], hi - bounds(f, n)[0] + 1)
+                   for f in top_parts(rec) if f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") == "promoter"
+                   and bounds(f, n)[0] <= bounds(f, n)[1])
+    for s, e in spots:
+        if s <= at + (150 if at else 0) and at < e < hi - lo:
+            at = e
+    k = o.protein_seq.find("M", (at + 2) // 3) if at else 0
+    if k <= 0 or o.length_aa - k < 60:
+        return o
+    s, e = (lo + 3 * k, hi) if o.strand == 1 else (lo, hi - 3 * k)
+    return SimpleNamespace(start=s, end=e, segments=[(s, e)], strand=o.strand, length_bp=e - s, length_aa=o.length_aa - k, protein_seq=o.protein_seq[k:])
+
+
 def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     """The stretches the catalog does not explain, each with the longest open reading
     frame that fills it, so the visitor can look it up. A frame may run on into a known
@@ -420,7 +456,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     shorter than MIN_GAP_BP counts too when such a frame spans it."""
     n = len(rec.seq)
     seq = str(rec.seq).upper()
-    orfs = [p for o in detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs for p in _at_2a(rec, o)]
+    orfs = [p for o in detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs for p in _at_2a(rec, _past_promoters(rec, o, cards or {}))]
     big = coverage_mask([f for f in top_parts(rec) if _size(f) >= 90], n)
     coding = [f for f in top_parts(rec) if (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 90]
     out = []
@@ -459,6 +495,9 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 protein, partner, size, on = run[0], run[1], len(run[0]), True
         if b - a < MIN_GAP_BP and not (best and partner and most >= 0.8 * (b - a)):
             continue
+        unit = repeat_unit((seq + seq)[a:b])
+        if unit:
+            size, protein, partner, on, rival = 0, "", "", False, 0
         said = []                   # what the visitor's file calls it, if anything
         for f in sorted(own, key=_size, reverse=True):
             inside = sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in spans(f) for d in (0, n))
@@ -468,7 +507,8 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 said.append(name)
         out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4],
                     "seq": (seq + seq)[a:b], "into": partner, "runs_on": on,
-                    "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival})
+                    "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
+                    **({"repeat": unit[0], "times": unit[1]} if unit else {})})
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
 
 
@@ -840,11 +880,13 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
         reads = [_covered_by(prot, str(window[i:len(window) - (len(window) - i) % 3].translate())) for i in range(3)]
         single = max(range(3), key=lambda i: len(reads[i]))
         # a relative that differs all along (AAV6 Rep read as AAV2's): shorter runs, in one open frame
-        if 0.3 * len(prot) <= len(reads[single]) < 0.85 * len(prot):
+        # (not when the protein itself is here, spread over the frames)
+        if 0.3 * len(prot) <= len(reads[single]) < 0.85 * len(prot) and len(set().union(*reads)) < 0.9 * len(prot):
             read = str(window[single:len(window) - (len(window) - single) % 3].translate())
             loose = _covered_by(prot, read, 4)
             j = sorted(loose.values())
-            if len(loose) >= 0.7 * len(prot) and "*" not in read[j[len(j) // 50]:j[-1 - len(j) // 50]]:
+            k0, k1 = (j[len(j) // 50], j[-1 - len(j) // 50]) if j else (0, 0)
+            if len(loose) >= 0.7 * len(prot) and k1 - k0 >= 0.85 * len(prot) and "*" not in read[k0:k1]:
                 reads[single], related = loose, True
         union = set().union(*reads)
         name = _names(c, slug)
@@ -1513,6 +1555,12 @@ def other_origins(rec, cards: dict) -> None:
     for f in top_parts(rec):
         raw = str(f.qualifiers["label"][0])
         count = re.search(r"\((\d+) changes\)", raw)
+        # a piece of a relative over an origin that is here whole says nothing more
+        if cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" and (count or is_piece_of_part(f, cards)) and any(
+                g is not f and g.type == "rep_origin" and slug_of(g) != slug_of(f) and not is_piece_of_part(g, cards) and "changes)" not in str(g.qualifiers["label"][0])
+                and _overlap(f, g) >= 0.6 * _size(f) for g in top_parts(rec)):
+            f.qualifiers["tier"] = ["minor"]
+            continue
         if f.type == "rep_origin" and count and int(count[1]) > 0.05 * _size(f):
             f.qualifiers["related"] = ["yes"]
             new = f"related to {raw}"

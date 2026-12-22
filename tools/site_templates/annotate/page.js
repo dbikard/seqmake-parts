@@ -225,7 +225,8 @@
     $("shortgaps").textContent = short.length ? `${all.length ? "Shorter stretches" : "Short stretches"} without a known part: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.` : "";
     $("gaps").innerHTML = all.map((g, i) => {
       const prot = g.orf_aa > 0, both = prot && g.rival_aa > 0;
-      const what = prot ? g.runs_on ? `The reading frame of ${esc(g.into)} runs on into this stretch, for ${num(g.orf_aa)} codons: probably a fusion protein.`
+      const flip = (s) => [...s].reverse().map((b) => ({ A: "T", C: "G", G: "C", T: "A" })[b] || b).join("");
+      const what = g.repeat ? `The ${g.repeat.length} bases ${esc(g.repeat)} (${esc(flip(g.repeat))} on the other strand), repeated ${num(g.times)} times.` : prot ? g.runs_on ? `The reading frame of ${esc(g.into)} runs on into this stretch, for ${num(g.orf_aa)} codons: probably a fusion protein.`
         : g.into ? `An open reading frame of ${num(g.orf_aa)} codons covers this stretch and ${esc(g.into)}: probably a fusion protein.`
         : g.rival_aa ? `Two open reading frames cover it, one on each strand, of ${num(g.orf_aa)} and ${num(g.rival_aa)} codons.`
         : `The longest open reading frame would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more.";
