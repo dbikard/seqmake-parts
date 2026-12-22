@@ -378,3 +378,16 @@ def test_a_true_piece_keeps_its_name(page):
     rec.annotations["topology"] = "circular"
     page.annotate_from_library(rec, page._catalog)
     assert page._outranked(rec) == set()
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_an_exact_dna_part_is_not_named_as_a_piece_of_a_longer_form(page, flip):
+    """The pcDNA3 f1 origin is a part of its own, not "f1 ori (1-429)"."""
+    ori = json.loads(next(ROOT.glob("parts/*/f1_ori_pcDNA3.json")).read_text(encoding="utf-8"))["sequence"]
+    rec, _, _ = page.read_input(("TTGACCTAGGCATCAGTACC" * 3 + ori + "GGATCTTACGCATTGCACTA" * 3).encode(), "")
+    rec.annotations["topology"] = "linear"
+    if flip:
+        rec = rec.reverse_complement(annotations=True, id=True, name=True, description=True)
+    slugs = {page._part_slug(f) for f in page.annotate_record(rec).features}
+    assert "f1_ori_pcDNA3" in slugs and "f1_ori" not in slugs

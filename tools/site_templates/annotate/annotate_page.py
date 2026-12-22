@@ -299,21 +299,50 @@ def for_download(rec: SeqRecord) -> SeqRecord:
 
 
 def _outranked(rec: SeqRecord) -> set[str]:
-    """The slugs of proteins drawn only as an inexact piece where another catalog
-    protein lies whole and exact: the engine can call an exact EGFP "sfGFP (7-714)"."""
+    """The slugs of parts drawn only as an inexact copy or piece where another catalog
+    part of that size lies whole and exact: the engine can call an exact EGFP "sfGFP
+    (7-714)", or PlacUV5 a Plac with changes."""
     drawn: dict[str, list] = {}
     for f in rec.features:
-        if (slug := _part_slug(f)) and _seqs.get(slug, ("", ""))[1]:
+        if slug := _part_slug(f):
             drawn.setdefault(slug, []).append(f)
+
     def beaten(slug: str, f) -> bool:
         size = len(f.location)
-        if f.type != "misc_feature" or size % 3 or size < 300:
+        dna, protein = _seqs.get(slug, ("", ""))
+        if protein:
+            if f.type != "misc_feature" or size % 3 or size < 300:
+                return False
+            around = _in_frame(rec, f, 20)
+            return protein not in around and any(
+                len(q) * 3 >= 0.9 * size and q in around for s, (_, q) in _seqs.items() if q and s != slug)
+        if not dna or size < 30 or str(f.extract(rec.seq)).upper() == dna.partition("|")[0]:
             return False
-        around = _in_frame(rec, f, 20)
-        return _seqs[slug][1] not in around and any(
-            len(q) * 3 >= 0.9 * size and q in around for s, (_, q) in _seqs.items() if q and s != slug)
+        lo, around = _around(rec, f, 60)
+        for s, (q, _) in _seqs.items():
+            fwd, _, rev = q.partition("|")
+            if s == slug or not 0.9 * size <= len(fwd) <= size + 120:
+                continue
+            for x in (fwd, rev):
+                at = around.find(x)
+                if at >= 0 and min(at + len(x), lo + size) - max(at, lo) >= 0.9 * size:
+                    return True
+        return False
 
     return {slug for slug, feats in drawn.items() if all(beaten(slug, f) for f in feats)}
+
+
+def _around(rec: SeqRecord, f, margin: int) -> tuple[int, str]:
+    """The bases of a feature with ``margin`` more on each side, and where it starts in them."""
+    n = len(rec.seq)
+    lo, hi = I.bounds(f, n)
+    lo -= 1
+    if hi <= lo:
+        hi += n
+    if rec.annotations.get("topology") == "circular":
+        return margin, "".join(str(rec.seq[i % n]) for i in range(lo - margin, hi + margin)).upper()
+    left = min(margin, lo)
+    return left, str(rec.seq[lo - left:hi + margin]).upper()
 
 
 def _in_frame(rec: SeqRecord, f, codons: int) -> str:
@@ -331,7 +360,7 @@ def _in_frame(rec: SeqRecord, f, codons: int) -> str:
 
 
 def annotate_record(rec: SeqRecord) -> SeqRecord:
-    """The record annotated against the catalog; where an inexact piece of one protein
+    """The record annotated against the catalog; where an inexact copy of one part
     hid another that is there whole, again without the first."""
     blank, left_out = copy.deepcopy(rec), set()
     annotate_from_library(rec, _catalog)
