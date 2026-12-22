@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "slug": "BG35_promoter",
+  "locus": "BG35_promoter",
+  "id": "BG35_promoter",
+  "description": "Synthetic promoter that is always on, used in Pseudomonas putida and related bacteria. It is about a quarter as strong as the BG42 promoter, from the same set.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "TTTATTTGACATGCGTGATGTTTAGAATTATAATTTGGGGA",
+  "references": [
+    {
+      "authors": "Zobel S, Benedetti I, Eisenbach L, de Lorenzo V, Wierckx N, Blank LM",
+      "title": "Tn7-Based Device for Calibrated Heterologous Gene Expression in Pseudomonas putida.",
+      "journal": "ACS Synth Biol. 2015;4(12):1341-51",
+      "pubmed_id": "26133359",
+      "comment": "doi:10.1021/acssynbio.5b00058"
+    },
+    {
+      "authors": "Neves D, Vos S, Blank LM, Ebert BE",
+      "title": "Pseudomonas mRNA 2.0: Boosting Gene Expression Through Enhanced mRNA Stability and Translational Efficiency.",
+      "journal": "Front Bioeng Biotechnol. 2019;7:458",
+      "pubmed_id": "32039175",
+      "comment": "doi:10.3389/fbioe.2019.00458"
+    },
+    {
+      "authors": "Roghair Stroud MN, Vang DX, Halverson LJ",
+      "title": "Optimized CRISPR Interference System for Investigating Pseudomonas alloputida Genes Involved in Rhizosphere Microbiome Assembly.",
+      "journal": "ACS Synth Biol. 2024;13(9):2912-2925",
+      "pubmed_id": "39163848",
+      "comment": "doi:10.1021/acssynbio.4c00312"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 41,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "BG35 promoter"
+        ],
+        "synonym": [
+          "BG35",
+          "PBG35",
+          "Syn35"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:PP457281"
+        ],
+        "note": [
+          "One of the synthetic promoters of the BG collection."
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 5,
+      "end": 11,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-35 (predicted)"
+        ],
+        "parent": [
+          "BG35 promoter"
+        ],
+        "db_xref": [
+          "SO:0000176"
+        ],
+        "note": [
+          "-35 hexamer TTGACA. Predicted, not mapped: TTGACA (6 of 6) and TATAAT (6 of 6), 12 of 12 consensus bases, 17 bp spacer, the -10's A2 and T6 present, no competing reading as good in the part, no positional source. Criteria: AUTHORING.md, 'Evidence for a sub-feature'."
+        ],
+        "regulatory_class": [
+          "minus_35_signal"
+        ],
+        "evidence": [
+          "predicted"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 28,
+      "end": 34,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-10 (predicted)"
+        ],
+        "parent": [
+          "BG35 promoter"
+        ],
+        "db_xref": [
+          "SO:0000175"
+        ],
+        "note": [
+          "-10 hexamer TATAAT. Predicted, not mapped: TTGACA (6 of 6) and TATAAT (6 of 6), 12 of 12 consensus bases, 17 bp spacer, the -10's A2 and T6 present, no competing reading as good in the part, no positional source. Criteria: AUTHORING.md, 'Evidence for a sub-feature'."
+        ],
+        "regulatory_class": [
+          "minus_10_signal"
+        ],
+        "evidence": [
+          "predicted"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank PP457281 (cloning vector pMRS-BG35-GFP) 51..91, the span the record annotates as BG35. Identical in PP457285, PP457289, PX504763, PX504765 and PX504767."
+  },
+  "functional_claims": [
+    {
+      "id": "constitutive",
+      "type": "regulation",
+      "label": "Constitutive in Pseudomonas putida as a single chromosomal copy.",
+      "value": {
+        "mode": "constitutive",
+        "host": "Pseudomonas putida"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "26133359",
+        "quote": "Growth experiments and flow cytometry with single-copy promoter-GFP constructs revealed a robust, constitutive behavior of these promoters, whose strengths and properties could be faithfully compared.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1021/acssynbio.5b00058"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user it needs no inducer"
+    },
+    {
+      "id": "strength",
+      "type": "strength",
+      "label": "About 25% of the strength of the BG42 promoter in Pseudomonas taiwanensis.",
+      "value": {
+        "relative_strength": "around 25%",
+        "reference": "BG42 promoter",
+        "host": "Pseudomonas taiwanensis VLB120"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32039175",
+        "quote": "the promoter Syn35 exhibits around 25% of the expression strength of Syn42",
+        "quote_source": "primary",
+        "section": "Results and Discussion",
+        "doi": "10.3389/fbioe.2019.00458"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "lets the user choose between the two promoters of the set"
+    }
+  ]
+}

@@ -230,7 +230,7 @@
         : /\b[PTEF]2A\b/.test(g.into) ? `An open reading frame of ${num(g.orf_aa)} codons covers this stretch and the ${esc(g.into)}, which separates the proteins on either side of it.`
         : g.into ? `An open reading frame of ${num(g.orf_aa)} codons ${g.opens ? `covers this stretch and runs on into ${esc(g.into)}, which has a start codon of its own.` : `covers this stretch and ${esc(g.into)}: probably a fusion protein.`}`
         : g.rival_aa ? `Two open reading frames cover it, one on each strand, of ${num(g.orf_aa)} and ${num(g.rival_aa)} codons.`
-        : `An open reading frame in it would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more lies wholly inside it.";
+        : g.beyond ? `An open reading frame of ${num(g.orf_aa)} codons covers part of it and goes on beyond it.` : `An open reading frame in it would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more lies wholly inside it.";
       const said = g.yours.length ? ` Your file calls it ${esc(list(g.yours))}.` : "";
       return `<div class="gap" data-i="${i}"><b>${range(g)}</b><span>${num(g.length)} bp.${said} ${what}</span>`
         + `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`

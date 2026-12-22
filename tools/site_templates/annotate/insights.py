@@ -335,6 +335,15 @@ def paper_numbers(residues: list, c: dict) -> list[str]:
     return out if out != residues else []
 
 
+def _short_end(f, rec, both) -> tuple[str, int] | None:
+    """Which end of a part is missing, ten bases or more, when the rest is exact."""
+    q = both[0].partition("|")[0].upper() if both and both[0] else ""
+    here = str(f.extract(rec.seq)).upper()
+    if len(q) - len(here) < 10:
+        return None
+    return ("last", len(q) - len(here)) if q.startswith(here) else ("first", len(q) - len(here)) if q.endswith(here) else None
+
+
 def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
     """Whole parts whose sequence differs from the catalog's, and which annotated
     element the changes fall in."""
@@ -349,6 +358,11 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         # a residue read as X comes from an undetermined base: it is not known to differ
         tokens = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", t)]
+        if not tokens and not c.get("coding") and (short := _short_end(f, rec, (seqs or {}).get(slug))):
+            s, e = bounds(f, n)
+            seen[(slug, s)] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 28,
+                               "title": f"{_names(c, slug)} without its {short[0]} {short[1]} bases", "text": f"The other {_size(f):,} bases of the part are here."}
+            continue
         if not tokens or raw == c.get("name") or re.sub(r"_\d+$", "", raw) == c.get("name"):
             continue
         name = _names(c, slug)
@@ -370,6 +384,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         cite = form or next((forms[t] for t in tokens if t in forms), {})
         # the residue behind the start codon is changed by many cloning sites and Kozak sequences
         at_start = bool(residues) and not dna and all(re.fullmatch(r"[A-Z][23][A-Z]", t) for t in residues)
+        # and the very last one by what a gene was joined to
+        at_start = at_start or len(residues) == 1 and not dna and re.fullmatch(rf"[A-Z]{len((seqs or {}).get(slug, ('', ''))[1].rstrip('*'))}[A-Z]", residues[0]) is not None
         usual = not broken and (bool(form) or all(forms.get(t, {}).get("usual") for t in tokens))
         s, e = bounds(f, n)
         what = "residue" if residues else "base"
@@ -378,7 +394,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
         k = int(count.group(1)) if count else len(tokens)
         text = (f"Your copy carries {_join(tokens)}." if not count
-                else f"Your copy differs from the catalog's {name} at {k} positions.")
+                else f"Your copy differs from the catalog's {name} at {k} positions." if c.get("coding")
+                else f"Your copy differs from the catalog's {name} by at least {k} single changes.")
         if count and not residues and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text += f" It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}."
         if count and c.get("coding") and (told := _all_changes(f, rec, (seqs or {}).get(slug))):
@@ -538,10 +555,12 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     # unless a tag, another known protein or a gene of the visitor's file is read in that frame
                     ahead = lambda f: f is not mate and f.location is not None and f.location.strand == o.strand and _in_orf(f, segs) \
                         and ((ms - bounds(f, n)[1]) if o.strand == 1 else (bounds(f, n)[0] - me)) % n < o.length_bp
-                    if any(ahead(f) and (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 18
+                    if not ((mc := (cards or {}).get(slug_of(mate), {})).get("marker") and "bacteria" in _cells(mc)) and (any(ahead(f) and (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 18
                            and str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()) in o.protein_seq for f in top_parts(rec)) \
+                            or any(f.type == "CDS" and f.location is not None and f.location.strand == o.strand and _overlap(f, mate) >= 0.9 * _size(mate)
+                                   and _overlap_span(f, a, b, n) >= 90 for f in own) \
                             or any(ahead(f) and f.type == "CDS" and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
-                                   and str(f.extract(rec.seq)[3:_size(f) // 3 * 3].translate()).rstrip("*") in o.protein_seq for f in own):
+                                   and str(f.extract(rec.seq)[3:_size(f) // 3 * 3].translate()).rstrip("*") in o.protein_seq for f in own)):
                         before = 0
             # a tag or a cleavage site in the same frame speaks for it as well
             tagged = any(f.location.strand == o.strand and (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 18
@@ -571,7 +590,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     and name != f.type and name not in said:
                 said.append(name)
         out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4],
-                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "marker": opens and any(_names(c, k) == partner and c.get("marker") and _cells(c) == ["bacteria"] for k, c in (cards or {}).items()),
+                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(best) and not partner and not on and 3 * size > b - a + 3, "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
                     "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
                     **({"repeat": unit[0], "times": unit[1]} if unit else {})})
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
@@ -723,6 +742,8 @@ def repeats(rec, cards: dict) -> list[dict]:
         around = [_names(cards.get(slug_of(f), {}), slug_of(f)) for f in top_parts(rec)
                   if _size(f) > 1.2 * length and (a - bounds(f, n)[0] + 1) % n + length <= _size(f)]
         what = f" It is a part of {around[0]}." if around else f" It includes {_join(names[:3])}." if names else ""
+        if not around and any(_overlap_span(f, a, a + length, n) < 0.9 * _size(f) for f in top_parts(rec) if _names(cards.get(slug_of(f), {}), slug_of(f)) in names[:3]):
+            what = ""
         how = "in the same direction" if kind == "direct" else "in opposite directions"
         ring = seq + (seq[:length - 1] if circ else "")
         one = (seq + seq)[a:a + length]
@@ -885,6 +906,9 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                 s = ov / max(_size(f), _size(g)) + (0.2 if slug_of(g) else 0)
                 if s > score:
                     best, score = g, s
+        # the file's gene is a third longer than ours: a fusion, which the page does not know better
+        if best is not None and f.type == "CDS" and cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f):
+            best = None
         s, e = bounds(f, n)
         row = {"yours": own_label(f), "type": f.type, "start": s, "end": e}
         if best is None:
@@ -1081,10 +1105,10 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                                        "All but a few of its residues are those of the catalog's." if same / len(prot) > 0.985 else
                                        f"About {_pct(same / len(prot))} of the protein is the same as the catalog's.")})
         elif y - x >= 3 * len(prot) + 40:
-            label = f"{c.get('name', slug)} (with introns)"
             broken = c.get("marker") and "bacteria" in _cells(c) and not any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec))
             if broken:
                 f.qualifiers["unread"] = ["yes"]
+            label = f"{c.get('name', slug)} [{'interrupted' if broken else 'with introns'}]".replace("[with introns]", "(with introns)")
             out.append({**row, "kind": "broken" if broken else "spliced", "tone": "check" if broken else "found", "minor": not broken, "score": 92 if broken else 50,
                         "title": f"{name}, interrupted by other DNA",
                         "text": "The parts that encode the protein are all here, in order, with other bases between them"
@@ -2836,12 +2860,14 @@ def cut_tails(rec, seqs: dict) -> None:
 
 
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
+    import check
     import design as D
     near_elements(rec, cards, seqs or {})
+    proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
     drop_outmatched(rec, cards)
     defined_variants(rec, cards, seqs or {})
-    split = exon_chains(rec, cards, seqs or {})
+    split = proven + exon_chains(rec, cards, seqs or {})
     whole = whole_genes(rec, cards, seqs or {})
     split += spliced_genes(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
@@ -2867,6 +2893,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     halves_of_b0015(rec, cards, seqs or {})
     exact_sibling(rec, cards, seqs or {})
     trc_not_tac(rec, cards, seqs or {})
+    check.after_naming(rec, own, cards, seqs or {})
     full_names(rec, cards)
     true_starts(rec, cards)
     fill_fusions(rec, cards)

@@ -56,7 +56,7 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())
     page = (d / "index.html").read_text(encoding="utf-8")
     assert "{{" not in page and f"{n} parts" in page
-    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py", "example-pUC19.fasta"):
+    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py", "check.py", "example-pUC19.fasta"):
         assert (d / f).exists()
     assert "{{" not in (d / "sw.js").read_text(encoding="utf-8")
     assert 'href="../annotate/"' in page   # the masthead links the page from the site root
@@ -1520,3 +1520,43 @@ def test_a_tag_or_a_gene_of_the_file_before_the_protein_makes_a_fusion(page):
     s = _filler(300, 941) + "ATG" + "GATTACAAGGATGACGACGATAAG" + _coded(_protein(400, 7) + _changed("EGFP")) + _filler(900, 942)
     r = _annotate(page, s)
     assert not any(f["kind"] == "open_before" for f in r["insights"]["findings"])
+
+
+@engine
+def test_every_change_of_a_gene_is_counted_the_last_one_too(page):
+    q = _changed("HygR")
+    r = _annotate(page, _filler(300, 981) + _coded(_changed("HygR", "A95T")[:-1] + ("K" if q[-1] != "K" else "E")) + _filler(900, 982))
+    assert any(f["title"].endswith("with 2 residue changes") for f in r["insights"]["findings"])
+
+
+@engine
+def test_lacuv5_without_its_minus_10_is_not_lacuv5(page):
+    uv5, lac = _part("PlacUV5"), _part("Plac")
+    i = next(k for k in range(len(uv5) - 1, 0, -1) if uv5[:k] in lac)
+    r = _annotate(page, _filler(300, 983) + lac[lac.index(uv5[:i]):] + _filler(900, 984))
+    assert not any("UV5" in f["label"] for f in r["molecule"]["features"])
+
+
+@engine
+def test_a_gene_the_file_writes_in_exons_is_the_whole_gene(page):
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    import io
+    from Bio import SeqIO
+    gene, intron = _coded(_changed("SAT1")), "GTATGT" + _filler(500, 985) + "TTTTTTAG"
+    seq = _filler(300, 986) + gene[:10] + intron + gene[10:] + _filler(900, 987)
+    rec = SeqRecord(Seq(seq), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+    a, b = 300, 300 + 10 + len(intron)
+    rec.features = [SeqFeature(CompoundLocation([SimpleLocation(a, a + 10, 1), SimpleLocation(b, b + len(gene) - 10, 1)]), type="CDS", qualifiers={"product": ["SAT1"]})]
+    out = io.StringIO()
+    SeqIO.write(rec, out, "genbank")
+    r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
+    assert any(f["title"].endswith("with 1 intron") for f in r["insights"]["findings"]), r["insights"]["findings"]
+    assert not any("without its first" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_six_histidines_in_a_promoter_of_the_file_are_no_tag(page):
+    s = _filler(300, 988) + "TAA" + "ACC" * 3 + "CACCACCACCACCACCAC" + "ACC" * 4 + _filler(900, 989)
+    assert "6xHis" not in {p["slug"] for p in _annotate(page, s)["parts"]}
