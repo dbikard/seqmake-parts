@@ -273,45 +273,53 @@
     {
       "id": "low_temperature_activity__v2",
       "type": "conditions",
-      "label": "HRV 3C protease is active at low temperature: the NT*-HRV3CP construct cleaves affinity tags at 4 °C in minutes",
+      "label": "HRV 3C protease works at 4 °C: the NT*-HRV3CP construct removed 97% of a His tag in 15 minutes at an equimolar ratio, and in 3 hours with 100 times less protease",
       "value": {
-        "working_temperature": "4 °C"
+        "working_temperature": "4 °C",
+        "substrate": "20 µM His-tagged RFP",
+        "cleavage": {
+          "1:1": "97% in 15 min",
+          "1:0.1": "98% in 1 h",
+          "1:0.01": "97% in 3 h",
+          "1:0.001": "87% in 16 h"
+        },
+        "ratio": "substrate:protease, molar"
       },
       "source": {
         "pmid": "33166527",
         "doi": "10.1016/j.jbiotec.2020.11.005",
-        "quote": "NT*-HRV3CP cleaves affinity tags at 4 °C in minutes",
+        "quote": "At equimolar ratio, 97% of his-RFP was cleaved after 15 minutes (Fig. 4b) and cleavage was complete after 1 h. At the molar ratio 1:0.1, 98% of his-RFP was cleaved after 1 h. At the molar ratio 1:0.01, 3 h were required to achieve 97% cleavage. At a molar ratio of 1:0.001, 87% cleavage was achieved after 16 h incubation.",
         "quote_source": "primary",
-        "section": "results and discussion; optimized protease construct for rapid tag cleavage"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "analysis_status": "verified",
       "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "sets the cleavage temperature",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "gp_scar__v2",
       "type": "caveat",
-      "label": "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein; an engineered protease variant, C3, accepts any of the 20 amino acids at P1', so the Gly can be avoided",
+      "label": "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein. An engineered protease variant, C3, accepts other residues than Gly at P1', but cuts less well before charged or aromatic ones",
       "value": {
         "scar": "GP",
-        "alternative": "engineered C3 variant with broad P1' specificity"
+        "alternative": "engineered C3 variant with broad P1' specificity",
+        "limit": "lower activity with charged or aromatic residues at P1'"
       },
       "source": {
-        "pmid": "38521339",
-        "doi": "10.1016/j.ijbiomac.2024.131066",
-        "quote": "an extra residue of Gly would remain at the N terminus of the recombinant target protein after cleavage with HRV 3CP ... a C3 variant was obtained, exhibiting a broad substrate P1' specificity to recognize 20 different amino acids",
+        "doi": "10.1101/2024.01.05.574269",
+        "quote": "C3 variant could recognize most of the residues at P1’ site, but presented lower activities against residues with charged or aromatic side chains",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results 3.4 (bioRxiv preprint of PMID 38521339)"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -325,7 +333,7 @@
       "usefulness": "high",
       "usefulness_rationale": "the scar must be planned for",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "expression_system_compatibility__v2",

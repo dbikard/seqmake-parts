@@ -151,6 +151,9 @@
           "@id": "part:AviTag"
         },
         {
+          "@id": "part:BirA_substrate_peptide"
+        },
+        {
           "@id": "part:LPETG_tag"
         },
         {
@@ -368,6 +371,12 @@
         },
         {
           "@id": "part:phi80_attP"
+        },
+        {
+          "@id": "part:phiBT1_attB"
+        },
+        {
+          "@id": "part:phiBT1_attP"
         },
         {
           "@id": "part:phiC31_attB"
@@ -10002,6 +10011,131 @@
       }
     },
     {
+      "@id": "part:BirA_substrate_peptide",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:BirA_substrate_peptide_claim_tetramers"
+        },
+        {
+          "@id": "part:BirA_substrate_peptide_claim_in_vitro"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "BirA_substrate_peptide",
+      "cat:sourceAccession": "PDB:2VJ3",
+      "dcterms:description": "Short tag to which the enzyme BirA attaches a single biotin. It is used on MHC proteins to make tetramers: once biotinylated, they assemble on streptavidin. It does the same job as the AviTag with a different sequence.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7764094"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:33990005"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:33606986"
+        }
+      ],
+      "dcterms:title": "BirA substrate peptide",
+      "rdfs:label": "BirA substrate peptide",
+      "sbol:displayId": "BirA_substrate_peptide",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:BirA_substrate_peptide_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "BSP",
+        "BSP tag",
+        "BirA substrate peptide tag",
+        "LHHILDAQKMVWNHR"
+      ]
+    },
+    {
+      "@id": "part:BirA_substrate_peptide_claim_in_vitro",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"proteins\": [\"IL-12\", \"IL-23\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Heterodimeric IL-12 and IL-23 were purified by Ni-NTA and biotinylated in vitro",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "methods",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "shows it works on other secreted proteins",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33606986"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33606986"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:BirA_substrate_peptide_claim_in_vitro_provenance"
+      },
+      "rdfs:label": "Human IL-12 and IL-23 carrying the tag on their shared p40 subunit were purified and then biotinylated in vitro."
+    },
+    {
+      "@id": "part:BirA_substrate_peptide_claim_in_vitro_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:BirA_substrate_peptide_claim_tetramers",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"partner\": \"streptavidin\", \"use\": \"peptide-MHC tetramers\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Monomeric peptide/HLA-A2 complexes with the heavy chain bearing a C-terminal BSP tag (LHHILDAQKMVWNHR) were generated and purified as described above. After purification, peptide/MHC was biotinylated",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "methods",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the main use of the tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33990005"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33990005"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:BirA_substrate_peptide_claim_tetramers_provenance"
+      },
+      "rdfs:label": "HLA-A2 with this tag at the end of its heavy chain was biotinylated and assembled into tetramers on streptavidin."
+    },
+    {
+      "@id": "part:BirA_substrate_peptide_claim_tetramers_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:BirA_substrate_peptide_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "BirA_substrate_peptide_sequence",
+      "sbol:elements": "LHHILDAQKMVWNHR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:BlastR",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -12598,6 +12732,208 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "CEN6-ARS209_sequence",
       "sbol:elements": "CTTTTCATCACGTGCTATAAAAATAATTATAATTTAAATTTTTTAATATAAATATATAAATTAAAAATAGAAAGTAAAAAAAGAAATTAAAGAAAAAATAGTTTTTGTTTTCCGAAGATGTAAAAGACTCTAGGGGGATCGCCAACAAATACTACCTTTTATCTTGCTCTTCCTGCTCTCAGGTATTAATGCCGAATTGTTTCATCTTGTCTGTGTAGAAGACCACACACGAAAATCCTGTGATTTTACATTTTACTTATCGTTAATCGAATGTATATCTATTTAATCTGCTTTTCTTGTCTAATAAATATATATGTAAAGTACGCTTTTTGTTGAAATTTTTTAAACCTTTGTTTATTTTTTTTTCTTCATTCCGTAACTCTTCTACCTTCTTTATTTACTTTCTAAAATCCAAATACAAAACATAAAAATAAATAAACACAGAGTAAATTCCCAAATTATTCCATCATTAAAAGATACGAGGCGCGTGTAAGTTACAGGCAAGCGATC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:CEN8",
+      "@type": "sbol:Component",
+      "cat:category": "origin",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:CEN8_claim_flank_needed"
+        },
+        {
+          "@id": "part:CEN8_claim_flank_rescues"
+        }
+      ],
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "CEN8",
+      "cat:sourceAccession": "GenBank:OR664390",
+      "dcterms:description": "Centromere of yeast chromosome VIII, with the neighbouring stretch it needs to work well on a plasmid. With the core centromere alone, the plasmid was lost much more often. As a plasmid part it is described by one lab so far.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38020969"
+      },
+      "dcterms:title": "CEN8",
+      "rdfs:label": "CEN8",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/OR664390"
+      },
+      "sbol:displayId": "CEN8",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:CEN8_feature_0"
+        },
+        {
+          "@id": "part:CEN8_feature_1"
+        },
+        {
+          "@id": "part:CEN8_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:CEN8_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000577"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "yeast CEN8",
+        "S. cerevisiae CEN8",
+        "centromere 8"
+      ]
+    },
+    {
+      "@id": "part:CEN8_claim_flank_needed",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"assay\": \"red/white colony sectoring, ade2 ade3 yeast\", \"core_only_red_area_percent\": 9, \"original_red_area_percent\": 70}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Compared to the original construct in which 70% of the total colony area is red, only 9% of the total colony area is red in yeast harboring the minimal 118-bp CEN8 construct",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells the user not to trim the centromere to its core",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38020969"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:38020969"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:CEN8_claim_flank_needed_provenance"
+      },
+      "rdfs:label": "A yeast minichromosome with only the 118 bp core CEN8 was kept far less often than the original (9% against 70% red colony area)."
+    },
+    {
+      "@id": "part:CEN8_claim_flank_needed_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:CEN8_claim_flank_rescues",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_variant",
+      "cat:claimValue": "{\"flank_bp\": 500, \"side\": \"CDEIII\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "indicating that 500 bp of CDEIII-proximal pericentromeric sequence is sufficient to substantially increase minichromosome stability",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason for the length of the part",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:38020969"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:38020969"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:CEN8_claim_flank_rescues_provenance"
+      },
+      "rdfs:label": "Adding about 500 bp of the chromosome next to element III largely restored the stability of the minichromosome."
+    },
+    {
+      "@id": "part:CEN8_claim_flank_rescues_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:CEN8_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "CDEI",
+      "sbol:displayId": "CEN8_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:CEN8_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CEN8_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 10,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CEN8_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:CEN8_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "CDEII",
+      "sbol:displayId": "CEN8_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:CEN8_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CEN8_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 93,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CEN8_sequence"
+      },
+      "sbol:start": 11
+    },
+    {
+      "@id": "part:CEN8_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "CDEIII",
+      "sbol:displayId": "CEN8_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:CEN8_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CEN8_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 118,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CEN8_sequence"
+      },
+      "sbol:start": 94
+    },
+    {
+      "@id": "part:CEN8_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "CEN8_sequence",
+      "sbol:elements": "ATCACATGACTAATAATTCTTTTAATTTTAATTAATTTAATAAAATTAAAATAATATATATACTAAATTGTTTATTAAAAATGATTAAACATTGGGTTTTGTGTTCCGAACTTAGAAAATTGGTTAAGACATTATCTTAAAAACGCGAAAAATAAAAAAATGATTATTGATGTTTATTTCACAAGCACTAAGGGAGAGTTTTGTCAACAAAGAATTTTATCGCTTCCTCAAGCCCAAATCTCTTGCCGATCTAAAGGAATAATCGTAAGAAAGAATTTACGGAGAATATATCGTCATAGCAACCTGAGGGTGTATCACCACCTCTCTACTATTATCTAGATGCTTTTTTGTTCCTTGCGTCGAATGGTAGTTGGCGCGAGTAATATAGCTGGTGAGGAAACTCTCATGGTAAAGTGTATTTATAATGGAGCCGCAAAGAATATCCCTTATAAAACATCACTATATTGAGAGGAACAGGGAATGTGGCCAGAACAAAATGAAATGATATGTTGTTTACATAAATGGTTAAGATTAATATATATAATATGCATTGACGGAACGCAAAATTGCTTTCAGTACTTACCTATGGA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -39158,28 +39494,28 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "caveat",
-      "cat:claimValue": "{\"alternative\": \"engineered C3 variant with broad P1' specificity\", \"scar\": \"GP\"}",
+      "cat:claimValue": "{\"alternative\": \"engineered C3 variant with broad P1' specificity\", \"limit\": \"lower activity with charged or aromatic residues at P1'\", \"scar\": \"GP\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "an extra residue of Gly would remain at the N terminus of the recombinant target protein after cleavage with HRV 3CP ... a C3 variant was obtained, exhibiting a broad substrate P1' specificity to recognize 20 different amino acids",
+      "cat:sourceQuote": "C3 variant could recognize most of the residues at P1\u2019 site, but presented lower activities against residues with charged or aromatic side chains",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "abstract",
+      "cat:sourceSection": "results 3.4 (bioRxiv preprint of PMID 38521339)",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "the scar must be planned for",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:38521339"
+        "@id": "https://doi.org/10.1101/2024.01.05.574269"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:38521339"
+        "@id": "https://doi.org/10.1101/2024.01.05.574269"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:HRV3C_site_claim_gp_scar__v2_provenance"
       },
-      "rdfs:label": "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein; an engineered protease variant, C3, accepts any of the 20 amino acids at P1', so the Gly can be avoided"
+      "rdfs:label": "After the cut in LEVLFQ|GP, Gly-Pro stays on the released protein. An engineered protease variant, C3, accepts other residues than Gly at P1', but cuts less well before charged or aromatic ones"
     },
     {
       "@id": "part:HRV3C_site_claim_gp_scar__v2_provenance",
@@ -39228,16 +39564,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "conditions",
-      "cat:claimValue": "{\"working_temperature\": \"4 \\u00b0C\"}",
-      "cat:confidence": "medium",
+      "cat:claimValue": "{\"cleavage\": {\"1:0.001\": \"87% in 16 h\", \"1:0.01\": \"97% in 3 h\", \"1:0.1\": \"98% in 1 h\", \"1:1\": \"97% in 15 min\"}, \"ratio\": \"substrate:protease, molar\", \"substrate\": \"20 \\u00b5M His-tagged RFP\", \"working_temperature\": \"4 \\u00b0C\"}",
+      "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "NT*-HRV3CP cleaves affinity tags at 4 \u00b0C in minutes",
+      "cat:sourceQuote": "At equimolar ratio, 97% of his-RFP was cleaved after 15 minutes (Fig. 4b) and cleavage was complete after 1 h. At the molar ratio 1:0.1, 98% of his-RFP was cleaved after 1 h. At the molar ratio 1:0.01, 3 h were required to achieve 97% cleavage. At a molar ratio of 1:0.001, 87% cleavage was achieved after 16 h incubation.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "results and discussion; optimized protease construct for rapid tag cleavage",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "sets the cleavage temperature",
       "dcterms:references": {
@@ -39249,7 +39585,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:HRV3C_site_claim_low_temperature_activity__v2_provenance"
       },
-      "rdfs:label": "HRV 3C protease is active at low temperature: the NT*-HRV3CP construct cleaves affinity tags at 4 \u00b0C in minutes"
+      "rdfs:label": "HRV 3C protease works at 4 \u00b0C: the NT*-HRV3CP construct removed 97% of a His tag in 15 minutes at an equimolar ratio, and in 3 hours with 100 times less protease"
     },
     {
       "@id": "part:HRV3C_site_claim_low_temperature_activity__v2_provenance",
@@ -77772,16 +78108,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "recognition_specificity",
-      "cat:claimValue": "{\"position\": \"P1'\"}",
-      "cat:confidence": "medium",
+      "cat:claimValue": "{\"best\": [\"Ser\", \"Ala\", \"Gly\"], \"kcat_over_Km_mM-1_s-1\": {\"Ala\": 3.01, \"Gly\": 3.08, \"Met\": 2.37, \"Ser\": 4.51}, \"not_cleaved\": [\"Pro\"], \"poor\": [\"Arg\", \"Ile\", \"Val\"], \"position\": \"P1'\"}",
+      "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The results indicate that many side-chains can be accommodated in the P1' position of a TEV protease recognition site with little impact on the efficiency of processing.",
+      "cat:sourceQuote": "except for the fusion protein with Pro in the P1' position, even the least efficient substrates for TEV protease (the Arg, Ile, and Val variants) were processed to a considerable extent (>50%) after only 3.5 h at an enzyme to substrate ratio of 1:2 [...] The most efficient substrates tended to be those with the shortest side chains (e.g., Ser, Ala, and Gly)",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "abstract",
+      "cat:sourceSection": "results; discussion; Table 1",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "choice of P1' residue sets the residue left on the product",
       "dcterms:references": {
@@ -77793,7 +78129,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:TEV_site_claim_p1prime_specificity_provenance"
       },
-      "rdfs:label": "Many side chains can be accommodated at the P1' position of a TEV protease site with little impact on the efficiency of processing"
+      "rdfs:label": "TEV protease accepts many residues at P1': Ser, Ala and Gly are cut best, then Met. Arg, Ile and Val are cut poorly, and a site with Pro is not cut at all."
     },
     {
       "@id": "part:TEV_site_claim_p1prime_specificity_provenance",
@@ -101818,6 +102154,1004 @@
       }
     },
     {
+      "@id": "part:jGCaMP7s",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:jGCaMP7s_claim_spikes"
+      },
+      "cat:host": [
+        "mammalian",
+        "insect",
+        "zebrafish"
+      ],
+      "cat:slug": "jGCaMP7s",
+      "cat:sourceAccession": "NCBI:QCW12731.1",
+      "dcterms:description": "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. It was developed from the GCaMP6 sensors to detect single nerve impulses better. The later jGCaMP8s is more sensitive.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:31209382"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:36922596"
+        }
+      ],
+      "dcterms:title": "jGCaMP7s",
+      "rdfs:label": "jGCaMP7s",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/QCW12731.1"
+      },
+      "sbol:displayId": "jGCaMP7s",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:jGCaMP7s_feature_0"
+        },
+        {
+          "@id": "part:jGCaMP7s_feature_1"
+        },
+        {
+          "@id": "part:jGCaMP7s_feature_2"
+        },
+        {
+          "@id": "part:jGCaMP7s_feature_3"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:jGCaMP7s_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "GCaMP7s",
+        "GCaMP7s calcium indicator"
+      ]
+    },
+    {
+      "@id": "part:jGCaMP7s_claim_spikes",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"use\": \"individual spikes\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "The resulting jGCaMP7 sensors provide improved detection of individual spikes (jGCaMP7s,f)",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:31209382"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:31209382"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:jGCaMP7s_claim_spikes_provenance"
+      },
+      "rdfs:label": "jGCaMP7s improves the detection of individual spikes."
+    },
+    {
+      "@id": "part:jGCaMP7s_claim_spikes_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:jGCaMP7s_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "cpEGFP",
+      "sbol:displayId": "jGCaMP7s_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP7s_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP7s_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 301,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP7s_sequence"
+      },
+      "sbol:start": 61
+    },
+    {
+      "@id": "part:jGCaMP7s_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "calmodulin",
+      "sbol:displayId": "jGCaMP7s_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP7s_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP7s_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 450,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP7s_sequence"
+      },
+      "sbol:start": 304
+    },
+    {
+      "@id": "part:jGCaMP7s_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "A52V",
+      "sbol:displayId": "jGCaMP7s_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP7s_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP7s_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 52,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP7s_sequence"
+      },
+      "sbol:start": 52
+    },
+    {
+      "@id": "part:jGCaMP7s_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "A317L",
+      "sbol:displayId": "jGCaMP7s_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP7s_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP7s_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 317,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP7s_sequence"
+      },
+      "sbol:start": 317
+    },
+    {
+      "@id": "part:jGCaMP7s_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "jGCaMP7s_sequence",
+      "sbol:elements": "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRVIGRLSSLENVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKELFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8f",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:jGCaMP8f_claim_kinetics"
+        },
+        {
+          "@id": "part:jGCaMP8f_claim_family_kinetics"
+        }
+      ],
+      "cat:host": [
+        "mammalian",
+        "insect"
+      ],
+      "cat:slug": "jGCaMP8f",
+      "cat:sourceAccession": "NCBI:UPU99500.1",
+      "dcterms:description": "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. It rises and fades fast, which helps when the timing of nerve impulses matters. jGCaMP8s and jGCaMP8m are more sensitive.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "dcterms:title": "jGCaMP8f",
+      "rdfs:label": "jGCaMP8f",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/UPU99500.1"
+      },
+      "sbol:displayId": "jGCaMP8f",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:jGCaMP8f_feature_0"
+        },
+        {
+          "@id": "part:jGCaMP8f_feature_1"
+        },
+        {
+          "@id": "part:jGCaMP8f_feature_2"
+        },
+        {
+          "@id": "part:jGCaMP8f_feature_3"
+        },
+        {
+          "@id": "part:jGCaMP8f_feature_4"
+        },
+        {
+          "@id": "part:jGCaMP8f_feature_5"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:jGCaMP8f_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "GCaMP8f",
+        "GCaMP8 fast",
+        "GCaMP8f calcium indicator"
+      ]
+    },
+    {
+      "@id": "part:jGCaMP8f_claim_family_kinetics",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"rise\": \"nearly tenfold faster than previous GCaMPs\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "All jGCaMP8 sensors have nearly tenfold-faster fluorescence rise times than previous GCaMPs and can track individual spikes in neurons with spike rates up to 50 Hz.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "introduction",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:jGCaMP8f_claim_family_kinetics_provenance"
+      },
+      "rdfs:label": "All three jGCaMP8 sensors brighten nearly ten times faster than earlier GCaMP sensors."
+    },
+    {
+      "@id": "part:jGCaMP8f_claim_family_kinetics_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:jGCaMP8f_claim_kinetics",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"half_rise_ms\": 6.6, \"stimulus\": \"one action potential\", \"system\": \"cultured neurons\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "jGCaMP8f (fast) exhibited 1AP t1/2,rise of 6.6 \u00b1 1.0 ms, more than threefold shorter than jGCaMP7f.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:jGCaMP8f_claim_kinetics_provenance"
+      },
+      "rdfs:label": "In cultured neurons jGCaMP8f reached half its response to a single nerve impulse in 6.6 ms, more than three times faster than jGCaMP7f."
+    },
+    {
+      "@id": "part:jGCaMP8f_claim_kinetics_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "eNOS peptide and linker",
+      "sbol:displayId": "jGCaMP8f_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8f_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 32,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8f_sequence"
+      },
+      "sbol:start": 8
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "cpEGFP",
+      "sbol:displayId": "jGCaMP8f_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8f_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 273,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8f_sequence"
+      },
+      "sbol:start": 33
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "calmodulin",
+      "sbol:displayId": "jGCaMP8f_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8f_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 422,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8f_sequence"
+      },
+      "sbol:start": 276
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "M26R",
+      "sbol:displayId": "jGCaMP8f_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8f_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 26,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8f_sequence"
+      },
+      "sbol:start": 26
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Y286F",
+      "sbol:displayId": "jGCaMP8f_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8f_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 286,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8f_sequence"
+      },
+      "sbol:start": 286
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "H315L",
+      "sbol:displayId": "jGCaMP8f_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8f_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8f_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 315,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8f_sequence"
+      },
+      "sbol:start": 315
+    },
+    {
+      "@id": "part:jGCaMP8f_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "jGCaMP8f_sequence",
+      "sbol:elements": "MHHHHHHTRRKKTFKEVATAVKIIARLMGLKINVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVESKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGLNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8m",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:jGCaMP8m_claim_compromise"
+        },
+        {
+          "@id": "part:jGCaMP8m_claim_family_kinetics"
+        }
+      ],
+      "cat:host": [
+        "mammalian",
+        "insect"
+      ],
+      "cat:slug": "jGCaMP8m",
+      "cat:sourceAccession": "NCBI:UPU99501.1",
+      "dcterms:description": "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. It is the middle choice of the three jGCaMP8 sensors: more sensitive than jGCaMP8f, and fading faster than jGCaMP8s.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "dcterms:title": "jGCaMP8m",
+      "rdfs:label": "jGCaMP8m",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/UPU99501.1"
+      },
+      "sbol:displayId": "jGCaMP8m",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:jGCaMP8m_feature_0"
+        },
+        {
+          "@id": "part:jGCaMP8m_feature_1"
+        },
+        {
+          "@id": "part:jGCaMP8m_feature_2"
+        },
+        {
+          "@id": "part:jGCaMP8m_feature_3"
+        },
+        {
+          "@id": "part:jGCaMP8m_feature_4"
+        },
+        {
+          "@id": "part:jGCaMP8m_feature_5"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:jGCaMP8m_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "GCaMP8m",
+        "GCaMP8 medium",
+        "GCaMP8m calcium indicator"
+      ]
+    },
+    {
+      "@id": "part:jGCaMP8m_claim_compromise",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"use\": \"between jGCaMP8s and jGCaMP8f\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "jGCaMP8m (medium) is a compromise between sensitivity and kinetics",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:jGCaMP8m_claim_compromise_provenance"
+      },
+      "rdfs:label": "jGCaMP8m is a compromise between sensitivity and speed."
+    },
+    {
+      "@id": "part:jGCaMP8m_claim_compromise_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:jGCaMP8m_claim_family_kinetics",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"rise\": \"nearly tenfold faster than previous GCaMPs\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "All jGCaMP8 sensors have nearly tenfold-faster fluorescence rise times than previous GCaMPs and can track individual spikes in neurons with spike rates up to 50 Hz.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "introduction",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:jGCaMP8m_claim_family_kinetics_provenance"
+      },
+      "rdfs:label": "All three jGCaMP8 sensors brighten nearly ten times faster than earlier GCaMP sensors."
+    },
+    {
+      "@id": "part:jGCaMP8m_claim_family_kinetics_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "eNOS peptide and linker",
+      "sbol:displayId": "jGCaMP8m_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8m_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 32,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8m_sequence"
+      },
+      "sbol:start": 8
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "cpEGFP",
+      "sbol:displayId": "jGCaMP8m_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8m_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 273,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8m_sequence"
+      },
+      "sbol:start": 33
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "calmodulin",
+      "sbol:displayId": "jGCaMP8m_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8m_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 422,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8m_sequence"
+      },
+      "sbol:start": 276
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "A25G",
+      "sbol:displayId": "jGCaMP8m_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8m_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 25,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8m_sequence"
+      },
+      "sbol:start": 25
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "M26R",
+      "sbol:displayId": "jGCaMP8m_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8m_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 26,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8m_sequence"
+      },
+      "sbol:start": 26
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "H315Q",
+      "sbol:displayId": "jGCaMP8m_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8m_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8m_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 315,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8m_sequence"
+      },
+      "sbol:start": 315
+    },
+    {
+      "@id": "part:jGCaMP8m_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "jGCaMP8m_sequence",
+      "sbol:elements": "MHHHHHHTRRKKTFKEVATAVKIIGRLMGLKINVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVESKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEYKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8s",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:jGCaMP8s_claim_sensitivity"
+        },
+        {
+          "@id": "part:jGCaMP8s_claim_family_kinetics"
+        }
+      ],
+      "cat:host": [
+        "mammalian",
+        "insect"
+      ],
+      "cat:slug": "jGCaMP8s",
+      "cat:sourceAccession": "NCBI:UPU99502.1",
+      "dcterms:description": "Green calcium sensor used to follow the activity of neurons: its fluorescence rises when calcium binds. It is the most sensitive of the three jGCaMP8 sensors. It brightens fast after a nerve impulse but fades more slowly than jGCaMP8f and jGCaMP8m.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "dcterms:title": "jGCaMP8s",
+      "rdfs:label": "jGCaMP8s",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/UPU99502.1"
+      },
+      "sbol:displayId": "jGCaMP8s",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:jGCaMP8s_feature_0"
+        },
+        {
+          "@id": "part:jGCaMP8s_feature_1"
+        },
+        {
+          "@id": "part:jGCaMP8s_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:jGCaMP8s_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "GCaMP8s",
+        "GCaMP8s calcium indicator"
+      ]
+    },
+    {
+      "@id": "part:jGCaMP8s_claim_family_kinetics",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"rise\": \"nearly tenfold faster than previous GCaMPs\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "All jGCaMP8 sensors have nearly tenfold-faster fluorescence rise times than previous GCaMPs and can track individual spikes in neurons with spike rates up to 50 Hz.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "introduction",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:jGCaMP8s_claim_family_kinetics_provenance"
+      },
+      "rdfs:label": "All three jGCaMP8 sensors brighten nearly ten times faster than earlier GCaMP sensors."
+    },
+    {
+      "@id": "part:jGCaMP8s_claim_family_kinetics_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:jGCaMP8s_claim_sensitivity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"system\": \"cultured neurons\", \"use\": \"single action potentials\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "jGCaMP8s (sensitive) exhibited the highest 1AP \u0394F/F0 and 1AP d\u2032 of any construct measured.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:36922596"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:jGCaMP8s_claim_sensitivity_provenance"
+      },
+      "rdfs:label": "jGCaMP8s gave the largest response to a single nerve impulse of any sensor tested in cultured neurons."
+    },
+    {
+      "@id": "part:jGCaMP8s_claim_sensitivity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:jGCaMP8s_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "eNOS peptide and linker",
+      "sbol:displayId": "jGCaMP8s_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8s_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8s_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 32,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8s_sequence"
+      },
+      "sbol:start": 8
+    },
+    {
+      "@id": "part:jGCaMP8s_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "cpEGFP",
+      "sbol:displayId": "jGCaMP8s_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8s_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8s_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 273,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8s_sequence"
+      },
+      "sbol:start": 33
+    },
+    {
+      "@id": "part:jGCaMP8s_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "calmodulin",
+      "sbol:displayId": "jGCaMP8s_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:jGCaMP8s_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:jGCaMP8s_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 422,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:jGCaMP8s_sequence"
+      },
+      "sbol:start": 276
+    },
+    {
+      "@id": "part:jGCaMP8s_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "jGCaMP8s_sequence",
+      "sbol:elements": "MHHHHHHTRRKKTFKEVATAVKIIAMLMGLKINVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVESKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEYKEAFSLFDKDGDGTITTKELGTVMRSLGHNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:kanR_Tn5",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -120781,6 +122115,433 @@
       }
     },
     {
+      "@id": "part:phiBT1_attB",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:phiBT1_attB_claim_mechanism"
+        },
+        {
+          "@id": "part:phiBT1_attB_claim_minimal_site"
+        },
+        {
+          "@id": "part:phiBT1_attB_claim_excision"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "phiBT1_attB",
+      "cat:sourceAccession": "GenBank:PX209995",
+      "dcterms:description": "The bacterial half of the phiBT1 integration system, from the Streptomyces chromosome, in its shortest efficient form. Place it where you want DNA to be inserted: the phiBT1 integrase recombines it with phiBT1 attP and needs no other protein.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:12923110"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18689469"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:24139482"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23409083"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29740520"
+        }
+      ],
+      "dcterms:title": "phiBT1 attB",
+      "rdfs:label": "phiBT1 attB",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/PX209995"
+      },
+      "sbol:displayId": "phiBT1_attB",
+      "sbol:hasFeature": {
+        "@id": "part:phiBT1_attB_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:phiBT1_attB_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000943"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "phiBT1_attB",
+        "phi-BT1 attB"
+      ]
+    },
+    {
+      "@id": "part:phiBT1_attB_claim_excision",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "recognition_specificity",
+      "cat:claimValue": "{\"level\": \"low\", \"reaction\": \"attL x attR\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "a low but significant frequency of excision recombination between attL and attR is observed in the presence of the \u03c6BT1 integrase alone",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "a caveat on how permanent the integration is",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:phiBT1_attB_claim_excision_provenance"
+      },
+      "rdfs:label": "The integrase alone also recombines attL with attR in vitro, at a low but significant frequency."
+    },
+    {
+      "@id": "part:phiBT1_attB_claim_excision_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:phiBT1_attB_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"cofactors\": \"none\", \"reaction\": \"attP x attB -> attL + attR\", \"recombinase\": \"phiBT1 integrase\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "this integrase has efficient integration activity with substrate DNAs containing attB and attP sites, independent of DNA supercoiling or cofactors",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells the user the integrase is all that is needed",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:phiBT1_attB_claim_mechanism_provenance"
+      },
+      "rdfs:label": "In vitro, the phiBT1 integrase recombines attP with attB without supercoiling or cofactors."
+    },
+    {
+      "@id": "part:phiBT1_attB_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:phiBT1_attB_claim_minimal_site",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"assay\": \"in vitro recombination\", \"minimal_attB_bp\": 36, \"minimal_attP_bp\": 48}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "for efficient integration, the minimal sizes of attB and attP are 36 bp and 48 bp, respectively",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "shows how far the site can be trimmed",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:phiBT1_attB_claim_minimal_site_provenance"
+      },
+      "rdfs:label": "In vitro, efficient integration by the phiBT1 integrase needs an attB of at least 36 bp and an attP of at least 48 bp."
+    },
+    {
+      "@id": "part:phiBT1_attB_claim_minimal_site_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:phiBT1_attB_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29740520"
+      },
+      "dcterms:title": "common core",
+      "sbol:displayId": "phiBT1_attB_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:phiBT1_attB_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:phiBT1_attB_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 25,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:phiBT1_attB_sequence"
+      },
+      "sbol:start": 17
+    },
+    {
+      "@id": "part:phiBT1_attB_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "phiBT1_attB_sequence",
+      "sbol:elements": "CCAGGTTTTTGACGAAAGTGATCCAGATGATCCAGC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:phiBT1_attP",
+      "@type": "sbol:Component",
+      "cat:category": "recombination",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:phiBT1_attP_claim_mechanism"
+        },
+        {
+          "@id": "part:phiBT1_attP_claim_host_range"
+        },
+        {
+          "@id": "part:phiBT1_attP_claim_minimal_site"
+        },
+        {
+          "@id": "part:phiBT1_attP_claim_excision"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "phiBT1_attP",
+      "cat:sourceAccession": "GenBank:AJ550940",
+      "dcterms:description": "The phage half of the phiBT1 integration system, in its shortest efficient form. It is carried on vectors that integrate into the Streptomyces chromosome, where the phiBT1 integrase recombines it with phiBT1 attB. These can be combined with phiC31 vectors, which use a different site.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:12923110"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18689469"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:24139482"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23409083"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29740520"
+        }
+      ],
+      "dcterms:title": "phiBT1 attP",
+      "rdfs:label": "phiBT1 attP",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AJ550940"
+      },
+      "sbol:displayId": "phiBT1_attP",
+      "sbol:hasFeature": {
+        "@id": "part:phiBT1_attP_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:phiBT1_attP_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000942"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "phiBT1_attP",
+        "phi-BT1 attP",
+        "phiBT1 attachment site"
+      ]
+    },
+    {
+      "@id": "part:phiBT1_attP_claim_excision",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "recognition_specificity",
+      "cat:claimValue": "{\"level\": \"low\", \"reaction\": \"attL x attR\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "a low but significant frequency of excision recombination between attL and attR is observed in the presence of the \u03c6BT1 integrase alone",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "a caveat on how permanent the integration is",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:phiBT1_attP_claim_excision_provenance"
+      },
+      "rdfs:label": "The integrase alone also recombines attL with attR in vitro, at a low but significant frequency."
+    },
+    {
+      "@id": "part:phiBT1_attP_claim_excision_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:phiBT1_attP_claim_host_range",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"compatible_with\": \"phiC31 attP-int vectors\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Integration vectors based on phiBT1 integrase were shown to have a broad host range and are fully compatible with those based on the phiC31 attP-int locus.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "lets the user combine it with phiC31 vectors",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:12923110"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:12923110"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:phiBT1_attP_claim_host_range_provenance"
+      },
+      "rdfs:label": "Integration vectors built on the phiBT1 integrase have a broad host range and are fully compatible with phiC31 attP-int vectors."
+    },
+    {
+      "@id": "part:phiBT1_attP_claim_host_range_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:phiBT1_attP_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"cofactors\": \"none\", \"reaction\": \"attP x attB -> attL + attR\", \"recombinase\": \"phiBT1 integrase\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "this integrase has efficient integration activity with substrate DNAs containing attB and attP sites, independent of DNA supercoiling or cofactors",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells the user the integrase is all that is needed",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:phiBT1_attP_claim_mechanism_provenance"
+      },
+      "rdfs:label": "In vitro, the phiBT1 integrase recombines attP with attB without supercoiling or cofactors."
+    },
+    {
+      "@id": "part:phiBT1_attP_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:phiBT1_attP_claim_minimal_site",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"assay\": \"in vitro recombination\", \"minimal_attB_bp\": 36, \"minimal_attP_bp\": 48}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "for efficient integration, the minimal sizes of attB and attP are 36 bp and 48 bp, respectively",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "shows how far the site can be trimmed",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18689469"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:phiBT1_attP_claim_minimal_site_provenance"
+      },
+      "rdfs:label": "In vitro, efficient integration by the phiBT1 integrase needs an attB of at least 36 bp and an attP of at least 48 bp."
+    },
+    {
+      "@id": "part:phiBT1_attP_claim_minimal_site_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:phiBT1_attP_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29740520"
+      },
+      "dcterms:title": "common core",
+      "sbol:displayId": "phiBT1_attP_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:phiBT1_attP_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:phiBT1_attP_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 31,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:phiBT1_attP_sequence"
+      },
+      "sbol:start": 23
+    },
+    {
+      "@id": "part:phiBT1_attP_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "phiBT1_attP_sequence",
+      "sbol:elements": "TGCTGGGTTGTTGTCTCTGGACAGTGATCCATGGGAAACTACTCAGCA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:phiC31_attB",
       "@type": "sbol:Component",
       "cat:category": "recombination",
@@ -126383,6 +128144,76 @@
       }
     },
     {
+      "@id": "part:rtTA",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:rtTA_claim_inducer"
+        },
+        {
+          "@id": "part:rtTA_claim_background"
+        },
+        {
+          "@id": "part:rtTA_claim_dose"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "rtTA",
+      "cat:sourceAccession": "NCBI:QJX60184.1",
+      "dcterms:description": "Activator of the first Tet-On system: with doxycycline it binds tet operators and switches on TRE promoters. It needs about ten times more doxycycline than rtTA-Advanced, and some expression can remain without doxycycline. tTA works the other way round: doxycycline switches it off.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7792603"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:27216914"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10859354"
+        }
+      ],
+      "dcterms:title": "rtTA",
+      "rdfs:label": "rtTA",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/QJX60184.1"
+      },
+      "sbol:displayId": "rtTA",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:rtTA_feature_0"
+        },
+        {
+          "@id": "part:rtTA_feature_1"
+        },
+        {
+          "@id": "part:rtTA_feature_2"
+        },
+        {
+          "@id": "part:rtTA_feature_3"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:rtTA_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "reverse tetracycline-controlled transactivator",
+        "reverse tTA",
+        "original rtTA"
+      ]
+    },
+    {
       "@id": "part:rtTA-Advanced",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -126394,7 +128225,7 @@
       "cat:host": "mammalian",
       "cat:slug": "rtTA-Advanced",
       "cat:sourceAccession": "NCBI:ABC65842.1",
-      "dcterms:description": "Activator of the Tet-On system: with doxycycline it binds tet operators and switches on TRE promoters. It needs about ten times less doxycycline than the original rtTA and gives less background. tTA works the other way round.",
+      "dcterms:description": "Activator of the Tet-On system: with doxycycline it binds tet operators and switches on TRE promoters. It needs about ten times less doxycycline than the original rtTA and gives less background. tTA and tTA-Advanced work the other way round: doxycycline switches them off.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10859354"
@@ -126409,6 +128240,23 @@
         "@id": "https://www.ncbi.nlm.nih.gov/protein/ABC65842.1"
       },
       "sbol:displayId": "rtTA-Advanced",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:rtTA-Advanced_feature_0"
+        },
+        {
+          "@id": "part:rtTA-Advanced_feature_1"
+        },
+        {
+          "@id": "part:rtTA-Advanced_feature_2"
+        },
+        {
+          "@id": "part:rtTA-Advanced_feature_3"
+        },
+        {
+          "@id": "part:rtTA-Advanced_feature_4"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -126463,6 +128311,126 @@
       "cat:agent": "ai-assistant",
       "cat:fromDoc": "primary",
       "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "S12G",
+      "sbol:displayId": "rtTA-Advanced_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA-Advanced_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA-Advanced_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "E19G",
+      "sbol:displayId": "rtTA-Advanced_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA-Advanced_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 19,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA-Advanced_sequence"
+      },
+      "sbol:start": 19
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "A56P",
+      "sbol:displayId": "rtTA-Advanced_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA-Advanced_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 56,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA-Advanced_sequence"
+      },
+      "sbol:start": 56
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "D148E",
+      "sbol:displayId": "rtTA-Advanced_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA-Advanced_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 148,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA-Advanced_sequence"
+      },
+      "sbol:start": 148
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "H179R",
+      "sbol:displayId": "rtTA-Advanced_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA-Advanced_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA-Advanced_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 179,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA-Advanced_sequence"
+      },
+      "sbol:start": 179
     },
     {
       "@id": "part:rtTA-Advanced_sequence",
@@ -126615,6 +128583,218 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "rtTA3_sequence",
       "sbol:elements": "MSRLDKSKVINGALELLNGVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALPIEMLDRHHTHFCPLEGESWQDFLRNNAKSYRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEEQEHQVAKEERETPTTDSMPPLLRQAIELFDRQGAEPAFLFGLELIICGLEKQLKCESGGPTDALDDFDLDMLPADALDDFDLDMLPADALDDFDLDMLPG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:rtTA_claim_background",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "leakiness",
+      "cat:claimValue": "{\"without_doxycycline\": \"residual binding, elevated background\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "its residual affinity to tetO in absence of Dox, leading to elevated background activities of the target promoter.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10859354"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10859354"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:rtTA_claim_background_provenance"
+      },
+      "rdfs:label": "rtTA keeps some affinity for tet operators without doxycycline, which raises the background of the target promoter."
+    },
+    {
+      "@id": "part:rtTA_claim_background_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:rtTA_claim_dose",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "inducer",
+      "cat:claimValue": "{\"fold_more_than_tTA_shutoff\": 100, \"inducer\": \"doxycycline\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:inducer": "doxycycline",
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "rtTA was only poorly activated by Tc and required 100-fold more dox for maximal induction than what is needed for complete tTA inhibition",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "introduction",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:27216914"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:27216914"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:rtTA_claim_dose_provenance"
+      },
+      "rdfs:label": "Full induction of rtTA takes 100-fold more doxycycline than full shut-off of tTA."
+    },
+    {
+      "@id": "part:rtTA_claim_dose_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:rtTA_claim_inducer",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "inducer",
+      "cat:claimValue": "{\"fold\": \"more than 1000\", \"inducer\": \"doxycycline\", \"mode\": \"activates\", \"system\": \"HeLa cells, stably integrated reporter\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:inducer": "doxycycline",
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "addition of doxycycline to HeLa cells that constitutively synthesized the transactivator and that contained an appropriate, stably integrated reporter unit rapidly induced gene expression more than a thousandfold.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7792603"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:7792603"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:rtTA_claim_inducer_provenance"
+      },
+      "rdfs:label": "Doxycycline switches rtTA on: in HeLa cells with an integrated reporter it induced expression more than a thousandfold."
+    },
+    {
+      "@id": "part:rtTA_claim_inducer_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:rtTA_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "E71K",
+      "sbol:displayId": "rtTA_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 71,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA_sequence"
+      },
+      "sbol:start": 71
+    },
+    {
+      "@id": "part:rtTA_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "D95N",
+      "sbol:displayId": "rtTA_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 95,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA_sequence"
+      },
+      "sbol:start": 95
+    },
+    {
+      "@id": "part:rtTA_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "L101S",
+      "sbol:displayId": "rtTA_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 101,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA_sequence"
+      },
+      "sbol:start": 101
+    },
+    {
+      "@id": "part:rtTA_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "G102D",
+      "sbol:displayId": "rtTA_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:rtTA_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:rtTA_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 102,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:rtTA_sequence"
+      },
+      "sbol:start": 102
+    },
+    {
+      "@id": "part:rtTA_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "rtTA_sequence",
+      "sbol:elements": "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLKGESWQDFLRNNAKSFRCALLSHRNGAKVHSDTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGSAYSRARTKNNYGSTIEGLLDLPDDDAPEEAGLAAPRLSFLPAGHTRRLSTAPPTDVSLGDELHLDGEDVAMAHADALDDFDLDMLGDGDSPGPGFTPHDSAPYGALDMADFEFEQMFTDALGIDEYGG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -127608,6 +129788,187 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "sgRNA_scaffold_F_E_sequence",
       "sbol:elements": "GTTTAAGAGCTATGCTGGAAACAGCATAGCAAGTTTAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:sgRNA_scaffold_MS2_SAM_claim_additive"
+        },
+        {
+          "@id": "part:sgRNA_scaffold_MS2_SAM_claim_best_combination"
+        }
+      ],
+      "cat:host": [
+        "mammalian",
+        "plants"
+      ],
+      "cat:slug": "sgRNA_scaffold_MS2_SAM",
+      "cat:sourceAccession": "GenBank:MN811118",
+      "dcterms:description": "Guide RNA scaffold for S. pyogenes Cas9 with two MS2 hairpins, used to switch genes on. The hairpins recruit activators fused to the MS2 coat protein, such as MS2-p65-HSF1, to dCas9. Supply the fusion protein separately.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:25494202"
+      },
+      "dcterms:title": "sgRNA scaffold (MS2, SAM)",
+      "rdfs:label": "sgRNA scaffold (MS2, SAM)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MN811118"
+      },
+      "sbol:displayId": "sgRNA_scaffold_MS2_SAM",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:sgRNA_scaffold_MS2_SAM_feature_0"
+        },
+        {
+          "@id": "part:sgRNA_scaffold_MS2_SAM_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:sgRNA_scaffold_MS2_SAM_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "sgRNA 2.0",
+        "sgRNA2.0",
+        "gRNA2.0 scaffold",
+        "sgRNA(MS2)",
+        "SAM sgRNA scaffold",
+        "MS2 sgRNA scaffold"
+      ]
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_claim_additive",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"activator\": \"MS2-VP64\", \"fold\": 12, \"gene\": \"Neurog2\", \"over\": \"dCas9-VP64 with the unmodified sgRNA\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Recruitment of VP64 to both positions (sgRNA 2.0) resulted in an additive effect, leading to 12-fold increase over dCas9-VP64 (sgRNA 1.0).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows what the hairpins bring",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:25494202"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:25494202"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:sgRNA_scaffold_MS2_SAM_claim_additive_provenance"
+      },
+      "rdfs:label": "With MS2-VP64, hairpins at both positions raised Neurog2 activation 12-fold over a dCas9-VP64 fusion with a plain guide."
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_claim_additive_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_claim_best_combination",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"partners\": [\"dCas9-VP64\", \"MS2-p65-HSF1\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "the combination of sgRNA 2.0, NLS-dCas9-VP64, and MS2-p65-HSF1 comprises the most effective transcription activation system",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "names the proteins to co-express",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:25494202"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:25494202"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:sgRNA_scaffold_MS2_SAM_claim_best_combination_provenance"
+      },
+      "rdfs:label": "The strongest activation system in the study combined this scaffold with dCas9-VP64 and MS2-p65-HSF1."
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_claim_best_combination_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "MS2 stem loop",
+      "sbol:displayId": "sgRNA_scaffold_MS2_SAM_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:sgRNA_scaffold_MS2_SAM_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000313"
+      }
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 36,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sgRNA_scaffold_MS2_SAM_sequence"
+      },
+      "sbol:start": 18
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "MS2 stem loop",
+      "sbol:displayId": "sgRNA_scaffold_MS2_SAM_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:sgRNA_scaffold_MS2_SAM_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000313"
+      }
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 106,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sgRNA_scaffold_MS2_SAM_sequence"
+      },
+      "sbol:start": 88
+    },
+    {
+      "@id": "part:sgRNA_scaffold_MS2_SAM_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "sgRNA_scaffold_MS2_SAM_sequence",
+      "sbol:elements": "GTTTTAGAGCTAGGCCAACATGAGGATCACCCATGTCTGCAGGGCCTAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGGCCAACATGAGGATCACCCATGTCTGCAGGGCCAAGTGGCACCGAGTCGGTGC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -128686,6 +131047,141 @@
         "tetR-VP16",
         "tTA-Off"
       ]
+    },
+    {
+      "@id": "part:tTA-Advanced",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:tTA-Advanced_claim_tolerated"
+        },
+        {
+          "@id": "part:tTA-Advanced_claim_tet_off"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "tTA-Advanced",
+      "cat:sourceAccession": "NCBI:WOZ44747.1",
+      "dcterms:description": "Activator of the Tet-Off system: it switches on TRE promoters when there is no doxycycline, and adding doxycycline switches them off. Do not confuse it with rtTA-Advanced, which looks almost the same but works only with doxycycline. Cells tolerate more of it than of the original tTA.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9207017"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10859354"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:27216914"
+        }
+      ],
+      "dcterms:title": "tTA-Advanced",
+      "rdfs:label": "tTA-Advanced",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/WOZ44747.1"
+      },
+      "sbol:displayId": "tTA-Advanced",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:tTA-Advanced_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "tTA2",
+        "tTA2S",
+        "tTA2(S)",
+        "Tet-Off Advanced",
+        "tTA Advanced"
+      ]
+    },
+    {
+      "@id": "part:tTA-Advanced_claim_tet_off",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mechanism\": \"binds tetO without effector; released by tetracycline or doxycycline\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Binding of Tc or dox induces a conformational change in the TetR domain of tTA, which prevents tetO binding and switches gene expression off.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "figure legend",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:27216914"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:27216914"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:tTA-Advanced_claim_tet_off_provenance"
+      },
+      "rdfs:label": "Tetracycline or doxycycline stops tTA from binding tet operators, which switches the gene off."
+    },
+    {
+      "@id": "part:tTA-Advanced_claim_tet_off_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:tTA-Advanced_claim_tolerated",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"compared_with\": \"tTA\", \"effect\": \"tolerated at higher intracellular concentrations\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "When compared with the originally described tTA, these new transactivators are tolerated at higher intracellular concentrations.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9207017"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9207017"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:tTA-Advanced_claim_tolerated_provenance"
+      },
+      "rdfs:label": "tTA versions with minimal VP16 activation domains are tolerated at higher concentrations in the cell than the original tTA."
+    },
+    {
+      "@id": "part:tTA-Advanced_claim_tolerated_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:tTA-Advanced_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "tTA-Advanced_sequence",
+      "sbol:elements": "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGGPADALDDFDLDMLPADALDDFDLDMLPADALDDFDLDMLPG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:tTA_claim_fusion",
@@ -132837,6 +135333,182 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "zebrafish_U6a_promoter_sequence",
       "sbol:elements": "GCGTCTTTTGTTCTGGTCTTCAAGGAGGGGGGAAATGTTCTGCGCATGCCTGTGGGGGAGGGAGAAGGACACGTCACTGAAAACGTCCCTGCATCACACCGAGACACCCAATCACTCAAGCCAAGACCAGATAATTTTGCATATGCTTTACAGTTTGAAAATTACCACGGTAATCCCTCACACAAACTCTGGATTTGAGATCCTTCAGGTTTTATCAGTTTGCAGGTTTATGTCACCATGATATAGGGTCAGACTTGATCTAAGGGAGCTGAATAAGTGGTTTAGTCACTCACCACCTCCCAAAAACATACCCAGAAGTCCCTGGTATATATAGCTCTCCCTCCAGCTCTTGGTTCG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:zebrafish_ubi_promoter_claim_ubiquitous"
+        },
+        {
+          "@id": "part:zebrafish_ubi_promoter_claim_blood"
+        }
+      ],
+      "cat:host": "zebrafish",
+      "cat:slug": "zebrafish_ubi_promoter",
+      "cat:sourceAccession": "GenBank:OL604235",
+      "dcterms:description": "Promoter of a zebrafish ubiquitin gene, used to express a transgene throughout the fish, at all stages from embryo to adult. It includes the gene's first intron, so place your coding sequence right after it.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21138979"
+      },
+      "dcterms:title": "ubi promoter (zebrafish)",
+      "rdfs:label": "ubi promoter (zebrafish)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/OL604235"
+      },
+      "sbol:displayId": "zebrafish_ubi_promoter",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:zebrafish_ubi_promoter_feature_0"
+        },
+        {
+          "@id": "part:zebrafish_ubi_promoter_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:zebrafish_ubi_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "zebrafish ubi promoter",
+        "ubiquitin promoter (zebrafish)",
+        "ubb promoter (zebrafish)",
+        "zebrafish ubiquitin promoter"
+      ]
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_claim_blood",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"cells\": \"all blood cell lineages\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "ubi expresses in all blood cell lineages, and we demonstrate the application of ubi-driven fluorophore transgenics in hematopoietic transplantation experiments",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "names a use few promoters allow",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21138979"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:21138979"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:zebrafish_ubi_promoter_claim_blood_provenance"
+      },
+      "rdfs:label": "It is active in all blood cell lineages, so its fluorescent transgenics can be used as donors in blood stem cell transplantation."
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_claim_blood_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_claim_ubiquitous",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"pattern\": \"all developmental stages, analyzed adult organs\", \"system\": \"transgenic zebrafish\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "the zebrafish ubiquitin (ubi) promoter, which drives constitutive transgene expression during all developmental stages and analyzed adult organs",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "says where and when a transgene will be on",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21138979"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:21138979"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:zebrafish_ubi_promoter_claim_ubiquitous_provenance"
+      },
+      "rdfs:label": "The ubi promoter drives constitutive transgene expression in zebrafish at all developmental stages and in the adult organs analyzed."
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_claim_ubiquitous_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "exon 1",
+      "sbol:displayId": "zebrafish_ubi_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:zebrafish_ubi_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000147"
+      }
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 1457,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:zebrafish_ubi_promoter_sequence"
+      },
+      "sbol:start": 1389
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "first intron",
+      "sbol:displayId": "zebrafish_ubi_promoter_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:zebrafish_ubi_promoter_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000188"
+      }
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 3483,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:zebrafish_ubi_promoter_sequence"
+      },
+      "sbol:start": 1458
+    },
+    {
+      "@id": "part:zebrafish_ubi_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "zebrafish_ubi_promoter_sequence",
+      "sbol:elements": "ACCAGCAAAGTTCTAGAATTTGTCGAAACATTTATGTTATATATTTCCTGAAAAAAATTCTGAGTAAGTTCTTAAGTGTTATTGCCAGCAACATAAACAACAGACGGCAAAATGAATAAATGATAACAAAGCAGTAGGCTTAAATAAACCTAATTTTTATAGGCTGTTCTCTACAACCCTCAAACAGTGATTAGTTTTGTACTTATAAACTTGCCCTTTCATTCATATTTCAAGAAAATTGGTTCAGAAGATCTGGATATTCTAGCAGTTGTTCAAGCTCATGGAGGGATCAGTGACCTGATTCCACAATGACTAGGCCTAATCCAGAAATTAGATGACTGTCAACATAAAAAGGCACAGCACTCACTAGCTGCCCTATATATTTTATTATATTTTACATATATTATTTTATTTATTTAGCTCTGAGTGCTGTACTTTCTGGTTAAAGAAAACTGCTTACAACAGCTAACCTGTACTACCTCAGGCTCAGGGAATTTGGAACAGGTTTGTCTGGTTTGTTTCTTTAACCATGCATGCTTGTTTTCAACTATGGCAACACAGTCACATGGGACATTACAGAAATGATTTGTCGATGACATGCGACTTTTCTTTAATAAAGCGCAAAGATCCCAAAAAGCAAACTTTTAACAAAAATCATATAATTATATTTTCAATCCAGCTTTGTAGCAACTTTGTGCTGCTGTTCACTCAGCAACAGATAGTCAGTATAAGGTCAGTGTGTCTCAAAGCAGTGCCATCTGTTTCACACATTGCGTTCTATATATAAGTGTGCTGGTTGACACGACACTGTATAAGGCCTAGGCTAAAACACAAACAATGTAGAATGACACTGTGTTTTTTTTGTAAACAAATGTTGTTTTTGGTTAAACATCTTTGTGAAAACATCCTCCTGTCATGTATTTGCTATATTCAAATGTTAAACCCGTGCAGAATAGAACATATACAAAAAAAAACAACACAACACATTTTTAAACATTATTAAATATCAAGTATTGCTGGCAGTTCTGTTTCTGTTTTACAGTACCCTTTGCCACAGTTCTCCGCTTTTCCTGGTCCAGATTCCACAAGTCTGATTCACCAATAGCAAAGCGAATAAACAACCAAAGCAGCCAATCACTGCTTGTAGACTGTCCTGCGAGACCGGCCCATTCCAGCACATTCTGGAAACTTCCTTTATATGATAATTATAAATACATTTAAATTATTGATACAAAACATGTAATTCCTAGAACATAACCATAGCAATCATTAGTTTTCAGGGTAATTATGTATTTTTAGGATTTGACTGCGGAAAGATCTGGTCATGTGACGTCTCATGAACGTCACGGCCCTGGGTTTCTATAAATACAGTAGGACTCTCGACCATCGGCAGATTTTTCGAAGAAGAAGATCAGTTTCAGGAGCCGTACTGTTCCGTTTCAACGCAAATATTAACGGTAAGAGCGAATTTCCTAGTTTGTTTTCATGCCATTCTTTAAAACCATAGCGTATTACTTTAATTATAGTAAACTTTCGCTTTCTTTATTACAAGAGACGTTTTGTGTTGATTCTCCGCGGACATTTTCGGTCAGACAATCAGAAAATGACCGCGGAGGACCAGTAACTTGCATTACACGTAAGTTAAATCTTCGTGTATTAAAATGGTTAGGTTGTTAACGTCAAATAGGTTACCGTGTTTGCGTGTGATCAGGTTGGTTTTGTTAGATTTTTGTCAGTATTTTTAATTTATTTGTTTTAGTTTATTTATTTTTTTTGCTGAATCATAGTTTGTGAACAAAGAACCCGGATGTTACATACAGTACAGCCGCCATGTTACAGAGAGTTATAACTTAATCATTTTAAAAATAATTTTGCCTTACTTTTAGTTTGTCATGTTGAGAAATGAGGAAATGTTAAAATGAGGAAATATCCAATTAATTTAATATATCAAAATAATCCATGATTACAATGCACTGAACTGGAGAAAATTAAGATGTTTTCTAGTGTCATGAAACAAATGTAAGAGATGTACATTGTAGATGTTTTATGTCAAGAATTGGCTAGTTGATGCAGCATACTGGCGATACTCAGTTGTAATAACAGTAACGTTACATGTTAATAGACTACTGAGTATGCTGTTCTGTCTATGTATGCTCTGTAAGCTACGAGAAGGACTTTTTTAAACAGTAAAGGGTGCAATATTTTTACAAATTGAATTAAATAAAGGCTGTCTATTAAGTAATATGCTTGATATTTTTCTTACTTGATCGGAAATAAGAAAAAATATAAACGTTGTTGCTCTAAAAATCCTAGTTCAGTTTAGCCAACCACAAATACCTTTTTGTTCCTCCAACAGTTTTTTTTTCTTCTCTATAATATTTGGCAGTCTATAGTACTCCAAATGTTTCCCCACAGTCTAACTAATTGGTACAGCCAAAATCATGACACTTATTGCAATAATAATTTTGGTTCATTGGCATTGTTGATAGCCTGTGCCACTAATATGGTCGATTGATCATGCTTCAGGAAGAAAACTATATTGTTTGATGTAAGATTATTAAATCTTCACCTGCTTCCATTACAAACTATTCCCATCTTATTGAATTCTGGTATGTCTTAAAGGATTAGTTCACTTCCCAAATCAAAATTTACTTAGCCTTTTTTCATCCATGATCCCTTTTTTTCATCATTAATGAAGAAATTGTTTTTGAAAAAGTTTCAAGATTTTTTTCTCTATATTGTGGAGCTTGTTAGTTTAAAATTCCAAAATGCAATATGTGGCTTCAAATGGTTCTAAATGATCCCAGTCAAGGAATAACAGTCTTATCTAATGAAACCATTAGACCTTTAAAAATAAAAAAAATAAAAGTATTTATTTTTAAATGACTGAGTGATTAAGTTGAATTTCAGCGTTTCCTTACTGTGTAGAAGTCCTTCCTTACTGGCCCCACCCTTTGGTTCTCTGCCAATCTGCTACCTAATGTAATGTTGTGGAACATTATTATTCTTTATTTCTTAATTTTTTATTTTTTATTTTAAAACAATGTAAACTGCACAGATGTGCAGTTTGTTTAAAATGGCCAATGCTTTGGAAATGCATGACATAATTAGATTTCATGATGCACAAAGCCAAATCTCAGAGCTTGTGCAAAATGAGCTATCATTTCACTAGGTAAGACCCTAAATTTTCATATAGGATCATTTGGACAATTTTGCTGCAGGTAAAATGCATTCTATAGTCCACTGTCAGCCATTGTTTTGGATAGTATTTATTTTTCTCTACAAGTATAGTCAATAGTTTTCTATTATTTTAAAGGTTTGTAACATTTAAGGGTGACCAAATGCAAAGTAAAATTTCATTTTCGGGTGAACTATCTCGTTTAACATGGGAGAAGTGCAAAACATACATTATTGGCTAGAACATTGTAGTATTTTTTAAATGGAAATGTGTGATTGCTAATCTTACTTTGAATTTGTTTACAG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },

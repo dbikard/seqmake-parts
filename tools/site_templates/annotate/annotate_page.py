@@ -72,6 +72,14 @@ def _fusion_matches(orfs: list, orf_kmer_sets: list, part, seq_len: int, min_ide
     return matches
 
 
+def _chance(match_len: int, mismatches: int, genome_len: int) -> float:
+    """engine._dna_spurious_expected in logarithms: its binomials overflow on long parts (AMA1)."""
+    from math import exp, lgamma, log
+    return 2.0 * genome_len * sum(exp(lgamma(match_len + 1) - lgamma(k + 1) - lgamma(match_len - k + 1)
+                                      + k * log(0.75) + (match_len - k) * log(0.25)) for k in range(min(mismatches, match_len) + 1))
+
+
+engine._dna_spurious_expected = _chance
 _engines_own = engine._find_cds_fusion_matches
 engine._find_cds_fusion_matches = _fusion_matches
 

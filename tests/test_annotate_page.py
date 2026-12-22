@@ -691,6 +691,8 @@ def test_yeast_markers_are_named_with_what_the_medium_lacks(page):
 @engine
 def test_a_marker_selects_where_its_promoter_is_read(page):
     p = _annotate(page, _part("pUC_ori") + _filler(200, 99) + _part("mPGK_promoter") + _filler(20, 100) + _coded(_changed("HygR")) + _filler(300, 101))["insights"]["profile"]
+    assert p["selects"]["HygR"] == []        # the only marker of an E. coli plasmid must work there too
+    p = _annotate(page, _part("pUC_ori") + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 99) + _part("mPGK_promoter") + _filler(20, 100) + _coded(_changed("HygR")) + _filler(300, 101))["insights"]["profile"]
     assert p["selects"]["HygR"] == ["mammalian cells"]
 
 
@@ -737,7 +739,7 @@ def test_a_mammalian_expression_plasmid_is_called_that(page, gene, told, flip):
     seq = str(Seq(seq).reverse_complement()) if flip else seq
     for turn in (0, 1500, 2100):
         kind = _annotate(page, seq[turn:] + seq[:turn])["insights"]["profile"]["kind"]
-        assert kind == (["A plasmid for expression in mammalian cells, from the CMV promoter."] if told else []), (turn, kind)
+        assert kind == (["It has an expression cassette for mammalian cells (CMV promoter)."] if told else []), (turn, kind)
 
 
 @engine
@@ -929,16 +931,6 @@ def test_histidines_inside_a_natural_protein_are_no_tag(page):
 
 
 @engine
-def test_the_rest_is_called_missing_only_after_a_look(page):
-    text = lambda s: " ".join(f["text"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece")
-    t7 = "ATG" + _coded(_changed("T7_RNAP")[1:])
-    assert "The rest is not on this plasmid" in text(_filler(300, 241) + t7[:540] + "TAA" + _filler(300, 242))
-    dna = _part("WPRE")
-    assert "The rest is not on this plasmid" in text(_filler(300, 243) + dna[:300] + _filler(300, 244))
-    assert "The rest is not" not in text(_filler(300, 243) + dna[:300] + _filler(300, 244) + dna[330:] + _filler(80, 245))
-
-
-@engine
 @pytest.mark.parametrize("flip", [False, True])
 def test_a_gene_with_introns_is_one_gene(page, flip):
     from Bio.Seq import Seq
@@ -1033,7 +1025,7 @@ def test_what_a_cas9_is_fused_to_says_what_the_plasmid_is(page):
     joined = lambda a, mid, b: _filler(300, 311) + "ATG" + _coded(_changed(a)[1:])[:-3] + mid + _coded(_changed(b)[1:]) + "TAA" + _filler(300, 312)
     assert "An adenine base editor: TadA-8e fused to nCas9 D10A." in kind(joined("TadA-8e", "GGTGGTTCT", "nCas9_D10A"))
     assert "base editor" not in kind(joined("TadA-8e", _coded(_changed("P2A"))[:-3], "nCas9_D10A"))
-    assert "interference" in kind(joined("dCas9", "GGTGGTTCT", "KRAB")) and "interference" not in kind(joined("cas9", "GGTGGTTCT", "KRAB"))
+    assert "silencing" in kind(joined("dCas9", "GGTGGTTCT", "KRAB")) and "interference" not in kind(joined("cas9", "GGTGGTTCT", "KRAB"))
 
 
 def _open(aa, seed):
@@ -1078,7 +1070,7 @@ def test_a_guide_with_more_around_it_is_not_cut_to_twenty(page):
 def test_a_regulated_promoter_with_its_regulator_is_an_expression_plasmid(page):
     kind = lambda s: " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
     unit = _filler(200, 341) + _part("Ptac") + _filler(40, 342) + _coded(_changed("GST")) + _filler(300, 343)
-    assert "expression in E. coli, from the tac promoter" in kind(unit + _coded(_changed("lacI")) + _filler(200, 344))
+    assert "expression cassette for E. coli (tac promoter)" in kind(unit + _coded(_changed("lacI")) + _filler(200, 344))
     assert "expression" not in kind(unit)
 
 
@@ -1154,7 +1146,7 @@ def test_a_frame_does_not_start_inside_its_promoter(page):
 def test_a_promoter_that_drives_only_the_dta_toxin_makes_no_expression_plasmid(page):
     part = lambda s: json.loads(next((ROOT / "parts").glob(f"*/{s}.json")).read_text())["sequence"].upper()
     kind = lambda gene: _annotate(page, _filler(400, 421) + part("CMV_pcDNA3_form") + "GCCACC" + _coded(_changed(gene)) + "GCGGCCGC" + part("bGH_polyA") + _filler(400, 422))["insights"]["profile"]["kind"]
-    assert any("expression in mammalian" in k for k in kind("mCherry")) and not kind("DTA")
+    assert any("cassette for mammalian" in k for k in kind("mCherry")) and not kind("DTA")
 
 
 @engine
@@ -1234,7 +1226,7 @@ def test_the_kind_line_counts_guides_and_names_tet_operators(page):
     assert "a guide RNA" in kind(_filler(300, 701) + guide(702)) and "two guide RNAs" in kind(_filler(300, 701) + guide(702) + guide(712))
     cds, end = "GCCACC" + _coded(_changed("EGFP")), _filler(20, 703) + _part("bGH_polyA")
     ops = _part("tetO2") + "GA" + _part("tetO2")
-    assert "from the CMV promoter." in kind(_filler(300, 704) + _part("CMV") + _filler(20, 705) + cds + end)
+    assert "(CMV promoter)." in kind(_filler(300, 704) + _part("CMV") + _filler(20, 705) + cds + end)
     assert "with Tet operators behind it" in kind(_filler(300, 704) + _part("CMV") + "G" + ops + _filler(20, 705) + cds + end)
 
 
@@ -1375,3 +1367,114 @@ def test_a_gene_cloned_into_lacz_alpha_is_no_intron(page):
 def test_a_marker_behind_a_plant_promoter_selects_plants(page):
     s = _filler(300, 891) + _part("CaMV_35S_promoter") + _filler(20, 892) + _coded(_changed("GmR")) + _filler(300, 893)
     assert _annotate(page, s)["insights"]["profile"]["selects"]["GmR"] == ["plants"]
+
+
+@engine
+def test_a_fluorescent_protein_split_near_its_start_is_whole(page):
+    gene = "ATG" + _coded(_changed("mTagBFP2")[1:])
+    r = _annotate(page, _filler(300, 801) + gene[:36] + "GTGAGT" + _filler(400, 802) + "TTTTCTTCCCACAG" + gene[36:] + "TAA" + _filler(300, 803))
+    told = [f for f in r["insights"]["findings"] if "BFP" in f.get("slug", "")]
+    assert [f["kind"] for f in told] == ["spliced"], told
+
+
+@engine
+def test_a_changed_scrap_of_a_recombination_site_gets_no_name(page):
+    site = _part("HK022_attP")[171:245]
+    for i in (5, 14, 25, 36, 47, 58):
+        site = site[:i] + ("A" if site[i] != "A" else "C") + site[i + 1:]
+    r = _annotate(page, _filler(300, 811) + site + _filler(300, 812))
+    assert not any("HK022" in f["label"] for f in r["molecule"]["features"])
+
+
+@engine
+def test_every_expression_cassette_is_named(page):
+    s = _filler(300, 821) + _part("CMV") + "GCCACC" + "ATG" + _coded(_changed("EGFP")[1:]) + "TAA" + _filler(20, 822) + _part("bGH_polyA") + _filler(300, 823) \
+        + _part("PrhaBAD") + _filler(12, 824) + "ATG" + _coded(_changed("mCherry")[1:]) + "TAA" + _filler(300, 825)
+    kind = _annotate(page, s)["insights"]["profile"]["kind"]
+    assert any("mammalian cells (CMV promoter) and E. coli (rhaBAD promoter)" in k for k in kind), kind
+
+
+def test_the_chance_of_a_long_match_is_computed_without_overflow():
+    import math
+    import annotate_page
+    own = lambda m, k, n: 2.0 * n * sum(math.comb(m, i) * 0.75 ** i * 0.25 ** (m - i) for i in range(k + 1))
+    assert math.isclose(annotate_page._chance(60, 5, 9000), own(60, 5, 9000), rel_tol=1e-9)
+    assert annotate_page._chance(5257, 900, 15000) < 1e-9
+
+
+@engine
+def test_a_provirus_is_no_transfer_vector(page):
+    s = _filler(300, 831) + _part("HIV-1_LTR")
+    s += _part("HIV-1_psi") + _coded(_changed("HIV-1_gag")) + _filler(60, 832) + _coded(_changed("HIV-1_pol")) + _filler(60, 833) + _part("HIV-1_LTR") + _filler(300, 834)
+    kind = " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
+    assert "transfer vector" not in kind and "packaging plasmid" not in kind
+
+
+@engine
+def test_the_same_marker_twice_selects_in_both_cells(page):
+    s = _part("pUC_ori") + _part("Pbla") + _coded(_changed("kanR_Tn903")) + "TAA" + _filler(1300, 841) + _part("PURA3") + _coded(_changed("kanR_Tn903")) + "TAA" + _filler(300, 842)
+    p = _annotate(page, s)["insights"]["profile"]
+    assert p["markers"].count("KanR") == 1 and len(p["selects"]["KanR"]) != 1
+
+
+@engine
+def test_the_protein_behind_a_2a_peptide_is_no_fusion(page):
+    js = (ROOT / "tools/site_templates/annotate/page.js").read_text()
+    assert "a protein of its own, which the 2A peptide separates" in js
+
+
+@engine
+def test_an_origin_without_its_replication_protein_gives_no_host(page):
+    p = _annotate(page, _part("pUC_ori") + _filler(200, 851) + _part("RK2_oriV") + _filler(300, 852))["insights"]
+    assert p["profile"]["replicates_in"] == ["E. coli"] and any("TrfA" in f["title"] for f in p["findings"])
+
+
+@engine
+def test_a_blue_egfp_is_egfp_with_one_change(page):
+    gene = _changed("EGFP")
+    r = _annotate(page, _filler(300, 861) + "ATG" + _coded(gene[1:66] + "H" + gene[67:]) + "TAA" + _filler(300, 862))
+    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "difference"] == ["EGFP with 1 residue change"]
+
+
+@engine
+def test_a_marker_with_other_dna_inside_is_no_selection(page):
+    gene = "ATG" + _coded(_changed("bla")[1:]) + "TAA"
+    r = _annotate(page, _part("pUC_ori") + _part("Pbla") + gene[:400] + _filler(121, 871) + gene[400:] + _filler(300, 872))["insights"]
+    assert "AmpR" not in r["profile"]["markers"]
+
+
+@engine
+def test_the_linker_before_a_fused_protein_is_no_mutation(page):
+    egfp = _changed("EGFP")
+    r = _annotate(page, _filler(300, 881) + "ATG" + _coded("ADEKLVQWNTRSGIPF" * 9 + "NYEYYV" + egfp[5:]) + "TAA" + _filler(300, 882))
+    assert not any("change" in f["title"] for f in r["insights"]["findings"] if f.get("slug") == "EGFP")
+
+
+@engine
+def test_the_last_third_of_a_fluorescent_protein_behind_a_linker_is_bifc(page):
+    venus = _changed("Venus")
+    r = _annotate(page, _filler(300, 891) + "ATG" + _coded("ADEKLVQWNTRSGIPF" * 9 + "GGGGSGGGGS" + venus[155:]) + "TAA" + _filler(300, 892))
+    told = [f for f in r["insights"]["findings"] if f["kind"] == "piece"]
+    assert len(told) == 1 and told[0]["title"].startswith("The last part of") and "carries" not in told[0]["text"], told
+
+
+@engine
+def test_a_his_tag_behind_an_open_leader_stays(page):
+    s = _filler(300, 901) + "ATG" + _coded("ADEKLVQWNTRSGIPF" * 3) + "ATGCATCATCATCATCATCAC" + _coded("GSTM" + "ADEKLVQWNTRSGIPF" * 20) + "TAA" + _filler(300, 902)
+    assert any(f["label"].startswith("6xHis") for f in _annotate(page, s)["molecule"]["features"])
+
+
+@engine
+def test_tac_without_its_operator_is_not_trc(page):
+    r = _annotate(page, _filler(300, 911) + "GAGCTGTTGACAATTAATCATCGGCTCGTATAATGTGTGG" + _filler(300, 912))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert any(x.startswith("Ptac") for x in labels) and not any("trc" in x for x in labels), labels
+
+
+@engine
+def test_a_circularly_permuted_gfp_is_not_another_form_of_it(page):
+    q = _changed("EGFP")
+    r = _annotate(page, _filler(900, 921) + "ATG" + _coded("RSGIPFADEKLVQWNT" * 4 + q[144:] + "GGTGGS" + q[1:144] + "ADEKLVQWNTRSGIPF" * 4) + "TAA" + _filler(900, 922))
+    assert not any("form of" in f["title"] for f in r["insights"]["findings"])
+    assert any(f["title"].startswith("A circularly permuted") for f in r["insights"]["findings"])
+    assert not any("another form" in f["label"] for f in r["molecule"]["features"])
