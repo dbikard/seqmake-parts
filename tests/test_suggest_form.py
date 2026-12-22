@@ -10,16 +10,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-FORMS = ROOT / ".github" / "ISSUE_TEMPLATE"
-
-
-def test_the_form_fills_fields_that_the_issue_templates_have():
-    js = (ROOT / "tools" / "site_templates" / "suggest.js").read_text(encoding="utf-8")
-    body = js[js.index("function fields()"):js.index("function issueUrl()")]
-    for template, block in zip(("new-part.yml", "suggestion.yml"), body.split("return {")[1:]):
-        ids = set(re.findall(r"^    id: (\w+)$", (FORMS / template).read_text(encoding="utf-8"), re.M))
-        sent = set(re.findall(r"(\w+):", block.split("};")[0])) - {"template", "title"}
-        assert template in block and sent == ids
 
 
 def test_the_guide_the_agents_are_sent_to_exists():
@@ -70,8 +60,10 @@ def test_a_story_suggestion_names_the_part_the_text_and_the_file(page):
     page.fill("#sg-new", "Say which strain.")
     page.fill("#sg-src", "PMID 1093175")
     _, q = sent(page)
-    assert q["template"] == "suggestion.yml" and q["part"] == "lacZ_alpha" and q["where"] == "story"
-    assert q["proposed"] == "Say which strain." and q["evidence"] == "PMID 1093175" and len(q["now"]) > 50
+    now = page.inner_text("#sg-now")
+    assert set(q) == {"title", "body"} and "lacZ_alpha" in q["title"] and len(now) > 50
+    for text in ("lacZ_alpha", "story", now.split("\n")[0], "Say which strain.", "PMID 1093175"):
+        assert text in q["body"], text                      # every box reaches GitHub
     page.click("#sg-agent")
     page.wait_for_function("document.getElementById('sg-note').textContent.startsWith('Copied')")
     text = page.evaluate("navigator.clipboard.readText()")
@@ -91,8 +83,8 @@ def test_the_visitors_sequence_is_sent_only_if_they_tick_it(page):
     page.locator("#gaps .sugbtn").first.click()
     page.fill("#sg-name", "my insert")
     url, q = sent(page)
-    assert q["template"] == "new-part.yml" and q["name"] == "my insert"
-    assert "sequence" not in q and insert[:20] not in url
+    assert set(q) == {"title", "body"} and "my insert" in q["title"] and "my insert" in q["body"]
+    assert insert[:20] not in url
     page.check("#sg-priv")
     assert insert[:20] in page.inner_text("#sg-privt")      # shown before it is sent
-    assert insert[:20] in sent(page)[1]["sequence"]
+    assert insert[:20] in sent(page)[1]["body"]

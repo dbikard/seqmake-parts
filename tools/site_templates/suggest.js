@@ -58,15 +58,24 @@
   const missing = () => about.suggest === "missing";
   const priv = () => about.private && box.querySelector("#sg-priv").checked ? about.private : "";
   function fields() {
-    if (missing()) return { template: "new-part.yml", title: `[new part] ${val("sg-name")}`, name: val("sg-name"),
+    if (missing()) return { title: `[new part] ${val("sg-name")}`, name: val("sg-name"),
                             what: val("sg-new"), source: val("sg-src"), sequence: priv() };
-    return { template: "suggestion.yml", title: `[${about.part}] `, part: about.part || "", where: about.field || "",
+    return { title: `[${about.part}] ${about.field || ""}`.trim(), part: about.part || "", where: about.field || "",
              now: [about.now, priv()].filter(Boolean).join("\n\n"), proposed: val("sg-new"), evidence: val("sg-src") };
   }
+  // The whole report goes in the issue's text. GitHub's own forms (.github/ISSUE_TEMPLATE) can be filled
+  // from a link too, but drop every field without a word when a name in the link and the form disagree.
+  function issueBody() {
+    const f = fields(), row = (k, v) => v ? `### ${k}\n\n${v}\n\n` : "";
+    const quote = (t) => t.split("\n").map((l) => `> ${l}`).join("\n");
+    const fence = (t) => t && "```\n" + t + "\n```";
+    return (missing()
+      ? row("Part", f.name) + row("What is it?", f.what) + row("How do we know?", f.source) + row("Sequence", fence(f.sequence))
+      : row("Part", f.part) + row("Where", f.where) + row("What it says now", f.now && quote(f.now))
+        + row("What it should say, or what is wrong", f.proposed) + row("How do we know?", f.evidence)).trim();
+  }
   function issueUrl() {
-    const q = new URLSearchParams();
-    Object.entries(fields()).forEach(([k, v]) => { if (v) q.set(k, v); });
-    const url = `${REPO}/issues/new?${q}`;
+    const url = `${REPO}/issues/new?${new URLSearchParams({ title: fields().title, body: issueBody() })}`;
     return url.length > MAX_URL ? null : url;
   }
   function asText() {

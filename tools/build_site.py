@@ -267,11 +267,10 @@ def suggest_button(label: str, **about: str) -> str:
 
 
 def report_url(part: dict) -> str:
-    """A new-issue link on the suggestion form, pre-filled with the part."""
+    """A new-issue link that names the part, for readers without scripts."""
     return f"{REPO}/issues/new?" + urlencode({
-        "template": "suggestion.yml",
         "title": f"[{part['slug']}] ",
-        "part": part["slug"],
+        "body": f"### Part\n\n{part['slug']}\n\n### What is wrong, or missing\n\n\n\n### How do we know?\n\n",
     })
 
 

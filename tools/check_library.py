@@ -31,6 +31,8 @@ name on many plasmids. This gate checks, over the canonical ``parts/*/*.json``:
               source) or ``predicted``; a predicted -35/-10 pair is exactly the
               one ``promoter_boxes.py`` derives from the part's sequence, and
               its labels end in ``(predicted)``;
+  variant     a part that is a variant of another annotates every change, and
+              undoing the annotated changes gives the original back;
   status      a validated part is sourced: its record names the deposit the
               sequence came from (``provenance.sequence_source``). Whether that
               deposit really contains the sequence is checked by
@@ -655,12 +657,29 @@ def check_retired(root: Path = ROOT) -> list[str]:
     return out
 
 
+def check_variants(root: Path = ROOT) -> list[str]:
+    """Every change that makes a part a variant is annotated: undoing the annotated changes gives the
+    original back (tools/variant_features.py), and so does each difference recorded from UniProt."""
+    from variant_features import is_change, load, problem
+    out, parts = [], load(root)
+    for slug, p in parts.items():
+        if why := problem(p, parts):
+            out.append(f"variant    {slug}: {why} (tools/variant_features.py --write adds what is missing)")
+        marked = {i for f in p["features"] if is_change((f["qualifiers"].get("label") or [""])[0])
+                  for i in range(f["start"], f["end"])}
+        for v in (p.get("uniprot_import") or {}).get("variants") or []:
+            if v["pos"] - 1 not in marked:
+                out.append(f"variant    {slug}: {v['uniprot']}{v['pos']}{v['part']} against UniProt is not annotated")
+    return out
+
+
 def findings(root: Path = ROOT) -> list[str]:
     parts = load_parts(root)
     return (check_names(parts) + check_overlaps(parts) + check_dna_shape(parts)
             + check_subfeatures(parts) + check_evidence(parts) + check_manifest(parts, root)
             + check_status(parts) + check_sources(parts) + check_name_tokens(parts)
-            + check_terminator_strand(parts) + check_operators(parts) + check_retired(root))
+            + check_terminator_strand(parts) + check_operators(parts) + check_variants(root)
+            + check_retired(root))
 
 
 def main() -> int:

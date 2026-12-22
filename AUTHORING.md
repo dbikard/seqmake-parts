@@ -197,6 +197,17 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   or by a sub-feature labelled with that part's name over the copy — use the link
   when the sub-feature's label carries position information worth keeping
   (`lac operator O4`, `tetO2`).
+- **A variant annotates its changes.** A part that declares `variant_of` carries one
+  `misc_feature` per change from that part: `V84I` in a protein, `c148t` in DNA,
+  `delTATA` / `insGCC` for a few letters lost or gained. `tools/variant_features.py
+  --write` computes them from the two sequences, and `tools/check_library.py`
+  proves them: undoing the annotated changes must give the original back. The
+  link runs from the derived form to its original (blaTEM-116 is a variant of
+  blaTEM-1), whichever is more common. When the literature numbers residues
+  differently, the label takes its number and the note gives the residue in this
+  part. Say what a change does only with a source that shows it. A form that is
+  only longer or shorter, or too different to align beyond doubt, has none (the
+  tool lists those). Differences recorded against UniProt are annotated too.
 - **Operators are parts; inside a larger part they are derived from them.**
   Every operator is its own part, spanning the sequence its regulator recognises
   (a repeat, not a footprint: `phO` is Abbas et al.'s 24 bp inverted repeat, not
