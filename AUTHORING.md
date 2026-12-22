@@ -192,7 +192,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   that part's name (or a synonym) over the copy, or a `component` /
   `sub_region_of` link. Two parts at >= 98% identity over the shorter are one
   part, or one declares the other a variant with `variant_of="<name>"` on its
-  main feature (`ColE1_AT` is a `variant_of` `ColE1`). A non-coding part holds
+  main feature (`pUC_ori` is a `variant_of` `ColE1`). A non-coding part holds
   no gene (no >= 300 bp ORF over 80% of it), a DNA part is >= 20 bp unless it is
   a real short element (an RBS, an operator), and a part holds only its element.
   `tools/check_library.py` checks all of this; a part kept on purpose despite a
@@ -341,8 +341,10 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    one) is carried by at least 70% as many plasmids as the most common form, the
    historical form stays the main part. Any other common form becomes its own part
    (`variant_of` the main part, named "<name> (<form>)"). A form is common when at
-   least 20 plasmids of the sample carry it and it is at least 15% of the element's
-   carriers. A rare form is not a part: the main part's `sequence_source` or
+   least 20 plasmids of the sample, from at least 2 independent groups, carry it and
+   it is either at least 15% of the element's carriers or in at least 100 plasmids. A
+   form shown to work differently needs no count (see "Shown to work" below). Any
+   other form is not a part: the main part's `sequence_source` or
    description names how it differs. Source each form to the earliest public deposit
    that carries it exactly. These thresholds are applied as written: a count just
    under one is under it. (Owner's rules, 2026-12-10, for this paragraph and the
@@ -355,11 +357,28 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    the minimal site as a sub-feature named after the main part (as the 285 bp phiC31
    attB carries "phiC31 attB").
 
-   **Entry bar for a new element.** An element that is not a form of an existing part
-   becomes a part when at least 5 plasmids from at least 2 independent groups (different
-   depositing labs) carry it, or at least 3 public deposits from different submitters
-   do. An element found only in one group's plasmids is that group's lineage, not a
-   part.
+   **Entry bar for a new element: used, or shown to work.** An element that is not a
+   form of an existing part becomes a part in either of two ways.
+
+   *Used.* At least 5 plasmids from at least 2 independent groups (different depositing
+   labs) carry it, or at least 3 public deposits from different submitters do.
+
+   *Shown to work.* Counts measure adoption, which a new part cannot have yet. So no
+   count is needed, and one group is enough, when all of these hold (for a new element,
+   and for a new form of an existing part):
+   - a paper or preprint measured what it does; for a form, how it differs from the
+     original;
+   - its exact sequence is in a public record (GenBank, Addgene) that can be fetched again;
+   - others can reuse it on its own: it is not just a piece of one construct.
+
+   A part that enters this way is a candidate. Until others use it, its description says
+   "Described by one lab so far", and "in a preprint" when that is the only source. Its
+   claims go no further than the paper. From a library, take the members its authors
+   recommend or distribute, not all of them. An element under 20 bp can match by chance:
+   it needs an exact match or its proper context to be drawn on a plasmid, and if the
+   engine cannot ensure that, it waits. An element that neither route admits is one
+   group's lineage, not a part. (Owner's decision, 2026-12-22; it also replaces the
+   2026-12-10 definition of a common form above.)
 
    **A part no plasmid carries.** An existing part whose exact form has no public
    deposit and no carrier in the sample is re-sourced to the most common carried form,
@@ -369,9 +388,10 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
 
    **Act on the divergence:** 100% to a reputable canonical deposit → cite it; an
    **internal** diff → either **refine** the sequence to the canonical reference, or —
-   if the differing form is itself common/old (gauge with `tools/blast.py --entrez`
-   date-bracketing) — carry it as a **labelled sibling part** (e.g. `ColE1` vs
-   `ColE1_AT`) with a `sequence_variant` claim noting the difference is benign; an
+   if the differing form is common or shown to work differently, by the rules above —
+   carry it as a **labelled sibling part** (e.g. `ColE1` vs `pUC_ori`) with a
+   `sequence_variant` claim saying what the difference does, if known. Age alone does
+   not make a form a part; an
    **edge** diff is a **boundary** question — and boundaries need *experimental*
    grounding, not just alignment (see step 4). A sequence found in only a few odd or
    modern deposits is likely lab drift, not a common form: prefer the form most
@@ -417,7 +437,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    - **Split / extract (downward):** a *sub-region* independently passes both tests (its
      own coherent function + used standalone). Mint it **and KEEP the composite** — both
      coexist as a deliberate subset/superset overlap (an explicit exception to step 1's
-     "overlap → dedup", alongside the `ColE1`/`ColE1_AT` variant siblings). e.g. `Pbla` =
+     "overlap → dedup", alongside the `ColE1`/`pUC_ori` variant siblings). e.g. `Pbla` =
      the full bla promoter region; `Pbla_P3` = the standalone strong P3 core.
    - **Merge / compose (upward):** an *adjacent ensemble* of same-class parts is itself
      used as one unit (one shared function + deployed together recurrently). Mint the

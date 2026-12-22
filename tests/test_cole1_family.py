@@ -1,7 +1,6 @@
-"""The six ColE1-type origin parts share one sub-feature template per length.
+"""The four ColE1-type origin parts share one sub-feature template per length.
 
-Three families (canonical ColE1, pUC ori = ColE1 + c148t, vector form = ColE1 +
-t393a/a394t) at two lengths (771 bp with the DnaA box and pas; the 589 bp
+Two families (canonical ColE1, pUC ori = ColE1 + c148t) at two lengths (771 bp with the DnaA box and pas; the 589 bp
 minimal origin). Every part carries its length's biological sub-features with
 the same coordinates, labels, types, strands, SO terms, notes and cited papers,
 plus one feature marking its family's difference from ColE1.
@@ -17,12 +16,10 @@ FAMILY = {
     # slug: (status dir, length, template slug, (variant label, start, end) or None)
     "ColE1": ("validated", 771, None, None),
     "pUC_ori": ("candidate", 771, "ColE1", ("c148t", 147, 148)),
-    "ColE1_AT": ("validated", 771, "ColE1", ("t393a, a394t", 392, 394)),
     "ColE1_589": ("validated", 589, None, None),
     "pUC_ori_589": ("candidate", 589, "ColE1_589", ("c148t", 147, 148)),
-    "ColE1_AT_589": ("validated", 589, "ColE1_589", ("t393a, a394t", 392, 394)),
 }
-VARIANT_LABELS = {"c148t", "t393a, a394t"}
+VARIANT_LABELS = {"c148t"}
 LENGTH_ONLY = {"replication start", "DnaA box", "pas (L strand)"}
 
 
@@ -80,7 +77,7 @@ def test_variant_feature_marks_every_difference_from_cole1(slug):
     assert (v[0], v[1], v[2], v[3], v[4]) == (label, "misc_feature", start, end, 1)
 
 
-@pytest.mark.parametrize("pair", [("pUC_ori", "pUC_ori_589"), ("ColE1_AT", "ColE1_AT_589")])
+@pytest.mark.parametrize("pair", [("pUC_ori", "pUC_ori_589")])
 def test_variant_feature_same_on_both_lengths(pair):
     a, b = (load(s) for s in pair)
     assert variant(a) == variant(b)
@@ -98,13 +95,11 @@ def test_promoter_box_so_terms(slug):
 
 def test_variant_and_sub_region_links():
     """A 589 bp form is a sub-region of its family's 771 bp part (same bases);
-    the pUC and vector-form parts are variants of their canonical counterpart."""
+    the pUC parts are variants of their canonical counterpart."""
     def links(slug, key):
         return set(load(slug)["features"][0]["qualifiers"].get(key, []))
     assert links("ColE1", "variant_of") == set()
-    assert links("pUC_ori", "variant_of") == {"ColE1"} and links("ColE1_AT", "variant_of") == {"ColE1"}
+    assert links("pUC_ori", "variant_of") == {"ColE1"}
     assert links("ColE1_589", "sub_region_of") == {"ColE1"} and links("ColE1_589", "variant_of") == set()
     assert links("pUC_ori_589", "sub_region_of") == {"pUC ori"}
     assert links("pUC_ori_589", "variant_of") == {"ColE1 (589 bp form)"}
-    assert links("ColE1_AT_589", "sub_region_of") == {"ColE1 (vector form)"}
-    assert links("ColE1_AT_589", "variant_of") == {"ColE1 (589 bp form)"}

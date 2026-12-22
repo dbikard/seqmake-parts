@@ -4,7 +4,7 @@
 Before adding a new part, check whether its sequence already overlaps one in the
 catalog — a sub/superset, a near-identical sibling, or a partial overlap — so you can
 **refine the existing part rather than add a near-duplicate** (the catalog's
-"overlap → refine" policy; cf. ColE1 / ColE1_AT). Local and fast (no NCBI): a
+"overlap → refine" policy; cf. ColE1 / pUC_ori). Local and fast (no NCBI): a
 strand-independent k-mer pre-filter plus an exact-containment check on both strands.
 Each overlap is then *localized* (``best_match``) to a concrete span — its exact
 length, strand, and position in each part — because a bare shared-k-mer count is easy
@@ -21,7 +21,7 @@ re-delimiting a part should rest on experimental data (truncation / mutational s
 
 Usage::
 
-    python tools/catalog_overlap.py --slug ColE1_AT
+    python tools/catalog_overlap.py --slug pUC_ori
     python tools/catalog_overlap.py --seq ACGT... [--min-overlap 30] [--k 16]
 
 A protein is compared with the protein parts, by identity over the shorter of the two.
