@@ -664,12 +664,12 @@ def check_variants(root: Path = ROOT) -> list[str]:
     out, parts = [], load(root)
     for slug, p in parts.items():
         if why := problem(p, parts):
-            out.append(f"variant    {slug}: {why} (tools/variant_features.py --write adds what is missing)")
+            out.append(f"[variant] {slug}: {why} (tools/variant_features.py --write adds what is missing)")
         marked = {i for f in p["features"] if is_change((f["qualifiers"].get("label") or [""])[0])
                   for i in range(f["start"], f["end"])}
         for v in (p.get("uniprot_import") or {}).get("variants") or []:
             if v["pos"] - 1 not in marked:
-                out.append(f"variant    {slug}: {v['uniprot']}{v['pos']}{v['part']} against UniProt is not annotated")
+                out.append(f"[variant] {slug}: {v['uniprot']}{v['pos']}{v['part']} against UniProt is not annotated")
     return out
 
 

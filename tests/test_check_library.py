@@ -56,7 +56,11 @@ def test_near_duplicate_fails_unless_linked(tmp_path):
     long_b = long_b[:30] + "A" + long_b[31:]                      # 1 of 92 bp = 98.9%
     out = _catalog(tmp_path / "x", _part("Pa", long_a), _part("Pb", long_b))
     assert _kinds(out) == ["[duplicate]"]
+    # the link asks for the change to be annotated
     out = _catalog(tmp_path / "y", _part("Pa", long_a), _part("Pb", long_b, variant_of="Pa"))
+    assert len(out) == 1 and out[0].startswith("[variant] Pb")
+    change = (f"{long_a[30].lower()}31a", 30, 31, None, "misc_feature")
+    out = _catalog(tmp_path / "z", _part("Pa", long_a), _part("Pb", long_b, variant_of="Pa", children=[change]))
     assert out == []
 
 
@@ -88,8 +92,11 @@ def test_near_containment_fails_unless_declared(tmp_path):
                    _part("core", inner, ftype="rep_origin"))
     assert _kinds(out) == ["[near]"]
     # a link, or a child carrying the part's name, declares it
+    at = [i + len(flank) for i in (40, 60) if inner[i] != mutated[i]]
+    changes = [(f"{inner[i - len(flank)].lower()}{i + 1}{mutated[i - len(flank)].lower()}", i, i + 1, None, "misc_feature")
+               for i in at]
     out = _catalog(tmp_path / "x", _part("ori", flank + mutated + flank, ftype="rep_origin",
-                                         variant_of="core"),
+                                         variant_of="core", children=changes),
                    _part("core", inner, ftype="rep_origin"))
     assert out == []
     out = _catalog(tmp_path / "y",
