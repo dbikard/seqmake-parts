@@ -162,7 +162,7 @@
     const main = all.filter((f) => !f.minor), minor = all.filter((f) => f.minor);
     const li = (f, i) => `<li class="${f.tone}${f.minor ? " minor" : ""}" data-i="${i}">`
       + (f.tone === "check" ? '<div class="tag">Worth checking</div>' : "")
-      + `<h4>${esc(f.title)}</h4><p>${esc(f.text)}</p>`
+      + `<h4>${esc(f.title)}</h4><p>${esc(f.text)}${f.url ? ` (<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source)}</a>)` : ""}</p>`
       + `<div class="where">${range(f)}${f.slug ? ` · ${link(f.slug, "about this part")} · `
         + suggest("Not right?", { suggest: "finding", part: f.slug, field: "result on the annotation page", private: `${f.title}. ${f.text}` }) : ""}</div></li>`;
     const ordered = [...main, ...minor];
@@ -217,7 +217,8 @@
     $("sgap").hidden = !all.length;
     $("gaps").innerHTML = all.map((g, i) => {
       const prot = g.orf_aa > 0;
-      const what = prot ? `The longest open reading frame would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more.";
+      const what = prot ? g.into ? `An open reading frame of ${num(g.orf_aa)} codons runs from here into ${esc(g.into)}: probably a fusion protein.`
+        : `The longest open reading frame would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more.";
       const said = g.yours.length ? ` Your file calls it ${esc(list(g.yours))}.` : "";
       return `<div class="gap" data-i="${i}"><b>${range(g)}</b><span>${num(g.length)} bp.${said} ${what}</span>`
         + `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
@@ -250,7 +251,7 @@
     const nParts = new Set(r.parts.filter((q) => !q.minor).map((q) => q.slug)).size;
     $("rmeta").innerHTML = [`${num(r.length)} bp`, r.topology, plural(nParts, "catalog part")]
       .map((s) => `<span>${esc(s)}</span>`).join("");
-    const facts = [];
+    const facts = p.kind.map(esc);
     if (p.replicates_in.length) facts.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
     for (const c of p.copies || []) {
       const bare = (s) => s.replace(/ \(.*\)$/, "");      // the part's page gives the conditions

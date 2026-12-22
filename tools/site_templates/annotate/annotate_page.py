@@ -146,8 +146,12 @@ def _fresh(rec: SeqRecord, name: str, notes: list[str]) -> SeqRecord:
 
 def add_own_features(rec: SeqRecord, unmatched: list) -> None:
     """Keep what the visitor's file says and the catalog does not: their features
-    join the record, marked as theirs. Primers go behind the "Show minor" switch."""
+    join the record, marked as theirs. Behind the "Show minor" switch go primers, and a
+    few codons (a tag, a protease site) inside an element that is not translated, where
+    such a short match turns up by chance (a Factor Xa site in WPRE)."""
     import copy
+    silent = [g for g in rec.features if g.location is not None and _part_slug(g)
+              and g.type not in ("CDS", "gene", "protein_domain", "sig_peptide", "source")]
     for f in unmatched:
         g = copy.deepcopy(f)
         g.qualifiers = {k: [str(x) for x in (v if isinstance(v, list) else [v])]
@@ -155,7 +159,11 @@ def add_own_features(rec: SeqRecord, unmatched: list) -> None:
                         if k not in ("source", "parent", "tier", "translation")}
         g.qualifiers["label"] = [I.own_label(f)]
         g.qualifiers["note"] = [FROM_FILE, *g.qualifiers.get("note", [])]
-        if f.type.startswith("primer"):
+        if f.type.startswith("primer") or (
+                f.type == "CDS" and len(f.location) <= 30
+                and any(I._overlap(f, x) == len(f.location) for x in silent)):
+            g.qualifiers["tier"] = ["minor"]
+        if I.own_label(f) == f.type:        # a mark without a name says nothing on a map
             g.qualifiers["tier"] = ["minor"]
         rec.features.append(g)
 
@@ -316,7 +324,7 @@ def _outranked(rec: SeqRecord) -> set[str]:
             around = _in_frame(rec, f, 20)
             return protein not in around and any(
                 len(q) * 3 >= 0.9 * size and q in around for s, (_, q) in _seqs.items() if q and s != slug)
-        if not dna or size < 30 or str(f.extract(rec.seq)).upper() == dna.partition("|")[0]:
+        if not dna or size < 25 or str(f.extract(rec.seq)).upper() == dna.partition("|")[0]:
             return False
         lo, around = _around(rec, f, 60)
         for s, (q, _) in _seqs.items():
@@ -387,9 +395,10 @@ def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
         return json.dumps({"error": "The catalog is not loaded yet."})
     own = rec.annotations.pop("own_features", [])
     rec = annotate_record(rec)
-    rows = parts_table(rec)
     found = I.insights(rec, own, _cards, _stories, _seqs)
+    rows = parts_table(rec)
     n_ours = sum(f.type != "source" for f in rec.features)
+    rec.features += found.pop("guides")
     add_own_features(rec, found.pop("unmatched"))
     out = io.StringIO()
     SeqIO.write(for_download(rec), out, "genbank")

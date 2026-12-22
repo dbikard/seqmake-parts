@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SHORTEST, LONGEST, SENTENCES, WORDS = 60, 360, 3, 32
 _ABBREVIATION = re.compile(r"\b(?:[A-Z]|sp|spp|subsp|var|cv|approx|vs|e\.g|i\.e|no|St)\.(?= )")
 FORBIDDEN = {
-    "an accession number": r"\b(?!PMID)(?:[A-Z]\d{5}|[A-Z]{2}_?\d{6,9}|[OPQ]\d[A-Z0-9]{3}\d)(?:\.\d+)?\b",
+    "an accession number": r"\b(?!PMID|J23[01]\d\d)(?:[A-Z]\d{5}|[A-Z]{2}_?\d{6,9}|[OPQ]\d[A-Z0-9]{3}\d)(?:\.\d+)?\b",
     "a base or residue range": r"\d+\.\.\d+|\b(?:bases?|positions?|residues?|nucleotides?|nt|bp) \d+",
     "a size in parentheses": r"\(\d[\d,]* ?(?:bp|aa|nt|kb|residues)\b[^)]*\)",
     "a citation": r"\bet al\b|\bPMID\b|\bdoi\b|\((?:19|20)\d\d\)",

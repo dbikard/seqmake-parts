@@ -701,6 +701,17 @@ def common_name(p: dict) -> str:
     return _COMMON.get(p["slug"]) or (marker if "/" not in marker else "")
 
 
+def page_notes(slug: str) -> dict:
+    """What page_notes.json holds on a part: what its replicon needs, its known forms, its host in words."""
+    if not _NOTES:
+        _NOTES.update(json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8")))
+    found = {"needs": _NOTES["needs"].get(slug), "forms": _NOTES["forms"].get(slug), "host_name": _NOTES["host_names"].get(slug)}
+    return {k: [{x: y for x, y in n.items() if x != "quote"} for n in v] if k == "needs" else v for k, v in found.items() if v}
+
+
+_NOTES: dict = {}
+
+
 def part_card(p: dict) -> dict:
     """What the annotate page shows when a visitor points at a part: its common
     names and the facts that say what it is."""
@@ -713,7 +724,7 @@ def part_card(p: dict) -> dict:
             "bp": (length or 0) * (3 if p.get("kind") == "protein" else 1),
             "feature_type": p.get("feature_type"), "coding": coding,
             "category": _category(p) or "other", "mcs": p.get("so_term") == "SO:0001954" or p["slug"].startswith("MCS_"),
-            "marker": p.get("marker") or "",
+            "marker": p.get("marker") or "", **page_notes(p["slug"]),
             "common": common_name(p), "hosts": p.get("hosts") or [],
             "copies": copy_numbers(p), "status": p.get("status"), "sourced": bool(p.get("sourced")),
             "about": _first_sentence(p.get("description", ""))}
@@ -725,7 +736,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     meta = json.loads((ANNOTATE_WHEEL / "seqmake-annotate.version.json").read_text(encoding="utf-8"))
     d = out / "annotate"
     d.mkdir(parents=True)
-    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "example-pUC19.fasta"):
+    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py", "example-pUC19.fasta"):
         shutil.copyfile(ANNOTATE_SRC / name, d / name)
     # The wheel's version moves only at a seqmake release, so its URL names the
     # commit it was built from, and the bundle's names its content: a new build

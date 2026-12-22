@@ -56,7 +56,7 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())
     page = (d / "index.html").read_text(encoding="utf-8")
     assert "{{" not in page and f"{n} parts" in page
-    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "example-pUC19.fasta"):
+    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py", "example-pUC19.fasta"):
         assert (d / f).exists()
     assert "{{" not in (d / "sw.js").read_text(encoding="utf-8")
     assert 'href="../annotate/"' in page   # the masthead links the page from the site root
@@ -406,5 +406,6 @@ def test_a_copy_number_is_shown_only_where_it_was_measured_for_such_a_plasmid(mo
     monkeypatch.setattr(insights, "top_parts", lambda rec: rec)
     monkeypatch.setattr(insights, "is_piece_of_part", lambda f, cards: False)
     monkeypatch.setattr(insights, "slug_of", lambda f: f.slug)
+    monkeypatch.setattr(insights, "is_minor", lambda f: False)
     got = lambda *slugs: [c["copies"] for c in insights.profile([NS(slug=s) for s in slugs], cards)["copies"]]
     assert got("o", "rop") == ["15-20"] and got("o") == ["60"]

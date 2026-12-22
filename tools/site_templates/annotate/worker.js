@@ -7,7 +7,7 @@
 "use strict";
 
 const HERE = self.location.href.replace(/[^/]*$/, "");
-const PY = ["insights.py", "annotate_page.py"];
+const PY = ["insights.py", "design.py", "annotate_page.py"];
 let ready = null, used = false;
 
 const get = async (rel) => {
