@@ -283,3 +283,14 @@ def test_sub_region_links_are_followed_like_variants(tmp_path):
                    _part("LongV", mut + flank, ftype="rep_origin", variant_of="Long"),
                    _part("ShortV", mut, ftype="rep_origin", sub_region_of="LongV"))
     assert not [f for f in out if f.startswith(("[near]", "[duplicate]", "[contains]"))], out
+
+
+def test_a_gene_in_a_dna_part_is_compared_with_the_protein_it_encodes(tmp_path):
+    gene = "GTG" + "GCTGAAAAACGT" * 8 + "TAA"
+    protein = _part("Rep", "M" + "AEKR" * 8, ftype="CDS", protein=True)
+    good = _part("origin", OPERATOR + gene, ftype="rep_origin",
+                 children=[("Rep", len(OPERATOR), len(OPERATOR + gene), None, "CDS")])
+    shifted = _part("origin", OPERATOR + gene, ftype="rep_origin",
+                    children=[("Rep", len(OPERATOR) + 3, len(OPERATOR + gene), None, "CDS")])
+    assert not [f for f in _catalog(tmp_path / "x", protein, good) if f.startswith("[child]")]
+    assert [f for f in _catalog(tmp_path / "y", protein, shifted) if f.startswith("[child]")]

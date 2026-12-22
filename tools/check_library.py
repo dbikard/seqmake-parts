@@ -52,6 +52,7 @@ import sys
 from itertools import combinations
 from pathlib import Path
 
+from Bio.Seq import Seq
 from Bio.Align import PairwiseAligner, substitution_matrices
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -127,6 +128,9 @@ GRANDFATHERED_UNSOURCED = {
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
+    frozenset(("CMV/human beta-globin chimeric intron", "human beta-globin intron")):
+        "a chimera: its last 347 bp are the end of the human intron, its splice donor is CMV "
+        "intron A's, so it is not a variant of the human intron",
     frozenset(("MeCP2 repression domain", "6xHis")):
         "seven histidines in a row are part of natural MeCP2 (UniProt Q00566), not a tag",
     frozenset(("Pxyl/tet", "PtetA")):
@@ -486,6 +490,10 @@ def check_operators(parts: list[dict]) -> list[str]:
             got = p["seq"][f["start"]:f["end"]]
             if f.get("strand") == -1:
                 got = got.translate(_COMP)[::-1]
+            if op["protein"] and not p["protein"]:      # a gene in a DNA part: compare what it encodes
+                got = str(Seq(got[:len(got) // 3 * 3]).translate(table=11)).rstrip("*")
+                if op["seq"].startswith("M"):           # any start codon reads as Met
+                    got = "M" + got[1:]
             where = f"[child] {p['name']}: '{label}' [{f['start']},{f['end']})"
             if f["type"] != op["type"]:
                 out.append(f"{where} is typed {f['type']}, its part {op['name']} {op['type']}")
