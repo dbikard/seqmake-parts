@@ -137,6 +137,19 @@ def also_in(slug: str, a: int, b: int, cards: dict, seqs: dict) -> list[str]:
     return sorted({_names(cards.get(k, {}), k) for k, v in seqs.items() if k != slug and key in v[i]})
 
 
+def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
+    """The residues in which a piece of a gene differs from the catalog's, when the two line up."""
+    prot = (seq[1] or "").rstrip("*") if seq else ""
+    if not prot or b > 3 * len(prot) + 3 or _size(f) != b - a + 1:
+        return ""
+    skip = -(a - 1) % 3
+    first = (a - 1 + skip) // 3
+    read = str(f.extract(rec.seq))[skip:]
+    got = str(type(rec.seq)(read[:len(read) // 3 * 3]).translate())
+    diff = [f"{x}{first + i + 1}{y}" for i, (x, y) in enumerate(zip(prot[first:], got)) if x != y and not (first + i == 0)]
+    return "" if not diff or len(diff) > max(3, len(got) // 10) else _join(diff) if len(diff) <= 6 else f"{len(diff)} changed residues"
+
+
 def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     """A piece of a part, where nothing whole explains the same bases."""
     n = len(rec.seq)
@@ -186,6 +199,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             title = f"A piece of {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}, "
                     f"{_pct(total)} of it." + ("" if _rest_is_here(rec, seqs.get(slug), a, b) else " The rest is not on this plasmid."))
+            if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
+                text += f" It is not the same all along: it carries {changed}."
             if slug in whole_slugs:
                 title = f"An extra piece of {name}"
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
@@ -205,7 +220,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text = f"These {_size(f):,} bp are positions {a:,}–{b:,} of {name}. A synthetic intron of the kind used in worm vectors follows, so the gene goes on behind it."
             if c.get("feature_type") == "CDS" and a <= 3 and b < c["bp"] - 30 and _stops_after(f, rec):
                 text += " It starts at the start codon and a stop codon follows: a shortened gene, complete in itself."
-            if c.get("coding") and a > 60 and b >= c["bp"] - 3 and (whole_frame := _frame_before(f, rec)) >= 60:
+            if c.get("coding") and a > 60 and b >= c["bp"] - 3 and _stops_after(f, rec) and (whole_frame := _frame_before(f, rec)) >= 60:
                 text += f" It is the end of a reading frame of {whole_frame + _size(f) // 3:,} residues."
             others = also_in(slug, a, b, cards, seqs)
             if others:
@@ -743,6 +758,11 @@ def profile(rec, cards: dict) -> dict:
             # a gene that works in several kinds of cell selects where its promoter is read
             here = {x for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter"
                     and _leads_to(g, f, len(rec.seq)) for x in _cells(cards[slug_of(g)])} & set(selects[c["marker"]])
+            # behind a promoter of plants alone, with none of bacteria, the gene selects plants
+            before = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and not is_piece_of_part(g, cards)
+                      and _leads_to(g, f, len(rec.seq), 300)]
+            if before and "plants" not in _cells(c) and all(_cells(cards[slug_of(g)]) == ["plants"] for g in before):
+                selects[c["marker"]] = ["plants"]
             if here:
                 selects[c["marker"]] = [x for x in selects[c["marker"]] if x in here]
             if "plants" in selects[c["marker"]] and len(selects[c["marker"]]) > 1 and _transferred(f, rec, cards) is False:
@@ -1799,6 +1819,13 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
             continue
         same, name, exons, size = best
         lo, hi = start, start + exons[-1][1]
+        # a gap that holds another gene is an insert, not an intron (mCherry cloned into lacZα)
+        gaps = [(start + u[1], start + v[0]) for u, v in zip(exons, exons[1:])]
+        if any(cards.get(slug_of(g), {}).get("coding") and _size(g) >= 90 and slug_of(g) != name and any(
+                sum(min(y, q + k) - max(x, p + k) for k in (0, n) if min(y, q + k) > max(x, p + k)) >= 0.9 * _size(g)
+                for x, y in gaps for p, q in [(bounds(g, n)[0] - 1, bounds(g, n)[0] - 1 + _size(g)) if st == 1 else (n - bounds(g, n)[1], n - bounds(g, n)[1] + _size(g))])
+               for g in top_parts(rec) if not is_piece_of_part(g, cards)):
+            continue
         lo, hi = (lo, hi) if st == 1 else (n - hi, n - lo)
         card = cards[name]
         others = [g for g in top_parts(rec) if g is not f and cards.get(slug_of(g), {}).get("coding") and is_piece_of_part(g, cards)]
@@ -2176,6 +2203,8 @@ def drop_scraps(rec, cards: dict) -> None:
         m = re.search(r"\(\d+-\d+\) \((\d+) changes\)$", str(f.qualifiers["label"][0]))
         if m and slug_of(f).startswith("TRE") and int(m[1]) > _size(f) / 12:
             gone.append(f)
+    # the two RNAs of tobacco rattle virus end alike: a changed match to RNA2 may be RNA1
+    gone += [f for f in top_parts(rec) if slug_of(f).startswith("TRV_RNA2") and re.search(r"\(\d+-\d+\) \(", str(f.qualifiers["label"][0]))]
     # a splice acceptor without its splice site is a stretch of exon or intron
     for f in top_parts(rec):
         span = piece_range(str(f.qualifiers["label"][0]))

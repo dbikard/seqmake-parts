@@ -454,6 +454,7 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
     # most of a terminator is enough to say where the transcript ends
     whole = whole + [f for f in top_parts(rec) if f not in whole and re.search(end, slug_of(f)) and _size(f) >= 150]
     kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
+    names, empty = [], False
     for p in whole:
         c = cards.get(slug_of(p), {})
         if slug_of(p).startswith("3xP3"):     # it lights up the eyes of transgenic insects: a marker, whatever is behind it
@@ -475,12 +476,14 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
                 if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") or cards.get(slug_of(g), {}).get("lacks")
                                        or slug_of(g) == "DTA" for g in between):
                     name = re.sub(r" \([^()]*\)$", "", str(c.get("name")))
-                    return name if "promoter" in name.lower() else f"{name} promoter"
+                    names.append(name if "promoter" in name.lower() else f"{name} promoter")
+                elif d <= 150 and host == "yeast":
+                    empty = True        # a cassette still waiting for its gene: which promoter matters is not ours to say
                 break
             if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)) and cards.get(slug_of(f), {}).get("hosts") != ["e_coli"]:
                 break
             between.append(f)
-    return ""
+    return names[0] if names and not empty else ""
 
 
 def unequal_itrs(rec, cards: dict) -> list[dict]:

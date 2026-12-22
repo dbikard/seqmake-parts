@@ -1353,3 +1353,25 @@ def test_a_protein_that_is_exactly_another_part_takes_its_name(page):
         told = [(f["label"], f["qualifiers"]["db_xref"][0].rsplit("/", 1)[1]) for f in r["molecule"]["features"] if "ubiquitin" in f["label"]]
         assert [s for _, s in told] == [slug] and "[" not in told[0][0], told
         assert not any("ubiquitin" in f["slug"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_piece_of_a_gene_says_which_residues_differ(page):
+    head = _changed("lacI", "Y17G", "Q18K", "Q54A")[:61]
+    texts = [f["text"] for f in _annotate(page, _filler(300, 871) + _coded(head)[:183] + _filler(300, 872))["insights"]["findings"] if f["slug"] == "lacI"]
+    assert texts and "Y17G, Q18K and Q54A" in texts[0], texts
+
+
+@engine
+def test_a_gene_cloned_into_lacz_alpha_is_no_intron(page):
+    lac, red = _coded(_changed("lacZalpha_pUC19")), _coded(_changed("mCherry"))
+    from Bio.Seq import Seq
+    s = _filler(300, 881) + lac[:60] + "GT" + str(Seq(red).reverse_complement()) + "TAG" + lac[60:] + _filler(300, 882)
+    r = _annotate(page, s)
+    assert not any("introns" in f["label"] for f in r["molecule"]["features"]) and not any(f["kind"] == "spliced" for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_marker_behind_a_plant_promoter_selects_plants(page):
+    s = _filler(300, 891) + _part("CaMV_35S_promoter") + _filler(20, 892) + _coded(_changed("GmR")) + _filler(300, 893)
+    assert _annotate(page, s)["insights"]["profile"]["selects"]["GmR"] == ["plants"]
