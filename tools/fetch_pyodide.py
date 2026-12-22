@@ -31,6 +31,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from env import http_headers  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = "0.27.7"
 CORE_URL = (f"https://github.com/pyodide/pyodide/releases/download/{VERSION}/"
@@ -56,7 +59,7 @@ def _fetch(url: str, sha256: str, name: str) -> bytes:
     path = _cache() / name
     if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == sha256:
         return path.read_bytes()
-    req = urllib.request.Request(url, headers={"User-Agent": "seqmake-parts-site-build"})
+    req = urllib.request.Request(url, headers=http_headers())
     with urllib.request.urlopen(req, timeout=120) as r:
         data = r.read()
     got = hashlib.sha256(data).hexdigest()

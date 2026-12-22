@@ -30,6 +30,9 @@ from pathlib import Path
 from Bio.Align import PairwiseAligner
 from Bio.SeqUtils.CheckSum import crc64
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from env import http_headers  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # UniProt feature type -> (GenBank feature type, SO accession or None). Only the
@@ -52,7 +55,7 @@ _TYPE_MAP: dict[str, tuple[str, str | None]] = {
 
 
 def _get_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "seqmake-parts/uniprot-import"})
+    req = urllib.request.Request(url, headers=http_headers())
     with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310
         return json.loads(r.read().decode("utf-8"))
 
@@ -116,7 +119,7 @@ def _next_link(link_header: str | None) -> str | None:
 def _get_json_pages(url: str) -> list[dict]:
     pages = []
     while url:
-        req = urllib.request.Request(url, headers={"User-Agent": "seqmake-parts/uniprot-import"})
+        req = urllib.request.Request(url, headers=http_headers())
         with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310
             pages.append(json.loads(r.read().decode("utf-8")))
             url = _next_link(r.headers.get("Link"))

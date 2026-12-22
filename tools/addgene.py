@@ -26,12 +26,17 @@ import os
 import sys
 from urllib.parse import urlsplit
 
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from env import http_headers  # noqa: E402
+
 API_BASE = "https://api.developers.addgene.org"
 API_HOST = urlsplit(API_BASE).hostname
 TIMEOUT = 20
 # Cloudflare fronts the API and bans the default Python User-Agent (HTTP 403,
 # "error code: 1010"); send an explicit one.
-HEADERS = {"User-Agent": "seqmake-parts/1.0 (+https://github.com/dbikard/seqmake-parts)"}
+HEADERS = http_headers()
 
 
 def _token() -> str:

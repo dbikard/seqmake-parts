@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from part_json import SCHEMA_VERSION  # noqa: E402
 from so_terms import TYPING_QUALIFIERS, so_for  # noqa: E402
-from env import load_env, ncbi_params  # noqa: E402
+from env import http_headers, load_env, ncbi_params  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -97,7 +97,7 @@ def fetch_references(pmids: list[str]) -> list[dict]:
     import requests
     r = requests.get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
                      params=ncbi_params({"db": "pubmed", "retmode": "json", "id": ",".join(pmids)}),
-                     timeout=60)
+                     headers=http_headers(), timeout=60)
     r.raise_for_status()
     res = r.json().get("result", {})
     out = []

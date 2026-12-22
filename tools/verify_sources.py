@@ -31,13 +31,12 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from env import load_env, ncbi_params  # noqa: E402
+from env import http_headers, load_env, ncbi_params  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".source-cache"          # git-ignored; a polite local record store
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-HEADERS = {"User-Agent": "seqmake-parts/1.0 (+https://github.com/dbikard/seqmake-parts)"}
-TOOL = "seqmake-parts"
+HEADERS = http_headers()
 
 # Accessions as they appear in a provenance string or a db_xref.
 NUC = re.compile(r"\b(?:[A-Z]{1}\d{5}|[A-Z]{2}\d{6}|[A-Z]{2}_\d{6,9}|[A-Z]{4}\d{8})(?:\.\d+)?\b")
