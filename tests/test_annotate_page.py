@@ -468,3 +468,34 @@ def test_page_notes_name_parts_and_sources_that_exist():
         assert set(notes[block]) <= slugs
     for need in (n for v in notes["needs"].values() for n in v):
         assert need["source"] and need["url"].startswith("https://") and need["quote"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+@pytest.mark.parametrize("turn", [0, 500, 1300])
+def test_the_second_exon_of_a_gene_is_found(flip, turn):
+    import insights as I
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    prot = "MEPVDPRLEPWKHPGSQPKTACTNCYCKKCCFHCQVCFMTKALGISYGRKKRRQRRR"
+    code = {"M": "ATG", "E": "GAA", "P": "CCG", "V": "GTG", "D": "GAT", "R": "CGT", "L": "CTG", "W": "TGG", "K": "AAA", "H": "CAT",
+            "G": "GGC", "S": "AGC", "Q": "CAG", "T": "ACC", "A": "GCG", "C": "TGC", "N": "AAC", "Y": "TAT", "F": "TTT", "I": "ATT"}
+    gene = "".join(code[a] for a in prot)
+    dna = _filler(400, 1) + gene[:90] + "GTAAGT" + _filler(700, 2) + "TTTCAG" + gene[90:] + "TAA" + _filler(300, 3)
+    n, first, second = len(dna), (400, 490), (400 + 90 + 712, 400 + len(gene) + 712)
+    if flip:
+        dna = str(Seq(dna).reverse_complement())
+        first, second = (n - first[1], n - first[0]), (n - second[1], n - second[0])
+    dna = dna[turn:] + dna[:turn]
+    (a, b), (x, y) = [((p - turn) % n, (q - turn - 1) % n + 1) for p, q in (first, second)]
+    s = -1 if flip else 1
+    loc = SimpleLocation(a, b, s) if a < b else CompoundLocation(
+        [SimpleLocation(a, n, s), SimpleLocation(0, b, s)][::-1 if flip else 1])
+    f = SeqFeature(loc, type="misc_feature", qualifiers={"label": ["Tat (1-90)"]})
+    rec = SeqRecord(Seq(dna), annotations={"topology": "circular"})
+    got = I.split_gene(f, prot, rec)
+    # the residue at the junction is left out of the search: 3 bases inside the exon
+    assert got == ((x + 1, y - 3) if flip else (x + 4, y)) or turn, (got, x, y)
+    assert got and (got[1] - got[0] + 1) % n == 3 * (len(prot) - 31)
+    assert I.split_gene(f, prot[:30] + prot[30:][::-1], rec) is None

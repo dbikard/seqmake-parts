@@ -19,6 +19,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 MAX_FINDINGS = 5
+MAX_INTRON_BP = 6000
 MIN_PIECE_BP = 40           # shorter pieces are listed in the table, never a finding
 MIN_GAP_BP = 300            # an unexplained stretch worth naming
 MIN_ORF_AA = 100
@@ -157,6 +158,12 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             "minor": max(a - 1, c["bp"] - b) < 30,
                             "score": 66, "title": f"{name} without its {_join(lost)} bases",
                             "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
+            continue
+        exon = split_gene(f, seqs.get(slug, ("", ""))[1], rec) if len(big) == 1 else None
+        if exon:
+            out.append({"kind": "piece", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 40,
+                        "title": f"{name} is split by an intron",
+                        "text": f"This is its first exon. The rest of the protein is coded at {exon[0]:,}–{exon[1]:,}."})
             continue
         if len(big) == 1:
             title = f"A piece of {name}"
@@ -609,12 +616,20 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             f.qualifiers.pop(k, None)
         row = {"slug": slug, "start": s + 1, "end": e}
         if len(pairs) == 1:
+            # read whole, it may be the catalog's own protein: one that starts without Met
+            got = str(rec.seq[:0] + f.extract(rec.seq).translate()).rstrip("*")
+            diff = [f"{p}{i}{q}" for i, (p, q) in enumerate(zip(prot, got), 1) if p != q and i > 1] if len(got) == len(prot) else None
             label = f"{c.get('name', slug)} [another form]"
+            if diff is not None and len(diff) <= 5:
+                label = c.get("name", slug) + (f" [{', '.join(diff)}]" if diff else "")
             same = len(reads[single])
-            out.append({**row, "kind": "difference", "tone": "found", "minor": True, "score": 40,
-                        "title": f"Another form of {name}",
-                        "text": f"The whole gene is here in one reading frame. About {_pct(same / len(prot))} of the protein "
-                                "is the same as the catalog's."})
+            if not label.endswith("form]"):
+                pass                    # ``differences`` tells of its changes
+            else:
+                out.append({**row, "kind": "difference", "tone": "found", "minor": True, "score": 40,
+                            "title": f"Another form of {name}",
+                            "text": f"The whole gene is here in one reading frame. About {_pct(same / len(prot))} of the protein "
+                                    "is the same as the catalog's."})
         else:
             label = f"{c.get('name', slug)} [frame broken]"
             known = (c.get("forms") or {}).get("frame")
@@ -627,6 +642,54 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             if raw in map(str, g.qualifiers.get("parent", [])):
                 g.qualifiers["parent"] = [label]
     return out
+
+
+def split_gene(f, prot: str, rec) -> tuple[int, int] | None:
+    """The second exon of a gene whose first exon is ``f``: the rest of the protein, coded
+    downstream on the same strand behind an intron that runs GT...AG. (start, end), 1-based."""
+    span = piece_range(str(f.qualifiers["label"][0]))
+    if not prot or not span or span[0] > 3:
+        return None
+    n, minus = len(rec.seq), f.location.strand == -1
+    lo, hi = bounds(f, n)
+    down = "".join(str(rec.seq[i % n]) for i in (range(hi, hi + MAX_INTRON_BP) if not minus else range(lo - 1 - MAX_INTRON_BP, lo - 1)))
+    if rec.annotations.get("topology") != "circular":
+        down = str(rec.seq[hi:hi + MAX_INTRON_BP]) if not minus else str(rec.seq[max(0, lo - 1 - MAX_INTRON_BP):lo - 1])
+    down = (str(rec.seq[:0] + down) if not minus else str((rec.seq[:0] + down).reverse_complement())).upper()
+    rest = prot[span[1] // 3 + 1:]      # past the residue the intron may split
+    if len(rest) < 10 or "GT" not in down[:12]:
+        return None
+    for k in range(3):
+        read = _translate(rec, down[k:])
+        for j in range(len(read) - len(rest) + 1):
+            at = k + 3 * j
+            if at > 60 and "AG" in down[at - 6:at] \
+                    and sum(x != y for x, y in zip(rest, read[j:])) <= len(rest) // 8:
+                size = 3 * len(rest)
+                a = (hi + at) % n + 1 if not minus else (lo - 1 - at - size) % n + 1
+                return a, (a + size - 2) % n + 1
+    return None
+
+
+def _translate(rec, dna: str) -> str:
+    return str((rec.seq[:0] + dna[:len(dna) - len(dna) % 3]).translate())
+
+
+def drop_outmatched(rec, cards: dict) -> None:
+    """Related elements (the LTRs of mouse retroviruses) match each other poorly. A
+    non-coding part that differs at more than 5% of its bases goes when a longer part, with
+    fewer changes, covers the same bases."""
+    def rate(f):
+        raw = str(f.qualifiers["label"][0])
+        m = re.search(r"[(\[](\d+) changes[)\]]", raw)
+        return (int(m[1]) if m else len(change_tokens(re.sub(r"_\d+$", "", raw))[1])) / max(1, _size(f))
+    parts = top_parts(rec)
+    gone = [f for f in parts if not cards.get(slug_of(f), {}).get("coding") and rate(f) > 0.05
+            and any(g is not f and _size(g) > _size(f) and rate(g) < rate(f)
+                    and _overlap(f, g) >= 0.8 * _size(f) for g in parts)]
+    names = {str(f.qualifiers["label"][0]) for f in gone}
+    rec.features = [f for f in rec.features if not any(f is g for g in gone)
+                    and not names & set(map(str, f.qualifiers.get("parent", [])))]
 
 
 def name_changes(rec, cards: dict, seqs: dict) -> None:
@@ -699,6 +762,7 @@ def tidy(rec, cards: dict) -> None:
 
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
     import design as D
+    drop_outmatched(rec, cards)
     whole = whole_genes(rec, cards, seqs or {})
     name_changes(rec, cards, seqs or {})
     guides = D.guides(rec, cards)
