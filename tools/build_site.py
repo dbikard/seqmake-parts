@@ -111,7 +111,7 @@ def copy_numbers(p: dict) -> list[dict]:
 
 def _copy_row(p: dict) -> str:
     lines = "".join(
-        f'<li><b>{E(c["copies"])}</b> {E(c["unit"])} · {E(", ".join(x for x in (c["plasmid"] + " in " + c["host"], c["condition"]) if x))}'
+        f'<li><b>{E(c["copies"])}</b> {E(c["unit"])} · {E(", ".join(x for x in (c["plasmid"] + (" in " + c["host"] if c["host"] else ""), c["condition"]) if x))}'
         f' ({_a(c["url"], E(c["source"]))})</li>' for c in copy_numbers(p))
     return (f'<ul class="copies">{lines}</ul><div class="cnote">Measured on the plasmid named: another plasmid '
             'with this origin can differ.</div>') if lines else ""
