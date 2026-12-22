@@ -596,9 +596,12 @@ def test_a_known_form_is_named_and_not_called_a_finding(page):
     tem181 = dna[:243] + "GTT" + dna[246:]
     assert str(Seq(tem181).translate())[81] == "V"
     r = _annotate(page, _filler(300, 53) + tem181 + _filler(300, 54))
+    assert "blaTEM-181" in {f["label"] for f in r["molecule"]["features"]} and not r["insights"]["findings"]
+    only82 = dna[:543] + "GCT" + dna[546:]
+    r = _annotate(page, _filler(300, 53) + only82 + _filler(300, 54))
     assert "blaTEM-1" in {f["label"] for f in r["molecule"]["features"]}
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
-    assert f["minor"] and "TEM-181" in f["text"] and f["url"].startswith("https://")
+    assert f["minor"] and "TEM-116" in f["text"] and f["url"].startswith("https://")
 
 
 @engine
