@@ -1338,3 +1338,9 @@ def test_the_back_of_a_gene_is_no_fusion_partner(page):
     s = _filler(300, 841) + str(Seq(_coded(a)).reverse_complement()) + _coded(b) + _filler(300, 842)
     labels = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
     assert not any(x.startswith("[") for x in labels), labels
+
+
+@engine
+def test_a_staphylococcal_origin_beside_an_e_coli_one_makes_a_shuttle_vector(page):
+    p = _annotate(page, _filler(300, 851) + _part("pT181_dso") + _filler(500, 852) + _part("pUC_ori") + _filler(300, 853))["insights"]["profile"]
+    assert p["shuttle"] and "Staphylococcus aureus" in p["replicates_in"]
