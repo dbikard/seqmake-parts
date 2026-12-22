@@ -3,7 +3,7 @@
   "slug": "V5_tag",
   "locus": "V5_tag",
   "id": "V5_tag",
-  "description": "V5_tag — a 14-aa epitope tag (GKPIPNPLLGLDST) from the PIV5/SV5 P/V protein (UniProt P11208, residues 95–108), recognized by the high-affinity SV5-Pk1 monoclonal antibody for protein detection, purification, and imaging.",
+  "description": "V5_tag — a 14-aa epitope tag (GKPIPNPLLGLDST) from the PIV5/SV5 P/V protein (UniProt P11208, residues 95–108), recognized by the high-affinity SV5-Pk1 monoclonal antibody for protein detection and purification.",
   "molecule_type": "protein",
   "locus_annotations": {
     "topology": "linear"
@@ -51,6 +51,13 @@
       "journal": "J Gen Virol (2025)",
       "pubmed_id": "39786361",
       "comment": "doi:10.1099/jgv.0.002061"
+    },
+    {
+      "authors": "Funakoshi M, Hochstrasser M",
+      "title": "Small epitope-linker modules for PCR-based C-terminal tagging in Saccharomyces cerevisiae.",
+      "journal": "Yeast. 2009;26(3):185-92",
+      "pubmed_id": "19243080",
+      "comment": "doi:10.1002/yea.1658"
     }
   ],
   "features": [
@@ -100,201 +107,6 @@
   },
   "functional_claims": [
     {
-      "id": "affinity_binding",
-      "type": "binding_affinity",
-      "label": "The V5 (Pk) tag is bound by the murine SV5-Pk1 monoclonal antibody with high affinity (KD ~441 pM).",
-      "value": {
-        "binder": "mu_SV5-Pk1",
-        "binder_type": "monoclonal antibody",
-        "KD": "~441 pM"
-      },
-      "source": {
-        "pmid": "40723447",
-        "doi": "10.3390/biology14070890",
-        "quote": "KD of mu_SV5-Pk1 ~441 pM",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "low",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "Kd of the standard antibody guides detection and capture",
-      "last_checked": "2026-12-22",
-      "superseded_by": "affinity_binding__v2",
-      "comment": "superseded by affinity_binding__v2: 441 pM is not in the main text of the cited paper; the ~20 pM figure is itself cited there from earlier work.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "humanized_binder",
-      "type": "binding_affinity",
-      "label": "A humanized anti-V5 antibody (hu_SV5-Pk1 / Hu6) binds the V5 tag with high affinity (KD ~572 pM), extending the tag to therapeutic and synthetic-biology applications.",
-      "value": {
-        "binder": "hu_SV5-Pk1 (Hu6)",
-        "binder_type": "humanized monoclonal antibody",
-        "KD": "~572 pM"
-      },
-      "source": {
-        "pmid": "39786361",
-        "doi": "10.1099/jgv.0.002061",
-        "quote": "humanized anti-V5 antibody (hu_SV5-Pk1) with KD ~572 pM",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "gives a Kd and a binder",
-      "last_checked": "2026-12-22",
-      "superseded_by": "humanized_binder__v2",
-      "comment": "superseded by humanized_binder__v2: The KD is in the Results, not in the abstract as asserted.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "epitope_mapping",
-      "type": "antibody_recognition",
-      "label": "The minimal antibody-binding determinant lies within the tag, with core residues IPNPLLGLD and a beta-turn motif essential for SV5-P-k monoclonal antibody recognition.",
-      "value": {
-        "epitope_core": "IPNPLLGLD",
-        "structural_motif": "beta-turn",
-        "method": "synthetic peptide competition"
-      },
-      "source": {
-        "pmid": "1713260",
-        "doi": "10.1099/0022-1317-72-7-1551",
-        "quote": "an epitope on the P and V proteins of simian virus 5",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "which residues must stay intact",
-      "last_checked": "2026-12-22",
-      "superseded_by": "epitope_mapping__v2",
-      "comment": "superseded by epitope_mapping__v2: The core sequence IPNPLLGLD could not be checked.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "portable_tag",
-      "type": "application",
-      "label": "The 14-aa Pk oligopeptide (GKPIPNPLLGLDST) functions as a portable epitope tag that retains antigenicity when fused to the C-terminus of foreign recombinant proteins, enabling antibody-based detection and affinity capture.",
-      "value": {
-        "application": "epitope tagging / affinity capture",
-        "tag_length_aa": 14,
-        "position_validated": "C-terminal fusion"
-      },
-      "source": {
-        "pmid": "1372038",
-        "doi": "10.1099/0022-1317-73-3-653",
-        "quote": "tag-specific monoclonal antibody and tag-linked antigen",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "position and use shown for the tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "portable_tag__v2",
-      "comment": "superseded by portable_tag__v2: The abstract does not print the 14-residue sequence and does not describe detection.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "trypsin_resistance",
-      "type": "conditions",
-      "label": "The V5 tag contains no arginine or lysine within its antibody-binding core and is reported to be resistant to trypsin cleavage, with low hydrophobicity favoring solubility of tagged fusions.",
-      "value": {
-        "property": "trypsin resistance",
-        "basis": "absence of arginine in the tag",
-        "hydrophilicity": "low hydrophobicity"
-      },
-      "source": {
-        "pmid": "40723447",
-        "doi": "10.3390/biology14070890",
-        "quote": "trypsin resistance (no arginine); low hydrophilicity",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "decides whether trypsin can be used to detach cells before detecting the tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "trypsin_resistance__v2",
-      "comment": "superseded by trypsin_resistance__v2: The paper contradicts itself on hydropathy (\"low hydrophilicity\" in the introduction, \"predominantly hydrophilic character\" in the discussion) and does not test solubility.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "detection_applications",
-      "type": "application",
-      "label": "The V5 tag is validated for immunohistochemistry on FFPE tissue, quantitative flow cytometry, and cell-tracking applications including CAR-T cell engineering and gene-therapy monitoring.",
-      "value": {
-        "applications": [
-          "immunohistochemistry (FFPE)",
-          "quantitative flow cytometry",
-          "CAR-T cell tracking",
-          "gene therapy monitoring"
-        ]
-      },
-      "source": {
-        "pmid": "40723447",
-        "doi": "10.3390/biology14070890",
-        "quote": "validation for IHC on FFPE, quantitative flow cytometry; CAR-T cell tracking and gene therapy monitoring applications",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "lists assays in which the tag has been shown to work",
-      "last_checked": "2026-12-22",
-      "superseded_by": "detection_applications__v2",
-      "comment": "superseded by detection_applications__v2: Gene-therapy monitoring is a suggested use here, not a validated one; chemical fixation lowers antibody recognition of the tag.",
-      "source_read": "full_text"
-    },
-    {
       "id": "portable_tag__v2",
       "type": "application",
       "label": "The 14-aa SV5 P/V oligopeptide keeps its antigenicity when attached to the C terminus of foreign proteins (SIV p27, SIV gp110 and GST), so an anti-tag monoclonal antibody can capture them on a solid matrix.",
@@ -323,7 +135,7 @@
       "confidence": "high",
       "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": "portable_tag",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "position and use shown for the tag",
       "last_checked": "2026-12-22",
@@ -333,7 +145,7 @@
     {
       "id": "affinity_binding__v2",
       "type": "binding_affinity",
-      "label": "The V5 (Pk) tag is bound with high affinity by the murine monoclonal antibody SV5-Pk1 (~20 pM), which recognizes the core motif PNPLL; the humanized version hu_SV5-Pk1 has a KD of 571 pM.",
+      "label": "SV5-Pk1 recognises the core motif PNPLL of the V5 tag",
       "value": {
         "binder": "mu_SV5-Pk1",
         "binder_type": "monoclonal antibody (mouse IgG2a)",
@@ -354,9 +166,9 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "flagged",
+      "analysis_status": "pending",
       "cross_checked": false,
-      "supersedes": "affinity_binding",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Kd of the standard antibody guides detection and capture",
       "last_checked": "2026-12-22",
@@ -366,7 +178,7 @@
     {
       "id": "trypsin_resistance__v2",
       "type": "conditions",
-      "label": "The V5 tag resists trypsin: it has no arginine and its single lysine (Lys2) precedes a proline. It is cleaved by some other cell-detachment enzymes, including collagenases.",
+      "label": "The V5 tag resists trypsin: it has no arginine and its single lysine precedes a proline. Accutase and papain cleave it within 5 minutes; about half of the signal remains after 30 minutes with collagenases.",
       "value": {
         "property": "trypsin resistance",
         "basis": "no Arg; single Lys followed by Pro"
@@ -384,9 +196,9 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
+      "analysis_status": "pending",
       "cross_checked": false,
-      "supersedes": "trypsin_resistance",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "decides whether trypsin can be used to detach cells before detecting the tag",
       "last_checked": "2026-12-22",
@@ -420,7 +232,7 @@
       "confidence": "medium",
       "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": "detection_applications",
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "lists assays in which the tag has been shown to work",
       "last_checked": "2026-12-22",
@@ -453,7 +265,7 @@
       "confidence": "medium",
       "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": "humanized_binder",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "gives a Kd and a binder",
       "last_checked": "2026-12-22",
@@ -463,7 +275,7 @@
     {
       "id": "epitope_mapping__v2",
       "type": "antibody_recognition",
-      "label": "Binding of the monoclonal antibody P-k is lost when a leucine in the epitope region is changed to proline, a change predicted to introduce a beta-turn.",
+      "label": "Binding of the monoclonal antibody P-k is lost in a virus isolate in which a leucine of the P and V proteins is changed to proline, a change predicted to introduce a beta-turn.",
       "value": {
         "antibody": "MAb P-k",
         "loss_of_binding": "Leu to Pro substitution (predicted beta-turn)",
@@ -482,9 +294,9 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
+      "analysis_status": "pending",
       "cross_checked": false,
-      "supersedes": "epitope_mapping",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "which residues must stay intact",
       "last_checked": "2026-12-22",

@@ -1,18 +1,20 @@
-**PlacUV5** — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural *E. coli lac* promoter carrying the catabolite-insensitive, promoter-up UV5 allele.
+**PlacUV5**: the 30 bp core of the lacUV5 promoter, from the -35 to the -10. UV5 is a mutant form of the *E. coli lac* promoter that does not need CAP or cAMP.
 
 ## Origin
-lacUV5 is not a synthetic design but a mutant derivative of the wild-type *lac* promoter. It was first isolated by Silverstone, Arditti & Magasanik (1970) as a catabolite-insensitive (CAP/cAMP-independent) promoter-up revertant of a *lac* promoter mutant ([PMID 4913210](https://pubmed.ncbi.nlm.nih.gov/4913210/)). The nucleotide change responsible was later localized to the -10 box when Dickson et al. (1975) sequenced the *lac* control region ([PMID 1088926](https://pubmed.ncbi.nlm.nih.gov/1088926/)).
+The UV5 mutation allows transcription of the *lac* operon in the absence of catabolite activator protein and cAMP ([PMID 4587256](https://pubmed.ncbi.nlm.nih.gov/4587256/)). The GenBank record of the *lac* operon (J01636) lists the change in this region: GT in the wild type is AA in UV5.
 
 ## Properties
-This 30 bp part tiles exactly into three contiguous elements:
-- **-35 box** ([0,6) `TTTACA`) — the *lac* -35 hexamer, deviating from the sigma70 consensus TTGACA at position 3; unchanged by the UV5 allele.
-- **-10 box** ([24,30) `TATAAT`) — the perfect sigma70 consensus Pribnow box. This is the defining UV5 mutation: the WT *lac* -10 (TATGTT) is converted to consensus TATAAT (-9 G->A, -8 T->A).
-
-The consensus -10 box makes lacUV5 a strong, constitutively active sigma70 promoter that, unlike the WT *lac* promoter, does not require CAP/cAMP activation.
+- **-35** `TTTACA` (bases 1-6): the wild-type *lac* hexamer, one base away from the sigma-70 consensus TTGACA.
+- **-10** `TATAAT` (bases 25-30): the sigma-70 consensus. The wild-type *lac* -10 is `TATGTT`; the two changed bases are at -9 and -8, and they are the only differences from `Plac` in these 30 bp.
+- **Spacer:** 18 bp.
+- UV5 is also described as independent of cAMP and its receptor protein CRP ([PMID 1660071](https://pubmed.ncbi.nlm.nih.gov/1660071/)).
 
 ## Use
-lacUV5 is widely used as a strong, IPTG-inducible (when paired with *lacO* + LacI) promoter for heterologous expression in *E. coli*; it is the *lac*-derived half of hybrid promoters such as *tac*. As delimited, this part is the core promoter only and stops at the -10 box — it does not include the +1 transcription start site or the downstream *lac* operator O1 (the LacI binding site), both of which lie 3' of position 30.
+The part stops at the -10. It holds neither the transcription start nor the *lac* operator, so LacI does not repress it on its own. For IPTG-inducible expression, add the *lac* operator downstream and supply LacI. In the natural arrangement the lacUV5 transcript starts within the operator ([PMID 4587256](https://pubmed.ncbi.nlm.nih.gov/4587256/)).
+
+The *tac* promoter combines the -10 region of lacUV5 with the -35 region of the *trp* promoter, and was at least five times more efficient than lacUV5 ([PMID 6363212](https://pubmed.ncbi.nlm.nih.gov/6363212/)).
 
 ## References
-- [PMID 4913210](https://pubmed.ncbi.nlm.nih.gov/4913210/) — Silverstone, Arditti & Magasanik 1970, *PNAS* (UV5 isolation as catabolite-insensitive promoter-up mutant).
-- [PMID 1088926](https://pubmed.ncbi.nlm.nih.gov/1088926/) — Dickson, Abelson, Barnes & Reznikoff 1975, *Science* (lac control-region sequence; -35/-10 mapping, UV5 -10 change).
+- [PMID 4587256](https://pubmed.ncbi.nlm.nih.gov/4587256/) — Maizels NM 1973, *PNAS*. The nucleotide sequence of the lactose messenger ribonucleic acid transcribed from the UV5 promoter mutant of Escherichia coli.
+- [PMID 1660071](https://pubmed.ncbi.nlm.nih.gov/1660071/) — Rockwell & Gottesman 1991, *J Mol Biol*. An Escherichia coli rpoB mutation that inhibits transcription of catabolite-sensitive operons.
+- [PMID 6363212](https://pubmed.ncbi.nlm.nih.gov/6363212/) — Amann, Brosius & Ptashne 1983, *Gene*. Vectors bearing a hybrid trp-lac promoter useful for regulated expression of cloned genes in Escherichia coli.

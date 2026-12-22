@@ -1697,7 +1697,7 @@
     {
       "@id": "part:6xHis_claim_host_range",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "conditions",
       "cat:claimValue": "{\"conditions\": [\"native\", \"denaturing\"], \"host_range\": \"broad\"}",
       "cat:confidence": "low",
@@ -1721,7 +1721,7 @@
         "@id": "part:6xHis_claim_host_range_provenance"
       },
       "rdfs:comment": "The abstract only lists the His-tag among the systems reviewed; hosts and denaturing conditions need the paywalled full text.",
-      "rdfs:label": "Host- and organism-agnostic: as a small synthetic peptide the tag functions across expression hosts and works under both native and denaturing (e.g. 6\u20138 M urea / guanidine) conditions."
+      "rdfs:label": "Purification of polyhistidine fusions on immobilized metal works in denaturing buffers such as 8 M urea or 6 M guanidine-HCl, so insoluble or membrane-bound proteins can be purified."
     },
     {
       "@id": "part:6xHis_claim_host_range_provenance",
@@ -3108,11 +3108,11 @@
     {
       "@id": "part:ALFA_tag_claim_position_independence",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "placement",
       "cat:claimValue": "{\"position_dependence\": \"none reported\", \"positions_tested\": [\"N-terminal\", \"C-terminal\", \"internal\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -3131,7 +3131,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:ALFA_tag_claim_position_independence_provenance"
       },
-      "rdfs:label": "The ALFA tag functions independently of its position (N-terminal, C-terminal, or internal), making it compatible with diverse fusion architectures."
+      "rdfs:label": "The ALFA tag can be placed at the N- or C-terminus of a protein, or between two separately folded domains."
     },
     {
       "@id": "part:ALFA_tag_claim_position_independence_provenance",
@@ -3920,6 +3920,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:42413037"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16777166"
         }
       ],
       "dcterms:title": "AcV5 tag",
@@ -4017,7 +4020,7 @@
     {
       "@id": "part:AcV5_tag_claim_origin_gp64",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "origin",
       "cat:claimValue": "{\"natural_source\": \"AcMNPV GP64 (UniProt P17501)\", \"residues\": \"432-440\", \"sequence\": \"SWKDASGWS\"}",
       "cat:confidence": "medium",
@@ -4041,7 +4044,7 @@
         "@id": "part:AcV5_tag_claim_origin_gp64_provenance"
       },
       "rdfs:comment": "The identity of SWKDASGWS with P17501 432-440 is checked against UniProt; that the tag was defined from this GP64 epitope needs the full text of Lawrence et al. 2003 (requested in sourcing/REQUESTS.md).",
-      "rdfs:label": "The AcV5 tag sequence SWKDASGWS is the AcV5 antibody epitope of AcMNPV GP64 (residues 432-440 of UniProt P17501)."
+      "rdfs:label": "The AcV5 tag sequence SWKDASGWS is identical to residues 432-440 of AcMNPV GP64 (UniProt P17501), the antigen of the AcV5 antibody."
     },
     {
       "@id": "part:AcV5_tag_claim_origin_gp64_provenance",
@@ -5365,7 +5368,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "AviTag",
-      "dcterms:description": "AviTag \u2014 a 15-aa synthetic biotin acceptor peptide (GLNDIFEAQKIEWHE) that is site-specifically biotinylated on Lys11 (K10 in original numbering) by the biotin ligase BirA in vivo or in vitro.",
+      "dcterms:description": "AviTag \u2014 a 15-aa synthetic biotin acceptor peptide (GLNDIFEAQKIEWHE) that is site-specifically biotinylated on its only lysine, Lys10, by the biotin ligase BirA in vivo or in vitro.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:7764094"
@@ -5396,6 +5399,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:38662671"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:22412018"
         }
       ],
       "dcterms:title": "AviTag",
@@ -5424,11 +5430,11 @@
     {
       "@id": "part:AviTag_claim_application",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "application",
       "cat:claimValue": "{\"applications\": [\"streptavidin/avidin affinity purification (one-step capture after in vivo or in vitro biotinylation)\", \"live-cell surface protein labeling with streptavidin or monovalent streptavidin probes\", \"single-molecule imaging and quantum dot targeting\", \"chromatin immunoprecipitation (ChIP) of biotinylated nuclear proteins\", \"protein immobilization on streptavidin-coated surfaces\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -5447,7 +5453,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:AviTag_claim_application_provenance"
       },
-      "rdfs:label": "AviTag enables site-specific single-biotin installation for streptavidin-based detection, affinity capture, live-cell surface protein labeling, and ChIP."
+      "rdfs:label": "AviTag-fused cell-surface proteins can be biotinylated on living mammalian cells by BirA added to the medium, then labelled with streptavidin conjugates such as quantum dots."
     },
     {
       "@id": "part:AviTag_claim_application_provenance",
@@ -5459,11 +5465,11 @@
     {
       "@id": "part:AviTag_claim_binding_affinity__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "binding_affinity",
       "cat:claimValue": "{\"Kd_streptavidin\": \"~4.8 \\u00d7 10^-14 M (femtomolar)\", \"ligand\": \"streptavidin (tetrameric or monovalent)\", \"note\": \"Affinity is for biotin-streptavidin interaction; AviTag provides the site-specific biotin handle\", \"preferred_partner\": \"monovalent streptavidin (mSA) to prevent receptor crosslinking in live-cell applications\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -5482,7 +5488,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:AviTag_claim_binding_affinity__v2_provenance"
       },
-      "rdfs:label": "Biotinylated AviTag binds streptavidin with femtomolar affinity (Kd ~10^-15 M); monovalent streptavidin (mSA) is the preferred detection partner to avoid receptor crosslinking."
+      "rdfs:label": "Wild-type and monovalent streptavidin bind biotin with Kd values of about 4 x 10^-14 and 4.8 x 10^-14 M; monovalent streptavidin avoids cross-linking of biotinylated surface proteins."
     },
     {
       "@id": "part:AviTag_claim_binding_affinity__v2_provenance",
@@ -5494,11 +5500,11 @@
     {
       "@id": "part:AviTag_claim_caveat",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "caveat",
       "cat:claimValue": "{\"failure_modes\": [\"incomplete in vivo biotinylation (50-80%), leaving unbiotinylated target that co-purifies\", \"BirA may biotinylate accessible endogenous lysines if overexpressed or if the tag is in a crowded environment\", \"high intracellular biotin supplementation required for efficient in vivo labeling\", \"tag must be surface-exposed for live-cell BirA-mediated labeling\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -5517,7 +5523,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:AviTag_claim_caveat_provenance"
       },
-      "rdfs:label": "In vivo biotinylation is incomplete (typically 50-80%); unbiotinylated fraction co-purifies and can be problematic for quantitative applications; AviTrap or in vitro biotinylation are workarounds."
+      "rdfs:label": "Biotinylation of AviTag fusions is often incomplete, and the unbiotinylated protein is hard to separate; a resin carrying an antibody to unbiotinylated AviTag (AviTrap) removes it."
     },
     {
       "@id": "part:AviTag_claim_caveat_provenance",
@@ -5529,11 +5535,11 @@
     {
       "@id": "part:AviTag_claim_expression_yield",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "expression_yield",
       "cat:claimValue": "{\"in_vitro_efficiency_pct\": \"80-100\", \"in_vivo_efficiency_pct\": \"50-80\", \"limiting_factors\": [\"BirA concentration\", \"intracellular biotin availability\", \"tag accessibility\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -5552,7 +5558,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:AviTag_claim_expression_yield_provenance"
       },
-      "rdfs:label": "In vitro biotinylation with purified BirA achieves 80-100% biotinylation efficiency; in vivo efficiency is typically 50-80% and depends on BirA:substrate ratio and biotin availability."
+      "rdfs:label": "Reported BirA biotinylation efficiencies are 50-80% in vivo and 80-100% in vitro."
     },
     {
       "@id": "part:AviTag_claim_expression_yield_provenance",
@@ -5564,7 +5570,7 @@
     {
       "@id": "part:AviTag_claim_host_range",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"notes\": \"BirA must be co-expressed or added exogenously; endogenous mammalian biotin ligases do not efficiently biotinylate the peptide\", \"validated_in\": [\"Escherichia coli (in vivo, co-expression of BirA)\", \"Spodoptera frugiperda insect cells (in vivo, baculovirus BirA co-expression; PMID:9750126)\", \"mammalian cell surface (extracellular BirA application; PMID:15897449)\", \"cell-free in vitro (purified BirA; PMID:25560075)\"]}",
       "cat:confidence": "low",
@@ -5588,7 +5594,7 @@
         "@id": "part:AviTag_claim_host_range_provenance"
       },
       "rdfs:comment": "PMID 9750126 is solely about Spodoptera frugiperda insect cells; it does not demonstrate biotinylation in bacteria, mammalian cells, or in vitro systems. The claim's other hosts (mammalian, in vitro) are supported by OTHER PMIDs (15897449, 25560075) not the asserted_source. The asserted quote is the paper's title (self-referential), not a claim within the paper about broad host range.",
-      "rdfs:label": "AviTag is biotinylated by E. coli BirA in vivo across a broad range of expression hosts (bacteria, insect cells, mammalian cells) and efficiently by purified BirA in vitro."
+      "rdfs:label": "With BirA present, AviTag fusions have been biotinylated in bacteria, yeast, insect cells and mammalian cells, and in vitro with purified BirA."
     },
     {
       "@id": "part:AviTag_claim_host_range_provenance",
@@ -5600,11 +5606,11 @@
     {
       "@id": "part:AviTag_claim_mechanism",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"biotinylated_residue\": \"Lys11 (K10 in original Schatz 1993 numbering)\", \"enzyme\": \"BirA (biotin holoenzyme synthetase)\", \"mechanism\": \"ATP-dependent enzymatic biotinylation; biotin transferred from biotin-AMP intermediate to epsilon-amine of lysine\", \"specificity\": \"single-site, sequence-specific; BirA does not biotinylate other cellular lysines under standard conditions\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -5623,7 +5629,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:AviTag_claim_mechanism_provenance"
       },
-      "rdfs:label": "AviTag is site-specifically biotinylated on Lys11 by BirA biotin ligase; the reaction is ATP-dependent and the product biotin-lysine (biotinyl-AMP intermediate) is covalently attached."
+      "rdfs:label": "BirA biotinylates the single lysine of AviTag (Lys10) in two steps: it makes biotinyl-5'-AMP from biotin and ATP, then transfers the biotin to the lysine side chain through an amide bond."
     },
     {
       "@id": "part:AviTag_claim_mechanism_provenance",
@@ -5635,11 +5641,11 @@
     {
       "@id": "part:AviTag_claim_origin",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "origin",
       "cat:claimValue": "{\"design\": \"in vitro peptide library screening followed by kinetic optimization to 15-mer\", \"organism_source\": \"fully synthetic; no natural protein parent\", \"original_name\": \"Biotin Acceptor Peptide (BAP); 'AviTag' is a commercial synonym\", \"parent\": \"13-aa BirA consensus peptide (Schatz 1993)\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -5658,7 +5664,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:AviTag_claim_origin_provenance"
       },
-      "rdfs:label": "AviTag is a fully synthetic 15-mer derived by combinatorial optimization from a 13-residue BirA consensus first identified by Schatz 1993 using peptide-library screening."
+      "rdfs:label": "AviTag is a synthetic 15-residue peptide, optimized for faster biotinylation from the 13-residue BirA consensus that Schatz found by peptide-library screening in 1993."
     },
     {
       "@id": "part:AviTag_claim_origin_provenance",
@@ -5705,11 +5711,11 @@
     {
       "@id": "part:AviTag_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"canonical_15mer\": \"GLNDIFEAQKIEWHE\", \"note\": \"Slow variants designed to report only on close-proximity BirA-fused proteins\", \"precursor_13mer\": \"Schatz 1993 consensus (PMID:7764094)\", \"slow_variants\": [{\"application\": \"PUB proximity assay\", \"name\": \"BAP1070\", \"relative_rate\": \"~1/45 of AviTag\"}, {\"application\": \"PUB proximity assay\", \"name\": \"BAP1108\", \"relative_rate\": \"~1/48 of AviTag\"}]}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -5728,7 +5734,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:AviTag_claim_sequence_variant_provenance"
       },
-      "rdfs:label": "Slow-kinetics variants BAP1070 and BAP1108 (45-48x slower than AviTag) enable proximity-based PUB assays; the original 13-mer consensus (Schatz 1993) is a less-efficient precursor."
+      "rdfs:label": "The acceptor peptides BAP1070 and BAP1108 are biotinylated more slowly than AviTag (half-saturation in 680 and 720 min against 15 min in HEK293T cells) and are used to detect proteins close to a BirA fusion."
     },
     {
       "@id": "part:AviTag_claim_sequence_variant_provenance",
@@ -5987,9 +5993,6 @@
         },
         {
           "@id": "part:BC2_tag_claim_application_dstorm"
-        },
-        {
-          "@id": "part:BC2_tag_claim_sequence_variant"
         },
         {
           "@id": "part:BC2_tag_claim_sequence_variant_44d"
@@ -6355,35 +6358,6 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:BC2_tag_claim_sequence_variant",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
-      "cat:claimType": "sequence_variant",
-      "cat:claimValue": "{\"catalog_part\": \"Spot_tag\", \"shared_binder\": \"BC2 nanobody lineage\", \"substitutions_vs_BC2T\": [\"K4V\", \"A5R\", \"Q11S\", \"Q12S\"], \"variant_name\": \"Spot-tag\", \"variant_sequence\": \"PDRVRAVSHWSS\"}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "a short peptide tag-specific nanobody (BC2-tag/bivBC2-Nb)",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
-      "cat:usefulness": "medium",
-      "cat:usefulnessRationale": "points to a related tag",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:29500346"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:29500346"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:BC2_tag_claim_sequence_variant_provenance"
-      },
-      "rdfs:comment": "The paper does not mention Spot-tag; the claim needs the source that defines it, and nothing here shows it is optimized for dSTORM.",
-      "rdfs:label": "An engineered, re-surfaced variant of BC2T named Spot-tag (PDRVRAVSHWSS; four substitutions K4V, A5R, Q11S, Q12S) is recognized by the same BC2-Nb lineage and is optimized for dSTORM labeling; it is held as a separate catalog part (Spot_tag)."
-    },
-    {
       "@id": "part:BC2_tag_claim_sequence_variant_44d",
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
@@ -6413,13 +6387,6 @@
     },
     {
       "@id": "part:BC2_tag_claim_sequence_variant_44d_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
-      "@id": "part:BC2_tag_claim_sequence_variant_provenance",
       "@type": "prov:Activity",
       "cat:agent": "annotate-part-engine",
       "cat:fromDoc": "primary",
@@ -6619,7 +6586,7 @@
       ],
       "cat:slug": "BlastR",
       "cat:sourceAccession": "UniProt:P0C2P0",
-      "dcterms:description": "BSD (blasticidin S deaminase): a zinc-dependent enzyme of the cytidine deaminase family, from the mould Aspergillus terreus (130 aa). It inactivates the antibiotic blasticidin S by deamination, so cells expressing it survive the drug. It is a dominant selectable marker, shown in fission yeast and the rice blast fungus.",
+      "dcterms:description": "BSD (blasticidin S deaminase): a zinc-dependent enzyme of the cytidine deaminase family, from the mould Aspergillus terreus (130 aa). It inactivates the antibiotic blasticidin S by deamination, so cells expressing it survive the drug. It is a dominant selectable marker, shown in fission yeast, the rice blast fungus and mammalian cells.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:8159161"
@@ -6632,6 +6599,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:11779186"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7948022"
         }
       ],
       "dcterms:title": "bsd",
@@ -7395,11 +7365,11 @@
     {
       "@id": "part:CAG_promoter_claim_ag_promoter_globin_acceptor",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"assay\": \"transient lacZ expression, mouse L cells\", \"compared_with\": [\"SV40 early promoter\", \"RSV LTR\"], \"construct\": \"AG promoter (chicken beta-actin 5' region + rabbit beta-globin 3' splice sequence)\", \"fold_gain_from_globin_acceptor\": \"~2.5\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -7418,7 +7388,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:CAG_promoter_claim_ag_promoter_globin_acceptor_provenance"
       },
-      "rdfs:label": "Replacing the 3' splice sequence of the 1.3 kb chicken beta-actin promoter region (5' flank to exon 2) with the rabbit beta-globin one raised expression about 2.5-fold; this hybrid is the AG promoter, which was stronger than the SV40 early promoter and the RSV LTR in mouse L cells."
+      "rdfs:label": "Replacing the 3' splice sequence of the 1.3 kb chicken beta-actin promoter region (5' flank to exon 2) with the rabbit beta-globin one raised expression about 2.5-fold; this hybrid is the AG promoter. The beta-actin region before the replacement was already stronger than the SV40 early promoter and the RSV LTR in mouse L cells."
     },
     {
       "@id": "part:CAG_promoter_claim_ag_promoter_globin_acceptor_provenance",
@@ -7943,7 +7913,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "CBP_tag",
-      "dcterms:description": "26-aa calmodulin-binding peptide (CBP) from the C-terminus of rabbit skeletal/cardiac myosin light-chain kinase; binds calmodulin Ca2+-dependently (nanomolar Kd), purified on calmodulin resin and eluted with EGTA; the C-terminal affinity handle of the TAP / InterPlay tandem-affinity systems.",
+      "dcterms:description": "26-aa calmodulin-binding peptide (CBP) from near the C-terminus of rabbit skeletal muscle myosin light-chain kinase; binds calmodulin Ca2+-dependently (nanomolar Kd), purified on calmodulin resin and eluted with EGTA; the second affinity step of the TAP tag.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:3858814"
@@ -7968,6 +7938,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:33654794"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:28250214"
         }
       ],
       "dcterms:title": "CBP tag",
@@ -8030,7 +8003,7 @@
     {
       "@id": "part:CBP_tag_claim_application",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "application",
       "cat:claimValue": "{\"note\": \"That the TAP tag uses CBP as its second handle is stated in the body of Rigaut et al. 1999, not in its abstract (the abstract describes the TAP method without naming CBP); capped at medium pending primary full text.\", \"tag_architecture\": \"ProteinA-TEV-CBP (TAP); SBP-CBP (InterPlay)\", \"use\": \"tandem affinity purification of native protein complexes\"}",
       "cat:confidence": "medium",
@@ -8054,7 +8027,7 @@
         "@id": "part:CBP_tag_claim_application_provenance"
       },
       "rdfs:comment": "The abstract describes the TAP tag without naming CBP, and InterPlay is not in it; the full text is paywalled.",
-      "rdfs:label": "Second affinity handle of tandem-affinity purification (TAP / InterPlay) for protein-complex isolation"
+      "rdfs:label": "Second affinity step of the TAP tag: after capture on IgG through protein A and release with TEV protease, the protein is bound to calmodulin resin with calcium and eluted with EGTA"
     },
     {
       "@id": "part:CBP_tag_claim_application_provenance",
@@ -8242,7 +8215,7 @@
     {
       "@id": "part:CBP_tag_claim_origin__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "origin",
       "cat:claimValue": "{\"length_aa\": 26, \"organism\": \"Oryctolagus cuniculus\", \"residues\": \"578-603\", \"source_protein\": \"myosin light-chain kinase (MLCK)\", \"tissue\": \"skeletal muscle\", \"uniprot\": \"P07313\"}",
       "cat:confidence": "high",
@@ -8265,7 +8238,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:CBP_tag_claim_origin__v2_provenance"
       },
-      "rdfs:label": "The 26-residue calmodulin-binding peptide from the carboxyl terminus of rabbit skeletal muscle myosin light-chain kinase, without its final methionine"
+      "rdfs:label": "Residues 578-603 of rabbit skeletal muscle myosin light-chain kinase (UniProt P07313), near its C-terminus: the 27-residue calmodulin-binding peptide without its last residue"
     },
     {
       "@id": "part:CBP_tag_claim_origin__v2_provenance",
@@ -10476,6 +10449,12 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:10543838"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17950643"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:26870759"
         }
       ],
       "dcterms:title": "ChnR",
@@ -10812,7 +10791,7 @@
       "cat:host": "e_coli",
       "cat:slug": "ColE1",
       "cat:sourceAccession": "GenBank:J01749",
-      "dcterms:description": "ColE1: the canonical ColE1/pMB1 origin of pBR322; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by pBR322, pGEX-4T-1, pTrc99A, pKK223-3, pMAL-p2 and pBAD18.",
+      "dcterms:description": "ColE1: the canonical ColE1/pMB1 origin of pBR322; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by pBR322, pGEX-4T-1, pTrc99A, pKK223-3 and pBAD18.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6156450"
@@ -10858,6 +10837,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:380993"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1283002"
         }
       ],
       "dcterms:title": "ColE1",
@@ -10936,7 +10918,7 @@
       "cat:host": "e_coli",
       "cat:slug": "ColE1_589",
       "cat:sourceAccession": "GenBank:J01749",
-      "dcterms:description": "ColE1 (589 bp form): the canonical ColE1/pMB1 origin of pBR322; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1, and the shared span of canonical origins cut short past the replication start.",
+      "dcterms:description": "ColE1 (589 bp form): the canonical ColE1/pMB1 origin of pBR322; the first 589 bp of ColE1, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1, and the shared span of canonical origins cut short past the replication start.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6156450"
@@ -11073,11 +11055,11 @@
     {
       "@id": "part:ColE1_589_claim_in_vivo_without_pas",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "caveat",
       "cat:claimValue": "{\"effect_on_copy_number\": \"none detected\", \"host\": \"Escherichia coli\", \"requirement\": \"in vivo\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -11097,7 +11079,7 @@
         "@id": "part:ColE1_589_claim_in_vivo_without_pas_provenance"
       },
       "rdfs:comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth.",
-      "rdfs:label": "Works without the pas and DnaA box in vivo: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli."
+      "rdfs:label": "In pBR322, deleting the DnaA site and the primosome assembly sites downstream of the origin did not change plasmid copy number in E. coli during exponential growth at 30 \u00b0C; exactly this 589 bp span was not tested."
     },
     {
       "@id": "part:ColE1_589_claim_in_vivo_without_pas_provenance",
@@ -11333,7 +11315,7 @@
       "cat:host": "e_coli",
       "cat:slug": "ColE1_AT",
       "cat:sourceAccession": "GenBank:X03174",
-      "dcterms:description": "ColE1 (vector form): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by early cloning vectors such as pEX2 and by the human ORFeome pENTR223 entry clones.",
+      "dcterms:description": "ColE1 (vector form): the pBR322 origin ColE1 with t393a/a394t in RNA II, the two bases of the 1979 pBR322 sequence that were later revised; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Found in the GenBank records of pEX2 (X03174) and of a P-element vector (X01803).",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6156450"
@@ -11379,6 +11361,12 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:380993"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:383387"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6086259"
         }
       ],
       "dcterms:title": "ColE1 (vector form)",
@@ -11451,16 +11439,13 @@
           "@id": "part:ColE1_AT_589_claim_boundaries"
         },
         {
-          "@id": "part:ColE1_AT_589_claim_in_vivo_without_pas"
-        },
-        {
           "@id": "part:ColE1_AT_589_claim_copy_number__v2"
         }
       ],
       "cat:host": "e_coli",
       "cat:slug": "ColE1_AT_589",
       "cat:sourceAccession": "GenBank:X03174",
-      "dcterms:description": "ColE1 (vector form, 589 bp): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start.",
+      "dcterms:description": "ColE1 (vector form, 589 bp): the first 589 bp of the pBR322 origin with t393a/a394t in RNA II, the two bases of the 1979 pBR322 sequence that were later revised; from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6156450"
@@ -11479,6 +11464,12 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:380993"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:383387"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6086259"
         }
       ],
       "dcterms:title": "ColE1 (vector form, 589 bp)",
@@ -11598,45 +11589,9 @@
       "cat:method": "transcribed-from-doc"
     },
     {
-      "@id": "part:ColE1_AT_589_claim_in_vivo_without_pas",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
-      "cat:claimType": "caveat",
-      "cat:claimValue": "{\"effect_on_copy_number\": \"none detected\", \"host\": \"Escherichia coli\", \"requirement\": \"in vivo\"}",
-      "cat:confidence": "high",
-      "cat:crossChecked": true,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
-      "cat:usefulness": "high",
-      "cat:usefulnessRationale": "tells a designer the 589 bp origin loses no copy number without pas",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:1708087"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:1708087"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:ColE1_AT_589_claim_in_vivo_without_pas_provenance"
-      },
-      "rdfs:comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth.",
-      "rdfs:label": "Works without the pas and DnaA box in vivo: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli."
-    },
-    {
-      "@id": "part:ColE1_AT_589_claim_in_vivo_without_pas_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "ai-assistant",
-      "cat:fromDoc": "abstract",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:ColE1_AT_589_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"differences_bp\": 2, \"earliest_deposit\": \"X01803 (1985)\", \"interpretation\": \"benign (widespread in cloning vectors)\", \"positions\": \"393-394 (1-based): t393a, a394t\", \"vs_canonical\": \"ColE1 (589 bp form) (pBR322 J01749 complement(2534..3122))\"}",
       "cat:confidence": "medium",
@@ -11659,7 +11614,7 @@
         "@id": "part:ColE1_AT_589_claim_sequence_variant_provenance"
       },
       "rdfs:comment": "The two base changes and the 1985 date of X01803 check out; the count (about 1,200 deposits) and \"earliest\" cannot be checked from the cited record, and \"benign\" is inferred from them, not measured.",
-      "rdfs:label": "Differs from ColE1 (589 bp form) at two adjacent bases, t393a and a394t (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I: the change that defines ColE1 (vector form), whose first 589 bp this is. That form is carried by about 1,200 GenBank deposits (1985-2025), the earliest X01803 (1985), so the change is benign."
+      "rdfs:label": "Differs from ColE1 (589 bp form) at two adjacent bases, t393a and a394t (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I: the change that defines ColE1 (vector form), whose first 589 bp this is. The two bases are those of the 1979 pBR322 sequence, since revised (GenBank J01749, old_sequence 2729..2730), so a record with this form may repeat the old sequence rather than show a real difference in the plasmid."
     },
     {
       "@id": "part:ColE1_AT_589_claim_sequence_variant_provenance",
@@ -12003,7 +11958,7 @@
     {
       "@id": "part:ColE1_AT_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"current_vectors\": \"rare (they carry the canonical or the pUC form)\", \"differences_bp\": 2, \"earliest_deposit\": \"X01803 (1985)\", \"interpretation\": \"benign (widespread in cloning vectors)\", \"n_deposits_exact_771\": \"about 1,200 (about 365 submitters, 1985-2025)\", \"n_orfeome_pentr223_clones\": 12678, \"positions\": \"393-394 (1-based): t393a, a394t\", \"vs_canonical\": \"ColE1 (pBR322 J01749 complement(2352..3122))\"}",
       "cat:confidence": "medium",
@@ -12026,7 +11981,7 @@
         "@id": "part:ColE1_AT_claim_sequence_variant_provenance"
       },
       "rdfs:comment": "The two base changes and the 1985 date of X01803 check out; the counts (about 1,200 deposits, 365 submitters, 12,678 ORFeome clones) and \"earliest\" cannot be checked from the cited record, and \"benign\" is inferred from them, not measured.",
-      "rdfs:label": "Differs from ColE1 (pBR322) at two adjacent bases, t393a and a394t in the part's numbering (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I. About 1,200 GenBank deposits from some 365 submitters (1985-2025) carry exactly this 771 bp form, the earliest X01803 (1985), besides 12,678 human ORFeome pENTR223 entry clones; a form that widespread replicates normally, so the change is benign."
+      "rdfs:label": "Differs from ColE1 (pBR322) at two adjacent bases, t393a and a394t in the part's numbering (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I. The two bases are those of the 1979 pBR322 sequence, since revised (GenBank J01749, old_sequence 2729..2730), so a record with this form may repeat the old sequence rather than show a real difference in the plasmid."
     },
     {
       "@id": "part:ColE1_AT_claim_sequence_variant_provenance",
@@ -12470,11 +12425,11 @@
     {
       "@id": "part:ColE1_claim_in_vivo_dispensable",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "caveat",
       "cat:claimValue": "{\"effect_on_copy_number\": \"none detected\", \"host\": \"Escherichia coli\", \"requirement\": \"in vivo\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -12494,7 +12449,7 @@
         "@id": "part:ColE1_claim_in_vivo_dispensable_provenance"
       },
       "rdfs:comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth.",
-      "rdfs:label": "In vivo the region is dispensable for copy number: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli, so its in vitro requirement does not translate into a copy-number effect."
+      "rdfs:label": "In vivo the region is dispensable for copy number: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli during exponential growth at 30 \u00b0C."
     },
     {
       "@id": "part:ColE1_claim_in_vivo_dispensable_provenance",
@@ -13989,7 +13944,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "E-tag",
-      "dcterms:description": "E-tag: synthetic 13-residue epitope/affinity tag (GAPVPYPDPLEPR), the detection/purification tag of the pCANTAB 5E phage-display vector.",
+      "dcterms:description": "E-tag: 13-residue epitope/affinity tag (GAPVPYPDPLEPR), the detection/purification tag of the pCANTAB 5E phage-display vector.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:9672201"
@@ -14008,6 +13963,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:27113782"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:20060473"
         }
       ],
       "dcterms:title": "E-tag",
@@ -14030,18 +13988,17 @@
         "E tag",
         "anti-E tag",
         "GAPVPYPDPLEPR",
-        "g3p epitope tag",
         "E epitope tag"
       ]
     },
     {
       "@id": "part:E-tag_claim_anti_e_tag_antibody_cost_limitation",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "caveat",
       "cat:claimValue": "{\"cause\": \"high expenditure for the cognate anti-E-tag antibody\", \"limitation\": \"purification scalability\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -14059,7 +14016,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:E-tag_claim_anti_e_tag_antibody_cost_limitation_provenance"
       },
-      "rdfs:label": "E-tag affinity purification is limited by the high cost of the cognate anti-E-tag antibody"
+      "rdfs:label": "Large-scale production of scFv fragments from pCANTAB 5E is restricted by the cost of the anti-E-tag antibody and of the inducer IPTG"
     },
     {
       "@id": "part:E-tag_claim_anti_e_tag_antibody_cost_limitation_provenance",
@@ -15895,7 +15852,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "FLAG",
-      "dcterms:description": "FLAG epitope tag (DYKDDDDK): an engineered 8-residue hydrophilic peptide used as an affinity/epitope tag, recognized by anti-FLAG M1/M2/M5 antibodies and N-terminally cleavable by enterokinase.",
+      "dcterms:description": "FLAG epitope tag (DYKDDDDK): an engineered 8-residue hydrophilic peptide used as an affinity/epitope tag, recognized by the anti-FLAG antibodies M1, M2 and M5. Enterokinase cuts after its last lysine, so it can remove a FLAG placed at the N-terminus of a protein.",
       "dcterms:references": [
         {
           "@id": "https://doi.org/10.1038/nbt1088-1204;"
@@ -15916,7 +15873,7 @@
           "@id": "https://identifiers.org/pubmed:33951064"
         },
         {
-          "@id": "https://doi.org/10.1007/s12010-013-0326-8"
+          "@id": "https://identifiers.org/pubmed:23807489"
         }
       ],
       "dcterms:title": "FLAG",
@@ -16053,7 +16010,7 @@
     {
       "@id": "part:FLAG_claim_minimal_epitope",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"contact_residues\": [\"D1\", \"Y2\", \"K3\", \"D4\", \"D6\"], \"dispensable\": [\"D5\", \"D7\"], \"minimal_motif\": \"DYKxxD\"}",
       "cat:confidence": "low",
@@ -16077,7 +16034,7 @@
         "@id": "part:FLAG_claim_minimal_epitope_provenance"
       },
       "rdfs:comment": "The claim is also inconsistent with itself: it lists D4 as a contact and D5, D7 as dispensable, which gives DYKDxD, not the stated DYKxxD. Check against the full text.",
-      "rdfs:label": "The minimal anti-FLAG M2 epitope is DYK(D)/DYKxxD; residues D5 and D7 are dispensable for M2 binding"
+      "rdfs:label": "The motif DYKxxD contains the FLAG residues critical for binding of the anti-FLAG M2 antibody."
     },
     {
       "@id": "part:FLAG_claim_minimal_epitope_provenance",
@@ -16827,15 +16784,12 @@
           "@id": "part:FactorXa_site_claim_natural_origin"
         },
         {
-          "@id": "part:FactorXa_site_claim_host_range"
-        },
-        {
           "@id": "part:FactorXa_site_claim_context_dependence__v2"
         }
       ],
       "cat:host": "any",
       "cat:slug": "FactorXa_site",
-      "dcterms:description": "FactorXa_site \u2014 IEGR, the Ile-Glu-Gly-Arg P4-P1 recognition tetrapeptide cleaved after Arg by coagulation Factor Xa; the canonical engineered tag-removal/fusion-protein cleavage site.",
+      "dcterms:description": "FactorXa_site \u2014 IEGR, the Ile-Glu-Gly-Arg P4-P1 recognition tetrapeptide cleaved after Arg by coagulation Factor Xa; used to remove tags from fusion proteins.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6330564"
@@ -16949,42 +16903,6 @@
     },
     {
       "@id": "part:FactorXa_site_claim_function_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
-      "@id": "part:FactorXa_site_claim_host_range",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"element_type\": \"in_vitro_protease_recognition_site\", \"enzyme_origin\": \"mammalian coagulation Factor Xa\", \"host_dependence\": \"none (cleavage performed in vitro with exogenous Factor Xa)\"}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "An overview of enzymatic reagents for the removal of affinity tags",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "title and abstract",
-      "cat:usefulness": "low",
-      "cat:usefulnessRationale": "generic to any site cut in vitro",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:21871965"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:21871965"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:FactorXa_site_claim_host_range_provenance"
-      },
-      "rdfs:comment": "Host independence is an inference; the cited source is a review, not the original experiment, so the claim is not marked cross-checked.",
-      "rdfs:label": "Host-agnostic sequence element; the cleaving enzyme (Factor Xa) is supplied in vitro, so the site functions independently of the expression host"
-    },
-    {
-      "@id": "part:FactorXa_site_claim_host_range_provenance",
       "@type": "prov:Activity",
       "cat:agent": "annotate-part-engine",
       "cat:fromDoc": "primary",
@@ -18036,9 +17954,6 @@
           "@id": "part:GST_claim_affinity_purification"
         },
         {
-          "@id": "part:GST_claim_host_range"
-        },
-        {
           "@id": "part:GST_claim_protease_removal"
         },
         {
@@ -18051,7 +17966,7 @@
       "cat:host": "any",
       "cat:slug": "GST",
       "cat:sourceAccession": "UniProt:P08515",
-      "dcterms:description": "GST affinity/solubility tag \u2014 218 aa Schistosoma japonicum Sj26 glutathione S-transferase, the canonical pGEX-family fusion partner for one-step glutathione-resin purification",
+      "dcterms:description": "GST affinity tag \u2014 218 aa Schistosoma japonicum Sj26 glutathione S-transferase, the canonical pGEX-family fusion partner for one-step glutathione-resin purification",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:3047011"
@@ -18064,6 +17979,12 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:20978970"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19464373"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9790883"
         }
       ],
       "dcterms:title": "GST",
@@ -18161,42 +18082,6 @@
       "@type": "prov:Activity",
       "cat:agent": "annotate-part-engine",
       "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
-      "@id": "part:GST_claim_host_range",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"hosts\": [\"Escherichia coli\", \"Saccharomyces cerevisiae\", \"Schizosaccharomyces pombe\"], \"primary_host\": \"Escherichia coli\"}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "expression in E. coli and yeast (S. cerevisiae, S. pombe)",
-      "cat:sourceQuoteFrom": "catalog-doc",
-      "cat:sourceSection": "abstract",
-      "cat:usefulness": "low",
-      "cat:usefulnessRationale": "E. coli use is generic",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:11036647"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:11036647"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:GST_claim_host_range_provenance"
-      },
-      "rdfs:comment": "No abstract exists and the chapter is paywalled; the title names no host.",
-      "rdfs:label": "Functional in Escherichia coli (primary host) and Saccharomyces cerevisiae / Schizosaccharomyces pombe"
-    },
-    {
-      "@id": "part:GST_claim_host_range_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "secondary",
       "cat:method": "ai-extraction"
     },
     {
@@ -20957,7 +20842,7 @@
       ],
       "cat:slug": "GmR",
       "cat:sourceAccession": "NCBI:AAB20441.1",
-      "dcterms:description": "aac(3)-Ia (aacC1) \u2014 gentamicin 3-N-acetyltransferase that confers gentamicin resistance by acetyl-CoA-dependent N-acetylation of aminoglycosides; 177 aa, the form most vectors carry, with K at residue 98 where the Tn1696 enzyme (UniProt P23181) reads R.",
+      "dcterms:description": "aac(3)-Ia (aacC1) \u2014 gentamicin 3-N-acetyltransferase that confers gentamicin resistance by acetyl-CoA-dependent N-acetylation of the antibiotic; 177 aa, with K at residue 98 where the Tn1696 enzyme (UniProt P23181) reads R.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:668926"
@@ -20973,6 +20858,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:1960117"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7557413"
         }
       ],
       "dcterms:title": "aac(3)-Ia",
@@ -24358,6 +24246,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:17264856"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9526035"
         }
       ],
       "dcterms:title": "HA",
@@ -24388,11 +24279,11 @@
     {
       "@id": "part:HA_claim_caspase_cleavage_limitation",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "caveat",
       "cat:claimValue": "{\"cleavage_site\": \"DVPD\", \"consequence\": \"complete loss of immunoreactivity\", \"context\": \"apoptosis\", \"proteases\": [\"caspase-3\", \"caspase-7\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -24410,7 +24301,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:HA_claim_caspase_cleavage_limitation_provenance"
       },
-      "rdfs:label": "HA tag DVPD motif cleaved by caspases 3 and 7 during apoptosis, causing loss of immunoreactivity"
+      "rdfs:label": "The HA tag is cleaved and loses immunoreactivity during apoptosis"
     },
     {
       "@id": "part:HA_claim_caspase_cleavage_limitation_provenance",
@@ -27308,7 +27199,7 @@
           "@id": "https://identifiers.org/pubmed:34916672"
         },
         {
-          "@id": "https://doi.org/10.1021/acs.biochem.1c00258"
+          "@id": "https://identifiers.org/pubmed:34339177"
         },
         {
           "@id": "https://identifiers.org/pubmed:26070106"
@@ -27459,7 +27350,7 @@
     {
       "@id": "part:HaloTag_claim_mechanism",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"bond\": \"covalent ester\", \"ligand\": \"synthetic chloroalkane linker\", \"reversibility\": \"essentially irreversible\", \"scaffold\": \"haloalkane dehalogenase (DhaA, Rhodococcus rhodochrous)\", \"tag_class\": \"self-labeling protein tag\", \"trapping_mutation\": \"base catalytic His -> Phe\"}",
       "cat:confidence": "medium",
@@ -27483,7 +27374,7 @@
         "@id": "part:HaloTag_claim_mechanism_provenance"
       },
       "rdfs:comment": "The catalytic details (Asp nucleophile, His to Phe) and the DhaA origin need the full text.",
-      "rdfs:label": "HaloTag is an engineered haloalkane dehalogenase that forms a covalent, essentially irreversible ester bond with a synthetic chloroalkane ligand. The nucleophilic aspartate at the alpha/beta-hydrolase nucleophile elbow attacks the terminal carbon of the chloroalkane, displacing chloride; an engineered His->Phe substitution at the base catalytic histidine prevents the normal second hydrolytic step, trapping the covalent enzyme-ligand intermediate."
+      "rdfs:label": "HaloTag7 is an engineered haloalkane dehalogenase that binds chloroalkane ligands through a covalent ester with an active-site aspartate (Asp106); the mutation H272N abolishes hydrolysis of this ester, so the bond is essentially irreversible."
     },
     {
       "@id": "part:HaloTag_claim_mechanism_provenance",
@@ -27772,6 +27663,15 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:23747390"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:24306921"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2987009"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6318654"
         }
       ],
       "dcterms:title": "aph(4)-Ia",
@@ -30410,9 +30310,6 @@
           "@id": "part:LPETG_tag_claim_placement"
         },
         {
-          "@id": "part:LPETG_tag_claim_host_range"
-        },
-        {
           "@id": "part:LPETG_tag_claim_sequence_variant"
         },
         {
@@ -30421,7 +30318,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "LPETG_tag",
-      "dcterms:description": "LPETG \u2014 the canonical sortase A (SrtA) recognition motif (a single instance of the Gram-positive LPXTG cell-wall sorting signal); SrtA cleaves between the Thr and Gly (LPET|G), forming an acyl-enzyme thioester that is resolved by transpeptidation onto an N-terminal oligoglycine acceptor, making LPETG the standard C-terminal handle for site-specific protein ligation (sortagging) and conjugation.",
+      "dcterms:description": "LPETG: a recognition motif of Staphylococcus aureus sortase A (consensus LPXTG). Sortase A cuts between the Thr and the Gly and joins the protein to a partner with an N-terminal glycine. At least one residue must follow the Gly: sortase A does not accept it as a free C-terminus.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10427003"
@@ -30446,6 +30343,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:25644005"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25187567"
         }
       ],
       "dcterms:title": "LPETG tag",
@@ -30507,41 +30407,6 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:LPETG_tag_claim_host_range",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"element_type\": \"sortase recognition / cell-wall sorting signal (peptide motif)\", \"enzyme_origin\": \"Staphylococcus aureus sortase A (SrtA); commonly the evolved pentamutant eSrtA for enhanced activity\", \"host_dependence\": \"none for the motif itself; ligation requires sortase A supplied in vitro (or co-expressed in vivo)\"}",
-      "cat:confidence": "high",
-      "cat:crossChecked": true,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-06-22"
-      },
-      "cat:sourceQuote": "Sortase (SrtA), a transpeptidase from Staphylococcus aureus, catalyzes a cell-wall sorting reaction at an LPXTG motif by cleaving between threonine and glycine and subsequently joining the carboxyl group of threonine to an amino group of pentaglycine. We have applied this transpeptidyl activity of sortase to in vitro protein ligation. We found that in the presence of sortase, protein/peptide with an LPXTG motif can be specifically ligated to an aminoglycine protein/peptide via an amide bond. Additionally, sortase can even conjugate substrates such as (d)-peptides, synthetic branched peptides, and aminoglycine-derivatized small molecules to the C terminus of a recombinant protein.",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "title and abstract",
-      "cat:usefulness": "high",
-      "cat:usefulnessRationale": "Datasheet_slot claim: directly influences designer choice of expression system; explains why any organism/context works (motif is sequence + separate enzyme)",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:14995162"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:14995162"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:LPETG_tag_claim_host_range_provenance"
-      },
-      "rdfs:label": "Host-agnostic sequence element: LPETG is a short peptide motif and the sortase enzyme is supplied separately, so the handle functions independently of the expression host"
-    },
-    {
-      "@id": "part:LPETG_tag_claim_host_range_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:LPETG_tag_claim_mechanism",
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
@@ -30579,11 +30444,11 @@
     {
       "@id": "part:LPETG_tag_claim_natural_origin__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "origin",
       "cat:claimValue": "{\"also_present_in\": \"FnbA (UniProt P14738) at positions 982-986, and many other Gram-positive surface proteins as the conserved LPXTG class signal\", \"biological_context\": \"C-terminal cell-wall sorting signal directing SrtA-mediated covalent anchoring to peptidoglycan\", \"origin_protein\": \"Immunoglobulin G-binding protein A (Protein A / SpA), Staphylococcus aureus (UniProt P02976)\", \"residues\": \"470-474 (LPETG), or more broadly 474-508 for the complete sorting signal\"}",
       "cat:confidence": "low",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -30602,7 +30467,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:LPETG_tag_claim_natural_origin__v2_provenance"
       },
-      "rdfs:label": "LPETG is the native LPXTG sorting signal of S. aureus Protein A (SpA); native SpA carries the exact LPETG sequence in its precursor"
+      "rdfs:label": "LPETG is the LPXTG motif in the C-terminal sorting signal of S. aureus protein A (SpA)"
     },
     {
       "@id": "part:LPETG_tag_claim_natural_origin__v2_provenance",
@@ -30614,11 +30479,11 @@
     {
       "@id": "part:LPETG_tag_claim_placement",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "placement",
       "cat:claimValue": "{\"junction_after_ligation\": \"LPETGG... (the acceptor's N-terminal Gly residues become part of the product)\", \"position\": \"C-terminal of the protein of interest (commonly POI-LPETG-His6 so an affinity tag downstream is removed upon ligation)\", \"structural_requirement\": \"the LPXTG motif should lie in a flexible, solvent-accessible / unstructured region for efficient cleavage\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -30637,7 +30502,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:LPETG_tag_claim_placement_provenance"
       },
-      "rdfs:label": "LPETG must be placed at (or near) the C-terminus of the protein of interest and in an accessible, unstructured region; the Gly that follows it is consumed/relocated by the ligation"
+      "rdfs:label": "Place LPETG in a flexible, accessible region, usually near the C-terminus, with at least one residue after its Gly; what follows the Thr is lost on ligation"
     },
     {
       "@id": "part:LPETG_tag_claim_placement_provenance",
@@ -30684,7 +30549,7 @@
     {
       "@id": "part:LPETG_tag_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"evolved_catalyst\": \"eSrtA pentamutant (P94R/D160N/D165A/K190E/K196T), reported with markedly improved activity toward LPETG\", \"motif_variants\": \"LPXTG class; X is most often Glu in efficient substrates (LPETG); other X residues occur in natural signals\", \"orthogonal_motifs\": \"engineered sortases reprogrammed to recognize LAXTG and LPXSG, independent of canonical LPETG, enabling dual labeling\", \"reported_improvement\": \"~140-fold increased activity vs wild-type SrtA (quantitative value from a primary text not directly accessed)\"}",
       "cat:confidence": "low",
@@ -30708,7 +30573,7 @@
         "@id": "part:LPETG_tag_claim_sequence_variant_provenance"
       },
       "rdfs:comment": "The \"orthogonal_motifs\" clause (LAXTG/LPXSG recognition by engineered sortases) is not discussed in the cited paper (Chen et al. 2011); it appears to conflate two separate publications. The pentamutant's actual 120-fold activity (not 140-fold) is documented in Table 1 line 791 of Chen et al.",
-      "rdfs:label": "The catalyst, not the motif, is the main engineered variant: the evolved SrtA pentamutant (eSrtA) has greatly improved activity toward LPETG; orthogonal sortases instead recognize altered motifs (LAXTG / LPXSG) rather than LPETG"
+      "rdfs:label": "Evolved sortase A variants reach up to 140-fold higher LPETG-coupling activity than the wild type"
     },
     {
       "@id": "part:LPETG_tag_claim_sequence_variant_provenance",
@@ -31674,11 +31539,11 @@
     {
       "@id": "part:MBP_claim_dimerization_caution",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "caveat",
       "cat:claimValue": "{\"context\": \"observed in a common engineered MBP variant (MBPeng)\", \"implication\": \"can confound crystallographic / oligomeric-state interpretation of MBP-fusion structures\", \"phenomenon\": \"passenger-promoted interlaced dimerization\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -31697,7 +31562,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:MBP_claim_dimerization_caution_provenance"
       },
-      "rdfs:label": "Passenger sequences can promote interlaced (domain-swapped) dimers in a common MBP variant \u2014 a caution for structural studies of MBP fusions"
+      "rdfs:label": "In an engineered MBP with reduced surface entropy, some fused sequences induce interlaced dimers; both the MBP mutations and the fused sequence are required"
     },
     {
       "@id": "part:MBP_claim_dimerization_caution_provenance",
@@ -31709,11 +31574,11 @@
     {
       "@id": "part:MBP_claim_expression_level",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "expression_yield",
       "cat:claimValue": "{\"approx_fraction_total_protein\": \"~2%\", \"level\": \"high\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -31732,7 +31597,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:MBP_claim_expression_level_provenance"
       },
-      "rdfs:label": "MBP fusions accumulate to a high level in E. coli (on the order of a few percent of total cellular protein)"
+      "rdfs:label": "In the first factor Xa MBP vector, fusions were made at about 2% of total cellular protein in E. coli"
     },
     {
       "@id": "part:MBP_claim_expression_level_provenance",
@@ -33342,9 +33207,6 @@
           "@id": "part:Myc_claim_improved_antibody"
         },
         {
-          "@id": "part:Myc_claim_host_range"
-        },
-        {
           "@id": "part:Myc_claim_epitope_core__v2"
         },
         {
@@ -33467,49 +33329,13 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:Myc_claim_host_range",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"host_range\": \"broad\", \"hosts\": [\"Escherichia coli\", \"Saccharomyces cerevisiae\", \"insect cells\", \"mammalian cells\"], \"placement\": [\"N-terminal\", \"C-terminal\", \"internal\"]}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "Isolation of monoclonal antibodies specific for human c-myc proto-oncogene product",
-      "cat:sourceQuoteFrom": "catalog-doc",
-      "cat:sourceSection": "Abstract",
-      "cat:usefulness": "medium",
-      "cat:usefulnessRationale": "would tell where the tag can be used",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:3915782"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:3915782"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:Myc_claim_host_range_provenance"
-      },
-      "rdfs:comment": "The cited paper makes antibodies against c-Myc and says nothing on epitope tagging, expression hosts or fusion position; PMID 31992583 (in the references) reports that 9E10 detection depends strongly on N- or C-terminal position and on neighbouring residues.",
-      "rdfs:label": "As a small synthetic peptide tag derived from a human protein, EQKLISEEDL functions as an epitope tag across all common expression hosts (bacterial, yeast, insect, mammalian) regardless of the fusion partner orientation (N- or C-terminal)."
-    },
-    {
-      "@id": "part:Myc_claim_host_range_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:Myc_claim_improved_antibody",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "antibody_recognition",
       "cat:claimValue": "{\"affinity_nM\": 18, \"antibody_variant\": \"Hyper-Myc\", \"epitope_unchanged\": true, \"thermal_stability_improvement_pct\": 37}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -33528,7 +33354,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Myc_claim_improved_antibody_provenance"
       },
-      "rdfs:label": "Hyper-Myc is an evolved anti-Myc antibody with 18 nM affinity and improved thermal stability (+37%) compared to 9E10, while retaining identical EQKLISEEDL epitope specificity. Existing Myc-tagged constructs can be detected with Hyper-Myc without sequence modification."
+      "rdfs:label": "Hyper-Myc is an evolved anti-Myc antibody with 18 nM affinity and improved thermal stability (+37%) compared to 9E10, while retaining identical EQKLISEEDL epitope specificity."
     },
     {
       "@id": "part:Myc_claim_improved_antibody_provenance",
@@ -33977,6 +33803,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:21922055"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:21742261"
         }
       ],
       "dcterms:title": "NusA",
@@ -34017,7 +33846,7 @@
     {
       "@id": "part:NusA_claim_domain_architecture",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "structure",
       "cat:claimValue": "{\"domains\": [\"NTD (aa 1-137)\", \"S1 RNA-binding\", \"KH RNA-binding\", \"AR1 (contacts lambda N)\", \"AR2 (autoinhibitory)\"], \"regulation\": \"AR2 autoinhibitory; AR1+AR2 form acidic repeat region\"}",
       "cat:confidence": "low",
@@ -34042,7 +33871,7 @@
         "@id": "part:NusA_claim_domain_architecture_provenance"
       },
       "rdfs:comment": "The source is a review, and its full text was not reachable.",
-      "rdfs:label": "NusA contains NTD, S1, KH, AR1, and AR2 domains; AR1 contacts lambda N antiterminator; AR2 is autoinhibitory and regulates activity"
+      "rdfs:label": "NusA consists of NTD (1-137), S1 (138-201), KH1 (202-276), KH2 (277-344), AR1 (345-426) and AR2 (427-495); AR1 binds the lambda N protein"
     },
     {
       "@id": "part:NusA_claim_domain_architecture_provenance",
@@ -34194,11 +34023,11 @@
     {
       "@id": "part:NusA_claim_solubility_tag",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "solubility",
       "cat:claimValue": "{\"expression_host\": \"Escherichia coli\", \"function\": \"solubility-enhancing fusion tag\", \"placement\": \"N-terminal\", \"typical_yield_fusion\": \"13-20 mg/L\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -34217,7 +34046,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:NusA_claim_solubility_tag_provenance"
       },
-      "rdfs:label": "NusA fused N-terminally to poorly soluble recombinant proteins markedly increases their solubility and yield in E. coli expression"
+      "rdfs:label": "Three proteins that could not be expressed in soluble form in E. coli were recovered soluble when fused to the C-terminus of NusA (13-20 mg of fusion per litre of culture)"
     },
     {
       "@id": "part:NusA_claim_solubility_tag_provenance",
@@ -34743,9 +34572,6 @@
       "cat:category": "promoter",
       "cat:curationStatus": "validated",
       "cat:documented": true,
-      "cat:hasFunctionalClaim": {
-        "@id": "part:P2_claim_regulation"
-      },
       "cat:host": "e_coli",
       "cat:slug": "P2",
       "dcterms:description": "P2: the promoter of the tetracycline resistance gene tet of the cloning vector pBR322, from its -35 to its -10 box (29 bp). The vector's ClaI site lies between the two boxes and its HindIII site overlaps the -10 box; mutations that alter this promoter affect tetracycline resistance.",
@@ -34761,6 +34587,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:9092630"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6178738"
         }
       ],
       "dcterms:title": "Ptet (pBR322)",
@@ -34841,42 +34670,6 @@
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       }
-    },
-    {
-      "@id": "part:P2_claim_regulation",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "regulation",
-      "cat:claimValue": "{\"regulation\": \"constitutive\"}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:regulation": "constitutive",
-      "cat:sourceQuote": "P2 is a 29-bp sigma70 promoter fragment that is, by exact sequence, the pBR322 tet (P2) constitutive promoter (-35 + 17-bp spacer + -10), with ClaI and HindIII cloning sites in the spacer and no...",
-      "cat:sourceQuoteFrom": "catalog-doc",
-      "cat:usefulness": "medium",
-      "cat:usefulnessRationale": "says the promoter needs no inducer",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:383387"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:383387"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:P2_claim_regulation_provenance"
-      },
-      "rdfs:comment": "A sequence paper is an unlikely source for promoter regulation; one of the tet promoter papers in the references may be the right source, not checked here.",
-      "rdfs:label": "Constitutive sigma70 promoter (pBR322 tet P2)."
-    },
-    {
-      "@id": "part:P2_claim_regulation_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "ai-assistant",
-      "cat:fromDoc": "P2.md",
-      "cat:method": "transcribed-from-doc"
     },
     {
       "@id": "part:P2_feature_0",
@@ -35213,13 +35006,16 @@
       },
       "cat:slug": "PCymRC",
       "cat:sourceAccession": "GenBank:MH101728",
-      "dcterms:description": "CymR-repressible synthetic promoter: a sigma70 core (-35/-10) flanked by two cumate operators (CuO); CymR binding represses transcription and the inducer p-cumate relieves it",
+      "dcterms:description": "CymR-repressible synthetic promoter: a sigma70 core (-35/-10) with two cumate operators (CuO), one overlapping the -35 and one just after the +1; CymR represses transcription and the inducer p-cumate relieves it",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:30478458"
         },
         {
           "@id": "https://identifiers.org/pubmed:9150211"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:42262082"
         }
       ],
       "dcterms:title": "PCymRC",
@@ -35341,7 +35137,7 @@
     {
       "@id": "part:PCymRC_claim_induction_dynamic_range",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "dynamic_range",
       "cat:claimValue": "{\"comparator\": \"min\", \"fold_min\": 100, \"scope\": \"Marionette sensor panel (12 sensors incl. PCymRC), not PCymRC-specific\", \"unit\": \"fold\"}",
       "cat:confidence": "medium",
@@ -35364,7 +35160,7 @@
         "@id": "part:PCymRC_claim_induction_dynamic_range_provenance"
       },
       "rdfs:comment": "No PCymRC value, and its membership of the set was not checked.",
-      "rdfs:label": "PCymRC is one of a 12-sensor set engineered for >100-fold induction with low background; a PCymRC-specific value is not separated in the source abstract."
+      "rdfs:label": "PCymRC is the promoter of the cumate sensor, one of a set of 12 sensors reported to give >100-fold induction with low background."
     },
     {
       "@id": "part:PCymRC_claim_induction_dynamic_range_provenance",
@@ -35960,7 +35756,7 @@
       },
       "cat:slug": "PLtetO-1",
       "cat:sourceAccession": "GenBank:U66309",
-      "dcterms:description": "PLtetO-1 is the synthetic TetR-repressible / aTc-inducible promoter of Lutz & Bujard (1997), built by inserting two Tn10 tetO2 operators into the bacteriophage lambda PL scaffold.",
+      "dcterms:description": "PLtetO-1 is the synthetic TetR-repressible / aTc-inducible promoter of Lutz & Bujard (1997): the bacteriophage lambda PL promoter with two Tn10 tetO2 operators in place of its cI repressor sites.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:9092630"
@@ -35970,6 +35766,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:8153629"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:21261817"
         }
       ],
       "dcterms:title": "PLtetO-1",
@@ -36784,7 +36583,7 @@
       "cat:host": "e_coli",
       "cat:slug": "PT5_lacO",
       "cat:sourceAccession": "GenBank:AF074376",
-      "dcterms:description": "PT5/lacO is the bacteriophage-T5 sigma-70 promoter flanked by two lac operators, giving lacI-repressible, IPTG-inducible transcription (the pQE/Bujard expression module).",
+      "dcterms:description": "PT5/lacO is a bacteriophage T5 sigma-70 promoter with two lac operators, one in the -35/-10 spacer and one just after the -10: LacI represses it and IPTG induces it. It is the promoter of pQE-type expression vectors.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2828874"
@@ -36803,6 +36602,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:9776767"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3057497"
         }
       ],
       "dcterms:title": "PT5/lacO",
@@ -36847,7 +36649,7 @@
     {
       "@id": "part:PT5_lacO_claim_regulation",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "regulation",
       "cat:claimValue": "{\"inducer\": \"IPTG\", \"regulation\": \"inducible\", \"repressor\": \"LacI\"}",
       "cat:confidence": "low",
@@ -36872,7 +36674,7 @@
         "@id": "part:PT5_lacO_claim_regulation_provenance"
       },
       "rdfs:comment": "No text of the source could be read; the title names a T5 promoter system but not lac regulation.",
-      "rdfs:label": "LacI-repressible / IPTG-inducible (phage T5 promoter flanked by two lac operators)."
+      "rdfs:label": "LacI-repressible / IPTG-inducible (phage T5 promoter with two lac operators)."
     },
     {
       "@id": "part:PT5_lacO_claim_regulation_provenance",
@@ -37865,14 +37667,9 @@
       "cat:category": "promoter",
       "cat:curationStatus": "validated",
       "cat:documented": true,
-      "cat:hasFunctionalClaim": [
-        {
-          "@id": "part:Pbla_claim_regulation"
-        },
-        {
-          "@id": "part:Pbla_claim_tss"
-        }
-      ],
+      "cat:hasFunctionalClaim": {
+        "@id": "part:Pbla_claim_tss"
+      },
       "cat:host": "e_coli",
       "cat:slug": "Pbla",
       "dcterms:description": "Pbla (P3), the constitutive sigma-70 beta-lactamase (bla/AmpR) promoter from pBR322; 70 bp, minus strand of J01749.",
@@ -37920,43 +37717,6 @@
         "P3",
         "beta-lactamase promoter"
       ]
-    },
-    {
-      "@id": "part:Pbla_claim_regulation",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "regulation",
-      "cat:claimValue": "{\"regulation\": \"constitutive\", \"sigma_factor\": \"sigma70\"}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:regulation": "constitutive",
-      "cat:sourceQuote": "Characterization of the beta-lactamase promoter of pBR322",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "DNase I footprinting / in vitro transcription",
-      "cat:usefulness": "medium",
-      "cat:usefulnessRationale": "constitutive expression is a basic selection criterion",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:6269053"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:6269053"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:Pbla_claim_regulation_provenance"
-      },
-      "rdfs:comment": "The abstract does not address regulation or the sigma factor.",
-      "rdfs:label": "Constitutive sigma-70 promoter; no known cognate regulator."
-    },
-    {
-      "@id": "part:Pbla_claim_regulation_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-workflow",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
     },
     {
       "@id": "part:Pbla_claim_tss",
@@ -38706,13 +38466,19 @@
         "@id": "part:lacI"
       },
       "cat:slug": "Plac",
-      "dcterms:description": "The wild-type E. coli lac core promoter (Plac): -35/-10/+1 plus the complete LacI operator O1, in 57 bp.",
+      "dcterms:description": "The wild-type E. coli lac core promoter (Plac): -35/-10/+1 plus the complete LacI operator O1, in 57 bp. The CAP site, upstream of the -35, is not included.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1088926"
         },
         {
           "@id": "https://identifiers.org/pubmed:4587255"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2254929"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:4587256"
         }
       ],
       "dcterms:title": "Plac",
@@ -38865,7 +38631,7 @@
       "cat:host": "e_coli",
       "cat:slug": "PlacUV5",
       "cat:sourceAccession": "GenBank:FJ347161",
-      "dcterms:description": "PlacUV5 \u2014 the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele. It holds no lac operator, so on its own LacI does not repress it.",
+      "dcterms:description": "PlacUV5: the 30 bp core lacUV5 promoter (-35 through -10), a mutant form of the E. coli lac promoter that is transcribed without CAP or cAMP. It holds no lac operator, so on its own LacI does not repress it.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1088926"
@@ -38875,6 +38641,15 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:19389224"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1660071"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:4587256"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6363212"
         }
       ],
       "dcterms:title": "PlacUV5",
@@ -38912,7 +38687,7 @@
     {
       "@id": "part:PlacUV5_claim_regulation__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "regulation",
       "cat:claimValue": "{\"note\": \"CAP-independent; no lac operator in the 30 bp part\", \"regulation\": \"constitutive unless a lac operator is added\"}",
       "cat:confidence": "low",
@@ -38935,7 +38710,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:PlacUV5_claim_regulation__v2_provenance"
       },
-      "rdfs:label": "Core lacUV5 promoter without a lac operator: LacI repression and IPTG induction require a lac operator placed downstream; the UV5 allele is catabolite (CAP)-insensitive."
+      "rdfs:label": "Core lacUV5 promoter without a lac operator: LacI repression and IPTG induction require a lac operator to be added; the UV5 mutation allows transcription in the absence of CAP and cAMP."
     },
     {
       "@id": "part:PlacUV5_claim_regulation__v2_provenance",
@@ -38974,14 +38749,9 @@
     {
       "@id": "part:PlacUV5_feature_1",
       "@type": "sbol:SequenceFeature",
-      "dcterms:references": [
-        {
-          "@id": "https://identifiers.org/pubmed:4913210"
-        },
-        {
-          "@id": "https://identifiers.org/pubmed:1088926"
-        }
-      ],
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1088926"
+      },
       "dcterms:title": "-10",
       "sbol:displayId": "PlacUV5_feature_1",
       "sbol:hasLocation": {
@@ -39652,6 +39422,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:23180763"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16230361"
         }
       ],
       "dcterms:title": "Pm",
@@ -40153,7 +39926,7 @@
       },
       "cat:slug": "PphlF",
       "cat:sourceAccession": "GenBank:KX353595",
-      "dcterms:description": "PhlF-repressible promoter: J23119-derived core with the phO operator overlapping the -10, so PhlF binding blocks transcription",
+      "dcterms:description": "PhlF-repressible promoter: J23119-derived core with the phO operator filling the spacer and covering the -10; PhlF represses transcription",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:24316737"
@@ -40247,7 +40020,7 @@
     {
       "@id": "part:PphlF_claim_repression_dynamic_range",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "dynamic_range",
       "cat:claimValue": "{\"comparator\": \"approx\", \"fold\": 80, \"unit\": \"fold\"}",
       "cat:confidence": "low",
@@ -40274,7 +40047,7 @@
         "@id": "part:PphlF_claim_repression_dynamic_range_provenance"
       },
       "rdfs:comment": "The PhlF value itself needs Supplementary Table 5.",
-      "rdfs:label": "PhlF gives approximately 80-fold repression of PphlF in the source work."
+      "rdfs:label": "A circuit in which Ptac drives PhlF expression gave an 85-fold range at PphlF in E. coli."
     },
     {
       "@id": "part:PphlF_claim_repression_dynamic_range_provenance",
@@ -40844,14 +40617,9 @@
     {
       "@id": "part:Ptac_feature_3",
       "@type": "sbol:SequenceFeature",
-      "dcterms:references": [
-        {
-          "@id": "https://identifiers.org/pubmed:6337371"
-        },
-        {
-          "@id": "https://identifiers.org/pubmed:3069586"
-        }
-      ],
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:6337371"
+      },
       "dcterms:title": "lacO",
       "sbol:displayId": "Ptac_feature_3",
       "sbol:hasLocation": {
@@ -41013,11 +40781,11 @@
     {
       "@id": "part:PtetA_claim_box_mutations",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_feature",
       "cat:claimValue": "{\"positions_drastic\": [\"-35\", \"-34\", \"-32\", \"-31\", \"-11\", \"-6\"], \"positions_modest\": [\"-13\"], \"reduction\": \"200- to 600-fold\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -41036,7 +40804,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:PtetA_claim_box_mutations_provenance"
       },
-      "rdfs:label": "Point mutations at the conserved -35 (-35, -34, -32, -31) and -10 (-11, -6) positions reduce PtetA activity drastically; one at -13 only modestly."
+      "rdfs:label": "Mutations in highly conserved nucleotides of the promoter reduce PtetA activity 200- to 600-fold in vivo."
     },
     {
       "@id": "part:PtetA_claim_box_mutations_provenance",
@@ -41607,7 +41375,7 @@
       },
       "cat:slug": "Ptrc",
       "cat:sourceAccession": "GenBank:M22744",
-      "dcterms:description": "Ptrc is the 30-bp core of the trc promoter, a synthetic trp/lac hybrid with perfect-consensus -35 and -10 boxes separated by a consensus-optimal 17-bp spacer.",
+      "dcterms:description": "Ptrc is the 30-bp core of the trc promoter, a synthetic trp/lac hybrid with consensus -35 and -10 boxes separated by a 17-bp spacer.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:3069586"
@@ -41665,7 +41433,7 @@
     {
       "@id": "part:Ptrc_claim_regulation",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "regulation",
       "cat:claimValue": "{\"note\": \"promoter core only; add a lac operator for IPTG control\", \"regulation\": \"constitutive\", \"strength\": \"strong\"}",
       "cat:confidence": "medium",
@@ -41689,7 +41457,7 @@
         "@id": "part:Ptrc_claim_regulation_provenance"
       },
       "rdfs:comment": "The paper describes the whole lac-repressed promoter of the pTrc vectors; that this 30-bp core is constitutive follows from its lacking an operator and was not measured.",
-      "rdfs:label": "Strong sigma70 promoter core (trc); this part is the core only (no lac operator)."
+      "rdfs:label": "The trc promoter is on average about 90% as active as the tac promoter in vivo; this part is its core only, without a lac operator."
     },
     {
       "@id": "part:Ptrc_claim_regulation_provenance",
@@ -42303,7 +42071,7 @@
       "cat:host": "bacteria",
       "cat:slug": "Pxyl_tet",
       "cat:sourceAccession": "GenBank:JN635500.1",
-      "dcterms:description": "Pxyl/tet: the TetR-repressible / anhydrotetracycline-inducible promoter of the Staphylococcus aureus pRAB expression vectors (Helle et al. 2011).",
+      "dcterms:description": "Pxyl/tet: the TetR-repressible / anhydrotetracycline-inducible promoter of the Staphylococcus aureus vector pRAB11, with two tet operators (Helle et al. 2011).",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:21921101"
@@ -42319,6 +42087,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:34713957"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1369298"
         }
       ],
       "dcterms:title": "Pxyl/tet",
@@ -44767,9 +44538,6 @@
           "@id": "part:S-tag_claim_affinity_purification"
         },
         {
-          "@id": "part:S-tag_claim_host_range"
-        },
-        {
           "@id": "part:S-tag_claim_human_variant"
         },
         {
@@ -44831,7 +44599,7 @@
     {
       "@id": "part:S-tag_claim_affinity_purification",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "affinity_matrix",
       "cat:claimValue": "{\"application\": \"affinity_purification\", \"elution\": \"low pH or chaotropic agent; D14N variant allows nondenaturing elution\", \"resin\": \"S-protein agarose\"}",
       "cat:confidence": "medium",
@@ -44854,7 +44622,7 @@
         "@id": "part:S-tag_claim_affinity_purification_provenance"
       },
       "rdfs:comment": "The abstract of PMID 8453373, already in the part references, supports purification on immobilized S-protein (denaturing with S15, nondenaturing with D14N S15).",
-      "rdfs:label": "Enables affinity purification via S-protein agarose resin"
+      "rdfs:label": "Fusion proteins can be affinity-purified on immobilized S-protein, under denaturing conditions with this tag and nondenaturing conditions with its D14N variant"
     },
     {
       "@id": "part:S-tag_claim_affinity_purification_provenance",
@@ -44926,41 +44694,6 @@
     },
     {
       "@id": "part:S-tag_claim_detection_sensitivity__v2_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "secondary",
-      "cat:method": "ai-extraction"
-    },
-    {
-      "@id": "part:S-tag_claim_host_range",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"hosts\": [\"E. coli\", \"mammalian cells\"], \"notes\": \"Used in E. coli pET-based systems and mammalian antibody-enzyme conjugate contexts\"}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "The amino-terminal 15-amino-acid peptide derived from human ribonuclease 1 (human S*tag) can bind with high affinity to human S*protein (residues 21-124 of the same ribonuclease).",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:usefulness": "medium",
-      "cat:usefulnessRationale": "hosts where the tag works",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:15914191"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:15914191"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:S-tag_claim_host_range_provenance"
-      },
-      "rdfs:comment": "The source concerns a different sequence (human RNase 1 peptide), so it cannot support host range for this part.",
-      "rdfs:label": "Functional in diverse recombinant expression hosts"
-    },
-    {
-      "@id": "part:S-tag_claim_host_range_provenance",
       "@type": "prov:Activity",
       "cat:agent": "annotate-part-engine",
       "cat:fromDoc": "secondary",
@@ -45989,7 +45722,7 @@
     {
       "@id": "part:SBP_tag_claim_origin",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "origin",
       "cat:claimValue": "{\"final_tag\": \"38-aa SBP-Tag\", \"lead\": \"SB19 (Kd ~10 nM)\", \"method\": \"mRNA display selection from a random peptide library\", \"refined\": \"SB19-C4 (Kd ~2.4 nM)\"}",
       "cat:confidence": "medium",
@@ -46013,7 +45746,7 @@
         "@id": "part:SBP_tag_claim_origin_provenance"
       },
       "rdfs:comment": "SB19, SB19-C4 and their Kd values need the full text; the abstract gives 5 nM as the lowest value, which has to be reconciled with 2.4 nM.",
-      "rdfs:label": "The SBP-Tag derives from a streptavidin-binding peptide selected from a large random peptide library by mRNA display (lead clone SB19, Kd ~10 nM; deletion-refined high-affinity derivative SB19-C4, Kd ~2.4 nM); the 38-aa tag was defined from this lineage."
+      "rdfs:label": "The SBP-Tag is the first 38 residues of SB19 (Kd 10 nM), a streptavidin-binding peptide selected from a random library by mRNA display. This deletion construct (SB19-C4) kept full binding: Kd 4.9 nM by mobility shift, and 2.4 nM for a FLAG-tagged form in a plate assay."
     },
     {
       "@id": "part:SBP_tag_claim_origin_provenance",
@@ -46025,11 +45758,11 @@
     {
       "@id": "part:SBP_tag_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"binding\": \"SBP-Tag2 binding affinity comparable to full-length\", \"dispensable_residues\": \"1-10 and 35-38\", \"minimal_variant\": \"SBP-Tag2 (residues 11-34)\", \"this_variant\": \"SBP-Tag (38 aa, full length)\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -46048,7 +45781,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SBP_tag_claim_sequence_variant_provenance"
       },
-      "rdfs:label": "A minimal variant, SBP-Tag2 (residues 11-34 of the full SBP-Tag, 24-25 aa), retains streptavidin binding comparable to the full-length tag; terminal residues 1-10 and 35-38 do not contact streptavidin and are dispensable."
+      "rdfs:label": "A shorter peptide of residues 11-34 (SBP-Tag2) binds streptavidin with very similar affinity and kinetics; residues 1-10 and 35-38 do not appear to contact streptavidin."
     },
     {
       "@id": "part:SBP_tag_claim_sequence_variant_provenance",
@@ -48177,7 +47910,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "SnoopCatcher",
-      "dcterms:description": "SnoopCatcher: a ~112-aa protein partner split from the D4 domain of S. pneumoniae RrgA that forms a spontaneous covalent isopeptide bond with SnoopTag; this instance is the G848D variant (AMK38054.1).",
+      "dcterms:description": "SnoopCatcher: a 112-aa protein split from the D4 domain of S. pneumoniae RrgA, with the mutations G842T and D848G, that forms a spontaneous covalent isopeptide bond with SnoopTag.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:26787909"
@@ -48250,11 +47983,11 @@
     {
       "@id": "part:SnoopCatcher_claim_conditions",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "conditions",
       "cat:claimValue": "{\"buffer\": \"no specific component required; works in PBS, with Triton X-100/Tween-20, or 1 M NaCl; modestly enhanced by 1.5 M TMAO\", \"pH_range\": \"6-9\", \"redox\": \"insensitive to DTT (no cysteine in SnoopTag/SnoopCatcher)\", \"temperature_range_C\": \"4-37\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -48274,7 +48007,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SnoopCatcher_claim_conditions_provenance"
       },
-      "rdfs:label": "Reaction robust over pH 6-9 and 4-37 C, redox-independent, no specific buffer required"
+      "rdfs:label": "Reaction robust over pH 6-9 and 4-37 C, insensitive to DTT, no specific buffer required"
     },
     {
       "@id": "part:SnoopCatcher_claim_conditions_provenance",
@@ -48286,11 +48019,11 @@
     {
       "@id": "part:SnoopCatcher_claim_expression_yield",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"condition\": \"with a twofold excess of SnoopCatcher, SnoopTag-MBP reacted quantitatively; with excess SnoopTag-MBP, SnoopCatcher was ~100% consumed\", \"readout\": \"isopeptide bond (SDS-stable complex) by SDS-PAGE\", \"yield\": \">99%\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -48310,7 +48043,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SnoopCatcher_claim_expression_yield_provenance"
       },
-      "rdfs:label": "SnoopTag + SnoopCatcher react to >99% yield"
+      "rdfs:label": "SnoopTag-MBP reacts quantitatively with a twofold excess of SnoopCatcher, and to about 80% at a 1:1 ratio"
     },
     {
       "@id": "part:SnoopCatcher_claim_expression_yield_provenance",
@@ -48501,7 +48234,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "SnoopTag",
-      "dcterms:description": "SnoopTag: a 12-aa peptide split from the D4 domain of Streptococcus pneumoniae RrgA that spontaneously forms a covalent isopeptide bond with its partner protein SnoopCatcher (>99% yield) and is orthogonal to SpyTag/SpyCatcher.",
+      "dcterms:description": "SnoopTag: a 12-aa peptide split from the D4 domain of Streptococcus pneumoniae RrgA that spontaneously forms a covalent isopeptide bond with its partner protein SnoopCatcher (quantitatively with an excess of SnoopCatcher) and is orthogonal to SpyTag/SpyCatcher.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:26787909"
@@ -53116,15 +52849,12 @@
           "@id": "part:TEV_site_claim_structural_basis"
         },
         {
-          "@id": "part:TEV_site_claim_host_range"
-        },
-        {
           "@id": "part:TEV_site_claim_recognition_specificity__v2"
         }
       ],
       "cat:host": "any",
       "cat:slug": "TEV_site",
-      "dcterms:description": "TEV protease recognition site, engineered ENLYFQG heptapeptide (P1'=Gly) \u2014 cleaved between Q and G by Tobacco Etch Virus NIa protease; canonical scar-minimal tag-removal site.",
+      "dcterms:description": "TEV protease recognition site, engineered ENLYFQG heptapeptide (P1'=Gly) \u2014 cleaved between Q and G by Tobacco Etch Virus NIa protease; used to remove tags from fusion proteins.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:3409865"
@@ -53143,6 +52873,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:12377789"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:21871965"
         }
       ],
       "dcterms:title": "TEV site",
@@ -53225,7 +52958,7 @@
     {
       "@id": "part:TEV_site_claim_function",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "tag_removal",
       "cat:claimValue": "{\"advantage\": \"high sequence specificity (7-residue recognition) gives clean, minimal-scar tag removal\", \"founding_demonstration\": \"use of the TEV (ENLYFQ-S/G) site to release proteins/peptides from fusion proteins with a recombinant plant-virus proteinase\", \"function\": \"site_specific_protease_cleavage_site\", \"protease\": \"TEV protease\", \"use\": \"tag_removal_from_fusion_protein\"}",
       "cat:confidence": "medium",
@@ -53249,7 +52982,7 @@
         "@id": "part:TEV_site_claim_function_provenance"
       },
       "rdfs:comment": "The abstract does not give the site sequence, so its use of ENLYFQG (P1' Gly) needs the full text.",
-      "rdfs:label": "Engineered into a fusion-protein linker, ENLYFQG enables highly specific proteolytic release of the passenger from its tag by TEV protease"
+      "rdfs:label": "A TEV protease site between a protein and its affinity tag lets recombinant TEV protease release the protein from the fusion"
     },
     {
       "@id": "part:TEV_site_claim_function_provenance",
@@ -53259,45 +52992,9 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:TEV_site_claim_host_range",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"element_type\": \"protease_recognition_site\", \"enzyme_origin\": \"Tobacco Etch Virus NIa protease (commonly the S219V-stabilized recombinant form)\", \"host_dependence\": \"none (cleavage performed with TEV protease, in vitro or co-expressed in vivo)\"}",
-      "cat:confidence": "medium",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "Tobacco etch virus protease: mechanism of autolysis and rational design of stable mutants with wild-type catalytic proficiency",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "title and abstract",
-      "cat:usefulness": "low",
-      "cat:usefulnessRationale": "true of any protease site, so not selective",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:11809930"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:11809930"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:TEV_site_claim_host_range_provenance"
-      },
-      "rdfs:comment": "Host independence is an inference that the paper does not state.",
-      "rdfs:label": "Host-agnostic sequence element; the cleaving enzyme (TEV protease) is supplied separately, so the site functions independently of the expression host"
-    },
-    {
-      "@id": "part:TEV_site_claim_host_range_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:TEV_site_claim_p1prime_specificity",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "recognition_specificity",
       "cat:claimValue": "{\"consequence\": \"the P1' residue becomes the new N-terminal residue of the released downstream product; ENLYFQG leaves an N-terminal Gly, ENLYFQS leaves an N-terminal Ser\", \"not_tolerated\": [\"Pro\"], \"position\": \"P1'\", \"tolerated\": [\"Gly\", \"Ser\", \"Ala\", \"Met\", \"Cys\", \"His\"]}",
       "cat:confidence": "medium",
@@ -53321,7 +53018,7 @@
         "@id": "part:TEV_site_claim_p1prime_specificity_provenance"
       },
       "rdfs:comment": "The list of tolerated residues and the exclusion of Pro need the full text, which was not reachable.",
-      "rdfs:label": "TEV protease tolerates several residues at P1' (Gly, Ser, Ala, Met, Cys, His) but not Pro; this defines the difference between the ENLYFQG and ENLYFQS variants"
+      "rdfs:label": "Many side chains are accepted at P1' with little effect on processing; Gly, Ala, Ser, Met and Cys are tolerated best, and negatively charged and beta-branched hydrophobic residues inhibit cleavage"
     },
     {
       "@id": "part:TEV_site_claim_p1prime_specificity_provenance",
@@ -53404,7 +53101,7 @@
     {
       "@id": "part:TEV_site_claim_structural_basis",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"confirms\": \"scissile bond is between P1 Gln and P1' residue\", \"explains\": \"structural basis of ENLYFQ(G/S) heptapeptide selectivity\", \"structure\": \"TEV protease complexed with a substrate/product peptide\"}",
       "cat:confidence": "medium",
@@ -53427,7 +53124,7 @@
         "@id": "part:TEV_site_claim_structural_basis_provenance"
       },
       "rdfs:comment": "The DOI on the claim (10.1074/jbc.M207895200) is wrong: PMID 12377789 is 10.1074/jbc.M207224200. The scissile bond statement needs the full text.",
-      "rdfs:label": "The crystal structure of TEV protease with substrate/product peptide explains the heptapeptide selectivity and confirms cleavage between Q and the P1' residue"
+      "rdfs:label": "Crystal structures of TEV protease mutants with a substrate and with a product peptide show how the enzyme recognises its site"
     },
     {
       "@id": "part:TEV_site_claim_structural_basis_provenance",
@@ -55777,12 +55474,6 @@
       "cat:documented": true,
       "cat:hasFunctionalClaim": [
         {
-          "@id": "part:Trx_tag_claim_host_range"
-        },
-        {
-          "@id": "part:Trx_tag_claim_tag_removal"
-        },
-        {
           "@id": "part:Trx_tag_claim_solubility_partner__v2"
         },
         {
@@ -55801,7 +55492,7 @@
       "cat:host": "any",
       "cat:slug": "Trx_tag",
       "cat:sourceAccession": "UniProt:P0AA25",
-      "dcterms:description": "Trx_tag \u2014 E. coli thioredoxin-1 (trxA, 109 aa) used as a N-terminal fusion partner to promote solubility of recombinant proteins in the bacterial cytoplasm.",
+      "dcterms:description": "Trx_tag \u2014 E. coli thioredoxin-1 (trxA, 109 aa) used as an N-terminal fusion partner to promote solubility of recombinant proteins in the bacterial cytoplasm.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:7763371"
@@ -55832,6 +55523,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:24600443"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16322573"
         }
       ],
       "dcterms:title": "Trx tag",
@@ -55886,42 +55580,6 @@
         "Trx",
         "Trx-tag"
       ]
-    },
-    {
-      "@id": "part:Trx_tag_claim_host_range",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"host_range\": \"primarily prokaryotic\", \"primary_host\": \"Escherichia coli\"}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "Thioredoxin as a fusion partner for production of soluble recombinant proteins in Escherichia coli",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Title",
-      "cat:usefulness": "low",
-      "cat:usefulnessRationale": "E. coli use is generic for this tag",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:11036651"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:11036651"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:Trx_tag_claim_host_range_provenance"
-      },
-      "rdfs:comment": "No abstract exists and the chapter is paywalled; the title supports soluble production in E. coli, nothing supports the statement on other hosts.",
-      "rdfs:label": "Trx_tag is primarily validated for solubility enhancement in Escherichia coli; use in other bacterial and eukaryotic expression systems has been reported but is less standardized."
-    },
-    {
-      "@id": "part:Trx_tag_claim_host_range_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
     },
     {
       "@id": "part:Trx_tag_claim_no_intrinsic_affinity_handle__v2",
@@ -56064,45 +55722,9 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:Trx_tag_claim_tag_removal",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "tag_removal",
-      "cat:claimValue": "{\"removal_proteases\": [\"thrombin\", \"enterokinase\"], \"removal_strategy\": \"protease cleavage followed by subtractive IMAC\"}",
-      "cat:confidence": "low",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "Expression and purification of thioredoxin fusion proteins",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Protocol overview",
-      "cat:usefulness": "high",
-      "cat:usefulnessRationale": "protease that takes the tag off",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:18429194"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:18429194"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:Trx_tag_claim_tag_removal_provenance"
-      },
-      "rdfs:comment": "The abstract mentions neither thrombin, enterokinase nor a His-tag; the protocol is paywalled.",
-      "rdfs:label": "Trx_tag can be removed from the fusion protein by site-specific proteases (thrombin or enterokinase recognition sites are commonly inserted between Trx and the passenger); downstream processing uses the retained His-tag for subtractive IMAC."
-    },
-    {
-      "@id": "part:Trx_tag_claim_tag_removal_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:Trx_tag_claim_thermostability__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "conditions",
       "cat:claimValue": "{\"Tm_celsius\": 85, \"caveat\": \"recovery falls with temperature and depends on the fusion partner\", \"purification_strategy\": \"heat step (~70 \\u00b0C, 5 min) after affinity purification\"}",
       "cat:confidence": "high",
@@ -56125,7 +55747,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Trx_tag_claim_thermostability__v2_provenance"
       },
-      "rdfs:label": "Thioredoxin is thermostable (Tm ~85 \u00b0C). Heating affinity-purified Trx fusions for minutes at about 70 \u00b0C raised purity from ~60 to 98% for transmembrane constructs, with loss of some product; heating crude lysate works for some soluble fusions but failed for these"
+      "rdfs:label": "Thioredoxin is thermostable (Tm about 85 \u00b0C). Heating affinity-purified Trx fusions for minutes at 50-90 \u00b0C raised the purity of transmembrane constructs from about 60% to 98%; heating the crude extract, reported to work for some soluble fusions, failed for these"
     },
     {
       "@id": "part:Trx_tag_claim_thermostability__v2_provenance",
@@ -56462,7 +56084,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "Twin_Strep_tag",
-      "dcterms:description": "Twin-Strep-tag: two tandem Strep-tag II (WSHPQFEK) units joined by a GGGSGGGSGGSA linker, conferring bivalent high-avidity binding to Strep-Tactin/Strep-Tactin XT for one-step affinity purification and detection.",
+      "dcterms:description": "Twin-Strep-tag: two tandem Strep-tag II (WSHPQFEK) units joined by a GGGSGGGSGGSA linker, which bind Strep-Tactin or Strep-Tactin XT together for one-step affinity purification and detection.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:24012791"
@@ -56583,7 +56205,7 @@
     {
       "@id": "part:Twin_Strep_tag_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"this_linker\": \"GGGSGGGSGGSA\", \"this_sequence\": \"SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK\", \"variant_linker\": \"GGGSGGGSGGGS\", \"variant_sequence\": \"SAWSHPQFEKGGGSGGGSGGGSWSHPQFEK\", \"variant_source\": \"patent sequences YCW61670.1 / YCV17326.1\"}",
       "cat:confidence": "medium",
@@ -56607,7 +56229,7 @@
         "@id": "part:Twin_Strep_tag_claim_sequence_variant_provenance"
       },
       "rdfs:comment": "The variant sequence and accessions YCW61670.1 and YCV17326.1 are not in the cited paper.",
-      "rdfs:label": "Distinct from a patent-filing variant of identical length (30 aa) that encodes SAWSHPQFEKGGGSGGGSGGGSWSHPQFEK (GGGS x3 linker, no Ser-Ala before the second unit). This record is the canonical product sequence SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK (GGGSGGGSGGSA linker)."
+      "rdfs:label": "A different 30-residue sequence, SAWSHPQFEKGGGSGGGSGGGSWSHPQFEK, appears in patents (YCW61670.1, YCV17326.1); it has GS instead of SA before the second Strep-tag II"
     },
     {
       "@id": "part:Twin_Strep_tag_claim_sequence_variant_provenance",
@@ -56619,7 +56241,7 @@
     {
       "@id": "part:Twin_Strep_tag_claim_strength_affinity__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "binding_affinity",
       "cat:claimValue": "{\"Strep-Tactin\": \"KD 11-97 nM (SPR, fusion proteins)\", \"Strep-Tactin XT\": \"KD 14-79 pM (SPR, fusion proteins)\", \"comparator_single_tag\": \"KD 0.39 uM (Strep-tag II peptide / Strep-Tactin)\", \"elution\": \"D-biotin\"}",
       "cat:confidence": "medium",
@@ -56642,7 +56264,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Twin_Strep_tag_claim_strength_affinity__v2_provenance"
       },
-      "rdfs:label": "Binds Strep-Tactin XT in the picomolar range (SPR on GFP and cytochrome b562 fusions; complex half-life 12.8 h with GFP) but the first-generation Strep-Tactin only in the 10-100 nM range; free Strep-tag II binds Strep-Tactin with KD about 0.4 uM. D-biotin releases the XT complex."
+      "rdfs:label": "Strep-Tactin XT has a strongly enhanced affinity for Strep-tag II, further increased for the Twin-Strep-tag, which it binds bivalently; D-biotin releases the complex"
     },
     {
       "@id": "part:Twin_Strep_tag_claim_strength_affinity__v2_provenance",
@@ -57235,7 +56857,7 @@
     {
       "@id": "part:Ulp1_claim_mechanism",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"catalytic_triad\": [\"Cys580\", \"His514\", \"Asp531\"], \"cleavage\": \"after the SUMO C-terminal Gly-Gly, releasing a native N-terminus\", \"enzyme_class\": \"cysteine endopeptidase (clan CE; SENP/Ulp family)\", \"recognition\": \"fold-dependent recognition of the globular SUMO/Smt3 domain\"}",
       "cat:confidence": "low",
@@ -57259,7 +56881,7 @@
         "@id": "part:Ulp1_claim_mechanism_provenance"
       },
       "rdfs:comment": "Triad residues and fold recognition unchecked; the stored quote is the title only.",
-      "rdfs:label": "Ulp1 is a cysteine protease that uses a Cys-His-Asp catalytic triad (Cys580-His514-Asp531) and recognizes the folded 3D structure of SUMO rather than a linear sequence motif"
+      "rdfs:label": "Ulp1 is a cysteine protease with the catalytic triad Cys580-His514-Asp531"
     },
     {
       "@id": "part:Ulp1_claim_mechanism_provenance",
@@ -57306,7 +56928,7 @@
     {
       "@id": "part:Ulp1_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"engineered_property\": \"up to ~12x improved solubility, WT-level catalytic activity (computational solubility redesign)\", \"engineered_variants\": [\"Ulp1_R1\", \"Ulp1_R2\", \"Ulp1_R3\", \"Ulp1_R4\"], \"orthologous_enzyme\": \"Chaetomium thermophilum SUMO protease (~28% identity, ~4x higher Vmax, PDB 6DG4)\", \"relation_to_this_part\": \"this part is the wild-type S. cerevisiae 403-621 catalytic domain; the listed variants are derivatives/orthologs, not this exact sequence\", \"wild_type_construct\": \"Ulp1(403-621)\"}",
       "cat:confidence": "medium",
@@ -57330,7 +56952,7 @@
         "@id": "part:Ulp1_claim_sequence_variant_provenance"
       },
       "rdfs:comment": "The names R1-R4, the 403-621 construct and the 4x higher Vmax need the full text, which was not reachable.",
-      "rdfs:label": "Engineered solubility-enhanced variants (Ulp1_R1-R4, computationally redesigned, up to ~12x improved solubility with retained WT catalytic activity) and a divergent Chaetomium thermophilum SUMO protease (~28% identity, ~4x higher Vmax; PDB 6DG4) have been developed from / alongside the Ulp1 403-621 wild-type construct"
+      "rdfs:label": "Redesigned Ulp1 variants are up to 12 times more soluble and keep wild-type or better activity; a SUMO protease from Chaetomium thermophilum (28% sequence identity) is another alternative"
     },
     {
       "@id": "part:Ulp1_claim_sequence_variant_provenance",
@@ -57342,7 +56964,7 @@
     {
       "@id": "part:Ulp1_claim_structure__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "domain_function",
       "cat:claimValue": "{\"construct\": \"residues 403-621\", \"n_terminal_domain\": \"residues 144-346 needed for nuclear-envelope localization\", \"sufficient_for_viability\": \"residues 418-621 (ulp1-C204)\"}",
       "cat:confidence": "medium",
@@ -57365,7 +56987,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Ulp1_claim_structure__v2_provenance"
       },
-      "rdfs:label": "The catalytic (Ulp) domain alone, from residue 417, supports normal growth and cleaves SUMO in vitro; the N-terminal region (particularly residues 144-346) localizes Ulp1 to the nuclear envelope and shapes its substrate range. This part (403-621) contains the whole catalytic domain."
+      "rdfs:label": "The catalytic domain alone (residues 418-621) supports yeast growth and cleaves SUMO in vitro; the N-terminal region (particularly residues 144-346) localizes Ulp1 to the nuclear envelope and shapes its substrate range. This part (403-621) contains the whole catalytic domain."
     },
     {
       "@id": "part:Ulp1_claim_structure__v2_provenance",
@@ -57521,7 +57143,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "V5_tag",
-      "dcterms:description": "V5_tag \u2014 a 14-aa epitope tag (GKPIPNPLLGLDST) from the PIV5/SV5 P/V protein (UniProt P11208, residues 95\u2013108), recognized by the high-affinity SV5-Pk1 monoclonal antibody for protein detection, purification, and imaging.",
+      "dcterms:description": "V5_tag \u2014 a 14-aa epitope tag (GKPIPNPLLGLDST) from the PIV5/SV5 P/V protein (UniProt P11208, residues 95\u2013108), recognized by the high-affinity SV5-Pk1 monoclonal antibody for protein detection and purification.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1372038"
@@ -57540,6 +57162,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:39786361"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19243080"
         }
       ],
       "dcterms:title": "V5 tag",
@@ -57569,7 +57194,7 @@
     {
       "@id": "part:V5_tag_claim_affinity_binding__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "binding_affinity",
       "cat:claimValue": "{\"KD\": \"~20 pM\", \"binder\": \"mu_SV5-Pk1\", \"binder_type\": \"monoclonal antibody (mouse IgG2a)\", \"core_motif\": \"PNPLL\", \"humanized_binder_KD\": \"571 pM (hu_SV5-Pk1)\"}",
       "cat:confidence": "low",
@@ -57592,7 +57217,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:V5_tag_claim_affinity_binding__v2_provenance"
       },
-      "rdfs:label": "The V5 (Pk) tag is bound with high affinity by the murine monoclonal antibody SV5-Pk1 (~20 pM), which recognizes the core motif PNPLL; the humanized version hu_SV5-Pk1 has a KD of 571 pM."
+      "rdfs:label": "SV5-Pk1 recognises the core motif PNPLL of the V5 tag"
     },
     {
       "@id": "part:V5_tag_claim_affinity_binding__v2_provenance",
@@ -57639,7 +57264,7 @@
     {
       "@id": "part:V5_tag_claim_epitope_mapping__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "antibody_recognition",
       "cat:claimValue": "{\"antibody\": \"MAb P-k\", \"loss_of_binding\": \"Leu to Pro substitution (predicted beta-turn)\", \"method\": \"radioimmune competition with synthetic peptides\"}",
       "cat:confidence": "medium",
@@ -57662,7 +57287,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:V5_tag_claim_epitope_mapping__v2_provenance"
       },
-      "rdfs:label": "Binding of the monoclonal antibody P-k is lost when a leucine in the epitope region is changed to proline, a change predicted to introduce a beta-turn."
+      "rdfs:label": "Binding of the monoclonal antibody P-k is lost in a virus isolate in which a leucine of the P and V proteins is changed to proline, a change predicted to introduce a beta-turn."
     },
     {
       "@id": "part:V5_tag_claim_epitope_mapping__v2_provenance",
@@ -57744,7 +57369,7 @@
     {
       "@id": "part:V5_tag_claim_trypsin_resistance__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "conditions",
       "cat:claimValue": "{\"basis\": \"no Arg; single Lys followed by Pro\", \"property\": \"trypsin resistance\"}",
       "cat:confidence": "medium",
@@ -57767,7 +57392,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:V5_tag_claim_trypsin_resistance__v2_provenance"
       },
-      "rdfs:label": "The V5 tag resists trypsin: it has no arginine and its single lysine (Lys2) precedes a proline. It is cleaved by some other cell-detachment enzymes, including collagenases."
+      "rdfs:label": "The V5 tag resists trypsin: it has no arginine and its single lysine precedes a proline. Accutase and papain cleave it within 5 minutes; about half of the signal remains after 30 minutes with collagenases."
     },
     {
       "@id": "part:V5_tag_claim_trypsin_resistance__v2_provenance",
@@ -57927,7 +57552,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "VSVG_tag",
-      "dcterms:description": "VSVG_tag \u2014 11-aa epitope tag (YTDIEMNRLGK) from the cytoplasmic tail of Vesicular stomatitis Indiana virus glycoprotein; detected by the P5D4 monoclonal antibody for immunodetection, immunoprecipitation, and affinity purification.",
+      "dcterms:description": "VSVG_tag \u2014 11-aa epitope tag (YTDIEMNRLGK) from the cytoplasmic tail of Vesicular stomatitis Indiana virus glycoprotein; recognised by the P5D4 monoclonal antibody.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:3013626"
@@ -58006,7 +57631,7 @@
     {
       "@id": "part:VSVG_tag_claim_cytoplasmic_tail_origin__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "origin",
       "cat:claimValue": "{\"note\": \"As a free peptide tag it lacks the adjacent transmembrane domain and therefore does not anchor proteins to membranes.\", \"origin\": \"cytoplasmic tail of VSV-G glycoprotein (Indiana strain, San Juan)\", \"residues\": \"501\\u2013511 of 511 aa\", \"uniprot\": \"P03522\"}",
       "cat:confidence": "medium",
@@ -58029,7 +57654,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:VSVG_tag_claim_cytoplasmic_tail_origin__v2_provenance"
       },
-      "rdfs:label": "The VSVG tag is the C-terminal 11 residues (501-511) of VSV-G, in its cytoplasmic tail; changes to this tail block or slow transport of VSV-G to the cell surface at an early step, probably at the rough endoplasmic reticulum"
+      "rdfs:label": "The VSVG tag is the C-terminal 11 residues (501-511) of the VSV-G precursor, in its cytoplasmic tail; deletions that alter this tail stop or slow transport of VSV-G to the cell surface, and the mutant proteins may accumulate in the rough endoplasmic reticulum"
     },
     {
       "@id": "part:VSVG_tag_claim_cytoplasmic_tail_origin__v2_provenance",
@@ -58868,6 +58493,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:2453083"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:27564988"
         }
       ],
       "dcterms:title": "ble-Sh",
@@ -59107,6 +58735,15 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:29871922"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:23180763"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2986186"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2997737"
         }
       ],
       "dcterms:title": "aadA1",
@@ -59138,7 +58775,7 @@
     {
       "@id": "part:aadA_claim_function__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "selection_marker",
       "cat:claimValue": "{\"evidence_from\": \"Salmonella enterica AadA (homologue)\", \"resists\": [\"streptomycin\", \"spectinomycin\"]}",
       "cat:confidence": "medium",
@@ -59160,7 +58797,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:aadA_claim_function__v2_provenance"
       },
-      "rdfs:label": "Confers streptomycin and spectinomycin resistance as an ANT(3'')(9) adenylyltransferase; the cited evidence is from the homologous AadA of Salmonella enterica."
+      "rdfs:label": "Confers resistance to streptomycin and spectinomycin; the enzyme is a 3''(9)-O-nucleotidyltransferase, first sequenced from plasmid R538-1 and transposon Tn7."
     },
     {
       "@id": "part:aadA_claim_function__v2_provenance",
@@ -61396,6 +61033,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:22210766"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10211839"
         }
       ],
       "dcterms:title": "birA",
@@ -61444,11 +61084,11 @@
     {
       "@id": "part:birA_claim_application",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "application",
       "cat:claimValue": "{\"cognate_substrate\": \"AviTag / biotin acceptor peptide (BAP); 15-aa GLNDIFEAQKIEWHE derived from the 13-residue consensus\", \"downstream\": \"avidin/streptavidin affinity capture, detection, immobilization\", \"use\": \"site-specific in vivo or in vitro mono-biotinylation of an acceptor-peptide-tagged protein\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -61466,7 +61106,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:birA_claim_application_provenance"
       },
-      "rdfs:label": "BirA is the enzyme of the AviTag/BAP site-specific biotinylation system: co-expressed with (or applied to) a fused acceptor peptide, it biotinylates a single lysine, enabling avidin/streptavidin capture, detection, and immobilization."
+      "rdfs:label": "BirA biotinylates a 15-residue acceptor peptide (AviTag) fused to cell-surface proteins of mammalian cells, while endogenous proteins are not modified; streptavidin conjugates then label the biotin."
     },
     {
       "@id": "part:birA_claim_application_provenance",
@@ -61478,7 +61118,7 @@
     {
       "@id": "part:birA_claim_host_range",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"basis\": \"background biotinylation is minimal in eukaryotes because biotin is a rare modification\", \"native_host\": \"Escherichia coli\", \"validated_hosts\": [\"mammalian cells\", \"yeast\", \"flies (Drosophila)\", \"worms (C. elegans)\", \"bacteria\"]}",
       "cat:confidence": "medium",
@@ -61502,7 +61142,7 @@
         "@id": "part:birA_claim_host_range_provenance"
       },
       "rdfs:comment": "The asserted host list (yeast, Drosophila, C. elegans, bacteria) is NOT validated in this paper\u2014only mammalian cells (HEK293, HeLa) are experimentally tested. The discussion section speculates BioID should work in \"essentially any accessible cell type, mammalian or otherwise\" but provides no experimental evidence for non-mammalian hosts; this is theoretical extrapolation, not empirical validation.",
-      "rdfs:label": "BirA biotinylation is highly specific in eukaryotic cells because endogenous biotinylation is restricted to a few carboxylases; this makes the BirA + acceptor-peptide system functional across mammalian and other heterologous hosts."
+      "rdfs:label": "In mammalian cells natural biotinylation is restricted primarily to a few carboxylases, so background in streptavidin capture of BirA-labelled proteins is low."
     },
     {
       "@id": "part:birA_claim_host_range_provenance",
@@ -61514,7 +61154,7 @@
     {
       "@id": "part:birA_claim_mechanism",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"dual_function\": \"biotin-protein ligase AND bio-5'-AMP-dependent transcriptional repressor of the biotin biosynthesis operon\", \"reaction\": \"biotin + ATP -> biotinoyl-5'-AMP (intermediate held in active site) -> biotin transferred to acceptor lysine\"}",
       "cat:confidence": "medium",
@@ -61538,7 +61178,7 @@
         "@id": "part:birA_claim_mechanism_provenance"
       },
       "rdfs:comment": "The two-step reaction and biotinoyl-5'-AMP intermediate formation are fully supported. However, the claim's second component \u2014 that bio-5'-AMP is the corepressor of the biotin operon \u2014 is NOT addressed in the Roux 2012 paper. The paper notes BirA's repressor function but does not discuss the mechanistic role of bio-5'-AMP in repression. This claim likely draws on earlier primary literature (Barker & Campbell, or others cited in the part's references), not from Roux 2012.",
-      "rdfs:label": "BirA catalyses biotinylation in two steps: it condenses biotin with ATP to form biotinoyl-5'-AMP, then transfers biotin to a specific lysine of the acceptor substrate; bio-5'-AMP is also the corepressor of the biotin operon."
+      "rdfs:label": "BirA biotinylates in two steps: it condenses biotin with ATP to form biotinoyl-5'-AMP, then transfers the biotin to a specific lysine of the acceptor."
     },
     {
       "@id": "part:birA_claim_mechanism_provenance",
@@ -61550,11 +61190,11 @@
     {
       "@id": "part:birA_claim_regulation",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "regulation",
       "cat:claimValue": "{\"corepressor\": \"biotinoyl-5'-AMP (bio-5'-AMP), which drives dimerization required for DNA binding\", \"operator\": \"bioO (~40 bp palindrome), bound cooperatively by two holo-BirA monomers\", \"role\": \"corepressor-activated transcriptional repressor of the biotin biosynthesis (bio) operon\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -61572,7 +61212,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:birA_claim_regulation_provenance"
       },
-      "rdfs:label": "Holo-BirA (with bound bio-5'-AMP) homodimerizes and binds the 40-bp bioO operator palindrome as a corepressor, repressing the biotin biosynthesis operon; bio-5'-AMP availability sets repressor activity."
+      "rdfs:label": "BirA with bound bio-5'-AMP, the corepressor, dimerizes, and two molecules bind cooperatively to the 40-bp imperfect palindrome of the biotin operator, repressing the biotin biosynthesis operon."
     },
     {
       "@id": "part:birA_claim_regulation_provenance",
@@ -61584,11 +61224,11 @@
     {
       "@id": "part:birA_claim_sequence_variant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"effect\": \"promiscuous proximity-dependent biotinylation; ~100-fold reduced bio-5'-AMP affinity; defective self-association and DNA binding\", \"labeling_radius_nm\": \"~20-30\", \"mutation\": \"R118G\", \"name\": \"BirA* (BioID)\", \"position_verified\": \"residue 118 is R in this sequence (1-based)\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-06-22"
@@ -61607,7 +61247,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:birA_claim_sequence_variant_provenance"
       },
-      "rdfs:label": "The R118G mutant (BirA*, used in BioID) is defective in self-association and DNA binding and binds bio-5'-AMP ~100-fold more weakly than wild type, so it prematurely releases reactive bio-5'-AMP and biotinylates neighbouring proteins promiscuously within ~20-30 nm."
+      "rdfs:label": "The R118G mutant (BirA*, used in BioID) is defective in self-association and DNA binding and binds bio-5'-AMP ~100-fold more weakly than wild type, so it releases reactive bio-5'-AMP prematurely and biotinylates nearby proteins promiscuously."
     },
     {
       "@id": "part:birA_claim_sequence_variant_provenance",
@@ -61619,7 +61259,7 @@
     {
       "@id": "part:birA_claim_sequence_variant_turboid",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"TurboID\": {\"mutations_vs_WT\": 15, \"size_kDa\": 35}, \"engineering\": \"yeast display-based directed evolution\", \"labeling_time\": \"~10 minutes\", \"miniTurbo\": {\"mutations_vs_WT\": 13, \"n_terminal_deletion\": \"aa 1-63\", \"size_kDa\": 28}}",
       "cat:confidence": "medium",
@@ -61643,7 +61283,7 @@
         "@id": "part:birA_claim_sequence_variant_turboid_provenance"
       },
       "rdfs:comment": "Could not access full primary text to verify exact mutation counts; Addgene plasmid databases (derivative sources of the original work) consistently list 14 TurboID mutations and 12 miniTurbo mutations, not 15 and 13 as claimed.",
-      "rdfs:label": "TurboID (35 kDa, 15 mutations vs wild-type BirA) and miniTurbo (28 kDa, N-terminal domain aa 1-63 deleted plus 13 mutations) are directed-evolution variants that catalyse proximity labeling far faster than BioID, enabling 10-minute biotin labeling in cells and organisms."
+      "rdfs:label": "TurboID (35 kDa) and miniTurbo (28 kDa, N-terminal domain deleted) are directed-evolution variants of BirA that label nearby proteins much faster than BioID, in 10 minutes in cells."
     },
     {
       "@id": "part:birA_claim_sequence_variant_turboid_provenance",
@@ -61834,7 +61474,7 @@
       ],
       "cat:slug": "bla",
       "cat:sourceAccession": "UniProt:P62593",
-      "dcterms:description": "TEM-1 beta-lactamase (gene blaTEM-1, UniProt P62593), the 286-aa class A serine beta-lactamase precursor of pBR322 that confers ampicillin resistance. Most vectors carry blaTEM-116 instead, which differs at two residues (V84I and A184V, Ambler numbering).",
+      "dcterms:description": "TEM-1 beta-lactamase (gene blaTEM-1, UniProt P62593), the 286-aa class A serine beta-lactamase precursor of pBR322 that confers ampicillin resistance. blaTEM-116, also found in cloning vectors, differs from it at two residues (V84I and A184V, Ambler numbering).",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:383387"
@@ -65503,6 +65143,15 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:12946350"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10582867"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1312498"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2997130"
         }
       ],
       "dcterms:title": "erm(B)",
@@ -65548,7 +65197,7 @@
     {
       "@id": "part:ermAM_claim_function",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "selection_marker",
       "cat:claimValue": "{\"function\": \"antibiotic resistance\", \"resists\": \"macrolides (erythromycin) / MLS-B\"}",
       "cat:confidence": "low",
@@ -65571,7 +65220,7 @@
         "@id": "part:ermAM_claim_function_provenance"
       },
       "rdfs:comment": "The mechanism and the MLS-B range cannot be checked here; other papers in the part references cover them.",
-      "rdfs:label": "Confers macrolide-lincosamide-streptogramin B (MLS-B) resistance by 23S rRNA A2058 dimethylation."
+      "rdfs:label": "Erm(B) methylates one adenine of 23S rRNA, which stops macrolides, lincosamides and streptogramin B from binding the ribosome."
     },
     {
       "@id": "part:ermAM_claim_function_provenance",
@@ -74447,7 +74096,7 @@
       "cat:host": "e_coli",
       "cat:slug": "p15A",
       "cat:sourceAccession": "GenBank:V00309",
-      "dcterms:description": "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the p15A, pACYC177 and pACYC184 deposits (V00309 / X06402 / X06403; V00309 base 695 = G) and in the p15A copies of current vectors; the retired p15A_ori record had T there.",
+      "dcterms:description": "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, in which formation of the RNA II primer is inhibited by the antisense RNA I. The sequence is identical in the p15A, pACYC177 and pACYC184 deposits (V00309, X06402, X06403). RNA II is transcribed on the minus strand of the part.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6186390"
@@ -74460,6 +74109,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:1840539"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:149110"
         }
       ],
       "dcterms:title": "p15A",
@@ -74502,7 +74154,7 @@
     {
       "@id": "part:p15A_claim_boundaries",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "sequence_feature",
       "cat:claimValue": "{\"end\": \"RNA-to-DNA transition (before V00309 764-766)\", \"length_bp\": 546, \"reference\": \"GenBank V00309\", \"span\": \"218-763 (complement)\", \"start\": \"RNA II promoter -35\"}",
       "cat:confidence": "medium",
@@ -74525,7 +74177,7 @@
         "@id": "part:p15A_claim_boundaries_provenance"
       },
       "rdfs:comment": "The span comes from sequence comparison, not from the paper; the pBR322 2534 alignment was not rechecked.",
-      "rdfs:label": "Spans p15A V00309 218-763 (minus strand): from the RNA II promoter -35 (TTGAGA, the ColE1 -35 conserved) to the RNA-to-DNA transition. Selzer et al. map the replication start to three consecutive nucleotides, deposited as V00309 rep_origin 764..766; the part ends at the base before them, the end of the ColE1 (589 bp form) part by alignment (pBR322 2534). This is the 546 bp span conventionally annotated as \"p15A ori\"."
+      "rdfs:label": "Spans p15A V00309 218-763 (minus strand): from the RNA II promoter -35 (TTGAGA, the ColE1 -35 conserved) to the RNA-to-DNA transition. Selzer et al. map the replication start to three consecutive nucleotides, deposited as V00309 rep_origin 764..766; the part ends at the base before them, the end of the ColE1 (589 bp form) part by alignment (pBR322 2534)."
     },
     {
       "@id": "part:p15A_claim_boundaries_provenance",
@@ -76363,7 +76015,7 @@
       "cat:host": "e_coli",
       "cat:slug": "pSC101_ori",
       "cat:sourceAccession": "GenBank:NC_002056",
-      "dcterms:description": "The pSC101 origin of replication: the ~220 bp low-copy, iteron-driven cis origin that controls RepA-initiated replication of the narrow-host-range plasmid pSC101.",
+      "dcterms:description": "The pSC101 origin of replication, about 220 bp: a low-copy origin with three iterons, which needs the plasmid-encoded initiator RepA supplied in cis or in trans.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:8376344"
@@ -76379,6 +76031,15 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:6327996"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1310092"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3098899"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9074496"
         }
       ],
       "dcterms:title": "pSC101 ori",
@@ -76703,7 +76364,7 @@
     {
       "@id": "part:pSC101_ori_claim_copy_number",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "copy_number",
       "cat:claimValue": "{\"control\": \"RepA / iterons\", \"copy_number\": \"low\"}",
       "cat:confidence": "medium",
@@ -76726,7 +76387,7 @@
         "@id": "part:pSC101_ori_claim_copy_number_provenance"
       },
       "rdfs:comment": "Low copy is not stated in the text I could read, and no number is given.",
-      "rdfs:label": "Low-copy origin; RepA/iteron-controlled replication."
+      "rdfs:label": "Low-copy origin: a vector with the pSC101 replicon was kept at six to eight copies per chromosome equivalent in E. coli."
     },
     {
       "@id": "part:pSC101_ori_claim_copy_number_provenance",
@@ -82530,13 +82191,25 @@
       "cat:host": "e_coli",
       "cat:slug": "rop",
       "cat:sourceAccession": "UniProt:P03051",
-      "dcterms:description": "ColE1/pMB1 Rop (Rom) protein: a 63-aa homodimer that enhances RNA I-RNA II pairing to repress primer formation, lowering plasmid copy number",
+      "dcterms:description": "ColE1/pMB1 Rop (Rom) protein: a 63-aa homodimer that enhances RNA I-RNA II pairing to repress primer formation, lowering plasmid copy number in slowly growing cells",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6183660"
         },
         {
           "@id": "https://identifiers.org/pubmed:6207935"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10087214"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1283002"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3681971"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7350544"
         }
       ],
       "dcterms:title": "rop",
@@ -82910,7 +82583,7 @@
       ],
       "cat:host": "e_coli",
       "cat:slug": "rrnBT1T2",
-      "dcterms:description": "rrnBT1T2 \u2014 the tandem rrnB T1+T2 intrinsic (Rho-independent) double terminator of the E. coli rrnB ribosomal RNA operon, 211 bp, in the form most vectors carry (Gateway entry vectors among them); composite of catalog atoms rrnBT1 and rrnBT2.",
+      "dcterms:description": "rrnBT1T2 \u2014 the tandem rrnB T1+T2 intrinsic (Rho-independent) double terminator of the E. coli rrnB ribosomal RNA operon, 211 bp, in the form found in the cloning vector pAZ1 (AY219701).",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:7028991"
@@ -82938,6 +82611,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:23511967"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3069586"
         }
       ],
       "dcterms:title": "rrnBT1T2",
@@ -83514,7 +83190,7 @@
     {
       "@id": "part:rrnBT1_claim_mechanism",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"class\": \"class I (hairpin-dependent)\", \"hairpin\": \"CAGTCGAAAGACTGGGCCTTTCG\", \"mechanism\": \"intrinsic\", \"rho_dependent\": false, \"u_tract\": \"TTTT\"}",
       "cat:confidence": "low",
@@ -83538,7 +83214,7 @@
         "@id": "part:rrnBT1_claim_mechanism_provenance"
       },
       "rdfs:comment": "The citation is a T7 RNA polymerase paper; the claim about E. coli RNA polymerase needs an E. coli source.",
-      "rdfs:label": "Intrinsic (Rho-independent) transcription terminator: a GC-rich hairpin followed by a short U-tract releases E. coli RNA polymerase without accessory factors."
+      "rdfs:label": "T1 contains an RNA hairpin-dependent (class I) termination signal."
     },
     {
       "@id": "part:rrnBT1_claim_mechanism_provenance",
@@ -85611,7 +85287,7 @@
       "cat:host": "e_coli",
       "cat:slug": "tetR_tetA_promoters",
       "cat:sourceAccession": "GenBank:J01830",
-      "dcterms:description": "The Tn10 divergent tetA/tetR control region: 56 bp carrying the PtetA promoter, the overlapping PtetR promoter, and the two TetR operators tetO1 and tetO2.",
+      "dcterms:description": "The Tn10 divergent tetA/tetR control region: 56 bp carrying the PtetA promoter, the -35 and -10 of the overlapping PtetR promoter, and the two TetR operators tetO1 and tetO2.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6311683"
@@ -85633,6 +85309,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:1316869"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10700280"
         }
       ],
       "dcterms:title": "tetR/tetA promoters",
@@ -85992,11 +85671,11 @@
     {
       "@id": "part:thrombin_site_claim_extended_specificity",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "recognition_specificity",
       "cat:claimValue": "{\"P1\": \"Arg\", \"P1_prime\": \"small_residue\", \"P2\": \"Pro\", \"P3_prime\": \"Arg_preferred\", \"consensus\": \"P4-P4'\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": true,
+      "cat:crossChecked": false,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -86015,7 +85694,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:thrombin_site_claim_extended_specificity_provenance"
       },
-      "rdfs:label": "Thrombin's extended cleavage consensus is P2=Pro (dominant), P1=Arg (obligatory) and a small P1' residue, with P3'=Arg preferred; LVPRGS matches the core P2-Pro/P1-Arg/P1'-small determinants"
+      "rdfs:label": "Human thrombin prefers Pro at P2, Arg at P1, Ser/Ala/Gly/Thr at P1', a non-acidic residue at P2' and Arg at P3'; LVPRGS matches P2 to P2'"
     },
     {
       "@id": "part:thrombin_site_claim_extended_specificity_provenance",
@@ -86027,7 +85706,7 @@
     {
       "@id": "part:thrombin_site_claim_function",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "tag_removal",
       "cat:claimValue": "{\"design\": \"engineered_synthetic_peptide\", \"ec_number\": \"3.4.21.5\", \"function\": \"protease_cleavage_site\", \"length_aa\": 6, \"protease\": \"thrombin\", \"use\": \"tag_removal\"}",
       "cat:confidence": "medium",
@@ -86051,7 +85730,7 @@
         "@id": "part:thrombin_site_claim_function_provenance"
       },
       "rdfs:comment": "LVPRGS is not given in the abstract.",
-      "rdfs:label": "LVPRGS is an engineered thrombin (factor IIa) recognition/cleavage site used to proteolytically separate an affinity or solubility tag from a target protein in recombinant fusions"
+      "rdfs:label": "LVPRGS is a thrombin cleavage site used to separate a protein from its fusion tag"
     },
     {
       "@id": "part:thrombin_site_claim_function_provenance",
@@ -86169,7 +85848,7 @@
     {
       "@id": "part:thrombin_site_claim_origin_engineering",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "pending",
       "cat:claimType": "origin",
       "cat:claimValue": "{\"parent_origin\": \"human_factor_VIII\", \"parent_site\": \"LVPRGF\", \"position\": \"P2_prime\", \"rationale\": \"creates_BamHI_GGATCC_cloning_site\", \"substitution\": \"F6S\"}",
       "cat:confidence": "medium",
@@ -86193,7 +85872,7 @@
         "@id": "part:thrombin_site_claim_origin_engineering_provenance"
       },
       "rdfs:comment": "The cited source is a review, not the original experiment, so the claim is not marked cross-checked.",
-      "rdfs:label": "LVPRGS was engineered from the natural human factor VIII thrombin cleavage site LVPRGF by a Phe->Ser substitution at P2' that creates a BamHI (GGATCC) restriction site for convenient cloning"
+      "rdfs:label": "LVPRGS is the thrombin site of the GST fusion vector pGEX-2T, where the Gly-Ser codons hold the BamHI site (GGATCC)"
     },
     {
       "@id": "part:thrombin_site_claim_origin_engineering_provenance",

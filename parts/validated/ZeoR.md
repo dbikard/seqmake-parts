@@ -1,17 +1,19 @@
-*ble-Sh* (Sh ble) is the *Streptoalloteichus hindustanus* ble protein (UniProt P17493), a 124-aa bleomycin/Zeocin-resistance marker that confers resistance by stoichiometrically binding and sequestering the drug rather than degrading it.
+The bleomycin resistance protein of *Streptoalloteichus hindustanus* (Sh ble, 124 residues). It protects cells from Zeocin, phleomycin and bleomycin by binding the drug.
 
 ## Origin
-The gene (ble) comes from the actinomycete *Streptoalloteichus hindustanus*. The product was first shown to confer resistance by reversibly binding bleomycin 1:1, so the bound drug can no longer cleave DNA ([PMID 2450783](https://pubmed.ncbi.nlm.nih.gov/2450783/)). The 2.3 A crystal structure and site-directed mutagenesis established the fold and the sequestering mechanism ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)). The given sequence is identical to the canonical UniProt entry P17493 (length 124).
+Bleomycin, which cuts DNA, is made by actinomycetes, which have a resistance mechanism against it ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)). The protein encoded by a *ble* gene cloned from such producers binds bleomycin reversibly, one to one, and the bound drug can no longer cut DNA ([PMID 2450783](https://pubmed.ncbi.nlm.nih.gov/2450783/)). The sequence is that of [UniProt P17493](https://www.uniprot.org/uniprotkb/P17493/).
 
 ## Properties
-- Single ~14 kDa chain that adopts the VOC / glyoxalase-bleomycin-resistance superfamily fold: a structure in two halves with the same alpha/beta fold despite no internal sequence similarity, spanning essentially the whole chain (residues 3-121, [PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)).
-- Functions as a homodimer assembled by mutual chain exchange; the ~8 N-terminal residues form the swapped arm that crosses to the partner subunit. One dimer sequesters two bleomycin molecules in a crevice at the dimer interface ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)).
-- Binding, not catalytic: there is no active site or metal cofactor; resistance is by drug sequestration.
+- **Structure:** the 14-kDa chain has two halves with the same fold but no sequence similarity. The functional form is a dimer, whose subunits exchange part of their chains ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)).
+- **Drug binding:** one dimer binds two bleomycin molecules. In the proposed model, they are held in a crevice at the dimer interface ([PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/)).
+- **Temperature:** the wild-type gene gives resistance in *Thermus thermophilus* up to 65 °C; selected double mutants work at 77 °C ([PMID 15640151](https://pubmed.ncbi.nlm.nih.gov/15640151/)).
 
 ## Use
-Selectable marker conferring resistance to bleomycin-family antibiotics (bleomycin, phleomycin, Zeocin) in bacteria, yeast, and mammalian cells. An engineered thermostable variant extends its usable range to hyperthermophiles, illustrating its tractability as a marker scaffold ([PMID 15640151](https://pubmed.ncbi.nlm.nih.gov/15640151/)).
+A selectable marker for antibiotics of the bleomycin family, including Zeocin ([PMID 27564988](https://pubmed.ncbi.nlm.nih.gov/27564988/)). In CHO cells it is a dominant marker: it gave more resistant clones, and stronger resistance to phleomycin and bleomycin, than the *ble* gene of Tn5 ([PMID 2453083](https://pubmed.ncbi.nlm.nih.gov/2453083/)).
 
 ## References
-- [PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/) — Dumas et al. 1994, EMBO J. Crystal structure, VOC fold, arm-exchange dimer, drug sequestering.
-- [PMID 2450783](https://pubmed.ncbi.nlm.nih.gov/2450783/) — Gatignol et al. 1988, FEBS Lett. Resistance by drug binding/sequestration.
-- [PMID 15640151](https://pubmed.ncbi.nlm.nih.gov/15640151/) — Brouns et al. 2005, J Biol Chem. Engineered thermostable selectable marker.
+- [PMID 2450783](https://pubmed.ncbi.nlm.nih.gov/2450783/) — Gatignol et al. 1988, *FEBS Lett*. Resistance by a bleomycin-binding protein.
+- [PMID 2453083](https://pubmed.ncbi.nlm.nih.gov/2453083/) — Mulsant et al. 1988, *Somat Cell Mol Genet*. Phleomycin selection in CHO cells.
+- [PMID 7516875](https://pubmed.ncbi.nlm.nih.gov/7516875/) — Dumas et al. 1994, *EMBO J*. Crystal structure of the bleomycin resistance protein.
+- [PMID 15640151](https://pubmed.ncbi.nlm.nih.gov/15640151/) — Brouns et al. 2005, *J Biol Chem*. Thermostable variants for *Thermus*.
+- [PMID 27564988](https://pubmed.ncbi.nlm.nih.gov/27564988/) — Kasai & Harayama 2016, *PLoS One*. Marker-free *Chlamydomonas* strains.

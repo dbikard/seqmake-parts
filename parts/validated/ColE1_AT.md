@@ -1,24 +1,19 @@
-ColE1 (vector form): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the full 771 bp region, from the RNA II promoter -35 through the replication start and a DnaA box to the end of the lagging-strand primosome assembly site (pas). Carried in full by early cloning vectors such as pEX2 and by the human ORFeome pENTR223 entry clones.
+ColE1 (vector form): the 771 bp pBR322 origin [`ColE1`](ColE1.md) with two adjacent changes in RNA II, t393a and a394t.
 
 ## Origin
-The part is [`ColE1`](ColE1.md), the origin region of pBR322, with two adjacent changes, t393a and a394t in the part's numbering (A2730T and T2729A on pBR322's top strand). It is the cloning vector pEX2's origin (X03174) and occurs as early as X01803 (1985). About 1,200 GenBank deposits from some 365 submitters, 1985 to 2025, carry exactly this 771 bp, besides 12,678 human ORFeome pENTR223 entry clones from one submitter. It is rare in current vectors, which carry the canonical or the pUC form.
+The part is bases 3772-4542, minus strand, of the cloning vector pEX2 record ([X03174](https://www.ncbi.nlm.nih.gov/nuccore/X03174)); the 1985 *Drosophila* P-element vector [X01803](https://www.ncbi.nlm.nih.gov/nuccore/X01803) contains the same 771 bp. The two bases are those of the pBR322 sequence as first published in 1979 ([PMID 383387](https://pubmed.ncbi.nlm.nih.gov/383387/)). A 1984 paper gave evidence for a 2-bp revision of pBR322 in the RNA primer region ([PMID 6086259](https://pubmed.ncbi.nlm.nih.gov/6086259/)), and the current pBR322 record [J01749](https://www.ncbi.nlm.nih.gov/nuccore/J01749) notes that revision at bases 2729-2730, which are these two. A sequence record with this form may therefore repeat the 1979 sequence rather than show a real difference in the plasmid. For example, X01803 labels this region as pUC8, whose own record (L08959) has the revised bases.
 
 ## Properties
-- **Replication and copy number, as ColE1.** Copy number is set by the RNA I:RNA II antisense system. RNA II, the replication primer, runs on the top strand from its transcription start at 37 to the RNA-to-DNA transition at 589, where RNase H cleaves the longer transcript ([PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/)); the antisense RNA I runs on the bottom strand from 147 (5' end) to 41 and inhibits primer formation ([PMID 6165011](https://pubmed.ncbi.nlm.nih.gov/6165011/)). Both sets of ends are the ones the ColE1 deposit J01566 annotates, mapped by alignment. The RNA II promoter (-35 TTGAGA at 1-6, -10 CGTAAT at 22-27) and the convergent RNA I promoter are the same as in `ColE1` ([PMID 2434459](https://pubmed.ncbi.nlm.nih.gov/2434459/)).
-- **The two changes, 393-394:** inside RNA II, downstream of RNA I and its promoter. A form carried by so many deposits over four decades replicates normally, so the change is benign: meeting these two bases in a vector is expected.
-- **Replication start, 590-592:** DNA synthesis starts at one of three consecutive nucleotides (dA, dA, dC) at the end of a run of five A residues ([PMID 325558](https://pubmed.ncbi.nlm.nih.gov/325558/)).
-- **DnaA box, 676-684 (bottom strand), and pas (L strand), 708-771:** as in `ColE1`, where their roles in vitro and their dispensability for copy number in vivo are described ([PMID 6279609](https://pubmed.ncbi.nlm.nih.gov/6279609/), [PMID 1708087](https://pubmed.ncbi.nlm.nih.gov/1708087/)).
-
-## Boundaries
-The part is X03174 bases 3772-4542 on the minus strand (identical in X01803, 970-1740), the span of pBR322 2352-3122: from the RNA II promoter -35 to the far end of the lagging-strand primosome assembly site, as `ColE1`. Its first 589 bp, to the base before the replication start, are [`ColE1 (vector form, 589 bp)`](ColE1_AT_589.md). Vector-form copies cut short past the replication start are about half as frequent as whole ones and end at varied positions.
+- **The two changes (393-394)** lie inside RNA II, outside the region that overlaps RNA I (41-147).
+- **All other bases are those of `ColE1`**, with the same elements at the same positions: RNA II (37-589), the primer that RNase H cleaves at the origin ([PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/)); RNA I (41-147, bottom strand), which inhibits primer formation ([PMID 6165011](https://pubmed.ncbi.nlm.nih.gov/6165011/)); the replication start at 590-592 ([PMID 325558](https://pubmed.ncbi.nlm.nih.gov/325558/)); a DnaA box (676-684); and the pas (708-771) ([PMID 6279609](https://pubmed.ncbi.nlm.nih.gov/6279609/)). These studies used ColE1 or pBR322, not this form.
 
 ## Use
-Propagation in *E. coli*, interchangeably with `ColE1`. It is a part of its own so the two-base difference is named and expected rather than flagged.
+Use it to recognise the two bases in a vector's sequence. If they matter, sequence the plasmid. The first 589 bp are the part [`ColE1 (vector form, 589 bp)`](ColE1_AT_589.md).
 
 ## References
-- [PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/) — Itoh & Tomizawa 1980, RNA primer formation by RNase H (RNA II mechanism).
-- [PMID 325558](https://pubmed.ncbi.nlm.nih.gov/325558/) — Tomizawa et al. 1977, the replication start site (dA, dA or dC after a run of five A residues).
-- [PMID 6165011](https://pubmed.ncbi.nlm.nih.gov/6165011/) — Tomizawa et al. 1981, RNA I antisense inhibition of primer formation.
-- [PMID 2434459](https://pubmed.ncbi.nlm.nih.gov/2434459/) — Lin-Chao & Bremer 1987, relative activities of the RNA I and RNA II promoters.
-- [PMID 6279609](https://pubmed.ncbi.nlm.nih.gov/6279609/) — Marians et al. 1982, the maximal limits of the pBR322 factor Y effector sites.
-- [PMID 1708087](https://pubmed.ncbi.nlm.nih.gov/1708087/) — Chiang et al. 1991, deleting the DnaA site and pas does not change pBR322 copy number in vivo.
+- [PMID 383387](https://pubmed.ncbi.nlm.nih.gov/383387/) — Sutcliffe 1979, the first complete pBR322 sequence.
+- [PMID 6086259](https://pubmed.ncbi.nlm.nih.gov/6086259/) — Heusterspreute & Davison 1984, evidence for a 2-bp revision of the pBR322 sequence.
+- [PMID 6156450](https://pubmed.ncbi.nlm.nih.gov/6156450/) — Itoh & Tomizawa 1980, RNase H forms the RNA primer.
+- [PMID 325558](https://pubmed.ncbi.nlm.nih.gov/325558/) — Tomizawa et al. 1977, the replication start site.
+- [PMID 6165011](https://pubmed.ncbi.nlm.nih.gov/6165011/) — Tomizawa et al. 1981, RNA I inhibits primer formation.
+- [PMID 6279609](https://pubmed.ncbi.nlm.nih.gov/6279609/) — Marians et al. 1982, limits of the factor Y effector sites.

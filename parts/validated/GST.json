@@ -3,7 +3,7 @@
   "slug": "GST",
   "locus": "GST",
   "id": "GST",
-  "description": "GST affinity/solubility tag — 218 aa Schistosoma japonicum Sj26 glutathione S-transferase, the canonical pGEX-family fusion partner for one-step glutathione-resin purification",
+  "description": "GST affinity tag — 218 aa Schistosoma japonicum Sj26 glutathione S-transferase, the canonical pGEX-family fusion partner for one-step glutathione-resin purification",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -38,6 +38,20 @@
       "journal": "Methods in Molecular Biology (2011)",
       "pubmed_id": "20978970",
       "comment": "doi:10.1007/978-1-60761-913-0_14"
+    },
+    {
+      "authors": "Ohana RF, Encell LP, Zhao K, Simpson D, Slater MR, Urh M, Wood KV",
+      "title": "HaloTag7: a genetically engineered tag that enhances bacterial expression of soluble proteins and improves protein purification.",
+      "journal": "Protein Expr Purif. 2009;68(1):110-20",
+      "pubmed_id": "19464373",
+      "comment": "doi:10.1016/j.pep.2009.05.010"
+    },
+    {
+      "authors": "Niedziela-Majka A, Rymarczyk G, Kochman M, Ozyhar A",
+      "title": "GST-Induced dimerization of DNA-binding domains alters characteristics of their interaction with DNA.",
+      "journal": "Protein Expr Purif. 1998;14(2):208-20",
+      "pubmed_id": "9790883",
+      "comment": "doi:10.1006/prep.1998.0932"
     }
   ],
   "features": [
@@ -58,7 +72,7 @@
           "pGEX GST"
         ],
         "note": [
-          "Schistosoma japonicum 26 kDa glutathione S-transferase (Sj26GST); UniProt P08515, 218 aa; affinity handle (binds glutathione-agarose, eluted with reduced glutathione) and solubility/chaperone partner in N-terminal fusions; obligate non-covalent homodimer (can force dimerization of the fused partner)"
+          "Schistosoma japonicum 26 kDa glutathione S-transferase (Sj26GST); UniProt P08515, 218 aa; affinity tag for N-terminal fusions (binds immobilised glutathione, eluted with reduced glutathione); forms a homodimer, which can make the fused protein oligomerize"
         ],
         "citation": [
           "[1]",
@@ -119,104 +133,6 @@
       "source_read": "abstract"
     },
     {
-      "id": "solubility_partner",
-      "type": "solubility",
-      "label": "Acts as a solubility/chaperone partner to promote soluble expression of fused proteins",
-      "value": {
-        "function": "solubility_enhancement",
-        "mechanism": "chaperone-like folding assistance"
-      },
-      "source": {
-        "pmid": "20978970",
-        "doi": "10.1007/978-1-60761-913-0_14",
-        "quote": "GST as a chaperone/solubility partner, non-denaturing purification on glutathione resin",
-        "quote_source": "catalog-doc",
-        "section": "introduction"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "whether the tag helps solubility",
-      "last_checked": "2026-12-22",
-      "superseded_by": "solubility_partner__v2",
-      "comment": "superseded by solubility_partner__v2: The source is a methods chapter; it gives no comparison with other tags.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Functional in Escherichia coli (primary host) and Saccharomyces cerevisiae / Schizosaccharomyces pombe",
-      "value": {
-        "hosts": [
-          "Escherichia coli",
-          "Saccharomyces cerevisiae",
-          "Schizosaccharomyces pombe"
-        ],
-        "primary_host": "Escherichia coli"
-      },
-      "source": {
-        "pmid": "11036647",
-        "doi": "10.1016/s0076-6879(00)26059-x",
-        "quote": "expression in E. coli and yeast (S. cerevisiae, S. pombe)",
-        "quote_source": "catalog-doc",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "E. coli use is generic",
-      "last_checked": "2026-12-22",
-      "comment": "No abstract exists and the chapter is paywalled; the title names no host.",
-      "source_read": "none"
-    },
-    {
-      "id": "oligomeric_state",
-      "type": "biophysics",
-      "label": "Forms a non-covalent homodimer in solution; two-state thermal unfolding with deltaG ~26 kcal/mol",
-      "value": {
-        "oligomeric_state": "homodimer",
-        "unfolding_model": "two-state",
-        "deltaG_kcal_mol": 26,
-        "measurement": "calorimetry"
-      },
-      "source": {
-        "pmid": "9041642",
-        "doi": "10.1002/pro.5560060216",
-        "quote": "pGEX-2T-expressed Sj26GST as a homodimer with two-state unfolding; quantifies thermodynamic stability (deltaG ~26 kcal/mol)",
-        "quote_source": "catalog-doc",
-        "section": "abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "dimerisation affects fusions",
-      "last_checked": "2026-12-22",
-      "superseded_by": "oligomeric_state__v2",
-      "comment": "superseded by oligomeric_state__v2: Measurement field is wrong; the label is right.",
-      "source_read": "abstract"
-    },
-    {
       "id": "protease_removal",
       "type": "tag_removal",
       "label": "Tag removed by thrombin or factor Xa cleavage at linker sites engineered into pGEX vectors",
@@ -274,7 +190,7 @@
       "confidence": "medium",
       "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": "oligomeric_state",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "dimerisation affects fusions",
       "last_checked": "2026-12-22",
@@ -304,7 +220,7 @@
       "confidence": "medium",
       "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": "solubility_partner",
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "whether the tag helps solubility",
       "last_checked": "2026-12-22",

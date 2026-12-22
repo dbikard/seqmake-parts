@@ -24,6 +24,8 @@
   const range = (o) => `${num(o.start)}–${num(o.end)}`;
   const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : (many || one + "s")}`;
   const list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  const suggest = (label, about) => `<button type="button" class="sugbtn" ${Object.entries(about).filter(([, v]) => v)
+    .map(([k, v]) => `data-${k}="${esc(v)}"`).join(" ")}>${label}</button>`;
   const partUrl = (slug) => `../parts/${encodeURIComponent(slug)}/`;
 
   function say(text, err) { status.textContent = text; status.classList.toggle("err", !!err); }
@@ -158,7 +160,8 @@
     const li = (f, i) => `<li class="${f.tone}${f.minor ? " minor" : ""}" data-i="${i}">`
       + (f.tone === "check" ? '<div class="tag">Worth checking</div>' : "")
       + `<h4>${esc(f.title)}</h4><p>${esc(f.text)}</p>`
-      + `<div class="where">${range(f)}${f.slug ? ` · ${link(f.slug, "about this part")}` : ""}</div></li>`;
+      + `<div class="where">${range(f)}${f.slug ? ` · ${link(f.slug, "about this part")} · `
+        + suggest("Not right?", { suggest: "finding", part: f.slug, field: "result on the annotation page", private: `${f.title}. ${f.text}` }) : ""}</div></li>`;
     const ordered = [...main, ...minor];
     const btn = $("moref");
     btn.hidden = !minor.length;
@@ -180,7 +183,8 @@
       + `<h4>${esc(s.hook)}</h4><p>${esc(s.text)}</p><div class="src">`
       + (s.original ? `Original paper: ${esc(s.original.citation)}. ` : "")
       + "Sources: " + s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(", ")
-      + "</div></article>";
+      + "</div>" + suggest("Suggest an improvement", { suggest: "text", part: s.slug, field: "story",
+        file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }) + "</article>";
     $("morest").hidden = all.length <= 4;
     toggle($("morest"), `Show all ${all.length} stories`, "Show fewer", (open) => {
       $("stories").innerHTML = all.slice(0, open ? undefined : 4).map(art).join("");
@@ -216,7 +220,8 @@
         + `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
         + Object.entries({ CMD: "Put", PROGRAM: prot ? "blastp" : "blastn", DATABASE: prot ? "nr" : "nt",
                            QUERY: prot ? g.protein : g.seq }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
-        + `<button class="ghostbtn" title="Sends ${prot ? "this protein sequence" : "these " + num(g.length) + " bases"} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${prot ? "protein" : "stretch"})</button></form></div>`;
+        + `<button class="ghostbtn" title="Sends ${prot ? "this protein sequence" : "these " + num(g.length) + " bases"} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${prot ? "protein" : "stretch"})</button></form>`
+        + suggest("Know what this is? Add it to the catalog", { suggest: "missing", private: g.seq }) + "</div>";
     }).join("");
     $("gaps").onmouseover = (e) => { const x = e.target.closest(".gap"); if (x) mark(all[+x.dataset.i]); };
     $("gaps").onmouseleave = () => mark(null);

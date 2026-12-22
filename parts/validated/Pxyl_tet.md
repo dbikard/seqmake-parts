@@ -1,19 +1,18 @@
-Pxyl/tet: the TetR-repressible, anhydrotetracycline (aTc)-inducible promoter of the *Staphylococcus aureus* pRAB expression vectors (Helle et al. 2011) — a consensus -35/-10 promoter carrying two *tet* operators, the Tn10 operator O1 in the spacer and the pRAB operator tetO (pRAB) downstream of the +1, so TetR represses transcription until aTc relieves it.
+Pxyl/tet is the TetR-repressed, anhydrotetracycline (ATc)-inducible promoter of the *Staphylococcus aureus* vector pRAB11, with two *tet* operators.
 
 ## Origin
-Pxyl/tet is the inducible promoter of the *S. aureus* pRAB shuttle-vector series (Helle et al. 2011, [PMID 21921101](https://pubmed.ncbi.nlm.nih.gov/21921101/)); the sequence of record is **pRAB11** (GenBank [JN635500.1](https://www.ncbi.nlm.nih.gov/nuccore/JN635500.1)). It pairs a consensus -35 (TTGACA) / -10 (TATAAT) core with two Tn10 *tet* operators (originally sequenced by Hillen & Schollmeier 1983, [PMID 6298728](https://pubmed.ncbi.nlm.nih.gov/6298728/)), so the bound TetR homodimer occludes RNA polymerase until anhydrotetracycline relieves repression.
+Pxyl/tet was first built for *Bacillus subtilis*, by placing a *tet* operator between the -35 and -10 boxes of the strong *B. subtilis* xyl promoter; a second version has another operator downstream ([PMID 1369298](https://pubmed.ncbi.nlm.nih.gov/1369298/)). The *S. aureus* plasmid pRAB11 was made from pRMC2 by adding a second *tet* operator within Pxyl/tet ([PMID 21921101](https://pubmed.ncbi.nlm.nih.gov/21921101/)). This part is the 58-bp segment of pRAB11 (GenBank [JN635500.1](https://www.ncbi.nlm.nih.gov/nuccore/JN635500.1)) from the -35 box to the end of the second operator.
 
 ## Properties
-- **Length:** 58 bp, all features on the + strand.
-- **Promoter:** -35 = TTGACA [0,6) (perfect consensus); -10 = TATAAT [23,29) (perfect consensus); 17-bp -35/-10 spacer; inferred +1 = A at [36,37), ~7 nt 3′ of the -10.
-- **Operators:** two 19-bp *tet* operators sharing the core dyad CTCTATCATTGATAGAG — **tetO1** [5,24), the Tn10 operator O1 (catalog part `tetO1`, ACTCTATCATTGATAGAGT), filling the spacer, and **tetO (pRAB)** [39,58) downstream of the +1, the pRAB operator (catalog part `tetO (pRAB)`, TCTCTATCATTGATAGAGT, one base from O1). Both are bound by the TetR homodimer; the tandem-operator arrangement and differential regulation were established by Meier et al. 1988 ([PMID 2835235](https://pubmed.ncbi.nlm.nih.gov/2835235/)) and operator base requirements by Wissmann et al. 1986 ([PMID 3086838](https://pubmed.ncbi.nlm.nih.gov/3086838/)); see also the Bertram et al. 2022 review ([PMID 34713957](https://pubmed.ncbi.nlm.nih.gov/34713957/)).
+- The -35 box is TTGACA (bases 1-6) and the -10 box is TATAAT (bases 24-29), with a 17-bp spacer. Both match the consensus.
+- The first operator (bases 6-24, ACTCTATCATTGATAGAGT) has the sequence of the Tn10 operator O1. It fills the spacer and overlaps each box by one base.
+- The second operator (bases 40-58, TCTCTATCATTGATAGAGT) lies downstream of the -10 box and differs from the first at one base.
+- In *B. subtilis*, the version with one operator was about 100-fold inducible but had some basal expression. A second, downstream operator removed detectable basal expression and reduced inducibility ([PMID 1369298](https://pubmed.ncbi.nlm.nih.gov/1369298/)).
 
 ## Use
-A repressible/inducible promoter for tunable expression in *S. aureus* and other bacteria: TetR keeps it OFF, anhydrotetracycline (aTc) induces it. The two-operator arrangement gives tight OFF-state repression, well suited to driving toxic or dosage-sensitive payloads. Pair it with a *tetR* cassette (as in pRAB11).
+In *S. aureus*, pRAB11 gave pronounced repression without ATc and high induction with it, shown with nuc1, lacZ and gfp ([PMID 21921101](https://pubmed.ncbi.nlm.nih.gov/21921101/)). The *tet* control module of pRAB11 has also been integrated into the chromosome of *Streptococcus pneumoniae* ([PMID 34713957](https://pubmed.ncbi.nlm.nih.gov/34713957/)). The promoter is repressed only in the presence of TetR, which pRAB11 encodes and this part does not.
 
 ## References
-- [PMID 21921101](https://pubmed.ncbi.nlm.nih.gov/21921101/) — Helle et al. 2011, the *S. aureus* pRAB Pxyl/tet vectors (sequence source; pRAB11 = GenBank JN635500.1).
-- [PMID 6298728](https://pubmed.ncbi.nlm.nih.gov/6298728/) — Hillen & Schollmeier 1983, Tn10 *tet* gene/operator sequence.
-- [PMID 2835235](https://pubmed.ncbi.nlm.nih.gov/2835235/) — Meier et al. 1988, tandem tetO1/O2 differential regulation.
-- [PMID 3086838](https://pubmed.ncbi.nlm.nih.gov/3086838/) — Wissmann et al. 1986, *tet* operator mutations and TetR recognition.
-- [PMID 34713957](https://pubmed.ncbi.nlm.nih.gov/34713957/) — Bertram et al. 2022, review of *tet* regulation (tetO1/O2 dyad, TetR homodimer).
+- Geissendörfer M, Hillen W. Regulated expression of heterologous genes in Bacillus subtilis using the Tn10 encoded tet regulatory elements. *Appl Microbiol Biotechnol.* 1990;33(6):657-663. [PMID 1369298](https://pubmed.ncbi.nlm.nih.gov/1369298/) · [doi:10.1007/BF00604933](https://doi.org/10.1007/BF00604933)
+- Helle L, et al. Vectors for improved Tet repressor-dependent gradual gene induction or silencing in Staphylococcus aureus. *Microbiology.* 2011;157(Pt 12):3314-3323. [PMID 21921101](https://pubmed.ncbi.nlm.nih.gov/21921101/) · [doi:10.1099/mic.0.052548-0](https://doi.org/10.1099/mic.0.052548-0)
+- Bertram R, Neumann B, Schuster CF. Status quo of tet regulation in bacteria. *Microb Biotechnol.* 2022;15(4):1101-1119. [PMID 34713957](https://pubmed.ncbi.nlm.nih.gov/34713957/) · [doi:10.1111/1751-7915.13926](https://doi.org/10.1111/1751-7915.13926)

@@ -338,6 +338,30 @@ h1.title em{font-style:italic;font-weight:500;color:var(--madder)}
 .dlbtn.primary{background:var(--madder);border-color:var(--madder);color:#fff}
 .dlbtn.primary:hover{background:var(--madder-deep);color:#fff}
 
+/* ---- suggest an improvement (suggest.js) ---- */
+.sugbtn{appearance:none;background:none;border:0;padding:4px 0;font:inherit;font-size:13px;color:var(--ink-soft);
+  text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer}
+.sugbtn:hover{color:var(--madder);text-decoration-color:currentColor}
+.dlbtns .sugbtn,.cact .sugbtn{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink)}
+.sugg{width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);color:var(--ink);padding:22px 24px;font-family:var(--font-ui)}
+.cways{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px}
+.cways article{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px 22px;display:flex;flex-direction:column}
+.cways h3{font-family:var(--font-display);font-size:21px;margin:0 0 8px}.cways p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+.cways .cact{margin-top:auto;padding-top:16px}.cfine{margin-top:26px;font-size:13.5px;line-height:1.6;color:var(--ink-soft);max-width:80ch}
+.cfine a,.cways p>a:not(.dlbtn){color:var(--madder)}
+.sugg::backdrop{background:rgba(20,16,10,.45)}
+.sugg h2{font-family:var(--font-display);font-size:24px;margin:0}.sg-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.sg-x{appearance:none;background:none;border:0;font-size:26px;line-height:1;color:var(--ink-soft);cursor:pointer;padding:2px 8px}
+.sugg blockquote{margin:14px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--line);color:var(--ink-soft);font-size:14px;line-height:1.5;max-height:9em;overflow:auto}
+.sugg label{display:block;margin-top:14px;font-size:14px;font-weight:600}.sugg small{display:block;font-weight:400;color:var(--ink-soft);font-size:13px}
+.sugg [hidden]{display:none}
+.sugg input:not([type=checkbox]),.sugg textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:9px 11px;font:inherit;font-weight:400;
+  font-size:15px;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:8px}
+.sugg .sg-chk{font-weight:400}.sugg pre{white-space:pre-wrap;word-break:break-all;max-height:8em;overflow:auto;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px}
+.cact .dlbtn{background:none;cursor:pointer;color:inherit;display:inline-block}
+.sg-act{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.sg-act .dlbtn{cursor:pointer;background:none;color:inherit}.sg-act .dlbtn.primary{background:var(--madder);color:#fff}
+.sg-note{font-size:13px;line-height:1.5;color:var(--ink-soft);min-height:1.5em;margin:12px 0 0}
 /* ============================================================= CONTRIBUTE */
 .contribute{border-top:1px solid var(--line);background:
   linear-gradient(180deg,color-mix(in srgb,var(--madder) 4%,var(--bg)),var(--bg));
@@ -616,98 +640,40 @@ html:not([data-theme="dark"]) .partview{background:var(--card)}
 <!-- ============ CONTRIBUTE ============ -->
 <section class="contribute" id="contribute">
   <div class="cinner">
-    <p class="eyebrow">Contribute a part</p>
-    <h2>Add a part with <em>your AI agent</em> — or by hand.</h2>
-    <p class="csub">The catalog is plain files + a documented SOP + Python validation gates, so you can
-      contribute with <b>any coding agent — or by hand</b>. The job is the same either way:
-      <b>source the sequence from a cited deposit</b> (never from memory), annotate sub-features with
-      Sequence Ontology, and add functional claims — each with its source, confidence and usefulness,
-      to be checked against the cited paper by a second agent. Every pull request runs the <b>same
-      validation gates</b>, whoever (or whatever) authored it, and it's <b>proposal-only</b> — nothing
-      lands until it's reviewed.</p>
-    <p class="csub">Spotted a mistake but no time for a pull request? Every part page has a
-      <b>Report a problem</b> button, or
-      <a href="https://github.com/dbikard/seqmake-parts/issues/new/choose">open an issue</a>.</p>
+    <p class="eyebrow">Contribute</p>
+    <h2>See something wrong? <em>One sentence</em> is enough.</h2>
+    <p class="csub">You know your plasmids better than we do. Tell us what is wrong, unclear or missing, with a paper
+      or an accession if you have one. Every change is checked against its source before it is merged.</p>
 
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <h3>Fork the catalog &amp; open it</h3>
-        <p>You don't need write access — you work from <b>your own fork</b>. The GitHub&nbsp;CLI forks,
-          clones, and wires up <code>upstream</code> in one line; then open it in <b>your coding agent</b>
-          (Claude&nbsp;Code, Codex, Cursor, Antigravity, …) or your editor. (Repo developers can
-          <code>git clone</code> directly.)</p>
-        <div class="code"><span class="prompt">$</span><span class="cmd">gh repo fork dbikard/seqmake-parts --clone &amp;&amp; cd seqmake-parts</span><button class="copy" data-copy="gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts">Copy</button></div>
-        <p class="prereq">One-time setup: a GitHub account, <code>gh auth login</code>, and a coding agent (or just your editor).</p>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <h3>Add the part — then open a PR</h3>
-        <p><b>Claude&nbsp;Code</b> has a turnkey path: one command sources, researches, verifies, runs
-          every gate, and opens the PR. <b>Any other agent</b> follows the same SOP in
-          <code>AGENTS.md</code> → <code>AUTHORING.md</code> and runs the gates
-          (<code>python&nbsp;tools/validate_parts.py</code>…) before opening the PR — CI enforces the
-          identical bar. Either way it's <b>proposal-only</b>.</p>
-        <div class="code"><span class="prompt">/</span><span class="cmd">add-part GFPmut3</span><span class="cmt">— Claude&nbsp;Code</span><button class="copy" data-copy="/add-part GFPmut3">Copy</button></div>
-        <div class="code" style="margin-top:9px"><span class="prompt">→</span><span class="cmd">sourced · verified · gates green · PR → dbikard/seqmake-parts</span></div>
-      </div>
+    <div class="cways">
+      <article>
+        <h3>Fix something</h3>
+        <p>Every part page, and every result on the <a href="annotate/">annotation page</a>, has a
+          <b>Suggest an improvement</b> button next to the text. Say what it should say; GitHub opens with the
+          rest filled in.</p>
+        <p class="cact"><a class="dlbtn" href="#catalog">Find a part</a></p>
+      </article>
+      <article>
+        <h3>Add a missing part</h3>
+        <p>A name and where its sequence comes from will do: a GenBank or UniProt accession, or the paper
+          that describes it.</p>
+        <p class="cact"><button type="button" class="dlbtn" data-suggest="missing">Add a missing part</button></p>
+      </article>
+      <article>
+        <h3>Let your AI agent do it</h3>
+        <p>In the same form, <b>Copy for your AI agent</b> gives Claude Code, Codex, Cursor or any coding agent what
+          it needs to check the source, make the change and run the checks. It shows you the result
+          before anything is sent.</p>
+        <p class="cact"><a class="dlbtn" href="https://github.com/dbikard/seqmake-parts/blob/main/FIXING.md">Read the one-page guide</a></p>
+      </article>
     </div>
 
-    <div class="cgrid">
-      <div class="cpanel">
-        <h4>What counts as proper input</h4>
-        <p class="cintro">Describe it in plain words — with Claude&nbsp;Code's <code>/add-part</code> below, or to any agent. No special format.</p>
-        <div class="inputrow">
-          <div class="lbl">Just the <b>part name</b> — the engine finds the canonical source:</div>
-          <div class="code"><span class="prompt">/</span><span class="cmd">add-part T7lac</span><button class="copy" data-copy="/add-part T7lac">Copy</button></div>
-        </div>
-        <div class="inputrow">
-          <div class="lbl">Name + its <b>source or paper</b> — an accession, PMID or DOI, however you'd say it (most robust):</div>
-          <div class="code"><span class="prompt">/</span><span class="cmd">add-part aadA, from UniProt P0AG05 (see PMID 26527143)</span><button class="copy" data-copy="/add-part aadA, from UniProt P0AG05 (see PMID 26527143)">Copy</button></div>
-        </div>
-        <div class="inputrow">
-          <div class="lbl">A whole <b>related family</b> at once — researched once, grouped together:</div>
-          <div class="code"><span class="prompt">/</span><span class="cmd">add-part the Anderson promoters J23100, J23101, J23102</span><button class="copy" data-copy="/add-part the Anderson promoters J23100, J23101, J23102">Copy</button></div>
-        </div>
-        <p class="tip"><b>Helpful, never required —</b> more provenance means a better, less-provisional
-          result. If the defining paper is <b>paywalled</b>, drop the PDF in <code>sourcing/incoming/</code>
-          and re-run: the agent verifies and cites boundaries from it, and the PDF stays local
-          (it's gitignored — never committed; only the citation lands).</p>
-      </div>
-      <div class="cpanel">
-        <h4>What the agent does for you</h4>
-        <ul class="does">
-          <li><b>Sources the sequence</b> by independent re-fetch + byte/alignment compare against the deposited record — flags any divergence, never trusts memory.</li>
-          <li><b>Types every feature</b> with Sequence Ontology and locates sub-features (−35/−10, operator, RBS, domains) on the real sequence, then adversarially verifies the coordinates.</li>
-          <li><b>Drafts literature-cited functional claims</b>, scored for confidence and usefulness, ready for a second agent to check against the cited source.</li>
-          <li><b>Runs every gate</b> — schema, GenBank/catalog/RDF rebuild, SHACL, content guard, tests — then pushes to your fork and opens the PR to the catalog only when they are green.</li>
-        </ul>
-        <div class="pipeline" style="margin-top:18px">
-          <span class="stage s1"><span class="pip"></span>AI-authored, sourced</span>
-          <span class="arrow">→</span>
-          <span class="stage s2"><span class="pip"></span>cross-checked vs. source</span>
-          <span class="arrow">→</span>
-          <span class="stage s3"><span class="pip"></span>confidence + usefulness</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="cnote">
-      <span class="pip">Trust</span>
-      <span>Every claim carries its source, confidence and usefulness, and shows whether it has been
-        <b>checked against the cited paper</b>. Prefer to author by hand?
-        <code style="font-family:var(--font-mono);font-size:12px">tools/new_part.py</code> scaffolds
-        a schema-valid skeleton, and the same gates apply. Everything is <b>CC&nbsp;BY&nbsp;4.0</b>;
-        contribute only sequences you may share.</span>
-    </div>
-
-    <div class="clinks">
-      <span class="lead">Read the rules</span>
-      <a class="clink" href="https://github.com/dbikard/seqmake-parts/blob/main/AGENTS.md">AGENTS.md — any agent</a>
-      <a class="clink" href="https://github.com/dbikard/seqmake-parts/blob/main/CONTRIBUTING.md">CONTRIBUTING.md →</a>
-      <a class="clink" href="https://github.com/dbikard/seqmake-parts/blob/main/AUTHORING.md">AUTHORING.md — the SOP</a>
-      <a class="clink" href="https://github.com/dbikard/seqmake-parts/blob/main/schema/part.schema.json">part.schema.json</a>
-    </div>
+    <p class="cfine">Suggestions are GitHub issues, so they are public and need a free account; without one, copy the text and
+      pass it on. Leave out sequences you cannot share. The catalog is
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>, and so is what you add to it.
+      Working on many parts? See <a href="https://github.com/dbikard/seqmake-parts/blob/main/AUTHORING.md">the full rules</a>
+      and <a href="https://github.com/dbikard/seqmake-parts/blob/main/CONTRIBUTING.md">how the repository works</a>;
+      in Claude&nbsp;Code, <code>/add-part T7lac</code> runs the whole procedure.</p>
   </div>
 </section>
 

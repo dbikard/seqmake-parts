@@ -1,4 +1,7 @@
-# Contributing a part
+# Contributing
+
+**One correction, or one missing part?** Start with [`FIXING.md`](FIXING.md): one page, by hand or
+with your AI agent. This page is for people who add or maintain many parts.
 
 Thank you for helping grow the catalog! The canonical record of each part is a
 schema-validated `parts/<status>/<slug>.json`; the `.gb` is *generated* from it

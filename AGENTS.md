@@ -5,6 +5,9 @@ per part), a documented SOP, and Python validation gates — so **any** coding a
 Codex, Cursor, Antigravity, Aider, …) or a human can contribute. CI runs the same gates on every PR,
 whoever authored it. Nothing here requires Claude.
 
+**Correcting one statement, or adding one part? [`FIXING.md`](FIXING.md) is all you need.** The rest of
+this page is for larger work.
+
 ## The contract (what makes a contribution valid)
 
 A part's authored source of truth is `parts/<status>/<slug>.json` (validated by
@@ -52,6 +55,7 @@ pytest tests/ -q
 
 - `tools/new_part.py` — scaffold a schema-valid skeleton to author by hand; `--from ACC:start..end[:-]` takes the bases from the deposit and records the span, `--pmid` adds PubMed-built references.
 - `tools/source_finder.py` — independent re-fetch + compare to source-verify a sequence.
+- `tools/verify_references.py` — compare every reference with PubMed or Crossref (title, authors, year); `--write` corrects.
 - `tools/verify_sources.py` — re-fetch each sourced part's cited records and check they contain it.
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
 - `tools/papers.py` — local full-text paper store (`add`/`resolve`/`render`/`coverage`/`request`) for

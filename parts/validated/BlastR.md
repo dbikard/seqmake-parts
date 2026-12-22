@@ -1,16 +1,25 @@
-BSD (blasticidin-S deaminase) is a 130-aa, zinc-dependent cytidine-deaminase-family enzyme from *Aspergillus terreus* that confers resistance to the antibiotic blasticidin S and is widely used as a dominant selectable marker.
+BSD, the 130-residue blasticidin S deaminase of the mould *Aspergillus terreus*. It inactivates the antibiotic blasticidin S and is used as a selectable marker.
 
 ## Origin
-Cloned from *Aspergillus terreus* cDNA by Kimura et al. 1994 ([PMID 8159161](https://pubmed.ncbi.nlm.nih.gov/8159161/)), who introduced BSD as a selectable marker for *Schizosaccharomyces pombe* and *Pyricularia oryzae*. Canonical entry: UniProt P0C2P0 (BSD_ASPTE), 130 aa.
+
+Kimura et al. isolated a BSD cDNA in 1994 by transforming *E. coli* with an *A. terreus* cDNA library and selecting for growth on blasticidin S ([PMID 8159161](https://pubmed.ncbi.nlm.nih.gov/8159161/)). The part is UniProt [P0C2P0](https://www.uniprot.org/uniprotkb/P0C2P0/).
 
 ## Properties
-A single-domain enzyme of the cytidine/deoxycytidylate deaminase family (Pfam PF00383). It detoxifies blasticidin S by hydrolytically deaminating the cytosinine moiety to a non-toxic deaminohydroxy product. Catalysis uses a single catalytic zinc coordinated by three cysteines (Cys54, Cys88, Cys91) plus a water molecule, with Glu56 acting as the active-site proton donor; mutation of Glu56 or Cys91 abolishes activity ([PMID 10833262](https://pubmed.ncbi.nlm.nih.gov/10833262/), [PMID 17959604](https://pubmed.ncbi.nlm.nih.gov/17959604/)). The C54-A-E56 and PCGRC (PCxxC) motifs form the catalytic core. Substrate is held in an active-site pocket (Ser28, Arg82, Tyr126, Trp128), and a flexible C-terminal region (Tyr126-Gly130) governs substrate access ([PMID 11779186](https://pubmed.ncbi.nlm.nih.gov/11779186/)). The enzyme is a homotetramer whose active sites are completed across subunits.
+
+- **Reaction:** BSD converts blasticidin S to a non-toxic deamino-hydroxy derivative ([PMID 7948022](https://pubmed.ncbi.nlm.nih.gov/7948022/)).
+- **Zinc:** it belongs to the cytidine deaminase family and binds one zinc per subunit, through three cysteines and a water molecule ([PMID 17959604](https://pubmed.ncbi.nlm.nih.gov/17959604/)). UniProt gives the cysteines as Cys54, Cys88 and Cys91.
+- **Active site:** the Glu56 and Cys91 mutants tested had no detectable activity ([PMID 10833262](https://pubmed.ncbi.nlm.nih.gov/10833262/)).
+- **Assembly:** the enzyme is a tetramer that resists denaturation by SDS: unheated, it runs as a single 36 kDa band, against 13 kDa when fully denatured ([PMID 10833262](https://pubmed.ncbi.nlm.nih.gov/10833262/)).
+- **C-terminus:** deleting up to five C-terminal residues left the structure intact but strongly reduced kcat/Km, so the C-terminus matters for activity ([PMID 11779186](https://pubmed.ncbi.nlm.nih.gov/11779186/)).
 
 ## Use
-Dominant selectable marker conferring blasticidin S resistance across bacteria, yeast, fungi, and mammalian cells. As a CDS part it is protein-canonical (UniProt:P0C2P0); express from an appropriate promoter/RBS for the host.
+
+Selection with blasticidin S. It has been shown in *E. coli*, the fission yeast *Schizosaccharomyces pombe* and the rice blast fungus *Pyricularia oryzae* ([PMID 8159161](https://pubmed.ncbi.nlm.nih.gov/8159161/)), and in mouse FM3A cells, where the transfection frequency was comparable to that with *neo* and about 80 times that with *bsr*, the bacterial blasticidin S resistance gene ([PMID 7948022](https://pubmed.ncbi.nlm.nih.gov/7948022/)).
 
 ## References
-- [PMID 8159161](https://pubmed.ncbi.nlm.nih.gov/8159161/) — Cloning of the BSD gene; use as a selectable marker.
-- [PMID 10833262](https://pubmed.ncbi.nlm.nih.gov/10833262/) — Characterization; catalytic zinc, Glu56, Cys91.
-- [PMID 11779186](https://pubmed.ncbi.nlm.nih.gov/11779186/) — Flexible C-terminal region (Tyr126/Trp128/Gly130) and substrate access.
-- [PMID 17959604](https://pubmed.ncbi.nlm.nih.gov/17959604/) — Crystal structures; three-cysteine zinc coordination and substrate pocket.
+
+- [PMID 8159161](https://pubmed.ncbi.nlm.nih.gov/8159161/) | [doi:10.1007/BF00391004](https://doi.org/10.1007/BF00391004) — Kimura et al., *Mol Gen Genet* 1994. Cloning of BSD.
+- [PMID 7948022](https://pubmed.ncbi.nlm.nih.gov/7948022/) | [doi:10.1016/0167-4781(94)90224-0](https://doi.org/10.1016/0167-4781(94)90224-0) — Kimura, Takatsuki & Yamaguchi, *Biochim Biophys Acta* 1994. BSD in mammalian cells.
+- [PMID 10833262](https://pubmed.ncbi.nlm.nih.gov/10833262/) | [doi:10.1093/oxfordjournals.jbchem.a022711](https://doi.org/10.1093/oxfordjournals.jbchem.a022711) — Kimura et al., *J Biochem* 2000. Purified enzyme, zinc and mutants.
+- [PMID 11779186](https://pubmed.ncbi.nlm.nih.gov/11779186/) | [doi:10.1006/bbrc.2001.6184](https://doi.org/10.1006/bbrc.2001.6184) — Kimura et al., *Biochem Biophys Res Commun* 2002. C-terminal deletions.
+- [PMID 17959604](https://pubmed.ncbi.nlm.nih.gov/17959604/) | [doi:10.1074/jbc.M704476200](https://doi.org/10.1074/jbc.M704476200) — Kumasaka et al., *J Biol Chem* 2007. Crystal structures.

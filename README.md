@@ -20,16 +20,17 @@ annotated record with Sequence Ontology typing and located sub-features.
   supplement or a patent, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
-- **520 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 479 of them with the supporting passage quoted. A second agent
-  re-reads the cited source to cross-check a claim; 319 have been cross-checked so
-  far (243 confirmed, 76 flagged).
+- **508 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 470 of them with the supporting passage quoted. A second agent
+  re-reads the cited source to cross-check a claim; 273 have been cross-checked so
+  far (214 confirmed, 59 flagged).
 - **Parts that were wrong are retired, not deleted**: 29 retired parts keep a page
   at their permanent IRI saying why, and what replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
 
-**Found a problem, or a part we miss?** Use the *Report a problem* button on any part
-page, or [open an issue](https://github.com/dbikard/seqmake-parts/issues/new/choose).
+**Found a problem, or a part we miss?** Use the *Suggest an improvement* button on
+any part page, or [open an issue](https://github.com/dbikard/seqmake-parts/issues/new/choose).
+To make the change yourself, or have your AI agent make it: [`FIXING.md`](FIXING.md), one page.
 
 > [!WARNING]
 > **AI-generated, under active development.** The records were written by AI

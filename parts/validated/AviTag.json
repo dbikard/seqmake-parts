@@ -3,7 +3,7 @@
   "slug": "AviTag",
   "locus": "AviTag",
   "id": "AviTag",
-  "description": "AviTag — a 15-aa synthetic biotin acceptor peptide (GLNDIFEAQKIEWHE) that is site-specifically biotinylated on Lys11 (K10 in original numbering) by the biotin ligase BirA in vivo or in vitro.",
+  "description": "AviTag — a 15-aa synthetic biotin acceptor peptide (GLNDIFEAQKIEWHE) that is site-specifically biotinylated on its only lysine, Lys10, by the biotin ligase BirA in vivo or in vitro.",
   "molecule_type": "protein",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -40,9 +40,9 @@
       "comment": "doi:10.1073/pnas.0503125102"
     },
     {
-      "authors": "Howarth M, Liu W, Puthenveetil S, Zheng Y, Marshall LF, Schmidt MM, Wittrup KD, Bhatt MG, Bhatt DL, Bhatt JH, Ting AY",
-      "title": "A monovalent streptavidin with a single femtomolar biotin binding site",
-      "journal": "Nat Methods (2006)",
+      "authors": "Howarth M, Chinnapen DJ, Gerrow K, Dorrestein PC, Grandy MR, Kelleher NL, El-Husseini A, Ting AY",
+      "title": "A monovalent streptavidin with a single femtomolar biotin binding site.",
+      "journal": "Nat Methods. 2006;3(4):267-73",
       "pubmed_id": "16554831",
       "comment": "doi:10.1038/nmeth861"
     },
@@ -80,6 +80,13 @@
       "journal": "PLoS One. 2024;19(4):e0297122",
       "pubmed_id": "38662671",
       "comment": "doi:10.1371/journal.pone.0297122"
+    },
+    {
+      "authors": "Roux KJ, Kim DI, Raida M, Burke B",
+      "title": "A promiscuous biotin ligase fusion protein identifies proximal and interacting proteins in mammalian cells.",
+      "journal": "J Cell Biol. 2012;196(6):801-10",
+      "pubmed_id": "22412018",
+      "comment": "doi:10.1083/jcb.201112098"
     }
   ],
   "features": [
@@ -100,7 +107,7 @@
           "GLNDIFEAQKIEWHE"
         ],
         "note": [
-          "15-aa synthetic biotin acceptor peptide (GLNDIFEAQKIEWHE) optimized from a 13-residue BirA consensus identified by Schatz 1993 (PMID:7764094). Beckett et al. 1999 (PMID:10211839) defined the minimal 14-mer and confirmed the optimized 15-mer achieves kcat/Km comparable to the natural BCCP substrate; Lys11 (K10 in original Schatz numbering) is the biotinylation site. Biotinylation is catalyzed by Escherichia coli biotin ligase BirA."
+          "15-aa synthetic biotin acceptor peptide (GLNDIFEAQKIEWHE) optimized from a 13-residue BirA consensus identified by Schatz 1993 (PMID:7764094). Beckett et al. 1999 (PMID:10211839) defined a minimal 14-residue substrate with a kcat/Km similar to that of the natural BCCP substrate. Lys10, the only lysine, is the biotinylation site. Biotinylation is catalyzed by Escherichia coli biotin ligase BirA."
         ],
         "citation": [
           "[1]",
@@ -134,7 +141,7 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "AviTag is site-specifically biotinylated on Lys11 by BirA biotin ligase; the reaction is ATP-dependent and the product biotin-lysine (biotinyl-AMP intermediate) is covalently attached.",
+      "label": "BirA biotinylates the single lysine of AviTag (Lys10) in two steps: it makes biotinyl-5'-AMP from biotin and ATP, then transfers the biotin to the lysine side chain through an amide bond.",
       "value": {
         "enzyme": "BirA (biotin holoenzyme synthetase)",
         "biotinylated_residue": "Lys11 (K10 in original Schatz 1993 numbering)",
@@ -154,8 +161,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Specifies the enzymatic partner (BirA), the exact biotinylated residue (Lys11/K10), the reaction cofactor (ATP), and the intermediate species (biotin-AMP), plus specificity claim - all operationally actionable for choosing this tag and understanding how to apply it in vivo or in vitro.",
@@ -164,7 +171,7 @@
     {
       "id": "origin",
       "type": "origin",
-      "label": "AviTag is a fully synthetic 15-mer derived by combinatorial optimization from a 13-residue BirA consensus first identified by Schatz 1993 using peptide-library screening.",
+      "label": "AviTag is a synthetic 15-residue peptide, optimized for faster biotinylation from the 13-residue BirA consensus that Schatz found by peptide-library screening in 1993.",
       "value": {
         "parent": "13-aa BirA consensus peptide (Schatz 1993)",
         "design": "in vitro peptide library screening followed by kinetic optimization to 15-mer",
@@ -184,8 +191,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "Historical/bibliographic claim restating provenance. Does not discriminate AviTag from competitors, does not inform operational parameters (inducer, host, conditions, kinetics), and is generic to the part's identity. Useful primarily for citations rather than choice/operation.",
@@ -194,7 +201,7 @@
     {
       "id": "application",
       "type": "application",
-      "label": "AviTag enables site-specific single-biotin installation for streptavidin-based detection, affinity capture, live-cell surface protein labeling, and ChIP.",
+      "label": "AviTag-fused cell-surface proteins can be biotinylated on living mammalian cells by BirA added to the medium, then labelled with streptavidin conjugates such as quantum dots.",
       "value": {
         "applications": [
           "streptavidin/avidin affinity purification (one-step capture after in vivo or in vitro biotinylation)",
@@ -217,8 +224,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "The applications listed are concrete, discriminating, and operationally actionable. A designer would specifically choose AviTag over alternatives based on need for QD targeting, live-cell labeling, ChIP, or affinity capture. Each application addresses a distinct use case.",
@@ -227,7 +234,7 @@
     {
       "id": "host_range",
       "type": "host_range",
-      "label": "AviTag is biotinylated by E. coli BirA in vivo across a broad range of expression hosts (bacteria, insect cells, mammalian cells) and efficiently by purified BirA in vitro.",
+      "label": "With BirA present, AviTag fusions have been biotinylated in bacteria, yeast, insect cells and mammalian cells, and in vitro with purified BirA.",
       "value": {
         "validated_in": [
           "Escherichia coli (in vivo, co-expression of BirA)",
@@ -250,7 +257,7 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
@@ -294,7 +301,7 @@
     {
       "id": "expression_yield",
       "type": "expression_yield",
-      "label": "In vitro biotinylation with purified BirA achieves 80-100% biotinylation efficiency; in vivo efficiency is typically 50-80% and depends on BirA:substrate ratio and biotin availability.",
+      "label": "Reported BirA biotinylation efficiencies are 50-80% in vivo and 80-100% in vitro.",
       "value": {
         "in_vitro_efficiency_pct": "80-100",
         "in_vivo_efficiency_pct": "50-80",
@@ -317,8 +324,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Fills a critical operational datasheet slot for protein_tag selection: quantifies the biotinylation efficiency achievable by two standard modes (in vitro vs in vivo), which directly guides engineers' choice of method and planning for downstream applications (purification yield, quantitative requirements)",
@@ -327,7 +334,7 @@
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Slow-kinetics variants BAP1070 and BAP1108 (45-48x slower than AviTag) enable proximity-based PUB assays; the original 13-mer consensus (Schatz 1993) is a less-efficient precursor.",
+      "label": "The acceptor peptides BAP1070 and BAP1108 are biotinylated more slowly than AviTag (half-saturation in 680 and 720 min against 15 min in HEK293T cells) and are used to detect proteins close to a BirA fusion.",
       "value": {
         "canonical_15mer": "GLNDIFEAQKIEWHE",
         "precursor_13mer": "Schatz 1993 consensus (PMID:7764094)",
@@ -358,8 +365,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Provides quantitative kinetic comparison (45-48x fold difference) and application context (PUB proximity assays), directly relevant for designers choosing between AviTag and slower variants for proximity-based detection",
@@ -400,7 +407,7 @@
     {
       "id": "caveat",
       "type": "caveat",
-      "label": "In vivo biotinylation is incomplete (typically 50-80%); unbiotinylated fraction co-purifies and can be problematic for quantitative applications; AviTrap or in vitro biotinylation are workarounds.",
+      "label": "Biotinylation of AviTag fusions is often incomplete, and the unbiotinylated protein is hard to separate; a resin carrying an antibody to unbiotinylated AviTag (AviTrap) removes it.",
       "value": {
         "failure_modes": [
           "incomplete in vivo biotinylation (50-80%), leaving unbiotinylated target that co-purifies",
@@ -422,8 +429,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Describes a quantitative limitation and failure mode (incomplete biotinylation with specific efficiency range) that directly affects how the tag performs in practice. Actionable for designers choosing between in vivo vs in vitro biotinylation strategies. High risk-reduction value.",
@@ -432,7 +439,7 @@
     {
       "id": "binding_affinity__v2",
       "type": "binding_affinity",
-      "label": "Biotinylated AviTag binds streptavidin with femtomolar affinity (Kd ~10^-15 M); monovalent streptavidin (mSA) is the preferred detection partner to avoid receptor crosslinking.",
+      "label": "Wild-type and monovalent streptavidin bind biotin with Kd values of about 4 x 10^-14 and 4.8 x 10^-14 M; monovalent streptavidin avoids cross-linking of biotinylated surface proteins.",
       "value": {
         "ligand": "streptavidin (tetrameric or monovalent)",
         "Kd_streptavidin": "~4.8 × 10^-14 M (femtomolar)",
@@ -452,8 +459,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": "binding_affinity",
       "usefulness": "high",
       "usefulness_rationale": "Discriminates AviTag via femtomolar biotin-streptavidin affinity; specifies actionable monovalent streptavidin partner to prevent receptor crosslinking in live-cell applications; quantitative and risk-reducing (addresses failure mode)",

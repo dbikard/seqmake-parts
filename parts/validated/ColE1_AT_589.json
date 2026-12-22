@@ -3,7 +3,7 @@
   "slug": "ColE1_AT_589",
   "locus": "ColE1_AT_589",
   "id": "ColE1_AT_589",
-  "description": "ColE1 (vector form, 589 bp): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start.",
+  "description": "ColE1 (vector form, 589 bp): the first 589 bp of the pBR322 origin with t393a/a394t in RNA II, the two bases of the 1979 pBR322 sequence that were later revised; from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "topology": "linear"
@@ -51,6 +51,20 @@
       "journal": "Eur J Biochem. 1979;97(2):435-43",
       "pubmed_id": "380993",
       "comment": "doi:10.1111/j.1432-1033.1979.tb13131.x"
+    },
+    {
+      "authors": "Sutcliffe JG",
+      "title": "Complete nucleotide sequence of the Escherichia coli plasmid pBR322.",
+      "journal": "Cold Spring Harb Symp Quant Biol. 1979;43 Pt 1:77-90",
+      "pubmed_id": "383387",
+      "comment": "doi:10.1101/sqb.1979.043.01.013"
+    },
+    {
+      "authors": "Heusterspreute M, Davison J",
+      "title": "Restriction site bank vectors. II. DNA sequence analysis of plasmid pJRD158.",
+      "journal": "DNA. 1984;3(3):259-68",
+      "pubmed_id": "6086259",
+      "comment": "doi:10.1089/dna.1.1984.3.259"
     }
   ],
   "features": [
@@ -69,7 +83,7 @@
           "pMB1 (vector form, 589 bp)"
         ],
         "note": [
-          "ColE1 (vector form, 589 bp): the vector form of the ColE1/pMB1 origin, ColE1 with t393a/a394t in RNA II, downstream of RNA I; the 589 bp minimal origin, from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start. Those copies end at varied positions (596, 605 and others), not at 589. It replicates at normal copy number without the DnaA box and pas (Chiang et al. 1991)."
+          "ColE1 (vector form, 589 bp): the first 589 bp of the pBR322 origin with t393a/a394t in RNA II, the two bases of the 1979 pBR322 sequence that were later revised; from the RNA II promoter -35 to the replication start, without the DnaA box and pas: the span vector maps call ori. Contained in every vector that carries ColE1 (vector form), and the shared span of vector-form origins cut short past the replication start."
         ],
         "db_xref": [
           "SO:0000296",
@@ -252,7 +266,7 @@
           "ColE1 (vector form, 589 bp)"
         ],
         "note": [
-          "The two bases where ColE1 (vector form) differs from ColE1 (pBR322): A and T here, T and A in pBR322 (A2730T and T2729A on pBR322's top strand). They lie inside RNA II, downstream of RNA I."
+          "The two bases where ColE1 (vector form) differs from ColE1 (pBR322): A and T here, T and A in pBR322 (A2730T and T2729A on pBR322's top strand). They lie inside RNA II, downstream of RNA I. The two bases are those of the 1979 pBR322 sequence, since revised (GenBank J01749, old_sequence 2729..2730)."
         ]
       }
     }
@@ -297,7 +311,7 @@
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Differs from ColE1 (589 bp form) at two adjacent bases, t393a and a394t (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I: the change that defines ColE1 (vector form), whose first 589 bp this is. That form is carried by about 1,200 GenBank deposits (1985-2025), the earliest X01803 (1985), so the change is benign.",
+      "label": "Differs from ColE1 (589 bp form) at two adjacent bases, t393a and a394t (A2730T and T2729A on pBR322's top strand), inside RNA II downstream of RNA I: the change that defines ColE1 (vector form), whose first 589 bp this is. The two bases are those of the 1979 pBR322 sequence, since revised (GenBank J01749, old_sequence 2729..2730), so a record with this form may repeat the old sequence rather than show a real difference in the plasmid.",
       "value": {
         "vs_canonical": "ColE1 (589 bp form) (pBR322 J01749 complement(2534..3122))",
         "differences_bp": 2,
@@ -317,7 +331,7 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
@@ -356,37 +370,6 @@
       "usefulness_rationale": "tells the user where the short form ends relative to the DNA start",
       "last_checked": "2026-12-22",
       "comment": "The paper supports the 3' end only; the RNA II promoter -35 boundary needs another source.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "in_vivo_without_pas",
-      "type": "caveat",
-      "label": "Works without the pas and DnaA box in vivo: deleting the DnaA site and the primosome assembly sites next to the pBR322 origin did not change plasmid copy number in E. coli.",
-      "value": {
-        "requirement": "in vivo",
-        "effect_on_copy_number": "none detected",
-        "host": "Escherichia coli"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "1708087",
-        "quote": "Deletion of the DnaA binding site and the primosome assembly sites (pas, rri) downstream of the replication origin did not affect the plasmid copy number during exponential growth at 30 degrees C",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "abstract",
-        "agent": "ai-assistant"
-      },
-      "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "comment": "One in vivo study (pBR322, rom+ and rom- derivatives); copy number measured during exponential growth.",
-      "usefulness": "high",
-      "usefulness_rationale": "tells a designer the 589 bp origin loses no copy number without pas",
-      "last_checked": "2026-12-22",
       "source_read": "abstract"
     },
     {

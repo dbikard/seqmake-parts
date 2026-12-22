@@ -234,10 +234,16 @@ def _masthead(toggle: bool = False, root: str = "../../") -> str:
             '</div><div class="ladder"></div></header>')
 
 
+def suggest_button(label: str, **about: str) -> str:
+    """Opens the suggestion form (suggest.js) on what the button is next to."""
+    data = " ".join(f'data-{k}="{E(v)}"' for k, v in about.items() if v)
+    return f'<button type="button" class="sugbtn" {data}>{label}</button>'
+
+
 def report_url(part: dict) -> str:
-    """A new-issue link on the part-problem form, pre-filled with the part."""
+    """A new-issue link on the suggestion form, pre-filled with the part."""
     return f"{REPO}/issues/new?" + urlencode({
-        "template": "part-problem.yml",
+        "template": "suggestion.yml",
         "title": f"[{part['slug']}] ",
         "part": part["slug"],
     })
@@ -279,21 +285,23 @@ def story_html(slug: str) -> str:
             src = ", ".join(_a(x["url"], E(x["label"])) for x in s["sources"])
             orig = f'Original paper: {E(s["original"]["citation"])}. ' if s["original"] else ""
             out.append(f'<div class="dsec">Where it came from</div><div class="story"><h2>{E(s["hook"])}</h2>'
-                       f'<p>{E(s["text"])}</p><p class="ssrc">{orig}Sources: {src}</p></div>')
+                       f'<p>{E(s["text"])}</p><p class="ssrc">{orig}Sources: {src}</p>'
+                       + suggest_button("Suggest an improvement", suggest="text", part=slug, field="story",
+                                        file=f"stories/{s['key']}.json", now=f"{s['hook']} {s['text']}") + "</div>")
     return "".join(out)
 
 
 def doc_html(slug: str, desc: str = "") -> str:
     """The part's written page (parts/validated/<slug>.md): origin, properties, use.
     Its title and reference list are left out, as the page already shows both, and so
-    is an opening that only repeats the description."""
+    is its opening paragraph when the page opens with the description already."""
     f = ROOT / "parts" / "validated" / f"{slug}.md"
     if not f.exists():
         return ""
     text = re.sub(r"\A# .*\n", "", f.read_text(encoding="utf-8").strip() + "\n")
     text = re.sub(r"^## References\s*\n.*?(?=^## |\Z)", "", text, flags=re.S | re.M)
     lead, sep, rest = text.partition("\n## ")
-    if sep and desc and lead.strip()[:60] == desc[:60]:
+    if sep and desc and "\n\n" not in lead.strip():
         text = "## " + rest
     text = re.sub(r"\]\(([A-Za-z0-9_.-]+)\.md\)", r"](../\1/)", text)
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
@@ -367,6 +375,8 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     {f'<p class="dcommon">{E(common)}</p>' if common and common.lower() != name.lower() and common != part.get("marker") else ''}
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
+    {suggest_button("Suggest an improvement", suggest="text", part=slug, field="description",
+                    file=f"parts/{part.get('status')}/{slug}.json", now=desc)}
     {story_html(slug)}
     {_mol_mount(mol)}
     {syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Collection", collections)}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
@@ -381,13 +391,16 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
       <a class="dlbtn" href="../files/{slug}.json">↗ JSON record</a>
       {f'<a class="dlbtn" href="https://www.uniprot.org/uniprotkb/{E(uni)}" target="_blank" rel="noopener">↗ UniProt</a>' if uni else ''}
     </div>
-    <div class="dsec">Something wrong?</div>
-    <p class="reportline">A wrong sequence, coordinate, name or citation? Reports are reviewed,
-      and a fix is checked against its source before it is merged.</p>
-    <div class="dlbtns"><a class="dlbtn" href="{E(report_url(part))}" target="_blank" rel="noopener">⚑ Report a problem with this part</a></div>
+    <div class="dsec">Something wrong, or missing?</div>
+    <p class="reportline">A wrong sequence, position, name or citation, or something useful this page should say:
+      one sentence is enough. Every suggestion is checked against its source before it is merged.</p>
+    <div class="dlbtns">{suggest_button("Suggest an improvement", suggest="part", part=slug,
+                                        file=f"parts/{part.get('status')}/{slug}.json")}
+      <noscript><a class="dlbtn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></div>
   </div>
 </section>
 <script src="{asset_dir}/seqmake-part-view.js"></script>
+<script src="{asset_dir}/suggest.js"></script>
 <script>
 (function(){{const KEY="seqmake-parts-theme";try{{const t=localStorage.getItem(KEY);if(t)document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}
 document.getElementById("themeToggle").onclick=function(){{const c=document.documentElement.getAttribute("data-theme");const n=c==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{{localStorage.setItem(KEY,n);}}catch(e){{}}}};}})();
@@ -744,6 +757,7 @@ def main() -> int:
     (out / "assets" / "site.css").write_text(extract_css(template_html), encoding="utf-8")
     if WIDGET.exists():
         shutil.copyfile(WIDGET, out / "assets" / "seqmake-part-view.js")
+    shutil.copyfile(ROOT / "tools" / "site_templates" / "suggest.js", out / "assets" / "suggest.js")
     shutil.copytree(FONTS, out / "assets" / "fonts")
 
     # index

@@ -33,10 +33,10 @@
       "comment": "doi:10.1038/s41592-021-01341-x"
     },
     {
-      "authors": "Frei MS, Koch B, Hiblot J, Johnsson K, et al.",
+      "authors": "Wilhelm J, Kühn S, Tarnawski M, Gotthard G, Tünnermann J, Tänzer T, Karpenko J, Mertes N, Xue L, Uhrig U, Reinstein J, Hiblot J, Johnsson K",
       "title": "Kinetic and Structural Characterization of the Self-Labeling Protein Tags HaloTag7, SNAP-tag, and CLIP-tag.",
-      "journal": "Biochemistry (2021)",
-      "pubmed_id": "",
+      "journal": "Biochemistry. 2021;60(33):2560-2575",
+      "pubmed_id": "34339177",
       "comment": "doi:10.1021/acs.biochem.1c00258"
     },
     {
@@ -88,7 +88,7 @@
           "modified haloalkane dehalogenase"
         ],
         "note": [
-          "HaloTag7 self-labeling protein tag, 297 aa. Engineered monomeric haloalkane dehalogenase derived from Rhodococcus rhodochrous DhaA, carrying mutations that (i) abolish the second hydrolytic step so the enzyme-substrate covalent intermediate is trapped, and (ii) improve folding, solubility, and binding kinetics. Forms a rapid, essentially irreversible covalent ester bond with synthetic chloroalkane ligands. No coordinate-verified internal sub-features were retained; the catalytic residues (nucleophilic Asp at the alpha/beta-hydrolase nucleophile elbow, motif IGMGKSDK; the engineered His->Phe that prevents hydrolytic release) are mechanistic and are captured as functional_claims rather than as residue-level features."
+          "HaloTag7 self-labeling protein tag, 297 aa. Engineered monomeric haloalkane dehalogenase derived from Rhodococcus rhodochrous DhaA, carrying mutations that (i) abolish the second hydrolytic step so the enzyme-substrate covalent intermediate is trapped, and (ii) improve folding, solubility, and binding kinetics. Forms a rapid, essentially irreversible covalent ester bond with synthetic chloroalkane ligands. The ligand is attached to Asp106; the mutation H272N prevents hydrolysis of the bond."
         ],
         "citation": [
           "[1]",
@@ -118,7 +118,7 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "HaloTag is an engineered haloalkane dehalogenase that forms a covalent, essentially irreversible ester bond with a synthetic chloroalkane ligand. The nucleophilic aspartate at the alpha/beta-hydrolase nucleophile elbow attacks the terminal carbon of the chloroalkane, displacing chloride; an engineered His->Phe substitution at the base catalytic histidine prevents the normal second hydrolytic step, trapping the covalent enzyme-ligand intermediate.",
+      "label": "HaloTag7 is an engineered haloalkane dehalogenase that binds chloroalkane ligands through a covalent ester with an active-site aspartate (Asp106); the mutation H272N abolishes hydrolysis of this ester, so the bond is essentially irreversible.",
       "value": {
         "tag_class": "self-labeling protein tag",
         "scaffold": "haloalkane dehalogenase (DhaA, Rhodococcus rhodochrous)",
@@ -140,46 +140,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "covalent irreversible binding is the reason to choose the tag",
       "last_checked": "2026-12-22",
       "comment": "The catalytic details (Asp nucleophile, His to Phe) and the DhaA origin need the full text.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "sequence_variant",
-      "type": "sequence_variant",
-      "label": "This 297-aa sequence is HaloTag7, an engineered variant of Rhodococcus DhaA carrying 21 amino-acid substitutions relative to the parent dehalogenase that enhance soluble expression, folding, and ligand-binding kinetics; it is the workhorse HaloTag scaffold for downstream applications.",
-      "value": {
-        "variant_name": "HaloTag7",
-        "parent": "DhaA haloalkane dehalogenase (Rhodococcus rhodochrous)",
-        "mutations_vs_parent": 21,
-        "length_aa": 297
-      },
-      "source": {
-        "pmid": "19464373",
-        "doi": "10.1016/j.pep.2009.05.010",
-        "quote": "we have developed a novel protein tag, HaloTag7, engineered to enhance expression and solubility of recombinant proteins and to provide efficient protein purification coupled with tag removal.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "identifies the variant",
-      "last_checked": "2026-12-22",
-      "superseded_by": "sequence_variant__v2",
-      "comment": "superseded by sequence_variant__v2: The count of 21 is not in the abstract; the full text was not accessible.",
       "source_read": "abstract"
     },
     {
@@ -214,73 +181,6 @@
       "usefulness": "high",
       "usefulness_rationale": "direct comparison with MBP, GST and His6",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
-    },
-    {
-      "id": "labeling_kinetics",
-      "type": "conditions",
-      "label": "HaloTag7 labels its chloroalkane substrates rapidly; the apparent second-order rate constant spans more than six orders of magnitude depending on the attached fluorophore, with rhodamine-chloroalkane substrates reacting near the diffusion limit and HaloTag7 labeling more than 100-fold faster than SNAP-tag for matched substrates.",
-      "value": {
-        "k_app_range": "10^3-10^8 M^-1 s^-1",
-        "fastest_substrate_class": "rhodamine-chloroalkane",
-        "relative_to_SNAP_tag": ">100-fold faster (matched substrates)",
-        "mechanism": "two-step (binding then covalent capture)"
-      },
-      "source": {
-        "doi": "10.1021/acs.biochem.1c00258",
-        "quote": "HaloTag7 labeling kinetics: k_app spans >6 orders of magnitude (10^3-10^8 M^-1 s^-1) depending on ligand; rhodamine-CA substrates near diffusion-limited; HaloTag7 >100-fold faster than SNAP-tag for matched substrates.",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "labelling speed by ligand",
-      "last_checked": "2026-12-22",
-      "superseded_by": "labeling_kinetics__v2",
-      "comment": "superseded by labeling_kinetics__v2: The abstract itself says \"more than 2 orders of magnitude\" for certain rhodamines, which Table 3 bears out for CPY but not for TMR.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "HaloTag has been deployed across bacterial, mammalian, and plant systems for labeling, imaging, and purification of fusion proteins.",
-      "value": {
-        "host_range": "broad",
-        "validated_hosts": [
-          "Escherichia coli",
-          "mammalian cells",
-          "plant cells"
-        ]
-      },
-      "source": {
-        "pmid": "18533659",
-        "doi": "10.1021/cb800025k",
-        "quote": "either in solution, in living cells, or in chemically fixed cells.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "says where the tag works",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: E. coli and plants are not in the abstract.",
       "source_read": "abstract"
     },
     {
@@ -340,7 +240,7 @@
       "confidence": "medium",
       "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": "host_range",
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "says where the tag works",
       "last_checked": "2026-12-22",
@@ -374,7 +274,7 @@
       "confidence": "medium",
       "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": "sequence_variant",
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "identifies the variant",
       "last_checked": "2026-12-22",
@@ -408,7 +308,7 @@
       "confidence": "high",
       "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": "labeling_kinetics",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "labelling speed by ligand",
       "last_checked": "2026-12-22",

@@ -1,0 +1,50 @@
+# Fix a statement, or add a missing part
+
+For anyone, with or without an AI agent. **Not a programmer?** Use the "Suggest an improvement"
+button on the site, or [open an issue](https://github.com/dbikard/seqmake-parts/issues/new/choose):
+one sentence and a PMID is a complete contribution, and someone else makes the change.
+
+## Fix a statement
+
+1. **Get your own copy.** `gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`, then
+   `git switch -c fix-<part>` and `pip install -r requirements.txt`.
+2. **Find the text.** `grep -rl "<some words of it>" parts stories`
+
+   | What you read | Where it lives |
+   |---|---|
+   | description, feature note, claim, reference, names | `parts/<status>/<slug>.json` |
+   | the story ("Where it came from") | `stories/<key>.json` |
+   | the longer page ("In detail") | `parts/validated/<slug>.md` |
+
+   Everything else (`.gb`, `catalog.json`, `index.json`, `llms.txt`, RDF) is generated: do not edit it.
+3. **Open the source** and read the passage, not only the abstract when the claim goes further than it.
+   Never write from memory. Compare word by word: no dropped qualifier, no cause the authors do not
+   give, no number without its condition, nothing about a relative credited to this part.
+   **In doubt, delete the statement**; that is a good contribution too.
+4. **Change as little as possible.** In a story, each sentence keeps a quote in `facts` that supports
+   all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
+   Text says what the part is, never how the text changed.
+5. **Run the checks.** `python tools/check_all.py` rebuilds the generated files and checks everything.
+   If you changed a name or a sequence, run `python tools/changes.py record` first.
+6. **Propose it.** Commit your change with the rebuilt files, `git push`, `gh pr create`. In the
+   pull request give the source and its own words. Someone checks them before merging.
+
+## Add a missing part
+
+1. Look for it first: `grep -il "<name>" parts/*/*.json`. It may be there under another name.
+2. Find the deposit its bases come from (GenBank, UniProt), then
+   `python tools/new_part.py --help`; `--from ACCESSION:start..end` takes the bases from the deposit
+   and records the source.
+3. Say in one or two sentences what it is, with a reference. [`AUTHORING.md`](AUTHORING.md) has the
+   rules on names, variants and overlaps; read "The model" before you choose the ends.
+4. Then steps 5 and 6 above.
+
+## For AI agents
+
+Do the above on the person's behalf, and:
+
+- Check their suggestion against a source you open; if the source disagrees with them, say so.
+- Show them the change and the source's words, and get their yes, before you push, open a pull
+  request or post an issue: these are public and in their name.
+- If you cannot open the source or run the checks, say which, and offer the text of an issue instead.
+- Do not include their own plasmid's sequence or name unless they ask you to.

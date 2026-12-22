@@ -1,24 +1,22 @@
 # E-tag
 
-Synthetic 13-residue epitope/affinity tag (GAPVPYPDPLEPR), used as the C-terminal detection and purification tag of the pCANTAB 5E phage-display system.
+The E-tag is a 13-residue epitope tag (GAPVPYPDPLEPR), known from the phage-display vector pCANTAB 5E and recognised by anti-E-tag antibodies.
 
 ## Origin
 
-The E-tag is an engineered short peptide tag. It is not part of the M13 gene III protein it is displayed on; the g3p-peptide tag of antibody 10C3 is a different tag [PMID:9672201]. The 13-residue form GAPVPYPDPLEPR was adopted as the carboxyl-terminal tag of the pCANTAB 5E single-chain antibody phage-display vector. The earliest fetchable nucleotide deposit explicitly annotating the tag is a phagemid vector record carrying a misc_feature labelled "E-tag" whose 39-bp translation yields GAPVPYPDPLEPR exactly. (The identical 13-residue string also occurs by coincidence within human osteocalcin; this is unrelated to the engineered tag's origin.)
+The vector pCANTAB 5E carries the 13-residue E-tag sequence [PMID:20060473]. The part's sequence is the translation of the 39 bp annotated "E-tag" in the phagemid vector pG8SAET (GenBank AF130864, bases 316-354). The same 13 residues occur in human osteocalcin, at residues 58-70 of the precursor (UniProt P02818), which are residues 7-19 of the mature protein.
 
 ## Properties
 
-The tag is a compact, hydrophilic 13-amino-acid peptide. It is recognized with high specificity by a cognate anti-E-tag monoclonal antibody, enabling immunodetection by western blot and ELISA and affinity capture of tagged proteins. In single-chain variable fragment (scFv) constructs simulations suggest it could also act as a linker [PMID:27113782]. A practical limitation of antibody-based affinity purification with this tag is the cost of the cognate anti-E-tag antibody [PMID:11849927].
+The tag has 13 residues, five of them proline. A truncated single-domain scFv carrying the E-tag could not be purified on an anti-E-tag column; replacing the tag with His6 solved the problem [PMID:20060473].
 
 ## Use
 
-The E-tag is most commonly fused at the carboxyl terminus of antibody fragments (scFv and Fab) in phage-display and recombinant-antibody workflows, where it is used to track and detect scFv-g3p fusion display and free antibody fragments, and to affinity-purify them via the anti-E-tag antibody [PMID:11849927][PMID:20952642]. In the pCANTAB 5E vector an amber stop codon separates the tag from g3p, so suppressor and non-suppressor hosts toggle between displayed and soluble tagged product; some derivative vectors swap the E-tag for other epitope tags [PMID:11861923]. It functions in Escherichia coli expression and on M13 phage.
+- **Detection and purification of antibody fragments.** An scFv made from pCANTAB 5E was purified from *E. coli* periplasmic extract on an anti-E-tag affinity column, and detected in ELISA and western blots with an HRP-conjugated anti-E-tag antibody [PMID:20952642].
+- **Cost.** The anti-E-tag antibody is needed in significant amounts for purification, and its cost restricts large-scale production [PMID:11849927].
 
 ## References
 
-- Beckmann C et al. (1998) Multifunctional g3p-peptide tag for current phage display systems. *J Immunol Methods*. [PMID:9672201](https://pubmed.ncbi.nlm.nih.gov/9672201/) | [DOI:10.1016/s0022-1759(98)00008-8](https://doi.org/10.1016/s0022-1759(98)00008-8)
-- Tesar M et al. (1995) Monoclonal antibody against pIII of filamentous phage. *Immunotechnology*. [PMID:9373333](https://pubmed.ncbi.nlm.nih.gov/9373333/) | [DOI:10.1016/1380-2933(95)00005-4](https://doi.org/10.1016/1380-2933(95)00005-4)
 - Kramer K et al. (2002) A generic strategy for subcloning antibody variable regions from the scFv phage display vector pCANTAB 5 E into pASK85. *Biosens Bioelectron*. [PMID:11849927](https://pubmed.ncbi.nlm.nih.gov/11849927/) | [DOI:10.1016/s0956-5663(01)00292-5](https://doi.org/10.1016/s0956-5663(01)00292-5)
-- Baek H et al. (2002) An improved helper phage system for efficient isolation of specific antibody molecules in phage display. *Nucleic Acids Res*. [PMID:11861923](https://pubmed.ncbi.nlm.nih.gov/11861923/) | [DOI:10.1093/nar/30.5.e18](https://doi.org/10.1093/nar/30.5.e18)
+- Kabir ME et al. (2010) Purification and functional characterization of a Camelid-like single-domain antimycotic antibody by engineering in affinity tag. *Protein Expr Purif*. [PMID:20060473](https://pubmed.ncbi.nlm.nih.gov/20060473/) | [DOI:10.1016/j.pep.2010.01.002](https://doi.org/10.1016/j.pep.2010.01.002)
 - Singh PK et al. (2010) Construction of a single-chain variable-fragment antibody against the superantigen staphylococcal enterotoxin B. *Appl Environ Microbiol*. [PMID:20952642](https://pubmed.ncbi.nlm.nih.gov/20952642/) | [DOI:10.1128/AEM.01441-10](https://doi.org/10.1128/AEM.01441-10)
-- Mohammadi M et al. (2016) In silico analysis of three different tag polypeptides with dual roles in scFv antibodies. *J Theor Biol*. [PMID:27113782](https://pubmed.ncbi.nlm.nih.gov/27113782/) | [DOI:10.1016/j.jtbi.2016.04.016](https://doi.org/10.1016/j.jtbi.2016.04.016)

@@ -1,17 +1,20 @@
-PT5/lacO is the bacteriophage-T5 sigma-70 promoter flanked by two lac operators, giving lacI-repressible, IPTG-inducible transcription (the pQE/Bujard expression module).
+PT5/lacO is a bacteriophage T5 promoter with two lac operators, one in the -35/-10 spacer and one just after the -10. LacI represses it and IPTG induces it.
 
 ## Origin
-PT5/lacO derives from the T5-promoter expression system developed in the Bujard lab and used in the pDS/pQE vector lineage ([PMID 3900050](https://pubmed.ncbi.nlm.nih.gov/3900050/), [PMID 2828874](https://pubmed.ncbi.nlm.nih.gov/2828874/)). It couples a strong phage-T5 promoter recognized by E. coli RNA polymerase to two lac operators so that expression is tightly repressed by LacI and induced by IPTG.
+Phage T5 has promoters that *E. coli* RNA polymerase uses very efficiently ([PMID 3900050](https://pubmed.ncbi.nlm.nih.gov/3900050/)), and Bujard and colleagues built an expression system on one ([PMID 2828874](https://pubmed.ncbi.nlm.nih.gov/2828874/)). The sequence here is from the cloning vector pQE30NST (GenBank AF074376), used for IPTG-inducible expression of His6-tagged proteins ([PMID 9776767](https://pubmed.ncbi.nlm.nih.gov/9776767/)).
 
 ## Properties
-The 81 bp element contains a sigma-70 promoter with a -35 hexamer TTGCTT (seq[18:24]; an imperfect match to the TTGACA consensus) and a perfect -10 hexamer TATAAT (seq[41:47]), separated by a canonical 17 bp spacer. Two lac operators flank the start of transcription: the upstream one (seq[21:42]) fills the promoter spacer and abuts the -10 box; it is the lac operator O1 (catalog part `lacO`, 21 bp) with two outer bases changed, a1c and a2t, its 17 bp core intact. The downstream one (seq[53:74]) is O1 itself and sits 3' of the start site. The two operators together enable cooperative repression by a single LacI tetramer ([PMID 3015603](https://pubmed.ncbi.nlm.nih.gov/3015603/)). The operator core and its dyad symmetry are the classic lac operator ([PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/), [PMID 6369330](https://pubmed.ncbi.nlm.nih.gov/6369330/)).
+- **-35** `TTGCTT` (bases 19-24) and **-10** `TATAAT` (bases 42-47), 17 bp apart. The -10 is the sigma-70 consensus; the -35 is not. In a study of eleven efficient T5 promoters, none had both consensus hexamers ([PMID 3900050](https://pubmed.ncbi.nlm.nih.gov/3900050/)).
+- **Upstream operator** (bases 22-42): the lac operator O1 with its first two bases changed. It fills the spacer and overlaps the last three bases of the -35 and the first base of the -10.
+- **Downstream operator** (bases 54-74): the complete O1, starting 6 bp after the -10.
+
+The position of a lac operator within a promoter matters: in one study it changed repression by up to 70-fold ([PMID 3057497](https://pubmed.ncbi.nlm.nih.gov/3057497/)).
 
 ## Use
-Use PT5/lacO as a strong, LacI-repressible promoter for IPTG-inducible expression in E. coli (it requires a LacI source, e.g. lacI^q on the host or plasmid). The upstream operator within the spacer makes repression of this promoter especially tight relative to a single-operator design.
+IPTG-inducible expression in *E. coli*. It needs a source of LacI, from the host or a plasmid. *E. coli* RNA polymerase transcribes it, so no T7 RNA polymerase is needed. Add a ribosome-binding site downstream.
 
 ## References
-- [PMID 3900050](https://pubmed.ncbi.nlm.nih.gov/3900050/) — Gentz & Bujard 1985, T5 promoters / -35,-10 architecture.
-- [PMID 4587255](https://pubmed.ncbi.nlm.nih.gov/4587255/) — Gilbert & Maxam 1973, lac operator sequence and symmetry.
-- [PMID 6369330](https://pubmed.ncbi.nlm.nih.gov/6369330/) — Simons et al. 1984, ideal/symmetric lac operator.
-- [PMID 3015603](https://pubmed.ncbi.nlm.nih.gov/3015603/) — Besse et al. 1986, dual upstream+downstream operator repression.
-- [PMID 2828874](https://pubmed.ncbi.nlm.nih.gov/2828874/) — Bujard et al. 1987, T5-promoter expression system.
+- [PMID 3900050](https://pubmed.ncbi.nlm.nih.gov/3900050/) — Gentz & Bujard 1985, *J Bacteriol*. Highly efficient promoters from bacteriophage T5.
+- [PMID 2828874](https://pubmed.ncbi.nlm.nih.gov/2828874/) — Bujard et al. 1987, *Methods Enzymol*. A T5 promoter-based transcription-translation system.
+- [PMID 9776767](https://pubmed.ncbi.nlm.nih.gov/9776767/) — Büssow et al. 1998, *Nucleic Acids Res*. Protein expression from an arrayed cDNA library; the vector.
+- [PMID 3057497](https://pubmed.ncbi.nlm.nih.gov/3057497/) — Lanzer & Bujard 1988, *PNAS*. Promoters largely determine the efficiency of repressor action.

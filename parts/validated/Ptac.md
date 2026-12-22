@@ -1,19 +1,18 @@
-Ptac is a synthetic sigma70 promoter combining the trp -35 with the lacUV5 -10 and operator, giving a strong, LacI/IPTG-inducible promoter for E. coli expression.
+Ptac is a synthetic promoter that joins the -35 region of the *trp* promoter to the -10 region and operator of lacUV5. It is strong in *E. coli*, repressed by LacI and induced by IPTG.
 
 ## Origin
-Ptac (the tac promoter) is a functional hybrid first built by de Boer, Comstock and Vasser (1983) by fusing the consensus -35 region of the *trp* promoter to the consensus -10 (Pribnow) box and downstream operator of the *lacUV5* promoter ([PMID 6337371](https://pubmed.ncbi.nlm.nih.gov/6337371/)). The result is a promoter with both the -35 (TTGACA) and -10 (TATAAT) at sigma70 consensus, separated by a 16 bp spacer.
+De Boer, Comstock and Vasser described two *trp*-lacUV5 hybrid promoters, tacI and tacII, in 1983. In tacI, the DNA upstream of position -20 is from *trp* and the rest from lacUV5 ([PMID 6337371](https://pubmed.ncbi.nlm.nih.gov/6337371/)). The sequence here is from the *tac* vectors of Amann, Brosius and Ptashne ([PMID 6363212](https://pubmed.ncbi.nlm.nih.gov/6363212/); GenBank K01728).
 
 ## Properties
-- **-35**: TTGACA (consensus), positions 0-6 — trp-derived.
-- **16-bp −35/−10 spacing**: the canonical *tac* spacing — 1 bp shorter than the 17-bp consensus; inserting that bp yields the related *trc* promoter ([PMID 2579077](https://pubmed.ncbi.nlm.nih.gov/2579077/)).
-- **-10**: TATAAT (consensus Pribnow box), positions 22-28 — lacUV5-derived.
-- **+1 (TSS)**: the transcription start is at the first A of the lac operator (position 34).
-- **lacO**: positions 34-55, AATTGTGAGCGGATAACAATT — the lac operator O1 (catalog part `lacO`), the complete natural 21 bp O1. It binds LacI to give IPTG-inducible repression ([PMID 3069586](https://pubmed.ncbi.nlm.nih.gov/3069586/)).
+- **-35** `TTGACA` (bases 1-6) and **-10** `TATAAT` (bases 23-28), both the sigma-70 consensus.
+- **Spacer:** 16 bp. Adding one base gives the *trc* promoter and two the *tic* promoter, which are on average about 90% and 65% as active as *tac* ([PMID 2579077](https://pubmed.ncbi.nlm.nih.gov/2579077/)).
+- **lacO:** the complete 21 bp lac operator O1 (bases 35-55).
+- **Strength:** tacI directed transcription about 11 times more efficiently than derepressed lacUV5, and about 3 times more than the *trp* promoter without its repressor ([PMID 6337371](https://pubmed.ncbi.nlm.nih.gov/6337371/)). Another study found *tac* at least five times more efficient than lacUV5 ([PMID 6363212](https://pubmed.ncbi.nlm.nih.gov/6363212/)).
 
 ## Use
-Ptac drives strong, tunable transcription in E. coli that is repressed by LacI and de-repressed (induced) by IPTG, making it a standard choice for inducible recombinant protein expression on tac/lacIq vectors ([PMID 3069586](https://pubmed.ncbi.nlm.nih.gov/3069586/)). The operator is the complete O1, including its terminal TT, which the Ptac copies of current vectors carry. Pair with a LacI source for IPTG control.
+Regulated, high-level expression in *E. coli*. The promoter is repressed in *lacIq* strains and induced with IPTG ([PMID 6363212](https://pubmed.ncbi.nlm.nih.gov/6363212/)). Supply LacI from the host or the plasmid, and add a ribosome-binding site downstream.
 
 ## References
 - [PMID 6337371](https://pubmed.ncbi.nlm.nih.gov/6337371/) — de Boer, Comstock, Vasser (1983) *Proc Natl Acad Sci U S A* 80(1):21-25. The tac promoter: a functional hybrid derived from the trp and lac promoters.
+- [PMID 6363212](https://pubmed.ncbi.nlm.nih.gov/6363212/) — Amann, Brosius, Ptashne (1983) *Gene* 25(2-3):167-178. Vectors bearing a hybrid trp-lac promoter useful for regulated expression of cloned genes in Escherichia coli.
 - [PMID 2579077](https://pubmed.ncbi.nlm.nih.gov/2579077/) — Brosius, Erfle, Storella (1985) *J Biol Chem* 260(6):3539-3541. Spacing of the -10 and -35 regions in the tac promoter.
-- [PMID 3069586](https://pubmed.ncbi.nlm.nih.gov/3069586/) — Amann, Ochs, Abel (1988) *Gene* 69(2):301-315. Tightly regulated tac promoter vectors useful for the expression of unfused and fused proteins in Escherichia coli.

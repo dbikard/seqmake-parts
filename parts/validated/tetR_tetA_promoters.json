@@ -3,7 +3,7 @@
   "slug": "tetR_tetA_promoters",
   "locus": "tetR_tetA_promot",
   "id": "tetR_tetA_promot",
-  "description": "The Tn10 divergent tetA/tetR control region: 56 bp carrying the PtetA promoter, the overlapping PtetR promoter, and the two TetR operators tetO1 and tetO2.",
+  "description": "The Tn10 divergent tetA/tetR control region: 56 bp carrying the PtetA promoter, the -35 and -10 of the overlapping PtetR promoter, and the two TetR operators tetO1 and tetO2.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -59,6 +59,13 @@
       "journal": "Gene 114(1):97-101",
       "pubmed_id": "1316869",
       "comment": "doi:10.1016/0378-1119(92)90713-y"
+    },
+    {
+      "authors": "Orth P, Schnappinger D, Hillen W, Saenger W, Hinrichs W",
+      "title": "Structural basis of gene regulation by the tetracycline inducible Tet repressor-operator system.",
+      "journal": "Nat Struct Biol. 2000;7(3):215-9",
+      "pubmed_id": "10700280",
+      "comment": "doi:10.1038/73324"
     }
   ],
   "features": [
@@ -77,7 +84,7 @@
           "tetA/tetR control region"
         ],
         "note": [
-          "The Tn10 divergent tetA/tetR control region: 56 bp carrying the PtetA promoter, the overlapping PtetR promoter, and the two TetR operators tetO1 and tetO2. The tetR promoters are not declared as sub-features. Daniels & Bertrand 1985 describe two, tetPR1 and tetPR2; Gulland & Hillen 1992 find that more than 95% of tetR mRNA in vivo starts at PR2, at a run of five A's, and the J01830 record places the tetR mRNA 5' end at 1544 -- that run (J01830 1540-1544 on the tetR strand), one base outside this 56 bp window. No accessible source gives the -35/-10 positions of either promoter. The reading consistent with the PR2 start (-35 TGGTAA at J01830 1574-1579, -10 TAGAGT at 1551-1556 on the tetR strand, 17 bp spacer, +1 7 bases on) has 7 of 12 consensus bases, too few to predict. The pRAB vectors' tetR promoter, a modified form of this region, is the catalog part PtetR* (pRAB)."
+          "The Tn10 divergent tetA/tetR control region: 56 bp carrying the PtetA promoter, the overlapping PtetR promoter, and the two TetR operators tetO1 and tetO2. J01830 places the -35 of tetR at 1579-1574 (TGGTAA) and its -10 at 1556-1551 (TAGAGT), 17 bp apart, and its transcript 5' end at 1544, one base outside this part. tetR is transcribed from two promoters, PR1 and PR2; more than 95% of the transcripts made in vivo start at PR2 (Gulland & Hillen 1992)."
         ],
         "db_xref": [
           "SO:0000167",
@@ -153,7 +160,7 @@
           "minus_10_signal"
         ],
         "note": [
-          "sigma-70 -10 hexamer of PtetA, TATTTT: bp 112-117 of Bertrand et al. 1983, Fig. 2 (J01830 1570-1575), 6 bp before the S1-mapped tetA start (J01830 1581). It reads degenerate because tetO1 overlaps the spacer. Confirmed by promoter-down point mutations at -11 and -6 (Daniels & Bertrand 1985)."
+          "sigma-70 -10 hexamer of PtetA, TATTTT (J01830 1570-1575). The tetA transcript starts at the 6th base after it (1581)."
         ],
         "citation": [
           "[3]",
@@ -180,7 +187,7 @@
           "tetR/tetA promoters"
         ],
         "note": [
-          "Tn10 tet operator O1, as the catalog part tetO1 (19 bp, ACTCTATCATTGATAGAGT, J01830 1551-1569): the region of dyad symmetry at bp 93-111 of Bertrand et al. 1983, Fig. 2, filling the PtetA -35/-10 spacer."
+          "Tn10 tet operator O1, as the catalog part tetO1 (19 bp, ACTCTATCATTGATAGAGT, J01830 1551-1569), which fills the PtetA -35/-10 spacer and covers the -10 of tetR."
         ],
         "citation": [
           "[1]",
@@ -208,7 +215,7 @@
           "tetR/tetA promoters"
         ],
         "note": [
-          "Tn10 tet operator O2, as the catalog part tetO2 (19 bp, TCCCTATCAGTGATAGAGA, J01830 1581-1599), the higher-affinity non-palindromic operator, superimposed on the divergent PtetR -10 region."
+          "Tn10 tet operator O2, as the catalog part tetO2 (19 bp, TCCCTATCAGTGATAGAGA, J01830 1581-1599), starting at the tetA transcription start. TetR bound here represses tetA but reduces tetR only marginally."
         ],
         "citation": [
           "[4]",
@@ -236,7 +243,7 @@
           "tetR/tetA promoters"
         ],
         "note": [
-          "tetA transcription start site (+1): J01830 1581, the 5' end of the record's tetA mRNA, mapped by S1 analysis of tet mRNA 5' ends (Bertrand et al. 1983); 7 bases after the PtetA -10."
+          "tetA transcription start site (+1): J01830 1581, the 5' end of the record's tetA mRNA, mapped by S1 analysis of tet mRNA 5' ends (Bertrand et al. 1983); the 6th base after the PtetA -10."
         ],
         "citation": [
           "[1]",
@@ -260,37 +267,6 @@
   },
   "functional_claims": [
     {
-      "id": "regulation",
-      "type": "regulation",
-      "label": "Divergent tetA/tetR control region: TetR-repressible / aTc-inducible.",
-      "value": {
-        "regulation": "inducible",
-        "inducer": "anhydrotetracycline (aTc)",
-        "repressor": "TetR"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6311683",
-        "quote": "The Tn10 divergent tetA/tetR control region: 56 bp carrying the PtetA promoter, the overlapping PtetR promoter, and the two TetR operators tetO1 and tetO2.",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "tetR_tetA_promoters.md",
-        "agent": "ai-assistant"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "repressor and inducer set how it is used",
-      "last_checked": "2026-12-22",
-      "superseded_by": "regulation__v2",
-      "comment": "superseded by regulation__v2: Anhydrotetracycline is not in this paper; the operator sites are proposed there from symmetry.",
-      "source_read": "full_text"
-    },
-    {
       "id": "regulation__v2",
       "type": "regulation",
       "label": "Divergent tetA/tetR control region: both promoters are repressed by TetR and induced by tetracycline",
@@ -313,7 +289,7 @@
       "confidence": "high",
       "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": "regulation",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "repressor and inducer set how it is used",
       "last_checked": "2026-12-22",

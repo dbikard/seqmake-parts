@@ -1,17 +1,16 @@
-*aac(3)-Ia* (*aacC1*) — gentamicin 3-N-acetyltransferase that confers gentamicin resistance by acetyl-CoA-dependent N-acetylation of aminoglycosides; 177 aa, the form most vectors carry, with K at residue 98 where the Tn1696 enzyme (UniProt P23181) reads R.
+*aac(3)-Ia* (*aacC1*) encodes a gentamicin 3-N-acetyltransferase, 177 aa, that gives resistance to gentamicin by acetylating it with acetyl-CoA.
 
 ## Origin
-The aacC1 gene was cloned and sequenced from R plasmids (R1033/Tn1696, R135) as an 833 bp cassette in Tn21-related transposons ([PMID 2549372](https://pubmed.ncbi.nlm.nih.gov/2549372/)). The native N-terminus of the mature enzyme was determined by Edman sequencing ([PMID 668926](https://pubmed.ncbi.nlm.nih.gov/668926/)). This part is the 177 aa form most vectors carry: it has K at residue 98 where the canonical UniProt entry P23181 (AACC1_PSEAI, the Tn1696 enzyme) reads R, and is identical to the aacC1 product of *Serratia marcescens* plasmid pUO901 (S68049, protein AAB20441.1; [PMID 1960117](https://pubmed.ncbi.nlm.nih.gov/1960117/); UniProt Q53396).
+*aacC1* was cloned and sequenced from the R plasmids R1033 (transposon Tn1696) and R135 ([PMID 2549372](https://pubmed.ncbi.nlm.nih.gov/2549372/)). This part is identical to the *aacC1* product of *Serratia marcescens* plasmid pUO901 ([PMID 1960117](https://pubmed.ncbi.nlm.nih.gov/1960117/); GenBank S68049, [UniProt Q53396](https://www.uniprot.org/uniprotkb/Q53396/)). It differs from the R1033 protein ([UniProt P23181](https://www.uniprot.org/uniprotkb/P23181/)) at one position, K98 instead of R98.
 
 ## Properties
-GmR is a single-domain member of the GCN5-related N-acetyltransferase (GNAT) superfamily. The catalytic core (residues 25-177) adopts the GNAT alpha/beta fold and contains the four conserved GNAT motifs (C, D, A, B), known from the homologous *Serratia marcescens* AAC(3) crystal structure ([PMID 9727487](https://pubmed.ncbi.nlm.nih.gov/9727487/); PDB 1BO4) and reviewed by Vetting et al. ([PMID 15581578](https://pubmed.ncbi.nlm.nih.gov/15581578/)). Motif A — the invariant Arg/Gln-X-X-Gly-X-Gly/Ala segment, here RRQGIA (residues 118-123) — hydrogen-bonds the acetyl-CoA pyrophosphate; the acidic motif B contributes the aminoglycoside-binding site.
+The enzyme belongs to the GCN5-related N-acetyltransferase (GNAT) superfamily. Its crystal structure with coenzyme A was solved for the *S. marcescens* enzyme (PDB 1BO4): a single alpha/beta domain containing the four conserved GNAT motifs ([PMID 9727487](https://pubmed.ncbi.nlm.nih.gov/9727487/)). Motif A has a conserved Arg/Gln-X-X-Gly-X-Gly/Ala segment that hydrogen-bonds the cofactor, and motif B contributes acidic residues to the binding site of the antibiotic ([PMID 9727487](https://pubmed.ncbi.nlm.nih.gov/9727487/)). In this part the motif A segment is RRQGIA, residues 118-123.
 
 ## Use
-GmR is a widely used selectable marker conferring resistance to gentamicin (and related aminoglycosides) by transferring an acetyl group from acetyl-CoA onto the 3-amino position of the antibiotic. It is the protein product of a selection cassette commonly carried in cloning and expression vectors.
+Selectable marker for gentamicin resistance. Cassettes carrying *aacC1* of Tn1696 confer gentamicin resistance in a large variety of Gram-negative and Gram-positive bacteria ([PMID 7557413](https://pubmed.ncbi.nlm.nih.gov/7557413/)). UniProt describes the enzyme's substrate range as limited, so do not expect resistance to every aminoglycoside.
 
 ## References
-- [PMID 2549372](https://pubmed.ncbi.nlm.nih.gov/2549372/) — Wohlleben et al., *Mol Gen Genet* 1989: aacC1/AAC(3)-I gene sequence and Tn21 cassette context.
-- [PMID 9727487](https://pubmed.ncbi.nlm.nih.gov/9727487/) — Wolf et al., *Cell* 1998: GNAT fold, four motifs, motif-A acetyl-CoA recognition (Serratia AAC(3), PDB 1BO4).
-- [PMID 15581578](https://pubmed.ncbi.nlm.nih.gov/15581578/) — Vetting et al., *Arch Biochem Biophys* 2005: GNAT superfamily structure/function review.
-- [PMID 668926](https://pubmed.ncbi.nlm.nih.gov/668926/) — Hsiang et al., *FEBS Lett* 1978: mature N-terminal sequence of AAC(3)-I.
-- [PMID 1960117](https://pubmed.ncbi.nlm.nih.gov/1960117/) — Javier Terán et al., *J Antimicrob Chemother* 1991: aacC1 of *Serratia marcescens* plasmid pUO901, the oldest deposit of this exact protein.
+- [PMID 2549372](https://pubmed.ncbi.nlm.nih.gov/2549372/) — Wohlleben et al. 1989, *Mol Gen Genet*. Sequence of *aacC1*.
+- [PMID 1960117](https://pubmed.ncbi.nlm.nih.gov/1960117/) — Javier Terán et al. 1991, *J Antimicrob Chemother*. *aacC1* of plasmid pUO901.
+- [PMID 7557413](https://pubmed.ncbi.nlm.nih.gov/7557413/) — Becker et al. 1995, *Gene*. Gentamicin-resistance cassettes for insertion mutagenesis.
+- [PMID 9727487](https://pubmed.ncbi.nlm.nih.gov/9727487/) — Wolf et al. 1998, *Cell*. Crystal structure of the *S. marcescens* enzyme.

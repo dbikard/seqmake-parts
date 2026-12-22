@@ -1,15 +1,17 @@
-Type I (DfrA1) trimethoprim-resistant dihydrofolate reductase from transposon Tn7 — a 157-aa enzyme - a single FolA-fold catalytic domain (UniProt P00382); the catalogued sequence is the canonical P00382.
+DfrA1, the type I trimethoprim-resistant dihydrofolate reductase of transposon Tn7 (157 aa). It reduces dihydrofolate even in the presence of trimethoprim, and so gives resistance to the drug.
 
 ## Origin
-DhfR is the type I dihydrofolate reductase (DfrA1, gene *dhfrI*/*dfrA1*) first sequenced from the trimethoprim-resistance region of transposon Tn7 ([PMID 6308574](https://pubmed.ncbi.nlm.nih.gov/6308574/)). It is the canonical UniProt entry P00382 (DYR1_ECOLX), a 157-aa enzyme (EC 1.5.1.3). The catalogued sequence matches P00382 exactly. Its N-terminus is the initiator methionine - in E. coli an alternative start codon (e.g. GTG/TTG) is still translated as fMet, so the protein begins with Met regardless of the start codon.
+The gene was sequenced from Tn7 ([PMID 6308574](https://pubmed.ncbi.nlm.nih.gov/6308574/)). The part's 157 residues are identical to UniProt P00382. The sequence resembles the chromosomal *E. coli* enzyme but shows no homology to the type II plasmid enzymes ([PMID 6308574](https://pubmed.ncbi.nlm.nih.gov/6308574/)). *dfrA1* is also found on class 1 and class 2 integrons ([PMID 27624966](https://pubmed.ncbi.nlm.nih.gov/27624966/)).
 
 ## Properties
-The enzyme is one FolA-fold catalytic domain co-extensive with the ORF (InterPro IPR001796, Pfam PF00186). It reduces dihydrofolate to tetrahydrofolate using NADPH. The active site is built from a glycine-rich loop (GNGPDIPW) that runs into helix B (PROSITE PS00075 conserved site), a substrate/cofactor loop equivalent to the E. coli FolA Met20 loop, and a hydrophobic inhibitor pocket. Trimethoprim resistance arises from a conserved pair of residues — a catalytic Glu (equivalent to Asp27 of chromosomal FolA) that H-bonds the diaminopyrimidine ring, plus an adjacent Gln that adds an extra H-bond to the inhibitor — together with antifolate-contacting residues Phe, Met, and Leu lining the pocket ([PMID 35562546](https://pubmed.ncbi.nlm.nih.gov/35562546/); [PMID 27624966](https://pubmed.ncbi.nlm.nih.gov/27624966/)).
+- **Resistance:** *dfrA1* confers 190-fold resistance to trimethoprim in *Klebsiella pneumoniae* and 1000-fold in *E. coli* ([PMID 27624966](https://pubmed.ncbi.nlm.nih.gov/27624966/)).
+- **Mechanism:** compared with the *E. coli* enzyme, two active-site residues are changed, Asp27 to Glu and Leu28 to Gln (Glu28 and Gln29 of this part). The change to Gln removes hydrophobic contacts with trimethoprim, and a water molecule sits between Glu28 and the drug in place of a direct hydrogen bond ([PMID 35562546](https://pubmed.ncbi.nlm.nih.gov/35562546/)). Both changes together are needed for high resistance ([PMID 35562546](https://pubmed.ncbi.nlm.nih.gov/35562546/)).
+- **Activity:** the KM for dihydrofolate is about 3-fold higher than that of the *E. coli* enzyme and kcat about 2-fold higher, so the catalytic efficiency is comparable ([PMID 35562546](https://pubmed.ncbi.nlm.nih.gov/35562546/)).
 
 ## Use
-DfrA1 is one of the most prevalent *dfr* cassettes on class 1/2 integrons and is widely used as a trimethoprim-resistance selection marker. As a part it provides trimethoprim (Tmp) selection in cloning and a well-characterized antifolate-target enzyme.
+Selection with trimethoprim. The part is the coding sequence only, so it needs a promoter and a ribosome binding site.
 
 ## References
-- [PMID 6308574](https://pubmed.ncbi.nlm.nih.gov/6308574/) — Fling & Richards 1983, *Nucleic Acids Res*. Original Tn7 type I DHFR sequence (basis of P00382).
-- [PMID 27624966](https://pubmed.ncbi.nlm.nih.gov/27624966/) — Lombardo et al. 2016, *ACS Infect Dis*. DfrA1 crystal structures; active-site/inhibitor-contact residues (Glu, Gln, Phe, Met, Leu).
-- [PMID 35562546](https://pubmed.ncbi.nlm.nih.gov/35562546/) — Krucinska et al. 2022, *Commun Biol*. Structural basis of the conserved D27E/L28Q trimethoprim-resistance mechanism and the catalytic loops.
+- [PMID 6308574](https://pubmed.ncbi.nlm.nih.gov/6308574/) — Fling & Richards 1983, sequence of the Tn7 type I DHFR gene.
+- [PMID 27624966](https://pubmed.ncbi.nlm.nih.gov/27624966/) — Lombardo et al. 2016, crystal structures of DfrA1.
+- [PMID 35562546](https://pubmed.ncbi.nlm.nih.gov/35562546/) — Krucinska et al. 2022, mechanism of trimethoprim resistance of DfrA1 and DfrA5.

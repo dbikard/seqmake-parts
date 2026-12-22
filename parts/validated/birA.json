@@ -54,9 +54,9 @@
       "comment": "doi:10.1110/ps.22401"
     },
     {
-      "authors": "Lim KH, Huang H, Pralle A, Park S",
-      "title": "The wing of a winged helix-turn-helix transcription factor organizes the active site of BirA, a bifunctional repressor/ligase",
-      "journal": "J Biol Chem (2014)",
+      "authors": "Chakravartty V, Cronan JE",
+      "title": "The wing of a winged helix-turn-helix transcription factor organizes the active site of BirA, a bifunctional repressor/ligase.",
+      "journal": "J Biol Chem. 2013;288(50):36029-39",
       "pubmed_id": "24189073",
       "comment": "doi:10.1074/jbc.M113.525618"
     },
@@ -103,11 +103,18 @@
       "comment": "doi:10.1038/nbt.4201"
     },
     {
-      "authors": "Hwang J, Bhatt DK, Bhatt S, Bhatt P",
-      "title": "Altered Regulation of Escherichia coli Biotin Biosynthesis in BirA Superrepressor Mutant Strains",
-      "journal": "J Bacteriol (2012)",
+      "authors": "Chakravartty V, Cronan JE",
+      "title": "Altered regulation of Escherichia coli biotin biosynthesis in BirA superrepressor mutant strains.",
+      "journal": "J Bacteriol. 2012;194(5):1113-26",
       "pubmed_id": "22210766",
-      "comment": "doi:10.1128/jb.06549-11"
+      "comment": "doi:10.1128/JB.06549-11"
+    },
+    {
+      "authors": "Beckett D, Kovaleva E, Schatz PJ",
+      "title": "A minimal peptide substrate in biotin holoenzyme synthetase-catalyzed biotinylation.",
+      "journal": "Protein Sci. 1999;8(4):921-9",
+      "pubmed_id": "10211839",
+      "comment": "doi:10.1110/ps.8.4.921"
     }
   ],
   "features": [
@@ -167,7 +174,7 @@
     {
       "id": "mechanism",
       "type": "mechanism",
-      "label": "BirA catalyses biotinylation in two steps: it condenses biotin with ATP to form biotinoyl-5'-AMP, then transfers biotin to a specific lysine of the acceptor substrate; bio-5'-AMP is also the corepressor of the biotin operon.",
+      "label": "BirA biotinylates in two steps: it condenses biotin with ATP to form biotinoyl-5'-AMP, then transfers the biotin to a specific lysine of the acceptor.",
       "value": {
         "reaction": "biotin + ATP -> biotinoyl-5'-AMP (intermediate held in active site) -> biotin transferred to acceptor lysine",
         "dual_function": "biotin-protein ligase AND bio-5'-AMP-dependent transcriptional repressor of the biotin biosynthesis operon"
@@ -185,7 +192,7 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
@@ -226,7 +233,7 @@
     {
       "id": "host_range",
       "type": "host_range",
-      "label": "BirA biotinylation is highly specific in eukaryotic cells because endogenous biotinylation is restricted to a few carboxylases; this makes the BirA + acceptor-peptide system functional across mammalian and other heterologous hosts.",
+      "label": "In mammalian cells natural biotinylation is restricted primarily to a few carboxylases, so background in streptavidin capture of BirA-labelled proteins is low.",
       "value": {
         "native_host": "Escherichia coli",
         "validated_hosts": [
@@ -251,7 +258,7 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
@@ -262,7 +269,7 @@
     {
       "id": "application",
       "type": "application",
-      "label": "BirA is the enzyme of the AviTag/BAP site-specific biotinylation system: co-expressed with (or applied to) a fused acceptor peptide, it biotinylates a single lysine, enabling avidin/streptavidin capture, detection, and immobilization.",
+      "label": "BirA biotinylates a 15-residue acceptor peptide (AviTag) fused to cell-surface proteins of mammalian cells, while endogenous proteins are not modified; streptavidin conjugates then label the biotin.",
       "value": {
         "use": "site-specific in vivo or in vitro mono-biotinylation of an acceptor-peptide-tagged protein",
         "cognate_substrate": "AviTag / biotin acceptor peptide (BAP); 15-aa GLNDIFEAQKIEWHE derived from the 13-residue consensus",
@@ -280,8 +287,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Specifies the paired use (BirA + AviTag), exact substrate sequence, operational details (in vivo/in vitro), and downstream applications (capture, detection, immobilization)—directly actionable for part selection and use in biotechnology workflows.",
@@ -290,7 +297,7 @@
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "The R118G mutant (BirA*, used in BioID) is defective in self-association and DNA binding and binds bio-5'-AMP ~100-fold more weakly than wild type, so it prematurely releases reactive bio-5'-AMP and biotinylates neighbouring proteins promiscuously within ~20-30 nm.",
+      "label": "The R118G mutant (BirA*, used in BioID) is defective in self-association and DNA binding and binds bio-5'-AMP ~100-fold more weakly than wild type, so it releases reactive bio-5'-AMP prematurely and biotinylates nearby proteins promiscuously.",
       "value": {
         "mutation": "R118G",
         "name": "BirA* (BioID)",
@@ -311,8 +318,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Selection-relevant variant with operationally actionable parameters: specifies the ~20-30 nm proximity-labeling radius (critical design specification), quantifies bio-5'-AMP affinity loss (100-fold), and explains functional consequence (promiscuous neighbor biotinylation) that directly guides experimental use of BioID.",
@@ -321,7 +328,7 @@
     {
       "id": "sequence_variant_turboid",
       "type": "sequence_variant",
-      "label": "TurboID (35 kDa, 15 mutations vs wild-type BirA) and miniTurbo (28 kDa, N-terminal domain aa 1-63 deleted plus 13 mutations) are directed-evolution variants that catalyse proximity labeling far faster than BioID, enabling 10-minute biotin labeling in cells and organisms.",
+      "label": "TurboID (35 kDa) and miniTurbo (28 kDa, N-terminal domain deleted) are directed-evolution variants of BirA that label nearby proteins much faster than BioID, in 10 minutes in cells.",
       "value": {
         "TurboID": {
           "size_kDa": 35,
@@ -348,7 +355,7 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
@@ -359,7 +366,7 @@
     {
       "id": "regulation",
       "type": "regulation",
-      "label": "Holo-BirA (with bound bio-5'-AMP) homodimerizes and binds the 40-bp bioO operator palindrome as a corepressor, repressing the biotin biosynthesis operon; bio-5'-AMP availability sets repressor activity.",
+      "label": "BirA with bound bio-5'-AMP, the corepressor, dimerizes, and two molecules bind cooperatively to the 40-bp imperfect palindrome of the biotin operator, repressing the biotin biosynthesis operon.",
       "value": {
         "role": "corepressor-activated transcriptional repressor of the biotin biosynthesis (bio) operon",
         "operator": "bioO (~40 bp palindrome), bound cooperatively by two holo-BirA monomers",
@@ -376,8 +383,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Directly specifies the control logic (repressible regulation), the corepressor molecule (bio-5'-AMP) at physiologically relevant concentrations, the target operator (bioO with precise 40 bp size and binding stoichiometry), and the molecular prerequisite (homodimerization). This is essential operational knowledge for designers selecting or deploying BirA as a regulated transcriptional repressor.",

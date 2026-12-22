@@ -72,7 +72,7 @@
           "LVPRGS"
         ],
         "note": [
-          "Engineered 6-aa thrombin (factor IIa) recognition/cleavage site Leu-Val-Pro-Arg-Gly-Ser. Thrombin hydrolyses the peptide bond after the Arg (LVPR | GS), releasing the downstream protein with an N-terminal Gly-Ser scar. Derived from the natural human factor VIII thrombin site LVPRGF by a Phe->Ser substitution that creates a BamHI (GGATCC) cloning site; the canonical site of the pGEX-2T GST-fusion expression system. Source-verified to U13850.1 misc_feature 918..935 at 100% identity over all 6 residues."
+          "Engineered 6-aa thrombin (factor IIa) recognition/cleavage site Leu-Val-Pro-Arg-Gly-Ser. Thrombin hydrolyses the peptide bond after the Arg (LVPR | GS), releasing the downstream protein with an N-terminal Gly-Ser scar. The thrombin site of the GST fusion vector pGEX-2T (U13850 918-935), where the Gly-Ser codons hold the BamHI site (GGATCC)."
         ],
         "citation": [
           "[1]",
@@ -102,7 +102,7 @@
     {
       "id": "function",
       "type": "tag_removal",
-      "label": "LVPRGS is an engineered thrombin (factor IIa) recognition/cleavage site used to proteolytically separate an affinity or solubility tag from a target protein in recombinant fusions",
+      "label": "LVPRGS is a thrombin cleavage site used to separate a protein from its fusion tag",
       "value": {
         "function": "protease_cleavage_site",
         "protease": "thrombin",
@@ -124,7 +124,7 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "medium",
@@ -169,7 +169,7 @@
     {
       "id": "origin_engineering",
       "type": "origin",
-      "label": "LVPRGS was engineered from the natural human factor VIII thrombin cleavage site LVPRGF by a Phe->Ser substitution at P2' that creates a BamHI (GGATCC) restriction site for convenient cloning",
+      "label": "LVPRGS is the thrombin site of the GST fusion vector pGEX-2T, where the Gly-Ser codons hold the BamHI site (GGATCC)",
       "value": {
         "parent_site": "LVPRGF",
         "parent_origin": "human_factor_VIII",
@@ -190,7 +190,7 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "medium",
@@ -202,7 +202,7 @@
     {
       "id": "extended_specificity",
       "type": "recognition_specificity",
-      "label": "Thrombin's extended cleavage consensus is P2=Pro (dominant), P1=Arg (obligatory) and a small P1' residue, with P3'=Arg preferred; LVPRGS matches the core P2-Pro/P1-Arg/P1'-small determinants",
+      "label": "Human thrombin prefers Pro at P2, Arg at P1, Ser/Ala/Gly/Thr at P1', a non-acidic residue at P2' and Arg at P3'; LVPRGS matches P2 to P2'",
       "value": {
         "consensus": "P4-P4'",
         "P2": "Pro",
@@ -223,45 +223,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
+      "analysis_status": "pending",
+      "cross_checked": false,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "guides choice of flanking residues",
       "last_checked": "2026-12-22",
       "source_read": "full_text"
-    },
-    {
-      "id": "off_target_caveat",
-      "type": "caveat",
-      "label": "Thrombin can cleave at cryptic/off-target sites within target proteins, so cleavage products require verification; this is a recognized limitation versus the more specific factor Xa and TEV proteases",
-      "value": {
-        "caveat": "off_target_cleavage",
-        "promiscuity": "higher_than_TEV",
-        "mitigation": "verify_cleavage_products"
-      },
-      "source": {
-        "pmid": "12963335",
-        "doi": "10.1016/s1046-5928(03)00168-2",
-        "quote": "A critical review of the methods for cleavage of fusion proteins with thrombin and factor Xa",
-        "quote_source": "primary",
-        "section": "title; off-target cleavage and verification"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "a failure mode to check for",
-      "last_checked": "2026-12-22",
-      "superseded_by": "off_target_caveat__v2",
-      "comment": "superseded by off_target_caveat__v2: Source is a review; the ranking of proteases is contradicted for factor Xa and absent for TEV.",
-      "source_read": "abstract"
     },
     {
       "id": "lvprc_variant",
@@ -317,7 +285,7 @@
       "confidence": "medium",
       "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": "off_target_caveat",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "a failure mode to check for",
       "last_checked": "2026-12-22",

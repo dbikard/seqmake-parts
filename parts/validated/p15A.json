@@ -3,7 +3,7 @@
   "slug": "p15A",
   "locus": "p15A",
   "id": "p15A",
-  "description": "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the p15A, pACYC177 and pACYC184 deposits (V00309 / X06402 / X06403; V00309 base 695 = G) and in the p15A copies of current vectors; the retired p15A_ori record had T there.",
+  "description": "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, in which formation of the RNA II primer is inhibited by the antisense RNA I. The sequence is identical in the p15A, pACYC177 and pACYC184 deposits (V00309, X06402, X06403). RNA II is transcribed on the minus strand of the part.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -38,6 +38,13 @@
       "journal": "Gene. 1991;102(1):75-8",
       "pubmed_id": "1840539",
       "comment": "doi:10.1016/0378-1119(91)90541-i"
+    },
+    {
+      "authors": "Chang AC, Cohen SN",
+      "title": "Construction and characterization of amplifiable multicopy DNA cloning vehicles derived from the P15A cryptic miniplasmid.",
+      "journal": "J Bacteriol. 1978;134(3):1141-56",
+      "pubmed_id": "149110",
+      "comment": "doi:10.1128/jb.134.3.1141-1156.1978"
     }
   ],
   "features": [
@@ -58,7 +65,7 @@
           "p15A origin (pSU38)"
         ],
         "note": [
-          "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the p15A, pACYC177 and pACYC184 deposits (V00309 / X06402 / X06403; V00309 base 695 = G) and in the p15A copies of current vectors; the retired p15A_ori record had T there."
+          "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, in which formation of the RNA II primer is inhibited by the antisense RNA I. The sequence is identical in the p15A, pACYC177 and pACYC184 deposits (V00309, X06402, X06403). RNA II is transcribed on the minus strand of the part."
         ],
         "db_xref": [
           "SO:0000296",
@@ -187,7 +194,7 @@
     {
       "id": "boundaries",
       "type": "sequence_feature",
-      "label": "Spans p15A V00309 218-763 (minus strand): from the RNA II promoter -35 (TTGAGA, the ColE1 -35 conserved) to the RNA-to-DNA transition. Selzer et al. map the replication start to three consecutive nucleotides, deposited as V00309 rep_origin 764..766; the part ends at the base before them, the end of the ColE1 (589 bp form) part by alignment (pBR322 2534). This is the 546 bp span conventionally annotated as \"p15A ori\".",
+      "label": "Spans p15A V00309 218-763 (minus strand): from the RNA II promoter -35 (TTGAGA, the ColE1 -35 conserved) to the RNA-to-DNA transition. Selzer et al. map the replication start to three consecutive nucleotides, deposited as V00309 rep_origin 764..766; the part ends at the base before them, the end of the ColE1 (589 bp form) part by alignment (pBR322 2534).",
       "value": {
         "reference": "GenBank V00309",
         "span": "218-763 (complement)",
@@ -207,7 +214,7 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "medium",
@@ -215,38 +222,6 @@
       "last_checked": "2026-12-22",
       "comment": "The span comes from sequence comparison, not from the paper; the pBR322 2534 alignment was not rechecked.",
       "source_read": "abstract"
-    },
-    {
-      "id": "sequence_variant",
-      "type": "sequence_variant",
-      "label": "Base 69 (V00309 695) is C/G in the p15A, pACYC177 and pACYC184 deposits (V00309, X06402, X06403) and in the p15A copies of current vectors; the retired p15A_ori record had T/A there (annotates as p15A (c69t)). The pSU-vector form lacks base 102 (V00309 662, flagged as a conflict in V00309).",
-      "value": {
-        "positions": "69",
-        "deposit": "C (V00309/X06402/X06403 695 G)",
-        "current_vectors": "C",
-        "variant": "T (retired p15A_ori record; p15A (c69t))"
-      },
-      "ontology": {},
-      "source": {
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/V00309",
-        "quote": "V00309, X06402 and X06403 read G at V00309 695, as do the p15A copies of current vectors; the retired p15A_ori record read A there",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "bioinformatic-alignment",
-        "from": "pairwise alignment of the retired p15A_ori record, GenBank V00309, X06402 and X06403, and the p15A copies of current vectors to the part",
-        "agent": "ai-assistant"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "resolves a base that maps disagree on",
-      "last_checked": "2026-12-22",
-      "superseded_by": "sequence_variant__v2",
-      "comment": "superseded by sequence_variant__v2: Position 695 is the V00309 number only; the label also recounts a retired catalog record, which part text should not do. The pSU form and \"current vectors\" cannot be checked from the cited record.",
-      "source_read": "full_text"
     },
     {
       "id": "sequence_variant__v2",
@@ -275,7 +250,7 @@
       "confidence": "medium",
       "analysis_status": "flagged",
       "cross_checked": false,
-      "supersedes": "sequence_variant",
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "resolves a base that maps disagree on",
       "last_checked": "2026-12-22",

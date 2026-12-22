@@ -1,16 +1,20 @@
-Cyclohexanone-inducible promoter (PchnB) from *Acinetobacter johnsonii* NCIMB 9871, activated in *trans* by the AraC/XylS-family regulator ChnR.
+PchnB is a cyclohexanone-inducible promoter from *Acinetobacter johnsonii* NCIMB 9871. It needs the activator ChnR, of the AraC/XylS family.
 
 ## Origin
-PchnB is the upstream regulatory region of the *chnB* gene (cyclohexanone monooxygenase) in the cyclohexanol catabolic gene cluster of *Acinetobacter johnsonii* NCIMB 9871 (GenBank AB006902; gene order *chnB-chnE-chnR*). Its cognate activator ChnR was identified by Iwaki et al. 1999 ([PMID 10543838](https://pubmed.ncbi.nlm.nih.gov/10543838/)). This 396-bp part is a fragment of that upstream region; the canonical registry definition spans 537 bp upstream of *chnB* to its start codon (iGEM BBa_K1946001), and the SEVA-standardized variant is the ~500 bp immediately preceding the *chnB* ATG ([PMID 26870759](https://pubmed.ncbi.nlm.nih.gov/26870759/)).
+PchnB lies upstream of *chnB*, the gene for cyclohexanone monooxygenase. ChnR, encoded nearby by *chnR*, regulates the expression of *chnB* ([PMID 10543838](https://pubmed.ncbi.nlm.nih.gov/10543838/)).
+
+The part (396 bp) corresponds to bases 132-527 of GenBank AB006902 and differs from it at two bases, 190 and 364. These changes remove a PacI and a PstI site. Benedetti et al. 2016 edited out the PacI, PstI and HindIII sites of this region to fit the SEVA vector standard ([PMID 26870759](https://pubmed.ncbi.nlm.nih.gov/26870759/)). The part ends 10 bp before the *chnB* ATG.
 
 ## Properties
-The promoter is silent without inducer and is activated by ChnR in the presence of cyclohexanone, giving tight, dose-responsive expression in *E. coli* and *Pseudomonas* ([PMID 17950643](https://pubmed.ncbi.nlm.nih.gov/17950643/)). One *cis* element is annotated, as a conserved stretch rather than a binding site: the 11-nt block `TTGTTTGGATC` at part position 15 (0-based [14,25), +1 strand), identical between the *chnA* and *chnB* upstream regions ~390 bp upstream of the *chnB* ATG ([PMID 10940013](https://pubmed.ncbi.nlm.nih.gov/10940013/)). Its role in ChnR binding is a hypothesis ("remains to be tested") and has not been confirmed by footprinting/EMSA. No -35/-10/+1 or RBS is mapped in the literature, so none are annotated.
+In *E. coli*, expression of cloned *chnB* depended on *chnR*, and cyclohexanone raised the activity of a *chnB::lacZ* fusion 22-fold ([PMID 10543838](https://pubmed.ncbi.nlm.nih.gov/10543838/)). In a SEVA vector carrying *chnR* and the promoter, expression was very low without inducer ([PMID 26870759](https://pubmed.ncbi.nlm.nih.gov/26870759/)).
+
+Bases 15-25, TTGTTTGGATC, also occur upstream of *chnA*, another gene regulated by ChnR. Whether ChnR binds there had not been tested ([PMID 10940013](https://pubmed.ncbi.nlm.nih.gov/10940013/)).
 
 ## Use
-Inducible expression tool for metabolic engineering: pair this promoter with the cognate activator ChnR (iGEM BBa_K1946000) and induce with cyclohexanone. The promoter alone is non-functional without ChnR supplied in *trans*. Note that this part is shorter than the canonical PchnB and does not extend to the *chnB* ATG, so verify boundaries before use.
+Supply ChnR from the same or another plasmid and induce with cyclohexanone, for example at 1 mM ([PMID 26870759](https://pubmed.ncbi.nlm.nih.gov/26870759/)). Cyclohexanone was the most efficient inducer of the system in *E. coli*, and the system also works in *Pseudomonas fluorescens* ([PMID 17950643](https://pubmed.ncbi.nlm.nih.gov/17950643/)).
 
 ## References
-- [PMID 10940013](https://pubmed.ncbi.nlm.nih.gov/10940013/) — Cheng et al. 2000, *J Bacteriol* — conserved 11-nt ChnR-candidate block.
-- [PMID 17950643](https://pubmed.ncbi.nlm.nih.gov/17950643/) — Steigedal & Valla 2008, *Metab Eng* — chnB/ChnR inducible system characterization.
-- [PMID 10543838](https://pubmed.ncbi.nlm.nih.gov/10543838/) — Iwaki et al. 1999, *Appl Environ Microbiol* — ChnR identification, cluster/origin.
-- [PMID 26870759](https://pubmed.ncbi.nlm.nih.gov/26870759/) — Benedetti et al. 2016, *Data in Brief* — SEVA-standardized PchnB.
+- [PMID 10543838](https://pubmed.ncbi.nlm.nih.gov/10543838/) — Iwaki et al. 1999, *Appl Environ Microbiol* — ChnR and the *chnB* gene cluster.
+- [PMID 10940013](https://pubmed.ncbi.nlm.nih.gov/10940013/) — Cheng et al. 2000, *J Bacteriol* — the 11-nt stretch shared by *chnA* and *chnB*.
+- [PMID 17950643](https://pubmed.ncbi.nlm.nih.gov/17950643/) — Steigedal & Valla 2008, *Metab Eng* — the *chnB* promoter and ChnR as an expression system.
+- [PMID 26870759](https://pubmed.ncbi.nlm.nih.gov/26870759/) — Benedetti et al. 2016, *Data in Brief* — the SEVA version of the system.

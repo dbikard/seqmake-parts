@@ -3,7 +3,7 @@
   "slug": "Twin_Strep_tag",
   "locus": "Twin_Strep_tag",
   "id": "Twin_Strep_tag",
-  "description": "Twin-Strep-tag: two tandem Strep-tag II (WSHPQFEK) units joined by a GGGSGGGSGGSA linker, conferring bivalent high-avidity binding to Strep-Tactin/Strep-Tactin XT for one-step affinity purification and detection.",
+  "description": "Twin-Strep-tag: two tandem Strep-tag II (WSHPQFEK) units joined by a GGGSGGGSGGSA linker, which bind Strep-Tactin or Strep-Tactin XT together for one-step affinity purification and detection.",
   "molecule_type": "protein",
   "locus_annotations": {
     "topology": "linear"
@@ -63,7 +63,7 @@
           "Strep-tag II tandem"
         ],
         "note": [
-          "Tandem affinity tag: two Strep-tag II (WSHPQFEK) units connected by a GGGSGGGSGGSA flexible linker, with an N-terminal Ser-Ala. Bivalency lowers the off-rate from Strep-Tactin/Strep-Tactin XT, giving picomolar-range avidity and enabling near-irreversible capture with mild competitive (biotin/desthiobiotin) elution. Sequence confirmed 100% over 30 aa against PDB 6SOS chain R."
+          "Tandem affinity tag: two Strep-tag II (WSHPQFEK) units connected by a GGGSGGGSGGSA flexible linker, with an N-terminal Ser-Ala. Binding through both units lowers the off-rate from Strep-Tactin; a competitor such as biotin still elutes the protein."
         ],
         "citation": [
           "[1]",
@@ -127,110 +127,9 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "Bivalent tandem display of two Strep-tag II units connected by a GGGSGGGSGGS linker lowers the dissociation rate from engineered streptavidin, giving an avidity (multivalent) binding mode.",
-      "value": {
-        "mechanism": "avidity_bivalent",
-        "units": 2,
-        "binding_motif": "WSHPQFEK",
-        "linker": "GGGSGGGSGGS",
-        "partner": "engineered streptavidin (Strep-Tactin / Strep-Tactin XT)"
-      },
-      "source": {
-        "pmid": "24012791",
-        "doi": "10.1016/j.pep.2013.08.021",
-        "quote": "Development of the Twin-Strep-tag and its application for purification of recombinant proteins from cell culture supernatants",
-        "quote_source": "catalog-doc",
-        "section": "Design / Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "why to choose the tandem tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "mechanism__v2",
-      "comment": "superseded by mechanism__v2: The linker sequence is not in the abstract; in this part's sequence the residues between the two WSHPQFEK units are GGGSGGGSGGSA, not GGGSGGGSGGS. Strep-Tactin XT is not mentioned.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "host_range",
-      "type": "application",
-      "label": "Functions as a portable affinity/detection tag independent of expression host; demonstrated for proteins secreted into mammalian cell-culture supernatants and broadly used across prokaryotic and eukaryotic systems.",
-      "value": {
-        "host_range": "host-independent",
-        "demonstrated_hosts": [
-          "mammalian cell culture",
-          "bacterial",
-          "eukaryotic"
-        ]
-      },
-      "source": {
-        "pmid": "24012791",
-        "doi": "10.1016/j.pep.2013.08.021",
-        "quote": "application for purification of recombinant proteins from cell culture supernatants",
-        "quote_source": "catalog-doc",
-        "section": "Title"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "says when the tandem tag helps",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: Host independence and broad prokaryotic and eukaryotic use are not in the abstract.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "strength_affinity",
-      "type": "binding_affinity",
-      "label": "Bivalent binding to engineered streptavidin (Strep-Tactin/Strep-Tactin XT) gives near-irreversible, picomolar-range capture, far tighter than a single Strep-tag II (micromolar to Strep-Tactin).",
-      "value": {
-        "affinity_class": "picomolar_range",
-        "comparator_single_tag": "micromolar (Strep-tag II / Strep-Tactin)",
-        "elution": "competitive (biotin / desthiobiotin), mild"
-      },
-      "source": {
-        "doi": "10.1016/j.jmb.2021.166893",
-        "pmid": "33639211",
-        "quote": "structural basis of high-affinity bivalent binding of the Twin-Strep-tag to engineered streptavidin (Strep-Tactin XT)",
-        "quote_source": "catalog-doc",
-        "section": "Structure / Discussion"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "decides which resin to buy",
-      "last_checked": "2026-12-22",
-      "superseded_by": "strength_affinity__v2",
-      "comment": "superseded by strength_affinity__v2: The free Twin-Strep peptide measured by fluorescence titration on XT gave 8.6 nM, so the picomolar values are for fusions on a sensor surface.",
-      "source_read": "full_text"
-    },
-    {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Distinct from a patent-filing variant of identical length (30 aa) that encodes SAWSHPQFEKGGGSGGGSGGGSWSHPQFEK (GGGS x3 linker, no Ser-Ala before the second unit). This record is the canonical product sequence SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK (GGGSGGGSGGSA linker).",
+      "label": "A different 30-residue sequence, SAWSHPQFEKGGGSGGGSGGGSWSHPQFEK, appears in patents (YCW61670.1, YCV17326.1); it has GS instead of SA before the second Strep-tag II",
       "value": {
         "this_sequence": "SAWSHPQFEKGGGSGGGSGGSAWSHPQFEK",
         "this_linker": "GGGSGGGSGGSA",
@@ -251,7 +150,7 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
+      "analysis_status": "pending",
       "cross_checked": false,
       "supersedes": null,
       "usefulness": "medium",
@@ -263,7 +162,7 @@
     {
       "id": "strength_affinity__v2",
       "type": "binding_affinity",
-      "label": "Binds Strep-Tactin XT in the picomolar range (SPR on GFP and cytochrome b562 fusions; complex half-life 12.8 h with GFP) but the first-generation Strep-Tactin only in the 10-100 nM range; free Strep-tag II binds Strep-Tactin with KD about 0.4 uM. D-biotin releases the XT complex.",
+      "label": "Strep-Tactin XT has a strongly enhanced affinity for Strep-tag II, further increased for the Twin-Strep-tag, which it binds bivalently; D-biotin releases the complex",
       "value": {
         "Strep-Tactin XT": "KD 14-79 pM (SPR, fusion proteins)",
         "Strep-Tactin": "KD 11-97 nM (SPR, fusion proteins)",
@@ -283,9 +182,9 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
+      "analysis_status": "pending",
       "cross_checked": false,
-      "supersedes": "strength_affinity",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "decides which resin to buy",
       "last_checked": "2026-12-22",
@@ -318,7 +217,7 @@
       "confidence": "high",
       "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": "mechanism",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "why to choose the tandem tag",
       "last_checked": "2026-12-22",
@@ -347,7 +246,7 @@
       "confidence": "medium",
       "analysis_status": "sources-pending",
       "cross_checked": false,
-      "supersedes": "host_range",
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "says when the tandem tag helps",
       "last_checked": "2026-12-22",

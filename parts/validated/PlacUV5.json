@@ -3,7 +3,7 @@
   "slug": "PlacUV5",
   "locus": "PlacUV5",
   "id": "PlacUV5",
-  "description": "PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele. It holds no lac operator, so on its own LacI does not repress it.",
+  "description": "PlacUV5: the 30 bp core lacUV5 promoter (-35 through -10), a mutant form of the E. coli lac promoter that is transcribed without CAP or cAMP. It holds no lac operator, so on its own LacI does not repress it.",
   "molecule_type": "DNA",
   "locus_annotations": {
     "data_file_division": "UNK",
@@ -31,6 +31,27 @@
       "journal": "BMC Mol Biol. 2009;10:34",
       "pubmed_id": "19389224",
       "comment": "doi:10.1186/1471-2199-10-34"
+    },
+    {
+      "authors": "Rockwell P, Gottesman ME",
+      "title": "An Escherichia coli rpoB mutation that inhibits transcription of catabolite-sensitive operons.",
+      "journal": "J Mol Biol. 1991;222(2):189-96",
+      "pubmed_id": "1660071",
+      "comment": "doi:10.1016/0022-2836(91)90205-k"
+    },
+    {
+      "authors": "Maizels NM",
+      "title": "The nucleotide sequence of the lactose messenger ribonucleic acid transcribed from the UV5 promoter mutant of Escherichia coli.",
+      "journal": "Proc Natl Acad Sci U S A. 1973;70(12):3585-9",
+      "pubmed_id": "4587256",
+      "comment": "doi:10.1073/pnas.70.12.3585"
+    },
+    {
+      "authors": "Amann E, Brosius J, Ptashne M",
+      "title": "Vectors bearing a hybrid trp-lac promoter useful for regulated expression of cloned genes in Escherichia coli.",
+      "journal": "Gene. 1983;25(2-3):167-78",
+      "pubmed_id": "6363212",
+      "comment": "doi:10.1016/0378-1119(83)90222-6"
     }
   ],
   "features": [
@@ -49,7 +70,7 @@
           "lacUV5"
         ],
         "note": [
-          "PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele. It holds no lac operator, so on its own LacI does not repress it."
+          "PlacUV5: the 30 bp core lacUV5 promoter (-35 through -10), a mutant form of the E. coli lac promoter that is transcribed without CAP or cAMP. It holds no lac operator, so on its own LacI does not repress it."
         ],
         "db_xref": [
           "SO:0000167",
@@ -108,7 +129,6 @@
           "lacUV5 -10 box, the perfect sigma70 consensus TATAAT."
         ],
         "citation": [
-          "[2]",
           "[1]"
         ],
         "db_xref": [
@@ -126,41 +146,9 @@
   },
   "functional_claims": [
     {
-      "id": "regulation",
-      "type": "regulation",
-      "label": "LacI-repressible / IPTG-inducible; catabolite (CAP)-insensitive UV5 allele.",
-      "value": {
-        "regulation": "inducible",
-        "inducer": "IPTG",
-        "repressor": "LacI",
-        "note": "CAP-independent"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "1088926",
-        "quote": "PlacUV5 — the 30 bp core lacUV5 promoter (-35 through -10), a point-mutant derivative of the natural E. coli lac promoter carrying the catabolite-insensitive, promoter-up UV5 allele.",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "PlacUV5.md",
-        "agent": "ai-assistant"
-      },
-      "confidence": "low",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "a user who clones only this part would get an unregulated promoter",
-      "last_checked": "2026-12-22",
-      "superseded_by": "regulation__v2",
-      "comment": "superseded by regulation__v2: The abstract of 4913210 does not name UV5; that link needs its full text. The missing operator is read from the part sequence.",
-      "source_read": "abstract"
-    },
-    {
       "id": "regulation__v2",
       "type": "regulation",
-      "label": "Core lacUV5 promoter without a lac operator: LacI repression and IPTG induction require a lac operator placed downstream; the UV5 allele is catabolite (CAP)-insensitive.",
+      "label": "Core lacUV5 promoter without a lac operator: LacI repression and IPTG induction require a lac operator to be added; the UV5 mutation allows transcription in the absence of CAP and cAMP.",
       "value": {
         "regulation": "constitutive unless a lac operator is added",
         "note": "CAP-independent; no lac operator in the 30 bp part"
@@ -177,9 +165,9 @@
         "agent": "ai-assistant"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
+      "analysis_status": "pending",
       "cross_checked": false,
-      "supersedes": "regulation",
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "a user who clones only this part would get an unregulated promoter",
       "last_checked": "2026-12-22",
