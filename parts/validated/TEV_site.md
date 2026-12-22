@@ -3,7 +3,7 @@
 ENLYFQG is a seven-residue site cut by tobacco etch virus (TEV) protease between the glutamine and the glycine. It is used to separate a protein from its fusion tag.
 
 ## Origin
-TEV makes its proteins as one polyprotein, which its 49-kDa proteinase cuts at five sites, between Gln and Ser or Gly; these sites share the motif E-X-X-Y-X-Q-(S/G) ([PMID 3409865](https://pubmed.ncbi.nlm.nih.gov/3409865/)). A seven-residue segment with this motif is enough to make another protein a substrate ([PMID 3285343](https://pubmed.ncbi.nlm.nih.gov/3285343/)). In the polyprotein, ENLYFQS is residues 2786-2792 ([UniProt P04517](https://www.uniprot.org/uniprotkb/P04517/)). ENLYFQG has Gly instead of Ser at the last position.
+TEV makes its proteins as one polyprotein, which its 49-kDa proteinase cuts at seven sites ([UniProt P04517](https://www.uniprot.org/uniprotkb/P04517/)). Five of them, between Gln and Ser or Gly, were compared in 1988 and share the motif E-X-X-Y-X-Q-(S/G) ([PMID 3409865](https://pubmed.ncbi.nlm.nih.gov/3409865/)). A seven-residue segment with this motif is enough to make another protein a substrate ([PMID 3285343](https://pubmed.ncbi.nlm.nih.gov/3285343/)). In the polyprotein, ENLYFQS is residues 2786-2792 ([UniProt P04517](https://www.uniprot.org/uniprotkb/P04517/)). ENLYFQG has Gly instead of Ser at the last position.
 
 ## Properties
 - **What stays behind:** the last residue of the site (position P1') becomes the first residue of the released protein, here a glycine.
