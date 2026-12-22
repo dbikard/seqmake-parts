@@ -623,3 +623,12 @@ def test_a_tag_waiting_for_its_gene_is_drawn(page, flip, turn):
     r = _annotate(page, seq[turn:] + seq[:turn])
     got = {p["slug"]: (p["end"] - p["start"] + 1) % len(seq) for p in r["parts"] if not p["minor"]}
     assert got.get("6xHis") == 18 and got.get("HA") == 27
+
+
+@engine
+def test_a_packaging_plasmid_is_called_that(page):
+    from Bio.Seq import Seq
+    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
+    code = lambda p: "".join(table[x] for x in p) + "TAA"
+    seq = _part("CMV") + code(_part("MoMLV_gag")) + _filler(100, 81) + "ATG" + code(_part("MoMLV_pol")) + _filler(300, 82)
+    assert _annotate(page, seq)["insights"]["profile"]["kind"] == ["A retroviral packaging plasmid: it makes MoMLV Gag and Pol."]

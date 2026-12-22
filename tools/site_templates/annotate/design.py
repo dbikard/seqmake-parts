@@ -216,6 +216,12 @@ def kind(rec, cards: dict) -> list[str]:
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
     elif len(by(r"^(MSCV|MoMLV|MoMuLV).*LTR")) >= 2 and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
         out.append("A retroviral transfer vector.")
+    if by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
+        out.append("A lentiviral packaging plasmid: it makes HIV-1 Gag and Pol.")
+    if by(r"^MoMLV_gag$") and by(r"^MoMLV_pol$"):
+        out.append("A retroviral packaging plasmid: it makes MoMLV Gag and Pol.")
+    if by(r"^AAV\d*_Rep78$") and by(r"^AAV\d+_cap$") and not itr:
+        out.append("An AAV packaging plasmid: it carries rep and cap.")
     if by(r"^T-DNA_left") and by(r"^T-DNA_right"):
         out.append("A binary vector for Agrobacterium: it carries both T-DNA borders.")
     if by(r"^Gateway_attR1") and by(r"^Gateway_attR2"):
