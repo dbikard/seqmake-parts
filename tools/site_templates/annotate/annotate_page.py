@@ -422,7 +422,12 @@ def _absent_halves(rec: SeqRecord) -> set[str]:
         return set()
     seq = rec.seq + rec.seq[:3000] if rec.annotations.get("topology") == "circular" else rec.seq
     frames = [str(q[k:len(q) - (len(q) - k) % 3].translate()) for q in (seq, seq.reverse_complement()) for k in range(3)]
-    return {s for s, q in halves.items() if not any(q[1:] in t for t in frames)}
+    gone = {s for s, q in halves.items() if not any(q[1:] in t for t in frames)}
+    # DddA cut at G1397 runs through G1333: nothing is split there
+    pair = [_seqs[s][1].rstrip("*") if s in _seqs else "" for s in ("DddA_G1333_N-half", "DddA_G1333_C-half")]
+    if all(pair) and any(pair[0][-6:] + pair[1][:6] in t for t in frames):
+        gone |= {"DddA_G1333_N-half", "DddA_G1333_C-half"}
+    return gone
 
 
 def annotate_record(rec: SeqRecord) -> SeqRecord:
@@ -431,7 +436,8 @@ def annotate_record(rec: SeqRecord) -> SeqRecord:
     blank, left_out = copy.deepcopy(rec), _absent_halves(rec)
     annotate_from_library(rec, [p for p in _catalog
                                 if str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1] not in left_out])
-    while (worse := _outranked(rec)) and len(left_out) < 8:
+    start = len(left_out)
+    while (worse := _outranked(rec)) and len(left_out) < start + 8:
         left_out |= worse
         rec = copy.deepcopy(blank)
         annotate_from_library(rec, [p for p in _catalog

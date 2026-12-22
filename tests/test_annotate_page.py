@@ -1255,3 +1255,12 @@ def test_the_first_half_of_b0015_is_rrnb_t1(page):
     names = lambda s: {f["label"] for f in _annotate(page, _filler(300, 741) + s + _filler(300, 742))["molecule"]["features"]}
     assert "rrnBT1 (1-47)" in names(b[:55]) and not any(x.startswith("B0015") for x in names(b[:55]))
     assert "B0015 terminator" in names(b)
+
+
+@engine
+def test_split_halves_are_named_only_where_they_are_split(page):
+    slugs = lambda prot: {p["slug"] for p in _annotate(page, _filler(300, 761) + _coded(prot) + _filler(300, 762))["parts"]}
+    for whole, half in (("mCherry", "sfCherry2_1-10"), ("mScarlet", "wrmScarlet_1-10"), ("mScarlet-I", "wrmScarlet_1-10")):
+        assert half not in slugs(_changed(whole)) and half in slugs("M" + _changed(half))
+    n, c = _changed("DddA_G1333_N-half"), _changed("DddA_G1333_C-half")
+    assert "DddA_G1333_N-half" in slugs("M" + n + "SGGS" * 5) and "DddA_G1333_N-half" not in slugs("M" + n + c[:64] + "SGGS" * 5)

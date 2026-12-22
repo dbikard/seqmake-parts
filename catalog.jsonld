@@ -190,6 +190,9 @@
       },
       "sbol:member": [
         {
+          "@id": "part:1D4_tag"
+        },
+        {
           "@id": "part:3xFLAG"
         },
         {
@@ -1331,6 +1334,174 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "186_integrase_sequence",
       "sbol:elements": "MTVRKNPAGGWICELYPNGAKGKRIRKKFATKGEALAFEQYTVQNPWQEEKEDRRTLKELVDSWYSAHGITLKDGLKRQLAMHHAFECMGEPLARDFDAQMFSRYREKRLKGEYARSNRVKEVSPRTLNLELAYFRAVFNELNRLGEWKGENPLKNMRPFRTEEMEMTWLTHDQISQLLGECNRHDHPDLETVVRICLATGARWSEAESLRKSQLAKYKITYTNTKGRKNRTVPISKELYESLPDDKKGRLFSDCYGAFRSALERTGIELPAGQLTHVLRHTFASHFMMNGGNILVLQRVLGHTDIKMTMRYAHFAPDHLEDAVKLNPLVHITNSK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:1D4_tag",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:1D4_tag_claim_c_terminal"
+        },
+        {
+          "@id": "part:1D4_tag_claim_free_end"
+        },
+        {
+          "@id": "part:1D4_tag_claim_uses"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "1D4_tag",
+      "cat:sourceAccession": "UniProt:P02699",
+      "dcterms:description": "Tag of nine amino acids recognised by the monoclonal antibody Rho 1D4. It is used to detect and purify proteins, including membrane proteins. It works only at the very end of a protein, so put nothing after it.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:6529569"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:24943310"
+        }
+      ],
+      "dcterms:title": "1D4 tag",
+      "rdfs:label": "1D4 tag",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P02699"
+      },
+      "sbol:displayId": "1D4_tag",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:1D4_tag_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "Rho1D4 tag",
+        "rho 1D4 epitope",
+        "C9 tag",
+        "TETSQVAPA"
+      ]
+    },
+    {
+      "@id": "part:1D4_tag_claim_c_terminal",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"position\": \"C-terminus\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Antibody rho 1D4 binding was not inhibited by peptides 2'-13' or 3'-18', indicating that the C-terminal alanine residue of rhodopsin was required.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:6529569"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:6529569"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:1D4_tag_claim_c_terminal_provenance"
+      },
+      "rdfs:label": "The antibody needs the last alanine of the epitope: rhodopsin peptides without it did not compete for binding."
+    },
+    {
+      "@id": "part:1D4_tag_claim_c_terminal_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:1D4_tag_claim_free_end",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"position\": \"C-terminus\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "A limitation of the 1D4 tag, however, is that it has to be placed at the C-terminus of a protein. This is because the Rho1D4 monoclonal antibody requires a free carboxylate group for high affinity binding",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "introduction",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24943310"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:24943310"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:1D4_tag_claim_free_end_provenance"
+      },
+      "rdfs:label": "The tag has to be at the C-terminus: the antibody needs a free carboxylate, and amidating it lowers recognition over 100-fold."
+    },
+    {
+      "@id": "part:1D4_tag_claim_free_end_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:1D4_tag_claim_uses",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"antibody\": \"Rho 1D4\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "This peptide tag together with the Rho1D4 monoclonal antibody can be used to detect proteins in complex mixtures by western blotting and ELISA assays, localize proteins in cells by immunofluorescence and immunoelectron microscopic labeling techniques, identify subunits and interacting proteins by co-immunoprecipitation, and purify functionally active proteins including membrane proteins by immunoaffinity chromatography.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24943310"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:24943310"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:1D4_tag_claim_uses_provenance"
+      },
+      "rdfs:label": "With the Rho 1D4 antibody the tag serves for western blots, immunofluorescence, co-immunoprecipitation and immunoaffinity purification."
+    },
+    {
+      "@id": "part:1D4_tag_claim_uses_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:1D4_tag_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "1D4_tag_sequence",
+      "sbol:elements": "TETSQVAPA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -12590,6 +12761,329 @@
       }
     },
     {
+      "@id": "part:CIBN",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:CIBN_claim_light_binding"
+        },
+        {
+          "@id": "part:CIBN_claim_reversal"
+        }
+      ],
+      "cat:host": [
+        "mammalian",
+        "s_cerevisiae"
+      ],
+      "cat:slug": "CIBN",
+      "cat:sourceAccession": "UniProt:Q8GY61",
+      "dcterms:description": "Partner of the light sensor CRY2, from the plant Arabidopsis. Use the pair to bring two proteins together: they bind within seconds of blue light and let go within minutes in the dark. This natural form can go to the nucleus; the NLS mutant is made to avoid that.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21037589"
+      },
+      "dcterms:title": "CIBN",
+      "rdfs:label": "CIBN",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/Q8GY61"
+      },
+      "sbol:displayId": "CIBN",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:CIBN_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "CIB1 N-terminal fragment",
+        "CIB1(1-170)"
+      ]
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:CIBN_NLS_mutant_claim_localization"
+      },
+      "cat:host": "mammalian",
+      "cat:slug": "CIBN_NLS_mutant",
+      "cat:sourceAccession": "GenBank:LY660489.1",
+      "dcterms:description": "Partner of the light sensor CRY2, from the plant Arabidopsis, with its nuclear localization signal mutated. Choose it to anchor CRY2 at a membrane: the two bind within seconds of blue light and let go within minutes in the dark.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21037589"
+      },
+      "dcterms:title": "CIBN (NLS mutant)",
+      "rdfs:label": "CIBN (NLS mutant)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/LY660489.1"
+      },
+      "sbol:displayId": "CIBN_NLS_mutant",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:CIBN_NLS_mutant_feature_0"
+        },
+        {
+          "@id": "part:CIBN_NLS_mutant_feature_1"
+        },
+        {
+          "@id": "part:CIBN_NLS_mutant_feature_2"
+        },
+        {
+          "@id": "part:CIBN_NLS_mutant_feature_3"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:CIBN_NLS_mutant_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "CIBN delta NLS",
+        "CIBNdNLS",
+        "CIB1 N-terminal fragment without NLS"
+      ]
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_claim_localization",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"condition\": \"dark\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We mutated predicted NLS residues in CRY2-mCh and CIBN-pmGFP (Supplementary Fig. 1), which resulted in robust cytoplasmic and plasma membrane expression, respectively, when cells were maintained in the dark",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21037589"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:21037589"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:CIBN_NLS_mutant_claim_localization_provenance"
+      },
+      "rdfs:label": "CIBN fused to a membrane-targeted GFP was found in the nucleus; with its predicted NLS residues mutated it went to the plasma membrane."
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_claim_localization_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K93A",
+      "sbol:displayId": "CIBN_NLS_mutant_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:CIBN_NLS_mutant_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 93,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CIBN_NLS_mutant_sequence"
+      },
+      "sbol:start": 93
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "R94A",
+      "sbol:displayId": "CIBN_NLS_mutant_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:CIBN_NLS_mutant_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 94,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CIBN_NLS_mutant_sequence"
+      },
+      "sbol:start": 94
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K106A",
+      "sbol:displayId": "CIBN_NLS_mutant_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:CIBN_NLS_mutant_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 106,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CIBN_NLS_mutant_sequence"
+      },
+      "sbol:start": 106
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K107A",
+      "sbol:displayId": "CIBN_NLS_mutant_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:CIBN_NLS_mutant_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 107,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:CIBN_NLS_mutant_sequence"
+      },
+      "sbol:start": 107
+    },
+    {
+      "@id": "part:CIBN_NLS_mutant_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "CIBN_NLS_mutant_sequence",
+      "sbol:elements": "MNGAIGGDLLLNFPDMSVLERQRAHLKYLNPTFDSPLAGFFADSSMITGGEMDSYLSTAGLNLPMMYGETTVEGDSRLSISPETTLGTGNFKAAKFDTETKDCNEAAKKMTMNRDDLVEEGEEEKSKITEQNNGSTKSIKKMKHKAKKEENNFSNDSSKVTKELEKTDYI",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:CIBN_claim_light_binding",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "domain_function",
+      "cat:claimValue": "{\"partner\": \"CRY2\", \"signal\": \"blue light\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Reporter levels of CRY2-CIB1 and CRY2-CIBN were indistinguishable from controls in the dark, but showed clear activation upon blue light stimulation",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21037589"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:21037589"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:CIBN_claim_light_binding_provenance"
+      },
+      "rdfs:label": "In yeast CIBN binds CRY2 only in blue light: reporter activity in the dark was no higher than in controls."
+    },
+    {
+      "@id": "part:CIBN_claim_light_binding_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:CIBN_claim_reversal",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "induction_kinetics",
+      "cat:claimValue": "{\"cells\": \"HEK293T\", \"dissociation\": \"~12 min\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "After an initial pulse of light, CRY2PHR-mCh rapidly translocated to the plasma membrane, then slowly dissociated over ~12 minutes.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21037589"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:21037589"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:CIBN_claim_reversal_provenance"
+      },
+      "rdfs:label": "After a pulse of blue light the CRY2PHR-CIBN pair forms rapidly at the plasma membrane and comes apart over about 12 minutes."
+    },
+    {
+      "@id": "part:CIBN_claim_reversal_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:CIBN_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "CIBN_sequence",
+      "sbol:elements": "MNGAIGGDLLLNFPDMSVLERQRAHLKYLNPTFDSPLAGFFADSSMITGGEMDSYLSTAGLNLPMMYGETTVEGDSRLSISPETTLGTGNFKKRKFDTETKDCNEKKKKMTMNRDDLVEEGEEEKSKITEQNNGSTKSIKKMKHKAKKEENNFSNDSSKVTKELEKTDYI",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:CMV",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -18473,6 +18967,256 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "DTA_sequence",
       "sbol:elements": "DDVVDSSKSFVMENFSSYHGTKPGYVDSIQKGIQKPKSGTQGNYDDDWKGFYSTDNKYDAAGYSVDNENPLSGKAGGVVKVTYPGLTKVLALKVDNAETIKKELGLSLTEPLMEQVGTEEFIKRFGDGASRVVLSLPFAEGSSSVEYINNWEQAKALSVELEINFETRGKRGQDAMYEYMAQACAGNRVRR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:DddA_G1333_C-half",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:DddA_G1333_C-half_claim_split"
+        },
+        {
+          "@id": "part:DddA_G1333_C-half_claim_split_site"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "DddA_G1333_C-half",
+      "cat:sourceAccession": "UniProt:P0DUH5",
+      "dcterms:description": "The longer, C-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the N-terminal piece of the same split meets it on the target. Fused to TALE proteins, the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "dcterms:title": "DddA C-half (G1333 split)",
+      "rdfs:label": "DddA C-half (G1333 split)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P0DUH5"
+      },
+      "sbol:displayId": "DddA_G1333_C-half",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:DddA_G1333_C-half_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "DddAtox-C (G1333)",
+        "G1333-C DddAtox",
+        "DddAtox G1333-C"
+      ]
+    },
+    {
+      "@id": "part:DddA_G1333_C-half_claim_split",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"needs\": \"other half\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We engineered split-DddA halves that are non-toxic and inactive until brought together on target DNA by adjacently bound programmable DNA-binding proteins.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:DddA_G1333_C-half_claim_split_provenance"
+      },
+      "rdfs:label": "The split halves of DddA are inactive and non-toxic until DNA-binding proteins bring them together on the target."
+    },
+    {
+      "@id": "part:DddA_G1333_C-half_claim_split_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:DddA_G1333_C-half_claim_split_site",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"cells\": \"human\", \"efficiency\": \"22-48%\", \"sites_tested\": 7}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Among the seven splits tested, splits at G1333 and G1397 yielded the highest editing efficiencies of 22%\u201348% at the most highly edited position within the target spacing region",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:DddA_G1333_C-half_claim_split_site_provenance"
+      },
+      "rdfs:label": "Among seven split sites tested as Cas9 fusions in human cells, G1333 and G1397 gave the highest editing, 22-48% at the best position."
+    },
+    {
+      "@id": "part:DddA_G1333_C-half_claim_split_site_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:DddA_G1333_C-half_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "DddA_G1333_C-half_sequence",
+      "sbol:elements": "PTPYPNYANAGHVEGQSALFMRDNGISEGLVFHNNPEGTCGFCVNMTETLLPENAKMTVVPPEGAIPVKRGATGETKVFTGNSNSPKSPTKGGC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:DddA_G1333_N-half",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:DddA_G1333_N-half_claim_split"
+        },
+        {
+          "@id": "part:DddA_G1333_N-half_claim_split_site"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "DddA_G1333_N-half",
+      "cat:sourceAccession": "UniProt:P0DUH5",
+      "dcterms:description": "The shorter, N-terminal piece of a bacterial toxin that turns C into U in double-stranded DNA. It is inactive until the C-terminal piece of the same split meets it on the target. Fused to TALE proteins, the pair edits C to T, even in mitochondrial DNA.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "dcterms:title": "DddA N-half (G1333 split)",
+      "rdfs:label": "DddA N-half (G1333 split)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P0DUH5"
+      },
+      "sbol:displayId": "DddA_G1333_N-half",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:DddA_G1333_N-half_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "DddAtox-N (G1333)",
+        "G1333-N DddAtox",
+        "DddAtox G1333-N"
+      ]
+    },
+    {
+      "@id": "part:DddA_G1333_N-half_claim_split",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"needs\": \"other half\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We engineered split-DddA halves that are non-toxic and inactive until brought together on target DNA by adjacently bound programmable DNA-binding proteins.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:DddA_G1333_N-half_claim_split_provenance"
+      },
+      "rdfs:label": "The split halves of DddA are inactive and non-toxic until DNA-binding proteins bring them together on the target."
+    },
+    {
+      "@id": "part:DddA_G1333_N-half_claim_split_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:DddA_G1333_N-half_claim_split_site",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"cells\": \"human\", \"efficiency\": \"22-48%\", \"sites_tested\": 7}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Among the seven splits tested, splits at G1333 and G1397 yielded the highest editing efficiencies of 22%\u201348% at the most highly edited position within the target spacing region",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:32641830"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:DddA_G1333_N-half_claim_split_site_provenance"
+      },
+      "rdfs:label": "Among seven split sites tested as Cas9 fusions in human cells, G1333 and G1397 gave the highest editing, 22-48% at the best position."
+    },
+    {
+      "@id": "part:DddA_G1333_N-half_claim_split_site_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:DddA_G1333_N-half_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "DddA_G1333_N-half_sequence",
+      "sbol:elements": "GSYALGPYQISAPQLPAYNGQTVGTFYYVNDAGGLESKVFSSGG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -51136,6 +51880,229 @@
       }
     },
     {
+      "@id": "part:Mtu_RecA_mini-intein_CM",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Mtu_RecA_mini-intein_CM_claim_c_cleavage"
+        },
+        {
+          "@id": "part:Mtu_RecA_mini-intein_CM_claim_ph"
+        }
+      ],
+      "cat:host": "e_coli",
+      "cat:slug": "Mtu_RecA_mini-intein_CM",
+      "cat:sourceAccession": "NCBI:AVC16388.1",
+      "dcterms:description": "Self-cleaving intein for purifying a protein without a protease. Placed between an affinity tag and your protein, it cuts itself off in front of the protein. The cutting depends on pH.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:17254599"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16288917"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10471931"
+        }
+      ],
+      "dcterms:title": "Mtu RecA mini-intein CM",
+      "rdfs:label": "Mtu RecA mini-intein CM",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AVC16388.1"
+      },
+      "sbol:displayId": "Mtu_RecA_mini-intein_CM",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:Mtu_RecA_mini-intein_CM_feature_0"
+        },
+        {
+          "@id": "part:Mtu_RecA_mini-intein_CM_feature_1"
+        },
+        {
+          "@id": "part:Mtu_RecA_mini-intein_CM_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "DeltaI-CM",
+        "\u0394I-CM intein",
+        "delta-I-CM mini-intein",
+        "RecA mini-intein CM"
+      ]
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_claim_c_cleavage",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mutation\": \"D422G\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "A D422G mutation (DeltaI-CM) increased C-terminal cleavage activity.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17254599"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17254599"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_claim_c_cleavage_provenance"
+      },
+      "rdfs:label": "The D422G change, which defines the CM form, increases cleavage at the C-terminal end of the intein."
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_claim_c_cleavage_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_claim_ph",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "conditions",
+      "cat:claimValue": "{\"signal\": \"pH\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "another, a mutant was isolated with enhanced, pH-sensitive C-terminal cleavage activity. The enhanced-cleavage mutant has utility in affinity fusion-based protein purification.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10471931"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10471931"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_claim_ph_provenance"
+      },
+      "rdfs:label": "A mutant of the mini-intein with increased, pH-sensitive C-terminal cleavage was selected and used for affinity purification."
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_claim_ph_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "D24G",
+      "sbol:displayId": "Mtu_RecA_mini-intein_CM_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 24,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_sequence"
+      },
+      "sbol:start": 24
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16288917"
+      },
+      "dcterms:title": "V67L",
+      "sbol:displayId": "Mtu_RecA_mini-intein_CM_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 67,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_sequence"
+      },
+      "sbol:start": 67
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17254599"
+      },
+      "dcterms:title": "D422G",
+      "sbol:displayId": "Mtu_RecA_mini-intein_CM_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 150,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Mtu_RecA_mini-intein_CM_sequence"
+      },
+      "sbol:start": 150
+    },
+    {
+      "@id": "part:Mtu_RecA_mini-intein_CM_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Mtu_RecA_mini-intein_CM_sequence",
+      "sbol:elements": "CLAEGTRIFDPVTGTTHRIEDVVGGRKPIHVVAAAKDGTLHARPVVSWFDQGTRDVIGLRIAGGAILWATPDHKVLTEYGWRAAGELRKGDRVAQPRRFDGFGDSAPIPARVQALADALDDKFLHDMLAEELRYSVIREVLPTRRARTFGLEVEELHTLVAEGVVVHN",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:Mxi1_repressor_domain",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -51678,6 +52645,140 @@
       "sbol:elements": "MVFTLEDFVGDWRQTAGYNLDQVLEQGGVSSLFQNLGVSVTPIQRIVLSGENGLKIDIHVIIPYEGLSGDQMGQIEKIFKVVYPVDDHHFKVILHYGTLVIDGVTPNMIDYFGRPYEGIAVFDGKKITVTGTLWNGNKIIDERLINPDGSLLFRVTINGVTGWRLCERILA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:NmCas9_sgRNA_scaffold",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:NmCas9_sgRNA_scaffold_claim_single_guide"
+        },
+        {
+          "@id": "part:NmCas9_sgRNA_scaffold_claim_pam"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "NmCas9_sgRNA_scaffold",
+      "cat:sourceAccession": "GenBank:LQ260309.1",
+      "dcterms:description": "Constant part of the guide RNA for Neisseria meningitidis Cas9 (NmCas9), placed right after the spacer that matches your target. The preferred PAM of NmCas9 is NNNNGATT. The scaffolds for S. pyogenes and S. aureus Cas9 are different sequences.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:23940360"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:30451839"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:30518407"
+        }
+      ],
+      "dcterms:title": "NmCas9 sgRNA scaffold",
+      "rdfs:label": "NmCas9 sgRNA scaffold",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/LQ260309.1"
+      },
+      "sbol:displayId": "NmCas9_sgRNA_scaffold",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:NmCas9_sgRNA_scaffold_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Nme1Cas9 sgRNA scaffold",
+        "NmeCas9 sgRNA scaffold",
+        "sgRNA scaffold (NmCas9)",
+        "Nm sgRNA scaffold"
+      ]
+    },
+    {
+      "@id": "part:NmCas9_sgRNA_scaffold_claim_pam",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "recognition_specificity",
+      "cat:claimValue": "{\"pam\": \"NNNNGATT\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We also validate at least six variant protospacer adjacent motifs (PAMs), in addition to the preferred consensus PAM (5\u2032-N4GATT-3\u2032), for NmeCas9 genome editing in human cells.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30518407"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:30518407"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:NmCas9_sgRNA_scaffold_claim_pam_provenance"
+      },
+      "rdfs:label": "The preferred PAM of NmCas9 is 5'-NNNNGATT-3'; at least six variants of it also allowed editing in human cells."
+    },
+    {
+      "@id": "part:NmCas9_sgRNA_scaffold_claim_pam_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:NmCas9_sgRNA_scaffold_claim_single_guide",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "function",
+      "cat:claimValue": "{\"cas9\": \"NmCas9\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Similar to SpCas9, NmCas9 is able to use a single-guide RNA (sgRNA) to direct its activity.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23940360"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23940360"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:NmCas9_sgRNA_scaffold_claim_single_guide_provenance"
+      },
+      "rdfs:label": "NmCas9 can be directed by a single guide RNA, as SpCas9 can."
+    },
+    {
+      "@id": "part:NmCas9_sgRNA_scaffold_claim_single_guide_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:NmCas9_sgRNA_scaffold_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "NmCas9_sgRNA_scaffold_sequence",
+      "sbol:elements": "GTTGTAGCTCCCTTTCTCATTTCGGAAACGAAATGAGAACCGTTGCTACAATAAGGCCGTCTGAAAAGATGTGCCGCAACGCTCTGCCCCTTAAAGCTTCTGCTTTAAGGGGCATCGTTTA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -74847,6 +75948,177 @@
       "sbol:elements": "GGCTCACCTTCACGGGTGGGCCTTTCTTCG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:T4_foldon",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:T4_foldon_claim_trimerization"
+        },
+        {
+          "@id": "part:T4_foldon_claim_alone"
+        },
+        {
+          "@id": "part:T4_foldon_claim_spike"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "T4_foldon",
+      "cat:sourceAccession": "NCBI:CAA31379.1",
+      "dcterms:description": "Small domain from a phage T4 protein that comes together in threes. Fuse it to a protein to hold three copies together, as is done with the coronavirus spike made without its membrane anchor.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:15544812"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19361528"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32577660"
+        }
+      ],
+      "dcterms:title": "T4 foldon",
+      "rdfs:label": "T4 foldon",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/CAA31379.1"
+      },
+      "sbol:displayId": "T4_foldon",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:T4_foldon_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "foldon",
+        "T4 fibritin foldon",
+        "foldon trimerization domain",
+        "fibritin trimerization motif"
+      ]
+    },
+    {
+      "@id": "part:T4_foldon_claim_alone",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"length\": \"27 aa\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Monomers consisting of the 27 amino acids comprising a single foldon domain subunit spontaneously form a natively folded trimer.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:19361528"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:19361528"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:T4_foldon_claim_alone_provenance"
+      },
+      "rdfs:label": "The 27 residues are enough: on their own they form the native trimer."
+    },
+    {
+      "@id": "part:T4_foldon_claim_alone_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:T4_foldon_claim_spike",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"fusion\": \"SARS-CoV-2 spike ectodomain\", \"position\": \"C-terminus\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "C-terminal foldon trimerization motif, HRV3C protease recognition site, Twin-Strep-tag and octa-histidine tag cloned into the mammalian expression plasmid p\u03b1H",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "methods",
+      "cat:usefulness": "medium",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32577660"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:32577660"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:T4_foldon_claim_spike_provenance"
+      },
+      "rdfs:label": "The SARS-CoV-2 spike ectodomain (residues 1-1208) is expressed with a foldon at its C-terminus."
+    },
+    {
+      "@id": "part:T4_foldon_claim_spike_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:T4_foldon_claim_trimerization",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"oligomer\": \"trimer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "can be used as an artificial trimerization domain",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15544812"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15544812"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:T4_foldon_claim_trimerization_provenance"
+      },
+      "rdfs:label": "The foldon can be used to make other proteins trimeric."
+    },
+    {
+      "@id": "part:T4_foldon_claim_trimerization_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:T4_foldon_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "T4_foldon_sequence",
+      "sbol:elements": "GYIPEAPRDGQAYVRKDGEWVLLSTFL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -124257,6 +125529,458 @@
       }
     },
     {
+      "@id": "part:sfCherry2_1-10",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:sfCherry2_1-10_claim_dark_alone"
+        },
+        {
+          "@id": "part:sfCherry2_1-10_claim_brightness"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "sfCherry2_1-10",
+      "dcterms:description": "The large piece of split sfCherry2, a red fluorescent protein. No fluorescence was detected from it alone; it lights up when it meets the matching short tag, sfCherry2 11. It can be used next to split GFP to follow two tagged proteins at once.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "sfCherry2 1-10",
+      "rdfs:label": "sfCherry2 1-10",
+      "sbol:displayId": "sfCherry2_1-10",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:sfCherry2_1-10_feature_0"
+        },
+        {
+          "@id": "part:sfCherry2_1-10_feature_1"
+        },
+        {
+          "@id": "part:sfCherry2_1-10_feature_2"
+        },
+        {
+          "@id": "part:sfCherry2_1-10_feature_3"
+        },
+        {
+          "@id": "part:sfCherry2_1-10_feature_4"
+        },
+        {
+          "@id": "part:sfCherry2_1-10_feature_5"
+        },
+        {
+          "@id": "part:sfCherry2_1-10_feature_6"
+        },
+        {
+          "@id": "part:sfCherry2_1-10_feature_7"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "sfCherry2(1-10)",
+        "split sfCherry2 1-10",
+        "sfCherry2 1-10 fragment"
+      ]
+    },
+    {
+      "@id": "part:sfCherry2_1-10_claim_brightness",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"vs_sfCherry\": \"~30%\", \"vs_sfCherry2\": \"~20%\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "The normalized fluorescence signal of sfCherry21\u201310/11 reached ~30% of full length sfCherry and ~20% of full length sfCherry2.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:sfCherry2_1-10_claim_brightness_provenance"
+      },
+      "rdfs:label": "In HEK293T cells the joined pieces of split sfCherry2 reach about 30% of the brightness of whole sfCherry and 20% of whole sfCherry2."
+    },
+    {
+      "@id": "part:sfCherry2_1-10_claim_brightness_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:sfCherry2_1-10_claim_dark_alone",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"alone\": \"no signal\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "No fluorescent signal was detected with the sfCheryr21\u201310 fragment alone.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:sfCherry2_1-10_claim_dark_alone_provenance"
+      },
+      "rdfs:label": "The 1-10 piece alone gives no detectable red signal in HeLa cells."
+    },
+    {
+      "@id": "part:sfCherry2_1-10_claim_dark_alone_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "R36H",
+      "sbol:displayId": "sfCherry2_1-10_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_1-10_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 36,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:start": 36
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K92T",
+      "sbol:displayId": "sfCherry2_1-10_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_1-10_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 92,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:start": 92
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "E117Q",
+      "sbol:displayId": "sfCherry2_1-10_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_1-10_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 117,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:start": 117
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "R125L",
+      "sbol:displayId": "sfCherry2_1-10_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_1-10_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 125,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:start": 125
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "T127I",
+      "sbol:displayId": "sfCherry2_1-10_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_1-10_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 127,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:start": 127
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "S147T",
+      "sbol:displayId": "sfCherry2_1-10_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_1-10_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 147,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:start": 147
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K162N",
+      "sbol:displayId": "sfCherry2_1-10_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_1-10_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 162,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:start": 162
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_7",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "N196D",
+      "sbol:displayId": "sfCherry2_1-10_feature_7",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_1-10_feature_7_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_1-10_feature_7_range",
+      "@type": "sbol:Range",
+      "sbol:end": 196,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_1-10_sequence"
+      },
+      "sbol:start": 196
+    },
+    {
+      "@id": "part:sfCherry2_1-10_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "sfCherry2_1-10_sequence",
+      "sbol:elements": "EEDNMAIIKEFMRFKVHMEGSVNGHEFEIEGEGEGHPYEGTQTAKLKVTKGGPLPFAWDILSPQFMYGSKAYVKHPADIPDYLKLSFPEGFTWERVMNFEDGGVVTVTQDSSLQDGQFIYKVKLLGINFPSDGPVMQKKTMGWEASTERMYPEDGALKGEINQRLKLKDGGHYDAEVKTTYKAKKPVQLPGAYNVDIKLDITSHNED",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_11",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:sfCherry2_11_claim_brightness"
+      },
+      "cat:host": "any",
+      "cat:slug": "sfCherry2_11",
+      "dcterms:description": "Short tag of 16 amino acids, the small piece of split sfCherry2. The tagged protein glows red only where the large piece, sfCherry2 1-10, is also present. The red signal is much weaker than that of the whole sfCherry2 protein.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "sfCherry2 11",
+      "rdfs:label": "sfCherry2 11",
+      "sbol:displayId": "sfCherry2_11",
+      "sbol:hasFeature": {
+        "@id": "part:sfCherry2_11_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:sfCherry2_11_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "sfCherry2(11)",
+        "split sfCherry2 11",
+        "sfCherry2 11 tag",
+        "YTIVEQYERAEARHST"
+      ]
+    },
+    {
+      "@id": "part:sfCherry2_11_claim_brightness",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"vs_sfCherry\": \"~30%\", \"vs_sfCherry2\": \"~20%\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "The normalized fluorescence signal of sfCherry21\u201310/11 reached ~30% of full length sfCherry and ~20% of full length sfCherry2.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:sfCherry2_11_claim_brightness_provenance"
+      },
+      "rdfs:label": "In HEK293T cells the joined pieces of split sfCherry2 reach about 30% of the brightness of whole sfCherry and 20% of whole sfCherry2."
+    },
+    {
+      "@id": "part:sfCherry2_11_claim_brightness_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:sfCherry2_11_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "G12A",
+      "sbol:displayId": "sfCherry2_11_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:sfCherry2_11_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:sfCherry2_11_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:sfCherry2_11_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:sfCherry2_11_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "sfCherry2_11_sequence",
+      "sbol:elements": "YTIVEQYERAEARHST",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:sfGFP",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -129153,6 +130877,572 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "white_sequence",
       "sbol:elements": "MGQEDQELLIRGGSKHPSAEHLNNGDSGAASQSCINQGFGQAKNYGTLRPPSPPEDSGSGSGQLAENLTYAWHNMDIFGAVNQPGSGWRQLVNRTRGLFCNERHIPAPRKHLLKNVCGVAYPGELLAVMGSSGAGKTTLLNALAFRSPQGIQVSPSGMRLLNGQPVDAKEMQARCAYVQQDDLFIGSLTAREHLIFQAMVRMPRHLTYRQRVARVDQVIQELSLSKCQHTIIGVPGRVKGLSGGERKRLAFASEALTDPPLLICDEPTSGLDSFTAHSVVQVLKKLSQKGKTVILTIHQPSSELFELFDKILLMAEGRVAFLGTPSEAVDFFSYVGAQCPTNYNPADFYVQVLAVVPGREIESRDRIAKICDNFAISKVARDMEQLLATKNLEKPLEQPENGYTYKATWFMQFRAVLWRSWLSVLKEPLLVKVRLIQTTMVAILIGLIFLGQQLTQVGVMNINGAIFLFLTNMTFQNVFATINVFTSELPVFMREARSRLYRCDTYFLGKTIAELPLFLTVPLVFTAIAYPMIGLRAGVLHFFNCLALVTLVANVSTSFGYLISCASSSTSMALSVGPPVIIPFLLFGGFFLNSGSVPVYLKWLSYLSWFRYANEGLLINQWADVEPGEISCTSSNTTCPSSGKVILETLNFSAADLPLDYVGLAILIVSFRVLAYLALRLRARRKE",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_1-10",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:wrmScarlet_1-10_claim_brightness"
+        },
+        {
+          "@id": "part:wrmScarlet_1-10_claim_not_mammalian"
+        }
+      ],
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "wrmScarlet_1-10",
+      "dcterms:description": "The large piece of split wrmScarlet, a red fluorescent protein for the worm C. elegans that also works in yeast. It lights up when it meets the matching short tag, wrmScarlet 11. It could not be detected in the human cells tested.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "dcterms:title": "wrmScarlet 1-10",
+      "rdfs:label": "wrmScarlet 1-10",
+      "sbol:displayId": "wrmScarlet_1-10",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:wrmScarlet_1-10_feature_0"
+        },
+        {
+          "@id": "part:wrmScarlet_1-10_feature_1"
+        },
+        {
+          "@id": "part:wrmScarlet_1-10_feature_2"
+        },
+        {
+          "@id": "part:wrmScarlet_1-10_feature_3"
+        },
+        {
+          "@id": "part:wrmScarlet_1-10_feature_4"
+        },
+        {
+          "@id": "part:wrmScarlet_1-10_feature_5"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:wrmScarlet_1-10_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "split-wrmScarlet 1-10",
+        "wrmScarlet1-10",
+        "split wrmScarlet large fragment"
+      ]
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_claim_brightness",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"compared_with\": \"split sfCherry3\", \"fold\": 2.9}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Red fluorescence emitted from split-wrmScarlet was 2.9-fold higher than that of split-sfCherry3 when normalized to the mNeonGreen signal",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:wrmScarlet_1-10_claim_brightness_provenance"
+      },
+      "rdfs:label": "In C. elegans muscle split wrmScarlet is 2.9 times as bright as split sfCherry3."
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_claim_brightness_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_claim_not_mammalian",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"cells\": \"HEK293T\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We failed to detect split-wrmScarlet in mammalian cells, despite our efforts to rescue its fluorescence by screening a mammalian-codon-optimized split-wrmScarlet11 single/double mutant library in HEK293T cells",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:wrmScarlet_1-10_claim_not_mammalian_provenance"
+      },
+      "rdfs:label": "Split wrmScarlet could not be detected in the mammalian cells tested (HEK293T)."
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_claim_not_mammalian_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "T74I",
+      "sbol:displayId": "wrmScarlet_1-10_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_1-10_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 74,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_1-10_sequence"
+      },
+      "sbol:start": 74
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K163T",
+      "sbol:displayId": "wrmScarlet_1-10_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_1-10_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 163,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_1-10_sequence"
+      },
+      "sbol:start": 163
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "F178T",
+      "sbol:displayId": "wrmScarlet_1-10_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_1-10_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 178,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_1-10_sequence"
+      },
+      "sbol:start": 178
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K179S",
+      "sbol:displayId": "wrmScarlet_1-10_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_1-10_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 179,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_1-10_sequence"
+      },
+      "sbol:start": 179
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "N195L",
+      "sbol:displayId": "wrmScarlet_1-10_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_1-10_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 195,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_1-10_sequence"
+      },
+      "sbol:start": 195
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "D208Y",
+      "sbol:displayId": "wrmScarlet_1-10_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_1-10_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 208,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_1-10_sequence"
+      },
+      "sbol:start": 208
+    },
+    {
+      "@id": "part:wrmScarlet_1-10_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "wrmScarlet_1-10_sequence",
+      "sbol:elements": "MVSKGEAVIKEFMRFKVHMEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFSWDILSPQFMYGSRAFIKHPADIPDYYKQSFPEGFKWERVMNFEDGGAVTVTQDTSLEDGTLIYKVKLRGTNFPPDGPVMQKKTMGWEASTERLYPEDGVLKGDITMALRLKDGGRYLADTSTTYKAKKPVQMPGAYLVDRKLDITSHNEY",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_11",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:wrmScarlet_11_claim_repeats"
+        },
+        {
+          "@id": "part:wrmScarlet_11_claim_c_terminus"
+        },
+        {
+          "@id": "part:wrmScarlet_11_claim_not_mammalian"
+        }
+      ],
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "wrmScarlet_11",
+      "dcterms:description": "Short tag of 18 amino acids, the small piece of split wrmScarlet, for C. elegans and yeast. The tagged protein glows red only where wrmScarlet 1-10 is also present. At the C-terminus of a protein, its makers advise a version longer by MDELYK.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "dcterms:title": "wrmScarlet 11",
+      "rdfs:label": "wrmScarlet 11",
+      "sbol:displayId": "wrmScarlet_11",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:wrmScarlet_11_feature_0"
+        },
+        {
+          "@id": "part:wrmScarlet_11_feature_1"
+        },
+        {
+          "@id": "part:wrmScarlet_11_feature_2"
+        },
+        {
+          "@id": "part:wrmScarlet_11_feature_3"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:wrmScarlet_11_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "split-wrmScarlet 11",
+        "wrmScarlet11",
+        "split wrmScarlet small fragment",
+        "YTVVEQYEKSVARHCTGG"
+      ]
+    },
+    {
+      "@id": "part:wrmScarlet_11_claim_c_terminus",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"recommended\": \"YTVVEQYEKSVARHCTGGMDELYK\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "we recommend using a 24 a.a. split-wrmScarlet11 sequence YTVVEQYEKSVARHCTGGMDELYK when labeling proteins at their C-terminus to avoid the possibility that split-wrmScarlet11 ending in gly\u2013gly could function as a degron",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:wrmScarlet_11_claim_c_terminus_provenance"
+      },
+      "rdfs:label": "For tagging at the C-terminus the makers recommend the 24-residue version that ends in MDELYK, since a final Gly-Gly might act as a degradation signal."
+    },
+    {
+      "@id": "part:wrmScarlet_11_claim_c_terminus_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:wrmScarlet_11_claim_not_mammalian",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"cells\": \"HEK293T\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "We failed to detect split-wrmScarlet in mammalian cells, despite our efforts to rescue its fluorescence by screening a mammalian-codon-optimized split-wrmScarlet11 single/double mutant library in HEK293T cells",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:wrmScarlet_11_claim_not_mammalian_provenance"
+      },
+      "rdfs:label": "Split wrmScarlet could not be detected in the mammalian cells tested (HEK293T)."
+    },
+    {
+      "@id": "part:wrmScarlet_11_claim_not_mammalian_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:wrmScarlet_11_claim_repeats",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"three_copies\": 2.3, \"two_copies\": 1.5}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Compared to animals carrying a single split-wrmScarlet11 at the identical locus, carrying two split-wrmScarlet11s increased overall fluorescence by 1.5-fold, while carrying three increased it by 2.3-fold",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:wrmScarlet_11_claim_repeats_provenance"
+      },
+      "rdfs:label": "Two copies of the tag gave 1.5 times and three copies 2.3 times the signal of one, each at its own test gene."
+    },
+    {
+      "@id": "part:wrmScarlet_11_claim_repeats_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:wrmScarlet_11_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "dcterms:title": "R217K",
+      "sbol:displayId": "wrmScarlet_11_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_11_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_11_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 9,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_11_sequence"
+      },
+      "sbol:start": 9
+    },
+    {
+      "@id": "part:wrmScarlet_11_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "dcterms:title": "E219V",
+      "sbol:displayId": "wrmScarlet_11_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_11_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_11_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 11,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_11_sequence"
+      },
+      "sbol:start": 11
+    },
+    {
+      "@id": "part:wrmScarlet_11_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "dcterms:title": "G220A",
+      "sbol:displayId": "wrmScarlet_11_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_11_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_11_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 12,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_11_sequence"
+      },
+      "sbol:start": 12
+    },
+    {
+      "@id": "part:wrmScarlet_11_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33693628"
+      },
+      "dcterms:title": "S223C",
+      "sbol:displayId": "wrmScarlet_11_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:wrmScarlet_11_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:wrmScarlet_11_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 15,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:wrmScarlet_11_sequence"
+      },
+      "sbol:start": 15
+    },
+    {
+      "@id": "part:wrmScarlet_11_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "wrmScarlet_11_sequence",
+      "sbol:elements": "YTVVEQYEKSVARHCTGG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },

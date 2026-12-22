@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "slug": "T4_foldon",
+  "locus": "T4_foldon",
+  "id": "T4_foldon",
+  "description": "Small domain from a phage T4 protein that comes together in threes. Fuse it to a protein to hold three copies together, as is done with the coronavirus spike made without its membrane anchor.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GYIPEAPRDGQAYVRKDGEWVLLSTFL",
+  "references": [
+    {
+      "authors": "Meier S, Güthe S, Kiefhaber T, Grzesiek S",
+      "title": "Foldon, the natural trimerization domain of T4 fibritin, dissociates into a monomeric A-state form containing a stable beta-hairpin: atomic details of trimer dissociation and local beta-hairpin stability from residual dipolar couplings.",
+      "journal": "J Mol Biol. 2004;344(4):1051-69",
+      "pubmed_id": "15544812",
+      "comment": "doi:10.1016/j.jmb.2004.09.079"
+    },
+    {
+      "authors": "Habazettl J, Reiner A, Kiefhaber T",
+      "title": "NMR structure of a monomeric intermediate on the evolutionarily optimized assembly pathway of a small trimerization domain.",
+      "journal": "J Mol Biol. 2009;389(1):103-14",
+      "pubmed_id": "19361528",
+      "comment": "doi:10.1016/j.jmb.2009.03.073"
+    },
+    {
+      "authors": "Hsieh CL, Goldsmith JA, Schaub JM, DiVenere AM, Kuo HC, Javanmardi K, Le KC, Wrapp D, Lee AG, Liu Y, Chou CW, Byrne PO, Hjorth CK, Johnson NV, Ludes-Meyers J, Nguyen AW, Park J, Wang N, Amengor D, Maynard JA, Finkelstein IJ, McLellan JS",
+      "title": "Structure-based Design of Prefusion-stabilized SARS-CoV-2 Spikes.",
+      "journal": "bioRxiv [Preprint]. 2020:2020.05.30.125484",
+      "pubmed_id": "32577660",
+      "comment": "doi:10.1101/2020.05.30.125484"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 27,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "T4 foldon"
+        ],
+        "synonym": [
+          "foldon",
+          "T4 fibritin foldon",
+          "foldon trimerization domain",
+          "fibritin trimerization motif"
+        ],
+        "note": [
+          "The C-terminal domain of fibritin (gene wac) of phage T4, without the last three residues of the protein. UniProt P10104 has Phe where this sequence has Leu22 (residue 479 of fibritin) and lists the difference as a sequence conflict."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "NCBI:CAA31379.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI CAA31379.1 (fibritin of phage T4), residues 458-484, identical over 27 aa; the same 27 residues are the whole chain of PDB 1RFO."
+  },
+  "functional_claims": [
+    {
+      "id": "trimerization",
+      "type": "application",
+      "label": "The foldon can be used to make other proteins trimeric.",
+      "value": {
+        "oligomer": "trimer"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "15544812",
+        "doi": "10.1016/j.jmb.2004.09.079",
+        "quote": "can be used as an artificial trimerization domain",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "usefulness": "high"
+    },
+    {
+      "id": "alone",
+      "type": "biophysics",
+      "label": "The 27 residues are enough: on their own they form the native trimer.",
+      "value": {
+        "length": "27 aa"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "19361528",
+        "doi": "10.1016/j.jmb.2009.03.073",
+        "quote": "Monomers consisting of the 27 amino acids comprising a single foldon domain subunit spontaneously form a natively folded trimer.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract",
+      "usefulness": "high"
+    },
+    {
+      "id": "spike",
+      "type": "application",
+      "label": "The SARS-CoV-2 spike ectodomain (residues 1-1208) is expressed with a foldon at its C-terminus.",
+      "value": {
+        "fusion": "SARS-CoV-2 spike ectodomain",
+        "position": "C-terminus"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32577660",
+        "doi": "10.1101/2020.05.30.125484",
+        "quote": "C-terminal foldon trimerization motif, HRV3C protease recognition site, Twin-Strep-tag and octa-histidine tag cloned into the mammalian expression plasmid pαH",
+        "quote_source": "primary",
+        "section": "methods"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "full_text",
+      "usefulness": "medium"
+    }
+  ]
+}
