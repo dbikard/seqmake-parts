@@ -224,16 +224,17 @@
     $("shortgaps").hidden = !short.length;
     $("shortgaps").textContent = short.length ? `${all.length ? "Shorter stretches" : "Short stretches"} without a known part: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.` : "";
     $("gaps").innerHTML = all.map((g, i) => {
-      const prot = g.orf_aa > 0;
+      const prot = g.orf_aa > 0, both = prot && g.rival_aa > 0;
       const what = prot ? g.runs_on ? `The reading frame of ${esc(g.into)} runs on into this stretch, for ${num(g.orf_aa)} codons: probably a fusion protein.`
         : g.into ? `An open reading frame of ${num(g.orf_aa)} codons covers this stretch and ${esc(g.into)}: probably a fusion protein.`
+        : g.rival_aa ? `Two open reading frames cover it, one on each strand, of ${num(g.orf_aa)} and ${num(g.rival_aa)} codons.`
         : `The longest open reading frame would encode ${num(g.orf_aa)} amino acids.` : "No open reading frame of 100 codons or more.";
       const said = g.yours.length ? ` Your file calls it ${esc(list(g.yours))}.` : "";
       return `<div class="gap" data-i="${i}"><b>${range(g)}</b><span>${num(g.length)} bp.${said} ${what}</span>`
         + `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
-        + Object.entries({ CMD: "Put", PROGRAM: prot ? "blastp" : "blastn", DATABASE: prot ? "nr" : "nt",
-                           QUERY: prot ? g.protein : g.seq }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
-        + `<button class="ghostbtn" title="Sends ${prot ? "this protein sequence" : "these " + num(g.length) + " bases"} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${prot ? "protein" : "stretch"})</button></form>`
+        + Object.entries({ CMD: "Put", PROGRAM: both ? "blastx" : prot ? "blastp" : "blastn", DATABASE: prot ? "nr" : "nt",
+                           QUERY: prot && !both ? g.protein : g.seq }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
+        + `<button class="ghostbtn" title="Sends ${prot && !both ? "this protein sequence" : "these " + num(g.length) + " bases"} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${prot && !both ? "protein" : "stretch"})</button></form>`
         + suggest("Know what this is? Add it to the catalog", { suggest: "missing", private: g.seq }) + "</div>";
     }).join("");
     $("gaps").onmouseover = (e) => { const x = e.target.closest(".gap"); if (x) mark(all[+x.dataset.i]); };

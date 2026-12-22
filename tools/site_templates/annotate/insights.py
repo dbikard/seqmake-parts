@@ -408,7 +408,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     coding = [f for f in top_parts(rec) if (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 90]
     out = []
     for a, b in gaps(rec, known, least=MIN_FUSED_BP):
-        best, most, partner = None, 0, ""
+        best, most, partner, rival = None, 0, "", 0
         fits = []                   # of two frames of about one length, the one behind a promoter is the gene
         for o in orfs:
             segs = o.segments or [(o.start, o.end)]
@@ -431,7 +431,9 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                          and _in_orf(f, segs) and str(f.extract(rec.seq).translate()) in o.protein_seq for f in top_parts(rec))
             fits.append((inside * (1.4 if tagged else 1) * (1.4 if _expressed(rec, o.strand, segs, cards or {}) else 1), inside, o, fused))
         if fits:
-            _, most, best, partner = max(fits, key=lambda x: x[0])
+            top, most, best, partner = max(fits, key=lambda x: x[0])
+            # a gene and its mirror image can both be open: neither the length nor the codons tell which is read
+            rival = next((o.length_aa for score, _, o, fused in fits if o.strand != best.strand and not fused and not partner and score > 0.8 * top), 0)
         size, protein = (best.length_aa, best.protein_seq) if best else (0, "")
         on = False
         # a frame that runs on from a part without a start codon of its own (behind a 2A peptide)
@@ -449,7 +451,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 said.append(name)
         out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4],
                     "seq": (seq + seq)[a:b], "into": partner, "runs_on": on,
-                    "orf_aa": size, "protein": protein})
+                    "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival})
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
 
 
@@ -801,7 +803,8 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
         slug = slug_of(f)
         prot = seqs.get(slug, ("", ""))[1]
         c = cards.get(slug, {})
-        if len(prot) < 60 or not is_piece_of_part(f, cards) or _size(f) < 0.3 * 3 * len(prot):
+        related = False
+        if len(prot) < 60 or not is_piece_of_part(f, cards) or _size(f) < 0.15 * 3 * len(prot):
             continue
         a, b = piece_range(str(f.qualifiers["label"][0]))
         minus = f.location.strand == -1
@@ -819,9 +822,16 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             window = window.reverse_complement()
         reads = [_covered_by(prot, str(window[i:len(window) - (len(window) - i) % 3].translate())) for i in range(3)]
         single = max(range(3), key=lambda i: len(reads[i]))
+        # a relative that differs all along (AAV6 Rep read as AAV2's): shorter runs, in one open frame
+        if 0.3 * len(prot) <= len(reads[single]) < 0.85 * len(prot):
+            read = str(window[single:len(window) - (len(window) - single) % 3].translate())
+            loose = _covered_by(prot, read, 4)
+            j = sorted(loose.values())
+            if len(loose) >= 0.7 * len(prot) and "*" not in read[j[len(j) // 50]:j[-1 - len(j) // 50]]:
+                reads[single], related = loose, True
         union = set().union(*reads)
         name = _names(c, slug)
-        if len(reads[single]) >= 0.85 * len(prot):
+        if len(reads[single]) >= 0.85 * len(prot) or related:
             pairs = {single: reads[single]}
         elif len(union) >= 0.9 * len(prot):
             pairs = dict(enumerate(reads))
@@ -864,8 +874,9 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             else:
                 out.append({**row, "kind": "difference", "tone": "found", "minor": True, "score": 40,
                             "title": f"Another form of {name}",
-                            "text": f"The whole gene is here in one reading frame. About {_pct(same / len(prot))} of the protein "
-                                    "is the same as the catalog's."})
+                            "text": f"The whole gene is here in one reading frame. "
+                                    + ("The protein is a relative of the catalog's, not the same." if related else
+                                       f"About {_pct(same / len(prot))} of the protein is the same as the catalog's.")})
         else:
             label = f"{c.get('name', slug)} [frame broken]"
             known = (c.get("forms") or {}).get("frame")
@@ -1177,9 +1188,11 @@ def rename(rec, f, name: str) -> str:
     return new
 
 
-def nearest_part(rec, cards: dict, seqs: dict) -> None:
+def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
     """The engine may draw a protein as one relative with eleven changes when another is
-    nearer (EGFP found as Citrine): the part with the fewest changed residues gives the name."""
+    nearer (EGFP found as Citrine): the part with the fewest changed residues gives the name.
+    Returns the names no longer used."""
+    gone = []
     names = {s: q.rstrip("*") for s, (_, q) in seqs.items() if q and len(q) > 100 and cards.get(s, {}).get("coding")}
     for f in top_parts(rec):
         slug, raw = slug_of(f), str(f.qualifiers["label"][0])
@@ -1187,6 +1200,8 @@ def nearest_part(rec, cards: dict, seqs: dict) -> None:
         plain, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         span = piece_range(raw)
         nearly = bool(span) and span[0] <= 12 and span[1] >= c.get("bp", 0) - 16
+        if raw.endswith(" [another form]"):
+            plain, dna, nearly = raw.removesuffix(" [another form]"), [], True
         if slug not in names or dna or not (nearly or residues and not is_piece_of_part(f, cards)):
             continue
         dna_ = f.extract(rec.seq)
@@ -1211,6 +1226,8 @@ def nearest_part(rec, cards: dict, seqs: dict) -> None:
         _is_whole(f)
         _rename_in_fusion(rec, f, plain, cards[new]["name"])
         rename(rec, f, cards[new]["name"] + (f" [{', '.join(diff)}]" if 0 < len(diff) <= 5 else f" [{len(diff)} changes]" if diff else ""))
+        gone.append(slug)
+    return gone
 
 
 def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -1986,7 +2003,8 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     name_changes(rec, cards, seqs or {})
     only_ends(rec, cards, seqs or {})
     without_introns(rec, cards)
-    nearest_part(rec, cards, seqs or {})
+    gone = nearest_part(rec, cards, seqs or {})
+    whole = [x for x in whole if not (x["title"].startswith("Another form of") and x["slug"] in gone)]
     named = true_names(rec, cards, seqs or {})
     full_names(rec, cards)
     true_starts(rec, cards)

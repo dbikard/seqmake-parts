@@ -326,6 +326,8 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     if not any(x.startswith("A ") and not re.search("CRISPR|editor", x) for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
             and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
         out.append(f"A plasmid for expression in yeast, from the {name}.")
+    if not out and (name := _expresses_in_coli(rec, whole, cards)):
+        out.append(f"A plasmid for expression in E. coli, from the {name}.")
     return out
 
 
@@ -408,6 +410,26 @@ def _crispr(whole: list, found) -> str:
     if not here:
         return ""
     return f"A CRISPR plasmid: it carries {', '.join(names + here[:-1]) + ' and ' + here[-1] if names or here[:-1] else here[-1]}."
+
+
+_COLI = {"Ptac": "lacI", "Ptrc": "lacI", "PT5_lacO": "lacI", "ParaBAD": "araC", "PrhaBAD": "rhaS"}
+
+
+def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
+    """A strong regulated promoter with its regulator on the plasmid, reading into a protein."""
+    n, here = len(rec.seq), {slug_of(f) for f in whole}
+    for p in whole:
+        if _COLI.get(slug_of(p), "?") not in here:
+            continue
+        minus, (s, e) = p.location.strand == -1, bounds(p, n)
+        for f in whole:
+            a, b = bounds(f, n)
+            if f.location.strand == p.location.strand and cards.get(slug_of(f), {}).get("coding") and not cards.get(slug_of(f), {}).get("marker") \
+                    and ((s - b if minus else a - e) - 1) % n <= 250 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR"):
+                name = str(cards[slug_of(p)].get("name"))
+                common = {"ParaBAD": "araBAD", "PrhaBAD": "rhaBAD", "PT5_lacO": "T5/lacO"}.get(slug_of(p), name.lstrip("P"))
+                return f"{common} promoter"
+    return ""
 
 
 _POL3 = re.compile(r"^[hm]?U6|7SK|^H1_|^minP|^mCMV|minimal")
@@ -497,6 +519,8 @@ def needs(rec, cards: dict) -> list[dict]:
             if need.get("sole_origin") and plain:
                 continue
             if need.get("with") and not any(slug_of(g) in need["with"] and not is_piece_of_part(g, cards) for g in top_parts(rec)):
+                continue
+            if need.get("and") and not any(slug_of(g) in need["and"] for g in top_parts(rec)):
                 continue
             if need.get("with_change") and need["with_change"] not in label:
                 continue

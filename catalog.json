@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 872,
+  "n_parts": 883,
   "n_validated": 79,
-  "n_candidate": 793,
+  "n_candidate": 804,
   "n_documented": 79,
-  "n_sourced": 871,
-  "n_functional_claims": 715,
+  "n_sourced": 882,
+  "n_functional_claims": 741,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -15431,6 +15431,302 @@
           "usefulness_rationale": "host genes the site needs",
           "last_checked": "2026-12-22",
           "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "Cfa C-intein",
+      "display_name": "Cfa C-intein",
+      "marker": null,
+      "slug": "Cfa_C-intein",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "NCBI:YCW68327.1",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "CfaC",
+        "Cfa DnaE C-intein",
+        "Cfa intein C-terminal fragment"
+      ],
+      "collections": [],
+      "description": "Second half of an engineered split intein, fused in front of the second piece of a protein that is made in two pieces. With the Cfa N-intein it joins the two pieces into one protein and is cut out. It splices faster than the Npu intein and tolerates denaturants.",
+      "length": 35,
+      "protein_length_aa": 35,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Stevens AJ, Brown ZZ, Shah NH, Sekar G, Cowburn D, Muir TW",
+          "title": "Design of a Split Intein with Exceptional Protein Splicing Activity.",
+          "journal": "J Am Chem Soc. 2016;138(7):2162-5",
+          "pmid": "26854538",
+          "doi": "10.1021/jacs.5b13528",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26854538/"
+        },
+        {
+          "authors": "Ferreira MV, Fernandes S, Almeida AI, Neto S, Mendes JP, Silva RJS, et al.",
+          "title": "Extending AAV Packaging Cargo through Dual Co-Transduction: Efficient Protein Trans-Splicing at Low Vector Doses.",
+          "journal": "Int J Mol Sci. 2023;24(13):ijms241310524",
+          "pmid": "37445701",
+          "doi": "10.3390/ijms241310524",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37445701/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI protein YCW68327.1 (sequence 8 of patent US 12297230, there named CfaC, 38 aa), residues 1-35, identical over 35 aa.",
+      "functional_claims": [
+        {
+          "id": "rate",
+          "type": "biophysics",
+          "label": "Cfa splices 2.5 times faster than Npu at 30 \u00b0C, with a half-life of 20 s against 50 s.",
+          "value": {
+            "half_life": "20 s",
+            "half_life_Npu": "50 s",
+            "temperature": "30 \u00b0C"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26854538",
+            "doi": "10.1021/jacs.5b13528",
+            "quote": "the Cfa intein splices 2.5-fold faster at 30 \u00b0C than Npu (t1/2 20 s vs 50 s)",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "reason to choose it over Npu",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        },
+        {
+          "id": "denaturants",
+          "type": "conditions",
+          "label": "Cfa still splices in up to 4 M guanidine hydrochloride, where Npu is inactive from 3 M.",
+          "value": {
+            "guanidine_hydrochloride": "up to 4 M"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26854538",
+            "doi": "10.1021/jacs.5b13528",
+            "quote": "the Cfa intein can splice in the presence of up to 4 M GuHCl (with little decrease in activity seen up to 3 M), while no activity was observed for Npu in \u22653 M GuHCl",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "splicing of poorly soluble proteins",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        },
+        {
+          "id": "extein_preference",
+          "type": "caveat",
+          "label": "Cfa prefers a bulky hydrophobic residue at the second position after the C-intein, as the natural DnaE inteins do.",
+          "value": {
+            "position": "+2 of the C-extein",
+            "preference": "bulky hydrophobic"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26854538",
+            "doi": "10.1021/jacs.5b13528",
+            "quote": "in line with parent DnaE inteins, Cfa retains the preference for a bulky hydrophobic residue at the +2 position of the C-extein",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "decides the residues to leave at the junction",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
+      "name": "Cfa N-intein",
+      "display_name": "Cfa N-intein",
+      "marker": null,
+      "slug": "Cfa_N-intein",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "NCBI:UZN77785.1",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "CfaN",
+        "Cfa DnaE N-intein",
+        "Cfa intein N-terminal fragment"
+      ],
+      "collections": [],
+      "description": "First half of an engineered split intein, fused behind the first piece of a protein that is made in two pieces. With the Cfa C-intein it joins the two pieces into one protein and is cut out. It splices faster than the Npu intein and tolerates denaturants.",
+      "length": 101,
+      "protein_length_aa": 101,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Stevens AJ, Brown ZZ, Shah NH, Sekar G, Cowburn D, Muir TW",
+          "title": "Design of a Split Intein with Exceptional Protein Splicing Activity.",
+          "journal": "J Am Chem Soc. 2016;138(7):2162-5",
+          "pmid": "26854538",
+          "doi": "10.1021/jacs.5b13528",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26854538/"
+        },
+        {
+          "authors": "Ferreira MV, Fernandes S, Almeida AI, Neto S, Mendes JP, Silva RJS, et al.",
+          "title": "Extending AAV Packaging Cargo through Dual Co-Transduction: Efficient Protein Trans-Splicing at Low Vector Doses.",
+          "journal": "Int J Mol Sci. 2023;24(13):ijms241310524",
+          "pmid": "37445701",
+          "doi": "10.3390/ijms241310524",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37445701/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI protein UZN77785.1 (pirN-cfaN fusion, encoded in the E. coli genome record CP110825), residues 112-212, identical over 101 aa; also NCBI protein YCW68326.1 (sequence 7 of patent US 12297230), residues 4-104.",
+      "functional_claims": [
+        {
+          "id": "rate",
+          "type": "biophysics",
+          "label": "Cfa splices 2.5 times faster than Npu at 30 \u00b0C, with a half-life of 20 s against 50 s.",
+          "value": {
+            "half_life": "20 s",
+            "half_life_Npu": "50 s",
+            "temperature": "30 \u00b0C"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26854538",
+            "doi": "10.1021/jacs.5b13528",
+            "quote": "the Cfa intein splices 2.5-fold faster at 30 \u00b0C than Npu (t1/2 20 s vs 50 s)",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "reason to choose it over Npu",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        },
+        {
+          "id": "denaturants",
+          "type": "conditions",
+          "label": "Cfa still splices in up to 4 M guanidine hydrochloride, where Npu is inactive from 3 M.",
+          "value": {
+            "guanidine_hydrochloride": "up to 4 M"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26854538",
+            "doi": "10.1021/jacs.5b13528",
+            "quote": "the Cfa intein can splice in the presence of up to 4 M GuHCl (with little decrease in activity seen up to 3 M), while no activity was observed for Npu in \u22653 M GuHCl",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "splicing of poorly soluble proteins",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        },
+        {
+          "id": "extein_preference",
+          "type": "caveat",
+          "label": "Cfa prefers a bulky hydrophobic residue at the second position after the C-intein, as the natural DnaE inteins do.",
+          "value": {
+            "position": "+2 of the C-extein",
+            "preference": "bulky hydrophobic"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26854538",
+            "doi": "10.1021/jacs.5b13528",
+            "quote": "in line with parent DnaE inteins, Cfa retains the preference for a bulky hydrophobic residue at the +2 position of the C-extein",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "decides the residues to leave at the junction",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
         }
       ]
     },
@@ -44544,6 +44840,937 @@
       "functional_claims": []
     },
     {
+      "name": "lox511",
+      "display_name": "lox511",
+      "marker": null,
+      "slug": "lox511",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000346",
+      "so_name": "loxP_site",
+      "category": "recombination",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "loxP511",
+        "lox 511",
+        "loxP 511"
+      ],
+      "collections": [],
+      "description": "Variant loxP site for Cre recombinase, used together with loxP in BAC vectors and in the original FLEX switch. Reports differ on how often it recombines with loxP, from hardly ever to frequently; the amount of Cre may matter.",
+      "length": 34,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 0,
+          "end": 13,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "spacer",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 13,
+          "end": 21,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 21,
+          "end": 34,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "g20a",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 19,
+          "end": 20,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Hoess RH, Wierzbicki A, Abremski K",
+          "title": "The role of the loxP spacer region in P1 site-specific recombination.",
+          "journal": "Nucleic Acids Res. 1986;14(5):2287-300",
+          "pmid": "3457367",
+          "doi": "10.1093/nar/14.5.2287",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3457367/"
+        },
+        {
+          "authors": "Shakes LA, Garland DM, Srivastava DK, Harewood KR, Chatterjee PK",
+          "title": "Minimal cross-recombination between wild-type and loxP511 sites in vivo facilitates truncating both ends of large DNA inserts in pBACe3.6 and related vectors.",
+          "journal": "Nucleic Acids Res. 2005;33(13):e118",
+          "pmid": "16061933",
+          "doi": "10.1093/nar/gni119",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16061933/"
+        },
+        {
+          "authors": "Schn\u00fctgen F, Ghyselinck NB",
+          "title": "Adopting the good reFLEXes when generating conditional alterations in the mouse genome.",
+          "journal": "Transgenic Res. 2007;16(4):405-13",
+          "pmid": "17415672",
+          "doi": "10.1007/s11248-007-9089-8",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17415672/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "U75991 (BAC vector pBACe4, 1996, the earliest exact deposit found) 15995..16028, identical over 34 bp, annotated as mutant loxP site loxP511; also U80929 (pBACe3.6) 11408..11441, complement. Missirlis et al. 2006 (PMID 16595017, Table 1) print the same sequence for lox511.",
+      "functional_claims": [
+        {
+          "id": "cross_recombination",
+          "type": "recognition_specificity",
+          "label": "With Cre supplied by phage P1 infection, lox511 recombined with loxP at less than 0.5% of the rate of two loxP sites.",
+          "value": {
+            "partner": "loxP",
+            "relative_rate": "<0.5%",
+            "cre_source": "phage P1 infection",
+            "host": "E. coli"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "16061933",
+            "doi": "10.1093/nar/gni119",
+            "quote": "we find that cross-recombination between wild-type and the mutant loxP511 sites is <0.5% of that between two wild-type sites if Cre protein is expressed by phage P1 during an infection",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "decides whether it can be combined with loxP",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        },
+        {
+          "id": "cross_recombination_range",
+          "type": "caveat",
+          "label": "Other studies reported 5 to 100% cross-recombination between lox511 and loxP.",
+          "value": {
+            "partner": "loxP",
+            "range": "5-100%"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "16061933",
+            "doi": "10.1093/nar/gni119",
+            "quote": "have been reported to range from 5 to 100% in a variety of settings",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "risk of recombination with loxP",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        },
+        {
+          "id": "flex",
+          "type": "application",
+          "label": "The FLEX switch uses loxP and lox511 sites to turn one gene off and another on with Cre.",
+          "value": {
+            "system": "FLEX",
+            "partner": "loxP"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "17415672",
+            "doi": "10.1007/s11248-007-9089-8",
+            "quote": "the use of wild-type loxP and variant lox511 sites, we devised an efficient and reliable Cre-mediated genetic switch, called FLEX, through which expression of a given gene can be turned off, while expression of another one can be simultaneously turned on",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "a use of the site pair",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "lox5171",
+      "display_name": "lox5171",
+      "marker": null,
+      "slug": "lox5171",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000346",
+      "so_name": "loxP_site",
+      "category": "recombination",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "lox 5171",
+        "loxP 5171",
+        "loxP5171"
+      ],
+      "collections": [],
+      "description": "Variant loxP site for Cre recombinase. It recombines efficiently with another lox5171, but not with loxP or lox2272, so these sites can be used in one construct. Paired with loxP, it is used to swap a DNA cassette in a genome.",
+      "length": 34,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 0,
+          "end": 13,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "spacer",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 13,
+          "end": 21,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 21,
+          "end": 34,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "a18g",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 17,
+          "end": 18,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "g20a",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 19,
+          "end": 20,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Lee G, Saito I",
+          "title": "Role of nucleotide sequences of loxP spacer region in Cre-mediated recombination.",
+          "journal": "Gene. 1998;216(1):55-65",
+          "pmid": "9714735",
+          "doi": "10.1016/s0378-1119(98)00325-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9714735/"
+        },
+        {
+          "authors": "Louwerse JD, van Lier MC, van der Steen DM, de Vlaam CM, Hooykaas PJ, Vergunst AC",
+          "title": "Stable recombinase-mediated cassette exchange in Arabidopsis using Agrobacterium tumefaciens.",
+          "journal": "Plant Physiol. 2007;145(4):1282-93",
+          "pmid": "17921337",
+          "doi": "10.1104/pp.107.108092",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17921337/"
+        },
+        {
+          "authors": "Richier B, Salecker I",
+          "title": "Versatile genetic paintbrushes: Brainbow technologies.",
+          "journal": "Wiley Interdiscip Rev Dev Biol. 2015;4(2):161-80",
+          "pmid": "25491327",
+          "doi": "10.1002/wdev.166",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25491327/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "CS302553 (sequence 7 of patent WO2006056617, there named lox5171; 2006, the earliest exact deposit found) 1..34, identical over 34 bp; also EF591490 (gene-trap vector pZGs, 2007) 7320..7353, annotated as the lox5171 site. Missirlis et al. 2006 (PMID 16595017, Table 1) print the same sequence for lox5171.",
+      "functional_claims": [
+        {
+          "id": "specificity",
+          "type": "recognition_specificity",
+          "label": "lox5171 recombines efficiently with another lox5171, but not with lox2272 or loxP.",
+          "value": {
+            "recombines_with": [
+              "lox5171"
+            ],
+            "does_not_recombine_with": [
+              "lox2272",
+              "loxP"
+            ],
+            "recombinase": "Cre",
+            "assay": "in vitro"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9714735",
+            "doi": "10.1016/s0378-1119(98)00325-4",
+            "quote": "we identified two loxP mutants with double-base substitutions, mutants 5171 and 2272, which recombine efficiently with an identical mutant but not with the other mutant or wild-type loxP",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "decides which lox sites can share a construct",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        },
+        {
+          "id": "rmce",
+          "type": "application",
+          "label": "In Arabidopsis, a cassette between loxP and lox5171 was exchanged for another one flanked by the same two sites.",
+          "value": {
+            "method": "recombinase-mediated cassette exchange",
+            "organism": "Arabidopsis thaliana",
+            "partner": "loxP"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "17921337",
+            "doi": "10.1104/pp.107.108092",
+            "quote": "loxP/lox5171-flanked T-DNA replacement cassette containing the neomycin phosphotransferase (nptII) coding region via loxP/loxP and lox5171/lox5171 directed recombination",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "a use of the site pair",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "lox66",
+      "display_name": "lox66",
+      "marker": null,
+      "slug": "lox66",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000346",
+      "so_name": "loxP_site",
+      "category": "recombination",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "lox 66"
+      ],
+      "collections": [],
+      "description": "Mutant loxP site for Cre recombinase, used with lox71 to insert or flip DNA mostly one way. Recombination between the two leaves one normal loxP and one doubly mutated site that Cre binds poorly, so the reaction rarely runs back. Some papers swap the two names, so check the sequence.",
+      "length": 34,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 0,
+          "end": 13,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "spacer",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 13,
+          "end": 21,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 21,
+          "end": 34,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "a1t, t2a, a3c, a4c, c5g",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 0,
+          "end": 5,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Albert H, Dale EC, Lee E, Ow DW",
+          "title": "Site-specific integration of DNA into wild-type and mutant lox sites placed in the plant genome.",
+          "journal": "Plant J. 1995;7(4):649-59",
+          "pmid": "7742860",
+          "doi": "10.1046/j.1365-313x.1995.7040649.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7742860/"
+        },
+        {
+          "authors": "Zhang Z, Lutz B",
+          "title": "Cre recombinase-mediated inversion using lox66 and lox71: method to introduce conditional point mutations into the CREB-binding protein.",
+          "journal": "Nucleic Acids Res. 2002;30(17):e90",
+          "pmid": "12202778",
+          "doi": "10.1093/nar/gnf089",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12202778/"
+        },
+        {
+          "authors": "Oberdoerffer P, Otipoby KL, Maruyama M, Rajewsky K",
+          "title": "Unidirectional Cre-mediated genetic inversion in mice using the mutant loxP pair lox66/lox71.",
+          "journal": "Nucleic Acids Res. 2003;31(22):e140",
+          "pmid": "14602933",
+          "doi": "10.1093/nar/gng140",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14602933/"
+        },
+        {
+          "authors": "Araki K, Okada Y, Araki M, Yamamura K",
+          "title": "Comparative analysis of right element mutant lox sites on recombination efficiency in embryonic stem cells.",
+          "journal": "BMC Biotechnol. 2010;10:29",
+          "pmid": "20356367",
+          "doi": "10.1186/1472-6750-10-29",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20356367/"
+        },
+        {
+          "authors": "Shaw D, Serrano L, Lluch-Senar M",
+          "title": "Lox'd in translation: contradictions in the nomenclature surrounding common lox-site mutants and their implications in experiments.",
+          "journal": "Microbiology (Reading). 2021;167(1)",
+          "pmid": "33284099",
+          "doi": "10.1099/mic.0.000997",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33284099/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourced": true,
+      "sequence_source": "KY407916 (cloning vector pJS31, 2016) 19..52 (reverse strand), identical over 34 bp, annotated as lox66; also MG014200 5162..5195 (reverse strand). Shaw et al. 2021 (Table 1) print the same sequence for lox66, on the other strand.",
+      "functional_claims": [
+        {
+          "id": "one_way_inversion",
+          "type": "mechanism",
+          "label": "Cre inverts DNA between head-to-head lox66 and lox71 sites, leaving one loxP and one doubly mutated site for which Cre has low affinity, so inversion is favoured over reversal.",
+          "value": {
+            "partner": "lox71",
+            "products": [
+              "loxP",
+              "double-mutant lox site"
+            ],
+            "recombinase": "Cre"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "12202778",
+            "doi": "10.1093/nar/gnf089",
+            "quote": "the DNA flanked by the two mutant loxP sites is inverted, forming one loxP and one double mutated loxP site. As the double mutated loxP site shows low affinity for Cre recombinase, the favorable reaction leads to a product",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "explains what the pair is used for and what it leaves behind",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        },
+        {
+          "id": "in_vivo",
+          "type": "application",
+          "label": "In mice, the lox66/lox71 pair gave efficient, mostly one-way inversion of the DNA between the sites.",
+          "value": {
+            "partner": "lox71",
+            "organism": "mouse"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "14602933",
+            "doi": "10.1093/nar/gng140",
+            "quote": "mediates efficient and predominantly unidirectional inversion of a switch substrate targeted to the mouse genome",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "shown to work in an animal",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "lox71",
+      "display_name": "lox71",
+      "marker": null,
+      "slug": "lox71",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000346",
+      "so_name": "loxP_site",
+      "category": "recombination",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "lox 71"
+      ],
+      "collections": [],
+      "description": "Mutant loxP site for Cre recombinase, the partner of lox66. Used together, they let Cre insert or flip DNA mostly one way, because one of the two resulting sites carries both mutations and Cre binds it poorly. Some papers swap the two names, so check the sequence.",
+      "length": 34,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 0,
+          "end": 13,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "spacer",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 13,
+          "end": 21,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 21,
+          "end": 34,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "g30c, t31g, t32g, a33t, t34a",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 29,
+          "end": 34,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Albert H, Dale EC, Lee E, Ow DW",
+          "title": "Site-specific integration of DNA into wild-type and mutant lox sites placed in the plant genome.",
+          "journal": "Plant J. 1995;7(4):649-59",
+          "pmid": "7742860",
+          "doi": "10.1046/j.1365-313x.1995.7040649.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7742860/"
+        },
+        {
+          "authors": "Zhang Z, Lutz B",
+          "title": "Cre recombinase-mediated inversion using lox66 and lox71: method to introduce conditional point mutations into the CREB-binding protein.",
+          "journal": "Nucleic Acids Res. 2002;30(17):e90",
+          "pmid": "12202778",
+          "doi": "10.1093/nar/gnf089",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12202778/"
+        },
+        {
+          "authors": "Oberdoerffer P, Otipoby KL, Maruyama M, Rajewsky K",
+          "title": "Unidirectional Cre-mediated genetic inversion in mice using the mutant loxP pair lox66/lox71.",
+          "journal": "Nucleic Acids Res. 2003;31(22):e140",
+          "pmid": "14602933",
+          "doi": "10.1093/nar/gng140",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14602933/"
+        },
+        {
+          "authors": "Araki K, Okada Y, Araki M, Yamamura K",
+          "title": "Comparative analysis of right element mutant lox sites on recombination efficiency in embryonic stem cells.",
+          "journal": "BMC Biotechnol. 2010;10:29",
+          "pmid": "20356367",
+          "doi": "10.1186/1472-6750-10-29",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20356367/"
+        },
+        {
+          "authors": "Shaw D, Serrano L, Lluch-Senar M",
+          "title": "Lox'd in translation: contradictions in the nomenclature surrounding common lox-site mutants and their implications in experiments.",
+          "journal": "Microbiology (Reading). 2021;167(1)",
+          "pmid": "33284099",
+          "doi": "10.1099/mic.0.000997",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33284099/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourced": true,
+      "sequence_source": "JC599482 (sequence 71 of patent WO2014044782, there named Lox71 recombination site; 2014, the earliest exact deposit found) 1..34, identical over 34 bp; also KY407916 (cloning vector pJS31, 2016) 415..448, complement, annotated as lox71. Shaw et al. 2021 (Table 1) print the same sequence for lox71, on the other strand.",
+      "functional_claims": [
+        {
+          "id": "one_way_inversion",
+          "type": "mechanism",
+          "label": "Cre inverts DNA between head-to-head lox71 and lox66 sites, leaving one loxP and one doubly mutated site for which Cre has low affinity, so inversion is favoured over reversal.",
+          "value": {
+            "partner": "lox66",
+            "products": [
+              "loxP",
+              "double-mutant lox site"
+            ],
+            "recombinase": "Cre"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "12202778",
+            "doi": "10.1093/nar/gnf089",
+            "quote": "the DNA flanked by the two mutant loxP sites is inverted, forming one loxP and one double mutated loxP site. As the double mutated loxP site shows low affinity for Cre recombinase, the favorable reaction leads to a product",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "explains what the pair is used for and what it leaves behind",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        },
+        {
+          "id": "in_vivo",
+          "type": "application",
+          "label": "In mice, the lox66/lox71 pair gave efficient, mostly one-way inversion of the DNA between the sites.",
+          "value": {
+            "partner": "lox66",
+            "organism": "mouse"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "14602933",
+            "doi": "10.1093/nar/gng140",
+            "quote": "mediates efficient and predominantly unidirectional inversion of a switch substrate targeted to the mouse genome",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "shown to work in an animal",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "loxN",
+      "display_name": "loxN",
+      "marker": null,
+      "slug": "loxN",
+      "feature_type": "protein_bind",
+      "kind": "dna",
+      "source_accession": null,
+      "so_term": "SO:0000346",
+      "so_name": "loxP_site",
+      "category": "recombination",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "lox N",
+        "loxPN"
+      ],
+      "collections": [],
+      "description": "Variant loxP site for Cre recombinase. It recombines only with another loxN, so it can be used beside loxP and lox2272. Some Brainbow constructs combine the three pairs so that Cre picks one of several fluorescent proteins at random in each cell.",
+      "length": 34,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 0,
+          "end": 13,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "spacer",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 13,
+          "end": 21,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "inverted repeat",
+          "feature_type": "repeat_region",
+          "so_term": "SO:0000294",
+          "so_name": "inverted_repeat",
+          "start": 21,
+          "end": 34,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "t15g",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 14,
+          "end": 15,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "g20a",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 19,
+          "end": 20,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Livet J, Weissman TA, Kang H, Draft RW, Lu J, Bennis RA, et al.",
+          "title": "Transgenic strategies for combinatorial expression of fluorescent proteins in the nervous system.",
+          "journal": "Nature. 2007;450(7166):56-62",
+          "pmid": "17972876",
+          "doi": "10.1038/nature06293",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17972876/"
+        },
+        {
+          "authors": "Richier B, Salecker I",
+          "title": "Versatile genetic paintbrushes: Brainbow technologies.",
+          "journal": "Wiley Interdiscip Rev Dev Biol. 2015;4(2):161-80",
+          "pmid": "25491327",
+          "doi": "10.1002/wdev.166",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25491327/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "JF927991 (cloning vector pBOB, 2011, the earliest exact deposit found) 2870..2903 (reverse strand), identical over 34 bp, annotated as loxN; also KP686439 4379..4412.",
+      "functional_claims": [
+        {
+          "id": "specificity_review",
+          "type": "recognition_specificity",
+          "label": "Cre recombines loxN only with another loxN.",
+          "value": {
+            "recombines_with": [
+              "loxN"
+            ],
+            "recombinase": "Cre"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25491327",
+            "doi": "10.1002/wdev.166",
+            "quote": "they solely mediate recombination events between identical spacer variant pairs",
+            "quote_source": "primary",
+            "section": "site-specific recombination systems"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "decides which lox sites can share a construct",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        },
+        {
+          "id": "brainbow",
+          "type": "application",
+          "label": "Brainbow-1.1 places loxN, lox2272 and loxP pairs so that Cre switches on one of several fluorescent proteins.",
+          "value": {
+            "system": "Brainbow-1.1",
+            "partners": [
+              "lox2272",
+              "loxP"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25491327",
+            "doi": "10.1002/wdev.166",
+            "quote": "Cre mediates recombination between loxN, lox2272, and loxP pairs, allowing the expression of mCherry (mCher), mEYFP or mCerulean",
+            "quote_source": "primary",
+            "section": "Figure 2 legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "the main use of the site",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "loxP",
       "display_name": "loxP",
       "marker": null,
@@ -49816,6 +51043,101 @@
       "functional_claims": []
     },
     {
+      "name": "MoMLV SIN LTR",
+      "display_name": "MoMLV SIN LTR",
+      "marker": null,
+      "slug": "MoMLV_SIN_LTR",
+      "feature_type": "repeat_region",
+      "kind": "dna",
+      "source_accession": "GenBank:HQ456315.1",
+      "so_term": "SO:0000286",
+      "so_name": "long_terminal_repeat",
+      "category": "viral",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "MMLV SIN LTR",
+        "MoMLV delta-U3 LTR",
+        "self-inactivating MoMLV LTR"
+      ],
+      "collections": [],
+      "description": "Self-inactivating 3' LTR of retroviral vectors such as pQCXIP and pRetroX. The viral enhancer is deleted, and reverse transcription copies the deletion to the other end of the integrated vector. Your gene therefore needs its own promoter inside the vector.",
+      "length": 426,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Yu SF, von R\u00fcden T, Kantoff PW, Garber C, Seiberg M, R\u00fcther U, et al.",
+          "title": "Self-inactivating retroviral vectors designed for transfer of whole genes into mammalian cells.",
+          "journal": "Proc Natl Acad Sci U S A. 1986;83(10):3194-8",
+          "pmid": "3458176",
+          "doi": "10.1073/pnas.83.10.3194",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3458176/"
+        },
+        {
+          "authors": "Zuber J, McJunkin K, Fellmann C, Dow LE, Taylor MJ, Hannon GJ, et al.",
+          "title": "Toolkit for evaluating genes required for proliferation and survival using tetracycline-regulated RNAi.",
+          "journal": "Nat Biotechnol. 2011;29(1):79-83",
+          "pmid": "21131983",
+          "doi": "10.1038/nbt.1720",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21131983/"
+        },
+        {
+          "authors": "Prizan-Ravid A, Elis E, Laham-Karam N, Selig S, Ehrlich M, Bacharach E",
+          "title": "The Gag cleavage product, p12, is a functional constituent of the murine leukemia virus pre-integration complex.",
+          "journal": "PLoS Pathog. 2010;6(11):e1001183",
+          "pmid": "21085616",
+          "doi": "10.1371/journal.ppat.1001183",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21085616/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "HQ456315 (retroviral vector TRMPV-Neo; Zuber et al. 2011) 5925..6350, identical over 426 bp; the five other vectors of the series (HQ456314, HQ456316, HQ456317, HQ456318, HQ456319) carry it too. Zuber et al. describe the backbone, pQCXIX, as self-inactivating.",
+      "functional_claims": [
+        {
+          "id": "self_inactivation",
+          "type": "mechanism",
+          "label": "The U3 deletion in the 3' LTR of the vector pQCXIN makes it self-inactivating: it is good for a single round of infection.",
+          "value": {
+            "vector": "pQCXIN",
+            "deletion": "U3 of the 3' LTR"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21085616",
+            "doi": "10.1371/journal.ppat.1001183",
+            "quote": "pQCXIN is a self-inactivating vector due to a deletion in the U3 sequence of the 3\u2032 LTR, which renders the vector compatible for only a single cycle of infection",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the deletion is for",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "MoMuSV psi",
       "display_name": "MoMuSV psi",
       "marker": null,
@@ -53026,6 +54348,320 @@
       "sourced": true,
       "sequence_source": "V00087 (A. tumefaciens nopaline synthase gene, pTiT37; Depicker et al. 1982) 1847..2099, identical over 253 bp, downstream of the nos coding sequence (585..1826); also pCAMBIA-1301 (AF234297) 2076..2328.",
       "functional_claims": []
+    },
+    {
+      "name": "Npu DnaE C-intein",
+      "display_name": "Npu DnaE C-intein",
+      "marker": null,
+      "slug": "Npu_DnaE_C-intein",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:B2J821",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "NpuC",
+        "Npu C-intein",
+        "NpuDnaE-C",
+        "Npu DnaE intein C-terminal fragment"
+      ],
+      "collections": [],
+      "description": "Second half of a split intein, fused in front of the second piece of a protein that is made in two pieces. When it meets the Npu N-intein, the two pieces are joined into one protein and the intein is cut out. It is used to deliver genes too large for one AAV vector.",
+      "length": 35,
+      "protein_length_aa": 35,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Iwai H, Z\u00fcger S, Jin J, Tam PH",
+          "title": "Highly efficient protein trans-splicing by a naturally split DnaE intein from Nostoc punctiforme.",
+          "journal": "FEBS Lett. 2006;580(7):1853-8",
+          "pmid": "16516207",
+          "doi": "10.1016/j.febslet.2006.02.045",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16516207/"
+        },
+        {
+          "authors": "Zettler J, Sch\u00fctz V, Mootz HD",
+          "title": "The naturally split Npu DnaE intein exhibits an extraordinarily high rate in the protein trans-splicing reaction.",
+          "journal": "FEBS Lett. 2009;583(5):909-14",
+          "pmid": "19302791",
+          "doi": "10.1016/j.febslet.2009.02.003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19302791/"
+        },
+        {
+          "authors": "Ferreira MV, Fernandes S, Almeida AI, Neto S, Mendes JP, Silva RJS, et al.",
+          "title": "Extending AAV Packaging Cargo through Dual Co-Transduction: Efficient Protein Trans-Splicing at Low Vector Doses.",
+          "journal": "Int J Mol Sci. 2023;24(13):ijms241310524",
+          "pmid": "37445701",
+          "doi": "10.3390/ijms241310524",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37445701/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt:B2J821 (DnaE C-terminal half of Nostoc punctiforme PCC 73102, 450 aa), residues 2-36, identical over 35 aa; also encoded by HM070247 (expression vector pSABAD92A, 2010).",
+      "functional_claims": [
+        {
+          "id": "efficiency",
+          "type": "mechanism",
+          "label": "In E. coli, the two halves of the Npu DnaE intein joined foreign proteins with more than 98% efficiency.",
+          "value": {
+            "efficiency": ">98%",
+            "host": "E. coli"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "16516207",
+            "doi": "10.1016/j.febslet.2006.02.045",
+            "quote": "Npu DnaE possesses robust trans-splicing activity with an efficiency of > 98%",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how completely the two pieces are joined",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        },
+        {
+          "id": "rate",
+          "type": "biophysics",
+          "label": "Npu DnaE splices with a half-life of about one minute at 37 \u00b0C.",
+          "value": {
+            "half_life": "~60 s",
+            "temperature": "37 \u00b0C"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19302791",
+            "doi": "10.1016/j.febslet.2009.02.003",
+            "quote": "an apparent first-order rate constant of (1.1+/-0.2)x10(-2) s(-1) at 37 degrees C. This represents the highest rate reported for the protein trans-splicing reaction so far (t(1/2) of approximately 60s)",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "speed of the reaction",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        },
+        {
+          "id": "dual_aav",
+          "type": "application",
+          "label": "Npu DnaE is among the split inteins most used to rebuild a large protein from two AAV vectors.",
+          "value": {
+            "method": "dual AAV"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37445701",
+            "doi": "10.3390/ijms241310524",
+            "quote": "dual-AAV vector systems that rely on protein trans-splicing were developed, with the split-intein Npu DnaE among the most-used",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "main current use",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "Npu DnaE N-intein",
+      "display_name": "Npu DnaE N-intein",
+      "marker": null,
+      "slug": "Npu_DnaE_N-intein",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:B2J066",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "NpuN",
+        "Npu N-intein",
+        "NpuDnaE-N",
+        "Npu DnaE intein N-terminal fragment"
+      ],
+      "collections": [],
+      "description": "First half of a split intein, fused behind the first piece of a protein that is made in two pieces. When it meets the Npu C-intein, the two pieces are joined into one protein and the intein is cut out. It is used to deliver genes too large for one AAV vector.",
+      "length": 102,
+      "protein_length_aa": 102,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Iwai H, Z\u00fcger S, Jin J, Tam PH",
+          "title": "Highly efficient protein trans-splicing by a naturally split DnaE intein from Nostoc punctiforme.",
+          "journal": "FEBS Lett. 2006;580(7):1853-8",
+          "pmid": "16516207",
+          "doi": "10.1016/j.febslet.2006.02.045",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16516207/"
+        },
+        {
+          "authors": "Zettler J, Sch\u00fctz V, Mootz HD",
+          "title": "The naturally split Npu DnaE intein exhibits an extraordinarily high rate in the protein trans-splicing reaction.",
+          "journal": "FEBS Lett. 2009;583(5):909-14",
+          "pmid": "19302791",
+          "doi": "10.1016/j.febslet.2009.02.003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19302791/"
+        },
+        {
+          "authors": "Ferreira MV, Fernandes S, Almeida AI, Neto S, Mendes JP, Silva RJS, et al.",
+          "title": "Extending AAV Packaging Cargo through Dual Co-Transduction: Efficient Protein Trans-Splicing at Low Vector Doses.",
+          "journal": "Int J Mol Sci. 2023;24(13):ijms241310524",
+          "pmid": "37445701",
+          "doi": "10.3390/ijms241310524",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37445701/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt:B2J066 (DnaE N-terminal half of Nostoc punctiforme PCC 73102, 876 aa), residues 775-876, identical over 102 aa; also encoded by HM070249 (expression vector pEBDuet28A, 2010).",
+      "functional_claims": [
+        {
+          "id": "efficiency",
+          "type": "mechanism",
+          "label": "In E. coli, the two halves of the Npu DnaE intein joined foreign proteins with more than 98% efficiency.",
+          "value": {
+            "efficiency": ">98%",
+            "host": "E. coli"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "16516207",
+            "doi": "10.1016/j.febslet.2006.02.045",
+            "quote": "Npu DnaE possesses robust trans-splicing activity with an efficiency of > 98%",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how completely the two pieces are joined",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        },
+        {
+          "id": "rate",
+          "type": "biophysics",
+          "label": "Npu DnaE splices with a half-life of about one minute at 37 \u00b0C.",
+          "value": {
+            "half_life": "~60 s",
+            "temperature": "37 \u00b0C"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19302791",
+            "doi": "10.1016/j.febslet.2009.02.003",
+            "quote": "an apparent first-order rate constant of (1.1+/-0.2)x10(-2) s(-1) at 37 degrees C. This represents the highest rate reported for the protein trans-splicing reaction so far (t(1/2) of approximately 60s)",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "speed of the reaction",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        },
+        {
+          "id": "dual_aav",
+          "type": "application",
+          "label": "Npu DnaE is among the split inteins most used to rebuild a large protein from two AAV vectors.",
+          "value": {
+            "method": "dual AAV"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37445701",
+            "doi": "10.3390/ijms241310524",
+            "quote": "dual-AAV vector systems that rely on protein trans-splicing were developed, with the split-intein Npu DnaE among the most-used",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "main current use",
+          "last_checked": "2026-12-22",
+          "source_read": "abstract"
+        }
+      ]
     },
     {
       "name": "NusA",
@@ -87791,6 +89427,137 @@
       ]
     },
     {
+      "name": "Ty1 tag",
+      "display_name": "Ty1 tag",
+      "marker": null,
+      "slug": "Ty1_tag",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "NCBI:QDA77238.1",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "Ty1",
+        "Ty1 epitope",
+        "Ty1 epitope tag",
+        "Ty1-tag",
+        "TY tag",
+        "EVHTNQDPLD"
+      ],
+      "collections": [
+        "epitope-tags"
+      ],
+      "description": "Epitope tag of ten residues, recognised by the mouse antibody BB2. It serves for Western blots, imaging and immunoprecipitation, for example in trypanosomes, for which it was introduced, and in Toxoplasma.",
+      "length": 10,
+      "protein_length_aa": 10,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Bastin P, Bagherzadeh Z, Matthews KR, Gull K",
+          "title": "A novel epitope tag system to study protein targeting and organelle biogenesis in Trypanosoma brucei.",
+          "journal": "Mol Biochem Parasitol. 1996;77(2):235-9",
+          "pmid": "8813669",
+          "doi": "10.1016/0166-6851(96)02598-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8813669/"
+        },
+        {
+          "authors": "Ranawakage DC, Takada T, Kamachi Y",
+          "title": "HiBiT-qIP, HiBiT-based quantitative immunoprecipitation, facilitates the determination of antibody affinity under immunoprecipitation conditions.",
+          "journal": "Sci Rep. 2019;9(1):6895",
+          "pmid": "31053795",
+          "doi": "10.1038/s41598-019-43319-y",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31053795/"
+        },
+        {
+          "authors": "Walrad P, Paterou A, Acosta-Serrano A, Matthews KR",
+          "title": "Differential trypanosome surface coat regulation by a CCCH protein that co-associates with procyclin mRNA cis-elements.",
+          "journal": "PLoS Pathog. 2009;5(2):e1000317",
+          "pmid": "19247446",
+          "doi": "10.1371/journal.ppat.1000317",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19247446/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI protein QDA77238.1 (Toxoplasma vector pBM020, CDS of GenBank MN019122.1, which annotates the Ty1-tag), residues 2319-2328, identical over 10 aa.",
+      "functional_claims": [
+        {
+          "id": "antibody",
+          "type": "antibody_recognition",
+          "label": "Antibody BB2 detects the Ty1 epitope and immunoprecipitates a protein that carries it.",
+          "value": {
+            "antibody": "BB2"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19247446",
+            "doi": "10.1371/journal.ppat.1000317",
+            "quote": "to be specifically immunoprecipitated in the context of endogenous TbZFP3 using the BB2 antibody which detects the Ty1 epitope",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "antibody for the tag",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        },
+        {
+          "id": "affinity",
+          "type": "binding_affinity",
+          "label": "Antibody BB2 bound a single Ty1 tag with an apparent Kd of 0.39 nM, and three copies in a row with 0.20 nM.",
+          "value": {
+            "antibody": "BB2",
+            "kd_nM": 0.39,
+            "kd_nM_3x": 0.2
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "31053795",
+            "doi": "10.1038/s41598-019-43319-y",
+            "quote": "Anti-Ty1 Sigma BB2 Mouse IgG1 \u03b1-mouse IgG beads Ty1 0.39b 0.22\u20130.65 Ty1x2 0.29 0.17\u20130.48 Ty1x3 0.20 0.12\u20130.34",
+            "quote_source": "primary",
+            "section": "Table 2 (Kd in nM and its 95% confidence interval; b is a footnote mark)"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant",
+            "date": "2026-12-22"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "affinity, and the gain from repeats",
+          "last_checked": "2026-12-22",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "U6a promoter (zebrafish)",
       "display_name": "U6a promoter (zebrafish)",
       "marker": null,
@@ -91303,7 +93070,7 @@
           "url": "http://sequenceontology.org/browser/current_release/term/SO:0000417"
         }
       ],
-      "n_parts": 17,
+      "n_parts": 18,
       "n_validated": 11,
       "members": [
         "3xFLAG",
@@ -91320,6 +93087,7 @@
         "Protein_C_tag",
         "Spot_tag",
         "T7_tag",
+        "Ty1_tag",
         "V5_tag",
         "VSVG_tag",
         "Xpress_tag"
@@ -91630,7 +93398,7 @@
     {
       "id": "protein_tag_domain",
       "label": "Protein tags and domains",
-      "n_parts": 100
+      "n_parts": 105
     },
     {
       "id": "terminator",
@@ -91645,7 +93413,7 @@
     {
       "id": "recombination",
       "label": "Recombination sites",
-      "n_parts": 44
+      "n_parts": 49
     },
     {
       "id": "binding",
@@ -91655,7 +93423,7 @@
     {
       "id": "viral",
       "label": "Viral vector elements",
-      "n_parts": 35
+      "n_parts": 36
     },
     {
       "id": "mobile_end",
@@ -91707,7 +93475,7 @@
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 231
+      "n_parts": 232
     },
     {
       "id": "insect",
@@ -91737,7 +93505,7 @@
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 185
+      "n_parts": 195
     }
   ],
   "retired": [

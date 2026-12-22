@@ -1065,3 +1065,20 @@ def test_a_guide_with_more_around_it_is_not_cut_to_twenty(page):
     s = "GGCCCGAGGCACCGAGCGAGAATGGGAA"
     seq = _filler(300, 327) + _part("mU6") + s + _part("SaCas9_sgRNA_scaffold") + "TTTTTT" + _filler(300, 328)
     assert f"guide within: {s}" in {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
+
+
+@engine
+def test_a_regulated_promoter_with_its_regulator_is_an_expression_plasmid(page):
+    kind = lambda s: " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
+    unit = _filler(200, 341) + _part("Ptac") + _filler(40, 342) + _coded(_changed("GST")) + _filler(300, 343)
+    assert "expression in E. coli, from the tac promoter" in kind(unit + _coded(_changed("lacI")) + _filler(200, 344))
+    assert "expression" not in kind(unit)
+
+
+@engine
+def test_a_gene_and_its_mirror_frame_are_both_reported(page):
+    import random
+    r = random.Random(9)
+    body = "".join(r.choice(["GCC", "GAC", "GTC", "GGC", "ACC"]) for _ in range(298))     # open on both strands
+    g = _annotate(page, _filler(300, 351) + "ATG" + body + "CAT" + "TAA" + _part("pUC_ori") + _filler(300, 352))["insights"]["unexplained"][0]
+    assert g["orf_aa"] >= 290 and g["rival_aa"] >= 290
