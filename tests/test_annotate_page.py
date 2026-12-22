@@ -341,23 +341,40 @@ def test_a_piece_shared_by_relatives_says_so(page):
 
 
 @engine
-def test_an_exact_protein_is_not_named_as_a_piece_of_its_relative(page):
-    """The engine alone calls EGFP "sfGFP (S2R, S72A, R80Q) (7-714)" when the reading
-    frame opens upstream of it; a true piece keeps its name."""
+@pytest.mark.parametrize("strand", [1, -1])
+def test_an_exact_protein_is_not_named_as_a_piece_of_its_relative(page, monkeypatch, strand):
+    """In some reading frames the engine draws an exact EGFP as "sfGFP (S2R, S72A, R80Q)
+    (7-714)". Replay that mistake: the page must end up with EGFP."""
     from Bio.Data import CodonTable
-    back = {}
-    for codon, aa in sorted(CodonTable.unambiguous_dna_by_id[11].forward_table.items()):
-        back[aa] = codon
-    def gene(slug, start=0):
-        seq = json.loads(next(ROOT.glob(f"parts/*/{slug}.json")).read_text(encoding="utf-8"))["sequence"].rstrip("*")
-        return "".join(back[a] for a in seq[start:])
-    left, right = "TTAACTAGCTAAGGCGCACCGGTATGGCTAGCGGT", "TAACTAGCTAAGCTTAATTAG"
-    names = lambda dna: {r["slug"] for r in json.loads(page.annotate((left + dna + right).encode(), "", False))["parts"]}
-    assert "EGFP" in names(gene("EGFP"))
-    assert any(n.startswith("sfGFP") for n in names(gene("sfGFP", 60)))
-    rec, _, _ = page.read_input((left + gene("EGFP") + right).encode(), "")
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    codon = {aa: c for c, aa in sorted(CodonTable.unambiguous_dna_by_id[11].forward_table.items())}
+    prot = json.loads(next(ROOT.glob("parts/*/EGFP.json")).read_text(encoding="utf-8"))["sequence"].rstrip("*")
+    left, right = "TTAACTAGCTAAGGCGCACC", "TAACTAGCTAAGCTTAATTAG"
+    rec, _, _ = page.read_input((left + "".join(codon[a] for a in prot) + right).encode(), "")
     rec.annotations["topology"] = "linear"
-    f = next(f for f in page.annotate_record(rec).features if page._part_slug(f) == "EGFP")
-    assert page._in_frame(rec, f, 3).startswith("ASG" + "MVSKGEE")
-    minus = rec.reverse_complement(annotations=True)
-    assert "EGFP" in {page._part_slug(f) for f in page.annotate_record(minus).features}
+    if strand == -1:
+        rec = rec.reverse_complement(annotations=True, id=True, name=True, description=True)
+    wrong, real, calls = "sfGFP_S2R_S72A_R80Q", page.annotate_from_library, []
+    before, after = (len(left), len(right)) if strand == 1 else (len(right), len(left))
+
+    def engine_with_the_mistake(r, catalog):
+        calls.append(len(catalog))
+        if not any(str(p.permanent_id).endswith("/" + wrong) for p in catalog):
+            return real(r, catalog)
+        lo, hi = before + (9 if strand == 1 else 0), len(r.seq) - after - (0 if strand == 1 else 9)
+        r.features.append(SeqFeature(SimpleLocation(lo, hi, strand), type="misc_feature", qualifiers={
+            "label": ["sfGFP (S2R, S72A, R80Q) (7-714)"], "db_xref": [page.PART_IRI + wrong]}))
+
+    monkeypatch.setattr(page, "annotate_from_library", engine_with_the_mistake)
+    slugs = {page._part_slug(f) for f in page.annotate_record(rec).features}
+    assert "EGFP" in slugs and wrong not in slugs
+    assert len(calls) == 2
+
+
+@engine
+def test_a_true_piece_keeps_its_name(page):
+    """A short piece, or a piece with no exact whole protein around it, is left alone."""
+    rec, _, _ = page.read_input(EXAMPLE.read_bytes(), "pUC19.fasta")
+    rec.annotations["topology"] = "circular"
+    page.annotate_from_library(rec, page._catalog)
+    assert page._outranked(rec) == set()
