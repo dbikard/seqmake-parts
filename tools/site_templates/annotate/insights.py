@@ -1642,10 +1642,17 @@ def other_origins(rec, cards: dict) -> None:
                 and _overlap(f, g) >= 0.6 * _size(f) for g in top_parts(rec)):
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
             continue
-        # the 589 bp form lies inside the full one: once is enough
-        if slug_of(f).endswith("_589") and any(g is not f and slug_of(g) + "_589" == slug_of(f) and not is_piece_of_part(g, cards)
-                                               and _overlap(f, g) >= 0.95 * _size(f) for g in top_parts(rec)):
-            rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
+        # the 589 bp form lies inside the full one: once is enough, and what it holds is the full one's too
+        full = next((g for g in top_parts(rec) if slug_of(f).endswith("_589") and slug_of(g) + "_589" == slug_of(f) and not is_piece_of_part(g, cards)
+                     and _overlap(f, g) >= 0.95 * _size(f)), None)
+        if full is not None:
+            name = str(full.qualifiers["label"][0])
+            has = [x for x in rec.features if name in map(str, x.qualifiers.get("parent", []))]
+            mine = [x for x in rec.features if raw in map(str, x.qualifiers.get("parent", []))]
+            for x in mine:
+                x.qualifiers["parent"] = [name]
+            gone = [x for x in mine if any(_overlap(x, y) == _size(x) == _size(y) for y in has)]
+            rec.features = [x for x in rec.features if x is not f and not any(x is y for y in gone)]
             continue
         if f.type == "rep_origin" and count and int(count[1]) > 0.05 * _size(f):
             f.qualifiers["related"] = ["yes"]
@@ -2159,6 +2166,11 @@ def drop_scraps(rec, cards: dict) -> None:
     # one 21 bp repeat of the SV40 origin, beside a whole one; an intein that shares half of the RecA mini-intein is another one
     gone += [f for f in top_parts(rec) if is_piece_of_part(f, cards)
              and (slug_of(f).startswith("SV40_ori") and _size(f) < 40 or slug_of(f) == "TMV_omega" and _size(f) < 30 or slug_of(f) == "Mtu_RecA_mini-intein_CM" and _size(f) < 400)]
+    # a piece read with more than one base in twelve changed: the tet promoters share their operators, not this one's name
+    for f in top_parts(rec):
+        m = re.search(r"\(\d+-\d+\) \((\d+) changes\)$", str(f.qualifiers["label"][0]))
+        if m and slug_of(f).startswith("TRE") and int(m[1]) > _size(f) / 12:
+            gone.append(f)
     # a splice acceptor without its splice site is a stretch of exon or intron
     for f in top_parts(rec):
         span = piece_range(str(f.qualifiers["label"][0]))
@@ -2459,13 +2471,16 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken = broken_markers(rec, cards)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
-    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) \
+    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
         + repeats(rec, cards) + differences(rec, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     # genes of conjugation, left over in many vectors that never use them: no alarm
     for f in finds:
         if f["kind"] == "broken" and f["tone"] == "check" and re.match(r"tra[A-Z]|.*[Mm]ob", f["slug"]):
             f |= {"tone": "found", "minor": True, "score": 30, "text": f["text"].replace(" Worth checking.", "")}
+    for f in finds:                     # what a base change does to an origin is told only with a source
+        if f["kind"] == "difference" and cards.get(f["slug"], {}).get("feature_type") == "rep_origin" and not f.get("source") and f["tone"] != "check":
+            f |= {"minor": True, "score": min(f["score"], 30)}
     tidy(rec, cards)
     check, unmatched = map_check(rec, own, cards)
     finds.sort(key=lambda f: -f["score"])

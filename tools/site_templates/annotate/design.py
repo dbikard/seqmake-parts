@@ -474,7 +474,7 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
                     name = re.sub(r" \([^()]*\)$", "", str(c.get("name")))
                     return name if "promoter" in name.lower() else f"{name} promoter"
                 break
-            if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)):
+            if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)) and cards.get(slug_of(f), {}).get("hosts") != ["e_coli"]:
                 break
             between.append(f)
     return ""
@@ -489,6 +489,31 @@ def unequal_itrs(rec, cards: dict) -> list[dict]:
     return [{"kind": "design", "tone": "found", "minor": False, "slug": slug_of(short[0]), "score": 50, "start": s, "end": e,
              "title": "One ITR is 11 bp shorter than the other",
              "text": "It lacks 11 bases of the inner hairpin, a form that many AAV vectors carry."}]
+
+
+def tet_promoters(rec, cards: dict) -> list[dict]:
+    """A promoter behind six or more Tet operators does nothing without the activator: say so,
+    and whether the activator is on the plasmid."""
+    fr = Frame(rec)
+    ops = sorted({fr.ends(f)[0]: f for f in rec.features if f.location is not None
+                  and re.match(r"tetO[12]?(_\d+)?( |$)", str(f.qualifiers.get("label", [""])[0]))}.items())
+    rows, row = [], []
+    for at, f in ops:
+        if row and at - row[-1][0] > 60:
+            rows.append(row)
+            row = []
+        row.append((at, f))
+    rows = [x for x in rows + [row] if len(x) >= 6]
+    if not rows:
+        return []
+    makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
+              and re.match(r"(tTA|rtTA|TetOn)", s)]
+    s, e = rows[0][0][0] + 1, fr.ends(rows[0][-1][1])[1]
+    return [{"kind": "design", "tone": "found", "minor": False, "slug": "tetO2" if "tetO2" in cards else "", "score": 58, "start": s, "end": e,
+             "title": "A Tet promoter: " + (f"{makers[0]}, the activator it needs, is here too" if makers else "it needs an activator that is not on this plasmid"),
+             "text": f"{len(rows[0])} Tet operators stand in a row here. The gene behind them is made where the activator tTA or rtTA is present: tTA works without "
+                     "tetracycline or doxycycline, rtTA with it.",
+             "source": "PMID 1319065, PMID 7792603", "url": "https://pubmed.ncbi.nlm.nih.gov/7792603/"}]
 
 
 def _is_read(f, rec) -> bool:

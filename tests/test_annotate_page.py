@@ -1291,3 +1291,24 @@ def test_chance_scraps_of_a_leader_and_a_second_origin_form_are_not_drawn(page):
     assert any("TMV" in x for x in labels(_part("TMV_omega")))
     one = [x for x in labels(_part("pUC_ori")) if x.startswith("pUC ori")]
     assert one == ["pUC ori"], one
+    cut = _part("pUC_ori")
+    r = _annotate(page, _filler(300, 791) + cut[:765] + _filler(300, 792))
+    assert [f["label"] for f in r["molecule"]["features"] if f["label"].startswith(("pUC ori", "RNA I ", "RNA I"))].count("RNA I") == 1
+
+
+@engine
+def test_a_tet_promoter_says_it_needs_its_activator(page):
+    row = "".join(_part("tetO2") + "GTTTACCACTCCCTATCA"[:17] for _ in range(7))
+    told = lambda s: [f for f in _annotate(page, _filler(300, 801) + s + _filler(300, 802))["insights"]["findings"] if "Tet promoter" in f["title"]]
+    f, = told(row)
+    assert "not on this plasmid" in f["title"] and "7 Tet operators" in f["text"]
+    f, = told(row + _filler(400, 803) + _coded(_changed("tTA")))
+    assert "is here too" in f["title"]
+    assert not told(_part("CMV") + _part("tetO2") + "GA" + _part("tetO2"))
+
+
+@engine
+def test_the_fc_is_numbered_as_antibody_papers_do(page):
+    import insights
+    card = {"numbering": json.loads((ROOT / "page_notes.json").read_text())["numbering"]["IgG1_Fc_human"]["offsets"]}
+    assert insights.paper_numbers(["K106W", "E113S"], card) == ["K326W", "E333S"]
