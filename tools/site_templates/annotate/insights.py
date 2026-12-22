@@ -1052,7 +1052,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
         told = f" It differs from {_names(c, slug)} by {_join(listed)}." if len(residues) <= 6 and not re.match(r"\d+ ", residues[0]) else ""
         finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 40,
                       "title": f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}",
-                      "source": "FPbase" if "fpbase" in url else "Addgene " + url.rstrip("/").rpartition("/")[2], "url": url})
+                      "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)
     return finds

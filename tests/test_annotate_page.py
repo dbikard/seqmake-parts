@@ -832,3 +832,10 @@ def test_a_crispr_plasmid_says_what_it_carries(page):
     assert kind(_filler(300, 181) + guide + _filler(300, 182)) == ["A CRISPR plasmid: it carries a guide RNA."]
     assert kind(_filler(300, 181) + guide + _filler(300, 182) + _coded(_changed("cas9")) + _filler(200, 183)) \
         == ["A CRISPR plasmid: it carries SpCas9 and a guide RNA."]
+
+
+@engine
+def test_the_foki_halves_have_their_names(page):
+    r = _annotate(page, _filler(300, 191) + "ATG" + _coded(_changed("FokI_cleavage_domain", "Q103E", "I116L")) + _filler(300, 192))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert "(EL)" in f["title"] and "Q486E" in f["text"] and f["source"] == "PMID 22655075"
