@@ -739,6 +739,42 @@ def _in_orf(f, segs) -> bool:
     return any(sum(max(0, min(e, y) - max(s, x)) for s, e in segs) >= 0.9 * _size(f) for x, y in spans(f))
 
 
+def hairpin(rec, cards: dict) -> list[dict]:
+    """The same 100 bases or more on both sides of an intron, in opposite directions: the
+    insert of a hairpin RNA vector."""
+    n = len(rec.seq)
+    ring = str(rec.seq).upper() * 2
+    out = []
+    for f in top_parts(rec):
+        if cards.get(slug_of(f), {}).get("feature_type") != "intron" or is_piece_of_part(f, cards):
+            continue
+        s, e = bounds(f, n)
+        e += n if e < s else 0
+        left, right = ring[max(0, s - 1 + n - 1500):s - 1 + n], (ring + ring)[e:e + 1500]
+        back = right[::-1].translate(str.maketrans("ACGT", "TGCA"))
+        words = {left[i:i + 40]: i for i in range(len(left) - 39)}
+        best = (0, 0, 0)
+        for j in range(len(back) - 39):
+            i = words.get(back[j:j + 40])
+            if i is None or j and i and back[j - 1] == left[i - 1]:
+                continue
+            k = 40
+            while i + k < len(left) and j + k < len(back) and left[i + k] == back[j + k]:
+                k += 1
+            best = max(best, (k, i, j))
+        size, i, j = best
+        if size < 100 or len(left) + len(right) > n:
+            continue
+        a = (s - 1 - len(left) + i) % n
+        b = (e + len(right) - j - size) % n
+        name = _names(cards.get(slug_of(f), {}), slug_of(f))
+        out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": slug_of(f), "start": a + 1, "end": (b + size - 1) % n + 1, "score": 75,
+                    "title": f"The two arms of a hairpin around the {name}",
+                    "text": f"The same {size:,} bp start at {a + 1:,} and at {b + 1:,}, in opposite directions, with the intron between them. "
+                            "RNA read through both folds back on itself, the layout used to silence a gene by RNA interference."})
+    return out[:1]
+
+
 def repeats(rec, cards: dict) -> list[dict]:
     """Two exact copies of a long stretch. Terminal repeats (LTR, ITR) come in
     pairs by design and are left out."""
@@ -3039,7 +3075,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
-        + repeats(rec, cards) + differences(rec, cards, seqs) \
+        + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     # genes of conjugation, left over in many vectors that never use them: no alarm
     for f in finds:

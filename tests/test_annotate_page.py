@@ -1668,3 +1668,14 @@ def test_the_guide_site_is_what_lies_between_the_sticky_ends(page):
     r = _annotate(page, _filler(300, 1015) + s + _filler(900, 1016))
     f = next(f for f in r["insights"]["findings"] if f["title"].startswith("No guide"))
     assert "these 18 bp" in f["text"] and "TTCG in front" in f["text"] and "GTTT behind" in f["text"], f["text"]
+
+
+@engine
+def test_two_arms_around_an_intron_are_a_hairpin(page):
+    from Bio.Seq import Seq
+    arm = _filler(300, 1101)
+    s = _filler(700, 1102) + arm + _part("pdk_intron") + str(Seq(arm).reverse_complement()) + _filler(1800, 1103)
+    found = [f for f in _annotate(page, s)["insights"]["findings"] if "hairpin" in f["title"]]
+    assert len(found) == 1 and found[0]["start"] == 701 and "same 300 bp" in found[0]["text"], found
+    s = _filler(700, 1102) + arm + _part("pdk_intron") + arm + _filler(1800, 1103)
+    assert not [f for f in _annotate(page, s)["insights"]["findings"] if "hairpin" in f["title"]]
