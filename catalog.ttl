@@ -3966,6 +3966,9 @@ part:ERT2 a sbol:Component ;
         pubmed:9299439 ;
     dcterms:title "ERT2" ;
     sbol:displayId "ERT2" ;
+    sbol:hasFeature part:ERT2_feature_0,
+        part:ERT2_feature_1,
+        part:ERT2_feature_2 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:ERT2_sequence ;
     sbol:role so:0000417 ;
@@ -3979,6 +3982,58 @@ part:ERT2 a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "ERT2" ;
+    cat:sourceAccession "UniProt:P03372" .
+
+part:ERalpha_LBD a sbol:Component ;
+    rdfs:label "ERalpha LBD" ;
+    dcterms:description "Hormone-binding domain of the human estrogen receptor alpha, used to put a fused protein under the control of estradiol. This is the natural form. ERT2 is a mutated form that answers to 4-hydroxytamoxifen instead." ;
+    dcterms:references pubmed:2792078,
+        pubmed:7624356,
+        pubmed:9299439 ;
+    dcterms:title "ERalpha LBD" ;
+    sbol:displayId "ERalpha_LBD" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ERalpha_LBD_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03372> ;
+    skos:altLabel "ER LBD",
+        "ERalpha hormone-binding domain",
+        "ERα LBD",
+        "ESR1 ligand-binding domain",
+        "estrogen receptor alpha ligand-binding domain" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "ERalpha_LBD" ;
+    cat:sourceAccession "UniProt:P03372" .
+
+part:ERalpha_LBD_G400V a sbol:Component ;
+    rdfs:label "ERalpha LBD (G400V)" ;
+    dcterms:description "Hormone-binding domain of the human estrogen receptor alpha with the change G400V, used to put a fused protein under the control of estradiol. It is the switch in the plant activator XVE. ERT2 has two more changes and answers to 4-hydroxytamoxifen instead of estradiol." ;
+    dcterms:references pubmed:11069700,
+        pubmed:2792078,
+        pubmed:9299439 ;
+    dcterms:title "ERalpha LBD (G400V)" ;
+    sbol:displayId "ERalpha_LBD_G400V" ;
+    sbol:hasFeature part:ERalpha_LBD_G400V_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ERalpha_LBD_G400V_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03372> ;
+    skos:altLabel "ER LBD G400V",
+        "ERalpha LBD G400V",
+        "XVE estrogen receptor domain",
+        "estrogen receptor ligand-binding domain G400V" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:ERalpha_LBD_G400V_claim_estradiol_switch,
+        part:ERalpha_LBD_G400V_claim_lower_affinity ;
+    cat:host "any" ;
+    cat:slug "ERalpha_LBD_G400V" ;
     cat:sourceAccession "UniProt:P03372" .
 
 part:EcFbFP a sbol:Component ;
@@ -4963,6 +5018,31 @@ part:HDV_ribozyme a sbol:Component ;
     cat:host "any" ;
     cat:slug "HDV_ribozyme" ;
     cat:sourceAccession "GenBank:KJ796497" .
+
+part:HDV_ribozyme_genomic a sbol:Component ;
+    rdfs:label "HDV ribozyme (genomic)" ;
+    dcterms:description "Self-cutting RNA from hepatitis delta virus, in its natural form. It cuts right in front of itself, so the RNA before it gets a defined 3' end, as plasmids that make viral genomes need. The HDV ribozyme of many guide RNA vectors is a shortened form." ;
+    dcterms:references pubmed:10516084,
+        pubmed:2011192 ;
+    dcterms:title "HDV ribozyme (genomic)" ;
+    sbol:displayId "HDV_ribozyme_genomic" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:HDV_ribozyme_genomic_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M21012> ;
+    skos:altLabel "HDV ribozyme 84 nt",
+        "full-length HDV ribozyme",
+        "genomic HDV ribozyme",
+        "genomic hepatitis delta virus ribozyme" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:HDV_ribozyme_genomic_claim_minimal_length,
+        part:HDV_ribozyme_genomic_claim_virus_rescue ;
+    cat:host "any" ;
+    cat:slug "HDV_ribozyme_genomic" ;
+    cat:sourceAccession "GenBank:M21012" .
 
 part:HIS3 a sbol:Component ;
     rdfs:label "HIS3" ;
@@ -8466,6 +8546,48 @@ part:PP7_stem_loop a sbol:Component ;
     cat:host "any" ;
     cat:slug "PP7_stem_loop" .
 
+part:PSAD_promoter a sbol:Component ;
+    rdfs:label "PSAD promoter" ;
+    dcterms:description "Promoter of the Chlamydomonas reinhardtii PSAD gene, which encodes a photosystem I protein. It drives high expression of genes placed in the nucleus of this green alga, usually together with the PSAD terminator." ;
+    dcterms:references pubmed:11523806 ;
+    dcterms:title "PSAD promoter" ;
+    sbol:displayId "PSAD_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PSAD_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF335592> ;
+    skos:altLabel "PSAD promoter (Chlamydomonas)",
+        "PsaD promoter",
+        "pPSAD" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:PSAD_promoter_claim_high_expression ;
+    cat:slug "PSAD_promoter" ;
+    cat:sourceAccession "GenBank:AF335592" .
+
+part:PSAD_terminator a sbol:Component ;
+    rdfs:label "PSAD terminator" ;
+    dcterms:description "3' end of the Chlamydomonas reinhardtii PSAD gene, used to end genes expressed from the nucleus of this green alga. It is usually paired with the PSAD promoter." ;
+    dcterms:references pubmed:11523806 ;
+    dcterms:title "PSAD terminator" ;
+    sbol:displayId "PSAD_terminator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PSAD_terminator_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF335592> ;
+    skos:altLabel "PSAD 3' UTR and terminator",
+        "PsaD terminator",
+        "tPSAD" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:PSAD_terminator_claim_high_expression ;
+    cat:slug "PSAD_terminator" ;
+    cat:sourceAccession "GenBank:AF335592" .
+
 part:PSV40 a sbol:Component ;
     rdfs:label "PSV40" ;
     dcterms:description "Early promoter and enhancer of the monkey virus SV40, for expression in mammalian cells. It contains the SV40 origin, so the plasmid also replicates in monkey or human cells that make SV40 large T antigen." ;
@@ -10834,6 +10956,33 @@ part:St1Cas9 a sbol:Component ;
     cat:slug "St1Cas9" ;
     cat:sourceAccession "UniProt:Q03LF7" .
 
+part:St1Cas9_sgRNA_scaffold a sbol:Component ;
+    rdfs:label "St1Cas9 sgRNA scaffold" ;
+    dcterms:description "Constant part of the guide RNA for the small Cas9 of Streptococcus thermophilus CRISPR1 (St1Cas9), placed right after the spacer. With the inactive enzyme dCas9Sth1 it silences genes in mycobacteria and Rickettsia. The preferred PAM is NNAGAAW (W is A or T)." ;
+    dcterms:references pubmed:28165460,
+        pubmed:39347571 ;
+    dcterms:title "St1Cas9 sgRNA scaffold" ;
+    sbol:displayId "St1Cas9_sgRNA_scaffold" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:St1Cas9_sgRNA_scaffold_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/PP953309> ;
+    skos:altLabel "St1 sgRNA scaffold",
+        "Sth1 sgRNA scaffold",
+        "dCas9Sth1 sgRNA scaffold",
+        "sgRNA scaffold (St1Cas9)",
+        "sgRNA scaffold (Sth1)" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:St1Cas9_sgRNA_scaffold_claim_knockdown,
+        part:St1Cas9_sgRNA_scaffold_claim_pam,
+        part:St1Cas9_sgRNA_scaffold_claim_rickettsia ;
+    cat:host "any" ;
+    cat:slug "St1Cas9_sgRNA_scaffold" ;
+    cat:sourceAccession "GenBank:PP953309" .
+
 part:St3Cas9 a sbol:Component ;
     rdfs:label "St3Cas9" ;
     dcterms:description "RNA-guided DNA-cutting enzyme from Streptococcus thermophilus that needs the PAM NGGNG next to its target. St1Cas9, from another CRISPR locus of the same strain, is a different and smaller protein with a different PAM (NNAGAAW)." ;
@@ -12986,6 +13135,34 @@ part:aph3-IIIa_pAGM4723 a sbol:Component ;
     cat:slug "aph3-IIIa_pAGM4723" ;
     cat:sourceAccession "UniProt:P0A3Y5" .
 
+part:aph3-VIIIa a sbol:Component ;
+    rdfs:label "aph(3')-VIIIa" ;
+    dcterms:description "Paromomycin resistance gene for the green alga Chlamydomonas reinhardtii, used to select transformants. The enzyme, from Streptomyces rimosus, also inactivates kanamycin and neomycin." ;
+    dcterms:references pubmed:11602359 ;
+    dcterms:title "aph(3')-VIIIa" ;
+    sbol:displayId "aph3-VIIIa" ;
+    sbol:hasFeature part:aph3-VIIIa_feature_0,
+        part:aph3-VIIIa_feature_1,
+        part:aph3-VIIIa_feature_2,
+        part:aph3-VIIIa_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:aph3-VIIIa_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q9F9M5> ;
+    skos:altLabel "APHVIII",
+        "ParoR",
+        "aminoglycoside 3'-phosphotransferase type VIII",
+        "aph8",
+        "aphVIII",
+        "paromomycin resistance" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:aph3-VIIIa_claim_selection ;
+    cat:slug "aph3-VIIIa" ;
+    cat:sourceAccession "UniProt:Q9F9M5" .
+
 part:argU_tRNA a sbol:Component ;
     rdfs:label "argU tRNA" ;
     dcterms:description "E. coli arginine tRNA that reads the rare codons AGA and AGG. Extra copies on a plasmid help E. coli express genes that are rich in those codons." ;
@@ -13007,6 +13184,35 @@ part:argU_tRNA a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "argU_tRNA" ;
     cat:sourceAccession "NCBI:AJ277048" .
+
+part:arr-2 a sbol:Component ;
+    rdfs:label "arr-2" ;
+    dcterms:description "Rifampicin resistance gene, used to select bacteria for which few other markers work, such as Rickettsia. The enzyme inactivates rifampicin by attaching ADP-ribose to it." ;
+    dcterms:references pubmed:10103210,
+        pubmed:15128537 ;
+    dcterms:title "arr-2" ;
+    sbol:displayId "arr-2" ;
+    sbol:hasFeature part:arr-2_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:arr-2_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/O87490> ;
+    skos:altLabel "ARR-2",
+        "RifR",
+        "Rparr-2",
+        "arr2",
+        "rifampicin ADP-ribosyltransferase",
+        "rifampin ADP-ribosyltransferase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:arr-2_claim_mechanism,
+        part:arr-2_claim_rickettsia ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "arr-2" ;
+    cat:sourceAccession "UniProt:O87490" .
 
 part:ars1_S_pombe a sbol:Component ;
     rdfs:label "ars1 (S. pombe)" ;
@@ -16004,6 +16210,27 @@ part:mCMV_promoter a sbol:Component ;
     cat:slug "mCMV_promoter" ;
     cat:sourceAccession "NCBI:L06816" .
 
+part:mCardinal a sbol:Component ;
+    rdfs:label "mCardinal" ;
+    dcterms:description "Monomeric far-red fluorescent protein, excited at 604 nm and emitting at 659 nm. Common red lasers near 635 nm excite it well, which suits imaging in living animals and next to orange-red proteins." ;
+    dcterms:references pubmed:24633408 ;
+    dcterms:title "mCardinal" ;
+    sbol:displayId "mCardinal" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:mCardinal_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AHL19967.1> ;
+    skos:altLabel "mCardinal far-red fluorescent protein" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:mCardinal_claim_hela,
+        part:mCardinal_claim_spectrum ;
+    cat:host "any" ;
+    cat:slug "mCardinal" ;
+    cat:sourceAccession "NCBI:AHL19967.1" .
+
 part:mCerulean a sbol:Component ;
     rdfs:label "mCerulean" ;
     dcterms:description "Monomeric form of Cerulean, a cyan fluorescent protein brighter than ECFP. It serves as the donor in FRET pairs with a yellow fluorescent protein. It is excited at 433 nm and emits at 475 nm." ;
@@ -17294,6 +17521,36 @@ part:ori2 a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "ori2" ;
     cat:sourceAccession "GenBank:AP001918" .
+
+part:oriC_E_coli a sbol:Component ;
+    rdfs:label "oriC (E. coli)" ;
+    dcterms:description "Origin of replication of the E. coli chromosome, in the smallest form that still replicates a plasmid. Plasmids with a longer piece of the origin have also been copied without cells, by purified replication proteins." ;
+    dcterms:references pubmed:29036468,
+        pubmed:2995681,
+        pubmed:6991883,
+        pubmed:7667087 ;
+    dcterms:title "oriC (E. coli)" ;
+    sbol:displayId "oriC_E_coli" ;
+    sbol:hasFeature part:oriC_E_coli_feature_0,
+        part:oriC_E_coli_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:oriC_E_coli_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M10566> ;
+    skos:altLabel "E. coli oriC",
+        "chromosomal origin of replication (E. coli)",
+        "minimal oriC",
+        "oriC" ;
+    cat:category "origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:oriC_E_coli_claim_minimal_origin,
+        part:oriC_E_coli_claim_r4,
+        part:oriC_E_coli_claim_rcr ;
+    cat:host "e_coli" ;
+    cat:slug "oriC_E_coli" ;
+    cat:sourceAccession "GenBank:M10566" .
 
 part:oriP a sbol:Component ;
     rdfs:label "oriP" ;
@@ -28714,9 +28971,98 @@ part:EMCV_IRES_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:ERT2_sequence a sbol:Sequence ;
-    sbol:displayId "ERT2_sequence" ;
-    sbol:elements "AGDMRAANLWPSPLMIKRSKKNSLALSLTADQMVSALLDAEPPILYSEYDPTRPFSEASMMGLLTNLADRELVHMINWAKRVPGFVDLTLHDQVHLLECAWLEILMIGLVWRSMEHPVKLLFAPNLLLDRNQGKCVEGMVEIFDMLLATSSRFRMMNLQGEEFVCLKSIILLNSGVYTFLSSTLKSLEEKDHIHRVLDKITDTLIHLMAKAGLTLQQQHQRLAQLLLILSHIRHMSNKGMEHLYSMKCKNVVPLYDLLLEAADAHRLHAPTSRGGASVEETDQSHLATAGSTSSHSLQKYYITGEAEGFPAT" ;
+part:ERT2_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "G400V" ;
+    sbol:displayId "ERT2_feature_0" ;
+    sbol:hasLocation part:ERT2_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:ERT2_feature_0_range a sbol:Range ;
+    sbol:end 118 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ERT2_sequence ;
+    sbol:start 118 .
+
+part:ERT2_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "M543A" ;
+    sbol:displayId "ERT2_feature_1" ;
+    sbol:hasLocation part:ERT2_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:ERT2_feature_1_range a sbol:Range ;
+    sbol:end 261 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ERT2_sequence ;
+    sbol:start 261 .
+
+part:ERT2_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "L544A" ;
+    sbol:displayId "ERT2_feature_2" ;
+    sbol:hasLocation part:ERT2_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:ERT2_feature_2_range a sbol:Range ;
+    sbol:end 262 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ERT2_sequence ;
+    sbol:start 262 .
+
+part:ERalpha_LBD_G400V_claim_estradiol_switch a cat:FunctionalClaim ;
+    rdfs:label "In the plant activator XVE, which contains this domain, activity is controlled by estrogens such as estradiol." ;
+    dcterms:references pubmed:11069700 ;
+    prov:wasDerivedFrom pubmed:11069700 ;
+    prov:wasGeneratedBy part:ERalpha_LBD_G400V_claim_estradiol_switch_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "inducer" ;
+    cat:claimValue "{\"fusion\": \"LexA-VP16-ER (XVE)\", \"inducer\": \"17beta-estradiol\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:inducer "17beta-estradiol" ;
+    cat:sourceQuote "The transactivating activity of the chimeric XVE factor, whose expression was controlled by the strong constitutive promoter G10-90, was strictly regulated by estrogens." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:ERalpha_LBD_G400V_claim_estradiol_switch_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ERalpha_LBD_G400V_claim_lower_affinity a cat:FunctionalClaim ;
+    rdfs:label "G400V destabilizes the hormone-binding domain and lowers its apparent affinity for estradiol at 25 °C, but not at 4 °C." ;
+    dcterms:references pubmed:2792078 ;
+    prov:wasDerivedFrom pubmed:2792078 ;
+    prov:wasGeneratedBy part:ERalpha_LBD_G400V_claim_lower_affinity_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"change\": \"G400V\", \"temperature_c\": 25}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "This mutation in the hormone binding domain of the cloned hER destabilizes its structure and decreases its apparent affinity for oestradiol at 25 degrees C, but not at 4 degrees C, when compared with the wild-type hER with a Gly-400." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:ERalpha_LBD_G400V_claim_lower_affinity_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ERalpha_LBD_G400V_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "G400V" ;
+    sbol:displayId "ERalpha_LBD_G400V_feature_0" ;
+    sbol:hasLocation part:ERalpha_LBD_G400V_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:ERalpha_LBD_G400V_feature_0_range a sbol:Range ;
+    sbol:end 118 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ERalpha_LBD_G400V_sequence ;
+    sbol:start 118 .
+
+part:ERalpha_LBD_sequence a sbol:Sequence ;
+    sbol:displayId "ERalpha_LBD_sequence" ;
+    sbol:elements "AGDMRAANLWPSPLMIKRSKKNSLALSLTADQMVSALLDAEPPILYSEYDPTRPFSEASMMGLLTNLADRELVHMINWAKRVPGFVDLTLHDQVHLLECAWLEILMIGLVWRSMEHPGKLLFAPNLLLDRNQGKCVEGMVEIFDMLLATSSRFRMMNLQGEEFVCLKSIILLNSGVYTFLSSTLKSLEEKDHIHRVLDKITDTLIHLMAKAGLTLQQQHQRLAQLLLILSHIRHMSNKGMEHLYSMKCKNVVPLYDLLLEMLDAHRLHAPTSRGGASVEETDQSHLATAGSTSSHSLQKYYITGEAEGFPAT" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -33535,6 +33881,52 @@ part:HA_signal_peptide_sequence a sbol:Sequence ;
 part:HBA2_pause_site_sequence a sbol:Sequence ;
     sbol:displayId "HBA2_pause_site_sequence" ;
     sbol:elements "AACATACGCTCTCCATCAAAACAAAACGAAACAAAACAAACTAGCAAAATAGGCTGTCCCCAGTGCAAGTGCAGGTGCCAGAACATTTCTCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:HDV_ribozyme_genomic_claim_minimal_length a cat:FunctionalClaim ;
+    rdfs:label "Self-cleavage of the genomic RNA needs fewer than 85 nucleotides and a divalent cation." ;
+    dcterms:references pubmed:2011192 ;
+    prov:wasDerivedFrom pubmed:2011192 ;
+    prov:wasGeneratedBy part:HDV_ribozyme_genomic_claim_minimal_length_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"cofactor\": \"divalent cation\", \"max_length_nt\": 84}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Self-cleavage requires only a divalent cation and is mediated at the genomic site by a sequence of less than 85 nucleotides." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" .
+
+part:HDV_ribozyme_genomic_claim_minimal_length_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:HDV_ribozyme_genomic_claim_virus_rescue a cat:FunctionalClaim ;
+    rdfs:label "Placed behind an influenza virus RNA made by human RNA polymerase I, the genomic HDV ribozyme gives that RNA its correct 3' end." ;
+    dcterms:references pubmed:10516084 ;
+    prov:wasDerivedFrom pubmed:10516084 ;
+    prov:wasGeneratedBy part:HDV_ribozyme_genomic_claim_virus_rescue_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"promoter\": \"human RNA polymerase I\", \"use\": \"influenza A virus rescue\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The sequence of the hepatitis delta virus genomic ribozyme was positioned downstream of the vRNA-coding region in order to ensure that RNA processing gave the correct 3′ end of the vRNA." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" .
+
+part:HDV_ribozyme_genomic_claim_virus_rescue_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:HDV_ribozyme_genomic_sequence a sbol:Sequence ;
+    sbol:displayId "HDV_ribozyme_genomic_sequence" ;
+    sbol:elements "GGCCGGCATGGTCCCAGCCTCCTCGCTGGCGCCGGCTGGGCAACATTCCGAGGGGACCGTCCCCTCGGTAATGGCGAATGGGAC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -41473,6 +41865,58 @@ part:PP7_stem_loop_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:PSAD_promoter_claim_high_expression a cat:FunctionalClaim ;
+    rdfs:label "The PSAD flanking regions, promoter and terminator together, allow high expression of endogenous and foreign genes in Chlamydomonas." ;
+    dcterms:references pubmed:11523806 ;
+    prov:wasDerivedFrom pubmed:11523806 ;
+    prov:wasGeneratedBy part:PSAD_promoter_claim_high_expression_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Chlamydomonas reinhardtii\", \"with_part\": \"PSAD terminator\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We used this genomic fragment to construct a vector that allows for high-level expression of endogenous and exogenous genes, as well as cDNAs that could not be expressed from existing vectors." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:PSAD_promoter_claim_high_expression_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:PSAD_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "PSAD_promoter_sequence" ;
+    sbol:elements "ACCAATCGTCACACGAGCCCTCGTCAGAAACACGTCTCCGCCACGCTCTCCCTCTCACGGCCGACCCCGCAGCCCTTTTGCCCTTTCCTAGGCCACCGACAGGACCCAGGCGCTCTCAGCATGCCTCAACAACCCGTACTCGTGCCAGCGGTGCCCTTGTGCTGGTGATCGCTTGGAAGCGCATGCGAAGACGAAGGGGCGGAGCAGGCGGCCTGGCTGTTCGAAGGGCTCGCCGCCAGTTCGGGTGCCTTTCTCCACGCGCGCCTCCACACCTACCGATGCGTGAAGGCAGGCAAATGCTCATGTTTGCCCGAACTCGGAGTCCTTAAAAAGCCGCTTCTTGTCGTCGTTCCGAGACATGTTAGCAGATCGCAGTGCCACCTTTCCTGACGCGCTCGGCCCCATATTCGGACGCAATTGTCATTTGTAGCACAATTGGAGCAAATCTGGCGAGGCAGTAGGCTTTTAAGTTGCAAGGCGAGAGAGCAAAGTGGGACGCGGCGTGATTATTGGTATTTACGCGACGGCCCGGCGCGTTAGCGGCCCTTCCCCCAGGCCAGGGACGATTATGTATCAATATTGTTGCGTTCGGGCACTCGTGCGAGGGCTCCTGCGGGCTGGGGAGGGGGATCTGGGAATTGGAGGTACGACCGAGATGGCTTGCTCGGGGGGAGGTTTCCTCGCCGAGCAAGCCAGGGTTAGGTGTTGCGCTCTTGACTCGTTGTGCATTCTAGGACCCCACTGCTACTCACAACAAGCC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PSAD_terminator_claim_high_expression a cat:FunctionalClaim ;
+    rdfs:label "The PSAD flanking regions, promoter and terminator together, allow high expression of endogenous and foreign genes in Chlamydomonas." ;
+    dcterms:references pubmed:11523806 ;
+    prov:wasDerivedFrom pubmed:11523806 ;
+    prov:wasGeneratedBy part:PSAD_terminator_claim_high_expression_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Chlamydomonas reinhardtii\", \"with_part\": \"PSAD promoter\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We used this genomic fragment to construct a vector that allows for high-level expression of endogenous and exogenous genes, as well as cDNAs that could not be expressed from existing vectors." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:PSAD_terminator_claim_high_expression_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:PSAD_terminator_sequence a sbol:Sequence ;
+    sbol:displayId "PSAD_terminator_sequence" ;
+    sbol:elements "TGGCAGCAGCTGGACCGCCTGTACCATGGAGAAGAGCTTTACTTGCCGGGATGGCCGATTTCGCTGATTGATACGGGATCGGAGCTCGGAGGCTTTCGCGCTAGGGGCTAGGCGAAGGGCAGTGGTGACCAGGGTCGGTGTGGGGTCGGCCCACGGTCAATTAGCCACAGGAGGATCAGGGGGAGGTAGGCACGTCGACTTGGTTTGCGACCCCGCAGTTTTGGCGGACGTGCTGTTGTAGATGTTAGCGTGTGCGTGAGCCAGTGGCCAACGTGCCACACCCATTGAGAAGACCAACCAACTTACTGGCAATATCTGCCAATGCCATACTGCATGTAATGGCCAGGCCATGTGAGAGTTTGCCGTGCCTGCGCGCGCCCCGGGGGCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:PSV40_T270_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:6273820 ;
     dcterms:title "72 bp repeat" ;
@@ -48621,6 +49065,72 @@ part:St1Cas9_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:St1Cas9_sgRNA_scaffold_claim_knockdown a cat:FunctionalClaim ;
+    rdfs:label "dCas9Sth1 with its guide RNA typically lowers gene expression 20- to 100-fold in mycobacteria." ;
+    dcterms:references pubmed:28165460 ;
+    prov:wasDerivedFrom pubmed:28165460 ;
+    prov:wasGeneratedBy part:St1Cas9_sgRNA_scaffold_claim_knockdown_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"fold\": \"20-100\", \"host\": \"mycobacteria\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The most efficacious of these proteins, the CRISPR1 Cas9 from Streptococcus thermophilus (dCas9Sth1), typically achieves 20- to 100-fold knockdown of endogenous gene expression with minimal proteotoxicity." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:St1Cas9_sgRNA_scaffold_claim_knockdown_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:St1Cas9_sgRNA_scaffold_claim_pam a cat:FunctionalClaim ;
+    rdfs:label "The consensus PAM of St1Cas9 is NNAGAAW; dCas9Sth1 also works with some other PAMs in mycobacteria." ;
+    dcterms:references pubmed:28165460 ;
+    prov:wasDerivedFrom pubmed:28165460 ;
+    prov:wasGeneratedBy part:St1Cas9_sgRNA_scaffold_claim_pam_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"pam\": \"NNAGAAW\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The published Cas9Sth1 PAM consensus sequence (NNAGAAW) allows limited targeting opportunities in GC-rich mycobacterial genomes" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:St1Cas9_sgRNA_scaffold_claim_pam_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:St1Cas9_sgRNA_scaffold_claim_rickettsia a cat:FunctionalClaim ;
+    rdfs:label "In Rickettsia rickettsii a plasmid with dCas9Sth1 and this guide RNA scaffold lowered rapL transcript by 83%, without adding the inducer." ;
+    dcterms:references pubmed:39347571 ;
+    prov:wasDerivedFrom pubmed:39347571 ;
+    prov:wasGeneratedBy part:St1Cas9_sgRNA_scaffold_claim_rickettsia_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Rickettsia rickettsii\", \"percent_reduction\": 83, \"target\": \"rapL\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Expression of rapL by SS L pRAMci-RAPL (carrying a CRISPRi plasmid targeting rapL ) was reduced by 83% in the absence of induction by aTc" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:St1Cas9_sgRNA_scaffold_claim_rickettsia_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:St1Cas9_sgRNA_scaffold_sequence a sbol:Sequence ;
+    sbol:displayId "St1Cas9_sgRNA_scaffold_sequence" ;
+    sbol:elements "GTTTTTGTACTCGAAAGAAGCTACAAAGATAAGGCTTCATGCCGAAATCAACACCCTGTCATTTTATGGCAGGGTGTTTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:St3Cas9_feature_0 a sbol:SequenceFeature ;
     dcterms:title "HNH Cas9-type" ;
     sbol:displayId "St3Cas9_feature_0" ;
@@ -53724,6 +54234,74 @@ part:aph3-IIIa_pAGM4723_feature_1_range a sbol:Range ;
     sbol:sequence part:aph3-IIIa_pAGM4723_sequence ;
     sbol:start 190 .
 
+part:aph3-VIIIa_claim_selection a cat:FunctionalClaim ;
+    rdfs:label "Chlamydomonas reinhardtii transformed with the gene inactivates paromomycin, kanamycin and neomycin, to which wild-type cells are sensitive." ;
+    dcterms:references pubmed:11602359 ;
+    prov:wasDerivedFrom pubmed:11602359 ;
+    prov:wasGeneratedBy part:aph3-VIIIa_claim_selection_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "selection_marker" ;
+    cat:claimValue "{\"antibiotics\": [\"paromomycin\", \"kanamycin\", \"neomycin\"], \"host\": \"Chlamydomonas reinhardtii\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "C. reinhardtii transformants were capable of inactivating the antibiotics paromomycin, kanamycin, and neomycin, to which wild-type cells are sensitive." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:aph3-VIIIa_claim_selection_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:aph3-VIIIa_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Aminoglycoside phosphotransferase" ;
+    sbol:displayId "aph3-VIIIa_feature_0" ;
+    sbol:hasLocation part:aph3-VIIIa_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:aph3-VIIIa_feature_0_range a sbol:Range ;
+    sbol:end 250 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:aph3-VIIIa_sequence ;
+    sbol:start 19 .
+
+part:aph3-VIIIa_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Active site: Proton acceptor (D184)" ;
+    sbol:displayId "aph3-VIIIa_feature_1" ;
+    sbol:hasLocation part:aph3-VIIIa_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:aph3-VIIIa_feature_1_range a sbol:Range ;
+    sbol:end 184 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:aph3-VIIIa_sequence ;
+    sbol:start 184 .
+
+part:aph3-VIIIa_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (N189)" ;
+    sbol:displayId "aph3-VIIIa_feature_2" ;
+    sbol:hasLocation part:aph3-VIIIa_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:aph3-VIIIa_feature_2_range a sbol:Range ;
+    sbol:end 189 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:aph3-VIIIa_sequence ;
+    sbol:start 189 .
+
+part:aph3-VIIIa_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (D204)" ;
+    sbol:displayId "aph3-VIIIa_feature_3" ;
+    sbol:hasLocation part:aph3-VIIIa_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:aph3-VIIIa_feature_3_range a sbol:Range ;
+    sbol:end 204 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:aph3-VIIIa_sequence ;
+    sbol:start 204 .
+
 part:araC_feature_0 a sbol:SequenceFeature ;
     dcterms:title "HTH araC/xylS-type" ;
     sbol:displayId "araC_feature_0" ;
@@ -53939,6 +54517,58 @@ part:argU_tRNA_sequence a sbol:Sequence ;
     sbol:elements "GCGCCCTTAGCTCAGTTGGATAGAGCAACGACCTTCTAAGTCGTGGGCCGCAGGTTCGAATCCTGCAGGGCGCGCCA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:arr-2_claim_mechanism a cat:FunctionalClaim ;
+    rdfs:label "The enzyme ADP-ribosylates rifampicin, which destroys its antibacterial activity." ;
+    dcterms:references pubmed:15128537 ;
+    prov:wasDerivedFrom pubmed:15128537 ;
+    prov:wasGeneratedBy part:arr-2_claim_mechanism_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"drug\": \"rifampicin\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The arr-2 gene codes for an enzyme that ADP-ribosylates rifampin, thereby destroying its antibacterial activity." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:arr-2_claim_mechanism_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:arr-2_claim_rickettsia a cat:FunctionalClaim ;
+    rdfs:label "A copy with adapted codons was used to select Rickettsia prowazekii transformants with rifampicin." ;
+    dcterms:references pubmed:15128537 ;
+    prov:wasDerivedFrom pubmed:15128537 ;
+    prov:wasGeneratedBy part:arr-2_claim_rickettsia_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "selection_marker" ;
+    cat:claimValue "{\"antibiotic\": \"rifampicin\", \"host\": \"Rickettsia prowazekii\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Following selection with rifampin, rickettsiae with transposon insertions in the genome were identified by PCR and Southern blotting" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:arr-2_claim_rickettsia_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:arr-2_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Rifampin ADP-ribosyltransferase" ;
+    sbol:displayId "arr-2_feature_0" ;
+    sbol:hasLocation part:arr-2_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:arr-2_feature_0_range a sbol:Range ;
+    sbol:end 122 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:arr-2_sequence ;
+    sbol:start 20 .
 
 part:ars1_S_pombe_sequence a sbol:Sequence ;
     sbol:displayId "ars1_S_pombe_sequence" ;
@@ -59778,6 +60408,52 @@ part:mCMV_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:mCardinal_claim_hela a cat:FunctionalClaim ;
+    rdfs:label "In HeLa cells mCardinal was about 50% brighter than the original mNeptune." ;
+    dcterms:references pubmed:24633408 ;
+    prov:wasDerivedFrom pubmed:24633408 ;
+    prov:wasGeneratedBy part:mCardinal_claim_hela_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "expression_yield" ;
+    cat:claimValue "{\"cells\": \"HeLa\", \"percent_brighter\": 50, \"relative_to\": \"mNeptune1\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We observed that mNeptune2 and mCardinal were approximately 20% and 50% brighter, respectively, than mNeptune1 in HeLa cells" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:mCardinal_claim_hela_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:mCardinal_claim_spectrum a cat:FunctionalClaim ;
+    rdfs:label "Excitation 604 nm and emission 659 nm, with the brightness of the original mNeptune." ;
+    dcterms:references pubmed:24633408 ;
+    prov:wasDerivedFrom pubmed:24633408 ;
+    prov:wasGeneratedBy part:mCardinal_claim_spectrum_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "detection" ;
+    cat:claimValue "{\"emission_nm\": 659, \"excitation_nm\": 604}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The second protein is red-shifted in excitation and emission (peak ex/em, 604/659 nm" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:mCardinal_claim_spectrum_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:mCardinal_sequence a sbol:Sequence ;
+    sbol:displayId "mCardinal_sequence" ;
+    sbol:elements "MVSKGEELIKENMHMKLYMEGTVNNHHFKCTTEGEGKPYEGTQTQRIKVVEGGPLPFAFDILATCFMYGSKTFINHTQGIPDFFKQSFPEGFTWERVTTYEDGGVLTVTQDTSLQDGCLIYNVKLRGVNFPSNGPVMQKKTLGWEATTETLYPADGGLEGRCDMALKLVGGGHLHCNLKTTYRSKKPAKNLKMPGVYFVDRRLERIKEADNETYVEQHEVAVARYCDLPSKLGHKLNGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:mCerulean_claim_brightness a cat:FunctionalClaim ;
     rdfs:label "Cerulean, the form without A206K, is 2.5-fold brighter than ECFP." ;
     dcterms:references pubmed:14990965 ;
@@ -61838,6 +62514,92 @@ part:ori2_sequence a sbol:Sequence ;
     sbol:elements "CTTCTTCTGAGGGCAATTTGTCACAGGGTTAAGGGCAATTTGTCACAGACAGGACTGTCATTTGAGGGTGATTTGTCACACTGAAAGGGCAATTTGTCACAACACCTTCTCTAGAACCAGCATGGATAAAGGCCTACAAGGCGCTCTAAAAAAGAAGATCTAAAAACTATAAAAAAAATAATTATAAAAATATCCCCGTGGATAAGTGGATAACCCCAAGGGAAGTTTTTTCAGGCATCGTGTGTAAGCAGAATATATAAGTGCTGTTCCCTGGTGCTTCCTCGCTCACTCGAGGGCTTCGCCCT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:oriC_E_coli_claim_minimal_origin a cat:FunctionalClaim ;
+    rdfs:label "Deletions from both sides place the origin within 232 to 245 base pairs." ;
+    dcterms:references pubmed:6991883 ;
+    prov:wasDerivedFrom pubmed:6991883 ;
+    prov:wasGeneratedBy part:oriC_E_coli_claim_minimal_origin_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{\"max_bp\": 245, \"min_bp\": 232}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Therefore, ori is present within a region of minimum 232 base pairs and maximum 245 base pairs in length." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" .
+
+part:oriC_E_coli_claim_minimal_origin_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:oriC_E_coli_claim_r4 a cat:FunctionalClaim ;
+    rdfs:label "The DnaA box R4, at the right end, is essential when oriC is on a plasmid, though cells live without it in the chromosome." ;
+    dcterms:references pubmed:7667087 ;
+    prov:wasDerivedFrom pubmed:7667087 ;
+    prov:wasGeneratedBy part:oriC_E_coli_claim_r4_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"site\": \"DnaA box R4\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "although R4 is essential for the origin activity of cloned oriC, cells carrying a deletion of R4 in chromosomal oriC are viable" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:oriC_E_coli_claim_r4_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:oriC_E_coli_claim_rcr a cat:FunctionalClaim ;
+    rdfs:label "Circular DNA with oriC can be amplified exponentially in vitro with purified replication enzymes (replication-cycle reaction). The oriC fragments used there, 0.42 and 1 kb, are longer than the minimal origin." ;
+    dcterms:references pubmed:29036468 ;
+    prov:wasDerivedFrom pubmed:29036468 ;
+    prov:wasGeneratedBy part:oriC_E_coli_claim_rcr_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"method\": \"replication-cycle reaction\", \"oric_fragment_kb\": \"0.42 and 1\", \"size_kb\": \"about 10\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "This replication-cycle reaction (RCR) propagates ∼10 kb circular DNA exponentially as intact covalently closed molecules, even from a single DNA molecule, with a doubling time of ∼8 min and extremely high fidelity." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:oriC_E_coli_claim_rcr_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:oriC_E_coli_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2995681 ;
+    dcterms:title "DnaA site a" ;
+    sbol:displayId "oriC_E_coli_feature_0" ;
+    sbol:hasLocation part:oriC_E_coli_feature_0_range ;
+    sbol:role so:0000410 .
+
+part:oriC_E_coli_feature_0_range a sbol:Range ;
+    sbol:end 70 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:oriC_E_coli_sequence ;
+    sbol:start 55 .
+
+part:oriC_E_coli_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2995681 ;
+    dcterms:title "DnaA site b" ;
+    sbol:displayId "oriC_E_coli_feature_1" ;
+    sbol:hasLocation part:oriC_E_coli_feature_1_range ;
+    sbol:role so:0000410 .
+
+part:oriC_E_coli_feature_1_range a sbol:Range ;
+    sbol:end 176 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:oriC_E_coli_sequence ;
+    sbol:start 161 .
 
 part:oriP_claim_cis a cat:FunctionalClaim ;
     rdfs:label "oriP acts in cis to let linked DNA replicate as a plasmid in cells that contain EBV DNA; the EBNA-1 gene supplies the trans-acting function." ;
@@ -68755,6 +69517,12 @@ part:E-tag a sbol:Component ;
     cat:host "any" ;
     cat:slug "E-tag" .
 
+part:ERalpha_LBD_G400V_sequence a sbol:Sequence ;
+    sbol:displayId "ERalpha_LBD_G400V_sequence" ;
+    sbol:elements "AGDMRAANLWPSPLMIKRSKKNSLALSLTADQMVSALLDAEPPILYSEYDPTRPFSEASMMGLLTNLADRELVHMINWAKRVPGFVDLTLHDQVHLLECAWLEILMIGLVWRSMEHPVKLLFAPNLLLDRNQGKCVEGMVEIFDMLLATSSRFRMMNLQGEEFVCLKSIILLNSGVYTFLSSTLKSLEEKDHIHRVLDKITDTLIHLMAKAGLTLQQQHQRLAQLLLILSHIRHMSNKGMEHLYSMKCKNVVPLYDLLLEMLDAHRLHAPTSRGGASVEETDQSHLATAGSTSSHSLQKYYITGEAEGFPAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:FLAG a sbol:Component ;
     rdfs:label "FLAG" ;
     dcterms:description "Short tag for detecting and purifying a protein with anti-FLAG antibodies such as M2. You can elute the protein gently with free FLAG peptide. Enterokinase can cut the tag off when it is at the front of the protein." ;
@@ -69705,6 +70473,12 @@ part:araO2_sub_araC a sbol:SubComponent ;
     sbol:displayId "araO2_sub_araC" ;
     sbol:instanceOf part:araC .
 
+part:arr-2_sequence a sbol:Sequence ;
+    sbol:displayId "arr-2_sequence" ;
+    sbol:elements "MVKDWIPISHDNYKQVQGPFYHGTKANLAIGDLLTTGFISHFEDGRILKHIYFSALMEPAVWGAELAMSLSGLEGRGYIYIVEPTGPFEDDPNLTNKKFPGNPTQSYRTCEPLRIVGVVEDWEGHPVELIRGMLDSLEDLKRRGLHVIED" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:bGH_polyA_sequence a sbol:Sequence ;
     sbol:displayId "bGH_polyA_sequence" ;
     sbol:elements "CTGTGCCTTCTAGTTGCCAGCCATCTGTTGTTTGCCCCTCCCCCGTGCCTTCCTTGACCCTGGAAGGTGCCACTCCCACTGTCCTTTCCTAATAAAATGAGGAAATTGCATCGCATTGTCTGAGTAGGTGTCATTCTATTCTGGGGGGTGGGGTGGGGCAGGACAGCAAGGGGGAGGATTGGGAAGACAATAGCAGGCATGCTGGGGATGCGGTGGGCTCTATGG" ;
@@ -70522,6 +71296,12 @@ part:nmt81_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:oriC_E_coli_sequence a sbol:Sequence ;
+    sbol:displayId "oriC_E_coli_sequence" ;
+    sbol:elements "GATCTATTTATTTAGAGATCTGTTCTATTGTGATCTCTTATTAGGATCGCACTGCCCTGTGGATAACAAGGATCCGGCTTTTAAGATCAACAACCTGGAAAGGATCATTAACTGTGAATGATCGGTGATCCTGGACCGTATAAGCTGGGATCAGAATGAGGGGTTATACACAACTCAAAAACTGAACAACAGTTGTTCTTTGGATAACTACCGGTTGATCCAAGCTTCCTGACAGAGTTATCCAC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:oriP_sequence a sbol:Sequence ;
     sbol:displayId "oriP_sequence" ;
     sbol:elements "CAGGAAAAGGACAAGCAGCGAAAATTCACGCCCCCTTGGGAGGTGGCGGCATATGCAAAGGATAGCACTCCCACTCTACTACTGGGTATCATATGCTGACTGTATATGCATGAGGATAGCATATGCTACCCGGATACAGATTAGGATAGCATATACTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCCTATGCTACCCAGATATAAATTAGGATAGCATATACTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCCTATGCTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCATATGCTATCCAGATATTTGGGTAGTATATGCTACCCAGATATAAATTAGGATAGCATATACTACCCTAATCTCTATTAGGATAGCATATGCTACCCGGATACAGATTAGGATAGCATATACTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCCTATGCTACCCAGATATAAATTAGGATAGCATATACTACCCAGATATAGATTAGGATAGCATATGCTACCCAGATATAGATTAGGATAGCCTATGCTACCCAGATATAGATTAGGATAGCATATGCTATCCAGATATTTGGGTAGTATATGCTACCCATGGCAACATTAGCCCACCGTGCTCTCAGCGACCTCGTGAATATGAGGACCAACAACCCTGTGCTTGGCGCTCAGGCGCAAGTGTGTGTAATTTGTCCTCCAGATCGCAGCAATCGCGCCCCTATCTTGGCCCGCCCACCTACTTATGCAGGTATTCCCCGGGGTGCCATTAGTGGTTTTGTGGGCAAGTGGTTTGACCGCAGTGGTTAGCGGGGTTACAATCAGCCAAGTTATTACACCCTTATTTTACAGTCCAAAACCGCAGGGCGGCGTGTGGGGGCTGACGCGTGCCCCCACTCCACAATTTCAAAAAAAAGAGTGGCCACTTGTCTTTGTTTATGGGCCCCATTGGCGTGGAGCCCCGTTTAATTTTCGGGGGTGTTAGAGACAACCAGTGGAGTCCGCTGCTGTCGGCGTCCACTCTCTTTCCCCTTGTTACAAATAGAGTGTAACAACATGGTTCACCTGTCTTGGTCCCTGCCTGGGACACATCTTAATAACCCCAGTATCATATTGCACTAGGATTATGTGTTGCCCATAGCCATAAATTCGTGTGAGATGGACATCCAGTCTTTACGGCTTGTCCCCACCCCATGGATTTCTATTGTTAAAGATATTCAGAATGTTTCATTCCTACACTAGTATTTATTGCCCAAGGGGTTTGTGAGGGTTATATTGGTGTCATAGCACAATGCCACCACTGAACCCCCCGTCCAAATTTTATTCTGGGGGCGTCACCTGAAACCTTGTTTTCGAGCACCTCACATACACCTTACTGTTCACAACTCAGCAGTTATTCTATTAGCTAAACGAAGGAGAATGAAGAAGCAGGCGAAGATTCAGGAGAGTTCACTGCCCGCTCCTTGATCTTCAGCCACTGCCCTTGTGACTAAAATGGTTCACTACCCTCGTGGAATCCTGACCCCATGTAAATAAAACCGTGACAGCTCATGGGGTGGGAGATATCGCTGTTCCTTAGGACCCTTTTACTAACCCTAATTCGATAGCATATGCTTCCCGTTGGGTAACATATGCTATTGAATTAGGGTTAGTCTGGATAGTATATACTACTACCCGGGAAGCATATGCTACCCGTT" ;
@@ -70697,6 +71477,12 @@ part:EFS_sequence a sbol:Sequence ;
     sbol:displayId "EFS_sequence" ;
     sbol:elements "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGAACCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:ERT2_sequence a sbol:Sequence ;
+    sbol:displayId "ERT2_sequence" ;
+    sbol:elements "AGDMRAANLWPSPLMIKRSKKNSLALSLTADQMVSALLDAEPPILYSEYDPTRPFSEASMMGLLTNLADRELVHMINWAKRVPGFVDLTLHDQVHLLECAWLEILMIGLVWRSMEHPVKLLFAPNLLLDRNQGKCVEGMVEIFDMLLATSSRFRMMNLQGEEFVCLKSIILLNSGVYTFLSSTLKSLEEKDHIHRVLDKITDTLIHLMAKAGLTLQQQHQRLAQLLLILSHIRHMSNKGMEHLYSMKCKNVVPLYDLLLEAADAHRLHAPTSRGGASVEETDQSHLATAGSTSSHSLQKYYITGEAEGFPAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:FKBP12_sequence a sbol:Sequence ;
@@ -71125,6 +71911,12 @@ part:T7lac_sequence a sbol:Sequence ;
     sbol:displayId "T7lac_sequence" ;
     sbol:elements "GATCTCGATCCCGCGAAATTAATACGACTCACTATAGGGGAATTGTGAGCGGATAACAATTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:aph3-VIIIa_sequence a sbol:Sequence ;
+    sbol:displayId "aph3-VIIIa_sequence" ;
+    sbol:elements "MDDALRALRGRYPGCEWVVVEDGASGAGVYRLRGGGRELFVKVAALGAGVGLLGEAERLVWLAEVGIPVPRVVEGGGDERVAWLVTEAVPGRPASARWPREQRLDVAVALAGLARSLHALDWERCPFDRSLAVTVPQAARAVAEGSVDLEDLDEERKGWSGERLLAELERTRPADEDLAVCHGDLCPDNVLLDPRTCEVTGLIDVGRVGRADRHSDLALVLRELAHEEDPWFGPECSAAFLREYGRGWDGAVSEEKLAFYRLLDEFF" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:bar_sequence a sbol:Sequence ;

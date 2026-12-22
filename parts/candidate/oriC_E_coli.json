@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "slug": "oriC_E_coli",
+  "locus": "oriC_E_coli",
+  "id": "oriC_E_coli",
+  "description": "Origin of replication of the E. coli chromosome, in the smallest form that still replicates a plasmid. Plasmids with a longer piece of the origin have also been copied without cells, by purified replication proteins.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GATCTATTTATTTAGAGATCTGTTCTATTGTGATCTCTTATTAGGATCGCACTGCCCTGTGGATAACAAGGATCCGGCTTTTAAGATCAACAACCTGGAAAGGATCATTAACTGTGAATGATCGGTGATCCTGGACCGTATAAGCTGGGATCAGAATGAGGGGTTATACACAACTCAAAAACTGAACAACAGTTGTTCTTTGGATAACTACCGGTTGATCCAAGCTTCCTGACAGAGTTATCCAC",
+  "references": [
+    {
+      "authors": "Oka A, Sugimoto K, Takanami M, Hirota Y",
+      "title": "Replication origin of the Escherichia coli K-12 chromosome: the size and structure of the minimum DNA segment carrying the information for autonomous replication.",
+      "journal": "Mol Gen Genet. 1980;178(1):9-20",
+      "pubmed_id": "6991883",
+      "comment": "doi:10.1007/BF00267207"
+    },
+    {
+      "authors": "Matsui M, Oka A, Takanami M, Yasuda S, Hirota Y",
+      "title": "Sites of dnaA protein-binding in the replication origin of the Escherichia coli K-12 chromosome.",
+      "journal": "J Mol Biol. 1985;184(3):529-33",
+      "pubmed_id": "2995681",
+      "comment": "doi:10.1016/0022-2836(85)90299-2"
+    },
+    {
+      "authors": "Su'etsugu M, Takada H, Katayama T, Tsujimoto H",
+      "title": "Exponential propagation of large circular DNA by reconstitution of a chromosome-replication cycle.",
+      "journal": "Nucleic Acids Res. 2017;45(20):11525-11534",
+      "pubmed_id": "29036468",
+      "comment": "doi:10.1093/nar/gkx822"
+    },
+    {
+      "authors": "Bates DB, Asai T, Cao Y, Chambers MW, Cadwell GW, Boye E, Kogoma T",
+      "title": "The DnaA box R4 in the minimal oriC is dispensable for initiation of Escherichia coli chromosome replication.",
+      "journal": "Nucleic Acids Res. 1995;23(16):3119-25",
+      "pubmed_id": "7667087",
+      "comment": "doi:10.1093/nar/23.16.3119"
+    }
+  ],
+  "features": [
+    {
+      "type": "rep_origin",
+      "start": 0,
+      "end": 245,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "oriC (E. coli)"
+        ],
+        "synonym": [
+          "oriC",
+          "E. coli oriC",
+          "minimal oriC",
+          "chromosomal origin of replication (E. coli)"
+        ],
+        "note": [
+          "The 245 bp upper limit of the minimal origin found by deletion from both sides. A third strong DnaA site (box R4) lies at the right end and runs a few bases past it."
+        ],
+        "db_xref": [
+          "SO:0000296",
+          "GenBank:M10566"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 54,
+      "end": 70,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "DnaA site a"
+        ],
+        "parent": [
+          "oriC (E. coli)"
+        ],
+        "db_xref": [
+          "SO:0000410"
+        ],
+        "note": [
+          "DnaA protein binding site mapped by DNase I footprinting."
+        ],
+        "citation": [
+          "[2]"
+        ],
+        "evidence": [
+          "experimental"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 160,
+      "end": 176,
+      "strand": -1,
+      "qualifiers": {
+        "label": [
+          "DnaA site b"
+        ],
+        "parent": [
+          "oriC (E. coli)"
+        ],
+        "db_xref": [
+          "SO:0000410"
+        ],
+        "note": [
+          "DnaA protein binding site mapped by DNase I footprinting."
+        ],
+        "citation": [
+          "[2]"
+        ],
+        "evidence": [
+          "experimental"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank M10566 (E. coli K-12 replication origin, Oka et al. 1980), bases 23..267, 245 bp; the same span is annotated as the minimal extent for oriC function in GenBank X02820 (69..313)."
+  },
+  "functional_claims": [
+    {
+      "id": "minimal_origin",
+      "type": "sequence_feature",
+      "label": "Deletions from both sides place the origin within 232 to 245 base pairs.",
+      "value": {
+        "min_bp": 232,
+        "max_bp": 245
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6991883",
+        "doi": "10.1007/BF00267207",
+        "quote": "Therefore, ori is present within a region of minimum 232 base pairs and maximum 245 base pairs in length.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "medium"
+    },
+    {
+      "id": "r4",
+      "type": "caveat",
+      "label": "The DnaA box R4, at the right end, is essential when oriC is on a plasmid, though cells live without it in the chromosome.",
+      "value": {
+        "site": "DnaA box R4"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "7667087",
+        "doi": "10.1093/nar/23.16.3119",
+        "quote": "although R4 is essential for the origin activity of cloned oriC, cells carrying a deletion of R4 in chromosomal oriC are viable",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high"
+    },
+    {
+      "id": "rcr",
+      "type": "application",
+      "label": "Circular DNA with oriC can be amplified exponentially in vitro with purified replication enzymes (replication-cycle reaction). The oriC fragments used there, 0.42 and 1 kb, are longer than the minimal origin.",
+      "value": {
+        "method": "replication-cycle reaction",
+        "size_kb": "about 10",
+        "oric_fragment_kb": "0.42 and 1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29036468",
+        "doi": "10.1093/nar/gkx822",
+        "quote": "This replication-cycle reaction (RCR) propagates ∼10 kb circular DNA exponentially as intact covalently closed molecules, even from a single DNA molecule, with a doubling time of ∼8 min and extremely high fidelity.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high"
+    }
+  ]
+}
