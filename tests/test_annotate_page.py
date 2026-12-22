@@ -716,3 +716,22 @@ def test_a_t7_expression_vector_says_which_strain_it_needs(page):
     assert i["profile"]["kind"] == ["A T7 expression vector."]
     f = next(f for f in i["findings"] if f["kind"] == "need")
     assert "BL21(DE3)" in f["text"] and f["minor"]
+
+
+@engine
+def test_a_baculovirus_donor_is_called_that(page):
+    seq = _part("pUC_ori") + _part("Tn7R") + _filler(200, 111) + _part("polyhedrin_promoter") + _filler(300, 112) + _part("Tn7L") + _filler(200, 113)
+    kind = _annotate(page, seq)["insights"]["profile"]["kind"]
+    assert len(kind) == 1 and kind[0].startswith("A baculovirus donor plasmid")
+
+
+@engine
+@pytest.mark.parametrize("gene, told", [("EGFP", True), ("HygR", False)])
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_mammalian_expression_plasmid_is_called_that(page, gene, told, flip):
+    from Bio.Seq import Seq
+    seq = _part("pUC_ori") + _filler(200, 121) + _part("CMV") + _filler(40, 122) + _coded(_changed(gene)) + _filler(40, 123) + _part("bGH_polyA") + _filler(300, 124)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    for turn in (0, 1500, 2100):
+        kind = _annotate(page, seq[turn:] + seq[:turn])["insights"]["profile"]["kind"]
+        assert kind == (["A plasmid for expression in mammalian cells, from the CMV promoter."] if told else []), (turn, kind)

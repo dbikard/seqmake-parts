@@ -229,12 +229,53 @@ def kind(rec, cards: dict) -> list[str]:
     elif len(by(r"^Gateway_attL[1-4]")) == 2 or any(by(a) and by(b) for a, b in (
             (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):
         out.append("A Gateway entry clone.")
+    if by(r"^polyhedrin_promoter"):
+        if by(r"^Tn7L") and by(r"^Tn7R"):
+            out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
+        elif any(re.search(r"^baculovirus_lef2", slug_of(f)) for f in whole):
+            out.append("A baculovirus transfer vector.")
     if by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
     for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
+    if not out and (name := _expresses(rec, whole, cards)):
+        out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
     return out
+
+
+_POL3 = re.compile(r"[hm]?U6|7SK|H1_|minP|mCMV|beta-globin_minimal|minimal")
+
+
+def _expresses(rec, whole: list, cards: dict) -> str:
+    """The mammalian promoter that reads through something other than a resistance gene to a
+    polyA signal, with no other promoter in between. Its name, or nothing."""
+    n = len(rec.seq)
+    circular = rec.annotations.get("topology") == "circular"
+    kind_of = lambda f: cards.get(slug_of(f), {}).get("feature_type")
+    for p in whole:
+        c = cards.get(slug_of(p), {})
+        if kind_of(p) != "promoter" or "mammalian" not in c.get("hosts", []) or _POL3.match(slug_of(p)):
+            continue
+        strand, (s, e) = p.location.strand, bounds(p, n)
+
+        def ahead(f):
+            a, b = bounds(f, n)
+            d = a - 1 - e if strand == 1 else s - 1 - b
+            return d % n if circular else d
+        way = sorted((d, i) for i, f in enumerate(whole) if f is not p and f.location.strand == strand and 0 <= (d := ahead(f)) <= 9000)
+        between = []
+        for d, i in way:
+            f = whole[i]
+            if re.search(r"polyA|^SV40_PA", slug_of(f)):
+                if d > 150 and not any(cards.get(slug_of(g), {}).get("marker") for g in between):
+                    name = re.sub(r" \([^()]*\)$", "", str(c.get("name")))
+                    return name if "promoter" in name.lower() else f"{name} promoter"
+                break
+            if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)):
+                break
+            between.append(f)
+    return ""
 
 
 def unequal_itrs(rec, cards: dict) -> list[dict]:

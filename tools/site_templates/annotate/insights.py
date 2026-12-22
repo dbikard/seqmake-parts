@@ -405,7 +405,7 @@ def _expressed(rec, strand, segs, cards: dict) -> bool:
         s, e = bounds(f, n)
         if kind == "promoter" and ((lo - e if strand == 1 else s - hi) % n) <= 400:
             return True
-        if kind in ("terminator", "polyA_signal") and ((s - hi if strand == 1 else lo - e) % n) <= 200:
+        if (kind == "terminator" or "polyA" in slug_of(f)) and ((s - hi if strand == 1 else lo - e) % n) <= 200:
             return True
     return False
 
