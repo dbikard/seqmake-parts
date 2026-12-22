@@ -1111,3 +1111,10 @@ def test_the_fast_search_for_fused_parts_gives_what_the_engine_gives(page):
 def test_a_tag_behind_the_stop_codon_of_an_insert_is_told(page):
     told = lambda mid: [f["title"] for f in _annotate(page, _filler(300, 371) + _open(300, 7) + mid + "GGTAAGCCTATCCCTAACCCTCTCCTCGGTCTCGATTCTACG" + "TAA" + _filler(300, 372))["insights"]["findings"] if f["kind"] == "unfused"]
     assert told("TAAGGTGGTGGTGGC") and not told("GGTGGTGGTGGC")
+
+
+@engine
+def test_half_of_a_split_protein_is_named_only_when_it_is_there(page):
+    labels = lambda p: [f["label"] for f in _annotate(page, _filler(300, 381) + _coded(_changed(p)) + _filler(300, 382))["molecule"]["features"]]
+    assert any(x.startswith("GFP1-10") for x in labels("GFP1-10"))
+    assert not any("1-10" in x for p in ("sfGFP", "mNeonGreen") for x in labels(p))

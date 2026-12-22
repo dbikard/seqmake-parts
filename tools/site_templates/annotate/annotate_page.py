@@ -414,12 +414,24 @@ def _in_frame(rec: SeqRecord, f, codons: int) -> str:
     return str((dna.reverse_complement() if f.location.strand == -1 else dna).translate())
 
 
+def _absent_halves(rec: SeqRecord) -> set[str]:
+    """The large pieces of split fluorescent proteins that are not here exactly. A whole
+    protein of the same family holds each of them with a few changes, which says nothing."""
+    halves = {s: _seqs[s][1].rstrip("*") for s in _seqs if s.endswith("1-10")}
+    if not halves:
+        return set()
+    seq = rec.seq + rec.seq[:3000] if rec.annotations.get("topology") == "circular" else rec.seq
+    frames = [str(q[k:len(q) - (len(q) - k) % 3].translate()) for q in (seq, seq.reverse_complement()) for k in range(3)]
+    return {s for s, q in halves.items() if not any(q[1:] in t for t in frames)}
+
+
 def annotate_record(rec: SeqRecord) -> SeqRecord:
     """The record annotated against the catalog; where an inexact copy of one part
     hid another that is there whole, again without the first."""
-    blank, left_out = copy.deepcopy(rec), set()
-    annotate_from_library(rec, _catalog)
-    while (worse := _outranked(rec)) and len(left_out) < 6:
+    blank, left_out = copy.deepcopy(rec), _absent_halves(rec)
+    annotate_from_library(rec, [p for p in _catalog
+                                if str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1] not in left_out])
+    while (worse := _outranked(rec)) and len(left_out) < 8:
         left_out |= worse
         rec = copy.deepcopy(blank)
         annotate_from_library(rec, [p for p in _catalog
