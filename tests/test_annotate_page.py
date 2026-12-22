@@ -459,6 +459,11 @@ def test_cre_switch_is_read_from_its_four_sites(page):
     title = lambda g: [f["title"] for f in _annotate(page, body(g))["insights"]["findings"] if f["kind"] == "design"]
     assert len(title(gene)) == 1 and title(gene)[0].startswith("Cre switches") and title(gene)[0].endswith(" on")
     assert title(rc(gene))[0].endswith(" off")
+    whole = body(gene)          # the answer does not depend on where the file starts, nor on its strand
+    for turn in range(150, len(whole), 450):
+        for s in (whole, rc(whole)):
+            r = _annotate(page, s[turn:] + s[:turn])
+            assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "design"] == title(gene), turn
 
 
 def test_page_notes_name_parts_and_sources_that_exist():
@@ -499,3 +504,98 @@ def test_the_second_exon_of_a_gene_is_found(flip, turn):
     assert got == ((x + 1, y - 3) if flip else (x + 4, y)) or turn, (got, x, y)
     assert got and (got[1] - got[0] + 1) % n == 3 * (len(prot) - 31)
     assert I.split_gene(f, prot[:30] + prot[30:][::-1], rec) is None
+
+
+@engine
+@pytest.mark.parametrize("turn", [0, 60, 900, 2500, 4000])
+@pytest.mark.parametrize("flip", [False, True])
+def test_an_aav_is_measured_wherever_its_file_starts(page, turn, flip):
+    itr, ori = _part("AAV2_vector_ITR"), _part("pUC_ori")
+    from Bio.Seq import Seq
+    seq = itr + _filler(1500, 21) + str(Seq(itr).reverse_complement()) + _filler(700, 22) + ori + _filler(300, 23)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq[turn:] + seq[:turn])
+    assert r["insights"]["profile"]["kind"] == [f"An AAV vector: {1500 + 2 * len(itr):,} bp from ITR to ITR."]
+
+
+@engine
+def test_a_feature_over_the_whole_circle_is_drawn_whole(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
+    n = len(puc)
+    for where in (f"join(1001..{n},1..1000)", f"complement(join(1001..{n},1..1000))", f"1..{n}"):
+        gb = (f"LOCUS       x {n} bp ds-DNA circular SYN 01-JAN-2020\nFEATURES             Location/Qualifiers\n"
+              f"     misc_feature    {where}\n                     /label=\"all of it\"\nORIGIN\n        1 {puc}\n//\n")
+        r = json.loads(page.annotate(gb.encode(), "x.gb", True))
+        assert "error" not in r
+        f = next(f for f in r["molecule"]["features"] if f["label"] == "all of it")
+        assert (f["start"], f["end"]) == (0, n)
+    ori = _part("pUC_ori")
+    r = _annotate(page, ori[200:] + ori[:200])      # a part that is the whole circle
+    assert [(p["slug"], p["start"], p["end"]) for p in r["parts"] if not p["minor"]][0] == ("pUC_ori", 1, len(ori))
+
+
+@engine
+@pytest.mark.parametrize("turn", [0, 300, 700, 2600, 4300])
+def test_a_repeat_has_its_true_length(page, turn):
+    unit = _filler(1000, 31)
+    seq = "A" + unit + "C" + _filler(1400, 32) + "G" + unit + "T" + _filler(1900, 33)
+    r = _annotate(page, seq[turn:] + seq[:turn])
+    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "repeat"] == ["The same 1,000 bp appear twice"]
+
+
+@engine
+def test_a_dimer_repeats_its_own_length(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
+    r = _annotate(page, puc * 2)
+    assert [f["title"] for f in r["insights"]["findings"] if f["kind"] == "repeat"] == [f"The same {len(puc):,} bp appear twice"]
+
+
+@engine
+def test_an_undetermined_base_is_not_a_mutation(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:]).upper()
+    f = next(p for p in _annotate(page, puc)["parts"] if p["slug"].startswith("bla"))
+    at = f["start"] + 400
+    for n in (1, 30):
+        r = _annotate(page, puc[:at] + "N" * n + puc[at + n:])
+        assert not re.search(r"\d+X", json.dumps(r["insights"]["findings"])), n
+
+
+@engine
+def test_a_far_promoter_makes_no_cloning_site(page):
+    """Type IIS sites inside a gene upstream of a cloned guide are not where a guide goes."""
+    gene = _filler(900, 41) + "GAAGAC" + _filler(500, 42) + "GTCTTC" + _filler(700, 43)
+    seq = _part("hU6") + gene + "GACCTGAAGTTCATCTGCAC" + _part("sgRNA_scaffold") + _filler(800, 44)
+    assert "cloned here yet" not in json.dumps(_annotate(page, seq)["insights"]["findings"])
+
+
+@engine
+def test_the_visitors_primer_does_not_hide_a_part_of_the_same_name(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
+    n = len(puc)
+    minor = lambda r: {f["label"] for f in r["molecule"]["features"] if "tier" in f["qualifiers"] and f.get("parent")}
+    gb = (f"LOCUS       x {n} bp ds-DNA circular SYN 01-JAN-2020\nFEATURES             Location/Qualifiers\n"
+          f"     primer_bind     100..120\n                     /label=\"Plac\"\nORIGIN\n        1 {puc}\n//\n")
+    assert minor(json.loads(page.annotate(gb.encode(), "x.gb", True))) == minor(_annotate(page, puc))
+
+
+@engine
+def test_a_known_form_is_named_and_not_called_a_finding(page):
+    puc = "".join(EXAMPLE.read_text(encoding="utf-8").splitlines()[1:])
+    # lac with the two changes of lacUV5, operator and all, is drawn as lacUV5
+    lac, uv5 = _part("Plac"), _part("PlacUV5")
+    assert lac[30:] and uv5 != lac[:30]
+    r = _annotate(page, _filler(300, 51) + uv5 + lac[30:] + _filler(300, 52))
+    drawn = {f["label"]: f for f in r["molecule"]["features"]}
+    assert "PlacUV5" in drawn and not any(k.startswith("Plac (") for k in drawn)
+    assert "lacO" in drawn and any(p["slug"] == "PlacUV5" for p in r["parts"])
+    assert not r["insights"]["findings"]
+    # a protein form with a sourced note keeps its plain name; the note stays behind the toggle
+    from Bio.Seq import Seq
+    a = _amp(page)
+    dna = str(Seq(puc[slice(*a)]).reverse_complement())      # TEM-116: V82I and A182V of TEM-1
+    tem181 = dna[:243] + "GTT" + dna[246:]
+    assert str(Seq(tem181).translate())[81] == "V"
+    r = _annotate(page, _filler(300, 53) + tem181 + _filler(300, 54))
+    assert "blaTEM-1" in {f["label"] for f in r["molecule"]["features"]}
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
+    assert f["minor"] and "TEM-181" in f["text"] and f["url"].startswith("https://")

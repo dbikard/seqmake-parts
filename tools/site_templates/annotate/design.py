@@ -22,7 +22,18 @@ _LOX = re.compile(r"^(lox|FRT)")
 
 
 def _rc(s: str) -> str:
-    return s[::-1].translate(str.maketrans("ACGTN", "TGCAN"))
+    return s[::-1].translate(str.maketrans("ACGTRYKMBDHV", "TGCAYRMKVHDB"))
+
+
+def _cloning_cut(s: str) -> list[str]:
+    """The enzymes that open a guide cloning site: their outermost sites lie at its two
+    ends. Sites that a gene in between happens to hold are not one."""
+    out = []
+    for e in _cutters(s):
+        at = [m.start() for x in (_TYPE_IIS[e], _rc(_TYPE_IIS[e])) for m in re.finditer(x, s)]
+        if min(at) <= 40 and max(at) >= len(s) - 46:
+            out.append(e)
+    return out
 
 
 class Frame:
@@ -36,6 +47,10 @@ class Frame:
         """0-based start and end, clockwise."""
         s, e = bounds(f, self.n)
         return s - 1, e
+
+    def gap(self, a: int, b: int) -> int:
+        """Bases from position a clockwise to b; negative on a linear record when b comes first."""
+        return (b - a) % self.n if self.circular else b - a
 
     def between(self, a, b) -> tuple[int, int] | None:
         """The stretch from a's 3' end to b's 5' start in their direction, as a clockwise span."""
@@ -79,7 +94,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                 continue
             size, (lo, hi) = min(near)
             s = fr.text(lo, hi, g.location.strand)
-            if cut := _cutters(s):
+            if cut := _cloning_cut(s):
                 out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
                                       f"{_join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
             elif size <= 24:
@@ -96,7 +111,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
         if near:
             size, (lo, hi) = min(near)
             s = fr.text(lo, hi, a.location.strand)
-            cut = _cutters(s)
+            cut = _cloning_cut(s)
             out.append(fr.feature(lo, hi, a.location.strand, "misc_feature",
                                   f"spacer cloning site ({_join(cut[:2])})" if cut else f"spacer: {s}",
                                   f"{_join(cut[:2])} cuts out these {size} bp; the spacer goes in their place." if cut
@@ -137,16 +152,23 @@ def switches(rec, cards: dict) -> list[dict]:
     for f in top_parts(rec):
         if _LOX.match(slug_of(f)) and not is_piece_of_part(f, cards):
             sites.setdefault(slug_of(f), []).append(f)
-    pairs = [(fr.ends(v[0])[0], fr.ends(v[1])[1], v) for v in sites.values()
-             if len(v) == 2 and v[0].location.strand != v[1].location.strand]
+    pairs = [v for v in sites.values() if len(v) == 2 and v[0].location.strand != v[1].location.strand]
     out = []
-    for i, (a, b, v) in enumerate(pairs):
-        for c, d, w in pairs[i + 1:]:
+    for i, v in enumerate(pairs):
+        for w in pairs[i + 1:]:
             if slug_of(v[0])[:3] != slug_of(w[0])[:3]:
                 continue
-            ends = sorted([fr.ends(x) for x in (*v, *w)])
+            # counted from the first site after the longest stretch without one, so the
+            # answer does not depend on where the file starts
+            four = sorted((*v, *w), key=lambda x: fr.ends(x)[0])
+            if fr.circular:
+                gap = [(fr.ends(four[k])[0] - fr.ends(four[k - 1])[1]) % fr.n for k in range(4)]
+                k = gap.index(max(gap))
+                four = four[k:] + four[:k]
+            zero = fr.ends(four[0])[0]
+            ends = [((s - zero) % fr.n + zero, (e - zero - 1) % fr.n + 1 + zero) for s, e in map(fr.ends, four)]
             # the sites alternate: A B ... A B, or the inner pair would only turn itself
-            order = [slug_of(x) for x in sorted((*v, *w), key=lambda x: fr.ends(x)[0])]
+            order = [slug_of(x) for x in four]
             if order[0] == order[1] or order[0] == order[3]:
                 continue
             lo, hi = ends[1][1], ends[2][0]
@@ -157,16 +179,16 @@ def switches(rec, cards: dict) -> list[dict]:
             name = _names(cards.get(slug_of(big), {}), slug_of(big)) if slug_of(big) else _label(big)
             # which way does the promoter in front of the switch point?
             before = [f for f in parts if f.type == "promoter" and slug_of(f) and _size(f) > 60
-                      and 0 <= (ends[0][0] - fr.ends(f)[1]) <= 1500 and f.location.strand != -1]
+                      and 0 <= fr.gap(fr.ends(f)[1], ends[0][0]) <= 1500 and f.location.strand != -1]
             after = [f for f in parts if f.type == "promoter" and slug_of(f) and _size(f) > 60
-                     and 0 <= (fr.ends(f)[0] - ends[3][1]) <= 1500 and f.location.strand == -1]
+                     and 0 <= fr.gap(ends[3][1], fr.ends(f)[0]) <= 1500 and f.location.strand == -1]
             drive = 1 if before and not after else -1 if after and not before else 0
             enzyme = "Cre" if order[0].startswith("lox") else "Flp"
             if not drive or not big.location.strand:
                 continue
             off = big.location.strand != drive
             out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(big), "score": 90,
-                        "start": ends[0][0] + 1, "end": ends[3][1],
+                        "start": ends[0][0] + 1, "end": (ends[3][1] - 1) % fr.n + 1,
                         "title": f"{enzyme} switches {name} {'on' if off else 'off'}",
                         "text": f"{name} lies {'against' if off else 'along'} the direction of its promoter, between two unlike pairs of "
                                 f"{'lox' if enzyme == 'Cre' else 'FRT'} sites that face each other. {enzyme} turns it round and locks it there "
@@ -183,12 +205,11 @@ def kind(rec, cards: dict) -> list[str]:
     itr = by(_ITR.pattern)
     if len(itr) == 2:
         # the packaged side is the one without the bacterial origin
-        (a, b), (c, d) = sorted(fr.ends(f) for f in itr)
+        (a, b), (c, d) = (fr.ends(f) for f in itr)
         ori = [fr.ends(f)[0] for f in whole if f.type == "rep_origin" and re.match(r"pUC|ColE1|p15A", slug_of(f))]
-        inner = d - a
-        if ori and any(a <= o < d for o in ori):
-            inner = fr.n - c + b
-        out.append(f"An AAV vector: {inner:,} bp from ITR to ITR.")
+        arcs = [(s, (e - s) % fr.n) for s, e in ((a, d), (c, b)) if fr.circular or e > s]
+        clear = [size for s, size in arcs if ori and not any((o - s) % fr.n < size for o in ori)]
+        out.append(f"An AAV vector: {clear[0]:,} bp from ITR to ITR." if len(clear) == 1 else "An AAV vector.")
     ltr, psi = by(r"^HIV-1_.*(LTR|R-U5)"), by(r"^HIV-1_psi")
     if len(ltr) >= 2 and psi:
         sin = any("SIN" in slug_of(f) for f in ltr)

@@ -168,6 +168,10 @@ def add_own_features(rec: SeqRecord, unmatched: list) -> None:
         rec.features.append(g)
 
 
+def _is_own(f) -> bool:
+    return FROM_FILE in f.qualifiers.get("note", [])
+
+
 def _qualifiers(f) -> dict:
     return {k: [str(x) for x in v] if isinstance(v, list) else [str(v)]
             for k, v in f.qualifiers.items()}
@@ -205,7 +209,9 @@ def molecule_info(rec: SeqRecord) -> dict:
     feats = []
     # what lies in a hidden piece (its base changes, its sub-features) is hidden with it
     hidden = {str(f.qualifiers["label"][0]) for f in rec.features
-              if is_minor(f) and f.qualifiers.get("label")}
+              if is_minor(f) and f.qualifiers.get("label") and not _is_own(f)}
+    hidden -= {str(f.qualifiers["label"][0]) for f in rec.features
+               if not is_minor(f) and f.qualifiers.get("label") and not _is_own(f)}
     for f in rec.features:
         if f.type == "source" or f.location is None:
             continue
@@ -216,7 +222,9 @@ def molecule_info(rec: SeqRecord) -> dict:
             quals["synonym"] = quals.get("synonym", []) + common
         feat = {"type": f.type, "strand": -1 if f.location.strand == -1 else 1,
                 "label": feature_label(f, f.type), "qualifiers": quals}
-        if isinstance(f.location, CompoundLocation):
+        if isinstance(f.location, CompoundLocation) and I.whole_circle(f, n):
+            feat["start"], feat["end"] = 0, n
+        elif isinstance(f.location, CompoundLocation):
             feat["segments"] = [[int(p.start), int(p.end)] for p in f.location.parts]
             feat["start"], feat["end"] = feature_span(f, n, circular).clockwise_bounds()
         else:
@@ -244,7 +252,9 @@ def parts_table(rec: SeqRecord) -> list[dict]:
         if not slug or f.location is None:
             continue
         s, e = int(f.location.start), int(f.location.end)
-        if isinstance(f.location, CompoundLocation):
+        if I.whole_circle(f, len(rec.seq)):
+            s, e = 0, len(rec.seq)
+        elif isinstance(f.location, CompoundLocation):
             s, e = feature_span(f, len(rec.seq),
                                 rec.annotations.get("topology") == "circular").clockwise_bounds()
         rows.append({"label": display_label(f), "type": f.type, "slug": slug,

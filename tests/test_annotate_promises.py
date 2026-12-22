@@ -69,3 +69,74 @@ def test_offline_and_no_request_carries_the_sequence():
     outside = [r for r in sent if not r[1].startswith((f"http://127.0.0.1:{srv.server_port}/", "blob:", "data:", "about:"))]
     assert not outside
     assert all(m == "GET" and seq[:40] not in u and not body for m, u, body in sent)
+
+
+@pytest.fixture(scope="module")
+def site_copy(tmp_path_factory):
+    """The built site served from a copy, so that a test can publish a new version of it."""
+    if not (SITE / "pyodide").exists() or not (SITE / "annotate").exists():
+        pytest.skip("site not built (tools/build_site.py, then tools/fetch_pyodide.py)")
+    sync_api = pytest.importorskip("playwright.sync_api")
+    import shutil
+    root = tmp_path_factory.mktemp("site")
+    for d in ("annotate", "assets", "pyodide"):
+        shutil.copytree(SITE / d, root / d)
+    shutil.copy(SITE / "index.html", root / "index.html")
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(root)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    with sync_api.sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except sync_api.Error:
+            pytest.skip("no browser installed")
+        yield root, browser, f"http://127.0.0.1:{srv.server_port}/"
+        browser.close()
+    srv.shutdown()
+
+
+READY = "/^Ready/.test(document.getElementById('status').textContent)"
+
+
+def test_it_still_works_offline_after_a_new_version_is_published(site_copy):
+    root, browser, url = site_copy
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    page.goto(url + "annotate/")
+    page.wait_for_function(READY, timeout=90000)
+    sw = root / "annotate" / "sw.js"
+    sw.write_text(re.sub(r'"annotate-[0-9a-f]+"', '"annotate-000000000000"', sw.read_text()))
+    page.reload()
+    page.wait_for_function(READY, timeout=90000)
+    page.wait_for_function("caches.keys().then((k) => k.includes('annotate-000000000000') && k.length === 2)", timeout=20000)
+    ctx.set_offline(True)
+    page.reload()
+    page.wait_for_function(READY, timeout=90000)
+    page.click("#example")
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=60000)
+    ctx.close()
+
+
+def test_a_file_dropped_while_another_is_read_is_the_one_shown(site_copy):
+    _, browser, url = site_copy
+    page = browser.new_page()
+    page.goto(url + "annotate/")
+    drop = """(files) => files.forEach(([name, text], i) => setTimeout(() => {
+      const d = new DataTransfer(); d.items.add(new File([text], name));
+      document.dispatchEvent(new DragEvent("drop", {dataTransfer: d, bubbles: true, cancelable: true})); }, 80 * i))"""
+    page.evaluate(drop, [["first.fasta", ">a\n" + "ACGTTGCA" * 200], ["second.fasta", ">b\n" + "ACGGTTCA" * 100]])
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    assert "800 bp" in page.inner_text("#result") and page.input_value("#seq").startswith(">b")
+
+
+def test_the_contribute_link_leads_to_its_section(site_copy):
+    _, browser, url = site_copy
+    page = browser.new_page()
+    page.goto(url + "annotate/")
+    page.goto(url + "#contribute")
+    page.wait_for_timeout(500)
+    top = page.evaluate("document.getElementById('contribute').getBoundingClientRect().top")
+    assert abs(top) < 200 and page.url.endswith("#contribute")

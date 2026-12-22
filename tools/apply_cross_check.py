@@ -111,7 +111,9 @@ def _apply_source_fix(claim: dict, change: dict, evidence_quote: str = "") -> st
     Returns a human note describing what changed, or None."""
     new = _source_changes(change)
     src = claim.setdefault("source", {})
-    if (new.get("pmid") or new.get("doi")) and any(new.get(k) not in (None, src.get(k)) for k in ("pmid", "doi")):
+    # filling in a missing DOI is not another paper; changing one that is there is
+    if any(new.get(k) and src.get(k) and new[k] != src[k] for k in ("pmid", "doi")) \
+            or ((new.get("pmid") or new.get("doi")) and not (src.get("pmid") or src.get("doi"))):
         claim["source"] = src = {}
         new.setdefault("quote", evidence_quote)
     if new.get("quote"):

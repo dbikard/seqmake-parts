@@ -8,7 +8,7 @@
 
 const HERE = self.location.href.replace(/[^/]*$/, "");
 const PY = ["insights.py", "design.py", "annotate_page.py"];
-let ready = null, used = false;
+let ready = null, up = false, used = false;
 
 const get = async (rel) => {
   const r = await fetch(new URL(rel, HERE).href);
@@ -55,15 +55,16 @@ self.onmessage = async (ev) => {
   try {
     ready = ready || boot();
     const page = await ready;
+    up = true;
     if (msg.type !== "annotate") return;
     const t = performance.now();
     const json = page.annotate(new Uint8Array(msg.bytes), msg.name || "", !!msg.circular);
     self.postMessage({ type: "result", id: msg.id, json,
                        seconds: +((performance.now() - t) / 1000).toFixed(2) });
   } catch (e) {
-    const booted = ready;
-    if (!booted || msg.type === "boot") ready = null;     // let the next try start again
-    self.postMessage({ type: "error", id: msg.id, boot: msg.type === "boot",
-                       text: msg.type === "boot" ? "The annotation engine could not start. " + e.message : String(e.message || e) });
+    // an annotation asked for while the engine loads fails with it: that is no fault of the file
+    if (!up) ready = null;                // let the next try start again
+    self.postMessage({ type: "error", id: msg.id, boot: !up,
+                       text: !up ? "The annotation engine could not start. " + e.message : String(e.message || e) });
   }
 };

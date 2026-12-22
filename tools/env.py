@@ -17,6 +17,7 @@ GENERIC_CLIENT = "sequence-record-client/1.0"
 
 
 def client_name() -> str:
+    load_env()
     return os.environ.get("CATALOG_CLIENT", "").strip() or GENERIC_CLIENT
 
 

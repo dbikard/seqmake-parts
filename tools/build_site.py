@@ -766,7 +766,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     build = hashlib.sha256(b"".join(f.read_bytes() for f in own) + (d / "config.json").read_bytes() + (ROOT / "tools" / "fetch_pyodide.py").read_bytes()
                            + PYODIDE_VERSION.encode()).hexdigest()[:12]
     sw = (d / "sw.js").read_text(encoding="utf-8")
-    (d / "sw.js").write_text(sw.replace("{{BUILD}}", build), encoding="utf-8")
+    (d / "sw.js").write_text(sw.replace("{{BUILD}}", build).replace("{{PYODIDE}}", PYODIDE_VERSION), encoding="utf-8")
     rel = bundle["release"]
     engine_version = meta["wheel"].split("-")[1]
     page = (ANNOTATE_SRC / "index.html").read_text(encoding="utf-8")

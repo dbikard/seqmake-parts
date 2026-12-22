@@ -58,9 +58,21 @@ def _size(f) -> int:
     return sum(e - s for s, e in spans(f))
 
 
+def whole_circle(f, n: int) -> bool:
+    """Its pieces cover the whole plasmid, wherever they start."""
+    at = 0
+    for s, e in sorted(spans(f)):
+        if s > at:
+            return False
+        at = max(at, e)
+    return at >= n
+
+
 def bounds(f, n: int) -> tuple[int, int]:
     """1-based inclusive start and end, clockwise; start > end over the origin."""
     ps = sorted(spans(f))
+    if whole_circle(f, n):
+        return 1, n
     if len(ps) > 1 and ps[0][0] == 0 and ps[-1][1] == n:
         # the piece that touches the end of the record comes first
         i = next(k for k in range(1, len(ps)) if ps[k][0] > ps[k - 1][1])
@@ -228,7 +240,8 @@ def differences(rec, cards: dict) -> list[dict]:
         slug = slug_of(f)
         c = cards.get(slug, {})
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
-        tokens = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", t)]
+        # a residue read as X comes from an undetermined base: it is not known to differ
+        tokens = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", t)]
         if not tokens or raw == c.get("name") or re.sub(r"_\d+$", "", raw) == c.get("name"):
             continue
         name = _names(c, slug)
@@ -245,9 +258,12 @@ def differences(rec, cards: dict) -> list[dict]:
         broken = any(re.search(r"^[A-Z]\d+\*$|^fs@|start lost", t) for t in residues)
         forms = c.get("forms") or {}
         known = [forms[t]["text"] for t in tokens if t in forms]
+        if form := known_form(f, rec, c):
+            known = [form["text"]]
+        cite = form or next((forms[t] for t in tokens if t in forms), {})
         # the residue behind the start codon is changed by many cloning sites and Kozak sequences
         at_start = bool(residues) and not dna and all(re.fullmatch(r"[A-Z][23][A-Z]", t) for t in residues)
-        usual = not broken and all(forms.get(t, {}).get("usual") for t in tokens)
+        usual = not broken and (bool(form) or all(forms.get(t, {}).get("usual") for t in tokens))
         s, e = bounds(f, n)
         what = "residue" if residues else "base"
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
@@ -270,6 +286,8 @@ def differences(rec, cards: dict) -> list[dict]:
                      "title": f"{name} with {k} {what} change{'s' if k != 1 else ''}", "text": text,
                      "minor": usual or at_start or not (residues or {"-35", "-10"} & {h[-3:] for h in hit}),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
+        if cite.get("url"):
+            seen[key] |= {"source": cite["source"], "url": cite["url"]}
     return list(seen.values())
 
 
@@ -355,22 +373,28 @@ def repeats(rec, cards: dict) -> list[dict]:
     by_design = coverage_mask([f for f in top_parts(rec)
                                if re.search(r"LTR|ITR|R-U5|repeat|end\b", str(f.qualifiers["label"][0]))], n)
     index: dict[str, int] = {}
-    direct: dict[int, list[int]] = {}
+    direct: dict[int, list[int]] = {}       # distance between the copies -> where the first one matches
     for i in range(len(text) - K + 1):
         k = text[i:i + K]
         if k in index:
-            direct.setdefault(i - index[k], []).append(i)
+            j, d = index[k], i - index[k]
+            if circ and d > n - d:          # shorter the other way round
+                j, d = i, n - d
+            direct.setdefault(d, []).append(j)
         else:
             index[k] = i
     inverted: dict[int, list[int]] = {}
     for i in range(len(ctext) - K + 1):
         j = index.get(ctext[i:i + K])
         if j is not None:
-            inverted.setdefault(i - j, []).append(i)
+            inverted.setdefault((i - j) % n if circ else i - j, []).append(i)
     found = []
     for kind, diag in (("direct", direct), ("inverted", inverted)):
         for off, pos in diag.items():
-            pos.sort()
+            pos = sorted(set(pos))
+            if circ and pos[0] == 0 and pos[-1] == n - 1 and len(pos) < n:      # a run over the origin is one run
+                k = next(k for k in range(1, len(pos)) if pos[k] > pos[k - 1] + 1)
+                pos = pos[k:] + [p + n for p in pos[:k]]
             start = prev = pos[0]
             for p in [*pos[1:], None]:
                 if p is not None and p == prev + 1:
@@ -378,21 +402,25 @@ def repeats(rec, cards: dict) -> list[dict]:
                     continue
                 length = prev - start + K
                 if length >= MIN_REPEAT_BP:
-                    a = (start - off) % n
-                    b = start % n if kind == "direct" else (n - start - length) % n
-                    found.append((min(length, n), kind, a, b))
+                    if kind == "direct":
+                        a, b = sorted((start % n, (start + off) % n))
+                        length = min(length, off, n - off if circ else n)       # copies never overlap
+                    else:
+                        a, b = (start - off) % n, (n - start - length) % n
+                    if length >= MIN_REPEAT_BP:
+                        found.append((min(length, n), kind, a, b))
                 if p is not None:
                     start = prev = p
     out, used = [], set()
     for length, kind, a, b in sorted(found, reverse=True):
         key = frozenset((a // 50, b // 50))
-        if a == b or key in used or sum(by_design[a:a + length]) > 0.3 * length:
+        if a == b or key in used or sum((by_design + by_design)[a:a + length]) > 0.3 * length:
             continue
         used.add(key)
         names = []
         for f in top_parts(rec):
-            s, e = min(spans(f))[0], max(spans(f))[1]
-            if s >= a - 5 and e <= a + length + 5 and _size(f) >= 0.3 * length:
+            s = (bounds(f, n)[0] - 1 - a + 5) % n if circ else bounds(f, n)[0] - 1 - a + 5
+            if s >= 0 and s + _size(f) <= length + 10 and _size(f) >= 0.3 * length:
                 nm = _names(cards.get(slug_of(f), {}), slug_of(f))
                 if nm not in names:
                     names.append(nm)
@@ -635,6 +663,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             known = (c.get("forms") or {}).get("frame")
             out.append({**row, "kind": "broken", "tone": "found" if known else "check", "minor": bool(known), "score": 96,
                         "title": f"The reading frame of {name} is interrupted",
+                        **({"source": known["source"], "url": known["url"]} if known else {}),
                         "text": "All of the gene is here, but a base more or less splits it over two reading frames. "
                                 + (known["text"] if known else "That is a mutation or an error in the sequence: worth checking.")})
         f.qualifiers["label"] = [label]
@@ -692,6 +721,50 @@ def drop_outmatched(rec, cards: dict) -> None:
                     and not names & set(map(str, f.qualifiers.get("parent", [])))]
 
 
+def defined_variants(rec, cards: dict, seqs: dict) -> None:
+    """A longer relative with exactly the changes that make a shorter catalog part is that
+    part: lac with its two -10 changes, drawn 57 bp long with its operator, is lacUV5."""
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c = cards.get(slug, {})
+        _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
+        at = [int(t[1:-1]) for t in dna if re.fullmatch(r"[acgt]\d+[acgt]", t)]
+        if residues or not dna or len(at) != len(dna) or c.get("coding") or _size(f) != c.get("bp"):
+            continue
+        here = str(f.extract(rec.seq)).upper()
+        fits = []
+        for s, (q, _) in seqs.items():
+            q = q.partition("|")[0]
+            j = here.find(q) if s != slug and 25 <= len(q) < len(here) else -1
+            if j >= 0 and all(j < p <= j + len(q) for p in at) and cards.get(s, {}).get("feature_type") == c.get("feature_type"):
+                fits.append((len(q), s))
+        if not fits:
+            continue
+        new = max(fits)[1]
+        label = cards[new]["name"]
+        kids = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", []))]
+        for g in kids:
+            g.qualifiers["parent"] = [label]
+            g.qualifiers["label"] = [change_tokens(str(g.qualifiers["label"][0]))[0] or str(g.qualifiers["label"][0])]
+        rec.features = [g for g in rec.features if not (any(g is k for k in kids) and g.type == "misc_feature"
+                                                        and str(g.qualifiers["label"][0]) in dna)]
+        f.qualifiers["label"] = [label]
+        f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + new if str(x).endswith("/" + slug) else x
+                                   for x in f.qualifiers.get("db_xref", [])]
+
+
+def known_form(f, rec, c: dict) -> dict | None:
+    """The form of a protein that is known by its start (page_notes.json, "start:MGKEK...")."""
+    starts = {k[6:]: v for k, v in (c.get("forms") or {}).items() if k.startswith("start:")}
+    if not starts:
+        return None
+    lo, hi = bounds(f, len(rec.seq))
+    around = "".join(str(rec.seq[i % len(rec.seq)]) for i in range(lo - 31, (hi if hi >= lo else hi + len(rec.seq)) + 30))
+    read = rec.seq[:0] + around
+    read = str(read.reverse_complement() if f.location.strand == -1 else read)
+    return next((v for s, v in starts.items() for k in range(3) if s in _translate(rec, read[k:])), None)
+
+
 def name_changes(rec, cards: dict, seqs: dict) -> None:
     """A coding part inside a fusion is drawn under its plain name even when residues of it
     are changed (the D10A of a Cas9 nickase in a base editor): read it again and say so."""
@@ -708,7 +781,7 @@ def name_changes(rec, cards: dict, seqs: dict) -> None:
         if len(got) != len(prot):
             continue
         # the first codon of a fused gene is often gone or changed: that is no mutation of it
-        diff = [f"{a}{i}{b}" for i, (a, b) in enumerate(zip(prot, got), 1) if a != b and i > 1]
+        diff = [f"{a}{i}{b}" for i, (a, b) in enumerate(zip(prot, got), 1) if a != b and i > 1 and b != "X"]
         if not diff:
             continue
         label = f"{raw} [{', '.join(diff)}]" if len(diff) <= 5 else f"{raw} [{len(diff)} changes]"
@@ -743,7 +816,7 @@ def tidy(rec, cards: dict) -> None:
             continue
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         real = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", t)]
-        if (residues or c.get("coding")) and not (real and all((c.get("forms") or {}).get(t, {}).get("usual") for t in real)):
+        if (residues or c.get("coding")) and not known_form(f, rec, c) and not (real and all((c.get("forms") or {}).get(t, {}).get("usual") for t in real)):
             continue
         others = {str(g.qualifiers["label"][0]) for g in rec.features if g is not f and g.qualifiers.get("label")}
         new, k = name, used.get(name, 1)
@@ -763,6 +836,7 @@ def tidy(rec, cards: dict) -> None:
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
     import design as D
     drop_outmatched(rec, cards)
+    defined_variants(rec, cards, seqs or {})
     whole = whole_genes(rec, cards, seqs or {})
     name_changes(rec, cards, seqs or {})
     guides = D.guides(rec, cards)

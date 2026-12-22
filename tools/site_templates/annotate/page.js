@@ -5,7 +5,7 @@
   const seq = $("seq"), go = $("go"), status = $("status"), inbox = $("inbox");
   const MAX_FILE = 5e6;
   let file = null;          // {name, bytes} when a file was opened or dropped
-  let busy = false, ready = false, lastId = 0, dlUrl = null;
+  let busy = false, again = false, ready = false, lastId = 0, dlUrl = null;
   let cards = {};           // slug -> build_site.part_card
   let worker = null, shown = null;
 
@@ -47,14 +47,19 @@
       } else if (m.type === "result") {
         if (m.id !== lastId) return;
         busy = false; refresh();
+        if (again) { again = false; run(); return; }        // another file came in meanwhile: this result is not shown
         const r = JSON.parse(m.json);
         if (r.error) { $("result").hidden = true; say(r.error, true); return; }
         say(`Done in ${m.seconds} s, on your computer.`);
         show(r);
       } else if (m.type === "error") {
         busy = false; refresh();
+        if (again && !m.boot) { again = false; run(); return; }
+        again = false;
         say(m.boot ? m.text + " Check your connection and reload the page."
-                   : "The annotation stopped on an unexpected problem. This is our fault, not your file’s: please use “Tell us” below. (" + m.text.trim().split("\n").pop().slice(0, 200) + ")", true);
+                   : "The annotation stopped on an unexpected problem. This is our fault, not your file’s: please tell us. (" + m.text.trim().split("\n").pop().slice(0, 200) + ")", true);
+        if (!m.boot) status.insertAdjacentHTML("beforeend", " " + suggest("Report this problem", { suggest: "finding", part: "annotation page",
+          field: "error", now: m.text.trim().split("\n").pop().slice(0, 200) }));
       }
     };
     worker.onerror = () => { busy = false; refresh(); say("The annotation engine could not start. Try reloading the page, or another browser.", true); };
@@ -82,7 +87,8 @@
   }
 
   function run() {
-    if (busy || !worker) { if (!worker) setTimeout(run, 150); return; }
+    if (!worker) { setTimeout(run, 150); return; }
+    if (busy) { again = true; return; }
     let name, bytes;
     if (file) { name = file.name; bytes = file.bytes.slice(0); }
     else { name = ""; bytes = new TextEncoder().encode(seq.value).buffer; }

@@ -43,10 +43,14 @@ python tools/validate_parts.py     # schema + SO coverage + claim model/vocab
 python tools/build_gb.py           # regenerate each part's .gb from its JSON
 python tools/build_catalog.py      # regenerate catalog.json / index.json / llms.txt / downloads
 python tools/check_library.py      # library quality gate: unique names, declared overlaps, sizes
+python tools/check_descriptions.py # descriptions written for a person
 python tools/build_rdf.py          # catalog.ttl / catalog.jsonld
 pyshacl -s tools/shapes.ttl -i rdfs catalog.ttl
 pytest tests/ -q
 ```
+
+(The tests of the annotation page need its engine: `pip install docs/assets/annotate/seqmake_annotate-*.whl`.
+Those that use a browser also need `playwright` and the built site; CI has both.)
 
 (`tools/check_all.py` runs the regenerate-and-gate sequence in one shot.) These are exactly what
 `.github/workflows/validate.yml` runs in CI — pass them locally and your PR passes.
