@@ -332,8 +332,10 @@ def _outranked(rec: SeqRecord) -> set[str]:
             if f.type != "misc_feature" or size % 3 or size < 300:
                 return False
             around = _in_frame(rec, f, 20)
+            # inside a fusion a protein often lacks its start codon
             return protein not in around and any(
-                len(q) * 3 >= 0.9 * size and q in around for s, (_, q) in _seqs.items() if q and s != slug)
+                len(q) * 3 >= 0.9 * size and (q[1:] if q[0] == "M" else q) in around
+                for s, (_, q) in _seqs.items() if q and s != slug)
         if not dna or size < 25 or str(f.extract(rec.seq)).upper() == dna.partition("|")[0]:
             return False
         lo, around = _around(rec, f, 60)

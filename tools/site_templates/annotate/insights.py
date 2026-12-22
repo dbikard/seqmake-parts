@@ -228,6 +228,14 @@ def broken_markers(rec, cards: dict) -> list[dict]:
     return out
 
 
+def _inside_unchanged(f, rec, cards: dict) -> bool:
+    """The feature lies in a larger catalog part that is here whole and unchanged: its
+    differences belong to that part (the two dTomato halves of a tdTomato)."""
+    return any(g is not f and _size(g) > _size(f) and slug_of(g) and slug_of(g) != slug_of(f)
+               and re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])) == cards.get(slug_of(g), {}).get("name")
+               and _overlap(f, g) == _size(f) for g in rec.features)
+
+
 def differences(rec, cards: dict) -> list[dict]:
     """Whole parts whose sequence differs from the catalog's, and which annotated
     element the changes fall in."""
@@ -235,7 +243,7 @@ def differences(rec, cards: dict) -> list[dict]:
     seen: dict[tuple, dict] = {}
     for f in top_parts(rec):
         raw = str(f.qualifiers["label"][0])
-        if is_piece_of_part(f, cards) or is_minor(f):
+        if is_piece_of_part(f, cards) or is_minor(f) or _inside_unchanged(f, rec, cards):
             continue
         slug = slug_of(f)
         c = cards.get(slug, {})

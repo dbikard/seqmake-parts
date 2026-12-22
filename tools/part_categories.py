@@ -39,6 +39,7 @@ CATEGORIES: dict[str, tuple[str, str]] = {
 # SO accession of the main feature -> category id.
 SO_CATEGORY: dict[str, str] = {
     "SO:0000167": "promoter",            # promoter
+    "SO:0002205": "promoter",            # response_element (arrays of binding sites in front of a minimal promoter)
     "SO:0000165": "promoter",            # enhancer (transcription control, shelved with promoters)
     "SO:0000627": "promoter",            # insulator (transcription control, shelved with promoters)
     "SO:0000057": "operator",            # operator
@@ -100,6 +101,7 @@ KEY_CATEGORY: dict[str, str] = {
 # A chip more specific than the category's singular label, by SO term.
 SO_CHIP: dict[str, str] = {
     "SO:0000165": "Enhancer",
+    "SO:0002205": "Response element",
     "SO:0000627": "Insulator",
     "SO:0000204": "5' UTR",
     "SO:0000205": "3' UTR",

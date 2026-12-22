@@ -599,3 +599,15 @@ def test_a_known_form_is_named_and_not_called_a_finding(page):
     assert "blaTEM-1" in {f["label"] for f in r["molecule"]["features"]}
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
     assert f["minor"] and "TEM-181" in f["text"] and f["url"].startswith("https://")
+
+
+@engine
+def test_a_protein_fused_without_its_start_codon_keeps_its_name(page):
+    """EGFP behind T2A has no Met of its own, and must not be read as a piece of sfGFP."""
+    from Bio.Seq import Seq
+    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
+    code = lambda p: "".join(table[x] for x in p)
+    head = _part("bla")
+    seq = _filler(200, 61) + code(head + "GSGEGRGSLLTCGDVEENPGP" + _part("EGFP")[1:] + "*") + _filler(200, 62)
+    labels = {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
+    assert "EGFP" in labels and not any(x.startswith("sfGFP") for x in labels)
