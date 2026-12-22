@@ -236,7 +236,13 @@ def _copies(outer: dict, inner: dict) -> list[int]:
     """Start of every copy of ``inner`` in ``outer`` (both strands for DNA)."""
     so, si = outer["seq"], inner["seq"]
     pats = {si} if inner["protein"] else {si, _rc(si)}
-    return sorted(i for i in range(len(so) - len(si) + 1) if so[i:i + len(si)] in pats)
+    out = set()
+    for pat in pats:
+        i = so.find(pat)
+        while i >= 0:
+            out.add(i)
+            i = so.find(pat, i + 1)
+    return sorted(out)
 
 
 def _child_declares(outer: dict, inner: dict, at: int) -> bool:
@@ -330,6 +336,7 @@ def check_overlaps(parts: list[dict]) -> list[str]:
     k = {False: 12, True: 5}
     kms = {id(p): _kmers(p["seq"], k[p["protein"]]) | (set() if p["protein"]
            else _kmers(_rc(p["seq"]), 12)) for p in parts}
+    own = {id(p): _kmers(p["seq"], k[p["protein"]]) for p in parts}
     for a, b in combinations(parts, 2):
         if a["protein"] != b["protein"]:
             continue
@@ -347,7 +354,7 @@ def check_overlaps(parts: list[dict]) -> list[str]:
         if inside:
             ident = 1.0
         else:
-            ki = _kmers(si, k[inner["protein"]])
+            ki = own[id(inner)]
             if not ki or len(ki & kms[id(outer)]) < 0.5 * len(ki):
                 continue
             ident = identity_over_shorter(si, so, inner["protein"])
