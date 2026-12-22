@@ -171,7 +171,7 @@
     },
     {
       "type": "stem_loop",
-      "start": 18,
+      "start": 9,
       "end": 41,
       "strand": 1,
       "qualifiers": {
@@ -182,7 +182,7 @@
           "rrnBT1T2"
         ],
         "note": [
-          "The core of the T1 hairpin: CAGUC pairs with GACUG around a GGAA loop. The full stem is longer than this span: upstream, GAAAGGC (bases 11-17) pairs with GCCUUUC (bases 34-40). It is the hairpin-dependent (class I) termination signal of rrnB T1 (Sohn & Kang 2005)."
+          "The T1 hairpin with its extended stem, as predicted and drawn by Cambray et al. 2013 (Fig. 4C): CGAAAGGCUCAGUC (bases 10-23) pairs with GACUGGGCCUUUCG (bases 28-41) around a loop that reads GGAA here and GAAA in the operon. It is the hairpin-dependent (class I) termination signal of rrnB T1 (Sohn & Kang 2005)."
         ],
         "db_xref": [
           "SO:0000313"
@@ -301,140 +301,6 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "Tandem intrinsic (Rho-independent) double terminator: two consecutive GC-rich-hairpin/U-tract terminators (T1 then T2) terminate E. coli RNA polymerase without accessory factors.",
-      "value": {
-        "mechanism": "intrinsic",
-        "rho_dependent": false,
-        "architecture": "tandem T1+T2",
-        "t1_hairpin": "CAGTCGAAAGACTGGGCCTTTCG",
-        "t2_hairpin": "AAGGCCATCCTGACGGATGGCCTT"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6202587",
-        "doi": "10.1016/0378-1119(84)90137-9",
-        "quote": "rrnB T1 and T2 each function separately as transcription terminators",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "says why the double terminator is used",
-      "last_checked": "2026-12-22",
-      "superseded_by": "mechanism__v2",
-      "comment": "superseded by mechanism__v2: Rho independence is inferred from the sequence; the T1 hairpin given in the value has one wrong base for this part.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "strength_class",
-      "type": "termination_efficiency",
-      "label": "Strong terminator: the T1 component alone terminates host RNA polymerase at >97% efficiency, above the >95% strong-terminator threshold; the tandem T1+T2 arrangement provides additional read-through insulation.",
-      "value": {
-        "strength": "strong",
-        "termination_efficiency_pct": 97,
-        "comparator": ">95% threshold",
-        "basis": "T1 component"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "23511967",
-        "doi": "10.1093/nar/gkt163",
-        "quote": "rrnB T1 measured at greater than 97% termination efficiency in a systematic measurement of intrinsic terminators in E. coli",
-        "quote_source": "primary",
-        "section": "systematic terminator measurement"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "measured efficiency of the part",
-      "last_checked": "2026-12-22",
-      "superseded_by": "strength_class__v2",
-      "comment": "superseded by strength_class__v2: The >97 % figure is for a T1 sequence that differs from the T1 in this part by one base; the added insulation from T2 and the \">95 % threshold\" are not in the paper.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "tandem_unit",
-      "type": "caveat",
-      "label": "T1 and T2 act as a tandem terminator cluster (one functional unit): both terminators are read through together only by phage lambda N and Q antiterminators, demonstrating they function as a coupled T1-T2 cluster.",
-      "value": {
-        "architecture": "tandem T1-T2 cluster",
-        "read_through": "phage lambda N/Q antiterminators",
-        "functions_as": "single unit"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "1719220",
-        "doi": "10.1016/0022-2836(91)90737-q",
-        "quote": "Suppression of the terminator cluster T1-T2 of Escherichia coli ribosomal RNA operon, rrnB, by phage lambda antiterminators",
-        "quote_source": "primary",
-        "section": "Title/Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "warns that antiterminated polymerase reads through",
-      "last_checked": "2026-12-22",
-      "superseded_by": "tandem_unit__v2",
-      "comment": "superseded by tandem_unit__v2: The paper did not test whether T1 and T2 act as one coupled unit.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Functions as an efficient terminator for E. coli (sigma-70) RNA polymerase; the T1 component also terminates phage (T7/SP6) RNA polymerases via a hairpin-independent class II conserved sequence.",
-      "value": {
-        "host": "Escherichia coli",
-        "host_rnap": true,
-        "phage_rnap": "T7/SP6 (via T1 class II CS)"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "1718749",
-        "doi": "10.1111/j.1432-1033.1991.tb16326.x",
-        "quote": "T1 and T2 are each efficient standalone terminators in a galK reporter assay",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "host in which the double terminator works",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: The T7/SP6 half is not in this paper; it comes from PMID 15615852, already cited by this part.",
-      "source_read": "abstract"
-    },
-    {
       "id": "host_range__v2",
       "type": "host_range",
       "label": "The rrnB T1 and T2 terminators are each efficient in E. coli in vivo (galK reporter assay); translation reading through them sharply lowers their efficiency.",
@@ -447,8 +313,9 @@
       "source": {
         "pmid": "1718749",
         "doi": "10.1111/j.1432-1033.1991.tb16326.x",
-        "quote": "(a) T1 and T2 are both efficient terminators in isolated forms.",
-        "quote_source": "primary"
+        "quote": "(a) T1 and T2 are both efficient terminators in isolated forms. [...] (d) Translation radically decreases the efficiency of the terminators.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -456,53 +323,18 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "host_range",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "host in which the double terminator works",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
-    },
-    {
-      "id": "strength_class__v2",
-      "type": "termination_efficiency",
-      "label": "Its T1 copy has the rrnA T1 sequence (CGG, not CGA, in the hairpin loop region); Cambray et al. 2013 measured 96.4 % termination for rrnA T1 in its native context (97.3 % for rrnB T1). The tandem T1-T2 was not measured there.",
-      "value": {
-        "strength": "strong",
-        "termination_efficiency_pct": 96.4,
-        "basis": "rrnA T1, same sequence as the T1 copy of this part",
-        "tandem_measured": false
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "23511967",
-        "doi": "10.1093/nar/gkt163",
-        "quote": "rrnA T1 | 777 | NC_000913.2 | 4038644..4038734 | NA | GGGAACTGCCAGGCATCAAATAAAACGAAAGGCTCAGTCGGAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTG | 1 | 96.43",
-        "quote_source": "primary",
-        "section": "systematic terminator measurement",
-        "table": "Supplementary Table 1"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "strength_class",
-      "usefulness": "high",
-      "usefulness_rationale": "measured efficiency of the part",
-      "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "full_text"
     },
     {
       "id": "tandem_unit__v2",
       "type": "caveat",
-      "label": "Not a superterminator: RNA polymerase modified by phage lambda N or Q reads through T1-T2 quite efficiently, whereas the antitermination of the rrn leader does not overcome it.",
+      "label": "RNA polymerase modified by phage lambda N or Q reads through T1-T2 quite efficiently, whereas the antitermination of the rrn operons does not overcome it",
       "value": {
         "read_through_by": [
           "lambda N",
@@ -514,9 +346,9 @@
       "source": {
         "pmid": "1719220",
         "doi": "10.1016/0022-2836(91)90737-q",
-        "quote": "Measurement of downstream gene expression shows that RNA polymerase modified by either N or Q reads through the T1-T2 terminators quite efficiently.",
+        "quote": "This antitermination mechanism is unable to overcome the T1-T2 terminator cluster located at the end of an rrn operon, such as rrnB. [...] Measurement of downstream gene expression shows that RNA polymerase modified by either N or Q reads through the T1-T2 terminators quite efficiently.",
         "quote_source": "primary",
-        "section": "Title/Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -524,46 +356,12 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "tandem_unit",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "warns that antiterminated polymerase reads through",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "abstract"
-    },
-    {
-      "id": "mechanism__v2",
-      "type": "mechanism",
-      "label": "Tandem terminator: T1 and T2 of rrnB, each of which functions separately in vivo; both carry a GC-rich hairpin and T-run typical of intrinsic terminators.",
-      "value": {
-        "mechanism": "intrinsic (predicted from sequence)",
-        "architecture": "tandem T1+T2",
-        "t1_hairpin": "CAGTCGGAAGACTGGGCCTTTCG",
-        "t2_hairpin": "AAGGCCATCCTGACGGATGGCCTT"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6202587",
-        "doi": "10.1016/0378-1119(84)90137-9",
-        "quote": "It was also shown that the putative rrnB terminators, T1 and T2, each function separately in vivo.",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "mechanism",
-      "usefulness": "medium",
-      "usefulness_rationale": "says why the double terminator is used",
-      "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

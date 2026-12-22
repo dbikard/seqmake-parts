@@ -111,21 +111,18 @@
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "The stored sequence is the engineered P1'-Gly variant (ENLYFQG); the natural TEV NIb|CP junction is ENLYFQS (P1'=Ser)",
+      "label": "The natural TEV NIb/capsid protein cleavage site is ENLYFQS; this part is the variant with Gly in place of the final Ser (ENLYFQG)",
       "value": {
         "stored_sequence": "ENLYFQG",
         "natural_sequence": "ENLYFQS",
         "variant": "P1' Ser->Gly (S->G at position 7)",
-        "natural_origin": "TEV genome polyprotein, NIb|CP cleavage junction (UniProt P04517 aa 2786-2792 / GenBank M15239 frame+1)",
-        "rationale": "P1'-Gly is a well-established engineered form: it is accepted by TEV protease and leaves a single non-native Gly on the cleaved product; both ENLYFQG and ENLYFQS are widely used recombinant TEV sites",
-        "identity_to_natural_pct": 85.7
+        "natural_origin": "TEV genome polyprotein, NIb/capsid protein cleavage site (UniProt P04517 residues 2786-2792)"
       },
       "source": {
-        "pmid": "12074568",
-        "doi": "10.1016/S0006-291X(02)00574-0",
-        "quote": "it is believed to require a Gly or Ser residue in the P1' position of its substrates to process them with reasonable efficiency.",
+        "url": "https://rest.uniprot.org/uniprotkb/P04517.txt",
+        "quote": "SITE 2791..2792 /note=\"Cleavage; by NIa-pro\"",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "record"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -133,38 +130,26 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "tells the user which P1' residue the stored site has",
       "last_checked": "2026-12-22",
       "comment": "The natural NIb/CP junction comes from the UniProt record, not from this abstract.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "p1prime_specificity",
       "type": "recognition_specificity",
-      "label": "Many side chains are accepted at P1' with little effect on processing; Gly, Ala, Ser, Met and Cys are tolerated best, and negatively charged and beta-branched hydrophobic residues inhibit cleavage",
+      "label": "Many side chains can be accommodated at the P1' position of a TEV protease site with little impact on the efficiency of processing",
       "value": {
-        "position": "P1'",
-        "tolerated": [
-          "Gly",
-          "Ser",
-          "Ala",
-          "Met",
-          "Cys",
-          "His"
-        ],
-        "not_tolerated": [
-          "Pro"
-        ],
-        "consequence": "the P1' residue becomes the new N-terminal residue of the released downstream product; ENLYFQG leaves an N-terminal Gly, ENLYFQS leaves an N-terminal Ser"
+        "position": "P1'"
       },
       "source": {
         "pmid": "12074568",
         "doi": "10.1016/S0006-291X(02)00574-0",
-        "quote": "The P1' specificity of tobacco etch virus protease",
+        "quote": "The results indicate that many side-chains can be accommodated in the P1' position of a TEV protease recognition site with little impact on the efficiency of processing.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -174,8 +159,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "choice of P1' residue sets the residue left on the product",
@@ -190,16 +175,14 @@
       "value": {
         "function": "site_specific_protease_cleavage_site",
         "use": "tag_removal_from_fusion_protein",
-        "protease": "TEV protease",
-        "founding_demonstration": "use of the TEV (ENLYFQ-S/G) site to release proteins/peptides from fusion proteins with a recombinant plant-virus proteinase",
-        "advantage": "high sequence specificity (7-residue recognition) gives clean, minimal-scar tag removal"
+        "protease": "TEV protease"
       },
       "source": {
         "pmid": "8179197",
         "doi": "10.1006/abio.1994.1060",
-        "quote": "Release of proteins and peptides from fusion proteins using a recombinant plant virus proteinase",
+        "quote": "The peptide or protein of interest is purified as a fusion protein with a TEV proteinase cleavage site sequence located between it and an affinity carrier portion of the fusion. Incubation with the recombinant TEV proteinase mediates release of the peptide or protein of interest.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -207,8 +190,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "names the protease and the use; the site identity repeats the part",
@@ -221,14 +204,18 @@
       "type": "mechanism",
       "label": "Crystal structures of TEV protease mutants with a substrate and with a product peptide show how the enzyme recognises its site",
       "value": {
-        "structure": "TEV protease complexed with a substrate/product peptide",
-        "explains": "structural basis of ENLYFQ(G/S) heptapeptide selectivity",
-        "confirms": "scissile bond is between P1 Gln and P1' residue"
+        "structures": "TEV protease C151A with a substrate; S219D with a product peptide",
+        "resolution_angstrom": {
+          "C151A": 2.2,
+          "S219D": 1.8
+        }
       },
       "source": {
-        "quote_source": "primary",
+        "pmid": "12377789",
         "doi": "10.1074/jbc.M207224200",
-        "quote": "Analysis of the protein-ligand interactions helps to delineate the structural determinants of substrate specificity"
+        "quote": "The crystal structures of two TEV protease mutants, inactive C151A and autolysis-resistant S219D, have now been solved at 2.2- and 1.8-A resolution as complexes with a substrate and product peptide, respectively. [...] Analysis of the protein-ligand interactions helps to delineate the structural determinants of substrate specificity",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -236,8 +223,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "explains specificity but sets no parameter",
@@ -257,9 +244,9 @@
       "source": {
         "pmid": "3409865",
         "doi": "10.1002/j.1460-2075.1988.tb02942.x",
-        "quote": "These cleavage sites or gene product boundaries are defined by the heptapeptide sequence...Glu-Xaa-Xaa-Tyr-Xaa-Gln-Ser or Gly....",
+        "quote": "The 346 kd Mr polyprotein is cleaved by a 49 kd Mr virus-encoded proteinase at five different sites between the dipeptides Gln-Ser or Gln-Gly. These cleavage sites or gene product boundaries are defined by the heptapeptide sequence...Glu-Xaa-Xaa-Tyr-Xaa-Gln-Ser or Gly.... [...] Single amino acid substitutions made at the different positions reveal a strong preference for the naturally conserved amino acids.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -267,13 +254,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "gives the motif and the cut position",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

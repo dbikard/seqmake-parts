@@ -103,7 +103,7 @@
     },
     {
       "type": "stem_loop",
-      "start": 18,
+      "start": 9,
       "end": 41,
       "strand": 1,
       "qualifiers": {
@@ -114,7 +114,7 @@
           "rrnBT1"
         ],
         "note": [
-          "The core of the T1 hairpin: CAGUC pairs with GACUG around a GAAA loop. The full stem is longer than this span: upstream, GAAAGGC (bases 11-17) pairs with GCCUUUC (bases 34-40). It is the hairpin-dependent (class I) termination signal of rrnB T1 (Sohn & Kang 2005)."
+          "The T1 hairpin with its extended stem, as predicted and drawn by Cambray et al. 2013 (Fig. 4C): CGAAAGGCUCAGUC (bases 10-23) pairs with GACUGGGCCUUUCG (bases 28-41) around a GAAA loop. The core hairpin is bases 15-36, the part drawn as the hairpin in a study with T7 RNA polymerase (Schwartz et al. 2003, Fig. 3). It is the hairpin-dependent (class I) termination signal of rrnB T1 (Sohn & Kang 2005)."
         ],
         "db_xref": [
           "SO:0000313"
@@ -190,19 +190,15 @@
       "type": "mechanism",
       "label": "T1 contains an RNA hairpin-dependent (class I) termination signal.",
       "value": {
-        "mechanism": "intrinsic",
-        "rho_dependent": false,
-        "class": "class I (hairpin-dependent)",
-        "hairpin": "CAGTCGAAAGACTGGGCCTTTCG",
-        "u_tract": "TTTT"
+        "class": "class I (hairpin-dependent)"
       },
       "ontology": {},
       "source": {
-        "pmid": "9192998",
-        "doi": "10.1006/jmbi.1997.1015",
-        "quote": "Whereas the mutant enzymes terminate normally at the late terminator in T7 DNA (T(phi)) and rrnB T2, they fail to terminate at one of the termination sites of rrnB T1, and also fail to recognize the PTH and CJ signals.",
+        "pmid": "15615852",
+        "doi": "10.1073/pnas.0406581101",
+        "quote": "Escherichia coli rrnB terminator t1 contains an RNA hairpin-dependent (class I) and a sequence-specific (class II) termination signal.",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -210,8 +206,8 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "low",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "explains termination without Rho",
@@ -220,117 +216,21 @@
       "source_read": "abstract"
     },
     {
-      "id": "strength_class",
-      "type": "termination_efficiency",
-      "label": "Strong terminator: Cambray et al. 2013 measured 97.3% termination for T1 in its native context (a 91 bp window holding this part) and 74.3% for its 31 bp hairpin and U-tract alone.",
-      "value": {
-        "strength": "strong",
-        "termination_efficiency_pct": 97.3,
-        "window": "NC_000913.2 4169764-4169854",
-        "core_only_pct": 74.3
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "23511967",
-        "doi": "10.1093/nar/gkt163",
-        "quote": "rrnB T1 | 776 | NC_000913.2 | 4169764..4169854 | 25 | GGGAACTGCCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCCTG | 1 | 97.27",
-        "quote_source": "primary",
-        "section": "systematic terminator measurement",
-        "table": "Supplementary Table 1"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "measured efficiency of the part",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
-    },
-    {
-      "id": "factor_enhancement",
-      "type": "mechanism",
-      "label": "NusA enhances rrnB T1 termination in vitro to levels matching in-vivo estimates, consistent with the short (4-nt) U-tract being partly rate-limiting in isolation.",
-      "value": {
-        "factor": "NusA",
-        "effect": "enhances termination",
-        "u_tract_length": 4
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "2821282",
-        "doi": "10.1016/0022-2836(87)90486-4",
-        "quote": "NusA protein is an efficient transcription termination factor for certain terminator sites, enhancing rrnB T1 termination",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "factor dependence of efficiency",
-      "last_checked": "2026-12-22",
-      "superseded_by": "factor_enhancement__v2",
-      "comment": "superseded by factor_enhancement__v2: The U-tract explanation is an inference added by the catalog.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Functions as an efficient standalone terminator for E. coli (sigma-70) RNA polymerase.",
-      "value": {
-        "host": "Escherichia coli",
-        "standalone": true
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "1718749",
-        "doi": "10.1111/j.1432-1033.1991.tb16326.x",
-        "quote": "T1 and T2 are each efficient standalone terminators in a galK reporter assay",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-workflow"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "says the part works alone in E. coli",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: The paper does not mention sigma-70; the stored quote is not in the abstract.",
-      "source_read": "abstract"
-    },
-    {
       "id": "phage_rnap_termination",
       "type": "mechanism",
-      "label": "Also terminates phage (T7/SP6) RNA polymerase via a hairpin-independent class II conserved sequence (TATCTGTT).",
+      "label": "T1 also holds a sequence-specific (class II) termination signal for T7 RNA polymerase: TATCTGTT followed by a T-rich stretch",
       "value": {
-        "polymerase": "T7/SP6",
+        "polymerase": "T7 RNA polymerase",
         "signal": "class II conserved sequence",
-        "sequence": "TATCTGTT",
-        "hairpin_required": false
+        "sequence": "TATCTGTT"
       },
       "ontology": {},
       "source": {
         "pmid": "15615852",
         "doi": "10.1073/pnas.0406581101",
-        "quote": "The t1 terminator of the rrn B operon has both classes of termination signal for phage T7 and SP6 RNA polymerases ( 1 , 5 ).",
-        "quote_source": "primary"
+        "quote": "Escherichia coli rrnB terminator t1 contains an RNA hairpin-dependent (class I) and a sequence-specific (class II) termination signal. The latter consists of an 8-bp conserved sequence (CS), TATCTGTT, immediately followed by an 8-bp T rich sequence.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -344,7 +244,7 @@
       "usefulness": "high",
       "usefulness_rationale": "the part also stops T7 and SP6 transcription",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "host_range__v2",
@@ -360,8 +260,9 @@
       "source": {
         "pmid": "1718749",
         "doi": "10.1111/j.1432-1033.1991.tb16326.x",
-        "quote": "(a) T1 and T2 are both efficient terminators in isolated forms.",
-        "quote_source": "primary"
+        "quote": "(a) T1 and T2 are both efficient terminators in isolated forms. [...] (d) Translation radically decreases the efficiency of the terminators.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -369,13 +270,12 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "host_range",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "says the part works alone in E. coli",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
@@ -391,8 +291,9 @@
       "source": {
         "pmid": "2821282",
         "doi": "10.1016/0022-2836(87)90486-4",
-        "quote": "Termination efficiency at both of these sites is enhanced by the E. coli nusA protein, giving final efficiencies of termination in vitro comparable to those estimated in vivo.",
-        "quote_source": "primary"
+        "quote": "Termination efficiency at both of these sites is enhanced by the E. coli nusA protein, giving final efficiencies of termination in vitro comparable to those estimated in vivo. [...] The termination factor activity of the nusA protein does not depend on the presence of rho protein",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -400,13 +301,12 @@
         "agent": "annotate-part-workflow"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "factor_enhancement",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "factor dependence of efficiency",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

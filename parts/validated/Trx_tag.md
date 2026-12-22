@@ -13,7 +13,7 @@ Thioredoxin is a 12-kDa *E. coli* enzyme that oxidises dithiols, and reduces and
 - **Peptide insertion:** short peptides can be inserted in the active-site loop ([PMID 7763371](https://pubmed.ncbi.nlm.nih.gov/7763371/)).
 
 ## Use
-Thioredoxin works better at the N-terminus of the target protein than at the C-terminus. It has no affinity handle of its own, so add a second tag such as His6, as in pET32 ([PMID 24600443](https://pubmed.ncbi.nlm.nih.gov/24600443/)). Published protocols cover construction of the fusion, osmotic release and heat treatment ([PMID 18429194](https://pubmed.ncbi.nlm.nih.gov/18429194/)).
+Thioredoxin works better at the N-terminus of the target protein than at the C-terminus. It is often combined with a second tag for purification, such as the His6 of pET32 ([PMID 24600443](https://pubmed.ncbi.nlm.nih.gov/24600443/)); thioredoxin fusions can also be purified directly on phenylarsine oxide resin ([PMID 22139017](https://pubmed.ncbi.nlm.nih.gov/22139017/)). Published protocols cover construction of the fusion, osmotic release and heat treatment ([PMID 18429194](https://pubmed.ncbi.nlm.nih.gov/18429194/)).
 
 ## References
 - [PMID 2181145](https://pubmed.ncbi.nlm.nih.gov/2181145/) — Katti et al. 1990, *J Mol Biol*. Crystal structure of thioredoxin at 1.68 Å.

@@ -154,10 +154,11 @@
         "scar": "none_downstream"
       },
       "source": {
-        "pmid": "5570436",
-        "quote": "Purification and specificity of porcine enterokinase",
-        "quote_source": "catalog-doc",
-        "section": "title / specificity (Asp)4-Lys"
+        "pmid": "21871965",
+        "doi": "10.1016/j.pep.2011.08.005",
+        "quote": "DDDDK↓ [...] A significant advantage of enteropeptidase is that no critical specificity determinants are located on the C-terminal side of the scissile bond in its substrates (Table 1). Consequently, when an affinity tag is joined to the N-terminus of the protein of interest, in most cases enteropeptidase is able to generate a digestion product with a native N-terminus.",
+        "quote_source": "primary",
+        "section": "enteropeptidase section"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -165,63 +166,29 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "cut position and scar",
       "last_checked": "2026-12-22",
       "comment": "The (Asp)4-Lys specificity and the cut after Lys could not be checked in the source.",
-      "source_read": "none"
-    },
-    {
-      "id": "specificity",
-      "type": "recognition_specificity",
-      "label": "The canonical recognition motif is (Asp)4-Lys-Ile (DDDDK↓I); the four upstream Asp residues and a P1 Lys define the site",
-      "value": {
-        "consensus": "DDDDK",
-        "extended_consensus": "DDDDK-I",
-        "p1_residue": "Lys",
-        "upstream_acidic_tetrad": "(Asp)4"
-      },
-      "source": {
-        "pmid": "2658218",
-        "doi": "10.1016/0968-0004(89)90133-3",
-        "quote": "Enterokinase (enteropeptidase): comparative aspects — (Asp)4-Lys-Ile specificity",
-        "quote_source": "catalog-doc",
-        "section": "specificity review"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the sequence the protease needs",
-      "last_checked": "2026-12-22",
-      "superseded_by": "specificity__v2",
-      "comment": "superseded by specificity__v2: The source is a review, and its abstract does not say where the cut falls; the abstract of PMID 9636275 (in the references) puts it after (Asp)4-Lys.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "use_tag_removal",
       "type": "tag_removal",
-      "label": "DDDDK is used as a fusion-protein tag-removal site; recombinant enterokinase light chain cleaves it to release the target protein",
+      "label": "Recombinant bovine enterokinase light chain cleaves fusion proteins containing the (Asp)4-Lys sequence better than the native two-chain enzyme does",
       "value": {
         "use": "fusion_tag_removal",
-        "reagent": "recombinant enterokinase light chain",
-        "context": "fusion protein after affinity purification"
+        "reagent": "recombinant bovine enterokinase catalytic (light) chain"
       },
       "source": {
         "pmid": "9636275",
         "doi": "10.1038/nbt0995-982",
         "quote": "Interestingly, rEKL activated trypsinogen poorly relative to the native heterodimeric enzyme, but was superior in its ability to cleave artificial fusion proteins containing the (Asp)4-Lys recognition sequence.",
         "quote_source": "primary",
-        "section": "recombinant enterokinase for tag removal"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -238,54 +205,24 @@
       "source_read": "abstract"
     },
     {
-      "id": "off_target_caveat",
-      "type": "caveat",
-      "label": "Enterokinase is not strictly specific: it can cleave at secondary/off-target sites and prefers Arg over Lys at P1; canonical DDDDK is not its fastest substrate",
-      "value": {
-        "promiscuity": "documented",
-        "p1_preference": "Arg > Lys",
-        "secondary_cleavage": "context-dependent off-target cleavage reported",
-        "downstream_context": "P1'=Ser followed by a basic P2' (e.g. SRLLR) enhances cleavage"
-      },
-      "source": {
-        "pmid": "16672368",
-        "doi": "10.1073/pnas.0511108103",
-        "quote": "enteropeptidase is unexpectedly promiscuous; prefers Arg at P1 over Lys; canonical DDDDK is not the fastest substrate",
-        "quote_source": "catalog-doc",
-        "section": "CLiPS specificity profiling"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "warns that DDDDK is neither exclusive nor the fastest site",
-      "last_checked": "2026-12-22",
-      "superseded_by": "off_target_caveat__v2",
-      "comment": "superseded by off_target_caveat__v2: SRLLR belongs to another paper in the part references; off-target cuts in fusion proteins are not shown in the abstract.",
-      "source_read": "abstract"
-    },
-    {
       "id": "sequence_variant_DDDDR",
       "type": "sequence_variant",
-      "label": "The DDDDR variant (P1 Lys→Arg) is cleaved more efficiently, requiring 3–6x less enzyme than DDDDK for equivalent fusion-protein cleavage",
+      "label": "In two thioredoxin fusions (TRAIL and FGF-2), DDDDR needed 3-6 times less enteropeptidase catalytic subunit than DDDDK for 95% cleavage",
       "value": {
         "variant": "DDDDR",
         "change": "K5R",
-        "effect": "higher cleavage efficiency",
-        "enzyme_saving": "3-6x less enzyme vs DDDDK"
+        "enzyme_saving": "3-6-fold less enzyme for 95% cleavage",
+        "tested_on": [
+          "Trx/TRAIL",
+          "Trx/FGF-2"
+        ]
       },
       "source": {
         "pmid": "21515380",
         "doi": "10.1016/j.pep.2011.04.005",
         "quote": "We have demonstrated that 3-6-fold lower amounts of the catalytic subunit of human and bovine enteropeptidase is required for 95% cleavage of Trx/TRAIL and Trx/FGF-2 fusions with (Asp)(4)-Arg cleavage sequence in comparison to native sequence (Asp)(4)-Lys.",
         "quote_source": "primary",
-        "section": "engineering recommendation"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -312,9 +249,9 @@
       "source": {
         "pmid": "16672368",
         "doi": "10.1073/pnas.0511108103",
-        "quote": "but exhibited a preference for substrates with the motif (D/E)RM, which were cleaved substantially faster than the canonical DDDDK recognition sequence, widely used for protein purification.",
+        "quote": "Enteropeptidase was unexpectedly promiscuous, but exhibited a preference for substrates with the motif (D/E)RM, which were cleaved substantially faster than the canonical DDDDK recognition sequence, widely used for protein purification.",
         "quote_source": "primary",
-        "section": "CLiPS specificity profiling"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -322,44 +259,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "off_target_caveat",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "warns that DDDDK is neither exclusive nor the fastest site",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "abstract"
-    },
-    {
-      "id": "specificity__v2",
-      "type": "recognition_specificity",
-      "label": "Enterokinase is specific for (Asp)4-Lys-Ile, the sequence at which it activates trypsinogen; it cuts after the Lys.",
-      "value": {
-        "consensus": "DDDDK",
-        "extended_consensus": "DDDDK-I",
-        "cleaves_after": "Lys"
-      },
-      "source": {
-        "pmid": "2658218",
-        "doi": "10.1016/0968-0004(89)90133-3",
-        "quote": "The serine protease enterokinase is the physiological activator of trypsinogen and has a specificity for the sequence (Asp)4-Lys-Ile.",
-        "quote_source": "primary",
-        "section": "specificity review"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "secondary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "specificity",
-      "usefulness": "high",
-      "usefulness_rationale": "the sequence the protease needs",
-      "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

@@ -18,7 +18,11 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
    | the longer page ("In detail") | `parts/validated/<slug>.md` |
 
    One story can serve several parts (its `applies_to`), and the same fact can stand in several places:
-   search for the number or the PMID too, and correct every copy.
+   search for the number or the PMID too, and correct every copy, related parts included.
+
+   In the JSON, a feature's `start` counts from 0 and its `end` is not included: bases 10 to 41 are
+   `"start": 9, "end": 41`. Text counts bases from 1. Move an end only when a source, text or figure, puts
+   it there; if sources differ, say in the note which one the feature follows.
 
    Everything else (`.gb`, `catalog.json`, `index.json`, `llms.txt`, RDF) is generated: do not edit it.
 3. **Open the source** and read the passage. An abstract is enough when it states the fact itself, not when
@@ -29,9 +33,11 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
 4. **Change as little as possible.** In a story, each sentence keeps a quote in `facts` that supports
    all of it, with its PMID, DOI or link (`sentence` counts from 0; -1 is the headline).
    Text says what the part is, never how the text changed.
-5. **Run the checks.** `python tools/check_all.py` rebuilds the generated files and checks everything.
-   If you changed a name or a sequence, run `python tools/changes.py record` first.
-6. **Propose it.** Commit your change with the rebuilt files, `git push`, `gh pr create`. In the
+5. **Run the checks.** `python tools/check_all.py` rebuilds the generated files and checks everything
+   (about a minute). If you changed a name or a sequence, run `python tools/changes.py record` first.
+   Commit your change with the rebuilt files, then run it once more: "generated artifacts up to date"
+   passes only after the commit.
+6. **Propose it.** `git push`, `gh pr create`. In the
    pull request give the source and its own words. Someone checks them before merging.
 
 ## Add a missing part

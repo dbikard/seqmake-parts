@@ -158,55 +158,25 @@
   ],
   "provenance": {
     "migrated_from": "genbank",
-    "sequence_source": "p15A origin; bases V00309 218-763 (Selzer et al. 1983), reverse complement, identical over this span; = pACYC184 (X06403) 848-1393 except the base at V00309 662, which the deposit itself flags as a conflict."
+    "sequence_source": "p15A origin; bases V00309 218-763 (Selzer et al. 1983), reverse complement, identical over this span. Also identical in pACYC184 (X06403) 848-1393."
   },
   "functional_claims": [
     {
-      "id": "copy_number",
-      "type": "mechanism",
-      "label": "Medium-copy ColE1-type (p15A) origin; copy number set by the RNA I/RNA II antisense system.",
-      "value": {
-        "copy_number": "medium",
-        "control": "RNA I / RNA II antisense"
-      },
-      "ontology": {},
-      "source": {
-        "pmid": "6186390",
-        "quote": "The p15A origin: the 546 bp natural ColE1-type replication origin from the RNA II promoter -35 to the RNA-to-DNA transition, whose copy number is controlled by the divergent RNA I / RNA II antisense system. Base 69 is C, as in the p15A, pACYC177 and pACYC184 deposits (V00309 / X06402 / X06403; V00309 base 695 = G) and in the p15A copies of current vectors; the retired p15A_ori record had T there.",
-        "quote_source": "catalog-doc"
-      },
-      "provenance": {
-        "method": "transcribed-from-doc",
-        "from": "p15A.md",
-        "agent": "ai-assistant"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "copy control decides compatibility and dose",
-      "last_checked": "2026-12-22",
-      "superseded_by": "copy_number__v2",
-      "comment": "superseded by copy_number__v2: \"Medium copy\" is not in the abstract and needs another source.",
-      "source_read": "abstract"
-    },
-    {
       "id": "boundaries",
       "type": "sequence_feature",
-      "label": "Spans p15A V00309 218-763 (minus strand): from the RNA II promoter -35 (TTGAGA, the ColE1 -35 conserved) to the RNA-to-DNA transition. Selzer et al. map the replication start to three consecutive nucleotides, deposited as V00309 rep_origin 764..766; the part ends at the base before them, the end of the ColE1 (589 bp form) part by alignment (pBR322 2534).",
+      "label": "Spans bases 218-763 of the p15A record V00309 (minus strand); replication starts at one of three consecutive nucleotides, deposited as 764-766, just outside this part",
       "value": {
         "reference": "GenBank V00309",
         "span": "218-763 (complement)",
         "length_bp": 546,
-        "start": "RNA II promoter -35",
-        "end": "RNA-to-DNA transition (before V00309 764-766)"
+        "replication_start": "V00309 764-766"
       },
       "ontology": {},
       "source": {
         "pmid": "6186390",
-        "quote": "In each system, replication initiates at any of three consecutive nucleotides located at a unique site. Primer transcription starts 508 bp upstream of the replication origin.",
-        "quote_source": "primary"
+        "quote": "In each system, replication initiates at any of three consecutive nucleotides located at a unique site.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -214,33 +184,29 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "documents the ends of the part",
       "last_checked": "2026-12-22",
       "comment": "The span comes from sequence comparison, not from the paper; the pBR322 2534 alignment was not rechecked.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "sequence_variant__v2",
       "type": "sequence_variant",
-      "label": "Base 69 is C in the p15A, pACYC177 and pACYC184 deposits. V00309 flags a conflict at 661-663 (base 102 of the part), where another reading is one base shorter.",
+      "label": "The V00309 record flags a conflict at its bases 661-663 (bases 101-103 of the part), where another reading is one base shorter",
       "value": {
-        "position_69": "C",
-        "deposits": {
-          "V00309": "695 (G on the top strand)",
-          "X06402": "1260 (G on the top strand)",
-          "X06403": "916 (C on the top strand)"
-        },
-        "conflict": "V00309 661..663, replace \"ag\""
+        "conflict": "V00309 661..663, replace \"ag\"",
+        "part_bases": "101-103"
       },
       "ontology": {},
       "source": {
         "url": "https://www.ncbi.nlm.nih.gov/nuccore/V00309",
         "quote": "misc_difference 661..663 /note=\"conflict\" /citation=[1] /replace=\"ag\"",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "record"
       },
       "provenance": {
         "method": "bioinformatic-alignment",
@@ -248,13 +214,12 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "resolves a base that maps disagree on",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
@@ -269,8 +234,9 @@
       "ontology": {},
       "source": {
         "pmid": "6186390",
-        "quote": "This region specifies an RNA (RNA I) of about 105 nucleotides that is involved in regulation of primer formation.",
-        "quote_source": "primary"
+        "quote": "The region between 294 and 524 bp upstream of the origin determines the incompatibility property. This region specifies an RNA (RNA I) of about 105 nucleotides that is involved in regulation of primer formation.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -278,13 +244,12 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "copy_number",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "copy control decides compatibility and dose",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

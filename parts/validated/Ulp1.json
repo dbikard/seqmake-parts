@@ -110,21 +110,19 @@
       "type": "mechanism",
       "label": "Ulp1 is a cysteine protease with the catalytic triad Cys580-His514-Asp531",
       "value": {
-        "enzyme_class": "cysteine endopeptidase (clan CE; SENP/Ulp family)",
+        "enzyme_class": "cysteine protease",
         "catalytic_triad": [
           "Cys580",
           "His514",
           "Asp531"
-        ],
-        "recognition": "fold-dependent recognition of the globular SUMO/Smt3 domain",
-        "cleavage": "after the SUMO C-terminal Gly-Gly, releasing a native N-terminus"
+        ]
       },
       "source": {
-        "pmid": "10882122",
-        "doi": "10.1016/s1097-2765(00)80326-3",
-        "quote": "Ulp1-SUMO crystal structure and genetic analysis reveal conserved interactions and a regulatory element essential for cell growth in yeast",
+        "pmid": "36293045",
+        "doi": "10.3390/ijms232012188",
+        "quote": "the catalytic triad C580–H514–D531 enables the precise cleavage behind the conserved Gly–Gly motif",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -132,37 +130,30 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "catalytic residues do not guide use",
       "last_checked": "2026-12-22",
       "comment": "Triad residues and fold recognition unchecked; the stored quote is the title only.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
       "label": "Redesigned Ulp1 variants are up to 12 times more soluble and keep wild-type or better activity; a SUMO protease from Chaetomium thermophilum (28% sequence identity) is another alternative",
       "value": {
-        "wild_type_construct": "Ulp1(403-621)",
-        "engineered_variants": [
-          "Ulp1_R1",
-          "Ulp1_R2",
-          "Ulp1_R3",
-          "Ulp1_R4"
-        ],
-        "engineered_property": "up to ~12x improved solubility, WT-level catalytic activity (computational solubility redesign)",
-        "orthologous_enzyme": "Chaetomium thermophilum SUMO protease (~28% identity, ~4x higher Vmax, PDB 6DG4)",
-        "relation_to_this_part": "this part is the wild-type S. cerevisiae 403-621 catalytic domain; the listed variants are derivatives/orthologs, not this exact sequence"
+        "engineered_property": "up to 12 times more soluble, wild-type or better activity",
+        "orthologous_enzyme": "Chaetomium thermophilum SUMO protease (28% sequence identity)",
+        "relation_to_this_part": "this part is the wild-type S. cerevisiae 403-621 catalytic domain, not one of these enzymes"
       },
       "source": {
         "pmid": "29976752",
         "doi": "10.1074/jbc.RA118.004146",
-        "quote": "Discovery and engineering of enhanced SUMO protease enzymes",
+        "quote": "we found that these re-engineered enzymes can be more thermostable and up to 12 times more soluble, all while retaining WT-or-better levels of SUMO protease activity. [...] this enzyme exhibits structural and functional conservation with the S. cerevisiae SUMO protease, despite exhibiting only 28% sequence identity",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -170,8 +161,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "points to more soluble alternatives",
@@ -191,7 +182,7 @@
         "doi": "10.1023/B:JSFG.0000029237.70316.52",
         "quote": "SUMO protease 1 was able to cleave a variety of SUMO fusions robustly and with impeccable specificity.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -199,19 +190,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "names the tag it removes",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "recognition_specificity__v2",
       "type": "recognition_specificity",
-      "label": "Ulp1 cuts SUMO fusions efficiently with any residue except proline at the +1 position",
+      "label": "Ulp1 efficiently cleaved SUMO-GFP fusions with any amino acid except proline at the +1 position of the cleavage site",
       "value": {
         "p1prime_constraint": "any residue tolerated except proline"
       },
@@ -228,21 +218,19 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "warns that a passenger starting with proline is not released",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "application__v2",
       "type": "application",
-      "label": "Used to remove N-terminal SUMO tags; active over a broad range of buffer and temperature conditions",
+      "label": "In tests on SUMO fusions, Ulp1 was active over a broad range of buffer and temperature conditions",
       "value": {
-        "application": "removal of N-terminal SUMO tags",
         "conditions": "broad range of buffer and temperature conditions"
       },
       "source": {
@@ -258,13 +246,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "tells the user conditions are not critical",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
@@ -279,9 +266,9 @@
       "source": {
         "pmid": "31586598",
         "doi": "10.1016/j.pep.2019.105507",
-        "quote": "However, we have observed that the soluble and catalytically active Ulp1403-621 inhibits the growth of E. coli host cells.",
+        "quote": "However, we have observed that the soluble and catalytically active Ulp1403-621 inhibits the growth of E. coli host cells. [...] Approximately 80 mg of active Ulp1416-621 catalytic domain can be produced from 1 L of high cell-density E. coli culture.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -289,50 +276,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "failure mode with a workaround and a yield",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
-    },
-    {
-      "id": "host_range__v2",
-      "type": "host_range",
-      "label": "From Saccharomyces cerevisiae (ULP1); the catalytic domain is active when purified from bacterial cells",
-      "value": {
-        "origin": "Saccharomyces cerevisiae (ULP1)",
-        "primary_production_host": "Escherichia coli",
-        "use_context": "in vitro tag removal of SUMO-fusion proteins"
-      },
-      "source": {
-        "pmid": "12654900",
-        "doi": "10.1083/jcb.200212052",
-        "quote": "Catalytic activity of recombinant GST-Ulp1 deletion proteins purified from bacterial cells was determined by in vitro processing",
-        "quote_source": "primary",
-        "section": "title and abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "origin and usual production host are generic",
-      "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "full_text"
     },
     {
       "id": "structure__v2",
       "type": "domain_function",
-      "label": "The catalytic domain alone (residues 418-621) supports yeast growth and cleaves SUMO in vitro; the N-terminal region (particularly residues 144-346) localizes Ulp1 to the nuclear envelope and shapes its substrate range. This part (403-621) contains the whole catalytic domain.",
+      "label": "The catalytic domain alone (residues 418-621) supports yeast growth and cleaves SUMO in vitro; residues 144-346 are needed to localize Ulp1 to the nuclear envelope",
       "value": {
         "construct": "residues 403-621",
         "sufficient_for_viability": "residues 418-621 (ulp1-C204)",
@@ -341,9 +296,9 @@
       "source": {
         "pmid": "12654900",
         "doi": "10.1083/jcb.200212052",
-        "quote": "deletions could be extended as far as residue 417 (ulp1-C204) without a significant effect on growth rate at 30°C",
+        "quote": "deletions could be extended as far as residue 417 (ulp1-C204) without a significant effect on growth rate at 30°C [...] the COOH-terminal catalytic domain of Ulp1 is both necessary and sufficient for the essential function of the protein in cell cycle progression and for Smt3 precursor cleavage. [...] We conclude that the NH2-terminal domain of Ulp1, particularly residues between positions 144–346, are necessary for nuclear envelope localization.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -351,13 +306,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "shows how far the enzyme can be trimmed",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     }
   ],

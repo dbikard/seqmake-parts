@@ -150,6 +150,33 @@ def _set_accession(data: dict, new_acc: str) -> None:
         [f"UniProt:{new_acc}"]
 
 
+# Features that mark residues, not regions: a protein has many of each, so the name says which residue.
+_RESIDUE_TYPES = {"Active site", "Binding site", "Site", "Modified residue", "Disulfide bond"}
+
+
+def residue_label(label: str, uniprot_type: str, start: int, end: int, seq: str) -> str:
+    """``label`` with the residue of the part it marks: 'Binding site (N195)', 'Binding site (195-198)',
+    'Disulfide bond (C33-C36)'. ``start``/``end`` are 0-based, end-exclusive."""
+    if uniprot_type not in _RESIDUE_TYPES or not 0 <= start < end <= len(seq):
+        return label
+    first, last = f"{seq[start]}{start + 1}", f"{seq[end - 1]}{end}"
+    if end - start == 1:
+        where = first
+    else:
+        where = f"{first}-{last}" if uniprot_type == "Disulfide bond" else f"{start + 1}-{end}"
+    return label if label.endswith(f"({where})") else f"{label} ({where})"
+
+
+def lost_residue(feature: dict, variants: list | None) -> bool:
+    """True when the part replaced a residue this feature marks: dCas9 has no active site at A10, whatever
+    UniProt says of D10 in Cas9."""
+    if feature["uniprot_type"] not in _RESIDUE_TYPES:
+        return False
+    marked = (feature["start"], feature["end"] - 1) if feature["uniprot_type"] == "Disulfide bond" \
+        else range(feature["start"], feature["end"])
+    return any(v["pos"] - 1 in marked for v in variants or [])
+
+
 def _label(uf: dict) -> str:
     t = uf.get("type", "feature")
     desc = (uf.get("description") or "").strip()
@@ -292,6 +319,9 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
 
     def do_import(entry2: dict, prov: dict, result: str) -> str:
         feats = features_from_uniprot(entry2)
+        feats = [f for f in feats if not lost_residue(f, prov.get("variants"))]
+        for f in feats:
+            f["label"] = residue_label(f["label"], f["uniprot_type"], f["start"], f["end"], data["sequence"])
         data["uniprot_features"] = feats
         data["uniprot_import"] = {"fetched": today, **prov}
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -125,7 +125,7 @@
         "doi": "10.1099/0022-1317-73-3-653",
         "quote": "We show that a 14-amino acid oligopeptide, present in the phospho (P) and V proteins of simian virus 5 (SV5), retains its antigenicity when attached to the C terminus of three 'foreign' proteins [p27 and gp110 of simian immunodeficiency virus (SIV) and glutathione S-transferase] such that these proteins can be incorporated into SMAA complexes using a monoclonal antibody (MAb) that was originally raised against the native SV5 P and V proteins.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -133,13 +133,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "position and use shown for the tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
@@ -147,18 +146,16 @@
       "type": "binding_affinity",
       "label": "SV5-Pk1 recognises the core motif PNPLL of the V5 tag",
       "value": {
-        "binder": "mu_SV5-Pk1",
+        "binder": "SV5-Pk1",
         "binder_type": "monoclonal antibody (mouse IgG2a)",
-        "KD": "~20 pM",
-        "core_motif": "PNPLL",
-        "humanized_binder_KD": "571 pM (hu_SV5-Pk1)"
+        "core_motif": "PNPLL"
       },
       "source": {
         "pmid": "40723447",
         "doi": "10.3390/biology14070890",
         "quote": "the monoclonal mouse IgG2a antibody SV5-Pk1 (mu_SV5-Pk1), which exhibits an affinity of ~20 pM and recognizes the core motif PNPLL [9].",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -166,29 +163,33 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "Kd of the standard antibody guides detection and capture",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "trypsin_resistance__v2",
       "type": "conditions",
-      "label": "The V5 tag resists trypsin: it has no arginine and its single lysine precedes a proline. Accutase and papain cleave it within 5 minutes; about half of the signal remains after 30 minutes with collagenases.",
+      "label": "On cells, the V5 tag proved resistant to trypsin (no arginine, and its only lysine precedes a proline), but Accutase and papain cleaved it within 5 minutes",
       "value": {
         "property": "trypsin resistance",
-        "basis": "no Arg; single Lys followed by Pro"
+        "basis": "no Arg; single Lys followed by Pro",
+        "cleaved_by": [
+          "Accutase",
+          "papain"
+        ],
+        "tested_on": "cell-surface reporter protein on Jurkat cells"
       },
       "source": {
         "pmid": "40723447",
         "doi": "10.3390/biology14070890",
-        "quote": "As demonstrated in this study, the V5 tag proved to be resistant to trypsin, as expected from its sequence, which lacks arginine residues and exhibits only one lysine residue preceding the imino acid proline, thus constituting a poor substrate for this protease.",
+        "quote": "As demonstrated in this study, the V5 tag proved to be resistant to trypsin, as expected from its sequence, which lacks arginine residues and exhibits only one lysine residue preceding the imino acid proline [...] Accutase and papain cleaved the V5 tag quantitatively already at short incubation times ≤ 5 min.",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "discussion; results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -196,33 +197,30 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "decides whether trypsin can be used to detach cells before detecting the tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "detection_applications__v2",
       "type": "application",
-      "label": "The V5 tag has been used for immunohistochemistry on FFPE mouse tissue and quantitative flow cytometry, including detection of CAR-T cells that carry a V5-tagged reporter; chemical fixation reduces its recognition by SV5-Pk1.",
+      "label": "The V5 tag has been used to detect cells in FFPE mouse tissue by immunohistochemistry; chemical fixation reduces its recognition by the mouse antibody SV5-Pk1",
       "value": {
         "applications": [
-          "immunohistochemistry (FFPE)",
-          "quantitative flow cytometry",
-          "CAR-T cell tracking",
-          "gene therapy monitoring"
-        ]
+          "immunohistochemistry (FFPE mouse tissue)"
+        ],
+        "caveat": "chemical fixation reduces recognition by SV5-Pk1"
       },
       "source": {
         "pmid": "40723447",
         "doi": "10.3390/biology14070890",
-        "quote": "Immunohistochemistry (IHC) on formalin-fixed paraffin-embedded (FFPE) mouse tissue samples was performed to sensitively detect cells in tissue.",
+        "quote": "Immunohistochemistry (IHC) on formalin-fixed paraffin-embedded (FFPE) mouse tissue samples was performed to sensitively detect cells in tissue. [...] we observed that chemical fixation reduces the recognition of the V5 tag by the mu_SV5Pk1 antibody",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract; discussion"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -230,13 +228,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "lists assays in which the tag has been shown to work",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
@@ -255,7 +252,7 @@
         "doi": "10.1099/jgv.0.002061",
         "quote": "The highest affinity antibody (Hu6=hu_SV5-Pk1 [6]; KD=572 pM; koff=2.74×10−4 s−1 M−1; kon=4.79×105 s−1), which was characterized by the slowest koff rate, showed binding kinetics similar to the original mouse anti-V5 antibody (SV5-Pk1; KD=441 pM; koff=6.79×10−4 s−1; kon=1.54×106 s−1 M−1).",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -263,45 +260,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "gives a Kd and a binder",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
-    },
-    {
-      "id": "epitope_mapping__v2",
-      "type": "antibody_recognition",
-      "label": "Binding of the monoclonal antibody P-k is lost in a virus isolate in which a leucine of the P and V proteins is changed to proline, a change predicted to introduce a beta-turn.",
-      "value": {
-        "antibody": "MAb P-k",
-        "loss_of_binding": "Leu to Pro substitution (predicted beta-turn)",
-        "method": "radioimmune competition with synthetic peptides"
-      },
-      "source": {
-        "pmid": "1713260",
-        "doi": "10.1099/0022-1317-72-7-1551",
-        "quote": "The only amino acid substitution observed between CPI+, CPI- and W3 which altered the predicted secondary structures of the P and V proteins was a leucine to proline change that induced a predicted beta-turn and resulted in the loss of binding of MAb P-k.",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "which residues must stay intact",
-      "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "abstract"
     }
   ]
 }
