@@ -321,17 +321,24 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append(told)
     if not out and (told := _golden_gate_part(fr, whole)):
         out.append(told)
-    if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and (name := _expresses(rec, whole, cards)):
-        tet = name.startswith("CMV") and any(re.match(r"CMV", slug_of(f)) and not re.match(r"CMV_enh", slug_of(f)) and any(
-            (g := fr.between(f, o)) and g[1] - g[0] <= 60 for o in whole if slug_of(o) in ("tetO2", "tetO")) for f in whole)
-        out.append(f"A plasmid for expression in mammalian cells, from the {name}{' with Tet operators behind it' if tet else ''}.")
-    if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out) and any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
-            and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
-        out.append(f"A plasmid for expression in yeast, from the {name}.")
-    if not out and (name := _expresses(rec, whole, cards, "insect")):
-        out.append(f"A plasmid for expression in insect cells, from the {name}.")
-    if not out and (name := _expresses_in_coli(rec, whole, cards)):
-        out.append(f"A plasmid for expression in E. coli, from the {name}.")
+    # What a cassette is made for can be read; what the whole plasmid is for cannot: every cassette is named
+    if not any(x.startswith(("A ", "An ")) and not re.search("CRISPR|editor", x) for x in out):
+        cassettes = []
+        if name := _expresses(rec, whole, cards):
+            tet = name.startswith("CMV") and any(re.match(r"CMV", slug_of(f)) and not re.match(r"CMV_enh", slug_of(f)) and any(
+                (g := fr.between(f, o)) and g[1] - g[0] <= 60 for o in whole if slug_of(o) in ("tetO2", "tetO")) for f in whole)
+            cassettes.append(f"mammalian cells ({name}{' with Tet operators behind it' if tet else ''})")
+        if any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
+                and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
+            cassettes.append(f"yeast ({name})")
+        if name := _expresses(rec, whole, cards, "insect"):
+            cassettes.append(f"insect cells ({name})")
+        if name := _expresses_in_coli(rec, whole, cards):
+            # an origin of other bacteria says that E. coli may be only the workshop
+            wide = any(cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" and "bacteria" in cards[slug_of(f)].get("hosts", []) for f in whole)
+            cassettes.append(f"{'bacteria' if wide else 'E. coli'} ({name})")
+        if cassettes:
+            out.append(f"It has an expression cassette for {_join(cassettes)}.")
     # with a baculovirus promoter the Tn7 ends serve the bacmid
     if by(r"^Tn7L$") and not by(r"^(polyhedrin|p10)_promoter") and any(re.match(r"Tn7R", slug_of(f)) and _size(f) >= 80 for f in top_parts(rec)):
         out.append("A mini-Tn7 vector: it carries both transposon ends.")
@@ -428,7 +435,8 @@ def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
     """A strong regulated promoter with its regulator on the plasmid, reading into a protein."""
     n, here = len(rec.seq), {slug_of(f) for f in whole}
     for p in whole:
-        if _COLI.get(slug_of(p), "?") not in here:
+        # E. coli brings its own AraC and RhaS; the lac repressor of the cell does not suffice for the strong promoters
+        if _COLI.get(slug_of(p), "?") not in here and slug_of(p) not in ("ParaBAD", "PrhaBAD"):
             continue
         minus, (s, e) = p.location.strand == -1, bounds(p, n)
         common = {"ParaBAD": "araBAD", "PrhaBAD": "rhaBAD", "PT5_lacO": "T5/lacO"}.get(slug_of(p), str(cards[slug_of(p)].get("name")).lstrip("P"))
@@ -443,7 +451,7 @@ def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
     return ""
 
 
-_POL3 = re.compile(r"^[hm]?U6|7SK|^H1_|^minP|^mCMV|minimal")
+_POL3 = re.compile(r"^[A-Za-z]{0,2}U6|zebrafish_U6|7SK|^H1_|^minP|^mCMV|minimal")
 
 
 def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str = r"polyA|^SV40_PA") -> str:

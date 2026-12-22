@@ -737,7 +737,7 @@ def test_a_mammalian_expression_plasmid_is_called_that(page, gene, told, flip):
     seq = str(Seq(seq).reverse_complement()) if flip else seq
     for turn in (0, 1500, 2100):
         kind = _annotate(page, seq[turn:] + seq[:turn])["insights"]["profile"]["kind"]
-        assert kind == (["A plasmid for expression in mammalian cells, from the CMV promoter."] if told else []), (turn, kind)
+        assert kind == (["It has an expression cassette for mammalian cells (CMV promoter)."] if told else []), (turn, kind)
 
 
 @engine
@@ -929,16 +929,6 @@ def test_histidines_inside_a_natural_protein_are_no_tag(page):
 
 
 @engine
-def test_the_rest_is_called_missing_only_after_a_look(page):
-    text = lambda s: " ".join(f["text"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece")
-    t7 = "ATG" + _coded(_changed("T7_RNAP")[1:])
-    assert "The rest is not on this plasmid" in text(_filler(300, 241) + t7[:540] + "TAA" + _filler(300, 242))
-    dna = _part("WPRE")
-    assert "The rest is not on this plasmid" in text(_filler(300, 243) + dna[:300] + _filler(300, 244))
-    assert "The rest is not" not in text(_filler(300, 243) + dna[:300] + _filler(300, 244) + dna[330:] + _filler(80, 245))
-
-
-@engine
 @pytest.mark.parametrize("flip", [False, True])
 def test_a_gene_with_introns_is_one_gene(page, flip):
     from Bio.Seq import Seq
@@ -1078,7 +1068,7 @@ def test_a_guide_with_more_around_it_is_not_cut_to_twenty(page):
 def test_a_regulated_promoter_with_its_regulator_is_an_expression_plasmid(page):
     kind = lambda s: " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
     unit = _filler(200, 341) + _part("Ptac") + _filler(40, 342) + _coded(_changed("GST")) + _filler(300, 343)
-    assert "expression in E. coli, from the tac promoter" in kind(unit + _coded(_changed("lacI")) + _filler(200, 344))
+    assert "expression cassette for E. coli (tac promoter)" in kind(unit + _coded(_changed("lacI")) + _filler(200, 344))
     assert "expression" not in kind(unit)
 
 
@@ -1154,7 +1144,7 @@ def test_a_frame_does_not_start_inside_its_promoter(page):
 def test_a_promoter_that_drives_only_the_dta_toxin_makes_no_expression_plasmid(page):
     part = lambda s: json.loads(next((ROOT / "parts").glob(f"*/{s}.json")).read_text())["sequence"].upper()
     kind = lambda gene: _annotate(page, _filler(400, 421) + part("CMV_pcDNA3_form") + "GCCACC" + _coded(_changed(gene)) + "GCGGCCGC" + part("bGH_polyA") + _filler(400, 422))["insights"]["profile"]["kind"]
-    assert any("expression in mammalian" in k for k in kind("mCherry")) and not kind("DTA")
+    assert any("cassette for mammalian" in k for k in kind("mCherry")) and not kind("DTA")
 
 
 @engine
@@ -1234,7 +1224,7 @@ def test_the_kind_line_counts_guides_and_names_tet_operators(page):
     assert "a guide RNA" in kind(_filler(300, 701) + guide(702)) and "two guide RNAs" in kind(_filler(300, 701) + guide(702) + guide(712))
     cds, end = "GCCACC" + _coded(_changed("EGFP")), _filler(20, 703) + _part("bGH_polyA")
     ops = _part("tetO2") + "GA" + _part("tetO2")
-    assert "from the CMV promoter." in kind(_filler(300, 704) + _part("CMV") + _filler(20, 705) + cds + end)
+    assert "(CMV promoter)." in kind(_filler(300, 704) + _part("CMV") + _filler(20, 705) + cds + end)
     assert "with Tet operators behind it" in kind(_filler(300, 704) + _part("CMV") + "G" + ops + _filler(20, 705) + cds + end)
 
 
@@ -1375,3 +1365,28 @@ def test_a_gene_cloned_into_lacz_alpha_is_no_intron(page):
 def test_a_marker_behind_a_plant_promoter_selects_plants(page):
     s = _filler(300, 891) + _part("CaMV_35S_promoter") + _filler(20, 892) + _coded(_changed("GmR")) + _filler(300, 893)
     assert _annotate(page, s)["insights"]["profile"]["selects"]["GmR"] == ["plants"]
+
+
+@engine
+def test_a_fluorescent_protein_split_near_its_start_is_whole(page):
+    gene = "ATG" + _coded(_changed("mTagBFP2")[1:])
+    r = _annotate(page, _filler(300, 801) + gene[:36] + "GTGAGT" + _filler(400, 802) + "TTTTCTTCCCACAG" + gene[36:] + "TAA" + _filler(300, 803))
+    told = [f for f in r["insights"]["findings"] if "BFP" in f.get("slug", "")]
+    assert [f["kind"] for f in told] == ["spliced"], told
+
+
+@engine
+def test_a_changed_scrap_of_a_recombination_site_gets_no_name(page):
+    site = _part("HK022_attP")[171:245]
+    for i in (5, 14, 25, 36, 47, 58):
+        site = site[:i] + ("A" if site[i] != "A" else "C") + site[i + 1:]
+    r = _annotate(page, _filler(300, 811) + site + _filler(300, 812))
+    assert not any("HK022" in f["label"] for f in r["molecule"]["features"])
+
+
+@engine
+def test_every_expression_cassette_is_named(page):
+    s = _filler(300, 821) + _part("CMV") + "GCCACC" + "ATG" + _coded(_changed("EGFP")[1:]) + "TAA" + _filler(20, 822) + _part("bGH_polyA") + _filler(300, 823) \
+        + _part("PrhaBAD") + _filler(12, 824) + "ATG" + _coded(_changed("mCherry")[1:]) + "TAA" + _filler(300, 825)
+    kind = _annotate(page, s)["insights"]["profile"]["kind"]
+    assert any("mammalian cells (CMV promoter) and E. coli (rhaBAD promoter)" in k for k in kind), kind
