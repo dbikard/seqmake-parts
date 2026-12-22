@@ -367,9 +367,10 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     {f'<p class="dcommon">{E(common)}</p>' if common and common.lower() != name.lower() and common != part.get("marker") else ''}
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
+    {story_html(slug)}
     {_mol_mount(mol)}
     {syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Collection", collections)}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
-    {story_html(slug)}{doc_html(slug, part.get("description") or "")}
+    {doc_html(slug, part.get("description") or "")}
     {_source_html(part)}
     {claims_html}{refs_html}
     <div class="dsec">Get this part</div>
