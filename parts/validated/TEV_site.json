@@ -141,30 +141,49 @@
     {
       "id": "p1prime_specificity",
       "type": "recognition_specificity",
-      "label": "Many side chains can be accommodated at the P1' position of a TEV protease site with little impact on the efficiency of processing",
+      "label": "TEV protease accepts many residues at P1': Ser, Ala and Gly are cut best, then Met. Arg, Ile and Val are cut poorly, and a site with Pro is not cut at all.",
       "value": {
-        "position": "P1'"
+        "position": "P1'",
+        "best": [
+          "Ser",
+          "Ala",
+          "Gly"
+        ],
+        "poor": [
+          "Arg",
+          "Ile",
+          "Val"
+        ],
+        "not_cleaved": [
+          "Pro"
+        ],
+        "kcat_over_Km_mM-1_s-1": {
+          "Ser": 4.51,
+          "Gly": 3.08,
+          "Ala": 3.01,
+          "Met": 2.37
+        }
       },
       "source": {
         "pmid": "12074568",
         "doi": "10.1016/S0006-291X(02)00574-0",
-        "quote": "The results indicate that many side-chains can be accommodated in the P1' position of a TEV protease recognition site with little impact on the efficiency of processing.",
+        "quote": "except for the fusion protein with Pro in the P1' position, even the least efficient substrates for TEV protease (the Arg, Ile, and Val variants) were processed to a considerable extent (>50%) after only 3.5 h at an enzyme to substrate ratio of 1:2 [...] The most efficient substrates tended to be those with the shortest side chains (e.g., Ser, Ala, and Gly)",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results; discussion; Table 1"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "analysis_status": "verified",
       "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "choice of P1' residue sets the residue left on the product",
       "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "function",

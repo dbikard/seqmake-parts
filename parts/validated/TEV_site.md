@@ -7,7 +7,7 @@ TEV makes its proteins as one polyprotein, which its 49-kDa proteinase cuts at s
 
 ## Properties
 - **What stays behind:** the last residue of the site (position P1') becomes the first residue of the released protein, here a glycine.
-- **Other residues at P1':** many side chains are accepted at P1' with little effect on processing ([PMID 12074568](https://pubmed.ncbi.nlm.nih.gov/12074568/)). Gly, Ala, Ser, Met and Cys are tolerated best; negatively charged and beta-branched hydrophobic residues inhibit cleavage ([PMID 21871965](https://pubmed.ncbi.nlm.nih.gov/21871965/)).
+- **Other residues at P1':** many side chains are accepted at P1', but a site with proline there is not cut ([PMID 12074568](https://pubmed.ncbi.nlm.nih.gov/12074568/)). Gly, Ala, Ser, Met and Cys are tolerated best; negatively charged and beta-branched hydrophobic residues inhibit cleavage ([PMID 21871965](https://pubmed.ncbi.nlm.nih.gov/21871965/)).
 - **Next residue:** proline directly after the site (P2') inhibits cleavage ([PMID 21871965](https://pubmed.ncbi.nlm.nih.gov/21871965/)).
 - **Few unwanted cuts:** very few if any cuts at other sites in designed fusion proteins have been reported, in contrast to factor Xa, enteropeptidase and thrombin ([PMID 21871965](https://pubmed.ncbi.nlm.nih.gov/21871965/)).
 - **Structure:** crystal structures of the protease with a substrate and with a product peptide show how it recognises the site ([PMID 12377789](https://pubmed.ncbi.nlm.nih.gov/12377789/)).
