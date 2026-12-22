@@ -6487,7 +6487,7 @@ part:S._pyogenes_CRISPR_repeat a sbol:Component ;
 
 part:S._pyogenes_tracrRNA a sbol:Component ;
     rdfs:label "S. pyogenes tracrRNA" ;
-    dcterms:description "tracrRNA: the trans-activating CRISPR RNA of Streptococcus pyogenes, as its long primary transcript (170 nt). It pairs with the repeats of the precursor crRNA so that RNase III can cut out the crRNAs, and stays paired with the crRNA to guide Cas9. The shorter 89 nt transcript inside it is sufficient for crRNA processing." ;
+    dcterms:description "tracrRNA: the trans-activating CRISPR RNA of Streptococcus pyogenes, as its long primary transcript (170 nt). It pairs with the repeats of the precursor crRNA so that RNase III, with Cas9 present, can cut the precursor within the repeats, and it stays paired with the crRNA to guide Cas9. The shorter 89 nt transcript inside it is sufficient for this processing." ;
     dcterms:references pubmed:11296296,
         pubmed:21455174,
         pubmed:22745249 ;
@@ -11497,9 +11497,9 @@ part:pC194_RepH a sbol:Component ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:pC194_RepH_claim_host_range,
-        part:pC194_RepH_claim_incompatibility_group,
         part:pC194_RepH_claim_nicking,
-        part:pC194_RepH_claim_origin_binding ;
+        part:pC194_RepH_claim_origin_binding,
+        part:pC194_RepH_claim_regulation ;
     cat:host "bacteria",
         "e_coli" ;
     cat:slug "pC194_RepH" ;
@@ -11529,8 +11529,7 @@ part:pC194_dso a sbol:Component ;
     cat:category "origin" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:pC194_dso_claim_incompatibility_group,
-        part:pC194_dso_claim_initiation_vs_termination,
+    cat:hasFunctionalClaim part:pC194_dso_claim_initiation_vs_termination,
         part:pC194_dso_claim_minimal_origin ;
     cat:host "bacteria",
         "e_coli" ;
@@ -11583,10 +11582,11 @@ part:pE194_RepF a sbol:Component ;
 
 part:pE194_RepF_pE194ts a sbol:Component ;
     rdfs:label "pE194 RepF (pE194ts)" ;
-    dcterms:description "RepF as carried by many temperature-sensitive pE194 (pE194ts) shuttle and delivery vectors for Gram-positive bacteria, such as pBursa (199 aa). It is the pE194 replication initiator with one residue changed, G58D. Whether this change affects the temperature sensitivity that pE194 has by itself is not established here." ;
+    dcterms:description "RepF of pE194ts, a mutant of the Staphylococcus aureus plasmid pE194 that cannot replicate above 37 °C, whereas pE194 replicates up to about 43 °C (199 aa). It is the pE194 replication initiator with one residue changed, G58D. Many temperature-sensitive shuttle and delivery vectors for Gram-positive bacteria carry it, such as pBursa." ;
     dcterms:references pubmed:15304642,
         pubmed:2198265,
-        pubmed:22447609 ;
+        pubmed:22447609,
+        pubmed:2443486 ;
     dcterms:title "pE194 RepF (pE194ts)" ;
     sbol:displayId "pE194_RepF_pE194ts" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -11599,19 +11599,21 @@ part:pE194_RepF_pE194ts a sbol:Component ;
     cat:category "cds" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:pE194_RepF_pE194ts_claim_permissive_temperature ;
     cat:host "bacteria" ;
     cat:slug "pE194_RepF_pE194ts" ;
     cat:sourceAccession "UniProt:P03858" .
 
 part:pE194_dso a sbol:Component ;
     rdfs:label "pE194 dso" ;
-    dcterms:description "pE194 dso: the double-strand (plus) origin of the Staphylococcus aureus plasmid pE194 (66 bp), where the initiator RepF starts rolling-circle replication. It lies upstream of the cop and repF genes and is carried by the temperature-sensitive pE194 shuttle vectors used for gene replacement in Gram-positive bacteria." ;
+    dcterms:description "pE194 dso: the double-strand (plus) origin region of the Staphylococcus aureus plasmid pE194 (66 bp), where the initiator RepF starts rolling-circle replication. It holds the nick site. Its ends are provisional: the shortest segments shown to work as an origin are longer (about 250 bp). It lies upstream of the cop and repF genes and is carried by pE194-based shuttle vectors for Gram-positive bacteria." ;
     dcterms:references pubmed:2198265,
         pubmed:2443486,
         pubmed:2496117,
         pubmed:6279574 ;
     dcterms:title "pE194 dso" ;
     sbol:displayId "pE194_dso" ;
+    sbol:hasFeature part:pE194_dso_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:pE194_dso_sequence ;
     sbol:role so:0000296 ;
@@ -11824,7 +11826,7 @@ part:pSG5_Rep a sbol:Component ;
 
 part:pSH71_ori a sbol:Component ;
     rdfs:label "pSH71 ori" ;
-    dcterms:description "pSH71 ori: replication origin region of the Lactococcus lactis plasmid pSH71, of the pWV01 and pMV158 family (813 bp). It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG), and needs the initiator RepA. Shuttle vectors with it replicate in Gram-positive bacteria and in Escherichia coli." ;
+    dcterms:description "pSH71 ori: replication origin region of the Lactococcus lactis plasmid pSH71, of the pWV01 and pMV158 family (813 bp, up to the start of repA). It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG), and needs the initiator RepA. Vectors with this type of replicon replicate in lactic acid bacteria and in Escherichia coli." ;
     dcterms:references pubmed:1840693,
         pubmed:2198265,
         pubmed:29717009,
@@ -11838,9 +11840,8 @@ part:pSH71_ori a sbol:Component ;
     sbol:hasSequence part:pSH71_ori_sequence ;
     sbol:role so:0000296 ;
     sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MF948287> ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KC112384> ;
     skos:altLabel "pLZ12 ori",
-        "pSH71 ori",
         "pSH71 origin" ;
     cat:category "origin" ;
     cat:curationStatus "candidate" ;
@@ -11851,11 +11852,11 @@ part:pSH71_ori a sbol:Component ;
     cat:host "bacteria",
         "e_coli" ;
     cat:slug "pSH71_ori" ;
-    cat:sourceAccession "GenBank:MF948287" .
+    cat:sourceAccession "GenBank:KC112384" .
 
 part:pSH71_ori_core a sbol:Component ;
     rdfs:label "pSH71 ori (core)" ;
-    dcterms:description "pSH71 ori (core): the 513 bp of the pSH71 replication origin region next to repA, which deposited vectors and plasmids share. It includes the small regulatory gene ORF C (copG). Like the longer pSH71 ori, it needs the initiator RepA to replicate." ;
+    dcterms:description "pSH71 ori (core): the 513 bp of the pSH71 replication origin region next to repA. It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG). Like the longer pSH71 ori, it needs the initiator RepA to replicate. Its ends are provisional: they come from comparing sequences, not from experiments." ;
     dcterms:references pubmed:1840693,
         pubmed:2198265,
         pubmed:29717009,
@@ -11868,7 +11869,7 @@ part:pSH71_ori_core a sbol:Component ;
     sbol:hasSequence part:pSH71_ori_core_sequence ;
     sbol:role so:0000296 ;
     sbol:type sbo:0000251 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MF948287> ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KC112384> ;
     skos:altLabel "pLZ12 ori core",
         "pSH71 ori core" ;
     cat:category "origin" ;
@@ -11877,7 +11878,7 @@ part:pSH71_ori_core a sbol:Component ;
     cat:host "bacteria",
         "e_coli" ;
     cat:slug "pSH71_ori_core" ;
-    cat:sourceAccession "GenBank:MF948287" .
+    cat:sourceAccession "GenBank:KC112384" .
 
 part:pSa_ori a sbol:Component ;
     rdfs:label "pSa ori" ;
@@ -11904,7 +11905,7 @@ part:pSa_ori a sbol:Component ;
 
 part:pT181_dso a sbol:Component ;
     rdfs:label "pT181 dso" ;
-    dcterms:description "pT181 dso: the double-strand (leading-strand) origin of the Staphylococcus aureus plasmid pT181 (168 bp), where the initiator RepC nicks one strand to start rolling-circle replication. In pT181 it lies inside the repC gene. It is carried by staphylococcal shuttle vectors of the pCN series." ;
+    dcterms:description "pT181 dso: the double-strand (leading-strand) origin of the Staphylococcus aureus plasmid pT181 (168 bp), where the initiator RepC nicks one strand to start rolling-circle replication. In pT181 it overlaps the start of the repC gene, and the nick site lies inside the gene. Staphylococcal shuttle vectors such as pCN33 and pCN51 carry it." ;
     dcterms:references pubmed:1693440,
         pubmed:2236066,
         pubmed:2926812,
@@ -12111,6 +12112,32 @@ part:pVS1_resolvase a sbol:Component ;
     cat:host "bacteria" ;
     cat:slug "pVS1_resolvase" ;
     cat:sourceAccession "NCBI:AAD19676.1" .
+
+part:pWV01_ori a sbol:Component ;
+    rdfs:label "pWV01 ori" ;
+    dcterms:description "Replication origin region of the Lactococcus plasmid pWV01 (812 bp, up to the start of repA). It holds the plus origin of rolling-circle replication and the small gene ORF C, and needs the initiator RepA. Broad-host-range vectors such as pBAV1K carry it whole; pIMAY and the pSET vectors carry the 513 bp next to repA." ;
+    dcterms:references pubmed:1840693,
+        pubmed:6095756 ;
+    dcterms:title "pWV01 ori" ;
+    sbol:displayId "pWV01_ori" ;
+    sbol:hasFeature part:pWV01_ori_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pWV01_ori_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X56954> ;
+    skos:altLabel "pGhost ori",
+        "pWV01 origin",
+        "pWV01 origin of replication" ;
+    cat:category "origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pWV01_ori_claim_copy_number,
+        part:pWV01_ori_claim_requires_repa ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "pWV01_ori" ;
+    cat:sourceAccession "GenBank:X56954" .
 
 part:pdk_intron a sbol:Component ;
     rdfs:label "pdk intron" ;
@@ -29426,11 +29453,12 @@ part:S._pyogenes_tracrRNA_claim_mechanism_crrna_maturation a cat:FunctionalClaim
     dcterms:references pubmed:21455174 ;
     prov:wasDerivedFrom pubmed:21455174 ;
     prov:wasGeneratedBy part:S._pyogenes_tracrRNA_claim_mechanism_crrna_maturation_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"partners\": [\"RNase III\", \"Cas9 (Csn1)\"]}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "We show that tracrRNA directs the maturation of crRNAs by the activities of the widely conserved endogenous RNase III and the CRISPR-associated Csn1 protein" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -29445,11 +29473,12 @@ part:S._pyogenes_tracrRNA_claim_mechanism_dual_rna a cat:FunctionalClaim ;
     dcterms:references pubmed:22745249 ;
     prov:wasDerivedFrom pubmed:22745249 ;
     prov:wasGeneratedBy part:S._pyogenes_tracrRNA_claim_mechanism_dual_rna_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"partners\": [\"crRNA\", \"Cas9\"]}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "the mature crRNA that is base-paired to trans-activating crRNA (tracrRNA) forms a two-RNA structure that directs the CRISPR-associated protein Cas9 to introduce double-stranded (ds) breaks in target DNA" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -29464,11 +29493,12 @@ part:S._pyogenes_tracrRNA_claim_minimal_89nt a cat:FunctionalClaim ;
     dcterms:references pubmed:21455174 ;
     prov:wasDerivedFrom pubmed:21455174 ;
     prov:wasGeneratedBy part:S._pyogenes_tracrRNA_claim_minimal_89nt_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "sequence_variant" ;
     cat:claimValue "{\"form\": \"89 nt\", \"sufficient_for\": \"pre-crRNA processing\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceFigure "Fig 1c" ;
     cat:sourceQuote "revealed that the 89 nt form of tracrRNA suffices for co-processing" ;
     cat:sourceQuoteFrom "primary" .
@@ -39428,13 +39458,15 @@ part:pBBR1_oriV_sequence a sbol:Sequence ;
 part:pC194_RepH_claim_host_range a cat:FunctionalClaim ;
     rdfs:label "pC194 replicates in staphylococci, streptococci, bacilli, Escherichia coli and Saccharomyces." ;
     dcterms:references pubmed:24942190 ;
+    rdfs:comment "Quoted from a review." ;
     prov:wasDerivedFrom pubmed:24942190 ;
     prov:wasGeneratedBy part:pC194_RepH_claim_host_range_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "host_range" ;
     cat:claimValue "{\"hosts\": [\"Staphylococcus\", \"Streptococcus\", \"Bacillus\", \"Escherichia coli\", \"Saccharomyces\"]}" ;
     cat:confidence "medium" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "it was shown to replicate not only in staphylococci, streptococci and bacilli (Ballester et al., 1990, Horinouchi and Weisblum, 1982), but also in Escherichia coli and in the yeast Saccharomyces as well (Goursot et al., 1982)" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Review article, citing primary papers" .
@@ -39444,35 +39476,17 @@ part:pC194_RepH_claim_host_range_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
-part:pC194_RepH_claim_incompatibility_group a cat:FunctionalClaim ;
-    rdfs:label "pC194 carries incompatibility group 8 determinants (Inc8A)." ;
-    dcterms:references pubmed:3123890 ;
-    prov:wasDerivedFrom pubmed:3123890 ;
-    prov:wasGeneratedBy part:pC194_RepH_claim_incompatibility_group_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "incompatibility_group" ;
-    cat:claimValue "{\"group\": \"Inc8\"}" ;
-    cat:confidence "medium" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "The minimal replicon specifies a positive, RepH, and a negative, Inc8A, trans-acting product and their target sites." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Abstract" .
-
-part:pC194_RepH_claim_incompatibility_group_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
 part:pC194_RepH_claim_nicking a cat:FunctionalClaim ;
     rdfs:label "RepH bonds covalently to the DNA at the initiation site." ;
     dcterms:references pubmed:35988842 ;
     prov:wasDerivedFrom pubmed:35988842 ;
     prov:wasGeneratedBy part:pC194_RepH_claim_nicking_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"activity\": \"nicking-closing\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "The wild-type RepA formed a covalent bond with the DNA phosphate at the predicted initiation site." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -39487,16 +39501,37 @@ part:pC194_RepH_claim_origin_binding a cat:FunctionalClaim ;
     dcterms:references pubmed:3123890 ;
     prov:wasDerivedFrom pubmed:3123890 ;
     prov:wasGeneratedBy part:pC194_RepH_claim_origin_binding_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"target\": \"pC194 dso\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "The RepH product has a Mr of 34.1 kDa, could be overproduced, and binds specifically to the pC194 origin region." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
 
 part:pC194_RepH_claim_origin_binding_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pC194_RepH_claim_regulation a cat:FunctionalClaim ;
+    rdfs:label "RepH synthesis is limited by an antisense RNA encoded within the repH transcription unit." ;
+    dcterms:references pubmed:3123890 ;
+    prov:wasDerivedFrom pubmed:3123890 ;
+    prov:wasGeneratedBy part:pC194_RepH_claim_regulation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"regulator\": \"antisense RNA\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "The antisense RNA regulates the RepH synthesis by a mechanism that seems to involve RNA/RNA interaction in a manner that interferes with translation." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:pC194_RepH_claim_regulation_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
@@ -39507,35 +39542,17 @@ part:pC194_RepH_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:pC194_dso_claim_incompatibility_group a cat:FunctionalClaim ;
-    rdfs:label "pC194 carries incompatibility group 8 determinants (Inc8A)." ;
-    dcterms:references pubmed:3123890 ;
-    prov:wasDerivedFrom pubmed:3123890 ;
-    prov:wasGeneratedBy part:pC194_dso_claim_incompatibility_group_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "incompatibility_group" ;
-    cat:claimValue "{\"group\": \"Inc8\"}" ;
-    cat:confidence "medium" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "The minimal replicon specifies a positive, RepH, and a negative, Inc8A, trans-acting product and their target sites." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "Abstract" .
-
-part:pC194_dso_claim_incompatibility_group_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
 part:pC194_dso_claim_initiation_vs_termination a cat:FunctionalClaim ;
     rdfs:label "Starting replication needs the whole 55 bp; termination is fully efficient on 36 bp." ;
     dcterms:references pubmed:2583127 ;
     prov:wasDerivedFrom pubmed:2583127 ;
     prov:wasGeneratedBy part:pC194_dso_claim_initiation_vs_termination_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"initiation_bp\": 55, \"termination_bp\": 36}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "The complete wild-type 55 bp origin was necessary for initiation, while termination occurred with full efficiency at a shortened 36 bp origin" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Discussion" .
@@ -39550,11 +39567,12 @@ part:pC194_dso_claim_minimal_origin a cat:FunctionalClaim ;
     dcterms:references pubmed:3123220 ;
     prov:wasDerivedFrom pubmed:3123220 ;
     prov:wasGeneratedBy part:pC194_dso_claim_minimal_origin_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"length_bp\": 55, \"requires\": \"RepH in trans\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "We show here that a 55 bp region of one such plasmid, pC194, has origin activity when complemented in trans by the plasmid replication protein." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -39617,11 +39635,12 @@ part:pE194_RepF_claim_copy_number a cat:FunctionalClaim ;
     dcterms:references pubmed:6499834 ;
     prov:wasDerivedFrom pubmed:6499834 ;
     prov:wasGeneratedBy part:pE194_RepF_claim_copy_number_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "copy_number" ;
     cat:claimValue "{\"copies_per_cell\": \"55-60\", \"host\": \"Staphylococcus aureus\"}" ;
     cat:confidence "medium" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "and pE194 (55-60 copies)" ;
     cat:sourceQuoteFrom "primary" .
 
@@ -39635,11 +39654,12 @@ part:pE194_RepF_claim_required_for_replication a cat:FunctionalClaim ;
     dcterms:references pubmed:2496117 ;
     prov:wasDerivedFrom pubmed:2496117 ;
     prov:wasGeneratedBy part:pE194_RepF_claim_required_for_replication_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"acts_in_trans\": true}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "Replication was dependent upon RepF protein supplied in trans." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -39654,16 +39674,38 @@ part:pE194_RepF_claim_temperature_sensitivity a cat:FunctionalClaim ;
     dcterms:references pubmed:2198265 ;
     prov:wasDerivedFrom pubmed:2198265 ;
     prov:wasGeneratedBy part:pE194_RepF_claim_temperature_sensitivity_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "conditions" ;
     cat:claimValue "{\"property\": \"temperature-sensitive replication\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "Staphylococcus aureus plasmid pE194 manifests a natural thermosensitivity for replication and can be established in several species, both gram positive and gram negative, thus making it attractive for use as a delivery vector." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
 
 part:pE194_RepF_claim_temperature_sensitivity_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pE194_RepF_pE194ts_claim_permissive_temperature a cat:FunctionalClaim ;
+    rdfs:label "pE194ts, the plasmid that carries this RepF, does not replicate above 37 °C; pE194 replicates up to about 43 °C." ;
+    dcterms:references pubmed:2443486 ;
+    rdfs:comment "pE194ts has a second base change just upstream of repF; the two were not tested separately." ;
+    prov:wasDerivedFrom pubmed:2443486 ;
+    prov:wasGeneratedBy part:pE194_RepF_pE194ts_claim_permissive_temperature_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"max_temperature_c\": 37}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Wild-type pE194 cannot replicate above about 43°C. However, pE194ts cannot replicate above 37°C." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" .
+
+part:pE194_RepF_pE194ts_claim_permissive_temperature_provenance a prov:Activity ;
     cat:agent "ai-assistant" ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
@@ -39685,11 +39727,12 @@ part:pE194_dso_claim_requires_repf a cat:FunctionalClaim ;
     dcterms:references pubmed:2496117 ;
     prov:wasDerivedFrom pubmed:2496117 ;
     prov:wasGeneratedBy part:pE194_dso_claim_requires_repf_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"in_trans\": true, \"requires\": \"RepF\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "Replication was dependent upon RepF protein supplied in trans." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -39704,11 +39747,12 @@ part:pE194_dso_claim_rolling_circle a cat:FunctionalClaim ;
     dcterms:references pubmed:2198265 ;
     prov:wasDerivedFrom pubmed:2198265 ;
     prov:wasGeneratedBy part:pE194_dso_claim_rolling_circle_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"mode\": \"rolling circle\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "to demonstrate that pE194 replicates by a rolling-circle mechanism; the initiation nick site was localized to an 8-base-pair sequence" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -39718,11 +39762,18 @@ part:pE194_dso_claim_rolling_circle_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
-part:pE194_dso_sequence a sbol:Sequence ;
-    sbol:displayId "pE194_dso_sequence" ;
-    sbol:elements "GGGGAGAAAACATAGGGGGGTACTACGACCTCCCCCCTAGGTGTCCATTGTCCATTGTCCAAACAA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:pE194_dso_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2198265 ;
+    dcterms:title "RepF nick region" ;
+    sbol:displayId "pE194_dso_feature_0" ;
+    sbol:hasLocation part:pE194_dso_feature_0_range ;
+    sbol:role so:0000410 .
+
+part:pE194_dso_feature_0_range a sbol:Range ;
+    sbol:end 28 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pE194_dso_sequence ;
+    sbol:start 21 .
 
 part:pIJ101_ori_feature_0 a sbol:SequenceFeature ;
     dcterms:title "rep (pIJ101)" ;
@@ -40077,16 +40128,17 @@ part:pSG5_Rep_sequence a sbol:Sequence ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:pSH71_ori_claim_copy_number a cat:FunctionalClaim ;
-    rdfs:label "The pWV01 vector pGK12 has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis." ;
+    rdfs:label "pGK12, a vector with the closely related pWV01 replicon, has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis." ;
     dcterms:references pubmed:6095756 ;
     prov:wasDerivedFrom pubmed:6095756 ;
     prov:wasGeneratedBy part:pSH71_ori_claim_copy_number_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "copy_number" ;
     cat:claimValue "{\"b_subtilis\": 5, \"e_coli\": 60, \"l_lactis\": 3, \"plasmid\": \"pGK12 (pWV01 replicon)\"}" ;
     cat:confidence "medium" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "The copy number in E. coli was about 60." ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "It was stably maintained in B. subtilis at a copy number of approximately 5. pGK12 also transformed Escherichia coli competent cells to Cmr and Emr. The copy number in E. coli was about 60. Moreover, pGK12 transformed protoplasts of Streptococcus lactis. In this host both resistance genes are expressed. pGK12 is stably maintained in S. lactis at a copy number of 3." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
 
@@ -40100,11 +40152,12 @@ part:pSH71_ori_claim_host_range a cat:FunctionalClaim ;
     dcterms:references pubmed:31297101 ;
     prov:wasDerivedFrom pubmed:31297101 ;
     prov:wasGeneratedBy part:pSH71_ori_claim_host_range_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "host_range" ;
     cat:claimValue "{\"hosts\": [\"lactic acid bacteria\", \"Escherichia coli\"]}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "the two pMV158-family RC replicons (pMV158 and pSH71) most often employed for the construction of promiscuous fluorescent labeling vectors (Figure 1) are functional not only in virtually all LAB tested but also in E. coli" ;
     cat:sourceQuoteFrom "primary" .
 
@@ -40118,11 +40171,12 @@ part:pSH71_ori_claim_requires_repa a cat:FunctionalClaim ;
     dcterms:references pubmed:1840693 ;
     prov:wasDerivedFrom pubmed:1840693 ;
     prov:wasGeneratedBy part:pSH71_ori_claim_requires_repa_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"in_trans\": true, \"requires\": \"RepA\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -40183,11 +40237,12 @@ part:pT181_dso_claim_copy_number a cat:FunctionalClaim ;
     dcterms:references pubmed:6657777 ;
     prov:wasDerivedFrom pubmed:6657777 ;
     prov:wasGeneratedBy part:pT181_dso_claim_copy_number_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "copy_number" ;
     cat:claimValue "{\"copies_per_cell\": 20, \"host\": \"Staphylococcus aureus\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "The plasmid has a copy number of about 20 per cell, and belongs to the incompatibility group inc3." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -40202,11 +40257,12 @@ part:pT181_dso_claim_incompatibility_group a cat:FunctionalClaim ;
     dcterms:references pubmed:1693440 ;
     prov:wasDerivedFrom pubmed:1693440 ;
     prov:wasGeneratedBy part:pT181_dso_claim_incompatibility_group_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "incompatibility_group" ;
     cat:claimValue "{\"determinant\": \"Inc3B\", \"group\": \"Inc3\"}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "Inc3B incompatibility is expressed by the leading strand replication origin and is due to competition for RepC." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -40221,11 +40277,12 @@ part:pT181_dso_claim_minimal_origin a cat:FunctionalClaim ;
     dcterms:references pubmed:2926812 ;
     prov:wasDerivedFrom pubmed:2926812 ;
     prov:wasGeneratedBy part:pT181_dso_claim_minimal_origin_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "sequence_variant" ;
     cat:claimValue "{\"full_function_bp\": 70, \"minimal_bp\": 43}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "Deletion analysis showed that a sequence of about 70 base-pairs is required for full ori function, including the ability to compete with a co-resident wild-type origin for the trans-acting RepC protein. A shorter sequence of 43 base-pairs is sufficient for origin function in the absence of competition." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -40240,11 +40297,12 @@ part:pT181_dso_claim_origin_extent a cat:FunctionalClaim ;
     dcterms:references pubmed:6956881 ;
     prov:wasDerivedFrom pubmed:6956881 ;
     prov:wasGeneratedBy part:pT181_dso_claim_origin_extent_provenance ;
-    cat:analysisStatus "pending" ;
+    cat:analysisStatus "verified" ;
     cat:claimType "mechanism" ;
     cat:claimValue "{\"length_bp\": 168}" ;
     cat:confidence "high" ;
-    cat:crossChecked false ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
     cat:sourceQuote "The origin was located to within 168 base pairs by two methods" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "Abstract" .
@@ -40534,6 +40592,59 @@ part:pVS1_resolvase_sequence a sbol:Sequence ;
     sbol:elements "MNKSAAAGLLGYARVSTDDQDLTNQRAELHAAGCTKLFSEKITGTRRDRPELARMLDHLRPGDVVTVTRLDRLARSTRDLLDIAERIQEAGAGLRSLAEPWADTTTPAGRMVLTVFAGIAEFERSLIIDRTRSGREAAKARGVKFGPRPTLTPAQIAHARELIDQEGRTVKEAAALLGVHRSTLYRALERSEEVTPTEARRRGAFREDALTEADALAAAENERQEEQA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pWV01_ori_claim_copy_number a cat:FunctionalClaim ;
+    rdfs:label "pGK12, a vector with the pWV01 replicon, has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis." ;
+    dcterms:references pubmed:6095756 ;
+    prov:wasDerivedFrom pubmed:6095756 ;
+    prov:wasGeneratedBy part:pWV01_ori_claim_copy_number_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"b_subtilis\": 5, \"e_coli\": 60, \"l_lactis\": 3, \"plasmid\": \"pGK12 (pWV01 replicon)\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "It was stably maintained in B. subtilis at a copy number of approximately 5. pGK12 also transformed Escherichia coli competent cells to Cmr and Emr. The copy number in E. coli was about 60. Moreover, pGK12 transformed protoplasts of Streptococcus lactis. In this host both resistance genes are expressed. pGK12 is stably maintained in S. lactis at a copy number of 3." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:pWV01_ori_claim_copy_number_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pWV01_ori_claim_requires_repa a cat:FunctionalClaim ;
+    rdfs:label "Replication needs RepA, which acts in trans." ;
+    dcterms:references pubmed:1840693 ;
+    prov:wasDerivedFrom pubmed:1840693 ;
+    prov:wasGeneratedBy part:pWV01_ori_claim_requires_repa_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"in_trans\": true, \"requires\": \"RepA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Abstract" .
+
+part:pWV01_ori_claim_requires_repa_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:pWV01_ori_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:1840693 ;
+    dcterms:title "copG (ORF C)" ;
+    sbol:displayId "pWV01_ori_feature_0" ;
+    sbol:hasLocation part:pWV01_ori_feature_0_range ;
+    sbol:role so:0000316 .
+
+part:pWV01_ori_feature_0_range a sbol:Range ;
+    sbol:end 746 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pWV01_ori_sequence ;
+    sbol:start 585 .
 
 part:pdk_intron_sequence a sbol:Sequence ;
     sbol:displayId "pdk_intron_sequence" ;
@@ -43851,6 +43962,12 @@ part:p15A a sbol:Component ;
     cat:slug "p15A" ;
     cat:sourceAccession "GenBank:V00309" .
 
+part:pE194_dso_sequence a sbol:Sequence ;
+    sbol:displayId "pE194_dso_sequence" ;
+    sbol:elements "GGGGAGAAAACATAGGGGGGTACTACGACCTCCCCCCTAGGTGTCCATTGTCCATTGTCCAAACAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:pIJ101_ori_sequence a sbol:Sequence ;
     sbol:displayId "pIJ101_ori_sequence" ;
     sbol:elements "GGAGCGAGTTAGTGCGAAGTGGGCCCACTTGCGAGCCGGGCGATGTGCCGGGCGGCCCGCTCCTGGCGGTCGTCGGCGTCGTCGTCCTGGTCGTCGTCCTGCTCTCGCCGTCGGCGTGCAGTTGCTTCCTCGCGGCGCTGGGCGAGGGCGGCGAGCATGTCGGCGTACGCCTCGGCCACCTCCCCCGCCGTGAGCACCACCACTGTGTCGGCCGCGTCCGCCAGCGCCAGGACCTCCCGCACCCGTTCGCCCACGGCCGCCGGGTCCTCGTTGCCGTCCTTGCCTTCGGCGGCCCGCGTCGCCTCGAGGTCGAGGGCGCGGCGGGTGACCGCGTGCCATCCGTCCTCGGTCACGGCGACCCCGGCCCGCAGCTCCCCGCCGTCGGCGTCGGCCGCCAGGAGCAGATCGAGGTCGTCGGCCTCGGTGTCGCCGCCGTCGAGCCCGAGCATCTGCCGCAGGTAGCGGGTCCATTCGATGGCCCGGCGTCCCCGCGTTGCCCGCTCGTACTCGTGCCAGCGCGAGAGGTTCCACTCCAGCGAGCCGACCCCGGCGGCGTCGTCCTCGGTCATGCCGCCGGTCAGGTCCCCGATCCGTCCGAGGAGTTCGAACGGGGCGACGTTCCCGCCGGTCGCCGTCTTGAGGTCGGCGCGGGCGAGTTCGAGGGCGGGCGCCTTCCCGTCCTGGGTCTTGGCGATGTACTCGGCGAGGTCGTTGGCGTCGCGCTCGGTCTCCAGCCGCTTGAAGTCCACGCCGTGCCGGTCGTCGGGCGTGAAGGCGGGGTTGACCTTGCGCAGGGCGGCGGTCCACACGGACCGCCAGTGCCCCTGCCACTCGTCGAGCGCGGCGCCGGTCGGCTCGAAGGTGGCGACGATCTGCTTCGCGGACCGCTCCCCCTCGGTCCGGCCGCCGACCAGGACGATCGCGTGGATGTGCGGGTGCCAGCCGTTGATCTGCCCCACGGTCACCTCGGTCGCGCGGATCATGCCGACGTACCCGATCCGGTCTCGGATGCCCTCGCGGTCGGCGGCCCGGTGCCCGTCCTTGGCCCGGCGTCCGGCCCACGTGCCGCCCGTGATCAGTCGCTGGTAGGCGCCCGGCCGCCGGGGGCTGTCCGGCGTCTTCCGGGTGCCCTGGAGGGCGTCCATGAGGTCCGCGAGCCGGTCCGTGTGCCCATGGCGGGCCGTGAAGGTGACCAGGTAGGCGGTCCCCCCGCGCTTGATCCACTCGACCACGGCGGCGGTGATCTCCTCGGCCCGCTTGTGCCGGATCGTGGCGGCGCAGACCGGGCAGAGCCAGATCCGCCCGCACCGCATCAGGCCCAGGACCACGGACGTTCCGGCCGCCGTCTGGGCGACGATCACGCCGGAGGCAGGGTCCATCAGGGCCCGGCCGCAGCCCTTGCACGCGGCGTCCCCGCTGATCCGCCACAGCGTCCGGCGGCGGCTGTACCGGGCGGCTTTCCGCAGTCGGGCAGCCTCGGTCCGCGACGTGCTTCCTACTTCCCAGAGGCTGTCGCCTCTCGGGCTCTCCCCATCCACCCCGTCCGGAGAAACCGCAGGTCGGAGGGGTGCGGGAAACTCTGTTGTTTCTTTCCCAAGGTGTTCGCTTTTGCCTCGGGCGGCATCTCGCGTCACACGCGCGTTCGCCCGCTTCGCTGCCATCCGGCAGCGGTCTGAGCAGTAGATACGCGGCCGTTTGCCCGGTGTGTGGGCAATTGCGGTCCCGCAGTGGCAGCGGGGCCCGGCGGCCCGATCTGGCAATGCCTCGGCATCGCTCCGTACTCTGGGCACGAGCAACGTTCCTGTCTCGCCCGGCTAAGGGGCGCGAGTCTGGGAGCGGACGGGTCGGAGGTGCGAAGTCCGGCCCGTTGCTCTTTGGTCTGGTGGGAATCCTGGCACCAATCGGGCCAGAGGTTCCCTCCGCCACTCCCGACGCCCCTTGGGGCTGGTGTGACTTGGAGGGCCGAAGAGAGCCCCGCCGGGTATCCGGCGGGGCTTTGACGTGCGGTCAGTGCGTGTGTCGGCGAGCGATGGCCACGAGGCCCTGGAAGCCGAGCGGTCCGGCGAAGTCGGCCCAGTCGCAACCGGGCTCAGCGCAGTGGGCGGACCAGCCACCGCCGTTGGGGTCCTGGACCAGGTTCACGGTCCCCTCGGTCAGGCGTCCGTCGAAGTCGGTCATGGTCGGTCTCCTGGTGGGTGGGGGCGGGGCGCCAGCACGAAGTGCCGGCGCCCCGCGGGGG" ;
@@ -43872,6 +43989,12 @@ part:pSH71_ori_core_sequence a sbol:Sequence ;
 part:pT181_dso_sequence a sbol:Sequence ;
     sbol:displayId "pT181_dso_sequence" ;
     sbol:elements "AAACGAAATTGAGATTAAGGAGTCGATTTTTTATGTATAAAAACAATCATGCAAATCATTCAAATCATTTGGAAAATCACGATTTAGACAATTTTTCTAAAACCGGCTACTCTAATAGCCGGTTGGACGCACATACTGTGTGCATATCTGATCCAAAATTAAGTTTTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pWV01_ori_sequence a sbol:Sequence ;
+    sbol:displayId "pWV01_ori_sequence" ;
+    sbol:elements "CGATTTTTTATTAAAACGTCTCAAAATCGTTTCTGAGACGTTTTAGCGTTTATTTCGTTTAGTTATCGGCATAATCGTTAAAACAGGCGTTATCGTAGCGTAAAAGCCCTTGAGCGTAGCGTGGCTTTGCAGCGAAGATGTTGTCTGTTAGATTATGAAAGCCGATGACTGAATGAAATAATAAGCGCAGCGCCCTTCTATTTCGGTTGGAGGAGGCTCAAGGGAGTATGAGGGAATGAAATTCCCTCATGGGTTTGATTTTAAAAATTGCTTGCAATTTTGCCGAGCGGTAGCGCTGGAAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTAAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAACTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATTATATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

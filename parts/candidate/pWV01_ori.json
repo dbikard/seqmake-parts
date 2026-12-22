@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "slug": "pWV01_ori",
+  "locus": "pWV01_ori",
+  "id": "pWV01_ori",
+  "description": "Replication origin region of the Lactococcus plasmid pWV01 (812 bp, up to the start of repA). It holds the plus origin of rolling-circle replication and the small gene ORF C, and needs the initiator RepA. Broad-host-range vectors such as pBAV1K carry it whole; pIMAY and the pSET vectors carry the 513 bp next to repA.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "data_file_division": "UNK",
+    "date": "01-JAN-1980"
+  },
+  "sequence": "CGATTTTTTATTAAAACGTCTCAAAATCGTTTCTGAGACGTTTTAGCGTTTATTTCGTTTAGTTATCGGCATAATCGTTAAAACAGGCGTTATCGTAGCGTAAAAGCCCTTGAGCGTAGCGTGGCTTTGCAGCGAAGATGTTGTCTGTTAGATTATGAAAGCCGATGACTGAATGAAATAATAAGCGCAGCGCCCTTCTATTTCGGTTGGAGGAGGCTCAAGGGAGTATGAGGGAATGAAATTCCCTCATGGGTTTGATTTTAAAAATTGCTTGCAATTTTGCCGAGCGGTAGCGCTGGAAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTAAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAACTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATTATATC",
+  "references": [
+    {
+      "authors": "Leenhouts KJ, Tolner B, Bron S, Kok J, Venema G, Seegers JF",
+      "title": "Nucleotide sequence and characterization of the broad-host-range lactococcal plasmid pWVO1.",
+      "journal": "Plasmid. 1991;26(1):55-66",
+      "pubmed_id": "1840693",
+      "comment": "doi:10.1016/0147-619x(91)90036-v"
+    },
+    {
+      "authors": "Kok J, van der Vossen JM, Venema G",
+      "title": "Construction of plasmid cloning vectors for lactic streptococci which also replicate in Bacillus subtilis and Escherichia coli.",
+      "journal": "Appl Environ Microbiol. 1984;48(4):726-31",
+      "pubmed_id": "6095756",
+      "comment": "doi:10.1128/aem.48.4.726-731.1984"
+    }
+  ],
+  "features": [
+    {
+      "type": "rep_origin",
+      "start": 0,
+      "end": 812,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "pWV01 ori"
+        ],
+        "synonym": [
+          "pWV01 origin",
+          "pGhost ori",
+          "pWV01 origin of replication"
+        ],
+        "note": [
+          "The plus origin was identified by its similarity to that of pLS1 (Leenhouts et al. 1991). The ends of the part are not defined by deletion experiments: it starts where the deposit does and ends at repA. It differs from the pSH71 origin at four bases and lacks its first base."
+        ],
+        "db_xref": [
+          "SO:0000296",
+          "GenBank:X56954"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "variant_of": [
+          "pSH71 ori",
+          "pSH71 ori (core)"
+        ]
+      }
+    },
+    {
+      "type": "CDS",
+      "start": 584,
+      "end": 746,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "copG (ORF C)"
+        ],
+        "parent": [
+          "pWV01 ori"
+        ],
+        "codon_start": [
+          "1"
+        ],
+        "transl_table": [
+          "11"
+        ],
+        "note": [
+          "Small protein (53 aa) assumed to regulate replication (ORF C)."
+        ],
+        "db_xref": [
+          "SO:0000316"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank X56954 (Lactococcus lactis plasmid pWV01; Leenhouts et al. 1991) 1..812, up to the start codon of repA, identical over 812 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "requires_repa",
+      "type": "mechanism",
+      "label": "Replication needs RepA, which acts in trans.",
+      "value": {
+        "requires": "RepA",
+        "in_trans": true
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1840693",
+        "quote": "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "copy_number",
+      "type": "copy_number",
+      "label": "pGK12, a vector with the pWV01 replicon, has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis.",
+      "value": {
+        "plasmid": "pGK12 (pWV01 replicon)",
+        "e_coli": 60,
+        "b_subtilis": 5,
+        "l_lactis": 3
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6095756",
+        "quote": "It was stably maintained in B. subtilis at a copy number of approximately 5. pGK12 also transformed Escherichia coli competent cells to Cmr and Emr. The copy number in E. coli was about 60. Moreover, pGK12 transformed protoplasts of Streptococcus lactis. In this host both resistance genes are expressed. pGK12 is stably maintained in S. lactis at a copy number of 3.",
+        "quote_source": "primary",
+        "section": "Abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    }
+  ]
+}

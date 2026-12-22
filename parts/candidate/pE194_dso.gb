@@ -1,9 +1,11 @@
 LOCUS       pE194_dso                 66 bp    DNA     linear   UNK 01-JAN-1980
-DEFINITION  pE194 dso: the double-strand (plus) origin of the Staphylococcus
-            aureus plasmid pE194 (66 bp), where the initiator RepF starts
-            rolling-circle replication. It lies upstream of the cop and repF
-            genes and is carried by the temperature-sensitive pE194 shuttle
-            vectors used for gene replacement in Gram-positive bacteria..
+DEFINITION  pE194 dso: the double-strand (plus) origin region of the
+            Staphylococcus aureus plasmid pE194 (66 bp), where the initiator
+            RepF starts rolling-circle replication. It holds the nick site. Its
+            ends are provisional: the shortest segments shown to work as an
+            origin are longer (about 250 bp). It lies upstream of the cop and
+            repF genes and is carried by pE194-based shuttle vectors for
+            Gram-positive bacteria..
 ACCESSION   pE194_dso
 VERSION     pE194_dso
 KEYWORDS    .
@@ -47,15 +49,26 @@ FEATURES             Location/Qualifiers
                      /synonym="pE194 plus origin"
                      /synonym="pE194 ori"
                      /synonym="pE194 origin of replication"
-                     /note="The extent is the origin annotated by the authors of
-                     GenBank M17811. Their experiments place the origin within a
-                     265 bp interval that works when RepF is supplied in trans
-                     (Dempsey and Dubnau 1989), so the exact ends are
-                     provisional."
+                     /note="The extent is the origin annotated in GenBank M17811
+                     (pE194 positions 864 to 929). A plasmid that lacks these 66
+                     bp has no origin activity, but they have not been shown to
+                     be enough: origin activity was shown for a 265 bp interval
+                     (864 to 1129; Dempsey and Dubnau 1989) and for a shared 248
+                     bp (842 to 1090; Sozhamannan et al. 1990). The ends are
+                     therefore provisional."
                      /db_xref="SO:0000296"
                      /db_xref="GenBank:M17811"
                      /citation=[1]
                      /citation=[2]
+                     /citation=[3]
+     protein_bind    21..28
+                     /label="RepF nick region"
+                     /parent="pE194 dso"
+                     /evidence="experimental"
+                     /note="RepF nicks the strand shown within these 8 bases to
+                     start replication; the exact bond is not mapped
+                     (Sozhamannan et al. 1990)."
+                     /db_xref="SO:0000410"
                      /citation=[3]
 ORIGIN
         1 ggggagaaaa catagggggg tactacgacc tcccccctag gtgtccattg tccattgtcc

@@ -45152,7 +45152,7 @@
       ],
       "cat:slug": "S._pyogenes_tracrRNA",
       "cat:sourceAccession": "NCBI:AE004092",
-      "dcterms:description": "tracrRNA: the trans-activating CRISPR RNA of Streptococcus pyogenes, as its long primary transcript (170 nt). It pairs with the repeats of the precursor crRNA so that RNase III can cut out the crRNAs, and stays paired with the crRNA to guide Cas9. The shorter 89 nt transcript inside it is sufficient for crRNA processing.",
+      "dcterms:description": "tracrRNA: the trans-activating CRISPR RNA of Streptococcus pyogenes, as its long primary transcript (170 nt). It pairs with the repeats of the precursor crRNA so that RNase III, with Cas9 present, can cut the precursor within the repeats, and it stays paired with the crRNA to guide Cas9. The shorter 89 nt transcript inside it is sufficient for this processing.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:21455174"
@@ -45209,11 +45209,15 @@
     {
       "@id": "part:S._pyogenes_tracrRNA_claim_mechanism_crrna_maturation",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"partners\": [\"RNase III\", \"Cas9 (Csn1)\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "We show that tracrRNA directs the maturation of crRNAs by the activities of the widely conserved endogenous RNase III and the CRISPR-associated Csn1 protein",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -45238,11 +45242,15 @@
     {
       "@id": "part:S._pyogenes_tracrRNA_claim_mechanism_dual_rna",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"partners\": [\"crRNA\", \"Cas9\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "the mature crRNA that is base-paired to trans-activating crRNA (tracrRNA) forms a two-RNA structure that directs the CRISPR-associated protein Cas9 to introduce double-stranded (ds) breaks in target DNA",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -45267,11 +45275,15 @@
     {
       "@id": "part:S._pyogenes_tracrRNA_claim_minimal_89nt",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"form\": \"89 nt\", \"sufficient_for\": \"pre-crRNA processing\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceFigure": "Fig 1c",
       "cat:sourceQuote": "revealed that the 89 nt form of tracrRNA suffices for co-processing",
       "cat:sourceQuoteFrom": "primary",
@@ -75008,7 +75020,7 @@
           "@id": "part:pC194_RepH_claim_host_range"
         },
         {
-          "@id": "part:pC194_RepH_claim_incompatibility_group"
+          "@id": "part:pC194_RepH_claim_regulation"
         }
       ],
       "cat:host": [
@@ -75062,11 +75074,15 @@
     {
       "@id": "part:pC194_RepH_claim_host_range",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"hosts\": [\"Staphylococcus\", \"Streptococcus\", \"Bacillus\", \"Escherichia coli\", \"Saccharomyces\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "it was shown to replicate not only in staphylococci, streptococci and bacilli (Ballester et al., 1990, Horinouchi and Weisblum, 1982), but also in Escherichia coli and in the yeast Saccharomyces as well (Goursot et al., 1982)",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Review article, citing primary papers",
@@ -75079,6 +75095,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:pC194_RepH_claim_host_range_provenance"
       },
+      "rdfs:comment": "Quoted from a review.",
       "rdfs:label": "pC194 replicates in staphylococci, streptococci, bacilli, Escherichia coli and Saccharomyces."
     },
     {
@@ -75089,42 +75106,17 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:pC194_RepH_claim_incompatibility_group",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
-      "cat:claimType": "incompatibility_group",
-      "cat:claimValue": "{\"group\": \"Inc8\"}",
-      "cat:confidence": "medium",
-      "cat:crossChecked": false,
-      "cat:sourceQuote": "The minimal replicon specifies a positive, RepH, and a negative, Inc8A, trans-acting product and their target sites.",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:3123890"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:3123890"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:pC194_RepH_claim_incompatibility_group_provenance"
-      },
-      "rdfs:label": "pC194 carries incompatibility group 8 determinants (Inc8A)."
-    },
-    {
-      "@id": "part:pC194_RepH_claim_incompatibility_group_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "ai-assistant",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:pC194_RepH_claim_nicking",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"activity\": \"nicking-closing\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "The wild-type RepA formed a covalent bond with the DNA phosphate at the predicted initiation site.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -75149,11 +75141,15 @@
     {
       "@id": "part:pC194_RepH_claim_origin_binding",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"target\": \"pC194 dso\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "The RepH product has a Mr of 34.1 kDa, could be overproduced, and binds specifically to the pC194 origin region.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -75170,6 +75166,39 @@
     },
     {
       "@id": "part:pC194_RepH_claim_origin_binding_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pC194_RepH_claim_regulation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"regulator\": \"antisense RNA\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "The antisense RNA regulates the RepH synthesis by a mechanism that seems to involve RNA/RNA interaction in a manner that interferes with translation.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3123890"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3123890"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pC194_RepH_claim_regulation_provenance"
+      },
+      "rdfs:label": "RepH synthesis is limited by an antisense RNA encoded within the repH transcription unit."
+    },
+    {
+      "@id": "part:pC194_RepH_claim_regulation_provenance",
       "@type": "prov:Activity",
       "cat:agent": "ai-assistant",
       "cat:fromDoc": "primary",
@@ -75199,9 +75228,6 @@
         },
         {
           "@id": "part:pC194_dso_claim_initiation_vs_termination"
-        },
-        {
-          "@id": "part:pC194_dso_claim_incompatibility_group"
         }
       ],
       "cat:host": [
@@ -75262,42 +75288,17 @@
       ]
     },
     {
-      "@id": "part:pC194_dso_claim_incompatibility_group",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
-      "cat:claimType": "incompatibility_group",
-      "cat:claimValue": "{\"group\": \"Inc8\"}",
-      "cat:confidence": "medium",
-      "cat:crossChecked": false,
-      "cat:sourceQuote": "The minimal replicon specifies a positive, RepH, and a negative, Inc8A, trans-acting product and their target sites.",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:3123890"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:3123890"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:pC194_dso_claim_incompatibility_group_provenance"
-      },
-      "rdfs:label": "pC194 carries incompatibility group 8 determinants (Inc8A)."
-    },
-    {
-      "@id": "part:pC194_dso_claim_incompatibility_group_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "ai-assistant",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:pC194_dso_claim_initiation_vs_termination",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"initiation_bp\": 55, \"termination_bp\": 36}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "The complete wild-type 55 bp origin was necessary for initiation, while termination occurred with full efficiency at a shortened 36 bp origin",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Discussion",
@@ -75322,11 +75323,15 @@
     {
       "@id": "part:pC194_dso_claim_minimal_origin",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"length_bp\": 55, \"requires\": \"RepH in trans\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "We show here that a 55 bp region of one such plasmid, pC194, has origin activity when complemented in trans by the plasmid replication protein.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -75559,11 +75564,15 @@
     {
       "@id": "part:pE194_RepF_claim_copy_number",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "copy_number",
       "cat:claimValue": "{\"copies_per_cell\": \"55-60\", \"host\": \"Staphylococcus aureus\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "and pE194 (55-60 copies)",
       "cat:sourceQuoteFrom": "primary",
       "dcterms:references": {
@@ -75587,11 +75596,15 @@
     {
       "@id": "part:pE194_RepF_claim_required_for_replication",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"acts_in_trans\": true}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "Replication was dependent upon RepF protein supplied in trans.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -75616,11 +75629,15 @@
     {
       "@id": "part:pE194_RepF_claim_temperature_sensitivity",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "conditions",
       "cat:claimValue": "{\"property\": \"temperature-sensitive replication\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "Staphylococcus aureus plasmid pE194 manifests a natural thermosensitivity for replication and can be established in several species, both gram positive and gram negative, thus making it attractive for use as a delivery vector.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -75648,10 +75665,13 @@
       "cat:category": "cds",
       "cat:curationStatus": "candidate",
       "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:pE194_RepF_pE194ts_claim_permissive_temperature"
+      },
       "cat:host": "bacteria",
       "cat:slug": "pE194_RepF_pE194ts",
       "cat:sourceAccession": "UniProt:P03858",
-      "dcterms:description": "RepF as carried by many temperature-sensitive pE194 (pE194ts) shuttle and delivery vectors for Gram-positive bacteria, such as pBursa (199 aa). It is the pE194 replication initiator with one residue changed, G58D. Whether this change affects the temperature sensitivity that pE194 has by itself is not established here.",
+      "dcterms:description": "RepF of pE194ts, a mutant of the Staphylococcus aureus plasmid pE194 that cannot replicate above 37 \u00b0C, whereas pE194 replicates up to about 43 \u00b0C (199 aa). It is the pE194 replication initiator with one residue changed, G58D. Many temperature-sensitive shuttle and delivery vectors for Gram-positive bacteria carry it, such as pBursa.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:15304642"
@@ -75661,6 +75681,9 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:2198265"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2443486"
         }
       ],
       "dcterms:title": "pE194 RepF (pE194ts)",
@@ -75685,6 +75708,40 @@
         "pE194ts RepF",
         "RepF (pE194ts)"
       ]
+    },
+    {
+      "@id": "part:pE194_RepF_pE194ts_claim_permissive_temperature",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "conditions",
+      "cat:claimValue": "{\"max_temperature_c\": 37}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "Wild-type pE194 cannot replicate above about 43\u00b0C. However, pE194ts cannot replicate above 37\u00b0C.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Results",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2443486"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:2443486"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pE194_RepF_pE194ts_claim_permissive_temperature_provenance"
+      },
+      "rdfs:comment": "pE194ts has a second base change just upstream of repF; the two were not tested separately.",
+      "rdfs:label": "pE194ts, the plasmid that carries this RepF, does not replicate above 37 \u00b0C; pE194 replicates up to about 43 \u00b0C."
+    },
+    {
+      "@id": "part:pE194_RepF_pE194ts_claim_permissive_temperature_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
     },
     {
       "@id": "part:pE194_RepF_pE194ts_sequence",
@@ -75727,7 +75784,7 @@
       "cat:host": "bacteria",
       "cat:slug": "pE194_dso",
       "cat:sourceAccession": "GenBank:M17811",
-      "dcterms:description": "pE194 dso: the double-strand (plus) origin of the Staphylococcus aureus plasmid pE194 (66 bp), where the initiator RepF starts rolling-circle replication. It lies upstream of the cop and repF genes and is carried by the temperature-sensitive pE194 shuttle vectors used for gene replacement in Gram-positive bacteria.",
+      "dcterms:description": "pE194 dso: the double-strand (plus) origin region of the Staphylococcus aureus plasmid pE194 (66 bp), where the initiator RepF starts rolling-circle replication. It holds the nick site. Its ends are provisional: the shortest segments shown to work as an origin are longer (about 250 bp). It lies upstream of the cop and repF genes and is carried by pE194-based shuttle vectors for Gram-positive bacteria.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:2443486"
@@ -75748,6 +75805,9 @@
         "@id": "https://www.ncbi.nlm.nih.gov/nuccore/M17811"
       },
       "sbol:displayId": "pE194_dso",
+      "sbol:hasFeature": {
+        "@id": "part:pE194_dso_feature_0"
+      },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -75770,11 +75830,15 @@
     {
       "@id": "part:pE194_dso_claim_requires_repf",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"in_trans\": true, \"requires\": \"RepF\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "Replication was dependent upon RepF protein supplied in trans.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -75799,11 +75863,15 @@
     {
       "@id": "part:pE194_dso_claim_rolling_circle",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"mode\": \"rolling circle\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "to demonstrate that pE194 replicates by a rolling-circle mechanism; the initiation nick site was localized to an 8-base-pair sequence",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -75824,6 +75892,33 @@
       "cat:agent": "ai-assistant",
       "cat:fromDoc": "primary",
       "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pE194_dso_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2198265"
+      },
+      "dcterms:title": "RepF nick region",
+      "sbol:displayId": "pE194_dso_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:pE194_dso_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:pE194_dso_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 28,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pE194_dso_sequence"
+      },
+      "sbol:start": 21
     },
     {
       "@id": "part:pE194_dso_sequence",
@@ -77042,8 +77137,8 @@
         "bacteria"
       ],
       "cat:slug": "pSH71_ori",
-      "cat:sourceAccession": "GenBank:MF948287",
-      "dcterms:description": "pSH71 ori: replication origin region of the Lactococcus lactis plasmid pSH71, of the pWV01 and pMV158 family (813 bp). It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG), and needs the initiator RepA. Shuttle vectors with it replicate in Gram-positive bacteria and in Escherichia coli.",
+      "cat:sourceAccession": "GenBank:KC112384",
+      "dcterms:description": "pSH71 ori: replication origin region of the Lactococcus lactis plasmid pSH71, of the pWV01 and pMV158 family (813 bp, up to the start of repA). It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG), and needs the initiator RepA. Vectors with this type of replicon replicate in lactic acid bacteria and in Escherichia coli.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1840693"
@@ -77064,7 +77159,7 @@
       "dcterms:title": "pSH71 ori",
       "rdfs:label": "pSH71 ori",
       "rdfs:seeAlso": {
-        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MF948287"
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KC112384"
       },
       "sbol:displayId": "pSH71_ori",
       "sbol:hasFeature": [
@@ -77088,7 +77183,6 @@
         "@id": "https://identifiers.org/SBO:0000251"
       },
       "skos:altLabel": [
-        "pSH71 ori",
         "pLZ12 ori",
         "pSH71 origin"
       ]
@@ -77096,12 +77190,16 @@
     {
       "@id": "part:pSH71_ori_claim_copy_number",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "copy_number",
       "cat:claimValue": "{\"b_subtilis\": 5, \"e_coli\": 60, \"l_lactis\": 3, \"plasmid\": \"pGK12 (pWV01 replicon)\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
-      "cat:sourceQuote": "The copy number in E. coli was about 60.",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "It was stably maintained in B. subtilis at a copy number of approximately 5. pGK12 also transformed Escherichia coli competent cells to Cmr and Emr. The copy number in E. coli was about 60. Moreover, pGK12 transformed protoplasts of Streptococcus lactis. In this host both resistance genes are expressed. pGK12 is stably maintained in S. lactis at a copy number of 3.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
       "dcterms:references": {
@@ -77113,7 +77211,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:pSH71_ori_claim_copy_number_provenance"
       },
-      "rdfs:label": "The pWV01 vector pGK12 has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis."
+      "rdfs:label": "pGK12, a vector with the closely related pWV01 replicon, has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis."
     },
     {
       "@id": "part:pSH71_ori_claim_copy_number_provenance",
@@ -77125,11 +77223,15 @@
     {
       "@id": "part:pSH71_ori_claim_host_range",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"hosts\": [\"lactic acid bacteria\", \"Escherichia coli\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "the two pMV158-family RC replicons (pMV158 and pSH71) most often employed for the construction of promiscuous fluorescent labeling vectors (Figure 1) are functional not only in virtually all LAB tested but also in E. coli",
       "cat:sourceQuoteFrom": "primary",
       "dcterms:references": {
@@ -77153,11 +77255,15 @@
     {
       "@id": "part:pSH71_ori_claim_requires_repa",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"in_trans\": true, \"requires\": \"RepA\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -77190,8 +77296,8 @@
         "bacteria"
       ],
       "cat:slug": "pSH71_ori_core",
-      "cat:sourceAccession": "GenBank:MF948287",
-      "dcterms:description": "pSH71 ori (core): the 513 bp of the pSH71 replication origin region next to repA, which deposited vectors and plasmids share. It includes the small regulatory gene ORF C (copG). Like the longer pSH71 ori, it needs the initiator RepA to replicate.",
+      "cat:sourceAccession": "GenBank:KC112384",
+      "dcterms:description": "pSH71 ori (core): the 513 bp of the pSH71 replication origin region next to repA. It holds the plus origin of rolling-circle replication and the small regulatory gene ORF C (copG). Like the longer pSH71 ori, it needs the initiator RepA to replicate. Its ends are provisional: they come from comparing sequences, not from experiments.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:1840693"
@@ -77212,7 +77318,7 @@
       "dcterms:title": "pSH71 ori (core)",
       "rdfs:label": "pSH71 ori (core)",
       "rdfs:seeAlso": {
-        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MF948287"
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KC112384"
       },
       "sbol:displayId": "pSH71_ori_core",
       "sbol:hasFeature": {
@@ -77427,7 +77533,7 @@
       "cat:host": "bacteria",
       "cat:slug": "pT181_dso",
       "cat:sourceAccession": "GenBank:J01764",
-      "dcterms:description": "pT181 dso: the double-strand (leading-strand) origin of the Staphylococcus aureus plasmid pT181 (168 bp), where the initiator RepC nicks one strand to start rolling-circle replication. In pT181 it lies inside the repC gene. It is carried by staphylococcal shuttle vectors of the pCN series.",
+      "dcterms:description": "pT181 dso: the double-strand (leading-strand) origin of the Staphylococcus aureus plasmid pT181 (168 bp), where the initiator RepC nicks one strand to start rolling-circle replication. In pT181 it overlaps the start of the repC gene, and the nick site lies inside the gene. Staphylococcal shuttle vectors such as pCN33 and pCN51 carry it.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:6956881"
@@ -77479,11 +77585,15 @@
     {
       "@id": "part:pT181_dso_claim_copy_number",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "copy_number",
       "cat:claimValue": "{\"copies_per_cell\": 20, \"host\": \"Staphylococcus aureus\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "The plasmid has a copy number of about 20 per cell, and belongs to the incompatibility group inc3.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -77508,11 +77618,15 @@
     {
       "@id": "part:pT181_dso_claim_incompatibility_group",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "incompatibility_group",
       "cat:claimValue": "{\"determinant\": \"Inc3B\", \"group\": \"Inc3\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "Inc3B incompatibility is expressed by the leading strand replication origin and is due to competition for RepC.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -77537,11 +77651,15 @@
     {
       "@id": "part:pT181_dso_claim_minimal_origin",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"full_function_bp\": 70, \"minimal_bp\": 43}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "Deletion analysis showed that a sequence of about 70 base-pairs is required for full ori function, including the ability to compete with a co-resident wild-type origin for the trans-acting RepC protein. A shorter sequence of 43 base-pairs is sufficient for origin function in the absence of competition.",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -77566,11 +77684,15 @@
     {
       "@id": "part:pT181_dso_claim_origin_extent",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
       "cat:claimValue": "{\"length_bp\": 168}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
       "cat:sourceQuote": "The origin was located to within 168 base pairs by two methods",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "Abstract",
@@ -78626,6 +78748,167 @@
       "sbol:elements": "MNKSAAAGLLGYARVSTDDQDLTNQRAELHAAGCTKLFSEKITGTRRDRPELARMLDHLRPGDVVTVTRLDRLARSTRDLLDIAERIQEAGAGLRSLAEPWADTTTPAGRMVLTVFAGIAEFERSLIIDRTRSGREAAKARGVKFGPRPTLTPAQIAHARELIDQEGRTVKEAAALLGVHRSTLYRALERSEEVTPTEARRRGAFREDALTEADALAAAENERQEEQA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:pWV01_ori",
+      "@type": "sbol:Component",
+      "cat:category": "origin",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:pWV01_ori_claim_requires_repa"
+        },
+        {
+          "@id": "part:pWV01_ori_claim_copy_number"
+        }
+      ],
+      "cat:host": [
+        "e_coli",
+        "bacteria"
+      ],
+      "cat:slug": "pWV01_ori",
+      "cat:sourceAccession": "GenBank:X56954",
+      "dcterms:description": "Replication origin region of the Lactococcus plasmid pWV01 (812 bp, up to the start of repA). It holds the plus origin of rolling-circle replication and the small gene ORF C, and needs the initiator RepA. Broad-host-range vectors such as pBAV1K carry it whole; pIMAY and the pSET vectors carry the 513 bp next to repA.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:1840693"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6095756"
+        }
+      ],
+      "dcterms:title": "pWV01 ori",
+      "rdfs:label": "pWV01 ori",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/X56954"
+      },
+      "sbol:displayId": "pWV01_ori",
+      "sbol:hasFeature": {
+        "@id": "part:pWV01_ori_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pWV01_ori_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000296"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pWV01 origin",
+        "pGhost ori",
+        "pWV01 origin of replication"
+      ]
+    },
+    {
+      "@id": "part:pWV01_ori_claim_copy_number",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "copy_number",
+      "cat:claimValue": "{\"b_subtilis\": 5, \"e_coli\": 60, \"l_lactis\": 3, \"plasmid\": \"pGK12 (pWV01 replicon)\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "It was stably maintained in B. subtilis at a copy number of approximately 5. pGK12 also transformed Escherichia coli competent cells to Cmr and Emr. The copy number in E. coli was about 60. Moreover, pGK12 transformed protoplasts of Streptococcus lactis. In this host both resistance genes are expressed. pGK12 is stably maintained in S. lactis at a copy number of 3.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:6095756"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:6095756"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pWV01_ori_claim_copy_number_provenance"
+      },
+      "rdfs:label": "pGK12, a vector with the pWV01 replicon, has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis."
+    },
+    {
+      "@id": "part:pWV01_ori_claim_copy_number_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pWV01_ori_claim_requires_repa",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"in_trans\": true, \"requires\": \"RepA\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-22"
+      },
+      "cat:sourceQuote": "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Abstract",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1840693"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:1840693"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pWV01_ori_claim_requires_repa_provenance"
+      },
+      "rdfs:label": "Replication needs RepA, which acts in trans."
+    },
+    {
+      "@id": "part:pWV01_ori_claim_requires_repa_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pWV01_ori_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1840693"
+      },
+      "dcterms:title": "copG (ORF C)",
+      "sbol:displayId": "pWV01_ori_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:pWV01_ori_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      }
+    },
+    {
+      "@id": "part:pWV01_ori_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 746,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pWV01_ori_sequence"
+      },
+      "sbol:start": 585
+    },
+    {
+      "@id": "part:pWV01_ori_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pWV01_ori_sequence",
+      "sbol:elements": "CGATTTTTTATTAAAACGTCTCAAAATCGTTTCTGAGACGTTTTAGCGTTTATTTCGTTTAGTTATCGGCATAATCGTTAAAACAGGCGTTATCGTAGCGTAAAAGCCCTTGAGCGTAGCGTGGCTTTGCAGCGAAGATGTTGTCTGTTAGATTATGAAAGCCGATGACTGAATGAAATAATAAGCGCAGCGCCCTTCTATTTCGGTTGGAGGAGGCTCAAGGGAGTATGAGGGAATGAAATTCCCTCATGGGTTTGATTTTAAAAATTGCTTGCAATTTTGCCGAGCGGTAGCGCTGGAAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTAAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAACTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATTATATC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
