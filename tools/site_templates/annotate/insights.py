@@ -1518,6 +1518,17 @@ def true_starts(rec, cards: dict) -> None:
         f.qualifiers["label"] = [new]
 
 
+def plain_children(rec, cards: dict, seqs: dict) -> None:
+    """A sub-feature that is a catalog part to the last base needs no list of changes behind its name."""
+    by_name = {c.get("name"): s for s, c in cards.items()}
+    for f in rec.features:
+        raw = str(f.qualifiers.get("label", [""])[0])
+        m = re.fullmatch(r"(.+) \(((?:[acgt]\d+[acgt](?:, )?)+)\)", raw)
+        slug = by_name.get(m[1]) if m and f.qualifiers.get("parent") else None
+        if slug and str(f.extract(rec.seq)).upper() == (seqs.get(slug) or ("",))[0].partition("|")[0].upper():
+            f.qualifiers["label"] = [m[1]]
+
+
 def fill_fusions(rec, cards: dict) -> None:
     """A fusion's name leaves a protein that is here in another form as a number of residues
     ("[1374 aa]"): when one protein drawn inside fills that place, its name goes there."""
@@ -2108,6 +2119,9 @@ def drop_scraps(rec, cards: dict) -> None:
     with other promoters, not a piece of it."""
     gone = [f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("feature_type") == "promoter" and is_piece_of_part(f, cards)
             and _size(f) < 60 and _size(f) < 0.4 * (cards[slug_of(f)].get("bp") or 1)]
+    # one 21 bp repeat of the SV40 origin, beside a whole one; an intein that shares half of the RecA mini-intein is another one
+    gone += [f for f in top_parts(rec) if is_piece_of_part(f, cards)
+             and (slug_of(f).startswith("SV40_ori") and _size(f) < 40 or slug_of(f) == "Mtu_RecA_mini-intein_CM" and _size(f) < 400)]
     # a splice acceptor without its splice site is a stretch of exon or intron
     for f in top_parts(rec):
         span = piece_range(str(f.qualifiers["label"][0]))
@@ -2394,6 +2408,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     full_names(rec, cards)
     true_starts(rec, cards)
     fill_fusions(rec, cards)
+    plain_children(rec, cards, seqs or {})
     eight_histidines(rec)
     for f in rec.features:              # "...(4 dropped)..." reads as if something were lost
         for k in ("label", "parent"):

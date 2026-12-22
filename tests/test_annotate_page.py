@@ -1264,3 +1264,12 @@ def test_split_halves_are_named_only_where_they_are_split(page):
         assert half not in slugs(_changed(whole)) and half in slugs("M" + _changed(half))
     n, c = _changed("DddA_G1333_N-half"), _changed("DddA_G1333_C-half")
     assert "DddA_G1333_N-half" in slugs("M" + n + "SGGS" * 5) and "DddA_G1333_N-half" not in slugs("M" + n + c[:64] + "SGGS" * 5)
+    s41 = n[:40] + "I" + n[41:]      # a changed residue near the cut
+    assert "DddA_G1333_N-half" not in slugs("M" + s41 + c[:64] + "SGGS" * 5)
+
+
+@engine
+def test_a_whole_sv40_origin_inside_the_promoter_has_a_plain_name(page):
+    r = _annotate(page, _filler(300, 771) + _part("PSV40_T270") + _filler(300, 772))
+    names = [f["label"] for f in r["molecule"]["features"] if "SV40 ori" in f["label"]]
+    assert names == ["SV40 ori (pcDNA3)"]

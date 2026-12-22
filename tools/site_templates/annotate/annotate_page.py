@@ -425,7 +425,9 @@ def _absent_halves(rec: SeqRecord) -> set[str]:
     gone = {s for s, q in halves.items() if not any(q[1:] in t for t in frames)}
     # DddA cut at G1397 runs through G1333: nothing is split there
     pair = [_seqs[s][1].rstrip("*") if s in _seqs else "" for s in ("DddA_G1333_N-half", "DddA_G1333_C-half")]
-    if all(pair) and any(pair[0][-6:] + pair[1][:6] in t for t in frames):
+    joined = lambda t: any(sum(x == y for x, y in zip(t[max(0, m.start() - 12):m.start()], pair[0][-12:])) >= 9
+                           for m in re.finditer(pair[1][:7], t))
+    if all(pair) and any(map(joined, frames)):
         gone |= {"DddA_G1333_N-half", "DddA_G1333_C-half"}
     return gone
 
