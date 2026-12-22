@@ -335,13 +335,21 @@ def paper_numbers(residues: list, c: dict) -> list[str]:
     return out if out != residues else []
 
 
-def _short_end(f, rec, both) -> tuple[str, int] | None:
-    """Which end of a part is missing, ten bases or more, when the rest is exact."""
-    q = both[0].partition("|")[0].upper() if both and both[0] else ""
-    here = str(f.extract(rec.seq)).upper()
-    if len(q) - len(here) < 10:
-        return None
-    return ("last", len(q) - len(here)) if q.startswith(here) else ("first", len(q) - len(here)) if q.endswith(here) else None
+def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
+    """Which ends of a part are not in this copy, eight bases or more, though the rest may have changes."""
+    out = []
+    if len(q) - len(here) < 8 or len(here) < 40:
+        return out
+    room = min(len(q) - 24, len(q) * 2 // 5)
+    for which, a, b in (("first", here[:24], q), ("last", here[::-1][:24], q[::-1])):
+        off, at = min((sum(x != y for x, y in zip(a, b[k:k + 24])), k) for k in range(room + 1))
+        if off <= 3 and at >= 8:
+            out.append((which, at))
+    return out if sum(k for _, k in out) <= len(q) - len(here) + 12 else []
+
+
+def _ends_text(gone) -> str:
+    return " and ".join(f"its {w} {k} bases" for w, k in gone)
 
 
 def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
@@ -358,10 +366,19 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         # a residue read as X comes from an undetermined base: it is not known to differ
         tokens = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", t)]
-        if not tokens and not c.get("coding") and (short := _short_end(f, rec, (seqs or {}).get(slug))):
-            s, e = bounds(f, n)
+        both = (seqs or {}).get(slug) or ("", "")
+        short = [] if c.get("coding") else missing_ends(str(f.extract(rec.seq)).upper(), both[0].partition("|")[0].upper())
+        s, e = bounds(f, n)
+        start = rec.annotations.get("starts", {}).get((slug, e if f.location.strand == 1 else s))
+        if start:
+            start = f"Its protein starts {'-'.join(start[0])}, where the catalog's part has {'-'.join(start[1])}."
+        if not tokens and start:
+            seen[(slug, s, "start")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
+                                        "title": f"{_names(c, slug)} with another start", "text": start + " The rest is the same."}
+            continue
+        if not tokens and short:
             seen[(slug, s)] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 28,
-                               "title": f"{_names(c, slug)} without its {short[0]} {short[1]} bases", "text": f"The other {_size(f):,} bases of the part are here."}
+                               "title": f"{_names(c, slug)} without {_ends_text(short)}", "text": f"The other {_size(f):,} bases of the part are here."}
             continue
         if not tokens or raw == c.get("name") or re.sub(r"_\d+$", "", raw) == c.get("name"):
             continue
@@ -395,8 +412,11 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         k = int(count.group(1)) if count else len(tokens)
         text = (f"Your copy carries {_join(tokens)}." if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions." if c.get("coding")
-                else f"Your copy differs from the catalog's {name} by at least {k} single changes.")
-        if count and not residues and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
+                else f"Your copy differs from the catalog's {name} by at least {k} single changes." if len(both[0].partition("|")[0]) <= 3000
+                else f"Your copy differs from the catalog's {name} at {k} places.")
+        if short:
+            text += f" It also lacks {_ends_text(short)}."
+        elif count and not residues and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text += f" It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}."
         if count and c.get("coding") and (told := _all_changes(f, rec, (seqs or {}).get(slug))):
             text, k = f"Your copy carries {_join(paper_numbers(told, c) or told)}.", len(told)
@@ -424,6 +444,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 continue
         if not count and (papers := paper_numbers(residues, c)):
             text += f" Papers number {'it' if len(residues) == 1 else 'them'} {_join(papers)}."
+        if start:
+            text += " " + start
         if blank := len(re.findall("[^ACGT]", str(f.extract(rec.seq)).upper())):
             text += f" {blank} of its bases {'is' if blank == 1 else 'are'} undetermined in your file."
         if known:
@@ -444,7 +466,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         within = any(g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and not is_piece_of_part(g, cards)
                      and _size(g) > 1.1 * _size(f) and _overlap(f, g) >= 0.95 * _size(f) for g in top_parts(rec))
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
-                     "title": f"{name} with {k} {'difference' if not residues and (count or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}", "text": text,
+                     "title": f"{name} with {k} {'difference' if not residues and (count or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else ', and another start' if start else ''}", "text": text,
                      "minor": usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit}),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
         if cite.get("url"):
@@ -547,6 +569,8 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 if mate is None:
                     continue
                 fused = _names(cards[slug_of(mate)], slug_of(mate))
+                if (other := next((r[0] for r in cards[slug_of(mate)].get("relatives") or [] if _label(mate).startswith(r[0])), None)):
+                    fused = other
                 # it has a start codon of its own: an open frame before it does not make a fusion
                 ms, me = bounds(mate, n)
                 if str(mate.extract(rec.seq)[:3]).upper() in ("ATG", "GTG", "TTG") and not is_piece_of_part(mate, cards or {}) \
@@ -559,7 +583,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                            and str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()) in o.protein_seq for f in top_parts(rec)) \
                             or any(f.type == "CDS" and f.location is not None and f.location.strand == o.strand and _overlap(f, mate) >= 0.9 * _size(mate)
                                    and _overlap_span(f, a, b, n) >= 90 for f in own) \
-                            or any(ahead(f) and f.type == "CDS" and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
+                            or any(ahead(f) and (f.type in ("CDS", "gene", "sig_peptide", "transit_peptide") or f.type == "misc_feature" and own_label(f) != f.type) and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
                                    and str(f.extract(rec.seq)[3:_size(f) // 3 * 3].translate()).rstrip("*") in o.protein_seq for f in own)):
                         before = 0
             # a tag or a cleavage site in the same frame speaks for it as well
@@ -811,12 +835,24 @@ def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
     return told
 
 
+# the stretch of an origin that replicates on its own, as its page gives it
+_CORES = {"R6Kgamma_ori": (5, 281)}
+
+
+def replicates(f, cards: dict) -> bool:
+    """A whole origin, or a piece that holds the origin's whole core."""
+    if not is_piece_of_part(f, cards):
+        return True
+    core, span = _CORES.get(slug_of(f)), piece_range(str(f.qualifiers["label"][0]))
+    return bool(core and span and span[0] <= core[0] + 3 and span[1] >= core[1])
+
+
 def profile(rec, cards: dict) -> dict:
     """Where it replicates and what selects for it, from whole parts only."""
     hosts, origins, markers, copies, selects = [], [], [], [], {}
     present = {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
-        if is_piece_of_part(f, cards) or (is_minor(f) and f.type == "rep_origin"):
+        if not replicates(f, cards) or (is_minor(f) and f.type == "rep_origin"):
             continue
         slug = slug_of(f)
         c = cards.get(slug, {})
@@ -875,7 +911,10 @@ def _overlap(a, b) -> int:
 
 
 def own_label(f) -> str:
-    for k in ("label", "gene", "product", "standard_name", "note"):
+    keys = ("label", "gene", "product", "standard_name", "note")
+    if f.type in ("regulatory", "promoter", "terminator", "polyA_signal", "RBS", "enhancer") and 0 < len(str((f.qualifiers.get("note") or [""])[0])) <= 40:
+        keys = ("label", "standard_name", "note", "gene", "product")       # its gene is the one it serves
+    for k in keys:
         if f.qualifiers.get(k):
             return " ".join(str(f.qualifiers[k][0]).split())[:80]
     return f.type
@@ -883,6 +922,40 @@ def own_label(f) -> str:
 
 def _key(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+_PLAIN_WORDS = set("gene cds orf protein coding sequence resistance resistant marker cassette promoter terminator polya signal site tag origin ori replication "
+                   "of the and from region element fragment domain partial full length complete bacterial mammalian yeast strong weak enhancer for in with n c terminal "
+                   "constitutive inducible codon optimized optimised humanized epitope peptide repressor regulator selection selectable cloning reporter fluorescent "
+                   "e coli e.coli s cerevisiae human mouse hs mm sv40 cmv".split())
+
+
+def _words(text: str) -> list[str]:
+    return [w for w in re.split(r"[^a-z0-9']+", text.lower().replace("α", "alpha").replace("γ", "gamma").replace("β", "beta")) if w]
+
+
+_DRUGS = {"ampicillin": "ampr", "carbenicillin": "ampr", "lactamase": "ampr", "kanamycin": "kanr", "neomycin": "neor", "chloramphenicol": "cmr", "hygromycin": "hygr",
+          "puromycin": "puror", "blasticidin": "blastr", "tetracycline": "tcr", "spectinomycin": "specr", "gentamicin": "gmr", "zeocin": "zeor", "bleomycin": "zeor"}
+
+
+def same_name(yours: str, names, coding: bool = False) -> bool:
+    """The file and the catalog name the same thing: word by word, so that cI857 is not cI,
+    and a fusion named after its parts is not one of them."""
+    mine = _words(yours)
+    keys = {_key(x) for x in names if x} - {""}
+    if _key(yours) in keys or _key(yours).removeprefix("p") in keys:
+        return True
+    pool = {w for x in names if x for w in _words(x)} | keys
+    if any(_DRUGS.get(w) in pool for w in mine) or "operator" in mine and any(w + "o" in keys for w in mine):
+        return True
+    runs = {"".join(mine[i:j]): (i, j) for i in range(len(mine)) for j in range(i + 1, len(mine) + 1)}
+    for r, (i, j) in runs.items():
+        if r in keys or r.removeprefix("p") in keys:
+            rest = [w for w in mine[:i] + mine[j:] if w not in pool and w not in _PLAIN_WORDS]
+            if not (coding and re.search(r"[-:+]", yours) and rest):
+                return True
+    # their name is a shorter way to say ours
+    return any("".join(w[i:j]) == _key(yours) for w in (_words(x) for x in names if x) for i in range(len(w)) for j in range(i + 1, len(w) + 1))
 
 
 def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
@@ -902,6 +975,8 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
         best, score = None, 0.0
         for g in ours:
             ov = _overlap(f, g)
+            if f.type == "CDS" and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and f.location.strand != g.location.strand:
+                continue                # a gene read on the other strand is another gene
             if ov >= 0.5 * _size(f) and ov >= 0.5 * _size(g):
                 s = ov / max(_size(f), _size(g)) + (0.2 if slug_of(g) else 0)
                 if s > score:
@@ -929,13 +1004,12 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
             continue
         ours_hit.add(id(best))
         c = cards.get(slug_of(best), {})
-        known = {_key(x) for x in [_label(best), c.get("name", ""), c.get("common", ""),
-                                   c.get("marker", ""), *c.get("all_names", [])] if x}
-        mine, theirs = _key(row["yours"]), _names(c, "") or _label(best)
+        known = [_label(best), c.get("name", ""), c.get("common", ""), c.get("marker", ""), *c.get("all_names", [])]
+        theirs = _names(c, "") or _label(best)
         if re.fullmatch(r"\d+xHis(_\d+)?", _label(best)) and slug_of(best) == "6xHis":
             theirs = re.sub(r"_\d+$", "", _label(best))        # named by its length on this plasmid
-            known = {_key(theirs)} | (known if theirs == "6xHis" else set())
-        same = any(k and (k in mine or mine in k) for k in known if len(k) > 1)
+            known = [theirs, *(known if theirs == "6xHis" else [])]
+        same = same_name(row["yours"], known, bool(c.get("coding")))
         # their "Cas9" is a nickase or a dead one here: that is worth a line
         if re.match("[dn]Cas9", slug_of(best)) and not re.search("dead|nick|[dn]-?(Sp)?Cas|D10|H840", row["yours"], re.I):
             same = False

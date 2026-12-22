@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 
 from insights import (PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, change_tokens,
-                      is_piece_of_part, own_label, piece_range, rename, slug_of, top_parts)
+                      missing_ends, is_piece_of_part, own_label, piece_range, rename, slug_of, top_parts)
 
 
 def _dna(seqs: dict, slug: str) -> str:
@@ -266,9 +266,53 @@ def recount(rec, cards: dict, seqs: dict) -> None:
         count = re.search(r"\((\d+) changes\)", raw)
         if span or c.get("coding") or not d or not count or len(d) > 3000:
             continue
-        k = edits(str(f.extract(rec.seq)).upper(), d)
+        here = str(f.extract(rec.seq)).upper()
+        gone = dict(missing_ends(here, d))          # told on their own, not counted
+        k = edits(here, d[gone.get("first", 0):len(d) - gone.get("last", 0)])
         if k != int(count[1]) and k > 5:
             rename(rec, f, f"{_plain(raw)} ({k} changes)")
+
+
+def own_starts(rec, cards: dict, seqs: dict) -> None:
+    """A protein read here whose start codon is a few codons off: a residue lost or gained
+    behind the first one. The feature is drawn from its real start, and how it starts is told."""
+    n = len(rec.seq)
+    ring = rec.seq + rec.seq + rec.seq
+    told = rec.annotations.setdefault("starts", {})
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q = cards.get(slug, {}), _protein(seqs, slug)
+        if not c.get("coding") or len(q) < 60 or q[0] != "M" or piece_range(raw) or _plain(raw) != c.get("name", slug) or len(f.location.parts) > 1:
+            continue
+        got = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate())
+        s, e = bounds(f, n)
+        plus = f.location.strand == 1
+        up = ring[n + s - 1 - 18:n + s - 1] if plus else ring[n + e:n + e + 18].reverse_complement()
+        long = str(up.translate()) + got[:60]
+        # its own start codon: the one the feature has, else the nearest within six codons
+        ok = str(f.extract(rec.seq)[:3]).upper() in ("ATG", "GTG", "TTG")
+        at = 6 if ok else min((i for i in range(13) if long[i] == "M" and "*" not in long[i:]), key=lambda i: abs(i - 6), default=None)
+        if at is None:
+            continue
+        read = "M" + long[at + 1:]
+        off, shift = min((sum(x != y for x, y in zip(q[10:30], read[10 + d:30 + d])), abs(d), d) for d in range(-7, 8))[::2]
+        if off > 3 or not shift:
+            continue
+        here, there = read[:6 + max(shift, 0)], q[:6 + max(-shift, 0)]
+        while len(here) > 4 and len(there) > 4 and here[-2:] == there[-2:]:
+            here, there = here[:-1], there[:-1]
+        down = max(-shift, 0)
+        move = 3 * (at - 6)
+        x, y = (s - 1 + move, e) if plus else (s - 1, e - move)
+        if s > e or x < 0 or y > n:
+            continue
+        said = change_tokens(re.sub(r"_\d+$", "", raw))[2]
+        if said and not re.search(r"\d+ changes", raw):
+            keep = [t for t in said if int(re.sub(r"\D", "", t) or 0) > down + 1]
+            _drop_changes(rec, raw)
+            rename(rec, f, _plain(raw) + (f" [{', '.join(keep)}]" if keep else ""))
+        _set_span(f, x, y, n)
+        told[(slug, y if plus else x + 1)] = (here, there)
 
 
 def chance_histidines(rec, own: list, cards: dict) -> None:
@@ -311,4 +355,5 @@ def before_naming(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
 
 def after_naming(rec, own: list, cards: dict, seqs: dict) -> None:
     recount(rec, cards, seqs)
+    own_starts(rec, cards, seqs)
     chance_histidines(rec, own, cards)

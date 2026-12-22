@@ -1560,3 +1560,60 @@ def test_a_gene_the_file_writes_in_exons_is_the_whole_gene(page):
 def test_six_histidines_in_a_promoter_of_the_file_are_no_tag(page):
     s = _filler(300, 988) + "TAA" + "ACC" * 3 + "CACCACCACCACCACCAC" + "ACC" * 4 + _filler(900, 989)
     assert "6xHis" not in {p["slug"] for p in _annotate(page, s)["parts"]}
+
+
+@engine
+def test_a_residue_lost_or_gained_behind_the_start_codon_is_told(page):
+    q = _changed("EGFP")
+    for prot, reads in ((q[0] + q[2:], "M-S-K-G"), ("MA" + q[1:], "M-A-V-S")):
+        r = _annotate(page, _filler(300, 990) + _coded(prot) + _filler(900, 991))
+        told = [f for f in r["insights"]["findings"] if "another start" in f["title"]]
+        assert told and reads in told[0]["text"], r["insights"]["findings"]
+        assert not re.search(r"residue change", told[0]["title"])
+    r = _annotate(page, _filler(300, 990) + _coded(q) + _filler(900, 991))
+    assert not any("another start" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_ends_missing_from_a_part_with_changes_are_told(page):
+    s = _part("CaMV_polyA_signal")
+    s = s[:60] + ("A" if s[60] != "A" else "C") + s[61:-15]
+    r = _annotate(page, _filler(300, 992) + s + _filler(900, 993))
+    assert any("without its last" in f["title"] for f in r["insights"]["findings"]), r["insights"]["findings"]
+
+
+@engine
+def test_names_are_compared_word_by_word(page):
+    from insights import same_name
+    assert not same_name("cI857", ["cI", "lambda cI repressor"], True)
+    assert not same_name("NES-DEVD-mCardinal-NLS", ["mCardinal"], True)
+    assert not same_name("mVenus", ["Venus"], True)
+    for yours, ours in (("CMV promoter", ["CMV"]), ("pCMV", ["CMV"]), ("ampicillin resistance protein", ["blaTEM-1", "AmpR"]),
+                        ("lac operator", ["lacO"]), ("EGFP", ["EGFP"]), ("SV40 poly(A) signal", ["SV40 polyA"]), ("AmpR (bla)", ["blaTEM-1", "AmpR"])):
+        assert same_name(yours, ours, True), yours
+
+
+@engine
+def test_a_gene_of_the_file_in_the_frame_makes_a_fusion(page):
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    import io
+    from Bio import SeqIO
+    ahead = "M" + _protein(500, 994)
+    seq = _filler(300, 995) + _coded(ahead + _changed("EGFP")) + _filler(900, 996)
+    for marked, title in ((True, False), (False, True)):
+        rec = SeqRecord(Seq(seq), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+        rec.features = [SeqFeature(SimpleLocation(300, 300 + 3 * len(ahead), 1), type="gene", qualifiers={"gene": ["mCD8"]})] if marked else []
+        out = io.StringIO()
+        SeqIO.write(rec, out, "genbank")
+        r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
+        assert any(f["title"].startswith("The reading frame is open") for f in r["insights"]["findings"]) is title
+
+
+@engine
+def test_an_origin_whose_core_is_whole_is_an_origin(page):
+    r = _annotate(page, _filler(300, 997) + _part("R6Kgamma_ori")[4:317] + _filler(1800, 998))
+    assert r["insights"]["profile"]["origins"]
+    r = _annotate(page, _filler(300, 997) + _part("R6Kgamma_ori")[100:317] + _filler(1800, 998))
+    assert not r["insights"]["profile"]["origins"]

@@ -12,7 +12,7 @@ import re
 
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 
-from insights import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+from insights import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, replicates, slug_of, top_parts
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
 # Enzymes that cut beside their site, used to clone guides without a trace.
@@ -581,7 +581,7 @@ def needs(rec, cards: dict) -> list[dict]:
         or {"RSF1010_oriV", "RSF1010_RepA", "RSF1010_RepB", "RepC_RSF1010"} <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
-        if is_piece_of_part(f, cards):
+        if not replicates(f, cards):
             continue
         for need in c.get("needs", []):
             label = str(f.qualifiers["label"][0])
