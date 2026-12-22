@@ -7,7 +7,8 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
 ## Fix a statement
 
 1. **Get your own copy.** `gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`, then
-   `git switch -c fix-<part>` and `pip install -r requirements.txt`.
+   `git switch -c fix-<part>`. In a Python environment (3.11 or later):
+   `pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl`.
 2. **Find the text.** `grep -rl "<some words of it>" parts stories`
 
    | What you read | Where it lives |
@@ -16,8 +17,12 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
    | the story ("Where it came from") | `stories/<key>.json` |
    | the longer page ("In detail") | `parts/validated/<slug>.md` |
 
+   One story can serve several parts (its `applies_to`), and the same fact can stand in several places:
+   search for the number or the PMID too, and correct every copy.
+
    Everything else (`.gb`, `catalog.json`, `index.json`, `llms.txt`, RDF) is generated: do not edit it.
-3. **Open the source** and read the passage, not only the abstract when the claim goes further than it.
+3. **Open the source** and read the passage. An abstract is enough when it states the fact itself, not when
+   the sentence goes further than it.
    Never write from memory. Compare word by word: no dropped qualifier, no cause the authors do not
    give, no number without its condition, nothing about a relative credited to this part.
    **In doubt, delete the statement**; that is a good contribution too.
@@ -43,7 +48,8 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
 
 Do the above on the person's behalf, and:
 
-- Check their suggestion against a source you open; if the source disagrees with them, say so.
+- Check their suggestion against a source you open. If the sources disagree with them, or none settles it,
+  change nothing: say what the sources say, in their words, and stop there.
 - Show them the change and the source's words, and get their yes, before you push, open a pull
   request or post an issue: these are public and in their name.
 - If you cannot open the source or run the checks, say which, and offer the text of an issue instead.

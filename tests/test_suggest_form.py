@@ -7,7 +7,6 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import pytest
-import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -18,7 +17,7 @@ def test_the_form_fills_fields_that_the_issue_templates_have():
     js = (ROOT / "tools" / "site_templates" / "suggest.js").read_text(encoding="utf-8")
     body = js[js.index("function fields()"):js.index("function issueUrl()")]
     for template, block in zip(("new-part.yml", "suggestion.yml"), body.split("return {")[1:]):
-        ids = {f["id"] for f in yaml.safe_load((FORMS / template).read_text())["body"] if "id" in f}
+        ids = set(re.findall(r"^    id: (\w+)$", (FORMS / template).read_text(encoding="utf-8"), re.M))
         sent = set(re.findall(r"(\w+):", block.split("};")[0])) - {"template", "title"}
         assert template in block and sent == ids
 

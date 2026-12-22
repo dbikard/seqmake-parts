@@ -121,42 +121,9 @@
   },
   "functional_claims": [
     {
-      "id": "transcription_elongation_factor",
-      "type": "mechanism",
-      "label": "NusA binds RNAP core enzyme and stimulates transcriptional pausing and intrinsic (Rho-independent) termination",
-      "value": {
-        "function": "transcription elongation factor",
-        "mechanism": "stimulates transcriptional pausing and intrinsic termination",
-        "binding_partner": "RNA polymerase core enzyme",
-        "displacement": "sigma factor displaced upon transition from initiation to elongation"
-      },
-      "source": {
-        "pmid": "6263495",
-        "doi": "10.1016/0092-8674(81)90332-9",
-        "quote": "Interaction of the sigma factor and the nusA gene protein of E. coli with RNA polymerase in the initiation-termination cycle of transcription",
-        "quote_source": "primary",
-        "section": "title and abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "native role, not relevant to use as a fusion tag",
-      "last_checked": "2026-12-22",
-      "superseded_by": "transcription_elongation_factor__v2",
-      "comment": "superseded by transcription_elongation_factor__v2: Pausing and intrinsic termination in general are not in the abstract; termination is described at lambda tR2.",
-      "source_read": "abstract"
-    },
-    {
       "id": "solubility_tag",
       "type": "solubility",
-      "label": "Three proteins that could not be expressed in soluble form in E. coli were recovered soluble when fused to the C-terminus of NusA (13-20 mg of fusion per litre of culture)",
+      "label": "Two protein domains and a viral protein that could not be made soluble in bacteria were recovered soluble after fusion to the C-terminus of NusA (13-20 mg of fusion per litre) and removal of NusA.",
       "value": {
         "function": "solubility-enhancing fusion tag",
         "placement": "N-terminal",
@@ -166,9 +133,9 @@
       "source": {
         "pmid": "15336530",
         "doi": "10.1016/j.bbrc.2004.07.189",
-        "quote": "The NusA-fused constructs enabled to yield 13-20mg of fusion protein per litre of culture and 2.5-5mg of pure protein per litre of culture.",
+        "quote": "could not be expressed in a soluble form in bacteria. [...] The same sequences cloned in pETM60 were efficiently purified by metal affinity and recovered soluble after the removal of the fusion partner. The NusA-fused constructs enabled to yield 13-20mg of fusion protein per litre of culture and 2.5-5mg of pure protein per litre of culture.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -176,8 +143,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "the reason to choose this fusion partner",
@@ -185,54 +152,21 @@
       "source_read": "abstract"
     },
     {
-      "id": "solubility_mechanism",
-      "type": "mechanism",
-      "label": "NusA and MBP act as holdases that prevent aggregation of their fusion partners; folding, when it occurs, is spontaneous or chaperone-mediated",
-      "value": {
-        "mechanism": "passive holdase",
-        "active_refolding": false,
-        "comparison": "similar mode of action to MBP"
-      },
-      "source": {
-        "pmid": "16168669",
-        "doi": "10.1016/j.pep.2005.06.012",
-        "quote": "Solubility-enhancing proteins MBP and NusA play a passive role in the folding of their fusion partners",
-        "quote_source": "primary",
-        "section": "title and abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "warns that soluble does not mean folded",
-      "last_checked": "2026-12-22",
-      "superseded_by": "solubility_mechanism__v2",
-      "comment": "superseded by solubility_mechanism__v2: Full text not accessible.",
-      "source_read": "abstract"
-    },
-    {
       "id": "ntd_pausing_function",
       "type": "domain_function",
-      "label": "The NusA NTD (aa 1–137) is necessary and sufficient for pausing enhancement via interaction with the RNAP beta-flap tip helix / RNA exit channel",
+      "label": "The N-terminal domain of NusA (residues 1-137) is necessary and sufficient to enhance transcriptional pausing, and contacts the RNA exit channel of RNA polymerase.",
       "value": {
         "domain": "NTD",
         "residues": "1-137",
-        "function": "pausing enhancement",
-        "binding_site_on_RNAP": "beta-flap tip helix / RNA exit channel",
-        "experimental_basis": "truncation series (NTD, NTD-S1, NTD-S1-KH, full-length)"
+        "function": "enhancement of transcriptional pausing",
+        "binding_site_on_RNAP": "RNA exit channel"
       },
       "source": {
         "pmid": "20600118",
         "doi": "10.1016/j.jmb.2010.06.036",
-        "quote": "We find that the N-terminal domain of NusA is necessary and sufficient for enhancement of transcriptional pausing and the other NusA domains contribute to NusA binding to elongating complexes.",
+        "quote": "We find that the N-terminal domain (NTD) of NusA is necessary and sufficient for enhancement of transcriptional pausing [...] we show that the NusA NTD contacts the RNA exit channel of RNA polymerase [...] NTD (NusA1-137)",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract; results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -251,19 +185,18 @@
     {
       "id": "heat_induced_chaperone",
       "type": "biophysics",
-      "label": "Above 45 degrees C NusA forms high-molecular-weight oligomers via its C-terminal AR domain and acquires holdase/chaperone activity",
+      "label": "Heated to 45 °C or more, purified NusA forms soluble oligomers, and preheated NusA has chaperone activity; NusA lacking its two C-terminal acidic repeats does neither.",
       "value": {
-        "function": "heat-induced holdase/chaperone",
+        "function": "heat-induced oligomerization and chaperone activity",
         "temperature_threshold": "45 degrees C",
-        "oligomerization": "high-MW oligomers",
-        "domain_required": "C-terminal AR domain"
+        "domain_required": "C-terminal acidic repeats (lost when both are deleted, kept when repeat 2 is deleted)"
       },
       "source": {
         "pmid": "23907089",
         "doi": "10.1038/srep02347",
-        "quote": "This temperature-dependent transformation commenced at temperatures as low as 45°C, and almost all NusA molecules were detected in a soluble oligomeric state after heat treatment at 55°C for 60 min ( Fig. 1a ).",
+        "quote": "This temperature-dependent transformation commenced at temperatures as low as 45°C, and almost all NusA molecules were detected in a soluble oligomeric state after heat treatment at 55°C for 60 min [...] While the NusA(1–417) could still inhibit the aggregation of substrates, NusA(1–343) lost this function",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -280,60 +213,24 @@
       "source_read": "full_text"
     },
     {
-      "id": "purification_design",
-      "type": "application",
-      "label": "NusA-His6 double-tagged fusions can be purified by two-step IMAC exploiting NusA as a solubility partner and His6 for capture",
+      "id": "domain_architecture",
+      "type": "structure",
+      "label": "NusA has an N-terminal domain, three RNA-binding domains (S1, KH1, KH2) and two C-terminal acidic repeats (AR1, AR2); AR1 binds the N protein of phage lambda.",
       "value": {
-        "purification_strategy": "two-step IMAC",
-        "tag_design": "NusA-His6 double-tagged",
-        "steps": [
-          "IMAC capture via His6",
-          "optional on-column protease cleavage"
+        "domains": [
+          "NTD",
+          "S1 (RNA-binding)",
+          "KH1 (RNA-binding)",
+          "KH2 (RNA-binding)",
+          "AR1 (binds lambda N)",
+          "AR2 (blocks RNA binding by S1-KH1-KH2 until it binds the alpha subunit of RNA polymerase)"
         ]
       },
       "source": {
-        "pmid": "17406446",
-        "doi": "10.1038/nprot.2006.289",
-        "quote": "Two-step metal affinity purification of double-tagged (NusA-His6) fusion proteins",
+        "pmid": "21742261",
+        "quote": "NusA is composed of an NTD, three RNA-binding motifs S1, KH1, KH2, and two C-terminal acidic repeats (AR1, AR2) [...] AR1 binds λN",
         "quote_source": "primary",
-        "section": "title and abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "a worked purification scheme",
-      "last_checked": "2026-12-22",
-      "superseded_by": "purification_design__v2",
-      "comment": "superseded by purification_design__v2: The value says \"optional on-column cleavage\"; the protocol cleaves the eluate after buffer exchange.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "domain_architecture",
-      "type": "structure",
-      "label": "NusA consists of NTD (1-137), S1 (138-201), KH1 (202-276), KH2 (277-344), AR1 (345-426) and AR2 (427-495); AR1 binds the lambda N protein",
-      "value": {
-        "domains": [
-          "NTD (aa 1-137)",
-          "S1 RNA-binding",
-          "KH RNA-binding",
-          "AR1 (contacts lambda N)",
-          "AR2 (autoinhibitory)"
-        ],
-        "regulation": "AR2 autoinhibitory; AR1+AR2 form acidic repeat region"
-      },
-      "source": {
-        "pmid": "21922055",
-        "doi": "10.4161/trns.2.3.15671",
-        "quote": "Here we discuss the structural interplay and the mechanistic role of the Nus-factors that are directly involved in the processivity of elongation, transcription:translation coupling and termination",
-        "quote_source": "primary",
-        "section": "review"
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -341,14 +238,14 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "domain layout seldom guides use as a tag",
       "last_checked": "2026-12-22",
       "comment": "The source is a review, and its full text was not reachable.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "purification_design__v2",
@@ -366,9 +263,9 @@
       "source": {
         "pmid": "17406446",
         "doi": "10.1038/nprot.2006.289",
-        "quote": "The eluate resulting from the first IMAC is buffer-exchanged to remove the imidazole and to achieve optimal conditions for the enzymatic cleavage performed by a His-tagged recombinant protease.",
+        "quote": "The eluate resulting from the first IMAC is buffer-exchanged to remove the imidazole and to achieve optimal conditions for the enzymatic cleavage performed by a His-tagged recombinant protease. The digested sample is loaded directly for a second IMAC step and the target protein is selectively recovered in the flow-through. The resin binds residual non-digested fusion protein, double-tagged moiety, protease",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -376,31 +273,29 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "purification_design",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "a worked purification scheme",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "transcription_elongation_factor__v2",
       "type": "mechanism",
-      "label": "NusA binds the RNA polymerase core enzyme, is displaced from it by sigma, and causes termination in the lambda tR2 region in vitro",
+      "label": "NusA binds the core enzyme of E. coli RNA polymerase, and the sigma subunit can displace it; in vitro, NusA causes termination in the tR2 region of phage lambda.",
       "value": {
-        "function": "transcription elongation factor",
-        "mechanism": "stimulates transcriptional pausing and intrinsic termination",
         "binding_partner": "RNA polymerase core enzyme",
-        "displacement": "sigma factor displaced upon transition from initiation to elongation"
+        "displacement": "the sigma subunit displaces NusA from the core enzyme",
+        "termination": "causes termination in the lambda tR2 region in vitro"
       },
       "source": {
         "pmid": "6263495",
         "doi": "10.1016/0092-8674(81)90332-9",
-        "quote": "the nusA protein binds directly, with great specificity, and with equimolar stoichiometry to the E. coli RNA polymerase core enzyme beta beta' alpha 2.",
+        "quote": "In vitro it causes termination of transcription in the tR2 region of the PR operon of bacteriophage lambda. [...] the nusA protein binds directly, with great specificity, and with equimolar stoichiometry to the E. coli RNA polymerase core enzyme beta beta' alpha 2. The RNA polymerase sigma subunit is able to displace the nusA protein from a beta beta' alpha 2-nusA complex",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -408,13 +303,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "transcription_elongation_factor",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "native role, not relevant to use as a fusion tag",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
@@ -430,7 +324,7 @@
         "doi": "10.1016/j.pep.2005.06.012",
         "quote": "the underlying mechanism of solubility enhancement is likely to be similar for both the proteins, and that they play a passive role rather than an active one in the folding of their fusion partners",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -438,13 +332,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "solubility_mechanism",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "warns that soluble does not mean folded",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ],

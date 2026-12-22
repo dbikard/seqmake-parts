@@ -181,7 +181,7 @@
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "TetR repression at the tetO1 operator is relieved by tetracycline / anhydrotetracycline (aTc).",
+      "label": "Tetracycline or anhydrotetracycline (aTc) makes TetR leave its operator tetO, which relieves repression; aTc is the more potent inducer.",
       "value": {
         "inducer": "tetracycline / anhydrotetracycline (aTc)",
         "mode": "de-repression"
@@ -190,9 +190,10 @@
         "inducer_chebi": null
       },
       "source": {
-        "quote_source": "primary",
         "pmid": "21261817",
-        "quote": "In the presence of tc, TetR is induced and detaches from its cognate DNA sequence tetO"
+        "quote": "In the presence of tc, TetR is induced and detaches from its cognate DNA sequence tetO, so that a tc antiporter protein is expressed. [...] atc, which has a decreased antibiotic activity and is a much more potent inducer of TetR",
+        "quote_source": "primary",
+        "section": "abstract; review text"
       },
       "provenance": {
         "method": "transcribed-from-doc",
@@ -200,14 +201,14 @@
         "agent": "ai-assistant"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "names the inducers",
       "last_checked": "2026-12-22",
       "comment": "O1 is not the only operator for tetA: PMID 2835235 reports repression from O1 or O2, and this 30 bp part holds one.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "induction_fold",
@@ -224,7 +225,7 @@
         "pmid": "2995683",
         "quote": "Addition of the inducer 5a,6-anhydrotetracycline results in a 270- to 430-fold increase in tetA mRNA",
         "quote_source": "primary",
-        "page": "abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -238,12 +239,12 @@
       "usefulness": "high",
       "usefulness_rationale": "fold induction with inducer",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "relative_strength",
       "type": "strength",
-      "label": "Under maximal induction, PtetA is 7 to 11 times more active than the two tetR promoters combined.",
+      "label": "Judged by mRNA synthesis under maximal induction, the Tn10 tetA promoter is 7 to 11 times more active than the two tetR promoters combined.",
       "value": {
         "relative_to": "tetPR1 + tetPR2",
         "ratio": "7-11"
@@ -251,9 +252,9 @@
       "ontology": {},
       "source": {
         "pmid": "2995683",
-        "quote": "the tetA promoter (tetPA) is 7 to 11 times more active than the two tetR promoters (tetPR1 and tetPR2) combined",
+        "quote": "As judged by the relative molar amounts of tetA and tetR mRNA synthesized under maximally inducing conditions, the tetA promoter (tetPA) is 7 to 11 times more active than the two tetR promoters (tetPR1 and tetPR2) combined.",
         "quote_source": "primary",
-        "page": "abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -267,32 +268,22 @@
       "usefulness": "medium",
       "usefulness_rationale": "strength relative to the divergent tetR promoters",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "box_mutations",
       "type": "sequence_feature",
-      "label": "Mutations in highly conserved nucleotides of the promoter reduce PtetA activity 200- to 600-fold in vivo.",
+      "label": "Mutations in highly conserved nucleotides of the promoter reduce its activity 200- to 600-fold in vivo.",
       "value": {
-        "positions_drastic": [
-          "-35",
-          "-34",
-          "-32",
-          "-31",
-          "-11",
-          "-6"
-        ],
-        "positions_modest": [
-          "-13"
-        ],
-        "reduction": "200- to 600-fold"
+        "reduction": "200- to 600-fold",
+        "assay": "in vivo, Escherichia coli"
       },
       "ontology": {},
       "source": {
         "pmid": "2995683",
-        "quote": "Mutations in highly conserved nucleotides (positions -35, -34, -32, -31, -11 and -6; Fig. 2) result in drastic reductions in function, whereas a mutation in a moderately conserved nucleotide (position -13) results in only a modest reduction in function.",
+        "quote": "Mutations in highly conserved nucleotides result in a 200- to 600-fold reduction in tetPA activity in vivo.",
         "quote_source": "primary",
-        "figure": "Fig. 2"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -300,13 +291,13 @@
         "agent": "ai-assistant"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "shows which bases must not be changed",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     }
   ]
 }

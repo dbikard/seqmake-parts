@@ -116,38 +116,6 @@
   },
   "functional_claims": [
     {
-      "id": "solubility_partner",
-      "type": "solubility",
-      "label": "MBP is an uncommonly effective solubility-enhancing fusion partner; the solubility enhancement is an intrinsic property of the MBP fold",
-      "value": {
-        "function": "solubility_enhancement",
-        "mechanism": "intrinsic to MBP structure; passenger folding may be spontaneous or require endogenous chaperones",
-        "comparison": "more effective than GST and thioredoxin at promoting solubility of fused polypeptides"
-      },
-      "source": {
-        "pmid": "10452611",
-        "doi": "10.1110/ps.8.8.1668",
-        "quote": "Escherichia coli maltose-binding protein is uncommonly effective at promoting the solubility of polypeptides to which it is fused.",
-        "quote_source": "primary",
-        "section": "title and abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "the reason to choose MBP",
-      "last_checked": "2026-12-22",
-      "superseded_by": "solubility_partner__v2",
-      "comment": "superseded by solubility_partner__v2: That the effect is intrinsic to MBP is the finding of PMID 23166722, already in the references, not of this paper.",
-      "source_read": "abstract"
-    },
-    {
       "id": "solubility_mechanism_intrinsic",
       "type": "mechanism",
       "label": "Solubility enhancement is an intrinsic property of MBP, but folding of the passenger is either spontaneous or chaperone-mediated",
@@ -158,7 +126,7 @@
       "source": {
         "pmid": "23166722",
         "doi": "10.1371/journal.pone.0049589",
-        "quote": "Hence, MBP serves as a passive participant in the folding process; passenger proteins either fold spontaneously or with the assistance of chaperones.",
+        "quote": "The ability to enhance the solubility of its fusion partners is an intrinsic property of maltose-binding protein but their folding is either spontaneous or chaperone-mediated.",
         "quote_source": "primary",
         "section": "title"
       },
@@ -174,24 +142,22 @@
       "usefulness": "high",
       "usefulness_rationale": "warns that a soluble fusion may still be misfolded",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "affinity_purification",
       "type": "affinity_matrix",
-      "label": "MBP binds amylose resin, enabling one-step affinity purification of fusions; bound protein is eluted with maltose",
+      "label": "MBP fusions bind amylose resin, which allows them to be purified in one step; they are eluted with maltose.",
       "value": {
         "function": "affinity_purification",
-        "ligand": "maltose / maltodextrin",
-        "matrix": "amylose resin",
+        "matrix": "cross-linked amylose resin",
         "elution": "maltose"
       },
       "source": {
-        "pmid": "2843437",
-        "doi": "10.1016/0378-1119(88)90004-2",
-        "quote": "The peptides are fused to the C terminus of maltose-binding protein (MBP), which allows them to be purified by the MBP's affinity to cross-linked amylose (starch).",
+        "pmid": "31892719",
+        "quote": "The supernatant was loaded onto an amylose (NEB) column and incubated for 2 hours at 4 °C. [...] The MBP fusion protein was eluted with 20 mM maltose added in buffer A.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "methods"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -199,31 +165,31 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "matrix and elution condition",
       "last_checked": "2026-12-22",
       "comment": "Maltose elution was not verified: the full text was not reachable.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "ligand",
       "type": "ligand",
-      "label": "Native ligands are maltose and linear maltodextrins; ligand binding underlies the amylose-resin affinity handle",
+      "label": "MBP binds maltose and higher maltodextrins such as maltotriose.",
       "value": {
         "ligands": [
           "maltose",
-          "maltodextrin"
+          "maltodextrins"
         ],
-        "role": "natural substrate of the periplasmic maltose/maltodextrin transport system; basis of the amylose-affinity purification step"
+        "role": "binding protein of the E. coli maltose/maltodextrin import system"
       },
       "source": {
-        "pmid": "6088507",
-        "quote": "Sequences of the malE gene and of its product, the maltose-binding protein of Escherichia coli K12.",
+        "url": "https://rest.uniprot.org/uniprotkb/P0AEX9.txt",
+        "quote": "Binds maltose and higher maltodextrins such as maltotriose.",
         "quote_source": "primary",
-        "section": "title"
+        "section": "CC FUNCTION"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -231,19 +197,19 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "basis of amylose purification",
       "last_checked": "2026-12-22",
       "comment": "The citation does not appear to be the right one; the MBP vector papers already in the part references (PMID 2843437, 3073105) are better candidates.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "tag_removal",
       "type": "tag_removal",
-      "label": "Tag is removed after purification by site-specific protease cleavage at a recognition site engineered into the linker (e.g. Factor Xa)",
+      "label": "MBP can be cut off a fusion with factor Xa if the factor Xa site (Ile-Glu-Gly-Arg) is placed between MBP and the target protein; this part has no such site.",
       "value": {
         "proteases": [
           "Factor Xa"
@@ -253,9 +219,9 @@
       "source": {
         "pmid": "3073105",
         "doi": "10.1016/0378-1119(88)90170-9",
-        "quote": "The fusion protein contains the recognition sequence (Ile-Glu-Gly-Arg) for blood coagulation factor Xa protease between the two domains.",
+        "quote": "The fusion protein contains the recognition sequence (Ile-Glu-Gly-Arg) for blood coagulation factor Xa protease between the two domains. Cleavage by factor Xa separates the two domains",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -274,7 +240,7 @@
     {
       "id": "expression_level",
       "type": "expression_yield",
-      "label": "In the first factor Xa MBP vector, fusions were made at about 2% of total cellular protein in E. coli",
+      "label": "A vector described in 1988 made MBP fusions at about 2% of total cellular protein in E. coli.",
       "value": {
         "level": "high",
         "approx_fraction_total_protein": "~2%"
@@ -292,8 +258,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "expected yield",
@@ -301,42 +267,9 @@
       "source_read": "abstract"
     },
     {
-      "id": "host_range",
-      "type": "origin",
-      "label": "Native to and primarily used in Escherichia coli",
-      "value": {
-        "hosts": [
-          "Escherichia coli"
-        ],
-        "primary_host": "Escherichia coli",
-        "origin": "Escherichia coli K12 malE gene product"
-      },
-      "source": {
-        "pmid": "6088507",
-        "quote": "the maltose-binding protein of Escherichia coli K12",
-        "quote_source": "primary",
-        "section": "title"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "only repeats where the protein comes from",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: \"Primarily used in E. coli\" is not in the source.",
-      "source_read": "abstract"
-    },
-    {
       "id": "dimerization_caution",
       "type": "caveat",
-      "label": "In an engineered MBP with reduced surface entropy, some fused sequences induce interlaced dimers; both the MBP mutations and the fused sequence are required",
+      "label": "An engineered MBP mutated to lower its surface entropy can form interlaced dimers with certain fused sequences; both the mutations, absent from this part, and those sequences are required.",
       "value": {
         "phenomenon": "passenger-promoted interlaced dimerization",
         "context": "observed in a common engineered MBP variant (MBPeng)",
@@ -345,9 +278,9 @@
       "source": {
         "pmid": "31892719",
         "doi": "10.1038/s41598-019-56718-y",
-        "quote": "Our observations caution that passenger-promoted MBP dimerization might mislead experimental characterization of the fused protein sequences, but also suggest a simple mutation to stop this phenomenon.",
+        "quote": "Here we report that a commonly used engineered MBP version (mutated to lower its surface entropy) can form interlaced dimers when fused to short protein sequences derived from the focal adhesion kinase (FAK) or the homologous protein tyrosine kinase 2 (PYK2). [...] We demonstrate that both the mutations in MBP and the fused protein sequences were required for dimer formation.",
         "quote_source": "primary",
-        "section": "title"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -355,30 +288,30 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "a failure mode for structural work",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "A surface-entropy-reduced engineered variant (MBPeng) carrying ~8 substitutions is widely used to improve crystallizability of MBP fusions",
+      "label": "An engineered MBP with eight mutations that reduce its surface entropy crystallizes more readily; this part does not have them.",
       "value": {
         "variant": "MBPeng",
         "mutations_count": 8,
-        "rationale": "surface-entropy reduction to aid crystallization of MBP-fusion proteins",
-        "relation_to_this_part": "engineered derivative of E. coli malE / MBP; not the canonical P0AEX9 sequence"
+        "rationale": "surface-entropy reduction to aid crystallization",
+        "relation_to_this_part": "engineered derivative; this part has the wild-type residues"
       },
       "source": {
         "pmid": "31892719",
         "doi": "10.1038/s41598-019-56718-y",
-        "quote": "Subsequently, this tendency to crystallize has been further increased by an MBP version engineered to reduce surface entropy 13 (MBPeng).",
+        "quote": "Subsequently, this tendency to crystallize has been further increased by an MBP version engineered to reduce surface entropy [...] MBP dimerization was abrogated by reverting two of the eight mutations introduced in the engineered MBP.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "introduction; abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -406,9 +339,9 @@
       "source": {
         "pmid": "10452611",
         "doi": "10.1110/ps.8.8.1668",
-        "quote": "Remarkably, we found that MBP is a far more effective solubilizing agent than the other two fusion partners.",
+        "quote": "to inhibit the aggregation of six diverse proteins that normally accumulate in an insoluble form. Remarkably, we found that MBP is a far more effective solubilizing agent than the other two fusion partners. Moreover, we demonstrated that in some cases fusion to MBP can promote the proper folding of the attached protein into its biologically active conformation.",
         "quote_source": "primary",
-        "section": "title and abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -416,13 +349,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "solubility_partner",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "the reason to choose MBP",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
@@ -439,7 +371,7 @@
         "pmid": "6088507",
         "quote": "The malE gene encodes the pre-protein (396 amino acid residues) which yields, upon cleavage of the NH2-terminal extension (26 amino acid residues), the mature maltose-binding protein (370 amino acid residues).",
         "quote_source": "primary",
-        "section": "title"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -447,13 +379,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "host_range",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "only repeats where the protein comes from",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ],
