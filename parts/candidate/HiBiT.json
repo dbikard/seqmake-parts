@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "slug": "HiBiT",
+  "locus": "HiBiT",
+  "id": "HiBiT",
+  "description": "Tag of eleven amino acids that makes a protein measurable by light. It binds LgBiT, the large piece of NanoLuc luciferase, tightly, and the two together glow when the substrate is added.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "VSGWRLFKKIS",
+  "references": [
+    {
+      "authors": "Schwinn MK, Machleidt T, Zimmerman K, Eggers CT, Dixon AS, Hurst R, Hall MP, Encell LP, Binkowski BF, Wood KV",
+      "title": "CRISPR-Mediated Tagging of Endogenous Proteins with a Luminescent Peptide.",
+      "journal": "ACS Chem Biol. 2018;13(2):467-474",
+      "pubmed_id": "28892606",
+      "comment": "doi:10.1021/acschembio.7b00549"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 11,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "HiBiT"
+        ],
+        "synonym": [
+          "HiBiT tag",
+          "HiBiT peptide",
+          "VSGWRLFKKIS"
+        ],
+        "note": [
+          "Eleven-residue peptide that completes LgBiT to an active luciferase. It binds LgBiT tightly, unlike SmBiT, which binds it weakly and is used to detect interactions."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "GenBank:LC437023.1"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank LC437023.1 (HiBiT-tagged UBB gene), bases 25..57, translated, 11 aa. Identical in GenBank PZ713660.1 (vector pcDNA3.4-EGFP-HiBiT) 1490..1522."
+  },
+  "functional_claims": [
+    {
+      "id": "affinity",
+      "type": "binding_affinity",
+      "label": "HiBiT binds LgBiT with a dissociation constant of 700 pM.",
+      "value": {
+        "kd": "700 pM",
+        "partner": "LgBiT"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28892606",
+        "doi": "10.1021/acschembio.7b00549",
+        "quote": "HiBiT is a 1.3 kDa peptide (11 amino acids) capable of producing bright and quantitative luminescence through high affinity complementation (KD = 700 pM)",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "usefulness": "high"
+    },
+    {
+      "id": "endogenous_tagging",
+      "type": "application",
+      "label": "Inserted into the genome with CRISPR/Cas9 as a reporter tag for endogenous proteins.",
+      "value": {
+        "method": "CRISPR/Cas9 knock-in"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28892606",
+        "doi": "10.1021/acschembio.7b00549",
+        "quote": "HiBiT can be rapidly and efficiently integrated into the genome to serve as a reporter tag for endogenous proteins",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "usefulness": "high"
+    }
+  ]
+}

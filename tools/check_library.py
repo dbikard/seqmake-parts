@@ -173,6 +173,9 @@ ALLOW_PAIRS[frozenset(("SOX2 (human)", "Sox2 (mouse)"))] = (
     "the same protein of two species, 98% identical; neither is made from the other")
 ALLOW_PAIRS[frozenset(("mCerulean", "mTurquoise2"))] = (
     "two cyan proteins that descend from ECFP by separate routes; neither is made from the other")
+for _sensor in ("GCaMP6s", "jGCaMP7f"):
+    ALLOW_PAIRS[frozenset(("Calmodulin (human)", _sensor))] = (
+        "the calcium sensor holds an engineered calmodulin with several changes, not a copy of the natural protein")
 ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))] = (
     "two Gateway specificities that do not recombine with each other: the few core bases that "
     "differ are what tells them apart, and neither derives from the other")
