@@ -256,6 +256,20 @@ def _inside_unchanged(f, rec, cards: dict) -> bool:
                and _overlap(f, g) == _size(f) for g in rec.features)
 
 
+def _all_changes(f, rec, part, most: int = 12) -> list[str]:
+    """Every changed residue of a whole protein, where the map only gives their number."""
+    q = ((part or ("", ""))[1] or "").rstrip("*")
+    dna = f.extract(rec.seq)
+    if not q or len(dna) % 3:
+        return []
+    got = str(dna.translate()).rstrip("*")
+    d = next((d for d in range(0, 4) if len(got) == len(q) - d or d == 0 and len(got) == len(q)), None)
+    if d is None:
+        return []
+    diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[d:], got), d + 1) if x != y and i > 1]
+    return diff if 0 < len(diff) <= most else []
+
+
 def paper_numbers(residues: list, c: dict) -> list[str]:
     """The changes as papers number them, where that is known for all of them and differs
     from counting residues of the protein: EGFP's extra valine makes V163A residue 164."""
@@ -269,7 +283,7 @@ def paper_numbers(residues: list, c: dict) -> list[str]:
     return out if out != residues else []
 
 
-def differences(rec, cards: dict) -> list[dict]:
+def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
     """Whole parts whose sequence differs from the catalog's, and which annotated
     element the changes fall in."""
     n = len(rec.seq)
@@ -313,6 +327,20 @@ def differences(rec, cards: dict) -> list[dict]:
         k = int(count.group(1)) if count else len(tokens)
         text = (f"Your copy carries {_join(tokens)}." if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions.")
+        if count and c.get("coding") and (told := _all_changes(f, rec, (seqs or {}).get(slug))):
+            text = f"Your copy carries {_join(paper_numbers(told, c) or told)}."
+            # all of them side by side at one end: a gene that ends, or starts, in other sequence
+            at, size = [int(t[1:-1]) for t in told], len(seqs[slug][1].rstrip("*"))
+            tail, head = at[-1] >= size - 1 and at[0] > size - 15, at[0] <= 3 and at[-1] < 15
+            if (tail or head) and len(at) >= 0.7 * (at[-1] - at[0] + 1) and not known and not broken:
+                got = str(f.extract(rec.seq).translate()).rstrip("*")
+                shift = size - len(got)
+                part_of = slice(at[0] - 1, size) if tail else slice(0, at[-1])
+                seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 30,
+                             "title": f"{name} {'ends' if tail else 'starts'} in another way",
+                             "text": f"Its {'last' if tail else 'first'} residues read {got[max(0, part_of.start - shift):part_of.stop - shift]}, "
+                                     f"where the catalog's part has {seqs[slug][1].rstrip('*')[part_of]}. The rest is the same."}
+                continue
         if not count and (papers := paper_numbers(residues, c)):
             text += f" Papers number {'it' if len(residues) == 1 else 'them'} {_join(papers)}."
         if known:
@@ -1910,7 +1938,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken = broken_markers(rec, cards)
     taken = {f["slug"] for f in broken}
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + D.switches(rec, cards) + D.unequal_itrs(rec, cards) \
-        + repeats(rec, cards) + differences(rec, cards) \
+        + repeats(rec, cards) + differences(rec, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     # genes of conjugation, left over in many vectors that never use them: no alarm
     for f in finds:

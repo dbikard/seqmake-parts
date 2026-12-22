@@ -1001,3 +1001,11 @@ def test_ccdb_that_is_not_read_asks_for_no_strain(page):
     ccdb = _coded(_changed("ccdB"))
     assert need(_filler(300, 285) + ccdb + _filler(300, 286))
     assert not need(_filler(300, 285) + "ATGGCTTAA" + "GGTGGT" + "GCT" + ccdb[3:] + _filler(300, 286))
+
+
+@engine
+def test_a_gene_that_ends_in_other_sequence_is_not_full_of_mutations(page):
+    q = _changed("lacI").rstrip("*")
+    r = _annotate(page, _filler(300, 291) + "ATG" + _coded(q[1:-8] + "FPDWKAWS") + _filler(300, 292))
+    f = next(f for f in r["insights"]["findings"] if f["slug"] == "lacI")
+    assert f["title"] == "lacI ends in another way" and "FPDWKA" in f["text"] and f["minor"]
