@@ -1476,4 +1476,5 @@ def test_a_circularly_permuted_gfp_is_not_another_form_of_it(page):
     q = _changed("EGFP")
     r = _annotate(page, _filler(900, 921) + "ATG" + _coded("RSGIPFADEKLVQWNT" * 4 + q[144:] + "GGTGGS" + q[1:144] + "ADEKLVQWNTRSGIPF" * 4) + "TAA" + _filler(900, 922))
     assert not any("form of" in f["title"] for f in r["insights"]["findings"])
+    assert any(f["title"].startswith("A circularly permuted") for f in r["insights"]["findings"])
     assert not any("another form" in f["label"] for f in r["molecule"]["features"])

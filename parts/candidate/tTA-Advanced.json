@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "slug": "tTA-Advanced",
+  "locus": "tTA-Advanced",
+  "id": "tTA-Advanced",
+  "description": "Activator of the Tet-Off system: it switches on TRE promoters when there is no doxycycline, and adding doxycycline switches them off. Do not confuse it with rtTA-Advanced, which looks almost the same but works only with doxycycline. Cells tolerate more of it than of the original tTA.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MSRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGGPADALDDFDLDMLPADALDDFDLDMLPADALDDFDLDMLPG",
+  "references": [
+    {
+      "authors": "Baron U, Gossen M, Bujard H",
+      "title": "Tetracycline-controlled transcription in eukaryotes: novel transactivators with graded transactivation potential.",
+      "journal": "Nucleic Acids Res. 1997;25(14):2723-9",
+      "pubmed_id": "9207017",
+      "comment": "doi:10.1093/nar/25.14.2723"
+    },
+    {
+      "authors": "Urlinger S, Baron U, Thellmann M, Hasan MT, Bujard H, Hillen W",
+      "title": "Exploring the sequence space for tetracycline-dependent transcriptional activators: novel mutations yield expanded range and sensitivity.",
+      "journal": "Proc Natl Acad Sci U S A. 2000;97(14):7963-8",
+      "pubmed_id": "10859354",
+      "comment": "doi:10.1073/pnas.130192197"
+    },
+    {
+      "authors": "Das AT, Tenenbaum L, Berkhout B",
+      "title": "Tet-On Systems For Doxycycline-inducible Gene Expression.",
+      "journal": "Curr Gene Ther. 2016;16(3):156-67",
+      "pubmed_id": "27216914",
+      "comment": "doi:10.2174/1566523216666160524144041"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 248,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tTA-Advanced"
+        ],
+        "synonym": [
+          "tTA2",
+          "tTA2S",
+          "tTA2(S)",
+          "Tet-Off Advanced",
+          "tTA Advanced"
+        ],
+        "note": [
+          "The tet repressor followed by three minimal activation domains of herpes simplex virus VP16, in place of the longer VP16 domain of tTA. It has Ser12, Glu19, Ala56, Asp148 and His179, as TetR does; rtTA-Advanced has S12G, E19G, A56P, D148E and H179R and is otherwise identical. Residue 207 is Gly here and Ser in TetR."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "NCBI:WOZ44747.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "variant_of": [
+          "tTA"
+        ],
+        "component": [
+          "tetR"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI WOZ44747.1 (tTA advanced; coded by GenBank OR725557.1 2128..2874, cloning vector pAAV-CamK2-tTA), the whole 248 aa; WOZ44745.1 (OR725555.1, pAAV-dlx-tTA) is the same protein."
+  },
+  "functional_claims": [
+    {
+      "id": "tolerated",
+      "type": "caveat",
+      "label": "tTA versions with minimal VP16 activation domains are tolerated at higher concentrations in the cell than the original tTA.",
+      "value": {
+        "compared_with": "tTA",
+        "effect": "tolerated at higher intracellular concentrations"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "9207017",
+        "doi": "10.1093/nar/25.14.2723",
+        "quote": "When compared with the originally described tTA, these new transactivators are tolerated at higher intracellular concentrations.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "last_checked": "2026-12-22",
+      "source_read": "abstract"
+    },
+    {
+      "id": "tet_off",
+      "type": "mechanism",
+      "label": "Tetracycline or doxycycline stops tTA from binding tet operators, which switches the gene off.",
+      "value": {
+        "mechanism": "binds tetO without effector; released by tetracycline or doxycycline"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "27216914",
+        "doi": "10.2174/1566523216666160524144041",
+        "quote": "Binding of Tc or dox induces a conformational change in the TetR domain of tTA, which prevents tetO binding and switches gene expression off.",
+        "quote_source": "primary",
+        "section": "figure legend"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    }
+  ],
+  "variant_rationale": "The Tet-Off activator with three minimal VP16 activation domains in place of the longer VP16 domain of tTA."
+}

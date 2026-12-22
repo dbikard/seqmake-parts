@@ -1387,6 +1387,54 @@ def rename(rec, f, name: str) -> str:
     return new
 
 
+def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
+    """A GFP whose second half is read before its first: circularly permuted, as in sensors."""
+    out, n = [], len(rec.seq)
+    ring = rec.seq + rec.seq + rec.seq
+    for f in top_parts(rec):
+        slug, span = slug_of(f), piece_range(str(f.qualifiers["label"][0]))
+        q, st = (seqs.get(slug) or ("", ""))[1].rstrip("*"), f.location.strand
+        if not span or not 220 <= len(q) <= 260 or not colour(q) or st not in (1, -1) or f.qualifiers.get("split") or _size(f) % 3:
+            continue
+        p, r = span[0] // 3, span[1] // 3
+        if p <= 12 and 130 <= r <= 180:
+            rest, first = q[r:], False
+        elif p >= 130 and r >= len(q) - 15:
+            rest, first = q[:p], True
+        else:
+            continue
+        s, e = bounds(f, n)
+        e += n if e < s else 0
+        far = 3 * (len(rest) + 40)
+        ahead = first == (st == 1)                  # to the right on the map
+        lo, hi = (s - 1, e + far) if ahead else (s - 1 - far, e)
+        if hi - lo > n:
+            continue
+        bit = ring[n + lo:n + hi]
+        read = str((bit if st == 1 else bit.reverse_complement()).translate())
+        own = _size(f) // 3
+        side = read[own:] if first else read[:-own]
+        hits = sorted(_covered_by(rest, side, 4).values())
+        if len(set(hits)) < 0.6 * len(rest) or hits[-1] - hits[0] > len(rest) + 25:
+            continue
+        gap = side[:hits[0]] if first else side[hits[-1] + 1:]
+        if "*" in side[hits[0]:hits[-1] + 1] or "*" in gap or len(gap) > 40:
+            continue
+        x, y = (0, own + hits[-1] + 1) if first else (hits[0], len(read))
+        a, b = (lo + 3 * x, lo + 3 * y) if st == 1 else (hi - 3 * y, hi - 3 * x)
+        a, b = a % n + 1, (b - 1) % n + 1
+        for g in top_parts(rec):
+            if g.location.strand == st and piece_range(str(g.qualifiers["label"][0])) and colour((seqs.get(slug_of(g)) or ("", ""))[1]) and (
+                    g is f or a <= bounds(g, n)[0] + 6 and bounds(g, n)[1] <= b + 6):
+                g.qualifiers["split"] = ["yes"]
+        out.append({"kind": "split", "tone": "found", "minor": False, "slug": slug, "start": a, "end": b, "score": 72,
+                    "title": f"A circularly permuted {_names(cards[slug], slug)}",
+                    "text": "The second part of the protein comes before the first, joined by a short linker. A GFP rebuilt this way can "
+                            "still become fluorescent, and many sensors are made with one.",
+                    "source": "PMID 10500161", "url": "https://pubmed.ncbi.nlm.nih.gov/10500161/"})
+    return out
+
+
 def colour(q: str) -> str:
     """The aromatic residue of the chromophore of an Aequorea GFP: with Tyr it is no CFP,
     with Trp no GFP, however few residues differ."""
@@ -2759,6 +2807,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     whole = whole_genes(rec, cards, seqs or {})
     split += spliced_genes(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
+    whole += permuted(rec, cards, seqs or {})
     natural_histidines(rec, cards)
     complete_domains(rec, cards, seqs or {})
     right_gateway_sites(rec, cards)
