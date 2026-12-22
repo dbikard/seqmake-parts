@@ -621,6 +621,16 @@ def load_stories() -> list[dict]:
     return [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "stories").glob("*.json"))]
 
 
+def _record_name(url: str) -> str:
+    """What a link to a source is called: the database record, else the site."""
+    for pattern, name in ((r"ncbi\.nlm\.nih\.gov/(?:nuccore|protein)/([\w.]+)", "GenBank"),
+                          (r"uniprot\.org/uniprotkb/(\w+)", "UniProt"), (r"addgene\.org/(\d+)", "Addgene"),
+                          (r"pmc\.ncbi\.nlm\.nih\.gov/articles/(PMC\d+)", "")):
+        if m := re.search(pattern, url):
+            return f"{name} {m.group(1)}".strip()
+    return re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", url)
+
+
 def public_story(s: dict) -> dict:
     """A story as readers get it: the text and its sources, without the quotes."""
     sources, seen = [], set()
@@ -631,7 +641,7 @@ def public_story(s: dict) -> dict:
         if url and url not in seen:
             seen.add(url)
             sources.append({"url": url, "label": f"PMID {src['pmid']}" if src.get("pmid") else
-                            (src.get("doi") or re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", url))})
+                            src.get("doi") or _record_name(url)})
     return {"key": s["key"], "applies_to": s["applies_to"], "common_name": s["common_name"],
             "hook": s["hook"], "text": " ".join(s["story"]), "sources": sources,
             "original": s.get("original_reference")}

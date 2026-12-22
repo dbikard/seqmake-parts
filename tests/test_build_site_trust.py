@@ -76,3 +76,9 @@ def test_every_collection_and_part_is_reachable_without_javascript(tmp_path):
     assert all(f'href="../parts/{p["slug"]}/"' in page for p in manifest["parts"])
     for c in manifest["collections"]:
         assert c["id"] in build_site.COLLECTIONS and c["members"]
+
+
+def test_a_source_link_names_the_record():
+    f = build_site._record_name
+    assert f("https://www.ncbi.nlm.nih.gov/nuccore/J01749") == "GenBank J01749"
+    assert f("https://www.nature.com/articles/nbt1188-1321") == "nature.com"
