@@ -60,6 +60,9 @@ def test_offline_and_no_request_carries_the_sequence():
         page.wait_for_function("!document.getElementById('result').hidden", timeout=60000)
         page.wait_for_timeout(500)
         assert "AmpR" in page.inner_text("#rfacts") and page.locator("#stories article").count()
+        # the viewer loads its own file a second time, inside its frame: offline too
+        viewer = page.query_selector("#view iframe").content_frame()
+        assert "RE sites" in viewer.evaluate("document.body.innerText")
         browser.close()
     srv.shutdown()
     assert not errors
