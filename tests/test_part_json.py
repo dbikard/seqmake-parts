@@ -106,3 +106,10 @@ def test_regulatory_class_drives_so_term():
 
 def test_all_json_valid_against_schema():
     assert problems() == []
+
+
+def test_camv_polya_parts_read_towards_the_polyadenylation_signal():
+    """pCAMBIA carries the element on the bottom strand, beside a leftward hygromycin gene."""
+    for slug in ("CaMV_polyA_signal", "CaMV_polyA_signal_177"):
+        seq = json.loads((ROOT / "parts" / "candidate" / f"{slug}.json").read_text(encoding="utf-8"))["sequence"].upper()
+        assert "AATAAA" in seq
