@@ -1316,11 +1316,11 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
         st, (s, e) = f.location.strand, bounds(f, n)
         for g in introns:
             a, b = bounds(g, n)
-            if g.location.strand != st or max(a, s) <= min(b, e) or min(abs(a - e), abs(s - b)) > 60:
+            if g.location.strand != st or min(b, e) - max(a, s) > 30 or min(abs(a - e), abs(s - b)) > 60:
                 continue
-            ahead = (b < s) == (st == 1)                    # the intron lies before this exon
-            lo, hi = (s, min(n, b + 3 * len(q) + 30)) if a > e else (max(1, a - 3 * len(q) - 30), e)
-            if a > e:
+            ahead = (a < s) == (st == 1)                    # the intron lies before this exon
+            lo, hi = (s, min(n, b + 3 * len(q) + 30)) if b > e else (max(1, a - 3 * len(q) - 30), e)
+            if b > e:
                 other = (b + 1 - 60, hi)
             else:
                 other = (lo, a - 1 + 60)
@@ -1329,13 +1329,15 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             mine = rec.seq[s - 1:e] if st == 1 else rec.seq[s - 1:e].reverse_complement()
             here = max((str(mine[k:len(mine) - (len(mine) - k) % 3].translate()) for k in range(3)),
                        key=lambda x: sum(x[i:i + 8] in q for i in range(0, len(x) - 8, 8)))
-            core = here[3:-3].rstrip("*")
+            # the drawn piece may run a few residues into the intron
+            known = [i for i in range(len(here) - 7) if here[i:i + 8] in q]
+            core = here[known[0]:known[-1] + 8] if known else ""
             at = q.find(core)
             if len(core) < 20 or at < 0:
                 continue
-            rest = q[:at - 3] if ahead else q[at + len(core) + 3:]
+            rest = q[:at] if ahead else q[at + len(core):]
             # the last codons before the splice site may be split by it
-            want = rest[:-12] if ahead else rest[12:]
+            want = rest[:-8] if ahead else rest[8:]
             if len(want) < 12:
                 continue
             for k in range(3):
