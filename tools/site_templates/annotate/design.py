@@ -226,8 +226,11 @@ def kind(rec, cards: dict) -> list[str]:
         out.append("A binary vector for Agrobacterium: it carries both T-DNA borders.")
     if by(r"^Gateway_attR1") and by(r"^Gateway_attR2"):
         out.append("A Gateway destination vector.")
-    elif by(r"^Gateway_attL1") and by(r"^Gateway_attL2"):
+    elif len(by(r"^Gateway_attL[1-4]")) == 2 or any(by(a) and by(b) for a, b in (
+            (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):
         out.append("A Gateway entry clone.")
+    if by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+        out.append("A T7 expression vector.")
     for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
@@ -261,10 +264,12 @@ def needs(rec, cards: dict) -> list[dict]:
                 continue
             if need.get("sole_origin") and plain:
                 continue
+            if need.get("with") and not any(slug_of(g) in need["with"] and not is_piece_of_part(g, cards) for g in top_parts(rec)):
+                continue
             if need.get("with_change") and need["with_change"] not in label:
                 continue
             s, e = bounds(f, n)
-            out.append({"kind": "need", "tone": "check", "minor": False, "slug": slug_of(f), "score": 97, "start": s, "end": e,
+            out.append({"kind": "need", "tone": "found" if need.get("minor") else "check", "minor": bool(need.get("minor")), "slug": slug_of(f), "score": 45 if need.get("minor") else 97, "start": s, "end": e,
                         "title": need["title"], "text": need["text"], "source": need["source"], "url": need["url"]})
     # one message per need, though an origin and its protein may both carry it
     return list({x["title"]: x for x in out}.values())

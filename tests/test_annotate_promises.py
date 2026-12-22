@@ -19,7 +19,8 @@ def test_the_only_way_out_is_the_ncbi_button():
     code = "".join((PAGE / f).read_text(encoding="utf-8") for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py"))
     assert not re.search(r"XMLHttpRequest|sendBeacon|WebSocket|EventSource|pyfetch|import (urllib|requests)", code)
     hosts = set(re.findall(r"https?://([a-z0-9.-]+)", code))
-    assert hosts <= {"blast.ncbi.nlm.nih.gov", "w3id.org"}      # w3id: part identifiers, never fetched
+    # w3id: part identifiers, never fetched; pubmed: a source behind a finding, a link the visitor may follow
+    assert hosts <= {"blast.ncbi.nlm.nih.gov", "w3id.org", "pubmed.ncbi.nlm.nih.gov"}
     assert code.count("<form") == 1 and "Search at NCBI (sends this" in code
 
 

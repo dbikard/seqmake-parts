@@ -632,3 +632,87 @@ def test_a_packaging_plasmid_is_called_that(page):
     code = lambda p: "".join(table[x] for x in p) + "TAA"
     seq = _part("CMV") + code(_part("MoMLV_gag")) + _filler(100, 81) + "ATG" + code(_part("MoMLV_pol")) + _filler(300, 82)
     assert _annotate(page, seq)["insights"]["profile"]["kind"] == ["A retroviral packaging plasmid: it makes MoMLV Gag and Pol."]
+
+
+def _coded(prot):
+    from Bio.Seq import Seq
+    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
+    return "".join(table[x] for x in prot) + "TAA"
+
+
+def _changed(slug, *changes):
+    q = list(_part(slug).rstrip("*"))
+    for t in changes:
+        assert q[int(t[1:-1]) - 1] == t[0]
+        q[int(t[1:-1]) - 1] = t[-1]
+    return "".join(q)
+
+
+@engine
+@pytest.mark.parametrize("prot, name", [
+    (lambda: _changed("YFP", "Q70M"), "Citrine"),
+    (lambda: _changed("CFP", "S73A", "Y146A", "H149D", "A207K"), "mCerulean"),
+])
+def test_a_published_relative_gets_its_own_name(page, prot, name):
+    r = _annotate(page, _part("CMV") + _filler(40, 91) + _coded(prot()) + _filler(300, 92))
+    assert name in {f["label"] for f in r["molecule"]["features"]}
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
+    assert f["title"].startswith(name + ",") and f["url"].startswith("https://www.fpbase.org/") and f["minor"]
+    assert not any("residue change" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_egfp_without_its_start_codon_is_egfp(page):
+    r = _annotate(page, _part("CMV") + _filler(40, 93) + "ATG" + "GGTTCT" * 3 + _coded(_changed("EGFP")[1:]) + _filler(300, 94))
+    assert "EGFP" in {p["slug"] for p in r["parts"]} and "GFP" not in {p["slug"] for p in r["parts"]}
+
+
+@engine
+def test_an_unpublished_change_is_still_called_a_change(page):
+    r = _annotate(page, _part("CMV") + _filler(40, 95) + _coded(_changed("YFP", "Q70W")) + _filler(300, 96))
+    assert any(f["title"] == "YFP with 1 residue change" for f in r["insights"]["findings"])
+
+
+def test_named_proteins_fit_the_parts_they_are_written_against():
+    for name, p in json.loads((ROOT / "named_proteins.json").read_text())["proteins"].items():
+        _changed(p["part"], *p["changes"])
+        assert p["url"].startswith("https://www.fpbase.org/protein/"), name
+
+
+@engine
+def test_yeast_markers_are_named_with_what_the_medium_lacks(page):
+    p = _annotate(page, _part("pUC_ori") + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 97) + _part("PURA3") + _coded(_changed("URA3")) + _filler(200, 98))["insights"]["profile"]
+    assert p["markers"] == ["AmpR", "URA3"] and p["selects"]["URA3"] == ["yeast, without uracil"]
+
+
+@engine
+def test_a_marker_selects_where_its_promoter_is_read(page):
+    p = _annotate(page, _part("pUC_ori") + _filler(200, 99) + _part("mPGK_promoter") + _filler(20, 100) + _coded(_changed("HygR")) + _filler(300, 101))["insights"]["profile"]
+    assert p["selects"]["HygR"] == ["mammalian cells"]
+
+
+@engine
+def test_half_a_fluorescent_protein_is_called_that(page):
+    half = _changed("YFP")[:155]
+    r = _annotate(page, _part("CMV") + _filler(40, 102) + _coded(half + "GGGSGGGS") + _filler(300, 103))
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece")
+    assert f["title"].startswith("The first part of ") and "BiFC" in f["text"] and f["url"]
+
+
+@engine
+def test_a_gene_behind_a_2a_peptide_is_read_from_there(page):
+    import random
+    r = random.Random(5)
+    gene = "".join(r.choice("ACDEFGHIKLNPQRSTVWY") for _ in range(220))     # no methionine
+    seq = _part("CMV") + _filler(20, 104) + _coded(_changed("EGFP"))[:-3] + _coded(_changed("T2A"))[:-3] + _coded(gene) + _filler(300, 105)
+    g = _annotate(page, seq)["insights"]["unexplained"][0]
+    assert gene in g["protein"] and g["into"]
+
+
+@engine
+def test_a_t7_expression_vector_says_which_strain_it_needs(page):
+    seq = _part("pUC_ori") + _filler(200, 106) + _part("T7lac") + _filler(400, 107) + _part("T7_terminator") + _filler(200, 108)
+    i = _annotate(page, seq)["insights"]
+    assert i["profile"]["kind"] == ["A T7 expression vector."]
+    f = next(f for f in i["findings"] if f["kind"] == "need")
+    assert "BL21(DE3)" in f["text"] and f["minor"]

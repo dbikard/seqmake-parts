@@ -705,7 +705,8 @@ def common_name(p: dict) -> str:
     """What a bench biologist calls the part: its story's name for it, else the
     resistance its marker gives (AmpR), else nothing (the part's own name serves)."""
     if not _COMMON:
-        _COMMON.update({"": ""}, **{slug: s["common_name"] for s in load_stories() for slug in s["names"]})
+        _COMMON.update({"": ""}, **{slug: s["common_name"] for s in load_stories()
+                                      for slug in s["names"] if " and " not in s["common_name"]})
     marker = p.get("marker") or ""
     return _COMMON.get(p["slug"]) or (marker if "/" not in marker else "")
 
@@ -715,11 +716,17 @@ def page_notes(slug: str) -> dict:
     if not _NOTES:
         _NOTES.update(json.loads((ROOT / "page_notes.json").read_text(encoding="utf-8")))
     found = {"needs": _NOTES["needs"].get(slug), "forms": _NOTES["forms"].get(slug), "host_name": _NOTES["host_names"].get(slug),
+             "lacks": _NOTES["auxotrophs"].get(slug),
              "numbering": _NOTES.get("numbering", {}).get(slug, {}).get("offsets")}
+    if not _NAMED:
+        for name, p in json.loads((ROOT / "named_proteins.json").read_text(encoding="utf-8"))["proteins"].items():
+            _NAMED.setdefault(p["part"], []).append([name, " ".join(p["changes"]), p["url"]])
+    found["relatives"] = _NAMED.get(slug)
     return {k: [{x: y for x, y in n.items() if x != "quote"} for n in v] if k == "needs" else v for k, v in found.items() if v}
 
 
 _NOTES: dict = {}
+_NAMED: dict = {}
 
 
 def part_card(p: dict) -> dict:

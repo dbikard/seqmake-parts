@@ -60,6 +60,24 @@
         ],
         "quote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen."
       }
+    ],
+    "T7_terminator": [
+      {
+        "title": "Expression needs a strain with T7 RNA polymerase",
+        "text": "E. coli has no T7 promoters of its own, and its RNA polymerase does not read them. Strains with the polymerase gene in the chromosome, such as BL21(DE3), make the protein; ordinary cloning strains do not.",
+        "source": "PMID 3537305",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3537305/",
+        "quote": "T7 RNA polymerase is highly selective for its own promoters, which do not occur naturally in Escherichia coli.",
+        "with": [
+          "T7lac",
+          "T7_g10_leader",
+          "T7_g10_leader_NcoI"
+        ],
+        "unless": [
+          "T7_RNAP"
+        ],
+        "minor": true
+      }
     ]
   },
   "forms": {
@@ -325,5 +343,16 @@
       ],
       "source": "Ambler et al. 1991 (PMID 2039479) for the scheme; PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. V84I and A184V of TEM-116 (PMC8399295) are residues 82 and 182."
     }
+  },
+  "auxotrophs": {
+    "URA3": "uracil",
+    "CaURA3": "uracil",
+    "ura4": "uracil",
+    "HIS3": "histidine",
+    "ADE2": "adenine",
+    "LEU2": "leucine",
+    "MET17": "methionine",
+    "LYS2": "lysine",
+    "TRP1": "tryptophan"
   }
 }

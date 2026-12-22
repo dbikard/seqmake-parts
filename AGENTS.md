@@ -72,6 +72,8 @@ Those that use a browser also need `playwright` and the built site; CI has both.
 - `tools/review_text.py` — pre-check of part text against the review criteria (report only); a
   reviewer then emits findings and `tools/apply_review.py --findings <file> [--write]` applies the
   text fixes, guarded (see [`REVIEW.md`](REVIEW.md)).
+- `tools/named_proteins.py` — regenerate `named_proteins.json`, the published relatives of our fluorescent proteins
+  (from FPbase) that the annotate page calls by their own names; run it after adding such a part.
 - `tools/completeness.py` — datasheet-gap audit (which parts are missing claims their peers have).
 - `tools/build_site.py` — regenerate the static site locally.
 
