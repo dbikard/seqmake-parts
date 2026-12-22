@@ -1082,3 +1082,26 @@ def test_a_gene_and_its_mirror_frame_are_both_reported(page):
     body = "".join(r.choice(["GCC", "GAC", "GTC", "GGC", "ACC"]) for _ in range(298))     # open on both strands
     g = _annotate(page, _filler(300, 351) + "ATG" + body + "CAT" + "TAA" + _part("pUC_ori") + _filler(300, 352))["insights"]["unexplained"][0]
     assert g["orf_aa"] >= 290 and g["rival_aa"] >= 290
+
+
+@engine
+def test_a_long_piece_is_named_for_the_part_that_has_its_residues(page):
+    q = _changed("mEGFP").rstrip("*")
+    r = _annotate(page, _filler(300, 361) + "ATG" + _coded(q[1:225])[:-3] + "GGTGGTTCTGGTGGTTCTGGTTAA" + _filler(300, 362))
+    assert {p["slug"] for p in r["parts"] if "GFP" in p["slug"] or "Emerald" in p["slug"]} <= {"mEGFP", "EGFP"}
+
+
+@engine
+def test_the_fast_search_for_fused_parts_gives_what_the_engine_gives(page):
+    from types import SimpleNamespace as N
+    import random
+    r = random.Random(4)
+    aa = "ACDEFGHIKLMNPQRSTVWY"
+    prot = "M" + "".join(r.choice(aa) for _ in range(199))
+    near = "".join(r.choice(aa) if r.random() < 0.06 else x for x in prot)
+    orfs = [N(protein_seq=p, length_aa=len(p), start=0, end=3 * len(p) + 3, strand=s, segments=None)
+            for s in (1, -1) for p in (prot, "MKV" + prot + "GGS" + near, "MA" + near + "X" * 40, near[:150] + "GS" * 40)]
+    sets = page.engine._build_kmer_sets(orfs, page.engine._KMER_K)
+    part = N(protein_seq=prot)
+    ours = page._fusion_matches(orfs, sets, part, 9000)
+    assert ours and ours == page._engines_own(orfs, sets, part, 9000)

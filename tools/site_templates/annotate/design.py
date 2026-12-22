@@ -422,12 +422,14 @@ def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
         if _COLI.get(slug_of(p), "?") not in here:
             continue
         minus, (s, e) = p.location.strand == -1, bounds(p, n)
+        common = {"ParaBAD": "araBAD", "PrhaBAD": "rhaBAD", "PT5_lacO": "T5/lacO"}.get(slug_of(p), str(cards[slug_of(p)].get("name")).lstrip("P"))
+        # an insert no part explains fills the place behind the promoter
+        if min(((s - bounds(f, n)[1] if minus else bounds(f, n)[0] - e) - 1) % n for f in whole if f is not p) >= 300:
+            return f"{common} promoter"
         for f in whole:
             a, b = bounds(f, n)
             if f.location.strand == p.location.strand and cards.get(slug_of(f), {}).get("coding") and not cards.get(slug_of(f), {}).get("marker") \
                     and ((s - b if minus else a - e) - 1) % n <= 250 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR"):
-                name = str(cards[slug_of(p)].get("name"))
-                common = {"ParaBAD": "araBAD", "PrhaBAD": "rhaBAD", "PT5_lacO": "T5/lacO"}.get(slug_of(p), name.lstrip("P"))
                 return f"{common} promoter"
     return ""
 
