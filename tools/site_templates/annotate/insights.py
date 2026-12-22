@@ -192,7 +192,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                         "A complete copy is also on this plasmid.")
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
-            if c.get("relatives") and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
+            if any("fpbase" in r[2] for r in c.get("relatives", [])) and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
                 title = f"{'The first' if a <= 9 else 'The last'} part of {name}, about {'two thirds' if a <= 9 else 'one third'}"
                 text = ("Fluorescent proteins are split near here for complementation assays (BiFC): the two halves light up "
                         "when the proteins they are fused to meet.")
@@ -1208,35 +1208,35 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
         if theirs is None:
             theirs = {}
             for s, card in cards.items():
-                for name, diff, url in card.get("relatives", []) if s in ours else []:
+                for name, diff, url, *what in card.get("relatives", []) if s in ours else []:
                     q = list(ours[s])
                     for t in diff.split():
                         q[int(t[1:-1]) - 1] = t[-1]
-                    theirs[name] = ("".join(q), url, s, diff.split())
-        fits = [(name, *rest) for name, (q, *rest) in theirs.items() if same(q)]
+                    theirs[name, s] = ("".join(q), url, s, diff.split(), "".join(what))
+        fits = [(name, *rest) for (name, _), (q, *rest) in theirs.items() if same(q)]
         but = ""
         if not fits:                    # two changes that came along with many copies of GFP
-            fits = [(name, *rest) for name, (q, *rest) in theirs.items() if same(_usual_gfp(q), _usual_gfp(core))]
+            fits = [(name, *rest) for (name, _), (q, *rest) in theirs.items() if same(_usual_gfp(q), _usual_gfp(core))]
             if fits:
-                q = theirs[min(fits, key=lambda x: x[0].lower())[0]][0]
+                q = theirs[min(fits, key=lambda x: x[0].lower())[0::2][:2]][0]
                 but = _join([f"{x}{at}{y}" for at, x, y, text in (
                     (80, "Q", "R", "HMKRHDFF"), (80, "R", "Q", "HMKQHDFF"), (231, "H", "L", "ITLGMDEL"), (231, "L", "H", "ITHGMDEL"))
                     if text in core and text not in q])
         if not fits:
             continue
-        name, url, base, diff = min(fits, key=lambda x: x[0].lower())
+        name, url, base, diff, what = min(fits, key=lambda x: x[0].lower())
         if nearly:                      # its own changes were not counted: those from its nearest part
             f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x
                                        for x in f.qualifiers.get("db_xref", [])]
             slug, c, residues = base, cards[base], diff
         _is_whole(f)
         s, e = bounds(f, len(rec.seq))
-        others = sorted(x[0] for x in fits if x[0] != name)
+        others = sorted({x[0] for x in fits if x[0] != name})
         also = f", also called {_join(others)}" if others else ""
         listed = paper_numbers(residues, c) or residues
         told = f" It differs from {'GFPmut2, the GFP of the catalog,' if slug == 'GFP' else _names(c, slug)} by {_join(listed)}." if len(residues) <= 6 and not re.match(r"\d+ ", residues[0]) else ""
-        finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 40,
-                      "title": f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}",
+        finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": not what, "score": 60 if what else 40,
+                      "title": f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}{' ' + what if what else ''}",
                       "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)
