@@ -744,6 +744,53 @@ def drop_outmatched(rec, cards: dict) -> None:
                     and not names & set(map(str, f.qualifiers.get("parent", [])))]
 
 
+def waiting_tags(rec, cards: dict, seqs: dict) -> None:
+    """Tags of a vector whose gene is not cloned yet lie in no reading frame worth the name,
+    so the engine does not look there. Eight residues in a row, or six histidines, are no
+    chance match in a plasmid: they are drawn wherever they are encoded."""
+    from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
+    tags = sorted(((q, s) for s, (_, q) in seqs.items() if q and cards.get(s, {}).get("feature_type") == "protein_domain"
+                   and (8 <= len(q) <= 30 or q == "HHHHHH")), key=lambda x: -len(x[0]))
+    n = len(rec.seq)
+    circular = rec.annotations.get("topology") == "circular"
+    ring = rec.seq + rec.seq[:90] if circular and n > 90 else rec.seq
+    m = len(ring)
+    reads = [(strand, k, str(s[k:len(s) - (len(s) - k) % 3].translate()))
+             for strand, s in ((1, ring), (-1, ring.reverse_complement())) for k in range(3)]
+    coding = [f for f in rec.features if f.location is not None
+              and (f.type in ("CDS", "protein_domain") or cards.get(slug_of(f), {}).get("coding"))]
+    labels = {str(f.qualifiers["label"][0]) for f in rec.features if f.qualifiers.get("label")}
+    for q, slug in tags:
+        for strand, k, read in reads:
+            j = read.find(q)
+            while j >= 0:
+                a = k + 3 * j
+                size = 3 * len(q)
+                lo = a if strand == 1 else m - a - size
+                j = read.find(q, j + (len(q) if q == "HHHHHH" else 1))
+                if lo >= n:
+                    continue
+                hi = lo + size
+                loc = SimpleLocation(lo, hi, strand) if hi <= n else CompoundLocation(
+                    [SimpleLocation(lo, n, strand), SimpleLocation(0, hi - n, strand)][::strand])
+                f = SeqFeature(loc, type="protein_domain")
+                # drawn already, on its own or inside a gene, a longer tag or a fusion
+                if any(_overlap(f, g) >= 0.5 * size for g in coding):
+                    continue
+                name = label = cards[slug]["name"]
+                i = 1
+                while label in labels:
+                    i += 1
+                    label = f"{name}_{i}"
+                labels.add(label)
+                f.qualifiers = {"label": [label], "db_xref": [PART_IRI + slug],
+                                "note": ["Exact, outside any gene found here: a tag waiting for the gene it will be fused to, "
+                                         "or part of a gene that is not in the catalog.",
+                                         *([f"original_label: {name}"] if label != name else [])]}
+                coding.append(f)
+                rec.features.append(f)
+
+
 def defined_variants(rec, cards: dict, seqs: dict) -> None:
     """A longer relative with exactly the changes that make a shorter catalog part is that
     part: lac with its two -10 changes, drawn 57 bp long with its operator, is lacUV5."""
@@ -858,6 +905,7 @@ def tidy(rec, cards: dict) -> None:
 
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
     import design as D
+    waiting_tags(rec, cards, seqs or {})
     drop_outmatched(rec, cards)
     defined_variants(rec, cards, seqs or {})
     whole = whole_genes(rec, cards, seqs or {})

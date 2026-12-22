@@ -611,3 +611,15 @@ def test_a_protein_fused_without_its_start_codon_keeps_its_name(page):
     seq = _filler(200, 61) + code(head + "GSGEGRGSLLTCGDVEENPGP" + _part("EGFP")[1:] + "*") + _filler(200, 62)
     labels = {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
     assert "EGFP" in labels and not any(x.startswith("sfGFP") for x in labels)
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+@pytest.mark.parametrize("turn", [0, 309])
+def test_a_tag_waiting_for_its_gene_is_drawn(page, flip, turn):
+    from Bio.Seq import Seq
+    seq = _filler(300, 71) + "TAA" + "CATCATCACCACCATCAC" + "TAG" + _filler(200, 72) + "TACCCATACGATGTTCCAGATTACGCT" + "TGA" + _filler(300, 73)
+    seq = str(Seq(seq).reverse_complement()) if flip else seq
+    r = _annotate(page, seq[turn:] + seq[:turn])
+    got = {p["slug"]: (p["end"] - p["start"] + 1) % len(seq) for p in r["parts"] if not p["minor"]}
+    assert got.get("6xHis") == 18 and got.get("HA") == 27
