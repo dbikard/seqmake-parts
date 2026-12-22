@@ -285,3 +285,5 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6202587 --doi 10.1016/0378-1119(84)90137-9`
 - [ ] **PMID 6213446** — unblocks: tL3/boundaries — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6213446`
+- [ ] **PMID 9054972 / doi:10.1006/jmbi.1996.0774** — unblocks: L5_attP/arm_sites — barrier: abstract_only
+      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9054972 --doi 10.1006/jmbi.1996.0774`
