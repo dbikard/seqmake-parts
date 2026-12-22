@@ -1265,5 +1265,5 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         room = f["tone"] == "check" or (len(main) < MAX_FINDINGS and counts[f["kind"]] <= 2)
         (main if room and not f["minor"] else minor).append({**f, "minor": not (room and not f["minor"])})
     return {"findings": main + minor, "unexplained": left[:6], "short_gaps": short_gaps(rec, own, guides),
-            "profile": {**profile(rec, cards), "kind": D.kind(rec, cards)}, "guides": guides, "map_check": check, "unmatched": unmatched,
+            "profile": {**profile(rec, cards), "kind": D.kind(rec, cards, guides)}, "guides": guides, "map_check": check, "unmatched": unmatched,
             "stories": stories_for(rec, stories, cards)}

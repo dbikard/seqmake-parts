@@ -823,3 +823,12 @@ def test_cas9_dead_by_its_other_mutation_is_dcas9(page):
     r = _annotate(page, _filler(300, 171) + _coded(_changed("nCas9_D10A", "N863A")) + _filler(300, 172))
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
     assert f["title"].startswith("dCas9 (D10A, N863A),") and f["source"] == "Addgene 61425"
+
+
+@engine
+def test_a_crispr_plasmid_says_what_it_carries(page):
+    guide = _part("hU6") + "GACCTTGACGATTGCAAGCT" + _part("sgRNA_scaffold")
+    kind = lambda s: _annotate(page, s)["insights"]["profile"]["kind"]
+    assert kind(_filler(300, 181) + guide + _filler(300, 182)) == ["A CRISPR plasmid: it carries a guide RNA."]
+    assert kind(_filler(300, 181) + guide + _filler(300, 182) + _coded(_changed("cas9")) + _filler(200, 183)) \
+        == ["A CRISPR plasmid: it carries SpCas9 and a guide RNA."]

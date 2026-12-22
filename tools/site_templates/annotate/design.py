@@ -221,7 +221,7 @@ def switches(rec, cards: dict) -> list[dict]:
     return out[:1]
 
 
-def kind(rec, cards: dict) -> list[str]:
+def kind(rec, cards: dict, found=()) -> list[str]:
     """What sort of vector it is, in short sentences."""
     fr = Frame(rec)
     whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
@@ -266,9 +266,11 @@ def kind(rec, cards: dict) -> list[str]:
     for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
+    if told := _crispr(whole, found):
+        out.append(told)
     if not out and (told := _golden_gate_part(fr, whole)):
         out.append(told)
-    if not out and (name := _expresses(rec, whole, cards)):
+    if not any(x.startswith("A ") and "CRISPR" not in x for x in out) and (name := _expresses(rec, whole, cards)):
         out.append(f"A plasmid for expression in mammalian cells, from the {name}.")
     return out
 
@@ -297,6 +299,24 @@ def _golden_gate_part(fr, whole: list) -> str:
         if 10 <= size <= 6000 and left != right and {left, right} <= _OVERHANGS and ori and not any((o - a) % fr.n < size for o in ori):
             return f"A Golden Gate part: {name} cuts out {size + 4:,} bp with the overhangs {left} and {right}."
     return ""
+
+
+_NUCLEASE = re.compile(r"^(d|n)?(Sp|Sa|Nme|As|Lb|En|Lw|Rfx|Psp)?(Cas9|cas9|Cas12a|Cas13\w*|CasRx|Cpf1)")
+
+
+def _crispr(whole: list, found) -> str:
+    """The nuclease and the guide that are here, or the empty place for one."""
+    names = list(dict.fromkeys(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]) for f in whole
+                               if _NUCLEASE.match(slug_of(f)) and not re.search("scaffold|repeat", slug_of(f))))
+    names = ["SpCas9" if x == "cas9" else x for x in names]
+    labels = [str(f.qualifiers["label"][0]) for f in found]
+    here = [w for w, is_it in (("a guide RNA", any(x.startswith("guide: ") for x in labels)),
+                               ("a spacer between CRISPR repeats", any(x.startswith("spacer: ") for x in labels)),
+                               ("an empty cloning site for a guide RNA", any(x.startswith("guide cloning") for x in labels)),
+                               ("an empty cloning site for a spacer", any(x.startswith("spacer cloning") for x in labels))) if is_it]
+    if not here:
+        return ""
+    return f"A CRISPR plasmid: it carries {', '.join(names + here[:-1]) + ' and ' + here[-1] if names or here[:-1] else here[-1]}."
 
 
 _POL3 = re.compile(r"^[hm]?U6|7SK|^H1_|^minP|^mCMV|minimal")
