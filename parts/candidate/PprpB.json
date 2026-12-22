@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "slug": "PprpB",
+  "locus": "PprpB",
+  "id": "PprpB",
+  "description": "E. coli promoter switched on by propionate, used in the pPro expression vectors. It needs the regulator PrpR, whose gene sits next to it on those vectors. Adding glucose keeps expression very low before induction.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "AGCGCACCGCAAAGTTAAGAAACCGAATATTGGGTTTAGTCTTGTTTCATAATTGTTGCAATGAAACGCGGTGAAACATTGCCTGAAACGTTAACTGAAACGCATATTTGCGGATTAGTTCATGACTTTATCTCTAACAAATTGAAATTAAACATTTAATTTTATTAAGGCAATTGTGGCACACCCCTTGCTTTGTCTTTATCAACGCAAATAACAAGTTGATAACAA",
+  "references": [
+    {
+      "authors": "Lee SK, Keasling JD",
+      "title": "A propionate-inducible expression system for enteric bacteria.",
+      "journal": "Appl Environ Microbiol. 2005;71(11):6856-62",
+      "pubmed_id": "16269719",
+      "comment": "doi:10.1128/AEM.71.11.6856-6862.2005"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 228,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PprpB"
+        ],
+        "synonym": [
+          "prpB promoter",
+          "prpBCDE promoter",
+          "propionate-inducible promoter",
+          "Pprp"
+        ],
+        "note": [
+          "The region between the divergent genes prpR and prpB of E. coli, drawn in the direction of prpB, without the last bases before the prpB start codon. It is the stretch the pPro vectors carry; its -35, -10 and regulator sites are not drawn here."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:U00096"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "regulated_by": [
+          "prpR"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "U00096 (E. coli K-12 MG1655 genome) 348444..348671, identical over 228 bp; also Addgene 17806 1738..1965 (pPro18)."
+  },
+  "functional_claims": [
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "label": "Propionate induces the promoter over a wide range of concentrations, up to 1,500-fold.",
+      "value": {
+        "inducer": "propionate",
+        "max_fold": 1500,
+        "reporter": "GFP"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "16269719",
+        "quote": "This system provides homogenous expression in individual cells, highly regulatable expression over a wide range of propionate concentrations, and strong expression (maximal 1,500-fold induction) at high propionate concentrations.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "source_read": "abstract"
+    },
+    {
+      "id": "glucose",
+      "type": "leakiness",
+      "label": "Glucose in the medium makes basal expression negligible.",
+      "value": {
+        "repressing_condition": "glucose",
+        "mechanism": "CAP-dependent activation"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "16269719",
+        "quote": "Since the prpBCDE promoter has CAP-dependent activation, the prpR-P(prpB) system exhibited negligible basal expression by addition of glucose to the medium.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "source_read": "abstract"
+    }
+  ]
+}
