@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "slug": "LVA_deg_tag",
+  "locus": "LVA_deg_tag",
+  "id": "LVA_deg_tag",
+  "description": "Degradation tag for bacteria: a variant of the E. coli ssrA tag that ends in LVA instead of LAA. At the C-terminus of a protein such as GFP it makes the cell's proteases destroy it, so the signal follows changes in expression. In E. coli it works about as fast as the natural LAA ending.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "AANDENYALVA",
+  "references": [
+    {
+      "authors": "Andersen JB, Sternberg C, Poulsen LK, Bjorn SP, Givskov M, Molin S",
+      "title": "New unstable variants of green fluorescent protein for studies of transient gene expression in bacteria.",
+      "journal": "Appl Environ Microbiol. 1998;64(6):2240-6",
+      "pubmed_id": "9603842",
+      "comment": "doi:10.1128/AEM.64.6.2240-2246.1998"
+    },
+    {
+      "authors": "Miller WG, Leveau JH, Lindow SE",
+      "title": "Improved gfp and inaZ broad-host-range promoter-probe vectors.",
+      "journal": "Mol Plant Microbe Interact. 2000;13(11):1243-50",
+      "pubmed_id": "11059491",
+      "comment": "doi:10.1094/MPMI.2000.13.11.1243"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 11,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "LVA deg tag"
+        ],
+        "synonym": [
+          "LVA degradation tag",
+          "ssrA(LVA) tag",
+          "ssrA LVA"
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "GenBank:AF286461"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "variant_of": [
+          "LAA deg tag"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 9,
+      "end": 10,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "A10V"
+        ],
+        "parent": [
+          "LVA deg tag"
+        ],
+        "note": [
+          "Val here, Ala in LAA deg tag."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank AF286461 (promoter-probe vector pPROBE-gfp[LVA]; Miller et al. 2000) protein AAG29486.1, its last 11 residues, identical over 11 aa."
+  },
+  "variant_rationale": "A designed variant of the ssrA tag; its last residues are the point of the part.",
+  "functional_claims": [
+    {
+      "id": "gfp_half_life",
+      "type": "application",
+      "label": "GFP carrying the LVA tag had a half-life of about 40 min in E. coli.",
+      "value": {
+        "half_life": "about 40 min",
+        "protein": "GFPmut3*",
+        "host": "E. coli"
+      },
+      "source": {
+        "pmid": "9603842",
+        "quote": "in vivo half-lives of mature Gfp(LAA) and mature Gfp(LVA) of approximately 40 min",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "last_checked": "2026-12-22"
+    }
+  ]
+}

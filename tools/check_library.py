@@ -102,6 +102,9 @@ ALLOW_ORF = {
     "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",
     "WPRE": "post-transcriptional RNA element whose sequence spans part of the "
             "woodchuck hepatitis virus X gene; used and typed as an RNA element",
+    "secY antisense (S. aureus)": "antisense RNA to secY: its other strand is the secY reading frame",
+    "HIV-1 RRE env fragment": "piece of the HIV-1 env reading frame that holds the RRE; used as an RNA export "
+                              "element, no protein is expressed from it",
     "MoMLV gag 5' region": "5' end of the MoMLV gag reading frame kept as part of the extended packaging "
                            "signal; vectors remove or mutate the start codon and do not express it",
     "MoMLV env splice acceptor region": "3' end of the MoMLV pol reading frame carrying the env splice "

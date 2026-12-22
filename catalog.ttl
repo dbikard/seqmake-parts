@@ -237,6 +237,28 @@ part:2micron_ori a sbol:Component ;
     cat:slug "2micron_ori" ;
     cat:sourceAccession "GenBank:J01347" .
 
+part:2micron_ori_pRS420 a sbol:Component ;
+    rdfs:label "2micron ori (pRS420)" ;
+    dcterms:description "High-copy origin of replication for yeast plasmids, in the longer form that the pRS420 vectors carry. It extends the shorter origin to the end of one of the natural plasmid's inverted repeats. The added piece holds an FRT site and a copy of the end of the FLP gene." ;
+    dcterms:references pubmed:1544568 ;
+    dcterms:title "2micron ori (pRS420)" ;
+    sbol:displayId "2micron_ori_pRS420" ;
+    sbol:hasFeature part:2micron_ori_pRS420_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:2micron_ori_pRS420_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J01347> ;
+    skos:altLabel "2 micron origin (pRS42x)",
+        "2u ori (pRS420)" ;
+    cat:category "origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:2micron_ori_pRS420_claim_copy_number ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "2micron_ori_pRS420" ;
+    cat:sourceAccession "GenBank:J01347" .
+
 part:3xHA a sbol:Component ;
     rdfs:label "3xHA" ;
     dcterms:description "Three HA tags in a row, for detecting or purifying a protein with anti-HA antibodies. Only one or two small amino acids separate the copies. Many expression and tagging vectors carry this version." ;
@@ -811,6 +833,33 @@ part:ARS1_YCplac a sbol:Component ;
     cat:host "s_cerevisiae" ;
     cat:slug "ARS1_YCplac" ;
     cat:sourceAccession "GenBank:X75455" .
+
+part:ASV_deg_tag a sbol:Component ;
+    rdfs:label "ASV deg tag" ;
+    dcterms:description "Degradation tag for bacteria: a variant of the E. coli ssrA tag that ends in ASV instead of LAA. At the C-terminus of a protein such as GFP it makes the cell's proteases destroy it, so the signal follows changes in expression. In E. coli it acts more slowly than the LAA, LVA and AAV endings." ;
+    dcterms:references pubmed:11059491,
+        pubmed:9603842 ;
+    dcterms:title "ASV deg tag" ;
+    sbol:displayId "ASV_deg_tag" ;
+    sbol:hasFeature part:ASV_deg_tag_feature_0,
+        part:ASV_deg_tag_feature_1,
+        part:ASV_deg_tag_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ASV_deg_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF286459> ;
+    skos:altLabel "ASV degradation tag",
+        "ssrA ASV",
+        "ssrA(ASV) tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:ASV_deg_tag_claim_gfp_half_life ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "ASV_deg_tag" ;
+    cat:sourceAccession "GenBank:AF286459" .
 
 part:Ac5_promoter a sbol:Component ;
     rdfs:label "Ac5 promoter" ;
@@ -1974,6 +2023,55 @@ part:ChR2 a sbol:Component ;
     cat:slug "ChR2" ;
     cat:sourceAccession "UniProt:Q8RUT8" .
 
+part:Che9c_gp60 a sbol:Component ;
+    rdfs:label "gp60 (Che9c)" ;
+    dcterms:description "Exonuclease of a mycobacteriophage, the counterpart of E. coli RecE. Together with gp61 it lets mycobacteria recombine linear double-stranded DNA into their genome. High expression is toxic to Mycobacterium smegmatis." ;
+    dcterms:references pubmed:17179933,
+        pubmed:18923412 ;
+    dcterms:title "gp60 (Che9c)" ;
+    sbol:displayId "Che9c_gp60" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Che9c_gp60_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAN12618.1> ;
+    skos:altLabel "Che9c 60",
+        "Che9c gp60",
+        "RecE-like exonuclease (Che9c)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Che9c_gp60_claim_recombineering,
+        part:Che9c_gp60_claim_toxicity ;
+    cat:host "bacteria" ;
+    cat:slug "Che9c_gp60" ;
+    cat:sourceAccession "NCBI:AAN12618.1" .
+
+part:Che9c_gp61 a sbol:Component ;
+    rdfs:label "gp61 (Che9c)" ;
+    dcterms:description "DNA-annealing protein of a mycobacteriophage, the counterpart of E. coli RecT. On its own it lets short single-stranded DNA oligos write point mutations into the genome of mycobacteria. For double-stranded DNA it is used together with gp60." ;
+    dcterms:references pubmed:17179933,
+        pubmed:18221264,
+        pubmed:18923412 ;
+    dcterms:title "gp61 (Che9c)" ;
+    sbol:displayId "Che9c_gp61" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Che9c_gp61_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAN12619.1> ;
+    skos:altLabel "Che9c 61",
+        "Che9c gp61",
+        "RecT-like recombinase (Che9c)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Che9c_gp61_claim_recombineering,
+        part:Che9c_gp61_claim_ssdna ;
+    cat:host "bacteria" ;
+    cat:slug "Che9c_gp61" ;
+    cat:sourceAccession "NCBI:AAN12619.1" .
+
 part:CloDF13_ori a sbol:Component ;
     rdfs:label "CloDF13 ori" ;
     dcterms:description "Origin of replication for E. coli, used in the pCDF and CDFDuet vectors. It is compatible with ColE1-type and p15A origins, so a plasmid with it can share a cell with those, for example to co-express several proteins." ;
@@ -2774,6 +2872,38 @@ part:FLP a sbol:Component ;
     cat:host "any" ;
     cat:slug "FLP" ;
     cat:sourceAccession "UniProt:P03870" .
+
+part:FLPe a sbol:Component ;
+    rdfs:label "FLPe" ;
+    dcterms:description "Improved form of the yeast FLP recombinase, which recombines FRT sites to cut out, flip or insert DNA. It was selected to tolerate higher temperatures than FLP and works in E. coli and mammalian cells. FLPo is the same enzyme from a gene recoded for mouse cells." ;
+    dcterms:references pubmed:17225864,
+        pubmed:9661200 ;
+    dcterms:title "FLPe" ;
+    sbol:displayId "FLPe" ;
+    sbol:hasFeature part:FLPe_feature_0,
+        part:FLPe_feature_1,
+        part:FLPe_feature_2,
+        part:FLPe_feature_3,
+        part:FLPe_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:FLPe_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/ABW35356.1> ;
+    skos:altLabel "FLPo",
+        "FlpO",
+        "Flpe",
+        "Flpo",
+        "enhanced FLP recombinase",
+        "thermostable FLP" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:FLPe_claim_flpo_efficiency,
+        part:FLPe_claim_improved_activity ;
+    cat:host "any" ;
+    cat:slug "FLPe" ;
+    cat:sourceAccession "NCBI:ABW35356.1" .
 
 part:FLuc a sbol:Component ;
     rdfs:label "FLuc" ;
@@ -4247,6 +4377,53 @@ part:LEU2_promoter a sbol:Component ;
     cat:host "s_cerevisiae" ;
     cat:slug "LEU2_promoter" .
 
+part:LVA_deg_tag a sbol:Component ;
+    rdfs:label "LVA deg tag" ;
+    dcterms:description "Degradation tag for bacteria: a variant of the E. coli ssrA tag that ends in LVA instead of LAA. At the C-terminus of a protein such as GFP it makes the cell's proteases destroy it, so the signal follows changes in expression. In E. coli it works about as fast as the natural LAA ending." ;
+    dcterms:references pubmed:11059491,
+        pubmed:9603842 ;
+    dcterms:title "LVA deg tag" ;
+    sbol:displayId "LVA_deg_tag" ;
+    sbol:hasFeature part:LVA_deg_tag_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:LVA_deg_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF286461> ;
+    skos:altLabel "LVA degradation tag",
+        "ssrA LVA",
+        "ssrA(LVA) tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:LVA_deg_tag_claim_gfp_half_life ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "LVA_deg_tag" ;
+    cat:sourceAccession "GenBank:AF286461" .
+
+part:LYS2 a sbol:Component ;
+    rdfs:label "LYS2" ;
+    dcterms:description "Yeast enzyme of lysine synthesis, used as a selectable marker: a plasmid with LYS2 lets lys2 mutant yeast grow without lysine. It can also be selected against, because lys2 mutants grow with alpha-aminoadipate as nitrogen source and normal yeast does not." ;
+    dcterms:references pubmed:14989082,
+        pubmed:17248969 ;
+    dcterms:title "LYS2" ;
+    sbol:displayId "LYS2" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:LYS2_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P07702> ;
+    skos:altLabel "Lys2",
+        "alpha-aminoadipate reductase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:LYS2_claim_counter_selection ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "LYS2" ;
+    cat:sourceAccession "UniProt:P07702" .
+
 part:LbCas12a a sbol:Component ;
     rdfs:label "LbCas12a" ;
     dcterms:description "Genome-editing nuclease shown to work in human cells, from a Lachnospiraceae bacterium. Like AsCas12a, it needs only a short crRNA, looks for a T-rich PAM and leaves a staggered cut." ;
@@ -4720,6 +4897,28 @@ part:MESV_psi a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "MESV_psi" .
+
+part:MET17 a sbol:Component ;
+    rdfs:label "MET17" ;
+    dcterms:description "Yeast enzyme of methionine synthesis, better known on plasmids as MET15 or MET25. It is a selectable marker: a plasmid that carries it lets met15 mutant yeast grow without methionine." ;
+    dcterms:references pubmed:9483801 ;
+    dcterms:title "MET17" ;
+    sbol:displayId "MET17" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MET17_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P06106> ;
+    skos:altLabel "MET15",
+        "MET25",
+        "Met15",
+        "O-acetylhomoserine sulfhydrylase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "MET17" ;
+    cat:sourceAccession "UniProt:P06106" .
 
 part:MET17_promoter a sbol:Component ;
     rdfs:label "MET17 promoter" ;
@@ -5802,6 +6001,29 @@ part:Pcat_BioBrick a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "Pcat_BioBrick" ;
     cat:sourceAccession "GenBank:EU496094" .
+
+part:Phelp a sbol:Component ;
+    rdfs:label "Phelp" ;
+    dcterms:description "Strong, always-on promoter built for Listeria monocytogenes. It combines a consensus promoter of Lactococcus with the untranslated leader of the Listeria hlyA gene. In pIMC and pIMAY it drives chloramphenicol resistance." ;
+    dcterms:references pubmed:17351089,
+        pubmed:18554399,
+        pubmed:22434850 ;
+    dcterms:title "Phelp" ;
+    sbol:displayId "Phelp" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Phelp_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AM940001> ;
+    skos:altLabel "Phelp promoter",
+        "pHelp" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Phelp_claim_design ;
+    cat:host "bacteria" ;
+    cat:slug "Phelp" ;
+    cat:sourceAccession "GenBank:AM940001" .
 
 part:Pkan a sbol:Component ;
     rdfs:label "Pkan" ;
@@ -8282,6 +8504,30 @@ part:UnaG a sbol:Component ;
     cat:slug "UnaG" ;
     cat:sourceAccession "UniProt:A0A060N2E9" .
 
+part:VP16_AD a sbol:Component ;
+    rdfs:label "VP16 activation domain" ;
+    dcterms:description "Strong transcription activation domain of a herpes simplex virus protein. Fused to a DNA-binding domain such as that of GAL4, it switches on genes in mammalian cells, whether the binding site is close or far away. VP64 is four copies of a short piece of it." ;
+    dcterms:references pubmed:2843425,
+        pubmed:3047590 ;
+    dcterms:title "VP16 activation domain" ;
+    sbol:displayId "VP16_AD" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:VP16_AD_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P06492> ;
+    skos:altLabel "VP16",
+        "VP16 AD",
+        "VP16 transactivation domain" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:VP16_AD_claim_activation,
+        part:VP16_AD_claim_gal4_vp16 ;
+    cat:host "mammalian" ;
+    cat:slug "VP16_AD" ;
+    cat:sourceAccession "UniProt:P06492" .
+
 part:VP64 a sbol:Component ;
     rdfs:label "VP64" ;
     dcterms:description "Transcription activator made of four copies of a short activating piece of the herpes simplex virus protein VP16. Fused to dCas9, a TALE or a zinc finger protein, it switches on the gene they target. It is also one of the three pieces of the VPR activator." ;
@@ -9842,6 +10088,27 @@ part:gene_7_terminator a sbol:Component ;
     cat:host "plants" ;
     cat:slug "gene_7_terminator" ;
     cat:sourceAccession "GenBank:X00493" .
+
+part:glpT_promoter a sbol:Component ;
+    rdfs:label "glpT promoter" ;
+    dcterms:description "E. coli promoter of the glycerol 3-phosphate transporter gene. In Golden Gate entry vectors such as the yeast toolkit it drives the GFP that is dropped out: colonies that stay green did not take up the insert." ;
+    dcterms:references pubmed:25871405,
+        pubmed:9179845 ;
+    dcterms:title "glpT promoter" ;
+    sbol:displayId "glpT_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:glpT_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U00096> ;
+    skos:altLabel "PglpT",
+        "glpTQ promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "e_coli" ;
+    cat:slug "glpT_promoter" ;
+    cat:sourceAccession "GenBank:U00096" .
 
 part:gp41_peptide a sbol:Component ;
     rdfs:label "gp41 peptide" ;
@@ -13112,6 +13379,35 @@ part:repA_R6K rdfs:label "repA_R6K" ;
     skos:historyNote "Misnamed: its 351 aa match only a protein of a Clostridium botulinum draft genome (protein EDT79951.1), not the R6K pi replication protein." ;
     cat:retired "2026-11-30"^^xsd:date .
 
+part:repA_pWV01ts a sbol:Component ;
+    rdfs:label "repA (pWV01ts)" ;
+    dcterms:description "Temperature-sensitive replication protein of the pWV01 plasmid family, found in pG+host and pIMAY vectors. Bacteria keep the plasmid at 28 °C; above 35 °C it stops replicating and is lost unless it has integrated into the chromosome." ;
+    dcterms:references pubmed:1324906,
+        pubmed:22434850 ;
+    dcterms:title "repA (pWV01ts)" ;
+    sbol:displayId "repA_pWV01ts" ;
+    sbol:hasFeature part:repA_pWV01ts_feature_0,
+        part:repA_pWV01ts_feature_1,
+        part:repA_pWV01ts_feature_2,
+        part:repA_pWV01ts_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:repA_pWV01ts_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AAC16051.1> ;
+    skos:altLabel "RepA(ts)",
+        "RepAts",
+        "pG+host RepA",
+        "pWV01ts RepA" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:repA_pWV01ts_claim_permissive_temperature,
+        part:repA_pWV01ts_claim_restrictive_temperature ;
+    cat:host "bacteria" ;
+    cat:slug "repA_pWV01ts" ;
+    cat:sourceAccession "NCBI:AAC16051.1" .
+
 part:repE a sbol:Component ;
     rdfs:label "repE" ;
     dcterms:description "Protein that starts replication of the F plasmid and of the mini-F vectors derived from it, by binding short repeats in the F origin (ori2). When two copies of it pair up, they switch off its own gene instead." ;
@@ -13530,6 +13826,30 @@ part:sacB_promoter a sbol:Component ;
     cat:slug "sacB_promoter" ;
     cat:sourceAccession "NCBI:X02730" .
 
+part:secY_antisense a sbol:Component ;
+    rdfs:label "secY antisense (S. aureus)" ;
+    dcterms:description "Counter-selection element for Staphylococcus aureus: an antisense copy of the start of the essential gene secY. When anhydrotetracycline switches it on, cells that still hold the plasmid stop growing, so those that lost it can be picked." ;
+    dcterms:references pubmed:16051359,
+        pubmed:22434850,
+        pubmed:23378573 ;
+    dcterms:title "secY antisense (S. aureus)" ;
+    sbol:displayId "secY_antisense" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:secY_antisense_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JQ621981> ;
+    skos:altLabel "a-secY",
+        "anti-secY",
+        "antisense secY" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:secY_antisense_claim_counter_selection ;
+    cat:host "bacteria" ;
+    cat:slug "secY_antisense" ;
+    cat:sourceAccession "GenBank:JQ621981" .
+
 part:sfGFP a sbol:Component ;
     rdfs:label "sfGFP" ;
     dcterms:description "Superfolder GFP, a green fluorescent protein that folds well even when fused to a protein that folds badly. It therefore reports how much fusion is made, not whether your protein folded. For a monomeric version, use msfGFP." ;
@@ -13734,6 +14054,31 @@ part:tL3 a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "tL3" ;
     cat:sourceAccession "GenBank:J02459" .
+
+part:tRNA-Tyr_SUP4 a sbol:Component ;
+    rdfs:label "tRNA-Tyr (S. cerevisiae)" ;
+    dcterms:description "Yeast tyrosine tRNA gene. Placed in front of a guide RNA it serves as the promoter, because RNA polymerase III recognises signals inside the tRNA itself. The yeast CRISPR plasmid pCAS uses it this way." ;
+    dcterms:references pubmed:25139909,
+        pubmed:341157 ;
+    dcterms:title "tRNA-Tyr (S. cerevisiae)" ;
+    sbol:displayId "tRNA-Tyr_SUP4" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tRNA-Tyr_SUP4_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/NC_001142> ;
+    skos:altLabel "SUP4",
+        "tRNA-Tyr promoter",
+        "tRNATyr promoter",
+        "tY(GUA)J2" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:tRNA-Tyr_SUP4_claim_guide_promoter,
+        part:tRNA-Tyr_SUP4_claim_strain_dependence ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "tRNA-Tyr_SUP4" ;
+    cat:sourceAccession "GenBank:NC_001142" .
 
 part:tTA a sbol:Component ;
     rdfs:label "tTA" ;
@@ -14567,6 +14912,39 @@ part:2micron_ori_claim_copy_number_measured_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
+part:2micron_ori_pRS420_claim_copy_number a cat:FunctionalClaim ;
+    rdfs:label "The pRS420 series of 2 micron vectors has about 20 copies per cell." ;
+    dcterms:references pubmed:1544568 ;
+    prov:wasDerivedFrom pubmed:1544568 ;
+    prov:wasGeneratedBy part:2micron_ori_pRS420_claim_copy_number_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "copy_number" ;
+    cat:claimValue "{\"copies\": \"20\", \"host\": \"S. cerevisiae\", \"plasmid\": \"pRS420 series\", \"unit\": \"per cell\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "The pRS420 plasmids have a copy number of about 20 per cell, equivalent to that of YEp24." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:2micron_ori_pRS420_claim_copy_number_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:2micron_ori_pRS420_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "inverted repeat IR1" ;
+    sbol:displayId "2micron_ori_pRS420_feature_0" ;
+    sbol:hasLocation part:2micron_ori_pRS420_feature_0_range ;
+    sbol:role so:0000294 .
+
+part:2micron_ori_pRS420_feature_0_range a sbol:Range ;
+    sbol:end 600 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:2micron_ori_pRS420_sequence ;
+    sbol:start 2 .
+
 part:2micron_ori_sequence a sbol:Sequence ;
     sbol:displayId "2micron_ori_sequence" ;
     sbol:elements "ATTGCGAATACCGCTTCCACAAACATTGCTCAAAAGTATCTCTTTGCTATATATCTCTGTGCTATATCCCTATATAACCTACCCATCCACCTTTCGCTCCTTGAACTTGCATCTAAACTCGACCTCTACATTTTTTATGTTTATCTCTAGTATTACTCTTTAGACAAAAAAATTGTAGTAAGAACTATTCATAGAGTGAATCGAAAACAATACGAAAATGTAAACATTTCCTATACGTAGTATATAGAGACAAAATAGAAGAAACCGTTCATAATTTTCTGACCAATGAAGAATCATCAACGCTATCACTTTCTGTTCACAAAGTATGCGCAATCCACATCGGTATAGAATATAATCGGGGATGCCTTTATCTTGAAAAAATGCACCCGCAGCTTCGCTAGTAATCAGTAAACGCGGGAAGTGGAGTCAGGCTTTTTTTATGGAAGAGAAAATAGACACCAAAGTAGCCTTCTTCTAACCTTAACGGACCTACAGTGCAAAAAGTTATCAAGAGACTGCATTATAGAGCGCACAAAGGAGAAAAAAAGTAATCTAAGATGCTTTGTTAGAAAAATAGCGCTCTCGGGATGCATTTTTGTAGAACAAAAAAGAAGTATAGATTCTTTGTTGGTAAAATAGCGCTCTCGCGTTGCATTTCTGTTCTGTAAAAATGCAGCTCAGATTCTTTGTTTGAAAAATTAGCGCTCTCGCGTTGCATTTTTGTTTTACAAAAATGAAGCACAGATTCTTCGTTGGTAAAATAGCGCTTTCGCGTTGCATTTCTGTTCTGTAAAAATGCAGCTCAGATTCTTTGTTTGAAAAATTAGCGCTCTCGCGTTGCATTTTTGTTCTACAAAATGAAGCACAGATGCTTCGTT" ;
@@ -15263,6 +15641,63 @@ part:ARS1_sequence a sbol:Sequence ;
     sbol:elements "TTGATGAGGCAACGCTAATTATCAACATATAGATTGTTATCTATCTGCATGAACACGAAATCTTTACTTGACGACTTGAGGCTGATGGTGTTTATGCAAAGAAACCACTGTGTTTAATATGTGTCACTGTTTGATATTACTGTCAGCGTAGAAGATAATAGTAAAAGCGGTTAATAAGTGTATTTGAGATAAGTGTGATAAAGTTTTTACAGCGAAAAGACGATAAATACAAGAAAATGATTACGAGGATACGGAGAGAGGTATGTACATGTGTATTTATATACTAAGCTGCCGGCGGTTGTTTGCAAGACCGAGAAAAGGCTAGCAAGAATCGGGTCATTGTAGCGTATGCGCCTGTGAACATTCTCTTCAACAAGTTTGATTCCATTGCGGTGAAATGGTAAAAGTCAACCCCCTGCGATGTATATTTTCCTGTACAATCAATCAAAAAGCCAAATGATTTAGCATTATCTTTACATCTTGTTATTTTACAGATTTTATGTTTAGATCTTTTATGCTTGCTTTTCAAAAGGCCTGCAGGCAAGTGCACAAACAATACTTAAATAAATACTACTCAGTAATAACCTATTTCTTAGCATTTTTGACGAAATTTGCTATTTTGTTAGAGTCTTTTACACCATTTGTCTCCACACCTCCGCTTACATCAACACCAATAACGCCATTTAATCTAAGCGCATCACCAACATTTTCTGGCGTCAGTCCACCAGCTAACATAAAATGTAAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:ASV_deg_tag_claim_gfp_half_life a cat:FunctionalClaim ;
+    rdfs:label "GFP carrying the ASV tag had a half-life of about 110 min in E. coli." ;
+    dcterms:references pubmed:9603842 ;
+    prov:wasDerivedFrom pubmed:9603842 ;
+    prov:wasGeneratedBy part:ASV_deg_tag_claim_gfp_half_life_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"half_life\": \"about 110 min\", \"host\": \"E. coli\", \"protein\": \"GFPmut3*\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Gfp(AAV) and Gfp(ASV) appear to have half-lives of approximately 60 and 110 min, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" .
+
+part:ASV_deg_tag_claim_gfp_half_life_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:ASV_deg_tag_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "L9A" ;
+    sbol:displayId "ASV_deg_tag_feature_0" ;
+    sbol:hasLocation part:ASV_deg_tag_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:ASV_deg_tag_feature_0_range a sbol:Range ;
+    sbol:end 9 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ASV_deg_tag_sequence ;
+    sbol:start 9 .
+
+part:ASV_deg_tag_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "A10S" ;
+    sbol:displayId "ASV_deg_tag_feature_1" ;
+    sbol:hasLocation part:ASV_deg_tag_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:ASV_deg_tag_feature_1_range a sbol:Range ;
+    sbol:end 10 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ASV_deg_tag_sequence ;
+    sbol:start 10 .
+
+part:ASV_deg_tag_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "A11V" ;
+    sbol:displayId "ASV_deg_tag_feature_2" ;
+    sbol:hasLocation part:ASV_deg_tag_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:ASV_deg_tag_feature_2_range a sbol:Range ;
+    sbol:end 11 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ASV_deg_tag_sequence ;
+    sbol:start 11 .
 
 part:Ac5_promoter_claim_constitutive_gene__v2 a cat:FunctionalClaim ;
     rdfs:label "In Drosophila S2 cells the distal actin 5C promoter extends to 522 bp upstream of the transcription start, with two remote activating regions about 2 kb upstream." ;
@@ -17731,6 +18166,102 @@ part:ChR2_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Che9c_gp60_claim_recombineering a cat:FunctionalClaim ;
+    rdfs:label "Expressing Che9c gp60 and gp61 raises recombination and allows allelic exchange in M. smegmatis and M. tuberculosis." ;
+    dcterms:references pubmed:17179933 ;
+    prov:wasDerivedFrom pubmed:17179933 ;
+    prov:wasGeneratedBy part:Che9c_gp60_claim_recombineering_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"hosts\": [\"M. smegmatis\", \"M. tuberculosis\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "expression of these proteins substantially elevates recombination facilitating allelic exchange in both M. smegmatis and M. tuberculosis" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Che9c_gp60_claim_recombineering_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Che9c_gp60_claim_toxicity a cat:FunctionalClaim ;
+    rdfs:label "High expression of gp60 and gp61 is toxic to M. smegmatis; the toxicity appears to come largely from the gp60 exonuclease." ;
+    dcterms:references pubmed:18923412 ;
+    prov:wasDerivedFrom pubmed:18923412 ;
+    prov:wasGeneratedBy part:Che9c_gp60_claim_toxicity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"M. smegmatis\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "High expression levels of these proteins are toxic to M. smegmatis, and plasmids in which the constitutive Mycobacterium bovis BCG hsp60 promoter is linked to Che9c 60 and 61 do not transform mycobacteria. This toxicity appears to derive largely from the Che9c gp60 exonuclease since plasmids expressing only gp61 constitutively are tolerated, although they grow slowly." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "main text" ;
+    cat:usefulness "high" .
+
+part:Che9c_gp60_claim_toxicity_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Che9c_gp60_sequence a sbol:Sequence ;
+    sbol:displayId "Che9c_gp60_sequence" ;
+    sbol:elements "MSVPTQDGMHRFVDEDVYHADRGSLSVSGAKLLLPPSCPAKFRWEMDNTRKPKKVWDFGHVAHKLVLGKGAEFEILDPEVHGLKADGTPSEKPTATGMWRKAEAEARKQGKVPIHVDLFTKAYDMAEKVRQHPTAGPIFANPDGEAEVALYYTDPETGVRLRGRIDWLTDDIDDYKTSMTANPAELKTKFYKLGYFMQAAWYIDLLVALGLAENPRFRFITQEKEPPYVVTPIQYDDEAIEEGRRRNRQAIRLYADCMESGKWPDYSDDVVTISLPSWGLPRPQTVGDVVTDSYIYDTDPLEEADPIEGDYIYG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Che9c_gp61_claim_recombineering a cat:FunctionalClaim ;
+    rdfs:label "Expressing Che9c gp60 and gp61 raises recombination and allows allelic exchange in M. smegmatis and M. tuberculosis." ;
+    dcterms:references pubmed:17179933 ;
+    prov:wasDerivedFrom pubmed:17179933 ;
+    prov:wasGeneratedBy part:Che9c_gp61_claim_recombineering_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"hosts\": [\"M. smegmatis\", \"M. tuberculosis\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "expression of these proteins substantially elevates recombination facilitating allelic exchange in both M. smegmatis and M. tuberculosis" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Che9c_gp61_claim_recombineering_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Che9c_gp61_claim_ssdna a cat:FunctionalClaim ;
+    rdfs:label "gp61-mediated recombination of single-stranded DNA introduces point mutations into mycobacterial genomes without direct selection." ;
+    dcterms:references pubmed:18221264 ;
+    prov:wasDerivedFrom pubmed:18221264 ;
+    prov:wasGeneratedBy part:Che9c_gp61_claim_ssdna_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"mycobacteria\", \"substrate\": \"single-stranded DNA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Phage Che9c gp61-mediated recombination is sufficiently efficient that single base changes can be introduced without requirement for direct selection, with isogenic mutant strains identified simply by PCR." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Che9c_gp61_claim_ssdna_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Che9c_gp61_sequence a sbol:Sequence ;
+    sbol:displayId "Che9c_gp61_sequence" ;
+    sbol:elements "MAENAVTKQDSPKAPETISQVLQVLVPQLARAVPKGMDPDRIARIVQTEIRKSRNAKAAGIAKQSLDDCTQESFAGALLTSAALGLEPGVNGECYLVPYRDTRRGVVECQLIIGYQGIVKLFWQHPRASRIDAQWVGANDEFHYTMGLNPTLKHVKAKGDRGNPVYFYAIVEVTGAEPLWDVFTADEIRELRRGKVGSSGDIKDPQRWMERKTALKQVLKLAPKTTRLDAAIRADDRPGTDLSQSQALALPSTVKPTADYIDGEIAEPHEVDTPPKSSRAQRAQRATAPAPDVQMANPDQLKRLGEIQKAEKYNDADWFKFLADSAGVKATRAADLTFDEAKAVIDMFDGPNA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ChnR_claim_regulation__v2 a cat:FunctionalClaim ;
     rdfs:label "AraC/XylS-type activator of chnB expression; in E. coli, cyclohexanone raised the activity of a chnB::lacZ fusion 22-fold" ;
     dcterms:references pubmed:10543838 ;
@@ -19756,6 +20287,108 @@ part:FLP_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:FLP_sequence ;
     sbol:start 343 .
+
+part:FLPe_claim_flpo_efficiency a cat:FunctionalClaim ;
+    rdfs:label "The mouse codon-optimized gene FLPo recombines about as efficiently as Cre in mouse ES cells." ;
+    dcterms:references pubmed:17225864 ;
+    prov:wasDerivedFrom pubmed:17225864 ;
+    prov:wasGeneratedBy part:FLPe_claim_flpo_efficiency_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"comparison\": \"Cre\", \"gene\": \"FLPo\", \"host\": \"mouse ES cells\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "These results indicate that Cre, FLPo and ΦC31o, all achieve similar recombination efficiency in ES cells." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" .
+
+part:FLPe_claim_flpo_efficiency_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FLPe_claim_improved_activity a cat:FunctionalClaim ;
+    rdfs:label "FLPe has improved properties in E. coli, in vitro, and in human 293 and mouse ES cells." ;
+    dcterms:references pubmed:9661200 ;
+    prov:wasDerivedFrom pubmed:9661200 ;
+    prov:wasGeneratedBy part:FLPe_claim_improved_activity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"hosts\": [\"E. coli\", \"human 293 cells\", \"mouse ES cells\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "An eighth generation clone (termed FLPe) showed improved properties in E. coli, in vitro, in human 293- and mouse ES-cells." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:FLPe_claim_improved_activity_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:FLPe_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "P2S" ;
+    sbol:displayId "FLPe_feature_0" ;
+    sbol:hasLocation part:FLPe_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:FLPe_feature_0_range a sbol:Range ;
+    sbol:end 2 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FLPe_sequence ;
+    sbol:start 2 .
+
+part:FLPe_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "G5D" ;
+    sbol:displayId "FLPe_feature_1" ;
+    sbol:hasLocation part:FLPe_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:FLPe_feature_1_range a sbol:Range ;
+    sbol:end 5 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FLPe_sequence ;
+    sbol:start 5 .
+
+part:FLPe_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "L33S" ;
+    sbol:displayId "FLPe_feature_2" ;
+    sbol:hasLocation part:FLPe_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:FLPe_feature_2_range a sbol:Range ;
+    sbol:end 33 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FLPe_sequence ;
+    sbol:start 33 .
+
+part:FLPe_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Y108N" ;
+    sbol:displayId "FLPe_feature_3" ;
+    sbol:hasLocation part:FLPe_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:FLPe_feature_3_range a sbol:Range ;
+    sbol:end 108 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FLPe_sequence ;
+    sbol:start 108 .
+
+part:FLPe_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "S294P" ;
+    sbol:displayId "FLPe_feature_4" ;
+    sbol:hasLocation part:FLPe_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:FLPe_feature_4_range a sbol:Range ;
+    sbol:end 294 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FLPe_sequence ;
+    sbol:start 294 .
 
 part:FLuc_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Motif: Microbody targeting signal" ;
@@ -25483,6 +26116,66 @@ part:LPETG_tag_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:LVA_deg_tag_claim_gfp_half_life a cat:FunctionalClaim ;
+    rdfs:label "GFP carrying the LVA tag had a half-life of about 40 min in E. coli." ;
+    dcterms:references pubmed:9603842 ;
+    prov:wasDerivedFrom pubmed:9603842 ;
+    prov:wasGeneratedBy part:LVA_deg_tag_claim_gfp_half_life_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"half_life\": \"about 40 min\", \"host\": \"E. coli\", \"protein\": \"GFPmut3*\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "in vivo half-lives of mature Gfp(LAA) and mature Gfp(LVA) of approximately 40 min" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" .
+
+part:LVA_deg_tag_claim_gfp_half_life_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:LVA_deg_tag_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "A10V" ;
+    sbol:displayId "LVA_deg_tag_feature_0" ;
+    sbol:hasLocation part:LVA_deg_tag_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:LVA_deg_tag_feature_0_range a sbol:Range ;
+    sbol:end 10 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:LVA_deg_tag_sequence ;
+    sbol:start 10 .
+
+part:LYS2_claim_counter_selection a cat:FunctionalClaim ;
+    rdfs:label "lys2 mutants are selected on medium with alpha-aminoadipate as nitrogen source." ;
+    dcterms:references pubmed:17248969 ;
+    prov:wasDerivedFrom pubmed:17248969 ;
+    prov:wasGeneratedBy part:LYS2_claim_counter_selection_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"medium\": \"alpha-aminoadipate as nitrogen source, with lysine\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Lys2 mutants were conveniently selected on media containing alpha-aminoadipate as a nitrogen source, lysine, and other supplements to furnish other possible auxotrophic requirements." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:LYS2_claim_counter_selection_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:LYS2_sequence a sbol:Sequence ;
+    sbol:displayId "LYS2_sequence" ;
+    sbol:elements "MTNEKVWIEKLDNPTLSVLPHDFLRPQQEPYTKQATYSLQLPQLDVPHDSFSNKYAVALSVWAALIYRVTGDDDIVLYIANNKILRFNIQPTWSFNELYSTINNELNKLNSIEANFSFDELAEKIQSCQDLERTPQLFRLAFLENQDFKLDEFKHHLVDFALNLDTSNNAHVLNLIYNSLLYSNERVTIVADQFTQYLTAALSDPSNCITKISLITASSKDSLPDPTKNLGWCDFVGCIHDIFQDNAEAFPERTCVVETPTLNSDKSRSFTYRDINRTSNIVAHYLIKTGIKRGDVVMIYSSRGVDLMVCVMGVLKAGATFSVIDPAYPPARQTIYLGVAKPRGLIVIRAAGQLDQLVEDYINDELEIVSRINSIAIQENGTIEGGKLDNGEDVLAPYDHYKDTRTGVVVGPDSNPTLSFTSGSEGIPKGVLGRHFSLAYYFNWMSKRFNLTENDKFTMLSGIAHDPIQRDMFTPLFLGAQLYVPTQDDIGTPGRLAEWMSKYGCTVTHLTPAMGQLLTAQATTPFPKLHHAFFVGDILTKRDCLRLQTLAENCRIVNMYGTTETQRAVSYFEVKSKNDDPNFLKKLKDVMPAGKGMLNVQLLVVNRNDRTQICGIGEIGEIYVRAGGLAEGYRGLPELNKEKFVNNWFVEKDHWNYLDKDNGEPWRQFWLGPRDRLYRTGDLGRYLPNGDCECCGRADDQVKIRGFRIELGEIDTHISQHPLVRENITLVRKNADNEPTLITFMVPRFDKPDDLSKFQSDVPKEVETDPIVKGLIGYHLLSKDIRTFLKKRLASYAMPSLIVVMDKLPLNPNGKVDKPKLQFPTPKQLNLVAENTVSETDDSQFTNVEREVRDLWLSILPTKPASVSPDDSFFDLGGHSILATKMIFTLKKKLQVDLPLGTIFKYPTIKAFAAEIDRIKSSGGSSQGEVVENVTANYAEDAKKLVETLPSSYPSREYFVEPNSAEGKTTINVFVTGVTGFLGSYILADLLGRSPKNYSFKVFAHVRAKDEEAAFARLQKAGITYGTWNEKFASNIKVVLGDLSKSQFGLSDEKWMDLANTVDIIIHNGALVHWVYPYAKLRDPNVISTINVMSLAAVGKPKFFDFVSSTSTLDTEYYFNLSDKLVSEGKPGILESDDLMNSASGLTGGYGQSKWAAEYIIRRAGERGLRGCIVRPGYVTGASANGSSNTDDFLLRFLKGSVQLGKIPDIENSVNMVPVDHVARVVVATSLNPPKENELAVAQVTGHPRILFKDYLYTLHDYGYDVEIESYSKWKKSLEASVIDRNEENALYPLLHMVLDNLPESTKAPELDDRNAVASLKKDTAWTGVDWSNGIGVTPEEVGIYIAFLNKVGFLPPPTHNDKLPLPSIELTQAQISLVASGAGARGSSAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:LbCas12a_sequence a sbol:Sequence ;
     sbol:displayId "LbCas12a_sequence" ;
     sbol:elements "MSKLEKFTNCYSLSKTLRFKAIPVGKTQENIDNKRLLVEDEKRAEDYKGVKKLLDRYYLSFINDVLHSIKLKNLNNYISLFRKKTRTEKENKELENLEINLRKEIAKAFKGNEGYKSLFKKDIIETILPEFLDDKDEIALVNSFNGFTTAFTGFFDNRENMFSEEAKSTSIAFRCINENLTRYISNMDIFEKVDAIFDKHEVQEIKEKILNSDYDVEDFFEGEFFNFVLTQEGIDVYNAIIGGFVTESGEKIKGLNEYINLYNQKTKQKLPKFKPLYKQVLSDRESLSFYGEGYTSDEEVLEVFRNTLNKNSEIFSSIKKLEKLFKNFDEYSSAGIFVKNGPAISTISKDIFGEWNVIRDKWNAEYDDIHLKKKAVVTEKYEDDRRKSFKKIGSFSLEQLQEYADADLSVVEKLKEIIIQKVDEIYKVYGSSEKLFDADFVLEKSLKKNDAVVAIMKDLLDSVKSFENYIKAFFGEGKETNRDESFYGDFVLAYDILLKVDHIYDAIRNYVTQKPYSKDKFKLYFQNPQFMGGWDKDKETDYRATILRYGSKYYLAIMDKKYAKCLQKIDKDDVNGNYEKINYKLLPGPNKMLPKVFFSKKWMAYYNPSEDIQKIYKNGTFKKGDMFNLNDCHKLIDFFKDSISRYPKWSNAYDFNFSETEKYKDIAGFYREVEEQGYKVSFESASKKEVDKLVEEGKLYMFQIYNKDFSDKSHGTPNLHTMYFKLLFDENNHGQIRLSGGAELFMRRASLKKEELVVHPANSPIANKNPDNPKKTTTLSYDVYKDKRFSEDQYELHIPIAINKCPKNIFKINTEVRVLLKHDDNPYVIGIDRGERNLLYIVVVDGKGNIVEQYSLNEIINNFNGIRIKTDYHSLLDKKEKERFEARQNWTSIENIKELKAGYISQVVHKICELVEKYDAVIALEDLNSGFKNSRVKVEKQVYQKFEKMLIDKLNYMVDKKSNPCATGGALKGYQITNKFESFKSMSTQNGFIFYIPAWLTSKIDPSTGFVNLLKTKYTSIADSKKFISSFDRIMYVPEEDLFEFALDYKNFSRTDADYIKKWKLYSYGNRIRIFRNPKKNNVFDWEEVCLTSAYKELFNKYGINYQQGDIRALLCEQSDKAFYSSFMALMSLMLQMRNSITGRTDVDFLISPVKNSDGIFYDSRNYEAQENAILPKNADANGAYNIARKVLWAIGQFKKAEDEKLDKVKIAISNKEWLEYAQTSVKH" ;
@@ -25907,6 +26600,12 @@ part:MET17_promoter_sequence a sbol:Sequence ;
     sbol:displayId "MET17_promoter_sequence" ;
     sbol:elements "CGGATGCAAGGGTTCGAATCCCTTAGCTCTCATTATTTTTTGCTTTTTCTCTTGAGGTCACATGATCGCAAAATGGCAAATGGCACGTGAAGCTGTCGATATTGGGGAACTGTGGTGGTTGGCAAATGACTAATTAAGTTAGTCAAGGCGCCATCCTCATGAAAACTGTGTAACATAATAACCGAAGTGTCGAAAAGGTGGCACCTTGTCCAATTGAACACGCTCGATGAAAAAAATAAGATATATATAAGGTTAAGTAAAGCGTCTGTTAGAAAGGAAGTTTTTCCTTTTTCTTGCTCTCTTGTCTTTTCATCTACTATTTCCTTCGTGTAATACAGGGTCGTCAGATACATAGATACAATTCTATTACCCCCATCCATAC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:MET17_sequence a sbol:Sequence ;
+    sbol:displayId "MET17_sequence" ;
+    sbol:elements "MPSHFDTVQLHAGQENPGDNAHRSRAVPIYATTSYVFENSKHGSQLFGLEVPGYVYSRFQNPTSNVLEERIAALEGGAAALAVSSGQAAQTLAIQGLAHTGDNIVSTSYLYGGTYNQFKISFKRFGIEARFVEGDNPEEFEKVFDERTKAVYLETIGNPKYNVPDFEKIVAIAHKHGIPVVVDNTFGAGGYFCQPIKYGADIVTHSATKWIGGHGTTIGGIIVDSGKFPWKDYPEKFPQFSQPAEGYHGTIYNEAYGNLAYIVHVRTELLRDLGPLMNPFASFLLLQGVETLSLRAERHGENALKLAKWLEQSPYVSWVSYPGLASHSHHENAKKYLSNGFGGVLSFGVKDLPNADKETDPFKLSGAQVVDNLKLASNLANVGDAKTLVIAPYFTTHKQLNDKEKLASGVTKDLIRVSVGIEFIDDIIADFQQSFETVFAGQKP" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:MS2_coat_protein_claim_rna_tethering a cat:FunctionalClaim ;
@@ -28004,6 +28703,33 @@ part:PchnB_interaction_ChnR_p_agent a sbol:Participation ;
 part:PchnB_interaction_ChnR_p_target a sbol:Participation ;
     sbol:participant part:PchnB_regulated_region ;
     sbol:role sbo:0000643 .
+
+part:Phelp_claim_design a cat:FunctionalClaim ;
+    rdfs:label "A consensus lactococcal promoter (PCP25) joined to the 5' UTR of the L. monocytogenes hlyA gene." ;
+    dcterms:references pubmed:18554399 ;
+    prov:wasDerivedFrom pubmed:18554399 ;
+    prov:wasGeneratedBy part:Phelp_claim_design_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"parts\": [\"PCP25\", \"hlyA 5' UTR\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Phelp is a chimeric construct containing an optimized consensus lactococcal promoter PCP25 [29] joined to the 5' UTR of the L. monocytogenes hlyA gene" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Methods" ;
+    cat:usefulness "high" .
+
+part:Phelp_claim_design_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:Phelp_sequence a sbol:Sequence ;
+    sbol:displayId "Phelp_sequence" ;
+    sbol:elements "ATCCCATTATGCTTTGGCAGTTTATTCTTGACATGTAGTGAGGGGGCTGGTATAATCACATACGGCCGATAAAGCAAGCATATAATATTGCGTTTCATCTTTAGAAGCGAATTTCGCCAATATTATAATTATCAAAGAGAGGGGTGGCAAACGGTATTTGGCATTATTAGGTTAAAAAATGTAGAAGGAGAGTGAAACCC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:PhlF_feature_0 a sbol:SequenceFeature ;
     dcterms:title "HTH tetR-type" ;
@@ -35240,6 +35966,54 @@ part:V5_tag_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:VP16_AD_claim_activation a cat:FunctionalClaim ;
+    rdfs:label "The acidic C-terminal 78 residues of VP16 contain one of two domains crucial for inducing the viral immediate early genes." ;
+    dcterms:references pubmed:2843425 ;
+    prov:wasDerivedFrom pubmed:2843425 ;
+    prov:wasGeneratedBy part:VP16_AD_claim_activation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"residues\": 78}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Our results provide tentative identification of two domains of VP16 that are crucial to its role in the induction of IE gene expression. One domain is located within the carboxy-terminal 78 amino acids of VP16 and is characterized by its acidity." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:VP16_AD_claim_activation_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:VP16_AD_claim_gal4_vp16 a cat:FunctionalClaim ;
+    rdfs:label "Fused to a GAL4 DNA-binding fragment, it activates transcription unusually efficiently in mammalian cells, close to the gene or far from it." ;
+    dcterms:references pubmed:3047590 ;
+    prov:wasDerivedFrom pubmed:3047590 ;
+    prov:wasGeneratedBy part:VP16_AD_claim_gal4_vp16_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"fusion\": \"GAL4-VP16\", \"host\": \"mammalian cells\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "We show that the hybrid protein (GAL4-VP16) activates transcription unusually efficiently in mammalian cells when bound close to, or at large distances from the gene." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:VP16_AD_claim_gal4_vp16_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:VP16_AD_sequence a sbol:Sequence ;
+    sbol:displayId "VP16_AD_sequence" ;
+    sbol:elements "APPTDVSLGDELHLDGEDVAMAHADALDDFDLDMLGDGDSPGPGFTPHDSAPYGALDMADFEFEQMFTDALGIDEYGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:VP64_sequence a sbol:Sequence ;
     sbol:displayId "VP64_sequence" ;
     sbol:elements "DALDDFDLDMLGSDALDDFDLDMLGSDALDDFDLDMLGSDALDDFDLDML" ;
@@ -38288,6 +39062,12 @@ part:gam_sequence a sbol:Sequence ;
 part:gene_7_terminator_sequence a sbol:Sequence ;
     sbol:displayId "gene_7_terminator_sequence" ;
     sbol:elements "GCTAGCTATATCATCAATTTATGTATTACACATAATATCGCACTCAGTCTTTCATCTACGGCAATGTACCAGCTGATATAATCAGTTATTGAAATATTTCTGAATTTAAACTTGCATCAATAAATTTATGTTTTTGCTTGGACTATAATACCTGACTTGTTATTTTATCAATAAATATTTAAACTATATTTCTTTCAAGAT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:glpT_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "glpT_promoter_sequence" ;
+    sbol:elements "GAAAGTGAAACGTGATTTCATGCGTCATTTTGAACATTTTGTAAATCTTATTTAATAATGTGTGCGGCAATTCACATTTAATTTATGAATGTTTTCTTAACATCGCGGCAACTCAAGAAACGGCAGGTTC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -43766,6 +44546,96 @@ part:repA101ts_feature_0_range a sbol:Range ;
     sbol:sequence part:repA101ts_sequence ;
     sbol:start 56 .
 
+part:repA_pWV01ts_claim_permissive_temperature a cat:FunctionalClaim ;
+    rdfs:label "pIMAY replicates below 30 °C." ;
+    dcterms:references pubmed:22434850 ;
+    prov:wasDerivedFrom pubmed:22434850 ;
+    prov:wasGeneratedBy part:repA_pWV01ts_claim_permissive_temperature_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"host\": \"staphylococci\", \"permissive_temperature\": \"below 30 \\u00b0C\", \"plasmid\": \"pIMAY\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Growth at a temperature permissive for pIMAY replication (below 30°C)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" .
+
+part:repA_pWV01ts_claim_permissive_temperature_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:repA_pWV01ts_claim_restrictive_temperature a cat:FunctionalClaim ;
+    rdfs:label "The mutant replicon is fully thermosensitive above 35 °C in Gram-negative and Gram-positive bacteria." ;
+    dcterms:references pubmed:1324906 ;
+    prov:wasDerivedFrom pubmed:1324906 ;
+    prov:wasGeneratedBy part:repA_pWV01ts_claim_restrictive_temperature_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"plasmid\": \"pVE6002\", \"restrictive_temperature\": \"above 35 \\u00b0C\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "The mutant pVE6002 is fully thermosensitive above 35 degrees C in both gram-negative and gram-positive bacteria." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:repA_pWV01ts_claim_restrictive_temperature_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:repA_pWV01ts_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "S54N" ;
+    sbol:displayId "repA_pWV01ts_feature_0" ;
+    sbol:hasLocation part:repA_pWV01ts_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:repA_pWV01ts_feature_0_range a sbol:Range ;
+    sbol:end 54 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:repA_pWV01ts_sequence ;
+    sbol:start 54 .
+
+part:repA_pWV01ts_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "D56N" ;
+    sbol:displayId "repA_pWV01ts_feature_1" ;
+    sbol:hasLocation part:repA_pWV01ts_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:repA_pWV01ts_feature_1_range a sbol:Range ;
+    sbol:end 56 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:repA_pWV01ts_sequence ;
+    sbol:start 56 .
+
+part:repA_pWV01ts_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "V57I" ;
+    sbol:displayId "repA_pWV01ts_feature_2" ;
+    sbol:hasLocation part:repA_pWV01ts_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:repA_pWV01ts_feature_2_range a sbol:Range ;
+    sbol:end 57 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:repA_pWV01ts_sequence ;
+    sbol:start 57 .
+
+part:repA_pWV01ts_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "R59Q" ;
+    sbol:displayId "repA_pWV01ts_feature_3" ;
+    sbol:hasLocation part:repA_pWV01ts_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:repA_pWV01ts_feature_3_range a sbol:Range ;
+    sbol:end 59 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:repA_pWV01ts_sequence ;
+    sbol:start 59 .
+
 part:repA_sequence a sbol:Sequence ;
     sbol:displayId "repA_sequence" ;
     sbol:elements "MAIKNTKARNFGFLLYPDSIPNDWKEKLESLGVSMAVSPLHDMDEKKDKDTWNSSDVIRNGKHYKKPHYHVIYIARNPVTIESVRNKIKRKLGNSSVAHVEILDYIKGSYEYLTHESKDAIAKNKHIYDKKDILNINDFDIDRYITLDESQKRELKNLLLDIVDDYNLVNTKDLMAFIRLRGAEFGILNTNDVKDIVSTNSSAFRLWFEGNYQCGYRASYAKVLDAETGEIK" ;
@@ -44398,6 +45268,34 @@ part:sacB_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:secY_antisense_claim_counter_selection a cat:FunctionalClaim ;
+    rdfs:label "Anhydrotetracycline induces the secY antisense RNA, which is not compatible with staphylococcal growth and so selects for loss of the plasmid." ;
+    dcterms:references pubmed:16051359 ;
+    prov:wasDerivedFrom pubmed:16051359 ;
+    prov:wasGeneratedBy part:secY_antisense_claim_counter_selection_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"S. aureus\", \"inducer\": \"anhydrotetracycline\", \"plasmid\": \"pKOR1\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:inducer "anhydrotetracycline" ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Anhydrotetracycline-mediated induction of pKOR1-encoded secY antisense transcripts via the Pxyl/tetO promoter, a condition that is not compatible with staphylococcal growth, selects for chromosomal excision and loss of plasmid." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:secY_antisense_claim_counter_selection_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:secY_antisense_sequence a sbol:Sequence ;
+    sbol:displayId "secY_antisense_sequence" ;
+    sbol:elements "AATATGATAATAGAAATACCATTACCAACACCGAACTGAGTGATTTGATCACCAAGCCATATTAAGAAAGCAGTTCCTGCTGTCAAAACTAGTGCTATTAATAAATAACTCATAATTGACTGATTGATAATCAGCGCACCTTTGAGATAATTATTAAATTGGAATGCCATACCTATAGATTGGATAAATGCTAAAGAAATTGCTAAATAACGAGTAACGTTATTTAACTTTCTTCTACCTACTTCACCTTGTTTTGCCCATTCTGAGAATTTAGGGACAATATCCATTTGTAATAATTGCATTACGATTGATGCAGTGATGTAGGGTACAATACCCATTGCAAAAATAGAAAATCGTTTCAAGGCTCCGCCACCAAAAGTATTTAATAACTCAGTGGCACCTTGAGAACCTTGGGGATTATCAAAAGCTGCAGGATTTACTCCTGGAGCTGGTATATAAGTCCCTATTTTAAAAATTACTAACATTGCTAGTGTGAAGAAAATCTTGTTACGAACCTCTTTTGTTCTAAAGAAGTTCACAAGGGTTTGAATCATTAGATCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:sfGFP_S2R_S72A_R80Q_feature_0 a sbol:SequenceFeature ;
     dcterms:title "S2R" ;
     sbol:displayId "sfGFP_S2R_S72A_R80Q_feature_0" ;
@@ -44587,6 +45485,54 @@ part:tL3_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:tL3_sequence ;
     sbol:start 82 .
+
+part:tRNA-Tyr_SUP4_claim_guide_promoter a cat:FunctionalClaim ;
+    rdfs:label "As the promoter of a ribozyme-guide RNA fusion, this tRNA gave efficient Cas9 editing at nearly every target tried in diploid S288C yeast." ;
+    dcterms:references pubmed:25139909 ;
+    prov:wasDerivedFrom pubmed:25139909 ;
+    prov:wasGeneratedBy part:tRNA-Tyr_SUP4_claim_guide_promoter_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"S. cerevisiae S288C (diploid)\", \"use\": \"RNA polymerase III promoter for sgRNA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "We also assessed target sequence bias by targeting 11 unlinked yeast genes in diploid S288C yeast cells using tRNATyr as the RNA polymerase III promoter (Supplementary file 2A). We found that targeting was highly efficient for every genomic target except LEU2" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" .
+
+part:tRNA-Tyr_SUP4_claim_guide_promoter_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:tRNA-Tyr_SUP4_claim_strain_dependence a cat:FunctionalClaim ;
+    rdfs:label "As a guide RNA promoter it was inefficient in the polyploid industrial strain ATCC4124." ;
+    dcterms:references pubmed:25139909 ;
+    prov:wasDerivedFrom pubmed:25139909 ;
+    prov:wasGeneratedBy part:tRNA-Tyr_SUP4_claim_strain_dependence_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"S. cerevisiae ATCC4124\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:sourceQuote "Notably, tRNATyr was inefficient at targeting in ATCC4124 though it was effective in S288C diploid" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" .
+
+part:tRNA-Tyr_SUP4_claim_strain_dependence_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:tRNA-Tyr_SUP4_sequence a sbol:Sequence ;
+    sbol:displayId "tRNA-Tyr_SUP4_sequence" ;
+    sbol:elements "CTCTCGGTAGCCAAGTTGGTTTAAGGCGCAAGACTGTAATTTATCACTACGAAATCTTGAGATCGGGCGTTCGACTCGCCCCCGGGAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:tTA_claim_fusion a cat:FunctionalClaim ;
     rdfs:label "Fusing the tet repressor with the VP16 activating domain gave a tetracycline-controlled transactivator that stimulates a tetO-CMV minimal promoter" ;
@@ -45409,6 +46355,12 @@ part:yeast_ubiquitin_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:2micron_ori_pRS420_sequence a sbol:Sequence ;
+    sbol:displayId "2micron_ori_pRS420_sequence" ;
+    sbol:elements "GTATGATCCAATATCAAAGGAAATGATAGCATTGAAGGATGAGACTAATCCAATTGAGGAGTGGCAGCATATAGAACAGCTAAAGGGTAGTGCTGAAGGAAGCATACGATACCCCGCATGGAATGGGATAATATCACAGGAGGTACTAGACTACCTTTCATCCTACATAAATAGACGCATATAAGTACGCATTTAAGCATAAACACGCACTATGCCGTTCTTCTCATGTATATATATATACAGGCAACACGCAGATATAGGTGCGACGTGAACAGTGAGCTGTATGTGCGCAGCTCGCGTTGCATTTTCGGAAGCGCTCGTTTTCGGAAACGCTTTGAAGTTCCTATTCCGAAGTTCCTATTCTCTAGAAAGTATAGGAACTTCAGAGCGCTTTTGAAAACCAAAAGCGCTCTGAAGACGCACTTTCAAAAAACCAAAAACGCACCGGACTGTAACGAGCTACTAAAATATTGCGAATACCGCTTCCACAAACATTGCTCAAAAGTATCTCTTTGCTATATATCTCTGTGCTATATCCCTATATAACCTACCCATCCACCTTTCGCTCCTTGAACTTGCATCTAAACTCGACCTCTACATTTTTTATGTTTATCTCTAGTATTACTCTTTAGACAAAAAAATTGTAGTAAGAACTATTCATAGAGTGAATCGAAAACAATACGAAAATGTAAACATTTCCTATACGTAGTATATAGAGACAAAATAGAAGAAACCGTTCATAATTTTCTGACCAATGAAGAATCATCAACGCTATCACTTTCTGTTCACAAAGTATGCGCAATCCACATCGGTATAGAATATAATCGGGGATGCCTTTATCTTGAAAAAATGCACCCGCAGCTTCGCTAGTAATCAGTAAACGCGGGAAGTGGAGTCAGGCTTTTTTTATGGAAGAGAAAATAGACACCAAAGTAGCCTTCTTCTAACCTTAACGGACCTACAGTGCAAAAAGTTATCAAGAGACTGCATTATAGAGCGCACAAAGGAGAAAAAAAGTAATCTAAGATGCTTTGTTAGAAAAATAGCGCTCTCGGGATGCATTTTTGTAGAACAAAAAAGAAGTATAGATTCTTTGTTGGTAAAATAGCGCTCTCGCGTTGCATTTCTGTTCTGTAAAAATGCAGCTCAGATTCTTTGTTTGAAAAATTAGCGCTCTCGCGTTGCATTTTTGTTTTACAAAAATGAAGCACAGATTCTTCGTTGGTAAAATAGCGCTTTCGCGTTGCATTTCTGTTCTGTAAAAATGCAGCTCAGATTCTTTGTTTGAAAAATTAGCGCTCTCGCGTTGCATTTTTGTTCTACAAAATGAAGCACAGATGCTTCGTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:AAV2_vector_ITR_119bp_sequence a sbol:Sequence ;
     sbol:displayId "AAV2_vector_ITR_119bp_sequence" ;
     sbol:elements "AGGAACCCCTAGTGATGGAGTTGGCCACTCCCTCTCTGCGCGCTCGCTCGCTCACTGAGGCCGGGCGACCAAAGGTCGCCCGACGCCCGGGCGGCCTCAGTGAGCGAGCGAGCGCGCAG" ;
@@ -45810,6 +46762,12 @@ part:Kozak_sequence_GCCGCC_sequence a sbol:Sequence ;
     sbol:displayId "Kozak_sequence_GCCGCC_sequence" ;
     sbol:elements "GCCGCCATGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:LVA_deg_tag_sequence a sbol:Sequence ;
+    sbol:displayId "LVA_deg_tag_sequence" ;
+    sbol:elements "AANDENYALVA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:LuxR_sequence a sbol:Sequence ;
@@ -46841,6 +47799,12 @@ part:trpC_promoter_pBARST_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ASV_deg_tag_sequence a sbol:Sequence ;
+    sbol:displayId "ASV_deg_tag_sequence" ;
+    sbol:elements "AANDENYAASV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Bxb1_integrase_sequence a sbol:Sequence ;
     sbol:displayId "Bxb1_integrase_sequence" ;
     sbol:elements "MRALVVIRLSRVTDATTSPERQLESCQQLCAQRGWDVVGVAEDLDVSGAVDPFDRKRRPNLARWLAFEEQPFDVIVAYRVDRLTRSIRHLQQLVHWAEDHKKLVVSATEAHFDTTTPFAAVVIALMGTVAQMELEAIKERNRSAAHFNIRAGKYRGSLPPWGYLPTRVDGEWRLVPDPVQRERILEVYHRVVDNHEPLHLVAHDLNRRGVLSPKDYFAQLQGREPQGREWSATALKRSMISEAMLGYATLNGKTVRDDDGAPLVRAEPILTREQLEALRAELVKTSRAKPAVSTPSLLLRVLFCAVCGEPAYKFAGGGRKHPRYRCRSMGFPKHCGNGTVAMAEWDAFCEEQVLDLLGDAERLEKVWVAGSDSAVELAEVNAELVDLTSLIGSPAYRAGSPQREALDARIAALAARQEELEGLEARPSGWEWRETGQRFGDWWREQDTAAKNTWLRSMNVRLTFDVRGGLTRTIDFGDLQEYEQHLRLGSVVERLHTGMS" ;
@@ -47272,6 +48236,12 @@ part:phi80_attP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:repA_pWV01ts_sequence a sbol:Sequence ;
+    sbol:displayId "repA_pWV01ts_sequence" ;
+    sbol:elements "MAIKNTKARNFGFLLYPDSIPNDWKEKLESLGVSMAVSPLHDMDEKKDKDTWNNSNIIQNGKHYKKPHYHVIYIARNPVTIESVRNKIKRKLGNSSVAHVEILDYIKGSYEYLTHESKDAIAKNKHIYDKKDILNINDFDIDRYITLDESQKRELKNLLLDIVDDYNLVNTKDLMAFIRLRGAEFGILNTNDVKDIVSTNSSAFRLWFEGNYQCGYRASYAKVLDAETGEIK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:sgRNA_scaffold_F_E_sequence a sbol:Sequence ;
     sbol:displayId "sgRNA_scaffold_F_E_sequence" ;
     sbol:elements "GTTTAAGAGCTATGCTGGAAACAGCATAGCAAGTTTAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC" ;
@@ -47306,6 +48276,12 @@ part:EF1a_lentiGuide_sequence a sbol:Sequence ;
     sbol:displayId "EF1a_lentiGuide_sequence" ;
     sbol:elements "GGCTCCGGTGCCCGTCAGTGGGCAGAGCGCACATCGCCCACAGTCCCCGAGAAGTTGGGGGGAGGGGTCGGCAATTGATCCGGTGCCTAGAGAAGGTGGCGCGGGGTAAACTGGGAAAGTGATGTCGTGTACTGGCTCCGCCTTTTTCCCGAGGGTGGGGGAGAACCGTATATAAGTGCAGTAGTCGCCGTGAACGTTCTTTTTCGCAACGGGTTTGCCGCCAGAACACAGGTAAGTGCCGTGTGTGGTTCCCGCGGGCCTGGCCTCTTTACGGGTTATGGCCCTTGCGTGCCTTGAATTACTTCCACCTGGCTGCAGTACGTGATTCTTGATCCCGAGCTTCGGGTTGGAAGTGGGTGGGAGAGTTCGAGGCCTTGCGCTTAAGGAGCCCCTTCGCCTCGTGCTTGAGTTGAGGCCTGGCCTGGGCGCTGGGGCCGCCGCGTGCGAATCTGGTGGCACCTTCGCGCCTGTCTCGCTGCTTTCGATAAGTCTCTAGCCATTTAAAATTTTTGATGACCTGCTGCGACGCTTTTTTTCTGGCAAGATAGTCTTGTAAATGCGGGCCAAGATCTGCACACTGGTATTTCGGTTTTTGGGGCCGCGGGCGGCGACGGGGCCCGTGCGTCCCAGCGCACATGTTCGGCGAGGCGGGGCCTGCGAGCGCGGCCACCGAGAATCGGACGGGGGTAGTCTCAAGCTGGCCGGCCTGCTCTGGTGCCTGGCCTCGCGCCGCCGTGTATCGCCCCGCCCTGGGCGGCAAGGCTGGCCCGGTCGGCACCAGTTGCGTGAGCGGAAAGATGGCCGCTTCCCGGCCCTGCTGCAGGGAGCTCAAAATGGAGGACGCGGCGCTCGGGAGAGCGGGCGGGTGAGTCACCCACACAAAGGAAAAGGGCCTTTCCGTCCTCAGCCGTCGCTTCATGTGACTCCACGGAGTACCGGGCGCCGTCCAGGCACCTCGATTAGTTCTCGAGCTTTTGGAGTACGTCGTCTTTAGGTTGGGGGGAGGGGTTTTATGCGATGGAGTTTCCCCACACTGAGTGGGTGGAGACTGAAGTTAGGCCAGCTTGGCACTTGATGTAATTCTCCTTGGAATTTGCCCTTTTTGAGTTTGGATCTTGGTTCATTCTCAAGCCTCAGACAGTGGTTCAAAGTTTTTTTCTTCCATTTCAGGTGTCGTGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:FLPe_sequence a sbol:Sequence ;
+    sbol:displayId "FLPe_sequence" ;
+    sbol:elements "MSQFDILCKTPPKVLVRQFVERFERPSGEKIASCAAELTYLCWMITHNGTAIKRATFMSYNTIISNSLSFDIVNKSLQFKYKTQKATILEASLKKLIPAWEFTIIPYNGQKHQSDITDIVSSLQLQFESSEEADKGNSHSKKMLKALLSEGESIWEITEKILNSFEYTSRFTKTKTLYQFLFLATFINCGRFSDIKNVDPKSFKLVQNKYLGVIIQCLVTETKTSVSRHIYFFSARGRIDPLVYLDEFLRNSEPVLKRVNRTGNSSSNKQEYQLLKDNLVRSYNKALKKNAPYPIFAIKNGPKSHIGRHLMTSFLSMKGLTELTNVVGNWSDKRASAVARTTYTHQITAIPDHYFALVSRYYAYDPISKEMIALKDETNPIEEWQHIEQLKGSAEGSIRYPAWNGIISQEVLDYLSSYINRRI" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:PCymRC_sequence a sbol:Sequence ;
