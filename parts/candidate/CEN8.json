@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "slug": "CEN8",
+  "locus": "CEN8",
+  "id": "CEN8",
+  "description": "Centromere of yeast chromosome VIII, with the neighbouring stretch it needs to work well on a plasmid. With the core centromere alone, the plasmid was lost much more often. As a plasmid part it is described by one lab so far.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "ATCACATGACTAATAATTCTTTTAATTTTAATTAATTTAATAAAATTAAAATAATATATATACTAAATTGTTTATTAAAAATGATTAAACATTGGGTTTTGTGTTCCGAACTTAGAAAATTGGTTAAGACATTATCTTAAAAACGCGAAAAATAAAAAAATGATTATTGATGTTTATTTCACAAGCACTAAGGGAGAGTTTTGTCAACAAAGAATTTTATCGCTTCCTCAAGCCCAAATCTCTTGCCGATCTAAAGGAATAATCGTAAGAAAGAATTTACGGAGAATATATCGTCATAGCAACCTGAGGGTGTATCACCACCTCTCTACTATTATCTAGATGCTTTTTTGTTCCTTGCGTCGAATGGTAGTTGGCGCGAGTAATATAGCTGGTGAGGAAACTCTCATGGTAAAGTGTATTTATAATGGAGCCGCAAAGAATATCCCTTATAAAACATCACTATATTGAGAGGAACAGGGAATGTGGCCAGAACAAAATGAAATGATATGTTGTTTACATAAATGGTTAAGATTAATATATATAATATGCATTGACGGAACGCAAAATTGCTTTCAGTACTTACCTATGGA",
+  "references": [
+    {
+      "authors": "Lauer S, Luo J, Lazar-Stefanita L, Zhang W, McCulloch LH, Fanfani V, et al.",
+      "title": "Context-dependent neocentromere activity in synthetic yeast chromosome VIII.",
+      "journal": "Cell Genom. 2023;3(11):100437",
+      "pubmed_id": "38020969",
+      "comment": "doi:10.1016/j.xgen.2023.100437"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_feature",
+      "start": 0,
+      "end": 590,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "CEN8"
+        ],
+        "synonym": [
+          "yeast CEN8",
+          "S. cerevisiae CEN8",
+          "centromere 8"
+        ],
+        "note": [
+          "The 118 bp core centromere (elements I to III) and 472 bp of the chromosome on the element III side, the shorter of the two flanks that restored plasmid stability in Lauer et al. (2023), which the paper rounds to 500 bp."
+        ],
+        "db_xref": [
+          "SO:0000577",
+          "GenBank:OR664390"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 0,
+      "end": 10,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "CDEI"
+        ],
+        "parent": [
+          "CEN8"
+        ],
+        "note": [
+          "Centromere element I, as annotated in the yeast reference genome."
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 10,
+      "end": 93,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "CDEII"
+        ],
+        "parent": [
+          "CEN8"
+        ],
+        "note": [
+          "Centromere element II, the A+T-rich stretch between the other two, as annotated in the yeast reference genome."
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 93,
+      "end": 118,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "CDEIII"
+        ],
+        "parent": [
+          "CEN8"
+        ],
+        "note": [
+          "Centromere element III, as annotated in the yeast reference genome."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "s_cerevisiae"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "OR664390 (minichromosome WYYp299_bSLL55; Lauer and Boeke 2023) complement(4510..5099), identical over 590 bp; also OR664387 complement(5396..5985) and NC_001140 (S. cerevisiae S288C chromosome VIII) complement(105114..105703)."
+  },
+  "functional_claims": [
+    {
+      "id": "flank_needed",
+      "type": "caveat",
+      "label": "A yeast minichromosome with only the 118 bp core CEN8 was kept far less often than the original (9% against 70% red colony area).",
+      "value": {
+        "core_only_red_area_percent": 9,
+        "original_red_area_percent": 70,
+        "assay": "red/white colony sectoring, ade2 ade3 yeast"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "38020969",
+        "doi": "10.1016/j.xgen.2023.100437",
+        "quote": "Compared to the original construct in which 70% of the total colony area is red, only 9% of the total colony area is red in yeast harboring the minimal 118-bp CEN8 construct",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user not to trim the centromere to its core"
+    },
+    {
+      "id": "flank_rescues",
+      "type": "sequence_variant",
+      "label": "Adding about 500 bp of the chromosome next to element III largely restored the stability of the minichromosome.",
+      "value": {
+        "flank_bp": 500,
+        "side": "CDEIII"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "38020969",
+        "doi": "10.1016/j.xgen.2023.100437",
+        "quote": "indicating that 500 bp of CDEIII-proximal pericentromeric sequence is sufficient to substantially increase minichromosome stability",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "ai-assistant",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the reason for the length of the part"
+    }
+  ]
+}

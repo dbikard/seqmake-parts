@@ -1394,7 +1394,7 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
     for f in top_parts(rec):
         slug, span = slug_of(f), piece_range(str(f.qualifiers["label"][0]))
         q, st = (seqs.get(slug) or ("", ""))[1].rstrip("*"), f.location.strand
-        if not span or not 220 <= len(q) <= 260 or not colour(q) or st not in (1, -1) or f.qualifiers.get("split") or _size(f) % 3:
+        if not span or not 220 <= len(q) <= 260 or not colour(q) or st not in (1, -1) or _size(f) % 3:
             continue
         p, r = span[0] // 3, span[1] // 3
         if p <= 12 and 130 <= r <= 180:
@@ -2807,7 +2807,8 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     whole = whole_genes(rec, cards, seqs or {})
     split += spliced_genes(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
-    whole += permuted(rec, cards, seqs or {})
+    turned = permuted(rec, cards, seqs or {})
+    whole = [x for x in whole if x["kind"] != "split" or x["slug"] not in {t["slug"] for t in turned}] + turned[:1]
     natural_histidines(rec, cards)
     complete_domains(rec, cards, seqs or {})
     right_gateway_sites(rec, cards)
