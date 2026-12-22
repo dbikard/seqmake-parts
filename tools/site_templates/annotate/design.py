@@ -300,7 +300,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append("A binary vector for Agrobacterium: it carries both T-DNA borders.")
     if by(r"^Gateway_attR1") and by(r"^Gateway_attR2"):
         out.append("A Gateway destination vector.")
-    elif len(by(r"^Gateway_attL[1-4]")) == 2 or any(by(a) and by(b) for a, b in (
+    elif len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
             (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):
         out.append("A Gateway entry clone.")
     if by(r"^polyhedrin_promoter"):
@@ -528,7 +528,7 @@ def needs(rec, cards: dict) -> list[dict]:
             if need.get("with_change") and need["with_change"] not in label:
                 continue
             s, e = bounds(f, n)
-            out.append({"kind": "need", "tone": "found" if need.get("minor") else "check", "minor": bool(need.get("minor")), "slug": slug_of(f), "score": 45 if need.get("minor") else 97, "start": s, "end": e,
+            out.append({"kind": "need", "tone": "found" if need.get("minor") or need.get("told") else "check", "minor": bool(need.get("minor")), "slug": slug_of(f), "score": 45 if need.get("minor") else 80 if need.get("told") else 97, "start": s, "end": e,
                         "title": need["title"], "text": need["text"], "source": need["source"], "url": need["url"]})
     # one message per need, though an origin and its protein may both carry it
     return list({x["title"]: x for x in out}.values())

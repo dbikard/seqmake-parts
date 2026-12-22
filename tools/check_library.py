@@ -101,6 +101,8 @@ ALLOW_SHORT = {
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "IS5": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
+           "mobile element, not the gene",
     "IS10R": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
              "mobile element, not the gene",
     "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",
@@ -174,6 +176,8 @@ ALLOW_PAIRS[frozenset(("mCerulean", "mTurquoise2"))] = (
 ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))] = (
     "two Gateway specificities that do not recombine with each other: the few core bases that "
     "differ are what tells them apart, and neither derives from the other")
+for _pair in (("Gateway attR3", "Gateway attR5"), ("Gateway attR4", "Gateway attR5")):
+    ALLOW_PAIRS[frozenset(_pair)] = ALLOW_PAIRS[frozenset(("Gateway attR3", "Gateway attR4"))]
 # Gateway attL and attR sites are the products of BP recombination (attB x attP):
 # each keeps one attP arm and the common core, about 90% of its length, and takes
 # the rest from attB. That arm is shared by every lambda-derived attP, so an attL
@@ -187,7 +191,7 @@ ALLOW_PAIRS.update({
     frozenset((site, attp)): _ATT_PRODUCT
     for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2",
                  "Gateway attR1", "Gateway attR2", "Gateway attL3", "Gateway attL4",
-                 "Gateway attR3", "Gateway attR4")
+                 "Gateway attR3", "Gateway attR4", "Gateway attL5", "Gateway attR5")
     for attp in ("Gateway attP1", "Gateway attP2", "lambda attP")
 })
 

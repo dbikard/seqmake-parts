@@ -1164,3 +1164,10 @@ def test_a_start_codon_read_backwards_is_no_kozak_sequence(page):
     gene = "GCAGGCACC" + "ATGGCGGCG" + _coded("G" + _changed("mCherry"))
     r = _annotate(page, _filler(300, 441) + gene + _filler(300, 442))
     assert not any("ozak" in f["label"] and f["strand"] == -1 for f in r["molecule"]["features"])
+
+
+@engine
+def test_an_insertion_sequence_is_told(page):
+    seq = json.loads(next((ROOT / "parts").glob("*/IS10R.json")).read_text())["sequence"].upper()
+    told = [f for f in _annotate(page, _filler(300, 451) + seq + _filler(300, 452))["insights"]["findings"] if f["slug"] == "IS10R"]
+    assert [(f["minor"], f["tone"]) for f in told] == [(False, "found")] and "IS10" in told[0]["title"]
