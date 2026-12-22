@@ -228,8 +228,9 @@ def _masthead(toggle: bool = False, root: str = "../../") -> str:
     return ('<header class="masthead"><div class="row">'
             f'<a class="wordmark" href="{root}"><b>SeqMake</b><span class="div"></span>'
             '<small>Parts&nbsp;·&nbsp;Knowledge&nbsp;Base</small></a><div class="spacer"></div>'
-            f'<a class="navlink" href="{root}">Browse</a>'
-            f'<a class="navlink" href="{root}annotate/">Annotate</a>'
+            f'<a class="navlink keep" href="{root}">Browse</a>'
+            f'<a class="navlink keep" href="{root}annotate/">Annotate</a>'
+            f'<a class="navlink" href="{root}#contribute">Contribute</a>'
             f'<a class="navlink" href="{REPO}">GitHub</a>{btn}'
             '</div><div class="ladder"></div></header>')
 
@@ -375,7 +376,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     {f'<p class="dcommon">{E(common)}</p>' if common and common.lower() != name.lower() and common != part.get("marker") else ''}
     <div class="dmeta">{meta}</div>
     {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
-    {suggest_button("Suggest an improvement", suggest="text", part=slug, field="description",
+    {suggest_button("Suggest an improvement", suggest="text", part=slug, name=name, field="description",
                     file=f"parts/{part.get('status')}/{slug}.json", now=desc)}
     {story_html(slug)}
     {_mol_mount(mol)}
@@ -394,7 +395,7 @@ def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> st
     <div class="dsec">Something wrong, or missing?</div>
     <p class="reportline">A wrong sequence, position, name or citation, or something useful this page should say:
       one sentence is enough. Every suggestion is checked against its source before it is merged.</p>
-    <div class="dlbtns">{suggest_button("Suggest an improvement", suggest="part", part=slug,
+    <div class="dlbtns">{suggest_button("Suggest an improvement", suggest="part", part=slug, name=name,
                                         file=f"parts/{part.get('status')}/{slug}.json")}
       <noscript><a class="dlbtn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></div>
   </div>

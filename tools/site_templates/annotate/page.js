@@ -186,7 +186,7 @@
       + `<h4>${esc(s.hook)}</h4><p>${esc(s.text)}</p><div class="src">`
       + (s.original ? `Original paper: ${esc(s.original.citation)}. ` : "")
       + "Sources: " + s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(", ")
-      + "</div>" + suggest("Suggest an improvement", { suggest: "text", part: s.slug, field: "story",
+      + "</div>" + suggest("Suggest an improvement", { suggest: "text", part: s.slug, name: s.common_name, field: "story",
         file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }) + "</article>";
     $("morest").hidden = all.length <= 4;
     toggle($("morest"), `Show all ${all.length} stories`, "Show fewer", (open) => {

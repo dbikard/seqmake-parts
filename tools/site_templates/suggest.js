@@ -96,7 +96,7 @@
     if (!box) build();
     const $ = (id) => box.querySelector("#" + id);
     opener = btn; about = { ...btn.dataset };
-    $("sg-t").textContent = TITLES[about.suggest] || `Improve ${about.part}`;
+    $("sg-t").textContent = TITLES[about.suggest] || `Improve ${about.name || about.part}`;
     $("sg-now").textContent = about.now || ""; $("sg-now").hidden = !about.now;
     $("sg-namel").hidden = !missing();
     $("sg-newl").textContent = missing() ? "What is it?" : about.now ? "What should it say, or what is wrong with it?" : "What is wrong, or missing?";
