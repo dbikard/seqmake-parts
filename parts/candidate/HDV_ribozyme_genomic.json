@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "slug": "HDV_ribozyme_genomic",
+  "locus": "HDV_ribozyme_gen",
+  "id": "HDV_ribozyme_gen",
+  "description": "Self-cutting RNA from hepatitis delta virus, in its natural form. It cuts right in front of itself, so the RNA before it gets a defined 3' end, as plasmids that make viral genomes need. The HDV ribozyme of many guide RNA vectors is a shortened form.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GGCCGGCATGGTCCCAGCCTCCTCGCTGGCGCCGGCTGGGCAACATTCCGAGGGGACCGTCCCCTCGGTAATGGCGAATGGGAC",
+  "references": [
+    {
+      "authors": "Perrotta AT, Been MD",
+      "title": "A pseudoknot-like structure required for efficient self-cleavage of hepatitis delta virus RNA.",
+      "journal": "Nature. 1991;350(6317):434-6",
+      "pubmed_id": "2011192",
+      "comment": "doi:10.1038/350434a0"
+    },
+    {
+      "authors": "Fodor E, Devenish L, Engelhardt OG, Palese P, Brownlee GG, García-Sastre A",
+      "title": "Rescue of influenza A virus from recombinant DNA.",
+      "journal": "J Virol. 1999;73(11):9679-82",
+      "pubmed_id": "10516084",
+      "comment": "doi:10.1128/JVI.73.11.9679-9682.1999"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_RNA",
+      "start": 0,
+      "end": 84,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "HDV ribozyme (genomic)"
+        ],
+        "synonym": [
+          "genomic HDV ribozyme",
+          "full-length HDV ribozyme",
+          "genomic hepatitis delta virus ribozyme",
+          "HDV ribozyme 84 nt"
+        ],
+        "note": [
+          "The first 84 bases after the genomic cleavage site. It differs from the short vector form in the P4 stem-loop, which is 16 bases longer here."
+        ],
+        "db_xref": [
+          "SO:0000655",
+          "GenBank:M21012"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank M21012 (hepatitis delta virus genome, Kuo et al. 1988), bases 686..769, 84 bp. The same 84 bp are in the virus rescue plasmids GenBank KF623542 (11101..11184) and MN172168 (15419..15502)."
+  },
+  "functional_claims": [
+    {
+      "id": "minimal_length",
+      "type": "sequence_feature",
+      "label": "Self-cleavage of the genomic RNA needs fewer than 85 nucleotides and a divalent cation.",
+      "value": {
+        "max_length_nt": 84,
+        "cofactor": "divalent cation"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2011192",
+        "doi": "10.1038/350434a0",
+        "quote": "Self-cleavage requires only a divalent cation and is mediated at the genomic site by a sequence of less than 85 nucleotides.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "medium"
+    },
+    {
+      "id": "virus_rescue",
+      "type": "application",
+      "label": "Placed behind an influenza virus RNA made by human RNA polymerase I, the genomic HDV ribozyme gives that RNA its correct 3' end.",
+      "value": {
+        "use": "influenza A virus rescue",
+        "promoter": "human RNA polymerase I"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "10516084",
+        "doi": "10.1128/JVI.73.11.9679-9682.1999",
+        "quote": "The sequence of the hepatitis delta virus genomic ribozyme was positioned downstream of the vRNA-coding region in order to ensure that RNA processing gave the correct 3′ end of the vRNA.",
+        "quote_source": "primary",
+        "section": "introduction"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high"
+    }
+  ]
+}

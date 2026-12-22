@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "slug": "RPR1_promoter",
+  "locus": "RPR1_promoter",
+  "id": "RPR1_promoter",
+  "description": "Yeast promoter for small RNAs such as guide RNAs, read by RNA polymerase III. Part of the promoter lies inside the transcript, so the RNA starts with a leader that belongs to the promoter. Some CRISPRi vectors carry a form with a tet operator in it.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GATCTGCCAATTGAACATAACATGGTAGTTACATATACTAGTAATATGGTTCGGCACACATTAAAAGTATAAAAACTATCTGAATTACGAATTACATATATTGGTCATAAAAATCAATCAATCATCGTGTGTTTTATATGTCTCTTATCTAAGTATAAGAATATCCATAGTTAATATTCACTTACGCTACCTTTTAACCTGTAATCATTGTCAACAGGATATGTTAACGACCCACATTGATAAACGCTAGTATTTCTTTTTCCTCTTCTTATTGGCCGGCTGTCTCTATACTCCCCTATAGTCTGTTTCTTTTCGTTTCGATTGTTTTACGTTTGAGGCCTCGTGGCGCACATGGTACGCTGTGGTGCTCGCGGCTGGGAACGAAACTCTGGGAGCTGCGATTGGCA",
+  "references": [
+    {
+      "authors": "Lee JY, Evans CF, Engelke DR",
+      "title": "Expression of RNase P RNA in Saccharomyces cerevisiae is controlled by an unusual RNA polymerase III promoter.",
+      "journal": "Proc Natl Acad Sci U S A. 1991;88(16):6986-90",
+      "pubmed_id": "1871114",
+      "comment": "doi:10.1073/pnas.88.16.6986"
+    },
+    {
+      "authors": "Good PD, Engelke DR",
+      "title": "Yeast expression vectors using RNA polymerase III promoters.",
+      "journal": "Gene. 1994;151(1-2):209-14",
+      "pubmed_id": "7828876",
+      "comment": "doi:10.1016/0378-1119(94)90658-0"
+    },
+    {
+      "authors": "Smith JD, Suresh S, Schlecht U, Wu M, Wagih O, Peltz G, Davis RW, Steinmetz LM, Parts L, St Onge RP",
+      "title": "Quantitative CRISPR interference screens in yeast identify chemical-genetic interactions and new rules for guide RNA design.",
+      "journal": "Genome Biol. 2016;17:45",
+      "pubmed_id": "26956608",
+      "comment": "doi:10.1186/s13059-016-0900-9"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 407,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "RPR1 promoter"
+        ],
+        "synonym": [
+          "pRPR1",
+          "RPR1p",
+          "RPR1 Pol III promoter"
+        ],
+        "note": [
+          "The 323 bp before the RPR1 transcript and its 84-base leader. In the tetracycline-regulated form, 19 bases near the start of the leader (325-343) are replaced by the tet operator TCCCTATCAGTGATAGAGA."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:M27035"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 323,
+      "end": 324,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "+1"
+        ],
+        "parent": [
+          "RPR1 promoter"
+        ],
+        "note": [
+          "First base of the RPR1 precursor RNA as M27035 annotates it (324)."
+        ],
+        "db_xref": [
+          "SO:0000315"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 323,
+      "end": 407,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "RPR1 leader"
+        ],
+        "parent": [
+          "RPR1 promoter"
+        ],
+        "note": [
+          "The 84 bases transcribed ahead of mature RPR1 RNA (M27035: precursor from 324, mature RNA from 408)."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "s_cerevisiae"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "M27035 (Saccharomyces cerevisiae RNase P RNA gene RPR1) 1..407, identical over 407 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "leader",
+      "type": "sequence_feature",
+      "label": "At least two sequences inside the transcribed leader are essential for RPR1 expression; upstream sequences affect how efficient it is.",
+      "value": {
+        "essential": "leader (A box and B box)"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1871114",
+        "doi": "10.1073/pnas.88.16.6986",
+        "quote": "at least two sequences contained within the 5' leader region are essential for expression in vivo, while sequences farther upstream influence efficiency",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "do not cut the leader off"
+    },
+    {
+      "id": "polymerase",
+      "type": "mechanism",
+      "label": "RPR1 is transcribed by RNA polymerase III.",
+      "value": {
+        "polymerase": "RNA polymerase III"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1871114",
+        "doi": "10.1073/pnas.88.16.6986",
+        "quote": "the gene is transcribed in vivo by RNA polymerase III",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which transcripts it suits"
+    },
+    {
+      "id": "expression_vectors",
+      "type": "application",
+      "label": "In a series of yeast shuttle vectors, small RNAs are expressed behind the RPR1 leader or a pre-tRNA leader.",
+      "value": {
+        "product": "small RNAs"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "7828876",
+        "doi": "10.1016/0378-1119(94)90658-0",
+        "quote": "Transcripts have structured pre-tRNA or RPR1 leaders fused to RNA corresponding to inserted sequences.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-22"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "use as an expression promoter"
+    }
+  ]
+}

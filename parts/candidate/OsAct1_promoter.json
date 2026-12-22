@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "slug": "OsAct1_promoter",
+  "locus": "OsAct1_promoter",
+  "id": "OsAct1_promoter",
+  "description": "Promoter of the rice actin 1 gene, used for constant expression in rice and other monocots. It includes the first intron, which it needs: without the intron a reporter gene showed no detectable activity in rice cells.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GAGGTCATTCATATGCTTGAGAAGAGAGTCGGGATAGTCCAAAATAAAACAAAGGTAAGATTACCTGGTCAAAAGTGAAAACATCAGTTAAAAGGTGGTATAAAGTAAAATATCGGTAATAAAAGGTGGCCCAAAGTGAAATTTACTCTTTTCTACTATTATAAAAATTGAGGATGTTTTTGTCGGTACTTTGATACGTCATTTTTGTATGAATTGGTTTTTAAGTTTATTCGCTTTTGGAAATGCATATCTGTATTTGAGTCGGGTTTTAAGTTCGTTTGCTTTTGTAAATACAGAGGGATTTGTATAAGAAATATCTTTAAAAAAACCCATATGCTAATTTGACATAATTTTTGAGAAAAATATATATTCAGGCGAATTCTCACAATGAACAATAATAAGATTAAAATAGCTTTCCCCCGTTGCAGCGCATGGGTATTTTTTCTAGTAAAAATAAAAGATAAACTTAGACTCAAAACATTTACAAAAACAACCCCTAAAGTTCCTAAAGCCCAAAGTGCTATCCACGATCCATAGCAAGCCCAGCCCAACCCAACCCAACCCAACCCACCCCAGTCCAGCCAACTGGACAATAGTCTCCACACCCCCCCACTATCACCGTGAGTTGTCCGCACGCACCGCACGTCTCGCAGCCAAAAAAAAAAAAAGAAAGAAAAAAAAGAAAAAGAAAAAACAGCAGGTGGGTCCGGGTCGTGGGGGCCGGAAACGCGAGGAGGATCGCGAGCCAGCGACGAGGCCGGCCCTCCCTCCGCTTCCAAAGAAACGCCCCCCATCGCCACTATATACATACCCCCCCCTCTCCTCCCATCCCCCCAACCCTACCACCACCACCACCACCACCTCCACCTCCTCCCCCCTCGCTGCCGGACGACGAGCTCCTCCCCCCTCCCCCTCCGCCGCCGCCGCGCCGGTAACCACCCCGCCCCTCTCCTCTTTCTTTCTCCGTTTTTTTTTTCCGTCTCGGTCTCGATCTTTGGCCTTGGTAGTTTGGGTGGGCGAGAGGCGGCTTCGTGCGCGCCCAGATCGGTGCGCGGGAGGGGCGGGATCTCGCGGCTGGGGCTCTCGCCGGCGTGGATCCGGCCCGGATCTCGCGGGGAATGGGGCTCTCGGATGTAGATCTGCGATCCGCCGTTGTTGGGGGAGATGATGGGGGGTTTAAAATTTCCGCCATGCTAAACAAGATCAGGAAGAGGGGAAAAGGGCACTATGGTTTATATTTTTATATATTTCTGCTGCTTCGTCAGGCTTAGATGTGCTAGATCTTTCTTTCTTCTTTTTGTGGGTAGAATTTGAATCCCTCAGCATTGTTCATCGGTAGTTTTTCTTTTCATGATTTGTGACAAATGCAGCCTCGTGCGGAGCTTTTTTGTAGGTAGA",
+  "references": [
+    {
+      "authors": "McElroy D, Zhang W, Cao J, Wu R",
+      "title": "Isolation of an efficient actin promoter for use in rice transformation.",
+      "journal": "Plant Cell. 1990;2(2):163-71",
+      "pubmed_id": "2136633",
+      "comment": "doi:10.1105/tpc.2.2.163"
+    },
+    {
+      "authors": "McElroy D, Blowers AD, Jenes B, Wu R",
+      "title": "Construction of expression vectors based on the rice actin 1 (Act1) 5' region for use in monocot transformation.",
+      "journal": "Mol Gen Genet. 1991;231(1):150-60",
+      "pubmed_id": "1753941",
+      "comment": "doi:10.1007/BF00293832"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 1398,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "OsAct1 promoter"
+        ],
+        "synonym": [
+          "rice Act1 promoter",
+          "rice actin 1 promoter",
+          "OsActin1 promoter",
+          "Act1 promoter (rice)",
+          "rice actin promoter"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:AM888351"
+        ],
+        "note": [
+          "Promoter, 5' untranslated exon 1, intron 1 and the start of exon 2 of Act1, in the form recent plant vectors carry. The intron ends are read from the gene (S44221) and the mRNA (X16280)."
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "intron",
+      "start": 931,
+      "end": 1393,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Act1 intron 1"
+        ],
+        "parent": [
+          "OsAct1 promoter"
+        ],
+        "db_xref": [
+          "SO:0000188"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "note": [
+          "GT to AG; the exon joined across it is that of the mRNA X16280."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "plants"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank AM888351 (transformation vector pICH13688) 3018..4415, identical over 1398 bp. Identical in OR802131 (PIG2.0). LC482137, MW289819, MW653812 and MW653813 carry it with 2 to 4 base differences. The first published sequence of the region, S44221, is shorter, with many small gaps and one of about 140 bases in the intron."
+  },
+  "functional_claims": [
+    {
+      "id": "intron_needed",
+      "type": "caveat",
+      "label": "Constructs without the Act1 intron gave no detectable GUS activity in rice protoplasts.",
+      "value": {
+        "caveat": "the 5' intron is needed"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2136633",
+        "doi": "10.1105/tpc.2.2.163",
+        "quote": "Fusions that lack this Act1 intron showed no detectable GUS activity in transient assays of transformed rice protoplasts.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "ai-assistant"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high"
+    }
+  ]
+}

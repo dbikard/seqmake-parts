@@ -759,7 +759,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     meta = json.loads((ANNOTATE_WHEEL / "seqmake-annotate.version.json").read_text(encoding="utf-8"))
     d = out / "annotate"
     d.mkdir(parents=True)
-    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py", "example-pUC19.fasta"):
+    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py", "check.py", "example-pUC19.fasta"):
         shutil.copyfile(ANNOTATE_SRC / name, d / name)
     # The wheel's version moves only at a seqmake release, so its URL names the
     # commit it was built from, and the bundle's names its content: a new build

@@ -101,6 +101,8 @@ ALLOW_SHORT = {
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "CaMV 35S promoter (0.8 kb)": "long 35S promoter of pBI121; its first 734 bases are the 3' end of the cauliflower "
+                                  "mosaic virus gene VI reading frame (V00141 5776..7338), which the vectors do not express",
     "IS5": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
            "mobile element, not the gene",
     "IS10R": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
@@ -141,6 +143,8 @@ GRANDFATHERED_UNSOURCED = {
 # Pairs found by `duplicate`/`contains` that are deliberately left undeclared,
 # each until the question in its reason is settled from the literature.
 ALLOW_PAIRS: dict[frozenset, str] = {
+    frozenset(("mCardinal", "mNeptune2.5")):
+        "two far-red proteins made in parallel from mNeptune2; neither is made from the other",
     frozenset(("CMV/human beta-globin chimeric intron", "beta-globin intron (human)")):
         "a chimera: its last 347 bp are the end of the human intron, its splice donor is CMV "
         "intron A's, so it is not a variant of the human intron",

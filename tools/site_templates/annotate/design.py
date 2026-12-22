@@ -12,7 +12,7 @@ import re
 
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 
-from insights import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+from insights import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, replicates, slug_of, top_parts
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
 # Enzymes that cut beside their site, used to clone guides without a trace.
@@ -438,6 +438,8 @@ def _crispr(whole: list, found) -> str:
                                ("a spacer between CRISPR repeats", any(x.startswith("spacer: ") for x in labels)),
                                ("an empty cloning site for a guide RNA", any(x.startswith("guide cloning") for x in labels)),
                                ("an empty cloning site for a spacer", any(x.startswith("spacer cloning") for x in labels))) if is_it]
+    if not here and names and any(re.search("sgRNA_scaffold", slug_of(f)) for f in whole):
+        here = ["a guide RNA scaffold"]
     if not here:
         return ""
     return f"A CRISPR plasmid: it carries {', '.join(names + here[:-1]) + ' and ' + here[-1] if names or here[:-1] else here[-1]}."
@@ -581,7 +583,7 @@ def needs(rec, cards: dict) -> list[dict]:
         or {"RSF1010_oriV", "RSF1010_RepA", "RSF1010_RepB", "RepC_RSF1010"} <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
-        if is_piece_of_part(f, cards):
+        if not replicates(f, cards):
             continue
         for need in c.get("needs", []):
             label = str(f.qualifiers["label"][0])
