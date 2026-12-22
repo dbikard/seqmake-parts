@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 674,
+  "n_parts": 681,
   "n_validated": 79,
-  "n_candidate": 595,
+  "n_candidate": 602,
   "n_documented": 79,
-  "n_sourced": 672,
-  "n_functional_claims": 497,
+  "n_sourced": 679,
+  "n_functional_claims": 519,
   "parts": [
     {
       "name": "186 attB",
@@ -41510,6 +41510,385 @@
       ]
     },
     {
+      "name": "pC194 dso",
+      "display_name": "pC194 dso",
+      "marker": null,
+      "slug": "pC194_dso",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": "GenBank:V01277",
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "category": "origin",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "pC194 double-strand origin",
+        "pC194 plus origin",
+        "pC194 ori",
+        "pC194 origin of replication"
+      ],
+      "collections": [],
+      "description": "Read in the direction of leading-strand synthesis. Deletions from both sides and the cloned 55 bp segment define the extent (Gros et al. 1987): 15 bp before the nick and 40 bp after it. The full 55 bp are needed to start replication; 36 bp are enough to end it (Gros et al. 1989).",
+      "length": 55,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "nick-site hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 7,
+          "end": 19,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "RepH nick site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 14,
+          "end": 16,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "large hairpin",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 20,
+          "end": 55,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Gros MF, te Riele H, Ehrlich SD",
+          "title": "Rolling circle replication of single-stranded DNA plasmid pC194.",
+          "journal": "EMBO J. 1987;6(12):3863-9",
+          "pmid": "3123220",
+          "doi": "10.1002/j.1460-2075.1987.tb02724.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3123220/"
+        },
+        {
+          "authors": "Gros MF, te Riele H, Ehrlich SD",
+          "title": "Replication origin of a single-stranded DNA plasmid pC194.",
+          "journal": "EMBO J. 1989;8(9):2711-6",
+          "pmid": "2583127",
+          "doi": "10.1002/j.1460-2075.1989.tb08412.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2583127/"
+        },
+        {
+          "authors": "Horinouchi S, Weisblum B",
+          "title": "Nucleotide sequence and functional map of pC194, a plasmid that specifies inducible chloramphenicol resistance.",
+          "journal": "J Bacteriol. 1982;150(2):815-25",
+          "pmid": "6950931",
+          "doi": "10.1128/jb.150.2.815-825.1982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6950931/"
+        },
+        {
+          "authors": "Alonso JC, Tailor RH",
+          "title": "Initiation of plasmid pC194 replication and its control in Bacillus subtilis.",
+          "journal": "Mol Gen Genet. 1987;210(3):476-84",
+          "pmid": "3123890",
+          "doi": "10.1007/BF00327200",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3123890/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "V01277 (Staphylococcus aureus plasmid pC194; Horinouchi and Weisblum 1982), complement of 956..1010, identical over 55 bp; the sequence is printed in full in Fig. 2A of Gros et al. (1989).",
+      "functional_claims": [
+        {
+          "id": "minimal_origin",
+          "type": "mechanism",
+          "label": "A 55 bp segment has origin activity when the replication protein is supplied in trans.",
+          "value": {
+            "length_bp": 55,
+            "requires": "RepH in trans"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "3123220",
+            "quote": "We show here that a 55 bp region of one such plasmid, pC194, has origin activity when complemented in trans by the plasmid replication protein.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "initiation_vs_termination",
+          "type": "mechanism",
+          "label": "Starting replication needs the whole 55 bp; termination is fully efficient on 36 bp.",
+          "value": {
+            "initiation_bp": 55,
+            "termination_bp": 36
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2583127",
+            "quote": "The complete wild-type 55 bp origin was necessary for initiation, while termination occurred with full efficiency at a shortened 36 bp origin",
+            "quote_source": "primary",
+            "section": "Discussion"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "incompatibility_group",
+          "type": "incompatibility_group",
+          "label": "pC194 carries incompatibility group 8 determinants (Inc8A).",
+          "value": {
+            "group": "Inc8"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "3123890",
+            "quote": "The minimal replicon specifies a positive, RepH, and a negative, Inc8A, trans-acting product and their target sites.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        }
+      ]
+    },
+    {
+      "name": "pC194 RepH",
+      "display_name": "pC194 RepH",
+      "marker": null,
+      "slug": "pC194_RepH",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:D4P2Y7",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "pC194 RepA",
+        "pC194 Rep",
+        "pC194 replication protein"
+      ],
+      "collections": [],
+      "description": "Rolling-circle initiator of the Rep_1 family. Tyr214 forms the covalent bond with the DNA at the nick, and Glu210 is needed to release it by hydrolysis.",
+      "length": 311,
+      "protein_length_aa": 311,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Alonso JC, Tailor RH",
+          "title": "Initiation of plasmid pC194 replication and its control in Bacillus subtilis.",
+          "journal": "Mol Gen Genet. 1987;210(3):476-84",
+          "pmid": "3123890",
+          "doi": "10.1007/BF00327200",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3123890/"
+        },
+        {
+          "authors": "Noirot-Gros MF, Bidnenko V, Ehrlich SD",
+          "title": "Active site of the replication protein of the rolling circle plasmid pC194.",
+          "journal": "EMBO J. 1994;13(18):4412-20",
+          "pmid": "7925284",
+          "doi": "10.1002/j.1460-2075.1994.tb06761.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7925284/"
+        },
+        {
+          "authors": "Maekawa M, Oda T, Hanai R",
+          "title": "Biochemical analysis of the replication initiator protein of staphylococcal plasmid pC194.",
+          "journal": "Biochimie. 2022;202:85-93",
+          "pmid": "35988842",
+          "doi": "10.1016/j.biochi.2022.08.011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35988842/"
+        },
+        {
+          "authors": "Horinouchi S, Weisblum B",
+          "title": "Nucleotide sequence and functional map of pC194, a plasmid that specifies inducible chloramphenicol resistance.",
+          "journal": "J Bacteriol. 1982;150(2):815-25",
+          "pmid": "6950931",
+          "doi": "10.1128/jb.150.2.815-825.1982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6950931/"
+        },
+        {
+          "authors": "Lorenzo-D\u00edaz F, Fern\u00e1ndez-L\u00f3pez C, Garcill\u00e1n-Barcia MP, Espinosa M",
+          "title": "Bringing them together: plasmid pMV158 rolling circle replication and conjugation under an evolutionary perspective.",
+          "journal": "Plasmid. 2014;74:15-31",
+          "pmid": "24942190",
+          "doi": "10.1016/j.plasmid.2014.05.004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24942190/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "EU549778 (shuttle vector pMK4, complete sequence) protein ACB41735.1, the RepC gene of its pC194 replicon, identical over 311 aa; the identical UniProt entry is D4P2Y7.",
+      "closest_deposit": "V01277 (plasmid pC194; Horinouchi and Weisblum 1982), complement of 114..812: four extra bases at 132..135 shift the reading frame and end the protein after 229 aa, of which the first 226 are those of the part.",
+      "functional_claims": [
+        {
+          "id": "origin_binding",
+          "type": "mechanism",
+          "label": "RepH binds specifically to the pC194 origin region.",
+          "value": {
+            "target": "pC194 dso"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "3123890",
+            "quote": "The RepH product has a Mr of 34.1 kDa, could be overproduced, and binds specifically to the pC194 origin region.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "nicking",
+          "type": "mechanism",
+          "label": "RepH bonds covalently to the DNA at the initiation site.",
+          "value": {
+            "activity": "nicking-closing"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35988842",
+            "quote": "The wild-type RepA formed a covalent bond with the DNA phosphate at the predicted initiation site.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "host_range",
+          "type": "host_range",
+          "label": "pC194 replicates in staphylococci, streptococci, bacilli, Escherichia coli and Saccharomyces.",
+          "value": {
+            "hosts": [
+              "Staphylococcus",
+              "Streptococcus",
+              "Bacillus",
+              "Escherichia coli",
+              "Saccharomyces"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "24942190",
+            "quote": "it was shown to replicate not only in staphylococci, streptococci and bacilli (Ballester et al., 1990, Horinouchi and Weisblum, 1982), but also in Escherichia coli and in the yeast Saccharomyces as well (Goursot et al., 1982)",
+            "quote_source": "primary",
+            "section": "Review article, citing primary papers"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "incompatibility_group",
+          "type": "incompatibility_group",
+          "label": "pC194 carries incompatibility group 8 determinants (Inc8A).",
+          "value": {
+            "group": "Inc8"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "3123890",
+            "quote": "The minimal replicon specifies a positive, RepH, and a negative, Inc8A, trans-acting product and their target sites.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-22",
+        "accession": "UniProt:D4P2Y7",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 27
+      }
+    },
+    {
       "name": "Pcat",
       "display_name": "Pcat",
       "marker": null,
@@ -42295,6 +42674,365 @@
       "sequence_source": "AY568055 (cloning vector pAGRIKOLA, 2004) 6770..7538, identical over 769 bp, the oldest exact deposit in GenBank's artificial-sequence records (BLAST); about 960 records hold it, among them HQ698851 and HQ698853 (2011) and a set of over 950 pAGRIKOLA hairpin clones (2017).",
       "closest_deposit": "X79095 (F. trinervia pdk gene; Rosche and Westhoff 1995) 7896..8662, intron 3 (767 bp): no A at position 586 and no T at position 603. pHANNIBAL and pKANNIBAL (AJ311872 4233..5008, AJ311873; Wesley et al. 2001) and pHellsgate 8 carry the X79095 form with 3 and 6 flanking exon bases.",
       "functional_claims": []
+    },
+    {
+      "name": "pE194 dso",
+      "display_name": "pE194 dso",
+      "marker": null,
+      "slug": "pE194_dso",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": "GenBank:M17811",
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "category": "origin",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "pE194 double-strand origin",
+        "pE194 plus origin",
+        "pE194 ori",
+        "pE194 origin of replication"
+      ],
+      "collections": [],
+      "description": "The extent is the origin annotated by the authors of GenBank M17811. Their experiments place the origin within a 265 bp interval that works when RepF is supplied in trans (Dempsey and Dubnau 1989), so the exact ends are provisional.",
+      "length": 66,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Villafane R, Bechhofer DH, Narayanan CS, Dubnau D",
+          "title": "Replication control genes of plasmid pE194.",
+          "journal": "J Bacteriol. 1987;169(10):4822-9",
+          "pmid": "2443486",
+          "doi": "10.1128/jb.169.10.4822-4829.1987",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2443486/"
+        },
+        {
+          "authors": "Dempsey LA, Dubnau DA",
+          "title": "Localization of the replication origin of plasmid pE194.",
+          "journal": "J Bacteriol. 1989;171(5):2866-9",
+          "pmid": "2496117",
+          "doi": "10.1128/jb.171.5.2866-2869.1989",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2496117/"
+        },
+        {
+          "authors": "Sozhamannan S, Dabert P, Moretto V, Ehrlich SD, Gruss A",
+          "title": "Plus-origin mapping of single-stranded DNA plasmid pE194 and nick site homologies with other plasmids.",
+          "journal": "J Bacteriol. 1990;172(8):4543-8",
+          "pmid": "2198265",
+          "doi": "10.1128/jb.172.8.4543-4548.1990",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2198265/"
+        },
+        {
+          "authors": "Horinouchi S, Weisblum B",
+          "title": "Nucleotide sequence and functional map of pE194, a plasmid that specifies inducible resistance to macrolide, lincosamide, and streptogramin type B antibodies.",
+          "journal": "J Bacteriol. 1982;150(2):804-14",
+          "pmid": "6279574",
+          "doi": "10.1128/jb.150.2.804-814.1982",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6279574/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "M17811 (plasmid pE194 repF gene region; Villafane et al. 1987) 101..166, annotated there as the origin of replication, identical over 66 bp; also in the complete pE194 sequence V01278 at 864..929.",
+      "functional_claims": [
+        {
+          "id": "rolling_circle",
+          "type": "mechanism",
+          "label": "pE194 replicates by a rolling-circle mechanism from this origin region.",
+          "value": {
+            "mode": "rolling circle"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2198265",
+            "quote": "to demonstrate that pE194 replicates by a rolling-circle mechanism; the initiation nick site was localized to an 8-base-pair sequence",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "requires_repf",
+          "type": "mechanism",
+          "label": "The origin works on a plasmid without repF when RepF is supplied in trans.",
+          "value": {
+            "requires": "RepF",
+            "in_trans": true
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2496117",
+            "quote": "Replication was dependent upon RepF protein supplied in trans.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        }
+      ]
+    },
+    {
+      "name": "pE194 RepF",
+      "display_name": "pE194 RepF",
+      "marker": null,
+      "slug": "pE194_RepF",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P03858",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "RepF",
+        "pE194 Rep",
+        "pE194 replication protein"
+      ],
+      "collections": [],
+      "description": "Rolling-circle initiator of the Rep_2 family. The reading frame is that of M17811, whose authors corrected the first pE194 sequence. It starts at the first start codon of the open reading frame; Byeon and Weisblum (1990) give a protein of 216 aa.",
+      "length": 199,
+      "protein_length_aa": 199,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Villafane R, Bechhofer DH, Narayanan CS, Dubnau D",
+          "title": "Replication control genes of plasmid pE194.",
+          "journal": "J Bacteriol. 1987;169(10):4822-9",
+          "pmid": "2443486",
+          "doi": "10.1128/jb.169.10.4822-4829.1987",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2443486/"
+        },
+        {
+          "authors": "Dempsey LA, Dubnau DA",
+          "title": "Localization of the replication origin of plasmid pE194.",
+          "journal": "J Bacteriol. 1989;171(5):2866-9",
+          "pmid": "2496117",
+          "doi": "10.1128/jb.171.5.2866-2869.1989",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2496117/"
+        },
+        {
+          "authors": "Sozhamannan S, Dabert P, Moretto V, Ehrlich SD, Gruss A",
+          "title": "Plus-origin mapping of single-stranded DNA plasmid pE194 and nick site homologies with other plasmids.",
+          "journal": "J Bacteriol. 1990;172(8):4543-8",
+          "pmid": "2198265",
+          "doi": "10.1128/jb.172.8.4543-4548.1990",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2198265/"
+        },
+        {
+          "authors": "Novick RP, Adler GK, Projan SJ, Carleton S, Highlander SK, Gruss A, Khan SA, Iordanescu S",
+          "title": "Control of pT181 replication I. The pT181 copy control function acts by inhibiting the synthesis of a replication protein.",
+          "journal": "EMBO J. 1984;3(10):2399-405",
+          "pmid": "6499834",
+          "doi": "10.1002/j.1460-2075.1984.tb02146.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6499834/"
+        },
+        {
+          "authors": "Byeon WH, Weisblum B",
+          "title": "Replication genes of plasmid pE194-cop and repF: transcripts and encoded proteins.",
+          "journal": "J Bacteriol. 1990;172(10):5892-900",
+          "pmid": "2120193",
+          "doi": "10.1128/jb.172.10.5892-5900.1990",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2120193/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        5
+      ],
+      "sourced": true,
+      "sequence_source": "M17811 (plasmid pE194 repF gene; Villafane et al. 1987) protein AAA25603.1, identical over 199 aa; the identical UniProt entry is P03858. The complete pE194 sequence V01278 has one extra base in the gene, an error corrected by M17811.",
+      "functional_claims": [
+        {
+          "id": "required_for_replication",
+          "type": "mechanism",
+          "label": "Replication from the pE194 origin depends on RepF, which can act in trans.",
+          "value": {
+            "acts_in_trans": true
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2496117",
+            "quote": "Replication was dependent upon RepF protein supplied in trans.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "temperature_sensitivity",
+          "type": "conditions",
+          "label": "Replication of pE194 is naturally temperature-sensitive.",
+          "value": {
+            "property": "temperature-sensitive replication"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2198265",
+            "quote": "Staphylococcus aureus plasmid pE194 manifests a natural thermosensitivity for replication and can be established in several species, both gram positive and gram negative, thus making it attractive for use as a delivery vector.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "copy_number",
+          "type": "copy_number",
+          "label": "pE194 is present at 55 to 60 copies per cell in Staphylococcus aureus.",
+          "value": {
+            "copies_per_cell": "55-60",
+            "host": "Staphylococcus aureus"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6499834",
+            "quote": "and pE194 (55-60 copies)",
+            "quote_source": "primary"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-22",
+        "accession": "UniProt:P03858",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 82
+      }
+    },
+    {
+      "name": "pE194 RepF (pE194ts)",
+      "display_name": "pE194 RepF (pE194ts)",
+      "marker": null,
+      "slug": "pE194_RepF_pE194ts",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P03858",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "pE194ts RepF",
+        "RepF (pE194ts)"
+      ],
+      "collections": [],
+      "description": "Rolling-circle initiator; Asp58 where the RepF of pE194 has Gly.",
+      "length": 199,
+      "protein_length_aa": 199,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Bae T, Banger AK, Wallace A, Glass EM, Aslund F, Schneewind O, Missiakas DM",
+          "title": "Staphylococcus aureus virulence genes identified by bursa aurealis mutagenesis and nematode killing.",
+          "journal": "Proc Natl Acad Sci U S A. 2004;101(33):12312-7",
+          "pmid": "15304642",
+          "doi": "10.1073/pnas.0404728101",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15304642/"
+        },
+        {
+          "authors": "Redder P, Linder P",
+          "title": "New range of vectors with a stringent 5-fluoroorotic acid-based counterselection system for generating mutants by allelic replacement in Staphylococcus aureus.",
+          "journal": "Appl Environ Microbiol. 2012;78(11):3846-54",
+          "pmid": "22447609",
+          "doi": "10.1128/AEM.00202-12",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22447609/"
+        },
+        {
+          "authors": "Sozhamannan S, Dabert P, Moretto V, Ehrlich SD, Gruss A",
+          "title": "Plus-origin mapping of single-stranded DNA plasmid pE194 and nick site homologies with other plasmids.",
+          "journal": "J Bacteriol. 1990;172(8):4543-8",
+          "pmid": "2198265",
+          "doi": "10.1128/jb.172.8.4543-4548.1990",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2198265/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "AY672109 (bursa aurealis delivery vector pBursa; Bae et al. 2004) protein AAU04870.1, identical over 199 aa.",
+      "functional_claims": [],
+      "uniprot_import": {
+        "fetched": "2026-12-22",
+        "accession": "UniProt:P03858",
+        "status": "variant",
+        "identity": 0.995,
+        "sequence_match": false,
+        "variants": [
+          {
+            "pos": 58,
+            "part": "D",
+            "uniprot": "G"
+          }
+        ],
+        "variant_rationale": "The RepF of pE194 (UniProt P03858) with G58D, the form of the protein in the temperature-sensitive pE194 shuttle vectors; the form is the point of the part, so the variant sequence is kept.",
+        "uniprot_entry_version": 82
+      }
     },
     {
       "name": "PEM7",
@@ -46767,6 +47505,7 @@
       "so_name": "origin_of_replication",
       "category": "origin",
       "hosts": [
+        "e_coli",
         "bacteria"
       ],
       "synonyms": [
@@ -46775,7 +47514,7 @@
         "pSH71 origin"
       ],
       "collections": [],
-      "description": "Origin of replication from Lactococcus plasmid pSH71 (also in pLZ12/pWV01 family). Rolling-circle replication, requires RepA.",
+      "description": "The plus origin was identified in the nearly identical plasmid pWV01 by its similarity to that of pLS1 (Leenhouts et al. 1991). pSH71 shares a sequence of about 50 bp with the origins of pE194 and pMV158 (Sozhamannan et al. 1990). The initiator is the separate part repA.",
       "length": 813,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -46792,13 +47531,150 @@
           "end": 813,
           "strand": 1,
           "citations": []
+        },
+        {
+          "label": "copG (ORF C)",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
+          "start": 585,
+          "end": 747,
+          "strand": 1,
+          "citations": [
+            1,
+            3
+          ]
         }
       ],
-      "references": [],
-      "main_citations": [],
+      "references": [
+        {
+          "authors": "Leenhouts KJ, Tolner B, Bron S, Kok J, Venema G, Seegers JF",
+          "title": "Nucleotide sequence and characterization of the broad-host-range lactococcal plasmid pWVO1.",
+          "journal": "Plasmid. 1991;26(1):55-66",
+          "pmid": "1840693",
+          "doi": "10.1016/0147-619x(91)90036-v",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1840693/"
+        },
+        {
+          "authors": "Sozhamannan S, Dabert P, Moretto V, Ehrlich SD, Gruss A",
+          "title": "Plus-origin mapping of single-stranded DNA plasmid pE194 and nick site homologies with other plasmids.",
+          "journal": "J Bacteriol. 1990;172(8):4543-8",
+          "pmid": "2198265",
+          "doi": "10.1128/jb.172.8.4543-4548.1990",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2198265/"
+        },
+        {
+          "authors": "Garay-Novillo JN, Garc\u00eda-Morena D, Ruiz-Mas\u00f3 J\u00c1, Barra JL, Del Solar G",
+          "title": "Combining Modules for Versatile and Optimal Labeling of Lactic Acid Bacteria: Two pMV158-Family Promiscuous Replicons, a Pneumococcal System for Constitutive or Inducible Gene Expression, and Two Fluorescent Proteins.",
+          "journal": "Front Microbiol. 2019;10:1431",
+          "pmid": "31297101",
+          "doi": "10.3389/fmicb.2019.01431",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31297101/"
+        },
+        {
+          "authors": "Kok J, van der Vossen JM, Venema G",
+          "title": "Construction of plasmid cloning vectors for lactic streptococci which also replicate in Bacillus subtilis and Escherichia coli.",
+          "journal": "Appl Environ Microbiol. 1984;48(4):726-31",
+          "pmid": "6095756",
+          "doi": "10.1128/aem.48.4.726-731.1984",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6095756/"
+        },
+        {
+          "authors": "Hullahalli K, Rodrigues M, Nguyen UT, Palmer K",
+          "title": "An Attenuated CRISPR-Cas System in Enterococcus faecalis Permits DNA Acquisition.",
+          "journal": "mBio. 2018;9(3):10.1128/mBio.00414-18",
+          "pmid": "29717009",
+          "doi": "10.1128/mBio.00414-18",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29717009/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
       "sourced": true,
       "sequence_source": "MF948287 (cloning vector pGR-ermB; Hullahalli et al., bioRxiv 2018) 1377..2189, identical over 813 bp; also contained exactly in the natural Lactococcus plasmids pLLE01H (PP589788, 1148..1960) and pE01H (CP126674, 1250..2062). The pSH71 record A09339 (379..1190) differs by small indels and one substitution (part position 736 C, A09339 T).",
-      "functional_claims": []
+      "functional_claims": [
+        {
+          "id": "host_range",
+          "type": "host_range",
+          "label": "pSH71-type replicons work in lactic acid bacteria and in Escherichia coli.",
+          "value": {
+            "hosts": [
+              "lactic acid bacteria",
+              "Escherichia coli"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "31297101",
+            "quote": "the two pMV158-family RC replicons (pMV158 and pSH71) most often employed for the construction of promiscuous fluorescent labeling vectors (Figure 1) are functional not only in virtually all LAB tested but also in E. coli",
+            "quote_source": "primary"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "requires_repa",
+          "type": "mechanism",
+          "label": "Replication needs RepA, which acts in trans (shown for pWV01).",
+          "value": {
+            "requires": "RepA",
+            "in_trans": true
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1840693",
+            "quote": "ORF A appeared to encode a trans-acting 26.8-kDa protein (RepA), necessary for replication.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "copy_number",
+          "type": "copy_number",
+          "label": "The pWV01 vector pGK12 has about 60 copies per cell in E. coli, 5 in Bacillus subtilis and 3 in Lactococcus lactis.",
+          "value": {
+            "plasmid": "pGK12 (pWV01 replicon)",
+            "e_coli": 60,
+            "b_subtilis": 5,
+            "l_lactis": 3
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6095756",
+            "quote": "The copy number in E. coli was about 60.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        }
+      ]
     },
     {
       "name": "pSH71 ori (core)",
@@ -46812,6 +47688,7 @@
       "so_name": "origin_of_replication",
       "category": "origin",
       "hosts": [
+        "e_coli",
         "bacteria"
       ],
       "synonyms": [
@@ -46819,16 +47696,75 @@
         "pLZ12 ori core"
       ],
       "collections": [],
-      "description": "Core origin of replication from pSH71/pLZ12. Minimal conserved region upstream of repA, shared across variants.",
+      "description": "The plus origin was identified in the nearly identical plasmid pWV01 by its similarity to that of pLS1 (Leenhouts et al. 1991). pSH71 shares a sequence of about 50 bp with the origins of pE194 and pMV158 (Sozhamannan et al. 1990). The initiator is the separate part repA.",
       "length": 513,
       "protein_length_aa": null,
       "regulated_by": [],
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
-      "references": [],
-      "main_citations": [],
+      "children": [
+        {
+          "label": "copG (ORF C)",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
+          "start": 285,
+          "end": 447,
+          "strand": 1,
+          "citations": [
+            1,
+            3
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Leenhouts KJ, Tolner B, Bron S, Kok J, Venema G, Seegers JF",
+          "title": "Nucleotide sequence and characterization of the broad-host-range lactococcal plasmid pWVO1.",
+          "journal": "Plasmid. 1991;26(1):55-66",
+          "pmid": "1840693",
+          "doi": "10.1016/0147-619x(91)90036-v",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1840693/"
+        },
+        {
+          "authors": "Sozhamannan S, Dabert P, Moretto V, Ehrlich SD, Gruss A",
+          "title": "Plus-origin mapping of single-stranded DNA plasmid pE194 and nick site homologies with other plasmids.",
+          "journal": "J Bacteriol. 1990;172(8):4543-8",
+          "pmid": "2198265",
+          "doi": "10.1128/jb.172.8.4543-4548.1990",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2198265/"
+        },
+        {
+          "authors": "Garay-Novillo JN, Garc\u00eda-Morena D, Ruiz-Mas\u00f3 J\u00c1, Barra JL, Del Solar G",
+          "title": "Combining Modules for Versatile and Optimal Labeling of Lactic Acid Bacteria: Two pMV158-Family Promiscuous Replicons, a Pneumococcal System for Constitutive or Inducible Gene Expression, and Two Fluorescent Proteins.",
+          "journal": "Front Microbiol. 2019;10:1431",
+          "pmid": "31297101",
+          "doi": "10.3389/fmicb.2019.01431",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31297101/"
+        },
+        {
+          "authors": "Kok J, van der Vossen JM, Venema G",
+          "title": "Construction of plasmid cloning vectors for lactic streptococci which also replicate in Bacillus subtilis and Escherichia coli.",
+          "journal": "Appl Environ Microbiol. 1984;48(4):726-31",
+          "pmid": "6095756",
+          "doi": "10.1128/aem.48.4.726-731.1984",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6095756/"
+        },
+        {
+          "authors": "Hullahalli K, Rodrigues M, Nguyen UT, Palmer K",
+          "title": "An Attenuated CRISPR-Cas System in Enterococcus faecalis Permits DNA Acquisition.",
+          "journal": "mBio. 2018;9(3):10.1128/mBio.00414-18",
+          "pmid": "29717009",
+          "doi": "10.1128/mBio.00414-18",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29717009/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
       "sourced": true,
       "sequence_source": "MF948287 (Cloning vector pGR-ermB, complete sequence) 1677..2189, identical over 513 bp; the oldest of 3 exact deposits.",
       "functional_claims": []
@@ -47127,6 +48063,208 @@
       "sourced": true,
       "sequence_source": "AY864928 (luciferase reporter vector pGL4.14[luc2/Hygro]; Promega, submitted 2004) 2139..2468, identical over 330 bp: the oldest of over 500 exact GenBank vector deposits. No SV40 genome record holds it: J02400 has G at position 270 (the part PSV40).",
       "functional_claims": []
+    },
+    {
+      "name": "pT181 dso",
+      "display_name": "pT181 dso",
+      "marker": null,
+      "slug": "pT181_dso",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": "GenBank:J01764",
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "category": "origin",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "pT181 double-strand origin",
+        "pT181 ori",
+        "pT181 origin of replication",
+        "pT181 leading strand origin"
+      ],
+      "collections": [],
+      "description": "The 168 bp to which Khan et al. (1982) located the origin. About 70 bp of it are enough for full function, including competition with a resident origin for RepC, and 43 bp when there is no competitor (Gennaro et al. 1989).",
+      "length": 168,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "RepC nick site",
+          "feature_type": "protein_bind",
+          "so_term": "SO:0000410",
+          "so_name": "protein_binding_site",
+          "start": 112,
+          "end": 114,
+          "strand": 1,
+          "citations": [
+            4,
+            5
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Khan SA, Adler GK, Novick RP",
+          "title": "Functional origin of replication of pT181 plasmid DNA is contained within a 168-base-pair segment.",
+          "journal": "Proc Natl Acad Sci U S A. 1982;79(15):4580-4",
+          "pmid": "6956881",
+          "doi": "10.1073/pnas.79.15.4580",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6956881/"
+        },
+        {
+          "authors": "Khan SA, Novick RP",
+          "title": "Complete nucleotide sequence of pT181, a tetracycline-resistance plasmid from Staphylococcus aureus.",
+          "journal": "Plasmid. 1983;10(3):251-9",
+          "pmid": "6657777",
+          "doi": "10.1016/0147-619x(83)90039-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6657777/"
+        },
+        {
+          "authors": "Gennaro ML, Iordanescu S, Novick RP, Murray RW, Steck TR, Khan SA",
+          "title": "Functional organization of the plasmid pT181 replication origin.",
+          "journal": "J Mol Biol. 1989;205(2):355-62",
+          "pmid": "2926812",
+          "doi": "10.1016/0022-2836(89)90346-x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2926812/"
+        },
+        {
+          "authors": "Noirot P, Bargonetti J, Novick RP",
+          "title": "Initiation of rolling-circle replication in pT181 plasmid: initiator protein enhances cruciform extrusion at the origin.",
+          "journal": "Proc Natl Acad Sci U S A. 1990;87(21):8560-4",
+          "pmid": "2236066",
+          "doi": "10.1073/pnas.87.21.8560",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2236066/"
+        },
+        {
+          "authors": "Koepsel RR, Murray RW, Rosenblum WD, Khan SA",
+          "title": "The replication initiator protein of plasmid pT181 has sequence-specific endonuclease and topoisomerase-like activities.",
+          "journal": "Proc Natl Acad Sci U S A. 1985;82(20):6845-9",
+          "pmid": "2995991",
+          "doi": "10.1073/pnas.82.20.6845",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2995991/"
+        },
+        {
+          "authors": "Highlander SK, Novick RP",
+          "title": "Mutational and physiological analyses of plasmid pT181 functions expressing incompatibility.",
+          "journal": "Plasmid. 1990;23(1):1-15",
+          "pmid": "1693440",
+          "doi": "10.1016/0147-619x(90)90039-f",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1693440/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "J01764 (Staphylococcus aureus plasmid pT181, complete sequence; Khan and Novick 1983) 4257..4424, annotated there as the replication origin, identical over 168 bp.",
+      "functional_claims": [
+        {
+          "id": "origin_extent",
+          "type": "mechanism",
+          "label": "The origin is contained within this 168 bp segment.",
+          "value": {
+            "length_bp": 168
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6956881",
+            "quote": "The origin was located to within 168 base pairs by two methods",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "minimal_origin",
+          "type": "sequence_variant",
+          "label": "About 70 bp are needed for full origin function; 43 bp are enough without a competing origin.",
+          "value": {
+            "full_function_bp": 70,
+            "minimal_bp": 43
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2926812",
+            "quote": "Deletion analysis showed that a sequence of about 70 base-pairs is required for full ori function, including the ability to compete with a co-resident wild-type origin for the trans-acting RepC protein. A shorter sequence of 43 base-pairs is sufficient for origin function in the absence of competition.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "copy_number",
+          "type": "copy_number",
+          "label": "pT181 is present at about 20 copies per cell in Staphylococcus aureus.",
+          "value": {
+            "copies_per_cell": 20,
+            "host": "Staphylococcus aureus"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "6657777",
+            "quote": "The plasmid has a copy number of about 20 per cell, and belongs to the incompatibility group inc3.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "incompatibility_group",
+          "type": "incompatibility_group",
+          "label": "pT181 belongs to incompatibility group 3; the origin itself expresses Inc3B by competing for RepC.",
+          "value": {
+            "group": "Inc3",
+            "determinant": "Inc3B"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1693440",
+            "quote": "Inc3B incompatibility is expressed by the leading strand replication origin and is due to competition for RepC.",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        }
+      ]
     },
     {
       "name": "PT3",
@@ -54117,6 +55255,211 @@
       "sourced": true,
       "sequence_source": "GenBank LC127310, reverse complement of 414..449; the array of the S. pyogenes SF370 genome has the same repeat.",
       "functional_claims": []
+    },
+    {
+      "name": "S. pyogenes tracrRNA",
+      "display_name": "S. pyogenes tracrRNA",
+      "marker": null,
+      "slug": "S._pyogenes_tracrRNA",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "NCBI:AE004092",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "tracrRNA",
+        "SpCas9 tracrRNA",
+        "trans-activating crRNA (S. pyogenes)",
+        "trans-activating CRISPR RNA (S. pyogenes)"
+      ],
+      "collections": [],
+      "description": "Long form of tracrRNA, which Deltcheva et al. (2011) call the 171 nt form: from the first of its two mapped 5' ends (part positions 1 and 3) to the last T of the terminator, 170 nt. Its own promoter lies upstream and is not in the part. Part positions 103 to 163 are the tracrRNA-derived bases of the sgRNA scaffold.",
+      "length": 170,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "-35",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000176",
+          "so_name": "minus_35_signal",
+          "start": 46,
+          "end": 52,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "-10",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000175",
+          "so_name": "minus_10_signal",
+          "start": 69,
+          "end": 75,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "tracrRNA 89 nt form",
+          "feature_type": "misc_RNA",
+          "so_term": "SO:0000655",
+          "so_name": "ncRNA",
+          "start": 81,
+          "end": 170,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "tracrRNA 75 nt form",
+          "feature_type": "misc_RNA",
+          "so_term": "SO:0000655",
+          "so_name": "ncRNA",
+          "start": 95,
+          "end": 170,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "tracrRNA terminator",
+          "feature_type": "terminator",
+          "so_term": "SO:0000141",
+          "so_name": "terminator",
+          "start": 133,
+          "end": 170,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Deltcheva E, Chylinski K, Sharma CM, Gonzales K, Chao Y, Pirzada ZA, Eckert MR, Vogel J, Charpentier E",
+          "title": "CRISPR RNA maturation by trans-encoded small RNA and host factor RNase III.",
+          "journal": "Nature. 2011;471(7340):602-7",
+          "pmid": "21455174",
+          "doi": "10.1038/nature09886",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21455174/"
+        },
+        {
+          "authors": "Jinek M, Chylinski K, Fonfara I, Hauer M, Doudna JA, Charpentier E",
+          "title": "A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity.",
+          "journal": "Science. 2012;337(6096):816-21",
+          "pmid": "22745249",
+          "doi": "10.1126/science.1225829",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22745249/"
+        },
+        {
+          "authors": "Ferretti JJ, McShan WM, Ajdic D, Savic DJ, Savic G, Lyon K, Primeaux C, Sezate S, Suvorov AN, Kenton S, Lai HS, Lin SP, Qian Y, Jia HG, Najar FZ, Ren Q, Zhu H, Song L, White J, Yuan X, Clifton SW, Roe BA, McLaughlin R",
+          "title": "Complete genome sequence of an M1 strain of Streptococcus pyogenes.",
+          "journal": "Proc Natl Acad Sci U S A. 2001;98(8):4658-63",
+          "pmid": "11296296",
+          "doi": "10.1073/pnas.071559398",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11296296/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "AE004092 (Streptococcus pyogenes SF370, complete genome; Ferretti et al. 2001), complement of 854370..854539, identical over 170 bp; the ends are those mapped by Deltcheva et al. (2011, Supplementary Fig. 4a).",
+      "functional_claims": [
+        {
+          "id": "mechanism_crrna_maturation",
+          "type": "mechanism",
+          "label": "Directs the maturation of crRNAs, with RNase III and Cas9 (Csn1).",
+          "value": {
+            "partners": [
+              "RNase III",
+              "Cas9 (Csn1)"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21455174",
+            "quote": "We show that tracrRNA directs the maturation of crRNAs by the activities of the widely conserved endogenous RNase III and the CRISPR-associated Csn1 protein",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "mechanism_dual_rna",
+          "type": "mechanism",
+          "label": "Paired with the mature crRNA, it directs Cas9 to cut the target DNA.",
+          "value": {
+            "partners": [
+              "crRNA",
+              "Cas9"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "22745249",
+            "quote": "the mature crRNA that is base-paired to trans-activating crRNA (tracrRNA) forms a two-RNA structure that directs the CRISPR-associated protein Cas9 to introduce double-stranded (ds) breaks in target DNA",
+            "quote_source": "primary",
+            "section": "Abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        },
+        {
+          "id": "minimal_89nt",
+          "type": "sequence_variant",
+          "label": "The 89 nt form is sufficient for processing of the precursor crRNA.",
+          "value": {
+            "form": "89 nt",
+            "sufficient_for": "pre-crRNA processing"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21455174",
+            "quote": "revealed that the 89 nt form of tracrRNA suffices for co-processing",
+            "quote_source": "primary",
+            "figure": "Fig 1c"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "ai-assistant"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null
+        }
+      ]
     },
     {
       "name": "SA splice acceptor",
@@ -69525,7 +70868,7 @@
     {
       "id": "cds",
       "label": "Coding sequences",
-      "n_parts": 200
+      "n_parts": 203
     },
     {
       "id": "protein_tag_domain",
@@ -69540,7 +70883,7 @@
     {
       "id": "origin",
       "label": "Origins of replication and transfer",
-      "n_parts": 39
+      "n_parts": 42
     },
     {
       "id": "recombination",
@@ -69570,7 +70913,7 @@
     {
       "id": "rna",
       "label": "RNA elements",
-      "n_parts": 16
+      "n_parts": 17
     },
     {
       "id": "intron",
@@ -69583,13 +70926,13 @@
       "id": "bacteria",
       "label": "Bacteria",
       "broader": null,
-      "n_parts": 118
+      "n_parts": 125
     },
     {
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 238
+      "n_parts": 243
     },
     {
       "id": "yeast",
