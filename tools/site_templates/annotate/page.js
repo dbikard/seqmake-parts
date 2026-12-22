@@ -253,8 +253,9 @@
     const facts = [];
     if (p.replicates_in.length) facts.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
     for (const c of p.copies || []) {
-      const where = [`${c.plasmid} in ${c.host}`, c.condition].filter(Boolean).join(", ");
-      facts.push(`Copy number with the ${esc(c.origin)}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>).`);
+      const bare = (s) => s.replace(/ \(.*\)$/, "");      // the part's page gives the conditions
+      const where = bare(c.plasmid) + (c.host ? ` in ${c.host}` : "");
+      facts.push(`Copy number with the ${esc(bare(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>).`);
     }
     if (p.markers.length) facts.push(`Carries <b>${esc(list(p.markers))}</b>.`);
     $("rfacts").innerHTML = facts.join(" ");
