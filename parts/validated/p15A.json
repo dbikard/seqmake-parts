@@ -9,7 +9,7 @@
     "data_file_division": "UNK",
     "date": "01-JAN-1980"
   },
-  "sequence": "TTTCCATAGGCTCCGCCCCCCTGACAAGCATCACGAAATCTGACGCTCAAATCAGTGGTGGCGAAACCCGACAGGACTATAAAGATACCAGGCGTTTCCCCCTGGCGGCTCCCTCGTGCGCTCTCCTGTTCCTGCCTTTCGGTTTACCGGTGTCATTCCGCTGTTATGGCCGCGTTTGTCTCATTCCACGCCTGACACTCAGTTCCGGGTAGGCAGTTCGCTCCAAGCTGGACTGTATGCACGAACCCCCCGTTCAGTCCGACCGCTGCGCCTTATCCGGTAACTATCGTCTTGAGTCCAACCCGGAAAGACATGCAAAAGCACCACTGGCAGCAGCCACTGGTAATTGATTTAGAGGAGTTAGTCTTGAAGTCATGCGCCGGTTAAGGCTAAACTGAAAGGACAAGTTTTGGTGACTGCGCTCCTCCAAGCCAGTTACCTCGGTTCAAAGAGTTGGTAGCTCAGAGAACCTTCGAAAAACCGCCCTGCAAGGCGGTTTTTTCGTTTTCAGAGCAAGAGATTACGCGCAGACCAAAACGATCTCAA",
+  "sequence": "TTGAGATCGTTTTGGTCTGCGCGTAATCTCTTGCTCTGAAAACGAAAAAACCGCCTTGCAGGGCGGTTTTTCGAAGGTTCTCTGAGCTACCAACTCTTTGAACCGAGGTAACTGGCTTGGAGGAGCGCAGTCACCAAAACTTGTCCTTTCAGTTTAGCCTTAACCGGCGCATGACTTCAAGACTAACTCCTCTAAATCAATTACCAGTGGCTGCTGCCAGTGGTGCTTTTGCATGTCTTTCCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGACTGAACGGGGGGTTCGTGCATACAGTCCAGCTTGGAGCGAACTGCCTACCCGGAACTGAGTGTCAGGCGTGGAATGAGACAAACGCGGCCATAACAGCGGAATGACACCGGTAAACCGAAAGGCAGGAACAGGAGAGCGCACGAGGGAGCCGCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCACTGATTTGAGCGTCAGATTTCGTGATGCTTGTCAGGGGGGCGGAGCCTATGGAAA",
   "references": [
     {
       "authors": "Selzer G, Som T, Itoh T, Tomizawa J",
@@ -65,7 +65,7 @@
           "p15A origin (pSU38)"
         ],
         "note": [
-          "Natural ColE1-type origin from the RNA II promoter -35 to the RNA-to-DNA transition; the antisense RNA I inhibits formation of the RNA II primer. The sequence is identical in p15A, pACYC177 and pACYC184 (V00309, X06402, X06403). RNA II is transcribed on the minus strand of the part."
+          "Natural ColE1-type origin from the RNA II promoter -35 to the RNA-to-DNA transition; the antisense RNA I inhibits formation of the RNA II primer. The sequence is identical in p15A, pACYC177 and pACYC184 (V00309, X06402, X06403). RNA II is transcribed on the plus strand of the part."
         ],
         "db_xref": [
           "SO:0000296",
@@ -76,9 +76,9 @@
     },
     {
       "type": "regulatory",
-      "start": 540,
-      "end": 546,
-      "strand": -1,
+      "start": 0,
+      "end": 6,
+      "strand": 1,
       "qualifiers": {
         "label": [
           "RNA II primer promoter -35"
@@ -103,9 +103,9 @@
     },
     {
       "type": "regulatory",
-      "start": 517,
-      "end": 523,
-      "strand": -1,
+      "start": 23,
+      "end": 29,
+      "strand": 1,
       "qualifiers": {
         "label": [
           "RNA II primer promoter -10"
@@ -130,9 +130,9 @@
     },
     {
       "type": "terminator",
-      "start": 480,
-      "end": 502,
-      "strand": 1,
+      "start": 44,
+      "end": 66,
+      "strand": -1,
       "qualifiers": {
         "label": [
           "RNA I terminator"
@@ -141,7 +141,7 @@
           "p15A"
         ],
         "note": [
-          "Rho-independent terminator on the plus (RNA I) strand: GC-rich inverted repeat (CCGCCCTGCAAGGCGG) forming a stem-loop, followed by a poly-T/poly-U tract (TTT..."
+          "Rho-independent terminator on the minus (RNA I) strand: GC-rich inverted repeat (CCGCCCTGCAAGGCGG) forming a stem-loop, followed by a poly-T/poly-U tract (TTT..."
         ],
         "db_xref": [
           "SO:0000141"
@@ -158,7 +158,7 @@
   ],
   "provenance": {
     "migrated_from": "genbank",
-    "sequence_source": "p15A origin; bases V00309 218-763 (Selzer et al. 1983), reverse complement, identical over this span. Also identical in pACYC184 (X06403) 848-1393."
+    "sequence_source": "p15A origin; bases V00309 218-763 (Selzer et al. 1983), identical over this span. Also identical in pACYC177 (X06402) 783-1328."
   },
   "functional_claims": [
     {
@@ -300,10 +300,10 @@
     {
       "id": "boundaries",
       "type": "sequence_feature",
-      "label": "Spans bases 218-763 of the p15A record V00309 (minus strand); replication starts at one of three consecutive nucleotides, deposited as 764-766, just outside this part",
+      "label": "Spans bases 218-763 of the p15A record V00309; replication starts at one of three consecutive nucleotides, deposited as 764-766, just after the last base of this part",
       "value": {
         "reference": "GenBank V00309",
-        "span": "218-763 (complement)",
+        "span": "218-763",
         "length_bp": 546,
         "replication_start": "V00309 764-766"
       },
@@ -331,10 +331,10 @@
     {
       "id": "sequence_variant__v2",
       "type": "sequence_variant",
-      "label": "The V00309 record flags a conflict at its bases 661-663 (bases 101-103 of the part), where another reading is one base shorter",
+      "label": "The V00309 record flags a conflict at its bases 661-663 (bases 444-446 of the part), where another reading is one base shorter",
       "value": {
         "conflict": "V00309 661..663, replace \"ag\"",
-        "part_bases": "101-103"
+        "part_bases": "444-446"
       },
       "ontology": {},
       "source": {
