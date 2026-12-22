@@ -538,6 +538,15 @@ def _hosts_list(manifest: dict) -> list[dict]:
     return out
 
 
+def renamed_slugs() -> dict[str, str]:
+    """Every slug a part once had -> the one it has now (changes.json, oldest first)."""
+    out: dict[str, str] = {}
+    for c in json.loads((ROOT / "changes.json").read_text(encoding="utf-8")):
+        if c.get("change") == "slug":
+            out = {old: c["to"] if new == c["from"] else new for old, new in out.items()} | {c["from"]: c["to"]}
+    return out
+
+
 def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
     """The page served at a retired part's permanent IRI (``…/parts/<slug>/``):
     what it was, when and why it was retired, and the part that replaced it."""
@@ -833,6 +842,17 @@ def main() -> int:
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(retired_page(r, names, "../../assets/site.css"),
                                       encoding="utf-8")
+
+    # a renamed part's old address leads to the new one
+    for old, new in renamed_slugs().items():
+        d = out / "parts" / old
+        if not d.exists() and (out / "parts" / new).exists():
+            d.mkdir()
+            (d / "index.html").write_text(
+                f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{E(names.get(new, new))}</title>'
+                f'<meta name="robots" content="noindex"><link rel="canonical" href="../{E(new)}/">'
+                f'<meta http-equiv="refresh" content="0; url=../{E(new)}/">'
+                f'<p>This part is now at <a href="../{E(new)}/">{E(names.get(new, new))}</a>.</p></html>\n', encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
     pages = ["", "annotate/", "parts/"] + [f"parts/{s}/" for s in by_slug]

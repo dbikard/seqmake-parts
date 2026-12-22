@@ -20,3 +20,13 @@ def test_retired_page_says_why_and_links_its_replacement():
 def test_retired_page_without_a_successor_has_no_link():
     page = retired_page({**ENTRY, "replaced_by": None}, {}, "../../assets/site.css")
     assert "Replaced by" not in page
+
+
+def test_every_former_slug_leads_to_a_part():
+    import json
+    from build_site import ROOT, renamed_slugs
+    parts = {f.stem for f in (ROOT / "parts").glob("*/*.json")}
+    retired = set(json.loads((ROOT / "retired.json").read_text(encoding="utf-8")))
+    gone = {old: new for old, new in renamed_slugs().items() if new not in parts | retired}
+    assert gone == {}
+    assert renamed_slugs()["acrII4A"] == "AcrIIA4"
