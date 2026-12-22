@@ -310,7 +310,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus transfer vector.")
     if by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
-    for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2")):
+    for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
@@ -412,7 +412,7 @@ def _crispr(whole: list, found) -> str:
     return f"A CRISPR plasmid: it carries {', '.join(names + here[:-1]) + ' and ' + here[-1] if names or here[:-1] else here[-1]}."
 
 
-_COLI = {"Ptac": "lacI", "Ptrc": "lacI", "PT5_lacO": "lacI", "ParaBAD": "araC", "PrhaBAD": "rhaS"}
+_COLI = {"Ptac": "lacI", "Ptrc": "lacI", "PT5_lacO": "lacI", "ParaBAD": "araC", "PrhaBAD": "rhaS", "PprpB": "prpR"}
 
 
 def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
@@ -429,7 +429,7 @@ def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
         for f in whole:
             a, b = bounds(f, n)
             if f.location.strand == p.location.strand and cards.get(slug_of(f), {}).get("coding") and not cards.get(slug_of(f), {}).get("marker") \
-                    and ((s - b if minus else a - e) - 1) % n <= 250 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR"):
+                    and ((s - b if minus else a - e) - 1) % n <= 250 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR", "prpR"):
                 return f"{common} promoter"
     return ""
 

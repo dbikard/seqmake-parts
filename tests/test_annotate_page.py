@@ -750,7 +750,7 @@ def test_a_scrap_with_a_change_is_not_drawn(page):
 def test_a_relative_that_lost_its_first_codons_still_gets_its_name(page):
     gene = _coded(_changed("GFP", "A65G", "L68V"))
     r = _annotate(page, _filler(300, 141) + "ATGCGTATGCGT" + gene[6:] + _filler(300, 142))
-    assert any(f["title"].startswith("GFPmut3,") for f in r["insights"]["findings"])
+    assert any(f["label"].startswith("GFPmut3") for f in r["molecule"]["features"])
     assert not any("GFP with introns" in f["label"] or f["label"].startswith("YFP") for f in r["molecule"]["features"])
 
 

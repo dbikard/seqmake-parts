@@ -1765,8 +1765,13 @@ def trim_pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         name = _names(c, slug)
         g = SeqFeature(SimpleLocation(lo, hi, _strand_of(rec, lo, hi, rest[at:at + size])), type="misc_feature")
         g.qualifiers = {"label": [f"{c.get('name', slug)} ({a}-{b})"], "db_xref": [PART_IRI + slug], "truncated": ["yes"], "split": ["yes"]}
-        if any(_overlap(g, h) >= 0.5 * _size(g) for h in parts):
+        over = [h for h in parts if any(h is x for x in rec.features) and _overlap(g, h) >= 0.5 * _size(g)]
+        # a short piece that several relatives share was named for one of them: this protein has it too
+        if any(not piece_range(str(h.qualifiers["label"][0])) or cards.get(slug_of(h), {}).get("feature_type") != "CDS"
+               or _overlap(g, h) < 0.9 * _size(h) for h in over):
             continue
+        gone = {str(h.qualifiers["label"][0]) for h in over}
+        rec.features = [x for x in rec.features if not any(x is h for h in over) and not gone & set(map(str, x.qualifiers.get("parent", [])))]
         rec.features.append(g)
         f.qualifiers["split"] = ["yes"]
         s, e = bounds(f, n)

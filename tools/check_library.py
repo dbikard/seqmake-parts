@@ -159,6 +159,12 @@ ALLOW_PAIRS: dict[frozenset, str] = {
     frozenset(("GFP", "YFP")):
         "two distinct published Aequorea GFP variants (GFP here is gfpmut2; YFP is "
         "EYFP, a variant_of EGFP): 98.3% identical, neither derived from the other",
+    frozenset(("GFP", "GFPmut3")):
+        "two mutants from the same screen of wild-type Aequorea GFP (GFP here is gfpmut2; Cormack et al. "
+        "1996): 99.2% identical, neither derived from the other",
+    frozenset(("GFPmut3", "YFP")):
+        "two published variants of Aequorea GFP (YFP is EYFP, a variant_of EGFP): 98.3% identical, "
+        "neither derived from the other",
 }
 
 ALLOW_PAIRS[frozenset(("SOX2 (human)", "Sox2 (mouse)"))] = (

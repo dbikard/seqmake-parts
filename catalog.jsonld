@@ -19669,6 +19669,58 @@
       }
     },
     {
+      "@id": "part:DsRed-Express",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:DsRed-Express_claim_oligomer"
+        },
+        {
+          "@id": "part:DsRed-Express_claim_growth"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "DsRed-Express",
+      "cat:sourceAccession": "NCBI:ABB83400.1",
+      "dcterms:description": "Red fluorescent protein that matures quickly, used to label whole cells and organelles. It forms oligomers, so it is not suited to tagging a protein. It also aggregates and can slow cell growth; DsRed-Express2 was made from it to avoid this.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:11753367"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18953349"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:21116992"
+        }
+      ],
+      "dcterms:title": "DsRed-Express",
+      "rdfs:label": "DsRed-Express",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/ABB83400.1"
+      },
+      "sbol:displayId": "DsRed-Express",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:DsRed-Express_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "DsRedExpress",
+        "DsRed Express"
+      ]
+    },
+    {
       "@id": "part:DsRed-Express2",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -19714,6 +19766,80 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "DsRed-Express2_sequence",
       "sbol:elements": "MDSTENVIKPFMRFKVHMEGSVNGHEFEIEGEGEGKPYEGTQTAKLQVTKGGPLPFAWDILSPQFQYGSKVYVKHPADIPDYKKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGTFIYHVKFIGVNFPSDGPVMQKKTLGWEPSTERLYPRDGVLKGEIHKALKLKGGGHYLVEFKSIYMAKKPVKLPGYYYVDSKLDITSHNEDYTVVEQYERAEARHHLFQ",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:DsRed-Express_claim_growth",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"cells\": \"HeLa\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "lentivirally transduced HeLa cells containing DsRed-Express showed a lag in growth compared to cells containing DsRed-Express2 or mEGFP",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to prefer DsRed-Express2",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18953349"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18953349"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:DsRed-Express_claim_growth_provenance"
+      },
+      "rdfs:label": "HeLa cells that made DsRed-Express grew more slowly at first than cells that made DsRed-Express2 or mEGFP."
+    },
+    {
+      "@id": "part:DsRed-Express_claim_growth_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:DsRed-Express_claim_oligomer",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"state\": \"oligomer\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "These oligomeric FPs cannot be used as fusion tags, but they are suitable for labeling organelles, whole cells, tissues, and entire organisms.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "introduction",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "rules it out for fusions",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:21116992"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:21116992"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:DsRed-Express_claim_oligomer_provenance"
+      },
+      "rdfs:label": "DsRed-Express and similar oligomeric red proteins suit whole cells and organelles, not fusions."
+    },
+    {
+      "@id": "part:DsRed-Express_claim_oligomer_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:DsRed-Express_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "DsRed-Express_sequence",
+      "sbol:elements": "MASSEDVIKEFMRFKVRMEGSVNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFQYGSKVYVKHPADIPDYKKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGSFIYKVKFIGVNFPSDGPVMQKKTMGWEASTERLYPRDGVLKGEIHKALKLKDGGHYLVEFKSIYMAKKPVQLPGYYYVDSKLDITSHNEDYTIVEQYERAEGRHHLFL",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -25760,6 +25886,347 @@
       ]
     },
     {
+      "@id": "part:GFP1-10",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:GFP1-10_claim_split_tag"
+        },
+        {
+          "@id": "part:GFP1-10_claim_background"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "GFP1-10",
+      "cat:sourceAccession": "NCBI:WXH45375.1",
+      "dcterms:description": "The large piece of split GFP. By itself it is almost dark; it lights up when it meets GFP11, the short tag placed on your protein. It is expressed in the cell, or added to a lysate, to detect the tagged protein.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:15580262"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:28851864"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29593344"
+        }
+      ],
+      "dcterms:title": "GFP1-10",
+      "rdfs:label": "GFP1-10",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/WXH45375.1"
+      },
+      "sbol:displayId": "GFP1-10",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:GFP1-10_feature_0"
+        },
+        {
+          "@id": "part:GFP1-10_feature_1"
+        },
+        {
+          "@id": "part:GFP1-10_feature_2"
+        },
+        {
+          "@id": "part:GFP1-10_feature_3"
+        },
+        {
+          "@id": "part:GFP1-10_feature_4"
+        },
+        {
+          "@id": "part:GFP1-10_feature_5"
+        },
+        {
+          "@id": "part:GFP1-10_feature_6"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:GFP1-10_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "GFP 1-10",
+        "spGFP1-10",
+        "splitGFP1-10",
+        "split GFP 1-10",
+        "GFP1-10 OPT"
+      ]
+    },
+    {
+      "@id": "part:GFP1-10_claim_background",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"partner_absent\": \"weak background\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "when GFP1\u201310 is expressed by itself, we observed a weak but non-negligible fluorescence background even without the expression of GFP11 fragment. Comparing HEK 293T cell lines stably expressing GFP1\u201310 from the strong SFFV promoter and the weak PGK promotor, we found that the background is positively correlated with the GFP1\u201310 expression level",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "decides how strongly to express it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:GFP1-10_claim_background_provenance"
+      },
+      "rdfs:label": "Human cells that express GFP1-10 without GFP11 show a weak green background, stronger when more GFP1-10 is made."
+    },
+    {
+      "@id": "part:GFP1-10_claim_background_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:GFP1-10_claim_split_tag",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"partner\": \"GFP11\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "We have engineered soluble, self-associating fragments of GFP that can be used to tag and detect either soluble or insoluble proteins in living cells or cell lysates.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what it is for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:15580262"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:15580262"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:GFP1-10_claim_split_tag_provenance"
+      },
+      "rdfs:label": "The two pieces of GFP find each other without help, so a tagged protein can be detected in living cells or in lysates, whether soluble or not."
+    },
+    {
+      "@id": "part:GFP1-10_claim_split_tag_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:GFP1-10_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29593344"
+      },
+      "dcterms:title": "N39I",
+      "sbol:displayId": "GFP1-10_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:GFP1-10_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:GFP1-10_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 39,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GFP1-10_sequence"
+      },
+      "sbol:start": 39
+    },
+    {
+      "@id": "part:GFP1-10_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29593344"
+      },
+      "dcterms:title": "T105K",
+      "sbol:displayId": "GFP1-10_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:GFP1-10_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:GFP1-10_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 105,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GFP1-10_sequence"
+      },
+      "sbol:start": 105
+    },
+    {
+      "@id": "part:GFP1-10_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29593344"
+      },
+      "dcterms:title": "E111V",
+      "sbol:displayId": "GFP1-10_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:GFP1-10_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:GFP1-10_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 111,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GFP1-10_sequence"
+      },
+      "sbol:start": 111
+    },
+    {
+      "@id": "part:GFP1-10_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29593344"
+      },
+      "dcterms:title": "I128T",
+      "sbol:displayId": "GFP1-10_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:GFP1-10_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:GFP1-10_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 128,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GFP1-10_sequence"
+      },
+      "sbol:start": 128
+    },
+    {
+      "@id": "part:GFP1-10_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29593344"
+      },
+      "dcterms:title": "K166T",
+      "sbol:displayId": "GFP1-10_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:GFP1-10_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:GFP1-10_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 166,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GFP1-10_sequence"
+      },
+      "sbol:start": 166
+    },
+    {
+      "@id": "part:GFP1-10_feature_5",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29593344"
+      },
+      "dcterms:title": "I167V",
+      "sbol:displayId": "GFP1-10_feature_5",
+      "sbol:hasLocation": {
+        "@id": "part:GFP1-10_feature_5_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:GFP1-10_feature_5_range",
+      "@type": "sbol:Range",
+      "sbol:end": 167,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GFP1-10_sequence"
+      },
+      "sbol:start": 167
+    },
+    {
+      "@id": "part:GFP1-10_feature_6",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:29593344"
+      },
+      "dcterms:title": "S205T",
+      "sbol:displayId": "GFP1-10_feature_6",
+      "sbol:hasLocation": {
+        "@id": "part:GFP1-10_feature_6_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:GFP1-10_feature_6_range",
+      "@type": "sbol:Range",
+      "sbol:end": 205,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:GFP1-10_sequence"
+      },
+      "sbol:start": 205
+    },
+    {
+      "@id": "part:GFP1-10_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "GFP1-10_sequence",
+      "sbol:elements": "MSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATIGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGKYKTRAVVKFEGDTLVNRIELKGTDFKEDGNILGHKLEYNFNSHNVYITADKQKNGIKANFTVRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQTVLSKDPNEK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:GFP11",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -26095,6 +26562,132 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "GFP_sequence",
       "sbol:elements": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFAYGLQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:GFPmut3",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:GFPmut3_claim_brightness"
+        },
+        {
+          "@id": "part:GFPmut3_claim_yeast"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "GFPmut3",
+      "cat:sourceAccession": "NCBI:AAB18957.1",
+      "dcterms:description": "Bright green fluorescent protein, used as a reporter in bacteria and yeast. It is wild-type GFP with two changes, S65G and S72A. yEGFP is the same protein, made from codons chosen for the yeast Candida albicans.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8707053"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9043107"
+        }
+      ],
+      "dcterms:title": "GFPmut3",
+      "rdfs:label": "GFPmut3",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAB18957.1"
+      },
+      "sbol:displayId": "GFPmut3",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:GFPmut3_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "yEGFP",
+        "yeGFP",
+        "yEGFP3",
+        "yeast-enhanced GFP",
+        "GFP mut3"
+      ]
+    },
+    {
+      "@id": "part:GFPmut3_claim_brightness",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"excitation_nm\": 488, \"fold\": \"20-35\", \"relative_to\": \"wild-type GFP\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "select variants of GFP that fluoresce between 20-and 35-fold more intensely than wild type (wt), when excited at 488 nm",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "excited by the common blue laser",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8707053"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:8707053"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:GFPmut3_claim_brightness_provenance"
+      },
+      "rdfs:label": "GFPmut3 comes from a screen for GFP mutants 20 to 35 times brighter than wild-type GFP under 488 nm light."
+    },
+    {
+      "@id": "part:GFPmut3_claim_brightness_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:GFPmut3_claim_yeast",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"hosts\": [\"C. albicans\", \"S. cerevisiae\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "yEGFP3 can be used as a versatile reporter of gene expression in C. albicans and Saccharomyces cerevisiae",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "which gene version to use in yeast",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9043107"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9043107"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:GFPmut3_claim_yeast_provenance"
+      },
+      "rdfs:label": "The codon-optimized gene, yEGFP3, is a reporter in Candida albicans and Saccharomyces cerevisiae."
+    },
+    {
+      "@id": "part:GFPmut3_claim_yeast_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:GFPmut3_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "GFPmut3_sequence",
+      "sbol:elements": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFGYGVQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -78324,6 +78917,394 @@
       }
     },
     {
+      "@id": "part:Tol1_left_end",
+      "@type": "sbol:Component",
+      "cat:category": "mobile_end",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Tol1_left_end_claim_minimal_ends"
+        },
+        {
+          "@id": "part:Tol1_left_end_claim_capacity"
+        },
+        {
+          "@id": "part:Tol1_left_end_claim_tol2_independent"
+        }
+      ],
+      "cat:host": [
+        "zebrafish",
+        "mammalian"
+      ],
+      "cat:slug": "Tol1_left_end",
+      "dcterms:description": "Left end of the Tol1 transposon of the medaka fish, used to make transgenic zebrafish. Your cargo goes between this end and the right end, and Tol1 transposase, supplied separately, inserts it into the genome. Tol1 works independently of Tol2.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:17975703"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18729212"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17554475"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8552044"
+        }
+      ],
+      "dcterms:title": "Tol1 left end",
+      "rdfs:label": "Tol1 left end",
+      "sbol:displayId": "Tol1_left_end",
+      "sbol:hasFeature": {
+        "@id": "part:Tol1_left_end_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Tol1_left_end_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000101"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Tol1 L",
+        "Tol1 5' end"
+      ]
+    },
+    {
+      "@id": "part:Tol1_left_end_claim_capacity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"length_kb\": 22.1, \"relative_frequency\": \"about 1/5 of a 2.1 kb element\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "The longest Tol1 element we examined measured 22.1 kb, and its transposition frequency was approximately one fifth that of a 2.1-kb element.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "how much cargo fits",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17975703"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17975703"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Tol1_left_end_claim_capacity_provenance"
+      },
+      "rdfs:label": "Tol1 can carry about 22 kb, at about one fifth of the efficiency of a 2 kb element."
+    },
+    {
+      "@id": "part:Tol1_left_end_claim_capacity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Tol1_left_end_claim_minimal_ends",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"left_bp\": 157, \"right_bp\": 106}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "a Tol1 element consisting of 157-bp left- and 106-bp right-terminal regions could be transposed without a loss of transposition efficiency",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows that these ends are enough",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17975703"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17975703"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Tol1_left_end_claim_minimal_ends_provenance"
+      },
+      "rdfs:label": "A Tol1 element cut down to a 157 bp left end and a 106 bp right end still jumps with full efficiency."
+    },
+    {
+      "@id": "part:Tol1_left_end_claim_minimal_ends_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Tol1_left_end_claim_tol2_independent",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"independent_of\": \"Tol2\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "We also observed functional independence of the Tol1 transposase-substrate system from that of Tol2, another medaka-derived transposon.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the two can be used in the same fish",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18729212"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18729212"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Tol1_left_end_claim_tol2_independent_provenance"
+      },
+      "rdfs:label": "Tol1 and its transposase work independently of Tol2."
+    },
+    {
+      "@id": "part:Tol1_left_end_claim_tol2_independent_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Tol1_left_end_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8552044"
+      },
+      "dcterms:title": "Tol1 terminal inverted repeat (left)",
+      "sbol:displayId": "Tol1_left_end_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Tol1_left_end_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000481"
+      }
+    },
+    {
+      "@id": "part:Tol1_left_end_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 14,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Tol1_left_end_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:Tol1_left_end_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Tol1_left_end_sequence",
+      "sbol:elements": "CAGTAGCGGTTCTAGGCACGGGCCGTCCGGGCGGTGGCCTGGGGCGGAAAACTGAAGGGGGGCGGCACCGGCGGCTCAGCCCTTGTAATATATTATATGCACCACTATTGGTTTACTTATGTCACAGTTTGTAAGTTTGTAACAGCCTGAACCTG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Tol1_right_end",
+      "@type": "sbol:Component",
+      "cat:category": "mobile_end",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:Tol1_right_end_claim_minimal_ends"
+        },
+        {
+          "@id": "part:Tol1_right_end_claim_capacity"
+        },
+        {
+          "@id": "part:Tol1_right_end_claim_tol2_independent"
+        }
+      ],
+      "cat:host": [
+        "zebrafish",
+        "mammalian"
+      ],
+      "cat:slug": "Tol1_right_end",
+      "cat:sourceAccession": "GenBank:D42062.1",
+      "dcterms:description": "Right end of the Tol1 transposon of the medaka fish, used to make transgenic zebrafish. It is paired with the left end, one on each side of the cargo that Tol1 transposase inserts into the genome. Tol1 works independently of Tol2.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:17975703"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18729212"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17554475"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8552044"
+        }
+      ],
+      "dcterms:title": "Tol1 right end",
+      "rdfs:label": "Tol1 right end",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/D42062.1"
+      },
+      "sbol:displayId": "Tol1_right_end",
+      "sbol:hasFeature": {
+        "@id": "part:Tol1_right_end_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Tol1_right_end_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000101"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "Tol1 R",
+        "Tol1 3' end"
+      ]
+    },
+    {
+      "@id": "part:Tol1_right_end_claim_capacity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"length_kb\": 22.1, \"relative_frequency\": \"about 1/5 of a 2.1 kb element\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "The longest Tol1 element we examined measured 22.1 kb, and its transposition frequency was approximately one fifth that of a 2.1-kb element.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "how much cargo fits",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17975703"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17975703"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Tol1_right_end_claim_capacity_provenance"
+      },
+      "rdfs:label": "Tol1 can carry about 22 kb, at about one fifth of the efficiency of a 2 kb element."
+    },
+    {
+      "@id": "part:Tol1_right_end_claim_capacity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Tol1_right_end_claim_minimal_ends",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "sequence_feature",
+      "cat:claimValue": "{\"left_bp\": 157, \"right_bp\": 106}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "a Tol1 element consisting of 157-bp left- and 106-bp right-terminal regions could be transposed without a loss of transposition efficiency",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows that these ends are enough",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17975703"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17975703"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Tol1_right_end_claim_minimal_ends_provenance"
+      },
+      "rdfs:label": "A Tol1 element cut down to a 157 bp left end and a 106 bp right end still jumps with full efficiency."
+    },
+    {
+      "@id": "part:Tol1_right_end_claim_minimal_ends_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Tol1_right_end_claim_tol2_independent",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"independent_of\": \"Tol2\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "We also observed functional independence of the Tol1 transposase-substrate system from that of Tol2, another medaka-derived transposon.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the two can be used in the same fish",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18729212"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18729212"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Tol1_right_end_claim_tol2_independent_provenance"
+      },
+      "rdfs:label": "Tol1 and its transposase work independently of Tol2."
+    },
+    {
+      "@id": "part:Tol1_right_end_claim_tol2_independent_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Tol1_right_end_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8552044"
+      },
+      "dcterms:title": "Tol1 terminal inverted repeat (right)",
+      "sbol:displayId": "Tol1_right_end_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Tol1_right_end_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000481"
+      }
+    },
+    {
+      "@id": "part:Tol1_right_end_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 106,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Tol1_right_end_sequence"
+      },
+      "sbol:start": 93
+    },
+    {
+      "@id": "part:Tol1_right_end_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Tol1_right_end_sequence",
+      "sbol:elements": "ACATTTCAGTTGACGAAGACAAACAAAGTTCTGTTGTGACTATGGGGGGGGGGGGCGCCTGGGGATGGTCTCGCCCGGGGAGTAATTCAGGGTAGAACCGCCACTG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:Tol2_left_end",
       "@type": "sbol:Component",
       "cat:category": "mobile_end",
@@ -102010,6 +102991,88 @@
       }
     },
     {
+      "@id": "part:mClover3",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:mClover3_claim_photostability"
+      },
+      "cat:host": "any",
+      "cat:slug": "mClover3",
+      "cat:sourceAccession": "NCBI:ATE88096.1",
+      "dcterms:description": "Bright monomeric green fluorescent protein, used as a fusion tag and as the FRET partner of mRuby3. It bleaches more slowly than Clover, from which it was made. Excitation is at 506 nm and emission at 518 nm.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26879144"
+      },
+      "dcterms:title": "mClover3",
+      "rdfs:label": "mClover3",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/ATE88096.1"
+      },
+      "sbol:displayId": "mClover3",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mClover3_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "mClover 3",
+        "Clover3"
+      ]
+    },
+    {
+      "@id": "part:mClover3_claim_photostability",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"improved\": \"photostability\", \"percent\": 60, \"relative_to\": \"Clover\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "mClover3 improves photostability by 60%",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it over Clover",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26879144"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:26879144"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mClover3_claim_photostability_provenance"
+      },
+      "rdfs:label": "mClover3 is 60% more photostable than Clover."
+    },
+    {
+      "@id": "part:mClover3_claim_photostability_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mClover3_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mClover3_sequence",
+      "sbol:elements": "MVSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATNGKLTLKFICTTGKLPVPWPTLVTTFGYGVACFSRYPDHMKQHDFFKSAMPEGYVQERTISFKDDGTYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNFNSHYVYITADKQKNCIKANFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSHQSKLSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:mEGFP",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -102365,6 +103428,121 @@
       }
     },
     {
+      "@id": "part:mGreenLantern",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:mGreenLantern_claim_brightness"
+        },
+        {
+          "@id": "part:mGreenLantern_claim_replaces_egfp"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "mGreenLantern",
+      "cat:sourceAccession": "NCBI:UZP65127.1",
+      "dcterms:description": "Monomeric green fluorescent protein, up to six times brighter in cells than EGFP and developed to show the shape of neurons. It works with the usual GFP filters and is recognized by antibodies against EGFP.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33208539"
+      },
+      "dcterms:title": "mGreenLantern",
+      "rdfs:label": "mGreenLantern",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/UZP65127.1"
+      },
+      "sbol:displayId": "mGreenLantern",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mGreenLantern_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": "mGL"
+    },
+    {
+      "@id": "part:mGreenLantern_claim_brightness",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"fold\": \"up to 6\", \"relative_to\": \"EGFP\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "a fluorescent protein having up to sixfold greater brightness in cells than EGFP",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it over EGFP",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33208539"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33208539"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mGreenLantern_claim_brightness_provenance"
+      },
+      "rdfs:label": "mGreenLantern is up to six times brighter in cells than EGFP."
+    },
+    {
+      "@id": "part:mGreenLantern_claim_brightness_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mGreenLantern_claim_replaces_egfp",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"antibodies\": \"EGFP\", \"filters\": \"GFP\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "mGreenLantern can directly replace EGFP/EYFP in diverse systems due to its compatibility with GFP filter sets, recognition by EGFP antibodies",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "no new filters or antibodies needed",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33208539"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33208539"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mGreenLantern_claim_replaces_egfp_provenance"
+      },
+      "rdfs:label": "GFP filter sets and EGFP antibodies work with mGreenLantern, so it can replace EGFP directly."
+    },
+    {
+      "@id": "part:mGreenLantern_claim_replaces_egfp_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mGreenLantern_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mGreenLantern_sequence",
+      "sbol:elements": "MVSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATNGKLTLKFICTTGKLPVPWPTLVTTLGYGVACFARYPDHMKQHDFFKSAMPEGYVQERTISFKDDGTYKTRAEVKFEGDTLVNRIVLKGIDFKEDGNILGHKLEYNFNSHKVYITADKQKNGIKANFKTRHNVEDGGVQLADHYQQNTPIGDGPVLLPDNHYLSHQSKLSKDPNEKRDHMVLKERVTAAGITHDMDELYK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:mKO2",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -102538,10 +103716,465 @@
       ]
     },
     {
+      "@id": "part:mNeonGreen2_1-10",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:mNeonGreen2_1-10_claim_background"
+      },
+      "cat:host": "any",
+      "cat:slug": "mNeonGreen2_1-10",
+      "dcterms:description": "The large piece of split mNeonGreen2, a yellow-green fluorescent protein. It lights up when it meets the matching short tag, mNeonGreen2 11. Without the tag, cells that make it show less background than cells that make GFP1-10.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "mNeonGreen2 1-10",
+      "rdfs:label": "mNeonGreen2 1-10",
+      "sbol:displayId": "mNeonGreen2_1-10",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:mNeonGreen2_1-10_feature_0"
+        },
+        {
+          "@id": "part:mNeonGreen2_1-10_feature_1"
+        },
+        {
+          "@id": "part:mNeonGreen2_1-10_feature_2"
+        },
+        {
+          "@id": "part:mNeonGreen2_1-10_feature_3"
+        },
+        {
+          "@id": "part:mNeonGreen2_1-10_feature_4"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mNeonGreen2_1-10_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "mNG2 1-10",
+        "split mNeonGreen2 1-10"
+      ]
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_claim_background",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "biophysics",
+      "cat:claimValue": "{\"cells\": \"HEK 293T\", \"partner_absent\": \"no added background\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "even when using the SFFV promoter, the signal from mNG21\u201310-expressing cells is indistinguishable from wild-type cell autofluorescence",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the reason to choose it over GFP1-10",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mNeonGreen2_1-10_claim_background_provenance"
+      },
+      "rdfs:label": "HEK 293T cells that make mNeonGreen2 1-10 alone, even from a strong promoter, are no brighter than normal cells."
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_claim_background_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "K128M",
+      "sbol:displayId": "mNeonGreen2_1-10_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:mNeonGreen2_1-10_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 128,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mNeonGreen2_1-10_sequence"
+      },
+      "sbol:start": 128
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "S142T",
+      "sbol:displayId": "mNeonGreen2_1-10_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:mNeonGreen2_1-10_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 142,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mNeonGreen2_1-10_sequence"
+      },
+      "sbol:start": 142
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "R150M",
+      "sbol:displayId": "mNeonGreen2_1-10_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:mNeonGreen2_1-10_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 150,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mNeonGreen2_1-10_sequence"
+      },
+      "sbol:start": 150
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "G172V",
+      "sbol:displayId": "mNeonGreen2_1-10_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:mNeonGreen2_1-10_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 172,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mNeonGreen2_1-10_sequence"
+      },
+      "sbol:start": 172
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_4",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "K213M",
+      "sbol:displayId": "mNeonGreen2_1-10_feature_4",
+      "sbol:hasLocation": {
+        "@id": "part:mNeonGreen2_1-10_feature_4_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_feature_4_range",
+      "@type": "sbol:Range",
+      "sbol:end": 213,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mNeonGreen2_1-10_sequence"
+      },
+      "sbol:start": 213
+    },
+    {
+      "@id": "part:mNeonGreen2_1-10_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mNeonGreen2_1-10_sequence",
+      "sbol:elements": "MVSKGEEDNMASLPATHELHIFGSINGVDFDMVGQGTGNPNDGYEELNLKSTKGDLQFSPWILVPHIGYGFHQYLPYPDGMSPFQAAMVDGSGYQVHRTMQFEDGASLTVNYRYTYEGSHIKGEAQVMGTGFPADGPVMTNTLTAADWCMSKKTYPNDKTIISTFKWSYTTVNGKRYRSTARTTYTFAKPMAANYLKNQPMYVFRKTELKHSM",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:mNeonGreen2_11",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:mNeonGreen2_11_claim_knock_in"
+      },
+      "cat:host": "any",
+      "cat:slug": "mNeonGreen2_11",
+      "dcterms:description": "Short tag of 16 amino acids, the small piece of split mNeonGreen2. The tagged protein glows yellow-green only where the large piece, mNeonGreen2 1-10, is also present. The tag is small enough to be added to a gene in its own place by genome editing.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "mNeonGreen2 11",
+      "rdfs:label": "mNeonGreen2 11",
+      "sbol:displayId": "mNeonGreen2_11",
+      "sbol:hasFeature": {
+        "@id": "part:mNeonGreen2_11_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mNeonGreen2_11_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "mNG2 11",
+        "mNG211",
+        "split mNeonGreen2 11",
+        "TELNFKEWQKAFTDMM"
+      ]
+    },
+    {
+      "@id": "part:mNeonGreen2_11_claim_knock_in",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"compared_with\": \"GFP11\", \"targets\": 3}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "In all three cases, we observed similar or stronger fluorescence from mNG211 knock-in cells than GFP11 knock-in cells.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "choice between the two split tags",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mNeonGreen2_11_claim_knock_in_provenance"
+      },
+      "rdfs:label": "In knock-ins at three human genes, the mNeonGreen2 11 tag gave fluorescence similar to or stronger than GFP11."
+    },
+    {
+      "@id": "part:mNeonGreen2_11_claim_knock_in_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mNeonGreen2_11_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28851864"
+      },
+      "dcterms:title": "V15M",
+      "sbol:displayId": "mNeonGreen2_11_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:mNeonGreen2_11_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:mNeonGreen2_11_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 15,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:mNeonGreen2_11_sequence"
+      },
+      "sbol:start": 15
+    },
+    {
+      "@id": "part:mNeonGreen2_11_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mNeonGreen2_11_sequence",
+      "sbol:elements": "TELNFKEWQKAFTDMM",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:mNeonGreen_sequence",
       "@type": "sbol:Sequence",
       "sbol:displayId": "mNeonGreen_sequence",
       "sbol:elements": "MVSKGEEDNMASLPATHELHIFGSINGVDFDMVGQGTGNPNDGYEELNLKSTKGDLQFSPWILVPHIGYGFHQYLPYPDGMSPFQAAMVDGSGYQVHRTMQFEDGASLTVNYRYTYEGSHIKGEAQVKGTGFPADGPVMTNSLTAADWCRSKKTYPNDKTIISTFKWSYTTGNGKRYRSTARTTYTFAKPMAANYLKNQPMYVFRKTELKHSKTELNFKEWQKAFTDVMGMDELYK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:mNeptune2_5",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:mNeptune2_5_claim_spectrum"
+        },
+        {
+          "@id": "part:mNeptune2_5_claim_hela"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "mNeptune2_5",
+      "cat:sourceAccession": "NCBI:AHL19969.1",
+      "dcterms:description": "Monomeric far-red fluorescent protein, excited at 599 nm and emitting at 643 nm. As a purified protein it is brighter than the original mNeptune, but in HeLa cells it was dimmer.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24633408"
+      },
+      "dcterms:title": "mNeptune2.5",
+      "rdfs:label": "mNeptune2.5",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AHL19969.1"
+      },
+      "sbol:displayId": "mNeptune2_5",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mNeptune2_5_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": "mNeptune 2.5"
+    },
+    {
+      "@id": "part:mNeptune2_5_claim_hela",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"cells\": \"HeLa\", \"percent_dimmer\": 35, \"relative_to\": \"mNeptune1\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "while mNeptune2.5 was 35% dimmer",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "may decide against it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24633408"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:24633408"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mNeptune2_5_claim_hela_provenance"
+      },
+      "rdfs:label": "In HeLa cells mNeptune2.5 was 35% dimmer than mNeptune, although the purified protein is brighter."
+    },
+    {
+      "@id": "part:mNeptune2_5_claim_hela_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mNeptune2_5_claim_spectrum",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "detection",
+      "cat:claimValue": "{\"emission_nm\": 643, \"excitation_nm\": 599}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "is 25% brighter than mNeptune2 and 54% brighter than mNeptune1 (\u03b5 = 95 mM\u22121 cm\u22121, \u03d5 = 0.28), but is slightly blue-shifted in excitation and emission (peak ex/em, 599/643 nm",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "filter choice",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24633408"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:24633408"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:mNeptune2_5_claim_spectrum_provenance"
+      },
+      "rdfs:label": "Excitation 599 nm and emission 643 nm; purified, it is brighter than mNeptune."
+    },
+    {
+      "@id": "part:mNeptune2_5_claim_spectrum_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:mNeptune2_5_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mNeptune2_5_sequence",
+      "sbol:elements": "MVSKGEELIKENMHTKLYMEGTVNNHHFKCTHEGEGKPYEGTQTNRIKVVEGGPLPFAFDILATCFMYGSKTFINHTQGIPDFFKQSFPEGFTWERVTTYEDGGVLTVTQDTSLQDGCLIYNVKLRGVNFPSNGPVMQKKTLGWEASTETLYPADGGLEGRCDMALKLVGGGHLHCNLKTTYRSKKPAKNLKMPGVYFVDRRLERIKEADNETYVEQHEVAVARYCDLPSKLGHKLNGMDELYK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
