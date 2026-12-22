@@ -1208,3 +1208,13 @@ def test_the_calmodulin_of_gcamp_is_not_drawn_on_its_own(page):
     labels = lambda p: [f["label"] for f in _annotate(page, _filler(300, 501) + _coded(_changed(p)) + _filler(300, 502))["molecule"]["features"]]
     assert not any(x.startswith("Calmodulin (human)") for x in labels("GCaMP6s"))
     assert any(x.startswith("Calmodulin (human)") for x in labels("Calmodulin_human"))
+
+
+@engine
+def test_a_gfp_in_two_exons_is_named_for_the_relative_that_fits_both(page):
+    gene = _coded(_changed("EGFP"))
+    dna = _filler(300, 611) + gene[:630] + "GTAAGT" + _filler(2100, 612) + "TTTCAG" + gene[630:] + _filler(300, 613)
+    r = _annotate(page, dna)
+    split = [f for f in r["insights"]["findings"] if f["kind"] == "split"]
+    assert [f["slug"] for f in split] == ["EGFP"] and "carries" not in split[0]["text"]
+    assert not any(x["label"].startswith("CFP") for x in r["molecule"]["features"])

@@ -1844,6 +1844,19 @@ def trim_pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         # the rest of the protein, exact, somewhere else
         if any(g is not f and slug_of(g) == slug for g in parts):
             continue
+        # relatives of one length differ by a few residues: the one that fits what is read here gives the name
+        if j - i == r - p and t[i:j] != q[p:r]:
+            off = lambda s: sum(x != y for x, y in zip(t[i:j], s[p:r]))
+            kin = [(off(s), o, s) for o, v in seqs.items() if o != slug and cards.get(o, {}).get("feature_type") == "CDS"
+                   and len(s := (v or ("", ""))[1].rstrip("*")) == len(q) and s[r:r + 20] == q[r:r + 20]]
+            if kin and min(kin)[0] < off(q):
+                _, slug, q = min(kin)
+                c, old = cards[slug], raw
+                raw = f"{c.get('name', slug)} ({span[0]}-{span[1]})"
+                for g in rec.features:
+                    if old in map(str, g.qualifiers.get("parent", [])):
+                        g.qualifiers["parent"] = [raw]
+                f.qualifiers["label"], f.qualifiers["db_xref"] = [raw], [PART_IRI + slug]
         head, end = q[:max(0, span[0] // 3)], q[(span[1] + 2) // 3:]
         rest, first = (head, 0) if len(head) >= len(end) else (end, len(q) - len(end))
         if len(rest) < 20:
