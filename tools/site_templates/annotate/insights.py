@@ -2259,7 +2259,7 @@ def tidy(rec, cards: dict) -> None:
     for f in parts:
         c, raw = cards.get(slug_of(f), {}), str(f.qualifiers["label"][0])
         name = c.get("name")
-        if not name or re.sub(r"_\d+$", "", raw) == name or is_piece_of_part(f, cards) or re.match(r"\d+xUAS", raw):
+        if not name or re.sub(r"_\d+$", "", raw) == name or is_piece_of_part(f, cards) or re.fullmatch(r"\d+xUAS(_\d+)?", raw):
             continue
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         real = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", t)]
