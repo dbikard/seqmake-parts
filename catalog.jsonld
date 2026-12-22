@@ -44689,9 +44689,6 @@
           "@id": "part:SUMO_claim_solubility_partner"
         },
         {
-          "@id": "part:SUMO_claim_host_range__v2"
-        },
-        {
           "@id": "part:SUMO_claim_cleavage_specificity__v2"
         },
         {
@@ -44704,7 +44701,7 @@
       "cat:host": "any",
       "cat:slug": "SUMO",
       "cat:sourceAccession": "UniProt:Q12306",
-      "dcterms:description": "SUMO (yeast Smt3, S. cerevisiae) \u2014 98-aa ubiquitin-like beta-grasp protein ending in the conserved C-terminal diglycine; canonical N-terminal SUMO-fusion solubility/expression tag cleaved at the Gly-Gly by the SUMO protease Ulp1 to release a native N-terminus.",
+      "dcterms:description": "SUMO (yeast Smt3, S. cerevisiae) \u2014 98-aa ubiquitin-like beta-grasp protein ending in the conserved C-terminal diglycine; canonical N-terminal SUMO-fusion solubility/expression tag cleaved after the Gly-Gly by the SUMO protease Ulp1, which leaves no extra residue on a protein fused directly to it (that protein must not begin with proline).",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10882122"
@@ -44755,18 +44752,18 @@
     {
       "@id": "part:SUMO_claim_cleavage_specificity__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "recognition_specificity",
-      "cat:claimValue": "{\"determinant\": \"small residues at P2-P1, and the P1' residue\", \"double_substitution\": \"AA, SA and CA not cut with Ala at P1'; AA 99.0 % and SA 44.46 % cut with Gly at P1'\", \"single_substitution\": \"small residues tolerated; bulky residues poorly or not cut\", \"structural_basis\": \"tapered active-site pocket of Ulp1\"}",
+      "cat:claimValue": "{\"determinant\": \"small residues at P2-P1, and the P1' residue\", \"p1prime_residue\": \"Ala\", \"single_substitution_cleavage_pct\": {\"P1\": {\"Ala\": 94.65, \"Cys\": 29.04, \"Ser\": 46.07, \"Thr\": 8.6, \"Trp\": 2.59}, \"P2\": {\"Ala\": 99.39, \"Cys\": 96.98, \"Ser\": 99.42, \"Thr\": \"not detectable\", \"Trp\": \"not detectable\"}}}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Our results demonstrated that Ulp1 was able to cleave Gly\u2013Gly\u2193 motif-mutated substrates, indicating that the diglycine motif is not strictly required for Ulp1 cleavage.",
+      "cat:sourceQuote": "Ulp1 presented a high activity of 94.65% against the Smt3P\u2013GA\u2193A substrate [...] showing a cleavage efficiency of 46.07%, 29.04%, 8.60% and 2.59% for Smt3P\u2013GS\u2193A, Smt3P\u2013GC\u2193A, Smt3P\u2013GT\u2193A and Smt3P\u2013GW\u2193A substrates, respectively [...] against the Smt3P\u2013AG\u2193A, Smt3P\u2013SG\u2193A and Smt3P\u2013CG\u2193A substrates were, respectively, measured to 99.39%, 99.42% and 96.98% [...] Ulp1 presented no detectable cleavage against Smt3 with Thr or Trp at the P2 position",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "title and abstract",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "which C-terminal residues can be changed",
       "dcterms:references": {
@@ -44778,45 +44775,10 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SUMO_claim_cleavage_specificity__v2_provenance"
       },
-      "rdfs:label": "Ulp1 cuts after the C-terminal Gly-Gly of Smt3 but does not strictly require it: single changes to small residues (Ala, Ser, Cys) are cut to varying degrees, bulky ones poorly or not at all; the double mutants tested (AA, SA, CA) were not cut with Ala at P1', but some double mutants were cut with Gly at P1'."
+      "rdfs:label": "Ulp1 still cuts Smt3 when one glycine of its final Gly-Gly is changed to Ala, Ser or Cys (29-99 % cleavage), but hardly or not at all when it is changed to Trp."
     },
     {
       "@id": "part:SUMO_claim_cleavage_specificity__v2_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
-      "@id": "part:SUMO_claim_host_range__v2",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"hosts\": [\"Escherichia coli\"]}",
-      "cat:confidence": "medium",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "Here we demonstrate that attachment of SUMO to the N-terminus of under-expressed proteins dramatically enhances their expression in E. coli.",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "abstract",
-      "cat:usefulness": "low",
-      "cat:usefulnessRationale": "E. coli use is generic to fusion tags",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:15263846"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:15263846"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:SUMO_claim_host_range__v2_provenance"
-      },
-      "rdfs:label": "Shown as an N-terminal fusion tag in Escherichia coli"
-    },
-    {
-      "@id": "part:SUMO_claim_host_range__v2_provenance",
       "@type": "prov:Activity",
       "cat:agent": "annotate-part-engine",
       "cat:fromDoc": "primary",
@@ -44827,16 +44789,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "solubility",
-      "cat:claimValue": "{\"applies_to\": \"difficult-to-express proteins\", \"function\": \"solubility_and_expression_enhancement\", \"tag_position\": \"N-terminal\"}",
+      "cat:claimValue": "{\"applies_to\": \"under-expressed proteins\", \"function\": \"solubility_and_expression_enhancement\", \"tag_position\": \"N-terminal\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Here we demonstrate that attachment of SUMO to the N-terminus of under-expressed proteins dramatically enhances their expression in E. coli.",
+      "cat:sourceQuote": "Here we demonstrate that attachment of SUMO to the N-terminus of under-expressed proteins dramatically enhances their expression in E. coli. [...] Enhanced expression and solubility of proteins fused to SUMO",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "title and abstract",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "the reason to choose the tag",
       "dcterms:references": {
@@ -44848,7 +44810,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SUMO_claim_solubility_partner_provenance"
       },
-      "rdfs:label": "SUMO is an N-terminal fusion partner that enhances soluble expression and overall expression yield of fused (including difficult-to-express) proteins in E. coli"
+      "rdfs:label": "Fused to the N-terminus of poorly expressed proteins, SUMO raised their expression and solubility in E. coli."
     },
     {
       "@id": "part:SUMO_claim_solubility_partner_provenance",
@@ -44860,18 +44822,18 @@
     {
       "@id": "part:SUMO_claim_strength__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "solubility",
-      "cat:claimValue": "{\"cleavage_product\": \"native N-terminus on the released passenger\", \"protease_kinetics\": \"SUMO protease kcat ~25-fold higher than AcTEV protease\", \"ranking\": \"SUMO and NusA above MBP, GST, TRX and Ub\", \"soluble_fraction_pct\": {\"NusA\": {\"GDF8\": 95, \"MMP13\": 80, \"eGFP\": 100}, \"SUMO\": {\"GDF8\": 50, \"MMP13\": 40, \"eGFP\": 90}}}",
+      "cat:claimValue": "{\"compared_tags\": [\"SUMO\", \"NusA\", \"MBP\", \"GST\", \"TRX\", \"Ub\"], \"conditions\": \"E. coli, induction at 20 C overnight\", \"soluble_fraction_pct_approx\": {\"NusA\": {\"GDF8\": 95, \"MMP13\": 80, \"eGFP\": 100}, \"SUMO\": {\"GDF8\": 50, \"MMP13\": 40, \"eGFP\": 90}}}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The SUMO\u2010 and NUS A\u2010tags produced the highest expression levels and solubility among the fusion proteins tested.",
+      "cat:sourceQuote": "The SUMO\u2010 and NUS A\u2010tags produced the highest expression levels and solubility among the fusion proteins tested. [...] (\u223c90% and 100% soluble, respectively) [...] (\u223c40% and 80% fusion MMP13 in the soluble fraction, respectively) [...] NUS A produced almost entirely soluble protein (\u223c95%) with the SUMO fusion less successful at retaining recombinant protein solubility (\u223c50%)",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "title and abstract",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "comparison with other solubility tags",
       "dcterms:references": {
@@ -44883,7 +44845,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SUMO_claim_strength__v2_provenance"
       },
-      "rdfs:label": "Of six fusion partners tested with three proteins in E. coli, SUMO and NusA gave the highest expression and solubility, ahead of MBP, GST, thioredoxin and ubiquitin; fusions to NusA were more soluble than those to SUMO (eGFP 100 vs 90 %, MMP13 80 vs 40 %, GDF8 95 vs 50 %)."
+      "rdfs:label": "Of six fusion tags tested with three proteins in E. coli, SUMO and NusA gave the highest expression and solubility; the NusA fusions were more soluble than the SUMO fusions."
     },
     {
       "@id": "part:SUMO_claim_strength__v2_provenance",
@@ -44895,18 +44857,18 @@
     {
       "@id": "part:SUMO_claim_tag_removal__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "tag_removal",
-      "cat:claimValue": "{\"p1prime_constraint\": \"not proline\", \"product\": \"passenger protein with a native N-terminus\", \"protease\": \"Ulp1 (SUMO protease)\", \"recognition\": \"tertiary structure of SUMO\"}",
+      "cat:claimValue": "{\"p1prime_constraint\": \"not proline\", \"product\": \"no extra N-terminal residues if the target is fused directly to the C-terminus of SUMO\", \"protease\": \"SUMO proteases, e.g. yeast Ulp1\", \"recognition\": \"tertiary structure of SUMO\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Unlike other proteases that recognize a peptide sequence, SUMO proteases recognize the tertiary structure of the SUMO tag and cleavage does not result in an extended the N-terminus in the partner protein.",
+      "cat:sourceQuote": "When the target protein is fused directly to the C-terminus of SUMO or Ub, cleavage will not result in extraneous residues at the N-terminus of the target protein [...] SUMO proteases recognize the tertiary structure of the SUMO tag [...] SUMO protease is not able to cleave target proteins which contain an N-terminal proline",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "title and abstract",
+      "cat:sourceSection": "full text",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "protease, scar and proline limit",
       "dcterms:references": {
@@ -44918,7 +44880,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SUMO_claim_tag_removal__v2_provenance"
       },
-      "rdfs:label": "The SUMO tag is removed by SUMO proteases such as yeast Ulp1, which recognize the folded structure of SUMO and leave no extra residues on the partner; they do not cleave when the partner starts with proline."
+      "rdfs:label": "SUMO proteases recognize the folded structure of SUMO. They leave no extra residues on a protein fused directly to its C-terminus, but do not cut if that protein starts with proline."
     },
     {
       "@id": "part:SUMO_claim_tag_removal__v2_provenance",
@@ -47272,29 +47234,30 @@
     {
       "@id": "part:Spot_tag_claim_affinity_kd__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "binding_affinity",
       "cat:claimValue": "{\"kd_nM\": 0.7, \"method\": \"biolayer interferometry\", \"parent_BC2T_kd_nM_same_assay\": 2.6, \"unit\": \"nM\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "was determined to be 0.7 nM and 1.9 nM for the interaction between BC2-Nb and pTag1 SEQ ID NO:33 and pTag2 SEQ ID NO:34, respectively.",
+      "cat:sourceQuote": "the dissociation constant KD was determined to be 0.7 nM and 1.9 nM for the interaction between BC2-Nb and pTag1 SEQ ID NO:33 and pTag2 SEQ ID NO:34, respectively. [...] In contrast, for original BC2T (SEQ ID NO:4), the KD for the interaction with BC2-Nb is 2.6 nM (as determined using biolayer interferometry)",
       "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "examples (pTag1, SEQ ID NO:33, is PDRVRAVSHWSS)",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "affinity decides how well the tag is captured",
       "dcterms:references": {
-        "@id": "https://doi.org/US20170137467A1"
+        "@id": "https://patents.google.com/patent/US20170137467A1/en"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://doi.org/US20170137467A1"
+        "@id": "https://patents.google.com/patent/US20170137467A1/en"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:Spot_tag_claim_affinity_kd__v2_provenance"
       },
-      "rdfs:label": "KD 0.7 nM for Spot-tag (pTag1, PDRVRAVSHWSS) with the BC2 nanobody, about 3.7-fold tighter than the parent BC2T (2.6 nM) in the same assay"
+      "rdfs:label": "Spot-tag binds the BC2 nanobody with a KD of 0.7 nM, against 2.6 nM for the original BC2-tag in the same assay (biolayer interferometry on synthetic peptides)."
     },
     {
       "@id": "part:Spot_tag_claim_affinity_kd__v2_provenance",
@@ -47306,17 +47269,18 @@
     {
       "@id": "part:Spot_tag_claim_affinity_tag__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "affinity_matrix",
-      "cat:claimValue": "{\"cognate_binder\": \"BC2 nanobody (anti-BC2-tag VHH)\", \"function\": \"affinity_tag\"}",
+      "cat:claimValue": "{\"cognate_binder\": \"BC2 nanobody\", \"function\": \"affinity_tag\", \"recognition_residues\": [\"R3\", \"A6\", \"S8\", \"W10\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Our analysis shows that BC2T residues at positions 1, 2, 4, 5, 7, 9, 11, and 12 can be replaced without affecting the epitope binding properties (Supplementary Table 2).",
+      "cat:sourceQuote": "we identified four positions in BC2T with limited or no amino acid variability [...] the side chains of R3, S8 and W10 are directly involved in BC2-Nb interactions while permutants of A6 are probably sterically disfavored",
       "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results (the four residues of Spot-tag compared on the sequences)",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "names the binder used for capture and detection",
       "dcterms:references": {
@@ -47328,7 +47292,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Spot_tag_claim_affinity_tag__v2_provenance"
       },
-      "rdfs:label": "Bound by the BC2 nanobody family used for pull-down and immunodetection; the Spot sequence keeps the four BC2-tag residues that set specificity (R3, A6, S8, W10)."
+      "rdfs:label": "Spot-tag keeps the four BC2-tag residues that determine recognition by the BC2 nanobody: Arg3, Ala6, Ser8 and Trp10."
     },
     {
       "@id": "part:Spot_tag_claim_affinity_tag__v2_provenance",
@@ -47340,17 +47304,18 @@
     {
       "@id": "part:Spot_tag_claim_host_range_plant",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "host_range",
-      "cat:claimValue": "{\"context\": \"whole-mount immunostaining protocol\", \"note\": \"confirms functionality beyond mammalian systems\", \"organisms\": [\"Arabidopsis thaliana\"]}",
+      "cat:claimValue": "{\"context\": \"fixed cells, detection with an anti-Spot nanobody\", \"organisms\": [\"plant cells\"], \"protein\": \"KIN7.3\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Most importantly, our spot-tagging pipeline facilitated the localization of KIN7.3 much more rapidly and likely accurately than labelling with large fluorescent proteins or even immunolocalization approaches.",
+      "cat:sourceQuote": "Spot-tagging and detection by an anti-spot nanobody of ectopically expressed KIN7.3 did not interfere with its native localization. [...] Spot-tagging is functional only in fixed cells; it is available only as two fluorophores and may create a noisy background during imaging.",
       "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "shows use outside animal cells",
       "dcterms:references": {
@@ -47362,7 +47327,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Spot_tag_claim_host_range_plant_provenance"
       },
-      "rdfs:label": "Detects the kinesin KIN7.3 in fixed plant cells"
+      "rdfs:label": "In fixed plant cells, Spot-tagging located the kinesin KIN7.3 without disturbing its native localization; the authors warn that it may give a noisy background."
     },
     {
       "@id": "part:Spot_tag_claim_host_range_plant_provenance",
@@ -47374,17 +47339,18 @@
     {
       "@id": "part:Spot_tag_claim_sequence_variant__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_variant",
-      "cat:claimValue": "{\"effect\": \"~2-fold affinity improvement over BC2T (KD 0.7 nM vs ~1.4 nM)\", \"parent_name\": \"BC2-tag\", \"parent_origin\": \"human beta-catenin residues 16-27 (UniProt P35222)\", \"parent_sequence\": \"PDRKAAVSHWQQ\", \"substitutions\": [\"K4V\", \"A5R\", \"Q11S\", \"Q12S\"]}",
+      "cat:claimValue": "{\"parent_name\": \"BC2-tag\", \"parent_origin\": \"human beta-catenin residues 16-27 (UniProt P35222)\", \"parent_sequence\": \"PDRKAAVSHWQQ\", \"substitutions\": [\"K4V\", \"A5R\", \"Q11S\", \"Q12S\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
       "cat:sourceQuote": "BC2T residues at positions 1, 2, 4, 5, 7, 9, 11, and 12 can be replaced without affecting the epitope binding properties",
       "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results (differences computed on the two sequences)",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "distinguishes two tags read by the same nanobody",
       "dcterms:references": {
@@ -47396,7 +47362,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Spot_tag_claim_sequence_variant__v2_provenance"
       },
-      "rdfs:label": "Spot-tag (PDRVRAVSHWSS) differs from BC2-tag (PDRKAAVSHWQQ) at positions 4 (K to V), 5 (A to R), 11 (Q to S) and 12 (Q to S), all positions the BC2 nanobody tolerates."
+      "rdfs:label": "Spot-tag differs from the BC2-tag (PDRKAAVSHWQQ) at positions 4, 5, 11 and 12, four of the eight that can each be replaced without affecting binding to the BC2 nanobody."
     },
     {
       "@id": "part:Spot_tag_claim_sequence_variant__v2_provenance",
@@ -47432,9 +47398,6 @@
         },
         {
           "@id": "part:SpyCatcher_claim_induction_kinetics"
-        },
-        {
-          "@id": "part:SpyCatcher_claim_origin"
         },
         {
           "@id": "part:SpyCatcher_claim_application"
@@ -47501,18 +47464,18 @@
     {
       "@id": "part:SpyCatcher_claim_application",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "application",
-      "cat:claimValue": "{\"applications\": [\"irreversible protein-protein conjugation (protein superglue)\", \"modular protein architectures, hydrogels and biomaterials\", \"VLP / outer-membrane-vesicle antigen display for vaccines\", \"cell-surface and bacterial-protein labelling and imaging\", \"stringent covalent affinity capture / immobilization\"]}",
+      "cat:claimValue": "{\"applications\": [\"decoration of protein hydrogels with SpyTagged proteins\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Another frequently used application for the SpyCatcher-SpyTag system is the decoration of protein hydrogels ( Figure 2 B).",
+      "cat:sourceQuote": "Fusing SpyCatcher to the polymeric material used in hydrogel synthesis allows the decoration with SpyTagged proteins post-hydrogelation",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Review",
+      "cat:sourceSection": "review, applications",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "list of demonstrated uses",
       "dcterms:references": {
@@ -47525,7 +47488,7 @@
         "@id": "part:SpyCatcher_claim_application_provenance"
       },
       "rdfs:comment": "Confirmed by the cited review; the primary paper has not been read.",
-      "rdfs:label": "Genetically encoded covalent module for irreversible protein conjugation, immobilization, vaccines and biomaterials"
+      "rdfs:label": "When SpyCatcher is fused to the polymer of a hydrogel, SpyTagged proteins can be attached to the gel after it has formed."
     },
     {
       "@id": "part:SpyCatcher_claim_application_provenance",
@@ -47537,18 +47500,18 @@
     {
       "@id": "part:SpyCatcher_claim_conditions__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "conditions",
-      "cat:claimValue": "{\"high_solubility\": \"complex concentrated to >110 mg/ml\", \"robust_conditions\": \"diverse pH, temperature, and buffer\", \"stability\": \"covalent complex not reversed by boiling in SDS or competing peptide; bond breaks only above ~1 nN force\"}",
+      "cat:claimValue": "{\"robust_conditions\": \"diverse pH, temperature, and buffer\", \"stability\": \"not reversed by boiling or competing peptide\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer.",
+      "cat:sourceQuote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer. [...] Peptide binding was not reversed by boiling or competing peptide.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "conditions the user sets",
       "dcterms:references": {
@@ -47560,7 +47523,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyCatcher_claim_conditions__v2_provenance"
       },
-      "rdfs:label": "Reaction works across diverse pH, temperature and buffer conditions; the bond resists boiling and competing peptide"
+      "rdfs:label": "The reaction with SpyTag works across diverse conditions of pH, temperature and buffer; boiling or competing peptide does not reverse it."
     },
     {
       "@id": "part:SpyCatcher_claim_conditions__v2_provenance",
@@ -47572,18 +47535,18 @@
     {
       "@id": "part:SpyCatcher_claim_host_range__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "host_range",
-      "cat:claimValue": "{\"validated_in\": [\"human Expi293 cells (surface display)\"]}",
+      "cat:claimValue": "{\"labelling_time_min\": 1, \"validated_in\": [\"human Expi293 cells (surface display)\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "SpyTag/SpyCatcher gave a signal only just above background and substantially less than with SpyTag003/SpyCatcher003 (Fig. 4C).",
+      "cat:sourceQuote": "We found similar strong cell surface expression of SpyCatcher, SpyCatcher003, and SpyCatcher003 EA [...] SpyCatcher-expressing cells were reacted for 1 min with SpyTag-mKate2 [...] SpyTag/SpyCatcher gave a signal only just above background and substantially less than with SpyTag003/SpyCatcher003",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results",
+      "cat:sourceSection": "results and legend of Fig. 4",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "tells where the original pair is usable and that 003 is better for fast labelling",
       "dcterms:references": {
@@ -47595,7 +47558,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyCatcher_claim_host_range__v2_provenance"
       },
-      "rdfs:label": "SpyCatcher is displayed on the surface of human Expi293 cells as well as SpyCatcher003, but labelling with SpyTag for 1 min gives a signal only just above background, far below the 003 pair."
+      "rdfs:label": "On the surface of human Expi293 cells, SpyCatcher gave a signal only just above background after 1 min with SpyTag, far weaker than the SpyCatcher003/SpyTag003 pair."
     },
     {
       "@id": "part:SpyCatcher_claim_host_range__v2_provenance",
@@ -47607,18 +47570,18 @@
     {
       "@id": "part:SpyCatcher_claim_induction_kinetics",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "conditions",
-      "cat:claimValue": "{\"concentration_uM\": 10, \"half_time_s\": 74, \"rate_constant_M-1_s-1\": 1400, \"reaction\": \"covalent isopeptide bond formation with SpyTag\", \"reconstitution_kinetics\": \"~40% complex after 1 min, ~65% after 10 min (SpyCatcher + SpyTag-MBP)\"}",
+      "cat:claimValue": "{\"concentration_uM\": 10, \"half_time_s\": 74, \"reaction\": \"covalent isopeptide bond formation with SpyTag\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
       "cat:sourceQuote": "The two partners then react rapidly, forming the isopeptide bond, with a half-time of 74 s for partners at 10 \u03bcM.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Introduction",
+      "cat:sourceSection": "introduction",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "reaction time and concentration are set by the user",
       "dcterms:references": {
@@ -47631,7 +47594,7 @@
         "@id": "part:SpyCatcher_claim_induction_kinetics_provenance"
       },
       "rdfs:comment": "The half-time is a citation of PMID 22366317, and the rate constant is not in this paper.",
-      "rdfs:label": "Reacts with SpyTag with a half-time of 74 s at 10 uM (second-order, original pair)"
+      "rdfs:label": "With SpyCatcher and SpyTag both at 10 uM, half of the reaction is complete in 74 s."
     },
     {
       "@id": "part:SpyCatcher_claim_induction_kinetics_provenance",
@@ -47643,18 +47606,18 @@
     {
       "@id": "part:SpyCatcher_claim_mechanism__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
-      "cat:claimValue": "{\"catalytic_residue\": \"Glu77 of SpyCatcher (E77A abolishes reaction)\", \"mechanism\": \"intermolecular isopeptide bond\", \"partner\": \"SpyTag (13 aa)\", \"partner_residue\": \"Asp7 of SpyTag\", \"reactive_residue\": \"Lys31 of SpyCatcher\", \"reversibility\": \"irreversible; resists boiling in SDS\"}",
+      "cat:claimValue": "{\"mechanism\": \"intermolecular isopeptide bond\", \"partner\": \"SpyTag (13 aa)\", \"partner_residue\": \"Asp7 of SpyTag\", \"reactive_residue\": \"Lys31 of SpyCatcher (residue 34 of this part)\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
       "cat:sourceQuote": "The electron density map clearly confirms the isopeptide bond between Lys31 of SpyCatcher and Asp7 of SpyTag",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Crystal structure of the SpyTag/SpyCatcher complex",
+      "cat:sourceSection": "results (residue 34 computed on the sequence)",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "names the reactive residue that must not be mutated",
       "dcterms:references": {
@@ -47666,7 +47629,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyCatcher_claim_mechanism__v2_provenance"
       },
-      "rdfs:label": "Spontaneous, irreversible isopeptide (amide) bond from SpyCatcher Lys31 (PDB 2X5P numbering; residue 34 of this part) to SpyTag Asp7"
+      "rdfs:label": "The isopeptide bond joins Lys31 of SpyCatcher (PDB 2X5P numbering; residue 34 of this part) to Asp7 of SpyTag."
     },
     {
       "@id": "part:SpyCatcher_claim_mechanism__v2_provenance",
@@ -47676,56 +47639,20 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:SpyCatcher_claim_origin",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "origin",
-      "cat:claimValue": "{\"design\": \"split of CnaB2 into a protein fragment (SpyCatcher, Lys31) and a peptide (SpyTag, Asp) plus rational engineering\", \"organism\": \"Streptococcus pyogenes\", \"parent_domain\": \"CnaB2 (immunoglobulin-like collagen adhesion domain; PDB 2X5P)\", \"parent_protein\": \"fibronectin-binding protein FbaB\", \"sequence_record\": \"AFD50637.1 / JQ478411.1, residues 24-139 (post-TEV product, N-terminal Gly-Ala-Met)\"}",
-      "cat:confidence": "high",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "When CnaB2 is split into an N-terminal protein fragment containing Lys31 and a C-terminal peptide containing Asp117, the two fragments associate specifically and spontaneously form the isopeptide bond",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
-      "cat:usefulness": "low",
-      "cat:usefulnessRationale": "provenance",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:22366317"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:22366317"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:SpyCatcher_claim_origin_provenance"
-      },
-      "rdfs:comment": "Lys31 follows PDB 2X5P numbering; it is residue 34 of the stored sequence.",
-      "rdfs:label": "Engineered from the CnaB2 domain of S. pyogenes FbaB; the protein fragment retaining the reactive Lys31"
-    },
-    {
-      "@id": "part:SpyCatcher_claim_origin_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:SpyCatcher_claim_placement__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "placement",
-      "cat:claimValue": "{\"partner_placement\": \"SpyTag fusable N-terminally, C-terminally, or internally\", \"positions\": [\"N-terminal\", \"C-terminal\"], \"stored_form\": \"domain prefixed with vector-derived Gly-Ala-Met (post-TEV product)\"}",
+      "cat:claimValue": "{\"partner_placement\": \"SpyTag at the N-terminus, C-terminus or internally\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
       "cat:sourceQuote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "tells the user where the domain can be fused",
       "dcterms:references": {
@@ -47749,18 +47676,18 @@
     {
       "@id": "part:SpyCatcher_claim_sequence_feature",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_feature",
-      "cat:claimValue": "{\"c_terminal_dispensable\": \"last ~9 residues (backbone traceable only to residue 103; C-terminal 10 disordered)\", \"effect_of_minimization\": \"comparable reaction efficiency to full-length SpyCatcher\", \"minimal_core\": \"residues 21-104 of original SpyCatcher\", \"minimal_length_aa\": 84, \"n_terminal_dispensable\": \"first ~23 residues (disordered in crystal; deletable as SpyCatcherDeltaN1/N2/N3)\"}",
+      "cat:claimValue": "{\"c_terminal_removable\": \"9 residues\", \"effect_of_minimization\": \"0.2 % less product at 1 min (not significant), 10.4 % less at 10 min\", \"minimal_core\": \"residues 21-104 (PDB 2X5P numbering), 24-107 of this part\", \"minimal_length_aa\": 84, \"n_terminal_removable\": \"23 residues\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "our structural and biochemical data indicate that a minimal SpyTag/SpyCatcher system consists of residues 21\u2013104 of the original SpyCatcher.",
+      "cat:sourceQuote": "the biochemical data confirm that the N-terminal 23 and C-terminal 9 amino acids can be removed from SpyCatcher without substantially affecting its reaction efficiency [...] a minimal SpyTag/SpyCatcher system consists of residues 21\u2013104 of the original SpyCatcher",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "The N-terminal and C-terminal segments of SpyCatcher are not required for efficient reaction with SpyTag",
+      "cat:sourceSection": "results (positions in this part computed: paper number + 3)",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "defines how far the domain can be trimmed",
       "dcterms:references": {
@@ -47772,7 +47699,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyCatcher_claim_sequence_feature_provenance"
       },
-      "rdfs:label": "N-terminal 23 and C-terminal 9 residues are dispensable; the minimal SpyCatcher is residues 21-104 in PDB 2X5P numbering (24-107 of this part, 84 aa)"
+      "rdfs:label": "The first 23 and last 9 residues of SpyCatcher can be removed without substantially affecting its reaction with SpyTag, leaving a core of 84 residues (24-107 of this part)."
     },
     {
       "@id": "part:SpyCatcher_claim_sequence_feature_provenance",
@@ -47784,18 +47711,18 @@
     {
       "@id": "part:SpyCatcher_claim_sequence_variant__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_variant",
-      "cat:claimValue": "{\"original_rate_M-1_s-1\": 1400, \"variants\": [{\"fold_over_original\": \">12\", \"name\": \"SpyCatcher002\", \"partner\": \"SpyTag002\", \"rate_constant_M-1_s-1\": 20000}, {\"fold_over_original\": \"~400\", \"mutations_from_SpyCatcher002\": \"A89P, T91E, Q97D, N103D, K108E\", \"name\": \"SpyCatcher003\", \"partner\": \"SpyTag003\", \"rate_constant_M-1_s-1\": 550000}, {\"name\": \"SpyCatcher003 E77A\", \"note\": \"prevents reaction with SpyTag constructs\"}]}",
+      "cat:claimValue": "{\"original_rate_M-1_s-1\": 1400, \"variants\": [{\"name\": \"SpyCatcher002\", \"partner\": \"SpyTag002\", \"rate_constant_M-1_s-1\": 20000}, {\"mutations_from_SpyCatcher002\": \"A89P, T91E, Q97D, N103D, K108E\", \"name\": \"SpyCatcher003\", \"partner\": \"SpyTag003\", \"rate_constant_M-1_s-1\": 550000}]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The second-order rate constant for SpyTag003/SpyCatcher003 (SI Appendix, Fig. S1B) was 5.5 \u00b1 0.6 \u00d7 105 M\u22121 s\u22121 (mean \u00b1 1 SD, n = 3), \u223c400-fold faster than the 1.4 \u00d7 103 M\u22121 s\u22121 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 \u00d7 104 M\u22121 s\u22121 for SpyTag002/SpyCatcher002 (20).",
+      "cat:sourceQuote": "was 5.5 \u00b1 0.6 \u00d7 105 M\u22121 s\u22121 (mean \u00b1 1 SD, n = 3), \u223c400-fold faster than the 1.4 \u00d7 103 M\u22121 s\u22121 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 \u00d7 104 M\u22121 s\u22121 for SpyTag002/SpyCatcher002 (20).",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "points to faster versions with rate constants",
       "dcterms:references": {
@@ -47807,7 +47734,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyCatcher_claim_sequence_variant__v2_provenance"
       },
-      "rdfs:label": "Faster-reacting descendants SpyCatcher002 and SpyCatcher003; the E77A mutant of SpyCatcher003 does not react and serves as a control"
+      "rdfs:label": "SpyCatcher002 and SpyCatcher003, each with its matching tag, react faster: 2.0e4 and 5.5e5 M-1 s-1, against 1.4e3 for SpyCatcher with SpyTag."
     },
     {
       "@id": "part:SpyCatcher_claim_sequence_variant__v2_provenance",
@@ -47828,9 +47755,9 @@
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "SpyCatcher and SpyTag together form a compact \u03b2-sandwich structure",
+      "cat:sourceQuote": "The structure showed the expected reformation of the \u03b2-sandwich domain seen in the parental streptococcal adhesin [...] SpyCatcher and SpyTag together form a compact \u03b2-sandwich structure",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Crystal structure of the SpyTag/SpyCatcher complex",
+      "cat:sourceSection": "abstract and results",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "structure for design of fusions",
       "dcterms:references": {
@@ -47842,7 +47769,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyCatcher_claim_structure_provenance"
       },
-      "rdfs:label": "SpyCatcher + SpyTag form a compact beta-sandwich (reformed CnaB2 fold); structure solved at 2.1 A (PDB 4MLI)"
+      "rdfs:label": "Joined together, SpyCatcher and SpyTag form a compact beta-sandwich, like the streptococcal adhesin domain they come from (crystal structure at 2.1 A, PDB 4MLI)."
     },
     {
       "@id": "part:SpyCatcher_claim_structure_provenance",
@@ -47896,9 +47823,6 @@
         },
         {
           "@id": "part:SpyTag_claim_sequence_feature__v2"
-        },
-        {
-          "@id": "part:SpyTag_claim_host_range__v2"
         }
       ],
       "cat:host": "any",
@@ -47967,9 +47891,6 @@
           "@id": "part:SpyTag002_claim_affinity_matrix"
         },
         {
-          "@id": "part:SpyTag002_claim_host_range"
-        },
-        {
           "@id": "part:SpyTag002_claim_origin"
         },
         {
@@ -47984,7 +47905,7 @@
       ],
       "cat:host": "any",
       "cat:slug": "SpyTag002",
-      "dcterms:description": "SpyTag002 \u2014 second-generation 14-aa peptide tag (VPTIVMVDAYKRYK) that forms a spontaneous, irreversible isopeptide bond to SpyCatcher002, reacting ~12x faster than the original SpyTag.",
+      "dcterms:description": "SpyTag002 \u2014 second-generation 14-aa peptide tag (VPTIVMVDAYKRYK) that forms a spontaneous, irreversible isopeptide bond to SpyCatcher002, about 12 times faster than the original SpyTag does with SpyCatcher.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:29024296"
@@ -48024,16 +47945,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "affinity_matrix",
-      "cat:claimValue": "{\"caveat\": \"the tag must not have already reacted covalently with SpyCatcher/SpyCatcher002, which would render it unavailable for SpyDock binding\", \"elution\": \"2.5 M imidazole at neutral pH\", \"matrix\": \"immobilized SpyDock (non-reactive SpyCatcher2.1 S49C E77A)\"}",
+      "cat:claimValue": "{\"matrix\": \"immobilized SpyDock (non-reactive SpyCatcher variant)\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "However, we also validated that Spy&Go was efficient for purification of a SpyTag002-fusion 23 (Supplementary Fig.  4A ).",
+      "cat:sourceQuote": "we also validated that Spy&Go was efficient for purification of a SpyTag002-fusion [...] We have established a system for purification of SpyTag-fused proteins using an immobilized unreactive SpyCatcher variant.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results / Methods",
+      "cat:sourceSection": "results and discussion",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "resin and elution",
       "dcterms:references": {
@@ -48045,7 +47966,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_affinity_matrix_provenance"
       },
-      "rdfs:label": "Enables non-covalent affinity capture on immobilized SpyDock with imidazole elution (Spy&Go)"
+      "rdfs:label": "SpyTag002 fusions can be purified on immobilized SpyDock, a SpyCatcher variant that does not react (the Spy&Go method)."
     },
     {
       "@id": "part:SpyTag002_claim_affinity_matrix_provenance",
@@ -48057,18 +47978,18 @@
     {
       "@id": "part:SpyTag002_claim_application__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "application",
-      "cat:claimValue": "{\"applications\": [\"covalent pulse-labeling and fluorescence imaging of surface proteins on living cells\", \"irreversible protein-protein conjugation\"]}",
+      "cat:claimValue": "{\"applications\": [\"live-cell fluorescence imaging of an E. coli outer-membrane protein (intimin-SpyCatcher002)\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "SpyTag002/SpyCatcher002 allowed specific covalent pulse\u2010labeling of surface proteins on living cells and represents the fastest currently available Tag/Catcher pair.",
+      "cat:sourceQuote": "We used an intimin fusion to display SpyCatcher002 on the outer membrane of E. coli [...] We showed specific labeling of SpyTag002\u2010sfGFP on bacteria expressing intimin\u2010SpyCatcher002 by live\u2010cell fluorescence microscopy [...] live cell fluorescent imaging of the dynamics of the bacterial outer membrane as cells divide",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Summary",
+      "cat:sourceSection": "abstract and results",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "concrete uses of the tag",
       "dcterms:references": {
@@ -48080,7 +48001,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_application__v2_provenance"
       },
-      "rdfs:label": "SpyTag002 fusions covalently label SpyCatcher002-displaying surface proteins on living bacteria for fluorescence imaging."
+      "rdfs:label": "A SpyTag002-GFP fusion labelled SpyCatcher002 displayed on the outer membrane of living E. coli, to image membrane dynamics as the cells divide."
     },
     {
       "@id": "part:SpyTag002_claim_application__v2_provenance",
@@ -48101,9 +48022,9 @@
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Both proteins bound with 1:1 stoichiometry. SpyTag002-MBP ( K d  = 0.073 \u03bcM) bound ~10-fold tighter than SpyTag-MBP ( K d  = 0.75 \u03bcM), consistent with the improved properties of the second-generation Tag/Catcher technology 23 .",
+      "cat:sourceQuote": "SpyTag002-MBP (Kd = 0.073 \u03bcM) bound ~10-fold tighter than SpyTag-MBP (Kd = 0.75 \u03bcM)",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results (SpyDock binding)",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "affinity for the purification resin",
       "dcterms:references": {
@@ -48115,7 +48036,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_binding_affinity_provenance"
       },
-      "rdfs:label": "Binds the non-reactive SpyCatcher variant SpyDock with Kd ~73 nM (ITC), ~10x tighter than original SpyTag"
+      "rdfs:label": "Fused to MBP, SpyTag002 binds SpyDock, a SpyCatcher variant that does not react, with a Kd of 73 nM, about 10 times more tightly than SpyTag does."
     },
     {
       "@id": "part:SpyTag002_claim_binding_affinity_provenance",
@@ -48136,9 +48057,9 @@
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "SpyTag002 and SpyCatcher002 reacted under a wide range of pH (Figure 3 b) and temperature (Figure 3 c) conditions, following second\u2010order kinetics (Figure S3 b). Reaction was relatively independent of buffer salts (Figure S3 c), tolerating common non\u2010ionic detergents (Figure S3 d) and over 3 m urea (Figure S3 e).",
+      "cat:sourceQuote": "SpyTag002 and SpyCatcher002 reacted under a wide range of pH (Figure 3 b) and temperature (Figure 3 c) conditions [...] tolerating common non\u2010ionic detergents (Figure S3 d) and over 3 m urea (Figure S3 e)",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Characterization of spontaneous amidation between SpyCatcher002 and SpyTag002",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "buffer and temperature tolerance",
       "dcterms:references": {
@@ -48150,7 +48071,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_conditions_provenance"
       },
-      "rdfs:label": "Reaction is robust across a wide pH and temperature range and tolerates detergents and >3 M urea"
+      "rdfs:label": "SpyTag002 and SpyCatcher002 react over a wide range of pH and temperature, and tolerate common non-ionic detergents and over 3 M urea."
     },
     {
       "@id": "part:SpyTag002_claim_conditions_provenance",
@@ -48160,55 +48081,20 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:SpyTag002_claim_host_range",
+      "@id": "part:SpyTag002_claim_induction_kinetics__v2",
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"validated_in\": [\"Escherichia coli (recombinant fusions)\", \"bacterial outer-membrane surface (intimin display in E. coli)\"]}",
+      "cat:claimType": "induction_kinetics",
+      "cat:claimValue": "{\"backwards_compatible_rates_M-1_s-1\": {\"SpyTag+SpyCatcher002\": 5500, \"SpyTag002+SpyCatcher\": 10000}, \"fold_over_SpyTag\": 12, \"format\": \"measured as SpyTag002-MBP reacting with SpyCatcher002\", \"pH\": 7, \"parent_rate_M-1_s-1\": 1700, \"rate_constant_M-1_s-1\": 20000, \"rate_constant_sd\": \"0.2e4\", \"temperature_C\": 25}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "SpyTag002 reaction enabled specific and covalent decoration of intimin for live cell fluorescent imaging of the dynamics of the bacterial outer membrane as cells divide.",
+      "cat:sourceQuote": "At 25 \u00b0C at pH 7.0, SpyTag002\u2010MBP reacted with SpyCatcher002 with a rate constant of 2.0\u00b10.2\u00d7104 [...] (12 times faster than SpyTag\u2010MBP reacting with SpyCatcher: 1.7\u00b10.4\u00d7103",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
-      "cat:usefulness": "medium",
-      "cat:usefulnessRationale": "where the tag has been used",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:29024296"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:29024296"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:SpyTag002_claim_host_range_provenance"
-      },
-      "rdfs:label": "Validated for recombinant fusions and for covalent labeling at the bacterial cell surface"
-    },
-    {
-      "@id": "part:SpyTag002_claim_host_range_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
-      "@id": "part:SpyTag002_claim_induction_kinetics__v2",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
-      "cat:claimType": "induction_kinetics",
-      "cat:claimValue": "{\"backwards_compatible_rates_M-1_s-1\": {\"SpyTag+SpyCatcher002\": 5500, \"SpyTag002+SpyCatcher\": 10000}, \"fold_over_SpyTag\": 12, \"format\": \"measured as SpyTag002-MBP reacting with SpyCatcher002\", \"pH\": 7, \"parent_rate_M-1_s-1\": 1700, \"rate_constant_M-1_s-1\": 20000, \"rate_constant_sd\": \"0.2e4\", \"temperature_C\": 25}",
-      "cat:confidence": "high",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "At 25 \u00b0C at pH 7.0, SpyTag002\u2010MBP reacted with SpyCatcher002 with a rate constant of 2.0\u00b10.2\u00d710 4 m \u22121 s \u22121 (12 times faster than SpyTag\u2010MBP reacting with SpyCatcher: 1.7\u00b10.4\u00d710 3 m \u22121 s \u22121 ). The new variants showed backwards compatibility, reacting efficiently with parental versions (SpyTag002 with SpyCatcher: 1.0\u00b10.06\u00d710 4 m \u22121 s \u22121",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results (rate constants)",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "rate constant for planning a reaction",
       "dcterms:references": {
@@ -48220,7 +48106,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_induction_kinetics__v2_provenance"
       },
-      "rdfs:label": "Reacts with SpyCatcher002 at 2.0e4 M-1 s-1 (25 C, pH 7.0), ~12x faster than original SpyTag/SpyCatcher"
+      "rdfs:label": "Fused to MBP, SpyTag002 reacts with SpyCatcher002 at 2.0e4 M-1 s-1 (25 C, pH 7.0), 12 times faster than SpyTag with SpyCatcher."
     },
     {
       "@id": "part:SpyTag002_claim_induction_kinetics__v2_provenance",
@@ -48234,16 +48120,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
-      "cat:claimValue": "{\"catalytic_residue\": \"SpyCatcher Glu77 (EQ mutation abolishes reaction)\", \"kinetics\": \"second-order\", \"mechanism\": \"intermolecular isopeptide (amide) bond formation with loss of water\", \"partner\": \"SpyCatcher002 (also backwards-compatible with parental SpyCatcher)\", \"reactive_residue\": \"SpyTag002 Asp (DA mutation abolishes reaction)\", \"reversibility\": \"irreversible (covalent)\"}",
+      "cat:claimValue": "{\"catcher_mutation\": \"E to Q in SpyCatcher002 also abolishes reaction\", \"mechanism\": \"intermolecular isopeptide (amide) bond formation\", \"partner\": \"SpyCatcher002\", \"reactive_residue\": \"Asp (D to A abolishes reaction)\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Upon characterizing the SpyTag002/SpyCatcher002 reaction, we confirmed the role of the putative reactive residues: single mutation in SpyTag002 (DA) or SpyCatcher002 (EQ) abolished reaction (Figure 3 a).",
+      "cat:sourceQuote": "we confirmed the role of the putative reactive residues: single mutation in SpyTag002 (DA) or SpyCatcher002 (EQ) abolished reaction",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Characterization of spontaneous amidation between SpyCatcher002 and SpyTag002",
+      "cat:sourceSection": "results",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "partner and irreversibility",
       "dcterms:references": {
@@ -48255,7 +48141,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_mechanism_provenance"
       },
-      "rdfs:label": "Spontaneous, irreversible isopeptide (amide) bond to SpyCatcher002; second-order kinetics; DA mutation abolishes reaction"
+      "rdfs:label": "Changing the reactive aspartate of SpyTag002 to alanine abolishes its reaction with SpyCatcher002."
     },
     {
       "@id": "part:SpyTag002_claim_mechanism_provenance",
@@ -48276,9 +48162,9 @@
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "SpyTag002 has 4/13 residues that are different to those in SpyTag and an extra residue at the N\u2010terminus.",
+      "cat:sourceQuote": "SpyTag002 has 4/13 residues that are different to those in SpyTag and an extra residue at the N\u2010terminus. [...] With this combination of phage selection and rational design, we arrived at the optimized SpyTag002",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Summary",
+      "cat:sourceSection": "results and conclusion",
       "cat:usefulness": "low",
       "cat:usefulnessRationale": "history of the variant",
       "dcterms:references": {
@@ -48290,7 +48176,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_origin_provenance"
       },
-      "rdfs:label": "Evolved from SpyTag by phage display plus rational design; differs at 4/13 residues with an extra N-terminal residue"
+      "rdfs:label": "SpyTag002 differs from SpyTag at 4 of 13 residues and has one extra residue at the N-terminus. It came from phage display selection combined with rational design."
     },
     {
       "@id": "part:SpyTag002_claim_origin_provenance",
@@ -48311,9 +48197,9 @@
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Similarly, SpyTag002 reacted efficiently when fused either to the N terminus as SpyTag002\u2010MBP (Figure 3 ) or to the C terminus as AffiEGFR\u2010SpyTag002 (Figure S6 b).",
+      "cat:sourceQuote": "SpyTag002 reacted efficiently when fused either to the N terminus as SpyTag002\u2010MBP (Figure 3) or to the C terminus as AffiEGFR\u2010SpyTag002 (Figure S6 b).",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "which terminus can carry the tag",
       "dcterms:references": {
@@ -48325,7 +48211,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_placement_provenance"
       },
-      "rdfs:label": "Fusable at either the N- or C-terminus"
+      "rdfs:label": "SpyTag002 reacts efficiently when fused at the N-terminus or the C-terminus of a protein."
     },
     {
       "@id": "part:SpyTag002_claim_placement_provenance",
@@ -48339,16 +48225,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_variant",
-      "cat:claimValue": "{\"SpyTag002_rate_M-1_s-1\": 20000, \"SpyTag003_rate_M-1_s-1\": 550000, \"fold_over_SpyTag\": 400, \"fold_over_SpyTag002\": 28, \"relationship_to_SpyTag002\": \"N-terminal RG dipeptide appended plus further engineering\", \"sequence\": \"RGVPHIVMVDAYKRYK\", \"variant\": \"SpyTag003\"}",
+      "cat:claimValue": "{\"fold\": 28, \"pair_rate_002_M-1_s-1\": 20000, \"pair_rate_003_M-1_s-1\": 550000, \"relationship_to_SpyTag002\": \"T112H (CnaB2 numbering) and an added N-terminal Arg-Gly\", \"sequence\": \"RGVPHIVMVDAYKRYK\", \"variant\": \"SpyTag003\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The second-order rate constant for SpyTag003/SpyCatcher003 (SI Appendix, Fig. S1B) was 5.5 \u00b1 0.6 \u00d7 105 M\u22121 s\u22121 (mean \u00b1 1 SD, n = 3), \u223c400-fold faster than the 1.4 \u00d7 103 M\u22121 s\u22121 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 \u00d7 104 M\u22121 s\u22121 for SpyTag002/SpyCatcher002 (20).",
+      "cat:sourceQuote": "28-fold faster than the 2.0 \u00d7 104 M\u22121 s\u22121 for SpyTag002/SpyCatcher002",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "quantifies the gain from moving to SpyTag003",
       "dcterms:references": {
@@ -48360,7 +48246,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag002_claim_sequence_variant_provenance"
       },
-      "rdfs:label": "Faster successor SpyTag003 (RG-extended) reacts 28x faster than SpyTag002"
+      "rdfs:label": "The later pair SpyTag003/SpyCatcher003 reacts 28 times faster than SpyTag002/SpyCatcher002."
     },
     {
       "@id": "part:SpyTag002_claim_sequence_variant_provenance",
@@ -48388,9 +48274,6 @@
       "cat:curationStatus": "validated",
       "cat:documented": true,
       "cat:hasFunctionalClaim": [
-        {
-          "@id": "part:SpyTag003_claim_mechanism"
-        },
         {
           "@id": "part:SpyTag003_claim_binding_affinity"
         },
@@ -48476,16 +48359,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "affinity_matrix",
-      "cat:claimValue": "{\"basis\": \"exploits the strong noncovalent SpyTag003:SpyDock interaction\", \"elution_note\": \"SpyTag003 binds SpyDock more tightly than earlier generations and reportedly needs harsher elution; the precise elution condition is described in the dedicated Spy&Go report (PMID 30988307) which was only available at abstract level\", \"matrix\": \"immobilised non-reactive SpyCatcher variant (SpyDock / pseudo-SpyCatcher)\", \"purity_pct\": 92}",
+      "cat:claimValue": "{\"matrix\": \"SpyDock (non-reactive SpyCatcher variant)\", \"purity_pct\": 92}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "This enabled purification of SpyTag003 fusions from cell lysate with 92% purity (SI Appendix, Fig. S8C).",
+      "cat:sourceQuote": "SpyTag003 and a nonreactive SpyCatcher variant (SpyDock) for affinity purification using the Spy&Go system [...] This enabled purification of SpyTag003 fusions from cell lysate with 92% purity",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results - Analysis of the SpyTag003/SpyCatcher003 System",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "gives a purification route and a purity",
       "dcterms:references": {
@@ -48497,7 +48380,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_affinity_matrix_provenance"
       },
-      "rdfs:label": "Spy&Go (immobilised non-reactive SpyDock) affinity purification of SpyTag003 fusions"
+      "rdfs:label": "SpyTag003 fusions were purified from cell lysate to 92 % purity on SpyDock, a SpyCatcher variant that does not react (the Spy&Go method)."
     },
     {
       "@id": "part:SpyTag003_claim_affinity_matrix_provenance",
@@ -48509,18 +48392,18 @@
     {
       "@id": "part:SpyTag003_claim_application",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "application",
-      "cat:claimValue": "{\"applications\": [\"rapid, sensitive detection (flow cytometry, Western blot)\", \"fast cell-surface labelling on live cells\", \"intracellular split-protein reconstitution (e.g. talin)\", \"irreversible anchoring on beads / biomaterials\", \"oligomerisation and plug-and-display vaccine scaffolds\", \"Spy&Go affinity purification of SpyTag003 fusions\"]}",
+      "cat:claimValue": "{\"applications\": [\"Western blot detection with labelled SpyCatcher003\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "This work also supports the use of SpyTag003 to enhance the range of applications of a fused protein.",
+      "cat:sourceQuote": "We blotted against cell lysate from Escherichia coli, human cells (the Expi293 cell-line), Saccharomyces cerevisiae, and Drosophila melanogaster. [...] each of these cell lysates was doped with a low amount (3 pmol) of a SpyTag003-fusion [...] For each species we saw efficient recognition of the SpyTag003-fusion and minimal cross-reactivity with endogenous cellular proteins",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Discussion",
+      "cat:sourceSection": "results",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "lists uses, some shown and some proposed",
       "dcterms:references": {
@@ -48532,7 +48415,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_application_provenance"
       },
-      "rdfs:label": "Covalent module for cell-surface labelling, Western blot detection, affinity purification and split-protein reconstitution"
+      "rdfs:label": "On Western blots, fluorescent SpyCatcher003 detected a SpyTag003 fusion added to E. coli, yeast, Drosophila and human cell lysates, with minimal binding to their own proteins."
     },
     {
       "@id": "part:SpyTag003_claim_application_provenance",
@@ -48546,16 +48429,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "binding_affinity",
-      "cat:claimValue": "{\"covalent\": true, \"kinetic_Kd_estimates_nM\": [3, 13], \"method\": \"surface plasmon resonance on non-reactive SpyTag003 DA (D-to-A) variant; isotherm too tight to measure by ITC\", \"noncovalent_Kd_error_nM\": 4, \"noncovalent_Kd_nM_SPR\": 21, \"note\": \"the reactive SpyTag003/SpyCatcher003 pair forms a covalent bond (no equilibrium dissociation); 21 nM is the noncovalent docking affinity of the reaction-dead DA variant\"}",
+      "cat:claimValue": "{\"method\": \"surface plasmon resonance\", \"noncovalent_Kd_error_nM\": 4, \"noncovalent_Kd_nM_SPR\": 21, \"partner\": \"SpyCatcher003\", \"variant\": \"SpyTag003 DA (reactive Asp to Ala)\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "so we used surface plasmon resonance (SPR) to obtain a Kd = 21 \u00b1 4 nM (SI Appendix, Fig. S16)",
+      "cat:sourceQuote": "SpyTag003 DA:SpyCatcher003 still represents a high-affinity interaction: its affinity was too strong to measure by ITC (SI Appendix, Fig. S8B), so we used surface plasmon resonance (SPR) to obtain a Kd = 21 \u00b1 4 nM",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results - Intracellular Coupling of Split Talin Fragments",
+      "cat:sourceSection": "results",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "affinity of the unreactive variant, for reversible use",
       "dcterms:references": {
@@ -48567,7 +48450,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_binding_affinity_provenance"
       },
-      "rdfs:label": "Covalent (effectively infinite affinity); non-reactive SpyTag003 DA binds SpyCatcher003 with Kd ~21 nM"
+      "rdfs:label": "A SpyTag003 mutant that cannot react, with Ala in place of the reactive Asp, still binds SpyCatcher003 with a Kd of 21 nM (surface plasmon resonance)."
     },
     {
       "@id": "part:SpyTag003_claim_binding_affinity_provenance",
@@ -48581,16 +48464,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "conditions",
-      "cat:claimValue": "{\"compartments\": [\"extracellular / cell surface\", \"cytoplasm\"], \"low_concentration_performance\": \"half-time <5 min with both partners ~10 nM\", \"note\": \"earlier Spy generations show broad tolerance of pH, temperature and buffer and versatile fusion sites; the 003 pair inherits this robustness\", \"reference_buffer\": \"succinate-phosphate-glycine or PBS, pH 7.0-7.4, 25 C\"}",
+      "cat:claimValue": "{\"concentration_nM_each\": 10, \"half_time_min\": \"<5\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "However, even with each partner at a thousand-fold lower concentration, the reaction half-time is less than 5 min.",
+      "cat:sourceQuote": "half-time for reaction is less than 30 s with 10 \u00b5M of each partner. However, even with each partner at a thousand-fold lower concentration, the reaction half-time is less than 5 min.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Discussion",
+      "cat:sourceSection": "discussion",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "tells the user it works at 10 nM",
       "dcterms:references": {
@@ -48602,7 +48485,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_conditions_provenance"
       },
-      "rdfs:label": "Reacts efficiently at low nanomolar concentration; functions intracellularly and on cell surfaces"
+      "rdfs:label": "With SpyTag003 and SpyCatcher003 each at about 10 nM, half of the reaction is complete in less than 5 min."
     },
     {
       "@id": "part:SpyTag003_claim_conditions_provenance",
@@ -48616,16 +48499,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "biophysics",
-      "cat:claimValue": "{\"completion\": \">99%\", \"condition\": \"one partner in small excess, 1.5 h, 25 C, pH 7.0\", \"side_products\": \"none detected (no self-reactivity)\"}",
+      "cat:claimValue": "{\"completion\": \">99%\", \"condition\": \"other partner in small excess\", \"side_products\": \"none detected\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "This analysis showed >99% completion for SpyTag003 with SpyCatcher003 in excess.",
+      "cat:sourceQuote": "when mixed with a small excess of the other component [...] This analysis showed >99% completion for SpyTag003 with SpyCatcher003 in excess. Similarly, we found >99% completion for SpyCatcher003 with SpyTag003 in excess",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results - Analysis of the SpyTag003/SpyCatcher003 System",
+      "cat:sourceSection": "results",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "says the coupling can be driven to completion",
       "dcterms:references": {
@@ -48637,7 +48520,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_expression_yield_provenance"
       },
-      "rdfs:label": "Reaction reaches >99% completion when one partner is in excess"
+      "rdfs:label": "More than 99 % of SpyTag003 reacts when SpyCatcher003 is in small excess, and the reverse also holds."
     },
     {
       "@id": "part:SpyTag003_claim_expression_yield_provenance",
@@ -48649,18 +48532,18 @@
     {
       "@id": "part:SpyTag003_claim_host_range",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "host_range",
-      "cat:claimValue": "{\"context\": \"cell-surface labelling in 1 min on live mammalian cells; specific Western-blot detection with minimal cross-reactivity to endogenous proteins; intracellular split-protein (talin) reconstitution in mammalian cytoplasm\", \"validated_in\": [\"Escherichia coli\", \"human cells (Expi293, cell surface and cytoplasm)\", \"additional model-organism lysates by Western blot\"]}",
+      "cat:claimValue": "{\"labelling_time_min\": 1, \"validated_in\": [\"human Expi293 cells (labelling at the cell surface)\"]}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "For each species we saw efficient recognition of the SpyTag003-fusion and minimal cross-reactivity with endogenous cellular proteins (Fig. 4E).",
+      "cat:sourceQuote": "We applied this reactive pair for specific labeling of a plasma membrane target in 1 min on live mammalian cells. [...] We displayed SpyCatcher003 on the plasma membrane of human Expi293 cells [...] SpyCatcher003 or SpyCatcher003 EA cells were reacted with SpyTag003-mKate2 for 1 min before flow cytometry",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
+      "cat:sourceSection": "abstract, results and legend of Fig. 4",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "shows low background in four lysates and use on and in mammalian cells",
       "dcterms:references": {
@@ -48672,7 +48555,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_host_range_provenance"
       },
-      "rdfs:label": "Labels SpyCatcher003 on live human cells; a SpyTag003 fusion is detected specifically in E. coli, yeast, Drosophila and human cell lysates"
+      "rdfs:label": "Fused to the red fluorescent protein mKate2, SpyTag003 labelled SpyCatcher003 on the surface of living human cells within 1 min."
     },
     {
       "@id": "part:SpyTag003_claim_host_range_provenance",
@@ -48693,9 +48576,9 @@
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The second-order rate constant for SpyTag003/SpyCatcher003 (SI Appendix, Fig. S1B) was 5.5 \u00b1 0.6 \u00d7 105 M\u22121 s\u22121 (mean \u00b1 1 SD, n = 3), \u223c400-fold faster than the 1.4 \u00d7 103 M\u22121 s\u22121 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 \u00d7 104 M\u22121 s\u22121 for SpyTag002/SpyCatcher002 (20).",
+      "cat:sourceQuote": "was 5.5 \u00b1 0.6 \u00d7 105 M\u22121 s\u22121 (mean \u00b1 1 SD, n = 3), \u223c400-fold faster than the 1.4 \u00d7 103 M\u22121 s\u22121 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 \u00d7 104 M\u22121 s\u22121 for SpyTag002/SpyCatcher002 (20).",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results - Engineering Toward Diffusion-Controlled Protein Coupling",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "the rate constant is the reason to choose this tag",
       "dcterms:references": {
@@ -48707,45 +48590,10 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_induction_kinetics_provenance"
       },
-      "rdfs:label": "Second-order rate constant 5.5e5 M-1 s-1 (~400-fold over SpyTag, 28-fold over SpyTag002)"
+      "rdfs:label": "SpyTag003 reacts with SpyCatcher003 at 5.5e5 M-1 s-1, about 400 times faster than SpyTag with SpyCatcher and 28 times faster than SpyTag002 with SpyCatcher002."
     },
     {
       "@id": "part:SpyTag003_claim_induction_kinetics_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
-      "@id": "part:SpyTag003_claim_mechanism",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "verified",
-      "cat:claimType": "mechanism",
-      "cat:claimValue": "{\"catalytic_residue\": \"Glu77 of SpyCatcher003 (E77A abolishes reaction)\", \"mechanism\": \"intermolecular isopeptide (amide) bond formation on reconstitution of a split CnaB2-derived domain\", \"no_cysteine\": true, \"partner\": \"SpyCatcher003 (116 aa)\", \"partner_residue\": \"Lys31 of SpyCatcher003\", \"reactive_residue\": \"reactive Asp (CnaB2 Asp117) of SpyTag003\", \"reversibility\": \"irreversible; no detectable side reactions and no self-reactivity\"}",
-      "cat:confidence": "high",
-      "cat:crossChecked": true,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "Amide bond formation between an amine and a carboxylic acid here occurs without any activating groups, and half-time for reaction is less than 30 s with 10 \u00b5M of each partner.",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Discussion",
-      "cat:usefulness": "medium",
-      "cat:usefulnessRationale": "explains irreversibility and that no cysteine is needed",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:31822621"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:31822621"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:SpyTag003_claim_mechanism_provenance"
-      },
-      "rdfs:label": "Spontaneous, irreversible isopeptide bond to SpyCatcher003 approaching the diffusion limit"
-    },
-    {
-      "@id": "part:SpyTag003_claim_mechanism_provenance",
       "@type": "prov:Activity",
       "cat:agent": "annotate-part-engine",
       "cat:fromDoc": "primary",
@@ -48756,16 +48604,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "origin",
-      "cat:claimValue": "{\"deposit\": \"QGX07220.1 protein / MN433888.1 nucleotide (Keeble & Howarth 2019)\", \"design\": \"library-based evolution + rational/computational design of the split CnaB2 (SpyTag/SpyCatcher) system through generations 001, 002, 003\", \"domain\": \"CnaB2 (immunoglobulin-like adhesin domain with spontaneous Lys-Asp isopeptide bond)\", \"organism\": \"Streptococcus pyogenes (ancestral domain)\", \"parent_protein\": \"fibronectin-binding protein FbaB\"}",
+      "cat:claimValue": "{\"design\": \"library-based evolution and rational design from SpyTag through SpyTag002\", \"domain\": \"CnaB2\", \"organism\": \"Streptococcus pyogenes\", \"parent_protein\": \"fibronectin-binding protein FbaB\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The fibronectin binding protein, FbaB, from Streptococcus pyogenes contains a CnaB2 adhesin domain.",
+      "cat:sourceQuote": "The fibronectin binding protein, FbaB, from Streptococcus pyogenes contains a CnaB2 adhesin domain. [...] by splitting CnaB2 into the 13-residue SpyTag peptide and the 116-residue SpyCatcher protein",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results - Engineering Toward Diffusion-Controlled Protein Coupling",
+      "cat:sourceSection": "results",
       "cat:usefulness": "low",
       "cat:usefulnessRationale": "provenance only",
       "dcterms:references": {
@@ -48777,7 +48625,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_origin_provenance"
       },
-      "rdfs:label": "Engineered descendant of the S. pyogenes FbaB CnaB2 domain (Spy lineage)"
+      "rdfs:label": "SpyTag003 descends from SpyTag, a peptide made by splitting the CnaB2 domain of the S. pyogenes fibronectin-binding protein FbaB."
     },
     {
       "@id": "part:SpyTag003_claim_origin_provenance",
@@ -48789,30 +48637,30 @@
     {
       "@id": "part:SpyTag003_claim_placement__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "placement",
-      "cat:claimValue": "{\"note\": \"the engineered N-terminal Arg-Gly extension is part of SpyTag003 and contributes to its reactivity; like earlier Spy peptides the tag tolerates terminal or internal fusion\", \"positions\": [\"N-terminal\", \"C-terminal\", \"internal\"]}",
+      "cat:claimValue": "{\"DogTag_DogCatcher_same_loop_M-1_s-1\": 850, \"position\": \"internal (loop B of Gre2p, flanked by linkers)\", \"rate_constant_M-1_s-1\": 156}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
+      "cat:sourceQuote": "For the Gre2p loop B, the second-order rate constant for the reaction of DogTag with DogCatcher was 850 \u00b1 12 M\u22121 s\u22121. The reaction here was much slower for SpyTag003 with SpyCatcher003 (156 \u00b1 14 M\u22121 s\u22121; mean \u00b1 1 SD, n = 3, Figure 6E).",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "tells the user where the tag can go",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:22366317"
+        "@id": "https://identifiers.org/pubmed:34324879"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:22366317"
+        "@id": "https://identifiers.org/pubmed:34324879"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_placement__v2_provenance"
       },
-      "rdfs:label": "In a loop of the enzyme Gre2p, SpyTag003 reacts with SpyCatcher003 at 156 M-1 s-1, far slower than as a terminal fusion"
+      "rdfs:label": "In a loop of the enzyme Gre2p, SpyTag003 reacted with SpyCatcher003 at 156 M-1 s-1, against 850 M-1 s-1 for DogTag with DogCatcher in the same loop."
     },
     {
       "@id": "part:SpyTag003_claim_placement__v2_provenance",
@@ -48826,16 +48674,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_variant",
-      "cat:claimValue": "{\"back_compatible\": \"reacts with earlier-generation SpyCatcher partners (back-compatible), though optimally paired with SpyCatcher003\", \"cognate_partner\": \"SpyCatcher003 (mutations A89P/T91E/Q97D/N103D/K108E over SpyCatcher002)\", \"lineage\": [\"SpyTag (AHIVMVDAYKPTK)\", \"SpyTag002\", \"SpyTag003 (RGVPHIVMVDAYKRYK)\"], \"mutations_from_parent\": [\"N-terminal Arg-Gly (RG) dipeptide addition\", \"T112H (CnaB2 numbering)\"], \"parent\": \"SpyTag002\"}",
+      "cat:claimValue": "{\"back_compatible\": \"reacts with previous SpyCatcher generations\", \"cognate_partner\": \"SpyCatcher003\", \"lineage\": [\"SpyTag (AHIVMVDAYKPTK)\", \"SpyTag002 (VPTIVMVDAYKRYK)\", \"SpyTag003 (RGVPHIVMVDAYKRYK)\"], \"mutations_from_parent\": [\"N-terminal Arg-Gly addition\", \"T112H (CnaB2 numbering)\"], \"parent\": \"SpyTag002\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Appending the RG dipeptide at the N terminus of the Tag also caused a substantial improvement in reaction rate, giving us SpyTag003 (SI Appendix, Fig. S2A).",
+      "cat:sourceQuote": "so we made the T112H mutation, which enhanced reaction rate [...] Appending the RG dipeptide at the N terminus of the Tag also caused a substantial improvement in reaction rate, giving us SpyTag003",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results - Engineering Toward Diffusion-Controlled Protein Coupling",
+      "cat:sourceSection": "results",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "lists the changes and the right partner",
       "dcterms:references": {
@@ -48847,7 +48695,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag003_claim_sequence_variant_provenance"
       },
-      "rdfs:label": "Third-generation tag: N-terminal RG dipeptide + T112H over SpyTag002; pairs with SpyCatcher003"
+      "rdfs:label": "SpyTag003 differs from SpyTag002 by one substitution, Thr to His (T112H, CnaB2 numbering), and an added Arg-Gly at the N-terminus; both increased the reaction rate."
     },
     {
       "@id": "part:SpyTag003_claim_sequence_variant_provenance",
@@ -48871,18 +48719,18 @@
     {
       "@id": "part:SpyTag_claim_application",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "application",
-      "cat:claimValue": "{\"applications\": [\"irreversible protein-protein conjugation / protein superglue\", \"modular protein architectures and biomaterials\", \"VLP/vaccine antigen display\", \"cell-surface labeling and imaging\", \"stringent affinity capture via covalent linkage\"]}",
+      "cat:claimValue": "{\"applications\": [\"decoration of virus-like particles for antigen delivery\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Another frequently used application for the SpyCatcher-SpyTag system is the decoration of protein hydrogels ( Figure 2 B).",
+      "cat:sourceQuote": "The SpyTag-SpyCatcher system has also been used for the modular assembly of proteins onto nanoparticles [...] and for the decoration of virus-like particles (VLPs) for antigen delivery to the immune system",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Review",
+      "cat:sourceSection": "review, applications",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "list of demonstrated uses",
       "dcterms:references": {
@@ -48895,7 +48743,7 @@
         "@id": "part:SpyTag_claim_application_provenance"
       },
       "rdfs:comment": "Confirmed by the cited review; the primary paper has not been read.",
-      "rdfs:label": "Genetically encoded covalent module for protein assembly, immobilization, vaccines and biomaterials"
+      "rdfs:label": "The SpyTag/SpyCatcher pair has been used to decorate virus-like particles with proteins, to deliver antigens to the immune system."
     },
     {
       "@id": "part:SpyTag_claim_application_provenance",
@@ -48909,16 +48757,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "conditions",
-      "cat:claimValue": "{\"force_to_rupture_nN\": 1, \"robust_conditions\": \"diverse pH, temperature, and buffer\", \"stability\": \"not reversed by boiling or competing peptide\"}",
+      "cat:claimValue": "{\"force_to_rupture_nN\": \">1\", \"robust_conditions\": \"diverse pH, temperature, and buffer\", \"stability\": \"not reversed by boiling or competing peptide\"}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer.",
+      "cat:sourceQuote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer. [...] Peptide binding was not reversed by boiling or competing peptide. [...] SpyTag did not separate from SpyCatcher until the force exceeded 1 nN, where covalent bonds snap.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "conditions the user sets",
       "dcterms:references": {
@@ -48930,7 +48778,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag_claim_conditions_provenance"
       },
-      "rdfs:label": "Reaction is robust across pH, temperature and buffer; bond resists boiling and force >1 nN"
+      "rdfs:label": "The reaction works across diverse conditions of pH, temperature and buffer. Boiling does not reverse it, and SpyTag stayed joined to SpyCatcher until the force exceeded 1 nN."
     },
     {
       "@id": "part:SpyTag_claim_conditions_provenance",
@@ -48940,55 +48788,20 @@
       "cat:method": "ai-extraction"
     },
     {
-      "@id": "part:SpyTag_claim_host_range__v2",
-      "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
-      "cat:claimType": "host_range",
-      "cat:claimValue": "{\"validated_in\": [\"mammalian cell surface\"]}",
-      "cat:confidence": "medium",
-      "cat:crossChecked": false,
-      "cat:lastChecked": {
-        "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-22"
-      },
-      "cat:sourceQuote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
-      "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
-      "cat:usefulness": "medium",
-      "cat:usefulnessRationale": "says where the tag works",
-      "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:22366317"
-      },
-      "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:22366317"
-      },
-      "prov:wasGeneratedBy": {
-        "@id": "part:SpyTag_claim_host_range__v2_provenance"
-      },
-      "rdfs:label": "Reacts specifically at the mammalian cell surface"
-    },
-    {
-      "@id": "part:SpyTag_claim_host_range__v2_provenance",
-      "@type": "prov:Activity",
-      "cat:agent": "annotate-part-engine",
-      "cat:fromDoc": "primary",
-      "cat:method": "ai-extraction"
-    },
-    {
       "@id": "part:SpyTag_claim_induction_kinetics",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "conditions",
-      "cat:claimValue": "{\"concentration_uM\": 10, \"half_time_s\": 74, \"rate_constant_M-1_s-1\": 1400, \"reaction\": \"covalent isopeptide bond formation with SpyCatcher\"}",
+      "cat:claimValue": "{\"concentration_uM\": 10, \"half_time_s\": 74, \"reaction\": \"covalent isopeptide bond formation with SpyCatcher\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
       "cat:sourceQuote": "The two partners then react rapidly, forming the isopeptide bond, with a half-time of 74 s for partners at 10 \u03bcM.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Introduction",
+      "cat:sourceSection": "introduction",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "reaction time and concentration are set by the user",
       "dcterms:references": {
@@ -49001,7 +48814,7 @@
         "@id": "part:SpyTag_claim_induction_kinetics_provenance"
       },
       "rdfs:comment": "The rate constant 1.4e3 M-1 s-1 is not in this paper, and the half-time is cited from PMID 22366317.",
-      "rdfs:label": "Second-order reaction with SpyCatcher: k ~1.4e3 M-1 s-1, t1/2 ~74 s at 10 uM"
+      "rdfs:label": "With SpyTag and SpyCatcher both at 10 uM, half of the reaction is complete in 74 s."
     },
     {
       "@id": "part:SpyTag_claim_induction_kinetics_provenance",
@@ -49013,18 +48826,18 @@
     {
       "@id": "part:SpyTag_claim_mechanism__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
-      "cat:claimValue": "{\"catalytic_residue\": \"Glu77 of SpyCatcher\", \"mechanism\": \"intermolecular isopeptide bond\", \"partner\": \"SpyCatcher (116 aa)\", \"partner_residue\": \"Lys31 of SpyCatcher\", \"reactive_residue\": \"Asp7 (CnaB2 Asp117) of SpyTag\", \"reversibility\": \"irreversible; resists boiling in SDS and competing peptide\"}",
+      "cat:claimValue": "{\"mechanism\": \"intermolecular isopeptide bond\", \"partner\": \"SpyCatcher (116 aa)\", \"partner_residue\": \"Lys31 of SpyCatcher\", \"reactive_residue\": \"Asp7 of SpyTag\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
       "cat:sourceQuote": "The electron density map clearly confirms the isopeptide bond between Lys31 of SpyCatcher and Asp7 of SpyTag",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Crystal structure of the SpyTag/SpyCatcher complex",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "names the reactive residue that must not be mutated",
       "dcterms:references": {
@@ -49036,7 +48849,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag_claim_mechanism__v2_provenance"
       },
-      "rdfs:label": "Spontaneous, irreversible isopeptide (amide) bond from SpyTag Asp7 to SpyCatcher Lys31 (PDB 2X5P numbering)"
+      "rdfs:label": "The isopeptide bond joins Asp7 of SpyTag to Lys31 of SpyCatcher (PDB 2X5P numbering)."
     },
     {
       "@id": "part:SpyTag_claim_mechanism__v2_provenance",
@@ -49048,31 +48861,31 @@
     {
       "@id": "part:SpyTag_claim_origin",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "origin",
-      "cat:claimValue": "{\"design\": \"split of CnaB2 into peptide (SpyTag) + protein (SpyCatcher) fragments with rational engineering\", \"domain\": \"CnaB2 (immunoglobulin-like collagen adhesion domain)\", \"organism\": \"Streptococcus pyogenes\", \"parent_protein\": \"fibronectin-binding protein FbaB\", \"residues\": \"550-562\", \"uniprot\": \"Q6A1F3\"}",
+      "cat:claimValue": "{\"domain\": \"CnaB2\", \"organism\": \"Streptococcus pyogenes\", \"parent_protein\": \"fibronectin-binding protein FbaB\", \"residues\": \"550-562\", \"uniprot\": \"Q6A1F3\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The system is based on the immunoglobulin-like collagen adhesion domain of Streptococcus pyogenes (CnaB2).",
+      "cat:sourceQuote": "AHIVMVDAYKPTK",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
+      "cat:sourceSection": "sequence, residues 550-562",
       "cat:usefulness": "low",
       "cat:usefulnessRationale": "provenance",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:22366317"
+        "@id": "https://rest.uniprot.org/uniprotkb/Q6A1F3.fasta"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:22366317"
+        "@id": "https://rest.uniprot.org/uniprotkb/Q6A1F3.fasta"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag_claim_origin_provenance"
       },
       "rdfs:comment": "CnaB2 is not named in this abstract.",
-      "rdfs:label": "Derived from the CnaB2 domain of S. pyogenes FbaB (UniProt Q6A1F3 residues 550-562)"
+      "rdfs:label": "The SpyTag sequence is identical to residues 550-562 of the S. pyogenes protein FbaB (UniProt Q6A1F3)."
     },
     {
       "@id": "part:SpyTag_claim_origin_provenance",
@@ -49095,7 +48908,7 @@
       },
       "cat:sourceQuote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "tells the user where the tag can go",
       "dcterms:references": {
@@ -49107,7 +48920,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag_claim_placement_provenance"
       },
-      "rdfs:label": "Fusable at N-terminus, C-terminus, or internally"
+      "rdfs:label": "SpyTag can be fused at either terminus or internally, and it reacts specifically at the mammalian cell surface."
     },
     {
       "@id": "part:SpyTag_claim_placement_provenance",
@@ -49119,18 +48932,18 @@
     {
       "@id": "part:SpyTag_claim_sequence_feature__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_feature",
-      "cat:claimValue": "{\"dispensable_residues\": \"Pro11, Thr12, Lys13 (PTK)\", \"evidence\": \"Pro11/Thr12 contact only a neighbouring molecule in the crystal lattice; Lys13 is disordered\", \"implication\": \"the binding-competent core spans residues 1-10\"}",
+      "cat:claimValue": "{\"evidence\": \"Pro11 and Thr12 contact a neighbouring molecule in the crystal; Lys13 is disordered\", \"residues\": \"Pro11, Thr12, Lys13\", \"tested_by_truncation\": false}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "our structures suggest that the three C-terminal amino acids of SpyTag peptide (PTK) may not have a direct role in stabilizing the initial non-covalent complex between SpyTag and SpyCatcher",
+      "cat:sourceQuote": "our structures suggest that the three C-terminal amino acids of SpyTag peptide (PTK) may not have a direct role in stabilizing the initial non-covalent complex between SpyTag and SpyCatcher: Pro11 and Thr12 are visible, but these two amino acids interact with residues of the neighboring SpyCatcher molecule in the crystal (Supplemental Fig. 1), while Lys13 is disordered.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Crystal structure of the SpyTag/SpyCatcher complex",
+      "cat:sourceSection": "results",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "bears on trimming the tag",
       "dcterms:references": {
@@ -49142,7 +48955,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag_claim_sequence_feature__v2_provenance"
       },
-      "rdfs:label": "The C-terminal Pro11-Thr12-Lys13 (PTK) residues make no contact with their own SpyCatcher in the crystal and may not help stabilize the initial complex (not tested by truncation)"
+      "rdfs:label": "In the crystal, Pro11 and Thr12 touch only a neighbouring SpyCatcher molecule and Lys13 is disordered, so the last three residues may have no direct role in the initial complex."
     },
     {
       "@id": "part:SpyTag_claim_sequence_feature__v2_provenance",
@@ -49154,18 +48967,18 @@
     {
       "@id": "part:SpyTag_claim_sequence_variant__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "flagged",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_variant",
-      "cat:claimValue": "{\"parent_rate_M-1_s-1\": 1400, \"variants\": [{\"fold_over_SpyTag\": \">12\", \"name\": \"SpyTag002\", \"partner\": \"SpyCatcher002\", \"rate_constant_M-1_s-1\": 20000}, {\"fold_over_SpyTag\": \"~400\", \"name\": \"SpyTag003\", \"note\": \"T112H relative to SpyTag002 restores the His112 of SpyTag; an N-terminal RG was added\", \"partner\": \"SpyCatcher003\", \"rate_constant_M-1_s-1\": 550000}]}",
+      "cat:claimValue": "{\"parent_rate_M-1_s-1\": 1400, \"variants\": [{\"name\": \"SpyTag002\", \"partner\": \"SpyCatcher002\", \"rate_constant_M-1_s-1\": 20000}, {\"name\": \"SpyTag003\", \"partner\": \"SpyCatcher003\", \"rate_constant_M-1_s-1\": 550000}]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "In SpyTag002, the equivalent residue (T112) would be unable to make the same interactions, and so we made the T112H mutation, which enhanced reaction rate (SI Appendix, Fig. S2A).",
+      "cat:sourceQuote": "was 5.5 \u00b1 0.6 \u00d7 105 M\u22121 s\u22121 (mean \u00b1 1 SD, n = 3), \u223c400-fold faster than the 1.4 \u00d7 103 M\u22121 s\u22121 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 \u00d7 104 M\u22121 s\u22121 for SpyTag002/SpyCatcher002 (20).",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Results",
+      "cat:sourceSection": "results",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "points to faster versions with rate constants",
       "dcterms:references": {
@@ -49177,7 +48990,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag_claim_sequence_variant__v2_provenance"
       },
-      "rdfs:label": "Faster-reacting descendants SpyTag002 and SpyTag003"
+      "rdfs:label": "SpyTag002 and SpyTag003, each with its matching catcher, react faster: 2.0e4 and 5.5e5 M-1 s-1, against 1.4e3 for SpyTag with SpyCatcher."
     },
     {
       "@id": "part:SpyTag_claim_sequence_variant__v2_provenance",
@@ -49191,16 +49004,16 @@
       "@type": "cat:FunctionalClaim",
       "cat:analysisStatus": "verified",
       "cat:claimType": "structure",
-      "cat:claimValue": "{\"fold\": \"beta-sandwich (reformed CnaB2 domain)\", \"h_bond_contacts\": \"Tyr9, Lys10\", \"hydrophobic_core_contacts\": \"Ile3, Met5\", \"interacting_residues\": \"10 of 13\", \"pdb\": \"4MLI\", \"resolution_angstrom\": 2.1}",
+      "cat:claimValue": "{\"hydrophobic_core_contacts\": \"Ile3, Met5\", \"interacting_residues\": \"10 of 13\", \"other_contacts\": \"Tyr9 (hydrogen bonds), Lys10 (electrostatic, with Glu85)\", \"pdb\": \"4MLI\", \"resolution_angstrom\": 2.1}",
       "cat:confidence": "high",
       "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "only 10 out of 13 amino acids of the SpyTag peptide were observed to interact with SpyCatcher",
+      "cat:sourceQuote": "we determined the crystal structure of the reconstituted covalent complex of SpyTag and SpyCatcher at 2.1 \u00c5 resolution [...] only 10 out of 13 amino acids of the SpyTag peptide were observed to interact with SpyCatcher",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract / Crystal structure",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "shows which tag residues make contacts",
       "dcterms:references": {
@@ -49212,7 +49025,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:SpyTag_claim_structure_provenance"
       },
-      "rdfs:label": "Reconstituted complex forms a beta-sandwich; only 10 of 13 SpyTag residues contact SpyCatcher"
+      "rdfs:label": "In the crystal structure of the joined pair (2.1 A, PDB 4MLI), 10 of the 13 SpyTag residues interact with SpyCatcher."
     },
     {
       "@id": "part:SpyTag_claim_structure_provenance",
@@ -49680,31 +49493,31 @@
     {
       "@id": "part:Strep_tag_claim_affinity",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "binding_affinity",
-      "cat:claimValue": "{\"Kd\": \"~1 uM (streptavidin)\", \"engineered_partner\": \"Strep-Tactin (engineered streptavidin, ~10-fold higher affinity)\"}",
+      "cat:claimValue": "{\"engineered_partner\": \"two streptavidin mutants (residues 44-47)\", \"fold_over_wild_type\": \">10\"}",
       "cat:confidence": "low",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Use of the Strep-Tag and streptavidin for detection and purification of recombinant proteins",
-      "cat:sourceQuoteFrom": "catalog-doc",
-      "cat:sourceSection": "Methods in Enzymology protocol review",
+      "cat:sourceQuote": "two streptavidin mutants with significantly stronger binding activity for the Strep-tag II were thus identified [...] their affinities were found to be higher by more than one order of magnitude compared with wild-type streptavidin",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "Kd of the handle",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:11036648"
+        "@id": "https://identifiers.org/pubmed:9415448"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:11036648"
+        "@id": "https://identifiers.org/pubmed:9415448"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:Strep_tag_claim_affinity_provenance"
       },
       "rdfs:comment": "Kd of about 1 uM and the tenfold gain with Strep-Tactin could not be checked.",
-      "rdfs:label": "Engineered streptavidin mutants bind the Strep-tag II peptide more than ten times more tightly than wild-type streptavidin."
+      "rdfs:label": "Two engineered streptavidin mutants bind Strep-tag II more than ten times more tightly than wild-type streptavidin."
     },
     {
       "@id": "part:Strep_tag_claim_affinity_provenance",
@@ -49716,18 +49529,18 @@
     {
       "@id": "part:Strep_tag_claim_mechanism__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "mechanism",
-      "cat:claimValue": "{\"binding_mode\": \"3-10 helix\", \"mechanism\": \"binds the biotin-binding pocket of streptavidin\", \"structure\": \"PDB 1RSU (Strep-tag II:streptavidin complex, 1.70 A)\", \"target\": \"streptavidin\"}",
+      "cat:claimValue": "{\"mechanism\": \"binds the biotin-binding pocket of streptavidin\", \"salt_bridge\": \"glutamate side chain of the tag\", \"structure\": \"PDB 1RSU (Strep-tag II:streptavidin complex, 1.70 A)\", \"target\": \"streptavidin\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The Strep-tag was bound at the same surface pocket where biotin, the natural ligand of streptavidin, gets complexed.",
+      "cat:sourceQuote": "The Strep-tag was bound at the same surface pocket where biotin, the natural ligand of streptavidin, gets complexed. [...] This finding explained why the use of the Strep-tag in fusions with recombinant proteins was restricted to their carboxyl end. [...] the variant Strep-tag II was screened, which did not have this limitation. The isomorphous crystal structure of its complex with streptavidin revealed that a glutamate side-chain provided the salt bridge in this case, with an otherwise almost unchanged mode of binding.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Title/Abstract",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "explains competition with biotin and free placement",
       "dcterms:references": {
@@ -49739,7 +49552,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Strep_tag_claim_mechanism__v2_provenance"
       },
-      "rdfs:label": "The peptide binds the biotin pocket of streptavidin with a 3-10 helical backbone. In Strep-tag II a glutamate side chain provides the salt bridge that the original Strep-tag makes with its free C-terminal carboxylate, so the tag is not restricted to the C-terminus."
+      "rdfs:label": "Strep-tag II binds the biotin pocket of streptavidin. A glutamate side chain replaces a salt bridge made by the free C-terminus of the original Strep-tag, so the tag need not be C-terminal."
     },
     {
       "@id": "part:Strep_tag_claim_mechanism__v2_provenance",
@@ -49751,31 +49564,31 @@
     {
       "@id": "part:Strep_tag_claim_position_flexibility",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "placement",
-      "cat:claimValue": "{\"host_range\": \"broad (bacterial to mammalian)\", \"position\": [\"N-terminal\", \"C-terminal\"]}",
+      "cat:claimValue": "{\"lysates\": [\"bacterial\", \"eukaryotic\"], \"matrix\": \"Strep-Tactin\", \"time\": \"within 1 h\"}",
       "cat:confidence": "low",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Applications of a peptide ligand for streptavidin: the Strep-tag",
-      "cat:sourceQuoteFrom": "catalog-doc",
-      "cat:sourceSection": "Review of Strep-tag applications",
+      "cat:sourceQuote": "Strep-tag II fusion proteins--including their complexes with interacting partners--both from bacterial and eukaryotic cell lysates using affinity chromatography on a matrix carrying an engineered streptavidin (Strep-Tactin), which can be accomplished within 1 h",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "terminus choice",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:10796988"
+        "@id": "https://identifiers.org/pubmed:17571060"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:10796988"
+        "@id": "https://identifiers.org/pubmed:17571060"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:Strep_tag_claim_position_flexibility_provenance"
       },
       "rdfs:comment": "The abstract does not cover position or host, and its first subject is a different peptide from this part.",
-      "rdfs:label": "Not restricted to the C-terminus, unlike the original Strep-tag; fusions are purified from bacterial and eukaryotic cell lysates."
+      "rdfs:label": "Strep-tag II fusions, together with proteins bound to them, can be purified from bacterial and eukaryotic cell lysates on Strep-Tactin within 1 h."
     },
     {
       "@id": "part:Strep_tag_claim_position_flexibility_provenance",
@@ -49787,31 +49600,31 @@
     {
       "@id": "part:Strep_tag_claim_purification_use",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "affinity_matrix",
-      "cat:claimValue": "{\"application\": \"recombinant-protein affinity purification\", \"conditions\": \"mild / physiological\", \"elution\": [\"desthiobiotin\", \"biotin\"], \"fusion\": \"N- or C-terminal genetic fusion\", \"matrix\": \"immobilised streptavidin / engineered streptavidin (Strep-Tactin)\"}",
+      "cat:claimValue": "{\"application\": \"recombinant-protein affinity purification\", \"conditions\": \"mild / physiological\", \"elution\": [\"biotin derivatives, preferably desthiobiotin\"], \"matrix\": \"Strep-Tactin (engineered streptavidin)\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "The Strep-tag system for one-step purification and high-affinity detection or capturing of proteins",
+      "cat:sourceQuote": "by using physiological conditions within a rapid one-step protocol. The affinity receptor for Strep-tag\u00aeII is affinity engineered streptavidin, named Strep-Tactin\u00ae. [...] Strep-tag\u00aeII binds to the biotin binding pocket enabling mild competitive elution with biotin derivatives, preferably desthiobiotin",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Title",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "names the resin and elution",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:17571060"
+        "@id": "https://identifiers.org/pubmed:24012791"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:17571060"
+        "@id": "https://identifiers.org/pubmed:24012791"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:Strep_tag_claim_purification_use_provenance"
       },
       "rdfs:comment": "Elution with desthiobiotin or biotin needs the full text.",
-      "rdfs:label": "Strep-tag II fusions are purified in one step on engineered streptavidin (Strep-Tactin), with mild competitive elution by biotin or desthiobiotin."
+      "rdfs:label": "Strep-tag II fusions are purified in one step on Strep-Tactin, an engineered streptavidin, and eluted under mild conditions with biotin derivatives, preferably desthiobiotin."
     },
     {
       "@id": "part:Strep_tag_claim_purification_use_provenance",
@@ -49823,18 +49636,18 @@
     {
       "@id": "part:Strep_tag_claim_sequence_variant__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "sequence_variant",
       "cat:claimValue": "{\"avidity_variant\": \"Twin-Strep-tag\", \"this_variant\": \"Strep-tag II (WSHPQFEK)\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "For this reason, binding characteristics were improved by development of the Twin-Strep-tag\u00ae consisting of two Strep-tag\u00aeII moieties connected by a short linker.",
+      "cat:sourceQuote": "the Twin-Strep-tag\u00ae consisting of two Strep-tag\u00aeII moieties connected by a short linker [...] reduces the off-rate for more steady binding under non-competitive conditions. The addition of a competitor, however, reverses the synergistic avidity effect and, hence, efficient elution capability is preserved.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Title",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "relation between the Strep-tag forms",
       "dcterms:references": {
@@ -49846,7 +49659,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:Strep_tag_claim_sequence_variant__v2_provenance"
       },
-      "rdfs:label": "The Twin-Strep-tag joins two Strep-tag II moieties by a short linker; avidity for tetrameric Strep-Tactin lowers the off-rate, while elution with a competitor still works."
+      "rdfs:label": "The Twin-Strep-tag, two Strep-tag II copies joined by a short linker, dissociates more slowly from tetrameric Strep-Tactin, but a competitor still elutes it efficiently."
     },
     {
       "@id": "part:Strep_tag_claim_sequence_variant__v2_provenance",
@@ -50631,18 +50444,18 @@
     {
       "@id": "part:T7_tag_claim_host_range__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "host_range",
       "cat:claimValue": "{\"confirmed_hosts\": [\"Saccharomyces cerevisiae\"], \"placement\": \"N-terminal leader\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "Fusion proteins produced from YGALSET plasmids include a leader peptide at the N terminus that encodes both a T7 gene 10 epitope tag and a His6 affinity tag.",
+      "cat:sourceQuote": "Vectors for expressing T7 epitope- and His6 affinity-tagged fusion proteins in S. cerevisiae. [...] Fusion proteins produced from YGALSET plasmids include a leader peptide at the N terminus that encodes both a T7 gene 10 epitope tag and a His6 affinity tag.",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Title",
+      "cat:sourceSection": "title and abstract",
       "cat:usefulness": "medium",
       "cat:usefulnessRationale": "a host where the tag has been used",
       "dcterms:references": {
@@ -50654,7 +50467,7 @@
       "prov:wasGeneratedBy": {
         "@id": "part:T7_tag_claim_host_range__v2_provenance"
       },
-      "rdfs:label": "Used as an N-terminal epitope tag, with a His6 tag, on fusion proteins expressed in Saccharomyces cerevisiae (YGALSET vectors)."
+      "rdfs:label": "The YGALSET vectors add a T7 tag and a His6 tag to the N-terminus of proteins expressed in the yeast Saccharomyces cerevisiae."
     },
     {
       "@id": "part:T7_tag_claim_host_range__v2_provenance",
@@ -50666,31 +50479,31 @@
     {
       "@id": "part:T7_tag_claim_mechanism",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "antibody_recognition",
-      "cat:claimValue": "{\"applications\": [\"Western blot\", \"ELISA\", \"immunoprecipitation\", \"immunofluorescence\", \"immunoaffinity purification\"], \"mechanism\": \"epitope tag \\u2014 anti-T7 monoclonal antibody recognition\"}",
+      "cat:claimValue": "{\"applications\": [\"immunofluorescence\"], \"mechanism\": \"epitope tag recognized by the T7 tag monoclonal antibody\"}",
       "cat:confidence": "low",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "T7 tag ... an 11 amino acid sequence ... detected by an antibody generated against bacteriophage T7 gene 10 protein ... used for detection and purification",
-      "cat:sourceQuoteFrom": "catalog-doc",
-      "cat:sourceSection": "Review: Table 1",
+      "cat:sourceQuote": "an NH2-terminal epitope tag, MASMTGGQQMG. This epitope tag corresponds to the first 11 residues of the bacteriophage T7 gene 10 capsid protein and is recognized by the T7 tag monoclonal antibody [...] HeLa cells were transiently transfected with plasmid expressing T7-tagged [...] The localization of the expressed proteins was determined by indirect immunofluorescence with anti-T7 monoclonal antibody",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "methods and figure legend",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "how the tag is detected",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:8840785"
+        "@id": "https://identifiers.org/pubmed:9230067"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:8840785"
+        "@id": "https://identifiers.org/pubmed:9230067"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:T7_tag_claim_mechanism_provenance"
       },
       "rdfs:comment": "The abstract does not mention the T7 tag; the claim rests on Table 1 of the review, and PMC and Europe PMC only returned a browser check instead of the text.",
-      "rdfs:label": "The T7 tag (MASMTGGQQMG) is recognised by the T7 tag monoclonal antibody, used for immunofluorescence of tagged proteins in HeLa cells."
+      "rdfs:label": "The T7 tag monoclonal antibody recognizes this sequence at the N-terminus of a protein; it was used to locate tagged splicing factors in HeLa cells by immunofluorescence."
     },
     {
       "@id": "part:T7_tag_claim_mechanism_provenance",
@@ -50702,30 +50515,30 @@
     {
       "@id": "part:T7_tag_claim_origin__v2",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "origin",
-      "cat:claimValue": "{\"frameshift_frequency\": \"about 10%\", \"products\": [\"10A (36 kDa)\", \"10B (41 kDa, frameshifted)\"]}",
+      "cat:claimValue": "{\"frameshift\": \"-1, near the end of the 10A frame\", \"products\": [\"10A\", \"10B (frameshifted)\"]}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "10B is produced by frameshifting into the -1 frame near the end of the 10A coding frame and is incorporated into the capsid.",
+      "cat:sourceQuote": "adding an additional 53 amino acid residues to the carboxyl-terminal end of the protein [...] 10B is in fact related to 10A by a -1 switch in reading frame in a narrow region near the carboxy terminus of 10A. [...] Peptide mapping experiments demonstrate that 10A and 10B have the same amino terminus",
       "cat:sourceQuoteFrom": "primary",
-      "cat:sourceSection": "Abstract",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "low",
       "cat:usefulnessRationale": "history of the tag sequence",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:1938901"
+        "@id": "https://identifiers.org/pubmed:1820210"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:1938901"
+        "@id": "https://identifiers.org/pubmed:1820210"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:T7_tag_claim_origin__v2_provenance"
       },
-      "rdfs:label": "T7 gene 10 makes 10A and a minor product 10B by a -1 frameshift near the end of the 10A frame, so both carry the N-terminus from which the tag is taken"
+      "rdfs:label": "T7 gene 10 makes the capsid protein 10A and, by a frameshift near its end, a longer form, 10B. Both have the same N-terminus, from which the tag is taken."
     },
     {
       "@id": "part:T7_tag_claim_origin__v2_provenance",
@@ -50817,7 +50630,7 @@
       },
       "cat:slug": "T7lac",
       "cat:sourceAccession": "GenBank:U04894",
-      "dcterms:description": "Engineered T7lac regulatory region: the bacteriophage T7 phi10 (class III) promoter immediately followed by a lac operator O1, giving LacI-controllable, low-basal expression from T7 RNA polymerase.",
+      "dcterms:description": "Engineered T7lac regulatory region: the bacteriophage T7 phi10 (class III) promoter followed, one base later, by a lac operator O1, giving LacI-controllable, low-basal expression from T7 RNA polymerase.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:10956032"
@@ -50882,12 +50695,11 @@
     {
       "@id": "part:T7lac_claim_regulation",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "sources-pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "regulation",
-      "cat:claimValue": "{\"inducer\": \"IPTG\", \"note\": \"requires T7 RNA polymerase\", \"regulation\": \"inducible\", \"repressor\": \"LacI\"}",
+      "cat:claimValue": "{\"note\": \"requires T7 RNA polymerase\", \"operator_centre\": \"+15\", \"regulation\": \"inducible\", \"repressor\": \"LacI\"}",
       "cat:confidence": "high",
-      "cat:crossChecked": false,
-      "cat:inducer": "IPTG",
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
@@ -50895,6 +50707,7 @@
       "cat:regulation": "inducible",
       "cat:sourceQuote": "Transcription can be strongly repressed by lac repressor bound to an operator centered 15 base-pairs downstream from the RNA start, but T7 RNA polymerase initiates transcription very actively from this T7lac promoter-operator combination in the absence of repressor, or in the presence of repressor plus inducer.",
       "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract (operator centre at +15 also computed on this part)",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "inducer, repressor and polymerase needed",
       "dcterms:references": {
@@ -50907,7 +50720,7 @@
         "@id": "part:T7lac_claim_regulation_provenance"
       },
       "rdfs:comment": "Wrong citation: PMID 10956032 studies T7 promoter variants and does not mention the lac operator or LacI. PMID 1902522, already in the references, supports the claim.",
-      "rdfs:label": "LacI-controllable T7 phi10 promoter (requires T7 RNA polymerase)."
+      "rdfs:label": "LacI strongly represses T7lac by binding the operator centred 15 bp downstream of the RNA start. Without LacI, or with an inducer, T7 RNA polymerase transcribes very actively."
     },
     {
       "@id": "part:T7lac_claim_regulation_provenance",
@@ -53025,7 +52838,7 @@
       ],
       "cat:slug": "TetA",
       "cat:sourceAccession": "NCBI:AAA77664.1",
-      "dcterms:description": "tetA(C) is the class C tetracycline efflux pump of pBR322, a 396-aa, 12-helix MFS antiporter that confers tetracycline resistance by exporting a tetracycline-divalent-cation complex in exchange for a proton. This is the form vectors and natural tet(C) plasmids carry, with Ile at 350 (RefSeq WP_001297013.1); the pBR322 record J01749 and UniProt P02981 read Thr there.",
+      "dcterms:description": "tetA(C) is the class C tetracycline efflux pump of pBR322, a 396-aa, 12-helix MFS antiporter that confers tetracycline resistance by exporting a tetracycline-divalent-cation complex in exchange for a proton. This form has Ile at 350 (RefSeq WP_001297013.1); the pBR322 record J01749 and UniProt P02981 read Thr there.",
       "dcterms:references": [
         {
           "@id": "https://doi.org/10.1093/nar/gkac1052"
@@ -53187,30 +53000,31 @@
     {
       "@id": "part:TetA_claim_function",
       "@type": "cat:FunctionalClaim",
-      "cat:analysisStatus": "pending",
+      "cat:analysisStatus": "verified",
       "cat:claimType": "selection_marker",
-      "cat:claimValue": "{\"function\": \"antibiotic resistance\", \"resists\": \"tetracycline\"}",
+      "cat:claimValue": "{\"function\": \"antibiotic resistance\", \"location\": \"inner membrane\", \"mechanism\": \"tetracycline/H+ antiporter\", \"resists\": \"tetracycline\"}",
       "cat:confidence": "medium",
-      "cat:crossChecked": false,
+      "cat:crossChecked": true,
       "cat:lastChecked": {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-22"
       },
-      "cat:sourceQuote": "A revised sequence of the tetracycline-resistance gene of pBR322 is reported.",
+      "cat:sourceQuote": "The tetracycline resistance gene of pBR322 encodes a 41-kDa inner membrane protein (TetA) that acts as a tetracycline/H+ antiporter. [...] (Asp17, Asp86, and Asp287) [...] Asp----Ala mutations reduce or eliminate tetracycline resistance",
       "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
       "cat:usefulness": "high",
       "cat:usefulnessRationale": "names the selection the part gives",
       "dcterms:references": {
-        "@id": "https://identifiers.org/pubmed:6307828"
+        "@id": "https://identifiers.org/pubmed:1517220"
       },
       "prov:wasDerivedFrom": {
-        "@id": "https://identifiers.org/pubmed:6307828"
+        "@id": "https://identifiers.org/pubmed:1517220"
       },
       "prov:wasGeneratedBy": {
         "@id": "part:TetA_claim_function_provenance"
       },
       "rdfs:comment": "Active efflux and the class C / MFS assignment need another source from the part references.",
-      "rdfs:label": "Confers tetracycline resistance; the protein is a tetracycline/H+ antiporter of the inner membrane."
+      "rdfs:label": "This inner membrane protein acts as a tetracycline/H+ antiporter. Changing Asp17, Asp86 or Asp287 to alanine reduces or eliminates tetracycline resistance."
     },
     {
       "@id": "part:TetA_claim_function_provenance",
@@ -81691,7 +81505,7 @@
       "cat:host": "e_coli",
       "cat:slug": "sopC",
       "cat:sourceAccession": "GenBank:X04619",
-      "dcterms:description": "sopC: the cis-acting partition site of the F plasmid, twelve 43 bp direct repeats without spacers, each holding a pair of 7 bp inverted repeats that SopB binds. With the sopA and sopB genes it partitions mini-F replicons, such as those of BAC and fosmid vectors, to both daughter cells, and it expresses IncD incompatibility. The 518 bp are the sop C region as Mori et al. (1986) mapped it.",
+      "dcterms:description": "sopC: the cis-acting partition site of the F plasmid, twelve 43 bp direct repeats without spacers, each holding a pair of 7 bp inverted repeats. With the sopA and sopB genes it partitions mini-F replicons, such as those of BAC and fosmid vectors, to both daughter cells, and it expresses IncD incompatibility. The 518 bp are the sop C region as Mori et al. (1986) mapped it.",
       "dcterms:references": {
         "@id": "https://identifiers.org/pubmed:3029390"
       },

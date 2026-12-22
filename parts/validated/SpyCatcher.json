@@ -96,44 +96,9 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "Spontaneous, irreversible isopeptide (amide) bond from SpyCatcher Lys31 to SpyTag Asp7, catalysed by Glu77",
-      "value": {
-        "mechanism": "intermolecular isopeptide bond",
-        "reactive_residue": "Lys31 of SpyCatcher",
-        "partner_residue": "Asp7 of SpyTag",
-        "catalytic_residue": "Glu77 of SpyCatcher (E77A abolishes reaction)",
-        "reversibility": "irreversible; resists boiling in SDS",
-        "partner": "SpyTag (13 aa)"
-      },
-      "source": {
-        "pmid": "24161952",
-        "doi": "10.1016/j.jmb.2013.10.021",
-        "quote": "The electron density map clearly confirms the isopeptide bond between Lys31 of SpyCatcher and Asp7 of SpyTag",
-        "quote_source": "primary",
-        "section": "Crystal structure of the SpyTag/SpyCatcher complex"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "names the reactive residue that must not be mutated",
-      "last_checked": "2026-12-22",
-      "superseded_by": "mechanism__v2",
-      "comment": "superseded by mechanism__v2: Lys31 follows PDB 2X5P numbering; it is residue 34 of the 116 aa stored sequence (offset +3), whose own residue 31 is another lysine. The Glu77 statement needs its own source.",
-      "source_read": "full_text"
-    },
-    {
       "id": "structure",
       "type": "structure",
-      "label": "SpyCatcher + SpyTag form a compact beta-sandwich (reformed CnaB2 fold); structure solved at 2.1 A (PDB 4MLI)",
+      "label": "Joined together, SpyCatcher and SpyTag form a compact beta-sandwich, like the streptococcal adhesin domain they come from (crystal structure at 2.1 A, PDB 4MLI).",
       "value": {
         "pdb": "4MLI",
         "resolution_angstrom": 2.1,
@@ -145,9 +110,9 @@
       "source": {
         "pmid": "24161952",
         "doi": "10.1016/j.jmb.2013.10.021",
-        "quote": "SpyCatcher and SpyTag together form a compact β-sandwich structure",
+        "quote": "The structure showed the expected reformation of the β-sandwich domain seen in the parental streptococcal adhesin [...] SpyCatcher and SpyTag together form a compact β-sandwich structure",
         "quote_source": "primary",
-        "section": "Crystal structure of the SpyTag/SpyCatcher complex"
+        "section": "abstract and results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -166,20 +131,20 @@
     {
       "id": "sequence_feature",
       "type": "sequence_feature",
-      "label": "N-terminal 23 and C-terminal 9 residues are dispensable; the minimal SpyCatcher is residues 21-104 in PDB 2X5P numbering (24-107 of this part, 84 aa)",
+      "label": "The first 23 and last 9 residues of SpyCatcher can be removed without substantially affecting its reaction with SpyTag, leaving a core of 84 residues (24-107 of this part).",
       "value": {
-        "n_terminal_dispensable": "first ~23 residues (disordered in crystal; deletable as SpyCatcherDeltaN1/N2/N3)",
-        "c_terminal_dispensable": "last ~9 residues (backbone traceable only to residue 103; C-terminal 10 disordered)",
-        "minimal_core": "residues 21-104 of original SpyCatcher",
+        "n_terminal_removable": "23 residues",
+        "c_terminal_removable": "9 residues",
+        "minimal_core": "residues 21-104 (PDB 2X5P numbering), 24-107 of this part",
         "minimal_length_aa": 84,
-        "effect_of_minimization": "comparable reaction efficiency to full-length SpyCatcher"
+        "effect_of_minimization": "0.2 % less product at 1 min (not significant), 10.4 % less at 10 min"
       },
       "source": {
         "pmid": "24161952",
         "doi": "10.1016/j.jmb.2013.10.021",
-        "quote": "our structural and biochemical data indicate that a minimal SpyTag/SpyCatcher system consists of residues 21–104 of the original SpyCatcher.",
+        "quote": "the biochemical data confirm that the N-terminal 23 and C-terminal 9 amino acids can be removed from SpyCatcher without substantially affecting its reaction efficiency [...] a minimal SpyTag/SpyCatcher system consists of residues 21–104 of the original SpyCatcher",
         "quote_source": "primary",
-        "section": "The N-terminal and C-terminal segments of SpyCatcher are not required for efficient reaction with SpyTag"
+        "section": "results (positions in this part computed: paper number + 3)"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -187,8 +152,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "defines how far the domain can be trimmed",
@@ -198,20 +163,18 @@
     {
       "id": "induction_kinetics",
       "type": "conditions",
-      "label": "Reacts with SpyTag with a half-time of 74 s at 10 uM (second-order, original pair)",
+      "label": "With SpyCatcher and SpyTag both at 10 uM, half of the reaction is complete in 74 s.",
       "value": {
         "half_time_s": 74,
         "concentration_uM": 10,
-        "rate_constant_M-1_s-1": 1400,
-        "reaction": "covalent isopeptide bond formation with SpyTag",
-        "reconstitution_kinetics": "~40% complex after 1 min, ~65% after 10 min (SpyCatcher + SpyTag-MBP)"
+        "reaction": "covalent isopeptide bond formation with SpyTag"
       },
       "source": {
         "pmid": "24161952",
         "doi": "10.1016/j.jmb.2013.10.021",
         "quote": "The two partners then react rapidly, forming the isopeptide bond, with a half-time of 74 s for partners at 10 μM.",
         "quote_source": "primary",
-        "section": "Introduction"
+        "section": "introduction"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -219,8 +182,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "reaction time and concentration are set by the user",
@@ -229,207 +192,20 @@
       "source_read": "full_text"
     },
     {
-      "id": "conditions",
-      "type": "conditions",
-      "label": "Reaction is robust across pH, temperature and buffer; complex resists boiling in SDS",
-      "value": {
-        "robust_conditions": "diverse pH, temperature, and buffer",
-        "stability": "covalent complex not reversed by boiling in SDS or competing peptide; bond breaks only above ~1 nN force",
-        "high_solubility": "complex concentrated to >110 mg/ml"
-      },
-      "source": {
-        "pmid": "22366317",
-        "doi": "10.1073/pnas.1115485109",
-        "quote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer ... Peptide binding was not reversed by boiling or competing peptide. Single-molecule dynamic force spectroscopy showed that SpyTag did not separate from SpyCatcher until the force exceeded 1 nN, where covalent bonds snap.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "conditions the user sets",
-      "last_checked": "2026-12-22",
-      "superseded_by": "conditions__v2",
-      "comment": "superseded by conditions__v2: More than 110 mg/ml (SpyTag/SpyCatcher complex) and boiling in SDS are stated in PMID 24161952, not in this abstract.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "placement",
-      "type": "placement",
-      "label": "Used as an N- or C-terminal fusion partner; reacts with SpyTag placed at either terminus or internally",
-      "value": {
-        "positions": [
-          "N-terminal",
-          "C-terminal"
-        ],
-        "partner_placement": "SpyTag fusable N-terminally, C-terminally, or internally",
-        "stored_form": "domain prefixed with vector-derived Gly-Ala-Met (post-TEV product)"
-      },
-      "source": {
-        "pmid": "22366317",
-        "doi": "10.1073/pnas.1115485109",
-        "quote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells the user where the domain can be fused",
-      "last_checked": "2026-12-22",
-      "superseded_by": "placement__v2",
-      "comment": "superseded by placement__v2: N- or C-terminal fusion of SpyCatcher itself is not in the abstract.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "Functional as recombinant fusions in bacteria and displayed/reactive at the mammalian cell surface",
-      "value": {
-        "validated_in": [
-          "Escherichia coli (recombinant expression/purification)",
-          "mammalian cell surface display"
-        ]
-      },
-      "source": {
-        "pmid": "31822621",
-        "doi": "10.1073/pnas.1909653116",
-        "quote": "Plasma membrane display of the construct was tested ... We found similar strong cell surface expression of SpyCatcher, SpyCatcher003, and SpyCatcher003 EA",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "tells where the original pair is usable and that 003 is better for fast labelling",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: Expression details are in the SI, which I did not read.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "origin",
-      "type": "origin",
-      "label": "Engineered from the CnaB2 domain of S. pyogenes FbaB; the protein fragment retaining the reactive Lys31",
-      "value": {
-        "parent_protein": "fibronectin-binding protein FbaB",
-        "organism": "Streptococcus pyogenes",
-        "parent_domain": "CnaB2 (immunoglobulin-like collagen adhesion domain; PDB 2X5P)",
-        "design": "split of CnaB2 into a protein fragment (SpyCatcher, Lys31) and a peptide (SpyTag, Asp) plus rational engineering",
-        "sequence_record": "AFD50637.1 / JQ478411.1, residues 24-139 (post-TEV product, N-terminal Gly-Ala-Met)"
-      },
-      "source": {
-        "pmid": "22366317",
-        "doi": "10.1073/pnas.1115485109",
-        "quote": "When CnaB2 is split into an N-terminal protein fragment containing Lys31 and a C-terminal peptide containing Asp117, the two fragments associate specifically and spontaneously form the isopeptide bond",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "provenance",
-      "last_checked": "2026-12-22",
-      "comment": "Lys31 follows PDB 2X5P numbering; it is residue 34 of the stored sequence.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "sequence_variant",
-      "type": "sequence_variant",
-      "label": "Faster-reacting descendants SpyCatcher002 and SpyCatcher003; E77A is an inactive control",
-      "value": {
-        "variants": [
-          {
-            "name": "SpyCatcher002",
-            "note": "phage-display-evolved pair with SpyTag002",
-            "rate_constant_M-1_s-1": 20000,
-            "fold_over_original": "~12-14"
-          },
-          {
-            "name": "SpyCatcher003",
-            "mutations": "A89P, T91E, Q97D, N103D, K108E (relative to SpyCatcher002 lineage)",
-            "partner": "SpyTag003 (RG prefix + T112H)",
-            "rate_constant_M-1_s-1": 550000,
-            "fold_over_original": "~400",
-            "note": "approaches the diffusion limit; back-compatible with earlier SpyTag/SpyCatcher generations"
-          },
-          {
-            "name": "SpyCatcher E77A",
-            "note": "single-residue catalytic knockout; abolishes isopeptide-bond formation (specificity / negative control)"
-          }
-        ],
-        "original_rate_M-1_s-1": 1400
-      },
-      "source": {
-        "pmid": "31822621",
-        "doi": "10.1073/pnas.1909653116",
-        "quote": "we made 4 mutations (T91E, Q97D, N103D, and K108E) from SpyCatcher002 ... to give the final SpyCatcher003 ... The second-order rate constant for SpyTag003/SpyCatcher003 was 5.5 ± 0.6 × 10[5] M[-1]s[-1] ... ∼400-fold faster than the 1.4 × 10[3] M[-1]s[-1] previously shown for SpyTag/SpyCatcher",
-        "quote_source": "primary",
-        "section": "Results"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "points to faster versions with rate constants",
-      "last_checked": "2026-12-22",
-      "superseded_by": "sequence_variant__v2",
-      "comment": "superseded by sequence_variant__v2: The value field attributes E77A to the original SpyCatcher.",
-      "source_read": "full_text"
-    },
-    {
       "id": "application",
       "type": "application",
-      "label": "Genetically encoded covalent module for irreversible protein conjugation, immobilization, vaccines and biomaterials",
+      "label": "When SpyCatcher is fused to the polymer of a hydrogel, SpyTagged proteins can be attached to the gel after it has formed.",
       "value": {
         "applications": [
-          "irreversible protein-protein conjugation (protein superglue)",
-          "modular protein architectures, hydrogels and biomaterials",
-          "VLP / outer-membrane-vesicle antigen display for vaccines",
-          "cell-surface and bacterial-protein labelling and imaging",
-          "stringent covalent affinity capture / immobilization"
+          "decoration of protein hydrogels with SpyTagged proteins"
         ]
       },
       "source": {
         "pmid": "31052154",
         "doi": "10.3390/ijms20092129",
-        "quote": "Another frequently used application for the SpyCatcher-SpyTag system is the decoration of protein hydrogels ( Figure 2 B).",
+        "quote": "Fusing SpyCatcher to the polymeric material used in hydrogel synthesis allows the decoration with SpyTagged proteins post-hydrogelation",
         "quote_source": "primary",
-        "section": "Review"
+        "section": "review, applications"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -437,8 +213,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "list of demonstrated uses",
@@ -449,18 +225,19 @@
     {
       "id": "host_range__v2",
       "type": "host_range",
-      "label": "SpyCatcher is displayed on the surface of human Expi293 cells as well as SpyCatcher003, but labelling with SpyTag for 1 min gives a signal only just above background, far below the 003 pair.",
+      "label": "On the surface of human Expi293 cells, SpyCatcher gave a signal only just above background after 1 min with SpyTag, far weaker than the SpyCatcher003/SpyTag003 pair.",
       "value": {
         "validated_in": [
           "human Expi293 cells (surface display)"
-        ]
+        ],
+        "labelling_time_min": 1
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "SpyTag/SpyCatcher gave a signal only just above background and substantially less than with SpyTag003/SpyCatcher003 (Fig. 4C).",
+        "quote": "We found similar strong cell surface expression of SpyCatcher, SpyCatcher003, and SpyCatcher003 EA [...] SpyCatcher-expressing cells were reacted for 1 min with SpyTag-mKate2 [...] SpyTag/SpyCatcher gave a signal only just above background and substantially less than with SpyTag003/SpyCatcher003",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "results and legend of Fig. 4"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -468,37 +245,30 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "host_range",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "tells where the original pair is usable and that 003 is better for fast labelling",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "sequence_variant__v2",
       "type": "sequence_variant",
-      "label": "Faster-reacting descendants SpyCatcher002 and SpyCatcher003; the E77A mutant of SpyCatcher003 does not react and serves as a control",
+      "label": "SpyCatcher002 and SpyCatcher003, each with its matching tag, react faster: 2.0e4 and 5.5e5 M-1 s-1, against 1.4e3 for SpyCatcher with SpyTag.",
       "value": {
         "variants": [
           {
             "name": "SpyCatcher002",
             "partner": "SpyTag002",
-            "rate_constant_M-1_s-1": 20000,
-            "fold_over_original": ">12"
+            "rate_constant_M-1_s-1": 20000
           },
           {
             "name": "SpyCatcher003",
             "mutations_from_SpyCatcher002": "A89P, T91E, Q97D, N103D, K108E",
             "partner": "SpyTag003",
-            "rate_constant_M-1_s-1": 550000,
-            "fold_over_original": "~400"
-          },
-          {
-            "name": "SpyCatcher003 E77A",
-            "note": "prevents reaction with SpyTag constructs"
+            "rate_constant_M-1_s-1": 550000
           }
         ],
         "original_rate_M-1_s-1": 1400
@@ -506,9 +276,9 @@
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "The second-order rate constant for SpyTag003/SpyCatcher003 (SI Appendix, Fig. S1B) was 5.5 ± 0.6 × 105 M−1 s−1 (mean ± 1 SD, n = 3), ∼400-fold faster than the 1.4 × 103 M−1 s−1 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 × 104 M−1 s−1 for SpyTag002/SpyCatcher002 (20).",
+        "quote": "was 5.5 ± 0.6 × 105 M−1 s−1 (mean ± 1 SD, n = 3), ∼400-fold faster than the 1.4 × 103 M−1 s−1 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 × 104 M−1 s−1 for SpyTag002/SpyCatcher002 (20).",
         "quote_source": "primary",
-        "section": "Results"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -516,25 +286,22 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "sequence_variant",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "points to faster versions with rate constants",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "mechanism__v2",
       "type": "mechanism",
-      "label": "Spontaneous, irreversible isopeptide (amide) bond from SpyCatcher Lys31 (PDB 2X5P numbering; residue 34 of this part) to SpyTag Asp7",
+      "label": "The isopeptide bond joins Lys31 of SpyCatcher (PDB 2X5P numbering; residue 34 of this part) to Asp7 of SpyTag.",
       "value": {
         "mechanism": "intermolecular isopeptide bond",
-        "reactive_residue": "Lys31 of SpyCatcher",
+        "reactive_residue": "Lys31 of SpyCatcher (residue 34 of this part)",
         "partner_residue": "Asp7 of SpyTag",
-        "catalytic_residue": "Glu77 of SpyCatcher (E77A abolishes reaction)",
-        "reversibility": "irreversible; resists boiling in SDS",
         "partner": "SpyTag (13 aa)"
       },
       "source": {
@@ -542,7 +309,7 @@
         "doi": "10.1016/j.jmb.2013.10.021",
         "quote": "The electron density map clearly confirms the isopeptide bond between Lys31 of SpyCatcher and Asp7 of SpyTag",
         "quote_source": "primary",
-        "section": "Crystal structure of the SpyTag/SpyCatcher complex"
+        "section": "results (residue 34 computed on the sequence)"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -550,30 +317,28 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "mechanism",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "names the reactive residue that must not be mutated",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "conditions__v2",
       "type": "conditions",
-      "label": "Reaction works across diverse pH, temperature and buffer conditions; the bond resists boiling and competing peptide",
+      "label": "The reaction with SpyTag works across diverse conditions of pH, temperature and buffer; boiling or competing peptide does not reverse it.",
       "value": {
         "robust_conditions": "diverse pH, temperature, and buffer",
-        "stability": "covalent complex not reversed by boiling in SDS or competing peptide; bond breaks only above ~1 nN force",
-        "high_solubility": "complex concentrated to >110 mg/ml"
+        "stability": "not reversed by boiling or competing peptide"
       },
       "source": {
         "pmid": "22366317",
         "doi": "10.1073/pnas.1115485109",
-        "quote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer.",
+        "quote": "Reaction occurred in high yield simply upon mixing and amidst diverse conditions of pH, temperature, and buffer. [...] Peptide binding was not reversed by boiling or competing peptide.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -581,13 +346,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "conditions",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "conditions the user sets",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
@@ -595,19 +359,14 @@
       "type": "placement",
       "label": "Reacts with SpyTag placed at either terminus or internally in the partner protein",
       "value": {
-        "positions": [
-          "N-terminal",
-          "C-terminal"
-        ],
-        "partner_placement": "SpyTag fusable N-terminally, C-terminally, or internally",
-        "stored_form": "domain prefixed with vector-derived Gly-Ala-Met (post-TEV product)"
+        "partner_placement": "SpyTag at the N-terminus, C-terminus or internally"
       },
       "source": {
         "pmid": "22366317",
         "doi": "10.1073/pnas.1115485109",
         "quote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -615,13 +374,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "placement",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "tells the user where the domain can be fused",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

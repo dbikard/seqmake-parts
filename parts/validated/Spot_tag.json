@@ -97,82 +97,22 @@
   },
   "functional_claims": [
     {
-      "id": "affinity_tag",
-      "type": "affinity_matrix",
-      "label": "Acts as an affinity/epitope tag enabling pull-down and immunodetection via cognate BC2 nanobody",
-      "value": {
-        "function": "affinity_tag",
-        "cognate_binder": "BC2 nanobody (anti-BC2-tag VHH)",
-        "binding_mechanism": "nanobody headlock — CDR3 Arg106 forms a salt bridge with Asp1 and packs against Val4/Arg5; all four substituted positions relative to BC2T contribute to affinity enhancement"
-      },
-      "source": {
-        "pmid": "26791954",
-        "doi": "10.1038/srep19211",
-        "quote": "BC2 nanobody binds the BC2-tag peptide with KD ~1.4 nM via a headlock mechanism",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "names the binder used for capture and detection",
-      "last_checked": "2026-12-22",
-      "superseded_by": "affinity_tag__v2",
-      "comment": "superseded by affinity_tag__v2: Direct evidence for the Spot sequence is not in this paper; the plant paper PMID 38779764 shows nanobody detection of the Spot sequence.",
-      "source_read": "full_text"
-    },
-    {
-      "id": "affinity_kd",
-      "type": "binding_affinity",
-      "label": "KD ~0.7 nM for Spot-tag (pTag1, PDRVRAVSHWSS) with BC2 nanobody — approximately 2-fold improved over parent BC2T",
-      "value": {
-        "kd_nM": 0.7,
-        "unit": "nM",
-        "method": "surface plasmon resonance or equivalent; reported in patent US20170137467A1"
-      },
-      "source": {
-        "doi": "US20170137467A1",
-        "quote": "pTag1 (PDRVRAVSHWSS) KD 0.7 nM",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "affinity decides how well the tag is captured",
-      "last_checked": "2026-12-22",
-      "superseded_by": "affinity_kd__v2",
-      "comment": "superseded by affinity_kd__v2: A patent, measured on biotinylated peptides.",
-      "source_read": "full_text"
-    },
-    {
       "id": "host_range_plant",
       "type": "host_range",
-      "label": "Detects the kinesin KIN7.3 in fixed plant cells",
+      "label": "In fixed plant cells, Spot-tagging located the kinesin KIN7.3 without disturbing its native localization; the authors warn that it may give a noisy background.",
       "value": {
         "organisms": [
-          "Arabidopsis thaliana"
+          "plant cells"
         ],
-        "context": "whole-mount immunostaining protocol",
-        "note": "confirms functionality beyond mammalian systems"
+        "protein": "KIN7.3",
+        "context": "fixed cells, detection with an anti-Spot nanobody"
       },
       "source": {
         "pmid": "38779764",
         "doi": "10.1111/ppl.14351",
-        "quote": "Most importantly, our spot-tagging pipeline facilitated the localization of KIN7.3 much more rapidly and likely accurately than labelling with large fluorescent proteins or even immunolocalization approaches.",
-        "quote_source": "primary"
+        "quote": "Spot-tagging and detection by an anti-spot nanobody of ectopically expressed KIN7.3 did not interfere with its native localization. [...] Spot-tagging is functional only in fixed cells; it is available only as two fluorophores and may create a noisy background during imaging.",
+        "quote_source": "primary",
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -180,56 +120,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "shows use outside animal cells",
       "last_checked": "2026-12-22",
-      "source_read": "full_text"
-    },
-    {
-      "id": "sequence_variant",
-      "type": "sequence_variant",
-      "label": "Spot-tag (PDRVRAVSHWSS) is an affinity-optimized variant of BC2-tag (PDRKAAVSHWQQ); differs at positions 4 (K→V), 5 (A→R), 11 (Q→S), 12 (Q→S)",
-      "value": {
-        "parent_sequence": "PDRKAAVSHWQQ",
-        "parent_name": "BC2-tag",
-        "parent_origin": "human beta-catenin residues 16-27 (UniProt P35222)",
-        "substitutions": [
-          "K4V",
-          "A5R",
-          "Q11S",
-          "Q12S"
-        ],
-        "effect": "~2-fold affinity improvement over BC2T (KD 0.7 nM vs ~1.4 nM)"
-      },
-      "source": {
-        "pmid": "26791954",
-        "doi": "10.1038/srep19211",
-        "quote": "BC2-tag peptide (PDRKAAVSHWQQ) is residues 16-27 of human beta-catenin",
-        "quote_source": "primary"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "distinguishes two tags read by the same nanobody",
-      "last_checked": "2026-12-22",
-      "superseded_by": "sequence_variant__v2",
-      "comment": "superseded by sequence_variant__v2: KD 0.7 nM needs its own source; the patent US20170137467A1 in the references was not checked.",
-      "source_read": "full_text"
+      "source_read": "abstract"
     },
     {
       "id": "affinity_kd__v2",
       "type": "binding_affinity",
-      "label": "KD 0.7 nM for Spot-tag (pTag1, PDRVRAVSHWSS) with the BC2 nanobody, about 3.7-fold tighter than the parent BC2T (2.6 nM) in the same assay",
+      "label": "Spot-tag binds the BC2 nanobody with a KD of 0.7 nM, against 2.6 nM for the original BC2-tag in the same assay (biolayer interferometry on synthetic peptides).",
       "value": {
         "kd_nM": 0.7,
         "unit": "nM",
@@ -237,9 +139,10 @@
         "parent_BC2T_kd_nM_same_assay": 2.6
       },
       "source": {
-        "doi": "US20170137467A1",
-        "quote": "was determined to be 0.7 nM and 1.9 nM for the interaction between BC2-Nb and pTag1 SEQ ID NO:33 and pTag2 SEQ ID NO:34, respectively.",
-        "quote_source": "primary"
+        "url": "https://patents.google.com/patent/US20170137467A1/en",
+        "quote": "the dissociation constant KD was determined to be 0.7 nM and 1.9 nM for the interaction between BC2-Nb and pTag1 SEQ ID NO:33 and pTag2 SEQ ID NO:34, respectively. [...] In contrast, for original BC2T (SEQ ID NO:4), the KD for the interaction with BC2-Nb is 2.6 nM (as determined using biolayer interferometry)",
+        "quote_source": "primary",
+        "section": "examples (pTag1, SEQ ID NO:33, is PDRVRAVSHWSS)"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -247,28 +150,34 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "affinity_kd",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "affinity decides how well the tag is captured",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "affinity_tag__v2",
       "type": "affinity_matrix",
-      "label": "Bound by the BC2 nanobody family used for pull-down and immunodetection; the Spot sequence keeps the four BC2-tag residues that set specificity (R3, A6, S8, W10).",
+      "label": "Spot-tag keeps the four BC2-tag residues that determine recognition by the BC2 nanobody: Arg3, Ala6, Ser8 and Trp10.",
       "value": {
         "function": "affinity_tag",
-        "cognate_binder": "BC2 nanobody (anti-BC2-tag VHH)"
+        "cognate_binder": "BC2 nanobody",
+        "recognition_residues": [
+          "R3",
+          "A6",
+          "S8",
+          "W10"
+        ]
       },
       "source": {
         "pmid": "26791954",
         "doi": "10.1038/srep19211",
-        "quote": "Our analysis shows that BC2T residues at positions 1, 2, 4, 5, 7, 9, 11, and 12 can be replaced without affecting the epitope binding properties (Supplementary Table 2).",
-        "quote_source": "primary"
+        "quote": "we identified four positions in BC2T with limited or no amino acid variability [...] the side chains of R3, S8 and W10 are directly involved in BC2-Nb interactions while permutants of A6 are probably sterically disfavored",
+        "quote_source": "primary",
+        "section": "results (the four residues of Spot-tag compared on the sequences)"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -276,19 +185,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "affinity_tag",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "names the binder used for capture and detection",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     },
     {
       "id": "sequence_variant__v2",
       "type": "sequence_variant",
-      "label": "Spot-tag (PDRVRAVSHWSS) differs from BC2-tag (PDRKAAVSHWQQ) at positions 4 (K to V), 5 (A to R), 11 (Q to S) and 12 (Q to S), all positions the BC2 nanobody tolerates.",
+      "label": "Spot-tag differs from the BC2-tag (PDRKAAVSHWQQ) at positions 4, 5, 11 and 12, four of the eight that can each be replaced without affecting binding to the BC2 nanobody.",
       "value": {
         "parent_sequence": "PDRKAAVSHWQQ",
         "parent_name": "BC2-tag",
@@ -298,14 +206,14 @@
           "A5R",
           "Q11S",
           "Q12S"
-        ],
-        "effect": "~2-fold affinity improvement over BC2T (KD 0.7 nM vs ~1.4 nM)"
+        ]
       },
       "source": {
         "pmid": "26791954",
         "doi": "10.1038/srep19211",
         "quote": "BC2T residues at positions 1, 2, 4, 5, 7, 9, 11, and 12 can be replaced without affecting the epitope binding properties",
-        "quote_source": "primary"
+        "quote_source": "primary",
+        "section": "results (differences computed on the two sequences)"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -313,13 +221,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": "sequence_variant",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "distinguishes two tags read by the same nanobody",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "full_text"
     }
   ]

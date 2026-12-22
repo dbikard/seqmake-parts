@@ -115,23 +115,18 @@
     {
       "id": "mechanism",
       "type": "antibody_recognition",
-      "label": "The T7 tag (MASMTGGQQMG) is recognised by the T7 tag monoclonal antibody, used for immunofluorescence of tagged proteins in HeLa cells.",
+      "label": "The T7 tag monoclonal antibody recognizes this sequence at the N-terminus of a protein; it was used to locate tagged splicing factors in HeLa cells by immunofluorescence.",
       "value": {
-        "mechanism": "epitope tag — anti-T7 monoclonal antibody recognition",
+        "mechanism": "epitope tag recognized by the T7 tag monoclonal antibody",
         "applications": [
-          "Western blot",
-          "ELISA",
-          "immunoprecipitation",
-          "immunofluorescence",
-          "immunoaffinity purification"
+          "immunofluorescence"
         ]
       },
       "source": {
-        "pmid": "8840785",
-        "doi": "10.1128/mr.60.3.512-538.1996",
-        "quote": "T7 tag ... an 11 amino acid sequence ... detected by an antibody generated against bacteriophage T7 gene 10 protein ... used for detection and purification",
-        "quote_source": "catalog-doc",
-        "section": "Review: Table 1"
+        "pmid": "9230067",
+        "quote": "an NH2-terminal epitope tag, MASMTGGQQMG. This epitope tag corresponds to the first 11 residues of the bacteriophage T7 gene 10 capsid protein and is recognized by the T7 tag monoclonal antibody [...] HeLa cells were transiently transfected with plasmid expressing T7-tagged [...] The localization of the expressed proteins was determined by indirect immunofluorescence with anti-T7 monoclonal antibody",
+        "quote_source": "primary",
+        "section": "methods and figure legend"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -139,101 +134,31 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "low",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "how the tag is detected",
       "last_checked": "2026-12-22",
       "comment": "The abstract does not mention the T7 tag; the claim rests on Table 1 of the review, and PMC and Europe PMC only returned a browser check instead of the text.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "host_range",
-      "type": "host_range",
-      "label": "The T7 tag functions as an epitope tag across multiple expression hosts including Escherichia coli and Saccharomyces cerevisiae; broader eukaryotic applicability is implied by its small size and non-cellular origin.",
-      "value": {
-        "host_range": "broad",
-        "confirmed_hosts": [
-          "Escherichia coli",
-          "Saccharomyces cerevisiae"
-        ]
-      },
-      "source": {
-        "pmid": "9591127",
-        "doi": "10.2144/98245st01",
-        "quote": "Vectors for expressing T7 epitope- and His6 affinity-tagged fusion proteins in S. cerevisiae",
-        "quote_source": "primary",
-        "section": "Title"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "a host where the tag has been used",
-      "last_checked": "2026-12-22",
-      "superseded_by": "host_range__v2",
-      "comment": "superseded by host_range__v2: E. coli detection and wider eukaryotic use are not in the abstract; the latter is only inferred by the claim itself.",
-      "source_read": "abstract"
-    },
-    {
-      "id": "origin",
-      "type": "origin",
-      "label": "Both natural products of T7 gene 10 (10A, 344 aa; and frameshifted 10B, 398 aa) share an identical N-terminal sequence MASMTGGQQMG, confirming the T7 tag as the shared, invariant N-terminus of both gp10 isoforms.",
-      "value": {
-        "canonical": "MASMTGGQQMG",
-        "carriers": [
-          "T7 gp10A (P19726, 344 aa)",
-          "T7 gp10B (P19727, 398 aa, frameshifted)"
-        ],
-        "note": "Both isoforms share identical N-terminus; frameshift affects only the C-terminal extension"
-      },
-      "source": {
-        "pmid": "1938901",
-        "doi": "10.1128/jb.173.21.6998-7003.1991",
-        "quote": "gene 10 of bacteriophage T7 is expressed as two proteins, 10A and 10B ... frameshifting ... both proteins share the same N terminus",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "low",
-      "usefulness_rationale": "history of the tag sequence",
-      "last_checked": "2026-12-22",
-      "superseded_by": "origin__v2",
-      "comment": "superseded by origin__v2: Lengths and tag sequence come from UniProt, not from this source; the full text was not reachable.",
-      "source_read": "abstract"
+      "source_read": "full_text"
     },
     {
       "id": "origin__v2",
       "type": "origin",
-      "label": "T7 gene 10 makes 10A and a minor product 10B by a -1 frameshift near the end of the 10A frame, so both carry the N-terminus from which the tag is taken",
+      "label": "T7 gene 10 makes the capsid protein 10A and, by a frameshift near its end, a longer form, 10B. Both have the same N-terminus, from which the tag is taken.",
       "value": {
         "products": [
-          "10A (36 kDa)",
-          "10B (41 kDa, frameshifted)"
+          "10A",
+          "10B (frameshifted)"
         ],
-        "frameshift_frequency": "about 10%"
+        "frameshift": "-1, near the end of the 10A frame"
       },
       "source": {
-        "pmid": "1938901",
-        "doi": "10.1128/jb.173.21.6998-7003.1991",
-        "quote": "10B is produced by frameshifting into the -1 frame near the end of the 10A coding frame and is incorporated into the capsid.",
+        "pmid": "1820210",
+        "quote": "adding an additional 53 amino acid residues to the carboxyl-terminal end of the protein [...] 10B is in fact related to 10A by a -1 switch in reading frame in a narrow region near the carboxy terminus of 10A. [...] Peptide mapping experiments demonstrate that 10A and 10B have the same amino terminus",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -241,19 +166,18 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "origin",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "low",
       "usefulness_rationale": "history of the tag sequence",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     },
     {
       "id": "host_range__v2",
       "type": "host_range",
-      "label": "Used as an N-terminal epitope tag, with a His6 tag, on fusion proteins expressed in Saccharomyces cerevisiae (YGALSET vectors).",
+      "label": "The YGALSET vectors add a T7 tag and a His6 tag to the N-terminus of proteins expressed in the yeast Saccharomyces cerevisiae.",
       "value": {
         "confirmed_hosts": [
           "Saccharomyces cerevisiae"
@@ -263,9 +187,9 @@
       "source": {
         "pmid": "9591127",
         "doi": "10.2144/98245st01",
-        "quote": "Fusion proteins produced from YGALSET plasmids include a leader peptide at the N terminus that encodes both a T7 gene 10 epitope tag and a His6 affinity tag.",
+        "quote": "Vectors for expressing T7 epitope- and His6 affinity-tagged fusion proteins in S. cerevisiae. [...] Fusion proteins produced from YGALSET plasmids include a leader peptide at the N terminus that encodes both a T7 gene 10 epitope tag and a His6 affinity tag.",
         "quote_source": "primary",
-        "section": "Title"
+        "section": "title and abstract"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -273,13 +197,12 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "sources-pending",
-      "cross_checked": false,
-      "supersedes": "host_range",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "a host where the tag has been used",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
       "source_read": "abstract"
     }
   ]

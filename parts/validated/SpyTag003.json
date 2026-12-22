@@ -111,60 +111,22 @@
   },
   "functional_claims": [
     {
-      "id": "mechanism",
-      "type": "mechanism",
-      "label": "Spontaneous, irreversible isopeptide bond to SpyCatcher003 approaching the diffusion limit",
-      "value": {
-        "mechanism": "intermolecular isopeptide (amide) bond formation on reconstitution of a split CnaB2-derived domain",
-        "reactive_residue": "reactive Asp (CnaB2 Asp117) of SpyTag003",
-        "partner_residue": "Lys31 of SpyCatcher003",
-        "catalytic_residue": "Glu77 of SpyCatcher003 (E77A abolishes reaction)",
-        "reversibility": "irreversible; no detectable side reactions and no self-reactivity",
-        "partner": "SpyCatcher003 (116 aa)",
-        "no_cysteine": true
-      },
-      "source": {
-        "pmid": "31822621",
-        "doi": "10.1073/pnas.1909653116",
-        "quote": "Amide bond formation between an amine and a carboxylic acid here occurs without any activating groups, and half-time for reaction is less than 30 s with 10 µM of each partner.",
-        "quote_source": "primary",
-        "section": "Discussion"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "high",
-      "analysis_status": "verified",
-      "cross_checked": true,
-      "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "explains irreversibility and that no cysteine is needed",
-      "last_checked": "2026-12-22",
-      "source_read": "full_text"
-    },
-    {
       "id": "binding_affinity",
       "type": "binding_affinity",
-      "label": "Covalent (effectively infinite affinity); non-reactive SpyTag003 DA binds SpyCatcher003 with Kd ~21 nM",
+      "label": "A SpyTag003 mutant that cannot react, with Ala in place of the reactive Asp, still binds SpyCatcher003 with a Kd of 21 nM (surface plasmon resonance).",
       "value": {
-        "covalent": true,
+        "variant": "SpyTag003 DA (reactive Asp to Ala)",
+        "partner": "SpyCatcher003",
         "noncovalent_Kd_nM_SPR": 21,
         "noncovalent_Kd_error_nM": 4,
-        "method": "surface plasmon resonance on non-reactive SpyTag003 DA (D-to-A) variant; isotherm too tight to measure by ITC",
-        "kinetic_Kd_estimates_nM": [
-          3,
-          13
-        ],
-        "note": "the reactive SpyTag003/SpyCatcher003 pair forms a covalent bond (no equilibrium dissociation); 21 nM is the noncovalent docking affinity of the reaction-dead DA variant"
+        "method": "surface plasmon resonance"
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "so we used surface plasmon resonance (SPR) to obtain a Kd = 21 ± 4 nM (SI Appendix, Fig. S16)",
+        "quote": "SpyTag003 DA:SpyCatcher003 still represents a high-affinity interaction: its affinity was too strong to measure by ITC (SI Appendix, Fig. S8B), so we used surface plasmon resonance (SPR) to obtain a Kd = 21 ± 4 nM",
         "quote_source": "primary",
-        "section": "Results - Intracellular Coupling of Split Talin Fragments"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -183,7 +145,7 @@
     {
       "id": "induction_kinetics",
       "type": "biophysics",
-      "label": "Second-order rate constant 5.5e5 M-1 s-1 (~400-fold over SpyTag, 28-fold over SpyTag002)",
+      "label": "SpyTag003 reacts with SpyCatcher003 at 5.5e5 M-1 s-1, about 400 times faster than SpyTag with SpyCatcher and 28 times faster than SpyTag002 with SpyCatcher002.",
       "value": {
         "rate_constant_M-1_s-1": 550000,
         "rate_constant_error_M-1_s-1": 60000,
@@ -197,9 +159,9 @@
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "The second-order rate constant for SpyTag003/SpyCatcher003 (SI Appendix, Fig. S1B) was 5.5 ± 0.6 × 105 M−1 s−1 (mean ± 1 SD, n = 3), ∼400-fold faster than the 1.4 × 103 M−1 s−1 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 × 104 M−1 s−1 for SpyTag002/SpyCatcher002 (20).",
+        "quote": "was 5.5 ± 0.6 × 105 M−1 s−1 (mean ± 1 SD, n = 3), ∼400-fold faster than the 1.4 × 103 M−1 s−1 previously shown for SpyTag/SpyCatcher (16), and 28-fold faster than the 2.0 × 104 M−1 s−1 for SpyTag002/SpyCatcher002 (20).",
         "quote_source": "primary",
-        "section": "Results - Engineering Toward Diffusion-Controlled Protein Coupling"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -218,18 +180,18 @@
     {
       "id": "expression_yield",
       "type": "biophysics",
-      "label": "Reaction reaches >99% completion when one partner is in excess",
+      "label": "More than 99 % of SpyTag003 reacts when SpyCatcher003 is in small excess, and the reverse also holds.",
       "value": {
         "completion": ">99%",
-        "condition": "one partner in small excess, 1.5 h, 25 C, pH 7.0",
-        "side_products": "none detected (no self-reactivity)"
+        "condition": "other partner in small excess",
+        "side_products": "none detected"
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "This analysis showed >99% completion for SpyTag003 with SpyCatcher003 in excess.",
+        "quote": "when mixed with a small excess of the other component [...] This analysis showed >99% completion for SpyTag003 with SpyCatcher003 in excess. Similarly, we found >99% completion for SpyCatcher003 with SpyTag003 in excess",
         "quote_source": "primary",
-        "section": "Results - Analysis of the SpyTag003/SpyCatcher003 System"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -248,19 +210,17 @@
     {
       "id": "affinity_matrix",
       "type": "affinity_matrix",
-      "label": "Spy&Go (immobilised non-reactive SpyDock) affinity purification of SpyTag003 fusions",
+      "label": "SpyTag003 fusions were purified from cell lysate to 92 % purity on SpyDock, a SpyCatcher variant that does not react (the Spy&Go method).",
       "value": {
-        "matrix": "immobilised non-reactive SpyCatcher variant (SpyDock / pseudo-SpyCatcher)",
-        "purity_pct": 92,
-        "basis": "exploits the strong noncovalent SpyTag003:SpyDock interaction",
-        "elution_note": "SpyTag003 binds SpyDock more tightly than earlier generations and reportedly needs harsher elution; the precise elution condition is described in the dedicated Spy&Go report (PMID 30988307) which was only available at abstract level"
+        "matrix": "SpyDock (non-reactive SpyCatcher variant)",
+        "purity_pct": 92
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "This enabled purification of SpyTag003 fusions from cell lysate with 92% purity (SI Appendix, Fig. S8C).",
+        "quote": "SpyTag003 and a nonreactive SpyCatcher variant (SpyDock) for affinity purification using the Spy&Go system [...] This enabled purification of SpyTag003 fusions from cell lysate with 92% purity",
         "quote_source": "primary",
-        "section": "Results - Analysis of the SpyTag003/SpyCatcher003 System"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -279,21 +239,19 @@
     {
       "id": "host_range",
       "type": "host_range",
-      "label": "Labels SpyCatcher003 on live human cells; a SpyTag003 fusion is detected specifically in E. coli, yeast, Drosophila and human cell lysates",
+      "label": "Fused to the red fluorescent protein mKate2, SpyTag003 labelled SpyCatcher003 on the surface of living human cells within 1 min.",
       "value": {
         "validated_in": [
-          "Escherichia coli",
-          "human cells (Expi293, cell surface and cytoplasm)",
-          "additional model-organism lysates by Western blot"
+          "human Expi293 cells (labelling at the cell surface)"
         ],
-        "context": "cell-surface labelling in 1 min on live mammalian cells; specific Western-blot detection with minimal cross-reactivity to endogenous proteins; intracellular split-protein (talin) reconstitution in mammalian cytoplasm"
+        "labelling_time_min": 1
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "For each species we saw efficient recognition of the SpyTag003-fusion and minimal cross-reactivity with endogenous cellular proteins (Fig. 4E).",
+        "quote": "We applied this reactive pair for specific labeling of a plasma membrane target in 1 min on live mammalian cells. [...] We displayed SpyCatcher003 on the plasma membrane of human Expi293 cells [...] SpyCatcher003 or SpyCatcher003 EA cells were reacted with SpyTag003-mKate2 for 1 min before flow cytometry",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "abstract, results and legend of Fig. 4"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -301,8 +259,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "shows low background in four lysates and use on and in mammalian cells",
@@ -312,22 +270,17 @@
     {
       "id": "conditions",
       "type": "conditions",
-      "label": "Reacts efficiently at low nanomolar concentration; functions intracellularly and on cell surfaces",
+      "label": "With SpyTag003 and SpyCatcher003 each at about 10 nM, half of the reaction is complete in less than 5 min.",
       "value": {
-        "reference_buffer": "succinate-phosphate-glycine or PBS, pH 7.0-7.4, 25 C",
-        "low_concentration_performance": "half-time <5 min with both partners ~10 nM",
-        "compartments": [
-          "extracellular / cell surface",
-          "cytoplasm"
-        ],
-        "note": "earlier Spy generations show broad tolerance of pH, temperature and buffer and versatile fusion sites; the 003 pair inherits this robustness"
+        "concentration_nM_each": 10,
+        "half_time_min": "<5"
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "However, even with each partner at a thousand-fold lower concentration, the reaction half-time is less than 5 min.",
+        "quote": "half-time for reaction is less than 30 s with 10 µM of each partner. However, even with each partner at a thousand-fold lower concentration, the reaction half-time is less than 5 min.",
         "quote_source": "primary",
-        "section": "Discussion"
+        "section": "discussion"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -344,64 +297,29 @@
       "source_read": "full_text"
     },
     {
-      "id": "placement",
-      "type": "placement",
-      "label": "Fusable at N-terminus, C-terminus or internally",
-      "value": {
-        "positions": [
-          "N-terminal",
-          "C-terminal",
-          "internal"
-        ],
-        "note": "the engineered N-terminal Arg-Gly extension is part of SpyTag003 and contributes to its reactivity; like earlier Spy peptides the tag tolerates terminal or internal fusion"
-      },
-      "source": {
-        "pmid": "22366317",
-        "doi": "10.1073/pnas.1115485109",
-        "quote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
-        "quote_source": "primary",
-        "section": "Abstract"
-      },
-      "provenance": {
-        "method": "ai-extraction",
-        "from": "primary",
-        "agent": "annotate-part-engine"
-      },
-      "confidence": "medium",
-      "analysis_status": "flagged",
-      "cross_checked": false,
-      "supersedes": null,
-      "usefulness": "high",
-      "usefulness_rationale": "tells the user where the tag can go",
-      "last_checked": "2026-12-22",
-      "superseded_by": "placement__v2",
-      "comment": "superseded by placement__v2: The evidence is for SpyTag, not for this variant.",
-      "source_read": "abstract"
-    },
-    {
       "id": "sequence_variant",
       "type": "sequence_variant",
-      "label": "Third-generation tag: N-terminal RG dipeptide + T112H over SpyTag002; pairs with SpyCatcher003",
+      "label": "SpyTag003 differs from SpyTag002 by one substitution, Thr to His (T112H, CnaB2 numbering), and an added Arg-Gly at the N-terminus; both increased the reaction rate.",
       "value": {
         "parent": "SpyTag002",
         "mutations_from_parent": [
-          "N-terminal Arg-Gly (RG) dipeptide addition",
+          "N-terminal Arg-Gly addition",
           "T112H (CnaB2 numbering)"
         ],
-        "cognate_partner": "SpyCatcher003 (mutations A89P/T91E/Q97D/N103D/K108E over SpyCatcher002)",
+        "cognate_partner": "SpyCatcher003",
         "lineage": [
           "SpyTag (AHIVMVDAYKPTK)",
-          "SpyTag002",
+          "SpyTag002 (VPTIVMVDAYKRYK)",
           "SpyTag003 (RGVPHIVMVDAYKRYK)"
         ],
-        "back_compatible": "reacts with earlier-generation SpyCatcher partners (back-compatible), though optimally paired with SpyCatcher003"
+        "back_compatible": "reacts with previous SpyCatcher generations"
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "Appending the RG dipeptide at the N terminus of the Tag also caused a substantial improvement in reaction rate, giving us SpyTag003 (SI Appendix, Fig. S2A).",
+        "quote": "so we made the T112H mutation, which enhanced reaction rate [...] Appending the RG dipeptide at the N terminus of the Tag also caused a substantial improvement in reaction rate, giving us SpyTag003",
         "quote_source": "primary",
-        "section": "Results - Engineering Toward Diffusion-Controlled Protein Coupling"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -420,20 +338,19 @@
     {
       "id": "origin",
       "type": "origin",
-      "label": "Engineered descendant of the S. pyogenes FbaB CnaB2 domain (Spy lineage)",
+      "label": "SpyTag003 descends from SpyTag, a peptide made by splitting the CnaB2 domain of the S. pyogenes fibronectin-binding protein FbaB.",
       "value": {
         "parent_protein": "fibronectin-binding protein FbaB",
-        "organism": "Streptococcus pyogenes (ancestral domain)",
-        "domain": "CnaB2 (immunoglobulin-like adhesin domain with spontaneous Lys-Asp isopeptide bond)",
-        "design": "library-based evolution + rational/computational design of the split CnaB2 (SpyTag/SpyCatcher) system through generations 001, 002, 003",
-        "deposit": "QGX07220.1 protein / MN433888.1 nucleotide (Keeble & Howarth 2019)"
+        "organism": "Streptococcus pyogenes",
+        "domain": "CnaB2",
+        "design": "library-based evolution and rational design from SpyTag through SpyTag002"
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "The fibronectin binding protein, FbaB, from Streptococcus pyogenes contains a CnaB2 adhesin domain.",
+        "quote": "The fibronectin binding protein, FbaB, from Streptococcus pyogenes contains a CnaB2 adhesin domain. [...] by splitting CnaB2 into the 13-residue SpyTag peptide and the 116-residue SpyCatcher protein",
         "quote_source": "primary",
-        "section": "Results - Engineering Toward Diffusion-Controlled Protein Coupling"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -452,23 +369,18 @@
     {
       "id": "application",
       "type": "application",
-      "label": "Covalent module for cell-surface labelling, Western blot detection, affinity purification and split-protein reconstitution",
+      "label": "On Western blots, fluorescent SpyCatcher003 detected a SpyTag003 fusion added to E. coli, yeast, Drosophila and human cell lysates, with minimal binding to their own proteins.",
       "value": {
         "applications": [
-          "rapid, sensitive detection (flow cytometry, Western blot)",
-          "fast cell-surface labelling on live cells",
-          "intracellular split-protein reconstitution (e.g. talin)",
-          "irreversible anchoring on beads / biomaterials",
-          "oligomerisation and plug-and-display vaccine scaffolds",
-          "Spy&Go affinity purification of SpyTag003 fusions"
+          "Western blot detection with labelled SpyCatcher003"
         ]
       },
       "source": {
         "pmid": "31822621",
         "doi": "10.1073/pnas.1909653116",
-        "quote": "This work also supports the use of SpyTag003 to enhance the range of applications of a fused protein.",
+        "quote": "We blotted against cell lysate from Escherichia coli, human cells (the Expi293 cell-line), Saccharomyces cerevisiae, and Drosophila melanogaster. [...] each of these cell lysates was doped with a low amount (3 pmol) of a SpyTag003-fusion [...] For each species we saw efficient recognition of the SpyTag003-fusion and minimal cross-reactivity with endogenous cellular proteins",
         "quote_source": "primary",
-        "section": "Discussion"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -476,8 +388,8 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
       "usefulness": "medium",
       "usefulness_rationale": "lists uses, some shown and some proposed",
@@ -487,21 +399,17 @@
     {
       "id": "placement__v2",
       "type": "placement",
-      "label": "In a loop of the enzyme Gre2p, SpyTag003 reacts with SpyCatcher003 at 156 M-1 s-1, far slower than as a terminal fusion",
+      "label": "In a loop of the enzyme Gre2p, SpyTag003 reacted with SpyCatcher003 at 156 M-1 s-1, against 850 M-1 s-1 for DogTag with DogCatcher in the same loop.",
       "value": {
-        "positions": [
-          "N-terminal",
-          "C-terminal",
-          "internal"
-        ],
-        "note": "the engineered N-terminal Arg-Gly extension is part of SpyTag003 and contributes to its reactivity; like earlier Spy peptides the tag tolerates terminal or internal fusion"
+        "position": "internal (loop B of Gre2p, flanked by linkers)",
+        "rate_constant_M-1_s-1": 156,
+        "DogTag_DogCatcher_same_loop_M-1_s-1": 850
       },
       "source": {
-        "pmid": "22366317",
-        "doi": "10.1073/pnas.1115485109",
-        "quote": "SpyTag could be fused at either terminus or internally and reacted specifically at the mammalian cell surface.",
+        "pmid": "34324879",
+        "quote": "For the Gre2p loop B, the second-order rate constant for the reaction of DogTag with DogCatcher was 850 ± 12 M−1 s−1. The reaction here was much slower for SpyTag003 with SpyCatcher003 (156 ± 14 M−1 s−1; mean ± 1 SD, n = 3, Figure 6E).",
         "quote_source": "primary",
-        "section": "Abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -509,14 +417,13 @@
         "agent": "annotate-part-engine"
       },
       "confidence": "medium",
-      "analysis_status": "pending",
-      "cross_checked": false,
-      "supersedes": "placement",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "tells the user where the tag can go",
       "last_checked": "2026-12-22",
-      "superseded_by": null,
-      "source_read": "abstract"
+      "source_read": "full_text"
     }
   ]
 }
