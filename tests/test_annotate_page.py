@@ -1624,3 +1624,19 @@ def test_a_piece_of_another_form_is_not_drawn_under_a_whole_one(page):
     r = _annotate(page, _filler(300, 1001) + _part("CaMV_35S_promoter_enhanced") + _filler(900, 1002))
     drawn = [f["label"] for f in r["molecule"]["features"] if "35S" in f["label"]]
     assert not any("0.8 kb" in x for x in drawn), drawn
+
+
+@engine
+def test_the_gtg_of_egfps_valine_is_no_start_codon(page):
+    q = _changed("EGFP")
+    # behind other codons, in frame, with and without its own ATG
+    for ahead, prot in (("MKLSRPVAT", q), ("MKLSRPVAKLD", q[1:])):
+        r = _annotate(page, _filler(300, 1003) + _coded(ahead + prot) + _filler(900, 1004))
+        assert not any("another start" in f["title"] for f in r["insights"]["findings"]), r["insights"]["findings"]
+
+
+@engine
+def test_residues_missing_from_the_end_of_a_protein_are_told(page):
+    q = _changed("mScarlet-I")
+    r = _annotate(page, _filler(300, 1005) + _coded(q[:-10]) + _filler(900, 1006))
+    assert any(re.search("without its last (10 residues|30 bases|33 bases)", f["title"]) for f in r["insights"]["findings"]), r["insights"]["findings"]

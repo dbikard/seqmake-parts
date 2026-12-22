@@ -372,6 +372,13 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         start = rec.annotations.get("starts", {}).get((slug, e if f.location.strand == 1 else s))
         if start:
             start = f"Its protein starts {'-'.join(start[0])}, where the catalog's part has {'-'.join(start[1])}."
+        tail = rec.annotations.get("tails", {}).get((slug, s, e))
+        if tail and not (tokens and re.match(r"\d+ (?:changes|mutations)", tokens[0])):
+            start = " ".join(x for x in (start, f"The last {tail} residues of the catalog's part are not here.") if x)
+            if not tokens:
+                seen[(slug, s, "tail")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
+                                           "title": f"{_names(c, slug)} without its last {tail} residues", "text": start}
+                continue
         if not tokens and start:
             seen[(slug, s, "start")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
                                         "title": f"{_names(c, slug)} with another start", "text": start + " The rest is the same."}
@@ -466,7 +473,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         within = any(g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and not is_piece_of_part(g, cards)
                      and _size(g) > 1.1 * _size(f) and _overlap(f, g) >= 0.95 * _size(f) for g in top_parts(rec))
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
-                     "title": f"{name} with {k} {'difference' if not residues and (count or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else ', and another start' if start else ''}", "text": text,
+                     "title": f"{name} with {k} {'difference' if not residues and (count or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its last {tail} residues' if tail and start else ', and another start' if start else ''}", "text": text,
                      "minor": usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit}),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
         if cite.get("url"):
@@ -2968,6 +2975,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     exact_sibling(rec, cards, seqs or {})
     trc_not_tac(rec, cards, seqs or {})
     check.after_naming(rec, own, cards, seqs or {})
+    whole = [x for x in whole if not x["title"].startswith("Another form of") or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
     true_starts(rec, cards)
     fill_fusions(rec, cards)

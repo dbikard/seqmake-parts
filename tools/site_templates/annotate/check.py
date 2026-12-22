@@ -289,15 +289,18 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         plus = f.location.strand == 1
         up = ring[n + s - 1 - 18:n + s - 1] if plus else ring[n + e:n + e + 18].reverse_complement()
         long = str(up.translate()) + got[:60]
-        # its own start codon: the one the feature has, else the nearest within six codons
-        ok = str(f.extract(rec.seq)[:3]).upper() in ("ATG", "GTG", "TTG")
-        at = 6 if ok else min((i for i in range(13) if long[i] == "M" and "*" not in long[i:]), key=lambda i: abs(i - 6), default=None)
-        if at is None:
+        # its own start codon: the ATG the feature has, else one within six codons, the one that
+        # makes it most like the part first. EGFP's second codon is GTG: that is no start
+        options = [6] if str(f.extract(rec.seq)[:3]).upper() == "ATG" else [i for i in range(13) if long[i] == "M" and "*" not in long[i:]]
+        best = None
+        for at in options:
+            read = "M" + long[at + 1:]
+            off, shift = min((sum(x != y for x, y in zip(q[10:30], read[10 + d:30 + d])), abs(d), d) for d in range(-7, 8))[::2]
+            if off <= 3 and (best is None or (abs(shift), abs(at - 6)) < best[0]):
+                best = (abs(shift), abs(at - 6)), at, read, shift
+        if best is None or not best[3]:
             continue
-        read = "M" + long[at + 1:]
-        off, shift = min((sum(x != y for x, y in zip(q[10:30], read[10 + d:30 + d])), abs(d), d) for d in range(-7, 8))[::2]
-        if off > 3 or not shift:
-            continue
+        _, at, read, shift = best
         here, there = read[:6 + max(shift, 0)], q[:6 + max(-shift, 0)]
         while len(here) > 4 and len(there) > 4 and here[-2:] == there[-2:]:
             here, there = here[:-1], there[:-1]
@@ -306,13 +309,43 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         x, y = (s - 1 + move, e) if plus else (s - 1, e - move)
         if s > e or x < 0 or y > n:
             continue
-        said = change_tokens(re.sub(r"_\d+$", "", raw))[2]
-        if said and not re.search(r"\d+ changes", raw):
-            keep = [t for t in said if int(re.sub(r"\D", "", t) or 0) > down + 1]
+        if any(change_tokens(re.sub(r"_\d+$", "", raw))[1:]):       # the start is told as such, the rest as changes
+            full = "M" + (str(up.translate()) + got.rstrip("*"))[at + 1:]
+            keep = [f"{q[i]}{i + 1}{full[i + shift]}" for i in range(len(there), min(len(q), len(full) - shift)) if full[i + shift] not in (q[i], "X")]
             _drop_changes(rec, raw)
-            rename(rec, f, _plain(raw) + (f" [{', '.join(keep)}]" if keep else ""))
+            rename(rec, f, _plain(raw) + ("" if not keep else f" [{', '.join(keep)}]" if len(keep) <= 5 else f" [{len(keep)} changes]"))
         _set_span(f, x, y, n)
         told[(slug, y if plus else x + 1)] = (here, there)
+
+
+def short_tails(rec, cards: dict, seqs: dict) -> None:
+    """How many residues of a protein's end are not here, three or more, though it is drawn whole."""
+    n = len(rec.seq)
+    told = rec.annotations.setdefault("tails", {})
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q = cards.get(slug, {}), _protein(seqs, slug)
+        other = re.sub(r"_\d+$", "", raw) == f"{c.get('name', slug)} [another form]"
+        if not c.get("coding") or len(q) < 60 or piece_range(raw) or not other and _plain(raw) != c.get("name", slug) or re.search("intron|interrupted|broken", raw):
+            continue
+        got = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*")
+        stop = got.find("*")
+        if other and stop >= 0.8 * len(q) and got[1:stop] == q[1:stop]:      # drawn on behind its stop codon
+            s, e = bounds(f, n)
+            if s < e:
+                cut = _size(f) - 3 * (stop + 1)
+                _set_span(f, *((s - 1, e - cut) if f.location.strand == 1 else (s - 1 + cut, e)), n)
+                got = got[:stop]
+        if "*" in got or len(got) < 40:
+            continue
+        off, k = min((sum(x != y for x, y in zip(got[-20:], q[len(q) - k - 20:len(q) - k])), k) for k in range(0, min(40, len(q) - 40)))
+        if other:                       # the same protein, only shorter, has its plain name
+            if k < 3 or len(got) != len(q) - k or got[1:] != q[1:len(q) - k]:
+                continue
+            raw = rename(rec, f, c.get("name", slug))
+        if off <= 4 and k >= 3:
+            s, e = bounds(f, n)
+            told[(slug, s, e)] = k
 
 
 def drop_other_forms(rec, cards: dict) -> None:
@@ -370,5 +403,6 @@ def before_naming(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
 def after_naming(rec, own: list, cards: dict, seqs: dict) -> None:
     recount(rec, cards, seqs)
     own_starts(rec, cards, seqs)
+    short_tails(rec, cards, seqs)
     drop_other_forms(rec, cards)
     chance_histidines(rec, own, cards)
