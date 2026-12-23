@@ -296,6 +296,11 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   top-level `collections.json` keyed by the same `<id>` (`name`, `description`,
   `source`, optional `references` and `resources`); the build groups members into a
   collection page and a "Browse by collection" hub.
+- **File the part under one type.** The top-level `part_type` is the plain word a
+  bench scientist would use (`promoter`, `resistance`, `tag`...), from
+  `schema/part_types.json`, which defines each. A part has one type: the use it is
+  best known for. `validate_parts.py` requires it and refuses a type that contradicts
+  the main feature's Sequence Ontology term. `new_part.py --part-type` stamps it.
 - **Name the organisms a part is meant to work in.** The optional top-level `hosts`
   lists them from the small vocabulary in `schema/hosts.json`: `e_coli`, the bacterial
   groups people choose as a chassis (`pseudomonas`, `agrobacterium`, `bacteroides`,
@@ -413,7 +418,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    `GenBank:<acc>` db_xref (→ a nuccore cross-link in the docs/RDF).
 3. **Scaffold the record:**
    ```bash
-   python tools/new_part.py --name "<Name>" --type <promoter|CDS|...> \
+   python tools/new_part.py --name "<Name>" --part-type <promoter|resistance|...> --type <promoter|CDS|...> \
        --sequence <seq>  [--synonym X ...] [--note "<one-line>"] \
        [--source-accession UniProt:Pxxxxx] [--regulated-by <TF>] \
        [--collection <id>]
