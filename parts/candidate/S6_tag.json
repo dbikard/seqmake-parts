@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "slug": "S6_tag",
+  "locus": "S6_tag",
+  "id": "S6_tag",
+  "description": "Short tag that the enzyme Sfp labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The A1 tag, labelled by the enzyme AcpS, can be used beside it to label a second protein.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GDSLSWLLRLLN",
+  "references": [
+    {
+      "authors": "Zhou Z, Cironi P, Lin AJ, Xu Y, Hrvatin S, Golan DE, Silver PA, Walsh CT, Yin J",
+      "title": "Genetically encoded short peptide tags for orthogonal protein labeling by Sfp and AcpS phosphopantetheinyl transferases.",
+      "journal": "ACS Chem Biol. 2007;2(5):337-46",
+      "pubmed_id": "17465518",
+      "comment": "doi:10.1021/cb700054k"
+    },
+    {
+      "authors": "Wolf P, Gavins G, Beck-Sickinger AG, Seitz O",
+      "title": "Strategies for Site-Specific Labeling of Receptor Proteins on the Surfaces of Living Cells by Using Genetically Encoded Peptide Tags.",
+      "journal": "Chembiochem. 2021;22(10):1717-1732",
+      "pubmed_id": "33428317",
+      "comment": "doi:10.1002/cbic.202000797"
+    },
+    {
+      "authors": "Nemec AA, Tomko RJ Jr",
+      "title": "A suite of polymerase chain reaction-based peptide tagging plasmids for epitope-targeted enzymatic functionalization of yeast proteins.",
+      "journal": "Yeast. 2020;37(5-6):327-335",
+      "pubmed_id": "32401365",
+      "comment": "doi:10.1002/yea.3471"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 12,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "S6 tag"
+        ],
+        "synonym": [
+          "S6-tag",
+          "S6 peptide tag"
+        ],
+        "note": [
+          "A 12-residue peptide found in a phage-displayed library as a substrate of the Sfp phosphopantetheinyl transferase, which attaches the phosphopantetheine arm of coenzyme A, with its label, to a serine of the tag. Sfp labels this tag far more efficiently than the enzyme AcpS does; for the A1 tag it is the reverse. In yeast, two proteasome subunits with an S6-FLAG tag seemed to be made at a lower level, and the authors advise caution with it."
+        ],
+        "db_xref": [
+          "SO:0000417"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "collection": [
+          "conjugation-tags"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniParc UPI00042D1000, the whole 12 aa sequence, from patent records of several applicants. Addgene plasmid 134434 (pFA6a-S6-kanMX6) encodes the same residues (2073..2108), and Wolf et al. 2021 print them."
+  },
+  "functional_claims": [
+    {
+      "id": "orthogonality",
+      "type": "recognition_specificity",
+      "label": "Sfp labels the S6 tag with a 442-fold higher catalytic efficiency (kcat/Km) than AcpS does.",
+      "value": {
+        "preferred_enzyme": "Sfp",
+        "other_enzyme": "AcpS",
+        "kcat_over_Km_ratio": "442"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "17465518",
+        "quote": "the catalytic efficiency, kcat/Km of Sfp-catalyzed S6 serine phosphopantetheinylation was 442-fold greater than that for AcpS. Conversely, the kcat/Km of AcpS-catalyzed A1 labeling was 30-fold higher than that for Sfp-catalyzed A1 labeling.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1021/cb700054k"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "shows it can be paired with the A1 tag"
+    },
+    {
+      "id": "placement",
+      "type": "placement",
+      "label": "The S6 tag works at the N- or C-terminus of a protein.",
+      "value": {
+        "position": "N- or C-terminus"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "17465518",
+        "quote": "S6 and A1 peptide tags can be fused to N- or C-termini of proteins for orthogonal labeling of target proteins in cell lysates or on live cell surfaces.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1021/cb700054k"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "tells where to put the tag"
+    }
+  ]
+}

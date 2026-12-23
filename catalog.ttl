@@ -62,9 +62,11 @@ collection:conjugation-tags a sbol:Collection ;
     dcterms:title "Conjugation & self-labeling systems" ;
     sbol:displayId "conjugation-tags" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:member part:AviTag,
+    sbol:member part:A1_tag,
+        part:AviTag,
         part:BirA_substrate_peptide,
         part:LPETG_tag,
+        part:S6_tag,
         part:SNAPf,
         part:SnoopCatcher,
         part:SnoopTag,
@@ -74,7 +76,8 @@ collection:conjugation-tags a sbol:Collection ;
         part:SpyTag,
         part:SpyTag002,
         part:SpyTag003,
-        part:birA .
+        part:birA,
+        part:ybbR_tag .
 
 collection:epitope-tags a sbol:Collection ;
     dcterms:description "Short linear peptide epitopes recognised by a well-characterised monoclonal antibody or nanobody, used to detect, localise, or immunoprecipitate a tagged protein without a native antibody. The collection includes the classical antibody epitopes HA, Myc, FLAG, T7, V5 and VSV-G, the bacteriophage-derived E-tag, the AcV5 tag (a baculovirus GP64 sequence, with low background in plants), and the modern high-affinity nanobody epitopes ALFA-tag, Spot-tag and BC2-tag, several of which support super-resolution imaging through small, single-domain binders with low linkage error. Detection is via the cognate antibody/nanobody; many double as affinity handles on an immobilised binder." ;
@@ -4740,6 +4743,70 @@ part:FKBP12 a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "FKBP12" ;
     cat:sourceAccession "UniProt:P62942" .
+
+part:FKBP12_DD a sbol:Component ;
+    rdfs:label "FKBP12 DD" ;
+    dcterms:description "Tag that lets you control a protein's level with the drug Shield-1. The cell degrades the fusion protein unless Shield-1 is present to stabilise it. If your protein is not destabilised, try the tag at the other end." ;
+    dcterms:references pubmed:16959577,
+        pubmed:17603093,
+        pubmed:18815033,
+        pubmed:19657394,
+        pubmed:20147107 ;
+    dcterms:title "FKBP12 DD" ;
+    sbol:displayId "FKBP12_DD" ;
+    sbol:hasFeature part:FKBP12_DD_feature_0,
+        part:FKBP12_DD_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:FKBP12_DD_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/MK913855> ;
+    skos:altLabel "DD-FKBP",
+        "FKBP DD",
+        "FKBP destabilization domain",
+        "FKBP destabilizing domain",
+        "FKBP12 F36V L106P",
+        "FKBP12 destabilising domain",
+        "FKBP12 destabilization domain",
+        "FKBP12 destabilizing domain",
+        "FKBP12DD",
+        "ProteoTuner destabilization domain",
+        "ddFKBP" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:FKBP12_DD_claim_ligand,
+        part:FKBP12_DD_claim_mechanism,
+        part:FKBP12_DD_claim_placement ;
+    cat:host "mammalian" ;
+    cat:slug "FKBP12_DD" ;
+    cat:sourceAccession "NCBI:MK913855" .
+
+part:FKBP12_DD_E31G_R71G_K105E a sbol:Component ;
+    rdfs:label "FKBP12 DD (E31G R71G K105E)" ;
+    dcterms:description "C-terminal tag that lets you control a protein's level: the cell degrades the fusion protein unless the drug Shield-1 is present. At that end it destabilised a fluorescent protein more than the usual FKBP12 DD, which carries L106P. Described by one lab so far." ;
+    dcterms:references pubmed:16959577,
+        pubmed:17603093,
+        pubmed:18815033,
+        pubmed:20147107 ;
+    dcterms:title "FKBP12 DD (E31G R71G K105E)" ;
+    sbol:displayId "FKBP12_DD_E31G_R71G_K105E" ;
+    sbol:hasFeature part:FKBP12_DD_E31G_R71G_K105E_feature_0,
+        part:FKBP12_DD_E31G_R71G_K105E_feature_1,
+        part:FKBP12_DD_E31G_R71G_K105E_feature_2,
+        part:FKBP12_DD_E31G_R71G_K105E_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:FKBP12_DD_E31G_R71G_K105E_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "C-terminal FKBP12 destabilizing domain",
+        "FKBP12 F36V E31G R71G K105E" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:FKBP12_DD_E31G_R71G_K105E_claim_c_terminal_use ;
+    cat:host "mammalian" ;
+    cat:slug "FKBP12_DD_E31G_R71G_K105E" .
 
 part:FLP a sbol:Component ;
     rdfs:label "FLP" ;
@@ -13246,6 +13313,28 @@ part:SpecR_224 a sbol:Component ;
     cat:slug "SpecR_224" ;
     cat:sourceAccession "NCBI:AGC01535.1" .
 
+part:Src_myristoylation_sequence a sbol:Component ;
+    rdfs:label "Src myristoylation sequence" ;
+    dcterms:description "Signal that helps bring a protein to the plasma membrane, from the start of the Src kinase. Place it at the N-terminus of your protein: the cell attaches a fatty acid, myristate, to its glycine. It is the longer of two forms; the first seven residues are enough for the fatty acid to be added." ;
+    dcterms:references pubmed:20664791,
+        pubmed:2841581,
+        pubmed:3920530 ;
+    dcterms:title "Src myristoylation sequence" ;
+    sbol:displayId "Src_myristoylation_sequence" ;
+    sbol:hasFeature part:Src_myristoylation_sequence_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Src_myristoylation_sequence_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "c-Src myristoylation sequence" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Src_myristoylation_sequence_claim_sufficiency ;
+    cat:host "insect",
+        "mammalian" ;
+    cat:slug "Src_myristoylation_sequence" .
+
 part:Ssp_DnaB_mini-intein a sbol:Component ;
     rdfs:label "Ssp DnaB mini-intein (C1A)" ;
     dcterms:description "Self-cleaving intein that frees the protein fused behind it when the pH and temperature are shifted. With a chitin-binding domain in front, it lets a target protein be purified without a protease." ;
@@ -20296,6 +20385,31 @@ part:miR-30a_loop a sbol:Component ;
     cat:slug "miR-30a_loop" ;
     cat:sourceAccession "GenBank:AL035467" .
 
+part:miR-E_3_flank a sbol:Component ;
+    rdfs:label "miR-E 3' flank" ;
+    dcterms:description "Sequence that follows the hairpin in miR-E, an improved form of the miR-30a knockdown backbone. Its EcoRI site sits further from the hairpin, which leaves a motif that helps microRNA processing intact. miR-E gives more mature shRNA and stronger knockdown than the older backbone." ;
+    dcterms:references pubmed:24332856,
+        pubmed:26582923,
+        pubmed:26786363 ;
+    dcterms:title "miR-E 3' flank" ;
+    sbol:displayId "miR-E_3_flank" ;
+    sbol:hasFeature part:miR-E_3_flank_feature_0,
+        part:miR-E_3_flank_feature_1,
+        part:miR-E_3_flank_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:miR-E_3_flank_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "3' miR-E",
+        "miR-E 3' context",
+        "miRE 3' flank" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:miR-E_3_flank_claim_processing ;
+    cat:host "mammalian" ;
+    cat:slug "miR-E_3_flank" .
+
 part:miRFP670 a sbol:Component ;
     rdfs:label "miRFP670" ;
     dcterms:description "Monomeric near-infrared fluorescent protein for tagging proteins in mammalian cells. It glows with the biliverdin that the cells already make. Excitation is at 642 nm and emission at 670 nm; despite the similar name, it is not iRFP670." ;
@@ -26439,6 +26553,76 @@ part:7xTCF_LEF_sites_feature_6_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:7xTCF_LEF_sites_sequence ;
     sbol:start 92 .
+
+part:A1_tag a sbol:Component ;
+    rdfs:label "A1 tag" ;
+    dcterms:description "Short tag that the enzyme AcpS labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The S6 tag, labelled by the enzyme Sfp, can be used beside it to label a second protein." ;
+    dcterms:references pubmed:17465518,
+        pubmed:32401365,
+        pubmed:33428317 ;
+    dcterms:title "A1 tag" ;
+    sbol:displayId "A1_tag" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:A1_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "A1 peptide tag",
+        "A1-tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:A1_tag_claim_orthogonality,
+        part:A1_tag_claim_placement ;
+    cat:host "any" ;
+    cat:slug "A1_tag" .
+
+part:A1_tag_claim_orthogonality a cat:FunctionalClaim ;
+    rdfs:label "AcpS labels the A1 tag with a 30-fold higher catalytic efficiency (kcat/Km) than Sfp does." ;
+    dcterms:references pubmed:17465518 ;
+    prov:wasDerivedFrom pubmed:17465518 ;
+    prov:wasGeneratedBy part:A1_tag_claim_orthogonality_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"kcat_over_Km_ratio\": \"30\", \"other_enzyme\": \"Sfp\", \"preferred_enzyme\": \"AcpS\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the catalytic efficiency, kcat/Km of Sfp-catalyzed S6 serine phosphopantetheinylation was 442-fold greater than that for AcpS. Conversely, the kcat/Km of AcpS-catalyzed A1 labeling was 30-fold higher than that for Sfp-catalyzed A1 labeling." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows it can be paired with the S6 tag" .
+
+part:A1_tag_claim_orthogonality_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:A1_tag_claim_placement a cat:FunctionalClaim ;
+    rdfs:label "The A1 tag works at the N- or C-terminus of a protein." ;
+    dcterms:references pubmed:17465518 ;
+    prov:wasDerivedFrom pubmed:17465518 ;
+    prov:wasGeneratedBy part:A1_tag_claim_placement_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "placement" ;
+    cat:claimValue "{\"position\": \"N- or C-terminus\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "S6 and A1 peptide tags can be fused to N- or C-termini of proteins for orthogonal labeling of target proteins in cell lysates or on live cell surfaces." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells where to put the tag" .
+
+part:A1_tag_claim_placement_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:A1_tag_sequence a sbol:Sequence ;
+    sbol:displayId "A1_tag_sequence" ;
+    sbol:elements "GDSLDMLEWSLM" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:AAV-DJ_cap_claim_culture a cat:FunctionalClaim ;
     rdfs:label "AAV-DJ vectors outperformed eight standard AAV serotypes in culture and AAV2 in mouse liver." ;
@@ -34641,6 +34825,162 @@ part:FBA1_promoter_sequence a sbol:Sequence ;
     sbol:elements "CTACTTGGCTTCACATACGTTGCATACGTCGATATAGATAATAATGATAATGACAGCAGGATTATCGTAATACGTAATAGTTGAAAATCTCAAAAATGTGTGGGTCATTACGTAAATAATGATAGGAATGGGATTCTTCTATTTTTCCTTTTTCCATTCTAGCAGCCGTCGGGAAAACGTGGCATCCTCTCTTTCGGGCTCAATTGGAGTCACGCTGCCGTGAGCATCCTCTCTTTCCATATCTAACAACTGAGCACGTAACCAATGGAAAAGCATGAGCTTAGCGTTGCTCCAAAAAAGTATTGGATGGTTAATACCATTTGTCTGTTCTCTTCTGACTTTGACTCCTCAAAAAAAAAAAATCTACAATCAACAGATCGCTTCAATTACGCCCTCACAAAAACTTTTTTCCTTCTTCTTCGCCCACGTTAAATTTTATCCCTCATGTTGTCTAACGGATTTCTGCACTTGATTTATTATAAAAAGACAAAGACATAATACTTCTCTATCAATTTCAGTTATTGTTCTTCCTTGCGTTATTCTTCTGTTCTTCTTTTTCTTTTGTCATATATAACCATAACCAAGTAATACATATTCAAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:FKBP12_DD_E31G_R71G_K105E_claim_c_terminal_use a cat:FunctionalClaim ;
+    rdfs:label "At the C-terminus of yellow fluorescent protein, without Shield-1, this triple mutant left 4-5% of the stabilised level, against about 10% for L106P." ;
+    dcterms:references pubmed:18815033 ;
+    prov:wasDerivedFrom pubmed:18815033 ;
+    prov:wasGeneratedBy part:FKBP12_DD_E31G_R71G_K105E_claim_c_terminal_use_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "placement" ;
+    cat:claimValue "{\"host\": \"NIH3T3 cells\", \"position\": \"C-terminus\", \"residual_level\": \"4-5%\", \"residual_level_L106P\": \"about 10%\", \"tested_with\": \"yellow fluorescent protein\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Both of the triple-mutants were more destabilizing than L106P or D100G with residual YFP levels of 4-5% of the Shield-1-stabilized levels" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "main text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells which version to choose for the C-terminus" .
+
+part:FKBP12_DD_E31G_R71G_K105E_claim_c_terminal_use_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FKBP12_DD_E31G_R71G_K105E_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "E31G" ;
+    sbol:displayId "FKBP12_DD_E31G_R71G_K105E_feature_0" ;
+    sbol:hasLocation part:FKBP12_DD_E31G_R71G_K105E_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:FKBP12_DD_E31G_R71G_K105E_feature_0_range a sbol:Range ;
+    sbol:end 31 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FKBP12_DD_E31G_R71G_K105E_sequence ;
+    sbol:start 31 .
+
+part:FKBP12_DD_E31G_R71G_K105E_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "F36V" ;
+    sbol:displayId "FKBP12_DD_E31G_R71G_K105E_feature_1" ;
+    sbol:hasLocation part:FKBP12_DD_E31G_R71G_K105E_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:FKBP12_DD_E31G_R71G_K105E_feature_1_range a sbol:Range ;
+    sbol:end 36 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FKBP12_DD_E31G_R71G_K105E_sequence ;
+    sbol:start 36 .
+
+part:FKBP12_DD_E31G_R71G_K105E_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "R71G" ;
+    sbol:displayId "FKBP12_DD_E31G_R71G_K105E_feature_2" ;
+    sbol:hasLocation part:FKBP12_DD_E31G_R71G_K105E_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:FKBP12_DD_E31G_R71G_K105E_feature_2_range a sbol:Range ;
+    sbol:end 71 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FKBP12_DD_E31G_R71G_K105E_sequence ;
+    sbol:start 71 .
+
+part:FKBP12_DD_E31G_R71G_K105E_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "K105E" ;
+    sbol:displayId "FKBP12_DD_E31G_R71G_K105E_feature_3" ;
+    sbol:hasLocation part:FKBP12_DD_E31G_R71G_K105E_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:FKBP12_DD_E31G_R71G_K105E_feature_3_range a sbol:Range ;
+    sbol:end 105 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FKBP12_DD_E31G_R71G_K105E_sequence ;
+    sbol:start 105 .
+
+part:FKBP12_DD_claim_ligand a cat:FunctionalClaim ;
+    rdfs:label "Shield-1 was the most effective of the ligands tested at stabilising FKBP12 destabilising domains." ;
+    dcterms:references pubmed:17603093 ;
+    prov:wasDerivedFrom pubmed:17603093 ;
+    prov:wasGeneratedBy part:FKBP12_DD_claim_ligand_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "ligand" ;
+    cat:claimValue "{\"ligand\": \"Shield-1\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We evaluated several new FKBP12 ligands for their ability to stabilize these mutants and found that a cell-permeable molecule called Shield-1 is the most effective stabilizing ligand." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "names the ligand to add" .
+
+part:FKBP12_DD_claim_ligand_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:FKBP12_DD_claim_mechanism a cat:FunctionalClaim ;
+    rdfs:label "Without ligand the destabilising domain and the protein fused to it are degraded; a ligand shields them." ;
+    dcterms:references pubmed:16959577 ;
+    prov:wasDerivedFrom pubmed:16959577 ;
+    prov:wasGeneratedBy part:FKBP12_DD_claim_mechanism_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"with_ligand\": \"stable\", \"without_ligand\": \"degraded\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Addition of a synthetic ligand that binds to the destabilizing domains shields them from degradation, allowing fused proteins to perform their cellular functions." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "explains how the control works" .
+
+part:FKBP12_DD_claim_mechanism_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:FKBP12_DD_claim_placement a cat:FunctionalClaim ;
+    rdfs:label "The L106P domain destabilised yellow fluorescent protein from the N-terminus, the C-terminus or an internal position." ;
+    dcterms:references pubmed:18815033 ;
+    prov:wasDerivedFrom pubmed:18815033 ;
+    prov:wasGeneratedBy part:FKBP12_DD_claim_placement_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "placement" ;
+    cat:claimValue "{\"position\": \"N-terminus, C-terminus or internal\", \"tested_with\": \"yellow fluorescent protein\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The L106P domain confers instability to yellow fluorescent protein when it is fused to the N-terminus, the C-terminus, or spliced into the middle of yellow fluorescent protein" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells where to put the tag" .
+
+part:FKBP12_DD_claim_placement_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:FKBP12_DD_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "F36V" ;
+    sbol:displayId "FKBP12_DD_feature_0" ;
+    sbol:hasLocation part:FKBP12_DD_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:FKBP12_DD_feature_0_range a sbol:Range ;
+    sbol:end 36 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FKBP12_DD_sequence ;
+    sbol:start 36 .
+
+part:FKBP12_DD_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "L106P" ;
+    sbol:displayId "FKBP12_DD_feature_1" ;
+    sbol:hasLocation part:FKBP12_DD_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:FKBP12_DD_feature_1_range a sbol:Range ;
+    sbol:end 106 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FKBP12_DD_sequence ;
+    sbol:start 106 .
 
 part:FKBP12_feature_0 a sbol:SequenceFeature ;
     dcterms:title "PPIase FKBP-type" ;
@@ -55309,6 +55649,76 @@ part:S._pombe_his5_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:S6_tag a sbol:Component ;
+    rdfs:label "S6 tag" ;
+    dcterms:description "Short tag that the enzyme Sfp labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The A1 tag, labelled by the enzyme AcpS, can be used beside it to label a second protein." ;
+    dcterms:references pubmed:17465518,
+        pubmed:32401365,
+        pubmed:33428317 ;
+    dcterms:title "S6 tag" ;
+    sbol:displayId "S6_tag" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:S6_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "S6 peptide tag",
+        "S6-tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:S6_tag_claim_orthogonality,
+        part:S6_tag_claim_placement ;
+    cat:host "any" ;
+    cat:slug "S6_tag" .
+
+part:S6_tag_claim_orthogonality a cat:FunctionalClaim ;
+    rdfs:label "Sfp labels the S6 tag with a 442-fold higher catalytic efficiency (kcat/Km) than AcpS does." ;
+    dcterms:references pubmed:17465518 ;
+    prov:wasDerivedFrom pubmed:17465518 ;
+    prov:wasGeneratedBy part:S6_tag_claim_orthogonality_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"kcat_over_Km_ratio\": \"442\", \"other_enzyme\": \"AcpS\", \"preferred_enzyme\": \"Sfp\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the catalytic efficiency, kcat/Km of Sfp-catalyzed S6 serine phosphopantetheinylation was 442-fold greater than that for AcpS. Conversely, the kcat/Km of AcpS-catalyzed A1 labeling was 30-fold higher than that for Sfp-catalyzed A1 labeling." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows it can be paired with the A1 tag" .
+
+part:S6_tag_claim_orthogonality_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:S6_tag_claim_placement a cat:FunctionalClaim ;
+    rdfs:label "The S6 tag works at the N- or C-terminus of a protein." ;
+    dcterms:references pubmed:17465518 ;
+    prov:wasDerivedFrom pubmed:17465518 ;
+    prov:wasGeneratedBy part:S6_tag_claim_placement_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "placement" ;
+    cat:claimValue "{\"position\": \"N- or C-terminus\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "S6 and A1 peptide tags can be fused to N- or C-termini of proteins for orthogonal labeling of target proteins in cell lysates or on live cell surfaces." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells where to put the tag" .
+
+part:S6_tag_claim_placement_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:S6_tag_sequence a sbol:Sequence ;
+    sbol:displayId "S6_tag_sequence" ;
+    sbol:elements "GDSLSWLLRLLN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:SAG1_promoter_Toxoplasma_claim_downstream_element a cat:FunctionalClaim ;
     rdfs:label "An element between +19 and +28, after the transcription start, is also necessary for SAG1 expression." ;
     dcterms:references pubmed:17258203 ;
@@ -59033,6 +59443,40 @@ part:SpyTag_sequence a sbol:Sequence ;
     sbol:elements "AHIVMVDAYKPTK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Src_myristoylation_sequence_claim_sufficiency a cat:FunctionalClaim ;
+    rdfs:label "The first 14 residues of Src are enough to have a fusion protein myristoylated." ;
+    dcterms:references pubmed:3920530 ;
+    prov:wasDerivedFrom pubmed:3920530 ;
+    prov:wasGeneratedBy part:Src_myristoylation_sequence_claim_sufficiency_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "post_translational" ;
+    cat:claimValue "{\"modification\": \"N-myristoylation of Gly2\", \"residues\": 14}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We conclude that the first 14 amino acids of p60src contain a sequence which is sufficient for myristylation, and which may direct proteins to the plasma membrane." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows the signal works on other proteins" .
+
+part:Src_myristoylation_sequence_claim_sufficiency_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Src_myristoylation_sequence_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2841581 ;
+    dcterms:title "myr" ;
+    sbol:displayId "Src_myristoylation_sequence_feature_0" ;
+    sbol:hasLocation part:Src_myristoylation_sequence_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:Src_myristoylation_sequence_feature_0_range a sbol:Range ;
+    sbol:end 7 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Src_myristoylation_sequence_sequence ;
+    sbol:start 1 .
 
 part:SrpR_claim_dynamic_range a cat:FunctionalClaim ;
     rdfs:label "As a NOT gate in E. coli, SrpR and its promoter gave a 207-fold range." ;
@@ -73269,6 +73713,63 @@ part:miR-30a_loop_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:miR-E_3_flank_claim_processing a cat:FunctionalClaim ;
+    rdfs:label "The miR-E backbone strongly increases mature shRNA levels and knockdown compared with the miR-30 backbone." ;
+    dcterms:references pubmed:24332856 ;
+    prov:wasDerivedFrom pubmed:24332856 ;
+    prov:wasGeneratedBy part:miR-E_3_flank_claim_processing_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"compared_with\": \"miR-30 backbone\", \"effect\": \"more mature shRNA, stronger knockdown\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "we identify a conserved element 3' of the basal stem as critically required for optimal shRNAmir processing and implement it in an optimized backbone termed \"miR-E\", which strongly increases mature shRNA levels and knockdown efficacy." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "reason to choose this flank" .
+
+part:miR-E_3_flank_claim_processing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:miR-E_3_flank_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "a14c" ;
+    sbol:displayId "miR-E_3_flank_feature_0" ;
+    sbol:hasLocation part:miR-E_3_flank_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:miR-E_3_flank_feature_0_range a sbol:Range ;
+    sbol:end 14 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:miR-E_3_flank_sequence ;
+    sbol:start 14 .
+
+part:miR-E_3_flank_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "c27g, t28a, t29a" ;
+    sbol:displayId "miR-E_3_flank_feature_1" ;
+    sbol:hasLocation part:miR-E_3_flank_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:miR-E_3_flank_feature_1_range a sbol:Range ;
+    sbol:end 29 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:miR-E_3_flank_sequence ;
+    sbol:start 27 .
+
+part:miR-E_3_flank_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "a31t, g32c" ;
+    sbol:displayId "miR-E_3_flank_feature_2" ;
+    sbol:hasLocation part:miR-E_3_flank_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:miR-E_3_flank_feature_2_range a sbol:Range ;
+    sbol:end 32 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:miR-E_3_flank_sequence ;
+    sbol:start 31 .
+
 part:miRFP670_claim_brightness a cat:FunctionalClaim ;
     rdfs:label "Among the near-infrared fluorescent proteins compared, miRFP670 was the brightest in mammalian cells; in HeLa cells miRFP703, mIFP and smURFP were 2, 9 and 53 times dimmer." ;
     dcterms:references pubmed:28602760 ;
@@ -83274,6 +83775,77 @@ part:xylE_feature_4_range a sbol:Range ;
     sbol:sequence part:xylE_sequence ;
     sbol:start 265 .
 
+part:ybbR_tag a sbol:Component ;
+    rdfs:label "ybbR tag" ;
+    dcterms:description "Short tag that the enzyme Sfp labels with a small molecule supplied as a coenzyme A conjugate. It works at either end of a protein or in a flexible loop. The S6 tag is labelled by the same enzyme." ;
+    dcterms:references pubmed:16236721,
+        pubmed:17465518,
+        pubmed:33428317 ;
+    dcterms:title "ybbR tag" ;
+    sbol:displayId "ybbR_tag" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ybbR_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "ybbR",
+        "ybbR peptide tag",
+        "ybbR-tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:ybbR_tag_claim_labelled_residue,
+        part:ybbR_tag_claim_placement ;
+    cat:host "any" ;
+    cat:slug "ybbR_tag" .
+
+part:ybbR_tag_claim_labelled_residue a cat:FunctionalClaim ;
+    rdfs:label "Sfp attaches the label to the serine of the ybbR tag." ;
+    dcterms:references pubmed:16236721 ;
+    prov:wasDerivedFrom pubmed:16236721 ;
+    prov:wasGeneratedBy part:ybbR_tag_claim_labelled_residue_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "post_translational" ;
+    cat:claimValue "{\"enzyme\": \"Sfp\", \"residue\": \"Ser2\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The site of Sfp-catalyzed ybbR tag labeling was mapped to the underlined Ser residue" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "names the residue that carries the label" .
+
+part:ybbR_tag_claim_labelled_residue_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ybbR_tag_claim_placement a cat:FunctionalClaim ;
+    rdfs:label "The ybbR tag works at the N- or C-terminus, or inside a flexible loop, of a protein." ;
+    dcterms:references pubmed:16236721 ;
+    prov:wasDerivedFrom pubmed:16236721 ;
+    prov:wasGeneratedBy part:ybbR_tag_claim_placement_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "placement" ;
+    cat:claimValue "{\"position\": \"N-terminus, C-terminus or a flexible loop\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Here we demonstrate that the ybbR tag can be fused to the N or C termini of target proteins or inserted in a flexible loop in the middle of a target protein for site-specific protein labeling by Sfp." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells where to put the tag" .
+
+part:ybbR_tag_claim_placement_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ybbR_tag_sequence a sbol:Sequence ;
+    sbol:displayId "ybbR_tag_sequence" ;
+    sbol:elements "DSLEFIASKLA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:yeast_ubiquitin_sequence a sbol:Sequence ;
     sbol:displayId "yeast_ubiquitin_sequence" ;
     sbol:elements "MQIFVKTLTGKTITLEVESSDTIDNVKSKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG" ;
@@ -84392,6 +84964,12 @@ part:Sindbis_subgenomic_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Src_myristoylation_sequence_sequence a sbol:Sequence ;
+    sbol:displayId "Src_myristoylation_sequence_sequence" ;
+    sbol:elements "MGSSKSKPKDPSQR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:SrpR a sbol:Component ;
     rdfs:label "SrpR" ;
     dcterms:description "Repressor of the TetR family from Pseudomonas putida, used in genetic circuits. It shuts off promoters that carry its binding site, such as PsrpR, and barely affects the promoters of the other repressors of its set." ;
@@ -85433,6 +86011,12 @@ part:Ec86_msr-msd_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:FKBP12_DD_sequence a sbol:Sequence ;
+    sbol:displayId "FKBP12_DD_sequence" ;
+    sbol:elements "GVQVETISPGDGRTFPKRGQTCVVHYTGMLEDGKKVDSSRDRNKPFKFMLGKQEVIRGWEEGVAQMSVGQRAKLTISPDYAYGATGHPGIIPPHATLVFDVELLKPE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:FLP_sequence a sbol:Sequence ;
     sbol:displayId "FLP_sequence" ;
     sbol:elements "MPQFGILCKTPPKVLVRQFVERFERPSGEKIALCAAELTYLCWMITHNGTAIKRATFMSYNTIISNSLSFDIVNKSLQFKYKTQKATILEASLKKLIPAWEFTIIPYYGQKHQSDITDIVSSLQLQFESSEEADKGNSHSKKMLKALLSEGESIWEITEKILNSFEYTSRFTKTKTLYQFLFLATFINCGRFSDIKNVDPKSFKLVQNKYLGVIIQCLVTETKTSVSRHIYFFSARGRIDPLVYLDEFLRNSEPVLKRVNRTGNSSSNKQEYQLLKDNLVRSYNKALKKNAPYSIFAIKNGPKSHIGRHLMTSFLSMKGLTELTNVVGNWSDKRASAVARTTYTHQITAIPDHYFALVSRYYAYDPISKEMIALKDETNPIEEWQHIEQLKGSAEGSIRYPAWNGIISQEVLDYLSSYINRRI" ;
@@ -86275,6 +86859,12 @@ part:mClover3_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:miR-E_3_flank_sequence a sbol:Sequence ;
+    sbol:displayId "miR-E_3_flank_sequence" ;
+    sbol:elements "CTACTGCCTCGGACTTCAAGGGGCTAGAATTCGAGCAATTATCTTGTTTACTAAAACTGAATACCTTGCTATCTCTTTGATACATTTTTACAAAGCTGAATTAAAATGGTATAAATTAAATCACTTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:miRFP709_sequence a sbol:Sequence ;
     sbol:displayId "miRFP709_sequence" ;
     sbol:elements "MVAGHASGSPAFGTASHSNCEHEEIHLAGSIQPHGALLVVSEHDHRVIQASANAAEFLNLGSVLGVPLAEIDGDLLIKILPHLDPTAEGMPVAVRCRIGNPSTEYCGLMHRPPEGGLIIELERAGPSIDLSGTLAPALERIRTAGSLRALCDDTVLLFQQCTGYDRVMVYRFDEQGHGLVFSECHVPGLESYFGNRYPSSFIPQMARQLYVRQRVRVLVDVTYQPVPLEPRLSPLTGRDLDMSGCFLRSMSPIHLQFLKDMGVRATLAVSLVVGGKLWGLVVCHHYLPRFIRFELRAICKRLAERIATRITALES" ;
@@ -86422,6 +87012,12 @@ part:EFS_vector_form_sequence a sbol:Sequence ;
 part:Ec86_RT_sequence a sbol:Sequence ;
     sbol:displayId "Ec86_RT_sequence" ;
     sbol:elements "MKSAEYLNTFRLRNLGLPVMNNLHDMSKATRISVETLRLLIYTADFRYRIYTVEKKGPEKRMRTIYQPSRELKALQGWVLRNILDKLSSSPFSIGFEKHQSILNNATPHIGANFILNIDLEDFFPSLTANKVFGVFHSLGYNRLISSVLTKICCYKNLLPQGAPSSPKLANLICSKLDYRIQGYAGSRGLIYTRYADDLTLSAQSMKKVVKARDFLFSIIPSEGLVINSKKTCISGPRSQRKVTGLVISQEKVGIGREKYKEIRAKIHHIFCGKSSEIEHVRGWLSFILSVDSKSHRRLITYISKLEKKYGKNPLNKAKT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:FKBP12_DD_E31G_R71G_K105E_sequence a sbol:Sequence ;
+    sbol:displayId "FKBP12_DD_E31G_R71G_K105E_sequence" ;
+    sbol:elements "GVQVETISPGDGRTFPKRGQTCVVHYTGMLGDGKKVDSSRDRNKPFKFMLGKQEVIRGWEEGVAQMSVGQGAKLTISPDYAYGATGHPGIIPPHATLVFDVELLELE" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

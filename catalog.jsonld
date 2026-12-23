@@ -148,6 +148,9 @@
       },
       "sbol:member": [
         {
+          "@id": "part:A1_tag"
+        },
+        {
           "@id": "part:AviTag"
         },
         {
@@ -155,6 +158,9 @@
         },
         {
           "@id": "part:LPETG_tag"
+        },
+        {
+          "@id": "part:S6_tag"
         },
         {
           "@id": "part:SNAPf"
@@ -185,6 +191,9 @@
         },
         {
           "@id": "part:birA"
+        },
+        {
+          "@id": "part:ybbR_tag"
         }
       ]
     },
@@ -3444,6 +3453,128 @@
       "sbol:elements": "AGATCAAAGGGGGTAAGATCAAAGGGGGTAAGATCAAAGGGGCGCGAGATCAAAGGGGGTAAGATCAAAGGGGGTAAGATCAAAGGGGGTAAGATCAAAGG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:A1_tag",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:A1_tag_claim_orthogonality"
+        },
+        {
+          "@id": "part:A1_tag_claim_placement"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "A1_tag",
+      "dcterms:description": "Short tag that the enzyme AcpS labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The S6 tag, labelled by the enzyme Sfp, can be used beside it to label a second protein.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:17465518"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:33428317"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32401365"
+        }
+      ],
+      "dcterms:title": "A1 tag",
+      "rdfs:label": "A1 tag",
+      "sbol:displayId": "A1_tag",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:A1_tag_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "A1-tag",
+        "A1 peptide tag"
+      ]
+    },
+    {
+      "@id": "part:A1_tag_claim_orthogonality",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "recognition_specificity",
+      "cat:claimValue": "{\"kcat_over_Km_ratio\": \"30\", \"other_enzyme\": \"Sfp\", \"preferred_enzyme\": \"AcpS\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "the catalytic efficiency, kcat/Km of Sfp-catalyzed S6 serine phosphopantetheinylation was 442-fold greater than that for AcpS. Conversely, the kcat/Km of AcpS-catalyzed A1 labeling was 30-fold higher than that for Sfp-catalyzed A1 labeling.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows it can be paired with the S6 tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17465518"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17465518"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:A1_tag_claim_orthogonality_provenance"
+      },
+      "rdfs:label": "AcpS labels the A1 tag with a 30-fold higher catalytic efficiency (kcat/Km) than Sfp does."
+    },
+    {
+      "@id": "part:A1_tag_claim_orthogonality_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:A1_tag_claim_placement",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"position\": \"N- or C-terminus\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "S6 and A1 peptide tags can be fused to N- or C-termini of proteins for orthogonal labeling of target proteins in cell lysates or on live cell surfaces.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells where to put the tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17465518"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17465518"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:A1_tag_claim_placement_provenance"
+      },
+      "rdfs:label": "The A1 tag works at the N- or C-terminus of a protein."
+    },
+    {
+      "@id": "part:A1_tag_claim_placement_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:A1_tag_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "A1_tag_sequence",
+      "sbol:elements": "GDSLDMLEWSLM",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -28091,6 +28222,436 @@
         "FK506-binding protein 12",
         "FKBP-12"
       ]
+    },
+    {
+      "@id": "part:FKBP12_DD",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:FKBP12_DD_claim_ligand"
+        },
+        {
+          "@id": "part:FKBP12_DD_claim_mechanism"
+        },
+        {
+          "@id": "part:FKBP12_DD_claim_placement"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "FKBP12_DD",
+      "cat:sourceAccession": "NCBI:MK913855",
+      "dcterms:description": "Tag that lets you control a protein's level with the drug Shield-1. The cell degrades the fusion protein unless Shield-1 is present to stabilise it. If your protein is not destabilised, try the tag at the other end.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:16959577"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17603093"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:20147107"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19657394"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18815033"
+        }
+      ],
+      "dcterms:title": "FKBP12 DD",
+      "rdfs:label": "FKBP12 DD",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/MK913855"
+      },
+      "sbol:displayId": "FKBP12_DD",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:FKBP12_DD_feature_0"
+        },
+        {
+          "@id": "part:FKBP12_DD_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:FKBP12_DD_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "FKBP12 destabilizing domain",
+        "FKBP12 destabilising domain",
+        "FKBP destabilizing domain",
+        "FKBP destabilization domain",
+        "FKBP12 destabilization domain",
+        "FKBP DD",
+        "FKBP12DD",
+        "ProteoTuner destabilization domain",
+        "FKBP12 F36V L106P",
+        "DD-FKBP",
+        "ddFKBP"
+      ]
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_claim_c_terminal_use"
+      },
+      "cat:host": "mammalian",
+      "cat:slug": "FKBP12_DD_E31G_R71G_K105E",
+      "dcterms:description": "C-terminal tag that lets you control a protein's level: the cell degrades the fusion protein unless the drug Shield-1 is present. At that end it destabilised a fluorescent protein more than the usual FKBP12 DD, which carries L106P. Described by one lab so far.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:20147107"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16959577"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17603093"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18815033"
+        }
+      ],
+      "dcterms:title": "FKBP12 DD (E31G R71G K105E)",
+      "rdfs:label": "FKBP12 DD (E31G R71G K105E)",
+      "sbol:displayId": "FKBP12_DD_E31G_R71G_K105E",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_0"
+        },
+        {
+          "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_1"
+        },
+        {
+          "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_2"
+        },
+        {
+          "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_3"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "FKBP12 F36V E31G R71G K105E",
+        "C-terminal FKBP12 destabilizing domain"
+      ]
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_claim_c_terminal_use",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"host\": \"NIH3T3 cells\", \"position\": \"C-terminus\", \"residual_level\": \"4-5%\", \"residual_level_L106P\": \"about 10%\", \"tested_with\": \"yellow fluorescent protein\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Both of the triple-mutants were more destabilizing than L106P or D100G with residual YFP levels of 4-5% of the Shield-1-stabilized levels",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "main text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells which version to choose for the C-terminus",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18815033"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18815033"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_claim_c_terminal_use_provenance"
+      },
+      "rdfs:label": "At the C-terminus of yellow fluorescent protein, without Shield-1, this triple mutant left 4-5% of the stabilised level, against about 10% for L106P."
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_claim_c_terminal_use_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "E31G",
+      "sbol:displayId": "FKBP12_DD_E31G_R71G_K105E_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 31,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_sequence"
+      },
+      "sbol:start": 31
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "F36V",
+      "sbol:displayId": "FKBP12_DD_E31G_R71G_K105E_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 36,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_sequence"
+      },
+      "sbol:start": 36
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "R71G",
+      "sbol:displayId": "FKBP12_DD_E31G_R71G_K105E_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 71,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_sequence"
+      },
+      "sbol:start": 71
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "K105E",
+      "sbol:displayId": "FKBP12_DD_E31G_R71G_K105E_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 105,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_DD_E31G_R71G_K105E_sequence"
+      },
+      "sbol:start": 105
+    },
+    {
+      "@id": "part:FKBP12_DD_E31G_R71G_K105E_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "FKBP12_DD_E31G_R71G_K105E_sequence",
+      "sbol:elements": "GVQVETISPGDGRTFPKRGQTCVVHYTGMLGDGKKVDSSRDRNKPFKFMLGKQEVIRGWEEGVAQMSVGQGAKLTISPDYAYGATGHPGIIPPHATLVFDVELLELE",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:FKBP12_DD_claim_ligand",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "ligand",
+      "cat:claimValue": "{\"ligand\": \"Shield-1\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We evaluated several new FKBP12 ligands for their ability to stabilize these mutants and found that a cell-permeable molecule called Shield-1 is the most effective stabilizing ligand.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "names the ligand to add",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17603093"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17603093"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:FKBP12_DD_claim_ligand_provenance"
+      },
+      "rdfs:label": "Shield-1 was the most effective of the ligands tested at stabilising FKBP12 destabilising domains."
+    },
+    {
+      "@id": "part:FKBP12_DD_claim_ligand_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:FKBP12_DD_claim_mechanism",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"with_ligand\": \"stable\", \"without_ligand\": \"degraded\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Addition of a synthetic ligand that binds to the destabilizing domains shields them from degradation, allowing fused proteins to perform their cellular functions.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "explains how the control works",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16959577"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16959577"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:FKBP12_DD_claim_mechanism_provenance"
+      },
+      "rdfs:label": "Without ligand the destabilising domain and the protein fused to it are degraded; a ligand shields them."
+    },
+    {
+      "@id": "part:FKBP12_DD_claim_mechanism_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:FKBP12_DD_claim_placement",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"position\": \"N-terminus, C-terminus or internal\", \"tested_with\": \"yellow fluorescent protein\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The L106P domain confers instability to yellow fluorescent protein when it is fused to the N-terminus, the C-terminus, or spliced into the middle of yellow fluorescent protein",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells where to put the tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18815033"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:18815033"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:FKBP12_DD_claim_placement_provenance"
+      },
+      "rdfs:label": "The L106P domain destabilised yellow fluorescent protein from the N-terminus, the C-terminus or an internal position."
+    },
+    {
+      "@id": "part:FKBP12_DD_claim_placement_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:FKBP12_DD_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "F36V",
+      "sbol:displayId": "FKBP12_DD_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_DD_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:FKBP12_DD_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 36,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_DD_sequence"
+      },
+      "sbol:start": 36
+    },
+    {
+      "@id": "part:FKBP12_DD_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "L106P",
+      "sbol:displayId": "FKBP12_DD_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:FKBP12_DD_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:FKBP12_DD_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 106,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:FKBP12_DD_sequence"
+      },
+      "sbol:start": 106
+    },
+    {
+      "@id": "part:FKBP12_DD_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "FKBP12_DD_sequence",
+      "sbol:elements": "GVQVETISPGDGRTFPKRGQTCVVHYTGMLEDGKKVDSSRDRNKPFKFMLGKQEVIRGWEEGVAQMSVGQRAKLTISPDYAYGATGHPGIIPPHATLVFDVELLKPE",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:FKBP12_feature_0",
@@ -85056,6 +85617,128 @@
       }
     },
     {
+      "@id": "part:S6_tag",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:S6_tag_claim_orthogonality"
+        },
+        {
+          "@id": "part:S6_tag_claim_placement"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "S6_tag",
+      "dcterms:description": "Short tag that the enzyme Sfp labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The A1 tag, labelled by the enzyme AcpS, can be used beside it to label a second protein.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:17465518"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:33428317"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32401365"
+        }
+      ],
+      "dcterms:title": "S6 tag",
+      "rdfs:label": "S6 tag",
+      "sbol:displayId": "S6_tag",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:S6_tag_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "S6-tag",
+        "S6 peptide tag"
+      ]
+    },
+    {
+      "@id": "part:S6_tag_claim_orthogonality",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "recognition_specificity",
+      "cat:claimValue": "{\"kcat_over_Km_ratio\": \"442\", \"other_enzyme\": \"AcpS\", \"preferred_enzyme\": \"Sfp\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "the catalytic efficiency, kcat/Km of Sfp-catalyzed S6 serine phosphopantetheinylation was 442-fold greater than that for AcpS. Conversely, the kcat/Km of AcpS-catalyzed A1 labeling was 30-fold higher than that for Sfp-catalyzed A1 labeling.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows it can be paired with the A1 tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17465518"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17465518"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:S6_tag_claim_orthogonality_provenance"
+      },
+      "rdfs:label": "Sfp labels the S6 tag with a 442-fold higher catalytic efficiency (kcat/Km) than AcpS does."
+    },
+    {
+      "@id": "part:S6_tag_claim_orthogonality_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:S6_tag_claim_placement",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"position\": \"N- or C-terminus\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "S6 and A1 peptide tags can be fused to N- or C-termini of proteins for orthogonal labeling of target proteins in cell lysates or on live cell surfaces.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells where to put the tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:17465518"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:17465518"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:S6_tag_claim_placement_provenance"
+      },
+      "rdfs:label": "The S6 tag works at the N- or C-terminus of a protein."
+    },
+    {
+      "@id": "part:S6_tag_claim_placement_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:S6_tag_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "S6_tag_sequence",
+      "sbol:elements": "GDSLSWLLRLLN",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:SAG1_promoter_Toxoplasma",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -93979,6 +94662,122 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "SpyTag_sequence",
       "sbol:elements": "AHIVMVDAYKPTK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:Src_myristoylation_sequence",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:Src_myristoylation_sequence_claim_sufficiency"
+      },
+      "cat:host": [
+        "mammalian",
+        "insect"
+      ],
+      "cat:slug": "Src_myristoylation_sequence",
+      "dcterms:description": "Signal that helps bring a protein to the plasma membrane, from the start of the Src kinase. Place it at the N-terminus of your protein: the cell attaches a fatty acid, myristate, to its glycine. It is the longer of two forms; the first seven residues are enough for the fatty acid to be added.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3920530"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2841581"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:20664791"
+        }
+      ],
+      "dcterms:title": "Src myristoylation sequence",
+      "rdfs:label": "Src myristoylation sequence",
+      "sbol:displayId": "Src_myristoylation_sequence",
+      "sbol:hasFeature": {
+        "@id": "part:Src_myristoylation_sequence_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:Src_myristoylation_sequence_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": "c-Src myristoylation sequence"
+    },
+    {
+      "@id": "part:Src_myristoylation_sequence_claim_sufficiency",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "post_translational",
+      "cat:claimValue": "{\"modification\": \"N-myristoylation of Gly2\", \"residues\": 14}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "We conclude that the first 14 amino acids of p60src contain a sequence which is sufficient for myristylation, and which may direct proteins to the plasma membrane.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows the signal works on other proteins",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3920530"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3920530"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:Src_myristoylation_sequence_claim_sufficiency_provenance"
+      },
+      "rdfs:label": "The first 14 residues of Src are enough to have a fusion protein myristoylated."
+    },
+    {
+      "@id": "part:Src_myristoylation_sequence_claim_sufficiency_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:Src_myristoylation_sequence_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:2841581"
+      },
+      "dcterms:title": "myr",
+      "sbol:displayId": "Src_myristoylation_sequence_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:Src_myristoylation_sequence_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      }
+    },
+    {
+      "@id": "part:Src_myristoylation_sequence_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 7,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:Src_myristoylation_sequence_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:Src_myristoylation_sequence_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "Src_myristoylation_sequence_sequence",
+      "sbol:elements": "MGSSKSKPKDPSQR",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
@@ -137402,6 +138201,176 @@
       }
     },
     {
+      "@id": "part:miR-E_3_flank",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:miR-E_3_flank_claim_processing"
+      },
+      "cat:host": "mammalian",
+      "cat:slug": "miR-E_3_flank",
+      "dcterms:description": "Sequence that follows the hairpin in miR-E, an improved form of the miR-30a knockdown backbone. Its EcoRI site sits further from the hairpin, which leaves a motif that helps microRNA processing intact. miR-E gives more mature shRNA and stronger knockdown than the older backbone.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:24332856"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:26582923"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:26786363"
+        }
+      ],
+      "dcterms:title": "miR-E 3' flank",
+      "rdfs:label": "miR-E 3' flank",
+      "sbol:displayId": "miR-E_3_flank",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:miR-E_3_flank_feature_0"
+        },
+        {
+          "@id": "part:miR-E_3_flank_feature_1"
+        },
+        {
+          "@id": "part:miR-E_3_flank_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:miR-E_3_flank_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000655"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "miR-E 3' context",
+        "3' miR-E",
+        "miRE 3' flank"
+      ]
+    },
+    {
+      "@id": "part:miR-E_3_flank_claim_processing",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "sequence_variant",
+      "cat:claimValue": "{\"compared_with\": \"miR-30 backbone\", \"effect\": \"more mature shRNA, stronger knockdown\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "we identify a conserved element 3' of the basal stem as critically required for optimal shRNAmir processing and implement it in an optimized backbone termed \"miR-E\", which strongly increases mature shRNA levels and knockdown efficacy.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "reason to choose this flank",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24332856"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:24332856"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:miR-E_3_flank_claim_processing_provenance"
+      },
+      "rdfs:label": "The miR-E backbone strongly increases mature shRNA levels and knockdown compared with the miR-30 backbone."
+    },
+    {
+      "@id": "part:miR-E_3_flank_claim_processing_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:miR-E_3_flank_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "a14c",
+      "sbol:displayId": "miR-E_3_flank_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:miR-E_3_flank_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:miR-E_3_flank_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 14,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:miR-E_3_flank_sequence"
+      },
+      "sbol:start": 14
+    },
+    {
+      "@id": "part:miR-E_3_flank_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "c27g, t28a, t29a",
+      "sbol:displayId": "miR-E_3_flank_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:miR-E_3_flank_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:miR-E_3_flank_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 29,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:miR-E_3_flank_sequence"
+      },
+      "sbol:start": 27
+    },
+    {
+      "@id": "part:miR-E_3_flank_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "a31t, g32c",
+      "sbol:displayId": "miR-E_3_flank_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:miR-E_3_flank_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:miR-E_3_flank_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 32,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:miR-E_3_flank_sequence"
+      },
+      "sbol:start": 31
+    },
+    {
+      "@id": "part:miR-E_3_flank_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "miR-E_3_flank_sequence",
+      "sbol:elements": "CTACTGCCTCGGACTTCAAGGGGCTAGAATTCGAGCAATTATCTTGTTTACTAAAACTGAATACCTTGCTATCTCTTTGATACATTTTTACAAAGCTGAATTAAAATGGTATAAATTAAATCACTTT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:miRFP670",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -167463,6 +168432,129 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "xylE_sequence",
       "sbol:elements": "MNKGVMRPGHVQLRVLDMSKALEHYVELLGLIEMDRDDQGRVYLKAWTEVDKFSLVLREADEPGMDFMGFKVVDEDALRQLERDLMAYGCAVEQLPAGELNSCGRRVRFQAPSGHHFELYADKEYTGKWGLNDVNPEAWPRDLKGMAAVRFDHALMYGDELPATYDLFTKVLGFYLAEQVLDENGTRVAQFLSLSTKAHDVAFIHHPEKGRLHHVSFHLETWEDLLRAADLISMTDTSIDIGPTRHGLTHGKTIYFFDPSGNRNEVFCGGDYNYPDHKPVTWTTDQLGKAIFYHDRILNERFMTVLT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:ybbR_tag",
+      "@type": "sbol:Component",
+      "cat:category": "protein_tag_domain",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:ybbR_tag_claim_placement"
+        },
+        {
+          "@id": "part:ybbR_tag_claim_labelled_residue"
+        }
+      ],
+      "cat:host": "any",
+      "cat:slug": "ybbR_tag",
+      "dcterms:description": "Short tag that the enzyme Sfp labels with a small molecule supplied as a coenzyme A conjugate. It works at either end of a protein or in a flexible loop. The S6 tag is labelled by the same enzyme.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:16236721"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17465518"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:33428317"
+        }
+      ],
+      "dcterms:title": "ybbR tag",
+      "rdfs:label": "ybbR tag",
+      "sbol:displayId": "ybbR_tag",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ybbR_tag_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000417"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "ybbR-tag",
+        "ybbR",
+        "ybbR peptide tag"
+      ]
+    },
+    {
+      "@id": "part:ybbR_tag_claim_labelled_residue",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "post_translational",
+      "cat:claimValue": "{\"enzyme\": \"Sfp\", \"residue\": \"Ser2\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The site of Sfp-catalyzed ybbR tag labeling was mapped to the underlined Ser residue",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "names the residue that carries the label",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16236721"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16236721"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ybbR_tag_claim_labelled_residue_provenance"
+      },
+      "rdfs:label": "Sfp attaches the label to the serine of the ybbR tag."
+    },
+    {
+      "@id": "part:ybbR_tag_claim_labelled_residue_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ybbR_tag_claim_placement",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "placement",
+      "cat:claimValue": "{\"position\": \"N-terminus, C-terminus or a flexible loop\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Here we demonstrate that the ybbR tag can be fused to the N or C termini of target proteins or inserted in a flexible loop in the middle of a target protein for site-specific protein labeling by Sfp.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells where to put the tag",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16236721"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16236721"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ybbR_tag_claim_placement_provenance"
+      },
+      "rdfs:label": "The ybbR tag works at the N- or C-terminus, or inside a flexible loop, of a protein."
+    },
+    {
+      "@id": "part:ybbR_tag_claim_placement_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ybbR_tag_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ybbR_tag_sequence",
+      "sbol:elements": "DSLEFIASKLA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
       },
