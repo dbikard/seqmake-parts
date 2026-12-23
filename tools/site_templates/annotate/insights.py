@@ -1495,11 +1495,13 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             broken = c.get("marker") and "bacteria" in _cells(c) and not any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec))
             if broken:
                 f.qualifiers["unread"] = ["yes"]
-            label = f"{c.get('name', slug)} [{'interrupted' if broken else 'with introns'}]".replace("[with introns]", "(with introns)")
+            # a protein of a phage or a bacterium has no introns: something was put into its gene
+            plain = _cells(c) and set(_cells(c)) <= {"bacteria", "E. coli"} or re.match("f1_|M13|T7_", slug)
+            label = f"{c.get('name', slug)} [{'interrupted' if broken or plain else 'with introns'}]".replace("[with introns]", "(with introns)")
             out.append({**row, "kind": "broken" if broken else "spliced", "tone": "check" if broken else "found", "minor": not broken, "score": 92 if broken else 50,
                         "title": f"{name}, interrupted",
                         "text": "The parts that encode the protein are all here, in order, with extra bases between them"
-                                + (". Read as it is, it gives no resistance in bacteria: worth checking." if broken else ", as in a gene with introns.")})
+                                + (". Read as it is, it gives no resistance in bacteria: worth checking." if broken else "." if plain else ", as in a gene with introns.")})
         elif len(set().union(*(m for i, m in reads_of.items() if i != single)) - set(reads[single])) < 10:
             label = f"{c.get('name', slug)} [stop codon]"
             out.append({**row, "kind": "broken", "tone": "check" if c.get("marker") else "found", "minor": not c.get("marker"), "score": 96 if c.get("marker") else 45,
@@ -1738,7 +1740,8 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             i = at - 3
             while i >= max(0, at - 150) and ring2[i:i + 3] not in (*stops, "ATG", "GTG", "TTG"):
                 i -= 3
-            if introns or i < max(0, at - 150) or ring2[i:i + 3] not in stops \
+            splice = [x for x in introns if (tag - first(x)) % n < 9000 and _size(x) < 9000 and not re.search(r"^CAG|^CBh|^chimeric|_5UTR", slug_of(x))]
+            if splice or i < max(0, at - 150) or ring2[i:i + 3] not in stops \
                     or re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I):
                 continue
             k, first_met = i - 3, 0
@@ -1781,7 +1784,8 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
                     "title": f"The {tag_name} is not on {gene}",
                     "text": f"{gene} ends at its stop codon, {at - end - 3:,} bases before the tag." if at - end - 3 else
                             f"{gene} ends at its stop codon, right before the tag."})
-    return out
+    # copies of one tag in a row (3xFLAG) are told once
+    return [x for k, x in enumerate(out) if not any(y["title"] == x["title"] and y["kind"] == "unfused" and abs(y["start"] - x["start"]) < 200 for y in out[:k])]
 
 
 def defined_variants(rec, cards: dict, seqs: dict) -> None:
@@ -1942,6 +1946,43 @@ def colour(q: str) -> str:
     return m[1] if m else ""
 
 
+def _spread(rec, f, q: str, at: int, size: int, c: dict) -> None:
+    """A piece named by another part may go on to both of its ends: then all of that part is
+    here (GCaMP6s, found by its likeness to jGCaMP8f), and what it is made of needs no names."""
+    n, st = len(rec.seq), f.location.strand
+    s, e = bounds(f, n)
+    if s > e:
+        return
+    ring = rec.seq + rec.seq + rec.seq
+    first = (n + s - 1 if st == 1 else n + e)       # where the piece starts to be read
+    k = next((k for k in range(9) if q[at:at + 12] == str((ring[first + k:first + k + 36] if st == 1 else ring[first - k - 36:first - k].reverse_complement()).translate())), None)
+    if k is None:
+        return
+    lo = first + k - 3 * at if st == 1 else first - k + 3 * at
+    whole = ring[lo:lo + 3 * len(q)] if st == 1 else ring[lo - 3 * len(q):lo].reverse_complement()
+    if lo < 0 or str(whole.translate())[1:] != q[1:]:
+        return
+    a = lo - n if st == 1 else lo - n - 3 * len(q)
+    if a < 0 or a + 3 * len(q) > n:
+        return
+    _is_whole(f)
+    _set_span(f, a, a + 3 * len(q), n)
+    rename(rec, f, c["name"])
+    inner = [g for g in rec.features if g is not f and slug_of(g) and g.location.strand == st and _size(g) < 0.9 * _size(f) and _overlap(f, g) == _size(g)]
+    names = [str(g.qualifiers["label"][0]) for g in inner]
+    for g in [g for g in rec.features if not slug_of(g) and _size(g) > _size(f) and _overlap(f, g) == _size(f)]:
+        raw = str(g.qualifiers["label"][0])
+        bare = [re.sub(r"_\d+$| \[[^\]]*\]$", "", x) for x in names]
+        spots = [(raw.index(x), raw.index(x) + len(x)) for x in bare if x in raw]
+        if len(spots) >= 2:
+            new = raw[:min(spots)[0]] + c["name"] + raw[max(y for _, y in spots):]
+            for h in rec.features:
+                if raw in map(str, h.qualifiers.get("parent", [])):
+                    h.qualifiers["parent"] = [new]
+            g.qualifiers["label"] = [new]
+    rec.features = [g for g in rec.features if not any(g is x for x in inner) and not set(names) & set(map(str, g.qualifiers.get("parent", [])))]
+
+
 def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
     """The engine may draw a protein as one relative with eleven changes when another is
     nearer (EGFP found as Citrine): the part with the fewest changed residues gives the name.
@@ -1968,6 +2009,7 @@ def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
                 f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + new if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
                 _rename_in_fusion(rec, f, plain, cards[new]["name"])
                 rename(rec, f, f"{cards[new]['name']} ({max(1, at + 1)}-{at + 3 * (len(got) + 2)})")
+                _spread(rec, f, names[new], at // 3 + 1, len(got), cards[new])
                 continue
         if slug not in names or dna or not (nearly or residues and not is_piece_of_part(f, cards)):
             continue

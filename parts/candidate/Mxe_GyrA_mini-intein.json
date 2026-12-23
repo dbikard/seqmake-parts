@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "slug": "Mxe_GyrA_mini-intein",
+  "locus": "Mxe_GyrA_mini-in",
+  "id": "Mxe_GyrA_mini-intein",
+  "description": "Self-cleaving intein for purifying a protein without a protease. Fused behind the target with a chitin-binding domain, it releases the target when a thiol such as DTT is added. The released protein carries a reactive thioester for ligation.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CITGDALVALPEGESVRIADIVPGARPNSDNAIDLKVLDRHGNPVLADRLFHSGEHPVYTVRTVEGLRVTGTANHPLLCLVDVAGVPTLLWKLIDEIKPGDYAVIQRSAFSVDCAGFARGKPEFAPTTYTVGVPGLVRFLEAHHRDPDAQAIADELTDGRFYYAKVASVTDAGVQPVYSLRVDTADHAFITNGFVSHA",
+  "hosts": [
+    "e_coli"
+  ],
+  "references": [
+    {
+      "authors": "Telenti A, Southworth M, Alcaide F, Daugelat S, Jacobs WR Jr, Perler FB",
+      "title": "The Mycobacterium xenopi GyrA protein splicing element: characterization of a minimal intein.",
+      "journal": "J Bacteriol. 1997;179(20):6378-82",
+      "pubmed_id": "9335286",
+      "comment": "doi:10.1128/jb.179.20.6378-6382.1997"
+    },
+    {
+      "authors": "Southworth MW, Amaya K, Evans TC, Xu MQ, Perler FB",
+      "title": "Purification of proteins fused to either the amino or carboxy terminus of the Mycobacterium xenopi gyrase A intein.",
+      "journal": "Biotechniques. 1999;27(1):110-4, 116, 118-20",
+      "pubmed_id": "10407673",
+      "comment": "doi:10.2144/99271st04"
+    },
+    {
+      "authors": "Evans TC Jr, Benner J, Xu MQ",
+      "title": "Semisynthesis of cytotoxic proteins using a modified protein splicing element.",
+      "journal": "Protein Sci. 1998;7(11):2256-64",
+      "pubmed_id": "9827992",
+      "comment": "doi:10.1002/pro.5560071103"
+    },
+    {
+      "authors": "Klabunde T, Sharma S, Telenti A, Jacobs WR Jr, Sacchettini JC",
+      "title": "Crystal structure of GyrA intein from Mycobacterium xenopi reveals structural basis of protein splicing.",
+      "journal": "Nat Struct Biol. 1998;5(1):31-6",
+      "pubmed_id": "9437427",
+      "comment": "doi:10.1038/nsb0198-31"
+    },
+    {
+      "authors": "Raducanu VS, Raducanu DV, Ouyang Y, Tehseen M, Takahashi M, Hamdan SM",
+      "title": "TSGIT: An N- and C-terminal tandem tag system for purification of native and intein-mediated ligation-ready proteins.",
+      "journal": "Protein Sci. 2021;30(2):497-512",
+      "pubmed_id": "33150985",
+      "comment": "doi:10.1002/pro.3989"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 198,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Mxe GyrA mini-intein (N198A)"
+        ],
+        "synonym": [
+          "Mxe GyrA intein",
+          "Mxe intein",
+          "GyrA mini-intein",
+          "Mycobacterium xenopi GyrA intein"
+        ],
+        "note": [
+          "The natural 198-residue intein with its last residue, Asn198, changed to Ala. The change blocks cleavage at the C-terminal end."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:P72065"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]",
+          "[5]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 197,
+      "end": 198,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "N198A"
+        ],
+        "parent": [
+          "Mxe GyrA mini-intein (N198A)"
+        ],
+        "db_xref": [
+          "SO:0000110"
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P72065 (GYRA_MYCXE, Mycobacterium xenopi) residues 66..263 with N198A (numbered in the intein). The same 198 residues are encoded by GenBank MW879738 6307..6900, GenBank LC747189 6244..6837, Addgene plasmid 226349 3301..3894."
+  },
+  "functional_claims": [
+    {
+      "id": "thiol_cleavage",
+      "type": "tag_removal",
+      "label": "Cleavage at the N-terminal end of the intein is induced by thiols.",
+      "value": {
+        "trigger": "thiol reagents"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "10407673",
+        "doi": "10.2144/99271st04",
+        "quote": "Cleavage at the intein N terminus was induced with thiol reagents, while cleavage at the intein C terminus was induced by a temperature shift to 16 degrees-25 degrees C.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "protein_ligation",
+      "type": "application",
+      "label": "Thiol cleavage of a target-intein-chitin binding domain fusion leaves a C-terminal thioester on the target, for ligation to a peptide with an N-terminal cysteine.",
+      "value": {
+        "product": "C-terminal thioester"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "9827992",
+        "doi": "10.1002/pro.5560071103",
+        "quote": "Thiol-induced cleavage of the precursor led to the liberation of the target protein with a C-terminal thioester-tag.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "n198a",
+      "type": "sequence_variant",
+      "label": "N198A keeps the intein from cutting at its C-terminal end.",
+      "value": {
+        "substitution": "N198A"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33150985",
+        "doi": "10.1002/pro.3989",
+        "quote": "To block cleavage at its C‐terminal junction, Mxe GyrA was engineered to carry the previously described 30 N198A mutation",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full-text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "last_checked": "2026-12-23"
+    }
+  ]
+}

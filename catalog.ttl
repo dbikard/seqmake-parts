@@ -3315,6 +3315,35 @@ part:ColE1_AT_589 rdfs:label "ColE1 (vector form, 589 bp)" ;
     skos:historyNote "Rare form: 17 of 6,822 plasmids compared carry its two bases, against 5,699 with those of ColE1, and no measured difference in function is known. The two bases follow an older reading of the pBR322 sequence, since revised." ;
     cat:retired "2026-12-22"^^xsd:date .
 
+part:CrPV_IGR_IRES a sbol:Component ;
+    rdfs:label "CrPV IGR IRES" ;
+    dcterms:description "Internal ribosome entry site of cricket paralysis virus. Ribosomes start on it without a cap, initiation factors or a start codon, so put the coding sequence directly behind it. Its activity in mammalian cells was reported to be low." ;
+    dcterms:references pubmed:10866656,
+        pubmed:10966112,
+        pubmed:19299549,
+        pubmed:36256515 ;
+    dcterms:title "CrPV IGR IRES" ;
+    sbol:displayId "CrPV_IGR_IRES" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CrPV_IGR_IRES_sequence ;
+    sbol:role so:0000243 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF218039> ;
+    skos:altLabel "CrPV IRES",
+        "cricket paralysis virus IRES",
+        "cricket paralysis virus intergenic region IRES" ;
+    cat:category "translation" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:CrPV_IGR_IRES_claim_first_codon,
+        part:CrPV_IGR_IRES_claim_no_initiation_factors,
+        part:CrPV_IGR_IRES_claim_weak_in_mammalian_cells ;
+    cat:host "in_vitro",
+        "mammalian",
+        "s_cerevisiae" ;
+    cat:slug "CrPV_IGR_IRES" ;
+    cat:sourceAccession "GenBank:AF218039" .
+
 part:Cre a sbol:Component ;
     rdfs:label "Cre" ;
     dcterms:description "Recombinase of phage P1 that recombines DNA at loxP sites, in bacteria, yeast, plants and animals. Two loxP sites in the same direction delete what lies between them; two facing each other flip it." ;
@@ -4319,6 +4348,64 @@ part:ERalpha_LBD_G400V a sbol:Component ;
     cat:host "any" ;
     cat:slug "ERalpha_LBD_G400V" ;
     cat:sourceAccession "UniProt:P03372" .
+
+part:Ec86_RT a sbol:Component ;
+    rdfs:label "retron Ec86 reverse transcriptase" ;
+    dcterms:description "Reverse transcriptase of a retron from E. coli B, used with its RNA to make single-stranded DNA inside cells. It copies the msd part of that RNA. With a recombinase, the DNA made this way can edit the genome." ;
+    dcterms:references pubmed:10531319,
+        pubmed:2466573,
+        pubmed:25395541 ;
+    dcterms:title "retron Ec86 reverse transcriptase" ;
+    sbol:displayId "Ec86_RT" ;
+    sbol:hasFeature part:Ec86_RT_feature_0,
+        part:Ec86_RT_feature_1,
+        part:Ec86_RT_feature_2,
+        part:Ec86_RT_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Ec86_RT_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P23070> ;
+    skos:altLabel "Ec86 RT",
+        "Eco1 RT",
+        "RT-Ec86",
+        "retron Eco1 reverse transcriptase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Ec86_RT_claim_required_for_msDNA,
+        part:Ec86_RT_claim_rna_recognition ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "Ec86_RT" ;
+    cat:sourceAccession "UniProt:P23070" .
+
+part:Ec86_msr-msd a sbol:Component ;
+    rdfs:label "retron Ec86 msr-msd" ;
+    dcterms:description "RNA of a retron from E. coli B, the primer and template of its reverse transcriptase. The msd part is copied into single-stranded DNA. To make a DNA of your choice, replace the upper part of the msd stem and its loop, and keep the lower stem." ;
+    dcterms:references pubmed:2466573,
+        pubmed:25395541 ;
+    dcterms:title "retron Ec86 msr-msd" ;
+    sbol:displayId "Ec86_msr-msd" ;
+    sbol:hasFeature part:Ec86_msr-msd_feature_0,
+        part:Ec86_msr-msd_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Ec86_msr-msd_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M24408> ;
+    skos:altLabel "Ec86 msr-msd",
+        "Ec86 ncRNA",
+        "Eco1 ncRNA",
+        "retron Eco1 msr-msd" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Ec86_msr-msd_claim_replaceable_msd ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "Ec86_msr-msd" ;
+    cat:sourceAccession "GenBank:M24408" .
 
 part:EcFbFP a sbol:Component ;
     rdfs:label "EcFbFP" ;
@@ -5470,6 +5557,27 @@ part:HBA2_pause_site a sbol:Component ;
     cat:documented false ;
     cat:host "mammalian" ;
     cat:slug "HBA2_pause_site" .
+
+part:HCV_IRES a sbol:Component ;
+    rdfs:label "HCV IRES" ;
+    dcterms:description "Internal ribosome entry site of hepatitis C virus. It lets ribosomes start inside an mRNA without needing its cap, so one transcript can make two proteins. It includes the first codons of the viral core protein, which efficient initiation needs." ;
+    dcterms:references pubmed:36256515,
+        pubmed:9765422 ;
+    dcterms:title "HCV IRES" ;
+    sbol:displayId "HCV_IRES" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:HCV_IRES_sequence ;
+    sbol:role so:0000243 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/OM859283> ;
+    skos:altLabel "hepatitis C virus IRES" ;
+    cat:category "translation" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:HCV_IRES_claim_extent ;
+    cat:host "mammalian" ;
+    cat:slug "HCV_IRES" ;
+    cat:sourceAccession "GenBank:OM859283" .
 
 part:HDV_ribozyme a sbol:Component ;
     rdfs:label "HDV ribozyme" ;
@@ -6745,6 +6853,113 @@ part:IgG1_heavy_constant_region_human a sbol:Component ;
     cat:slug "IgG1_heavy_constant_region_human" ;
     cat:sourceAccession "UniProt:P01857" .
 
+part:IgG1_heavy_constant_region_mouse a sbol:Component ;
+    rdfs:label "IgG1 heavy constant region (mouse)" ;
+    dcterms:description "Whole constant region of the mouse IgG1 heavy chain: CH1, hinge, CH2 and CH3. Antibody constructs carry it behind the heavy-chain variable region to make a complete mouse heavy chain, in the secreted form." ;
+    dcterms:references pubmed:26439332 ;
+    dcterms:title "IgG1 heavy constant region (mouse)" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse" ;
+    sbol:hasFeature part:IgG1_heavy_constant_region_mouse_feature_0,
+        part:IgG1_heavy_constant_region_mouse_feature_1,
+        part:IgG1_heavy_constant_region_mouse_feature_2,
+        part:IgG1_heavy_constant_region_mouse_feature_3,
+        part:IgG1_heavy_constant_region_mouse_feature_4,
+        part:IgG1_heavy_constant_region_mouse_feature_5,
+        part:IgG1_heavy_constant_region_mouse_feature_6,
+        part:IgG1_heavy_constant_region_mouse_feature_7 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P01868> ;
+    skos:altLabel "mIgG1 constant region",
+        "mouse IgG1 constant region",
+        "mouse Ighg1 constant region",
+        "murine gamma-1 constant region" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "IgG1_heavy_constant_region_mouse" ;
+    cat:sourceAccession "UniProt:P01868" .
+
+part:IgG2_heavy_constant_region_human a sbol:Component ;
+    rdfs:label "IgG2 heavy constant region (human)" ;
+    dcterms:description "Whole constant region of the human IgG2 heavy chain: CH1, hinge, CH2 and CH3. Antibody constructs carry it behind the heavy-chain variable region to make a complete heavy chain, in the secreted form." ;
+    dcterms:references pubmed:6804948 ;
+    dcterms:title "IgG2 heavy constant region (human)" ;
+    sbol:displayId "IgG2_heavy_constant_region_human" ;
+    sbol:hasFeature part:IgG2_heavy_constant_region_human_feature_0,
+        part:IgG2_heavy_constant_region_human_feature_1,
+        part:IgG2_heavy_constant_region_human_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:IgG2_heavy_constant_region_human_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P01859> ;
+    skos:altLabel "IGHG2 constant region",
+        "hIgG2 constant region",
+        "human IgG2 constant region",
+        "human gamma-2 constant region" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "IgG2_heavy_constant_region_human" ;
+    cat:sourceAccession "UniProt:P01859" .
+
+part:IgG2a_heavy_constant_region_mouse a sbol:Component ;
+    rdfs:label "IgG2a heavy constant region (mouse)" ;
+    dcterms:description "Whole constant region of the mouse IgG2a heavy chain, in the secreted form. Antibody constructs carry it behind the heavy-chain variable region. This is the form of BALB/c mice; the one of C57BL/6 mice differs by about 15%." ;
+    dcterms:references pubmed:6170065 ;
+    dcterms:title "IgG2a heavy constant region (mouse)" ;
+    sbol:displayId "IgG2a_heavy_constant_region_mouse" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:IgG2a_heavy_constant_region_mouse_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P01863> ;
+    skos:altLabel "mIgG2a constant region",
+        "mouse IgG2a constant region",
+        "mouse Ighg2a constant region",
+        "murine gamma-2a constant region" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:IgG2a_heavy_constant_region_mouse_claim_allotypes ;
+    cat:host "any" ;
+    cat:slug "IgG2a_heavy_constant_region_mouse" ;
+    cat:sourceAccession "UniProt:P01863" .
+
+part:IgG4_S228P_heavy_constant_region_human a sbol:Component ;
+    rdfs:label "IgG4 S228P heavy constant region (human)" ;
+    dcterms:description "Whole constant region of the human IgG4 heavy chain, in the secreted form, with a proline in the hinge. The proline gives a homogeneous antibody, where part of natural IgG4 falls apart into half antibodies under denaturing conditions." ;
+    dcterms:references pubmed:26431358,
+        pubmed:6804948,
+        pubmed:8417368 ;
+    dcterms:title "IgG4 S228P heavy constant region (human)" ;
+    sbol:displayId "IgG4_S228P_heavy_constant_region_human" ;
+    sbol:hasFeature part:IgG4_S228P_heavy_constant_region_human_feature_0,
+        part:IgG4_S228P_heavy_constant_region_human_feature_1,
+        part:IgG4_S228P_heavy_constant_region_human_feature_2,
+        part:IgG4_S228P_heavy_constant_region_human_feature_3,
+        part:IgG4_S228P_heavy_constant_region_human_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:IgG4_S228P_heavy_constant_region_human_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P01861> ;
+    skos:altLabel "IGHG4 constant region (S228P)",
+        "hIgG4 S228P constant region",
+        "human IgG4 constant region (S228P)" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:IgG4_S228P_heavy_constant_region_human_claim_homogeneous ;
+    cat:host "any" ;
+    cat:slug "IgG4_S228P_heavy_constant_region_human" ;
+    cat:sourceAccession "UniProt:P01861" .
+
 part:Ig_kappa_constant_region_human a sbol:Component ;
     rdfs:label "Ig kappa constant region (human)" ;
     dcterms:description "Constant region of the human antibody kappa light chain. Antibody and Fab vectors carry it behind the light-chain variable region." ;
@@ -6771,6 +6986,29 @@ part:Ig_kappa_constant_region_human a sbol:Component ;
     cat:host "any" ;
     cat:slug "Ig_kappa_constant_region_human" ;
     cat:sourceAccession "UniProt:P01834" .
+
+part:Ig_lambda_constant_region_human a sbol:Component ;
+    rdfs:label "Ig lambda constant region (human)" ;
+    dcterms:description "Constant region of the human antibody lambda light chain, in its IGLC2 form. Antibody vectors carry it behind the light-chain variable region." ;
+    dcterms:references pubmed:19716372 ;
+    dcterms:title "Ig lambda constant region (human)" ;
+    sbol:displayId "Ig_lambda_constant_region_human" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Ig_lambda_constant_region_human_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0DOY2> ;
+    skos:altLabel "C lambda",
+        "IGLC2",
+        "hIgLambda constant",
+        "human IgL constant region",
+        "human lambda constant region" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:slug "Ig_lambda_constant_region_human" ;
+    cat:sourceAccession "UniProt:P0DOY2" .
 
 part:IntN2 a sbol:Component ;
     rdfs:label "NBU2 integrase (IntN2)" ;
@@ -8497,6 +8735,36 @@ part:Mtu_RecA_mini-intein_CM a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "Mtu_RecA_mini-intein_CM" ;
     cat:sourceAccession "NCBI:AVC16388.1" .
+
+part:Mxe_GyrA_mini-intein a sbol:Component ;
+    rdfs:label "Mxe GyrA mini-intein (N198A)" ;
+    dcterms:description "Self-cleaving intein for purifying a protein without a protease. Fused behind the target with a chitin-binding domain, it releases the target when a thiol such as DTT is added. The released protein carries a reactive thioester for ligation." ;
+    dcterms:references pubmed:10407673,
+        pubmed:33150985,
+        pubmed:9335286,
+        pubmed:9437427,
+        pubmed:9827992 ;
+    dcterms:title "Mxe GyrA mini-intein (N198A)" ;
+    sbol:displayId "Mxe_GyrA_mini-intein" ;
+    sbol:hasFeature part:Mxe_GyrA_mini-intein_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Mxe_GyrA_mini-intein_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P72065> ;
+    skos:altLabel "GyrA mini-intein",
+        "Mxe GyrA intein",
+        "Mxe intein",
+        "Mycobacterium xenopi GyrA intein" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Mxe_GyrA_mini-intein_claim_n198a,
+        part:Mxe_GyrA_mini-intein_claim_protein_ligation,
+        part:Mxe_GyrA_mini-intein_claim_thiol_cleavage ;
+    cat:host "e_coli" ;
+    cat:slug "Mxe_GyrA_mini-intein" ;
+    cat:sourceAccession "UniProt:P72065" .
 
 part:Mxi1_repressor_domain a sbol:Component ;
     rdfs:label "Mxi1 repressor domain" ;
@@ -11914,6 +12182,33 @@ part:SarJ a sbol:Component ;
     cat:slug "SarJ" ;
     cat:sourceAccession "GenBank:MN982375" .
 
+part:Sce_VMA1_intein a sbol:Component ;
+    rdfs:label "Sce VMA1 intein (pTYB)" ;
+    dcterms:description "Self-cleaving intein for purifying a protein without a protease. Fused behind the target with a chitin-binding domain, it stays on a chitin column while DTT releases the target protein." ;
+    dcterms:references pubmed:35156529,
+        pubmed:9224900 ;
+    dcterms:title "Sce VMA1 intein (pTYB)" ;
+    sbol:displayId "Sce_VMA1_intein" ;
+    sbol:hasFeature part:Sce_VMA1_intein_feature_0,
+        part:Sce_VMA1_intein_feature_1,
+        part:Sce_VMA1_intein_feature_2,
+        part:Sce_VMA1_intein_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Sce_VMA1_intein_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P17255> ;
+    skos:altLabel "PI-SceI intein (modified)",
+        "Saccharomyces cerevisiae VMA1 intein",
+        "Sce VMA intein" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Sce_VMA1_intein_claim_thiol_cleavage ;
+    cat:host "e_coli" ;
+    cat:slug "Sce_VMA1_intein" ;
+    cat:sourceAccession "UniProt:P17255" .
+
 part:Shine-Dalgarno_sequence a sbol:Component ;
     rdfs:label "Shine-Dalgarno sequence" ;
     dcterms:description "Consensus sequence that bacterial ribosomes recognize in an mRNA, a few bases before the start codon. It pairs with the end of the 16S ribosomal RNA. Natural ribosome binding sites usually contain part or all of it." ;
@@ -12057,6 +12352,32 @@ part:SpecR_224 a sbol:Component ;
     cat:host "bacteria" ;
     cat:slug "SpecR_224" ;
     cat:sourceAccession "NCBI:AGC01535.1" .
+
+part:Ssp_DnaB_mini-intein a sbol:Component ;
+    rdfs:label "Ssp DnaB mini-intein (C1A)" ;
+    dcterms:description "Self-cleaving intein that frees the protein fused behind it when the pH and temperature are shifted. With a chitin-binding domain in front, it lets a target protein be purified without a protease." ;
+    dcterms:references pubmed:10231563,
+        pubmed:25712612,
+        pubmed:27499269 ;
+    dcterms:title "Ssp DnaB mini-intein (C1A)" ;
+    sbol:displayId "Ssp_DnaB_mini-intein" ;
+    sbol:hasFeature part:Ssp_DnaB_mini-intein_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Ssp_DnaB_mini-intein_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q55418> ;
+    skos:altLabel "DnaB mini-intein",
+        "Ssp DnaB intein",
+        "Synechocystis DnaB mini-intein" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Ssp_DnaB_mini-intein_claim_c1a,
+        part:Ssp_DnaB_mini-intein_claim_c_terminal_cleavage ;
+    cat:host "e_coli" ;
+    cat:slug "Ssp_DnaB_mini-intein" ;
+    cat:sourceAccession "UniProt:Q55418" .
 
 part:St1Cas9 a sbol:Component ;
     rdfs:label "St1Cas9" ;
@@ -14327,6 +14648,70 @@ part:amdS a sbol:Component ;
     cat:slug "amdS" ;
     cat:sourceAccession "UniProt:P08158" .
 
+part:amyE_back_homology_arm a sbol:Component ;
+    rdfs:label "amyE back homology arm (Bacillus subtilis)" ;
+    dcterms:description "Back homology arm for inserting DNA into the amyE gene of Bacillus subtilis by double crossover. Use it with the amyE front arm, on the other side of the insert." ;
+    dcterms:references pubmed:8973347 ;
+    dcterms:title "amyE back homology arm (Bacillus subtilis)" ;
+    sbol:displayId "amyE_back_homology_arm" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:amyE_back_homology_arm_sequence ;
+    sbol:role so:0000298 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AL009126> ;
+    skos:altLabel "amyE 3' arm",
+        "amyE back",
+        "amyE downstream homology arm" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria" ;
+    cat:slug "amyE_back_homology_arm" ;
+    cat:sourceAccession "GenBank:AL009126" .
+
+part:amyE_back_homology_arm_pDG1662 a sbol:Component ;
+    rdfs:label "amyE back homology arm (pDG1662)" ;
+    dcterms:description "Back homology arm for inserting DNA into the amyE gene of Bacillus subtilis, in the form carried by pDG1662 and related vectors. It has three bases more than the genome of strain 168. The difference is not known to matter." ;
+    dcterms:references pubmed:8973347 ;
+    dcterms:title "amyE back homology arm (pDG1662)" ;
+    sbol:displayId "amyE_back_homology_arm_pDG1662" ;
+    sbol:hasFeature part:amyE_back_homology_arm_pDG1662_feature_0,
+        part:amyE_back_homology_arm_pDG1662_feature_1,
+        part:amyE_back_homology_arm_pDG1662_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:amyE_back_homology_arm_pDG1662_sequence ;
+    sbol:role so:0000298 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U46197> ;
+    skos:altLabel "amyE back (pDG1662)" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria" ;
+    cat:slug "amyE_back_homology_arm_pDG1662" ;
+    cat:sourceAccession "GenBank:U46197" .
+
+part:amyE_front_homology_arm a sbol:Component ;
+    rdfs:label "amyE front homology arm (Bacillus subtilis)" ;
+    dcterms:description "Front homology arm for inserting DNA into the amyE gene of Bacillus subtilis by double crossover. Use it with the amyE back arm, on the other side of the insert." ;
+    dcterms:references pubmed:8973347 ;
+    dcterms:title "amyE front homology arm (Bacillus subtilis)" ;
+    sbol:displayId "amyE_front_homology_arm" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:amyE_front_homology_arm_sequence ;
+    sbol:role so:0000298 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U46197> ;
+    skos:altLabel "amyE 5' arm",
+        "amyE front",
+        "amyE upstream homology arm" ;
+    cat:category "recombination" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria" ;
+    cat:slug "amyE_front_homology_arm" ;
+    cat:sourceAccession "GenBank:U46197" .
+
 part:ant9-Ia a sbol:Component ;
     rdfs:label "ant(9)-Ia" ;
     dcterms:description "Spectinomycin resistance gene from Staphylococcus aureus, common on Bacillus subtilis integration vectors and other Gram-positive tools. The spectinomycin gene from Enterococcus faecalis, ant(9)-Ib, encodes a different enzyme." ;
@@ -15302,6 +15687,31 @@ part:catP a sbol:Component ;
         "e_coli" ;
     cat:slug "catP" ;
     cat:sourceAccession "UniProt:P26826" .
+
+part:catP_promoter a sbol:Component ;
+    rdfs:label "catP promoter (Clostridium perfringens)" ;
+    dcterms:description "Promoter in front of the chloramphenicol resistance gene catP of Clostridium perfringens, as shuttle vectors for Clostridium and E. coli carry it. It has the start signals of an ordinary bacterial promoter, and was tested in E. coli and Bacillus subtilis." ;
+    dcterms:references pubmed:19445976,
+        pubmed:2541053 ;
+    dcterms:title "catP promoter (Clostridium perfringens)" ;
+    sbol:displayId "catP_promoter" ;
+    sbol:hasFeature part:catP_promoter_feature_0,
+        part:catP_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:catP_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/FJ797644> ;
+    skos:altLabel "PcatP",
+        "catP promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:catP_promoter_claim_sigma70_type ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "catP_promoter" ;
+    cat:sourceAccession "GenBank:FJ797644" .
 
 part:cat_Gram a sbol:Component ;
     rdfs:label "catA9" ;
@@ -16806,6 +17216,34 @@ part:kanR_Tn5 a sbol:Component ;
         "plants" ;
     cat:slug "kanR_Tn5" ;
     cat:sourceAccession "UniProt:P00552" .
+
+part:kanR_Tn5_E182D a sbol:Component ;
+    rdfs:label "aph(3')-IIa (E182D)" ;
+    dcterms:description "Kanamycin and neomycin resistance gene (neo, nptII) with a single change that weakens the enzyme. Plants and bacteria that carry it resist less antibiotic than those with the normal gene." ;
+    dcterms:references pubmed:2159150,
+        pubmed:6295884 ;
+    dcterms:title "aph(3')-IIa (E182D)" ;
+    sbol:displayId "kanR_Tn5_E182D" ;
+    sbol:hasFeature part:kanR_Tn5_E182D_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:kanR_Tn5_E182D_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U09365> ;
+    skos:altLabel "kanR (Tn5) (E182D)",
+        "mutant nptII",
+        "neo (E182D)",
+        "nptII (E182D)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:kanR_Tn5_E182D_claim_reduced_activity ;
+    cat:host "bacteria",
+        "e_coli",
+        "mammalian",
+        "plants" ;
+    cat:slug "kanR_Tn5_E182D" ;
+    cat:sourceAccession "GenBank:U09365" .
 
 part:kanR_Tn5_R177S a sbol:Component ;
     rdfs:label "aph(3')-IIa (R177S)" ;
@@ -20144,6 +20582,26 @@ part:pUC_ori_589 a sbol:Component ;
     cat:slug "pUC_ori_589" ;
     cat:sourceAccession "GenBank:M77789" .
 
+part:pVS1_ParG a sbol:Component ;
+    rdfs:label "pVS1 ParG" ;
+    dcterms:description "Small protein encoded between StaA and the replication protein RepA of plasmid pVS1. Many plant binary vectors carry it in their backbone. The plasmid is stably kept without it." ;
+    dcterms:references pubmed:10659714 ;
+    dcterms:title "pVS1 ParG" ;
+    sbol:displayId "pVS1_ParG" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pVS1_ParG_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/ABG33934.1> ;
+    skos:altLabel "ParG (pVS1)",
+        "pVS1 ORF3" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria" ;
+    cat:slug "pVS1_ParG" ;
+    cat:sourceAccession "NCBI:ABG33934.1" .
+
 part:pVS1_RepA a sbol:Component ;
     rdfs:label "pVS1 RepA" ;
     dcterms:description "Replication protein of many plant binary vectors, which need it to replicate in Agrobacterium. It works together with the pVS1 origin and comes from a Pseudomonas plasmid." ;
@@ -20396,6 +20854,30 @@ part:phiC31_integrase a sbol:Component ;
     cat:slug "phiC31_integrase" ;
     cat:sourceAccession "UniProt:Q38194" .
 
+part:phiX174_E a sbol:Component ;
+    rdfs:label "lysis protein E (phiX174)" ;
+    dcterms:description "Lysis protein of phage phiX174. Made in E. coli, it breaks the cells open by blocking MraY, an enzyme that builds the cell wall." ;
+    dcterms:references pubmed:10760296,
+        pubmed:11078734,
+        pubmed:37440661 ;
+    dcterms:title "lysis protein E (phiX174)" ;
+    sbol:displayId "phiX174_E" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:phiX174_E_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03639> ;
+    skos:altLabel "phiX174 E protein",
+        "phiX174 gene E",
+        "phiX174 lysis protein E" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:phiX174_E_claim_target ;
+    cat:host "e_coli" ;
+    cat:slug "phiX174_E" ;
+    cat:sourceAccession "UniProt:P03639" .
+
 part:piggyBac_left_end a sbol:Component ;
     rdfs:label "piggyBac left end" ;
     dcterms:description "Short 5' end of the piggyBac transposon, with the repeats at its edge. That arrangement is enough for precise excision, but efficient insertion into a genome also needs the neighbouring sequence, which the 309 bp form includes." ;
@@ -20645,6 +21127,29 @@ part:pmCDA1 a sbol:Component ;
     cat:host "any" ;
     cat:slug "pmCDA1" ;
     cat:sourceAccession "UniProt:A5H718" .
+
+part:poliovirus_IRES a sbol:Component ;
+    rdfs:label "poliovirus IRES" ;
+    dcterms:description "Internal ribosome entry site of poliovirus type 1. It lets ribosomes start inside an mRNA without needing its cap, so one transcript can make two proteins. It covers most of the noncoding region in front of the viral protein." ;
+    dcterms:references pubmed:2839775,
+        pubmed:36256515,
+        pubmed:8230467 ;
+    dcterms:title "poliovirus IRES" ;
+    sbol:displayId "poliovirus_IRES" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:poliovirus_IRES_sequence ;
+    sbol:role so:0000243 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/V01149> ;
+    skos:altLabel "PV IRES",
+        "polio IRES" ;
+    cat:category "translation" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:poliovirus_IRES_claim_internal_initiation ;
+    cat:host "mammalian" ;
+    cat:slug "poliovirus_IRES" ;
+    cat:sourceAccession "GenBank:V01149" .
 
 part:polyhedrin_3_UTR a sbol:Component ;
     rdfs:label "polyhedrin 3' UTR" ;
@@ -22066,6 +22571,31 @@ part:tetAC rdfs:label "tetAC" ;
     skos:historyNote "A second record of the tetracycline efflux pump TetA; merged into TetA, which carries the name tetAC as a synonym." ;
     cat:retired "2026-11-17"^^xsd:date .
 
+part:tetK a sbol:Component ;
+    rdfs:label "tet(K)" ;
+    dcterms:description "Tetracycline resistance gene from the Staphylococcus aureus plasmid pT181. The protein pumps the drug out of the cell. Single-copy integration vectors for S. aureus carry it as their selection marker." ;
+    dcterms:references pubmed:17512993,
+        pubmed:22221385,
+        pubmed:6657777,
+        pubmed:8234490 ;
+    dcterms:title "tet(K)" ;
+    sbol:displayId "tetK" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tetK_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P02983> ;
+    skos:altLabel "TetK",
+        "tet (pT181)",
+        "tetracycline resistance protein TetK" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:tetK_claim_selection ;
+    cat:host "bacteria" ;
+    cat:slug "tetK" ;
+    cat:sourceAccession "UniProt:P02983" .
+
 part:tetL a sbol:Component ;
     rdfs:label "tet(L)" ;
     dcterms:description "Tetracycline resistance protein from Gram-positive plasmids, used as a selection marker on shuttle vectors for Bacillus and streptococci. It is a membrane pump that exports the drug in exchange for protons." ;
@@ -22088,6 +22618,37 @@ part:tetL a sbol:Component ;
     cat:host "bacteria" ;
     cat:slug "tetL" ;
     cat:sourceAccession "UniProt:P0A4K8" .
+
+part:tetM a sbol:Component ;
+    rdfs:label "tet(M)" ;
+    dcterms:description "Tetracycline resistance gene, used as a selection marker in mycoplasma and streptococcus vectors. The protein protects the ribosome: it binds to it and removes the drug." ;
+    dcterms:references pubmed:19687239,
+        pubmed:1993661,
+        pubmed:2172929,
+        pubmed:23027944,
+        pubmed:25870267,
+        pubmed:8921859 ;
+    dcterms:title "tet(M)" ;
+    sbol:displayId "tetM" ;
+    sbol:hasFeature part:tetM_feature_0,
+        part:tetM_feature_1,
+        part:tetM_feature_2,
+        part:tetM_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tetM_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P21598> ;
+    skos:altLabel "TetM",
+        "tet(M) (Tn916)",
+        "tetracycline resistance protein TetM" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:tetM_claim_mechanism ;
+    cat:host "bacteria" ;
+    cat:slug "tetM" ;
+    cat:sourceAccession "UniProt:P21598" .
 
 part:tetO a sbol:Component ;
     rdfs:label "tetO (pRAB)" ;
@@ -29485,6 +30046,75 @@ part:ColE1_feature_5_range a sbol:Range ;
     sbol:sequence part:ColE1_sequence ;
     sbol:start 708 .
 
+part:CrPV_IGR_IRES_claim_first_codon a cat:FunctionalClaim ;
+    rdfs:label "Translation starts at the triplet in the ribosomal A site, after the CCU." ;
+    dcterms:references pubmed:10966112 ;
+    prov:wasDerivedFrom pubmed:10966112 ;
+    prov:wasGeneratedBy part:CrPV_IGR_IRES_claim_first_codon_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "protein sequence analysis showed that translation initiates at the triplet in the A site" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:CrPV_IGR_IRES_claim_first_codon_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:CrPV_IGR_IRES_claim_no_initiation_factors a cat:FunctionalClaim ;
+    rdfs:label "It assembles ribosomes without initiator tRNA, eIF2 or GTP hydrolysis." ;
+    dcterms:references pubmed:10966112 ;
+    prov:wasDerivedFrom pubmed:10966112 ;
+    prov:wasGeneratedBy part:CrPV_IGR_IRES_claim_no_initiation_factors_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "can form 80S ribosomes without initiator Met-tRNA, eIF2, or GTP hydrolysis, with a CCU triplet in the ribosomal P site and a GCU triplet in the A site" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:CrPV_IGR_IRES_claim_no_initiation_factors_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:CrPV_IGR_IRES_claim_weak_in_mammalian_cells a cat:FunctionalClaim ;
+    rdfs:label "Its activity in mammalian cells is low." ;
+    dcterms:references pubmed:36256515 ;
+    prov:wasDerivedFrom pubmed:36256515 ;
+    prov:wasGeneratedBy part:CrPV_IGR_IRES_claim_weak_in_mammalian_cells_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"mammalian cells\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "the IRES of CrPV, HAV, and type V picornavirus IRESs were excluded because of low CrPV IRES activity in mammalian cells" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:CrPV_IGR_IRES_claim_weak_in_mammalian_cells_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:CrPV_IGR_IRES_sequence a sbol:Sequence ;
+    sbol:displayId "CrPV_IGR_IRES_sequence" ;
+    sbol:elements "AAAGCAAAAATGTGATCTTGCTTGTAAATACAATTTTGAGAGGTTAATAAATTACAAGTAGTGCTATTTTTGTATTTAGGTTAGCTATTTAGCTTTACGTTCCAGGATGCCTAGTGGCAGCCCCACAATATCCAGGAAGCCCTCTCTGCGGTTTTTCAGATTAGGTAGTCGAAAAACCTAAGAAATTTACCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Cre_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Core-binding (CB)" ;
     sbol:displayId "Cre_feature_0" ;
@@ -31380,6 +32010,141 @@ part:ERalpha_LBD_sequence a sbol:Sequence ;
     sbol:elements "AGDMRAANLWPSPLMIKRSKKNSLALSLTADQMVSALLDAEPPILYSEYDPTRPFSEASMMGLLTNLADRELVHMINWAKRVPGFVDLTLHDQVHLLECAWLEILMIGLVWRSMEHPGKLLFAPNLLLDRNQGKCVEGMVEIFDMLLATSSRFRMMNLQGEEFVCLKSIILLNSGVYTFLSSTLKSLEEKDHIHRVLDKITDTLIHLMAKAGLTLQQQHQRLAQLLLILSHIRHMSNKGMEHLYSMKCKNVVPLYDLLLEMLDAHRLHAPTSRGGASVEETDQSHLATAGSTSSHSLQKYYITGEAEGFPAT" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Ec86_RT_claim_required_for_msDNA a cat:FunctionalClaim ;
+    rdfs:label "The reverse transcriptase is required to make the DNA-RNA compound in vivo and in vitro." ;
+    dcterms:references pubmed:2466573 ;
+    prov:wasDerivedFrom pubmed:2466573 ;
+    prov:wasGeneratedBy part:Ec86_RT_claim_required_for_msDNA_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "function" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "This reverse transcriptase is shown to be required for the formation of the DNA-RNA compound in vivo and in vitro." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Ec86_RT_claim_required_for_msDNA_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Ec86_RT_claim_rna_recognition a cat:FunctionalClaim ;
+    rdfs:label "The C-terminal 91 residues are essential for recognising the stem-loop and the branching G of its primer-template RNA." ;
+    dcterms:references pubmed:10531319 ;
+    prov:wasDerivedFrom pubmed:10531319 ;
+    prov:wasGeneratedBy part:Ec86_RT_claim_rna_recognition_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"region\": \"C-terminal 91 residues\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "the C-terminal 91-residue sequence of RT-Ec86 was found to be essential for the recognition of the unique stem-loop structure and the branching G residue in the primer-template RNA for retron-Ec86" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Ec86_RT_claim_rna_recognition_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Ec86_RT_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Reverse transcriptase" ;
+    sbol:displayId "Ec86_RT_feature_0" ;
+    sbol:hasLocation part:Ec86_RT_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:Ec86_RT_feature_0_range a sbol:Range ;
+    sbol:end 248 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Ec86_RT_sequence ;
+    sbol:start 34 .
+
+part:Ec86_RT_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (D119)" ;
+    sbol:displayId "Ec86_RT_feature_1" ;
+    sbol:hasLocation part:Ec86_RT_feature_1_range ;
+    sbol:role so:0000409 .
+
+part:Ec86_RT_feature_1_range a sbol:Range ;
+    sbol:end 119 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Ec86_RT_sequence ;
+    sbol:start 119 .
+
+part:Ec86_RT_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (D197)" ;
+    sbol:displayId "Ec86_RT_feature_2" ;
+    sbol:hasLocation part:Ec86_RT_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:Ec86_RT_feature_2_range a sbol:Range ;
+    sbol:end 197 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Ec86_RT_sequence ;
+    sbol:start 197 .
+
+part:Ec86_RT_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (D198)" ;
+    sbol:displayId "Ec86_RT_feature_3" ;
+    sbol:hasLocation part:Ec86_RT_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:Ec86_RT_feature_3_range a sbol:Range ;
+    sbol:end 198 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Ec86_RT_sequence ;
+    sbol:start 198 .
+
+part:Ec86_msr-msd_claim_replaceable_msd a cat:FunctionalClaim ;
+    rdfs:label "The lower msd stem is needed for reverse transcription; the upper stem and the loop can be replaced by a chosen template." ;
+    dcterms:references pubmed:25395541 ;
+    prov:wasDerivedFrom pubmed:25395541 ;
+    prov:wasGeneratedBy part:Ec86_msr-msd_claim_replaceable_msd_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Thus, the lower part of the msd stem is essential for reverse transcription while the upper part of the stem and the loop are dispensable and can be replaced with desired templates to produce ssDNAs of interest in vivo" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:Ec86_msr-msd_claim_replaceable_msd_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:Ec86_msr-msd_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "msr" ;
+    sbol:displayId "Ec86_msr-msd_feature_0" ;
+    sbol:hasLocation part:Ec86_msr-msd_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:Ec86_msr-msd_feature_0_range a sbol:Range ;
+    sbol:end 82 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Ec86_msr-msd_sequence ;
+    sbol:start 1 .
+
+part:Ec86_msr-msd_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "msd" ;
+    sbol:displayId "Ec86_msr-msd_feature_1" ;
+    sbol:hasLocation part:Ec86_msr-msd_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:Ec86_msr-msd_feature_1_range a sbol:Range ;
+    sbol:end 157 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Ec86_msr-msd_sequence ;
+    sbol:start 72 .
 
 part:EcFbFP_sequence a sbol:Sequence ;
     sbol:displayId "EcFbFP_sequence" ;
@@ -36617,6 +37382,33 @@ part:HBA2_pause_site_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:HCV_IRES_claim_extent a cat:FunctionalClaim ;
+    rdfs:label "Efficient initiation needs the RNA from about nucleotide 40 of the genome to the start of the core protein sequence." ;
+    dcterms:references pubmed:9765422 ;
+    prov:wasDerivedFrom pubmed:9765422 ;
+    prov:wasGeneratedBy part:HCV_IRES_claim_extent_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_feature" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The HCV RNA sequence from about nucleotide 40 up to the N terminus of the coding sequence of the core protein is required for efficient internal initiation of translation, though the precise border of the HCV internal ribosomal entry site (IRES) has yet to be determined." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:HCV_IRES_claim_extent_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:HCV_IRES_sequence a sbol:Sequence ;
+    sbol:displayId "HCV_IRES_sequence" ;
+    sbol:elements "CTCCCCTGTGAGGAACTACTGTCTTCACGCAGAAAGCGTCTAGCCATGGCGTTAGTATGAGAGTCGTGCAGCCTCCAGGACCCCCCCTCCCGGGAGAGCCATAGTGGTCTGCGGAACCGGTGAGTACACCGGAATTGCCAGGACGACCGGGTCCTTTCTTGGATCAACCCGCTCAATGCCTGGAGATTTGGGCGTGCCCCCGCAAGACTGCTAGCCGAGTAGTGTTGGGTCGCGAAAGGCCTTGTGGTACTGCCTGATAGGGTGCTTGCGAGTGCCCCGGGAGGTCTCGTAGACCGTGCACCATGAGCACGAATCCTAAACCTCAAAGAAAAACCAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:HDV_ribozyme_genomic_claim_minimal_length a cat:FunctionalClaim ;
     rdfs:label "Self-cleavage of the genomic RNA needs fewer than 85 nucleotides and a divalent cation." ;
     dcterms:references pubmed:2011192 ;
@@ -39693,6 +40485,246 @@ part:IgG1_heavy_constant_region_human_feature_3_range a sbol:Range ;
     sbol:sequence part:IgG1_heavy_constant_region_human_sequence ;
     sbol:start 225 .
 
+part:IgG1_heavy_constant_region_mouse_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "mouse IgG1 CH1" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_feature_0" ;
+    sbol:hasLocation part:IgG1_heavy_constant_region_mouse_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:IgG1_heavy_constant_region_mouse_feature_0_range a sbol:Range ;
+    sbol:end 97 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:start 1 .
+
+part:IgG1_heavy_constant_region_mouse_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "mouse IgG1 hinge" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_feature_1" ;
+    sbol:hasLocation part:IgG1_heavy_constant_region_mouse_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:IgG1_heavy_constant_region_mouse_feature_1_range a sbol:Range ;
+    sbol:end 110 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:start 98 .
+
+part:IgG1_heavy_constant_region_mouse_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "mouse IgG1 CH2" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_feature_2" ;
+    sbol:hasLocation part:IgG1_heavy_constant_region_mouse_feature_2_range ;
+    sbol:role so:0000417 .
+
+part:IgG1_heavy_constant_region_mouse_feature_2_range a sbol:Range ;
+    sbol:end 217 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:start 111 .
+
+part:IgG1_heavy_constant_region_mouse_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "mouse IgG1 CH3" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_feature_3" ;
+    sbol:hasLocation part:IgG1_heavy_constant_region_mouse_feature_3_range ;
+    sbol:role so:0000417 .
+
+part:IgG1_heavy_constant_region_mouse_feature_3_range a sbol:Range ;
+    sbol:end 324 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:start 218 .
+
+part:IgG1_heavy_constant_region_mouse_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "P74T" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_feature_4" ;
+    sbol:hasLocation part:IgG1_heavy_constant_region_mouse_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:IgG1_heavy_constant_region_mouse_feature_4_range a sbol:Range ;
+    sbol:end 74 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:start 74 .
+
+part:IgG1_heavy_constant_region_mouse_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "R75W" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_feature_5" ;
+    sbol:hasLocation part:IgG1_heavy_constant_region_mouse_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:IgG1_heavy_constant_region_mouse_feature_5_range a sbol:Range ;
+    sbol:end 75 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:start 75 .
+
+part:IgG1_heavy_constant_region_mouse_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "N276D" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_feature_6" ;
+    sbol:hasLocation part:IgG1_heavy_constant_region_mouse_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:IgG1_heavy_constant_region_mouse_feature_6_range a sbol:Range ;
+    sbol:end 276 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:start 276 .
+
+part:IgG1_heavy_constant_region_mouse_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "N278D" ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_feature_7" ;
+    sbol:hasLocation part:IgG1_heavy_constant_region_mouse_feature_7_range ;
+    sbol:role so:0000110 .
+
+part:IgG1_heavy_constant_region_mouse_feature_7_range a sbol:Range ;
+    sbol:end 278 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG1_heavy_constant_region_mouse_sequence ;
+    sbol:start 278 .
+
+part:IgG2_heavy_constant_region_human_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "IgG2 CH1" ;
+    sbol:displayId "IgG2_heavy_constant_region_human_feature_0" ;
+    sbol:hasLocation part:IgG2_heavy_constant_region_human_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:IgG2_heavy_constant_region_human_feature_0_range a sbol:Range ;
+    sbol:end 98 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG2_heavy_constant_region_human_sequence ;
+    sbol:start 1 .
+
+part:IgG2_heavy_constant_region_human_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "IgG2 hinge" ;
+    sbol:displayId "IgG2_heavy_constant_region_human_feature_1" ;
+    sbol:hasLocation part:IgG2_heavy_constant_region_human_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:IgG2_heavy_constant_region_human_feature_1_range a sbol:Range ;
+    sbol:end 110 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG2_heavy_constant_region_human_sequence ;
+    sbol:start 99 .
+
+part:IgG2_heavy_constant_region_human_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "S257A" ;
+    sbol:displayId "IgG2_heavy_constant_region_human_feature_2" ;
+    sbol:hasLocation part:IgG2_heavy_constant_region_human_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:IgG2_heavy_constant_region_human_feature_2_range a sbol:Range ;
+    sbol:end 257 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG2_heavy_constant_region_human_sequence ;
+    sbol:start 257 .
+
+part:IgG2a_heavy_constant_region_mouse_claim_allotypes a cat:FunctionalClaim ;
+    rdfs:label "The a and b allotypes differ by about 15% in protein sequence." ;
+    dcterms:references pubmed:6170065 ;
+    prov:wasDerivedFrom pubmed:6170065 ;
+    prov:wasGeneratedBy part:IgG2a_heavy_constant_region_mouse_claim_allotypes_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"difference\": \"about 15%\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The DNA sequences showed 10% differences, and the deduced protein sequences differed by about 15%." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:IgG2a_heavy_constant_region_mouse_claim_allotypes_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:IgG2a_heavy_constant_region_mouse_sequence a sbol:Sequence ;
+    sbol:displayId "IgG2a_heavy_constant_region_mouse_sequence" ;
+    sbol:elements "AKTTAPSVYPLAPVCGDTTGSSVTLGCLVKGYFPEPVTLTWNSGSLSSGVHTFPAVLQSDLYTLSSSVTVTSSTWPSQSITCNVAHPASSTKVDKKIEPRGPTIKPCPPCKCPAPNLLGGPSVFIFPPKIKDVLMISLSPIVTCVVVDVSEDDPDVQISWFVNNVEVHTAQTQTHREDYNSTLRVVSALPIQHQDWMSGKEFKCKVNNKDLPAPIERTISKPKGSVRAPQVYVLPPPEEEMTKKQVTLTCMVTDFMPEDIYVEWTNNGKTELNYKNTEPVLDSDGSYFMYSKLRVEKKNWVERNSYSCSVVHEGLHNHHTTKSFSRTPGK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:IgG4_S228P_heavy_constant_region_human_claim_homogeneous a cat:FunctionalClaim ;
+    rdfs:label "The hinge proline gives a homogeneous antibody, without the half antibodies of natural IgG4." ;
+    dcterms:references pubmed:8417368 ;
+    prov:wasDerivedFrom pubmed:8417368 ;
+    prov:wasGeneratedBy part:IgG4_S228P_heavy_constant_region_human_claim_homogeneous_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"substitution\": \"S241P in the numbering of the paper\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "This single residue substitution leads to the production of a homogeneous antibody." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:IgG4_S228P_heavy_constant_region_human_claim_homogeneous_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "IgG4 CH1" ;
+    sbol:displayId "IgG4_S228P_heavy_constant_region_human_feature_0" ;
+    sbol:hasLocation part:IgG4_S228P_heavy_constant_region_human_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_0_range a sbol:Range ;
+    sbol:end 98 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG4_S228P_heavy_constant_region_human_sequence ;
+    sbol:start 1 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "IgG4 hinge" ;
+    sbol:displayId "IgG4_S228P_heavy_constant_region_human_feature_1" ;
+    sbol:hasLocation part:IgG4_S228P_heavy_constant_region_human_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_1_range a sbol:Range ;
+    sbol:end 110 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG4_S228P_heavy_constant_region_human_sequence ;
+    sbol:start 99 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "IgG4 CH2" ;
+    sbol:displayId "IgG4_S228P_heavy_constant_region_human_feature_2" ;
+    sbol:hasLocation part:IgG4_S228P_heavy_constant_region_human_feature_2_range ;
+    sbol:role so:0000417 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_2_range a sbol:Range ;
+    sbol:end 220 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG4_S228P_heavy_constant_region_human_sequence ;
+    sbol:start 112 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "IgG4 CH3" ;
+    sbol:displayId "IgG4_S228P_heavy_constant_region_human_feature_3" ;
+    sbol:hasLocation part:IgG4_S228P_heavy_constant_region_human_feature_3_range ;
+    sbol:role so:0000417 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_3_range a sbol:Range ;
+    sbol:end 327 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG4_S228P_heavy_constant_region_human_sequence ;
+    sbol:start 221 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "S108P" ;
+    sbol:displayId "IgG4_S228P_heavy_constant_region_human_feature_4" ;
+    sbol:hasLocation part:IgG4_S228P_heavy_constant_region_human_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:IgG4_S228P_heavy_constant_region_human_feature_4_range a sbol:Range ;
+    sbol:end 108 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IgG4_S228P_heavy_constant_region_human_sequence ;
+    sbol:start 108 .
+
 part:Ig_kappa_constant_region_human_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Ig-like" ;
     sbol:displayId "Ig_kappa_constant_region_human_feature_0" ;
@@ -39728,6 +40760,12 @@ part:Ig_kappa_constant_region_human_feature_2_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:Ig_kappa_constant_region_human_sequence ;
     sbol:start 107 .
+
+part:Ig_lambda_constant_region_human_sequence a sbol:Sequence ;
+    sbol:displayId "Ig_lambda_constant_region_human_sequence" ;
+    sbol:elements "GQPKAAPSVTLFPPSSEELQANKATLVCLISDFYPGAVTVAWKADSSPVKAGVETTTPSKQSNNKYAASSYLSLTPEQWKSHRSYSCQVTHEGSTVEKTVAPTECS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:IntN2_claim_requirement a cat:FunctionalClaim ;
     rdfs:label "The integrase gene intN2 was necessary and sufficient for the integration of NBU2." ;
@@ -43255,6 +44293,81 @@ part:Mtu_RecA_mini-intein_CM_feature_2_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:Mtu_RecA_mini-intein_CM_sequence ;
     sbol:start 150 .
+
+part:Mxe_GyrA_mini-intein_claim_n198a a cat:FunctionalClaim ;
+    rdfs:label "N198A keeps the intein from cutting at its C-terminal end." ;
+    dcterms:references pubmed:33150985 ;
+    prov:wasDerivedFrom pubmed:33150985 ;
+    prov:wasGeneratedBy part:Mxe_GyrA_mini-intein_claim_n198a_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"substitution\": \"N198A\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "To block cleavage at its C‐terminal junction, Mxe GyrA was engineered to carry the previously described 30 N198A mutation" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:Mxe_GyrA_mini-intein_claim_n198a_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:Mxe_GyrA_mini-intein_claim_protein_ligation a cat:FunctionalClaim ;
+    rdfs:label "Thiol cleavage of a target-intein-chitin binding domain fusion leaves a C-terminal thioester on the target, for ligation to a peptide with an N-terminal cysteine." ;
+    dcterms:references pubmed:9827992 ;
+    prov:wasDerivedFrom pubmed:9827992 ;
+    prov:wasGeneratedBy part:Mxe_GyrA_mini-intein_claim_protein_ligation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"product\": \"C-terminal thioester\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Thiol-induced cleavage of the precursor led to the liberation of the target protein with a C-terminal thioester-tag." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Mxe_GyrA_mini-intein_claim_protein_ligation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Mxe_GyrA_mini-intein_claim_thiol_cleavage a cat:FunctionalClaim ;
+    rdfs:label "Cleavage at the N-terminal end of the intein is induced by thiols." ;
+    dcterms:references pubmed:10407673 ;
+    prov:wasDerivedFrom pubmed:10407673 ;
+    prov:wasGeneratedBy part:Mxe_GyrA_mini-intein_claim_thiol_cleavage_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"trigger\": \"thiol reagents\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Cleavage at the intein N terminus was induced with thiol reagents, while cleavage at the intein C terminus was induced by a temperature shift to 16 degrees-25 degrees C." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Mxe_GyrA_mini-intein_claim_thiol_cleavage_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Mxe_GyrA_mini-intein_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "N198A" ;
+    sbol:displayId "Mxe_GyrA_mini-intein_feature_0" ;
+    sbol:hasLocation part:Mxe_GyrA_mini-intein_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:Mxe_GyrA_mini-intein_feature_0_range a sbol:Range ;
+    sbol:end 198 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Mxe_GyrA_mini-intein_sequence ;
+    sbol:start 198 .
 
 part:Mxi1_repressor_domain_claim_repression a cat:FunctionalClaim ;
     rdfs:label "In S. cerevisiae, dCas9 alone repressed a TEF1 reporter 18-fold and dCas9-Mxi1 53-fold." ;
@@ -51061,6 +52174,75 @@ part:SarJ_feature_0_range a sbol:Range ;
     sbol:sequence part:SarJ_sequence ;
     sbol:start 57 .
 
+part:Sce_VMA1_intein_claim_thiol_cleavage a cat:FunctionalClaim ;
+    rdfs:label "DTT, beta-mercaptoethanol or cysteine induces cleavage at the N-terminal end at low temperature." ;
+    dcterms:references pubmed:9224900 ;
+    prov:wasDerivedFrom pubmed:9224900 ;
+    prov:wasGeneratedBy part:Sce_VMA1_intein_claim_thiol_cleavage_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"trigger\": \"DTT, beta-mercaptoethanol or cysteine\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "the modified Sce VMA intein can be induced to undergo a self-cleavage reaction at its N-terminal peptide linkage by 1,4-dithiothreitol (DTT), beta-mercaptoethanol (beta-ME) or cysteine at low temperatures and over a broad pH range" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Sce_VMA1_intein_claim_thiol_cleavage_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Sce_VMA1_intein_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "G374V" ;
+    sbol:displayId "Sce_VMA1_intein_feature_0" ;
+    sbol:hasLocation part:Sce_VMA1_intein_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:Sce_VMA1_intein_feature_0_range a sbol:Range ;
+    sbol:end 374 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Sce_VMA1_intein_sequence ;
+    sbol:start 374 .
+
+part:Sce_VMA1_intein_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "A447G" ;
+    sbol:displayId "Sce_VMA1_intein_feature_1" ;
+    sbol:hasLocation part:Sce_VMA1_intein_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:Sce_VMA1_intein_feature_1_range a sbol:Range ;
+    sbol:end 447 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Sce_VMA1_intein_sequence ;
+    sbol:start 447 .
+
+part:Sce_VMA1_intein_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "N448S" ;
+    sbol:displayId "Sce_VMA1_intein_feature_2" ;
+    sbol:hasLocation part:Sce_VMA1_intein_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:Sce_VMA1_intein_feature_2_range a sbol:Range ;
+    sbol:end 448 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Sce_VMA1_intein_sequence ;
+    sbol:start 448 .
+
+part:Sce_VMA1_intein_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "N454A" ;
+    sbol:displayId "Sce_VMA1_intein_feature_3" ;
+    sbol:hasLocation part:Sce_VMA1_intein_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:Sce_VMA1_intein_feature_3_range a sbol:Range ;
+    sbol:end 454 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Sce_VMA1_intein_sequence ;
+    sbol:start 454 .
+
 part:Shine-Dalgarno_sequence_claim_mechanism__v2 a cat:FunctionalClaim ;
     rdfs:label "An mRNA-rRNA complex from E. coli initiation complexes strongly supports base pairing of the 3' end of 16S rRNA with the polypurine stretch of initiator regions." ;
     dcterms:references pubmed:1107998 ;
@@ -52743,6 +53925,60 @@ part:SpyTag_sequence a sbol:Sequence ;
     sbol:elements "AHIVMVDAYKPTK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Ssp_DnaB_mini-intein_claim_c1a a cat:FunctionalClaim ;
+    rdfs:label "Changing the first cysteine to alanine, together with changes in the flanking residues, gave controlled C-terminal cleavage." ;
+    dcterms:references pubmed:10231563 ;
+    prov:wasDerivedFrom pubmed:10231563 ;
+    prov:wasGeneratedBy part:Ssp_DnaB_mini-intein_claim_c1a_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"substitution\": \"C1A\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Controlled cleavage at the C-terminal splice junction involving cyclization of Asn154 was achieved by substitution of the intein N-terminal cysteine residue with alanine and mutation of the native C-extein residues." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Ssp_DnaB_mini-intein_claim_c1a_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Ssp_DnaB_mini-intein_claim_c_terminal_cleavage a cat:FunctionalClaim ;
+    rdfs:label "Cleavage at the C-terminal end depends on pH, with an optimum between pH 6.0 and 7.5." ;
+    dcterms:references pubmed:10231563 ;
+    prov:wasDerivedFrom pubmed:10231563 ;
+    prov:wasGeneratedBy part:Ssp_DnaB_mini-intein_claim_c_terminal_cleavage_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"ph_optimum\": \"6.0-7.5\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The C-terminal cleavage reaction was found to be pH-dependent, with an optimum between pH6.0 and 7.5." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Ssp_DnaB_mini-intein_claim_c_terminal_cleavage_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Ssp_DnaB_mini-intein_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "C1A" ;
+    sbol:displayId "Ssp_DnaB_mini-intein_feature_0" ;
+    sbol:hasLocation part:Ssp_DnaB_mini-intein_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:Ssp_DnaB_mini-intein_feature_0_range a sbol:Range ;
+    sbol:end 1 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Ssp_DnaB_mini-intein_sequence ;
+    sbol:start 1 .
 
 part:St1Cas9_sequence a sbol:Sequence ;
     sbol:displayId "St1Cas9_sequence" ;
@@ -57939,6 +59175,54 @@ part:amdS_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:amyE_back_homology_arm_pDG1662_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "insC" ;
+    sbol:displayId "amyE_back_homology_arm_pDG1662_feature_0" ;
+    sbol:hasLocation part:amyE_back_homology_arm_pDG1662_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:amyE_back_homology_arm_pDG1662_feature_0_range a sbol:Range ;
+    sbol:end 561 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:amyE_back_homology_arm_pDG1662_sequence ;
+    sbol:start 561 .
+
+part:amyE_back_homology_arm_pDG1662_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "insA" ;
+    sbol:displayId "amyE_back_homology_arm_pDG1662_feature_1" ;
+    sbol:hasLocation part:amyE_back_homology_arm_pDG1662_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:amyE_back_homology_arm_pDG1662_feature_1_range a sbol:Range ;
+    sbol:end 565 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:amyE_back_homology_arm_pDG1662_sequence ;
+    sbol:start 565 .
+
+part:amyE_back_homology_arm_pDG1662_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "insA" ;
+    sbol:displayId "amyE_back_homology_arm_pDG1662_feature_2" ;
+    sbol:hasLocation part:amyE_back_homology_arm_pDG1662_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:amyE_back_homology_arm_pDG1662_feature_2_range a sbol:Range ;
+    sbol:end 611 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:amyE_back_homology_arm_pDG1662_sequence ;
+    sbol:start 611 .
+
+part:amyE_back_homology_arm_sequence a sbol:Sequence ;
+    sbol:displayId "amyE_back_homology_arm_sequence" ;
+    sbol:elements "ATCCGTTTAGGCTGGGCGGTGATAGCTTCTCGTTCAGGCAGTACGCCTCTTTTCTTTTCCAGACCTGAGGGAGGCGGAAATGGTGTGAGGTTCCCGGGGAAAAGCCAAATAGGCGATCGCGGGAGTGCTTTATTTGAAGATCAGGCTATCACTGCGGTCAATAGATTTCACAATGTGATGGCTGGACAGCCTGAGGAACTCTCGAACCCGAATGGAAACAACCAGATATTTATGAATCAGCGCGGCTCACATGGCGTTGTGCTGGCAAATGCAGGTTCATCCTCTGTCTCTATCAATACGGCAACAAAATTGCCTGATGGCAGGTATGACAATAAAGCTGGAGCGGGTTCATTTCAAGTGAACGATGGTAAACTGACAGGCACGATCAATGCCAGGTCTGTAGCTGTGCTTTATCCTGATGATATTGCAAAAGCGCCTCATGTTTTCCTTGAGAATTACAAAACAGGTGTAACACATTCTTTCAATGATCAACTGACGATTACCTTGCGTGCAGATGCGAATACAACAAAAGCCGTTTATCAAATCAATAATGGACCAGAGACGGCGTTTAAGGATGGAGATCAATTCACAATCGGAAAAGGAGATCCATTTGGCAAAACATACACCATCATGTTAAAAGGAACGAACAGTGATGGTGTAACGAGGACCGAGAAATACAGTTTTGTTAAAAGAGATCCAGCGTCGGCCAAAACCATCGGCTATCAAAATCCGAATCATTGGAGCCAGGTAAATGCTTATATCTATAAACATGATGGGAGCCGAGTAATTGAATTGACCGGATCTTGGCCTGGAAAACCAATGACTAAAAATGCAGACGGAATTTACACGCTGACGCTGCCTGCGGACACGGATACAACCAACGCAAAAGTGATTTTTAATAATGGCAGCGCCCAAGTGCCCGGTCAGAATCAGCCTGGCTTTGATTACGTGCTAAATGGTTTATATAATGACTCGGGCTTAAGCGGTTCTCTTCCCCATTGAGGGCAAGGCTAGACGGGACTTACCGAAAGAAACCATCAATGATGGTTTCTTTTTTGTTCATAAATCAGACAAAACTTTTCTCTTGCAAAAGTTTGTGAAGTGTTGCACAATATAAATGTGAAATACTTCACAAACAAAAAGACATCAAAGAGAAACATACCCTG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:amyE_front_homology_arm_sequence a sbol:Sequence ;
+    sbol:displayId "amyE_front_homology_arm_sequence" ;
+    sbol:elements "AACAAAATTCTCCAGTCTTCACATCGGTTTGAAAGGAGGAAGCGGAAGAATGAAGTAAGAGGGATTTTTGACTCCGAAGTAAGTCTTCAAAAAATCAAATAAGGAGTGTCAAGAATGTTTGCAAAACGATTCAAAACCTCTTTACTGCCGTTATTCGCTGGATTTTTATTGCTGTTTCATTTGGTTCTGGCAGGACCGGCGGCTGCGAGTGCTGAAACGGCGAACAAATCGAATGAGCTTACAGCACCGTCGATCAAAAGCGGAACCATTCTTCATGCATGGAATTGGTCGTTCAATACGTTAAAACACAATATGAAGGATATTCATGATGCAGGATATACAGCCATTCAGACATCTCCGATTAACCAAGTAAAGGAAGGGAATCAAGGAGATAAAAGCATGTCGAACTGGTACTGGCTGTATCAGCCGACATCGTATCAAATTGGCAACCGTTACTTAGGTACTGAACAAGAATTTAAAGAAATGTGTGCAGCCGCTGAAGAATATGGCATAAAGGTCATTGTTGACGCGGTCATCAATCATACCACCAGTGATTATGCCGCGATTTCCAATGAGGTTAAGAGTATTCCAAACTGGACACATGGAAACACACAAATTAAAAACTGGTCTGATCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ant9-Ia_sequence a sbol:Sequence ;
     sbol:displayId "ant9-Ia_sequence" ;
     sbol:elements "MSNLINGKIPNQAIQTLKIVKDLFGSSIVGVYLFGSAVNGGLRINSDVDVLVVVNHSLPQLTRKKLTERLMTISGKIGNTDSVRPLEVTVINRSEVVPWQYPPKREFIYGEWLRGEFENGQIQEPSYDPDLAIVLAQARKNSISLFGPDSSSILVSVPLTDIRRAIKDSLPELIEGIKGDERNVILTLARMWQTVTTGEITSKDVAAEWAIPLLPKEHVTLLDIARKGYRGECDDKWEGLYSKVKALVKYMKNSIETSLN" ;
@@ -59913,6 +61197,51 @@ part:catP_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:catP_sequence ;
     sbol:start 186 .
+
+part:catP_promoter_claim_sigma70_type a cat:FunctionalClaim ;
+    rdfs:label "The gene is preceded by start signals like those of E. coli sigma-70 and B. subtilis sigma-43 promoters." ;
+    dcterms:references pubmed:2541053 ;
+    prov:wasDerivedFrom pubmed:2541053 ;
+    prov:wasGeneratedBy part:catP_promoter_claim_sigma70_type_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The cat structural gene is preceded by transcription-initiation signals characteristic for Escherichia coli sigma 70 or Bacillus subtilis sigma 43 promoters." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:catP_promoter_claim_sigma70_type_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:catP_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "-35 (predicted)" ;
+    sbol:displayId "catP_promoter_feature_0" ;
+    sbol:hasLocation part:catP_promoter_feature_0_range ;
+    sbol:role so:0000176 .
+
+part:catP_promoter_feature_0_range a sbol:Range ;
+    sbol:end 16 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:catP_promoter_sequence ;
+    sbol:start 11 .
+
+part:catP_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "-10 (predicted)" ;
+    sbol:displayId "catP_promoter_feature_1" ;
+    sbol:hasLocation part:catP_promoter_feature_1_range ;
+    sbol:role so:0000175 .
+
+part:catP_promoter_feature_1_range a sbol:Range ;
+    sbol:end 39 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:catP_promoter_sequence ;
+    sbol:start 34 .
 
 part:cat_Gram_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Active site: Proton acceptor (H189)" ;
@@ -62490,6 +63819,39 @@ part:jGCaMP8s_feature_2_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:jGCaMP8s_sequence ;
     sbol:start 276 .
+
+part:kanR_Tn5_E182D_claim_reduced_activity a cat:FunctionalClaim ;
+    rdfs:label "E182D substantially reduces the enzyme activity; plants and bacteria with it are less resistant." ;
+    dcterms:references pubmed:2159150 ;
+    prov:wasDerivedFrom pubmed:2159150 ;
+    prov:wasGeneratedBy part:kanR_Tn5_E182D_claim_reduced_activity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"substitution\": \"E182D\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Plants and bacteria transformed with the mutant gene are less resistant to antibiotics than those transformed with the normal gene." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:kanR_Tn5_E182D_claim_reduced_activity_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:kanR_Tn5_E182D_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "E182D" ;
+    sbol:displayId "kanR_Tn5_E182D_feature_0" ;
+    sbol:hasLocation part:kanR_Tn5_E182D_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:kanR_Tn5_E182D_feature_0_range a sbol:Range ;
+    sbol:end 182 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_Tn5_E182D_sequence ;
+    sbol:start 182 .
 
 part:kanR_Tn5_R177S_feature_0 a sbol:SequenceFeature ;
     dcterms:title "R177S" ;
@@ -69418,6 +70780,12 @@ part:pUC_ori_feature_6_range a sbol:Range ;
     sbol:sequence part:pUC_ori_sequence ;
     sbol:start 148 .
 
+part:pVS1_ParG_sequence a sbol:Sequence ;
+    sbol:displayId "pVS1_ParG_sequence" ;
+    sbol:elements "MSKSTNTLSAGRPSARSSKAATLASLADTPAMKRVNFQLPAEDHTKLKMYAVRQGKTITELLSEYIAQLPE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:pVS1_RepA_pAGM4723_feature_0 a sbol:SequenceFeature ;
     dcterms:title "P65S" ;
     sbol:displayId "pVS1_RepA_pAGM4723_feature_0" ;
@@ -70537,6 +71905,33 @@ part:phiC31_integrase_feature_0_range a sbol:Range ;
     sbol:sequence part:phiC31_integrase_sequence ;
     sbol:start 180 .
 
+part:phiX174_E_claim_target a cat:FunctionalClaim ;
+    rdfs:label "Protein E blocks the MraY active site, in a complex with MraY and SlyD, so that lipid I is no longer made." ;
+    dcterms:references pubmed:37440661 ;
+    prov:wasDerivedFrom pubmed:37440661 ;
+    prov:wasGeneratedBy part:phiX174_E_claim_target_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"target\": \"MraY\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Protein E inhibits peptidoglycan biosynthesis by obstructing the MraY active site leading to loss of lipid I production." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:phiX174_E_claim_target_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:phiX174_E_sequence a sbol:Sequence ;
+    sbol:displayId "phiX174_E_sequence" ;
+    sbol:elements "MVRWTLWDTLAFLLLLSLLLPSLLIMFIPSTFKRPVSSWKALNLRKTLLMASSVRLKPLNCSRLPCVYAQETLTFLLTQKKTCVKNYVQKE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:piggyBac_left_end_309bp_feature_0 a sbol:SequenceFeature ;
     dcterms:title "piggyBac left end" ;
     sbol:displayId "piggyBac_left_end_309bp_feature_0" ;
@@ -70907,6 +72302,33 @@ part:pmCDA1_sequence a sbol:Sequence ;
     sbol:displayId "pmCDA1_sequence" ;
     sbol:elements "MTDAEYVRIHEKLDIYTFKKQFFNNKKSVSHRCYVLFELKRRGERRACFWGYAVNKPQSGTERGIHAEIFSIRKVEEYLRDNPGQFTINWYSSWSPCADCAEKILEWYNQELRGNGHTLKIWACKLYYEKNARNQIGLWNLRDNGVGLNVMVSEHYQCCRKIFIQSSHNQLNENRWLEKTLKRAEKRRSELSIMIQVKILHTTKSPAV" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:poliovirus_IRES_claim_internal_initiation a cat:FunctionalClaim ;
+    rdfs:label "Ribosomes bind to an internal sequence of the 5' noncoding region." ;
+    dcterms:references pubmed:2839775 ;
+    prov:wasDerivedFrom pubmed:2839775 ;
+    prov:wasGeneratedBy part:poliovirus_IRES_claim_internal_initiation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Translation initiation on poliovirus RNA occurs by binding of ribosomes to an internal sequence within the 5' noncoding region." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:poliovirus_IRES_claim_internal_initiation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:poliovirus_IRES_sequence a sbol:Sequence ;
+    sbol:displayId "poliovirus_IRES_sequence" ;
+    sbol:elements "TTAAAACAGCTCTGGGGTTGTACCCACCCCAGAGGCCCACGTGGCGGCTAGTACTCCGGTATTGCGGTACCCTTGTACGCCTGTTTTATACTCCCTTCCCGTAACTTAGACGCACAAAACCAAGTTCAATAGAAGGGGGTACAAACCAGTACCACCACGAACAAGCACTTCTGTTTCCCCGGTGATGTCGTATAGACTGCTTGCGTGGTTGAAAGCGACGGATCCGTTATCCGCTTATGTACTTCGAGAAGCCCAGTACCACCTCGGAATCTTCGATGCGTTGCGCTCAGCACTCAACCCCAGAGTGTAGCTTAGGCTGATGAGTCTGGACATCCCTCACCGGTGACGGTGGTCCAGGCTGCGTTGGCGGCCTACCTATGGCTAACGCCATGGGACGCTAGTTGTGAACAAGGTGTGAAGAGCCTATTGAGCTACATAAGAATCCTCCGGCCCCTGAATGCGGCTAATCCCAACCTCGGAGCAGGTGGTCACAAACCAGTGATTGGCCTGTCGTAACGCGCAAGTCCGTGGCGGAACCGACTACTTTGGGTGTCCGTGTTTCCTTTTATTTTATTGTGGCTGCTTATGGTGACAATCACAGATTGTTATCATAAAGCGAATTGGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:polyhedrin_3_UTR_sequence a sbol:Sequence ;
@@ -72949,11 +74371,107 @@ part:tdTomato_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:tetK_claim_selection a cat:FunctionalClaim ;
+    rdfs:label "Transformants of S. aureus with an integrated plasmid that carries this gene were selected with 3 micrograms of tetracycline per ml." ;
+    dcterms:references pubmed:22221385 ;
+    prov:wasDerivedFrom pubmed:22221385 ;
+    prov:wasGeneratedBy part:tetK_claim_selection_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "selection_marker" ;
+    cat:claimValue "{\"host\": \"Staphylococcus aureus\", \"tetracycline\": \"3 ug/ml\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Plasmid pLL102 was then electroporated into CYL12349 and transformants were selected with 3 μg/ml tetracycline." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "methods" ;
+    cat:usefulness "high" .
+
+part:tetK_claim_selection_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:tetK_sequence a sbol:Sequence ;
+    sbol:displayId "tetK_sequence" ;
+    sbol:elements "MFSLYKKFKGLFYSVLFWLCILSFFSVLNEMVLNVSLPDIANHFNTTPGITNWVNTAYMLTFSIGTAVYGKLSDYINIKKLLIIGISLSCLGSLIAFIGHNHFFILIFGRLVQGVGSAAFPSLIMVVVARNITRKKQGKAFGFIGSIVALGEGLGPSIGGIIAHYIHWSYLLILPMITIVTIPFLIKVMVPGKSTKNTLDIVGIVLMSISIICFMLFTTNYNWTFLILFTIFFVIFIKHISRVSNPFINPKLGKNIPFMLGLFSGGLIFSIVAGFISMVPYMMKTIYHVNVATIGNSVIFPGTMSVIVFGYFGGFLVDRKGSLFVFILGSLSISISFLTIAFFVEFSMWLTTFMFIFVMGGLSFTKTVISKIVSSSLSEEEVASGMSLLNFTSFLSEGTGIAIVGGLLSLQLINRKLVLEFINYSSGVYSNILVAMAILIILCCLLTIIVFKRSEKQFE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:tetL_sequence a sbol:Sequence ;
     sbol:displayId "tetL_sequence" ;
     sbol:elements "MNTSYSQSNLRHNQILIWLCILSFFSVLNEMVLNVSLPDIANDFNKPPASTNWVNTAFMLTFSIGTAVYGKLSDQLGIKRLLLFGIIINCFGSVIGFVGHSFFSLLIMARFIQGAGAAAFPALVMVVVARYIPKENRGKAFGLIGSIVAMGEGVGPAIGGMIAHYIHWSYLLLIPMITIITVPFLMKLLKKEVRIKGHFDIKGIILMSVGIVFFMLFTTSYSISFLIVSVLSFLIFVKHIRKVTDPFVDPGLGKNIPFMIGVLCGGIIFGTVAGFVSMVPYMMKDVHQLSTAEIGSVIIFPGTMSVIIFGYIGGILVDRRGPLYVLNIGVTFLSVSFLTASFLLETTSWFMTIIIVFVLGGLSFTKTVISTIVSSSLKQQEAGAGMSLLNFTSFLSEGTGIAIVGGLLSIPLLDQRLLPMEVDQSTYLYSNLLLLFSGIIVISWLVTLNVYKHSQRDF" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:tetM_claim_mechanism a cat:FunctionalClaim ;
+    rdfs:label "TetM binds the ribosome and dislodges tetracycline from its binding site." ;
+    dcterms:references pubmed:25870267 ;
+    prov:wasDerivedFrom pubmed:25870267 ;
+    prov:wasGeneratedBy part:tetM_claim_mechanism_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Ribosome protection proteins (RPPs) confer resistance to tetracycline by binding to the ribosome and chasing the drug from its binding site." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:tetM_claim_mechanism_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:tetM_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "tr-type G" ;
+    sbol:displayId "tetM_feature_0" ;
+    sbol:hasLocation part:tetM_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:tetM_feature_0_range a sbol:Range ;
+    sbol:end 242 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:tetM_sequence ;
+    sbol:start 1 .
+
+part:tetM_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (10-17)" ;
+    sbol:displayId "tetM_feature_1" ;
+    sbol:hasLocation part:tetM_feature_1_range ;
+    sbol:role so:0000409 .
+
+part:tetM_feature_1_range a sbol:Range ;
+    sbol:end 17 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:tetM_sequence ;
+    sbol:start 10 .
+
+part:tetM_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (74-78)" ;
+    sbol:displayId "tetM_feature_2" ;
+    sbol:hasLocation part:tetM_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:tetM_feature_2_range a sbol:Range ;
+    sbol:end 78 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:tetM_sequence ;
+    sbol:start 74 .
+
+part:tetM_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (128-131)" ;
+    sbol:displayId "tetM_feature_3" ;
+    sbol:hasLocation part:tetM_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:tetM_feature_3_range a sbol:Range ;
+    sbol:end 131 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:tetM_sequence ;
+    sbol:start 128 .
 
 part:tetO1 a sbol:Component ;
     rdfs:label "tetO1" ;
@@ -75088,6 +76606,12 @@ part:MBP_Thr3_form_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Mxe_GyrA_mini-intein_sequence a sbol:Sequence ;
+    sbol:displayId "Mxe_GyrA_mini-intein_sequence" ;
+    sbol:elements "CITGDALVALPEGESVRIADIVPGARPNSDNAIDLKVLDRHGNPVLADRLFHSGEHPVYTVRTVEGLRVTGTANHPLLCLVDVAGVPTLLWKLIDEIKPGDYAVIQRSAFSVDCAGFARGKPEFAPTTYTVGVPGLVRFLEAHHRDPDAQAIADELTDGRFYYAKVASVTDAGVQPVYSLRVDTADHAFITNGFVSHA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:NBU2_attN2_sequence a sbol:Sequence ;
     sbol:displayId "NBU2_attN2_sequence" ;
     sbol:elements "GTATAAGTTCGAGAGCCTGTCTCTCCGCAAAAAACGCTGAAAATCAGCAGATTGCAAAACAAACACCCTGTTTTACACCCAAGAATGTAAAGTCGGCTGTTTTTGTTTTATTTAAGATAATACAACCACTACATAATAAAAGAGTAGCGATATTAAAAGAATCCGATGAGAAAAGACTAATATTTATCTATCCATTCAGTTTGATTTTTCAGGACTTTACATCGTCCTGAAAGTATTTGTT" ;
@@ -75462,6 +76986,12 @@ part:Sindbis_subgenomic_promoter_sequence a sbol:Sequence ;
     sbol:displayId "Sindbis_subgenomic_promoter_sequence" ;
     sbol:elements "ATTACACCTGTCCTACTGGCATTGAGAACTTTTGCCCAGAGCAAAAGAGCATTCCAAGCCATCAGAGGGGAAATAAAGCATCTCTACGGTGGTCCTAAATAGTCAGCATAGT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Ssp_DnaB_mini-intein_sequence a sbol:Sequence ;
+    sbol:displayId "Ssp_DnaB_mini-intein_sequence" ;
+    sbol:elements "AISGDSLISLASTGKRVSIKDLLDEKDFEIWAINEQTMKLESAKVSRVFCTGKKLVYILKTRLGRTIKATANHRFLTIDGWKRLDELSLKEHIALPRKLESSSLQLSPEIEKLSQSDIYWDSIVSITETGVEEVFDLTVPGPHNFVANDIIVHN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:T7_g10_leader_NcoI_sequence a sbol:Sequence ;
@@ -75843,6 +77373,12 @@ part:hok_sok_sequence a sbol:Sequence ;
 part:hyg_sequence a sbol:Sequence ;
     sbol:displayId "hyg_sequence" ;
     sbol:elements "MTQESLLLLDRIDSDDSYASLRNDQEFWEPLARRALEELGLPVPPVLRVPGESTNPVLVGEPDPVIKLFGEHWCGPESLASESEAYAVLADAPVPVPRLLGRGELRPGTGAWPWPYLVMSRMTGTTWRSAMDGTTDRNALLALARELGRVLGRLHRVPLTGNTVLTPHSEVFPELLRERRAATVEDHRGWGYLSPRLLDRLEDWLPDVDTLLAGREPRFVHGDLHGTNIFVDLAATEVTGIVDFTDVYAGDSRYSLVQLHLNAFRGDREILAALLDGAQWKRTEDFARELLAFTFLHDFEVFEETPLDLSGFTDPEELAQFLWGPPDTAPGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:kanR_Tn5_E182D_sequence a sbol:Sequence ;
+    sbol:displayId "kanR_Tn5_E182D_sequence" ;
+    sbol:elements "MIEQDGLHAGSPAAWVERLFGYDWAQQTIGCSDAAVFRLSAQGRPVLFVKTDLSGALNELQDEAARLSWLATTGVPCAAVLDVVTEAGRDWLLLGEVPGQDLLSSHLAPAEKVSIMADAMRRLHTLDPATCPFDHQAKHRIERARTRMEAGLVDQDDLDEEHQGLAPAELFARLKARMPDGDDLVVTHGDACLPNIMVENGRFSGFIDCGRLGVADRYQDIALATRDIAEELGGEWADRFLVLYGIAAPDSQRIAFYRLLDEFF" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -76407,6 +77943,12 @@ part:Csy4_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Ec86_msr-msd_sequence a sbol:Sequence ;
+    sbol:displayId "Ec86_msr-msd_sequence" ;
+    sbol:elements "ATGCGCACCCTTAGCGAGAGGTTTATCATTAAGGTCAACCTCTGGATGTTGTTTCGGCATCCTGCATTGAATCTGAGTTACTGTCTGTTTTCCTTGTTGGAACGGAGAGCATCGCCTGATGCTCTCCGAGCCAACCAGGAAACCCGTTTTTTCTGACGTAAGGGTGCGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:FLP_sequence a sbol:Sequence ;
     sbol:displayId "FLP_sequence" ;
     sbol:elements "MPQFGILCKTPPKVLVRQFVERFERPSGEKIALCAAELTYLCWMITHNGTAIKRATFMSYNTIISNSLSFDIVNKSLQFKYKTQKATILEASLKKLIPAWEFTIIPYYGQKHQSDITDIVSSLQLQFESSEEADKGNSHSKKMLKALLSEGESIWEITEKILNSFEYTSRFTKTKTLYQFLFLATFINCGRFSDIKNVDPKSFKLVQNKYLGVIIQCLVTETKTSVSRHIYFFSARGRIDPLVYLDEFLRNSEPVLKRVNRTGNSSSNKQEYQLLKDNLVRSYNKALKKNAPYSIFAIKNGPKSHIGRHLMTSFLSMKGLTELTNVVGNWSDKRASAVARTTYTHQITAIPDHYFALVSRYYAYDPISKEMIALKDETNPIEEWQHIEQLKGSAEGSIRYPAWNGIISQEVLDYLSSYINRRI" ;
@@ -76614,6 +78156,12 @@ part:baculovirus_ORF1629_recombination_region_sequence a sbol:Sequence ;
 part:cHS4_insulator_core_sequence a sbol:Sequence ;
     sbol:displayId "cHS4_insulator_core_sequence" ;
     sbol:elements "GGGACAGCCCCCCCCCAAAGCCCCCAGGGATGTAATTACGTCCCTCCCCCGCTAGGGGGCAGCAGCGAGCCGCCCGGGGCTCCGCTCCGGTCCGGCGCTCCCCCCGCATCCCCGAGCCGGCAGCGTGCGGGGACAGCCCGGGCACGGGGAAGGTGGCACGGGATCGCTTTCCTCTGAACGCTTCTCGCTGCTCTTTGAGCCTGCAGACACCTGGGGGGATACGGGGAAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:catP_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "catP_promoter_sequence" ;
+    sbol:elements "AGTGGGCAAGTTGAAAAATTCACAAAAATGTGGTATAATATCTTTGTTCATTAGAGCGATAAACTTGAATTTGAGAGGGAACTTAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -76926,6 +78474,12 @@ part:IS5_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:IgG2_heavy_constant_region_human_sequence a sbol:Sequence ;
+    sbol:displayId "IgG2_heavy_constant_region_human_sequence" ;
+    sbol:elements "ASTKGPSVFPLAPCSRSTSESTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSNFGTQTYTCNVDHKPSNTKVDKTVERKCCVECPPCPAPPVAGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSHEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTFRVVSVLTVVHQDWLNGKEYKCKVSNKGLPAPIEKTISKTKGQPREPQVYTLPPSREEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPMLDSDGSFFLYSKLTVDKSRWQQGNVFSCSVMHEALHNHYTQKSLSLSPGK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Ig_kappa_constant_region_human_sequence a sbol:Sequence ;
     sbol:displayId "Ig_kappa_constant_region_human_sequence" ;
     sbol:elements "RTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGEC" ;
@@ -77081,6 +78635,12 @@ part:TetOn3G_sequence a sbol:Sequence ;
 part:adenovirus_tripartite_leader_sequence a sbol:Sequence ;
     sbol:displayId "adenovirus_tripartite_leader_sequence" ;
     sbol:elements "ACTCTCTTCCGCATCGCTGTCTGCGAGGGCCAGCTGTTGGGCTCGCGGTTGAGGACAAACTCTTCGCGGTCTTTCCAGTACTCTTGGATCGGAAACCCGTCGGCCTCCGAACGGTACTCCGCCACCGAGGGACCTGAGCGAGTCCGCATCGACCGGATCGGAAAACCTCTCGAGAAAGGCGTCTAACCAGTCACAGTCGCAAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:amyE_back_homology_arm_pDG1662_sequence a sbol:Sequence ;
+    sbol:displayId "amyE_back_homology_arm_pDG1662_sequence" ;
+    sbol:elements "ATCCGTTTAGGCTGGGCGGTGATAGCTTCTCGTTCAGGCAGTACGCCTCTTTTCTTTTCCAGACCTGAGGGAGGCGGAAATGGTGTGAGGTTCCCGGGGAAAAGCCAAATAGGCGATCGCGGGAGTGCTTTATTTGAAGATCAGGCTATCACTGCGGTCAATAGATTTCACAATGTGATGGCTGGACAGCCTGAGGAACTCTCGAACCCGAATGGAAACAACCAGATATTTATGAATCAGCGCGGCTCACATGGCGTTGTGCTGGCAAATGCAGGTTCATCCTCTGTCTCTATCAATACGGCAACAAAATTGCCTGATGGCAGGTATGACAATAAAGCTGGAGCGGGTTCATTTCAAGTGAACGATGGTAAACTGACAGGCACGATCAATGCCAGGTCTGTAGCTGTGCTTTATCCTGATGATATTGCAAAAGCGCCTCATGTTTTCCTTGAGAATTACAAAACAGGTGTAACACATTCTTTCAATGATCAACTGACGATTACCTTGCGTGCAGATGCGAATACAACAAAAGCCGTTTATCAAATCAATAATGGACCAGACGACAGGCGTTTAAGGATGGAGATCAATTCACAATCGGAAAAGGAGATCCAATTTGGCAAAACATACACCATCATGTTAAAAGGAACGAACAGTGATGGTGTAACGAGGACCGAGAAATACAGTTTTGTTAAAAGAGATCCAGCGTCGGCCAAAACCATCGGCTATCAAAATCCGAATCATTGGAGCCAGGTAAATGCTTATATCTATAAACATGATGGGAGCCGAGTAATTGAATTGACCGGATCTTGGCCTGGAAAACCAATGACTAAAAATGCAGACGGAATTTACACGCTGACGCTGCCTGCGGACACGGATACAACCAACGCAAAAGTGATTTTTAATAATGGCAGCGCCCAAGTGCCCGGTCAGAATCAGCCTGGCTTTGATTACGTGCTAAATGGTTTATATAATGACTCGGGCTTAAGCGGTTCTCTTCCCCATTGAGGGCAAGGCTAGACGGGACTTACCGAAAGAAACCATCAATGATGGTTTCTTTTTTGTTCATAAATCAGACAAAACTTTTCTCTTGCAAAAGTTTGTGAAGTGTTGCACAATATAAATGTGAAATACTTCACAAACAAAAAGACATCAAAGAGAAACATACCCTG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -77282,6 +78842,12 @@ part:EFS_vector_form_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Ec86_RT_sequence a sbol:Sequence ;
+    sbol:displayId "Ec86_RT_sequence" ;
+    sbol:elements "MKSAEYLNTFRLRNLGLPVMNNLHDMSKATRISVETLRLLIYTADFRYRIYTVEKKGPEKRMRTIYQPSRELKALQGWVLRNILDKLSSSPFSIGFEKHQSILNNATPHIGANFILNIDLEDFFPSLTANKVFGVFHSLGYNRLISSVLTKICCYKNLLPQGAPSSPKLANLICSKLDYRIQGYAGSRGLIYTRYADDLTLSAQSMKKVVKARDFLFSIIPSEGLVINSKKTCISGPRSQRKVTGLVISQEKVGIGREKYKEIRAKIHHIFCGKSSEIEHVRGWLSFILSVDSKSHRRLITYISKLEKKYGKNPLNKAKT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:GCaMP6s_sequence a sbol:Sequence ;
     sbol:displayId "GCaMP6s_sequence" ;
     sbol:elements "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
@@ -77345,6 +78911,12 @@ part:Pxyl_tet_core_t24c_sequence a sbol:Sequence ;
 part:SOX2_human_sequence a sbol:Sequence ;
     sbol:displayId "SOX2_human_sequence" ;
     sbol:elements "MYNMMETELKPPGPQQTSGGGGGNSTAAAAGGNQKNSPDRVKRPMNAFMVWSRGQRRKMAQENPKMHNSEISKRLGAEWKLLSETEKRPFIDEAKRLRALHMKEHPDYKYRPRRKTKTLMKKDKYTLPGGLLAPGGNSMASGVGVGAGLGAGVNQRMDSYAHMNGWSNGSYSMMQDQLGYPQHPGLNAHGAAQMQPMHRYDVSALQYNSMTSSQTYMNGSPTYSMSYSQQGTPGMALGSMGSVVKSEASSSPPVVTSSSHSRAPCQAGDLRDMISMYLPGAEVPEPAAPSRLHMSQHYQSGPVPGTAINGTLPLSHM" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Sce_VMA1_intein_sequence a sbol:Sequence ;
+    sbol:displayId "Sce_VMA1_intein_sequence" ;
+    sbol:elements "CFAKGTNVLMADGSIECIENIEVGNKVMGKDGRPREVIKLPRGRETMYSVVQKSQHRAHKSDSSREVPELLKFTCNATHELVVRTPRSVRRLSRTIKGVEYFEVITFEMGQKKAPDGRIVELVKEVSKSYPISEGPERANELVESYRKASNKAYFEWTIEARDLSLLGSHVRKATYQTYAPILYENDHFFDYMQKSKFHLTIEGPKVLAYLLGLWIGDGLSDRATFSVDSRDTSLMERVTEYAEKLNLCAEYKDRKEPQVAKTVNLYSKVVRGNGIRNNLNTENPLWDAIVGLGFLKDGVKNIPSFLSTDNIGTRETFLAGLIDSDGYVTDEHGIKATIKTIHTSVRDGLVSLARSLGLVVSVNAEPAKVDMNVTKHKISYAIYMSGGDVLLNVLSKCAGSKKFRPAPAAAFARECRGFYFELQELKEDDYYGITLSDDSDHQFLLGSQVVVHA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -77444,6 +79016,12 @@ part:sgRNA_scaffold_F_E_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:tetM_sequence a sbol:Sequence ;
+    sbol:displayId "tetM_sequence" ;
+    sbol:elements "MKIINIGVLAHVDAGKTTLTESLLYNSGAITELGSVDKGTTRTDNTLLERQRGITIQTGITSFQWENTKVNIIDTPGHMDFLAEVYRSLSVLDGAILLISAKDGVQAQTRILFHALRKMGIPTIFFINKIDQNGIDLSTVYQDIKEKLSAEIVIKQKVELYPNVCVTNFTESEQWDTVIEGNDDLLEKYMSGKSLEALELEQEESIRFQNCSLFPLYHGSAKSNIGIDNLIEVITNKFYSSTHRGPSELCGNVFKIEYTKKRQRLAYIRLYSGVLHLRDSVRVSEKEKIKVTEMYTSINGELCKIDRAYSGEIVILQNEFLKLNSVLGDTKLLPQRKKIENPHPLLQTTVEPSKPEQREMLLDALLEISDSDPLLRYYVDSTTHEIILSFLGKVQMEVISALLQEKYHVEIEITEPTVIYMERPLKNAEYTIHIEVPPNPFWASIGLSVSPLPLGSGMQYESSVSLGYLNQSFQNAVMEGIRYGCEQGLYGWNVTDCKICFKYGLYYSPVSTPADFRMLAPIVLEQVLKKAGTELLEPYLSFKIYAPQEYLSRAYNDAPKYCANIVDTQLKNNEVILSGEIPARCIQEYRSDLTFFTNGRSVCLTELKGYHVTTGEPVCQPRRPNSRIDKVRYMFNKIT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:tetQ_sequence a sbol:Sequence ;
     sbol:displayId "tetQ_sequence" ;
     sbol:elements "MNIINLGILAHIDAGKTSVTENLLFASGATEKCGCVDNGDTITDSMDIEKRRGITVRASTTSIIWNGVKCNIIDTPGHMDFIAEVERTFKMLDGAVLILSAKEGIQAQTKLLFNTLQKLQIPTIIFINKIDRAGVNLERLYLDIKANLSQDVLFMQNVVDGSVYPVCSQTYIKEEYKEFVCNHDDNILERYLADSEISPADYWNTIIALVAKAKVYPVLHGSAMFNIGINELLDAITSFILPPASVSNRLSSYLYKIEHDPKGHKRSFLKIIDGSLRLRDVVRINDSEKFIKIKNLKTINQGREINVDEVGANDIAIVEDMDDFRIGNYLGAEPCLIQGLSHQHPALKSSVRPDRPEERSKVISALNTLWIEDPSLSFSINSYSDELEISLYGLTQKEIIQTLLEERFSVKVHFDEIKTIYKERPVKKVNKIIQIEVPPNPYWATIGLTLEPLPLGTGLQIESDISYGYLNHSFQNAVFEGIRMSCQSGLHGWEVTDLKVTFTQAEYYSPVSTPADFRQLTPYVFRLALQQSGVDILEPMLYFELQIPQAASSKAITDLQKMMSEIEDISCNNEWCHIKGKVPLNTSKDYASEVSSYTKGLGIFMVKPCGYQITKGGYSDNIRMNEKDKLLFMFQKSMSSK" ;
@@ -77520,6 +79098,12 @@ part:IS2_sequence a sbol:Sequence ;
     sbol:displayId "IS2_sequence" ;
     sbol:elements "TAGACTGGCCCCCTGAATCTCCAGACAACCAATATCACTTAAATAAGTGATAGTCTTAATACTAGTTTTTAGACTAGTCATTGGAGAACAGATGATTGATGTCTTAGGGCCGGAGAAACGCAGACGGCGTACCACACAGGAAAAGATCGCAATTGTTCAGCAGAGCTTTGAACCGGGGATGACGGTCTCCCTCGTTGCCCGGCAACATGGTGTAGCAGCCAGCCAGTTATTTCTCTGGCGTAAGCAATACCAGGAAGGAAGTCTTACTGCTGTCGCCGCCGGAGAACAGGTTGTTCCTGCCTCTGAACTTGCTGCCGCCATGAAGCAGATTAAAGAACTCCAGCGCCTGCTCGGCAAGAAAACGATGGAAAATGAACTCCTCAAAGAAGCCGTTGAATATGGACGGGCAAAAAAGTGGATAGCGCACGCGCCCTTATTGCCCGGGGATGGGGAGTAAGCTTAGTCAGCCGTTGTCTCCGGGTGTCGCGTGCGCAGTTGCACGTCATTCTCAGACGAACCGATGACTGGATGGATGGCCGCCGCAGTCGTCACACTGATGATACGGATGTGCTTCTCCGTATACACCATGTTATCGGAGAGCTGCCAACGTATGGTTATCGTCGGGTATGGGCGCTGCTTCGCAGACAGGCAGAACTTGATGGTATGCCTGCGATCAATGCCAAACGTGTTTACCGGATCATGCGCCAGAATGCGCTGTTGCTTGAGCGAAAACCTGCTGTACCGCCATCGAAACGGGCACATACAGGCAGAGTGGCCGTGAAAGAAAGCAATCAGCGATGGTGCTCTGACGGGTTCGAGTTCTGCTGTGATAACGGAGAGAGACTGCGTGTCACGTTCGCGCTGGACTGCTGTGATCGTGAGGCACTGCACTGGGCGGTCACTACCGGCGGCTTCAACAGTGAAACAGTACAGGACGTCATGCTGGGAGCGGTGGAACGCCGCTTCGGCAACGATCTTCCGTCGTCTCCAGTGGAGTGGCTGACGGATAATGGTTCATGCTACCGGGCTAATGAAACACGCCAGTTCGCCCGGATGTTGGGACTTGAACCGAAGAACACGGCGGTGCGGAGTCCGGAGAGTAACGGAATAGCAGAGAGCTTCGTGAAAACGATAAAGCGTGACTACATCAGTATCATGCCCAAACCAGACGGGTTAACGGCAGCAAAGAACCTTGCAGAGGCGTTCGAGCATTATAACGAATGGCATCCGCATAGTGCGCTGGGTTATCGCTCGCCACGGGAATATCTGCGGCAGCGGGCTTGTAATGGGTTAAGTGATAACAGATGTCTGGAAATATAGGGGCAAATCCA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:IgG4_S228P_heavy_constant_region_human_sequence a sbol:Sequence ;
+    sbol:displayId "IgG4_S228P_heavy_constant_region_human_sequence" ;
+    sbol:elements "ASTKGPSVFPLAPCSRSTSESTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTKTYTCNVDHKPSNTKVDKRVESKYGPPCPPCPAPEFLGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSQEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKGLPSSIEKTISKAKGQPREPQVYTLPPSQEEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSRLTVDKSRWQEGNVFSCSVMHEALHNHYTQKSLSLSLGK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:L5_attP_sequence a sbol:Sequence ;
@@ -78054,6 +79638,12 @@ part:EBNA1_sequence a sbol:Sequence ;
 part:HK022_integrase_sequence a sbol:Sequence ;
     sbol:displayId "HK022_integrase_sequence" ;
     sbol:elements "MGRRRSHERRDLPPNLYIRNNGYYCYRDPRTGKEFGLGRDRRIAITEAIQANIELLSGNRRESLIDRIKGADAITLHAWLDRYETILSERGIRPKTLLDYASKIRAIRRKLPDKPLADISTKEVAAMLNTYVAEGKSASAKLIRSTLVDVFREAIAEGHVATNPVTATRTAKSEVRRSRLTANEYVAIYHAAEPLPIWLRLAMDLAVVTGQRVGDLCRMKWSDINDNHLHIEQSKTGAKLAIPLTLTIDALNISLADTLQQCREASSSETIIASKHHDPLSPKTVSKYFTKARNASGLSFDGNPPTFHELRSLSARLYRNQIGDKFAQRLLGHKSDSMAARYRDSRGREWDKIEIDK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:IgG1_heavy_constant_region_mouse_sequence a sbol:Sequence ;
+    sbol:displayId "IgG1_heavy_constant_region_mouse_sequence" ;
+    sbol:elements "AKTTPPSVYPLAPGSAAQTNSMVTLGCLVKGYFPEPVTVTWNSGSLSSGVHTFPAVLQSDLYTLSSSVTVPSSTWPSETVTCNVAHPASSTKVDKKIVPRDCGCKPCICTVPEVSSVFIFPPKPKDVLTITLTPKVTCVVVDISKDDPEVQFSWFVDDVEVHTAQTQPREEQFNSTFRSVSELPIMHQDWLNGKEFKCRVNSAAFPAPIEKTISKTKGRPKAPQVYTIPPPKEQMAKDKVSLTCMITDFFPEDITVEWQWNGQPAENYKNTQPIMDTDGSYFVYSKLNVQKSNWEAGNTFTCSVLHEGLHNHHTEKSLSHSPGK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

@@ -101,6 +101,7 @@ ALLOW_SHORT = {
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "amyE front homology arm (Bacillus subtilis)": "homology arm: the start of the amyE gene it recombines with, not expressed",
     "pNG2 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
     "pBL1 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
     "pCG1 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
@@ -181,6 +182,9 @@ ALLOW_PAIRS[frozenset(("SOX2 (human)", "Sox2 (mouse)"))] = (
     "the same protein of two species, 98% identical; neither is made from the other")
 ALLOW_PAIRS[frozenset(("mCerulean", "mTurquoise2"))] = (
     "two cyan proteins that descend from ECFP by separate routes; neither is made from the other")
+for _other in ("IgG2 heavy constant region (human)", "IgG4 S228P heavy constant region (human)"):
+    ALLOW_PAIRS[frozenset(("IgG1 Fc (human)", _other))] = (
+        "constant regions of two human IgG subclasses, alike but coded by separate genes")
 for _sensor in ("GCaMP6s", "jGCaMP7f"):
     ALLOW_PAIRS[frozenset(("Calmodulin (human)", _sensor))] = (
         "the calcium sensor holds an engineered calmodulin with several changes, not a copy of the natural protein")

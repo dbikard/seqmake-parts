@@ -774,7 +774,7 @@ def test_a_fusion_keeps_the_full_names_of_its_parts(page):
 @engine
 def test_the_weak_kanamycin_gene_is_told(page):
     r = _annotate(page, _filler(300, 145) + _part("Pneo") + _coded(_changed("kanR_Tn5", "E182D")) + _filler(300, 146))
-    f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
+    f = next(f for f in r["insights"]["findings"] if f["slug"] == "kanR_Tn5_E182D")
     assert "less resistant" in f["text"] and not f["minor"] and f["url"].endswith("/2159150/")
 
 
@@ -1947,3 +1947,20 @@ def test_the_closest_published_fluorescent_protein_gives_the_name(page):
     found = _annotate(page, s)["insights"]["findings"]
     assert [f["title"] for f in found if "YPet" in f["title"]] == ["YPet with A206K"]
     assert not any("SYFP2 with" in f["title"] for f in found)
+
+
+@engine
+def test_a_whole_gcamp_behind_a_leader_is_named(page):
+    s = _part("pUC_ori") + _filler(300, 2291) + "TAA" + _coded("MLCCMRRTKQVEKNDEDQK" + _part("GCaMP6s")[1:]) + _filler(300, 2292)
+    r = _annotate(page, s)
+    assert "GCaMP6s" in [p["label"] for p in r["parts"]], [p["label"] for p in r["parts"]]
+    assert not any("Calmodulin" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_phage_gene_with_a_stuffer_has_no_introns(page):
+    g = _coded(_part("f1_pIII"))
+    s = _part("pUC_ori") + _filler(300, 2301) + g[:54] + "TCTCGAGTGAATTCTAACTAGTGAGGTACCTAAGTCGACTGATAGCTAAGCTTCTCGAGTGATAAC" + g[54:] + _filler(300, 2302)
+    r = _annotate(page, s)
+    assert not any("intron" in json.dumps(f) for f in r["insights"]["findings"])
+    assert not any("intron" in p["label"] for p in r["parts"])
