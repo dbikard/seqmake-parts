@@ -646,7 +646,7 @@ def joints(rec, cards: dict) -> None:
         size = c.get("bp") or 0
         m = re.fullmatch(r"(.+) \(((?:[acgt]\d+[acgt]|Δ\d+(?:-\d+)?)(?:, (?:[acgt]\d+[acgt]|Δ\d+(?:-\d+)?))*)\)", raw)
         # the arms of a recombination site count to their last base
-        if not m or c.get("coding") or c.get("mcs") or size < 15 or piece_range(raw) or s > e or raw == c.get("name") or re.match("lox|FRT|F3|rox|vox", slug):
+        if not m or c.get("coding") or c.get("mcs") or size < 15 or piece_range(raw) or s > e or raw == c.get("name") or re.match("lox|FRT|F3|rox|vox|Gateway_att", slug):
             continue
         old, cut = m[2].split(", "), 0
         kept = [t for t in old if not (t[0] != "Δ" and (int(t[1:-1]) <= 2 or int(t[1:-1]) >= size - 1))]

@@ -2649,7 +2649,7 @@ def test_a_base_that_differs_at_the_end_of_a_site_is_counted(page):
     swap = {"A": "G", "G": "A", "C": "T", "T": "C"}
     copy = swap[q[0]] + q[1:36] + swap[q[36]] + q[37:]
     found = [f for f in _annotate(page, _part("pUC_ori") + _filler(300, 3411) + copy + _filler(300, 3412))["insights"]["findings"] if f["slug"] == "Gateway_attR2"]
-    assert found and "1 more base does not match." in found[0]["text"], found
+    assert found and "with 2 base changes" in found[0]["title"], found
 
 
 @engine
@@ -2728,3 +2728,33 @@ def test_a_permuted_gfp_is_drawn_where_its_halves_are_joined(page):
     assert not any("cpEGFP" in x for x in labels(around(_part("EGFP"))) + labels(around(_part("msfGFP"))))
     # a sensor that is a part of its own keeps its name
     assert any(x.startswith("GCaMP6m") for x in labels(around(_part("GCaMP6m")[32:])))
+
+
+@engine
+def test_a_gateway_arm_that_ends_in_other_bases_is_whole(page):
+    q = _part("Gateway_attL2")
+    swap = {"A": "G", "G": "A", "C": "T", "T": "C"}
+    s = q[:94] + swap[q[94]] + q[95:98] + swap[q[98]] + swap[q[99]]
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 3801) + s + _filler(300, 3802))
+    f = [f for f in r["insights"]["findings"] if f["slug"] == "Gateway_attL2"]
+    assert f and "without" not in f[0]["title"] and "3 base changes" in f[0]["title"], f
+
+
+@engine
+def test_a_kozak_sequence_against_a_long_gene_is_chance(page):
+    import random
+    from Bio.Data.CodonTable import standard_dna_table
+    from Bio.Seq import Seq
+    codons = sorted(c for c in standard_dna_table.forward_table)
+    rnd = random.Random(3811)
+    gene = "ATG" + "".join(rnd.choices(codons, k=900)) + "TAA"
+    at = 3 * 500
+    back = str(Seq("GCCACCATGG").reverse_complement())
+    # no stop in the frame it opens on the other strand: 100 codons of it
+    lead = str(Seq(back + "").reverse_complement())
+    gene = gene[:at - 1] + back + gene[at + 9:]
+    if "*" in str(Seq(gene).translate())[:-1]:
+        import pytest
+        pytest.skip("the made-up gene was broken")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 3812) + gene + _filler(300, 3813))
+    assert not any("ozak" in p["label"] and p["strand"] == "-" for p in r["parts"]), lead

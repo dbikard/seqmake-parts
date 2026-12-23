@@ -406,6 +406,23 @@ def right_gateway_sites(rec, cards: dict, seqs: dict | None = None) -> None:
         s += "|" + s[::-1].translate(str.maketrans("ACGT", "TGCA"))
         one, two = "TTTTGTACAAA" in s, "CTTGTACAAAG" in s
         if one == two or (one and m[2] == "1") or (two and m[2] == "2"):
+            # an arm that ends in other bases is there, with changes: the site does not lack its end
+            q, span, n = ((seqs or {}).get(slug_of(f)) or ("",))[0].partition("|")[0].upper(), piece_range(str(f.qualifiers["label"][0])), len(rec.seq)
+            (lo, hi), old, name = (bounds(f, n)[0] - 1, bounds(f, n)[1]), f.location, cards[slug_of(f)].get("name", slug_of(f))
+            if not q or not span or lo >= hi or f.location.strand not in (1, -1) or not 0 < len(q) - (span[1] - span[0] + 1) <= 10 or _size(f) != span[1] - span[0] + 1:
+                continue
+            a, b = span[0] - 1, len(q) - span[1]
+            x, y = (lo - a, hi + b) if f.location.strand == 1 else (lo - b, hi + a)
+            if x < 0 or y > n:
+                continue
+            _set_span(f, x, y, n)
+            diff = [f"{u.lower()}{i}{v.lower()}" for i, (u, v) in enumerate(zip(q, str(f.extract(rec.seq)).upper()), 1) if u != v]
+            if 0 < len(diff) <= 5 and sum(int(t[1:-1]) <= a or int(t[1:-1]) > len(q) - b for t in diff) <= 0.6 * (a + b):
+                rename(rec, f, f"{name} ({', '.join(diff)})")
+                for key in ("truncated", "partial_match", "tier"):
+                    f.qualifiers.pop(key, None)
+            else:
+                f.location = old
             continue
         slug = f"Gateway_att{m[1]}{'2' if two else '1'}"
         if slug in cards and not is_piece_of_part(f, cards):
