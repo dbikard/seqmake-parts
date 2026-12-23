@@ -52,7 +52,7 @@ def missed_proteins(rec, cards: dict, seqs: dict) -> None:
         words = {}
         for slug, (_, prot) in seqs.items():
             q = prot.rstrip("*")
-            if len(q) >= 40 and cards.get(slug, {}).get("coding"):
+            if len(q) >= 70 and cards.get(slug, {}).get("coding"):
                 for i in range(len(q) - 6):
                     words.setdefault(q[i:i + 7], []).append((slug, i))
         _WORDS.clear()
