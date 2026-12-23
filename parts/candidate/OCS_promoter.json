@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "slug": "OCS_promoter",
+  "locus": "OCS_promoter",
+  "id": "OCS_promoter",
+  "description": "Plant promoter made of two pieces of the octopine synthase gene of an Agrobacterium Ti plasmid: the gene's enhancer, turned around, joined to its promoter. The pSAT and pSITE vectors use it to express the gene that selects transformed plants.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CTGAAAGCGACGTTGGATGTTAACATCTACAAATTGCCTTTTCTTATCGACCATGTACGTAAGCGCTTACGTTTTTGGTGGACCCTTGAGGAAACTGGTAGCTGTTGTGGGCCTGTGGTCTCAAGATGGATCATTAATTTCCACCTTCACCTACGATGGGGGGCATCGCACCGGTGAGTAATATTGTACGGCTAAGAGCGAATTTGGCCTGTAAGATCCTTTTTACCGACAACTCATCCACATTGATGGTAGGCAGAAAGTTAAAGGATTATCGCAAGTCAATACTTGCCCATTCATTGATCTATTTAAAGGTGTGGCCTCAAGGATAATCGCCAAACCATTATATTTGCAATCTACCAA",
+  "references": [
+    {
+      "authors": "Ellis JG, Llewellyn DJ, Walker JC, Dennis ES, Peacock WJ",
+      "title": "The ocs element: a 16 base pair palindrome essential for activity of the octopine synthase enhancer.",
+      "journal": "EMBO J. 1987;6(11):3203-8",
+      "pubmed_id": "16453801",
+      "comment": "doi:10.1002/j.1460-2075.1987.tb02636.x"
+    },
+    {
+      "authors": "Chung SM, Frankman EL, Tzfira T",
+      "title": "A versatile vector system for multiple gene expression in plants.",
+      "journal": "Trends Plant Sci. 2005;10(8):357-61",
+      "pubmed_id": "15993643",
+      "comment": "doi:10.1016/j.tplants.2005.06.001"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 360,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "OCS promoter"
+        ],
+        "synonym": [
+          "octopine synthase promoter",
+          "Pocs",
+          "ocsAocsP"
+        ],
+        "note": [
+          "A vector-made fusion of two pieces of the ocs gene region, as in the pSAT, pRCS2 and pSITE vectors: the upstream activator (bases 1-213), inverted relative to its place in the Ti plasmid, joined to the promoter up to the start codon (bases 215-360). Vector records mark the two separately, as OCS activator and OCS promoter. No measurement of this fusion was found; Ellis et al. 1987 tested the enhancer in front of a maize promoter."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:DQ005457"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 0,
+      "end": 213,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ocs activator"
+        ],
+        "parent": [
+          "OCS promoter"
+        ],
+        "regulatory_class": [
+          "enhancer"
+        ],
+        "db_xref": [
+          "SO:0000165"
+        ],
+        "note": [
+          "Marked as OCS activator in the vector record DQ005457. Same bases as X00493 (Ti plasmid pTi15955) 13780..13992."
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 56,
+      "end": 72,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ocs element"
+        ],
+        "parent": [
+          "OCS promoter"
+        ],
+        "regulatory_class": [
+          "enhancer"
+        ],
+        "db_xref": [
+          "SO:0000165"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "note": [
+          "The 16 bp palindrome ACGTAAGCGCTTACGT, essential and sufficient for enhancement in transient assays."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 214,
+      "end": 360,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ocs proximal promoter"
+        ],
+        "parent": [
+          "OCS promoter"
+        ],
+        "regulatory_class": [
+          "promoter"
+        ],
+        "db_xref": [
+          "SO:0000167"
+        ],
+        "note": [
+          "The bases just before the ocs start codon: X00493 (Ti plasmid pTi15955) 13633..13778, reverse strand."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "plants"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank DQ005457 (cloning vector pSAT1A-ocsAocsP-bar-ocsT) 413..772, identical over 360 bp. Same bases in EF212294 (pSITE-2CA) 3889..4248 and GU734650 (pSITEII-7N1) 3882..4241.",
+    "closest_deposit": "X00493 (Agrobacterium tumefaciens Ti plasmid pTi15955, T-DNA region): bases 1-213 of the part are 13780..13992 and bases 215-360 are 13633..13778 on the reverse strand; base 214 is A here and G there."
+  },
+  "functional_claims": [
+    {
+      "id": "ocs_element",
+      "type": "mechanism",
+      "label": "A 16 bp palindrome in the upstream region is essential, and enough, for its enhancer activity in transient assays in maize and Nicotiana plumbaginifolia protoplasts.",
+      "value": {
+        "element": "ACGTAAGCGCTTACGT",
+        "hosts": [
+          "maize protoplasts",
+          "Nicotiana plumbaginifolia protoplasts"
+        ],
+        "reporter": "CAT behind the maize Adh1 promoter"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "16453801",
+        "quote": "Transient expression assays using deletion mutants and synthetic oligonucleotides show that a 16 bp palindrome ACGTAAGCGCTTACGT, contained within the 176 bp fragment, is essential and sufficient for enhancing activity in transient expression assays.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1002/j.1460-2075.1987.tb02636.x"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "says which bases must be kept"
+    },
+    {
+      "id": "orientation",
+      "type": "mechanism",
+      "label": "The ocs enhancer worked in both orientations in front of the maize Adh1 promoter, but its effect depended on its distance from that promoter.",
+      "value": {
+        "orientation": "either",
+        "distance": "matters",
+        "tested_promoter": "maize Adh1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "16453801",
+        "quote": "The ocs sequence functions in both orientations but its enhancing activity is dependent upon its distance from the Adh1 promoter.",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1002/j.1460-2075.1987.tb02636.x"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "the enhancer is turned around in this promoter"
+    }
+  ]
+}
