@@ -1779,3 +1779,36 @@ def test_the_guide_site_enzyme_that_cuts_elsewhere_and_a_poly_a(page):
     f = next(f for f in r["insights"]["findings"] if f["title"].startswith("No guide"))
     assert "also cuts elsewhere" in f["text"], f["text"]
     assert any(p["label"].startswith("poly(A) stretch (60 A)") for p in r["parts"]) or "poly(A) stretch (60 A)" in json.dumps(r["molecule"]["features"], ensure_ascii=False)
+
+
+@engine
+def test_an_insert_in_a_gene_is_no_intron(page):
+    g = _coded(_part("lacZalpha_pUC18"))
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 1701) + g[:228] + "GTAAGT" + _filler(200, 1702) + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 1703) + "CAG" + g[231:] + _filler(300, 1704))
+    assert not any("intron" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_replicon_that_only_the_file_names(page):
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    import io
+    from Bio import SeqIO
+    s = _part("pUC_ori") + _filler(900, 1711) + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 1712)
+    n = len(_part("pUC_ori"))
+    rec = SeqRecord(Seq(s), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [SeqFeature(SimpleLocation(n + 100, n + 600, 1), type="rep_origin", qualifiers={"label": ["pXY9 replicon"]})]
+    out = io.StringIO()
+    SeqIO.write(rec, out, "genbank")
+    r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
+    f = next(f for f in r["insights"]["findings"] if "second replicon" in f["title"])
+    assert "pXY9" in f["text"] and f["start"] == n + 101
+
+
+def test_the_protein_of_the_worm_gfp_has_its_name():
+    named = json.loads((ROOT / "page_notes.json").read_text())["named"]["GFP S65C (worm vectors)"]
+    part = json.loads(next(ROOT.glob("parts/*/GFP_Fire_introns.json")).read_text())
+    exons = "".join(part["sequence"][f["start"]:f["end"]] for f in part["features"] if f["type"] == "exon")
+    from Bio.Seq import Seq
+    assert str(Seq(exons).translate()).rstrip("*") == _changed(named["part"], *named["changes"]).rstrip("*")

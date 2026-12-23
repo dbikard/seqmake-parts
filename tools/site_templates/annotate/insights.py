@@ -187,8 +187,27 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
                             "score": 66, "title": f"{name} without its {_join(lost)} bases",
                             "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
+                # the lost beginning may stand further up: something was put into the gene
+                q = seqs.get(slug, ("", ""))[1]
+                if a - 1 >= 15 and (a - 1) % 3 == 0 and len(q) >= 40:
+                    ring = rec.seq.upper() + rec.seq.upper()
+                    st, far = f.location.strand, min(n - _size(f), 12000)
+                    up = str(ring[(s - 1 - far) % n:(s - 1 - far) % n + far]) if st != -1 else str(ring[e:e + far].reverse_complement())
+                    frames = [_translate(rec, up[k:]).rfind(q[:(a - 1) // 3]) * 3 + k for k in range(3)]
+                    if (at := max(frames)) >= 0:
+                        gap = far - at - (a - 1)
+                        x = (s - 1 - far + at) % n + 1 if st != -1 else (e + far - at - (a - 1)) % n + 1
+                        out[-1] |= {"title": f"{name} is interrupted", "minor": out[-1]["minor"] or slug.startswith("lacZalpha"),
+                                    "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
+                if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
+                    out[-1]["text"] += f" It carries {changed}."
             continue
-        exon = split_gene(f, seqs.get(slug, ("", ""))[1], rec) if len(big) == 1 else None
+        exon = split_gene(f, seqs.get(slug, ("", ""))[1], rec) if len(big) == 1 and not slug.startswith("lacZalpha") else None
+        if exon:                        # an intron holds no origin and no resistance gene
+            x, y = (e, exon[0]) if f.location.strand != -1 else (exon[1], s)
+            y += n if y < x else 0
+            if any(_overlap_span(g, x, y, n) >= 0.5 * _size(g) and (g.type == "rep_origin" or cards.get(slug_of(g), {}).get("marker") or "oriT" in slug_of(g)) for g in parts):
+                exon = None
         if exon:
             out.append({"kind": "piece", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 40,
                         "title": f"{name} is split by an intron",
@@ -249,6 +268,33 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         out.append({"kind": "piece", "tone": "found", "minor": minor, "title": title, "text": text,
                     "start": s, "end": e, "slug": slug, "score": score, **cite})
     return out
+
+
+def other_replicon(rec, own: list, cards: dict) -> list[dict]:
+    """An origin or replication protein that the visitor's file names and no catalog part covers, next to a
+    known origin: the plasmid may replicate somewhere this page cannot name."""
+    n, parts = len(rec.seq), top_parts(rec)
+    known = [f for f in parts if cards.get(slug_of(f), {}).get("feature_type") == "rep_origin"]
+    if not known:
+        return []
+    mask = coverage_mask([f for f in parts if slug_of(f)], n)
+    mine = []
+    for f in own:
+        if f.location is None or _covered(f, mask) > 0.3:
+            continue
+        name = f"{own_label(f)} {' '.join(map(str, f.qualifiers.get('product', [])))}"
+        if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
+                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[ABCE]?\b|replication (?:initiat|protein|associated)|plasmid replication", name) \
+                and not re.search(r"repressor|reporter|repeat|AAV|gemini", name, re.I):
+            mine.append(f)
+    if not mine:
+        return []
+    f = min(mine, key=lambda f: (f.type != "rep_origin", bounds(f, n)[0]))
+    s, e = bounds(f, n)
+    label = own_label(f)
+    return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 62,
+             "title": "Your file names a second replicon",
+             "text": f"{'It marks an origin' if label in ('rep_origin', 'origin', 'ori') else 'It calls it ' + chr(8220) + label + chr(8221)}, at {s:,}\u2013{e:,}. The catalog has no part for it, so the hosts listed here may be incomplete."}]
 
 
 def unread_markers(rec, cards: dict) -> list[dict]:
@@ -351,6 +397,12 @@ def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
     return out if sum(k for _, k in out) <= len(q) - len(here) + 40 else []      # what the copy has more of elsewhere
 
 
+def _same_end(f, rec, prot: str) -> bool:
+    """Whether a gene's last twenty residues are those of the catalog's protein."""
+    got = str(f.extract(rec.seq)[-3 * (_size(f) // 3):].translate()).rstrip("*")
+    return not prot or got[-20:] == prot.rstrip("*")[-20:]
+
+
 def _ends_text(gone) -> str:
     return " and ".join(f"its {w} {k} bases" for w, k in gone)
 
@@ -384,7 +436,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 continue
         if not tokens and start:
             seen[(slug, s, "start")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
-                                        "title": f"{_names(c, slug)} with another beginning", "text": start + " The rest is the same."}
+                                        "title": f"{_names(c, slug)} with another beginning", "text": start + (" The rest is the same." if _same_end(f, rec, both[1]) else "")}
             continue
         if not tokens and short:
             seen[(slug, s)] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 28,
@@ -427,7 +479,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if short:
             text += f" It also lacks {_ends_text(short)}."
         elif count and not residues and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
-            text += f" It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}."
+            text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
+                                        else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")
         if count and c.get("coding") and (told := _all_changes(f, rec, (seqs or {}).get(slug))):
             text, k = f"Your copy carries {_join(paper_numbers(told, c) or told)}.", len(told)
             # all of them side by side at one end: a gene that ends, or starts, in other sequence
@@ -630,7 +683,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     and name != f.type and name not in said:
                 said.append(name)
                 told = max(told, inside if _size(f) <= 1.3 * (b - a) else 0)
-        out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.8 * (b - a),
+        out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.95 * (b - a),
                     "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= 0.9 * (b - a), "orf": orf, "split": getattr(here, "split", ""), "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
                     "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
                     **({"repeat": unit[0], "times": unit[1]} if unit else {})})
@@ -3148,7 +3201,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
-        + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) \
+        + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     # genes of conjugation, left over in many vectors that never use them: no alarm
     for f in finds:

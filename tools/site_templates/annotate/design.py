@@ -579,6 +579,8 @@ def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
             return f"{common} promoter"
         for f in whole:
             a, b = bounds(f, n)
+            if cards.get(slug_of(f), {}).get("mcs") and ((s - b if minus else a - e) - 1) % n <= 120:
+                return f"{common} promoter"             # an empty vector
             if f.location.strand == p.location.strand and cards.get(slug_of(f), {}).get("coding") and not cards.get(slug_of(f), {}).get("marker") \
                     and ((s - b if minus else a - e) - 1) % n <= 280 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR", "prpR"):
                 return f"{common} promoter"
