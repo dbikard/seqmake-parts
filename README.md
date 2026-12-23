@@ -1,9 +1,14 @@
 # SeqMake Parts
 
 **What is on your plasmid?** [Paste a sequence](https://dbikard.github.io/seqmake-parts/annotate/)
-and get a map of its known parts, what is unusual about your copy, and where each
-part came from, with the papers. It runs in your browser and the sequence stays on
+and get a map of its known parts, including pieces your file may not name; what they
+do and where they came from, with the papers; and how your copy differs. It runs in your browser and the sequence stays on
 your computer, unless you click a BLAST link, which sends that stretch to NCBI.
+
+Most plasmids carry pieces that nobody in the lab can explain: where they came from,
+or whether they still do anything. This project is meant to help people learn something
+new about their plasmids, and to give AI agents annotations good enough to really help
+with plasmid design.
 
 Behind it is an open knowledge base of standard biological parts, each traced to the
 public record its sequence comes from. Browse it at
