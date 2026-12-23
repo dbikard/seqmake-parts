@@ -440,6 +440,16 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus transfer vector.")
     if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
+    else:                               # a T7 promoter that reads to a T7 terminator, over something and past no other promoter
+        for p in by(r"^(T7lac|PT7)$"):
+            for t in by(r"^T7_terminator"):
+                gap = fr.gap(fr.ends(p)[1], fr.ends(t)[0]) if p.location.strand == 1 else fr.gap(fr.ends(t)[1], fr.ends(p)[0])
+                if p.location.strand == t.location.strand and 150 <= gap <= 9000 and not any(
+                        cards.get(slug_of(g), {}).get("feature_type") in ("promoter", "rep_origin", "terminator") and g is not p and g is not t and _size(g) >= 19 and g.location.strand == p.location.strand
+                        and (fr.gap(fr.ends(p)[1], fr.ends(g)[0]) if p.location.strand == 1 else fr.gap(fr.ends(g)[1], fr.ends(p)[0])) < gap for g in whole):
+                    cassettes_t7 = "It has a T7 cassette: T7 RNA polymerase reads what lies between its promoter and the T7 terminator."
+                    if cassettes_t7 not in out:
+                        out.append(cassettes_t7)
     for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1"),
                               (r"^SB_left_ITR", r"^SB_right_ITR", "Sleeping Beauty")):
         if by(left) and by(right):
@@ -470,6 +480,8 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         if any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
                 and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
             cassettes.append(f"yeast ({name})")
+        if name := _expresses(rec, whole, cards, "plants", r"^(NOS|OCS|MAS|HSP18_2|rbcS-\w+|gene_7)_terminator|^CaMV_(poly|PA|35S_(term|poly))"):
+            cassettes.append(f"plants ({name})")
         if name := _expresses(rec, whole, cards, "insect"):
             cassettes.append(f"insect cells ({name})")
         if name := _expresses_in_coli(rec, whole, cards):

@@ -1964,3 +1964,12 @@ def test_a_phage_gene_with_a_stuffer_has_no_introns(page):
     r = _annotate(page, s)
     assert not any("intron" in json.dumps(f) for f in r["insights"]["findings"])
     assert not any("intron" in p["label"] for p in r["parts"])
+
+
+@engine
+def test_plant_and_t7_cassettes_are_named(page):
+    kind = lambda s: " ".join(_annotate(page, _part("pUC_ori") + _filler(300, 2311) + s + _filler(300, 2312))["insights"]["profile"]["kind"])
+    gene = "GCCACCATG" + _coded(_part("EGFP"))[3:]
+    assert "plants (maize Ubi-1 promoter)" in kind(_part("maize_Ubi-1_promoter") + gene + _part("NOS_terminator"))
+    assert "T7 cassette" in kind(_part("PT7") + _filler(40, 2313) + gene + _part("T7_terminator"))
+    assert "T7 cassette" not in kind(_part("PT7") + _filler(40, 2313) + gene)
