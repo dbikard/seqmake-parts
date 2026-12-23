@@ -288,6 +288,8 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             # without a start codon, and unlike the part from the second residue on: the beginning is not here
             lead = next((i for i in range(1, len(q)) if q[i] == got[i]), len(q))
             if lead >= 4 and len(q) >= 40 and q[0] == "M" and str(f.extract(rec.seq)[:3]).upper() != "ATG" and not span:
+                # one chance match in a foreign stretch is not the beginning
+                lead = next((i for i in range(lead, min(len(q) - 8, lead + 40)) if q[i] == got[i] and sum(x == y for x, y in zip(q[i:i + 8], got[i:i + 8])) >= 7), lead)
                 _drop_changes(rec, raw)
                 minus, (s, e) = f.location.strand == -1, bounds(f, n)
                 if s <= e:
@@ -447,7 +449,14 @@ def chance_histidines(rec, own: list, cards: dict) -> None:
         ends = any(x in stops for x in behind[:4])
         in_file = any(g.location is not None and _overlap(f, g) == _size(f) and (
             g.type in ("promoter", "regulatory", "intron", "terminator", "polyA_signal", "rep_origin") or re.search(r"promoter|intron|terminator", own_label(g), re.I)) for g in own)
-        around = text[far - 6:far] + text[far + size:far + size + 6]
+        x, y = far, far + size          # the whole run of histidines is the tag
+        while text[x - 3:x] in ("CAT", "CAC"):
+            x -= 3
+        while text[y:y + 3] in ("CAT", "CAC"):
+            y += 3
+        behind = [text[y + 3 * i:y + 3 + 3 * i] for i in range(20)]
+        ends = any(z in stops for z in behind[:4])
+        around = text[x - 6:x] + text[y:y + 6]
         repeat = sum(around[i:i + 3] in ("CAC", "ACC", "CCA", "CAT", "ATC", "TCA") for i in range(0, 12, 3)) >= 2
         named = any(re.search(r"his", own_label(g), re.I) and _overlap(f, g) >= 0.5 * _size(f) for g in own if g.location is not None)
         # inside a gene of the file, in another frame or on the other strand: LacA is not His-tagged

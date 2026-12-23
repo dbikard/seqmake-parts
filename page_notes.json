@@ -1,1123 +1,1260 @@
 {
-  "about": "What the annotation page says about a part on a plasmid beyond the part's own page. needs: what a replicon or gene asks of the strain or the incubator. forms: residue or base changes that are known; 'usual' ones are normal vector forms and are not raised. host_names: where a bacterial origin replicates, in words. sole_origin: only when no ordinary E. coli origin is on the plasmid. with_change: only when the label shows that change. Each entry names the source that was read.",
-  "needs": {
-    "R6Kgamma_ori": [
-      {
-        "title": "Grows only in pir+ strains",
-        "text": "The R6K origin depends on the pir gene, which most E. coli strains do not have. In an ordinary cloning strain the plasmid is lost.",
-        "source": "PMID 33623824",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/33623824/",
-        "quote": "The SEVA OriV #1 (R6K) depends on the pir gene, not present in most E. coli",
-        "sole_origin": true
-      }
+ "about": "What the annotation page says about a part on a plasmid beyond the part's own page. needs: what a replicon or gene asks of the strain or the incubator. forms: residue or base changes that are known; 'usual' ones are normal vector forms and are not raised. host_names: where a bacterial origin replicates, in words. sole_origin: only when no ordinary E. coli origin is on the plasmid. with_change: only when the label shows that change. Each entry names the source that was read.",
+ "needs": {
+  "R6Kgamma_ori": [
+   {
+    "title": "Grows only in pir+ strains",
+    "text": "The R6K origin depends on the pir gene, which most E. coli strains do not have. In an ordinary cloning strain the plasmid is lost.",
+    "source": "PMID 33623824",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33623824/",
+    "quote": "The SEVA OriV #1 (R6K) depends on the pir gene, not present in most E. coli",
+    "sole_origin": true
+   }
+  ],
+  "repA101ts": [
+   {
+    "title": "Grow it at 30 °C",
+    "text": "Its replication protein is temperature-sensitive: the plasmid is kept at 30 °C and lost at higher temperature.",
+    "source": "PMID 10607913",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10607913/",
+    "quote": "pTH18cs1, pTH19cs1, pTH18ks1 and pTH19ks1 are temperature-sensitive (ts) in DNA replication (ts-Rep) ... These plasmids are fairly stable when inherited at 30 degrees C"
+   }
+  ],
+  "rep_pSC101": [
+   {
+    "with_change": "[H257R]",
+    "title": "Probably temperature-sensitive: grow it at 30 °C",
+    "text": "pKD46 carries exactly this replication protein. Its replicon is temperature-sensitive, and the plasmid is removed by growth at 37 °C.",
+    "source": "PMID 37605748",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37605748/",
+    "quote": "The temperature-sensitive replicons present in pKD46 and pCP20 plasmids can be eliminated by incubating them at 37 °C."
+   }
+  ],
+  "pE194_RepF_pE194ts": [
+   {
+    "title": "Temperature-sensitive in Gram-positive bacteria",
+    "text": "The plasmid is kept at 30 °C and lost at about 42 °C.",
+    "source": "PMID 23378573",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23378573/",
+    "quote": "The pBT2 vector backbone, which carries a cat gene and the temperature sensitive pE194ts replicon, permits stable inheritance in staphylococci at 30 °C."
+   }
+  ],
+  "ccdB": [
+   {
+    "title": "Grow it in a ccdB-resistant strain",
+    "text": "CcdB poisons the gyrase of ordinary E. coli strains. A vector that carries it is grown in a strain with a resistant gyrase, such as gyrA462, until an insert has replaced it.",
+    "quote": "In Escherichia coli, the miniF plasmid CcdB protein is responsible for cell death when its action is not prevented by polypeptide CcdA. We report the isolation [...] of a bacterial mutant resistant to the cytotoxic activity of the CcdB protein [...] the mutation was called gyrA462",
+    "source": "PMID 1324324",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1324324/"
+   }
+  ],
+  "pSa_ori": [
+   {
+    "title": "In Agrobacterium it needs pSoup",
+    "text": "The pSa origin of pGreen vectors has no replication gene of its own. The plasmid is kept in Agrobacterium only in a strain that also carries pSoup.",
+    "source": "PMID 10890530",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10890530/",
+    "unless": [
+     "pVS1_oriV",
+     "RK2_oriV"
     ],
-    "repA101ts": [
-      {
-        "title": "Grow it at 30 °C",
-        "text": "Its replication protein is temperature-sensitive: the plasmid is kept at 30 °C and lost at higher temperature.",
-        "source": "PMID 10607913",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/10607913/",
-        "quote": "pTH18cs1, pTH19cs1, pTH18ks1 and pTH19ks1 are temperature-sensitive (ts) in DNA replication (ts-Rep) ... These plasmids are fairly stable when inherited at 30 degrees C"
-      }
+    "quote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen."
+   }
+  ],
+  "T7_terminator": [
+   {
+    "title": "Expression needs a strain with T7 RNA polymerase",
+    "text": "E. coli has no T7 promoters of its own, and its RNA polymerase does not read them. Strains with the polymerase gene in the chromosome, such as BL21(DE3), make the protein; ordinary cloning strains do not.",
+    "source": "PMID 3537305",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/3537305/",
+    "quote": "T7 RNA polymerase is highly selective for its own promoters, which do not occur naturally in Escherichia coli.",
+    "with": [
+     "T7lac",
+     "T7_g10_leader",
+     "T7_g10_leader_NcoI"
     ],
-    "rep_pSC101": [
-      {
-        "with_change": "[H257R]",
-        "title": "Probably temperature-sensitive: grow it at 30 °C",
-        "text": "pKD46 carries exactly this replication protein. Its replicon is temperature-sensitive, and the plasmid is removed by growth at 37 °C.",
-        "source": "PMID 37605748",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/37605748/",
-        "quote": "The temperature-sensitive replicons present in pKD46 and pCP20 plasmids can be eliminated by incubating them at 37 °C."
-      }
+    "unless": [
+     "T7_RNAP",
+     "Ptac",
+     "Ptrc"
     ],
-    "pE194_RepF_pE194ts": [
-      {
-        "title": "Temperature-sensitive in Gram-positive bacteria",
-        "text": "The plasmid is kept at 30 °C and lost at about 42 °C.",
-        "source": "PMID 23378573",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/23378573/",
-        "quote": "The pBT2 vector backbone, which carries a cat gene and the temperature sensitive pE194ts replicon, permits stable inheritance in staphylococci at 30 °C."
-      }
-    ],
-    "ccdB": [
-      {
-        "title": "Grow it in a ccdB-resistant strain",
-        "text": "CcdB poisons the gyrase of ordinary E. coli strains. A vector that carries it is grown in a strain with a resistant gyrase, such as gyrA462, until an insert has replaced it.",
-        "quote": "In Escherichia coli, the miniF plasmid CcdB protein is responsible for cell death when its action is not prevented by polypeptide CcdA. We report the isolation [...] of a bacterial mutant resistant to the cytotoxic activity of the CcdB protein [...] the mutation was called gyrA462",
-        "source": "PMID 1324324",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/1324324/"
-      }
-    ],
-    "pSa_ori": [
-      {
-        "title": "In Agrobacterium it needs pSoup",
-        "text": "The pSa origin of pGreen vectors has no replication gene of its own. The plasmid is kept in Agrobacterium only in a strain that also carries pSoup.",
-        "source": "PMID 10890530",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/10890530/",
-        "unless": [
-          "pVS1_oriV",
-          "RK2_oriV"
-        ],
-        "quote": "pGreen can replicate in Agrobacterium only if another plasmid, pSoup, is co-resident in the same strain. pSoup provides replication functions in trans for pGreen."
-      }
-    ],
-    "T7_terminator": [
-      {
-        "title": "Expression needs a strain with T7 RNA polymerase",
-        "text": "E. coli has no T7 promoters of its own, and its RNA polymerase does not read them. Strains with the polymerase gene in the chromosome, such as BL21(DE3), make the protein; ordinary cloning strains do not.",
-        "source": "PMID 3537305",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/3537305/",
-        "quote": "T7 RNA polymerase is highly selective for its own promoters, which do not occur naturally in Escherichia coli.",
-        "with": [
-          "T7lac",
-          "T7_g10_leader",
-          "T7_g10_leader_NcoI"
-        ],
-        "unless": [
-          "T7_RNAP",
-          "Ptac",
-          "Ptrc"
-        ],
-        "minor": true,
-        "and": [
-          "T7lac",
-          "PT7"
-        ]
-      }
-    ],
-    "IS1": [
-      {
-        "title": "A jumping element, IS1, is on this plasmid",
-        "text": "Insertion sequences can jump into a plasmid while it is grown in E. coli. If you did not expect this one, check what it interrupts.",
-        "source": "PMID 34875147",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/34875147/",
-        "quote": "plasmid integration of IS elements can propagate in conventional Escherichia coli hosts over a few tens of generations. Use of IS-free E. coli hosts prevented the emergence of IS insertions",
-        "told": true
-      }
-    ],
-    "IS10R": [
-      {
-        "title": "A jumping element, IS10, is on this plasmid",
-        "text": "Insertion sequences can jump into a plasmid while it is grown in E. coli. If you did not expect this one, check what it interrupts.",
-        "source": "PMID 34875147",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/34875147/",
-        "quote": "plasmid integration of IS elements can propagate in conventional Escherichia coli hosts over a few tens of generations. Use of IS-free E. coli hosts prevented the emergence of IS insertions",
-        "told": true
-      }
-    ],
-    "IS2": [
-      {
-        "title": "A jumping element, IS2, is on this plasmid",
-        "text": "Insertion sequences can jump into a plasmid while it is grown in E. coli. If you did not expect this one, check what it interrupts.",
-        "source": "PMID 34875147",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/34875147/",
-        "quote": "plasmid integration of IS elements can propagate in conventional Escherichia coli hosts over a few tens of generations. Use of IS-free E. coli hosts prevented the emergence of IS insertions",
-        "told": true
-      }
-    ],
-    "IS5": [
-      {
-        "title": "A jumping element, IS5, is on this plasmid",
-        "text": "Insertion sequences can jump into a plasmid while it is grown in E. coli. If you did not expect this one, check what it interrupts.",
-        "source": "PMID 34875147",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/34875147/",
-        "quote": "plasmid integration of IS elements can propagate in conventional Escherichia coli hosts over a few tens of generations. Use of IS-free E. coli hosts prevented the emergence of IS insertions",
-        "told": true
-      }
-    ],
-    "RK2_oriV": [
-      {
-        "title": "The RK2 origin needs TrfA from the strain",
-        "text": "TrfA, the replication protein of RK2, is not found on this plasmid. This origin works only in a strain that makes it. BAC vectors use that to go from one copy to many when TrfA is switched on.",
-        "source": "PMID 12213781",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/12213781/",
-        "told": true,
-        "minor": true,
-        "unless": [
-          "trfA"
-        ],
-        "quote": "To turn on DNA amplification, which is driven by the oriV origin of replication, we used copy-up mutations in the gene trfA whose expression was very tightly controlled by the araC-P(araBAD) promoter/regulator system."
-      }
-    ],
-    "oriP": [
-      {
-        "title": "In human cells it stays outside the chromosomes",
-        "text": "With oriP and EBNA1 of Epstein-Barr virus on one plasmid, the plasmid replicates by itself in human cells.",
-        "source": "PMID 2983224",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/2983224/",
-        "told": true,
-        "with": [
-          "EBNA1"
-        ],
-        "quote": "We show that circular DNAs containing oriP, the EBNA-1 gene and a selectable marker replicate autonomously in cells derived from at least four developmental lineages and from at least three species."
-      }
-    ],
-    "repA_pWV01ts": [
-      {
-        "title": "Temperature-sensitive in Gram-positive bacteria",
-        "text": "Its replication protein works below 30 °C and stops above 35 °C: kept warm, the plasmid is lost unless it has integrated into the chromosome.",
-        "source": "PMID 1324906",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/1324906/",
-        "quote": "The mutant pVE6002 is fully thermosensitive above 35 degrees C in both gram-negative and gram-positive bacteria."
-      }
+    "minor": true,
+    "and": [
+     "T7lac",
+     "PT7"
     ]
+   }
+  ],
+  "IS1": [
+   {
+    "title": "A jumping element, IS1, is on this plasmid",
+    "text": "Insertion sequences can jump into a plasmid while it is grown in E. coli. If you did not expect this one, check what it interrupts.",
+    "source": "PMID 34875147",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34875147/",
+    "quote": "plasmid integration of IS elements can propagate in conventional Escherichia coli hosts over a few tens of generations. Use of IS-free E. coli hosts prevented the emergence of IS insertions",
+    "told": true
+   }
+  ],
+  "IS10R": [
+   {
+    "title": "A jumping element, IS10, is on this plasmid",
+    "text": "Insertion sequences can jump into a plasmid while it is grown in E. coli. If you did not expect this one, check what it interrupts.",
+    "source": "PMID 34875147",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34875147/",
+    "quote": "plasmid integration of IS elements can propagate in conventional Escherichia coli hosts over a few tens of generations. Use of IS-free E. coli hosts prevented the emergence of IS insertions",
+    "told": true
+   }
+  ],
+  "IS2": [
+   {
+    "title": "A jumping element, IS2, is on this plasmid",
+    "text": "Insertion sequences can jump into a plasmid while it is grown in E. coli. If you did not expect this one, check what it interrupts.",
+    "source": "PMID 34875147",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34875147/",
+    "quote": "plasmid integration of IS elements can propagate in conventional Escherichia coli hosts over a few tens of generations. Use of IS-free E. coli hosts prevented the emergence of IS insertions",
+    "told": true
+   }
+  ],
+  "IS5": [
+   {
+    "title": "A jumping element, IS5, is on this plasmid",
+    "text": "Insertion sequences can jump into a plasmid while it is grown in E. coli. If you did not expect this one, check what it interrupts.",
+    "source": "PMID 34875147",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34875147/",
+    "quote": "plasmid integration of IS elements can propagate in conventional Escherichia coli hosts over a few tens of generations. Use of IS-free E. coli hosts prevented the emergence of IS insertions",
+    "told": true
+   }
+  ],
+  "RK2_oriV": [
+   {
+    "title": "The RK2 origin needs TrfA from the strain",
+    "text": "TrfA, the replication protein of RK2, is not found on this plasmid. This origin works only in a strain that makes it. BAC vectors use that to go from one copy to many when TrfA is switched on.",
+    "source": "PMID 12213781",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12213781/",
+    "told": true,
+    "minor": true,
+    "unless": [
+     "trfA"
+    ],
+    "quote": "To turn on DNA amplification, which is driven by the oriV origin of replication, we used copy-up mutations in the gene trfA whose expression was very tightly controlled by the araC-P(araBAD) promoter/regulator system."
+   }
+  ],
+  "oriP": [
+   {
+    "title": "In human cells it stays outside the chromosomes",
+    "text": "With oriP and EBNA1 of Epstein-Barr virus on one plasmid, the plasmid replicates by itself in human cells.",
+    "source": "PMID 2983224",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2983224/",
+    "told": true,
+    "with": [
+     "EBNA1"
+    ],
+    "quote": "We show that circular DNAs containing oriP, the EBNA-1 gene and a selectable marker replicate autonomously in cells derived from at least four developmental lineages and from at least three species."
+   }
+  ],
+  "repA_pWV01ts": [
+   {
+    "title": "Temperature-sensitive in Gram-positive bacteria",
+    "text": "Its replication protein works below 30 °C and stops above 35 °C: kept warm, the plasmid is lost unless it has integrated into the chromosome.",
+    "source": "PMID 1324906",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1324906/",
+    "quote": "The mutant pVE6002 is fully thermosensitive above 35 degrees C in both gram-negative and gram-positive bacteria."
+   }
+  ]
+ },
+ "forms": {
+  "cas9": {
+   "D10A": {
+    "text": "D10A leaves a nickase, which cuts only one strand.",
+    "usual": false
+   },
+   "H840A": {
+    "text": "H840A leaves a nickase, which cuts only one strand.",
+    "usual": false
+   }
   },
-  "forms": {
-    "cas9": {
-      "D10A": {
-        "text": "D10A leaves a nickase, which cuts only one strand.",
-        "usual": false
-      },
-      "H840A": {
-        "text": "H840A leaves a nickase, which cuts only one strand.",
-        "usual": false
-      }
-    },
-    "pE194_RepF": {
-      "frame": {
-        "text": "The first published sequence of pE194 has the same break, so it more likely is an old sequencing error than a mutation.",
-        "usual": true,
-        "source": "GenBank V01278",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/V01278"
-      }
-    },
-    "pC194_RepH": {
-      "frame": {
-        "text": "The first published sequence of pC194 has the same break, so it more likely is an old sequencing error than a mutation.",
-        "usual": true,
-        "source": "GenBank V01277",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/V01277"
-      }
-    },
-    "pE194_RepF_pE194ts": {
-      "frame": {
-        "text": "The first published sequence of pE194 has the same break, so it more likely is an old sequencing error than a mutation.",
-        "usual": true,
-        "source": "GenBank V01278",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/V01278"
-      }
-    },
-    "TetA": {
-      "I350T": {
-        "text": "The pBR322 record has threonine here too.",
-        "usual": true,
-        "source": "GenBank J01749",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/J01749"
-      }
-    },
-    "bla": {
-      "V82I": {
-        "text": "TEM-116, the form that pUC plasmids carry, has this change too.",
-        "usual": true,
-        "source": "NCBI QGF22319.1",
-        "url": "https://www.ncbi.nlm.nih.gov/protein/QGF22319.1"
-      }
-    },
-    "rep_pSC101": {
-      "H257R": {
-        "text": "The natural plasmid pSC101 has the same residue here.",
-        "usual": true,
-        "source": "GenBank X01654",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/X01654"
-      },
-      "Y289H": {
-        "text": "The natural plasmid pSC101 has the same residue here.",
-        "usual": true,
-        "source": "GenBank X01654",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/X01654"
-      }
-    },
-    "kanR_Tn903": {
-      "start:MGKEKTHVSRPRLNS": {
-        "text": "This is the form of the kanMX cassette, which starts MGKEKTHVSRPRLNS.",
-        "usual": true,
-        "source": "GenBank U93713",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/U93713"
-      }
-    },
-    "kanR_Tn903_269aa": {
-      "start:MGKEKTHVSRPRLNS": {
-        "text": "This is the form of the kanMX cassette, which starts MGKEKTHVSRPRLNS.",
-        "usual": true,
-        "source": "GenBank U93713",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/U93713"
-      }
-    },
-    "kanR_Tn5": {
-      "E182D": {
-        "text": "This is a known weaker form of the gene: the enzyme is less active, and plants and bacteria that carry it are less resistant.",
-        "usual": false,
-        "source": "PMID 2159150",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/2159150/"
-      }
-    },
-    "P19_TBSV": {
-      "Q165E": {
-        "text": "The reference protein (strain Cherry) has Glu there too: this is a natural form.",
-        "usual": true,
-        "source": "UniProt P11690",
-        "url": "https://www.uniprot.org/uniprotkb/P11690"
-      }
-    },
-    "MS2_coat_protein": {
-      "N56K": {
-        "text": "N55K makes the protein bind the MS2 hairpin more tightly.",
-        "usual": true,
-        "source": "PMC7404196",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7404196/"
-      }
-    },
-    "IgG1_Fc_human": {
-      "E136D": {
-        "text": "E136D and M138L together are the other common human form of IgG1, no mutation.",
-        "usual": true,
-        "source": "UniProt P01857",
-        "url": "https://www.uniprot.org/uniprotkb/P01857"
-      },
-      "M138L": {
-        "text": "E136D and M138L together are the other common human form of IgG1, no mutation.",
-        "usual": true,
-        "source": "UniProt P01857",
-        "url": "https://www.uniprot.org/uniprotkb/P01857"
-      },
-      "K106W": {
-        "text": "In IgG1, changes at K326 and E333 raised binding of the complement protein C1q, and K326W weakened killing by immune cells (ADCC).",
-        "source": "PMID 11160318",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/11160318/"
-      },
-      "E113S": {
-        "text": "E333S and K326W let an IgG2 antibody recruit complement.",
-        "source": "PMID 11160318",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/11160318/"
-      }
-    },
-    "lacZalpha_pGEX": {
-      "S150T": {
-        "text": "The GenBank records of pGEX-2T, pGEX-4T and pGEX-6P read Thr here, in the codon that starts the record.",
-        "usual": true,
-        "source": "GenBank U13853",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/U13853"
-      }
-    },
-    "lacI": {
-      "L286S": {
-        "text": "The first lacI sequence deposited, J01636, reads the same.",
-        "usual": true,
-        "source": "GenBank J01636",
-        "url": "https://www.ncbi.nlm.nih.gov/nuccore/J01636"
-      }
-    }
+  "pE194_RepF": {
+   "frame": {
+    "text": "The first published sequence of pE194 has the same break, so it more likely is an old sequencing error than a mutation.",
+    "usual": true,
+    "source": "GenBank V01278",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/V01278"
+   }
   },
-  "host_names": {
-    "pE194_RepF": "Staphylococcus aureus and other Gram-positive bacteria",
-    "pE194_RepF_pE194ts": "Staphylococcus aureus and other Gram-positive bacteria",
-    "pC194_RepH": "Staphylococcus aureus and other Gram-positive bacteria",
-    "pUB110_RepU": "Staphylococcus aureus and other Gram-positive bacteria",
-    "repL": "Bacillus subtilis and Staphylococcus aureus",
-    "repH": "Clostridium",
-    "pVS1_RepA": "Agrobacterium and Pseudomonas",
-    "pAL5000_oriM": "mycobacteria",
-    "pT181_dso": "Staphylococcus aureus",
-    "pE194_dso": "Staphylococcus aureus and other Gram-positive bacteria",
-    "pIJ101_ori": "Streptomyces",
-    "pRO1600_oriV": "Pseudomonas",
-    "pCD6_replicon": "Clostridioides difficile",
-    "pVS1_oriV": "Agrobacterium and Pseudomonas",
-    "AMA1": "Aspergillus and Penicillium",
-    "pWH1266_ori": "Acinetobacter"
+  "pC194_RepH": {
+   "frame": {
+    "text": "The first published sequence of pC194 has the same break, so it more likely is an old sequencing error than a mutation.",
+    "usual": true,
+    "source": "GenBank V01277",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/V01277"
+   }
   },
-  "numbering": {
-    "EGFP": {
-      "offsets": [
-        [
-          3,
-          239,
-          1
-        ]
-      ],
-      "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. F64L, S65T: residues 65, 66 (PMC3962181). GenBank KF718995 names A206K; residue 207 is Ala here."
-    },
-    "mEGFP": {
-      "offsets": [
-        [
-          3,
-          239,
-          1
-        ]
-      ],
-      "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. A206K (PMID 22869113; FPbase mEGFP) is residue 207."
-    },
-    "CFP": {
-      "offsets": [
-        [
-          3,
-          239,
-          1
-        ]
-      ],
-      "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. Y66W and N146I (PMID 22869113) are residues 67 and 147."
-    },
-    "YFP": {
-      "offsets": [
-        [
-          3,
-          239,
-          1
-        ]
-      ],
-      "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. S65G, V68L, S72A, T203Y (FPbase EYFP, relative to avGFP) are residues 66, 69, 73, 204."
-    },
-    "SYFP2": {
-      "offsets": [
-        [
-          3,
-          239,
-          1
-        ]
-      ],
-      "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. L68V relative to mVenus (FPbase SYFP2, avGFP numbers) is residue 69; F46L, F64L, M153T, V163A, S175G of Venus (PMC3092831) are 47, 65, 154, 164, 176."
-    },
-    "mTurquoise2": {
-      "offsets": [
-        [
-          3,
-          239,
-          1
-        ]
-      ],
-      "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. I146F (PMC3316892) is residue 147."
-    },
-    "AcGFP1": {
-      "offsets": [
-        [
-          3,
-          239,
-          1
-        ]
-      ],
-      "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. E222G (PMC2910338) is residue 223."
-    },
-    "mCherry": {
-      "offsets": [
-        [
-          11,
-          230,
-          5
-        ]
-      ],
-      "source": "Counted as in DsRed (UniProt Q9U6Y8). The changes K92N/K138C/K139R/S147T/N196D/T202L made in mCherry (PMC5328254) start from residues 97/143/144/152/201/207, which read K/K/K/S/N/T; the same paper's A6T and A217S start from residues 11 and 222."
-    },
-    "mCherry2": {
-      "offsets": [
-        [
-          11,
-          230,
-          5
-        ]
-      ],
-      "source": "Counted as in DsRed (UniProt Q9U6Y8). K92N/K138C/K139R/S147T/N196D/T202L (PMC5328254) are residues 97/143/144/152/201/207; A6T and A217S made in it start from residues 11 and 222."
-    },
-    "tdTomato": {
-      "offsets": [
-        [
-          8,
-          226,
-          1
-        ],
-        [
-          250,
-          468,
-          243
-        ]
-      ],
-      "source": "Counted as in DsRed (UniProt Q9U6Y8). V22M, Q66M, V104L, F124M of dTomato (FPbase, DsRed numbers) are residues 23, 67, 105, 125 and again 265, 309, 347, 367."
-    },
-    "mTagBFP2": {
-      "offsets": [
-        [
-          7,
-          237,
-          4
-        ]
-      ],
-      "source": "Counted as in TagBFP. I174A (PMC3234270; FPbase mTagBFP2) is residue 178; Leu63, Tyr64, Phe143 and Glu215 of the same paper are residues 67, 68, 147, 219. The paper's Phe144 and Asn159 do not fit this count (Phe and Asn are residues 147 and 162)."
-    },
-    "KRas_tail": {
-      "offsets": [
-        [
-          1,
-          9999,
-          -174
-        ]
-      ],
-      "source": "KRas4B, NCBI NP_004976.2, residues 175-188. C185S and S181 (PMC7017085) are residues 11 (Cys) and 7 (Ser)."
-    },
-    "bla": {
-      "offsets": [
-        [
-          1,
-          236,
-          -2
-        ],
-        [
-          237,
-          249,
-          -3
-        ],
-        [
-          250,
-          286,
-          -4
-        ]
-      ],
-      "source": "Ambler et al. 1991 (PMID 2039479) for the scheme; PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. E104K, M182T, G238S, E240K named there start from residues 102, 180, 236, 237."
-    },
-    "blaTEM-116": {
-      "offsets": [
-        [
-          1,
-          236,
-          -2
-        ],
-        [
-          237,
-          249,
-          -3
-        ],
-        [
-          250,
-          286,
-          -4
-        ]
-      ],
-      "source": "Ambler et al. 1991 (PMID 2039479) for the scheme; PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. V84I and A184V of TEM-116 (PMC8399295) are residues 82 and 182."
-    },
-    "FokI_cleavage_domain": {
-      "offsets": [
-        [
-          1,
-          196,
-          -383
-        ]
-      ],
-      "source": "Counted as in whole FokI (UniProt P14870), whose residues 384-579 this domain is. Q486E and I499L (PMC3360007) are residues 103 and 116."
-    },
-    "MS2_coat_protein": {
-      "offsets": [
-        [
-          2,
-          130,
-          1
-        ]
-      ],
-      "source": "Counted without the first methionine, which is removed (UniProt P03612). N55K (PMC7404196) is residue 56, Asn here."
-    },
-    "blaTEM-181": {
-      "offsets": [
-        [
-          1,
-          236,
-          -2
-        ],
-        [
-          237,
-          249,
-          -3
-        ],
-        [
-          250,
-          286,
-          -4
-        ]
-      ],
-      "source": "Ambler et al. 1991 (PMID 2039479) for the scheme; PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. V84I and A184V of TEM-116 (PMC8399295) are residues 82 and 182."
-    },
-    "IgG1_Fc_human": {
-      "offsets": [
-        [
-          1,
-          227,
-          -220
-        ]
-      ],
-      "source": "EU numbering, as antibody papers count: K326 and E333 (PMID 11160318) are residues 106 and 113 here."
-    },
-    "FKBP12": {
-      "offsets": [
-        [
-          2,
-          108,
-          1
-        ]
-      ],
-      "source": "Counted from the Gly after Met1, as in the mature protein (UniProt P62942). The F36V of the dTAG system (PMID 29581585) is residue 37 with the Met counted."
-    }
+  "pE194_RepF_pE194ts": {
+   "frame": {
+    "text": "The first published sequence of pE194 has the same break, so it more likely is an old sequencing error than a mutation.",
+    "usual": true,
+    "source": "GenBank V01278",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/V01278"
+   }
   },
-  "auxotrophs": {
-    "URA3": "uracil",
-    "CaURA3": "uracil",
-    "ura4": "uracil",
-    "HIS3": "histidine",
-    "ADE2": "adenine",
-    "LEU2": "leucine",
-    "MET17": "methionine",
-    "LYS2": "lysine",
-    "TRP1": "tryptophan",
-    "S._pombe_his5": "histidine",
-    "KlURA3": "uracil",
-    "PpHIS4": "histidine"
+  "TetA": {
+   "I350T": {
+    "text": "The pBR322 record has threonine here too.",
+    "usual": true,
+    "source": "GenBank J01749",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/J01749"
+   }
   },
-  "named": {
-    "dCas9 (D10A, N863A)": {
-      "part": "nCas9_D10A",
-      "changes": [
-        "N863A"
-      ],
-      "source": "Addgene 61425",
-      "url": "https://www.addgene.org/61425/"
-    },
-    "FokI cleavage domain (EL)": {
-      "part": "FokI_cleavage_domain",
-      "changes": [
-        "Q103E",
-        "I116L"
-      ],
-      "source": "PMID 22655075",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/22655075/"
-    },
-    "FokI cleavage domain (ELD)": {
-      "part": "FokI_cleavage_domain",
-      "changes": [
-        "Q103E",
-        "N113D",
-        "I116L"
-      ],
-      "source": "PMID 22655075",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/22655075/"
-    },
-    "FokI cleavage domain (KK)": {
-      "part": "FokI_cleavage_domain",
-      "changes": [
-        "E107K",
-        "I155K"
-      ],
-      "source": "PMID 22655075",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/22655075/"
-    },
-    "FokI cleavage domain (KKR)": {
-      "part": "FokI_cleavage_domain",
-      "changes": [
-        "E107K",
-        "H154R",
-        "I155K"
-      ],
-      "source": "PMID 22655075",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/22655075/"
-    },
-    "TagRFP-T": {
-      "part": "TagRFP",
-      "changes": [
-        "S162T"
-      ],
-      "source": "PMID 18454154",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/18454154/"
-    },
-    "SpG": {
-      "name": "SpG",
-      "part": "cas9",
-      "changes": [
-        "D1135L",
-        "S1136W",
-        "G1218K",
-        "E1219Q",
-        "R1335Q",
-        "T1337R"
-      ],
-      "what": "Recognizes NGN PAMs.",
-      "quote": "One variant bearing D1135L/S1136W/G1218K/E1219Q/R1335Q/T1337R substitutions, henceforth named SpG",
-      "what_quote": "We developed a variant named SpG capable of targeting an expanded set of NGN PAMs",
-      "source": "PMID 32217751",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32217751/"
-    },
-    "SpRY": {
-      "name": "SpRY",
-      "part": "cas9",
-      "changes": [
-        "A61R",
-        "L1111R",
-        "D1135L",
-        "S1136W",
-        "G1218K",
-        "E1219Q",
-        "N1317R",
-        "A1322R",
-        "R1333P",
-        "R1335Q",
-        "T1337R"
-      ],
-      "what": "Recognizes almost any PAM, better at NRN than at NYN.",
-      "quote": "One variant bearing D1135L/S1136W/G1218K/E1219Q/R1335Q/T1337R substitutions, henceforth named SpG ... the SpG(L1111R/A1322R) derivative containing A61R, N1317R, and R1333P substitutions (henceforth referred to as SpRY",
-      "what_quote": "SpRY nuclease and base-editor variants can target almost all PAMs, exhibiting robust activities on a wide range of sites with NRN PAMs in human cells and lower but substantial activity on those with NYN PAMs.",
-      "source": "PMID 32217751",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32217751/"
-    },
-    "SpCas9-NG": {
-      "name": "SpCas9-NG",
-      "part": "cas9",
-      "changes": [
-        "L1111R",
-        "D1135V",
-        "G1218R",
-        "E1219F",
-        "A1322R",
-        "R1335V",
-        "T1337R"
-      ],
-      "what": "Recognizes a relaxed NG PAM, with reduced activity on NGC.",
-      "quote": "We designated the R1335V/L1111R/D1135V/G1218R/E1219F/A1322R/T1337R variant as VRVRFRR. ... we concluded that VRVRFRR recognizes a relaxed PAM, and we refer to this variant as SpCas9-NG",
-      "what_quote": "we refer to this variant as SpCas9-NG, as it has increased activity on NGH (H = A, T, or C) PAMs, albeit with reduced relative activity on NGC",
-      "source": "PMID 30166441",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/30166441/"
-    },
-    "SpCas9-VQR": {
-      "name": "SpCas9-VQR",
-      "part": "cas9",
-      "changes": [
-        "D1135V",
-        "R1335Q",
-        "T1337R"
-      ],
-      "what": "Recognizes NGAN and NGCG PAMs.",
-      "quote": "D1135V/R1335Q/T1337R and D1135E/R1335Q/T1337R (hereafter referred to as the VQR and EQR variants, respectively)",
-      "what_quote": "The VQR variant strongly depleted sites bearing NGAN and NGCG PAMs",
-      "source": "PMID 26098369",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26098369/"
-    },
-    "SpCas9-EQR": {
-      "name": "SpCas9-EQR",
-      "part": "cas9",
-      "changes": [
-        "D1135E",
-        "R1335Q",
-        "T1337R"
-      ],
-      "what": "Prefers NGAG PAMs.",
-      "quote": "D1135V/R1335Q/T1337R and D1135E/R1335Q/T1337R (hereafter referred to as the VQR and EQR variants, respectively)",
-      "what_quote": "the EQR variant preferred NGAG to the other NGAN and NGNG PAMs in human cells",
-      "source": "PMID 26098369",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26098369/"
-    },
-    "SpCas9-VRER": {
-      "name": "SpCas9-VRER",
-      "part": "cas9",
-      "changes": [
-        "D1135V",
-        "G1218R",
-        "R1335E",
-        "T1337R"
-      ],
-      "what": "Highly specific for NGCG PAMs.",
-      "quote": "the quadruple mutant VRER variant (D1135V/G1218R/R1335E/T1337R)",
-      "what_quote": "Analysis of the VRER variant using the site-depletion assay revealed it to be highly specific for NGCG PAMs",
-      "source": "PMID 26098369",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26098369/"
-    },
-    "SpCas9-VRQR": {
-      "name": "SpCas9-VRQR",
-      "part": "cas9",
-      "changes": [
-        "D1135V",
-        "G1218R",
-        "R1335Q",
-        "T1337R"
-      ],
-      "what": "Improved form of the VQR variant, for NGAN PAMs.",
-      "quote": "SpCas9-VQR (harboring D1135V/R1335Q/T1337R substitutions) and the derivative SpCas9-VRQR variant (that additionally encodes G1218R)",
-      "what_quote": "the SpCas9-VQR variant (ref. 15) and an improved SpCas9-VRQR variant using 8 sgRNAs, quantified by T7E1 assay. Both variants are engineered to recognize an NGAN PAM.",
-      "source": "PMID 32217751",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32217751/"
-    },
-    "SpCas9 D1135E": {
-      "name": "SpCas9 D1135E",
-      "part": "cas9",
-      "changes": [
-        "D1135E"
-      ],
-      "what": "Discriminates better against NAG and NGA PAMs than wild-type SpCas9.",
-      "quote": "Using the site-depletion assay to assess the D1135E variant",
-      "what_quote": "NAG and NGA PAM sites were less efficiently cleaved by D1135E compared to wild-type SpCas9",
-      "source": "PMID 26098369",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26098369/"
-    },
-    "xCas9 3.7": {
-      "name": "xCas9 3.7",
-      "part": "cas9",
-      "changes": [
-        "A262T",
-        "R324L",
-        "S409I",
-        "E480K",
-        "E543D",
-        "M694I",
-        "E1219V"
-      ],
-      "what": "Evolved to accept a broad range of PAMs, including NG, GAA and GAT.",
-      "quote": "xCas9 (3.7) A262T, R324L, S409I, E480K, E543D, M694I, E1219V",
-      "what_quote": "evolve an expanded PAM SpCas9 variant (xCas9) that can recognize a broad range of PAM sequences including NG, GAA, and GAT",
-      "source": "PMID 38353732",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38353732/"
-    },
-    "SpCas9-HF1": {
-      "name": "SpCas9-HF1",
-      "part": "cas9",
-      "changes": [
-        "N497A",
-        "R661A",
-        "Q695A",
-        "Q926A"
-      ],
-      "what": "High-fidelity form with fewer off-target cuts; most guides keep activity close to wild type.",
-      "quote": "the quadruple substitution variant (N497A/R661A/Q695A/Q926A) both showed ... we chose the quadruple substitution variant (hereafter referred to as SpCas9-HF1 for High-Fidelity variant #1)",
-      "what_quote": "SpCas9-HF1 retains on-target activities comparable to wild-type SpCas9 with >85% of single-guide RNAs (sgRNAs) tested in human cells. Strikingly, with sgRNAs targeted to standard non-repetitive sequences, SpCas9-HF1 rendered all or nearly all off-target events undetectable by genome-wide break capture and targeted sequencing methods.",
-      "source": "PMID 26735016",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26735016/"
-    },
-    "eSpCas9(1.0)": {
-      "name": "eSpCas9(1.0)",
-      "part": "cas9",
-      "changes": [
-        "K810A",
-        "K1003A",
-        "R1060A"
-      ],
-      "what": "High-fidelity form with fewer off-target cuts.",
-      "quote": "SpCas9 (K810A/K1003A/R1060A) [also referred to as eSpCas9(1.0)]",
-      "what_quote": "eSpCas9(1.0) and eSpCas9(1.1) with 20 nt RNA guides significantly reduced or eliminated cleavage at 22 out of 24 off-target sites",
-      "source": "PMID 26628643",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26628643/"
-    },
-    "eSpCas9(1.1)": {
-      "name": "eSpCas9(1.1)",
-      "part": "cas9",
-      "changes": [
-        "K848A",
-        "K1003A",
-        "R1060A"
-      ],
-      "what": "High-fidelity form with fewer off-target cuts.",
-      "quote": "SpCas9 (K848A/K1003A/R1060A) [also referred to as eSpCas9(1.1)]",
-      "what_quote": "eSpCas9(1.0) and eSpCas9(1.1) with 20 nt RNA guides significantly reduced or eliminated cleavage at 22 out of 24 off-target sites",
-      "source": "PMID 26628643",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26628643/"
-    },
-    "HypaCas9": {
-      "name": "HypaCas9",
-      "part": "cas9",
-      "changes": [
-        "N692A",
-        "M694A",
-        "Q695A",
-        "H698A"
-      ],
-      "what": "High-fidelity form that keeps on-target activity in human cells.",
-      "quote": "Cluster 1 (N692A/M694A/Q695A/H698A, hereafter referred to as HypaCas9)",
-      "what_quote": "we designed a new hyper-accurate Cas9 variant (HypaCas9) that demonstrates high genome-wide specificity without compromising on-target activity in human cells",
-      "source": "PMID 28931002",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28931002/"
-    },
-    "evoCas9": {
-      "name": "evoCas9",
-      "part": "cas9",
-      "changes": [
-        "M495V",
-        "Y515N",
-        "K526E",
-        "R661Q"
-      ],
-      "what": "High-fidelity form with near wild-type activity on target.",
-      "quote": "evoCas9 (M495V Y515N K526E R661Q)",
-      "what_quote": "evoCas9, a variant that has fidelity exceeding both wild-type (79-fold improvement) and rationally designed Cas9 variants3,4 (4-fold average improvement), while maintaining near wild-type on-target editing efficiency",
-      "source": "PMID 38255897",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38255897/"
-    },
-    "HiFi Cas9": {
-      "name": "HiFi Cas9",
-      "part": "cas9",
-      "changes": [
-        "R691A"
-      ],
-      "what": "High-fidelity form selected for delivery as a ribonucleoprotein.",
-      "quote": "Introduction of a single point mutation, R691A (HiFi Cas9), retained high on-target activity while reducing off-target editing.",
-      "what_quote": "that reduces global OTEs while maintaining high on-target activity when used as an RNP complex",
-      "source": "PMID 30082871",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/30082871/"
-    },
-    "Sniper-Cas9": {
-      "name": "Sniper-Cas9",
-      "part": "cas9",
-      "changes": [
-        "F539S",
-        "M763I",
-        "K890N"
-      ],
-      "what": "High-fidelity form that keeps on-target activity in human cells.",
-      "quote": "Sniper-Cas9 (F539S M763I K890N)",
-      "what_quote": "shows high specificities without killing on-target activities in human cells",
-      "source": "PMID 38255897",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/38255897/"
-    },
-    "SpCas9-NRRH": {
-      "name": "SpCas9-NRRH",
-      "part": "cas9",
-      "changes": [
-        "I322V",
-        "S409I",
-        "E427G",
-        "R654L",
-        "R753G",
-        "R1114G",
-        "D1135N",
-        "V1139A",
-        "D1180G",
-        "E1219V",
-        "Q1221H",
-        "A1320V",
-        "R1333K"
-      ],
-      "what": "Recognizes NRRH PAMs (R is A or G, H is A, C or T).",
-      "quote": "TAA.P4s-4 (R1114G, D1135N, V1139A, D1180G, E1219V, Q1221H, A1320V, R1333K) ... We transplanted the evolved PIDs onto a fixed N-terminal sequence that included the ω–dSpCas9N mutations (A10T, I322V, S409I, E427G) and R654L and R753G ... Therefore, we added these six N-terminal mutations to the PID mutations from TAA.P4s-4, TAT.P5–1, and TAC.P9s-3, resulting in final variants SpCas9-NRRH, SpCas9-NRTH, and SpCas9-NRCH, respectively",
-      "what_quote": "three new SpCas9 variants capable of recognizing NRRH, NRTH, and NRCH PAMs, respectively, where R = A or G, and H = A, C, or T",
-      "source": "PMID 32042170",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32042170/"
-    },
-    "SpCas9-NRTH": {
-      "name": "SpCas9-NRTH",
-      "part": "cas9",
-      "changes": [
-        "I322V",
-        "S409I",
-        "E427G",
-        "R654L",
-        "R753G",
-        "R1114G",
-        "D1135N",
-        "D1180G",
-        "G1218S",
-        "E1219V",
-        "Q1221H",
-        "P1249S",
-        "E1253K",
-        "P1321S",
-        "D1332G",
-        "R1335L"
-      ],
-      "what": "Recognizes NRTH PAMs (R is A or G, H is A, C or T).",
-      "quote": "TAT.P5–1 (R1114G, D1135N, D1180G, G1218S, E1219V, Q1221H, P1249S, E1253K, P1321S, D1332G, R1335L) ... We transplanted the evolved PIDs onto a fixed N-terminal sequence that included the ω–dSpCas9N mutations (A10T, I322V, S409I, E427G) and R654L and R753G ... Therefore, we added these six N-terminal mutations to the PID mutations from TAA.P4s-4, TAT.P5–1, and TAC.P9s-3, resulting in final variants SpCas9-NRRH, SpCas9-NRTH, and SpCas9-NRCH, respectively",
-      "what_quote": "three new SpCas9 variants capable of recognizing NRRH, NRTH, and NRCH PAMs, respectively, where R = A or G, and H = A, C, or T",
-      "source": "PMID 32042170",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32042170/"
-    },
-    "SpCas9-NRCH": {
-      "name": "SpCas9-NRCH",
-      "part": "cas9",
-      "changes": [
-        "I322V",
-        "S409I",
-        "E427G",
-        "R654L",
-        "R753G",
-        "R1114G",
-        "D1135N",
-        "E1219V",
-        "D1332N",
-        "R1335Q",
-        "T1337N",
-        "S1338T",
-        "H1349R"
-      ],
-      "what": "Recognizes NRCH PAMs (R is A or G, H is A, C or T).",
-      "quote": "TAC.P9s-3 (R1114G, D1135N, E1219V, D1332N, R1335Q, T1337N, S1338T, and H1349R) ... We transplanted the evolved PIDs onto a fixed N-terminal sequence that included the ω–dSpCas9N mutations (A10T, I322V, S409I, E427G) and R654L and R753G ... Therefore, we added these six N-terminal mutations to the PID mutations from TAA.P4s-4, TAT.P5–1, and TAC.P9s-3, resulting in final variants SpCas9-NRRH, SpCas9-NRTH, and SpCas9-NRCH, respectively",
-      "what_quote": "three new SpCas9 variants capable of recognizing NRRH, NRTH, and NRCH PAMs, respectively, where R = A or G, and H = A, C, or T",
-      "source": "PMID 32042170",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/32042170/"
-    },
-    "SaCas9-KKH": {
-      "name": "SaCas9-KKH",
-      "part": "SaCas9",
-      "changes": [
-        "E782K",
-        "N968K",
-        "R1015H"
-      ],
-      "what": "Recognizes NNNRRT PAMs.",
-      "quote": "We chose the E782K/N968K/R1015H (hereafter referred to as the KKH variant)",
-      "what_quote": "KKH SaCas9, shows robust genome editing activities at endogenous human target sites with NNNRRT PAMs",
-      "source": "PMID 26524662",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26524662/"
-    },
-    "enAsCas12a": {
-      "name": "enAsCas12a",
-      "part": "AsCas12a",
-      "changes": [
-        "E174R",
-        "S542R",
-        "K548R"
-      ],
-      "what": "More active than wild-type AsCas12a and accepts more PAMs.",
-      "quote": "the E174R/S542R/K548R variant, henceforth referred to as enhanced AsCas12a (enAsCas12a)",
-      "what_quote": "the E174R/S542R/K548R variant, henceforth referred to as enhanced AsCas12a (enAsCas12a), expands targeting by approximately seven-fold",
-      "source": "PMID 30742127",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/30742127/"
-    },
-    "enAsCas12a-HF1": {
-      "name": "enAsCas12a-HF1",
-      "part": "AsCas12a",
-      "changes": [
-        "E174R",
-        "N282A",
-        "S542R",
-        "K548R"
-      ],
-      "what": "High-fidelity version of enAsCas12a, with fewer off-target cuts.",
-      "quote": "the E174R/S542R/K548R variant, henceforth referred to as enhanced AsCas12a (enAsCas12a) ... the N282A substitution can be combined with enAsCas12a to generate an enhanced high-fidelity AsCas12a variant, which we refer to as enAsCas12a-HF1",
-      "what_quote": "we engineered a high-fidelity version of enAsCas12a (enAsCas12a-HF1) to reduce off-target effects",
-      "source": "PMID 30742127",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/30742127/"
-    },
-    "AsCas12a Ultra": {
-      "name": "AsCas12a Ultra",
-      "part": "AsCas12a",
-      "changes": [
-        "M537R",
-        "F870L"
-      ],
-      "what": "More active form of AsCas12a that keeps its specificity.",
-      "quote": "M537R/F870L (AsCas12a Ultra)",
-      "what_quote": "Two-point mutations, M537R and F870L, markedly increased efficacy without compromising the high intrinsic specificity of AsCas12a.",
-      "source": "PMID 34162850",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/34162850/"
-    },
-    "SpCas9-NGv1": {
-      "name": "SpCas9-NGv1",
-      "part": "cas9",
-      "changes": [
-        "L1111R",
-        "D1135V",
-        "G1218R",
-        "E1219F",
-        "A1322R",
-        "R1335A",
-        "T1337R"
-      ],
-      "what": "Takes targets with an NG PAM.",
-      "quote": "SpCas9‐NGv1 (reported as ARVRFRR; Nishimasu et al., 2018), which includes a 7‐aa mutation (R1335A/L1111R/D1135V/G1218R/E1219F/A1322R/T1337R) in the PAM‐interacting domain",
-      "what_quote": "ABE7.10‐nSpCas9‐NGv1 can induce A‐to‐G substitution at target sequences with 5′‐NG‐3′ as PAM.",
-      "source": "PMID 30959555",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/30959555/"
-    },
-    "RLuc8": {
-      "name": "RLuc8",
-      "part": "Rluc",
-      "changes": [
-        "A55T",
-        "C124A",
-        "S130A",
-        "K136R",
-        "A143M",
-        "M185V",
-        "M253L",
-        "S287L"
-      ],
-      "what": "Renilla luciferase with increased stability and quantum yield.",
-      "quote": "RLuc8, a mutated wild type RLuc (A55T, C124A, S130A, K136R, A143M, M185V, M253L, S287L)",
-      "what_quote": "with increased stability and quantum yield was used",
-      "source": "PMID 28098756",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28098756/"
-    },
-    "RLuc8 / hRluc": {
-      "name": "RLuc8",
-      "part": "hRluc",
-      "changes": [
-        "A55T",
-        "C124A",
-        "S130A",
-        "K136R",
-        "A143M",
-        "M185V",
-        "M253L",
-        "S287L"
-      ],
-      "what": "Renilla luciferase with increased stability and quantum yield.",
-      "quote": "RLuc8, a mutated wild type RLuc (A55T, C124A, S130A, K136R, A143M, M185V, M253L, S287L)",
-      "what_quote": "with increased stability and quantum yield was used",
-      "source": "PMID 28098756",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28098756/"
-    },
-    "CLIPf": {
-      "name": "CLIPf",
-      "part": "SNAPf",
-      "changes": [
-        "M60I",
-        "Y114E",
-        "A121V",
-        "K131N",
-        "S135D",
-        "L153S",
-        "G157P",
-        "E159L"
-      ],
-      "what": "Self-labelling tag for benzylcytosine compounds, faster than CLIP-tag.",
-      "quote": "CLIP-tag, the eight-point mutant of AGT (Met60Ileu, Tyr114Glu, Ala121Val, Lys131Asn, Ser135Asp, Leu153Ser, Gly157Pro, Glu159Leu) was selected.",
-      "what_quote": "a single specific mutation (E30R) of SNAPf transferred to the benzylcytosine-specific CLIP-tag resulted in increased labeling rates of this mutant (CLIPf) towards CLIP-tag substrates",
-      "source": "PMID 28491487",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28491487/"
-    },
-    "CLIP-tag": {
-      "name": "CLIP-tag",
-      "part": "SNAPf",
-      "changes": [
-        "R30E",
-        "M60I",
-        "Y114E",
-        "A121V",
-        "K131N",
-        "S135D",
-        "L153S",
-        "G157P",
-        "E159L"
-      ],
-      "what": "Self-labelling tag for benzylcytosine compounds.",
-      "quote": "CLIP-tag, the eight-point mutant of AGT (Met60Ileu, Tyr114Glu, Ala121Val, Lys131Asn, Ser135Asp, Leu153Ser, Gly157Pro, Glu159Leu) was selected.",
-      "what_quote": "exhibited a 105-fold change in substrate specificity and a 100-fold greater preference for BC over BG",
-      "source": "PMID 28491487",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/28491487/"
-    },
-    "iChloC": {
-      "name": "iChloC",
-      "part": "ChR2",
-      "changes": [
-        "E83Q",
-        "E90R",
-        "E101S",
-        "D156N",
-        "T159C"
-      ],
-      "what": "A chloride channel: light silences neurons instead of exciting them.",
-      "quote": "The improved chloride-conducting channelrhodopsin ChR2(E83Q,E90R,E101S,D156N,T159C) we termed iChloC.",
-      "what_quote": "spike initiation after current injection or synaptic stimulation was reliably inhibited in iChloC-transfected neurons in vitro",
-      "source": "PMID 26443033",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/26443033/"
-    },
-    "FRB": {
-      "name": "FRB",
-      "part": "FRB_T2098L",
-      "changes": [
-        "L78T"
-      ],
-      "what": "The domain as it is in human mTOR: it binds FKBP12 with rapamycin, not with the rapalogs made for the T2098L mutant.",
-      "quote": "Productive interactions with Frb-fused proteins can be restored by mutation of Frb to accommodate the rapamycin analog (a rapalog).",
-      "source": "PMID 16426976",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/16426976/"
-    }
+  "bla": {
+   "V82I": {
+    "text": "TEM-116, the form that pUC plasmids carry, has this change too.",
+    "usual": true,
+    "source": "NCBI QGF22319.1",
+    "url": "https://www.ncbi.nlm.nih.gov/protein/QGF22319.1"
+   }
+  },
+  "rep_pSC101": {
+   "H257R": {
+    "text": "The natural plasmid pSC101 has the same residue here.",
+    "usual": true,
+    "source": "GenBank X01654",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/X01654"
+   },
+   "Y289H": {
+    "text": "The natural plasmid pSC101 has the same residue here.",
+    "usual": true,
+    "source": "GenBank X01654",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/X01654"
+   }
+  },
+  "kanR_Tn903": {
+   "start:MGKEKTHVSRPRLNS": {
+    "text": "This is the form of the kanMX cassette, which starts MGKEKTHVSRPRLNS.",
+    "usual": true,
+    "source": "GenBank U93713",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/U93713"
+   }
+  },
+  "kanR_Tn903_269aa": {
+   "start:MGKEKTHVSRPRLNS": {
+    "text": "This is the form of the kanMX cassette, which starts MGKEKTHVSRPRLNS.",
+    "usual": true,
+    "source": "GenBank U93713",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/U93713"
+   }
+  },
+  "kanR_Tn5": {
+   "E182D": {
+    "text": "This is a known weaker form of the gene: the enzyme is less active, and plants and bacteria that carry it are less resistant.",
+    "usual": false,
+    "source": "PMID 2159150",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2159150/"
+   }
+  },
+  "P19_TBSV": {
+   "Q165E": {
+    "text": "The reference protein (strain Cherry) has Glu there too: this is a natural form.",
+    "usual": true,
+    "source": "UniProt P11690",
+    "url": "https://www.uniprot.org/uniprotkb/P11690"
+   }
+  },
+  "MS2_coat_protein": {
+   "N56K": {
+    "text": "N55K makes the protein bind the MS2 hairpin more tightly.",
+    "usual": true,
+    "source": "PMC7404196",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7404196/"
+   }
+  },
+  "IgG1_Fc_human": {
+   "E136D": {
+    "text": "E136D and M138L together are the other common human form of IgG1, no mutation.",
+    "usual": true,
+    "source": "UniProt P01857",
+    "url": "https://www.uniprot.org/uniprotkb/P01857"
+   },
+   "M138L": {
+    "text": "E136D and M138L together are the other common human form of IgG1, no mutation.",
+    "usual": true,
+    "source": "UniProt P01857",
+    "url": "https://www.uniprot.org/uniprotkb/P01857"
+   },
+   "K106W": {
+    "text": "In IgG1, changes at K326 and E333 raised binding of the complement protein C1q, and K326W weakened killing by immune cells (ADCC).",
+    "source": "PMID 11160318",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11160318/"
+   },
+   "E113S": {
+    "text": "E333S and K326W let an IgG2 antibody recruit complement.",
+    "source": "PMID 11160318",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11160318/"
+   }
+  },
+  "lacZalpha_pGEX": {
+   "S150T": {
+    "text": "The GenBank records of pGEX-2T, pGEX-4T and pGEX-6P read Thr here, in the codon that starts the record.",
+    "usual": true,
+    "source": "GenBank U13853",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/U13853"
+   }
+  },
+  "lacI": {
+   "L286S": {
+    "text": "The first lacI sequence deposited, J01636, reads the same.",
+    "usual": true,
+    "source": "GenBank J01636",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/J01636"
+   }
+  },
+  "Tn5_transposase": {
+   "E54K": {
+    "text": "E54K makes the enzyme bind the outside ends of Tn5 more tightly and transpose them more often.",
+    "usual": false,
+    "source": "PMID 9268665",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9268665/"
+   }
   }
+ },
+ "host_names": {
+  "pE194_RepF": "Staphylococcus aureus and other Gram-positive bacteria",
+  "pE194_RepF_pE194ts": "Staphylococcus aureus and other Gram-positive bacteria",
+  "pC194_RepH": "Staphylococcus aureus and other Gram-positive bacteria",
+  "pUB110_RepU": "Staphylococcus aureus and other Gram-positive bacteria",
+  "repL": "Bacillus subtilis and Staphylococcus aureus",
+  "repH": "Clostridium",
+  "pVS1_RepA": "Agrobacterium and Pseudomonas",
+  "pAL5000_oriM": "mycobacteria",
+  "pT181_dso": "Staphylococcus aureus",
+  "pE194_dso": "Staphylococcus aureus and other Gram-positive bacteria",
+  "pIJ101_ori": "Streptomyces",
+  "pRO1600_oriV": "Pseudomonas",
+  "pCD6_replicon": "Clostridioides difficile",
+  "pVS1_oriV": "Agrobacterium and Pseudomonas",
+  "AMA1": "Aspergillus and Penicillium",
+  "pWH1266_ori": "Acinetobacter",
+  "pSG5_Rep": "Streptomyces",
+  "pBI143_ori": "Bacteroides",
+  "pB8-51_ori": "Bacteroides",
+  "pBL1_ori": "Corynebacterium",
+  "pCG1_ori": "Corynebacterium",
+  "pGA1_ori": "Corynebacterium",
+  "pNG2_ori": "Corynebacterium",
+  "pANS_ori": "Synechococcus elongatus",
+  "pDU1_ori": "filamentous cyanobacteria",
+  "pRE2895_ori": "Rhodococcus",
+  "pRE8424_ori": "Rhodococcus",
+  "SCP2star_ori": "Streptomyces",
+  "p256_ori": "Lactobacillus plantarum",
+  "pAMbeta1_ori": "Lactococcus, Bacillus and other Gram-positive bacteria",
+  "pZMOB06_ori": "Zymomonas mobilis"
+ },
+ "numbering": {
+  "EGFP": {
+   "offsets": [
+    [
+     3,
+     239,
+     1
+    ]
+   ],
+   "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. F64L, S65T: residues 65, 66 (PMC3962181). GenBank KF718995 names A206K; residue 207 is Ala here."
+  },
+  "mEGFP": {
+   "offsets": [
+    [
+     3,
+     239,
+     1
+    ]
+   ],
+   "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. A206K (PMID 22869113; FPbase mEGFP) is residue 207."
+  },
+  "CFP": {
+   "offsets": [
+    [
+     3,
+     239,
+     1
+    ]
+   ],
+   "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. Y66W and N146I (PMID 22869113) are residues 67 and 147."
+  },
+  "YFP": {
+   "offsets": [
+    [
+     3,
+     239,
+     1
+    ]
+   ],
+   "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. S65G, V68L, S72A, T203Y (FPbase EYFP, relative to avGFP) are residues 66, 69, 73, 204."
+  },
+  "SYFP2": {
+   "offsets": [
+    [
+     3,
+     239,
+     1
+    ]
+   ],
+   "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. L68V relative to mVenus (FPbase SYFP2, avGFP numbers) is residue 69; F46L, F64L, M153T, V163A, S175G of Venus (PMC3092831) are 47, 65, 154, 164, 176."
+  },
+  "mTurquoise2": {
+   "offsets": [
+    [
+     3,
+     239,
+     1
+    ]
+   ],
+   "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. I146F (PMC3316892) is residue 147."
+  },
+  "AcGFP1": {
+   "offsets": [
+    [
+     3,
+     239,
+     1
+    ]
+   ],
+   "source": "Counted as in wild-type GFP (UniProt P42212); the valine after Met1 is not counted. E222G (PMC2910338) is residue 223."
+  },
+  "mCherry": {
+   "offsets": [
+    [
+     11,
+     230,
+     5
+    ]
+   ],
+   "source": "Counted as in DsRed (UniProt Q9U6Y8). The changes K92N/K138C/K139R/S147T/N196D/T202L made in mCherry (PMC5328254) start from residues 97/143/144/152/201/207, which read K/K/K/S/N/T; the same paper's A6T and A217S start from residues 11 and 222."
+  },
+  "mCherry2": {
+   "offsets": [
+    [
+     11,
+     230,
+     5
+    ]
+   ],
+   "source": "Counted as in DsRed (UniProt Q9U6Y8). K92N/K138C/K139R/S147T/N196D/T202L (PMC5328254) are residues 97/143/144/152/201/207; A6T and A217S made in it start from residues 11 and 222."
+  },
+  "tdTomato": {
+   "offsets": [
+    [
+     8,
+     226,
+     1
+    ],
+    [
+     250,
+     468,
+     243
+    ]
+   ],
+   "source": "Counted as in DsRed (UniProt Q9U6Y8). V22M, Q66M, V104L, F124M of dTomato (FPbase, DsRed numbers) are residues 23, 67, 105, 125 and again 265, 309, 347, 367."
+  },
+  "mTagBFP2": {
+   "offsets": [
+    [
+     7,
+     237,
+     4
+    ]
+   ],
+   "source": "Counted as in TagBFP. I174A (PMC3234270; FPbase mTagBFP2) is residue 178; Leu63, Tyr64, Phe143 and Glu215 of the same paper are residues 67, 68, 147, 219. The paper's Phe144 and Asn159 do not fit this count (Phe and Asn are residues 147 and 162)."
+  },
+  "KRas_tail": {
+   "offsets": [
+    [
+     1,
+     9999,
+     -174
+    ]
+   ],
+   "source": "KRas4B, NCBI NP_004976.2, residues 175-188. C185S and S181 (PMC7017085) are residues 11 (Cys) and 7 (Ser)."
+  },
+  "bla": {
+   "offsets": [
+    [
+     1,
+     236,
+     -2
+    ],
+    [
+     237,
+     249,
+     -3
+    ],
+    [
+     250,
+     286,
+     -4
+    ]
+   ],
+   "source": "Ambler et al. 1991 (PMID 2039479) for the scheme; PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. E104K, M182T, G238S, E240K named there start from residues 102, 180, 236, 237."
+  },
+  "blaTEM-116": {
+   "offsets": [
+    [
+     1,
+     236,
+     -2
+    ],
+    [
+     237,
+     249,
+     -3
+    ],
+    [
+     250,
+     286,
+     -4
+    ]
+   ],
+   "source": "Ambler et al. 1991 (PMID 2039479) for the scheme; PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. V84I and A184V of TEM-116 (PMC8399295) are residues 82 and 182."
+  },
+  "FokI_cleavage_domain": {
+   "offsets": [
+    [
+     1,
+     196,
+     -383
+    ]
+   ],
+   "source": "Counted as in whole FokI (UniProt P14870), whose residues 384-579 this domain is. Q486E and I499L (PMC3360007) are residues 103 and 116."
+  },
+  "MS2_coat_protein": {
+   "offsets": [
+    [
+     2,
+     130,
+     1
+    ]
+   ],
+   "source": "Counted without the first methionine, which is removed (UniProt P03612). N55K (PMC7404196) is residue 56, Asn here."
+  },
+  "blaTEM-181": {
+   "offsets": [
+    [
+     1,
+     236,
+     -2
+    ],
+    [
+     237,
+     249,
+     -3
+    ],
+    [
+     250,
+     286,
+     -4
+    ]
+   ],
+   "source": "Ambler et al. 1991 (PMID 2039479) for the scheme; PMC12923907 states that in TEM-1 the active-site serine is 70 and 239 and 253 do not exist. V84I and A184V of TEM-116 (PMC8399295) are residues 82 and 182."
+  },
+  "IgG1_Fc_human": {
+   "offsets": [
+    [
+     1,
+     227,
+     -220
+    ]
+   ],
+   "source": "EU numbering, as antibody papers count: K326 and E333 (PMID 11160318) are residues 106 and 113 here."
+  },
+  "FKBP12": {
+   "offsets": [
+    [
+     2,
+     108,
+     1
+    ]
+   ],
+   "source": "Counted from the Gly after Met1, as in the mature protein (UniProt P62942). The F36V of the dTAG system (PMID 29581585) is residue 37 with the Met counted."
+  }
+ },
+ "auxotrophs": {
+  "URA3": "uracil",
+  "CaURA3": "uracil",
+  "ura4": "uracil",
+  "HIS3": "histidine",
+  "ADE2": "adenine",
+  "LEU2": "leucine",
+  "MET17": "methionine",
+  "LYS2": "lysine",
+  "TRP1": "tryptophan",
+  "S._pombe_his5": "histidine",
+  "KlURA3": "uracil",
+  "PpHIS4": "histidine"
+ },
+ "named": {
+  "dCas9 (D10A, N863A)": {
+   "part": "nCas9_D10A",
+   "changes": [
+    "N863A"
+   ],
+   "source": "Addgene 61425",
+   "url": "https://www.addgene.org/61425/"
+  },
+  "FokI cleavage domain (EL)": {
+   "part": "FokI_cleavage_domain",
+   "changes": [
+    "Q103E",
+    "I116L"
+   ],
+   "source": "PMID 22655075",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22655075/"
+  },
+  "FokI cleavage domain (ELD)": {
+   "part": "FokI_cleavage_domain",
+   "changes": [
+    "Q103E",
+    "N113D",
+    "I116L"
+   ],
+   "source": "PMID 22655075",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22655075/"
+  },
+  "FokI cleavage domain (KK)": {
+   "part": "FokI_cleavage_domain",
+   "changes": [
+    "E107K",
+    "I155K"
+   ],
+   "source": "PMID 22655075",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22655075/"
+  },
+  "FokI cleavage domain (KKR)": {
+   "part": "FokI_cleavage_domain",
+   "changes": [
+    "E107K",
+    "H154R",
+    "I155K"
+   ],
+   "source": "PMID 22655075",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22655075/"
+  },
+  "TagRFP-T": {
+   "part": "TagRFP",
+   "changes": [
+    "S162T"
+   ],
+   "source": "PMID 18454154",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18454154/"
+  },
+  "SpG": {
+   "name": "SpG",
+   "part": "cas9",
+   "changes": [
+    "D1135L",
+    "S1136W",
+    "G1218K",
+    "E1219Q",
+    "R1335Q",
+    "T1337R"
+   ],
+   "what": "Recognizes NGN PAMs.",
+   "quote": "One variant bearing D1135L/S1136W/G1218K/E1219Q/R1335Q/T1337R substitutions, henceforth named SpG",
+   "what_quote": "We developed a variant named SpG capable of targeting an expanded set of NGN PAMs",
+   "source": "PMID 32217751",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32217751/"
+  },
+  "SpRY": {
+   "name": "SpRY",
+   "part": "cas9",
+   "changes": [
+    "A61R",
+    "L1111R",
+    "D1135L",
+    "S1136W",
+    "G1218K",
+    "E1219Q",
+    "N1317R",
+    "A1322R",
+    "R1333P",
+    "R1335Q",
+    "T1337R"
+   ],
+   "what": "Recognizes almost any PAM, better at NRN than at NYN.",
+   "quote": "One variant bearing D1135L/S1136W/G1218K/E1219Q/R1335Q/T1337R substitutions, henceforth named SpG ... the SpG(L1111R/A1322R) derivative containing A61R, N1317R, and R1333P substitutions (henceforth referred to as SpRY",
+   "what_quote": "SpRY nuclease and base-editor variants can target almost all PAMs, exhibiting robust activities on a wide range of sites with NRN PAMs in human cells and lower but substantial activity on those with NYN PAMs.",
+   "source": "PMID 32217751",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32217751/"
+  },
+  "SpCas9-NG": {
+   "name": "SpCas9-NG",
+   "part": "cas9",
+   "changes": [
+    "L1111R",
+    "D1135V",
+    "G1218R",
+    "E1219F",
+    "A1322R",
+    "R1335V",
+    "T1337R"
+   ],
+   "what": "Recognizes a relaxed NG PAM, with reduced activity on NGC.",
+   "quote": "We designated the R1335V/L1111R/D1135V/G1218R/E1219F/A1322R/T1337R variant as VRVRFRR. ... we concluded that VRVRFRR recognizes a relaxed PAM, and we refer to this variant as SpCas9-NG",
+   "what_quote": "we refer to this variant as SpCas9-NG, as it has increased activity on NGH (H = A, T, or C) PAMs, albeit with reduced relative activity on NGC",
+   "source": "PMID 30166441",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30166441/"
+  },
+  "SpCas9-VQR": {
+   "name": "SpCas9-VQR",
+   "part": "cas9",
+   "changes": [
+    "D1135V",
+    "R1335Q",
+    "T1337R"
+   ],
+   "what": "Recognizes NGAN and NGCG PAMs.",
+   "quote": "D1135V/R1335Q/T1337R and D1135E/R1335Q/T1337R (hereafter referred to as the VQR and EQR variants, respectively)",
+   "what_quote": "The VQR variant strongly depleted sites bearing NGAN and NGCG PAMs",
+   "source": "PMID 26098369",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26098369/"
+  },
+  "SpCas9-EQR": {
+   "name": "SpCas9-EQR",
+   "part": "cas9",
+   "changes": [
+    "D1135E",
+    "R1335Q",
+    "T1337R"
+   ],
+   "what": "Prefers NGAG PAMs.",
+   "quote": "D1135V/R1335Q/T1337R and D1135E/R1335Q/T1337R (hereafter referred to as the VQR and EQR variants, respectively)",
+   "what_quote": "the EQR variant preferred NGAG to the other NGAN and NGNG PAMs in human cells",
+   "source": "PMID 26098369",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26098369/"
+  },
+  "SpCas9-VRER": {
+   "name": "SpCas9-VRER",
+   "part": "cas9",
+   "changes": [
+    "D1135V",
+    "G1218R",
+    "R1335E",
+    "T1337R"
+   ],
+   "what": "Highly specific for NGCG PAMs.",
+   "quote": "the quadruple mutant VRER variant (D1135V/G1218R/R1335E/T1337R)",
+   "what_quote": "Analysis of the VRER variant using the site-depletion assay revealed it to be highly specific for NGCG PAMs",
+   "source": "PMID 26098369",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26098369/"
+  },
+  "SpCas9-VRQR": {
+   "name": "SpCas9-VRQR",
+   "part": "cas9",
+   "changes": [
+    "D1135V",
+    "G1218R",
+    "R1335Q",
+    "T1337R"
+   ],
+   "what": "Improved form of the VQR variant, for NGAN PAMs.",
+   "quote": "SpCas9-VQR (harboring D1135V/R1335Q/T1337R substitutions) and the derivative SpCas9-VRQR variant (that additionally encodes G1218R)",
+   "what_quote": "the SpCas9-VQR variant (ref. 15) and an improved SpCas9-VRQR variant using 8 sgRNAs, quantified by T7E1 assay. Both variants are engineered to recognize an NGAN PAM.",
+   "source": "PMID 32217751",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32217751/"
+  },
+  "SpCas9 D1135E": {
+   "name": "SpCas9 D1135E",
+   "part": "cas9",
+   "changes": [
+    "D1135E"
+   ],
+   "what": "Discriminates better against NAG and NGA PAMs than wild-type SpCas9.",
+   "quote": "Using the site-depletion assay to assess the D1135E variant",
+   "what_quote": "NAG and NGA PAM sites were less efficiently cleaved by D1135E compared to wild-type SpCas9",
+   "source": "PMID 26098369",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26098369/"
+  },
+  "xCas9 3.7": {
+   "name": "xCas9 3.7",
+   "part": "cas9",
+   "changes": [
+    "A262T",
+    "R324L",
+    "S409I",
+    "E480K",
+    "E543D",
+    "M694I",
+    "E1219V"
+   ],
+   "what": "Evolved to accept a broad range of PAMs, including NG, GAA and GAT.",
+   "quote": "xCas9 (3.7) A262T, R324L, S409I, E480K, E543D, M694I, E1219V",
+   "what_quote": "evolve an expanded PAM SpCas9 variant (xCas9) that can recognize a broad range of PAM sequences including NG, GAA, and GAT",
+   "source": "PMID 38353732",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38353732/"
+  },
+  "SpCas9-HF1": {
+   "name": "SpCas9-HF1",
+   "part": "cas9",
+   "changes": [
+    "N497A",
+    "R661A",
+    "Q695A",
+    "Q926A"
+   ],
+   "what": "High-fidelity form with fewer off-target cuts; most guides keep activity close to wild type.",
+   "quote": "the quadruple substitution variant (N497A/R661A/Q695A/Q926A) both showed ... we chose the quadruple substitution variant (hereafter referred to as SpCas9-HF1 for High-Fidelity variant #1)",
+   "what_quote": "SpCas9-HF1 retains on-target activities comparable to wild-type SpCas9 with >85% of single-guide RNAs (sgRNAs) tested in human cells. Strikingly, with sgRNAs targeted to standard non-repetitive sequences, SpCas9-HF1 rendered all or nearly all off-target events undetectable by genome-wide break capture and targeted sequencing methods.",
+   "source": "PMID 26735016",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26735016/"
+  },
+  "eSpCas9(1.0)": {
+   "name": "eSpCas9(1.0)",
+   "part": "cas9",
+   "changes": [
+    "K810A",
+    "K1003A",
+    "R1060A"
+   ],
+   "what": "High-fidelity form with fewer off-target cuts.",
+   "quote": "SpCas9 (K810A/K1003A/R1060A) [also referred to as eSpCas9(1.0)]",
+   "what_quote": "eSpCas9(1.0) and eSpCas9(1.1) with 20 nt RNA guides significantly reduced or eliminated cleavage at 22 out of 24 off-target sites",
+   "source": "PMID 26628643",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26628643/"
+  },
+  "eSpCas9(1.1)": {
+   "name": "eSpCas9(1.1)",
+   "part": "cas9",
+   "changes": [
+    "K848A",
+    "K1003A",
+    "R1060A"
+   ],
+   "what": "High-fidelity form with fewer off-target cuts.",
+   "quote": "SpCas9 (K848A/K1003A/R1060A) [also referred to as eSpCas9(1.1)]",
+   "what_quote": "eSpCas9(1.0) and eSpCas9(1.1) with 20 nt RNA guides significantly reduced or eliminated cleavage at 22 out of 24 off-target sites",
+   "source": "PMID 26628643",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26628643/"
+  },
+  "HypaCas9": {
+   "name": "HypaCas9",
+   "part": "cas9",
+   "changes": [
+    "N692A",
+    "M694A",
+    "Q695A",
+    "H698A"
+   ],
+   "what": "High-fidelity form that keeps on-target activity in human cells.",
+   "quote": "Cluster 1 (N692A/M694A/Q695A/H698A, hereafter referred to as HypaCas9)",
+   "what_quote": "we designed a new hyper-accurate Cas9 variant (HypaCas9) that demonstrates high genome-wide specificity without compromising on-target activity in human cells",
+   "source": "PMID 28931002",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28931002/"
+  },
+  "evoCas9": {
+   "name": "evoCas9",
+   "part": "cas9",
+   "changes": [
+    "M495V",
+    "Y515N",
+    "K526E",
+    "R661Q"
+   ],
+   "what": "High-fidelity form with near wild-type activity on target.",
+   "quote": "evoCas9 (M495V Y515N K526E R661Q)",
+   "what_quote": "evoCas9, a variant that has fidelity exceeding both wild-type (79-fold improvement) and rationally designed Cas9 variants3,4 (4-fold average improvement), while maintaining near wild-type on-target editing efficiency",
+   "source": "PMID 38255897",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38255897/"
+  },
+  "HiFi Cas9": {
+   "name": "HiFi Cas9",
+   "part": "cas9",
+   "changes": [
+    "R691A"
+   ],
+   "what": "High-fidelity form selected for delivery as a ribonucleoprotein.",
+   "quote": "Introduction of a single point mutation, R691A (HiFi Cas9), retained high on-target activity while reducing off-target editing.",
+   "what_quote": "that reduces global OTEs while maintaining high on-target activity when used as an RNP complex",
+   "source": "PMID 30082871",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30082871/"
+  },
+  "Sniper-Cas9": {
+   "name": "Sniper-Cas9",
+   "part": "cas9",
+   "changes": [
+    "F539S",
+    "M763I",
+    "K890N"
+   ],
+   "what": "High-fidelity form that keeps on-target activity in human cells.",
+   "quote": "Sniper-Cas9 (F539S M763I K890N)",
+   "what_quote": "shows high specificities without killing on-target activities in human cells",
+   "source": "PMID 38255897",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38255897/"
+  },
+  "SpCas9-NRRH": {
+   "name": "SpCas9-NRRH",
+   "part": "cas9",
+   "changes": [
+    "I322V",
+    "S409I",
+    "E427G",
+    "R654L",
+    "R753G",
+    "R1114G",
+    "D1135N",
+    "V1139A",
+    "D1180G",
+    "E1219V",
+    "Q1221H",
+    "A1320V",
+    "R1333K"
+   ],
+   "what": "Recognizes NRRH PAMs (R is A or G, H is A, C or T).",
+   "quote": "TAA.P4s-4 (R1114G, D1135N, V1139A, D1180G, E1219V, Q1221H, A1320V, R1333K) ... We transplanted the evolved PIDs onto a fixed N-terminal sequence that included the ω–dSpCas9N mutations (A10T, I322V, S409I, E427G) and R654L and R753G ... Therefore, we added these six N-terminal mutations to the PID mutations from TAA.P4s-4, TAT.P5–1, and TAC.P9s-3, resulting in final variants SpCas9-NRRH, SpCas9-NRTH, and SpCas9-NRCH, respectively",
+   "what_quote": "three new SpCas9 variants capable of recognizing NRRH, NRTH, and NRCH PAMs, respectively, where R = A or G, and H = A, C, or T",
+   "source": "PMID 32042170",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32042170/"
+  },
+  "SpCas9-NRTH": {
+   "name": "SpCas9-NRTH",
+   "part": "cas9",
+   "changes": [
+    "I322V",
+    "S409I",
+    "E427G",
+    "R654L",
+    "R753G",
+    "R1114G",
+    "D1135N",
+    "D1180G",
+    "G1218S",
+    "E1219V",
+    "Q1221H",
+    "P1249S",
+    "E1253K",
+    "P1321S",
+    "D1332G",
+    "R1335L"
+   ],
+   "what": "Recognizes NRTH PAMs (R is A or G, H is A, C or T).",
+   "quote": "TAT.P5–1 (R1114G, D1135N, D1180G, G1218S, E1219V, Q1221H, P1249S, E1253K, P1321S, D1332G, R1335L) ... We transplanted the evolved PIDs onto a fixed N-terminal sequence that included the ω–dSpCas9N mutations (A10T, I322V, S409I, E427G) and R654L and R753G ... Therefore, we added these six N-terminal mutations to the PID mutations from TAA.P4s-4, TAT.P5–1, and TAC.P9s-3, resulting in final variants SpCas9-NRRH, SpCas9-NRTH, and SpCas9-NRCH, respectively",
+   "what_quote": "three new SpCas9 variants capable of recognizing NRRH, NRTH, and NRCH PAMs, respectively, where R = A or G, and H = A, C, or T",
+   "source": "PMID 32042170",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32042170/"
+  },
+  "SpCas9-NRCH": {
+   "name": "SpCas9-NRCH",
+   "part": "cas9",
+   "changes": [
+    "I322V",
+    "S409I",
+    "E427G",
+    "R654L",
+    "R753G",
+    "R1114G",
+    "D1135N",
+    "E1219V",
+    "D1332N",
+    "R1335Q",
+    "T1337N",
+    "S1338T",
+    "H1349R"
+   ],
+   "what": "Recognizes NRCH PAMs (R is A or G, H is A, C or T).",
+   "quote": "TAC.P9s-3 (R1114G, D1135N, E1219V, D1332N, R1335Q, T1337N, S1338T, and H1349R) ... We transplanted the evolved PIDs onto a fixed N-terminal sequence that included the ω–dSpCas9N mutations (A10T, I322V, S409I, E427G) and R654L and R753G ... Therefore, we added these six N-terminal mutations to the PID mutations from TAA.P4s-4, TAT.P5–1, and TAC.P9s-3, resulting in final variants SpCas9-NRRH, SpCas9-NRTH, and SpCas9-NRCH, respectively",
+   "what_quote": "three new SpCas9 variants capable of recognizing NRRH, NRTH, and NRCH PAMs, respectively, where R = A or G, and H = A, C, or T",
+   "source": "PMID 32042170",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32042170/"
+  },
+  "SaCas9-KKH": {
+   "name": "SaCas9-KKH",
+   "part": "SaCas9",
+   "changes": [
+    "E782K",
+    "N968K",
+    "R1015H"
+   ],
+   "what": "Recognizes NNNRRT PAMs.",
+   "quote": "We chose the E782K/N968K/R1015H (hereafter referred to as the KKH variant)",
+   "what_quote": "KKH SaCas9, shows robust genome editing activities at endogenous human target sites with NNNRRT PAMs",
+   "source": "PMID 26524662",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26524662/"
+  },
+  "enAsCas12a": {
+   "name": "enAsCas12a",
+   "part": "AsCas12a",
+   "changes": [
+    "E174R",
+    "S542R",
+    "K548R"
+   ],
+   "what": "More active than wild-type AsCas12a and accepts more PAMs.",
+   "quote": "the E174R/S542R/K548R variant, henceforth referred to as enhanced AsCas12a (enAsCas12a)",
+   "what_quote": "the E174R/S542R/K548R variant, henceforth referred to as enhanced AsCas12a (enAsCas12a), expands targeting by approximately seven-fold",
+   "source": "PMID 30742127",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30742127/"
+  },
+  "enAsCas12a-HF1": {
+   "name": "enAsCas12a-HF1",
+   "part": "AsCas12a",
+   "changes": [
+    "E174R",
+    "N282A",
+    "S542R",
+    "K548R"
+   ],
+   "what": "High-fidelity version of enAsCas12a, with fewer off-target cuts.",
+   "quote": "the E174R/S542R/K548R variant, henceforth referred to as enhanced AsCas12a (enAsCas12a) ... the N282A substitution can be combined with enAsCas12a to generate an enhanced high-fidelity AsCas12a variant, which we refer to as enAsCas12a-HF1",
+   "what_quote": "we engineered a high-fidelity version of enAsCas12a (enAsCas12a-HF1) to reduce off-target effects",
+   "source": "PMID 30742127",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30742127/"
+  },
+  "AsCas12a Ultra": {
+   "name": "AsCas12a Ultra",
+   "part": "AsCas12a",
+   "changes": [
+    "M537R",
+    "F870L"
+   ],
+   "what": "More active form of AsCas12a that keeps its specificity.",
+   "quote": "M537R/F870L (AsCas12a Ultra)",
+   "what_quote": "Two-point mutations, M537R and F870L, markedly increased efficacy without compromising the high intrinsic specificity of AsCas12a.",
+   "source": "PMID 34162850",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34162850/"
+  },
+  "SpCas9-NGv1": {
+   "name": "SpCas9-NGv1",
+   "part": "cas9",
+   "changes": [
+    "L1111R",
+    "D1135V",
+    "G1218R",
+    "E1219F",
+    "A1322R",
+    "R1335A",
+    "T1337R"
+   ],
+   "what": "Takes targets with an NG PAM.",
+   "quote": "SpCas9‐NGv1 (reported as ARVRFRR; Nishimasu et al., 2018), which includes a 7‐aa mutation (R1335A/L1111R/D1135V/G1218R/E1219F/A1322R/T1337R) in the PAM‐interacting domain",
+   "what_quote": "ABE7.10‐nSpCas9‐NGv1 can induce A‐to‐G substitution at target sequences with 5′‐NG‐3′ as PAM.",
+   "source": "PMID 30959555",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30959555/"
+  },
+  "RLuc8": {
+   "name": "RLuc8",
+   "part": "Rluc",
+   "changes": [
+    "A55T",
+    "C124A",
+    "S130A",
+    "K136R",
+    "A143M",
+    "M185V",
+    "M253L",
+    "S287L"
+   ],
+   "what": "Renilla luciferase with increased stability and quantum yield.",
+   "quote": "RLuc8, a mutated wild type RLuc (A55T, C124A, S130A, K136R, A143M, M185V, M253L, S287L)",
+   "what_quote": "with increased stability and quantum yield was used",
+   "source": "PMID 28098756",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28098756/"
+  },
+  "RLuc8 / hRluc": {
+   "name": "RLuc8",
+   "part": "hRluc",
+   "changes": [
+    "A55T",
+    "C124A",
+    "S130A",
+    "K136R",
+    "A143M",
+    "M185V",
+    "M253L",
+    "S287L"
+   ],
+   "what": "Renilla luciferase with increased stability and quantum yield.",
+   "quote": "RLuc8, a mutated wild type RLuc (A55T, C124A, S130A, K136R, A143M, M185V, M253L, S287L)",
+   "what_quote": "with increased stability and quantum yield was used",
+   "source": "PMID 28098756",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28098756/"
+  },
+  "CLIPf": {
+   "name": "CLIPf",
+   "part": "SNAPf",
+   "changes": [
+    "M60I",
+    "Y114E",
+    "A121V",
+    "K131N",
+    "S135D",
+    "L153S",
+    "G157P",
+    "E159L"
+   ],
+   "what": "Self-labelling tag for benzylcytosine compounds, faster than CLIP-tag.",
+   "quote": "CLIP-tag, the eight-point mutant of AGT (Met60Ileu, Tyr114Glu, Ala121Val, Lys131Asn, Ser135Asp, Leu153Ser, Gly157Pro, Glu159Leu) was selected.",
+   "what_quote": "a single specific mutation (E30R) of SNAPf transferred to the benzylcytosine-specific CLIP-tag resulted in increased labeling rates of this mutant (CLIPf) towards CLIP-tag substrates",
+   "source": "PMID 28491487",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28491487/"
+  },
+  "CLIP-tag": {
+   "name": "CLIP-tag",
+   "part": "SNAPf",
+   "changes": [
+    "R30E",
+    "M60I",
+    "Y114E",
+    "A121V",
+    "K131N",
+    "S135D",
+    "L153S",
+    "G157P",
+    "E159L"
+   ],
+   "what": "Self-labelling tag for benzylcytosine compounds.",
+   "quote": "CLIP-tag, the eight-point mutant of AGT (Met60Ileu, Tyr114Glu, Ala121Val, Lys131Asn, Ser135Asp, Leu153Ser, Gly157Pro, Glu159Leu) was selected.",
+   "what_quote": "exhibited a 105-fold change in substrate specificity and a 100-fold greater preference for BC over BG",
+   "source": "PMID 28491487",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28491487/"
+  },
+  "iChloC": {
+   "name": "iChloC",
+   "part": "ChR2",
+   "changes": [
+    "E83Q",
+    "E90R",
+    "E101S",
+    "D156N",
+    "T159C"
+   ],
+   "what": "A chloride channel: light silences neurons instead of exciting them.",
+   "quote": "The improved chloride-conducting channelrhodopsin ChR2(E83Q,E90R,E101S,D156N,T159C) we termed iChloC.",
+   "what_quote": "spike initiation after current injection or synaptic stimulation was reliably inhibited in iChloC-transfected neurons in vitro",
+   "source": "PMID 26443033",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26443033/"
+  },
+  "FRB": {
+   "name": "FRB",
+   "part": "FRB_T2098L",
+   "changes": [
+    "L78T"
+   ],
+   "what": "The domain as it is in human mTOR: it binds FKBP12 with rapamycin, not with the rapalogs made for the T2098L mutant.",
+   "quote": "Productive interactions with Frb-fused proteins can be restored by mutation of Frb to accommodate the rapamycin analog (a rapalog).",
+   "source": "PMID 16426976",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16426976/"
+  },
+  "GFP S65C (worm vectors)": {
+   "part": "GFPmut3",
+   "changes": [
+    "G65C",
+    "A72S",
+    "Q80R"
+   ],
+   "source": "Addgene 1494",
+   "url": "https://www.addgene.org/1494/",
+   "what": "It is wild-type GFP with S65C and Q80R, the protein of the GFP with introns in Fire lab worm vectors."
+  },
+  "histone H2B type 1-J": {
+   "part": "H2B",
+   "changes": [
+    "G26D",
+    "I119V"
+   ],
+   "source": "UniProt P06899",
+   "url": "https://www.uniprot.org/uniprotkb/P06899",
+   "what": "It is a human histone as it is in the genome."
+  },
+  "histone H2B type 1-K": {
+   "part": "H2B",
+   "changes": [
+    "G26D",
+    "I40V",
+    "I119V"
+   ],
+   "source": "UniProt O60814",
+   "url": "https://www.uniprot.org/uniprotkb/O60814",
+   "what": "It is a human histone as it is in the genome."
+  },
+  "histone H2B type 1-B": {
+   "part": "H2B",
+   "changes": [
+    "A5S",
+    "V19I",
+    "G26D",
+    "I119V",
+    "A125S"
+   ],
+   "source": "UniProt P33778",
+   "url": "https://www.uniprot.org/uniprotkb/P33778",
+   "what": "It is a human histone as it is in the genome."
+  },
+  "histone H2B type 1-C/E/F/G/I": {
+   "part": "H2B",
+   "changes": [
+    "G26D",
+    "I40V",
+    "I119V",
+    "A125S"
+   ],
+   "source": "UniProt P62807",
+   "url": "https://www.uniprot.org/uniprotkb/P62807",
+   "what": "It is a human histone as it is in the genome."
+  },
+  "histone H2B type 2-F": {
+   "part": "H2B",
+   "changes": [
+    "E3D",
+    "A22V",
+    "G26D",
+    "I40V",
+    "I119V",
+    "A125S"
+   ],
+   "source": "UniProt Q5QNW6",
+   "url": "https://www.uniprot.org/uniprotkb/Q5QNW6",
+   "what": "It is a human histone as it is in the genome."
+  },
+  "histone H2B type 1-D": {
+   "part": "H2B",
+   "changes": [
+    "A5T",
+    "G26D",
+    "I40V",
+    "I119V",
+    "A125S"
+   ],
+   "source": "UniProt P58876",
+   "url": "https://www.uniprot.org/uniprotkb/P58876",
+   "what": "It is a human histone as it is in the genome."
+  },
+  "histone H2B type 1-L": {
+   "part": "H2B",
+   "changes": [
+    "P4L",
+    "G26D",
+    "I40V",
+    "G76S",
+    "I119V",
+    "A125S"
+   ],
+   "source": "UniProt Q99880",
+   "url": "https://www.uniprot.org/uniprotkb/Q99880",
+   "what": "It is a human histone as it is in the genome."
+  },
+  "histone H2B type 1-M": {
+   "part": "H2B",
+   "changes": [
+    "A5V",
+    "A10V",
+    "V19I",
+    "T20N",
+    "G26D",
+    "I40V",
+    "I119V",
+    "A125S"
+   ],
+   "source": "UniProt Q99879",
+   "url": "https://www.uniprot.org/uniprotkb/Q99879",
+   "what": "It is a human histone as it is in the genome."
+  }
+ }
 }

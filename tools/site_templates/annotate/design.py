@@ -124,6 +124,9 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                 out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
                                       f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."
                                       + (f" {cut[0]} leaves the sticky ends {sticky[0]} in front of the guide and {sticky[1]} behind it." if sticky else "")))
+            elif size > 300 and any(cards.get(slug_of(h), {}).get("coding") and _size(h) >= 200 and lo <= x[0] - 1 and x[1] <= hi for h in top_parts(rec)
+                                    for x in [bounds(h, fr.n)]):
+                continue                # a cassette (ccdB, a marker) stands where the guide will go
             elif 24 < size and not _has_site(s[-60:]) and not any(
                     fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
                     for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
@@ -438,6 +441,9 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     ends5, tnp = by(r"^Tn5_(mosaic|inside|outside)_end"), by(r"^Tn5_transposase")
     if len(ends5) == 2 and tnp and ends5[0].location.strand != ends5[1].location.strand and by(r"^R6K"):
         out.append("A mini-Tn5 delivery plasmid: the transposase moves what lies between the two transposon ends into the genome.")
+    arms = {slug_of(f) for f in top_parts(rec) if slug_of(f).startswith("baculovirus_") and _size(f) >= 400}     # one arm is often shorter
+    if len(arms) >= 2 and by(r"_ori|ColE1|p15A"):
+        out.append("It carries both arms of a baculovirus transfer vector: in insect cells, what lies between them can go into the viral genome.")
     if by(r"^AAVS1_left") and by(r"^AAVS1_right"):
         out.append("A donor for the human AAVS1 site: it carries both homology arms.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
@@ -579,6 +585,8 @@ def _expresses_in_coli(rec, whole: list, cards: dict) -> str:
             return f"{common} promoter"
         for f in whole:
             a, b = bounds(f, n)
+            if cards.get(slug_of(f), {}).get("mcs") and ((s - b if minus else a - e) - 1) % n <= 120:
+                return f"{common} promoter"             # an empty vector
             if f.location.strand == p.location.strand and cards.get(slug_of(f), {}).get("coding") and not cards.get(slug_of(f), {}).get("marker") \
                     and ((s - b if minus else a - e) - 1) % n <= 280 and slug_of(f) not in ("lacI", "araC", "rhaS", "rhaR", "prpR"):
                 return f"{common} promoter"

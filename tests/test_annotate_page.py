@@ -1779,3 +1779,118 @@ def test_the_guide_site_enzyme_that_cuts_elsewhere_and_a_poly_a(page):
     f = next(f for f in r["insights"]["findings"] if f["title"].startswith("No guide"))
     assert "also cuts elsewhere" in f["text"], f["text"]
     assert any(p["label"].startswith("poly(A) stretch (60 A)") for p in r["parts"]) or "poly(A) stretch (60 A)" in json.dumps(r["molecule"]["features"], ensure_ascii=False)
+
+
+@engine
+def test_an_insert_in_a_gene_is_no_intron(page):
+    g = _coded(_part("lacZalpha_pUC18"))
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 1701) + g[:228] + "GTAAGT" + _filler(200, 1702) + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 1703) + "CAG" + g[231:] + _filler(300, 1704))
+    assert not any("intron" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_replicon_that_only_the_file_names(page):
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    import io
+    from Bio import SeqIO
+    s = _part("pUC_ori") + _filler(900, 1711) + _part("Pbla") + _coded(_changed("bla")) + _filler(200, 1712)
+    n = len(_part("pUC_ori"))
+    rec = SeqRecord(Seq(s), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [SeqFeature(SimpleLocation(n + 100, n + 600, 1), type="rep_origin", qualifiers={"label": ["pXY9 replicon"]})]
+    out = io.StringIO()
+    SeqIO.write(rec, out, "genbank")
+    r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
+    f = next(f for f in r["insights"]["findings"] if "second replicon" in f["title"])
+    assert "pXY9" in f["text"] and f["start"] == n + 101
+
+
+def test_the_protein_of_the_worm_gfp_has_its_name():
+    named = json.loads((ROOT / "page_notes.json").read_text())["named"]["GFP S65C (worm vectors)"]
+    part = json.loads(next(ROOT.glob("parts/*/GFP_Fire_introns.json")).read_text())
+    exons = "".join(part["sequence"][f["start"]:f["end"]] for f in part["features"] if f["type"] == "exon")
+    from Bio.Seq import Seq
+    assert str(Seq(exons).translate()).rstrip("*") == _changed(named["part"], *named["changes"]).rstrip("*")
+
+
+@engine
+def test_a_phic31_site_with_other_crossover_bases(page):
+    b = _part("phiC31_attB_70bp")
+    f = next(
+        x for x in _annotate(page, _part("pUC_ori") + _filler(300, 1801) + b[:34] + "C" + b[35:] + _filler(300, 1802))["insights"]["findings"] if "phiC31" in x["title"])
+    assert "which sites join" in f["text"] and not f["minor"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_fluorescent_protein_with_tags_inside_is_not_split(page, flip):
+    g = _coded(_part("EGFP"))
+    s = _part("pUC_ori") + _filler(300, 1901) + g[:516] + "GGTAGCTACCCATACGATGTTCCAGATTACGCTGGTAGC" * 3 + g[519:] + _filler(300, 1902)
+    if flip:
+        from Bio.Seq import Seq
+        s = str(Seq(s).reverse_complement())
+    f = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece"]
+    assert not any("BiFC" in x["text"] for x in f) and sum("same reading frame" in x["text"] for x in f) <= 1, f
+
+
+@engine
+def test_a_baculovirus_transfer_vector(page):
+    s = _part("pUC_ori") + _filler(200, 2001) + _part("baculovirus_lef2_ORF603_recombination_region") + _part("polyhedrin_promoter") + _filler(300, 2002) + _part("baculovirus_ORF1629_recombination_region")[100:] + _filler(200, 2003)
+    assert any("baculovirus transfer" in k for k in _annotate(page, s)["insights"]["profile"]["kind"])
+
+
+@engine
+def test_an_operator_with_another_promoter_is_not_a_changed_core(page):
+    c = _part("Pxyl_tet_core")
+    r = _annotate(page, _part("pUC_ori") + _filler(200, 2011) + c[:4] + ("A" if c[4] != "A" else "T") + c[5:] + _filler(300, 2012))
+    assert not any("core" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_cassette_before_the_scaffold_is_no_guide(page):
+    r = _annotate(page, _part("pUC_ori") + _part("AtU6-26_promoter") + _filler(60, 2101) + _coded(_part("ccdB")) + _filler(60, 2102) + _part("sgRNA_scaffold") + _filler(200, 2103))
+    assert not any(f["label"].startswith("guide:") for f in r["parts"]) and "guide: " not in json.dumps(r["molecule"]["features"])
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_piece_of_a_gene_goes_as_far_as_its_match(page, flip):
+    q = _part("TurboID")
+    s = _part("pUC_ori") + _filler(300, 2111) + "ATG" + _coded(q[:140]) + "TGA" + _filler(300, 2112)
+    if flip:
+        from Bio.Seq import Seq
+        s = str(Seq(s).reverse_complement())
+    f = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece" and "Turbo" in f["title"]]
+    assert f and "These 420 bp match positions 1\u2013420" in f[0]["text"], f
+
+
+@engine
+def test_a_gene_of_the_same_family_is_a_relative(page):
+    q = _part("IgG1_heavy_constant_region_human")
+    s = _part("pUC_ori") + _filler(300, 2121) + "ATG" + _coded(q[:110] + "ELKTPLGDTTHTCPRCPEPKSCDTPPPCPRCPEPKSCDTPPPCPRCP" + q[110:]) + "TGA" + _filler(300, 2122)
+    f = [f for f in _annotate(page, s)["insights"]["findings"] if "IgG1" in f["title"]]
+    assert not any(f_["title"].startswith("Another form") for f_ in f), f
+
+
+@engine
+@pytest.mark.parametrize("k", [6, 7, 8, 9, 10, 12])
+@pytest.mark.parametrize("codon", ["CAC", "CAT"])
+def test_a_long_histidine_tag_is_drawn(page, k, codon):
+    r = _annotate(page, "ATG" + "GCTAAAGGTGAA" * 20 + codon * k + "TAA" + _filler(600, 2201))
+    assert f"{k}xHis" in [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_no_kozak_inside_a_protein(page):
+    g = _coded(_part("EGFP"))
+    s = _part("pUC_ori") + _filler(300, 2211) + g[:300] + "GCCGCCATGG" + g[310:] + _filler(300, 2212)
+    assert not any("Kozak" in p["label"] for p in _annotate(page, s)["parts"])
+
+
+@engine
+def test_a_natural_histone_is_not_a_changed_one(page):
+    named = json.loads((ROOT / "page_notes.json").read_text())["named"]["histone H2B type 1-K"]
+    s = _part("pUC_ori") + _filler(300, 2221) + _coded(_changed("H2B", *named["changes"])) + "TAA" + _filler(300, 2222)
+    f = next(f for f in _annotate(page, s)["insights"]["findings"] if "H2B" in f["title"])
+    assert f["kind"] == "named" and f["source"].startswith("UniProt")

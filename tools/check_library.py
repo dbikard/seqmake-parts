@@ -101,6 +101,10 @@ ALLOW_SHORT = {
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "pNG2 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
+    "pBL1 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
+    "pCG1 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
+    "pANS ori (Synechococcus)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
     "CaMV 35S promoter (0.8 kb)": "long 35S promoter of pBI121; its first 734 bases are the 3' end of the cauliflower "
                                   "mosaic virus gene VI reading frame (V00141 5776..7338), which the vectors do not express",
     "IS5": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
