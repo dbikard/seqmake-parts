@@ -1802,7 +1802,7 @@ def test_a_replicon_that_only_the_file_names(page):
     out = io.StringIO()
     SeqIO.write(rec, out, "genbank")
     r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
-    f = next(f for f in r["insights"]["findings"] if "second replicon" in f["title"])
+    f = next(f for f in r["insights"]["findings"] if "names a replicon" in f["title"])
     assert "pXY9" in f["text"] and f["start"] == n + 101
 
 
