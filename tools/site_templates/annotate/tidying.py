@@ -437,8 +437,8 @@ def longer_promoter(rec, cards: dict, seqs: dict) -> None:
 
 
 def told_inside(rec, cards: dict) -> None:
-    # a change that belongs to the catalog's part is only marked where this copy has that residue
-    rec.features = [f for f in rec.features if not (f.qualifiers.get("parent") and f.location is not None and _size(f) == 3 and (m := re.fullmatch(r"[A-Z]\d+([A-Z])", _label(f)))
+    # a change that belongs to the catalog's part (or a site, by its residue) is only marked where this copy has that residue
+    rec.features = [f for f in rec.features if not (f.qualifiers.get("parent") and f.location is not None and _size(f) == 3 and (m := re.fullmatch(r"[A-Z]\d+([A-Z])(?:_\d+)?", _label(f)) or re.search(r"site.*\(([ACDEFGHIKLMNPQRSTVWY])\d+\)(?:_\d+)?$", _label(f)))
                                                      and re.fullmatch("[ACGT]{3}", str(f.extract(rec.seq)).upper()) and str(f.extract(rec.seq).translate()) != m[1])]
     # the BC2 tag is a stretch of beta-catenin: in that protein it is no tag
     rec.features = [f for f in rec.features if not (slug_of(f) == "BC2_tag" and f.location is not None and f.location.strand == 1
