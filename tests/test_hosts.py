@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 from build_catalog import build_agent_index  # noqa: E402
-from build_site import _hosts_list  # noqa: E402
+from build_site import _hosts_list, annotate_hosts  # noqa: E402
 from validate_parts import _host_problems, host_vocab  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +56,25 @@ def test_validation_problems():
     assert _host_problems("x", _record(hosts=["any", "e_coli"]), VOCAB)
 
 
+def test_a_bacterial_group_needs_a_claim_naming_the_organism():
+    def rec(label, quote=""):
+        return _record(hosts=["bacillus"], functional_claims=[
+            {"label": label, "source": {"quote": quote}}])
+    assert _host_problems("x", _record(hosts=["bacillus"]), VOCAB)
+    assert _host_problems("x", rec("Replicates in Lactobacillus plantarum."), VOCAB)
+    assert _host_problems("x", rec("Replicates in Bacillus subtilis."), VOCAB) == []
+    assert _host_problems("x", rec("Stable.", "stably inherited in B. subtilis"), VOCAB) == []
+    for hid, h in VOCAB.items():
+        assert bool(h.get("names")) == (h.get("broader") == "bacteria" and hid != "e_coli"), hid
+
+
+def test_the_annotation_page_reads_a_bacterial_group_as_bacteria():
+    assert annotate_hosts(["e_coli", "pseudomonas", "agrobacterium", "bacteria"]) == ["e_coli", "bacteria"]
+    assert annotate_hosts(["mammalian", "bacillus"]) == ["mammalian", "bacteria"]
+    assert annotate_hosts(["e_coli"]) == ["e_coli"]
+    assert annotate_hosts(["s_cerevisiae"]) == ["s_cerevisiae"]
+
+
 def test_manifest_and_index_carry_hosts():
     parts = {p["slug"]: p for p in MANIFEST["parts"]}
     for f in ROOT.glob("parts/*/*.json"):
@@ -75,7 +94,9 @@ def test_key_assignments():
     assert hosts["CaMV_35S_promoter"] == {"plants"}
     assert hosts["TEF1"] == {"s_cerevisiae"}
     assert hosts["ColE1"] == {"e_coli"}
-    assert "e_coli" not in hosts["pVS1_oriV"] and "bacteria" in hosts["pVS1_oriV"]
+    assert hosts["pVS1_oriV"] == {"pseudomonas", "agrobacterium", "bacteria"}
+    assert hosts["pBS72_ori"] == {"bacillus"}
+    assert "any" in hosts["SaCas9"]                     # where a gene comes from is not a host
     assert hosts["Kozak_sequence"] == {"mammalian"}
     assert "bacteria" in hosts["Shine-Dalgarno_sequence"]
     assert hosts["FLAG"] == {"any"}
@@ -83,6 +104,14 @@ def test_key_assignments():
 
 def test_site_facet_counts_include_narrower_values():
     facet = {h["id"]: h["total"] for h in _hosts_list(MANIFEST)}
-    in_bacteria = sum(bool({"e_coli", "bacteria"} & set(p["hosts"])) for p in MANIFEST["parts"])
+    bacterial = {h for h, v in VOCAB.items() if h == "bacteria" or v["broader"] == "bacteria"}
+    in_bacteria = sum(bool(bacterial & set(p["hosts"])) for p in MANIFEST["parts"])
     assert facet["bacteria"] == in_bacteria
     assert facet["e_coli"] == sum("e_coli" in p["hosts"] for p in MANIFEST["parts"])
+
+
+def test_a_promoter_of_any_bacterium_does_not_end_a_yeast_or_animal_cassette():
+    sys.path.insert(0, str(ROOT / "tools" / "site_templates" / "annotate"))
+    from design import _bacterial
+    assert _bacterial({"hosts": ["e_coli"]}) and _bacterial({"hosts": ["e_coli", "bacteria"]})
+    assert not _bacterial({"hosts": ["bacteria", "mammalian"]}) and not _bacterial({"hosts": []})

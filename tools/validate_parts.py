@@ -186,14 +186,29 @@ def host_vocab() -> dict[str, dict]:
 
 def _host_problems(name: str, data: dict, vocab: dict[str, dict]) -> list[str]:
     """``hosts`` is optional; when present, every value is in ``schema/hosts.json``
-    and ``any`` (organism-independent) stands alone."""
+    ``any`` (organism-independent) stands alone, and a value that has ``names`` (a
+    bacterial group other than E. coli) is backed by a functional claim naming the
+    organism in its label, quote or ``value.host``."""
     hosts = data.get("hosts")
     if hosts is None:
         return []
     out = [f"{name}: host {h!r} is not in schema/hosts.json" for h in hosts if h not in vocab]
     if "any" in hosts and len(hosts) > 1:
         out.append(f"{name}: host 'any' (organism-independent) is listed with other hosts")
+    texts = [" ".join((c.get("label") or "", (c.get("source") or {}).get("quote") or "",
+                       str((c.get("value") or {}).get("host") or "")))
+             for c in data.get("functional_claims") or []]
+    for h in hosts:
+        names = (vocab.get(h) or {}).get("names")
+        if names and not any(_names_organism(t, names) for t in texts):
+            out.append(f"{name}: host {h!r} has no functional claim that names the organism "
+                       f"({', '.join(names)})")
     return out
+
+
+def _names_organism(text: str, names: list[str]) -> bool:
+    """One of ``names`` starts a word of ``text`` (Bacillus, not Lactobacillus)."""
+    return any(re.search(r"(?<!\w)" + re.escape(n), text, re.I) for n in names)
 
 
 def _coordinate_problems(name: str, data: dict) -> list[str]:

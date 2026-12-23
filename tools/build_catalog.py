@@ -427,9 +427,11 @@ candidate) carrying {n['n_functional_claims']} functional claims.
 `category` is a browse shelf derived from the part's SO term (promoter,
 translation, cds, protein_tag_domain, terminator, origin, viral, ...). `hosts`
 lists the organisms or host groups the part is meant to work in, from a small
-vocabulary (e_coli, bacteria, s_cerevisiae, yeast, mammalian, insect, zebrafish, plants,
-in_vitro, any = organism-independent); the top-level `hosts` list gives each
-value's label and broader group (e_coli narrows bacteria). A part lists every
+vocabulary (e_coli, bacteria, bacterial groups such as pseudomonas, bacillus or
+streptomyces, s_cerevisiae, yeast, mammalian, insect, zebrafish, plants, in_vitro,
+any = organism-independent); the top-level `hosts` list gives each value's label and
+broader group (e_coli and pseudomonas narrow bacteria, so a search for parts that work
+in bacteria takes the narrower values too). A part lists every
 group it is used in.
 
 ## How to read a functional claim

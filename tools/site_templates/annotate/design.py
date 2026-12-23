@@ -783,11 +783,16 @@ def _expresses(rec, whole: list, cards: dict, host: str = "mammalian", end: str 
                 elif d <= 150 and host == "yeast":
                     empty = True        # a cassette still waiting for its gene: which promoter matters is not ours to say
                 break
-            if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)) and cards.get(slug_of(f), {}).get("hosts") != ["e_coli"]:
+            if kind_of(f) == "promoter" and not re.match(r"T7|PT7|SP6|PT3", slug_of(f)) and not _bacterial(cards.get(slug_of(f), {})):
                 break
             between.append(f)
     names = sorted(dict.fromkeys(names))
     return "" if not names or empty else names[0] if len(names) == 1 else _join([re.sub(" promoter$", "", x) for x in names]) + " promoters"
+
+
+def _bacterial(card: dict) -> bool:
+    """A part that works in bacteria only, so not a promoter of a yeast or animal cassette."""
+    return bool(card.get("hosts")) and set(card["hosts"]) <= {"e_coli", "bacteria"}
 
 
 def unequal_itrs(rec, cards: dict) -> list[dict]:

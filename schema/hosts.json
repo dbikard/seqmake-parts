@@ -1,17 +1,158 @@
 {
-  "version": "1.0.0",
-  "date": "2026-12-09",
-  "$comment": "Controlled vocabulary for a part's optional top-level 'hosts' field: the organisms or host groups the part is meant to work in. Kept small so it can serve as a browse filter. A part lists every group it is used in (a broad-host-range origin that also replicates in E. coli lists both 'e_coli' and 'bacteria'). 'broader' names the group a value narrows: a filter on a group also returns the parts listed under its narrower values (Bacteria returns E. coli parts; E. coli does not return parts listed only under Bacteria). validate_parts.py enforces the vocabulary; build_catalog.py projects it into catalog.json and index.json and the site uses it as the Organism filter.",
+  "version": "1.1.0",
+  "date": "2026-12-23",
+  "$comment": "Controlled vocabulary for a part's optional top-level 'hosts' field: the organisms or host groups the part is meant to work in. Kept small so it can serve as a browse filter. A part lists every group it is used in (a broad-host-range origin that replicates in E. coli and Pseudomonas lists 'e_coli', 'pseudomonas' and 'bacteria'). 'broader' names the group a value narrows: a filter on a group also returns the parts listed under its narrower values (Bacteria returns E. coli and Bacillus parts; E. coli does not return parts listed only under Bacteria). The bacterial groups are the genera or groups people choose as a chassis; one is added when at least four parts have evidence for it. A value with 'names' is listed only when a source shows the part working in that organism: a functional claim of the part must name it by one of these names, at the start of a word. validate_parts.py enforces the vocabulary; build_catalog.py projects it into catalog.json and index.json and the site uses it as the Organism filter.",
   "hosts": {
     "bacteria": {
       "label": "Bacteria",
       "broader": null,
-      "definition": "Works in bacteria other than, or beyond, E. coli: broad-host-range replicons and their markers, Gram-positive, Pseudomonas, Agrobacterium or Streptomyces parts, the bacterial Shine-Dalgarno consensus."
+      "definition": "Works in bacteria beyond those listed under it: a broad-host-range part (which also lists the narrower groups it has been shown in), a part shown in a bacterium that has no value of its own (Vibrio, Listeria, Acinetobacter), or one whose bacterial hosts are not documented."
     },
     "e_coli": {
       "label": "E. coli",
       "broader": "bacteria",
       "definition": "Works in Escherichia coli (and close enterobacteria): E. coli promoters, RBSs, terminators, ColE1-type and other narrow-host origins, markers selected in E. coli."
+    },
+    "pseudomonas": {
+      "label": "Pseudomonas",
+      "broader": "bacteria",
+      "definition": "Shown to work in a Pseudomonas species, such as P. putida or P. aeruginosa.",
+      "names": [
+        "Pseudomonas",
+        "P. putida",
+        "P. aeruginosa"
+      ]
+    },
+    "agrobacterium": {
+      "label": "Agrobacterium",
+      "broader": "bacteria",
+      "definition": "Shown to work in Agrobacterium itself, such as the origins that keep a plant binary vector in it. T-DNA borders and plant promoters work in the plant and are 'plants'.",
+      "names": [
+        "Agrobacterium",
+        "A. tumefaciens"
+      ]
+    },
+    "bacteroides": {
+      "label": "Bacteroides",
+      "broader": "bacteria",
+      "definition": "Shown to work in Bacteroides, the gut bacteria such as B. thetaiotaomicron and B. fragilis.",
+      "names": [
+        "Bacteroides",
+        "B. thetaiotaomicron",
+        "B. fragilis"
+      ]
+    },
+    "cyanobacteria": {
+      "label": "Cyanobacteria",
+      "broader": "bacteria",
+      "definition": "Shown to work in a cyanobacterium, such as Synechocystis, Synechococcus or Anabaena.",
+      "names": [
+        "cyanobacteri",
+        "Synechococcus",
+        "Synechocystis",
+        "Anabaena",
+        "Nostoc"
+      ]
+    },
+    "bacillus": {
+      "label": "Bacillus",
+      "broader": "bacteria",
+      "definition": "Shown to work in Bacillus or a close relative, such as B. subtilis or B. (now Priestia) megaterium.",
+      "names": [
+        "Bacillus",
+        "bacilli",
+        "B. subtilis",
+        "B. megaterium"
+      ]
+    },
+    "staphylococcus": {
+      "label": "Staphylococcus",
+      "broader": "bacteria",
+      "definition": "Shown to work in Staphylococcus, such as S. aureus.",
+      "names": [
+        "Staphylococcus",
+        "staphylococc",
+        "S. aureus"
+      ]
+    },
+    "clostridia": {
+      "label": "Clostridia",
+      "broader": "bacteria",
+      "definition": "Shown to work in Clostridium or Clostridioides, such as C. difficile or C. perfringens.",
+      "names": [
+        "Clostridium",
+        "Clostridioides",
+        "clostridi",
+        "C. difficile",
+        "C. perfringens"
+      ]
+    },
+    "lactic_acid_bacteria": {
+      "label": "Lactic acid bacteria",
+      "broader": "bacteria",
+      "definition": "Shown to work in Lactococcus, Lactobacillus or a related food bacterium, such as L. lactis.",
+      "names": [
+        "Lactococcus",
+        "Lactobacillus",
+        "Lactiplantibacillus",
+        "lactic acid bacteria",
+        "L. lactis",
+        "L. plantarum"
+      ]
+    },
+    "streptococcus": {
+      "label": "Streptococcus and Enterococcus",
+      "broader": "bacteria",
+      "definition": "Shown to work in Streptococcus or Enterococcus, such as S. pneumoniae, S. suis or E. faecalis.",
+      "names": [
+        "Streptococcus",
+        "streptococc",
+        "Enterococcus",
+        "S. pneumoniae",
+        "S. pyogenes",
+        "S. suis"
+      ]
+    },
+    "streptomyces": {
+      "label": "Streptomyces",
+      "broader": "bacteria",
+      "definition": "Shown to work in Streptomyces, such as S. lividans or S. coelicolor.",
+      "names": [
+        "Streptomyces",
+        "S. lividans",
+        "S. coelicolor"
+      ]
+    },
+    "mycobacteria": {
+      "label": "Mycobacteria",
+      "broader": "bacteria",
+      "definition": "Shown to work in Mycobacterium, such as M. smegmatis, M. tuberculosis or the BCG vaccine strain.",
+      "names": [
+        "Mycobacterium",
+        "mycobacteri",
+        "M. smegmatis",
+        "M. tuberculosis",
+        "BCG"
+      ]
+    },
+    "corynebacterium": {
+      "label": "Corynebacterium",
+      "broader": "bacteria",
+      "definition": "Shown to work in Corynebacterium, such as C. glutamicum.",
+      "names": [
+        "Corynebacterium",
+        "corynebacteri",
+        "C. glutamicum"
+      ]
+    },
+    "rhodococcus": {
+      "label": "Rhodococcus",
+      "broader": "bacteria",
+      "definition": "Shown to work in Rhodococcus, such as R. erythropolis.",
+      "names": [
+        "Rhodococcus",
+        "R. erythropolis"
+      ]
     },
     "yeast": {
       "label": "Yeast",
