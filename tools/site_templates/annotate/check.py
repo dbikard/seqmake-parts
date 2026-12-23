@@ -10,8 +10,12 @@ from __future__ import annotations
 
 import re
 
-from insights import (PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, change_tokens,
-                      missing_ends, is_piece_of_part, own_label, piece_range, rename, slug_of, top_parts)
+from seqmake.annotate.label_format import change_tokens, piece_range
+
+from record import (
+    PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, is_piece_of_part, own_label, rename,
+    slug_of, top_parts)
+from findings import missing_ends
 
 
 def _dna(seqs: dict, slug: str) -> str:

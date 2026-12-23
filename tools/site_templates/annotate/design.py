@@ -1,7 +1,7 @@
 """What a plasmid was built to do, read from how its parts lie to each other: the
 guide between a promoter and a guide scaffold, the site where a guide is cloned,
 a cassette that Cre turns round, the piece an AAV or a lentivirus packages. Pure
-functions over an annotated record, like insights.py.
+functions over an annotated record, like the modules insights.py calls.
 
 Every statement follows from the order and direction of parts that are whole on
 the plasmid. Nothing here says that a design works.
@@ -12,7 +12,8 @@ import re
 
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 
-from insights import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, replicates, slug_of, top_parts
+from record import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+from facts import replicates
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
 # Enzymes that cut beside their site, used to clone guides without a trace.

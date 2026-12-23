@@ -56,7 +56,7 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())
     page = (d / "index.html").read_text(encoding="utf-8")
     assert "{{" not in page and f"{n} parts" in page
-    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "insights.py", "design.py", "check.py", "example-pUC19.fasta"):
+    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "example-pUC19.fasta"):
         assert (d / f).exists()
     assert "{{" not in (d / "sw.js").read_text(encoding="utf-8")
     assert 'href="../annotate/"' in page   # the masthead links the page from the site root
@@ -336,11 +336,11 @@ def test_unreadable_input_is_explained_not_a_crash(page, data, name, says):
 
 @engine
 def test_a_piece_shared_by_relatives_says_so(page):
-    import insights as I
-    assert any("ori" in n for n in I.also_in("pUC_ori", 1, 400, page._cards, page._seqs))
+    from findings import also_in
+    assert any("ori" in n for n in also_in("pUC_ori", 1, 400, page._cards, page._seqs))
     fake = {"A": ("", "MKLVINGTLLKLVINGTLLKL"), "B": ("", "XXVINGTLLKLVINGTLLKLXX")}
-    assert I.also_in("A", 10, 63, {}, fake) == ["B"]
-    assert I.also_in("A", 1, 63, {}, fake) == []
+    assert also_in("A", 10, 63, {}, fake) == ["B"]
+    assert also_in("A", 1, 63, {}, fake) == []
 
 
 @engine
@@ -397,18 +397,19 @@ def test_an_exact_dna_part_is_not_named_as_a_piece_of_a_longer_form(page, flip):
 
 
 def test_a_copy_number_is_shown_only_where_it_was_measured_for_such_a_plasmid(monkeypatch):
-    import insights
+    import facts
+    from facts import profile
     from types import SimpleNamespace as NS
     m = {"copies": "15-20", "unit": "per cell", "plasmid": "pA", "host": "E. coli", "condition": "", "without": [], "url": "u"}
     cards = {"o": {"name": "o", "feature_type": "rep_origin", "hosts": ["e_coli"],
                    "copies": [{**m, "with": ["rop"]}, {**m, "copies": "60", "with": [], "without": ["rop"]}]},
              "rop": {"name": "rop", "feature_type": "CDS"}}
-    monkeypatch.setattr(insights, "top_parts", lambda rec: rec)
-    monkeypatch.setattr(insights, "is_piece_of_part", lambda f, cards: False)
-    monkeypatch.setattr(insights, "slug_of", lambda f: f.slug)
-    monkeypatch.setattr(insights, "is_minor", lambda f: False)
-    monkeypatch.setattr(insights, "_label", lambda f: f.slug)
-    got = lambda *slugs: [c["copies"] for c in insights.profile([NS(slug=s) for s in slugs], cards)["copies"]]
+    monkeypatch.setattr(facts, "top_parts", lambda rec: rec)
+    monkeypatch.setattr(facts, "is_piece_of_part", lambda f, cards: False)
+    monkeypatch.setattr(facts, "slug_of", lambda f: f.slug)
+    monkeypatch.setattr(facts, "is_minor", lambda f: False)
+    monkeypatch.setattr(facts, "_label", lambda f: f.slug)
+    got = lambda *slugs: [c["copies"] for c in profile([NS(slug=s) for s in slugs], cards)["copies"]]
     assert got("o", "rop") == ["15-20"] and got("o") == ["60"]
 
 
@@ -485,7 +486,7 @@ def test_page_notes_name_parts_and_sources_that_exist():
 @pytest.mark.parametrize("flip", [False, True])
 @pytest.mark.parametrize("turn", [0, 500, 1300])
 def test_the_second_exon_of_a_gene_is_found(flip, turn):
-    import insights as I
+    from genes import split_gene
     from Bio.Seq import Seq
     from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
     from Bio.SeqRecord import SeqRecord
@@ -505,11 +506,11 @@ def test_the_second_exon_of_a_gene_is_found(flip, turn):
         [SimpleLocation(a, n, s), SimpleLocation(0, b, s)][::-1 if flip else 1])
     f = SeqFeature(loc, type="misc_feature", qualifiers={"label": ["Tat (1-90)"]})
     rec = SeqRecord(Seq(dna), annotations={"topology": "circular"})
-    got = I.split_gene(f, prot, rec)
+    got = split_gene(f, prot, rec)
     # the residue at the junction is left out of the search: 3 bases inside the exon
     assert got == ((x + 1, y - 3) if flip else (x + 4, y)) or turn, (got, x, y)
     assert got and (got[1] - got[0] + 1) % n == 3 * (len(prot) - 31)
-    assert I.split_gene(f, prot[:30] + prot[30:][::-1], rec) is None
+    assert split_gene(f, prot[:30] + prot[30:][::-1], rec) is None
 
 
 @engine
@@ -1135,9 +1136,9 @@ def test_a_broken_gene_is_not_called_another_form_in_one_frame(page):
 
 
 def test_a_tandem_repeat_is_named_and_is_no_protein():
-    import insights as I
-    assert I.repeat_unit("CCCTAA" * 90) == ("CCCTAA", 90)
-    assert I.repeat_unit(_filler(600, 403)) is None and I.repeat_unit("A" * 300) is None
+    from stretches import repeat_unit
+    assert repeat_unit("CCCTAA" * 90) == ("CCCTAA", 90)
+    assert repeat_unit(_filler(600, 403)) is None and repeat_unit("A" * 300) is None
 
 
 @engine
@@ -1307,9 +1308,9 @@ def test_a_tet_promoter_says_it_needs_its_activator(page):
 
 @engine
 def test_the_fc_is_numbered_as_antibody_papers_do(page):
-    import insights
+    from record import paper_numbers
     card = {"numbering": json.loads((ROOT / "page_notes.json").read_text())["numbering"]["IgG1_Fc_human"]["offsets"]}
-    assert insights.paper_numbers(["K106W", "E113S"], card) == ["K326W", "E333S"]
+    assert paper_numbers(["K106W", "E113S"], card) == ["K326W", "E333S"]
 
 
 @engine
@@ -1425,7 +1426,7 @@ def test_the_same_marker_twice_selects_in_both_cells(page):
 
 @engine
 def test_the_protein_behind_a_2a_peptide_is_no_fusion(page):
-    from insights import frame_text
+    from stretches import frame_text
     row = {"orf_aa": 200, "into": "T2A", "runs_on": True, "orf": None}
     assert "a protein of its own, which the 2A peptide separates" in frame_text(row)
 
@@ -1585,7 +1586,7 @@ def test_ends_missing_from_a_part_with_changes_are_told(page):
 
 @engine
 def test_names_are_compared_word_by_word(page):
-    from insights import same_name
+    from compare import same_name
     assert not same_name("cI857", ["cI", "lambda cI repressor"], True)
     assert not same_name("NES-DEVD-mCardinal-NLS", ["mCardinal"], True)
     assert not same_name("mVenus", ["Venus"], True)
@@ -2013,6 +2014,25 @@ def test_a_border_with_two_changes_is_drawn(page, flip):
 @pytest.mark.parametrize("kind,want", [("misc_feature", "SV40 NLS"), ("CDS", "dCas9")])
 def test_a_part_of_a_gene_keeps_its_own_name(page, kind, want):
     from Bio.SeqFeature import SeqFeature, SimpleLocation
-    from insights import own_label
+    from record import own_label
     f = SeqFeature(SimpleLocation(0, 21, 1), type=kind, qualifiers={"gene": ["dCas9"], "note": ["SV40 NLS"]})
     assert own_label(f) == want
+
+
+@engine
+def test_the_itrs_of_an_aav_plasmid_are_no_rna_hairpin(page):
+    itr, intron = _part("AAV2_ITR"), _part("SV40_16S_mini-intron")
+    from Bio.Seq import Seq
+    r = _annotate(page, _part("pUC_ori") + _filler(400, 2441) + itr + _filler(100, 2442) + intron + _filler(500, 2443) + str(Seq(itr).reverse_complement()) + _filler(400, 2444))
+    assert not any("hairpin" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_recoded_relative_of_a_protein_is_one_gene_and_not_a_piece(page):
+    # one residue in ten changed, evenly, and codons of its own
+    gfp = _part("GFP")
+    from Bio.Seq import Seq
+    prot = str(Seq(gfp).translate()).rstrip("*") if set(gfp) <= set("ACGT") else gfp
+    other = "".join("K" if i % 11 == 5 and x not in "MKGPC" and i < 215 else x for i, x in enumerate(prot))
+    r = _annotate(page, _part("pUC_ori") + _filler(400, 2451) + _coded(other) + _filler(400, 2452))
+    assert not any(f["kind"] == "piece" and "GFP" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]

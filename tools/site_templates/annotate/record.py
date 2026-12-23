@@ -1,0 +1,227 @@
+"""What every other module reads from an annotated record: a feature's part, place, size and name."""
+from __future__ import annotations
+
+import re
+
+from seqmake.annotate.label_format import piece_range
+
+
+PART_IRI = "https://w3id.org/seqmake/parts/part/"
+MAX_INTRON_BP = 6000
+MIN_PIECE_BP = 40           # shorter pieces are listed in the table, never a finding
+MIN_GAP_BP = 300            # an unexplained stretch worth naming
+MIN_ORF_AA = 100
+MIN_FUSED_BP = 120          # ... and one that is part of a gene fused to a known part
+MIN_REPEAT_BP = 400         # the shortest exact repeat reported
+K = 40                      # seed length of the repeat search
+
+
+# Origins that keep a plasmid in a cell. Phage f1 (single-stranded packaging) and
+# the SV40 origin and oriP (which need T antigen or EBNA1 from the host cell) are not
+# here: carrying one does not by itself say where the plasmid replicates.
+_NOT_A_REPLICON = re.compile(r"^(f1_ori|SV40_ori|oriP|SV40)")
+_CENTRAL = {"rep_origin"}
+
+
+def slug_of(f) -> str:
+    for x in f.qualifiers.get("db_xref", []):
+        if str(x).startswith(PART_IRI):
+            return str(x)[len(PART_IRI):]
+    return ""
+
+
+def _label(f) -> str:
+    label = str((f.qualifiers.get("label") or [f.type])[0])
+    for note in f.qualifiers.get("note", []):
+        m = re.search(r"original_label: (.+)$", str(note))
+        if m:
+            return m.group(1).strip()
+    return label
+
+
+def spans(f) -> list[tuple[int, int]]:
+    return [(int(p.start), int(p.end)) for p in f.location.parts]
+
+
+def _size(f) -> int:
+    return sum(e - s for s, e in spans(f))
+
+
+def whole_circle(f, n: int) -> bool:
+    """Its pieces cover the whole plasmid, wherever they start."""
+    at = 0
+    for s, e in sorted(spans(f)):
+        if s > at:
+            return False
+        at = max(at, e)
+    return at >= n
+
+
+def bounds(f, n: int) -> tuple[int, int]:
+    """1-based inclusive start and end, clockwise; start > end over the origin."""
+    ps = sorted(spans(f))
+    if whole_circle(f, n):
+        return 1, n
+    if len(ps) > 1 and ps[0][0] == 0 and ps[-1][1] == n:
+        # the piece that touches the end of the record comes first
+        i = next(k for k in range(1, len(ps)) if ps[k][0] > ps[k - 1][1])
+        return ps[i][0] + 1, ps[i - 1][1]
+    return ps[0][0] + 1, ps[-1][1]
+
+
+def coverage_mask(feats, n: int) -> bytearray:
+    mask = bytearray(n)
+    for f in feats:
+        for s, e in spans(f):
+            mask[s:e] = b"\x01" * (e - s)
+    return mask
+
+
+def _covered(f, mask) -> float:
+    return sum(sum(mask[s:e]) for s, e in spans(f)) / max(1, _size(f))
+
+
+def top_parts(rec) -> list:
+    """Features that are catalog parts (they carry a part IRI)."""
+    return [f for f in rec.features if f.location is not None and slug_of(f)]
+
+
+def is_piece_of_part(f, cards: dict) -> bool:
+    """Only part of the part is here. The engine calls a match whole from 90% of the
+    length; a gene that lost 15 bases or more at either end is a piece whatever its
+    length, since it may have lost its start or its frame's end."""
+    span = piece_range(str(f.qualifiers["label"][0]))
+    if span is None:
+        return False
+    c = cards.get(slug_of(f), {})
+    lost = max(span[0] - 1, (c.get("bp") or span[1]) - span[1])
+    return bool(f.qualifiers.get("truncated")) or (c.get("feature_type") == "CDS" and lost >= 15)
+
+
+def _pct(x: float) -> str:
+    p = 100 * x
+    return "less than 1%" if p < 1 else f"{p:.0f}%"
+
+
+def _names(card: dict, fallback: str) -> str:
+    """What a biologist calls it first, the catalog's precise name after it."""
+    name = card.get("name") or fallback
+    common = re.sub(r" \([^()]*\)$", "", card.get("common") or "")     # one bracket is enough
+    return f"{common} ({name})" if common and not _key(name).startswith(_key(common)) else name
+
+
+def _join(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def paper_numbers(residues: list, c: dict) -> list[str]:
+    """The changes as papers number them, where that is known for all of them and differs
+    from counting residues of the protein: EGFP's extra valine makes V163A residue 164."""
+    out = []
+    for t in residues:
+        m = re.fullmatch(r"([A-Z])(\d+)([A-Z*])", t)
+        off = next((o for lo, hi, o in c.get("numbering", []) if m and lo <= int(m[2]) <= hi), None)
+        if off is None:
+            return []
+        out.append(f"{m[1]}{int(m[2]) - off}{m[3]}")
+    return out if out != residues else []
+
+
+def _overlap_span(f, a: int, b: int, n: int) -> int:
+    """Bases of ``f`` in the stretch from ``a`` to ``b`` (0-based; ``b`` may lie past the origin)."""
+    return sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in spans(f) for d in (0, n))
+
+
+def _cells(c: dict) -> list[str]:
+    """The kinds of cell a part works in, in a reader's words."""
+    return [x for x, hs in (("bacteria", {"e_coli", "bacteria"}), ("yeast", {"yeast", "s_cerevisiae"}),
+                            ("mammalian cells", {"mammalian"}), ("plants", {"plants"}),
+                            ("insect cells", {"insect"})) if hs & set(c.get("hosts", []))]
+
+
+def _overlap(a, b) -> int:
+    return sum(max(0, min(e, y) - max(s, x)) for s, e in spans(a) for x, y in spans(b))
+
+
+def own_label(f) -> str:
+    keys = ("label", "gene", "product", "standard_name", "note")
+    # the gene of these is the one they serve or lie in, not their own name
+    if f.type in ("regulatory", "promoter", "terminator", "polyA_signal", "RBS", "enhancer", "misc_feature", "misc_binding", "protein_bind", "sig_peptide", "mat_peptide", "misc_recomb") and 0 < len(str((f.qualifiers.get("note") or [""])[0])) <= 40:
+        keys = ("label", "standard_name", "note", "gene", "product")
+    for k in keys:
+        if f.qualifiers.get(k):
+            return " ".join(str(f.qualifiers[k][0]).split())[:80]
+    if f.type == "regulatory" and (kind := str((f.qualifiers.get("regulatory_class") or ["other"])[0])) != "other":
+        return kind.replace("_", " ")
+    return f.type
+
+
+def _key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def _covered_by(prot: str, read: str, k: int = 7) -> dict[int, int]:
+    """Residues of ``prot`` (from 0) found in ``read`` in runs of ``k`` or more, each with its place in ``read``."""
+    at: dict[str, int] = {}
+    for i in range(len(read) - k + 1):
+        at.setdefault(read[i:i + k], i)
+    out: dict[int, int] = {}
+    for i in range(len(prot) - k + 1):
+        j = at.get(prot[i:i + k])
+        if j is not None:
+            for d in range(k):
+                out.setdefault(i + d, j + d)
+    return out
+
+
+def _translate(rec, dna: str) -> str:
+    return str((rec.seq[:0] + dna[:len(dna) - len(dna) % 3]).translate())
+
+
+def rename(rec, f, name: str) -> str:
+    """Give a feature a plain name, numbered when the map has it already, and keep its children."""
+    raw = str(f.qualifiers["label"][0])
+    others = {str(g.qualifiers["label"][0]) for g in rec.features if g is not f and g.qualifiers.get("label")}
+    new, k = name, 1
+    while new in others:
+        k += 1
+        new = f"{name}_{k}"
+    for g in rec.features:
+        if raw in map(str, g.qualifiers.get("parent", [])):
+            g.qualifiers["parent"] = [new]
+    f.qualifiers["label"] = [new]
+    if new != name:
+        f.qualifiers["note"] = [*f.qualifiers.get("note", []), f"original_label: {name}"]
+    return new
+
+
+def _rename_in_fusion(rec, f, old: str, new: str) -> None:
+    for g in rec.features:
+        raw = str((g.qualifiers.get("label") or [""])[0])
+        if g.type == "CDS" and not slug_of(g) and _overlap(f, g) >= 0.9 * _size(f):
+            told = re.sub(rf"(?<![\w(]){re.escape(old)}(?![\w(])", new, raw, count=1)
+            if told != raw:
+                for k in rec.features:
+                    if raw in map(str, k.qualifiers.get("parent", [])):
+                        k.qualifiers["parent"] = [told]
+                g.qualifiers["label"] = [told]
+
+
+def _is_whole(f) -> None:
+    f.type = "CDS"
+    for k in ("truncated", "partial_match", "truncated_original_type", "tier"):
+        f.qualifiers.pop(k, None)
+
+
+def _drop_changes(rec, raw: str) -> None:
+    """Take the marks of single changes off a feature that turned out to be another part."""
+    rec.features = [g for g in rec.features if not (raw in map(str, g.qualifiers.get("parent", [])) and g.type == "misc_feature"
+                    and re.fullmatch(r"[A-Z]\d+[A-Z]", str(g.qualifiers["label"][0])))]
+
+
+def _set_span(f, lo: int, hi: int, n: int) -> None:
+    """Put a feature on the 0-based stretch lo..hi, which may pass the end of a circle."""
+    from Bio.SeqFeature import CompoundLocation, SimpleLocation
+    st, lo, hi = f.location.strand, lo % n, (hi - 1) % n + 1
+    f.location = SimpleLocation(lo, hi, st) if lo < hi else CompoundLocation(
+        [SimpleLocation(lo, n, st), SimpleLocation(0, hi, st)][::1 if st == 1 else -1])
