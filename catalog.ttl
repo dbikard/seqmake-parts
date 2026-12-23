@@ -8791,10 +8791,8 @@ part:LAA_deg_tag a sbol:Component ;
     cat:category "protein_tag_domain" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:LAA_deg_tag_claim_works_in_corynebacterium,
-        part:LAA_deg_tag_claim_works_in_pseudomonas ;
+    cat:hasFunctionalClaim part:LAA_deg_tag_claim_works_in_pseudomonas ;
     cat:host "bacteria",
-        "corynebacterium",
         "e_coli",
         "pseudomonas" ;
     cat:slug "LAA_deg_tag" .
@@ -11119,10 +11117,8 @@ part:PEM7 a sbol:Component ;
     cat:category "promoter" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:PEM7_claim_works_in_pseudomonas ;
     cat:host "bacteria",
-        "e_coli",
-        "pseudomonas" ;
+        "e_coli" ;
     cat:slug "PEM7" ;
     cat:sourceAccession "GenBank:DQ124230" .
 
@@ -13098,8 +13094,12 @@ part:RepC_RSF1010 a sbol:Component ;
     cat:category "cds" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:RepC_RSF1010_claim_works_in_cyanobacteria,
+        part:RepC_RSF1010_claim_works_in_pseudomonas ;
     cat:host "bacteria",
-        "e_coli" ;
+        "cyanobacteria",
+        "e_coli",
+        "pseudomonas" ;
     cat:slug "RepC_RSF1010" ;
     cat:sourceAccession "NCBI:CAQ77177.1" .
 
@@ -50774,28 +50774,6 @@ part:L5_integrase_feature_7_range a sbol:Range ;
     sbol:sequence part:L5_integrase_sequence ;
     sbol:start 349 .
 
-part:LAA_deg_tag_claim_works_in_corynebacterium a cat:FunctionalClaim ;
-    rdfs:label "Tags of the ssrA type also make a yellow fluorescent protein unstable in Corynebacterium glutamicum." ;
-    dcterms:references pubmed:22938655 ;
-    prov:wasDerivedFrom pubmed:22938655 ;
-    prov:wasGeneratedBy part:LAA_deg_tag_claim_works_in_corynebacterium_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "host_range" ;
-    cat:claimValue "{\"host\": \"Corynebacterium glutamicum\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:lastChecked "2026-12-23"^^xsd:date ;
-    cat:sourceQuote "we used SsrA-mediated peptide tagging for the construction of unstable variants of the GFP derivative eYFP (enhanced yellow fluorescent protein) and applied those for transient gene expression analysis in the industrial platform organism Corynebacterium glutamicum." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" ;
-    cat:usefulness "high" ;
-    cat:usefulnessRationale "says in which bacterium the part has been shown to work" .
-
-part:LAA_deg_tag_claim_works_in_corynebacterium_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
-
 part:LAA_deg_tag_claim_works_in_pseudomonas a cat:FunctionalClaim ;
     rdfs:label "In Pseudomonas putida, as in E. coli, GFP variants with short C-terminal degradation tags of this family are unstable, with half-lives from 40 minutes to a few hours." ;
     dcterms:references pubmed:9603842 ;
@@ -55529,28 +55507,6 @@ part:PD_E20_sequence a sbol:Sequence ;
     sbol:elements "AAAAAACTGCAAAAAATAGTTTGACACCCTAGCCGATAGGCTTTAAGATGTACCCAGTTCGATGAGAGCGATAAC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:PEM7_claim_works_in_pseudomonas a cat:FunctionalClaim ;
-    rdfs:label "It drives the guide RNA of a CRISPR-Cas9 vector used in Pseudomonas putida. From one copy in the chromosome of strain KT2440 it gave too little red fluorescent protein for a reporter." ;
-    dcterms:references pubmed:30861315 ;
-    prov:wasDerivedFrom pubmed:30861315 ;
-    prov:wasGeneratedBy part:PEM7_claim_works_in_pseudomonas_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "host_range" ;
-    cat:claimValue "{\"host\": \"Pseudomonas putida KT2440\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:lastChecked "2026-12-23"^^xsd:date ;
-    cat:sourceQuote "Since this promoter was found to give a too low expression (data not shown), its sequence was exchanged with the strong P _14g_ promoter" ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "full text" ;
-    cat:usefulness "high" ;
-    cat:usefulnessRationale "says in which bacterium the part has been shown to work" .
-
-part:PEM7_claim_works_in_pseudomonas_provenance a prov:Activity ;
-    cat:agent "ai-assistant" ;
-    cat:fromDoc "primary" ;
-    cat:method "ai-extraction" .
 
 part:PEM7_sequence a sbol:Sequence ;
     sbol:displayId "PEM7_sequence" ;
@@ -61403,6 +61359,50 @@ part:ReaChR_sequence a sbol:Sequence ;
     sbol:elements "MVSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWVVFALSVACLGWYAYQAWRATCGWEEVYVALIEMMKSIIEAFHEFDSPATLWLSSGNGVVWMRYGEWLLTCPVILIHLSNLTGLKDDYSKRTMGLLVSDVGCIVWGATSAMCTGWTKILFFLISLSYGMYTYFHAAKVYIEAFHTVPKGLCRQLVRAMAWLFFVSWGMFPVLFLLGPEGFGHISPYGSAIGHSILDLIAKNMWGVLGNYLRVKIHEHILLYGDIRKKQKITIAGQEMEVETLVAEEEDKYESS" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:RepC_RSF1010_claim_works_in_cyanobacteria a cat:FunctionalClaim ;
+    rdfs:label "Shuttle plasmids with the RSF1010 replicon were conjugated into three cyanobacteria: Anabaena, Leptolyngbya and Synechocystis." ;
+    dcterms:references pubmed:25074377 ;
+    prov:wasDerivedFrom pubmed:25074377 ;
+    prov:wasGeneratedBy part:RepC_RSF1010_claim_works_in_cyanobacteria_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"host\": \"Anabaena sp. PCC 7120, Leptolyngbya sp. BL0902, Synechocystis sp. PCC 6803\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Both the WT and the mobAY25F mutant were successfully conjugated into these three strains." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says in which bacterium the part has been shown to work" .
+
+part:RepC_RSF1010_claim_works_in_cyanobacteria_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:RepC_RSF1010_claim_works_in_pseudomonas a cat:FunctionalClaim ;
+    rdfs:label "RSF1010, which encodes this replication protein, is maintained stably in Pseudomonas putida and Pseudomonas aeruginosa." ;
+    dcterms:references pubmed:417070 ;
+    prov:wasDerivedFrom pubmed:417070 ;
+    prov:wasGeneratedBy part:RepC_RSF1010_claim_works_in_pseudomonas_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"host\": \"Pseudomonas putida, Pseudomonas aeruginosa\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "RSF1010 plasmid DNA was introduced into Pseudomonas putida and P. aeruginosa cells and maintained stably" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says in which bacterium the part has been shown to work" .
+
+part:RepC_RSF1010_claim_works_in_pseudomonas_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
 
 part:RepC_RSF1010_sequence a sbol:Sequence ;
     sbol:displayId "RepC_RSF1010_sequence" ;
