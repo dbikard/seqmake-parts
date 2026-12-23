@@ -15723,7 +15723,7 @@ part:TetR_A a sbol:Component ;
 
 part:Thy1.1 a sbol:Component ;
     rdfs:label "Thy1.1" ;
-    dcterms:description "Mouse cell-surface protein used on retroviral vectors to mark transduced cells. Antibodies specific for Thy1.1 pick out these cells when the host mouse carries the other allele, Thy1.2." ;
+    dcterms:description "Mouse cell-surface protein used on retroviral vectors to mark transduced cells. Antibodies specific for Thy1.1 pick out these cells when both the cells and the host mouse carry the other allele, Thy1.2." ;
     dcterms:references pubmed:2868059,
         pubmed:42818858 ;
     dcterms:title "Thy1.1" ;
@@ -15742,6 +15742,31 @@ part:Thy1.1 a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "Thy1.1" ;
     cat:sourceAccession "NCBI:AAR17087" .
+
+part:Thy1.2 a sbol:Component ;
+    rdfs:label "Thy1.2" ;
+    dcterms:description "Mouse cell-surface protein used on viral vectors to mark transduced cells. Antibodies specific for Thy1.2 pick out these cells when both the cells and the host mouse carry the other allele, Thy1.1. Wild-type C57BL/6 mice carry Thy1.2 themselves." ;
+    dcterms:references pubmed:2868059,
+        pubmed:42818858 ;
+    dcterms:title "Thy1.2" ;
+    sbol:displayId "Thy1.2" ;
+    sbol:hasFeature part:Thy1.2_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Thy1.2_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P01831> ;
+    skos:altLabel "CD90.2",
+        "Thy-1.2",
+        "mouse Thy1.2" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Thy1.2_claim_host_allele,
+        part:Thy1.2_claim_reporter ;
+    cat:host "mammalian" ;
+    cat:slug "Thy1.2" ;
+    cat:sourceAccession "UniProt:P01831" .
 
 part:Tn5_inside_end a sbol:Component ;
     rdfs:label "Tn5 inside end" ;
@@ -16619,6 +16644,37 @@ part:YFP a sbol:Component ;
     cat:documented false ;
     cat:host "any" ;
     cat:slug "YFP" .
+
+part:YPet a sbol:Component ;
+    rdfs:label "YPet" ;
+    dcterms:description "Bright yellow fluorescent protein, evolved together with the cyan protein CyPet as a pair for FRET sensors. It is excited at 517 nm and emits at 530 nm. It tends to pair with itself, which can distort measurements." ;
+    dcterms:references pubmed:15696158,
+        pubmed:25735979,
+        pubmed:40405461 ;
+    dcterms:title "YPet" ;
+    sbol:displayId "YPet" ;
+    sbol:hasFeature part:YPet_feature_0,
+        part:YPet_feature_1,
+        part:YPet_feature_2,
+        part:YPet_feature_3,
+        part:YPet_feature_4,
+        part:YPet_feature_5 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:YPet_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AJX36265.1> ;
+    skos:altLabel "YFP for energy transfer",
+        "yellow fluorescent protein for energy transfer" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:YPet_claim_brightness,
+        part:YPet_claim_dimerization,
+        part:YPet_claim_fret_pair ;
+    cat:host "any" ;
+    cat:slug "YPet" ;
+    cat:sourceAccession "NCBI:AJX36265.1" .
 
 part:YlLEU2 a sbol:Component ;
     rdfs:label "LEU2 (Y. lipolytica)" ;
@@ -19287,6 +19343,30 @@ part:gpdII_promoter_Agaricus_bisporus a sbol:Component ;
     cat:slug "gpdII_promoter_Agaricus_bisporus" ;
     cat:sourceAccession "GenBank:DQ075248" .
 
+part:gpt a sbol:Component ;
+    rdfs:label "gpt" ;
+    dcterms:description "Purine salvage enzyme of E. coli, used as a selection marker in mammalian cells. Cells that make it can use xanthine, so they survive mycophenolic acid when xanthine is supplied." ;
+    dcterms:references pubmed:6251549,
+        pubmed:7017722 ;
+    dcterms:title "gpt" ;
+    sbol:displayId "gpt" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:gpt_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0A9M5> ;
+    skos:altLabel "E. coli gpt",
+        "Ecogpt",
+        "XGPRT",
+        "xanthine-guanine phosphoribosyltransferase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:gpt_claim_selection ;
+    cat:host "mammalian" ;
+    cat:slug "gpt" ;
+    cat:sourceAccession "UniProt:P0A9M5" .
+
 part:group_I_intron_Tetrahymena a sbol:Component ;
     rdfs:label "group I intron (Tetrahymena)" ;
     dcterms:description "Intron that cuts itself out of an RNA and joins the two ends, with no protein needed. A guide sequence near its start must pair with the bases just before the intron. Copies that lack this sequence and carry the change G264A do not splice and serve as negative controls." ;
@@ -19707,6 +19787,34 @@ part:hr5_enhancer_vector_form a sbol:Component ;
     cat:host "insect" ;
     cat:slug "hr5_enhancer_vector_form" ;
     cat:sourceAccession "GenBank:AY522575" .
+
+part:hsp-16_2_promoter a sbol:Component ;
+    rdfs:label "hsp-16.2 promoter (C. elegans)" ;
+    dcterms:description "Heat-inducible promoter of a C. elegans small heat shock gene, used to switch on a gene in most cells of the worm body by a heat shock. It does not respond to heat in early embryos or in developing germ cells. Some expression without heat shock has been reported." ;
+    dcterms:references pubmed:1550963,
+        pubmed:15994029,
+        pubmed:3017958,
+        pubmed:37644049 ;
+    dcterms:title "hsp-16.2 promoter (C. elegans)" ;
+    sbol:displayId "hsp-16_2_promoter" ;
+    sbol:hasFeature part:hsp-16_2_promoter_feature_0,
+        part:hsp-16_2_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hsp-16_2_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M14334.1> ;
+    skos:altLabel "Phsp-16.2",
+        "hsp-16.2 promoter",
+        "hsp-16.2p",
+        "hsp16-2 promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hsp-16_2_promoter_claim_leaky,
+        part:hsp-16_2_promoter_claim_no_early_embryo ;
+    cat:slug "hsp-16_2_promoter" ;
+    cat:sourceAccession "GenBank:M14334.1" .
 
 part:hsp60_promoter_BCG a sbol:Component ;
     rdfs:label "hsp60 promoter (M. bovis BCG)" ;
@@ -67607,6 +67715,61 @@ part:Thy1.1_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Thy1.2_claim_host_allele a cat:FunctionalClaim ;
+    rdfs:label "Wild-type C57BL/6 mice carry Thy1.2, so it does not mark cells apart from theirs." ;
+    dcterms:references pubmed:42818858 ;
+    prov:wasDerivedFrom pubmed:42818858 ;
+    prov:wasGeneratedBy part:Thy1.2_claim_host_allele_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"allele\": \"Thy1.2\", \"strain\": \"C57BL/6\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "P14 CD8+ T cells with a Thy1.2 congenic marker, identical to wild-type C57BL/6" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "decides which allele to use" .
+
+part:Thy1.2_claim_host_allele_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Thy1.2_claim_reporter a cat:FunctionalClaim ;
+    rdfs:label "As a retroviral reporter in mouse CD8+ T cells, Thy1 did not measurably change the differentiation phenotypes tested or the recovery of the transferred cells." ;
+    dcterms:references pubmed:42818858 ;
+    prov:wasDerivedFrom pubmed:42818858 ;
+    prov:wasGeneratedBy part:Thy1.2_claim_reporter_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"cells\": \"mouse CD8+ T cells\", \"delivery\": \"retrovirus\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "In the experimental settings tested, exogenous Thy1 reporter expression did not measurably alter the assessed differentiation phenotypes or donor-cell recovery." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "whether the marker disturbs the cells" .
+
+part:Thy1.2_claim_reporter_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Thy1.2_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:2868059 ;
+    dcterms:title "R108Q" ;
+    sbol:displayId "Thy1.2_feature_0" ;
+    sbol:hasLocation part:Thy1.2_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:Thy1.2_feature_0_range a sbol:Range ;
+    sbol:end 108 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Thy1.2_sequence ;
+    sbol:start 108 .
+
 part:Tn5_inside_end_sequence a sbol:Sequence ;
     sbol:displayId "Tn5_inside_end_sequence" ;
     sbol:elements "CTGTCTCTTGATCAGATCT" ;
@@ -70160,6 +70323,141 @@ part:YFP_feature_4_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:YFP_sequence ;
     sbol:start 204 .
+
+part:YPet_claim_brightness a cat:FunctionalClaim ;
+    rdfs:label "YPet is nearly 30% brighter than Venus." ;
+    dcterms:references pubmed:40405461 ;
+    prov:wasDerivedFrom pubmed:40405461 ;
+    prov:wasGeneratedBy part:YPet_claim_brightness_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"percent_brighter\": 30, \"relative_to\": \"Venus\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "YPet is nearly 30% brighter than Venus" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "choice of yellow protein" .
+
+part:YPet_claim_brightness_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:YPet_claim_dimerization a cat:FunctionalClaim ;
+    rdfs:label "YPet dimerizes at concentrations used in cells (Kd 3.4 µM), which affects intensity, energy transfer and lifetime readings." ;
+    dcterms:references pubmed:40405461 ;
+    prov:wasDerivedFrom pubmed:40405461 ;
+    prov:wasGeneratedBy part:YPet_claim_dimerization_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"kd_uM\": 3.4}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "YPet dimerizes at concentrations used in cellular studies (KD1-2 = 3.4 μM) which impacts quantitative interpretation of emission intensity, rotational freedom, energy transfer, and lifetime." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "may distort a FRET measurement" .
+
+part:YPet_claim_dimerization_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:YPet_claim_fret_pair a cat:FunctionalClaim ;
+    rdfs:label "The CyPet-YPet pair gave a 20-fold ratiometric FRET change, against 3-fold for the pair it was evolved from." ;
+    dcterms:references pubmed:15696158 ;
+    prov:wasDerivedFrom pubmed:15696158 ;
+    prov:wasGeneratedBy part:YPet_claim_fret_pair_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"donor\": \"CyPet\", \"fold_change\": 20, \"parental_fold_change\": 3}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The resulting pair, CyPet-YPet, exhibited a 20-fold ratiometric FRET signal change, as compared to threefold for the parental pair." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "its main use" .
+
+part:YPet_claim_fret_pair_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:YPet_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "I47L" ;
+    sbol:displayId "YPet_feature_0" ;
+    sbol:hasLocation part:YPet_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:YPet_feature_0_range a sbol:Range ;
+    sbol:end 48 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:YPet_sequence ;
+    sbol:start 48 .
+
+part:YPet_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "L68V" ;
+    sbol:displayId "YPet_feature_1" ;
+    sbol:hasLocation part:YPet_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:YPet_feature_1_range a sbol:Range ;
+    sbol:end 69 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:YPet_sequence ;
+    sbol:start 69 .
+
+part:YPet_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "S208F" ;
+    sbol:displayId "YPet_feature_2" ;
+    sbol:hasLocation part:YPet_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:YPet_feature_2_range a sbol:Range ;
+    sbol:end 209 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:YPet_sequence ;
+    sbol:start 209 .
+
+part:YPet_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "V224L" ;
+    sbol:displayId "YPet_feature_3" ;
+    sbol:hasLocation part:YPet_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:YPet_feature_3_range a sbol:Range ;
+    sbol:end 225 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:YPet_sequence ;
+    sbol:start 225 .
+
+part:YPet_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "L231E" ;
+    sbol:displayId "YPet_feature_4" ;
+    sbol:hasLocation part:YPet_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:YPet_feature_4_range a sbol:Range ;
+    sbol:end 232 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:YPet_sequence ;
+    sbol:start 232 .
+
+part:YPet_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "D234N" ;
+    sbol:displayId "YPet_feature_5" ;
+    sbol:hasLocation part:YPet_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:YPet_feature_5_range a sbol:Range ;
+    sbol:end 235 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:YPet_sequence ;
+    sbol:start 235 .
 
 part:YlLEU2_sequence a sbol:Sequence ;
     sbol:displayId "YlLEU2_sequence" ;
@@ -75500,6 +75798,33 @@ part:gpdII_promoter_Agaricus_bisporus_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:gpt_claim_selection a cat:FunctionalClaim ;
+    rdfs:label "Mammalian cells that make the enzyme can be selected with xanthine in medium containing aminopterin and mycophenolic acid." ;
+    dcterms:references pubmed:7017722 ;
+    prov:wasDerivedFrom pubmed:7017722 ;
+    prov:wasGeneratedBy part:gpt_claim_selection_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "selection_marker" ;
+    cat:claimValue "{\"agents\": [\"mycophenolic acid\", \"aminopterin\"], \"host\": \"mammalian cells\", \"supplement\": \"xanthine\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "surviving cells producing XGPRT can be selectively grown with xanthine as the sole precursor for guanine nucleotide formation in a medium containing inhibitors (aminopterin and mycophenolic acid) that block de novo purine nucleotide synthesis" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how to select" .
+
+part:gpt_claim_selection_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:gpt_sequence a sbol:Sequence ;
+    sbol:displayId "gpt_sequence" ;
+    sbol:elements "MSEKYIVTWDMLQIHARKLASRLMPSEQWKGIIAVSRGGLVPGALLARELGIRHVDTVCISSYDHDNQRELKVLKRAEGDGEGFIVIDDLVDTGGTAVAIREMYPKAHFVTIFAKPAGRPLVDDYVVDIPQDTWIEQPWDMGVVFVPPISGR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:group_I_intron_Tetrahymena_claim_plants a cat:FunctionalClaim ;
     rdfs:label "Placed inside the sfGFP gene, the ribozyme spliced itself out in Nicotiana benthamiana leaves; less sfGFP was made than from an uninterrupted gene." ;
     dcterms:references pubmed:39919021 ;
@@ -76257,6 +76582,74 @@ part:hr5_enhancer_vector_form_feature_2_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:hr5_enhancer_vector_form_sequence ;
     sbol:start 98 .
+
+part:hsp-16_2_promoter_claim_leaky a cat:FunctionalClaim ;
+    rdfs:label "The hsp-16.2 promoter of pPD49.78 is active in most somatic cells and gives some expression without heat shock, between 15 and 25 °C." ;
+    dcterms:references pubmed:37644049 ;
+    prov:wasDerivedFrom pubmed:37644049 ;
+    prov:wasGeneratedBy part:hsp-16_2_promoter_claim_leaky_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "leakiness" ;
+    cat:claimValue "{\"host\": \"C. elegans\", \"temperature_C\": \"15-25\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "These vectors contain an inducible hsp-16.2 heat shock promoter that is active in the majority of somatic cells. Note that the promoter is leaky, enabling gene expression even at normal culturing temperatures between 15-25 °C." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "methods" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "expect background without heat shock" .
+
+part:hsp-16_2_promoter_claim_leaky_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:hsp-16_2_promoter_claim_no_early_embryo a cat:FunctionalClaim ;
+    rdfs:label "The hsp16 genes are not heat inducible during gametogenesis or early embryogenesis." ;
+    dcterms:references pubmed:1550963 ;
+    prov:wasDerivedFrom pubmed:1550963 ;
+    prov:wasGeneratedBy part:hsp-16_2_promoter_claim_no_early_embryo_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"C. elegans\", \"not_inducible_in\": [\"gametogenesis\", \"early embryogenesis\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "their heat inducibility is developmentally restricted; they are not heat inducible during gametogenesis or early embryogenesis" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "stages where a heat shock will not switch it on" .
+
+part:hsp-16_2_promoter_claim_no_early_embryo_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hsp-16_2_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3017958 ;
+    dcterms:title "heat shock element 1" ;
+    sbol:displayId "hsp-16_2_promoter_feature_0" ;
+    sbol:hasLocation part:hsp-16_2_promoter_feature_0_range ;
+    sbol:role so:0002205 .
+
+part:hsp-16_2_promoter_feature_0_range a sbol:Range ;
+    sbol:end 146 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:hsp-16_2_promoter_sequence ;
+    sbol:start 133 .
+
+part:hsp-16_2_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3017958 ;
+    dcterms:title "heat shock element 2" ;
+    sbol:displayId "hsp-16_2_promoter_feature_1" ;
+    sbol:hasLocation part:hsp-16_2_promoter_feature_1_range ;
+    sbol:role so:0002205 .
+
+part:hsp-16_2_promoter_feature_1_range a sbol:Range ;
+    sbol:end 300 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hsp-16_2_promoter_sequence ;
+    sbol:start 287 .
 
 part:hsp60_promoter_BCG_claim_expression_yield a cat:FunctionalClaim ;
     rdfs:label "Vectors using the BCG hsp60 and hsp70 promoters gave E. coli beta-galactosidase at more than 10% of total cell protein." ;
@@ -93789,6 +94182,12 @@ part:TetOn3G a sbol:Component ;
     cat:slug "TetOn3G" ;
     cat:sourceAccession "NCBI:QHJ90342.1" .
 
+part:Thy1.2_sequence a sbol:Sequence ;
+    sbol:displayId "Thy1.2_sequence" ;
+    sbol:elements "MNPAISVALLLSVLQVSRGQKVTSLTACLVNQNLRLDCRHENNTKDNSIQHEFSLTREKRKHVLSGTLGIPEHTYRSRVTLSNQPYIKVLTLANFTTKDEGDYFCELQVSGANPMSSNKSISVYRDKLVKCGGISLLVQNTSWMLLLLLSLSLLQALDFISL" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Tol1_left_end_sequence a sbol:Sequence ;
     sbol:displayId "Tol1_left_end_sequence" ;
     sbol:elements "CAGTAGCGGTTCTAGGCACGGGCCGTCCGGGCGGTGGCCTGGGGCGGAAAACTGAAGGGGGGCGGCACCGGCGGCTCAGCCCTTGTAATATATTATATGCACCACTATTGGTTTACTTATGTCACAGTTTGTAAGTTTGTAACAGCCTGAACCTG" ;
@@ -95042,6 +95441,12 @@ part:hPEST_sequence a sbol:Sequence ;
     sbol:displayId "hPEST_sequence" ;
     sbol:elements "SHGFPPEVEEQAAGTLPMSCAQESGMDRHPAACASARINV" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:hsp-16_2_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "hsp-16_2_promoter_sequence" ;
+    sbol:elements "GATCAAGAGCATTTGAATCAGAATATGGAGAACGGAGCATGAGCATTTTCGAAGTTTTTTAGATGCACTAGAACAAAGCGTGTTGGCTTCCTCTGAGCCCGCTTTCCTTATATACCCGCATTCTGCAGCCTTACAGAATGTTCTAGAAGGTCCTAGATGCATTCGTTTGAAAATACTCCCGGTGGGTGCAAAGAGACGCAGACGGAAAATGTATCTGGGTCTCTTTATTGTGTACACTACTTTTCCATGTACCGAATGTGAGTCGCCCTCCTTTTGCAACAAGCAGCTCGAATGTTCTAGAAAAAGGTGGAAAATAGTATAAATACCGTTGAAAATAAATACCGAACAACATTTGCTCTAATTGTGAAATTAGAAATCTTCAAACTATAATC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:ie1_promoter_AcMNPV_sequence a sbol:Sequence ;
@@ -96389,6 +96794,12 @@ part:Pxyl_tet_sequence a sbol:Sequence ;
 part:Tn5_transposase_sequence a sbol:Sequence ;
     sbol:displayId "Tn5_transposase_sequence" ;
     sbol:elements "MITSALHRAADWAKSVFSSAALGDPRRTARLVNVAAQLAKYSGKSITISSEGSEAMQEGAYRFIRNPNVSAEAIRKAGAMQTVKLAQEFPELLAIEDTTSLSYRHQVAEELGKLGSIQDKSRGWWVHSVLLLEATTFRTVGLLHQEWWMRPDDPADADEKESGKWLAAAATSRLRMGSMMSNVIAVCDREADIHAYLQDKLAHNERFVVRSKHPRKDVESGLYLYDHLKNQPELGGYQISIPQKGVVDKRGKRKNRPARKASLSLRSGRITLKQGNITLNAVLAEEINPPKGETPLKWLLLTSEPVESLAQALRVIDIYTHRWRIEEFHKAWKTGAGAERQRMEEPDNLERMVSILSFVAVRLLQLRESFTLPQALRAQGLLKEAEHVESQSAETVLTPDECQLLGYLDKGKRKRKEKAGSLQWAYMAIARLGGFMDSKRTGIASWGALWEGWEALQSKLDGFLAAKDLMAQGIKI" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:YPet_sequence a sbol:Sequence ;
+    sbol:displayId "YPet_sequence" ;
+    sbol:elements "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKLLCTTGKLPVPWPTLVTTLGYGVQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYITADKQKNGIKANFKIRHNIEDGGVQLADHYQQNTPIGDGPVLLPDNHYLSYQSALFKDPNEKRDHMVLLEFLTAAGITEGMNELYK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

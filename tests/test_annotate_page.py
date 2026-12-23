@@ -1943,11 +1943,11 @@ def test_lacza_behind_a_cloning_site_is_not_said_to_lack_its_start(page):
 
 @engine
 def test_the_closest_published_fluorescent_protein_gives_the_name(page):
-    ypet = json.loads((ROOT / "named_proteins.json").read_text())["proteins"]["YPet"]
-    s = _part("pUC_ori") + _filler(300, 2281) + _coded(_changed(ypet["part"], *[t for t in ypet["changes"] if t != "K207A"])) + _filler(300, 2282)
+    cypet = json.loads((ROOT / "named_proteins.json").read_text())["proteins"]["CyPet"]
+    s = _part("pUC_ori") + _filler(300, 2281) + _coded(_changed(cypet["part"], *[t for t in cypet["changes"] if t != "A88V"])) + _filler(300, 2282)
     found = _annotate(page, s)["insights"]["findings"]
-    assert [f["title"] for f in found if "YPet" in f["title"]] == ["YPet with A206K"]
-    assert not any("SYFP2 with" in f["title"] for f in found)
+    assert [f["title"] for f in found if "CyPet" in f["title"]] == ["CyPet with V87A"], [f["title"] for f in found]
+    assert not any(f["title"].startswith("CFP with") for f in found)
 
 
 @engine
@@ -2983,3 +2983,10 @@ def test_a_piece_goes_on_past_one_other_residue(page):
     q = _part("SYFP2").rstrip("*")
     r = _annotate(page, _part("pUC_ori") + _filler(300, 5081) + _coded(q[:224] + "L" + q[225:229] + _protein(30, 5082)) + _filler(300, 5083))
     assert not any("last 45 bases" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+
+
+@engine
+def test_a_2a_peptide_of_another_virus_is_no_changed_p2a(page):
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5091) + _coded("M" + _protein(120, 5092) + _part("ERBV-1_2A") + _protein(120, 5093)) + _filler(300, 5094))
+    twos = [p["label"] for p in r["parts"] if "2A" in p["label"] and "-" not in p["label"].replace("ERBV-1", "")]
+    assert twos == ["ERBV-1 2A"], twos
