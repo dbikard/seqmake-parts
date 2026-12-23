@@ -1938,3 +1938,12 @@ def test_lacza_behind_a_cloning_site_is_not_said_to_lack_its_start(page):
     s = _part("pUC_ori") + _filler(300, 2271) + "TAAGCACACATGACCATGGCTGAATTCGAGCTCGGTACCCGGGGATCC" + z[27:] + _filler(300, 2272)
     texts = [f for f in _annotate(page, s)["insights"]["findings"] if "lacZ" in f["title"]]
     assert not any("without its first" in f["title"] for f in texts)
+
+
+@engine
+def test_the_closest_published_fluorescent_protein_gives_the_name(page):
+    ypet = json.loads((ROOT / "named_proteins.json").read_text())["proteins"]["YPet"]
+    s = _part("pUC_ori") + _filler(300, 2281) + _coded(_changed(ypet["part"], *[t for t in ypet["changes"] if t != "K207A"])) + _filler(300, 2282)
+    found = _annotate(page, s)["insights"]["findings"]
+    assert [f["title"] for f in found if "YPet" in f["title"]] == ["YPet with A206K"]
+    assert not any("SYFP2 with" in f["title"] for f in found)

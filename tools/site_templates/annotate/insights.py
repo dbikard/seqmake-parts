@@ -2050,6 +2050,33 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
                 but = _join([f"{x}{at}{y}" for at, x, y, text in (
                     (80, "Q", "R", "HMKRHDFF"), (80, "R", "Q", "HMKQHDFF"), (231, "H", "L", "ITLGMDEL"), (231, "L", "H", "ITHGMDEL"))
                     if text in core and text not in q])
+        if not fits and any("fpbase" in r[2] for r in c.get("relatives", [])) and core:
+            # no published protein is the same: one that is much closer than the catalog's part gives the name (YPet with A206K)
+            off = lambda q: [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[-len(core):], core), len(q) - len(core) + 1) if x != y] if len(core) <= len(q) <= len(core) + 8 else ["?"] * 99
+            mine = off(seqs[slug][1].rstrip("*"))
+            near = min(((len(off(q)), name.lower(), name, off(q), url, base) for (name, _), (q, url, base, *_) in theirs.items() if "fpbase" in url), default=None)
+            if near and near[0] <= 2 and 2 * near[0] <= len(mine) and len(mine) >= 4:
+                _, _, name, extra, url, base = near
+                f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
+                told = _join(paper_numbers(extra, cards[base]) or extra)
+                if nearly:
+                    _is_whole(f)
+                _drop_changes(rec, raw)
+                s, e = bounds(f, n := len(rec.seq))
+                # its own start codon, where the first residues are others
+                if read[:3].upper() != "ATG" and s <= e and 30 < s and e < n - 30:
+                    up = str(rec.seq[s - 25:s - 1] if f.location.strand == 1 else rec.seq[e:e + 24].reverse_complement()).upper()
+                    codons = [up[i:i + 3] for i in range(0, 24, 3)][::-1]
+                    k = codons.index("ATG") + 1 if "ATG" in codons else 0
+                    if k and not {"TAA", "TAG", "TGA"} & set(codons[:k]):
+                        _set_span(f, s - 1 - (3 * k if f.location.strand == 1 else 0), e + (0 if f.location.strand == 1 else 3 * k), n)
+                        s, e = bounds(f, n)
+                finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": False, "score": 60,
+                              "title": f"{name} with {told}", "text": f"Of the published fluorescent proteins, this one is closest to {name}, a relative of {_names(cards[base], base)}. It differs from {name} by {told}.",
+                              "source": "FPbase", "url": url})
+                _rename_in_fusion(rec, f, plain, name)
+                rename(rec, f, f"{name} {' '.join(paper_numbers(extra, cards[base]) or extra)}")
+                continue
         if not fits:
             continue
         name, url, base, diff, what = min(fits, key=lambda x: x[0].lower())
