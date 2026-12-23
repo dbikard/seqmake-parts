@@ -217,7 +217,7 @@ def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
 def most_alike(rec, cards: dict, seqs: dict) -> set:
     """A protein drawn with several changes, or as a piece with some, when another part of the catalog shares clearly more
     of it (an mCherry without its first residues drawn as mRFP1): that one names it. Returns the names no longer used."""
-    k, gone, words = 8, set(), None
+    k, gone = 8, set()
     for f in top_parts(rec):
         slug, raw = slug_of(f), str(f.qualifiers["label"][0])
         c, q = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*")
@@ -235,17 +235,14 @@ def most_alike(rec, cards: dict, seqs: dict) -> set:
         own = sum(w in mine for w in here)
         if "*" in got or own >= 0.9 * len(here):
             continue
-        if words is None:
-            words = {}
-            for s, v in seqs.items():
-                p = ((v or ("", ""))[1] or "").rstrip("*")
-                if len(p) >= 100 and cards.get(s, {}).get("coding"):
-                    for i in range(len(p) - k + 1):
-                        words.setdefault(p[i:i + k], {}).setdefault(s, i)
+        spots = {w: i for i, w in enumerate(here)}
         tally: dict = {}
-        for i, w in enumerate(here):
-            for s, j in words.get(w, {}).items():
-                tally.setdefault(s, []).append(j - i)
+        for s, v in seqs.items():
+            p = ((v or ("", ""))[1] or "").rstrip("*")
+            if len(p) >= 100 and cards.get(s, {}).get("coding"):
+                # every fourth word first: most proteins have none of them
+                if any(p[j:j + k] in spots for j in range(0, len(p) - k + 1, 4)):
+                    tally[s] = [j - spots[p[j:j + k]] for j in range(len(p) - k + 1) if p[j:j + k] in spots]
         # of two that share as much, the one of this length
         rank = sorted(((len(v), -abs(len((seqs[s][1] or "").rstrip("*")) - len(got)), s) for s, v in tally.items()), reverse=True)
         if not rank or rank[0][2] == slug or rank[0][0] <= own + 12:
