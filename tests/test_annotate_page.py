@@ -1428,7 +1428,7 @@ def test_the_same_marker_twice_selects_in_both_cells(page):
 def test_the_protein_behind_a_2a_peptide_is_no_fusion(page):
     from stretches import frame_text
     row = {"orf_aa": 200, "into": "T2A", "runs_on": True, "orf": None}
-    assert "a protein of its own, which the 2A peptide separates" in frame_text(row)
+    assert "The 2A peptide separates what is read there" in frame_text(row)
 
 
 @engine
@@ -2047,3 +2047,17 @@ def test_a_protein_whose_changes_stand_together_near_its_end_is_named(page, flip
     s = _part("pUC_ori") + _filler(400, 2461) + _coded(_part("mCherry"))[:-3] + _coded("GSGSGS")[-21:-3] + _coded(other) + _filler(400, 2462)
     r = _annotate(page, str(Seq(s).reverse_complement()) if flip else s)
     assert "AsLOV2" in {x["slug"] for x in r["parts"]}, r["parts"]
+
+
+@engine
+def test_the_actin_promoter_is_not_a_piece_of_a_longer_promoter(page):
+    cba = _part("CBA_promoter")
+    r = _annotate(page, _part("pUC_ori") + _filler(400, 2471) + cba[:266] + _part("CBh_promoter")[553:566] + _filler(400, 2472))
+    assert not any("CBh" in f["label"] for f in r["molecule"]["features"]), [f["label"] for f in r["molecule"]["features"]]
+
+
+@engine
+def test_a_motif_whose_residues_are_changed_is_not_drawn(page):
+    labels = lambda *c: [f["label"] for f in _annotate(page, _part("pUC_ori") + _filler(400, 2481) + _coded(_changed("blaTEM-116", *c)) + _filler(400, 2482))["molecule"]["features"]]
+    site = [x for x in labels() if x.startswith("Active site") and "(E164)" in x]
+    assert site and not set(site) & set(labels("E164A"))

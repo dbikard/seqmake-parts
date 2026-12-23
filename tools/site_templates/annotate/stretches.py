@@ -201,7 +201,7 @@ def frame_text(g: dict) -> str:
         return "No open reading frame of 100 codons or more lies wholly inside it."
     two_a = re.search(r"\b[PTEF]2A\b", into or "")
     if g["runs_on"]:
-        return (f"The reading frame goes on behind the {into}, for {n:,} codons: a protein of its own, which the 2A peptide separates from the one before." if two_a
+        return (f"The reading frame goes on behind the {into}, for {n:,} codons. The 2A peptide separates what is read there from the protein before it." if two_a
                 else f"The reading frame of {into} goes on into this stretch, for {n:,} codons: they are read as one protein.")
     if into:
         if two_a:

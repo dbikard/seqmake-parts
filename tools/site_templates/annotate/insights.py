@@ -28,7 +28,7 @@ from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -92,6 +92,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     true_starts(rec, cards, own)
     fill_fusions(rec, cards)
     plain_children(rec, cards, seqs or {})
+    lost_sites(rec, cards, seqs or {})
     eight_histidines(rec)
     for f in rec.features:              # "...(4 dropped)..." reads as if something were lost
         for k in ("label", "parent"):
@@ -106,7 +107,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         s, e = bounds(f, len(rec.seq))
         key = (slug_of(f), e if f.location.strand == 1 else s)
         if key in rec.annotations.get("starts", {}) and any(
-                g.type == "CDS" and g.location is not None and g.location.strand == f.location.strand and _size(g) > _size(f) + 8 and _overlap(f, g) >= 0.95 * _size(f)
+                g.type == "CDS" and g.location is not None and g.location.strand == f.location.strand and _size(g) > _size(f) + 30 and _overlap(f, g) >= 0.95 * _size(f)
                 and ((s - bounds(g, len(rec.seq))[0]) if f.location.strand == 1 else (bounds(g, len(rec.seq))[1] - e)) % 3 == 0 for g in own):
             del rec.annotations["starts"][key]
     left = unexplained(rec, own, cards, guides)

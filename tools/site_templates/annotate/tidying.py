@@ -189,10 +189,14 @@ def drop_scraps(rec, cards: dict) -> None:
     # a piece that is also changed at more than one base in 20 may come from a relative (the tet promoters, the
     # attP of lambda and HK022, the two RNAs of tobacco rattle virus): it gets no name
     for f in top_parts(rec):
-        m = re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", str(f.qualifiers["label"][0]))
+        m = re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))
         if m and not cards.get(slug_of(f), {}).get("coding") and cards.get(slug_of(f), {}).get("feature_type") != "rep_origin" \
                 and (int(m[1]) if m[1] else m[2].count(",") + 1) > _size(f) / (9 if _size(f) >= 300 and cards[slug_of(f)].get("feature_type") == "promoter" else 20):
             gone.append(f)
+            raw = str(f.qualifiers["label"][0])         # the operators in it are what they are
+            for g in [g for g in rec.features if slug_of(g) and g.type == "protein_bind" and raw in map(str, g.qualifiers.get("parent", []))]:
+                g.qualifiers.pop("parent")
+                rename(rec, g, re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])))
     gone += [f for f in top_parts(rec) if slug_of(f).startswith("TRV_RNA2") and re.search(r"\(\d+-\d+\) \(", str(f.qualifiers["label"][0]))]
     # under 30 bases, or under 40 and less than half of a part that is no gene and no site: what it shares with a relative
     # (the end that all RiboJ have, the -35 and -10 of a promoter), or chance
@@ -345,3 +349,25 @@ def one_row_of_uas(rec) -> None:
         rec.features = [g for g in rec.features if not any(g is x for x in row[1:])]
         _set_span(row[0], start, end, n)
         rename(rec, row[0], f"{sites}xUAS")
+
+
+def lost_sites(rec, cards: dict, seqs: dict) -> None:
+    """A motif or a site inside a protein whose own residues are changed here (Ser-Lys-Leu at the
+    end of luciferase, the aspartate of a dead nuclease) is no longer that site."""
+    whole = {str(f.qualifiers["label"][0]): f for f in rec.features if slug_of(f) and f.qualifiers.get("label") and cards.get(slug_of(f), {}).get("coding")}
+    gone = []
+    for g in rec.features:
+        lab = str((g.qualifiers.get("label") or [""])[0])
+        f = next((whole[p] for p in map(str, g.qualifiers.get("parent", [])) if p in whole), None)
+        if f is None or slug_of(g) or not re.match(r"(Motif|Active site|Binding site|Site|Metal)\b", lab) or not 3 <= _size(g) <= 30 \
+                or piece_range(str(f.qualifiers["label"][0])) or len(f.location.parts) > 1 or len(g.location.parts) > 1 or g.location.strand != f.location.strand:
+            continue
+        q = seqs.get(slug_of(f), ("", ""))[1].rstrip("*")
+        got = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*")
+        off = (g.location.start - f.location.start) if f.location.strand == 1 else (f.location.end - g.location.end)
+        if off % 3 or len(got) != len(q):
+            continue
+        i, k = off // 3, _size(g) // 3
+        if sum(x != y for x, y in zip(q[i:i + k], got[i:i + k])) > k / 2:
+            gone.append(g)
+    rec.features = [g for g in rec.features if not any(g is x for x in gone)]

@@ -411,7 +411,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     ltr, psi = by(r"^HIV-1_.*(LTR|R-U5)"), by(r"^HIV-1_psi")
     if len(ltr) >= 2 and psi and by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
         out.append("An HIV-1 provirus: both LTRs, the packaging signal, gag and pol are all here.")
-    elif len(ltr) >= 2 and psi:
+    elif len(ltr) >= 2 and psi and not any(re.match(r"HIV-1_(pol|gag)$", slug_of(f)) and _size(f) >= 900 for f in top_parts(rec)):
         sin = any("SIN" in slug_of(f) for f in ltr)
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
     # the first LTR of many retroviral vectors is cut short or a hybrid
