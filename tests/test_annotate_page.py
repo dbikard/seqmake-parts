@@ -2665,3 +2665,22 @@ def test_a_frame_that_starts_in_the_last_base_of_a_site_is_whole(page):
 def test_a_markers_promoter_is_not_called_the_marker():
     import build_site
     assert build_site.common_name({"slug": "PURA3", "feature_type": "promoter", "marker": "URA3"}) == ""
+    assert build_site.common_name({"slug": "URA3", "feature_type": "CDS", "marker": "URA3"}) == "URA3"
+
+
+@engine
+def test_a_lac_promoter_is_not_called_lacuv5(page):
+    lac = _part("Plac")[:30]
+    slugs = lambda s: {p["slug"] for p in _annotate(page, _part("pUC_ori") + _filler(300, 3501) + s + _filler(400, 3502))["parts"]}
+    assert "PlacUV5" not in slugs(lac)
+    assert "PlacUV5" in slugs(_part("PlacUV5"))
+
+
+@engine
+def test_viral_vectors_with_a_cut_repeat_are_recognised(page):
+    kind = lambda s: _annotate(page, _part("pUC_ori") + _filler(400, 3511) + s + _filler(400, 3512))["insights"]["profile"]["kind"]
+    lenti = _part("HIV-1_psi") + _filler(200, 3513) + _part("HIV-1_RRE") + _filler(200, 3514) + _part("HIV-1_cPPT_CTS") + _filler(900, 3515)
+    assert "A lentiviral transfer vector." in kind(lenti + _part("HIV-1_SIN-18_LTR")[:140])
+    assert not any("lentiviral" in k for k in kind(lenti))
+    itr = _part("AAV2_ITR")
+    assert "An AAV vector." in kind(itr + _filler(900, 3516) + itr[24:137])

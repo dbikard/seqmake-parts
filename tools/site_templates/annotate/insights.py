@@ -28,7 +28,7 @@ from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, without_its_introns, clean_ends, closer_piece, fitting_form, grow_pieces, joints, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, clean_ends, closer_piece, fitting_form, sister_promoter, grow_pieces, joints, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -124,6 +124,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     if gone := closer_piece(rec, cards):
         whole = [x for x in whole if (x["slug"], x["start"]) not in gone]
     clean_ends(rec, cards, seqs or {})
+    sister_promoter(rec, cards, seqs or {})
     fitting_form(rec, cards, seqs or {})
     joints(rec, cards)
     drop_scraps(rec, cards)

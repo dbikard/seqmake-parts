@@ -577,6 +577,8 @@ def grow_pieces(rec, cards: dict, seqs: dict) -> None:
         if any(g is not f and slug_of(g) == slug and not piece_range(str(g.qualifiers["label"][0])) and _overlap(f, g) >= 0.95 * _size(f) for g in rec.features if g.location is not None):
             rec.features = [g for g in rec.features if g is not f and raw not in map(str, g.qualifiers.get("parent", []))]
             continue
+        if a2 == 4 and b2 >= 3 * len(q) and q[0] == "M":
+            a2 = 1                      # joined to what stands in front, it needs no start codon of its own
         if a2 == 1 and b2 >= 3 * len(q):
             for key in ("truncated", "partial_match", "truncated_original_type", "tier"):
                 f.qualifiers.pop(key, None)
@@ -634,6 +636,39 @@ def joints(rec, cards: dict) -> None:
             name += f" (1-{first - 1})"
             f.qualifiers["truncated"] = ["yes"]
         rename(rec, f, name + (f" ({', '.join(kept)})" if kept else ""))
+
+
+def sister_promoter(rec, cards: dict, seqs: dict) -> None:
+    """A short promoter drawn up to a few bases before its end, where the copy reads as another promoter does:
+    it is that one (a lac promoter whose -10 box is TATGTT is no lacUV5)."""
+    dna = lambda o: (seqs.get(o) or ("",))[0].partition("|")[0].upper()
+    n = len(rec.seq)
+    pool = {o: dna(o) for o, c in cards.items() if c.get("feature_type") == "promoter"}
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        q, here, (s, e) = pool.get(slug, ""), str(f.extract(rec.seq)).upper(), bounds(f, n)
+        if not 20 <= len(q) <= 100 or f.location.strand not in (1, -1) or s > e or not 0 < len(q) - len(here) <= 6 or here not in q:
+            continue
+        a = q.index(here)
+        b, old = len(q) - a - len(here), f.location
+        x, y = (s - 1 - a, e + b) if f.location.strand == 1 else (s - 1 - b, e + a)
+        if x < 0 or y > n:
+            continue
+        _set_span(f, x, y, n)
+        full = str(f.extract(rec.seq)).upper()
+        other = next((o for o in sorted(pool, key=lambda o: len(pool[o])) if o != slug and full != q and full in pool[o]), None)
+        if other is None:
+            f.location = old
+            continue
+        k, name = pool[other].index(full), cards[other].get("name", other)
+        f.qualifiers["db_xref"] = [PART_IRI + other]
+        for key in ("note", "synonym", "citation"):
+            f.qualifiers.pop(key, None)
+        rec.features = [g for g in rec.features if raw not in map(str, g.qualifiers.get("parent", [])) or slug_of(g)]
+        if len(full) < len(pool[other]):
+            f.type, f.qualifiers["truncated"] = "misc_feature", ["yes"]
+            name += f" ({k + 1}-{k + len(full)})"
+        rename(rec, f, name)
 
 
 def fitting_form(rec, cards: dict, seqs: dict) -> None:
