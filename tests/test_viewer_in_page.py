@@ -24,11 +24,11 @@ SEQUENCE = """() => {
 class Viewer:
     def __init__(self, page):
         self.page = page
-        self.frame = page.query_selector("#view iframe").content_frame()
+        self.frame = page.query_selector(".seqv iframe").content_frame()
 
     def at(self, x, y):
         """A point of the iframe, on the page."""
-        box = self.page.query_selector("#view iframe").bounding_box()
+        box = self.page.query_selector(".seqv iframe").bounding_box()
         return box["x"] + x, box["y"] + y
 
     def sequence(self):
@@ -63,6 +63,7 @@ def browser_page():
             pytest.skip("no browser installed")
         page = browser.new_page(viewport={"width": 1280, "height": 950})
         page.goto(f"http://127.0.0.1:{srv.server_port}/annotate/")
+        page.wait_for_function("/^Ready/.test(document.getElementById('status').textContent)", timeout=90000)
         yield page
         browser.close()
     srv.shutdown()
@@ -72,13 +73,13 @@ def browser_page():
 def viewer(browser_page):
     page = browser_page
     page.evaluate("document.getElementById('result').hidden = true")
-    page.set_input_files("input[type=file]", str(SITE / "annotate" / "example-pUC19.fasta"))
+    page.set_input_files("#file", str(SITE / "annotate" / "example-pUC19.fasta"))
     page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
-    page.wait_for_function("""() => { const f = document.querySelector('#view iframe');
-      return f?.contentDocument && /RE sites/.test(f.contentDocument.body?.innerText); }""", timeout=10000)
-    page.evaluate("document.querySelector('#view iframe').scrollIntoView({block: 'center', behavior: 'instant'})")
+    page.wait_for_function("""() => { const f = document.querySelector('.seqv iframe');
+      return f?.contentDocument && /Orientation/.test(f.contentDocument.body?.innerText); }""", timeout=10000)
+    page.evaluate("document.querySelector('.seqv iframe').scrollIntoView({block: 'center', behavior: 'instant'})")
     page.wait_for_timeout(900)              # the page scrolls to the result by itself first
-    page.evaluate("document.querySelector('#view iframe').scrollIntoView({block: 'center', behavior: 'instant'})")
+    page.evaluate("document.querySelector('.seqv iframe').scrollIntoView({block: 'center', behavior: 'instant'})")
     return Viewer(page)
 
 
@@ -116,31 +117,38 @@ def test_bases_are_selected_by_dragging_and_the_drag_ends(viewer):
     assert viewer.selected() == selected
 
 
-def test_columns_resize_and_menus_close(viewer):
-    mouse, frame = viewer.page.mouse, viewer.frame
-    handle = frame.locator('div[style*="col-resize"]').first
-    box = handle.bounding_box()
-    mouse.move(box["x"] + 3, box["y"] + 100)
-    mouse.down()
-    mouse.move(box["x"] + 43, box["y"] + 100, steps=5)
-    mouse.up()
-    assert 30 < handle.bounding_box()["x"] - box["x"] < 50
-    count = "() => document.querySelectorAll('*').length"
+def test_menus_close_on_a_click_beside_them(viewer):
+    frame, count = viewer.frame, "() => document.querySelectorAll('*').length"
     closed = frame.evaluate(count)
     frame.locator('button:has-text("Orientation")').click()
     viewer.page.wait_for_timeout(200)
     assert frame.evaluate(count) > closed
-    mouse.click(*viewer.at(450, 545))
+    viewer.page.mouse.click(*viewer.at(500, 12))
     viewer.page.wait_for_timeout(200)
     assert frame.evaluate(count) == closed
 
 
-def test_nothing_is_cut_at_the_edge_of_the_map_or_the_list(viewer):
-    cut = viewer.frame.evaluate("""() => [...document.querySelectorAll('svg text, td, th')].filter(t => {
-      const r = t.getBoundingClientRect(), p = t.closest('.overflow-y-auto');
-      if (!r.width || !p) return false;
-      const b = p.getBoundingClientRect();
-      return r.left < b.left - 1 || r.right > b.right + 1;
+def test_nothing_is_cut_at_the_edge_of_the_map(viewer):
+    drawn = viewer.page.query_selector(".map iframe").content_frame()
+    cut = drawn.evaluate("""() => [...document.querySelectorAll('svg text')].filter(t => {
+      const r = t.getBoundingClientRect();
+      return r.width && (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1);
     }).map(t => t.textContent)""")
     assert not cut
-    assert "blaTEM-116" in viewer.frame.evaluate("() => [...document.querySelectorAll('svg text')].map(t => t.textContent)")
+    assert "AmpR" in drawn.evaluate("() => [...document.querySelectorAll('svg text')].map(t => t.textContent)")
+
+
+def test_map_sequence_and_list_stay_on_one_feature(viewer):
+    page = viewer.page
+    row = page.locator("#feats > li", has_text="AmpR promoter").locator("button").first
+    row.click()
+    assert page.locator("#feats > li.open").count() == 1
+    page.wait_for_timeout(900)
+    assert viewer.selected() and "AmpR promoter" in viewer.frame.evaluate("() => document.body.innerText")
+    drawn = page.query_selector(".map iframe").content_frame()
+    drawn.locator("svg text", has_text="pUC ori").first.click()
+    page.wait_for_function("/pUC ori/.test(document.querySelector('#feats > li.open')?.innerText)", timeout=5000)
+    page.keyboard.press("Escape")
+    page.evaluate("document.activeElement.blur()")
+    page.keyboard.press("Escape")
+    assert page.locator("#feats > li.open").count() == 0

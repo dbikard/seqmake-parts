@@ -76,9 +76,8 @@ def test_a_story_suggestion_names_the_part_the_text_and_the_file(page):
 def test_the_visitors_sequence_is_sent_only_if_they_tick_it(page):
     page.goto(page.base + "annotate/")
     insert = "GATTACACCTGAGTCA" * 60                       # nothing the catalog knows
-    page.fill("#seq", insert)
-    page.wait_for_function("!document.getElementById('go').disabled")
-    page.click("#go")
+    page.fill("#q", insert)
+    page.keyboard.press("Enter")
     page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
     page.locator("#gaps .sugbtn").first.click()
     page.fill("#sg-name", "my insert")

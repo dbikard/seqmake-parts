@@ -170,7 +170,7 @@ def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
     and the rest, small sites last."""
     def rank(f):
         c = cards.get(slug_of(f), {})
-        kind = c.get("category", "")
+        kind = c.get("part_type", "")
         # lacI and the like serve the backbone; a gene that is not a marker is why the plasmid was made
         first = 1 if c.get("marker") or f.type == "rep_origin" or slug_of(f) in ("lacI", "lacIq", "lacZalpha", "rop") \
             else 0 if c.get("feature_type") == "CDS" else 2

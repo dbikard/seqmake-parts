@@ -20,7 +20,7 @@ Contents: 1280 parts (77 validated, 1203 candidate) carrying 1544 functional cla
 ## For agents: where to start
 
 1. Discovery index -- one compact line per part (slug, name, synonyms, type, SO
-   role, category, hosts, status, sourced, claim count, cognate TFs). Narrow
+   role, part type, hosts, status, sourced, claim count, cognate TFs). Narrow
    here first:
      https://w3id.org/seqmake/parts/index.json
 2. Full manifest -- every part with its sub-features, functional claims, and
@@ -40,10 +40,10 @@ Contents: 1280 parts (77 validated, 1203 candidate) carrying 1544 functional cla
 7. Part-record JSON Schema:
      https://w3id.org/seqmake/parts/schema/part.schema.json
 
-## Category and hosts
+## Part type and hosts
 
-`category` is a browse shelf derived from the part's SO term (promoter,
-translation, cds, protein_tag_domain, terminator, origin, viral, ...). `hosts`
+`part_type` is what a bench biologist calls the part (promoter, origin, resistance,
+fluorescent, tag, ...); the top-level `part_types` list defines each value. `hosts`
 lists the organisms or host groups the part is meant to work in, from a small
 vocabulary (e_coli, bacteria, bacterial groups such as pseudomonas, bacillus or
 streptomyces, s_cerevisiae, yeast, mammalian, insect, zebrafish, plants, in_vitro,

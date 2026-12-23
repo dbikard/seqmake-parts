@@ -1,4 +1,4 @@
-// "Suggest an improvement": a small form next to any statement on the site. It sends
+// "Suggest an edit": a small form next to any statement on the site. It sends
 // nothing itself: it opens a filled-in GitHub issue, or copies the text, or copies
 // instructions for the visitor's own AI agent. Buttons carry what they are about:
 //   data-suggest="text|part|missing|finding"  data-part  data-file  data-field
@@ -22,9 +22,9 @@
         <input id="sg-src" autocomplete="off" placeholder="e.g. PMID 1093175"></label>
       <label class="sg-chk" id="sg-privl"><input type="checkbox" id="sg-priv"> <span></span></label>
       <pre id="sg-privt" hidden></pre>
-      <div class="sg-act"><button type="button" class="dlbtn primary" id="sg-gh">Continue on GitHub</button>
-        <button type="button" class="dlbtn" id="sg-copy">Copy as text</button>
-        <button type="button" class="dlbtn" id="sg-agent">Copy for your AI agent</button></div>
+      <div class="sg-act"><button type="button" class="btn go" id="sg-gh">Continue on GitHub</button>
+        <button type="button" class="btn" id="sg-copy">Copy as text</button>
+        <button type="button" class="btn" id="sg-agent">Copy for your AI agent</button></div>
       <p class="sg-note" id="sg-note" role="status"></p>
       </form></dialog>`);
     document.body.append(box);
@@ -100,12 +100,12 @@
       + "before you open a pull request or an issue in my name.\n";
   }
 
-  const TITLES = { missing: "Add a missing part", finding: "Something wrong with this result?" };
+  const TITLES = { missing: "Add a part", finding: "Something wrong with this result?" };
   function open(btn) {
     if (!box) build();
     const $ = (id) => box.querySelector("#" + id);
     opener = btn; about = { ...btn.dataset };
-    $("sg-t").textContent = TITLES[about.suggest] || `Improve ${about.name || about.part}`;
+    $("sg-t").textContent = TITLES[about.suggest] || `Suggest an edit: ${about.name || about.part}`;
     $("sg-now").textContent = about.now || ""; $("sg-now").hidden = !about.now;
     $("sg-namel").hidden = !missing();
     $("sg-newl").textContent = missing() ? "What is it?" : about.now ? "What should it say, or what is wrong with it?" : "What is wrong, or missing?";
