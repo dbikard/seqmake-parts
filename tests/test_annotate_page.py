@@ -2717,3 +2717,14 @@ def test_the_frame_of_a_named_relative_goes_by_its_name(page):
     s = _part("pUC_ori") + _filler(300, 3631) + "ATG" + _coded(q[1:146] + "I" + q[147:] + _protein(250, 3632)) + "TAA" + _filler(300, 3633)
     told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
     assert "mTurquoise2" not in told, told
+
+
+@engine
+def test_a_permuted_gfp_is_drawn_where_its_halves_are_joined(page):
+    q = _part("cpEGFP")
+    around = lambda x: _part("pUC_ori") + _filler(300, 3701) + "ATG" + _coded(_protein(80, 3702) + x + _protein(80, 3703)) + "TAA" + _filler(300, 3704)
+    labels = lambda s: [p["label"] for p in _annotate(page, s)["parts"]]
+    assert "cpEGFP" in labels(around(q))
+    assert not any("cpEGFP" in x for x in labels(around(_part("EGFP"))) + labels(around(_part("msfGFP"))))
+    # a sensor that is a part of its own keeps its name
+    assert any(x.startswith("GCaMP6m") for x in labels(around(_part("GCaMP6m")[32:])))

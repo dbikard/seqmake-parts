@@ -21,7 +21,7 @@ from naming import (
     full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
-    complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, spliced_genes, trim_pieces, true_starts,
+    complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, spliced_genes, trim_pieces, true_starts,
     whole_genes, without_introns)
 from stretches import rows_of_sites, short_gaps, unexplained
 from findings import (
@@ -37,6 +37,8 @@ MAX_FINDINGS = 5
 def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = None) -> dict:
     import check
     import design as D
+    seqs = dict(seqs or {})
+    core = (seqs.pop("cpEGFP", None) or ("", ""))[1].rstrip("*")      # drawn by permuted_core alone
     near_elements(rec, cards, seqs or {})
     # a Kozak sequence starts proteins: inside a gene of the other strand it is chance
     # and inside one of its own strand too, unless it is where a protein of a fusion starts
@@ -78,6 +80,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     split += spliced_genes(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
     without_its_introns(rec, cards, seqs or {})
+    permuted_core(rec, cards, core)
     turned = permuted(rec, cards, seqs or {})
     whole = [x for x in whole if x["kind"] != "split" or x["slug"] not in {t["slug"] for t in turned}] + turned[:1]
     natural_histidines(rec, cards)
