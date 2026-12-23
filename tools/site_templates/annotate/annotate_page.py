@@ -28,7 +28,7 @@ from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.qualifiers import feature_label, is_minor
 
 import insights as I
-from record import _overlap, bounds, is_piece_of_part, own_label, whole_circle
+from record import _overlap, bounds, edits, is_piece_of_part, own_label, whole_circle
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 IUPAC_DNA = set("ACGTURYSWKMBDHVN")
@@ -301,10 +301,13 @@ def unlike(f, rec, dna: str) -> str:
     n, k = len(dna), len(here)
     if (at := dna.find(here)) >= 0:
         return f"its bases {at + 1:,}\u2013{at + k:,} of {n:,}"
-    if k == n:
-        off = [f"{a.lower()}{i}{b.lower()}" for i, (a, b) in enumerate(zip(dna, here), 1) if a != b]
-        return ", ".join(off) if len(off) <= 3 else f"{len(off)} of {n:,} bases differ" if len(off) <= 0.1 * n else "not the same to the base"
-    return f"{k:,} bases, {n:,} in the catalog"
+    off = [f"{a.lower()}{i}{b.lower()}" for i, (a, b) in enumerate(zip(dna, here), 1) if a != b] if k == n else []
+    if 0 < len(off) <= 3:
+        return ", ".join(off)
+    size = "" if k == n else f"{k:,} bases, {n:,} in the catalog"
+    if n > 3000 or abs(n - k) > 0.05 * n or (apart := edits(here, dna)) > 0.15 * n:
+        return size or "not the same to the base"
+    return f"{size}; {apart} differences" if size else f"{apart} differences"
 
 
 def parts_table(rec: SeqRecord) -> list[dict]:
