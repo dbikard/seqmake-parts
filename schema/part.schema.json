@@ -180,8 +180,12 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "description": "Optional. The organisms or host groups the part is meant to work in, from the controlled vocabulary schema/hosts.json (e_coli, bacteria, s_cerevisiae, yeast, mammalian, insect, plants, in_vitro, any); every group the part is used in is listed. tools/validate_parts.py checks the values against that file.",
-      "items": {"enum": ["e_coli", "bacteria", "s_cerevisiae", "yeast", "mammalian",
+      "description": "Optional. The organisms or host groups the part is meant to work in, from the controlled vocabulary schema/hosts.json (e_coli, bacteria, bacterial groups such as pseudomonas or bacillus, s_cerevisiae, yeast, mammalian, insect, zebrafish, plants, in_vitro, any); every group the part is used in is listed. A bacterial group other than e_coli needs a functional claim that names the organism. tools/validate_parts.py checks both.",
+      "items": {"enum": ["e_coli", "bacteria", "pseudomonas", "agrobacterium", "bacteroides",
+                         "cyanobacteria", "bacillus", "staphylococcus", "clostridia",
+                         "lactic_acid_bacteria", "streptococcus", "streptomyces",
+                         "mycobacteria", "corynebacterium", "rhodococcus",
+                         "s_cerevisiae", "yeast", "mammalian",
                          "insect", "zebrafish", "plants", "in_vitro", "any"]}
     },
     "marker": {

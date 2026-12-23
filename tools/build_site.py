@@ -752,9 +752,18 @@ def part_card(p: dict) -> dict:
             "feature_type": p.get("feature_type"), "coding": coding,
             "category": _category(p) or "other", "mcs": p.get("so_term") == "SO:0001954" or p["slug"].startswith("MCS_"),
             "marker": p.get("marker") or "", **page_notes(p["slug"]),
-            "common": common_name(p), "hosts": p.get("hosts") or [],
+            "common": common_name(p), "hosts": annotate_hosts(p.get("hosts") or []),
             "copies": copy_numbers(p), "status": p.get("status"), "sourced": bool(p.get("sourced")),
             "about": _first_sentence(p.get("description", ""))}
+
+
+def annotate_hosts(hosts: list[str]) -> list[str]:
+    """``hosts`` as the annotation page reasons with them: E. coli and the top groups.
+    A narrower bacterial group (Pseudomonas, Bacillus...) counts as its broader one."""
+    vocab = load_hosts()
+    return list(dict.fromkeys(
+        "bacteria" if h != "e_coli" and (vocab.get(h) or {}).get("broader") == "bacteria" else h
+        for h in hosts))
 
 
 def build_annotate(out: Path, manifest: dict) -> int:

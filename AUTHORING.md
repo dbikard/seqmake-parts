@@ -297,15 +297,26 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   `source`, optional `references` and `resources`); the build groups members into a
   collection page and a "Browse by collection" hub.
 - **Name the organisms a part is meant to work in.** The optional top-level `hosts`
-  lists them from the small vocabulary in `schema/hosts.json`: `e_coli`, `bacteria`
-  (other or more bacteria), `s_cerevisiae`, `yeast`, `mammalian`, `insect`,
+  lists them from the small vocabulary in `schema/hosts.json`: `e_coli`, the bacterial
+  groups people choose as a chassis (`pseudomonas`, `agrobacterium`, `bacteroides`,
+  `cyanobacteria`, `bacillus`, `staphylococcus`, `clostridia`, `lactic_acid_bacteria`,
+  `streptococcus`, `streptomyces`, `mycobacteria`, `corynebacterium`, `rhodococcus`),
+  `bacteria` (other or more bacteria), `s_cerevisiae`, `yeast`, `mammalian`, `insect`,
   `zebrafish`, `plants`, `in_vitro`, or `any` alone for an organism-independent part (a protein
   tag, a recombinase site, a cloning site). List every group the part is used in: a
-  broad-host-range origin that also replicates in E. coli is `["e_coli",
-  "bacteria"]`, the T7 promoter `["e_coli", "in_vitro"]`. Host-bound elements need
+  broad-host-range origin that replicates in E. coli and Pseudomonas is `["e_coli",
+  "pseudomonas", "bacteria"]`, the T7 promoter `["e_coli", "in_vitro"]`. Host-bound elements need
   the most care (promoters, terminators, origins, RBS/Kozak, polyA signals, introns,
   selection markers): a CMV promoter is `mammalian`, CaMV 35S `plants`, the pVS1
-  origin `bacteria` (it does not replicate in E. coli). `new_part.py --host`
+  origin `pseudomonas`, `agrobacterium` and `bacteria` (it does not replicate in E. coli).
+  **A bacterial group other than `e_coli` needs evidence in the record**: a functional
+  claim whose source shows the part working there (expression, replication, selection,
+  recombination) and which names the organism; `validate_parts.py` fails without one.
+  The organism a gene comes from is not evidence of where it is used, and neither is a
+  text match. `bacteria` stays beside the groups only for a broad-host-range part or one
+  also shown in a bacterium without a value of its own; a part shown in one group only
+  lists that group. Add a group when at least four parts have evidence for it.
+  `new_part.py --host`
   stamps it; `validate_parts.py` checks the values and lists parts without it; the
   site offers it as the Organism filter.
 
