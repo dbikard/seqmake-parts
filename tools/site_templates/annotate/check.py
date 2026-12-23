@@ -221,6 +221,40 @@ def _cut_tail(rec, f, got: str, q: str, n: int, cards: dict) -> bool:
     return True
 
 
+def closest_form(rec, cards: dict, seqs: dict) -> None:
+    """A promoter drawn with changes may be a changed copy of a relative: the lacUV5 of pJET has two
+    changes in its operator, and is no lac promoter with four."""
+    for f in list(top_parts(rec)):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q = cards.get(slug, {}), _dna(seqs, slug)
+        if c.get("feature_type") != "promoter" or not q or len(q) > 400 or piece_range(raw) or not re.search(r"\(.+\)$", raw) \
+                or f.location.strand not in (1, -1) or _size(f) != len(q):
+            continue
+        here = str(f.extract(rec.seq)).upper()
+        off = lambda p: sum(x != y for x, y in zip(here, p))
+        mine = off(q)
+        # a shorter relative that is here to the letter, over two or more of the changes
+        core = next((o for o in seqs if o != slug and cards.get(o, {}).get("feature_type") == "promoter" and 25 <= len(p := _dna(seqs, o)) < len(q)
+                     and (at := here.find(p)) >= 0 and sum(x != y for x, y in zip(p, q[at:at + len(p)])) >= 2), "")
+        if core and mine > 2:
+            at, size = here.find(_dna(seqs, core)), len(_dna(seqs, core))
+            s, e = bounds(f, len(rec.seq))
+            if s <= e:
+                _drop_changes(rec, raw)
+                _set_span(f, *((s - 1 + at, s - 1 + at + size) if f.location.strand == 1 else (e - at - size, e - at)), len(rec.seq))
+                f.qualifiers["db_xref"] = [PART_IRI + core]
+                rename(rec, f, cards[core].get("name", core))
+                continue
+        rest = sorted((off(p), o) for o in seqs if o != slug and cards.get(o, {}).get("feature_type") == "promoter" and len(p := _dna(seqs, o)) == len(q))
+        if mine < 2 or not rest or rest[0][0] >= mine or rest[0][0] > 0.1 * len(q):
+            continue
+        new, name = rest[0][1], cards[rest[0][1]].get("name", rest[0][1])
+        true = [f"{x.lower()}{i}{y.lower()}" for i, (x, y) in enumerate(zip(_dna(seqs, new), here), 1) if x != y]
+        _drop_changes(rec, raw)
+        f.qualifiers["db_xref"] = [PART_IRI + new]
+        rename(rec, f, name + ("" if not true else f" ({', '.join(true)})" if len(true) <= 5 else f" ({len(true)} changes)"))
+
+
 def recount(rec, cards: dict, seqs: dict) -> None:
     """The changes in a label are those a comparison finds, all of them."""
     n = len(rec.seq)
@@ -251,7 +285,22 @@ def recount(rec, cards: dict, seqs: dict) -> None:
                     continue
             if len(got) != len(q) or "*" in got or not span and _plain(raw) != c.get("name", slug):
                 continue                # a relative with a name of its own is compared where it gets it
-            true = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y and i > 1 and y != "X"]
+            # without a start codon, and unlike the part from the second residue on: the beginning is not here
+            lead = next((i for i in range(1, len(q)) if q[i] == got[i]), len(q))
+            if lead >= 4 and len(q) >= 40 and q[0] == "M" and str(f.extract(rec.seq)[:3]).upper() != "ATG" and not span:
+                _drop_changes(rec, raw)
+                minus, (s, e) = f.location.strand == -1, bounds(f, n)
+                if s <= e:
+                    _set_span(f, s - 1 + (0 if minus else 3 * lead), e - (3 * lead if minus else 0), n)
+                f.type = "misc_feature"
+                f.qualifiers["truncated"] = ["yes"]
+                rename(rec, f, f"{c.get('name', slug)} ({3 * lead + 1}-{3 * len(q)})")
+                continue
+            starts = str(f.extract(rec.seq)[:3]).upper() in ("ATG", "GTG", "TTG", "CTG")
+            true = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y and (i > 1 or len(q) >= 40 and q[0] != "M") and y != "X"]
+            # without a start codon its first residues belong to the joint too
+            while true and not starts and q[0] == "M" and int(true[0][1:-1]) <= 4 and all(got[k] != q[k] for k in range(1, int(true[0][1:-1]))):
+                true.pop(0)
             # the last residue before another protein or a linker belongs to the joint
             if true and int(true[-1][1:-1]) == len(q) and _goes_on(rec, f, n):
                 true.pop()
@@ -263,6 +312,18 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             rename(rec, f, _plain(raw) + (f" [{', '.join(true)}]" if 0 < len(true) <= 5 else f" [{len(true)} changes]" if true else ""))
             continue
         d = _dna(seqs, slug)
+        # an alignment carried past a gap for a few chance bases: the copy ends at the gap
+        toks = change_tokens(re.sub(r"_\d+$", "", raw))[1]
+        if d and toks and not c.get("coding") and f.location.strand in (1, -1) and (m := re.fullmatch(r"Δ(\d+)(?:-(\d+))?", toks[-1])):
+            left = len(d) - int(m[2] or m[1])       # of the part, behind the gap
+            moved = sum(int(x[2] or x[1]) - int(x[1]) + 1 for t in toks[:-1] if (x := re.fullmatch(r"Δ(\d+)(?:-(\d+))?", t)))
+            first = span[0] if span else 1
+            cut = _size(f) - (int(m[1]) - first - moved)    # of the copy, behind it
+            s, e = bounds(f, n)
+            if left >= 12 and 0 < cut < 8 and not any("ins" in t for t in toks) and s <= e:
+                _drop_changes(rec, raw)
+                _set_span(f, *((s - 1, e - cut) if f.location.strand == 1 else (s - 1 + cut, e)), n)
+                raw = rename(rec, f, f"{c.get('name', slug)}" + (f" ({first}-{int(m[1]) - 1})" if span else "") + (f" ({', '.join(toks[:-1])})" if toks[:-1] else ""))
         count = re.search(r"\((\d+) changes\)", raw)
         if span or c.get("coding") or not d or not count or len(d) > 3000:
             continue
@@ -357,7 +418,7 @@ def drop_other_forms(rec, cards: dict) -> None:
     for f in parts:
         if cards.get(slug_of(f), {}).get("coding") or not is_piece_of_part(f, cards) or not base(f):
             continue
-        if any(slug_of(g) != slug_of(f) and base(g) == base(f) and g.location.strand == f.location.strand and _overlap(f, g) >= 0.6 * _size(f) for g in whole):
+        if any(slug_of(g) != slug_of(f) and (base(g) == base(f) or slug_of(f).startswith("lambda_att") and slug_of(g).startswith("Gateway_att")) and g.location.strand == f.location.strand and _overlap(f, g) >= 0.6 * _size(f) for g in whole):
             raw = str(f.qualifiers["label"][0])
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
 
@@ -389,6 +450,11 @@ def chance_histidines(rec, own: list, cards: dict) -> None:
         around = text[far - 6:far] + text[far + size:far + size + 6]
         repeat = sum(around[i:i + 3] in ("CAC", "ACC", "CCA", "CAT", "ATC", "TCA") for i in range(0, 12, 3)) >= 2
         named = any(re.search(r"his", own_label(g), re.I) and _overlap(f, g) >= 0.5 * _size(f) for g in own if g.location is not None)
+        # inside a gene of the file, in another frame or on the other strand: LacA is not His-tagged
+        inside = [g for g in own if g.type == "CDS" and g.location is not None and len(g.location.parts) == 1 and _size(g) >= 150 and _overlap(f, g) == _size(f)]
+        if not named and any(g.location.strand != st or ((bounds(g, n)[0] - s) if st == 1 else (bounds(g, n)[1] - bounds(f, n)[1])) % 3 for g in inside if bounds(g, n)[0] <= bounds(g, n)[1]):
+            rec.features.remove(f)
+            continue
         if named or not in_file and (starts or ends) and (not repeat or "ATG" in before[:min(head, 12)]):
             continue
         rec.features.remove(f)
@@ -401,6 +467,7 @@ def before_naming(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
 
 
 def after_naming(rec, own: list, cards: dict, seqs: dict) -> None:
+    closest_form(rec, cards, seqs)
     recount(rec, cards, seqs)
     own_starts(rec, cards, seqs)
     short_tails(rec, cards, seqs)

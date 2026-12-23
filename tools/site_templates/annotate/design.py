@@ -29,6 +29,21 @@ def _has_site(s: str) -> bool:
     return any(x in s for e in _TYPE_IIS.values() for x in (e, _rc(e)))
 
 
+_CUTS = {"BbsI": (2, 6), "BsaI": (1, 5), "BsmBI": (1, 5), "SapI": (1, 4), "AarI": (4, 8), "BfuAI": (4, 8)}
+
+
+def _cut_out(s: str, enzymes: list[str]) -> tuple[int, int]:
+    """The stretch of ``s`` that the insert replaces: between the sticky ends that the enzymes
+    leave on the vector. Some bases of the promoter's end often stay in place."""
+    edges = []
+    for e in enzymes:
+        near, far = _CUTS[e]
+        site = _TYPE_IIS[e]
+        edges.append((max(0, s.find(_rc(site)) - near), min(len(s), s.rfind(site) + len(site) + near)))
+    a, b = min(x for x, _ in edges), max(y for _, y in edges)
+    return (a, b) if a < b else (0, len(s))
+
+
 def _cloning_cut(s: str) -> list[str]:
     """The enzymes that open a guide cloning site: their outermost sites lie at its two
     ends. Sites that a gene in between happens to hold are not one."""
@@ -99,8 +114,16 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             size, (lo, hi) = min(near)
             s = fr.text(lo, hi, g.location.strand)
             if cut := _cloning_cut(s):
+                x, y = _cut_out(s, cut[:2])
+                near_, far_ = _CUTS[cut[0]]
+                p, q = s.find(_rc(_TYPE_IIS[cut[0]])), s.rfind(_TYPE_IIS[cut[0]]) + len(_TYPE_IIS[cut[0]])
+                wide = fr.text(lo - 12, hi + 12, g.location.strand) if lo >= 12 and hi + 12 <= fr.n else ""
+                sticky = (wide[12 + p - far_:12 + p - near_], wide[12 + q + near_:12 + q + far_]) if wide else ()
+                lo, hi = (lo + x, lo + y) if g.location.strand != -1 else (hi - y, hi - x)
+                size = hi - lo
                 out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
-                                      f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
+                                      f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."
+                                      + (f" {cut[0]} leaves the sticky ends {sticky[0]} in front of the guide and {sticky[1]} behind it." if sticky else "")))
             elif 24 < size and not _has_site(s[-60:]) and not any(
                     fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
                     for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
@@ -115,11 +138,22 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             elif size <= 24:
                 # U6 and T7 start on a G that often is added in front of a 20-base guide
                 add = 1 if size == 21 and s[0] == "G" else 0
+                # nineteen behind a promoter that ends on the G where the transcript starts: that G is the first of twenty
+                if size == 19 and fr.text(lo - 1, hi, 1)[:1] == "G" and g.location.strand != -1 and lo > 0:
+                    lo, size, s = lo - 1, 20, "G" + s
+                elif size == 19 and g.location.strand == -1 and hi < fr.n and fr.text(lo, hi + 1, -1)[:1] == "G":
+                    hi, size, s = hi + 1, 20, "G" + s
                 if size == 22 and s[:2] in ("TG", "TT") and any(slug_of(p) == "mU6" and fr.between(p, g) == (lo, hi) for p in promoters):
                     add = 2             # the last bases of the promoter, which the catalog part leaves out
                 a, b = (lo + add, hi) if g.location.strand != -1 else (lo, hi - add)
                 out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[add:]}",
                                       f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
+    # the tail of an mRNA template
+    for strand, base in ((1, "A"), (-1, "T")):
+        for m in re.finditer(base + "{30,}", fr.seq):
+            k = m.end() - m.start()
+            out.append(fr.feature(m.start(), m.end(), strand, "misc_feature", f"poly(A) stretch ({k} A)",
+                                  f"{k} A in a row. In a template for RNA made in the tube, such a stretch gives the transcript its poly(A) tail."))
     # a scaffold with other loops (MS2 stem loops) still starts as every SpCas9 scaffold does
     for p in promoters:
         minus = p.location.strand == -1
@@ -196,13 +230,23 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
 def empty_sites(rec, found: list) -> list[dict]:
     """No guide or spacer is cloned yet: the cloning site is still there."""
     out = []
+    seq = str(rec.seq).upper() + (str(rec.seq[:12]).upper() if rec.annotations.get("topology") == "circular" else "")
     for f in found:
         m = re.match(r"(guide|spacer) cloning site \((.+)\)", f.qualifiers["label"][0])
         if m:
             s, e = bounds(f, len(rec.seq))
+            # a site elsewhere cuts the vector as well
+            more = []
+            for enzyme in m[2].split(" and "):
+                site = _TYPE_IIS.get(enzyme, "-")
+                away = [k.start() + 1 for x in (site, _rc(site)) if site != "-" for k in re.finditer(f"(?={x})", seq) if not any(
+                    bounds(g, len(rec.seq))[0] - 20 <= k.start() + 1 <= bounds(g, len(rec.seq))[1] + 20 for g in found if "cloning site" in str(g.qualifiers["label"][0]))]
+                if away:
+                    more.append(f" {enzyme} also cuts elsewhere on this plasmid (its site is at {_join([f'{x:,}' for x in sorted(away)[:4]])}{' and other places' if len(away) > 4 else ''}).")
             out.append({"kind": "design", "tone": "found", "minor": False, "slug": "", "score": 80, "start": s, "end": e,
                         "title": f"No {m[1]} is cloned here yet",
-                        "text": f"Cut with {m[2].replace(' and ', ' or ')} to take out these {_size(f):,} bp and put your {m[1]} in their place."})
+                        "text": f"Cut with {m[2].replace(' and ', ' or ')} to take out these {_size(f):,} bp and put your {m[1]} in their place."
+                                + (" " + x[1] if (x := re.search(r"(\w+ leaves the sticky ends .*)", str(f.qualifiers.get("note", [""])[0]))) else "") + "".join(more)})
     return out
 
 
@@ -276,6 +320,70 @@ def switches(rec, cards: dict) -> list[dict]:
     return out[:1]
 
 
+def floxed(rec, cards: dict) -> list[dict]:
+    """Two like lox or FRT sites in the same direction: the recombinase cuts out what lies between.
+    With poly(A) signals there and a protein behind, that is a stop cassette."""
+    fr = Frame(rec)
+    whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
+    drawn = [f for f in rec.features if f.location is not None and f.location.strand is not None]
+    sites: dict[str, list] = {}
+    for f in top_parts(rec):
+        if _LOX.match(slug_of(f)):
+            sites.setdefault(slug_of(f), []).append(f)
+    out = []
+    for slug, pair in sites.items():
+        if len(pair) != 2 or pair[0].location.strand != pair[1].location.strand or any(is_piece_of_part(f, cards) for f in pair):
+            continue
+        (a, b), (c, d) = sorted(map(fr.ends, pair))
+        arcs = [(b, c, a, d)] + ([(d, a + fr.n, c, b)] if fr.circular else [])
+        # the plasmid needs its origin: what is cut out is the side without it
+        oris = [fr.ends(f)[0] for f in whole if f.type == "rep_origin" and re.match(r"pUC|ColE1|p15A|pBR322|pMB1|pSC101|R6K|CloDF13|RSF1030", slug_of(f))]
+        free = [x for x in arcs if oris and not any((o - x[0]) % fr.n < x[1] - x[0] for o in oris)]
+        if len(free) != 1:
+            continue
+        lo, hi, start, end = free[0]
+        within = lambda f: any(lo <= fr.ends(f)[0] + k and fr.ends(f)[0] + k + _size(f) <= hi for k in (0, fr.n))
+        name = str(cards.get(slug, {}).get("name") or slug)
+        enzyme = "Cre" if slug.startswith("lox") else "Flp"
+        size = hi - lo
+        inside = []
+        for f in sorted(_coding_names(whole, fr, lo, hi, cards), key=lambda f: (fr.ends(f)[0] - lo) % fr.n):
+            nm = _names(cards.get(slug_of(f), {}), slug_of(f))
+            if _size(f) >= 300 and nm not in inside:
+                inside.append(nm)
+        told = None
+        for way in (1, -1):
+            stops = [f for f in whole if f.location.strand == way and re.search(r"polyA|^SV40_PA", slug_of(f)) and within(f)]
+            if not stops or any(f.type == "promoter" and f.location.strand == way and within(f) for f in drawn):
+                continue
+            ahead = lambda f: fr.gap(end, fr.ends(f)[0]) if way == 1 else fr.gap(fr.ends(f)[1], start)
+            behind = [(ahead(f), -_size(f), f) for f in drawn if f.location.strand == way and _size(f) >= 90 and 0 <= ahead(f) <= 400
+                      and (f.type == "CDS" or cards.get(slug_of(f), {}).get("coding"))]
+            before = lambda f: fr.gap(fr.ends(f)[1], start) if way == 1 else fr.gap(end, fr.ends(f)[0])
+            driven = any(f.type == "promoter" and f.location.strand == way and _size(f) > 60 and 0 <= before(f) <= 1500 for f in drawn)
+            if behind:
+                g = min(behind, key=lambda x: x[:2])[2]
+                gene = _names(cards.get(slug_of(g), {}), slug_of(g)) if slug_of(g) else _label(g)
+                n = len(stops)
+                told = (f"{enzyme} switches {gene} on" if driven else f"A stop cassette in front of {gene}", slug_of(g),
+                        f"{'A poly(A) signal stands' if n == 1 else f'{n} poly(A) signals stand'} between two {name} sites, in front of {gene}. "
+                        f"{enzyme} cuts out these {size:,} bp{f', with {_join(inside)}' if 0 < len(inside) <= 3 else ''}{f', and the promoter in front of them then reads on into {gene}' if driven else ''}.")
+        if not told:
+            what = _join(inside[:3]) if 0 < len(inside) <= 3 else f"{size:,} bp"
+            told = (f"{enzyme} removes {what}", "", f"Two {name} sites in the same direction stand on either side of {what if inside and len(inside) <= 3 else 'this stretch'}. "
+                    f"{enzyme} cuts out the {size:,} bp between them, and one {name} stays.")
+        out.append({"kind": "design", "tone": "found", "minor": False, "slug": told[1], "score": 85, "start": start + 1, "end": (end - 1) % fr.n + 1,
+                    "title": told[0], "text": told[2], "arc": (lo, hi)})
+    # a site of one pair inside the other pair: one recombination excludes the other
+    crossed = len(out) == 2 and any((out[1]["start"] - 1 + k > out[0]["arc"][0] and out[1]["start"] - 1 + k < out[0]["arc"][1])
+                                    != (out[1]["end"] + k > out[0]["arc"][0] and out[1]["end"] + k < out[0]["arc"][1]) for k in (0, fr.n))
+    for x in out:
+        x.pop("arc")
+        if crossed:
+            x["text"] += " The two pairs of sites overlap, so recombination at one pair removes a site of the other."
+    return out
+
+
 def kind(rec, cards: dict, found=()) -> list[str]:
     """What sort of vector it is, in short sentences."""
     fr = Frame(rec)
@@ -308,7 +416,10 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append("An AAV packaging plasmid: it carries rep and cap.")
     if by(r"^T-DNA_left") and by(r"^T-DNA_right"):
         out.append("A binary vector for Agrobacterium: it carries both T-DNA borders.")
-    if by(r"^Gateway_attR1") and by(r"^Gateway_attR2"):
+    # between the sites of a destination vector stands what kills or marks a cell that took no insert
+    r1, r2 = by(r"^Gateway_attR1"), by(r"^Gateway_attR2")
+    if r1 and r2 and any(fr.gap(fr.ends(a)[1], fr.ends(x)[0]) + _size(x) <= fr.gap(fr.ends(a)[1], fr.ends(b)[0])
+                         for a, b in ((r1[0], r2[0]), (r2[0], r1[0])) for x in by(r"^(ccdB|cat|CmR|catA1)") if fr.gap(fr.ends(a)[1], fr.ends(b)[0]) < 5000):
         out.append("A Gateway destination vector.")
     elif len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
             (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):
@@ -318,11 +429,17 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
         elif any(re.search(r"^baculovirus_lef2", slug_of(f)) for f in whole):
             out.append("A baculovirus transfer vector.")
-    if by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+    if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
-    for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1")):
+    for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1"),
+                              (r"^SB_left_ITR", r"^SB_right_ITR", "Sleeping Beauty")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
+    ends5, tnp = by(r"^Tn5_(mosaic|inside|outside)_end"), by(r"^Tn5_transposase")
+    if len(ends5) == 2 and tnp and ends5[0].location.strand != ends5[1].location.strand and by(r"^R6K"):
+        out.append("A mini-Tn5 delivery plasmid: the transposase moves what lies between the two transposon ends into the genome.")
+    if by(r"^AAVS1_left") and by(r"^AAVS1_right"):
+        out.append("A donor for the human AAVS1 site: it carries both homology arms.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
         out.append("An integrating vector for mycobacteria: it carries the attachment site and the integrase of phage L5.")
     if told := _editor(rec, whole):
