@@ -515,6 +515,22 @@ def lead_with_the_protein(rec, cards: dict) -> None:
         f.qualifiers["note"] = [*f.qualifiers.get("note", []), f"In order: {raw}"]
 
 
+def _front(rec, f, cards: dict) -> str:
+    """What a fusion starts with when its name does not say: a piece of a known protein that fills most of the front."""
+    if str(f.qualifiers["label"][0]).startswith(("[", "\u2026")) or f.location.strand not in (1, -1):
+        return ""
+    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
+    begin = lambda g: (bounds(g, n)[0] - s) % n if f.location.strand == 1 else (e - bounds(g, n)[1]) % n
+    inner = [g for g in rec.features if g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and g.location.strand == f.location.strand
+             and _overlap(f, g) == _size(g) and begin(g) % 3 == 0]
+    whole = [begin(g) for g in inner if not is_piece_of_part(g, cards)]
+    room = min(whole, default=0)
+    for g in inner:
+        if is_piece_of_part(g, cards) and begin(g) <= 30 and begin(g) + _size(g) <= room + 3 and _size(g) >= max(150, 0.6 * room):
+            return f"{cards[slug_of(g)].get('name', slug_of(g))} fragment-"
+    return ""
+
+
 def full_names(rec, cards: dict) -> None:
     """The name of a fusion leaves out what stands in brackets right behind a part's name:
     ChR2(H134R) fused to YFP is not ChR2-YFP."""
@@ -531,6 +547,7 @@ def full_names(rec, cards: dict) -> None:
             m = re.fullmatch(r"([^\s()]+)(\([^\s()]+\))", cards.get(s, {}).get("name", ""))
             if m and _overlap(f, g) >= 0.9 * _size(g):
                 new = re.sub(rf"(?<![\w]){re.escape(m[1])}(?![\w(])", m[0], new)
+        new = _front(rec, f, cards) + new
         if new != raw:
             for g in rec.features:
                 if raw in map(str, g.qualifiers.get("parent", [])):

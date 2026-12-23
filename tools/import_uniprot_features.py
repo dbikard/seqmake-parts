@@ -154,16 +154,26 @@ def _set_accession(data: dict, new_acc: str) -> None:
 _RESIDUE_TYPES = {"Active site", "Binding site", "Site", "Modified residue", "Disulfide bond"}
 
 
-def residue_label(label: str, uniprot_type: str, start: int, end: int, seq: str) -> str:
+def _ambler(residue: int) -> int:
+    """The number papers give a residue of the TEM-1 precursor (Ambler numbering, which skips 239 and 253)."""
+    return residue + 2 + (residue + 2 >= 239) + (residue + 3 >= 253)
+
+
+# Families whose residues everyone counts by a shared scheme, by the UniProt accession the features come from.
+_NUMBERING = {"P62593": _ambler}
+
+
+def residue_label(label: str, uniprot_type: str, start: int, end: int, seq: str, number=lambda residue: residue) -> str:
     """``label`` with the residue of the part it marks: 'Binding site (N195)', 'Binding site (195-198)',
-    'Disulfide bond (C33-C36)'. ``start``/``end`` are 0-based, end-exclusive."""
+    'Disulfide bond (C33-C36)'. ``start``/``end`` are 0-based, end-exclusive; ``number`` turns a position in the part
+    into the number its family uses."""
     if uniprot_type not in _RESIDUE_TYPES or not 0 <= start < end <= len(seq):
         return label
-    first, last = f"{seq[start]}{start + 1}", f"{seq[end - 1]}{end}"
+    first, last = f"{seq[start]}{number(start + 1)}", f"{seq[end - 1]}{number(end)}"
     if end - start == 1:
         where = first
     else:
-        where = f"{first}-{last}" if uniprot_type == "Disulfide bond" else f"{start + 1}-{end}"
+        where = f"{first}-{last}" if uniprot_type == "Disulfide bond" else f"{number(start + 1)}-{number(end)}"
     return label if label.endswith(f"({where})") else f"{label} ({where})"
 
 
@@ -321,7 +331,8 @@ def import_part(path: Path, allow_normalize: bool = False) -> str:
         feats = features_from_uniprot(entry2)
         feats = [f for f in feats if not lost_residue(f, prov.get("variants"))]
         for f in feats:
-            f["label"] = residue_label(f["label"], f["uniprot_type"], f["start"], f["end"], data["sequence"])
+            f["label"] = residue_label(f["label"], f["uniprot_type"], f["start"], f["end"], data["sequence"],
+                                       _NUMBERING.get(entry2.get("primaryAccession"), lambda residue: residue))
         data["uniprot_features"] = feats
         data["uniprot_import"] = {"fetched": today, **prov}
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

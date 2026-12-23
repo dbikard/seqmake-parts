@@ -2059,7 +2059,7 @@ def test_the_actin_promoter_is_not_a_piece_of_a_longer_promoter(page):
 @engine
 def test_a_motif_whose_residues_are_changed_is_not_drawn(page):
     labels = lambda *c: [f["label"] for f in _annotate(page, _part("pUC_ori") + _filler(400, 2481) + _coded(_changed("blaTEM-116", *c)) + _filler(400, 2482))["molecule"]["features"]]
-    site = [x for x in labels() if x.startswith("Active site") and "(E164)" in x]
+    site = [x for x in labels() if x.startswith("Active site") and "(E166)" in x]
     assert site and not set(site) & set(labels("E164A"))
 
 
@@ -2960,3 +2960,19 @@ def test_the_protein_that_shares_the_most_gives_the_name(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 5051) + _coded("M" + _protein(20, 5052) + q[8:]) + _filler(300, 5053))
     labels = [p["label"] for p in r["parts"]]
     assert any(x.startswith("mCherry") for x in labels) and not any(x.startswith("mRFP1") for x in labels), labels
+
+
+@engine
+def test_a_difference_is_counted_once(page):
+    d = _part("HSV_TK_polyA_region")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5061) + d[:85] + "G" + d[85:-1] + ("A" if d[-1] != "A" else "C") + _filler(300, 5062))
+    told = [f for f in r["insights"]["findings"] if f.get("slug") == "HSV_TK_polyA_region"]
+    assert told and all("1 difference" not in f["title"] or "more base" not in f["text"] for f in told), told
+
+
+@engine
+def test_a_tag_nothing_translates_has_no_story(page):
+    his = "CATCATCACCACCATCAC"
+    names = lambda s: [x["common_name"] for x in _annotate(page, s)["insights"]["stories"]]
+    shut = names(_part("pUC_ori") + _filler(300, 5071) + "TAATAATAA" + "GCA" * 3 + his + "TAA" + _filler(300, 5072))
+    assert not any("His" in x for x in shut), shut

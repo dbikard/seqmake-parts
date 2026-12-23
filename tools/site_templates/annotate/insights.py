@@ -80,11 +80,28 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             mine = max((o.length_aa for o in long if o.strand == f.location.strand and min(abs((o.start if o.strand == 1 else n - o.end) - (s - 1 if o.strand == 1 else n - e)), n) <= 16), default=300)
             return any(o.strand != f.location.strand and within_(o) and o.length_aa > 2 * mine for o in long)
         rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not drowned(f)]
+    # CCATGG reads the same on both strands: of the two start codons, the one with the longer frame behind it counts
+    def other_way(f):
+        if any(slug_of(g) and g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes):
+            return False
+        s, e = bounds(f, n)
+        ring, m = rec.seq + rec.seq + rec.seq, n + s - 1
+        size = (e - s) % n + 1
+        spots = [i for i in range(m - 3, m + size + 1) if str(ring[i:i + 4]).upper() == "CATG"]
+        open_ = lambda x: len(str(x[:len(x) // 3 * 3].translate()).partition("*")[0])
+        def longer(i):
+            plus, minus = open_(ring[i + 1:i + 1 + min(n, 9000)]), open_(ring[max(0, i + 3 - min(n, 9000)):i + 3].reverse_complement())
+            return minus > 2 * plus if f.location.strand == 1 else plus > 2 * minus
+        return bool(spots) and all(longer(i) for i in spots)
+    rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not other_way(f)]
     # nor does a protein start well inside an exon the file marks, unless a known one does
     exons = [x for x in own if x.type == "exon" and x.location is not None]
     rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not any(
         x.location.strand == f.location.strand and _overlap(f, x) == _size(f) and abs(first(f) - first(x)) > 12 for x in exons)
         or any(slug_of(g) and g.location.strand == f.location.strand and abs(first(f) - first(g)) <= 12 for g in genes)]
+    # the changed bases of one that is gone go with it
+    left = {str(f.qualifiers["label"][0]) for f in rec.features if "kozak" in slug_of(f).lower()}
+    rec.features = [f for f in rec.features if not any("Kozak" in str(x) and str(x) not in left for x in f.qualifiers.get("parent", []))]
     missed_proteins(rec, cards, seqs or {})
     proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
