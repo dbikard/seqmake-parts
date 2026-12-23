@@ -2245,3 +2245,15 @@ def test_the_bc2_tag_is_not_named_inside_beta_catenin(page):
     labels = lambda x: [f["label"] for f in _annotate(page, x)["molecule"]["features"]]
     assert any("BC2" in x for x in labels(s("GSGSGSG")))
     assert not any(x == "BC2 tag" for x in labels(s("QSYLDSG")))
+
+
+@engine
+def test_a_resistance_gene_the_file_names_is_told(page):
+    amp = _coded(_part("blaTEM-116"))
+    cat = "ATG" + _coded(_protein(200, 2601))
+    body = _filler(400, 2602) + amp[:600] + _filler(300, 2603)
+    whole = body + cat + _filler(400, 2604)
+    s = _file(whole, ("CDS", len(body), len(body) + len(cat), 1, {"label": "CmR", "product": "chloramphenicol acetyltransferase"}))
+    titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"]]
+    assert "Your file names a resistance gene the catalog does not have" in titles
+    assert not any("only resistance gene" in t for t in titles)

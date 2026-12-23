@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "slug": "nit_promoter",
+  "locus": "nit_promoter",
+  "id": "nit_promoter",
+  "description": "Constitutive form of the thiostrepton-inducible promoter PtipA, used in the pNit vectors for Rhodococcus. Four base changes in its -10 box make it active without thiostrepton, at about half the expression level of PtipA. Described by one lab so far.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GGGCTGAGGGAGCCGACGGCACGCGGCGGCTCACGGCGTGGCACGCGGAACGTCCGGGCTTGCACCTCACGTCACGTGAGGAGGTATAATGGACGGC",
+  "references": [
+    {
+      "authors": "Nakashima N, Mitani Y, Tamura T",
+      "title": "Actinomycetes as host cells for production of recombinant proteins.",
+      "journal": "Microb Cell Fact. 2005;4(1):7",
+      "pubmed_id": "15788099",
+      "comment": "doi:10.1186/1475-2859-4-7"
+    },
+    {
+      "authors": "Akintubosun M, Higgins MA",
+      "title": "Recombinant Protein Expression in Rhodococcus species.",
+      "journal": "Curr Protoc. 2026;6(7):e70408",
+      "pubmed_id": "42376770",
+      "comment": "doi:10.1002/cpz1.70408"
+    },
+    {
+      "authors": "Nakashima N, Tamura T",
+      "title": "Isolation and characterization of a rolling-circle-type plasmid from Rhodococcus erythropolis and application of the plasmid to multiple-recombinant-protein expression.",
+      "journal": "Appl Environ Microbiol. 2004;70(9):5557-5568",
+      "pubmed_id": "15345444",
+      "comment": "doi:10.1128/aem.70.9.5557-5568.2004"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 97,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Pnit"
+        ],
+        "synonym": [
+          "nit promoter",
+          "pNit promoter"
+        ],
+        "note": [
+          "PtipA with its -10 box CAGCGT replaced by TATAAT, which changes four bases."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:AB127602"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "variant_of": [
+          "PtipA"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 84,
+      "end": 90,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-10"
+        ],
+        "parent": [
+          "Pnit"
+        ],
+        "regulatory_class": [
+          "minus_10_signal"
+        ],
+        "db_xref": [
+          "SO:0000175"
+        ],
+        "note": [
+          "TATAAT, where PtipA has CAGCGT."
+        ],
+        "citation": [
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 84,
+      "end": 85,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "c85t"
+        ],
+        "parent": [
+          "Pnit"
+        ],
+        "note": [
+          "T here, C in PtipA."
+        ],
+        "citation": [
+          "[3]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 86,
+      "end": 89,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "g87t, c88a, g89a"
+        ],
+        "parent": [
+          "Pnit"
+        ],
+        "note": [
+          "TAA here, GCG in PtipA."
+        ],
+        "citation": [
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank AB127602 (Expression vector pNit-RC1), within complement(4096..4219), identical over 97 bp."
+  },
+  "variant_rationale": "Constitutive where PtipA is inducible; the four changes are the point of the part, so the variant sequence is kept.",
+  "functional_claims": [
+    {
+      "id": "constitutive",
+      "type": "regulation",
+      "label": "Active without an inducer.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "42376770",
+        "doi": "10.1002/cpz1.70408",
+        "quote": "pNit and pCpi utilize the nit and cpi promoters, respectively, both of which are constitutively active",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to choose it over PtipA"
+    },
+    {
+      "id": "minus10_change",
+      "type": "sequence_variant",
+      "label": "Replacing the -10 sequence CAGCGT of PtipA by TATAAT made the promoter constitutive.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "15345444",
+        "doi": "10.1128/aem.70.9.5557-5568.2004",
+        "quote": "We therefore substituted TATAAT for the −10 sequence of the tipA promoter (CAGCGT)",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "tells what the changes do"
+    },
+    {
+      "id": "half_of_ptipA",
+      "type": "strength",
+      "label": "Its expression level is about half that from PtipA.",
+      "value": {
+        "relative_to": "PtipA",
+        "fraction": "about half"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "15345444",
+        "doi": "10.1128/aem.70.9.5557-5568.2004",
+        "quote": "The expression level from Pnit was always about half that from PtipA",
+        "quote_source": "primary",
+        "section": "Results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "helps choose between the two"
+    }
+  ]
+}

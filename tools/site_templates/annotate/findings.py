@@ -338,7 +338,37 @@ def unread_markers(rec, cards: dict) -> list[dict]:
     return out
 
 
-def broken_markers(rec, cards: dict) -> list[dict]:
+_RESISTS = re.compile(r"\b(?:Cm|Cam|Chl|Km|Kan|Amp|Ap|Cb|Erm?|Sm|Str|Spc|Spec|Sp|Tmp?|Gm|Gen|Hyg|Zeo|Neo|Nat|Bsd|Puro|Nm|Rif|Su|Apr|Apra|Tsr|Thio)[Rr]\b|resistan(?:ce|t)|"
+                      r"chloramphenicol (?:O-)?acetyltransferase|beta-lactamase|(?:aminoglycoside|streptomycin|kanamycin|neomycin|spectinomycin|gentamicin|hygromycin)\S*(?: \S+)? ?\S*transferase|"
+                      r"\b(?:cat[A-Z]?|aad[A-Z]\d*|aph[A-Z]?|aac[A-Z]?|erm[A-Z]?|dfr[A-Z]\d*|bla[A-Z]*|sul\d)\b")
+
+
+def named_markers(rec, own: list, cards: dict) -> list:
+    """The resistance genes the file names, where the catalog has nothing of that kind."""
+    n, out = len(rec.seq), []
+    mask = coverage_mask([f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("coding") or cards.get(slug_of(f), {}).get("marker")], n)
+    for f in own:
+        if f.location is None or f.type not in ("CDS", "gene") or not 270 <= _size(f) <= 2400 or _covered(f, mask) > 0.3 or "pseudo" in f.qualifiers:
+            continue
+        words = " ".join([own_label(f)] + [str(x) for k in ("gene", "product", "note", "standard_name") for x in f.qualifiers.get(k, [])])
+        read = _translate(rec, str(f.extract(rec.seq))).rstrip("*")
+        if _RESISTS.search(words) and not re.search(r"repress|regulat|putative|partial|truncat|leader|fusion|metal|mercur|arsen|copper|toxin|phage", words, re.I) and "*" not in read \
+                and not any(_overlap(f, g) > 0.5 * _size(f) for g in out):
+            out.append(f)
+    return out
+
+
+def other_markers(rec, own: list, cards: dict) -> list[dict]:
+    out = []
+    for f in named_markers(rec, own, cards)[:2]:
+        s, e = bounds(f, len(rec.seq))
+        out.append({"kind": "marker", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 63,
+                    "title": "Your file names a resistance gene the catalog does not have",
+                    "text": f"It calls it \u201c{own_label(f)}\u201d, at {s:,}\u2013{e:,}. The markers listed on this page may be incomplete."})
+    return out
+
+
+def broken_markers(rec, cards: dict, own=()) -> list[dict]:
     """The only resistance gene in sight is incomplete. Published plasmids carry
     many cut-down markers next to a whole one (a site used for cloning, a
     knock-out cassette): those are pieces, not something to check."""
@@ -354,6 +384,8 @@ def broken_markers(rec, cards: dict) -> list[dict]:
             continue
         s, e = bounds(f, n)
         a, b = piece_range(str(f.qualifiers["label"][0]))
+        if own and named_markers(rec, own, cards):      # the plasmid is selected with another one
+            continue
         if frac >= 0.9 and a == 1:      # a few codons short at its end: vectors carry such forms
             continue
         out.append({"kind": "marker", "tone": "check", "slug": slug_of(f), "start": s, "end": e,
@@ -602,7 +634,9 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
                                         else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")
         if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
-            text, k = f"Your copy carries {_join(paper_numbers(told, c) or told)}.", len(told)
+            text, k = f"Your copy carries {_join(told)}.", len(told)
+            if papers := paper_numbers(told, c):
+                text += f" Papers number {'it' if k == 1 else 'them'} {_join(papers)}."
             # all of them side by side at one end: a gene that ends, or starts, in other sequence
             at, size = [int(t[1:-1]) for t in told], len(seqs[slug][1].rstrip("*"))
             tail, head = at[-1] >= size - 1 and at[0] > size - 15, at[0] <= 3 and at[-1] < 15

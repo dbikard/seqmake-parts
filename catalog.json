@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 1136,
+  "n_parts": 1156,
   "n_validated": 77,
-  "n_candidate": 1059,
+  "n_candidate": 1079,
   "n_documented": 77,
-  "n_sourced": 1135,
-  "n_functional_claims": 1067,
+  "n_sourced": 1155,
+  "n_functional_claims": 1100,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -1025,6 +1025,149 @@
       "sourced": true,
       "sequence_source": "X54282 (human chromosome 11, about 20 kb 3' of the beta-globin gene, Fleenor and Kaufman 1993) 2610..2681, identical over 72 bp. The same 72 bp are printed as the human 3'HS1-72 oligonucleotide in Farrell et al. 2002 (PMID 11997516), in this orientation.",
       "functional_claims": []
+    },
+    {
+      "name": "35S-C4PPDK promoter",
+      "display_name": "35S-C4PPDK promoter",
+      "marker": null,
+      "slug": "35S-C4PPDK_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:EF090408",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "plants"
+      ],
+      "synonyms": [
+        "HBT promoter",
+        "35SC4PPDK promoter",
+        "35SPPDK promoter"
+      ],
+      "collections": [],
+      "description": "Hybrid promoter for expressing genes in plant cells, used in protoplast assays. The cauliflower mosaic virus 35S enhancer sits in front of the basal promoter of the maize C4PPDK gene.",
+      "length": 510,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "CaMV 35S enhancer region",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000165",
+          "so_name": "enhancer",
+          "start": 0,
+          "end": 298,
+          "strand": 1,
+          "citations": [
+            3
+          ]
+        },
+        {
+          "label": "C4PPDK basal promoter (maize)",
+          "feature_type": "promoter",
+          "so_term": "SO:0000167",
+          "so_name": "promoter",
+          "start": 322,
+          "end": 510,
+          "strand": 1,
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Chiu W, Niwa Y, Zeng W, Hirano T, Kobayashi H, Sheen J",
+          "title": "Engineered GFP as a vital reporter in plants.",
+          "journal": "Curr Biol. 1996;6(3):325-330",
+          "pmid": "8805250",
+          "doi": "10.1016/s0960-9822(02)00483-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8805250/"
+        },
+        {
+          "authors": "Sheen J",
+          "title": "Protein phosphatase activity is required for light-inducible gene expression in maize.",
+          "journal": "EMBO J. 1993;12(9):3497-3505",
+          "pmid": "8253076",
+          "doi": "10.1002/j.1460-2075.1993.tb06024.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8253076/"
+        },
+        {
+          "authors": "Son S, Im JH, Song G, Park SR",
+          "title": "SNF1-Related Protein Kinase 1 Activity Represses the Canonical Translational Machinery.",
+          "journal": "Plants (Basel). 2022;11(10):1359",
+          "pmid": "35631784",
+          "doi": "10.3390/plants11101359",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35631784/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank EF090408 (Control vector HBT-sGFP(S65T)-NOS) 2722..3231, identical over 510 bp. Same bases in GenBank KX510273 2722..3231.",
+      "functional_claims": [
+        {
+          "id": "makeup",
+          "type": "sequence_feature",
+          "label": "Made of the 35S enhancer fused to the maize C4PPDK basal promoter.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "35631784",
+            "doi": "10.3390/plants11101359",
+            "quote": "enhancer fused to the maize C4PPDK basal promoter",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "medium",
+          "usefulness_rationale": "tells it from the plain 35S promoter"
+        },
+        {
+          "id": "protoplasts",
+          "type": "application",
+          "label": "Drives translational reporter constructs in Arabidopsis protoplasts.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "35631784",
+            "doi": "10.3390/plants11101359",
+            "quote": "using translational reporter constructs transfected in Arabidopsis protoplasts",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "shows a working use"
+        }
+      ]
     },
     {
       "name": "3xFLAG",
@@ -5455,6 +5598,150 @@
       "functional_claims": []
     },
     {
+      "name": "AES-mtRNR1 3' UTR",
+      "display_name": "AES-mtRNR1 3' UTR",
+      "marker": null,
+      "slug": "AES-mtRNR1_3_UTR",
+      "feature_type": "misc_feature",
+      "kind": "dna",
+      "source_accession": "GenBank:OR134577",
+      "so_term": "SO:0000205",
+      "so_name": "three_prime_UTR",
+      "category": "translation",
+      "hosts": [
+        "mammalian",
+        "in_vitro"
+      ],
+      "synonyms": [
+        "AES-mtRNR1 UTR",
+        "AES/mtRNR1 3' UTR",
+        "BNT162b2 3' UTR"
+      ],
+      "collections": [],
+      "description": "3' untranslated region of the Pfizer-BioNTech COVID-19 vaccine mRNA. It joins a piece of the human AES mRNA to a piece of the mitochondrial 12S ribosomal RNA. Placed behind a gene, it raises the amount of protein made from the mRNA.",
+      "length": 275,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "AES 3' UTR piece",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000205",
+          "so_name": "three_prime_UTR",
+          "start": 0,
+          "end": 136,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "mtRNR1 piece",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000205",
+          "so_name": "three_prime_UTR",
+          "start": 136,
+          "end": 275,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Orlandini von Niessen AG, Poleganov MA, Rechner C, Plaschke A, Kranz LM, Fesser S, Diken M, L\u00f6wer M, Vallazza B, Beissert T, Bukur V, Kuhn AN, T\u00fcreci \u00d6, Sahin U",
+          "title": "Improving mRNA-Based Therapeutic Gene Delivery by Expression-Augmenting 3' UTRs Identified by Cellular Library Screening.",
+          "journal": "Mol Ther. 2019;27(4):824-836",
+          "pmid": "30638957",
+          "doi": "10.1016/j.ymthe.2018.12.011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30638957/"
+        },
+        {
+          "authors": "Kirshina A, Vasileva O, Kunyk D, Seregina K, Muslimov A, Ivanov R, Reshetnikov V",
+          "title": "Effects of Combinations of Untranslated-Region Sequences on Translation of mRNA.",
+          "journal": "Biomolecules. 2023;13(11):1677",
+          "pmid": "38002359",
+          "doi": "10.3390/biom13111677",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38002359/"
+        },
+        {
+          "authors": "Medjmedj A, Genon H, Hezili D, Loth AN, Clemen\u00e7on R, Guimpied C, Mollet L, Bigot A, Wien F, Hamacek J, Chapat C, Perche F",
+          "title": "Evaluation of synthetic mRNA with selected UTR sequences and alternative poly(A) tail, in vitro and in vivo.",
+          "journal": "Mol Ther Nucleic Acids. 2025;36(3):102648",
+          "pmid": "40822034",
+          "doi": "10.1016/j.omtn.2025.102648",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40822034/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank OR134577 (Pfizer bivalent expression vector BNT162b2) 7490..7764, identical over 275 bp.",
+      "functional_claims": [
+        {
+          "id": "raises_expression",
+          "type": "expression_yield",
+          "label": "3' UTRs with mtRNR1 and AES, in either order, were reported to raise expression of the gene before them.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "38002359",
+            "doi": "10.3390/biom13111677",
+            "quote": "3\u2032UTRs containing mtRNR1 and AES in any order promote overexpression of an upstream gene",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to use it"
+        },
+        {
+          "id": "vaccine_utr",
+          "type": "sequence_feature",
+          "label": "The 3' UTR of the Pfizer-BioNTech COVID-19 vaccine mRNA joins AES and mtRNR1.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "40822034",
+            "doi": "10.1016/j.omtn.2025.102648",
+            "quote": "the 3\u2032 UTR AES-mtRNR1 combination of two genes, AES (Amino Enhancer of Split) and mtRNR1 (12S mitochondrial RNA)",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "medium",
+          "usefulness_rationale": "tells where the element is known from"
+        }
+      ]
+    },
+    {
       "name": "AgTEF promoter",
       "display_name": "AgTEF promoter",
       "marker": null,
@@ -7084,6 +7371,88 @@
       "functional_claims": []
     },
     {
+      "name": "aph(3'')-Ib",
+      "display_name": "aph(3'')-Ib (SmR)",
+      "marker": "SmR",
+      "slug": "aph3-Ib",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:WP_010890156.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "strA",
+        "aminoglycoside 3''-phosphotransferase"
+      ],
+      "collections": [],
+      "description": "Streptomycin resistance gene from the broad-host-range plasmid RSF1010. The enzyme inactivates streptomycin by adding a phosphate. High-level resistance takes both this gene and aph(6)-Id, which follows it on the plasmid.",
+      "length": 267,
+      "protein_length_aa": 267,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Chiou CS, Jones AL",
+          "title": "Expression and identification of the strA-strB gene pair from streptomycin-resistant Erwinia amylovora.",
+          "journal": "Gene. 1995;152(1):47-51",
+          "pmid": "7828927",
+          "doi": "10.1016/0378-1119(94)00721-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7828927/"
+        },
+        {
+          "authors": "Scholz P, Haring V, Wittmann-Liebold B, Ashman K, Bagdasarian M, Scherzinger E",
+          "title": "Complete nucleotide sequence and gene organization of the broad-host-range plasmid RSF1010.",
+          "journal": "Gene. 1989;75(2):271-288",
+          "pmid": "2653965",
+          "doi": "10.1016/0378-1119(89)90273-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2653965/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank M28829 (Escherichia coli plasmid RSF1010) 63..866, protein AAA26442.1, identical over 267 aa; the TTG start is written as Met. NCBI WP_010890156.1 is the same protein.",
+      "functional_claims": [
+        {
+          "id": "both_needed",
+          "type": "caveat",
+          "label": "On an Erwinia amylovora plasmid, losing either strA or strB strongly lowered streptomycin resistance.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "7828927",
+            "doi": "10.1016/0378-1119(94)00721-4",
+            "quote": "resulted in a dramatic decrease in streptomycin resistance",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "keep both genes to select on streptomycin"
+        }
+      ]
+    },
+    {
       "name": "aph(3')-Ia",
       "display_name": "aph(3')-Ia (KanR)",
       "marker": "KanR",
@@ -8044,6 +8413,88 @@
         "sequence_match": true,
         "uniprot_entry_version": 125
       }
+    },
+    {
+      "name": "aph(6)-Id",
+      "display_name": "aph(6)-Id (SmR)",
+      "marker": "SmR",
+      "slug": "aph6-Id",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:WP_000480968.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "strB",
+        "aminoglycoside 6-phosphotransferase"
+      ],
+      "collections": [],
+      "description": "Streptomycin resistance gene from the broad-host-range plasmid RSF1010. The enzyme inactivates streptomycin by adding a phosphate. High-level resistance takes both this gene and aph(3'')-Ib, which comes just before it.",
+      "length": 278,
+      "protein_length_aa": 278,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Chiou CS, Jones AL",
+          "title": "Expression and identification of the strA-strB gene pair from streptomycin-resistant Erwinia amylovora.",
+          "journal": "Gene. 1995;152(1):47-51",
+          "pmid": "7828927",
+          "doi": "10.1016/0378-1119(94)00721-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7828927/"
+        },
+        {
+          "authors": "Scholz P, Haring V, Wittmann-Liebold B, Ashman K, Bagdasarian M, Scherzinger E",
+          "title": "Complete nucleotide sequence and gene organization of the broad-host-range plasmid RSF1010.",
+          "journal": "Gene. 1989;75(2):271-288",
+          "pmid": "2653965",
+          "doi": "10.1016/0378-1119(89)90273-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2653965/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank M28829 (Escherichia coli plasmid RSF1010) 866..1702, protein AAA26443.1, identical over 278 aa. NCBI WP_000480968.1 is the same protein.",
+      "functional_claims": [
+        {
+          "id": "combined",
+          "type": "mechanism",
+          "label": "High-level streptomycin resistance comes from strA and strB acting together.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "7828927",
+            "doi": "10.1016/0378-1119(94)00721-4",
+            "quote": "the high-level SmR in bacteria containing strA and strB is due to the combined action of the two enzymes",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "keep both genes to select on streptomycin"
+        }
+      ]
     },
     {
       "name": "araC",
@@ -13210,6 +13661,114 @@
         "variant_rationale": "The common vector form with A184V (Ambler numbering) relative to TEM-1.",
         "uniprot_entry_version": 157
       }
+    },
+    {
+      "name": "blaZ terminator",
+      "display_name": "blaZ terminator",
+      "marker": null,
+      "slug": "blaZ_terminator",
+      "feature_type": "terminator",
+      "kind": "dna",
+      "source_accession": "GenBank:MW344079",
+      "so_term": "SO:0000141",
+      "so_name": "terminator",
+      "category": "terminator",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "TT-blaZ",
+        "blaZ transcription terminator"
+      ],
+      "collections": [],
+      "description": "3' end of the Staphylococcus beta-lactamase gene blaZ. Shuttle and reporter vectors for S. aureus place it behind a gene to keep transcription from running on.",
+      "length": 300,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Charpentier E, Anton AI, Barry P, Alfonso B, Fang Y, Novick RP",
+          "title": "Novel cassette-based shuttle vector system for gram-positive bacteria.",
+          "journal": "Appl Environ Microbiol. 2004;70(10):6076-6085",
+          "pmid": "15466553",
+          "doi": "10.1128/aem.70.10.6076-6085.2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15466553/"
+        },
+        {
+          "authors": "Rodriguez MD, Paul Z, Wood CE, Rice KC, Triplett EW",
+          "title": "Construction of Stable Fluorescent Reporter Plasmids for Use in Staphylococcus aureus.",
+          "journal": "Front Microbiol. 2017;8:2491",
+          "pmid": "29312199",
+          "doi": "10.3389/fmicb.2017.02491",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29312199/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank MW344079 (Cloning vector pQS1, complete sequence) 2340..2639, identical over 300 bp. The last 293 bases are the same in the Staphylococcus sequence GenBank X52734.",
+      "functional_claims": [
+        {
+          "id": "stops_readthrough",
+          "type": "function",
+          "label": "Used in pKK30 to stop transcription beyond the inserted reporter gene.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "29312199",
+            "doi": "10.3389/fmicb.2017.02491",
+            "quote": "the blaZ transcriptional terminator in pKK30 prevents transcription beyond the reporter gene inserts",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "shows what it is for"
+        },
+        {
+          "id": "reporter_use",
+          "type": "application",
+          "label": "Placed downstream of each reporter gene in Staphylococcus shuttle vectors to prevent read-through.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "15466553",
+            "doi": "10.1128/aem.70.10.6076-6085.2004",
+            "quote": "The transcriptional terminator of blaZ was inserted downstream of each reporter gene",
+            "quote_source": "primary",
+            "section": "Fig 1 legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "shows how to place it"
+        }
+      ]
     },
     {
       "name": "ble-Sh",
@@ -20065,6 +20624,80 @@
       ]
     },
     {
+      "name": "Clover",
+      "display_name": "Clover",
+      "marker": null,
+      "slug": "Clover",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AOY07816.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "Clover GFP"
+      ],
+      "collections": [],
+      "description": "Bright green fluorescent protein, used as a fusion tag and as the FRET donor for mRuby2. Excitation is at 505 nm and emission at 515 nm. Some vectors call this protein mClover; the later mClover3 bleaches more slowly.",
+      "length": 239,
+      "protein_length_aa": 239,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Lam AJ, St-Pierre F, Gong Y, Marshall JD, Cranfill PJ, Baird MA, McKeown MR, Wiedenmann J, Davidson MW, Schnitzer MJ, Tsien RY, Lin MZ",
+          "title": "Improving FRET dynamic range with bright green and red fluorescent proteins.",
+          "journal": "Nat Methods. 2012;9(10):1005-1012",
+          "pmid": "22961245",
+          "doi": "10.1038/nmeth.2171",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22961245/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank KX874480 (Clover-Geminin(1-110)) 1..717, protein AOY07816.1 residues 1-239, identical over 239 aa. The authors' record JX489388 holds the same protein up to residue 228.",
+      "functional_claims": [
+        {
+          "id": "spectrum",
+          "type": "detection",
+          "label": "Excitation peak at 505 nm and emission peak at 515 nm.",
+          "value": {
+            "excitation_nm": 505,
+            "emission_nm": 515
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "22961245",
+            "doi": "10.1038/nmeth.2171",
+            "quote": "Clover has excitation and emission maxima of 505 and 515 nm",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "filter choice"
+        }
+      ]
+    },
+    {
       "name": "cmlc2 promoter (zebrafish)",
       "display_name": "cmlc2 promoter (zebrafish)",
       "marker": null,
@@ -20177,6 +20810,127 @@
           "usefulness": "medium",
           "usefulness_rationale": "a shorter promoter can be used",
           "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "cmrA",
+      "display_name": "cmrA (CmR)",
+      "marker": "CmR",
+      "slug": "cmrA",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:BAD42601.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "ChlR (pTip)",
+        "chloramphenicol efflux gene of Rhodococcus"
+      ],
+      "collections": [],
+      "description": "Chloramphenicol resistance gene of the pTip and pNit expression vectors for Rhodococcus. It belongs to a family of efflux pumps, which carry the drug out of the cell. The usual marker CmR is an enzyme instead.",
+      "length": 391,
+      "protein_length_aa": 391,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Desomer J, Vereecke D, Crespi M, Van Montagu M",
+          "title": "The plasmid-encoded chloramphenicol-resistance protein of Rhodococcus fascians is homologous to the transmembrane tetracycline efflux proteins.",
+          "journal": "Mol Microbiol. 1992;6(16):2377-2385",
+          "pmid": "1406276",
+          "doi": "10.1111/j.1365-2958.1992.tb01412.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1406276/"
+        },
+        {
+          "authors": "Nakashima N, Tamura T",
+          "title": "Isolation and characterization of a rolling-circle-type plasmid from Rhodococcus erythropolis and application of the plasmid to multiple-recombinant-protein expression.",
+          "journal": "Appl Environ Microbiol. 2004;70(9):5557-5568",
+          "pmid": "15345444",
+          "doi": "10.1128/aem.70.9.5557-5568.2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15345444/"
+        },
+        {
+          "authors": "Akintubosun M, Higgins MA",
+          "title": "Recombinant Protein Expression in Rhodococcus species.",
+          "journal": "Curr Protoc. 2026;6(7):e70408",
+          "pmid": "42376770",
+          "doi": "10.1002/cpz1.70408",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42376770/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank AB127591 (Expression vector pTip-QC2) 1541..2716, protein BAD42601.1, identical over 391 aa from the second residue on; the GTG start is written as Met.",
+      "functional_claims": [
+        {
+          "id": "not_an_enzyme",
+          "type": "mechanism",
+          "label": "The related cmr gene of Rhodococcus fascians does not encode an enzyme that modifies the antibiotic.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "1406276",
+            "doi": "10.1111/j.1365-2958.1992.tb01412.x",
+            "quote": "it does not encode an antibiotic-modifying enzyme",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "explains why it is not detected as an acetyltransferase"
+        },
+        {
+          "id": "selection_dose",
+          "type": "selection_marker",
+          "label": "Rhodococcus jostii with the pTip-QC and pTip-RC vectors is grown with 34 \u00b5g/ml chloramphenicol.",
+          "value": {
+            "concentration": "34 \u00b5g/ml",
+            "drug": "chloramphenicol",
+            "host": "Rhodococcus jostii RHA1"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "42376770",
+            "doi": "10.1002/cpz1.70408",
+            "quote": "34 \u00b5g/ml chloramphenicol for the QC and RC vectors",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "dose to use"
         }
       ]
     },
@@ -24978,6 +25732,125 @@
       }
     },
     {
+      "name": "dfrS1",
+      "display_name": "dfrS1 (TmpR)",
+      "marker": "TmpR",
+      "slug": "dfrS1",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AUS76870.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "dfrA (S. aureus)",
+        "S1 dihydrofolate reductase",
+        "S1 DHFR"
+      ],
+      "collections": [],
+      "description": "Trimethoprim resistance gene from Staphylococcus aureus, used to select plasmids in S. aureus and E. coli. It encodes a dihydrofolate reductase that the drug does not block. It is a different gene from dfrA1, another trimethoprim marker.",
+      "length": 161,
+      "protein_length_aa": 161,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Rouch DA, Messerotti LJ, Loo LS, Jackson CA, Skurray RA",
+          "title": "Trimethoprim resistance transposon Tn4003 from Staphylococcus aureus encodes genes for a dihydrofolate reductase and thymidylate synthetase flanked by three copies of IS257.",
+          "journal": "Mol Microbiol. 1989;3(2):161-175",
+          "pmid": "2548057",
+          "doi": "10.1111/j.1365-2958.1989.tb01805.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2548057/"
+        },
+        {
+          "authors": "Krute CN, Krausz KL, Markiewicz MA, Joyner JA, Pokhrel S, Hall PR, Bose JL",
+          "title": "Generation of a Stable Plasmid for In Vitro and In Vivo Studies of Staphylococcus Species.",
+          "journal": "Appl Environ Microbiol. 2016;82(23):6859-6869",
+          "pmid": "27637878",
+          "doi": "10.1128/aem.02370-16",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27637878/"
+        },
+        {
+          "authors": "Rodriguez MD, Paul Z, Wood CE, Rice KC, Triplett EW",
+          "title": "Construction of Stable Fluorescent Reporter Plasmids for Use in Staphylococcus aureus.",
+          "journal": "Front Microbiol. 2017;8:2491",
+          "pmid": "29312199",
+          "doi": "10.3389/fmicb.2017.02491",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29312199/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank MF769789 (Reporter vector pSFRFPS1) 1847..2332, protein AUS76870.1, identical over 161 aa. Same protein in the cloning vector pKK30 (KX085043), AOR52300.1.",
+      "functional_claims": [
+        {
+          "id": "s1_dhfr",
+          "type": "mechanism",
+          "label": "The gene makes a dihydrofolate reductase that causes trimethoprim resistance.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "2548057",
+            "doi": "10.1111/j.1365-2958.1989.tb01805.x",
+            "quote": "dfrA gene that specifies the S1 dihydrofolate reductase (DHFR) responsible for trimethoprim resistance",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "tells what the marker does"
+        },
+        {
+          "id": "selects_aureus",
+          "type": "selection_marker",
+          "label": "Confers trimethoprim resistance in S. aureus when expressed from the sarA P1 promoter.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "29312199",
+            "doi": "10.3389/fmicb.2017.02491",
+            "quote": "This marker confers trimethoprim resistance in these S. aureus strains.",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "shows it works as a vector marker"
+        }
+      ]
+    },
+    {
       "name": "DHFR-TS (Toxoplasma gondii)",
       "display_name": "DHFR-TS (Toxoplasma gondii) (PyrR)",
       "marker": "PyrR",
@@ -29264,6 +30137,206 @@
       "sequence_source": "EF155418 (pGERM gene disruption vector, 2007) CDS 3650..4384, protein ABO69573.1, identical over 244 aa; the oldest exact deposit. The same protein is carried by the Bacteroides vectors KY776505-KY776515 (2017).",
       "closest_deposit": "M15332 (ermG of Bacillus sphaericus; Monod et al. 1987), protein AAA22419.1 / UniProt P06571, 244 aa: differs at three residues (G47E, M134R, T172A, this part's residue first).",
       "functional_claims": []
+    },
+    {
+      "name": "ermE* promoter",
+      "display_name": "ermE* promoter",
+      "marker": null,
+      "slug": "ermE_star_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:PQ361717",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "ermEp*",
+        "PermE*",
+        "ermE*p"
+      ],
+      "collections": [],
+      "description": "Strong promoter, always on, for expressing genes in Streptomyces. It is a mutant form of an erythromycin resistance gene promoter from Saccharopolyspora erythraea. It was weak in Actinoplanes friuliensis, another actinomycete.",
+      "length": 111,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "-35 (ermEp2)",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000176",
+          "so_name": "minus_35_signal",
+          "start": 12,
+          "end": 18,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "-10 (ermEp2)",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000175",
+          "so_name": "minus_10_signal",
+          "start": 36,
+          "end": 42,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "-10 (ermEp1)",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000175",
+          "so_name": "minus_10_signal",
+          "start": 104,
+          "end": 110,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Bibb MJ, Janssen GR, Ward JM",
+          "title": "Cloning and analysis of the promoter region of the erythromycin resistance gene (ermE) of Streptomyces erythraeus.",
+          "journal": "Gene. 1985;38(1-3):215-226",
+          "pmid": "2998943",
+          "doi": "10.1016/0378-1119(85)90220-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2998943/"
+        },
+        {
+          "authors": "Bibb MJ, White J, Ward JM, Janssen GR",
+          "title": "The mRNA for the 23S rRNA methylase encoded by the ermE gene of Saccharopolyspora erythraea is translated in the absence of a conventional ribosome-binding site.",
+          "journal": "Mol Microbiol. 1994;14(3):533-545",
+          "pmid": "7533884",
+          "doi": "10.1111/j.1365-2958.1994.tb02187.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7533884/"
+        },
+        {
+          "authors": "Hwang S, Lee Y, Kim JH, Kim G, Kim H, Kim W, Cho S, Palsson BO, Cho BK",
+          "title": "Streptomyces as Microbial Chassis for Heterologous Protein Expression.",
+          "journal": "Front Bioeng Biotechnol. 2021;9:804295",
+          "pmid": "34993191",
+          "doi": "10.3389/fbioe.2021.804295",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34993191/"
+        },
+        {
+          "authors": "Guo W, Xiao Z, Huang T, Zhang K, Pan HX, Tang GL, Deng Z, Liang R, Lin S",
+          "title": "Identification and characterization of a strong constitutive promoter stnYp for activating biosynthetic genes and producing natural products in streptomyces.",
+          "journal": "Microb Cell Fact. 2023;22(1):127",
+          "pmid": "37443029",
+          "doi": "10.1186/s12934-023-02136-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37443029/"
+        },
+        {
+          "authors": "Wagner N, Osswald C, Biener R, Schwartz D",
+          "title": "Comparative analysis of transcriptional activities of heterologous promoters in the rare actinomycete Actinoplanes friuliensis.",
+          "journal": "J Biotechnol. 2009;142(3-4):200-204",
+          "pmid": "19464328",
+          "doi": "10.1016/j.jbiotec.2009.05.002",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19464328/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank PQ361717 (Cloning vector pIJ86, complete sequence) 165..275, identical over 111 bp. Same bases in GenBank KU523903 3170..3280.",
+      "functional_claims": [
+        {
+          "id": "deletion",
+          "type": "sequence_variant",
+          "label": "Loss of three bases in the ermEp1 region makes the promoter stronger.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "34993191",
+            "doi": "10.3389/fbioe.2021.804295",
+            "quote": "ermEp* is a variant that is upregulated by the deletion of trinucleotides from the ermEp1 region",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "tells it from the natural promoter"
+        },
+        {
+          "id": "most_used",
+          "type": "application",
+          "label": "The most widely used constitutive promoter for Streptomyces.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "37443029",
+            "doi": "10.1186/s12934-023-02136-9",
+            "quote": "is the most widely used constitutive promoter",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "medium",
+          "usefulness_rationale": "a default choice"
+        },
+        {
+          "id": "weak_friuliensis",
+          "type": "caveat",
+          "label": "Has only low activity in Actinoplanes friuliensis.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "19464328",
+            "doi": "10.1016/j.jbiotec.2009.05.002",
+            "quote": "only low activity in A. friuliensis",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "check before use outside Streptomyces"
+        }
+      ]
     },
     {
       "name": "ERT2",
@@ -53101,6 +54174,170 @@
       "functional_claims": []
     },
     {
+      "name": "LAC-p01 ori (Staphylococcus)",
+      "display_name": "LAC-p01 ori (Staphylococcus)",
+      "marker": null,
+      "slug": "LAC-p01_ori",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": "GenBank:NC_007790",
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "category": "origin",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "LAC-p01 replicon",
+        "pUSA01 replicon",
+        "pKK30 replicon"
+      ],
+      "collections": [],
+      "description": "Lets plasmids replicate in Staphylococcus aureus and Staphylococcus epidermidis. It comes from a small natural plasmid of S. aureus and includes the gene of its replication protein RepF. With the plasmid's single-strand origin also present, plasmids stay in the cells without antibiotic selection.",
+      "length": 1448,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Double-strand origin (LAC-p01)",
+          "feature_type": "rep_origin",
+          "so_term": "SO:0000296",
+          "so_name": "origin_of_replication",
+          "start": 135,
+          "end": 156,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "RepF (LAC-p01)",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
+          "start": 310,
+          "end": 1306,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Krute CN, Krausz KL, Markiewicz MA, Joyner JA, Pokhrel S, Hall PR, Bose JL",
+          "title": "Generation of a Stable Plasmid for In Vitro and In Vivo Studies of Staphylococcus Species.",
+          "journal": "Appl Environ Microbiol. 2016;82(23):6859-6869",
+          "pmid": "27637878",
+          "doi": "10.1128/aem.02370-16",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27637878/"
+        },
+        {
+          "authors": "Rodriguez MD, Paul Z, Wood CE, Rice KC, Triplett EW",
+          "title": "Construction of Stable Fluorescent Reporter Plasmids for Use in Staphylococcus aureus.",
+          "journal": "Front Microbiol. 2017;8:2491",
+          "pmid": "29312199",
+          "doi": "10.3389/fmicb.2017.02491",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29312199/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank NC_007790 (Staphylococcus aureus plasmid pUSA01) 2816..3125 joined to 1..1138, identical over 1448 bp. Same bases in the cloning vector pKK30 (KX085043) 3731..4040 joined to 1..1138.",
+      "functional_claims": [
+        {
+          "id": "stable_no_selection",
+          "type": "application",
+          "label": "A shuttle vector made from the whole LAC-p01 plasmid stayed stable for at least 100 generations without antibiotic.",
+          "value": {
+            "generations": "at least 100",
+            "selection": "none"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "27637878",
+            "doi": "10.1128/aem.02370-16",
+            "quote": "remained stable for at least 100 generations without antibiotic selection",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose this replicon"
+        },
+        {
+          "id": "origins_needed",
+          "type": "mechanism",
+          "label": "The double-strand origin is essential for replication and the single-strand origin for maintenance.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "27637878",
+            "doi": "10.1128/aem.02370-16",
+            "quote": "The double- and single-stranded (dso and sso) origins were identified and found to be essential for plasmid replication and maintenance, respectively.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "keep both origins when moving the replicon"
+        },
+        {
+          "id": "epidermidis",
+          "type": "host_range",
+          "label": "Also stable in Staphylococcus epidermidis.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "27637878",
+            "doi": "10.1128/aem.02370-16",
+            "quote": "pKK30 was also determined to be stable in Staphylococcus epidermidis",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "host choice"
+        }
+      ]
+    },
+    {
       "name": "lacI",
       "display_name": "lacI",
       "marker": null,
@@ -60447,7 +61684,44 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "N149Y",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 149,
+          "end": 150,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "G160C",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 160,
+          "end": 161,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "A206K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 206,
+          "end": 207,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
       "references": [
         {
           "authors": "Bajar BT, Wang ES, Lam AJ, Kim BB, Jacobs CL, Howe ES, Davidson MW, Lin MZ, Chu J",
@@ -75164,6 +76438,109 @@
       "functional_claims": []
     },
     {
+      "name": "pCB102 ori (Clostridium)",
+      "display_name": "pCB102 ori (Clostridium)",
+      "marker": null,
+      "slug": "pCB102_ori",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": "GenBank:HQ263410",
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "category": "origin",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "pCB102 replicon",
+        "pCB102 origin"
+      ],
+      "collections": [],
+      "description": "Lets plasmids replicate in Clostridium species, and also in Acetobacterium woodii. It comes from a natural plasmid of Clostridium butyricum and includes the gene repH. It is one of the exchangeable origins of the pMTL80000 shuttle vectors.",
+      "length": 1578,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "repH",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
+          "start": 718,
+          "end": 1036,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Heap JT, Pennington OJ, Cartman ST, Minton NP",
+          "title": "A modular system for Clostridium shuttle plasmids.",
+          "journal": "J Microbiol Methods. 2009;78(1):79-85",
+          "pmid": "19445976",
+          "doi": "10.1016/j.mimet.2009.05.004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19445976/"
+        },
+        {
+          "authors": "Collins ME, Oultram JD, Young M",
+          "title": "Identification of restriction fragments from two cryptic Clostridium butyricum plasmids that promote the establishment of a replication-defective plasmid in Bacillus subtilis.",
+          "journal": "J Gen Microbiol. 1985;131(8):2097-2105",
+          "pmid": "2997368",
+          "doi": "10.1099/00221287-131-8-2097",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2997368/"
+        },
+        {
+          "authors": "Hoffmeister S, Gerdom M, Bengelsdorf FR, Linder S, Fl\u00fcchter S, \u00d6zt\u00fcrk H, Bl\u00fcmke W, May A, Fischer RJ, Bahl H, D\u00fcrre P",
+          "title": "Acetone production with metabolically engineered strains of Acetobacterium woodii.",
+          "journal": "Metab Eng. 2016;36:37-47",
+          "pmid": "26971669",
+          "doi": "10.1016/j.ymben.2016.03.001",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26971669/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank HQ263410 (Group II intron-based directed mutagenesis plasmid pMTL007C-E2, complete sequence) 4862..6439, identical over 1578 bp. Same bases in GenBank FJ797647 413..1990.",
+      "functional_claims": [
+        {
+          "id": "acetobacterium",
+          "type": "host_range",
+          "label": "A vector with this origin also replicates stably in Acetobacterium woodii.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "26971669",
+            "doi": "10.1016/j.ymben.2016.03.001",
+            "quote": "Stable replication was observed for all constructs",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "use beyond Clostridium"
+        }
+      ]
+    },
+    {
       "name": "pCD6 RepA",
       "display_name": "pCD6 RepA",
       "marker": null,
@@ -82533,6 +83910,190 @@
       ]
     },
     {
+      "name": "Pnit",
+      "display_name": "Pnit",
+      "marker": null,
+      "slug": "nit_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:AB127602",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "nit promoter",
+        "pNit promoter"
+      ],
+      "collections": [],
+      "description": "Constitutive form of the thiostrepton-inducible promoter PtipA, used in the pNit vectors for Rhodococcus. Four base changes in its -10 box make it active without thiostrepton, at about half the expression level of PtipA. Described by one lab so far.",
+      "length": 97,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "-10",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000175",
+          "so_name": "minus_10_signal",
+          "start": 84,
+          "end": 90,
+          "strand": 1,
+          "citations": [
+            3
+          ]
+        },
+        {
+          "label": "c85t",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 84,
+          "end": 85,
+          "strand": 1,
+          "citations": [
+            3
+          ]
+        },
+        {
+          "label": "g87t, c88a, g89a",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 86,
+          "end": 89,
+          "strand": 1,
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Nakashima N, Mitani Y, Tamura T",
+          "title": "Actinomycetes as host cells for production of recombinant proteins.",
+          "journal": "Microb Cell Fact. 2005;4(1):7",
+          "pmid": "15788099",
+          "doi": "10.1186/1475-2859-4-7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15788099/"
+        },
+        {
+          "authors": "Akintubosun M, Higgins MA",
+          "title": "Recombinant Protein Expression in Rhodococcus species.",
+          "journal": "Curr Protoc. 2026;6(7):e70408",
+          "pmid": "42376770",
+          "doi": "10.1002/cpz1.70408",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42376770/"
+        },
+        {
+          "authors": "Nakashima N, Tamura T",
+          "title": "Isolation and characterization of a rolling-circle-type plasmid from Rhodococcus erythropolis and application of the plasmid to multiple-recombinant-protein expression.",
+          "journal": "Appl Environ Microbiol. 2004;70(9):5557-5568",
+          "pmid": "15345444",
+          "doi": "10.1128/aem.70.9.5557-5568.2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15345444/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank AB127602 (Expression vector pNit-RC1), within complement(4096..4219), identical over 97 bp.",
+      "functional_claims": [
+        {
+          "id": "constitutive",
+          "type": "regulation",
+          "label": "Active without an inducer.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "42376770",
+            "doi": "10.1002/cpz1.70408",
+            "quote": "pNit and pCpi utilize the nit and cpi promoters, respectively, both of which are constitutively active",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose it over PtipA"
+        },
+        {
+          "id": "minus10_change",
+          "type": "sequence_variant",
+          "label": "Replacing the -10 sequence CAGCGT of PtipA by TATAAT made the promoter constitutive.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "15345444",
+            "doi": "10.1128/aem.70.9.5557-5568.2004",
+            "quote": "We therefore substituted TATAAT for the \u221210 sequence of the tipA promoter (CAGCGT)",
+            "quote_source": "primary",
+            "section": "Results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "tells what the changes do"
+        },
+        {
+          "id": "half_of_ptipA",
+          "type": "strength",
+          "label": "Its expression level is about half that from PtipA.",
+          "value": {
+            "relative_to": "PtipA",
+            "fraction": "about half"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "15345444",
+            "doi": "10.1128/aem.70.9.5557-5568.2004",
+            "quote": "The expression level from Pnit was always about half that from PtipA",
+            "quote_source": "primary",
+            "section": "Results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "helps choose between the two"
+        }
+      ]
+    },
+    {
       "name": "poliovirus IRES",
       "display_name": "poliovirus IRES",
       "marker": null,
@@ -87796,6 +89357,172 @@
       "functional_claims": []
     },
     {
+      "name": "PtipA",
+      "display_name": "PtipA",
+      "marker": null,
+      "slug": "tipA_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:M24524",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "tipA promoter",
+        "tipAp",
+        "thiostrepton-inducible promoter"
+      ],
+      "collections": [],
+      "description": "Thiostrepton-inducible promoter from Streptomyces lividans, used to express genes in Streptomyces and Rhodococcus. It needs the activator protein TipAL, whose gene the Rhodococcus expression vectors carry. Without thiostrepton there is very little transcription.",
+      "length": 97,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "imperfect inverted repeat",
+          "feature_type": "stem_loop",
+          "so_term": "SO:0000313",
+          "so_name": "stem_loop",
+          "start": 50,
+          "end": 95,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "-10",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000175",
+          "so_name": "minus_10_signal",
+          "start": 84,
+          "end": 90,
+          "strand": 1,
+          "citations": [
+            5
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Murakami T, Holt TG, Thompson CJ",
+          "title": "Thiostrepton-induced gene expression in Streptomyces lividans.",
+          "journal": "J Bacteriol. 1989;171(3):1459-1466",
+          "pmid": "2537819",
+          "doi": "10.1128/jb.171.3.1459-1466.1989",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2537819/"
+        },
+        {
+          "authors": "Holmes DJ, Caso JL, Thompson CJ",
+          "title": "Autogenous transcriptional activation of a thiostrepton-induced gene in Streptomyces lividans.",
+          "journal": "EMBO J. 1993;12(8):3183-3191",
+          "pmid": "7688297",
+          "doi": "10.1002/j.1460-2075.1993.tb05987.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7688297/"
+        },
+        {
+          "authors": "Nakashima N, Tamura T",
+          "title": "A novel system for expressing recombinant proteins over a wide temperature range from 4 to 35 degrees C.",
+          "journal": "Biotechnol Bioeng. 2004;86(2):136-148",
+          "pmid": "15052633",
+          "doi": "10.1002/bit.20024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15052633/"
+        },
+        {
+          "authors": "Akintubosun M, Higgins MA",
+          "title": "Recombinant Protein Expression in Rhodococcus species.",
+          "journal": "Curr Protoc. 2026;6(7):e70408",
+          "pmid": "42376770",
+          "doi": "10.1002/cpz1.70408",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42376770/"
+        },
+        {
+          "authors": "Nakashima N, Tamura T",
+          "title": "Isolation and characterization of a rolling-circle-type plasmid from Rhodococcus erythropolis and application of the plasmid to multiple-recombinant-protein expression.",
+          "journal": "Appl Environ Microbiol. 2004;70(9):5557-5568",
+          "pmid": "15345444",
+          "doi": "10.1128/aem.70.9.5557-5568.2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15345444/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank M24524 (Streptomyces lividans tipA promoter region) 4..100, identical over 97 bp. Same bases in GenBank S64314 and, on the other strand, in the expression vector pTip-QC2 (AB127591).",
+      "functional_claims": [
+        {
+          "id": "induction_fold",
+          "type": "dynamic_range",
+          "label": "Thiostrepton raised transcription from the promoter at least 200-fold in Streptomyces lividans.",
+          "value": {
+            "fold": "at least 200",
+            "direction": "induction",
+            "inducer": "thiostrepton",
+            "host": "Streptomyces lividans"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2537819",
+            "doi": "10.1128/jb.171.3.1459-1466.1989",
+            "quote": "Transcription of the tipA promoter was induced at least 200-fold by thiostrepton.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "tells how strongly the inducer acts"
+        },
+        {
+          "id": "leakiness_low",
+          "type": "leakiness",
+          "label": "Without thiostrepton there is minimal transcription from the promoter in the Rhodococcus vectors.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "42376770",
+            "doi": "10.1002/cpz1.70408",
+            "quote": "In the absence of thiostrepton, transcription from the tipA promoter is minimal.",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "matters for toxic proteins"
+        }
+      ]
+    },
+    {
       "name": "Ptrc",
       "display_name": "Ptrc",
       "marker": null,
@@ -92065,6 +93792,50 @@
         "sequence_match": true,
         "uniprot_entry_version": 143
       }
+    },
+    {
+      "name": "RepF (LAC-p01)",
+      "display_name": "RepF (LAC-p01)",
+      "marker": null,
+      "slug": "RepF_LAC-p01",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:WP_001199892.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "RepF of pUSA01",
+        "pUSA01 Rep"
+      ],
+      "collections": [],
+      "description": "Replication protein of a small natural plasmid of Staphylococcus aureus. Vectors made from that plasmid, such as pKK30, carry its gene. It is not the RepF of plasmid pE194.",
+      "length": 331,
+      "protein_length_aa": 331,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Krute CN, Krausz KL, Markiewicz MA, Joyner JA, Pokhrel S, Hall PR, Bose JL",
+          "title": "Generation of a Stable Plasmid for In Vitro and In Vivo Studies of Staphylococcus Species.",
+          "journal": "Appl Environ Microbiol. 2016;82(23):6859-6869",
+          "pmid": "27637878",
+          "doi": "10.1128/aem.02370-16",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27637878/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank KX085043 (Cloning vector pKK30) 1..996, protein AOR52299.1, identical over 331 aa. NCBI WP_001199892.1 is the same protein.",
+      "functional_claims": []
     },
     {
       "name": "repH",
@@ -98125,6 +99896,133 @@
       "functional_claims": []
     },
     {
+      "name": "sarA P1 promoter",
+      "display_name": "sarA P1 promoter",
+      "marker": null,
+      "slug": "sarA_P1_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:MF769789",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "PsarA-P1",
+        "sarAP1",
+        "PsarA P1"
+      ],
+      "collections": [],
+      "description": "Strong promoter from Staphylococcus aureus, always on, that drives reporter and resistance genes in S. aureus vectors. It stays active into stationary phase.",
+      "length": 245,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "de Jong NW, van der Horst T, van Strijp JA, Nijland R",
+          "title": "Fluorescent reporters for markerless genomic integration in Staphylococcus aureus.",
+          "journal": "Sci Rep. 2017;7:43889",
+          "pmid": "28266573",
+          "doi": "10.1038/srep43889",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28266573/"
+        },
+        {
+          "authors": "Liu Q, Li D, Wang N, Guo G, Shi Y, Zou Q, Zhang X",
+          "title": "Identification and Application of a Panel of Constitutive Promoters for Gene Overexpression in Staphylococcus aureus.",
+          "journal": "Front Microbiol. 2022;13:818307",
+          "pmid": "35295303",
+          "doi": "10.3389/fmicb.2022.818307",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35295303/"
+        },
+        {
+          "authors": "Malone CL, Boles BR, Lauderdale KJ, Thoendel M, Kavanaugh JS, Horswill AR",
+          "title": "Fluorescent reporters for Staphylococcus aureus.",
+          "journal": "J Microbiol Methods. 2009;77(3):251-260",
+          "pmid": "19264102",
+          "doi": "10.1016/j.mimet.2009.02.011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19264102/"
+        },
+        {
+          "authors": "Rodriguez MD, Paul Z, Wood CE, Rice KC, Triplett EW",
+          "title": "Construction of Stable Fluorescent Reporter Plasmids for Use in Staphylococcus aureus.",
+          "journal": "Front Microbiol. 2017;8:2491",
+          "pmid": "29312199",
+          "doi": "10.3389/fmicb.2017.02491",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29312199/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank MF769789 (Reporter vector pSFRFPS1) 1580..1824, identical over 245 bp. Same bases in the chromosome of Staphylococcus aureus NCTC 8325, NC_007795 complement(611695..611939).",
+      "functional_claims": [
+        {
+          "id": "strongest_sarA",
+          "type": "strength",
+          "label": "The strongest of the sarA promoters, widely used for constant expression of fluorescent reporters in S. aureus.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "35295303",
+            "doi": "10.3389/fmicb.2022.818307",
+            "quote": "sarA-P1 has the strongest promoter activity and is thus widely employed for expressing various fluorescent reporter genes constitutively in S. aureus",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "shows what it is chosen for"
+        },
+        {
+          "id": "stationary",
+          "type": "conditions",
+          "label": "Its activity continues into stationary phase.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "28266573",
+            "doi": "10.1038/srep43889",
+            "quote": "the activity of the SarA-P1 promoter continues into stationary phase",
+            "quote_source": "primary",
+            "section": "full text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "useful for long cultures and infections"
+        }
+      ]
+    },
+    {
       "name": "SarJ",
       "display_name": "SarJ",
       "marker": null,
@@ -100333,6 +102231,87 @@
           "supersedes": null,
           "last_checked": "2026-12-22",
           "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "Single-strand origin (LAC-p01)",
+      "display_name": "Single-strand origin (LAC-p01)",
+      "marker": null,
+      "slug": "sso_LAC-p01",
+      "feature_type": "rep_origin",
+      "kind": "dna",
+      "source_accession": "GenBank:KX085043",
+      "so_term": "SO:0000296",
+      "so_name": "origin_of_replication",
+      "category": "origin",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "sso (LAC-p01)",
+        "LAC-p01 sso"
+      ],
+      "collections": [],
+      "description": "Single-strand origin of a small natural plasmid of Staphylococcus aureus. Plasmids with the LAC-p01 origin need it to be kept stably in the cells.",
+      "length": 178,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Krute CN, Krausz KL, Markiewicz MA, Joyner JA, Pokhrel S, Hall PR, Bose JL",
+          "title": "Generation of a Stable Plasmid for In Vitro and In Vivo Studies of Staphylococcus Species.",
+          "journal": "Appl Environ Microbiol. 2016;82(23):6859-6869",
+          "pmid": "27637878",
+          "doi": "10.1128/aem.02370-16",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27637878/"
+        },
+        {
+          "authors": "Rodriguez MD, Paul Z, Wood CE, Rice KC, Triplett EW",
+          "title": "Construction of Stable Fluorescent Reporter Plasmids for Use in Staphylococcus aureus.",
+          "journal": "Front Microbiol. 2017;8:2491",
+          "pmid": "29312199",
+          "doi": "10.3389/fmicb.2017.02491",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29312199/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank KX085043 (Cloning vector pKK30) 3220..3397, identical over 178 bp. Same bases in the natural plasmid pUSA01, GenBank NC_007790.",
+      "functional_claims": [
+        {
+          "id": "maintenance",
+          "type": "function",
+          "label": "Essential for maintenance of the plasmid, where the double-strand origin is essential for replication.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "27637878",
+            "doi": "10.1128/aem.02370-16",
+            "quote": "The double- and single-stranded (dso and sso) origins were identified and found to be essential for plasmid replication and maintenance, respectively.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "tells what is lost without it"
         }
       ]
     },
@@ -105025,6 +107004,98 @@
           "usefulness_rationale": "explains competition with biotin and free placement",
           "last_checked": "2026-12-22",
           "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "sul2",
+      "display_name": "sul2 (SuR)",
+      "marker": "SuR",
+      "slug": "sul2",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P0AC11",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "sulII",
+        "dihydropteroate synthase type II",
+        "SuR"
+      ],
+      "collections": [],
+      "description": "Sulfonamide resistance gene, found on the natural plasmids RSF1010 and pGS05. It encodes a dihydropteroate synthase that still binds its natural substrate but hardly binds the drug.",
+      "length": 271,
+      "protein_length_aa": 271,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "R\u00e5dstr\u00f6m P, Swedberg G",
+          "title": "RSF1010 and a conjugative plasmid contain sulII, one of two known genes for plasmid-borne sulfonamide resistance dihydropteroate synthase.",
+          "journal": "Antimicrob Agents Chemother. 1988;32(11):1684-1692",
+          "pmid": "3075438",
+          "doi": "10.1128/aac.32.11.1684",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3075438/"
+        },
+        {
+          "authors": "Venkatesan M, Fruci M, Verellen LA, Skarina T, Mesa N, Flick R, Pham C, Mahadevan R, Stogios PJ, Savchenko A",
+          "title": "Molecular mechanism of plasmid-borne resistance to sulfonamide antibiotics.",
+          "journal": "Nat Commun. 2023;14(1):4031",
+          "pmid": "37419898",
+          "doi": "10.1038/s41467-023-39778-7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37419898/"
+        },
+        {
+          "authors": "Scholz P, Haring V, Wittmann-Liebold B, Ashman K, Bagdasarian M, Scherzinger E",
+          "title": "Complete nucleotide sequence and gene organization of the broad-host-range plasmid RSF1010.",
+          "journal": "Gene. 1989;75(2):271-288",
+          "pmid": "2653965",
+          "doi": "10.1016/0378-1119(89)90273-4",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2653965/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank M36657 (Plasmid pGS05 type II sulfonamide resistance dihydropteroate synthase (sulII) gene) 315..1130, protein AAA24936.1, identical over 271 aa. NCBI WP_001043260.1 is the same protein.",
+      "functional_claims": [
+        {
+          "id": "phe_gly",
+          "type": "mechanism",
+          "label": "A Phe-Gly sequence lets the enzyme tell sulfonamides from its substrate.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "37419898",
+            "doi": "10.1038/s41467-023-39778-7",
+            "quote": "a Phe-Gly sequence enables the Sul enzymes to discriminate against sulfas while retaining pABA binding",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "explains the resistance"
         }
       ]
     },
@@ -111757,6 +113828,204 @@
       ]
     },
     {
+      "name": "thcA promoter (Rhodococcus)",
+      "display_name": "thcA promoter (Rhodococcus)",
+      "marker": null,
+      "slug": "thcA_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:U17129",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "PthcA",
+        "ThcA promoter"
+      ],
+      "collections": [],
+      "description": "Promoter of an aldehyde dehydrogenase gene of Rhodococcus erythropolis. In the pTip vectors it drives the gene of the activator TipA all the time, so that thiostrepton can switch on PtipA.",
+      "length": 176,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Nagy I, De Mot R",
+          "title": "Sequence analysis of the oxidase/reductase genes upstream of the Rhodococcus erythropolis aldehyde dehydrogenase gene thcA reveals a gene organisation different from Mycobacterium tuberculosis.",
+          "journal": "DNA Seq. 1999;10(1):61-66",
+          "pmid": "10565547",
+          "doi": "10.3109/10425179909033938",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10565547/"
+        },
+        {
+          "authors": "Nagy I, Schoofs G, Compernolle F, Proost P, Vanderleyden J, de Mot R",
+          "title": "Degradation of the thiocarbamate herbicide EPTC (S-ethyl dipropylcarbamothioate) and biosafening by Rhodococcus sp. strain NI86/21 involve an inducible cytochrome P-450 system and aldehyde dehydrogenase.",
+          "journal": "J Bacteriol. 1995;177(3):676-687",
+          "pmid": "7836301",
+          "doi": "10.1128/jb.177.3.676-687.1995",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7836301/"
+        },
+        {
+          "authors": "Nakashima N, Tamura T",
+          "title": "Isolation and characterization of a rolling-circle-type plasmid from Rhodococcus erythropolis and application of the plasmid to multiple-recombinant-protein expression.",
+          "journal": "Appl Environ Microbiol. 2004;70(9):5557-5568",
+          "pmid": "15345444",
+          "doi": "10.1128/aem.70.9.5557-5568.2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15345444/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank U17129 (Rhodococcus erythropolis NI86/21 thcA region) 15464..15639, identical over 176 bp. Same bases in the expression vector pTip-QC2 (AB127591) 2905..3080.",
+      "functional_claims": [
+        {
+          "id": "native_inducer",
+          "type": "inducer",
+          "label": "In its own strain the gene is induced by thiocarbamates.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "10565547",
+            "doi": "10.3109/10425179909033938",
+            "quote": "thiocarbamate-inducible aldehyde dehydrogenase gene thcA",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "medium",
+          "usefulness_rationale": "warns that the promoter is regulated in its original setting"
+        },
+        {
+          "id": "drives_tipAL",
+          "type": "regulation",
+          "label": "Transcribes the tipAL gene constitutively in the Rhodococcus expression vectors.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "15345444",
+            "doi": "10.1128/aem.70.9.5557-5568.2004",
+            "quote": "thcA promoter that transcribes the tipAL gene constitutively",
+            "quote_source": "primary",
+            "section": "Fig 5 legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "high",
+          "usefulness_rationale": "the use it has in the vectors"
+        }
+      ]
+    },
+    {
+      "name": "thcA terminator (Rhodococcus)",
+      "display_name": "thcA terminator (Rhodococcus)",
+      "marker": null,
+      "slug": "thcA_terminator",
+      "feature_type": "terminator",
+      "kind": "dna",
+      "source_accession": "GenBank:U17129",
+      "so_term": "SO:0000141",
+      "so_name": "terminator",
+      "category": "terminator",
+      "hosts": [
+        "bacteria"
+      ],
+      "synonyms": [
+        "TthcA",
+        "ThcA terminator"
+      ],
+      "collections": [],
+      "description": "3' end of an aldehyde dehydrogenase gene of Rhodococcus erythropolis. The pTip and pNit expression vectors place it behind the cloned gene to stop transcription.",
+      "length": 181,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Nagy I, De Mot R",
+          "title": "Sequence analysis of the oxidase/reductase genes upstream of the Rhodococcus erythropolis aldehyde dehydrogenase gene thcA reveals a gene organisation different from Mycobacterium tuberculosis.",
+          "journal": "DNA Seq. 1999;10(1):61-66",
+          "pmid": "10565547",
+          "doi": "10.3109/10425179909033938",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10565547/"
+        },
+        {
+          "authors": "Nakashima N, Tamura T",
+          "title": "Isolation and characterization of a rolling-circle-type plasmid from Rhodococcus erythropolis and application of the plasmid to multiple-recombinant-protein expression.",
+          "journal": "Appl Environ Microbiol. 2004;70(9):5557-5568",
+          "pmid": "15345444",
+          "doi": "10.1128/aem.70.9.5557-5568.2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15345444/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank U17129 (Rhodococcus erythropolis NI86/21 thcA region) 17166..17346, identical over 181 bp. Same bases, on the other strand, in the expression vector pTip-QC2 (AB127591).",
+      "functional_claims": [
+        {
+          "id": "terminator_use",
+          "type": "function",
+          "label": "Used as a transcriptional terminator in the pTip and pNit expression vectors.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "15345444",
+            "doi": "10.1128/aem.70.9.5557-5568.2004",
+            "quote": "thcA transcriptional terminator",
+            "quote_source": "primary",
+            "section": "Fig 5 legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "source_read": "full_text",
+          "usefulness": "medium",
+          "usefulness_rationale": "says what it is for; its efficiency was not measured"
+        }
+      ]
+    },
+    {
       "name": "thrombin site",
       "display_name": "thrombin site",
       "marker": null,
@@ -116046,6 +118315,95 @@
           "usefulness": "high",
           "last_checked": "2026-12-22",
           "source_read": "full_text"
+        }
+      ]
+    },
+    {
+      "name": "TUB2 promoter (Chlamydomonas)",
+      "display_name": "TUB2 promoter (Chlamydomonas)",
+      "marker": null,
+      "slug": "TUB2_promoter_Chlamydomonas",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:OK247608",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [],
+      "synonyms": [
+        "beta2-tubulin promoter",
+        "\u03b22-tubulin promoter",
+        "P\u03b22TUB"
+      ],
+      "collections": [],
+      "description": "Promoter of the beta-2 tubulin gene of the green alga Chlamydomonas reinhardtii. It drives resistance markers such as the hygromycin gene in vectors for nuclear transformation.",
+      "length": 312,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Berthold P, Schmitt R, Mages W",
+          "title": "An engineered Streptomyces hygroscopicus aph 7\" gene mediates dominant resistance against hygromycin B in Chlamydomonas reinhardtii.",
+          "journal": "Protist. 2002;153(4):401-412",
+          "pmid": "12627869",
+          "doi": "10.1078/14344610260450136",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12627869/"
+        },
+        {
+          "authors": "Schroda M, Bl\u00f6cker D, Beck CF",
+          "title": "The HSP70A promoter as a tool for the improved expression of transgenes in Chlamydomonas.",
+          "journal": "Plant J. 2000;21(2):121-131",
+          "pmid": "10743653",
+          "doi": "10.1046/j.1365-313x.2000.00652.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10743653/"
+        },
+        {
+          "authors": "Youngblom J, Schloss JA, Silflow CD",
+          "title": "The two beta-tubulin genes of Chlamydomonas reinhardtii code for identical proteins.",
+          "journal": "Mol Cell Biol. 1984;4(12):2686-2696",
+          "pmid": "6098820",
+          "doi": "10.1128/mcb.4.12.2686-2696.1984",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6098820/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank OK247608 (Cloning vector pAES6) 2449..2760, identical over 312 bp. The part from base 181 on is the same in the gene record K03281.",
+      "functional_claims": [
+        {
+          "id": "marker_use",
+          "type": "application",
+          "label": "With RBCS2 intron 1 and the RBCS2 3' end it controls a hygromycin resistance marker in Chlamydomonas.",
+          "value": {},
+          "ontology": {},
+          "source": {
+            "pmid": "12627869",
+            "doi": "10.1078/14344610260450136",
+            "quote": "Its expression is controlled by C. reinhardtii regulatory elements, namely, the beta2-tubulin gene promoter in combination with the first intron and the 3' untranslated region of",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "source_read": "abstract",
+          "usefulness": "high",
+          "usefulness_rationale": "shows a working use"
         }
       ]
     },
@@ -121992,7 +124350,7 @@
     {
       "id": "promoter",
       "label": "Promoters",
-      "n_parts": 230
+      "n_parts": 237
     },
     {
       "id": "operator",
@@ -122002,12 +124360,12 @@
     {
       "id": "translation",
       "label": "Translation initiation sites",
-      "n_parts": 24
+      "n_parts": 25
     },
     {
       "id": "cds",
       "label": "Coding sequences",
-      "n_parts": 363
+      "n_parts": 370
     },
     {
       "id": "protein_tag_domain",
@@ -122017,12 +124375,12 @@
     {
       "id": "terminator",
       "label": "Terminators and polyA signals",
-      "n_parts": 81
+      "n_parts": 83
     },
     {
       "id": "origin",
       "label": "Origins of replication and transfer",
-      "n_parts": 69
+      "n_parts": 72
     },
     {
       "id": "recombination",
@@ -122065,13 +124423,13 @@
       "id": "bacteria",
       "label": "Bacteria",
       "broader": null,
-      "n_parts": 218
+      "n_parts": 234
     },
     {
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 310
+      "n_parts": 314
     },
     {
       "id": "yeast",
@@ -122089,7 +124447,7 @@
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 276
+      "n_parts": 277
     },
     {
       "id": "insect",
@@ -122107,19 +124465,19 @@
       "id": "plants",
       "label": "Plants",
       "broader": null,
-      "n_parts": 79
+      "n_parts": 80
     },
     {
       "id": "in_vitro",
       "label": "In vitro",
       "broader": null,
-      "n_parts": 30
+      "n_parts": 31
     },
     {
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 243
+      "n_parts": 244
     }
   ],
   "retired": [
