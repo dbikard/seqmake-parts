@@ -534,7 +534,16 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
         elif any(re.search(r"^baculovirus_lef2", slug_of(f)) for f in whole):
             out.append("A baculovirus transfer vector.")
-    if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$|[hm]?U6|H1_)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+    # two T7 promoters that face each other, with nothing but an insert or other phage promoters between them
+    facing = ""
+    for p in by(r"^(T7lac|PT7(_AGG)?)$"):
+        for q in by(r"^(T7lac|PT7(_AGG)?)$"):
+            if p.location.strand == 1 and q.location.strand == -1 and 100 <= (gap := fr.gap(fr.ends(p)[1], fr.ends(q)[0])) <= 4000 and not any(
+                    g is not p and g is not q and _size(g) >= 30 and fr.gap(fr.ends(p)[1], fr.ends(g)[0]) < gap for g in whole):
+                facing = f"Two T7 promoters face each other, {gap:,} bp apart: T7 RNA polymerase reads what lies between them on both strands, and the two RNAs can pair, as for RNA interference."
+    if facing:
+        out.append(facing)
+    elif not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$|[hm]?U6|H1_)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
     else:                               # a T7 promoter that reads to a T7 terminator, over something and past no other promoter
         for p in by(r"^(T7lac|PT7)$"):

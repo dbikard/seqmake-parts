@@ -2904,3 +2904,11 @@ def test_the_table_says_what_is_not_the_same_to_the_base(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4091) + end[:-1] + "C" + _filler(300, 4092) + rre[:784] + _filler(300, 4093))
     said = {p["slug"]: p["unlike"] for p in r["parts"]}
     assert said["pUC_ori"] == "" and said["Tn5_inside_end"] == "t19c" and said["HIV-1_RRE_env_fragment"] == "bases 1–784 of 858", said
+
+
+@engine
+def test_facing_t7_promoters_are_told(page):
+    from Bio.Seq import Seq
+    t7 = _part("PT7")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5001) + t7 + _filler(700, 5002) + str(Seq(t7).reverse_complement()) + _filler(300, 5003))
+    assert any("face each other, 700 bp" in k for k in r["insights"]["profile"]["kind"]), r["insights"]["profile"]["kind"]
