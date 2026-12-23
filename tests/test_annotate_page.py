@@ -2990,3 +2990,13 @@ def test_a_2a_peptide_of_another_virus_is_no_changed_p2a(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 5091) + _coded("M" + _protein(120, 5092) + _part("ERBV-1_2A") + _protein(120, 5093)) + _filler(300, 5094))
     twos = [p["label"] for p in r["parts"] if "2A" in p["label"] and "-" not in p["label"].replace("ERBV-1", "")]
     assert twos == ["ERBV-1 2A"], twos
+
+
+@engine
+def test_a_bioid_one_residue_short_is_no_changed_turboid(page):
+    q = _part("BioID").rstrip("*")
+    at = q.index("GPAAAIG") + 4
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5101) + _coded(q[:at] + q[at + 1:]) + _filler(300, 5102))
+    labels = [p["label"] for p in r["parts"]]
+    assert any(x.startswith("BioID") for x in labels) and not any("TurboID" in x for x in labels), labels
+    assert any("without one residue inside" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]

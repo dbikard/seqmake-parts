@@ -135,10 +135,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     halves_of_b0015(rec, cards, seqs or {})
     exact_sibling(rec, cards, seqs or {})
     trc_not_tac(rec, cards, seqs or {})
-    changed = most_alike(rec, cards, seqs or {})
+    changed, lacking = most_alike(rec, cards, seqs or {})
     still = {slug_of(f) for f in top_parts(rec)}
     named = [x for x in named if x["slug"] not in changed or x["slug"] in still]
-    whole = [x for x in whole if x["slug"] not in changed or x["slug"] in still]
+    whole = [x for x in whole if x["slug"] not in changed or x["slug"] in still] + lacking
     check.after_naming(rec, own, cards, seqs or {})
     nearest_sibling(rec, cards, seqs or {})
     named += without_its_change(rec, cards)

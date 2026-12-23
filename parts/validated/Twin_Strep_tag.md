@@ -7,7 +7,7 @@ Strep-tag II binds the pocket of streptavidin that normally holds biotin ([PMID 
 
 ## Properties
 - **Sequence:** `SA-WSHPQFEK-GGGSGGGSGGSA-WSHPQFEK`. The two Strep-tag II copies are residues 3-10 and 23-30. The tag has no cysteine; its mass is 3.0 kDa.
-- **Avidity:** Strep-Tactin is a tetramer, and binding through both copies lowers the off-rate ([PMID 24012791](https://pubmed.ncbi.nlm.nih.gov/24012791/)). The crystal structure of the tag with Strep-Tactin XT indicates that both copies bind ([PMID 33639211](https://pubmed.ncbi.nlm.nih.gov/33639211/)).
+- **Avidity:** Strep-Tactin is a tetramer, and binding through both copies lowers the off-rate. On GFP, the Kd for Strep-Tactin was 11-57 nM, against 130-300 nM for a single Strep-tag II ([PMID 24012791](https://pubmed.ncbi.nlm.nih.gov/24012791/)). The crystal structure of the tag with Strep-Tactin XT indicates that both copies bind ([PMID 33639211](https://pubmed.ncbi.nlm.nih.gov/33639211/)).
 - **Strep-Tactin XT:** this streptavidin variant was engineered for a strongly enhanced affinity to Strep-tag II, and binds the Twin-Strep-tag more tightly still ([PMID 33639211](https://pubmed.ncbi.nlm.nih.gov/33639211/)).
 - **Elution:** a competitor undoes the binding, so elution stays gentle and efficient ([PMID 24012791](https://pubmed.ncbi.nlm.nih.gov/24012791/)). Biotin releases the tag from Strep-Tactin XT ([PMID 33639211](https://pubmed.ncbi.nlm.nih.gov/33639211/)).
 

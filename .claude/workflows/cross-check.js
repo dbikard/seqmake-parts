@@ -108,7 +108,8 @@ ${JSON.stringify(c, null, 2)}
 PROCEDURE:
 1. Load the source. FIRST check the LOCAL full-text paper store (it holds paywalled PDFs a human deposited):
      python tools/papers.py resolve --json --pmid <pmid> --doi <doi>
-   If found, Read the returned txt path for full text (source_accessed=full_text). If NOT found, use ToolSearch
+   If found, Read the returned txt path for full text (source_accessed=full_text). It also lists the paper's
+   supplements: read their txt when the claim cites a supplementary table, figure or method. If NOT found, use ToolSearch
    to pull PubMed + web tools, e.g.
    ToolSearch "select:mcp__plugin_pubmed_PubMed__get_article_metadata,mcp__plugin_pubmed_PubMed__get_full_text_article,mcp__plugin_pubmed_PubMed__search_articles"
    and ToolSearch "select:WebFetch,WebSearch". Fetch by pmid, then doi/url, then a title search.
