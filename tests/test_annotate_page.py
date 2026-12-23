@@ -2441,3 +2441,11 @@ def test_what_cre_removes_goes_by_the_name_on_the_map(page):
     names = {f["label"].split(" [")[0] for f in r["molecule"]["features"]}
     told = [f["title"] for f in r["insights"]["findings"] if f["title"].startswith("Cre removes")]
     assert told and told[0].removeprefix("Cre removes ") in names, (told, names)
+
+
+@engine
+def test_an_end_behind_an_insertion_is_not_lacking(page):
+    d = _part("maize_Ubi-1_promoter")
+    told = lambda s: [f["title"] for f in _annotate(page, s)["insights"]["findings"] if "Ubi-1" in f["title"]]
+    assert not any("without its last" in t for t in told(_filler(300, 2721) + d[:-80] + _filler(150, 2722) + d[-80:] + _filler(300, 2723)))
+    assert any("without its last" in t for t in told(_filler(300, 2721) + d[:-80] + _filler(600, 2724)))

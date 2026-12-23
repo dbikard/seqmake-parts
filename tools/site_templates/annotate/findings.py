@@ -612,6 +612,17 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             whole = len(both[0].partition("|")[0])
             before = len(short)
             short = [(w, k) for w, k in short if not any(r[0] <= (whole - k + 9 if w == "last" else 9) and r[1] >= (whole - 9 if w == "last" else k - 9) for r in near)]
+            # nor one that follows a little further on, behind bases the part does not have
+            ring = str(rec.seq).upper() * 3
+            back, on = (ring[max(n + s - 1 - 400, 0):n + s - 1], ring[n + e:n + e + 400]) if s <= e else ("", "")
+            if f.location.strand == -1:
+                back, on = (x[::-1].translate(str.maketrans("ACGT", "TGCA")) for x in (on, back))
+            q = both[0].partition("|")[0].upper()
+            def follows(w, k):
+                lost, side = (q[-k:], on) if w == "last" else (q[:k], back)
+                words = [lost[i:i + 14] for i in range(0, len(lost) - 13, 7)]
+                return k >= 20 and sum(x in side for x in words) >= 0.6 * len(words)
+            short = [(w, k) for w, k in short if not follows(w, k)]
             beside = len(short) < before
         start = rec.annotations.get("starts", {}).get((slug, e if f.location.strand == 1 else s))
         if start:
@@ -677,8 +688,6 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             continue
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
         k = int(count.group(1)) if count else len(tokens)
-        if beside and count and not residues and (gap := int(c.get("bp") or _size(f)) - _size(f)) > 0:
-            k = max(1, k - gap)         # the bases that stand beside it are not changes
         text = (f"Your copy carries {_join(tokens)}." if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions." if c.get("coding")
                 else f"Your copy differs from the catalog's {name} by at least {k} single changes." if len(both[0].partition("|")[0]) <= 3000
