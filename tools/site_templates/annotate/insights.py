@@ -17,18 +17,18 @@ from record import _label, _names, _overlap, _size, bounds, own_label, slug_of, 
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, fill_fusions,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions,
     full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
     complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, spliced_genes, trim_pieces, true_starts,
     whole_genes, without_introns)
-from stretches import short_gaps, unexplained
+from stretches import rows_of_sites, short_gaps, unexplained
 from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, without_its_introns, clean_ends, fitting_form, grow_pieces, joints, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, clean_ends, closer_piece, fitting_form, grow_pieces, joints, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -82,7 +82,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     whole = [x for x in whole if x["kind"] != "split" or x["slug"] not in {t["slug"] for t in turned}] + turned[:1]
     natural_histidines(rec, cards)
     complete_domains(rec, cards, seqs or {})
-    right_gateway_sites(rec, cards)
+    right_gateway_sites(rec, cards, seqs or {})
     name_changes(rec, cards, seqs or {})
     only_ends(rec, cards, seqs or {})
     without_introns(rec, cards)
@@ -101,6 +101,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     exact_sibling(rec, cards, seqs or {})
     trc_not_tac(rec, cards, seqs or {})
     check.after_naming(rec, own, cards, seqs or {})
+    nearest_sibling(rec, cards, seqs or {})
     whole = [x for x in whole if not x["title"].startswith(("Another form of", "A relative of")) or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
     true_starts(rec, cards, own)
@@ -120,6 +121,8 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     told_inside(rec, cards, seqs or {})
     other_cloning_site(rec, cards, seqs or {})
     grow_pieces(rec, cards, seqs or {})
+    if gone := closer_piece(rec, cards):
+        whole = [x for x in whole if (x["slug"], x["start"]) not in gone]
     clean_ends(rec, cards, seqs or {})
     fitting_form(rec, cards, seqs or {})
     joints(rec, cards)
@@ -141,6 +144,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
         + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
+    finds += [x for x in rows_of_sites(rec, left) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
     finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})
     # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short
     if any(another_code(rec, f) for f in own):
@@ -156,7 +160,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     tidy(rec, cards)
     for f in [f for f in rec.features if f.qualifiers.pop("like", None)]:
         old = str(f.qualifiers["label"][0])
-        new = f"{old.replace(' [another form]', '')} [a relative]"
+        new = f"{re.sub(r' [(][0-9]+ changes[)]', '', old.replace(' [another form]', ''))} [a relative]"
         for g in rec.features:
             if old in map(str, g.qualifiers.get("parent", [])):
                 g.qualifiers["parent"] = [new]

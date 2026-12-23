@@ -396,7 +396,7 @@ def full_names(rec, cards: dict) -> None:
             f.qualifiers["label"] = [new]
 
 
-def right_gateway_sites(rec, cards: dict) -> None:
+def right_gateway_sites(rec, cards: dict, seqs: dict | None = None) -> None:
     """attL1 and attL2 share most of their length: the bases of the core say which one it is."""
     for f in top_parts(rec):
         m = re.fullmatch(r"Gateway_att([LRBP])([12])", slug_of(f))
@@ -410,7 +410,22 @@ def right_gateway_sites(rec, cards: dict) -> None:
         slug = f"Gateway_att{m[1]}{'2' if two else '1'}"
         if slug in cards and not is_piece_of_part(f, cards):
             f.qualifiers["db_xref"] = [PART_IRI + slug if str(x).endswith("/" + slug_of(f)) else x for x in f.qualifiers.get("db_xref", [])]
-            rename(rec, f, cards[slug]["name"])
+            # drawn where the other site matched: it may reach further, with changes of its own
+            q, n, name = ((seqs or {}).get(slug) or ("",))[0].partition("|")[0].upper(), len(rec.seq), cards[slug]["name"]
+            (lo, hi), old, best = (bounds(f, n)[0] - 1, bounds(f, n)[1]), f.location, None
+            if q and lo < hi:
+                for x in range(hi - len(q), lo + 1) if len(q) >= hi - lo else ():
+                    if x < 0 or x + len(q) > n:
+                        continue
+                    _set_span(f, x, x + len(q), n)
+                    diff = [f"{a.lower()}{i}{b.lower()}" for i, (a, b) in enumerate(zip(q, str(f.extract(rec.seq)).upper()), 1) if a != b]
+                    if best is None or len(diff) < len(best[1]):
+                        best = (x, diff)
+                f.location = old
+                if best and len(best[1]) <= 0.1 * len(q):
+                    _set_span(f, best[0], best[0] + len(q), n)
+                    name += "" if not best[1] else f" ({', '.join(best[1])})" if len(best[1]) <= 5 else f" ({len(best[1])} changes)"
+            rename(rec, f, name)
 
 
 def near_elements(rec, cards: dict, seqs: dict) -> None:
@@ -687,6 +702,36 @@ def exact_sibling(rec, cards: dict, seqs: dict) -> None:
         for k in ("note", "synonym", "citation"):
             f.qualifiers.pop(k, None)
         _is_whole(f)
+        _rename_in_fusion(rec, f, raw, name)
+        _rename_in_fusion(rec, f, c.get("name", slug), name)
+        rename(rec, f, name)
+
+
+def nearest_sibling(rec, cards: dict, seqs: dict) -> None:
+    """A protein drawn as one part with several changes, when another part of the same length is closer by two
+    residues or more: SpyCatcher003 with one change is no SpyCatcher002 with six."""
+    prot = {s: q for s, v in seqs.items() if len(q := (v[1] or "").rstrip("*")) >= 60 and cards.get(s, {}).get("coding")}
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q = cards.get(slug, {}), prot.get(slug_of(f))
+        m = re.fullmatch(r"(.+) \[([^\]]+)\](?:_\d+)?", raw)
+        if not q or not m or m[1] != c.get("name", slug) or is_piece_of_part(f, cards) or f.location.strand not in (1, -1) or _size(f) % 3:
+            continue
+        got = str(f.extract(rec.seq).translate()).rstrip("*")
+        if len(got) != len(q) or "*" in got:
+            continue
+        off = lambda p: sum(x != y for x, y in zip(p[1:], got[1:]))
+        mine = off(q)
+        best = min(((off(p), s) for s, p in prot.items() if s != slug and len(p) == len(q)), default=None)
+        if mine < 3 or best is None or best[0] > mine - 2 or best[0] > 0.1 * len(q):
+            continue
+        k, other = best
+        diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(prot[other], got), 1) if x != y and i > 1]
+        name = cards[other].get("name", other) + ("" if not diff else f" [{', '.join(diff)}]" if len(diff) <= 5 else f" [{len(diff)} changes]")
+        rec.features = [g for g in rec.features if g is f or slug_of(g) or raw not in map(str, g.qualifiers.get("parent", []))]
+        f.qualifiers["db_xref"] = [PART_IRI + other]
+        for key in ("note", "synonym", "citation"):
+            f.qualifiers.pop(key, None)
         _rename_in_fusion(rec, f, raw, name)
         _rename_in_fusion(rec, f, c.get("name", slug), name)
         rename(rec, f, name)

@@ -7,7 +7,7 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.orf_detect import detect_orfs
 
 from record import (
-    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _cells, _label, _names, _overlap, _overlap_span, _size, _translate,
+    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _cells, _join, _label, _names, _overlap, _overlap_span, _size, _translate,
     bounds, coverage_mask, is_piece_of_part, own_label, slug_of, spans, top_parts)
 from compare import _SKIP_OWN
 from genes import gaps
@@ -28,25 +28,85 @@ def repeat_unit(seq: str) -> tuple[str, int] | None:
     return None
 
 
+def rows_of_sites(rec, left: list) -> list[dict]:
+    """Sixteen bases or more that stand three times or more close together where no part lies and no long frame
+    is open: the target sites of a microRNA, or the sites of a DNA-binding protein."""
+    n, out = len(rec.seq), []
+    ring = (rec.seq + rec.seq if rec.annotations.get("topology") == "circular" else rec.seq)
+    ring = str(ring).upper()
+    for a, b in gaps(rec, [], least=50):
+        if any(g["orf_aa"] >= 100 and (a - g["start"] + 1) % n < g["length"] for g in left) or any(g.get("repeat") and (a - g["start"] + 1) % n < g["length"] for g in left):
+            continue
+        s, at = ring[a:min(b, len(ring))], {}
+        for i in range(len(s) - 15):
+            at.setdefault(s[i:i + 16], []).append(i)
+        best = None
+        for word, spots in at.items():
+            rows, row = [], []
+            for i in spots:             # copies that do not overlap, less than 100 bases apart
+                if row and i - row[-1] < 16:
+                    continue
+                if row and i - row[-1] > 100:
+                    rows, row = [*rows, row], []
+                row.append(i)
+            row = max([*rows, row], key=len)
+            # no run of a few bases
+            if len(row) >= 3 and len(set(word)) >= 3 and not any(word[k:] == word[:-k] for k in range(1, 9)) and (best is None or len(row) > len(best)):
+                best = row
+        if not best:
+            continue
+        step, lo, hi = min(y - x for x, y in zip(best, best[1:])), 0, 16
+        while hi < min(step, 40) and best[-1] + hi < len(s) and len({s[i + hi] for i in best}) == 1:
+            hi += 1
+        while hi - lo < min(step, 40) and best[0] + lo > 0 and len({s[i + lo - 1] for i in best}) == 1:
+            lo -= 1
+        x, y = a + best[0] + lo, a + best[-1] + hi
+        unit = s[best[0] + lo:best[0] + hi]
+        out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
+                    "title": f"The same {len(unit)} bases stand here {len(best)} times",
+                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this are often made on purpose: target sites for a microRNA, or sites that a protein binds, on the DNA or on the RNA."})
+    return out
+
+
 def _past_promoters(rec, o, cards: dict):
-    """A frame drawn from an ATG inside the promoter that reads into it starts at the first ATG
-    behind the promoter (and behind a T7 promoter that follows it)."""
+    """A frame drawn from an ATG inside the promoter or intron that reads into it starts at the first ATG
+    behind it (and behind a T7 promoter that follows it)."""
     from types import SimpleNamespace
-    if len(o.segments or []) > 1:
-        return o
-    lo, hi = (o.segments or [(o.start, o.end)])[0]
-    n, at = len(rec.seq), 0
-    spots = sorted((bounds(f, n)[0] - 1 - lo, bounds(f, n)[1] - lo) if o.strand == 1 else (hi - bounds(f, n)[1], hi - bounds(f, n)[0] + 1)
-                   for f in top_parts(rec) if f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") == "promoter"
-                   and bounds(f, n)[0] <= bounds(f, n)[1])
-    for s, e in spots:
-        if s <= at + (150 if at else 0) and at < e < hi - lo:
+    segs = list(o.segments or [(o.start, o.end)])
+    if len(segs) > 2 or len(segs) == 2 and not (segs[0][1] == len(rec.seq) and segs[1][0] == 0):
+        return o                        # exons; two pieces that meet at the origin of the circle are one
+    n, at, size = len(rec.seq), 0, sum(e - s for s, e in segs)
+    first = segs[0][0] if o.strand == 1 else segs[-1][1]
+    spots = []
+    for f in top_parts(rec):
+        site = re.match("Gateway_att[LR]", slug_of(f))         # an insert starts behind the site it was cloned with
+        if (site or f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "intron")) and bounds(f, n)[0] <= bounds(f, n)[1]:
+            x, y = bounds(f, n)
+            e = ((y - first) if o.strand == 1 else (first - x + 1)) % n     # where it ends, counted along the frame
+            spots.append((e - _size(f), e))
+    for s, e in sorted(spots):
+        if s <= at + (150 if at else 0) and at < e < size:
             at = e
     k = o.protein_seq.find("M", (at + 2) // 3) if at else 0
     if k <= 0 or o.length_aa - k < 60:
         return o
-    s, e = (lo + 3 * k, hi) if o.strand == 1 else (lo, hi - 3 * k)
-    return SimpleNamespace(start=s, end=e, segments=[(s, e)], strand=o.strand, length_bp=e - s, length_aa=o.length_aa - k, protein_seq=o.protein_seq[k:])
+    cut = 3 * k
+    if o.strand == 1:
+        while cut >= segs[0][1] - segs[0][0]:
+            cut -= segs[0][1] - segs[0][0]
+            segs.pop(0)
+        segs[0] = (segs[0][0] + cut, segs[0][1])
+    else:
+        while cut >= segs[-1][1] - segs[-1][0]:
+            cut -= segs[-1][1] - segs[-1][0]
+            segs.pop()
+        segs[-1] = (segs[-1][0], segs[-1][1] - cut)
+    return SimpleNamespace(start=segs[0][0], end=segs[-1][1], segments=segs, strand=o.strand, length_bp=size - 3 * k, length_aa=o.length_aa - k, protein_seq=o.protein_seq[k:])
+
+
+def _shared(o, p) -> int:
+    """The bases two reading frames have in common."""
+    return sum(max(0, min(e, y) - max(s, x)) for s, e in (o.segments or [(o.start, o.end)]) for x, y in (p.segments or [(p.start, p.end)]))
 
 
 def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
@@ -110,7 +170,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
         if fits:
             top, most, best, partner, opens = max(fits, key=lambda x: x[0])
             # a gene and its mirror image can both be open: neither the length nor the codons tell which is read
-            rival = next((o.length_aa for score, _, o, fused, _ in fits if o.strand != best.strand and not fused and not partner and score > 0.8 * top), 0)
+            rival = next((o.length_aa for score, _, o, fused, _ in fits if o.strand != best.strand and not fused and not partner and score > 0.8 * top and _shared(o, best) > 0.5 * o.length_bp), 0)
         size, protein = (best.length_aa, best.protein_seq) if best else (0, "")
         on = False
         # a frame that runs on from a part without a start codon of its own (behind a 2A peptide)
@@ -134,12 +194,21 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     and name != f.type and name not in said:
                 said.append(name)
                 told = max(told, inside if _size(f) <= 1.3 * (b - a) else 0)
-        out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.95 * (b - a),
+        # long frames beside the first one, in the same stretch
+        more = []
+        for _, inside, o, fused, _ in sorted(fits, key=lambda x: -x[1]):
+            if best and o is not best and not fused and o.length_aa >= 200 and inside >= 0.98 * o.length_bp and not any(_shared(o, p) > 0.1 * o.length_bp for p in [best, *more]) \
+                    and not any(p.strand != o.strand and p.length_bp > 0.8 * o.length_bp and _shared(o, p) > 0.5 * o.length_bp for _, _, p, _, _ in fits):
+                more.append(o)
+        also = [f"{(o.start % n + 1, (o.end - 1) % n + 1)[::o.strand][0]:,} to {(o.start % n + 1, (o.end - 1) % n + 1)[::o.strand][1]:,} ({o.length_aa:,} amino acids)" for o in more[:3]]
+        out.append({"also": [] if on or unit else also, "start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.95 * (b - a),
                     "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= b - a, "orf": orf, "split": getattr(here, "split", ""), "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
                     "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
                     **({"repeat": unit[0], "times": unit[1]} if unit else {})})
     for g in out:
         g["frame"] = frame_text(g)
+        if g["frame"] and g["also"]:
+            g["frame"] += f" {'Another long frame lies' if len(g['also']) == 1 else 'Other long frames lie'} in it too, from {_join(g['also'])}."
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
 
 
@@ -209,7 +278,7 @@ def frame_text(g: dict) -> str:
         inside = min(n, room)
         return (f"The reading frame goes on behind the {into}, for {n:,} codons. The 2A peptide separates what is read there from the protein before it." if two_a
                 else f"The reading frame of {into} goes on into this stretch, "
-                     + (f"to a stop codon after {n:,} codons." if n < room - 6 else f"through all of its {inside:,} codons" + ("." if n <= room + 6 else f" and on behind it, to a stop codon after {n:,} codons.")))
+                     + (f"to a stop codon after {n:,} codons." if n <= room + 6 else f"through all of its {inside:,} codons and on behind it, to a stop codon after {n:,} codons."))
     if into:
         if two_a:
             return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."

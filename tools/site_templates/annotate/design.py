@@ -14,7 +14,7 @@ from Bio.SeqFeature import SeqFeature, SimpleLocation
 
 from seqmake.annotate.label_format import change_tokens
 
-from record import _called, _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+from record import _called, _cells, _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
 from facts import replicates
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
@@ -497,7 +497,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         sin = any("SIN" in slug_of(f) for f in ltr)
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
     # the first LTR of many retroviral vectors is cut short or a hybrid
-    elif len({fr.ends(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 250}) >= 2 \
+    elif len(ends := {fr.ends(f): _size(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 150}) >= 2 and max(ends.values()) >= 250 \
             and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
         out.append("A retroviral transfer vector.")
     if by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$") and not (len(ltr) >= 2 and psi):
@@ -521,7 +521,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
         elif any(re.search(r"^baculovirus_lef2", slug_of(f)) for f in whole):
             out.append("A baculovirus transfer vector.")
-    if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+    if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$|[hm]?U6|H1_)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
     else:                               # a T7 promoter that reads to a T7 terminator, over something and past no other promoter
         for p in by(r"^(T7lac|PT7)$"):
@@ -578,6 +578,11 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     # with a baculovirus promoter the Tn7 ends serve the bacmid
     if by(r"^Tn7L$") and not by(r"^(polyhedrin|p10)_promoter") and any(re.match(r"Tn7R", slug_of(f)) and _size(f) >= 80 for f in top_parts(rec)):
         out.append("It carries both ends of transposon Tn7, which move what lies between them into an attTn7 site.")
+    if by(r"^SacB$") and any(cards.get(slug_of(f), {}).get("marker") and "bacteria" in _cells(cards[slug_of(f)]) for f in whole):
+        out.append("It carries SacB beside a resistance gene: on sucrose, the bacteria that lost it survive.")
+    glows = {"FLuc": "firefly luciferase", "luc_plus": "firefly luciferase", "Rluc": "Renilla luciferase", "hRluc": "Renilla luciferase", "Nluc": "NanoLuc", "GUS": "GUS", "GUSPlus": "GUS", "SEAP": "SEAP"}
+    if not out and (seen := list(dict.fromkeys(glows[slug_of(f)] for f in whole if slug_of(f) in glows))):
+        out.append(f"It carries {'a reporter gene' if len(seen) == 1 else 'reporter genes'}: {_join(seen)}.")
     return out
 
 
@@ -787,7 +792,7 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
     rows = [x for x in rows + [row] if len(x) >= 6]
     if not rows:
         return []
-    makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
+    makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards) or _size(f) >= 0.85 * (cards.get(slug_of(f), {}).get("bp") or 1)}
               and re.match(r"(tTA|rtTA|TetOn)", s)]
     s, e = rows[0][0][0] + 1, fr.ends(rows[0][-1][1])[1]
     if len(rows[0]) > 14:               # an array to mark a place on a chromosome: no promoter

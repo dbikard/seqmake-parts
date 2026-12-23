@@ -2568,3 +2568,65 @@ def test_undetermined_bases_are_no_change(page):
     p = _part("pUC_ori")
     r = _annotate(page, p[:300] + "N" + p[300:] + _filler(900, 2931))
     assert not any("ins" in f["text"] for f in r["insights"]["findings"] if f["slug"] == "pUC_ori")
+
+
+@engine
+def test_a_row_of_short_sites_is_told(page):
+    site = _filler(20, 3001)
+    row = "".join(site + _filler(4, 3010 + i) for i in range(4))
+    finds = lambda s: [f for f in _annotate(page, _part("pUC_ori") + _filler(80, 3002) + s + _filler(70, 3003))["insights"]["findings"] if f["kind"] == "repeat"]
+    told = finds(row)
+    assert len(told) == 1 and "stand here 4 times" in told[0]["title"] and site in told[0]["text"], told
+    assert not finds(_filler(96, 3004))
+
+
+@engine
+def test_a_frame_that_stops_near_the_end_of_the_stretch_is_not_called_open(page):
+    s = _part("pUC_ori") + _filler(400, 3021) + _coded(_part("mTurquoise2") + _protein(180, 3022)) + "TAA" + _part("T7_terminator") + _filler(300, 3023)
+    told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
+    assert "to a stop codon after 180 codons" in told and "through all" not in told, told
+
+
+@engine
+def test_a_changed_protein_is_named_after_its_nearest_part(page):
+    q = _part("SpyCatcher003")
+    s = _part("pUC_ori") + _filler(400, 3101) + "ATG" + _coded(q[:48] + ("A" if q[48] != "A" else "G") + q[49:]) + "TAA" + _filler(400, 3102)
+    names = [f["label"] for f in _annotate(page, s)["molecule"]["features"] if "SpyCatcher" in f["label"]]
+    assert any(x.startswith("SpyCatcher003 [") for x in names) and not any(x.startswith("SpyCatcher002") for x in names), names
+
+
+@engine
+def test_a_shortened_rtta_is_no_changed_tta(page):
+    q = _part("rtTA3")
+    s = _part("pUC_ori") + _filler(400, 3201) + _coded(q[:234]) + "GGATCCGGA" + _coded(_part("P2A")) + _coded(_part("PuroR")[1:]) + "TAA" + _filler(400, 3202)
+    r = _annotate(page, s)
+    names = [f["label"] for f in r["molecule"]["features"]]
+    assert any(x.startswith("rtTA3") for x in names) and not any("tTA-Advanced" in x or x.startswith("tetR") for x in names), names
+
+
+@engine
+def test_a_frame_over_the_origin_starts_behind_the_promoter(page):
+    gene = "ATG" + _coded(_protein(400, 3211)) + "TAA"
+    whole = _part("mPGK_promoter") + _filler(20, 3212) + gene + _filler(500, 3213) + _part("pUC_ori") + _filler(300, 3214)
+    cut = len(_part("mPGK_promoter")) + 200
+    told = " ".join(g["frame"] for g in _annotate(page, whole[cut:] + whole[:cut])["insights"]["unexplained"])
+    assert "401 codons" in told or "401 amino acids" in told, told
+
+
+@engine
+def test_every_long_frame_of_a_stretch_is_told(page):
+    # codons drawn at random, as in real genes: the other frames are closed
+    import random
+    from Bio.Data.CodonTable import standard_dna_table
+    codons = sorted(standard_dna_table.forward_table)
+    gene = lambda size, seed: "ATG" + "".join(random.Random(seed).choices(codons, k=size)) + "TAA"
+    genes = _filler(60, 3300) + gene(300, 3310) + _filler(60, 3303) + gene(340, 3311)
+    told = [g["frame"] for g in _annotate(page, _part("pUC_ori") + _filler(200, 3301) + genes + _filler(200, 3302))["insights"]["unexplained"]]
+    assert any("Another long frame" in t and "301 amino acids" in t for t in told), told
+
+
+@engine
+def test_a_reporter_plasmid_is_called_one(page):
+    kind = lambda s: _annotate(page, _part("ColE1") + _filler(400, 3321) + s + _filler(300, 3322))["insights"]["profile"]["kind"]
+    assert kind(_coded(_part("Nluc")) + "TAA") == ["It carries a reporter gene: NanoLuc."]
+    assert kind("") == []
