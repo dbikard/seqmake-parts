@@ -1303,6 +1303,10 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                 f.qualifiers["db_xref"] = [str(r).rpartition("/")[0] + "/" + new if str(r).endswith("/" + slug) else r for r in f.qualifiers.get("db_xref", [])]
                 slug, c, prot = new, cards[new], seqs[new][1]
                 name, row = _names(c, slug), {**row, "slug": new}
+                if (new, s) in done:        # its other piece, already joined
+                    rec.features = [g for g in rec.features if g is not f and raw not in map(str, g.qualifiers.get("parent", []))]
+                    continue
+                done.append((new, s))
                 reads_of = {i: _covered_by(prot, str(window[i:len(window) - (len(window) - i) % 3].translate())) for i in range(3)}
                 union = set().union(*reads_of.values())
             label = f"{c.get('name', slug)} [frame broken]"

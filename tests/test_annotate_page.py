@@ -1723,3 +1723,12 @@ def test_the_beginning_of_a_gene_that_is_not_here_is_no_row_of_changes(page):
     r = _annotate(page, _filler(400, 1307) + "TAA" + lacz + _filler(900, 1308))
     p, = [p for p in r["parts"] if p["slug"] == "lacZalpha_pUC18"]
     assert "T2" not in p["label"] and "(16-" in p["label"], p["label"]
+
+
+@engine
+def test_a_cloning_site_inside_a_gene(page):
+    gene = _coded(_part("sfGFP").rstrip("*"))
+    s = gene[:3 * 140] + "AGAGACCGATCGGTCTCAA" + gene[3 * 159:]
+    r = _annotate(page, _filler(400, 1401) + s + _filler(1200, 1402))
+    told = [f for f in r["insights"]["findings"] if "without residues" in f["title"]]
+    assert len(told) == 1 and "141–159" in told[0]["title"] and "BsaI" in told[0]["text"], r["insights"]["findings"]
