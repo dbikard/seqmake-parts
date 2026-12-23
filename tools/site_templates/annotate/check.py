@@ -13,7 +13,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, is_piece_of_part, own_label, rename,
+    PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, followed, bounds, is_piece_of_part, own_label, rename,
     slug_of, top_parts)
 from findings import missing_ends
 
@@ -312,7 +312,7 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             # the last residue before another protein or a linker belongs to the joint
             if true and int(true[-1][1:-1]) == len(q) and _goes_on(rec, f, n):
                 last = len(q)
-                while true and int(true[-1][1:-1]) == last and last > len(q) - 6:
+                while true and int(true[-1][1:-1]) == last and last > (len(q) - 6 if followed(rec, f, cards) else len(q) - 1):
                     true.pop()
                     last -= 1
             said = change_tokens(re.sub(r"_\d+$", "", raw))

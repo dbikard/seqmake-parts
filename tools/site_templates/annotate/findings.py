@@ -8,7 +8,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 from record import (
     K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
-    _translate, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
+    _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, split_gene
@@ -377,10 +377,10 @@ def _ends_text(gone) -> str:
     return " and ".join(f"its {w} {k} bases" for w, k in gone)
 
 
-def _joined(changes: list, size: int, f, rec) -> list:
+def _joined(changes: list, size: int, f, rec, cards: dict) -> list:
     """The changes without those of the very last residues, where the frame goes on: that is the joint."""
     last, kept = size, list(changes or [])
-    while _goes_on(f, rec) and kept and int(kept[-1][1:-1]) == last and last > size - 6:
+    while followed(rec, f, cards) and _goes_on(f, rec) and kept and int(kept[-1][1:-1]) == last and last > size - 6:
         kept.pop()
         last -= 1
     return kept if len(kept) >= 3 else changes
@@ -469,7 +469,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         elif count and not residues and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
                                         else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")
-        if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec)):
+        if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
             text, k = f"Your copy carries {_join(paper_numbers(told, c) or told)}.", len(told)
             # all of them side by side at one end: a gene that ends, or starts, in other sequence
             at, size = [int(t[1:-1]) for t in told], len(seqs[slug][1].rstrip("*"))

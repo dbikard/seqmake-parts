@@ -174,6 +174,14 @@ def _covered_by(prot: str, read: str, k: int = 7) -> dict[int, int]:
     return out
 
 
+def followed(rec, f, cards: dict) -> bool:
+    """Another protein or tag of the catalog, in the same frame, within twenty residues behind this one."""
+    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
+    plus = f.location.strand == 1
+    return any(g is not f and g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("coding")
+               and 0 <= (gap := ((bounds(g, n)[0] - 1 - e) if plus else (s - 1 - bounds(g, n)[1])) % n) <= 60 and gap % 3 == 0 for g in top_parts(rec))
+
+
 def same_share(a: str, b: str) -> float:
     """The share of residues two proteins have in common, aligned end to end, of the longer one."""
     from Bio.Align import PairwiseAligner, substitution_matrices
