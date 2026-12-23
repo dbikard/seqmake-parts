@@ -245,7 +245,7 @@
     toggle($("morep"), `Show ${num(minor)} minor`, "Hide minor", (open) => {
       $("found").querySelector("tbody").innerHTML = all.filter((p) => open || !p.minor).map((p) =>
         `<tr class="${p.minor ? "minor" : ""}"><td>${link(p.slug, names(p.slug, p.label))}`
-        + `${p.piece ? '<span class="mtag">piece</span>' : ""}</td><td>${esc((cards[p.slug] || {}).type || p.type)}</td>`
+        + `${p.piece ? '<span class="mtag">piece</span>' : ""}${p.unlike ? `<span class="unlike">${esc(p.unlike)}</span>` : ""}</td><td>${esc((cards[p.slug] || {}).type || p.type)}</td>`
         + `<td class="num">${range(p)}</td><td class="num">${p.strand}</td></tr>`).join("");
     });
   }

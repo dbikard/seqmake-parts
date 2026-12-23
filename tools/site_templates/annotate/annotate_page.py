@@ -289,6 +289,24 @@ def molecule_info(rec: SeqRecord) -> dict:
     }
 
 
+def unlike(f, rec, dna: str) -> str:
+    """In a few words, how a DNA part drawn under its plain name differs from the catalog's: every base counts
+    for somebody who orders a primer, though most such differences change nothing."""
+    label = display_label(f)
+    if not dna or f.location is None or f.location.strand not in (1, -1) or re.search(r"\(\d+-\d+\)|\[|\(\d+ changes\)", label):
+        return ""
+    here = str(f.extract(rec.seq)).upper()
+    if here == dna or set(here + dna) - set("ACGT"):
+        return ""
+    n, k = len(dna), len(here)
+    if (at := dna.find(here)) >= 0:
+        return f"bases {at + 1:,}\u2013{at + k:,} of {n:,}"
+    if k == n:
+        off = [f"{a.lower()}{i}{b.lower()}" for i, (a, b) in enumerate(zip(dna, here), 1) if a != b]
+        return ", ".join(off) if len(off) <= 3 else f"{len(off)} of {n:,} bases differ" if len(off) <= 0.1 * n else "not the same to the base"
+    return f"{k:,} bases, {n:,} in the catalog"
+
+
 def parts_table(rec: SeqRecord) -> list[dict]:
     """One row per catalog part found (features carrying a part IRI), in order
     along the sequence; 1-based inclusive coordinates as people read them."""
@@ -305,7 +323,8 @@ def parts_table(rec: SeqRecord) -> list[dict]:
                                 rec.annotations.get("topology") == "circular").clockwise_bounds()
         rows.append({"label": display_label(f), "type": f.type, "slug": slug,
                      "start": s + 1, "end": e, "strand": "-" if f.location.strand == -1 else "+",
-                     "minor": is_minor(f), "piece": is_piece_of_part(f, _cards)})
+                     "minor": is_minor(f), "piece": is_piece_of_part(f, _cards),
+                     "unlike": unlike(f, rec, _seqs.get(slug, ("", ""))[0].partition("|")[0].upper())})
     rows.sort(key=lambda r: (r["start"], -r["end"]))
     return rows
 

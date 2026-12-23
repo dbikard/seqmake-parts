@@ -2896,3 +2896,11 @@ def test_a_tta_with_the_changes_of_rtta_is_told_as_one(page):
 def test_gal4_sites_with_other_inner_bases_are_named(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4081) + "CGGAGCACTGTCCTCCGAACGT" * 5 + _filler(300, 4082))
     assert any("5 GAL4 binding sites" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+
+
+@engine
+def test_the_table_says_what_is_not_the_same_to_the_base(page):
+    end, rre = _part("Tn5_inside_end"), _part("HIV-1_RRE_env_fragment")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4091) + end[:-1] + "C" + _filler(300, 4092) + rre[:784] + _filler(300, 4093))
+    said = {p["slug"]: p["unlike"] for p in r["parts"]}
+    assert said["pUC_ori"] == "" and said["Tn5_inside_end"] == "t19c" and said["HIV-1_RRE_env_fragment"] == "bases 1–784 of 858", said
