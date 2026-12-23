@@ -2758,3 +2758,13 @@ def test_a_kozak_sequence_against_a_long_gene_is_chance(page):
         pytest.skip("the made-up gene was broken")
     r = _annotate(page, _part("pUC_ori") + _filler(300, 3812) + gene + _filler(300, 3813))
     assert not any("ozak" in p["label"] and p["strand"] == "-" for p in r["parts"]), lead
+
+
+@engine
+def test_an_intron_with_bases_missing_is_not_said_to_splice(page):
+    gene, intron = _coded(_part("sfGFP")), _part("group_I_intron_Tetrahymena")
+    def told(copy):
+        r = _annotate(page, _part("pUC_ori") + _filler(300, 3901) + gene[:300] + copy + gene[300:] + _filler(300, 3902))
+        return [f["text"] for f in r["insights"]["findings"] if f["kind"] == "spliced"]
+    assert told(intron) and "check that it still splices" not in told(intron)[0], told(intron)
+    assert told(intron[26:]) and "check that it still splices" in told(intron[26:])[0], told(intron[26:])

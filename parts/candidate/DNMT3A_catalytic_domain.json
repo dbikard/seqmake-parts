@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "slug": "DNMT3A_catalytic_domain",
+  "locus": "DNMT3A_catalytic",
+  "id": "DNMT3A_catalytic",
+  "description": "Enzyme domain that adds methyl groups to DNA, from the human DNA methyltransferase DNMT3A. Joined to the DNMT3L domain and dCas9, it methylates the targeted promoter and represses the gene. CRISPRoff carries it together with DNMT3L and KRAB for lasting silencing.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "NHDQEFDPPKVYPPVPAEKRKPIRVLSLFDGIATGLLVLKDLGIQVDRYIASEVCEDSITVGMVRHQGKIMYVGDVRSVTQKHIQEWGPFDLVIGGSPCNDLSIVNPARKGLYEGTGRLFFEFYRLLHDARPKEGDDRPFFWLFENVVAMGVSDKRDISRFLESNPVMIDAKEVSAAHRARYFWGNLPGMNRPLASTVNDKLELQECLEHGRIAKFSKVRTITTRSNSIKQGKDQHFPVFMNEKEDILWCTEMERVFGFPVHYTDVSNMSRLARQRLLGRSWSVPVIRHLFAPLKEYFACV",
+  "references": [
+    {
+      "authors": "Siddique AN, Nunna S, Rajavelu A, Zhang Y, Jurkowska RZ, Reinhardt R, Rots MG, Ragozin S, Jurkowski TP, Jeltsch A",
+      "title": "Targeted methylation and gene silencing of VEGF-A in human cells by using a designed Dnmt3a-Dnmt3L single-chain fusion protein with increased DNA methylation activity.",
+      "journal": "J Mol Biol. 2013;425(3):479-91",
+      "pubmed_id": "23220192",
+      "comment": "doi:10.1016/j.jmb.2012.11.038"
+    },
+    {
+      "authors": "Stepper P, Kungulovski G, Jurkowska RZ, Chandra T, Krueger F, Reinhardt R, Reik W, Jeltsch A, Jurkowski TP",
+      "title": "Efficient targeted DNA methylation with chimeric dCas9-Dnmt3a-Dnmt3L methyltransferase.",
+      "journal": "Nucleic Acids Res. 2017;45(4):1703-1713",
+      "pubmed_id": "27899645",
+      "comment": "doi:10.1093/nar/gkw1112"
+    },
+    {
+      "authors": "Nuñez JK, Chen J, Pommier GC, Cogan JZ, Replogle JM, Adriaens C, Ramadoss GN, Shi Q, Hung KL, Samelson AJ, Pogson AN, Kim JYS, Chung A, Leonetti MD, Chang HY, Kampmann M, Bernstein BE, Hovestadt V, Gilbert LA, Weissman JS",
+      "title": "Genome-wide programmable transcriptional memory by CRISPR-based epigenome editing.",
+      "journal": "Cell. 2021;184(9):2503-2519.e17",
+      "pubmed_id": "33838111",
+      "comment": "doi:10.1016/j.cell.2021.03.025"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 301,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "DNMT3A catalytic domain"
+        ],
+        "synonym": [
+          "DNMT3A CD",
+          "D3A",
+          "Dnmt3a C-terminal domain",
+          "DNMT3A methyltransferase domain"
+        ],
+        "note": [
+          "Residues 612-912 of human DNMT3A, up to its last residue. Residues 608-908 of mouse Dnmt3a are identical, so the domain is called human or mouse depending on the plasmid."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:Q9Y6K1",
+          "UniProt:O88508"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt:Q9Y6K1 (DNM3A_HUMAN, Swiss-Prot reviewed, 912 aa), residues 612-912, identical over 301 aa; also UniProt O88508 (mouse) residues 608-908. The cloning vector p188_pCCL-PGK-dCas9-BFP-DNMT3A (GenBank MG840305.1) 7956..8858 encodes the same 301 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "with_dnmt3l_zinc_finger",
+      "type": "mechanism",
+      "label": "On a zinc-finger protein, the fusion with the DNMT3L domain methylated its target promoter about twice as well as this domain alone.",
+      "value": {
+        "partner": "DNMT3L C-terminal domain",
+        "fold": 2,
+        "targeting": "zinc-finger protein"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23220192",
+        "doi": "10.1016/j.jmb.2012.11.038",
+        "quote": "Targeted methylation by the Dnmt3a-3L sc enzymes was about twofold higher than that of Dnmt3a-C",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "whether to add DNMT3L",
+      "source_read": "abstract"
+    },
+    {
+      "id": "with_dnmt3l_dcas9",
+      "type": "mechanism",
+      "label": "On dCas9, the fusion with the DNMT3L domain gave about 4 to 5 times more targeted methylation than this domain alone.",
+      "value": {
+        "partner": "DNMT3L C-terminal domain",
+        "fold": "4-5",
+        "targeting": "dCas9"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "27899645",
+        "doi": "10.1093/nar/gkw1112",
+        "quote": "Targeted methylation with the Dnmt3a3L fusion protein is ∼4–5 times stronger than the methylation achieved through targeting of Dnmt3a alone",
+        "quote_source": "primary",
+        "section": "introduction"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "whether to add DNMT3L",
+      "source_read": "full_text"
+    },
+    {
+      "id": "crisproff",
+      "type": "application",
+      "label": "In CRISPRoff, short expression silenced a GFP reporter and a GFP-tagged gene for at least 50 days.",
+      "value": {
+        "editor": "CRISPRoff-V2",
+        "days": 50
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33838111",
+        "doi": "10.1016/j.cell.2021.03.025",
+        "quote": "Transient expression of CRISPRoff-V2 programmed a durable memory of gene silencing for at least 50 days post-transfection",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what the editor does",
+      "source_read": "full_text"
+    }
+  ],
+  "uniprot_import": {
+    "accession": "UniProt:Q9Y6K1",
+    "fetched": "2026-12-23",
+    "uniprot_entry_version": 214,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 301,
+    "uniprot_len": 912
+  }
+}

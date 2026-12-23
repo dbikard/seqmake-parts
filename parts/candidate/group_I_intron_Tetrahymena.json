@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "slug": "group_I_intron_Tetrahymena",
+  "locus": "group_I_intron_T",
+  "id": "group_I_intron_Tetrahymena",
+  "description": "Intron that cuts itself out of an RNA and joins the two ends, with no protein needed. A guide sequence near its start must pair with the bases just before the intron. Copies that lack this sequence and carry the change G264A do not splice and serve as negative controls.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "AAATAGCAATATTTACCTTTGGAGGGAAAAGTTATCAGGCATGCACCTGGTAGCTAGTCTTTAAACCAATAGATTGCATCGGTTTAAAAGGCAAGACCGTCAAATTGCGGGAAAGGGGTCAACAGCCGTTCAGTACCAAGTCTCAGGGGAAACTTTGAGATGGCCTTGCAAAGGGTATGGTAATAAGCTGACGGACATGGTCCTAACCACGCAGCCAAGTCCTAAGTCAACAGATCTTCTGTTGATATGGATGCAGTTCACAGACTAAATGTCGGTCGGGGAAGATGTATTCTTCTCATAAGATATAGTCGGACCTCTCCTTAATGGGAGCTAGCGGATGAAGTGATGCAACACTGGAGCCGCTGGGAACTAATTTGTATGCGAAAGTATATTGATTAGTTTTGGAGTACTCG",
+  "references": [
+    {
+      "authors": "Kan NC, Gall JG",
+      "title": "The intervening sequence of the ribosomal RNA gene is highly conserved between two Tetrahymena species.",
+      "journal": "Nucleic Acids Res. 1982;10(9):2809-22",
+      "pubmed_id": "6285310",
+      "comment": "doi:10.1093/nar/10.9.2809"
+    },
+    {
+      "authors": "Price JV, Cech TR",
+      "title": "Coupling of Tetrahymena ribosomal RNA splicing to beta-galactosidase expression in Escherichia coli.",
+      "journal": "Science. 1985;228(4700):719-22",
+      "pubmed_id": "2986286",
+      "comment": "doi:10.1126/science.2986286"
+    },
+    {
+      "authors": "Sullenger BA, Cech TR",
+      "title": "Ribozyme-mediated repair of defective mRNA by targeted, trans-splicing.",
+      "journal": "Nature. 1994;371(6498):619-22",
+      "pubmed_id": "7935797",
+      "comment": "doi:10.1038/371619a0"
+    },
+    {
+      "authors": "Liu Y, Rajput R, Islam MT, Valle ID, Yao T, Agrawal R, et al.",
+      "title": "A split ribozyme system for in vivo plant RNA imaging and genetic engineering.",
+      "journal": "Plant Biotechnol J. 2025;23(5):1640-1649",
+      "pubmed_id": "39919021",
+      "comment": "doi:10.1111/pbi.14612"
+    }
+  ],
+  "features": [
+    {
+      "type": "intron",
+      "start": 0,
+      "end": 413,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "group I intron (Tetrahymena)"
+        ],
+        "synonym": [
+          "Tetrahymena ribozyme",
+          "Tetrahymena group I intron",
+          "Tetrahymena self-splicing intron",
+          "Tetrahymena thermophila rRNA intron",
+          "T. thermophila ribozyme"
+        ],
+        "note": [
+          "The 413 bp intron of the 26S rRNA gene of Tetrahymena thermophila, as in the gene. To put it in another gene, the guide sequence near its start is changed to fit the site. The inactive control used in plants has only bases 27 to 413, with G264A."
+        ],
+        "db_xref": [
+          "SO:0000188",
+          "GenBank:V01416.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 262,
+      "end": 263,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "G264"
+        ],
+        "parent": [
+          "group I intron (Tetrahymena)"
+        ],
+        "note": [
+          "Changing this G to A gives the inactive ribozyme used as a negative control (G264A). The number is that of the paper; it is base 263 here."
+        ],
+        "citation": [
+          "[4]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "plants",
+    "in_vitro"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank V01416.1 (Tetrahymena 26S rRNA gene with intron) 53..465, annotated there as intron, identical over 413 bp; also in the pUC8-derived plasmid of K03428.1, 51..463, and in X54512.1 7010..7422."
+  },
+  "functional_claims": [
+    {
+      "id": "self_splicing",
+      "type": "mechanism",
+      "label": "The intron splices without any protein in a test tube, and fast enough in E. coli for a gene it interrupts to be expressed.",
+      "value": {
+        "host": "E. coli",
+        "reporter": "lacZ alpha"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2986286",
+        "doi": "10.1126/science.2986286",
+        "quote": "Production of functional beta-galactosidase is dependent on RNA splicing in vivo in Escherichia coli. Thus RNA self-splicing can occur at a rate sufficient to support gene expression in a prokaryote",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what the intron does in a plasmid",
+      "last_checked": "2026-12-23",
+      "source_read": "abstract"
+    },
+    {
+      "id": "trans_splicing",
+      "type": "application",
+      "label": "Re-engineered to act on another RNA, it repaired shortened lacZ transcripts in E. coli.",
+      "value": {
+        "use": "trans-splicing",
+        "host": "E. coli"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "7935797",
+        "doi": "10.1038/371619a0",
+        "quote": "this group I intron was re-engineered to regenerate the proper coding capacity of short, truncated lacZ transcripts. Trans-splicing was efficient in vitro and proceeded in Escherichia coli to generate translatable lacZ messages.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "use as a ribozyme on a chosen RNA",
+      "last_checked": "2026-12-23",
+      "source_read": "abstract"
+    },
+    {
+      "id": "plants",
+      "type": "host_range",
+      "label": "Placed inside the sfGFP gene, the ribozyme spliced itself out in Nicotiana benthamiana leaves; less sfGFP was made than from an uninterrupted gene.",
+      "value": {
+        "host": "Nicotiana benthamiana",
+        "reporter": "sfGFP"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "39919021",
+        "doi": "10.1111/pbi.14612",
+        "quote": "the ribozyme splicing activity functions efficiently for splicing of the sfGFP transcript in N. benthamiana",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "whether it works in plants",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    }
+  ]
+}

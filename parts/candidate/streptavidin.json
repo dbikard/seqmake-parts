@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "slug": "streptavidin",
+  "locus": "streptavidin",
+  "id": "streptavidin",
+  "description": "Protein that holds biotin extremely tightly, for catching biotinylated molecules or proteins with an SBP tag. It forms tetramers, which can cross-link their targets. RUSH plasmids fuse it to an ER retention signal to hold a cargo protein there until biotin is added.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "DPSKDSKAQVSAAEAGITGTWYNQLGSTFIVTAGADGALTGTYESAVGNAESRYVLTGRYDSAPATDGSGTALGWTVAWKNNYRNAHSATTWSGQYVGGAEARINTQWLLTSGTTEANAWKSTLVGHDTFTKVKPSAASIDAAKKAGVNNGNPLDAVQQ",
+  "references": [
+    {
+      "authors": "Argaraña CE, Kuntz ID, Birken S, Axel R, Cantor CR",
+      "title": "Molecular cloning and nucleotide sequence of the streptavidin gene.",
+      "journal": "Nucleic Acids Res. 1986;14(4):1871-82",
+      "pubmed_id": "3951999",
+      "comment": "doi:10.1093/nar/14.4.1871"
+    },
+    {
+      "authors": "Noda S, Matsumoto T, Tanaka T, Kondo A",
+      "title": "Secretory production of tetrameric native full-length streptavidin with thermostability using Streptomyces lividans as a host.",
+      "journal": "Microb Cell Fact. 2015;14:5",
+      "pubmed_id": "25582841",
+      "comment": "doi:10.1186/s12934-014-0188-y"
+    },
+    {
+      "authors": "Ishida K, Morita E",
+      "title": "Synchronized Visualization and Analysis of Intracellular Trafficking and Maturation of Orthoflavivirus Subviral Particles.",
+      "journal": "Bio Protoc. 2025;15(10):e5324",
+      "pubmed_id": "40432757",
+      "comment": "doi:10.21769/BioProtoc.5324"
+    },
+    {
+      "authors": "Howarth M, Chinnapen DJ, Gerrow K, Dorrestein PC, Grandy MR, Kelleher NL, El-Husseini A, Ting AY",
+      "title": "A monovalent streptavidin with a single femtomolar biotin binding site.",
+      "journal": "Nat Methods. 2006;3(4):267-73",
+      "pubmed_id": "16554831",
+      "comment": "doi:10.1038/nmeth861"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 159,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "streptavidin"
+        ],
+        "synonym": [
+          "Sav",
+          "full-length streptavidin",
+          "mature streptavidin"
+        ],
+        "note": [
+          "The whole mature protein of Streptomyces avidinii, 159 residues, without its signal peptide. Core streptavidin lacks the first 12 and the last 20 residues."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:P22629"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "component": [
+          "core streptavidin"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P22629, residues 25..183 (the mature chain), identical over 159 aa; coded by GenBank KT344129.1 (synthetic construct streptavidin gene) 4..480 and AF283893.1 1..477, both exact."
+  },
+  "functional_claims": [
+    {
+      "id": "biotin",
+      "type": "binding_affinity",
+      "label": "Wild-type streptavidin binds biotin with a dissociation constant of about 40 fM.",
+      "value": {
+        "ligand": "biotin",
+        "kd_M": "4.0e-14"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "16554831",
+        "doi": "10.1038/nmeth861",
+        "quote": "the measured affinity for A4 was 4.4 × 10−14 ± 1.1 × 10−14 M (s.e.m.), similar to the wild-type affinity of 4.0 × 10−14 M",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how tight the binding is",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "rush_hook",
+      "type": "application",
+      "label": "In the RUSH system, streptavidin with a KDEL signal holds a cargo with an SBP tag in the ER; biotin releases it.",
+      "value": {
+        "system": "RUSH",
+        "tag_on_cargo": "SBP",
+        "release": "biotin",
+        "cells": "HeLa"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "40432757",
+        "doi": "10.21769/BioProtoc.5324",
+        "quote": "a hook construct consisting of streptavidin fused to the ER retention sequence KDEL. Time-lapse imaging was performed after the addition of biotin, which releases the captured GFP-labeled subviral particles from the ER.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what it does in RUSH plasmids",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "crosslinking",
+      "type": "caveat",
+      "label": "As a tetramer, wild-type streptavidin clustered a biotinylated membrane protein on neurons; a form with a single working site did not.",
+      "value": {
+        "target": "neuroligin-1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "16554831",
+        "doi": "10.1038/nmeth861",
+        "quote": "wild-type streptavidin aggregated neuroligin-1 and disrupted presynaptic contacts",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "side effect of the four binding sites",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    }
+  ]
+}
