@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "slug": "tRNA-Tyr_supF",
+  "locus": "tRNA-Tyr_supF",
+  "id": "tRNA-Tyr_supF",
+  "description": "Tyrosine transfer RNA of E. coli changed to read the stop codon UAG, better known as supF. In shuttle vectors such as pSP189 it is the target in which mutations are scored.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GGTGGGGTTCCCGAGCGGCCAAAGGGAGCAGACTCTAAATCTGCCGTCATCGACTTCGAAGGTTCGAATCCTTCCCCCACCACCA",
+  "references": [
+    {
+      "authors": "Parris CN, Seidman MM",
+      "title": "A signature element distinguishes sibling and independent mutations in a shuttle vector plasmid.",
+      "journal": "Gene. 1992;117(1):1-5",
+      "pubmed_id": "1644298",
+      "comment": "doi:10.1016/0378-1119(92)90482-5"
+    },
+    {
+      "authors": "Jewel D, Kelemen RE, Huang RL, Zhu Z, Sundaresh B, Cao X, Malley K, Huang Z, Pasha M, Anthony J, van Opijnen T, Chatterjee A",
+      "title": "Virus-assisted directed evolution of enhanced suppressor tRNAs in mammalian cells.",
+      "journal": "Nat Methods. 2023;20(1):95-103",
+      "pubmed_id": "36550276",
+      "comment": "doi:10.1038/s41592-022-01706-w"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_RNA",
+      "start": 0,
+      "end": 85,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tRNA-Tyr amber suppressor (E. coli)"
+        ],
+        "synonym": [
+          "supF",
+          "supF suppressor tRNA",
+          "E. coli tRNA-Tyr(CUA)"
+        ],
+        "note": [
+          "The mature tRNA with its CCA end. The form that Jewel et al. 2023 use in human cells, to add unnatural amino acids, has two other bases in the variable loop (CA for TC) and is written without the CCA end."
+        ],
+        "db_xref": [
+          "SO:0000655",
+          "GenBank:U14594.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 34,
+      "end": 37,
+      "strand": 1,
+      "qualifiers": {
+        "parent": [
+          "tRNA-Tyr amber suppressor (E. coli)"
+        ],
+        "label": [
+          "anticodon"
+        ],
+        "note": [
+          "CTA, read as CUA in the tRNA."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank U14594.1 (shuttle vector pSP189) 27..111, annotated there as the mature supF tRNA that reads TAG, identical over 85 bp; also LT727510.1 (pCDM8) on the minus strand."
+  },
+  "functional_claims": [
+    {
+      "id": "mutation_target",
+      "type": "application",
+      "label": "The shuttle vector pSP189 carries supF as the marker for mutations made while the plasmid replicates in human cells.",
+      "value": {
+        "vector": "pSP189",
+        "use": "mutagenesis marker"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1644298",
+        "doi": "10.1016/0378-1119(92)90482-5",
+        "quote": "The plasmid also carries the Escherichia coli bacterial supF gene as a marker for mutagenesis",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "its use in shuttle vectors",
+      "source_read": "abstract"
+    }
+  ]
+}

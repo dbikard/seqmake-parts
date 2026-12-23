@@ -214,6 +214,84 @@ def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
     return gone
 
 
+def most_alike(rec, cards: dict, seqs: dict) -> set:
+    """A protein drawn with several changes, or as a piece with some, when another part of the catalog shares clearly more
+    of it (an mCherry without its first residues drawn as mRFP1): that one names it. Returns the names no longer used."""
+    k, gone = 8, set()
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*")
+        if not c.get("coding") or not q or _size(f) < 300 or f.location.strand not in (1, -1) or len(f.location.parts) > 1 or "intron" in raw:
+            continue
+        # one that has the name of a published relative keeps it
+        if re.sub(r"(?: \[[^\]]*\]| \(\d+-\d+\))*(?:_\d+)?$", "", raw) != c.get("name", slug):
+            continue
+        span = piece_range(raw)
+        cut = (1 - span[0]) % 3 if span else 0
+        dna = f.extract(rec.seq)
+        got = str(dna[cut:len(dna) - (len(dna) - cut) % 3].translate()).rstrip("*")
+        mine = {q[i:i + k] for i in range(len(q) - k + 1)}
+        here = [got[i:i + k] for i in range(len(got) - k + 1)]
+        own = sum(w in mine for w in here)
+        if "*" in got or own >= 0.9 * len(here):
+            continue
+        spots = {w: i for i, w in enumerate(here)}
+        tally: dict = {}
+        for s, v in seqs.items():
+            p = ((v or ("", ""))[1] or "").rstrip("*")
+            if len(p) >= 100 and cards.get(s, {}).get("coding"):
+                # every fourth word first: most proteins have none of them
+                if any(p[j:j + k] in spots for j in range(0, len(p) - k + 1, 4)):
+                    tally[s] = [j - spots[p[j:j + k]] for j in range(len(p) - k + 1) if p[j:j + k] in spots]
+        # of two that share as much, the one of this length
+        rank = sorted(((len(v), -abs(len((seqs[s][1] or "").rstrip("*")) - len(got)), s) for s, v in tally.items()), reverse=True)
+        if not rank or rank[0][2] == slug or rank[0][0] <= own + 12:
+            continue
+        best = rank[0][2]
+        p, d = seqs[best][1].rstrip("*"), max(set(tally[best]), key=tally[best].count)
+        lo, hi = max(0, -d), min(len(got), len(p) - d)          # the residues of the copy that the part has too
+        diff = [f"{p[i + d]}{i + d + 1}{got[i]}" for i in range(lo, hi) if p[i + d] != got[i]]
+        if hi - lo < 0.9 * len(got) or len(diff) > 0.1 * (hi - lo):
+            continue
+        while lo < hi and got[lo] != p[lo + d]:
+            lo += 1
+        while hi > lo and got[hi - 1] != p[hi - 1 + d]:
+            hi -= 1
+        s0, e0 = bounds(f, len(rec.seq))
+        if s0 > e0:
+            continue
+        head, tail = cut + 3 * lo, _size(f) - cut - 3 * hi
+        whole = lo + d <= 1 and hi + d >= len(p) - 1
+        # it starts at a start codon a few residues further up, in the same frame: whole, with another beginning
+        other = 0
+        if 1 < lo + d <= 12 and hi + d >= len(p) - 1:
+            ring, m, far = rec.seq + rec.seq + rec.seq, len(rec.seq), 45
+            x = s0 - 1 + head if f.location.strand == 1 else e0 - head      # where the residues they share begin
+            up = str((ring[m + x - far:m + x] if f.location.strand == 1 else ring[m + x:m + x + far].reverse_complement()).translate()).rpartition("*")[2]
+            other = len(up) - at if (at := up.rfind("M")) >= 0 else 0
+        if other:
+            whole, head = True, head - 3 * other
+            rec.annotations.setdefault("starts", {})[(best, e0 - tail if f.location.strand == 1 else s0 + tail)] = (list(up[-other:]), list(p[:lo + d]))
+        diff = [x for x in diff if lo + d < int(x[1:-1]) <= hi + d]
+        _drop_changes(rec, raw)
+        plus = f.location.strand == 1
+        if not (whole and (other or lo + d == 0)):
+            _set_span(f, s0 - 1 + (head if plus else tail), e0 - (tail if plus else head), len(rec.seq))
+        f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + best if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
+        name = cards[best].get("name", best)
+        _rename_in_fusion(rec, f, c.get("name", slug), name)
+        if whole:
+            _is_whole(f)
+            f.type = cards[best].get("feature_type") or f.type
+            rename(rec, f, name + (f" [{', '.join(diff)}]" if 0 < len(diff) <= 5 else f" [{len(diff)} changes]" if diff else ""))
+        else:
+            f.type = "misc_feature"
+            f.qualifiers["truncated"] = ["yes"]
+            rename(rec, f, f"{name} ({3 * (lo + d) + 1}-{3 * (hi + d)})")
+        gone.add(slug)
+    return gone
+
+
 def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
     """A protein found as a changed copy of one part may be another protein, by every residue
     behind the first three: another catalog part (EGFP without its start codon, found as GFP),
@@ -437,6 +515,22 @@ def lead_with_the_protein(rec, cards: dict) -> None:
         f.qualifiers["note"] = [*f.qualifiers.get("note", []), f"In order: {raw}"]
 
 
+def _front(rec, f, cards: dict) -> str:
+    """What a fusion starts with when its name does not say: a piece of a known protein that fills most of the front."""
+    if str(f.qualifiers["label"][0]).startswith(("[", "\u2026")) or f.location.strand not in (1, -1):
+        return ""
+    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
+    begin = lambda g: (bounds(g, n)[0] - s) % n if f.location.strand == 1 else (e - bounds(g, n)[1]) % n
+    inner = [g for g in rec.features if g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and g.location.strand == f.location.strand
+             and _overlap(f, g) == _size(g) and begin(g) % 3 == 0]
+    whole = [begin(g) for g in inner if not is_piece_of_part(g, cards)]
+    room = min(whole, default=0)
+    for g in inner:
+        if is_piece_of_part(g, cards) and begin(g) <= 30 and begin(g) + _size(g) <= room + 3 and _size(g) >= max(150, 0.6 * room):
+            return f"{cards[slug_of(g)].get('name', slug_of(g))} fragment-"
+    return ""
+
+
 def full_names(rec, cards: dict) -> None:
     """The name of a fusion leaves out what stands in brackets right behind a part's name:
     ChR2(H134R) fused to YFP is not ChR2-YFP."""
@@ -453,6 +547,7 @@ def full_names(rec, cards: dict) -> None:
             m = re.fullmatch(r"([^\s()]+)(\([^\s()]+\))", cards.get(s, {}).get("name", ""))
             if m and _overlap(f, g) >= 0.9 * _size(g):
                 new = re.sub(rf"(?<![\w]){re.escape(m[1])}(?![\w(])", m[0], new)
+        new = _front(rec, f, cards) + new
         if new != raw:
             for g in rec.features:
                 if raw in map(str, g.qualifiers.get("parent", [])):

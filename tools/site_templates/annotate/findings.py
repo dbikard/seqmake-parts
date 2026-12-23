@@ -571,7 +571,7 @@ def rest_nearby(f, a: int, b: int, rec, part, cards: dict):
         return None
     x, y = best[2], best[3]
     # not where it belongs to another part that is here whole
-    if any(g is not f and not is_piece_of_part(g, cards) and _size(g) >= best[4] and bounds(g, n)[0] <= x + 3 and y <= bounds(g, n)[1] + 3 for g in top_parts(rec)):
+    if any(g is not f and not is_piece_of_part(g, cards) and _size(g) + 3 >= best[4] and bounds(g, n)[0] <= x + 3 and y <= bounds(g, n)[1] + 3 for g in top_parts(rec)):
         return None
     return best[:4]
 
@@ -801,7 +801,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 30,
                          "title": f"{name} ends in another way", "text": f"Its last residues differ, from {residues[0]} on, and the reading frame goes on behind them."}
             continue
-        what = "residue" if residues else "base"
+        what, mixed = "residue" if residues else "base", False
         if "(split by an intron)" in raw or "(with introns)" in raw:
             continue
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
@@ -831,8 +831,11 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 more = true - extra
                 if more > 0 and not any("dup" in t for t in tokens):
                     text += f" {more} more {'base does' if more == 1 else 'bases do'} not match."
+                    k, mixed = true, True        # the title counts them all, whatever they are
         if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
             text, k = f"Your copy carries {_join(told)}.", len(told)
+            if k != int(count[1]) and (label := str(f.qualifiers["label"][0])).count(f"[{count[1]} "):      # one count on the map and in the text
+                rename(rec, f, label.replace(f"[{count[1]} ", f"[{k} "))
             if papers := paper_numbers(told, c):
                 text += f" Papers number {'it' if k == 1 else 'them'} {_join(papers)}."
             # all of them side by side at one end: a gene that ends, or starts, in other sequence
@@ -900,7 +903,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         # several changes nobody has described: it may be a natural relative and not our part, changed
         kin = " or a relative," if not known and not usual and not broken and (k >= 3 if c.get("coding") else k >= 3 and (_size(f) < 300 or k > 0.05 * _size(f))) else ""
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
-                     "title": f"{name}{kin} with {k} {'difference' if not residues and (count or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its last {tail} residues' if tail and start else ', and another beginning' if start else ''}", "text": text,
+                     "title": f"{name}{kin} with {k} {'difference' if not residues and (count or mixed or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its last {tail} residues' if tail and start else ', and another beginning' if start else ''}", "text": text,
                      "minor": not crossover and (usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit})),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
         if cite.get("url"):

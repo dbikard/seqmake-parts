@@ -146,6 +146,24 @@ def profile(rec, cards: dict) -> dict:
             "shuttle": "E. coli" in hosts and any(h not in ("E. coli", "other bacteria") for h in hosts)}
 
 
+def _closed(f, rec, cards: dict) -> bool:
+    """A stop codon stands before this tag in its frame, with no start codon in between, and no intron may skip it."""
+    if any(cards.get(slug_of(g), {}).get("feature_type") == "intron" or g.type == "intron" for g in rec.features):
+        return False
+    n, st, (s, e) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq))
+    if st not in (1, -1) or s > e:
+        return False
+    ring = rec.seq + rec.seq if rec.annotations.get("topology") == "circular" else rec.seq
+    text = ring[:n + s - 1] if len(ring) > n and st == 1 else ring[:s - 1] if st == 1 else ring[e:].reverse_complement()
+    text = str(text).upper()[-3000:]
+    for i in range(len(text) - 3, -1, -3):
+        if text[i:i + 3] in ("ATG", "GTG", "TTG"):
+            return False
+        if text[i:i + 3] in ("TAA", "TAG", "TGA"):
+            return True
+    return False
+
+
 def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
     """The sourced stories of the whole parts on this plasmid, once each: what sets it apart
     first (its genes), then the markers and origins that many plasmids share, then promoters
@@ -165,6 +183,9 @@ def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
             continue
         # the first residues of a whole lacZ gene are no fragment for blue/white screening
         if st["key"] == "lacZalpha" and any(g is not f and _size(g) > 2500 and slug_of(g).startswith("lacZ") and _overlap(f, g) >= 0.9 * _size(f) for g in top_parts(rec)):
+            continue
+        # nor is there a tag to tell of where nothing translates it
+        if f.type == "protein_domain" and _size(f) <= 135 and _closed(f, rec, cards):
             continue
         # one end of Tn5 stands in every vector with its kanamycin gene: only a pair is a transposon
         if slug == "Tn5_inside_end" and sum(slug_of(g).startswith("Tn5") for g in top_parts(rec)) < 2:

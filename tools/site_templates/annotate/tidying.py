@@ -640,6 +640,21 @@ def read_pieces(rec, cards: dict, seqs: dict) -> None:
         if any(taken[lo:hi]):
             continue
         taken[lo:hi] = b"\x01" * (hi - lo)
+        # the start of mApple reads like that of mCherry: with a piece of mApple behind it, it is mApple's
+        got, near = _read[x:x + size], [g for g in top_parts(rec) if piece_range(_label(g)) and g.location.strand == st and slug_of(g) != slug and cards.get(slug_of(g), {}).get("coding")
+                                        and max(bounds(g, n)[0] - hi, lo - bounds(g, n)[1]) <= 3000 and _size(g) >= 150]
+        alike = lambda p: any(sum(u == v for u, v in zip(got, p[k0:k0 + size])) >= 0.8 * size for k0 in range(max(0, y - 6), y + 7))
+        def one_protein(g):
+            """No stop between the two, and the residues in the order of the protein."""
+            (u, v), r = bounds(g, n), piece_range(_label(g))
+            ahead = lo + 1 < u if st == 1 else lo + 1 > u         # this stretch is read before that piece
+            if u > v or (3 * (y + size) > r[0] + 30 if ahead else 3 * y + 1 < r[1] - 30):
+                return False
+            first, last = min(lo, u - 1), max(hi, v)
+            text = rec.seq[first:last] if st == 1 else rec.seq[first:last].reverse_complement()
+            return "*" not in _translate(rec, str(text)[0 if ahead else (1 - r[0]) % 3:])
+        if any(alike((seqs.get(slug_of(g)) or ("", ""))[1]) and one_protein(g) for g in near):
+            continue
         f = SeqFeature(SimpleLocation(lo, hi, st), type="misc_feature")
         f.qualifiers = {"label": [f"{cards[slug].get('name', slug)} ({3 * y + 1}-{3 * (y + size)})"], "db_xref": [PART_IRI + slug], "truncated": ["yes"], "recoded": [f"{y + 1}-{y + size}"]}
         rec.features.append(f)
@@ -666,6 +681,18 @@ def grow_pieces(rec, cards: dict, seqs: dict) -> None:
         down = str(down[:len(down) // 3 * 3].translate())
         x = next((i for i in range(min(p, len(up))) if up[-1 - i] != q[p - 1 - i]), min(p, len(up)))
         y = next((i for i in range(min(len(q) - r, len(down))) if down[i] != q[r + i]), min(len(q) - r, len(down)))
+        # past one other residue, when four or more match again behind it, but not into another part
+        x2, y2 = x, y
+        if x + 5 <= min(p, len(up)) and all(up[-1 - i] == q[p - 1 - i] for i in range(x + 1, x + 5)):
+            x2 = next((i for i in range(x + 1, min(p, len(up))) if up[-1 - i] != q[p - 1 - i]), min(p, len(up)))
+        if y + 5 <= min(len(q) - r, len(down)) and all(down[i] == q[r + i] for i in range(y + 1, y + 5)):
+            y2 = next((i for i in range(y + 1, min(len(q) - r, len(down))) if down[i] != q[r + i]), min(len(q) - r, len(down)))
+        others = [bounds(g, n) for g in top_parts(rec) if g is not f and cards.get(slug_of(g), {}).get("coding")]
+        free = lambda lo, hi: not any(u <= hi and lo <= v for u, v in others)
+        ahead, behind = (s - 3 * x2 - 3, s - 1) if plus else (e + 1, e + 3 * x2 + 3), (e + 1, e + 3 * y2 + 3) if plus else (s - 3 * y2 - 3, s - 1)
+        # and only where it brings the piece close to the end of its protein: that end is then not gone
+        if not f.qualifiers.get("recoded"):
+            x, y = x2 if x2 > x and p - x2 <= 12 and free(*ahead) else x, y2 if y2 > y and len(q) - r - y2 <= 12 and free(*behind) else y
         a2, b2 = 3 * (p - x) + 1 if x else a, 3 * (r + y) if y else b
         if (a2, b2) == (a, b):
             continue

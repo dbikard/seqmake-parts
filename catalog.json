@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 1256,
+  "n_parts": 1276,
   "n_validated": 77,
-  "n_candidate": 1179,
+  "n_candidate": 1199,
   "n_documented": 77,
-  "n_sourced": 1255,
-  "n_functional_claims": 1338,
+  "n_sourced": 1275,
+  "n_functional_claims": 1387,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -6501,6 +6501,172 @@
       "sourced": true,
       "sequence_source": "X83121 (S.cerevisiae DNA for ORF's from chromosome XV; Zumstein et al. 1995) 21576..22280, reverse strand, identical over 705 bp; the oldest of 37 exact deposits.",
       "functional_claims": []
+    },
+    {
+      "name": "ADH1 promoter (Arabidopsis)",
+      "display_name": "ADH1 promoter (Arabidopsis)",
+      "marker": null,
+      "slug": "ADH1_promoter_Arabidopsis",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:NC_003070.9",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "plants"
+      ],
+      "synonyms": [
+        "AtADH1 promoter",
+        "Arabidopsis ADH1 promoter",
+        "At1g77120 promoter",
+        "Arabidopsis Adh promoter"
+      ],
+      "collections": [],
+      "description": "Promoter of the Arabidopsis alcohol dehydrogenase gene, for expression in plants. Low oxygen, cold and dehydration switch it on; in seedlings grown horizontally on agar plates it is active only in the roots. It is not the yeast ADH1 promoter.",
+      "length": 1088,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "G-box-1",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 816,
+          "end": 824,
+          "strand": 1,
+          "citations": [
+            2
+          ]
+        },
+        {
+          "label": "G-box-2",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 840,
+          "end": 848,
+          "strand": 1,
+          "citations": [
+            2
+          ]
+        },
+        {
+          "label": "+1",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000315",
+          "so_name": "TSS",
+          "start": 1033,
+          "end": 1034,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Chang C, Meyerowitz EM",
+          "title": "Molecular cloning and DNA sequence of the Arabidopsis thaliana alcohol dehydrogenase gene.",
+          "journal": "Proc Natl Acad Sci U S A. 1986;83(5):1408-12",
+          "pmid": "2937058",
+          "doi": "10.1073/pnas.83.5.1408",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2937058/"
+        },
+        {
+          "authors": "Dolferus R, Jacobs M, Peacock WJ, Dennis ES",
+          "title": "Differential interactions of promoter elements in stress responses of the Arabidopsis Adh gene.",
+          "journal": "Plant Physiol. 1994;105(4):1075-87",
+          "pmid": "7972489",
+          "doi": "10.1104/pp.105.4.1075",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7972489/"
+        },
+        {
+          "authors": "Michniewicz M, Frick EM, Strader LC",
+          "title": "Gateway-compatible tissue-specific vectors for plant transformation.",
+          "journal": "BMC Res Notes. 2015;8:63",
+          "pmid": "25884475",
+          "doi": "10.1186/s13104-015-1010-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25884475/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "NC_003070.9 (Arabidopsis thaliana chromosome 1, Columbia) 28974418..28975505, upstream of At1g77120, identical over 1088 bp. The two ends are those of the primers given by Michniewicz et al. 2015 (PMID 25884475). The map of their vector (Addgene 209372) has one more A in the run of ten A that ends at base 612.",
+      "functional_claims": [
+        {
+          "id": "stress_induction",
+          "type": "inducer",
+          "label": "A 1 kb fragment of this promoter gave a reporter gene the induction by low oxygen, cold and dehydration of the native gene.",
+          "value": {
+            "inducer": [
+              "hypoxia",
+              "cold",
+              "dehydration"
+            ],
+            "mode": "stress"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7972489",
+            "doi": "10.1104/pp.105.4.1075",
+            "quote": "A 1-kb promoter fragment (CADH: -964 to +53) is sufficient to confer the stress induction and tissue-specific developmental expression characteristics of the Adh gene to a beta-glucuronidase reporter gene",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what turns it on",
+          "source_read": "abstract"
+        },
+        {
+          "id": "root_expression",
+          "type": "application",
+          "label": "In a Gateway vector it drove YFP only in the roots of Arabidopsis seedlings grown horizontally on agar plates.",
+          "value": {
+            "tissue": "root",
+            "condition": "horizontally grown seedlings"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25884475",
+            "doi": "10.1186/s13104-015-1010-6",
+            "quote": "we could detect YFP signal only in roots of horizontally-grown seedlings expressing pADH1:YFP-GW",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where it is active",
+          "source_read": "full_text"
+        }
+      ]
     },
     {
       "name": "ADH1 terminator",
@@ -15208,7 +15374,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Nucleophile; acyl-ester intermediate (S68)",
+          "label": "Active site: Nucleophile; acyl-ester intermediate (S70)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15218,7 +15384,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton acceptor (K71)",
+          "label": "Active site: Proton acceptor (K73)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15228,7 +15394,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton donor (S128)",
+          "label": "Active site: Proton donor (S130)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15238,7 +15404,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton acceptor (E164)",
+          "label": "Active site: Proton acceptor (E166)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15248,7 +15414,7 @@
           "citations": []
         },
         {
-          "label": "Binding site (232-234)",
+          "label": "Binding site (234-236)",
           "feature_type": "binding",
           "so_term": "SO:0000409",
           "so_name": "binding_site",
@@ -15258,7 +15424,7 @@
           "citations": []
         },
         {
-          "label": "Disulfide bond (C75-C121)",
+          "label": "Disulfide bond (C77-C123)",
           "feature_type": "disulfide_bond",
           "so_term": "SO:0001088",
           "so_name": "disulfide_bond",
@@ -15417,7 +15583,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Nucleophile; acyl-ester intermediate (S68)",
+          "label": "Active site: Nucleophile; acyl-ester intermediate (S70)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15427,7 +15593,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton acceptor (K71)",
+          "label": "Active site: Proton acceptor (K73)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15437,7 +15603,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton donor (S128)",
+          "label": "Active site: Proton donor (S130)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15447,7 +15613,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton acceptor (E164)",
+          "label": "Active site: Proton acceptor (E166)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15457,7 +15623,7 @@
           "citations": []
         },
         {
-          "label": "Binding site (232-234)",
+          "label": "Binding site (234-236)",
           "feature_type": "binding",
           "so_term": "SO:0000409",
           "so_name": "binding_site",
@@ -15467,7 +15633,7 @@
           "citations": []
         },
         {
-          "label": "Disulfide bond (C75-C121)",
+          "label": "Disulfide bond (C77-C123)",
           "feature_type": "disulfide_bond",
           "so_term": "SO:0001088",
           "so_name": "disulfide_bond",
@@ -15564,7 +15730,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Nucleophile; acyl-ester intermediate (S68)",
+          "label": "Active site: Nucleophile; acyl-ester intermediate (S70)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15574,7 +15740,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton acceptor (K71)",
+          "label": "Active site: Proton acceptor (K73)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15584,7 +15750,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton donor (S128)",
+          "label": "Active site: Proton donor (S130)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15594,7 +15760,7 @@
           "citations": []
         },
         {
-          "label": "Active site: Proton acceptor (E164)",
+          "label": "Active site: Proton acceptor (E166)",
           "feature_type": "misc_feature",
           "so_term": "SO:0000110",
           "so_name": "sequence_feature",
@@ -15604,7 +15770,7 @@
           "citations": []
         },
         {
-          "label": "Binding site (232-234)",
+          "label": "Binding site (234-236)",
           "feature_type": "binding",
           "so_term": "SO:0000409",
           "so_name": "binding_site",
@@ -15614,7 +15780,7 @@
           "citations": []
         },
         {
-          "label": "Disulfide bond (C75-C121)",
+          "label": "Disulfide bond (C77-C123)",
           "feature_type": "disulfide_bond",
           "so_term": "SO:0001088",
           "so_name": "disulfide_bond",
@@ -29868,6 +30034,153 @@
       }
     },
     {
+      "name": "dLbCas12a",
+      "display_name": "dLbCas12a",
+      "marker": null,
+      "slug": "dLbCas12a",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniParc:UPI0013E6E5D7",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "dLbCpf1",
+        "dCpf1 (Lb)",
+        "DNase-dead LbCas12a",
+        "LbCas12a D832A"
+      ],
+      "collections": [],
+      "description": "Form of LbCas12a that binds the DNA its crRNA points to but does not cut it. It is used to repress genes in bacteria and plants, and to carry gene activators in human cells.",
+      "length": 1228,
+      "protein_length_aa": 1228,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "D832A",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 831,
+          "end": 832,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Zhang X, Wang W, Shan L, Han L, Ma S, Zhang Y, Hao B, Lin Y, Rong Z",
+          "title": "Gene activation in human cells using CRISPR/Cpf1-p300 and CRISPR/Cpf1-SunTag systems.",
+          "journal": "Protein Cell. 2018;9(4):380-383",
+          "pmid": "29164491",
+          "doi": "10.1007/s13238-017-0491-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29164491/"
+        },
+        {
+          "authors": "Miao C, Zhao H, Qian L, Lou C",
+          "title": "Systematically investigating the key features of the DNase deactivated Cpf1 for tunable transcription regulation in prokaryotic cells.",
+          "journal": "Synth Syst Biotechnol. 2019;4(1):1-9",
+          "pmid": "30505961",
+          "doi": "10.1016/j.synbio.2018.11.002",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30505961/"
+        },
+        {
+          "authors": "Tang X, Lowder LG, Zhang T, Malzahn AA, Zheng X, Voytas DF, Zhong Z, Chen Y, Ren Q, Li Q, Kirkland ER, Zhang Y, Qi Y",
+          "title": "A CRISPR-Cpf1 system for efficient genome editing and transcriptional repression in plants.",
+          "journal": "Nat Plants. 2017;3:17018",
+          "pmid": "28211909",
+          "doi": "10.1038/nplants.2017.18",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28211909/"
+        },
+        {
+          "authors": "Tak YE, Kleinstiver BP, Nu\u00f1ez JK, Hsu JY, Horng JE, Gong J, Weissman JS, Joung JK",
+          "title": "Inducible and multiplex gene regulation using CRISPR-Cpf1-based transcription factors.",
+          "journal": "Nat Methods. 2017;14(12):1163-1166",
+          "pmid": "29083402",
+          "doi": "10.1038/nmeth.4483",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29083402/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI0013E6E5D7, the whole 1228 aa. The patent sequence GenBank PU851889.1 encodes the same residues from the second on.",
+      "functional_claims": [
+        {
+          "id": "no_cleavage",
+          "type": "sequence_variant",
+          "label": "D832A alone removed the DNA cleavage activity of LbCas12a in human cells.",
+          "value": {
+            "change": "D832A",
+            "effect": "no DNase activity detected"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "29164491",
+            "doi": "10.1007/s13238-017-0491-6",
+            "quote": "wild-type LbCpf1 and AsCpf1 demonstrated efficient DNA cleavage activity as evidenced by obvious various slowly-migrated heteroduplexes, while each mutant showed no DNase activity",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the change does",
+          "source_read": "full_text"
+        },
+        {
+          "id": "repression_e_coli",
+          "type": "application",
+          "label": "In E. coli, dLbCas12a with D832A alone repressed a reporter gene more than twofold better than the form with D832A and E925A.",
+          "value": {
+            "host": "E. coli",
+            "compared_with": "D832A + E925A"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30505961",
+            "doi": "10.1016/j.synbio.2018.11.002",
+            "quote": "both single mutation dLbCpf1s (D832A and E925A) showed slightly but significantly higher (>2-fold) repression activity than the double mutation dLbCpf1 (D832A+E925A)",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which dead form to choose",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "DNMT3A catalytic domain",
       "display_name": "DNMT3A catalytic domain",
       "marker": null,
@@ -33340,6 +33653,113 @@
       "functional_claims": []
     },
     {
+      "name": "EF1a promoter (CpG-free)",
+      "display_name": "EF1a promoter (CpG-free)",
+      "marker": null,
+      "slug": "EF1a_promoter_CpG-free",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:JQ439994.1",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "EFI promoter (CpG-free)",
+        "CpG-free EF1a promoter",
+        "CpG-free EF1 alpha promoter",
+        "CpG-free human elongation factor 1A promoter"
+      ],
+      "collections": [],
+      "description": "Short human EF1a promoter with every CG dinucleotide removed, for expression in mammalian cells. It was made for gene therapy plasmids without CpG, which cause less inflammation in the lung. It has been tested together with a CMV enhancer in front.",
+      "length": 224,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "TATA box",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000174",
+          "so_name": "TATA_box",
+          "start": 190,
+          "end": 200,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Pringle IA, Hyde SC, Connolly MM, Lawton AE, Xu B, Nunez-Alonso G, Davies LA, Sumner-Jones SG, Gill DR",
+          "title": "CpG-free plasmid expression cassettes for cystic fibrosis gene therapy.",
+          "journal": "Biomaterials. 2012;33(28):6833-42",
+          "pmid": "22727465",
+          "doi": "10.1016/j.biomaterials.2012.06.009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22727465/"
+        },
+        {
+          "authors": "Hyde SC, Pringle IA, Abdullah S, Lawton AE, Davies LA, Varathalingam A, Nunez-Alonso G, Green AM, Bazzani RP, Sumner-Jones SG, Chan M, Li H, Yew NS, Cheng SH, Boyd AC, Davies JC, Griesenbach U, Porteous DJ, Sheppard DN, Munkonge FM, Alton EW, Gill DR",
+          "title": "CpG-free plasmids confer reduced inflammation and sustained pulmonary gene expression.",
+          "journal": "Nat Biotechnol. 2008;26(5):549-51",
+          "pmid": "18438402",
+          "doi": "10.1038/nbt1399",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18438402/"
+        },
+        {
+          "authors": "Paul-Smith MC, Pytel KM, Gelinas JF, McIntosh J, Pringle I, Davies L, Chan M, Meng C, Bell R, Cammack L, Moran C, Cameron L, Inoue M, Tsugumine S, Hironaka T, Gill DR, Hyde SC, Nathwani A, Alton EWFW, Griesenbach U",
+          "title": "The murine lung as a factory to produce secreted intrapulmonary and circulatory proteins.",
+          "journal": "Gene Ther. 2018;25(5):345-358",
+          "pmid": "30022127",
+          "doi": "10.1038/s41434-018-0025-8",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30022127/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank JQ439994.1 (synthetic construct hCEFI) 309..532, identical over 224 bp, annotated there as CpG-free human elongation factor 1A promoter; also JQ439995.1 and JQ439996.1 732..955.",
+      "functional_claims": [
+        {
+          "id": "with_cmv_enhancer",
+          "type": "application",
+          "label": "Joined to a CpG-free human CMV enhancer (hCEFI), it drove a secreted human protein in HEK293T cells about as well as a CMV promoter plasmid.",
+          "value": {
+            "cells": "HEK293T",
+            "construct": "CpG-free human CMV enhancer + CpG-free EF1a promoter",
+            "compared_with": "CMV promoter/enhancer"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30022127",
+            "doi": "10.1038/s41434-018-0025-8",
+            "quote": "As shown in Fig. 1 all plasmids produced similar levels of hAAT after GL67A transfection into HEK293T cells in vitro",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "shows that it works, and with what in front",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "EFS",
       "display_name": "EFS",
       "marker": null,
@@ -34527,6 +34947,141 @@
         "part_len": 312,
         "uniprot_len": 595
       }
+    },
+    {
+      "name": "ERBV-1 2A",
+      "display_name": "ERBV-1 2A",
+      "marker": null,
+      "slug": "ERBV-1_2A",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "GenBank:NC_003983.1",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "s_cerevisiae",
+        "yeast"
+      ],
+      "synonyms": [
+        "ERBV-1 2A peptide",
+        "equine rhinitis B virus 2A",
+        "2A peptide (ERBV-1)"
+      ],
+      "collections": [],
+      "description": "Short peptide that lets one yeast mRNA give two separate proteins: the ribosome skips a bond at its end. In baker's yeast it separated them best of 22 such peptides tested. It comes from equine rhinitis B virus; the usual E2A comes from equine rhinitis A virus.",
+      "length": 20,
+      "protein_length_aa": 20,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Souza-Moreira TM, Navarrete C, Chen X, Zanelli CF, Valentini SR, Furlan M, Nielsen J, Krivoruchko A",
+          "title": "Screening of 2A peptides for polycistronic gene expression in yeast.",
+          "journal": "FEMS Yeast Res. 2018;18(5)",
+          "pmid": "29617770",
+          "doi": "10.1093/femsyr/foy036",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29617770/"
+        },
+        {
+          "authors": "Ren Y, Lin Q, Berro J",
+          "title": "2A peptide from ERBV-1 efficiently separates endogenous protein domains in the fission yeast Schizosaccharomyces pombe.",
+          "journal": "MicroPubl Biol. 2023;2023",
+          "pmid": "37767365",
+          "doi": "10.17912/micropub.biology.000941",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37767365/"
+        },
+        {
+          "authors": "Li D, Liu J, Sun L, Zhang J, Hou J",
+          "title": "Developing polycistronic expression tool in Yarrowia lipolytica.",
+          "journal": "Synth Syst Biotechnol. 2025;10(1):127-132",
+          "pmid": "39493336",
+          "doi": "10.1016/j.synbio.2024.09.010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39493336/"
+        },
+        {
+          "authors": "Mukherjee M, Wang ZQ",
+          "title": "A well-characterized polycistronic-like gene expression system in yeast.",
+          "journal": "Biotechnol Bioeng. 2023;120(1):260-271",
+          "pmid": "36168285",
+          "doi": "10.1002/bit.28247",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36168285/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "NC_003983.1 (equine rhinitis B virus 1, complete genome) 4183..4242, which encodes exactly these 20 aa.",
+      "functional_claims": [
+        {
+          "id": "yeast_efficiency",
+          "type": "domain_function",
+          "label": "In S. cerevisiae the 2A peptide of equine rhinitis B virus separated two fluorescent proteins with 91% efficiency, the best of 22 peptides.",
+          "value": {
+            "efficiency": "91%",
+            "host": "S. cerevisiae",
+            "P2A": "85%"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "29617770",
+            "doi": "10.1093/femsyr/foy036",
+            "quote": "Three out of the 22 sequences showed high cleavage efficiency: 2A peptide from Equine rhinitis B virus (91%), Porcine teschovirus-1 (85%) and Operophtera brumata cypovirus-18 (83%)",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which 2A peptide to choose in yeast",
+          "source_read": "abstract"
+        },
+        {
+          "id": "site_dependence",
+          "type": "caveat",
+          "label": "In fission yeast its efficiency ranged from about 70% to about 99% between insertion sites in one protein.",
+          "value": {
+            "host": "Schizosaccharomyces pombe",
+            "efficiency": "70-99%"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37767365",
+            "doi": "10.17912/micropub.biology.000941",
+            "quote": "range from ~70% to ~99% for End4 at different insertion sites",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "test it at your own site",
+          "source_read": "full_text"
+        }
+      ]
     },
     {
       "name": "erm(B)",
@@ -59611,6 +60166,121 @@
       ]
     },
     {
+      "name": "KASH domain (nesprin-2)",
+      "display_name": "KASH domain (nesprin-2)",
+      "marker": null,
+      "slug": "KASH_domain_nesprin-2",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:Q6ZWQ0",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "KASH",
+        "Syne2 KASH domain",
+        "nesprin-2 KASH domain"
+      ],
+      "collections": [],
+      "description": "Membrane anchor from the end of mouse nesprin-2, used to put a protein on the outside of the nucleus. With GFP in front, it labels the nuclei of transduced neurons, which can then be sorted.",
+      "length": 82,
+      "protein_length_aa": 82,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Swiech L, Heidenreich M, Banerjee A, Habib N, Li Y, Trombetta J, Sur M, Zhang F",
+          "title": "In vivo interrogation of gene function in the mammalian brain using CRISPR-Cas9.",
+          "journal": "Nat Biotechnol. 2015;33(1):102-6",
+          "pmid": "25326897",
+          "doi": "10.1038/nbt.3055",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25326897/"
+        },
+        {
+          "authors": "Ostlund C, Folker ES, Choi JC, Gomes ER, Gundersen GG, Worman HJ",
+          "title": "Dynamics and molecular interactions of linker of nucleoskeleton and cytoskeleton (LINC) complex proteins.",
+          "journal": "J Cell Sci. 2009;122(22):4099-108",
+          "pmid": "19843581",
+          "doi": "10.1242/jcs.057075",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19843581/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt Q6ZWQ0 (nesprin-2, Mus musculus) residues 6793..6874, identical over 82 aa. GenBank PZ036173.1 encodes the same residues behind SYFP2.",
+      "functional_claims": [
+        {
+          "id": "outer_membrane",
+          "type": "application",
+          "label": "The KASH domain takes a fused GFP to the outer nuclear membrane, which marks neurons transduced by an AAV vector.",
+          "value": {
+            "fusion": "GFP-KASH",
+            "location": "outer nuclear membrane"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25326897",
+            "doi": "10.1038/nbt.3055",
+            "quote": "The KASH domain directs the fused GFP protein to the outer nuclear membrane and enables identification of neurons transduced by AAV-SpGuide",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for",
+          "source_read": "full_text"
+        },
+        {
+          "id": "sorting",
+          "type": "application",
+          "label": "Nuclei labelled with GFP-KASH were purified from mouse brain by fluorescence-activated sorting.",
+          "value": {
+            "method": "FACS",
+            "tissue": "mouse brain"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25326897",
+            "doi": "10.1038/nbt.3055",
+            "quote": "we purified GFP-KASH+ nuclei using fluorescence-activated cell sorting (FACS)",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how the label is used",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "Kir2.1 trafficking signal",
       "display_name": "Kir2.1 trafficking signal",
       "marker": null,
@@ -59702,6 +60372,710 @@
           "usefulness": "high",
           "usefulness_rationale": "what the tag does",
           "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "klaA",
+      "display_name": "klaA",
+      "marker": null,
+      "slug": "klaA",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:Q57239",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "kilA",
+        "kilA (RK2)"
+      ],
+      "collections": [],
+      "description": "One of three genes from the broad-host-range plasmid RK2 (RP4) that together make bacteria resistant to tellurite. On its own it gives no resistance: klaB and klaC are needed too. The three are used as a marker when an antibiotic is not wanted.",
+      "length": 257,
+      "protein_length_aa": 257,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Turner RJ, Weiner JH, Taylor DE",
+          "title": "In vivo complementation and site-specific mutagenesis of the tellurite resistance determinant kilAtelAB from IncP alpha plasmid RK2Ter.",
+          "journal": "Microbiology (Reading). 1994;140 ( Pt 6):1319-26",
+          "pmid": "8081496",
+          "doi": "10.1099/00221287-140-6-1319",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8081496/"
+        },
+        {
+          "authors": "Walter EG, Thomas CM, Ibbotson JP, Taylor DE",
+          "title": "Transcriptional analysis, translational analysis, and sequence of the kilA-tellurite resistance region of plasmid RK2Ter.",
+          "journal": "J Bacteriol. 1991;173(3):1111-9",
+          "pmid": "1846856",
+          "doi": "10.1128/jb.173.3.1111-1119.1991",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1846856/"
+        },
+        {
+          "authors": "Goncharoff P, Saadi S, Chang CH, Saltman LH, Figurski DH",
+          "title": "Structural, molecular, and genetic analysis of the kilA operon of broad-host-range plasmid RK2.",
+          "journal": "J Bacteriol. 1991;173(11):3463-77",
+          "pmid": "2045366",
+          "doi": "10.1128/jb.173.11.3463-3477.1991",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2045366/"
+        },
+        {
+          "authors": "Turner RJ, Weiner JH, Taylor DE",
+          "title": "Characterization of the growth inhibition phenotype of the kilAtelAB operon from IncP alpha plasmid RK2Ter.",
+          "journal": "Biochem Cell Biol. 1994;72(7-8):333-42",
+          "pmid": "7893473",
+          "doi": "10.1139/o94-046",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7893473/"
+        },
+        {
+          "authors": "Sanchez-Romero JM, Diaz-Orejas R, De Lorenzo V",
+          "title": "Resistance to tellurite as a selection marker for genetic manipulations of Pseudomonas strains.",
+          "journal": "Appl Environ Microbiol. 1998;64(10):4040-6",
+          "pmid": "9758838",
+          "doi": "10.1128/AEM.64.10.4040-4046.1998",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9758838/"
+        },
+        {
+          "authors": "Kang Y, Norris MH, Barrett AR, Wilcox BA, Hoang TT",
+          "title": "Engineering of tellurite-resistant genetic tools for single-copy chromosomal analysis of Burkholderia spp. and characterization of the Burkholderia thailandensis betBA operon.",
+          "journal": "Appl Environ Microbiol. 2009;75(12):4015-27",
+          "pmid": "19376905",
+          "doi": "10.1128/AEM.02733-08",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19376905/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank M62846.1 (tellurite resistance genes of plasmid RK2Te-r), CDS 75..848 of kilA, translated, identical over 257 aa; the same protein is UniProt Q57239. The wild-type RK2 genome (GenBank BN000925.1) encodes the same residues.",
+      "functional_claims": [
+        {
+          "id": "needs_all_three",
+          "type": "selection_marker",
+          "label": "Resistance to potassium tellurite needs all three genes: klaA, klaB and klaC.",
+          "value": {
+            "selects_for": "resistance to potassium tellurite",
+            "needs": [
+              "klaA",
+              "klaB",
+              "klaC"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8081496",
+            "doi": "10.1099/00221287-140-6-1319",
+            "quote": "all three genes within the kilAtelAB operon are required for cells to show resistance to potassium tellurite",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "whether the gene works alone",
+          "source_read": "abstract"
+        },
+        {
+          "id": "marker_pseudomonas",
+          "type": "application",
+          "label": "The three genes together, in the activated form, were used as a selection marker in transposon vectors and plasmids for Pseudomonas.",
+          "value": {
+            "host": "Pseudomonas",
+            "with_parts": [
+              "klaA",
+              "klaB",
+              "klaC"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9758838",
+            "doi": "10.1128/AEM.64.10.4040-4046.1998",
+            "quote": "has been employed as a selection marker built into a set of transposon vectors and broad-host-range plasmids tailored for genetic manipulations of Pseudomonas strains",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where the marker is used",
+          "source_read": "abstract"
+        },
+        {
+          "id": "marker_burkholderia",
+          "type": "host_range",
+          "label": "A tellurite resistance marker made it possible to select engineered Burkholderia without an antibiotic.",
+          "value": {
+            "host": "Burkholderia"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19376905",
+            "doi": "10.1128/AEM.02733-08",
+            "quote": "Three single-copy systems devoid of antibiotic selection based on two nonantibiotic selectable markers, tellurite resistance (Tel(r))",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which hosts it works in",
+          "source_read": "abstract"
+        },
+        {
+          "id": "growth_inhibition",
+          "type": "caveat",
+          "label": "Each of the three proteins slows the growth of E. coli when made at high levels.",
+          "value": {
+            "host": "E. coli",
+            "condition": "high expression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7893473",
+            "doi": "10.1139/o94-046",
+            "quote": "when expressed at high levels either alone or together with another gene in the operon, exhibit some degree of growth inhibition of host cells",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a cost of strong expression",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "klaB",
+      "display_name": "klaB",
+      "marker": null,
+      "slug": "klaB",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:Q52328",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "telA",
+        "telA (RK2)"
+      ],
+      "collections": [],
+      "description": "One of three genes from the broad-host-range plasmid RK2 (RP4) that together make bacteria resistant to tellurite. On its own it gives no resistance: klaA and klaC are needed too. The three are used as a marker when an antibiotic is not wanted.",
+      "length": 378,
+      "protein_length_aa": 378,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Turner RJ, Weiner JH, Taylor DE",
+          "title": "In vivo complementation and site-specific mutagenesis of the tellurite resistance determinant kilAtelAB from IncP alpha plasmid RK2Ter.",
+          "journal": "Microbiology (Reading). 1994;140 ( Pt 6):1319-26",
+          "pmid": "8081496",
+          "doi": "10.1099/00221287-140-6-1319",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8081496/"
+        },
+        {
+          "authors": "Walter EG, Thomas CM, Ibbotson JP, Taylor DE",
+          "title": "Transcriptional analysis, translational analysis, and sequence of the kilA-tellurite resistance region of plasmid RK2Ter.",
+          "journal": "J Bacteriol. 1991;173(3):1111-9",
+          "pmid": "1846856",
+          "doi": "10.1128/jb.173.3.1111-1119.1991",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1846856/"
+        },
+        {
+          "authors": "Goncharoff P, Saadi S, Chang CH, Saltman LH, Figurski DH",
+          "title": "Structural, molecular, and genetic analysis of the kilA operon of broad-host-range plasmid RK2.",
+          "journal": "J Bacteriol. 1991;173(11):3463-77",
+          "pmid": "2045366",
+          "doi": "10.1128/jb.173.11.3463-3477.1991",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2045366/"
+        },
+        {
+          "authors": "Turner RJ, Weiner JH, Taylor DE",
+          "title": "Characterization of the growth inhibition phenotype of the kilAtelAB operon from IncP alpha plasmid RK2Ter.",
+          "journal": "Biochem Cell Biol. 1994;72(7-8):333-42",
+          "pmid": "7893473",
+          "doi": "10.1139/o94-046",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7893473/"
+        },
+        {
+          "authors": "Sanchez-Romero JM, Diaz-Orejas R, De Lorenzo V",
+          "title": "Resistance to tellurite as a selection marker for genetic manipulations of Pseudomonas strains.",
+          "journal": "Appl Environ Microbiol. 1998;64(10):4040-6",
+          "pmid": "9758838",
+          "doi": "10.1128/AEM.64.10.4040-4046.1998",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9758838/"
+        },
+        {
+          "authors": "Kang Y, Norris MH, Barrett AR, Wilcox BA, Hoang TT",
+          "title": "Engineering of tellurite-resistant genetic tools for single-copy chromosomal analysis of Burkholderia spp. and characterization of the Burkholderia thailandensis betBA operon.",
+          "journal": "Appl Environ Microbiol. 2009;75(12):4015-27",
+          "pmid": "19376905",
+          "doi": "10.1128/AEM.02733-08",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19376905/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank M62846.1 (tellurite resistance genes of plasmid RK2Te-r), CDS 866..2002 of telA, translated, identical over 378 aa; the same protein is UniProt Q52328. The wild-type RK2 genome (GenBank BN000925.1) encodes the same residues.",
+      "functional_claims": [
+        {
+          "id": "needs_all_three",
+          "type": "selection_marker",
+          "label": "Resistance to potassium tellurite needs all three genes: klaA, klaB and klaC.",
+          "value": {
+            "selects_for": "resistance to potassium tellurite",
+            "needs": [
+              "klaA",
+              "klaB",
+              "klaC"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8081496",
+            "doi": "10.1099/00221287-140-6-1319",
+            "quote": "all three genes within the kilAtelAB operon are required for cells to show resistance to potassium tellurite",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "whether the gene works alone",
+          "source_read": "abstract"
+        },
+        {
+          "id": "marker_pseudomonas",
+          "type": "application",
+          "label": "The three genes together, in the activated form, were used as a selection marker in transposon vectors and plasmids for Pseudomonas.",
+          "value": {
+            "host": "Pseudomonas",
+            "with_parts": [
+              "klaA",
+              "klaB",
+              "klaC"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9758838",
+            "doi": "10.1128/AEM.64.10.4040-4046.1998",
+            "quote": "has been employed as a selection marker built into a set of transposon vectors and broad-host-range plasmids tailored for genetic manipulations of Pseudomonas strains",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where the marker is used",
+          "source_read": "abstract"
+        },
+        {
+          "id": "marker_burkholderia",
+          "type": "host_range",
+          "label": "A tellurite resistance marker made it possible to select engineered Burkholderia without an antibiotic.",
+          "value": {
+            "host": "Burkholderia"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19376905",
+            "doi": "10.1128/AEM.02733-08",
+            "quote": "Three single-copy systems devoid of antibiotic selection based on two nonantibiotic selectable markers, tellurite resistance (Tel(r))",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which hosts it works in",
+          "source_read": "abstract"
+        },
+        {
+          "id": "growth_inhibition",
+          "type": "caveat",
+          "label": "Each of the three proteins slows the growth of E. coli when made at high levels.",
+          "value": {
+            "host": "E. coli",
+            "condition": "high expression"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7893473",
+            "doi": "10.1139/o94-046",
+            "quote": "when expressed at high levels either alone or together with another gene in the operon, exhibit some degree of growth inhibition of host cells",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a cost of strong expression",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "klaC",
+      "display_name": "klaC",
+      "marker": null,
+      "slug": "klaC",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:Q52327",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli",
+        "bacteria"
+      ],
+      "synonyms": [
+        "telB",
+        "telB (RK2)"
+      ],
+      "collections": [],
+      "description": "One of three genes from the broad-host-range plasmid RK2 (RP4) that together make bacteria resistant to tellurite; klaA and klaB are needed too. This form has the change S125C, which made the natural plasmid resistant. The three are used as a marker when an antibiotic is not wanted.",
+      "length": 317,
+      "protein_length_aa": 317,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "S125C",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 124,
+          "end": 125,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Turner RJ, Weiner JH, Taylor DE",
+          "title": "In vivo complementation and site-specific mutagenesis of the tellurite resistance determinant kilAtelAB from IncP alpha plasmid RK2Ter.",
+          "journal": "Microbiology (Reading). 1994;140 ( Pt 6):1319-26",
+          "pmid": "8081496",
+          "doi": "10.1099/00221287-140-6-1319",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8081496/"
+        },
+        {
+          "authors": "Walter EG, Thomas CM, Ibbotson JP, Taylor DE",
+          "title": "Transcriptional analysis, translational analysis, and sequence of the kilA-tellurite resistance region of plasmid RK2Ter.",
+          "journal": "J Bacteriol. 1991;173(3):1111-9",
+          "pmid": "1846856",
+          "doi": "10.1128/jb.173.3.1111-1119.1991",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1846856/"
+        },
+        {
+          "authors": "Goncharoff P, Saadi S, Chang CH, Saltman LH, Figurski DH",
+          "title": "Structural, molecular, and genetic analysis of the kilA operon of broad-host-range plasmid RK2.",
+          "journal": "J Bacteriol. 1991;173(11):3463-77",
+          "pmid": "2045366",
+          "doi": "10.1128/jb.173.11.3463-3477.1991",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2045366/"
+        },
+        {
+          "authors": "Turner RJ, Weiner JH, Taylor DE",
+          "title": "Characterization of the growth inhibition phenotype of the kilAtelAB operon from IncP alpha plasmid RK2Ter.",
+          "journal": "Biochem Cell Biol. 1994;72(7-8):333-42",
+          "pmid": "7893473",
+          "doi": "10.1139/o94-046",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7893473/"
+        },
+        {
+          "authors": "Sanchez-Romero JM, Diaz-Orejas R, De Lorenzo V",
+          "title": "Resistance to tellurite as a selection marker for genetic manipulations of Pseudomonas strains.",
+          "journal": "Appl Environ Microbiol. 1998;64(10):4040-6",
+          "pmid": "9758838",
+          "doi": "10.1128/AEM.64.10.4040-4046.1998",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9758838/"
+        },
+        {
+          "authors": "Kang Y, Norris MH, Barrett AR, Wilcox BA, Hoang TT",
+          "title": "Engineering of tellurite-resistant genetic tools for single-copy chromosomal analysis of Burkholderia spp. and characterization of the Burkholderia thailandensis betBA operon.",
+          "journal": "Appl Environ Microbiol. 2009;75(12):4015-27",
+          "pmid": "19376905",
+          "doi": "10.1128/AEM.02733-08",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19376905/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank M62846.1 (tellurite resistance genes of plasmid RK2Te-r), CDS 1999..2952 of telB, translated, identical over 317 aa; the same protein is UniProt Q52327.",
+      "functional_claims": [
+        {
+          "id": "needs_all_three",
+          "type": "selection_marker",
+          "label": "Resistance to potassium tellurite needs all three genes: klaA, klaB and klaC.",
+          "value": {
+            "selects_for": "resistance to potassium tellurite",
+            "needs": [
+              "klaA",
+              "klaB",
+              "klaC"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8081496",
+            "doi": "10.1099/00221287-140-6-1319",
+            "quote": "all three genes within the kilAtelAB operon are required for cells to show resistance to potassium tellurite",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "whether the gene works alone",
+          "source_read": "abstract"
+        },
+        {
+          "id": "S125C_activates",
+          "type": "sequence_variant",
+          "label": "One change in this protein, serine to cysteine, turned the plasmid RK2 into a tellurite-resistant one.",
+          "value": {
+            "change": "S125C",
+            "effect": "tellurite resistance"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1846856",
+            "doi": "10.1128/jb.173.3.1111-1119.1991",
+            "quote": "A single Ser-to-Cys missense mutation in telB was found to be responsible for mutation of RK2 to Ter.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what sets this form apart from the natural gene",
+          "source_read": "abstract"
+        },
+        {
+          "id": "natural_operon",
+          "type": "caveat",
+          "label": "The operon cloned from RK2 was also reported to give tellurite resistance, so the natural gene is not always silent.",
+          "value": {
+            "operon": "kilA operon cloned from RK2",
+            "effect": "tellurite resistance"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2045366",
+            "doi": "10.1128/jb.173.11.3463-3477.1991",
+            "quote": "The cloned kilA operon was found to express both phenotypes, even in the presence of korA and korB",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "the serine form cannot be assumed inactive",
+          "source_read": "abstract"
+        },
+        {
+          "id": "cysteines",
+          "type": "sequence_variant",
+          "label": "Changing cysteine 125 or cysteine 132 to serine or alanine lowers the resistance.",
+          "value": {
+            "changes": [
+              "C125S",
+              "C125A",
+              "C132S",
+              "C132A"
+            ],
+            "effect": "lower tellurite resistance"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8081496",
+            "doi": "10.1099/00221287-140-6-1319",
+            "quote": "Changing either Cys125 or Cys132 to a Ser or Ala residue decreased the resistance mediated by the operon.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "residues to check in a clone",
+          "source_read": "abstract"
+        },
+        {
+          "id": "marker_pseudomonas",
+          "type": "application",
+          "label": "The three genes together, in the activated form, were used as a selection marker in transposon vectors and plasmids for Pseudomonas.",
+          "value": {
+            "host": "Pseudomonas",
+            "with_parts": [
+              "klaA",
+              "klaB",
+              "klaC"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9758838",
+            "doi": "10.1128/AEM.64.10.4040-4046.1998",
+            "quote": "has been employed as a selection marker built into a set of transposon vectors and broad-host-range plasmids tailored for genetic manipulations of Pseudomonas strains",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where the marker is used",
+          "source_read": "abstract"
         }
       ]
     },
@@ -59932,6 +61306,208 @@
         "sequence_match": true,
         "uniprot_entry_version": 211
       }
+    },
+    {
+      "name": "KlLEU2",
+      "display_name": "KlLEU2",
+      "marker": null,
+      "slug": "KlLEU2",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P23390",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "s_cerevisiae",
+        "yeast"
+      ],
+      "synonyms": [
+        "K. lactis LEU2",
+        "Kluyveromyces lactis LEU2",
+        "LEU2 (K. lactis)"
+      ],
+      "collections": [],
+      "description": "Yeast selection marker from Kluyveromyces lactis: it lets leu2 mutants of baker's yeast grow without leucine. A gene disruption cassette carries it between two loxP sites, so that Cre can remove it afterwards.",
+      "length": 362,
+      "protein_length_aa": 362,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Zhang YP, Chen XJ, Li YY, Fukuhara H",
+          "title": "LEU2 gene homolog in Kluyveromyces lactis.",
+          "journal": "Yeast. 1992;8(9):801-4",
+          "pmid": "1441757",
+          "doi": "10.1002/yea.320080914",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1441757/"
+        },
+        {
+          "authors": "Gueldener U, Heinisch J, Koehler GJ, Voss D, Hegemann JH",
+          "title": "A second set of loxP marker cassettes for Cre-mediated multiple gene knockouts in budding yeast.",
+          "journal": "Nucleic Acids Res. 2002;30(6):e23",
+          "pmid": "11884642",
+          "doi": "10.1093/nar/30.6.e23",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11884642/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P23390 (LEU3_KLULA, 3-isopropylmalate dehydrogenase), the whole 362 aa. GenBank AF298792.1 (PCR template vector pJJH727) complement(240..1328) encodes the same protein.",
+      "functional_claims": [
+        {
+          "id": "complements_leu2",
+          "type": "selection_marker",
+          "label": "A K. lactis DNA fragment with this gene complements the leu2 mutation of S. cerevisiae.",
+          "value": {
+            "host": "S. cerevisiae leu2",
+            "selects_for": "growth without leucine"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1441757",
+            "doi": "10.1002/yea.320080914",
+            "quote": "A DNA fragment that can complement the leu2 mutation of Saccharomyces cerevisiae was cloned from the genomic library of Kluyveromyces lactis",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the marker selects for",
+          "source_read": "abstract"
+        },
+        {
+          "id": "loxp_cassette",
+          "type": "application",
+          "label": "A loxP-flanked cassette with K. lactis LEU2 is used for gene disruption in S. cerevisiae, and the marker can be rescued with Cre.",
+          "value": {
+            "use": "gene disruption with marker removal",
+            "recombinase": "Cre"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11884642",
+            "doi": "10.1093/nar/30.6.e23",
+            "quote": "All five loxP--marker gene--loxP gene disruption cassettes can be generated using the same pair of oligonucleotides and all can be used for gene disruption with high efficiency",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how the marker is used",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "KlTRP1",
+      "display_name": "KlTRP1",
+      "marker": null,
+      "slug": "KlTRP1",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P13997",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "s_cerevisiae",
+        "yeast"
+      ],
+      "synonyms": [
+        "K. lactis TRP1",
+        "Kluyveromyces lactis TRP1",
+        "TRP1 (K. lactis)"
+      ],
+      "collections": [],
+      "description": "Yeast selection marker from Kluyveromyces lactis: it lets trp1 mutants of baker's yeast grow without tryptophan. It does the job of the baker's yeast TRP1 gene with a different DNA sequence.",
+      "length": 210,
+      "protein_length_aa": 210,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Stark MJ, Milner JS",
+          "title": "Cloning and analysis of the Kluyveromyces lactis TRP1 gene: a chromosomal locus flanked by genes encoding inorganic pyrophosphatase and histone H3.",
+          "journal": "Yeast. 1989;5(1):35-50",
+          "pmid": "2538971",
+          "doi": "10.1002/yea.320050106",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2538971/"
+        },
+        {
+          "authors": "Medhi D, Goldman AS, Lichten M",
+          "title": "Local chromosome context is a major determinant of crossover pathway biochemistry during budding yeast meiosis.",
+          "journal": "Elife. 2016;5",
+          "pmid": "27855779",
+          "doi": "10.7554/eLife.19669",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27855779/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P13997 (TRPF_KLULA, N-(5'-phosphoribosyl)anthranilate isomerase), the whole 210 aa.",
+      "functional_claims": [
+        {
+          "id": "complements_trp1",
+          "type": "selection_marker",
+          "label": "The K. lactis TRP1 gene restores growth without tryptophan to an S. cerevisiae trp1 mutant.",
+          "value": {
+            "host": "S. cerevisiae trp1-289",
+            "selects_for": "growth without tryptophan"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2538971",
+            "doi": "10.1002/yea.320050106",
+            "quote": "has been cloned from a genomic library by complementation of the Saccharomyces cerevisiae trp1-289 mutation",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the marker selects for",
+          "source_read": "abstract"
+        }
+      ]
     },
     {
       "name": "KlURA3",
@@ -68635,6 +70211,130 @@
       "functional_claims": []
     },
     {
+      "name": "Malat1 triplex",
+      "display_name": "Malat1 triplex",
+      "marker": null,
+      "slug": "Malat1_triplex",
+      "feature_type": "regulatory",
+      "kind": "dna",
+      "source_accession": "GenBank:NR_002847.3",
+      "so_term": "SO:0001979",
+      "so_name": "RNA_stability_element",
+      "category": "viral",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "MALAT1 triplex",
+        "MALAT1 triple helix",
+        "Malat1 3' triplex",
+        "MALAT1_3 triplex"
+      ],
+      "collections": [],
+      "description": "RNA structure from the 3' end of the mouse Malat1 RNA that protects an RNA without a poly(A) tail. Placed behind a coding sequence, it lets the message be translated even when a guide RNA is cut off behind it.",
+      "length": 110,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Wilusz JE, JnBaptiste CK, Lu LY, Kuhn CD, Joshua-Tor L, Sharp PA",
+          "title": "A triple helix stabilizes the 3' ends of long noncoding RNAs that lack poly(A) tails.",
+          "journal": "Genes Dev. 2012;26(21):2392-407",
+          "pmid": "23073843",
+          "doi": "10.1101/gad.204438.112",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23073843/"
+        },
+        {
+          "authors": "Nissim L, Perli SD, Fridkin A, Perez-Pinera P, Lu TK",
+          "title": "Multiplexed and programmable regulation of gene networks with an integrated RNA and CRISPR/Cas toolkit in human cells.",
+          "journal": "Mol Cell. 2014;54(4):698-710",
+          "pmid": "24837679",
+          "doi": "10.1016/j.molcel.2014.04.022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24837679/"
+        },
+        {
+          "authors": "Campa CC, Weisbach NR, Santinha AJ, Incarnato D, Platt RJ",
+          "title": "Multiplexed genome engineering by Cas12a and CRISPR arrays encoded on single transcripts.",
+          "journal": "Nat Methods. 2019;16(9):887-893",
+          "pmid": "31406383",
+          "doi": "10.1038/s41592-019-0508-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31406383/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "NR_002847.3 (mouse Malat1 long non-coding RNA) 6582..6691, identical over 110 bp; also GenBank KJ796486.1 3939..4048, annotated there as MALAT1_3 triplex.",
+      "functional_claims": [
+        {
+          "id": "translation_without_polya",
+          "type": "mechanism",
+          "label": "Placed after a coding sequence, the triple helix allows efficient translation of a transcript that has no poly(A) tail.",
+          "value": {
+            "effect": "translation without a poly(A) tail"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "23073843",
+            "doi": "10.1101/gad.204438.112",
+            "quote": "when these structures are placed downstream from an ORF, the transcript is efficiently translated in vivo despite the lack of a poly(A) tail",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it does in a construct",
+          "source_read": "abstract"
+        },
+        {
+          "id": "with_guide_rna",
+          "type": "application",
+          "label": "In human cells this 110 bp fragment was put between a coding sequence and a guide RNA, to make up for the poly(A) tail lost when Csy4 cuts the guide RNA out.",
+          "value": {
+            "use": "protein and guide RNA from one transcript",
+            "processing": "Csy4"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "24837679",
+            "doi": "10.1016/j.molcel.2014.04.022",
+            "quote": "To complement the Csy4-mediated loss of the poly-(A) tail, we cloned a 110 bp fragment derived from the 3\u2019 end of the mouse MALAT1 locus",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "its main use in vectors",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "MalE signal peptide",
       "display_name": "MalE signal peptide",
       "marker": null,
@@ -69368,7 +71068,44 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "S28T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 31,
+          "end": 32,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "G41Q",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 44,
+          "end": 45,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "S143T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 146,
+          "end": 147,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
       "references": [
         {
           "authors": "Chu J, Haynes RD, Corbel SY, Li P, Gonz\u00e1lez-Gonz\u00e1lez E, Burg JS, Ataie NJ, Lam AJ, Cranfill PJ, Baird MA, Davidson MW, Ng HL, Garcia KC, Contag CH, Shen K, Blau HM, Lin MZ",
@@ -72802,6 +74539,168 @@
       "functional_claims": []
     },
     {
+      "name": "mKeima",
+      "display_name": "mKeima",
+      "marker": null,
+      "slug": "mKeima",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:Q1JV70",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "mKeima-Red",
+        "monomeric Keima",
+        "m-Keima"
+      ],
+      "collections": [],
+      "description": "Monomeric red fluorescent protein excited by blue light: it absorbs at 440 nm and emits at 620 nm. It can share one laser with a cyan fluorescent protein. Its signal differs in acid, so it is used to follow delivery to lysosomes.",
+      "length": 222,
+      "protein_length_aa": 222,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Kogure T, Karasawa S, Araki T, Saito K, Kinjo M, Miyawaki A",
+          "title": "A fluorescent variant of a protein from the stony coral Montipora facilitates dual-color single-laser fluorescence cross-correlation spectroscopy.",
+          "journal": "Nat Biotechnol. 2006;24(5):577-81",
+          "pmid": "16648840",
+          "doi": "10.1038/nbt1207",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16648840/"
+        },
+        {
+          "authors": "Henderson JN, Osborn MF, Koon N, Gepshtein R, Huppert D, Remington SJ",
+          "title": "Excited state proton transfer in the red fluorescent protein mKeima.",
+          "journal": "J Am Chem Soc. 2009;131(37):13212-3",
+          "pmid": "19708654",
+          "doi": "10.1021/ja904665x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19708654/"
+        },
+        {
+          "authors": "Katayama H, Kogure T, Mizushima N, Yoshimori T, Miyawaki A",
+          "title": "A sensitive and quantitative technique for detecting autophagic events based on lysosomal delivery.",
+          "journal": "Chem Biol. 2011;18(8):1042-52",
+          "pmid": "21867919",
+          "doi": "10.1016/j.chembiol.2011.05.013",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21867919/"
+        },
+        {
+          "authors": "Barbier M, Damron FH",
+          "title": "Rainbow Vectors for Broad-Range Bacterial Fluorescence Labeling.",
+          "journal": "PLoS One. 2016;11(3):e0146827",
+          "pmid": "26937640",
+          "doi": "10.1371/journal.pone.0146827",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26937640/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt Q1JV70 (Montipora sp., from GenBank AB209969), the whole 222 aa. GenBank KT878741.1 (pUCP30T-mKeima) encodes the same protein.",
+      "functional_claims": [
+        {
+          "id": "spectrum",
+          "type": "detection",
+          "label": "mKeima is excited best near 440 nm and emits near 620 nm.",
+          "value": {
+            "excitation_nm": 440,
+            "emission_nm": 620
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19708654",
+            "doi": "10.1021/ja904665x",
+            "quote": "mKeima is an unusual monomeric red fluorescent protein (lambda(em)(max) approximately 620 nm) that is maximally excited in the blue (lambda(ex)(max) approximately 440 nm)",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which light and filter to use",
+          "source_read": "abstract"
+        },
+        {
+          "id": "autophagy",
+          "type": "application",
+          "label": "Keima survives in lysosomes and gives a different signal at acidic and neutral pH, which measures autophagy and mitophagy.",
+          "value": {
+            "use": "autophagy and mitophagy reporter"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "21867919",
+            "doi": "10.1016/j.chembiol.2011.05.013",
+            "quote": "We observed the accumulation inside lysosomal compartments of Keima, a coral-derived acid-stable fluorescent protein that emits different-colored signals at acidic and neutral pHs",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "its main use",
+          "source_read": "abstract"
+        },
+        {
+          "id": "slow_in_e_coli",
+          "type": "caveat",
+          "label": "In E. coli mKeima fluorescence was detected only 3 hours after induction, later than tdTomato, DsRed-Express and E2-Crimson.",
+          "value": {
+            "host": "E. coli",
+            "time": "3 h"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26937640",
+            "doi": "10.1371/journal.pone.0146827",
+            "quote": "mKeima levels were not significantly detected until 3 H of induction",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "allow time before measuring",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "mKO2",
       "display_name": "mKO2",
       "marker": null,
@@ -73292,6 +75191,111 @@
       ]
     },
     {
+      "name": "mNeptune2",
+      "display_name": "mNeptune2",
+      "marker": null,
+      "slug": "mNeptune2",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "NCBI:AHL19968.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "mNeptune 2"
+      ],
+      "collections": [],
+      "description": "Monomeric far-red fluorescent protein, excited at 599 nm and emitting at 651 nm. It is brighter than the original mNeptune, both purified and in HeLa cells.",
+      "length": 244,
+      "protein_length_aa": 244,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Chu J, Haynes RD, Corbel SY, Li P, Gonz\u00e1lez-Gonz\u00e1lez E, Burg JS, Ataie NJ, Lam AJ, Cranfill PJ, Baird MA, Davidson MW, Ng HL, Garcia KC, Contag CH, Shen K, Blau HM, Lin MZ",
+          "title": "Non-invasive intravital imaging of cellular differentiation with a bright red-excitable fluorescent protein.",
+          "journal": "Nat Methods. 2014;11(5):572-8",
+          "pmid": "24633408",
+          "doi": "10.1038/nmeth.2888",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24633408/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI AHL19968.1 (GenBank KJ131553.1 1..732, the authors' own record), the whole 244 aa.",
+      "functional_claims": [
+        {
+          "id": "spectrum",
+          "type": "detection",
+          "label": "Excitation peaks at 599 nm and emission at 651 nm.",
+          "value": {
+            "excitation_nm": 599,
+            "emission_nm": 651
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "24633408",
+            "doi": "10.1038/nmeth.2888",
+            "quote": "Excitation peak (nm) 587 588 600 599 599 604 611 605 592 605 684 690 Emission peak (nm) 610 630 651 651 643",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which light and filter to use",
+          "source_read": "full_text"
+        },
+        {
+          "id": "brightness_cells",
+          "type": "detection",
+          "label": "In HeLa cells mNeptune2 was about 20% brighter than mNeptune.",
+          "value": {
+            "cells": "HeLa",
+            "compared_with": "mNeptune",
+            "change": "+20%"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "24633408",
+            "doi": "10.1038/nmeth.2888",
+            "quote": "We observed that mNeptune2 and mCardinal were approximately 20% and 50% brighter, respectively, than mNeptune1 in HeLa cells",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to choose it over mNeptune",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "mNeptune2.5",
       "display_name": "mNeptune2.5",
       "marker": null,
@@ -73316,7 +75320,44 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "M11T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 14,
+          "end": 15,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "S28H",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 31,
+          "end": 32,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "G41N",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 44,
+          "end": 45,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
       "references": [
         {
           "authors": "Chu J, Haynes RD, Corbel SY, Li P, Gonz\u00e1lez-Gonz\u00e1lez E, Burg JS, Ataie NJ, Lam AJ, Cranfill PJ, Baird MA, Davidson MW, Ng HL, Garcia KC, Contag CH, Shen K, Blau HM, Lin MZ",
@@ -82287,6 +84328,111 @@
       ]
     },
     {
+      "name": "OsCas12f1",
+      "display_name": "OsCas12f1",
+      "marker": null,
+      "slug": "OsCas12f1",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniParc:UPI0037EAC684",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "Oscillibacter Cas12f1",
+        "Cas12f1 (Oscillibacter sp.)"
+      ],
+      "collections": [],
+      "description": "Very small CRISPR nuclease from an Oscillibacter bacterium, less than half the size of Cas9. It edits genes in human cells. The engineered form enOsCas12f1 is more active and accepts more PAMs.",
+      "length": 433,
+      "protein_length_aa": 433,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Kong X, Zhang H, Li G, Wang Z, Kong X, Wang L, Xue M, Zhang W, Wang Y, Lin J, Zhou J, Shen X, Wei Y, Zhong N, Bai W, Yuan Y, Shi L, Zhou Y, Yang H",
+          "title": "Engineered CRISPR-OsCas12f1 and RhCas12f1 with robust activities and expanded target range for genome editing.",
+          "journal": "Nat Commun. 2023;14(1):2046",
+          "pmid": "37041195",
+          "doi": "10.1038/s41467-023-37829-7",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37041195/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI0037EAC684 (Oscillibacter sp.; PDB 9NZQ and sequence 1 of European patent application EP20230795432), the whole 433 aa.",
+      "functional_claims": [
+        {
+          "id": "pam",
+          "type": "recognition_specificity",
+          "label": "OsCas12f1 recognizes a YTTH PAM (Y = C or T, H = not G) on the 5' side of the target.",
+          "value": {
+            "pam": "YTTH",
+            "side": "5'"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37041195",
+            "doi": "10.1038/s41467-023-37829-7",
+            "quote": "OsCas12f1 and RhCas12f1 recognized PAM of 5\u2019-YTTH (Y = C or T, H = not G) and 5\u2019-NCCD (D = not C), respectively",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "decides which sites can be cut",
+          "source_read": "full_text"
+        },
+        {
+          "id": "editing",
+          "type": "caveat",
+          "label": "In HEK293T cells OsCas12f1 and three other wild-type Cas12f1 nucleases edited modestly, with 1% to 20% indels depending on the site.",
+          "value": {
+            "cells": "HEK293T",
+            "indels": "1-20%"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37041195",
+            "doi": "10.1038/s41467-023-37829-7",
+            "quote": "were modest, with indel frequencies ranging from 1% to 20% at various target loci",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what editing to expect",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "OsTIR1",
       "display_name": "OsTIR1",
       "marker": null,
@@ -89203,6 +91349,432 @@
           "supersedes": null,
           "usefulness": "high",
           "last_checked": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "name": "phi29 DNA polymerase",
+      "display_name": "phi29 DNA polymerase",
+      "marker": null,
+      "slug": "phi29_DNA_polymerase",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P03680",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "in_vitro",
+        "mammalian"
+      ],
+      "synonyms": [
+        "phi29 DNAP",
+        "phi29 pol",
+        "phi29 polymerase",
+        "bacteriophage phi29 DNA polymerase"
+      ],
+      "collections": [],
+      "description": "DNA polymerase of the Bacillus phage phi29. It copies very long stretches of DNA and opens the double strand ahead of it without a helper protein. It has been used to copy DNA in cell-free systems and tried in genome editors in human cells.",
+      "length": 575,
+      "protein_length_aa": 575,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Blanco L, Bernad A, L\u00e1zaro JM, Mart\u00edn G, Garmendia C, Salas M",
+          "title": "Highly efficient DNA synthesis by the phage phi 29 DNA polymerase. Symmetrical mode of DNA replication.",
+          "journal": "J Biol Chem. 1989;264(15):8935-40",
+          "pmid": "2498321",
+          "doi": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2498321/"
+        },
+        {
+          "authors": "Kamtekar S, Berman AJ, Wang J, L\u00e1zaro JM, de Vega M, Blanco L, Salas M, Steitz TA",
+          "title": "Insights into strand displacement and processivity from the crystal structure of the protein-primed DNA polymerase of bacteriophage phi29.",
+          "journal": "Mol Cell. 2004;16(4):609-18",
+          "pmid": "15546620",
+          "doi": "10.1016/j.molcel.2004.10.019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15546620/"
+        },
+        {
+          "authors": "van Nies P, Westerlaken I, Blanken D, Salas M, Menc\u00eda M, Danelon C",
+          "title": "Self-replication of DNA by its encoded proteins in liposome-based synthetic cells.",
+          "journal": "Nat Commun. 2018;9(1):1583",
+          "pmid": "29679002",
+          "doi": "10.1038/s41467-018-03926-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29679002/"
+        },
+        {
+          "authors": "Ferreira da Silva J, Tou CJ, King EM, Eller ML, Rufino-Ramos D, Ma L, Cromwell CR, Metovic J, Benning FMC, Chao LH, Eichler FS, Kleinstiver BP",
+          "title": "Click editing enables programmable genome writing using DNA polymerases and HUH endonucleases.",
+          "journal": "Nat Biotechnol. 2025;43(6):923-935",
+          "pmid": "39039307",
+          "doi": "10.1038/s41587-024-02324-x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39039307/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P03680 (DNA polymerase, Bacillus phage phi29), the whole 575 aa.",
+      "functional_claims": [
+        {
+          "id": "processivity",
+          "type": "mechanism",
+          "label": "On primed M13 DNA it made DNA chains longer than 70 kb.",
+          "value": {
+            "product_length": "> 70 kb",
+            "template": "primed M13 DNA"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2498321",
+            "quote": "the phi 29 DNA polymerase is able to synthesize DNA chains greater than 70 kilobase pairs",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how long a product it can make",
+          "source_read": "abstract"
+        },
+        {
+          "id": "strand_displacement",
+          "type": "mechanism",
+          "label": "It opens double-stranded DNA by itself while it copies.",
+          "value": {
+            "activity": "strand displacement"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "2498321",
+            "quote": "the polymerase itself is able to produce strand displacement coupled to the polymerization process",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "no helicase needed",
+          "source_read": "abstract"
+        },
+        {
+          "id": "cell_free_replication",
+          "type": "application",
+          "label": "Made in a cell-free expression system together with the phi29 terminal protein, it copied the linear DNA that encodes both; adding two purified phi29 DNA-binding proteins greatly improved this.",
+          "value": {
+            "system": "cell-free gene expression",
+            "template": "linear DNA with the phi29 origins",
+            "made_with": "phi29 terminal protein"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "29679002",
+            "doi": "10.1038/s41467-018-03926-1",
+            "quote": "Whereas modest (\u22642-fold) amplification of the full-length DNA substrate was measured with the synthesized p2 and p3 only, addition of purified p5 and p6 greatly improved replication efficiency up to \u223c20 times",
+            "quote_source": "primary",
+            "section": "text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a use of the gene on a construct",
+          "source_read": "full_text"
+        },
+        {
+          "id": "temperature",
+          "type": "conditions",
+          "label": "It works best at 30 \u00b0C, not 37 \u00b0C.",
+          "value": {
+            "optimum": "30 \u00b0C"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "39039307",
+            "doi": "10.1038/s41587-024-02324-x",
+            "quote": "Phi29 is optimally active at 30 \u00b0C rather than 37 \u00b0C",
+            "quote_source": "primary",
+            "section": "text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "temperature to use",
+          "source_read": "full_text",
+          "comment": "Stated in the introduction to an experiment, with references to earlier work."
+        }
+      ]
+    },
+    {
+      "name": "phi29 DNA polymerase (exo-)",
+      "display_name": "phi29 DNA polymerase (exo-)",
+      "marker": null,
+      "slug": "phi29_DNA_polymerase_exo-minus",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniParc:UPI0042C39908",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "mammalian",
+        "in_vitro"
+      ],
+      "synonyms": [
+        "phi29 DNA polymerase D169A",
+        "exonuclease-deficient phi29 DNA polymerase",
+        "phi29 exo-"
+      ],
+      "collections": [],
+      "description": "Form of phi29 DNA polymerase that hardly proofreads: one change, D169A, nearly stops it removing bases from the 3' end. It makes more copying errors and is worse at opening double-stranded DNA. It was used in click editors, which write new DNA into the genome of human cells.",
+      "length": 575,
+      "protein_length_aa": 575,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "D169A",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 168,
+          "end": 169,
+          "strand": 1,
+          "citations": [
+            3
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Esteban JA, Soengas MS, Salas M, Blanco L",
+          "title": "3'-->5' exonuclease active site of phi 29 DNA polymerase. Evidence favoring a metal ion-assisted reaction mechanism.",
+          "journal": "J Biol Chem. 1994;269(50):31946-54",
+          "pmid": "7989370",
+          "doi": "",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7989370/"
+        },
+        {
+          "authors": "Ferreira da Silva J, Tou CJ, King EM, Eller ML, Rufino-Ramos D, Ma L, Cromwell CR, Metovic J, Benning FMC, Chao LH, Eichler FS, Kleinstiver BP",
+          "title": "Click editing enables programmable genome writing using DNA polymerases and HUH endonucleases.",
+          "journal": "Nat Biotechnol. 2025;43(6):923-935",
+          "pmid": "39039307",
+          "doi": "10.1038/s41587-024-02324-x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39039307/"
+        },
+        {
+          "authors": "Soengas MS, Esteban JA, L\u00e1zaro JM, Bernad A, Blasco MA, Salas M, Blanco L",
+          "title": "Site-directed mutagenesis at the Exo III motif of phi 29 DNA polymerase; overlapping structural domains for the 3'-5' exonuclease and strand-displacement activities.",
+          "journal": "EMBO J. 1992;11(11):4227-37",
+          "pmid": "1396603",
+          "doi": "10.1002/j.1460-2075.1992.tb05517.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1396603/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniParc UPI0042C39908 (a patent sequence), the whole 575 aa, identical over 575 aa.",
+      "functional_claims": [
+        {
+          "id": "D169A_exonuclease",
+          "type": "sequence_variant",
+          "label": "D169A leaves 0.1% of the exonuclease activity.",
+          "value": {
+            "change": "D169A",
+            "exonuclease_activity": "0.1% of wild type"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1396603",
+            "doi": "10.1002/j.1460-2075.1992.tb05517.x",
+            "quote": "Change of the highly conserved Asp residue into Ala resulted in almost complete inactivation (0.1%) of the 3'-5' exonuclease.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the change does",
+          "source_read": "abstract"
+        },
+        {
+          "id": "errors",
+          "type": "caveat",
+          "label": "D169A raises the rate at which wrong bases are inserted and extended.",
+          "value": {
+            "change": "D169A",
+            "effect": "more polymerization errors"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1396603",
+            "doi": "10.1002/j.1460-2075.1992.tb05517.x",
+            "quote": "the three mutations in the Exo III motif (Y165F, Y165C and D169A) produced enzymes with an increased frequency of misinsertion and extension of DNA polymerization errors",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "when not to use it",
+          "source_read": "abstract"
+        },
+        {
+          "id": "exonuclease_loss",
+          "type": "sequence_variant",
+          "label": "Changing Asp12, Glu14, Asp66 or Asp169 alone lowers the exonuclease rate about 100,000-fold.",
+          "value": {
+            "residues": [
+              "D12",
+              "E14",
+              "D66",
+              "D169"
+            ],
+            "fold": 100000
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "7989370",
+            "quote": "The critical function of residues Asp12, Glu14, Asp66, and Asp169 is supported by a 10(5)-fold reduction in the exonuclease catalytic rate upon single mutation.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the change does",
+          "source_read": "abstract"
+        },
+        {
+          "id": "strand_displacement_affected",
+          "type": "caveat",
+          "label": "D169A strongly lowers the ability to replicate phi29 DNA, because strand displacement is defective.",
+          "value": {
+            "change": "D169A",
+            "activity": "strand displacement",
+            "effect": "lower"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1396603",
+            "doi": "10.1002/j.1460-2075.1992.tb05517.x",
+            "quote": "the three mutations in the Exo III motif strongly decreased (80- to 220-fold) the ability to replicate phi 29 DNA, this behaviour being due to a defect in the strand displacement activity",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "a side effect to expect",
+          "source_read": "abstract"
+        },
+        {
+          "id": "click_editing",
+          "type": "application",
+          "label": "In click editors in human cells, editing was generally more efficient with D169A than with the wild-type polymerase.",
+          "value": {
+            "host": "human cells",
+            "change": "D169A"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "39039307",
+            "doi": "10.1038/s41587-024-02324-x",
+            "quote": "Phi29 also permits click editing, with generally increased efficiencies in the unfused configuration and with exonuclease inactivation (D169A).",
+            "quote_source": "primary",
+            "section": "text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which form to choose for editing",
+          "source_read": "full_text"
         }
       ]
     },
@@ -107370,6 +109942,120 @@
       }
     },
     {
+      "name": "RNAP alpha NTD (E. coli)",
+      "display_name": "RNAP alpha NTD (E. coli)",
+      "marker": null,
+      "slug": "RNAP_alpha_NTD",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P0A7Z4",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "e_coli"
+      ],
+      "synonyms": [
+        "RpoA N-terminal domain",
+        "alpha-NTD",
+        "RNA polymerase alpha N-terminal domain"
+      ],
+      "collections": [],
+      "description": "First part of the alpha subunit of E. coli RNA polymerase, without its C-terminal domain. In bacterial two-hybrid assays one protein is fused behind it and its partner to a DNA-binding protein. When the two bind, the polymerase is brought to the reporter promoter.",
+      "length": 248,
+      "protein_length_aa": 248,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Guyot A, Maillard E, Ferreira-Pinto K, Plan\u00e7on-Arnould L, Nadaradjane AA, Gu\u00e9rois R, Ochsenbein F, Martin L, Ramos OHP",
+          "title": "Optimized Quantitative Bacterial Two-Hybrid (qB2H) for Protein-Protein Interaction Assessment.",
+          "journal": "Comput Struct Biotechnol J. 2026;35(1):0098",
+          "pmid": "42199375",
+          "doi": "10.34133/csbj.0098",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42199375/"
+        },
+        {
+          "authors": "Dove SL, Joung JK, Hochschild A",
+          "title": "Activation of prokaryotic transcription through arbitrary protein-protein contacts.",
+          "journal": "Nature. 1997;386(6625):627-30",
+          "pmid": "9121589",
+          "doi": "10.1038/386627a0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9121589/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P0A7Z4 (RpoA, DNA-directed RNA polymerase subunit alpha, Escherichia coli K-12), residues 1-248, identical over 248 aa.",
+      "functional_claims": [
+        {
+          "id": "two_hybrid",
+          "type": "application",
+          "label": "In a bacterial two-hybrid assay, the peptides to test were fused to residues 1-248 of the alpha subunit, which lacks the C-terminal domain.",
+          "value": {
+            "assay": "bacterial two-hybrid",
+            "fusion": "RpoA(1-248)-peptide"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "42199375",
+            "doi": "10.34133/csbj.0098",
+            "quote": "fused to the \u03b1 subunit of E. coli RNA polymerase (RpoA lacking 81 C-terminal residues: residues 1 to 248; GenBank: AAC76320.1)",
+            "quote_source": "primary",
+            "section": "text"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for and where the fusion goes",
+          "source_read": "full_text"
+        },
+        {
+          "id": "contact_activates",
+          "type": "mechanism",
+          "label": "Contact between a DNA-bound protein and a foreign domain fused to RNA polymerase can switch on transcription; a stronger contact gives more.",
+          "value": {
+            "readout": "reporter transcription"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "9121589",
+            "doi": "10.1038/386627a0",
+            "quote": "contact between a DNA-bound protein and a heterologous protein domain fused to RNA polymerase can elicit transcriptional activation; moreover, the strength of this engineered protein-protein interaction determines the amount of gene activation",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how the assay works",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
       "name": "RNR2 promoter",
       "display_name": "RNR2 promoter",
       "marker": null,
@@ -119240,6 +121926,105 @@
           "source_read": "abstract",
           "usefulness": "high",
           "usefulness_rationale": "shows the signal works on other proteins"
+        }
+      ]
+    },
+    {
+      "name": "SRDX",
+      "display_name": "SRDX",
+      "marker": null,
+      "slug": "SRDX",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "GenBank:LC057575.1",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "plants"
+      ],
+      "synonyms": [
+        "SRDX repression domain",
+        "SRDX repressor domain",
+        "modified EAR motif"
+      ],
+      "collections": [],
+      "description": "Short plant repression domain. Fused to a transcription factor, it turns it into a dominant repressor of the genes that factor controls, even when related factors are present. Some plasmids carry several copies in a row.",
+      "length": 12,
+      "protein_length_aa": 12,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Hiratsu K, Matsui K, Koyama T, Ohme-Takagi M",
+          "title": "Dominant repression of target genes by chimeric repressors that include the EAR motif, a repression domain, in Arabidopsis.",
+          "journal": "Plant J. 2003;34(5):733-9",
+          "pmid": "12787253",
+          "doi": "10.1046/j.1365-313x.2003.01759.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12787253/"
+        },
+        {
+          "authors": "Ishizaki K, Nishihama R, Ueda M, Inoue K, Ishida S, Nishimura Y, Shikanai T, Kohchi T",
+          "title": "Development of Gateway Binary Vector Series with Four Different Selection Markers for the Liverwort Marchantia polymorpha.",
+          "journal": "PLoS One. 2015;10(9):e0138876",
+          "pmid": "26406247",
+          "doi": "10.1371/journal.pone.0138876",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26406247/"
+        },
+        {
+          "authors": "Tang Y, Liu X, Fang Y, Calvanese E, Hong Y, Gu Y",
+          "title": "Nuclear lamina phase separation orchestrates stress-induced transcriptional responses in plants.",
+          "journal": "Dev Cell. 2025;60(23):3156-3166.e8",
+          "pmid": "40780209",
+          "doi": "10.1016/j.devcel.2025.07.008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40780209/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank LC057575.1 (binary vector pMpGWB422) 2906..2941, annotated there as SRDX, encodes these 12 aa.",
+      "functional_claims": [
+        {
+          "id": "dominant_repression",
+          "type": "application",
+          "label": "Four transcription factors fused to this kind of 12-residue repression domain acted as dominant repressors of their target genes in Arabidopsis.",
+          "value": {
+            "host": "Arabidopsis thaliana",
+            "fusions": [
+              "EIN3",
+              "CUC1",
+              "PAP1",
+              "AtMYB23"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "12787253",
+            "doi": "10.1046/j.1365-313x.2003.01759.x",
+            "quote": "four different transcription factors fused to the EAR motif, a repression domain of only 12 amino acids, act as dominant repressors in transgenic Arabidopsis and suppress the expression of specific target genes, even in the presence of the redundant transcription factors",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the fusion does",
+          "source_read": "abstract"
         }
       ]
     },
@@ -132099,6 +134884,102 @@
       ]
     },
     {
+      "name": "tRNA-Tyr amber suppressor (E. coli)",
+      "display_name": "tRNA-Tyr amber suppressor (E. coli)",
+      "marker": null,
+      "slug": "tRNA-Tyr_supF",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:U14594.1",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli"
+      ],
+      "synonyms": [
+        "supF",
+        "supF suppressor tRNA",
+        "E. coli tRNA-Tyr(CUA)"
+      ],
+      "collections": [],
+      "description": "Tyrosine transfer RNA of E. coli changed to read the stop codon UAG, better known as supF. In shuttle vectors such as pSP189 it is the target in which mutations are scored.",
+      "length": 85,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "anticodon",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 34,
+          "end": 37,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Parris CN, Seidman MM",
+          "title": "A signature element distinguishes sibling and independent mutations in a shuttle vector plasmid.",
+          "journal": "Gene. 1992;117(1):1-5",
+          "pmid": "1644298",
+          "doi": "10.1016/0378-1119(92)90482-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1644298/"
+        },
+        {
+          "authors": "Jewel D, Kelemen RE, Huang RL, Zhu Z, Sundaresh B, Cao X, Malley K, Huang Z, Pasha M, Anthony J, van Opijnen T, Chatterjee A",
+          "title": "Virus-assisted directed evolution of enhanced suppressor tRNAs in mammalian cells.",
+          "journal": "Nat Methods. 2023;20(1):95-103",
+          "pmid": "36550276",
+          "doi": "10.1038/s41592-022-01706-w",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36550276/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank U14594.1 (shuttle vector pSP189) 27..111, annotated there as the mature supF tRNA that reads TAG, identical over 85 bp; also LT727510.1 (pCDM8) on the minus strand.",
+      "functional_claims": [
+        {
+          "id": "mutation_target",
+          "type": "application",
+          "label": "The shuttle vector pSP189 carries supF as the marker for mutations made while the plasmid replicates in human cells.",
+          "value": {
+            "vector": "pSP189",
+            "use": "mutagenesis marker"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "1644298",
+            "doi": "10.1016/0378-1119(92)90482-5",
+            "quote": "The plasmid also carries the Escherichia coli bacterial supF gene as a marker for mutagenesis",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "its use in shuttle vectors",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
       "name": "tRNA-Tyr amber suppressor (M. jannaschii)",
       "display_name": "tRNA-Tyr amber suppressor (M. jannaschii)",
       "marker": null,
@@ -138692,6 +141573,147 @@
       "functional_claims": []
     },
     {
+      "name": "xrRNA (Murray Valley encephalitis virus)",
+      "display_name": "xrRNA (Murray Valley encephalitis virus)",
+      "marker": null,
+      "slug": "xrRNA_MVEV",
+      "feature_type": "regulatory",
+      "kind": "dna",
+      "source_accession": "GenBank:NC_000943.1",
+      "so_term": "SO:0001979",
+      "so_name": "RNA_stability_element",
+      "category": "viral",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "MVE xrRNA",
+        "MVEV xrRNA",
+        "MVE virus xrRNA element",
+        "Xrn1-resistant RNA (MVE)"
+      ],
+      "collections": [],
+      "description": "RNA structure from Murray Valley encephalitis virus that stops the exonuclease XRN1. Placed behind a reporter gene, it leaves a fragment that reports mRNA decay from the 5' end, a use described by one lab so far. Both of its xrRNA folds are needed.",
+      "length": 238,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "xrRNA1",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 5,
+          "end": 83,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "xrRNA2",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 167,
+          "end": 233,
+          "strand": 1,
+          "citations": [
+            1,
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Boehm V, Gerbracht JV, Marx MC, Gehring NH",
+          "title": "Interrogating the degradation pathways of unstable mRNAs with XRN1-resistant sequences.",
+          "journal": "Nat Commun. 2016;7:13691",
+          "pmid": "27917860",
+          "doi": "10.1038/ncomms13691",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27917860/"
+        },
+        {
+          "authors": "Chapman EG, Costantino DA, Rabe JL, Moon SL, Wilusz J, Nix JC, Kieft JS",
+          "title": "The structural basis of pathogenic subgenomic flavivirus RNA (sfRNA) production.",
+          "journal": "Science. 2014;344(6181):307-10",
+          "pmid": "24744377",
+          "doi": "10.1126/science.1250897",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24744377/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "NC_000943.1 (Murray Valley encephalitis virus, complete genome) 10488..10725, identical over 238 bp: the element as Boehm et al. 2016 give it.",
+      "functional_claims": [
+        {
+          "id": "needs_both",
+          "type": "caveat",
+          "label": "A reporter mRNA with only one of the two xrRNAs gave no detectable XRN1-resistant fragment; both together are needed.",
+          "value": {
+            "xrRNA1_alone": "no fragment detected",
+            "xrRNA2_alone": "no fragment detected"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "27917860",
+            "doi": "10.1038/ncomms13691",
+            "quote": "no xrFrags were detected from reporter mRNAs with single xrRNA sequences (xrRNA1 or xrRNA2), establishing that two xrRNA structures (constituting one complete xrRNA element) are required for efficient XRN1 resistance",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "do not shorten it to one copy",
+          "source_read": "full_text"
+        },
+        {
+          "id": "decay_reporter",
+          "type": "application",
+          "label": "In reporter mRNAs in HeLa cells, the fragments it protects accumulate and serve as a readout of 5'-3' mRNA decay.",
+          "value": {
+            "readout": "XRN1-resistant decay fragment"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "27917860",
+            "doi": "10.1038/ncomms13691",
+            "quote": "The resulting XRN1-resistant decay fragments (henceforth called xrFrag) accumulate and can be used as a readout for mRNA degradation pathways involving 5\u2032\u20133\u2032 decay",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it is used for",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "XTEN linker (16 aa)",
       "display_name": "XTEN linker (16 aa)",
       "marker": null,
@@ -140421,7 +143443,7 @@
     {
       "id": "promoter",
       "label": "Promoters",
-      "n_parts": 261
+      "n_parts": 263
     },
     {
       "id": "operator",
@@ -140436,12 +143458,12 @@
     {
       "id": "cds",
       "label": "Coding sequences",
-      "n_parts": 405
+      "n_parts": 416
     },
     {
       "id": "protein_tag_domain",
       "label": "Protein tags and domains",
-      "n_parts": 172
+      "n_parts": 176
     },
     {
       "id": "terminator",
@@ -140466,7 +143488,7 @@
     {
       "id": "viral",
       "label": "Viral vector elements",
-      "n_parts": 39
+      "n_parts": 41
     },
     {
       "id": "mobile_end",
@@ -140481,7 +143503,7 @@
     {
       "id": "rna",
       "label": "RNA elements",
-      "n_parts": 52
+      "n_parts": 53
     },
     {
       "id": "intron",
@@ -140494,31 +143516,31 @@
       "id": "bacteria",
       "label": "Bacteria",
       "broader": null,
-      "n_parts": 245
+      "n_parts": 248
     },
     {
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 327
+      "n_parts": 332
     },
     {
       "id": "yeast",
       "label": "Yeast",
       "broader": null,
-      "n_parts": 39
+      "n_parts": 42
     },
     {
       "id": "s_cerevisiae",
       "label": "S. cerevisiae",
       "broader": "yeast",
-      "n_parts": 78
+      "n_parts": 81
     },
     {
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 308
+      "n_parts": 315
     },
     {
       "id": "insect",
@@ -140536,19 +143558,19 @@
       "id": "plants",
       "label": "Plants",
       "broader": null,
-      "n_parts": 99
+      "n_parts": 101
     },
     {
       "id": "in_vitro",
       "label": "In vitro",
       "broader": null,
-      "n_parts": 32
+      "n_parts": 34
     },
     {
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 269
+      "n_parts": 272
     }
   ],
   "retired": [
