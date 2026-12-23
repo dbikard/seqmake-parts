@@ -1832,3 +1832,16 @@ def test_a_fluorescent_protein_with_tags_inside_is_not_split(page, flip):
         s = str(Seq(s).reverse_complement())
     f = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece"]
     assert not any("BiFC" in x["text"] for x in f) and sum("same reading frame" in x["text"] for x in f) <= 1, f
+
+
+@engine
+def test_a_baculovirus_transfer_vector(page):
+    s = _part("pUC_ori") + _filler(200, 2001) + _part("baculovirus_lef2_ORF603_recombination_region") + _part("polyhedrin_promoter") + _filler(300, 2002) + _part("baculovirus_ORF1629_recombination_region")[100:] + _filler(200, 2003)
+    assert any("baculovirus transfer" in k for k in _annotate(page, s)["insights"]["profile"]["kind"])
+
+
+@engine
+def test_an_operator_with_another_promoter_is_not_a_changed_core(page):
+    c = _part("Pxyl_tet_core")
+    r = _annotate(page, _part("pUC_ori") + _filler(200, 2011) + c[:4] + ("A" if c[4] != "A" else "T") + c[5:] + _filler(300, 2012))
+    assert not any("core" in f["title"] for f in r["insights"]["findings"])
