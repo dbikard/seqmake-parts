@@ -350,6 +350,12 @@ def switches(rec, cards: dict) -> list[dict]:
             name = _names(cards.get(slug_of(big), {}), slug_of(big)) if slug_of(big) else _label(big)
             if slug_of(big) and _changed_much(big):
                 name = f"a relative of {name}"
+            # the other genes turned with it
+            more = []
+            for g in inside:
+                nm = _called(g, cards) if slug_of(g) else _label(g)
+                if g is not big and _size(g) >= 300 and g.location.strand == big.location.strand and _overlap(g, big) < 0.5 * min(_size(g), _size(big)) and nm not in (name, *more):
+                    more.append(nm)
             # which way does the promoter in front of the switch point?
             before = [f for f in parts if f.type == "promoter" and slug_of(f) and _size(f) > 60
                       and 0 <= fr.gap(fr.ends(f)[1], ends[0][0]) <= 1500 and f.location.strand != -1]
@@ -365,7 +371,8 @@ def switches(rec, cards: dict) -> list[dict]:
                         "title": f"{enzyme} switches {name} {'on' if off else 'off'}",
                         "text": f"{name[0].upper() + name[1:] if name.startswith('a relative') else name} lies {'against' if off else 'along'} the direction of its promoter, between two unlike pairs of "
                                 f"{'lox' if enzyme == 'Cre' else 'FRT'} sites that face each other. {enzyme} turns it round and locks it there "
-                                f"(a {'DIO, or FLEX, ' if enzyme == 'Cre' else ''}switch)."})
+                                f"(a {'DIO, or FLEX, ' if enzyme == 'Cre' else ''}switch)."
+                                + (f" {_join(more[:3])} {'turns' if len(more) == 1 else 'turn'} with it." if more else "")})
     if len({slug_of(f)[:3] for v in pairs for f in v}) > 1 or {"lox", "FRT"} <= {k[:3] for k in sites} and out:
         both = [v for v in pairs]
         if not out or not both:

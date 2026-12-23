@@ -25,10 +25,10 @@ from genes import (
     whole_genes, without_introns)
 from stretches import short_gaps, unexplained
 from findings import (
-    broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, silent_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
+    broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, without_its_introns, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, clean_ends, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -119,6 +119,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     longer_promoter(rec, cards, seqs or {})
     told_inside(rec, cards, seqs or {})
     other_cloning_site(rec, cards, seqs or {})
+    clean_ends(rec, cards, seqs or {})
     drop_scraps(rec, cards)
     other_origins(rec, cards)
     one_row_of_uas(rec)
@@ -135,7 +136,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
-        + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards) + silent_markers(rec, own, cards) \
+        + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})
     # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short
@@ -159,7 +160,11 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         f.qualifiers["label"] = [new]
     check, unmatched = map_check(rec, own, cards)
     for g in left:
-        if g.get("opens") and not g.get("marker"):
+        at = g.get("opens") or 0        # an ATG inside a promoter or an origin starts nothing
+        # the second half of a protein turned round (circularly permuted) stands before the first
+        turned = any("circularly permuted" in f["title"] and f["start"] - 1500 <= g["end"] <= f["end"] for f in finds)
+        if at and not turned and not g.get("marker") and not any(bounds(x, len(rec.seq))[0] <= at <= bounds(x, len(rec.seq))[1] for x in top_parts(rec)
+                                                  if cards.get(slug_of(x), {}).get("feature_type") in ("promoter", "rep_origin")):
             finds.append({"kind": "open_before", "tone": "check", "minor": True, "slug": "", "start": g["start"], "end": g["end"], "score": 36,
                           "title": f"The reading frame is open before {g['into']}",
                           "text": f"{g['into']} has its own start codon, but its reading frame is already open from a start codon at {g['opens']:,}. "
