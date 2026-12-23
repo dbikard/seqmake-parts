@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "slug": "CaMV_35S_minimal_promoter",
+  "locus": "CaMV_35S_minimal_promoter",
+  "id": "CaMV_35S_minimal_promoter",
+  "description": "Core of the cauliflower mosaic virus 35S promoter, for plants. Transcription starts correctly from it but stays weak, because the upstream region that gives most of the strength is missing. Put operators or enhancers in front of it to control expression.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GCAAGACCCTTCCTCTATATAAGGAAGTTCATTTCATTTGGAGAGGACACGCTGAA",
+  "references": [
+    {
+      "authors": "Odell JT, Nagy F, Chua NH",
+      "title": "Identification of DNA sequences required for activity of the cauliflower mosaic virus 35S promoter.",
+      "journal": "Nature. 1985;313(6005):810-2",
+      "pubmed_id": "3974711",
+      "comment": "doi:10.1038/313810a0"
+    },
+    {
+      "authors": "Fang RX, Nagy F, Sivasubramaniam S, Chua NH",
+      "title": "Multiple cis regulatory elements for maximal expression of the cauliflower mosaic virus 35S promoter in transgenic plants.",
+      "journal": "Plant Cell. 1989;1(1):141-50",
+      "pubmed_id": "2535461",
+      "comment": "doi:10.1105/tpc.1.1.141"
+    },
+    {
+      "authors": "Zuo J, Niu QW, Chua NH",
+      "title": "Technical advance: An estrogen receptor-based transactivator XVE mediates highly inducible gene expression in transgenic plants.",
+      "journal": "Plant J. 2000;24(2):265-73",
+      "pubmed_id": "11069700",
+      "comment": "doi:10.1046/j.1365-313x.2000.00868.x"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 56,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "CaMV 35S minimal promoter"
+        ],
+        "synonym": [
+          "minimal 35S promoter",
+          "35S minimal promoter",
+          "-46 35S promoter",
+          "mini 35S promoter",
+          "CaMV 35S core promoter"
+        ],
+        "sub_region_of": [
+          "CaMV 35S promoter"
+        ],
+        "note": [
+          "The stretch that vectors with a minimal 35S promoter share. It covers bases -46 to +10 of the 35S promoter if the A of GGACACG is taken as +1. In most of the vectors the four viral bases before it (CTTC) are also kept."
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:V00141",
+          "GenBank:AF309825"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 15,
+      "end": 22,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "TATA box (35S)"
+        ],
+        "parent": [
+          "CaMV 35S minimal promoter"
+        ],
+        "regulatory_class": [
+          "TATA_box"
+        ],
+        "db_xref": [
+          "SO:0000174"
+        ],
+        "note": [
+          "TATATAA, located by its sequence."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "plants"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank V00141 (cauliflower mosaic virus genome) 7389..7444, identical over 56 bp. Same bases in the vectors AF309825 (pER8) 4127..4182, AF294982 (pINDEX3) 3188..3243 and JX185750 (pPOP6IRPDS) 5032..5087."
+  },
+  "functional_claims": [
+    {
+      "id": "accurate_start",
+      "type": "function",
+      "label": "In tobacco, 35S sequences up to -46 are enough for transcription to start at the right place; the region from -46 to -105 greatly raises the level.",
+      "value": {
+        "sufficient_from": -46,
+        "host": "tobacco"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3974711",
+        "doi": "10.1038/313810a0",
+        "quote": "Sequences extending to -46 were sufficient for accurate transcription initiation whereas the region between -46 and -105 increased greatly the level of transcription.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "why it works as a minimal promoter",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "low_background",
+      "type": "leakiness",
+      "label": "Behind eight LexA operators in transgenic plants, it gave no transcript detectable by Northern blot without the inducer.",
+      "value": {
+        "inducer": "estradiol",
+        "activator": "XVE",
+        "assay": "Northern blot"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11069700",
+        "doi": "10.1046/j.1365-313x.2000.00868.x",
+        "quote": "whereas the uninduced controls have no detectable GFP transcripts, as monitored by Northern blot analysis",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "background of the uninduced target",
+      "last_checked": "2026-12-23"
+    }
+  ]
+}

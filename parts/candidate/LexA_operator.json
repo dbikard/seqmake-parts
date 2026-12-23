@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "slug": "LexA_operator",
+  "locus": "LexA_operator",
+  "id": "LexA_operator",
+  "description": "Binding site for the bacterial repressor LexA. Copies in front of a minimal promoter make a target that answers to LexA fusion proteins, as in yeast two-hybrid reporters and estradiol-switched plant vectors. Each copy holds two overlapping LexA sites.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CTGTACATATAACCACTGGTTTTATATACAG",
+  "references": [
+    {
+      "authors": "Ebina Y, Takahara Y, Kishi F, Nakazawa A, Brent R",
+      "title": "LexA protein is a repressor of the colicin E1 gene.",
+      "journal": "J Biol Chem. 1983;258(21):13258-61",
+      "pubmed_id": "6355108"
+    },
+    {
+      "authors": "Zuo J, Niu QW, Chua NH",
+      "title": "Technical advance: An estrogen receptor-based transactivator XVE mediates highly inducible gene expression in transgenic plants.",
+      "journal": "Plant J. 2000;24(2):265-73",
+      "pubmed_id": "11069700",
+      "comment": "doi:10.1046/j.1365-313x.2000.00868.x"
+    },
+    {
+      "authors": "Estojak J, Brent R, Golemis EA",
+      "title": "Correlation of two-hybrid affinity data with in vitro measurements.",
+      "journal": "Mol Cell Biol. 1995;15(10):5820-9",
+      "pubmed_id": "7565735",
+      "comment": "doi:10.1128/MCB.15.10.5820"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_bind",
+      "start": 0,
+      "end": 31,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "LexA operator"
+        ],
+        "synonym": [
+          "lexA operator",
+          "lexAop",
+          "LexA binding site",
+          "LexO",
+          "OLexA",
+          "ColE1 LexA operator"
+        ],
+        "bound_moiety": [
+          "LexA"
+        ],
+        "regulated_by": [
+          "LexA"
+        ],
+        "note": [
+          "The operator of the colicin E1 gene, with the limits given in the ColE1 plasmid record: two overlapping SOS boxes, bases 1-16 and 16-31. LexA protected about 40 bp around it from DNase I (Ebina et al. 1983). Counts in papers can mean boxes, not this double site: the eight LexA operators of the estradiol-inducible XVE vector pER8 are four copies of it."
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "db_xref": [
+          "SO:0000057",
+          "GenBank:J01566"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli",
+    "yeast",
+    "plants"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank J01566 (plasmid ColE1) 5063..5093 reverse strand, identical over 31 bp, where it is annotated as the LexA binding site. Same bases, four times, in AF309825 (plant expression vector pER8) at 3896..3926, 3932..3962, 3974..4004 and 4010..4040, and in the yeast two-hybrid vector MT321299 (Y2H-GFP_URA3) at 8938..9082 reverse strand."
+  },
+  "functional_claims": [
+    {
+      "id": "cooperative",
+      "type": "mechanism",
+      "label": "LexA binds the two overlapping SOS boxes of the colicin E1 operator cooperatively and with high affinity.",
+      "value": {
+        "regulator": "LexA",
+        "sites": 2,
+        "binding": "cooperative"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6355108",
+        "quote": "The sequence of the binding site was composed of two overlapped \"SOS boxes\" to which the LexA protein bound in a cooperative manner.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "one copy is a double site",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "xve_target",
+      "type": "regulation",
+      "label": "In plants, eight LexA operators in front of a minimal 35S promoter make a target that the XVE activator switches on with estradiol.",
+      "value": {
+        "activator": "XVE",
+        "inducer": "estradiol",
+        "operators": 8,
+        "host": "Arabidopsis and tobacco"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11069700",
+        "doi": "10.1046/j.1365-313x.2000.00868.x",
+        "quote": "estradiol-activated XVE can stimulate expression of a GFP reporter gene controlled by the target promoter, which consists of eight copies of the LexA operator fused upstream of the -46 35S minimal promoter",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "how the operator is used in plant vectors",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "two_hybrid",
+      "type": "application",
+      "label": "LEU2 and lacZ reporters with lexA operators read out protein interactions in the yeast two-hybrid system.",
+      "value": {
+        "reporters": [
+          "LEU2",
+          "lacZ"
+        ],
+        "host": "yeast"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "7565735",
+        "doi": "10.1128/MCB.15.10.5820",
+        "quote": "we used a set of lexAop-LEU2 and lexAop-lacZ reporters to calibrate the interaction trap",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "medium",
+      "usefulness_rationale": "use in yeast",
+      "last_checked": "2026-12-23"
+    }
+  ]
+}
