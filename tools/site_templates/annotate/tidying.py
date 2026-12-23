@@ -6,7 +6,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    PART_IRI, _overlap, _set_span, _size, _translate, bounds, is_piece_of_part, rename, slug_of, top_parts)
+    PART_IRI, _covered_by, _overlap, _set_span, _size, _translate, bounds, is_piece_of_part, rename, slug_of, top_parts)
 from naming import _free_children, known_form
 
 
@@ -371,3 +371,29 @@ def lost_sites(rec, cards: dict, seqs: dict) -> None:
         if sum(x != y for x, y in zip(q[i:i + k], got[i:i + k])) > k / 2:
             gone.append(g)
     rec.features = [g for g in rec.features if not any(g is x for x in gone)]
+
+
+def without_its_introns(rec, cards: dict, seqs: dict) -> None:
+    """The GFP gene of worm vectors, in a copy that has lost the introns: it is a GFP, not one with introns."""
+    q = (seqs.get("GFP") or ("", ""))[1].rstrip("*")
+    for f in list(top_parts(rec)):
+        raw = str(f.qualifiers["label"][0])
+        lost = [int(b) - int(a) + 1 for a, b in re.findall(r"Δ(\d+)-(\d+)", raw)]
+        span = piece_range(raw)             # a piece of one exon says nothing of introns either
+        one = bool(span) and not any(span[0] <= y and x <= span[1] for x, y in ((172, 222), (377, 427), (592, 642)))
+        if slug_of(f) != "GFP_Fire_introns" or not q or not one and not any(40 <= x <= 60 for x in lost) or "GFP" not in cards or f.location.strand not in (1, -1) or len(f.location.parts) > 1:
+            continue
+        dna = f.extract(rec.seq)
+        hits = {k: _covered_by(q, _translate(rec, str(dna[k:]))) for k in range(3)}
+        k = max(hits, key=lambda k: len(hits[k]))
+        if len(hits[k]) < 30:
+            continue
+        r0, r1 = min(hits[k]), max(hits[k])
+        x, y = k + 3 * hits[k][r0], k + 3 * hits[k][r1] + 3
+        if y - x != 3 * (r1 - r0 + 1):
+            continue
+        size, lo = _size(f), int(f.location.start)
+        rec.features = [g for g in rec.features if g is f or raw not in map(str, g.qualifiers.get("parent", []))]
+        _set_span(f, lo + (x if f.location.strand == 1 else size - y), lo + (y if f.location.strand == 1 else size - x), len(rec.seq))
+        f.qualifiers["db_xref"] = [PART_IRI + "GFP"]
+        rename(rec, f, f"{cards['GFP'].get('name', 'GFP')} ({3 * r0 + 1}-{3 * r1 + 3})")

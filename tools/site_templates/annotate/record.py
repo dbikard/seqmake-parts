@@ -150,7 +150,12 @@ def own_label(f) -> str:
         keys = ("label", "standard_name", "note", "gene", "product")
     for k in keys:
         if f.qualifiers.get(k):
-            return " ".join(str(f.qualifiers[k][0]).split())[:80]
+            told = " ".join(str(f.qualifiers[k][0]).split())[:80]
+            kind = str((f.qualifiers.get("regulatory_class") or ["other"])[0]).replace("_", " ")
+            # "EF1a" is the promoter of one and the terminator of another
+            return f"{told} {kind}" if k in ("gene", "product") and f.type == "regulatory" and kind != "other" and kind not in told.lower() else told
+    if f.qualifiers.get("bound_moiety"):
+        return " ".join(str(f.qualifiers["bound_moiety"][0]).split())[:80]
     if f.type == "regulatory" and (kind := str((f.qualifiers.get("regulatory_class") or ["other"])[0])) != "other":
         return kind.replace("_", " ")
     return f.type

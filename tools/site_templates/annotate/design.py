@@ -504,6 +504,8 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append("It carries both arms of a baculovirus transfer vector: in insect cells, what lies between them can go into the viral genome.")
     if by(r"^AAVS1_left") and by(r"^AAVS1_right"):
         out.append("A donor for the human AAVS1 site: it carries both homology arms.")
+    if by(r"^amyE_front") and by(r"^amyE_back"):
+        out.append("It carries both homology arms of amyE: in Bacillus subtilis, what lies between them can go into the chromosome at that gene.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
         out.append("An integrating vector for mycobacteria: it carries the attachment site and the integrase of phage L5.")
     if editor := _editor(rec, whole):

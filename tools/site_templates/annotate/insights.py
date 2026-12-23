@@ -25,10 +25,10 @@ from genes import (
     whole_genes, without_introns)
 from stretches import short_gaps, unexplained
 from findings import (
-    broken_markers, differences, hairpin, held_in_the_er, other_replicon, said_ts, another_code, pieces, repeats, unfused_tags,
+    broken_markers, differences, hairpin, held_in_the_er, other_replicon, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -64,6 +64,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     whole = whole_genes(rec, cards, seqs or {})
     split += spliced_genes(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
+    without_its_introns(rec, cards, seqs or {})
     turned = permuted(rec, cards, seqs or {})
     whole = [x for x in whole if x["kind"] != "split" or x["slug"] not in {t["slug"] for t in turned}] + turned[:1]
     natural_histidines(rec, cards)
@@ -118,7 +119,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
         + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
-    finds += said_ts(rec, own, cards, finds)
+    finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})
     # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short
     if any(another_code(rec, f) for f in own):
         finds = [f for f in finds if f["kind"] not in ("unfused", "broken", "open_before", "spliced", "split")

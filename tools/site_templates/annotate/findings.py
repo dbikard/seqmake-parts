@@ -206,6 +206,36 @@ def another_code(rec, f) -> bool:
     return inside.count("TGA") >= 2 and not {"TAA", "TAG"} & set(inside)
 
 
+# what a file's name promises of a gene, and the residues that make it so
+_PROMISED = ((r"\bcI ?857\b", r"cI$|cI_ind1$", "The changed residue that makes the repressor sensitive to heat (A67T) is not in this copy, so warming the cells is not expected to switch it off."),
+             (r"nickase|\bnCas9|\bcas9n\b|\bD10A\b|\bH840A\b", r"cas9$", "Both active sites are those of the normal enzyme here (D10 and H840), so it is expected to cut both strands."),
+             (r"\bdCas9|\bdead Cas9", r"cas9$", "Both active sites are those of the normal enzyme here (D10 and H840), so it is expected to cut."))
+
+
+def broken_promises(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
+    """The file names a variant, and the copy is the normal form."""
+    out, n = [], len(rec.seq)
+    for f in own:
+        if f.location is None or f.type not in ("CDS", "gene", "misc_feature"):
+            continue
+        for said, slugs, text in _PROMISED:
+            if not re.search(said, own_label(f), re.I):
+                continue
+            for g in top_parts(rec):
+                q = (seqs.get(slug_of(g)) or ("", ""))[1].rstrip("*")
+                if not re.match(slugs, slug_of(g)) or not q or is_piece_of_part(g, cards) or _overlap(f, g) < 0.8 * _size(g):
+                    continue
+                got = str(g.extract(rec.seq)[:_size(g) // 3 * 3].translate()).rstrip("*")
+                spots = (67,) if "A67T" in text else (10, 840)
+                if len(got) != len(q) or any(got[i - 1] != q[i - 1] for i in spots):
+                    continue
+                s, e = bounds(g, n)
+                if not any(x["slug"] == slug_of(g) for x in out):
+                    out.append({"kind": "design", "tone": "check", "minor": False, "slug": slug_of(g), "start": s, "end": e, "score": 85,
+                                "title": f"Your file calls this {own_label(f)}, but it is the normal form", "text": text})
+    return out
+
+
 def said_ts(rec, own: list, cards: dict, told: list) -> list[dict]:
     """The file calls the replicon temperature-sensitive, and the catalog's part says nothing of it."""
     n = len(rec.seq)

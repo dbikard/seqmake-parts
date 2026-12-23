@@ -2142,3 +2142,44 @@ def test_a_few_bases_gone_at_the_other_end_are_told_too(page):
     whole = _part("maize_Ubi-1_promoter")       # one filler base in front happens to fit
     r = _annotate(page, _filler(400, 2551) + whole[5:-21] + _filler(400, 2552))
     assert any("without its first 4 bases and its last 21 bases" in f["title"] for f in r["insights"]["findings"])
+
+
+def _file(whole, *features):
+    """A GenBank file with a sequence and the features of its owner: (type, start, end, strand, qualifiers)."""
+    import io
+    from Bio import SeqIO
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    rec = SeqRecord(Seq(whole), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [SeqFeature(SimpleLocation(a, b, st), type=kind, qualifiers=q) for kind, a, b, st, q in features]
+    out = io.StringIO()
+    SeqIO.write(rec, out, "genbank")
+    return out.getvalue()
+
+
+@engine
+def test_a_variant_that_the_file_names_and_the_copy_is_not(page):
+    title = lambda r: [f["title"] for f in r["insights"]["findings"] if "normal form" in f["title"]]
+    for slug, name in (("cI", "cI857"), ("cas9", "Cas9 nickase")):
+        gene, before = _coded(_changed(slug)) + "TAA", _filler(400, 2561)
+        r = _annotate(page, _file(before + gene + _filler(400, 2562), ("CDS", 400, 400 + len(gene), 1, {"gene": [name]})))
+        assert title(r), slug
+    gene = _coded(_changed("cI857")) + "TAA"
+    assert not title(_annotate(page, _file(before + gene + _filler(400, 2563), ("CDS", 400, 400 + len(gene), 1, {"gene": ["cI857"]}))))
+
+
+@engine
+def test_the_worm_gfp_without_its_introns_is_a_gfp(page):
+    whole = _part("GFP_Fire_introns")
+    exons = whole[222:376] + whole[427:591]
+    r = _annotate(page, _filler(400, 2571) + exons + _filler(400, 2572))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert any(x.startswith("GFP (") for x in labels) and not any("introns" in x for x in labels), labels
+
+
+def test_a_feature_named_by_its_gene_says_what_it_is():
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from record import own_label
+    f = SeqFeature(SimpleLocation(0, 9, 1), type="regulatory", qualifiers={"gene": ["EF1a"], "regulatory_class": ["terminator"]})
+    assert own_label(f) == "EF1a terminator"
