@@ -38,6 +38,57 @@ def gaps(rec, own=(), least: int = MIN_GAP_BP) -> list[tuple[int, int]]:
     return [(a, b) for a, b in runs if b - a >= least]
 
 
+_WORDS: dict[int, dict] = {}         # the 7-residue words of the catalog's proteins, made once per catalog
+
+
+def missed_proteins(rec, cards: dict, seqs: dict) -> None:
+    """A protein of the catalog that the engine passed over because several of its changes stand
+    close together (AsLOV2 with another end): four fifths of it in unchanged runs, without a
+    gap or a stop codon, where no other protein of the catalog is drawn."""
+    from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
+    n = len(rec.seq)
+    words = _WORDS.get(id(seqs))
+    if words is None:
+        words = {}
+        for slug, (_, prot) in seqs.items():
+            q = prot.rstrip("*")
+            if len(q) >= 40 and cards.get(slug, {}).get("coding"):
+                for i in range(len(q) - 6):
+                    words.setdefault(q[i:i + 7], []).append((slug, i))
+        _WORDS.clear()
+        _WORDS[id(seqs)] = words
+    circular = rec.annotations.get("topology") == "circular"
+    ring = rec.seq + rec.seq[:min(n, 6000)] if circular else rec.seq
+    found = []
+    for strand, text in ((1, ring), (-1, ring.reverse_complement())):
+        for frame in range(3):
+            read = str(text[frame:len(text) - (len(text) - frame) % 3].translate())
+            runs: dict[tuple, set] = {}
+            for j in range(len(read) - 6):
+                for slug, i in words.get(read[j:j + 7], ()):
+                    runs.setdefault((slug, j - i), set()).update(range(i, i + 7))
+            for (slug, at), hit in runs.items():
+                q = seqs[slug][1].rstrip("*")
+                got = read[at:at + len(q)] if at >= 0 else ""
+                if len(hit) < 0.8 * len(q) or len(got) < len(q) or "*" in got:
+                    continue
+                a = frame + 3 * at
+                lo = a if strand == 1 else len(text) - a - 3 * len(q)
+                if lo < n:
+                    found.append((len(hit) / len(q), len(q), slug, lo, strand, got))
+    for _, size, slug, lo, strand, got in sorted(found, key=lambda x: (-x[0] * x[1], x[2])):
+        hi, q, c = lo + 3 * size, seqs[slug][1].rstrip("*"), cards[slug]
+        spot = SimpleLocation(lo, hi, strand) if hi <= n else CompoundLocation([SimpleLocation(lo, n, strand), SimpleLocation(0, hi - n, strand)][::strand])
+        g = SeqFeature(spot, type="protein_domain")
+        if any(slug_of(f) and _overlap(f, g) >= 0.3 * min(_size(f), _size(g)) and _size(f) >= 60
+               and (cards.get(slug_of(f), {}).get("coding") or f.type == "CDS") for f in rec.features):
+            continue
+        diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y and i > 1]
+        label = c.get("name", slug) + ("" if not diff else f" [{', '.join(diff)}]" if len(diff) <= 5 else f" [{len(diff)} mutations]")
+        g.qualifiers = {"label": [label], "db_xref": [PART_IRI + slug]}
+        rec.features.append(g)
+
+
 def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
     """A gene the engine drew as a piece although all of it is here: another form of the
     protein, or a frame broken by one base more or less. The feature is stretched to the

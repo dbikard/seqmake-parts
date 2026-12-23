@@ -2036,3 +2036,14 @@ def test_a_recoded_relative_of_a_protein_is_one_gene_and_not_a_piece(page):
     other = "".join("K" if i % 11 == 5 and x not in "MKGPC" and i < 215 else x for i, x in enumerate(prot))
     r = _annotate(page, _part("pUC_ori") + _filler(400, 2451) + _coded(other) + _filler(400, 2452))
     assert not any(f["kind"] == "piece" and "GFP" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_protein_whose_changes_stand_together_near_its_end_is_named(page, flip):
+    lov = _part("AsLOV2")
+    other = lov[:124] + "A" + lov[125:128] + "A" + lov[129:134] + "E" + lov[135:140] + "M" + lov[141:]
+    from Bio.Seq import Seq
+    s = _part("pUC_ori") + _filler(400, 2461) + _coded(_part("mCherry"))[:-3] + _coded("GSGSGS")[-21:-3] + _coded(other) + _filler(400, 2462)
+    r = _annotate(page, str(Seq(s).reverse_complement()) if flip else s)
+    assert "AsLOV2" in {x["slug"] for x in r["parts"]}, r["parts"]

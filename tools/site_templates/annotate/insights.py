@@ -21,7 +21,7 @@ from naming import (
     full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
-    complete_domains, cut_tails, exon_chains, only_ends, permuted, spliced_genes, trim_pieces, true_starts,
+    complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, spliced_genes, trim_pieces, true_starts,
     whole_genes, without_introns)
 from stretches import short_gaps, unexplained
 from findings import (
@@ -55,6 +55,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         return any(len(str(text[i:i + (len(text) - i) // 3 * 3].translate()).partition("*")[0]) >= 60 for i in at) \
             or any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes)
     rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or opens(f)]
+    missed_proteins(rec, cards, seqs or {})
     proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
     drop_outmatched(rec, cards)
