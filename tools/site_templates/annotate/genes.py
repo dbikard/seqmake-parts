@@ -882,11 +882,15 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
                                     "text": f"The reading frame is open, but residues {d1}\u2013{d2} of the catalog's part are not here."
                                             + (f" It also carries {_join(diff)}." if 0 < len(diff) <= 6 else " The rest is the same." if not diff else "")})
                     continue
+        if near and any(f", {gap:,} bp apart" in o["title"] and any(abs(o[k] - z) < 100 for k in ("start", "end") for z in (s, e, lo + 1, hi)) for o in out):
+            continue                    # another form of the gene, told already
+        # as many residues between them as the part has there, and other ones
+        other = near and gap > 0 and gap % 3 == 0 and gap // 3 == y[2] // 3 - x[3] // 3 and _open_between(rec, f, g)
         out.append({"kind": "split", "tone": "found", "minor": False, "slug": slug, "start": s, "end": e, "score": 70,
-                    "title": f"{name} is here in two parts" + (f", {gap:,} bp apart" if near else ""),
+                    "title": f"{name} with {gap // 3} other residues inside" if other else f"{name} is here in two parts" + (f", {gap:,} bp apart" if near else ""),
                     "text": f"Its residues {x[2] // 3 + 1}\u2013{x[3] // 3} are at {x[0]:,}\u2013{x[1]:,}, its residues "
                             f"{y[2] // 3 + 1}\u2013{y[3] // 3} at {y[0]:,}\u2013{y[1]:,}."
-                            + (" What lies between them is read in the same protein, and the catalog's part does not have it." if near and _open_between(rec, f, g) else "") + told})
+                            + (" What lies between them is read in the same protein, and the catalog's part does not have it." if near and not other and _open_between(rec, f, g) else f" As many residues stand between them as in the catalog's part, but they are not the same." if other else "") + told})
     return out
 
 

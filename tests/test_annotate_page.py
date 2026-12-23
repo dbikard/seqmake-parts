@@ -2912,3 +2912,11 @@ def test_facing_t7_promoters_are_told(page):
     t7 = _part("PT7")
     r = _annotate(page, _part("pUC_ori") + _filler(300, 5001) + t7 + _filler(700, 5002) + str(Seq(t7).reverse_complement()) + _filler(300, 5003))
     assert any("face each other, 700 bp" in k for k in r["insights"]["profile"]["kind"]), r["insights"]["profile"]["kind"]
+
+
+@engine
+def test_a_gene_with_another_middle_is_told_as_such(page):
+    q = _part("trfA").rstrip("*")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5011) + _coded(q[:64] + _protein(46, 5012) + q[110:]) + _filler(300, 5013))
+    titles = [f["title"] for f in r["insights"]["findings"] if "trfA" in f["title"]]
+    assert titles and not any("two parts" in t for t in titles), [f["title"] for f in r["insights"]["findings"]] + [p["label"] for p in r["parts"]]

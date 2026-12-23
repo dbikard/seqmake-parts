@@ -15,7 +15,7 @@ import re
 
 from seqmake.annotate.orf_detect import detect_orfs
 
-from record import _label, _names, _overlap, _size, bounds, own_label, slug_of, top_parts
+from record import _label, _names, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
@@ -168,7 +168,14 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     finds += [x for x in rows_of_sites(rec, left) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
     finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})
     # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short
-    if any(another_code(rec, f) for f in own):
+    mollicute = any(slug_of(f).startswith("oriC_M_mycoides") for f in top_parts(rec))
+    if mollicute:
+        for f in top_parts(rec):
+            if re.search(r" \[(stop codon|frame broken)\]", old := str(f.qualifiers["label"][0])) and f.location.strand in (1, -1):
+                dna = str(f.extract(rec.seq)).upper()
+                if not {"TAA", "TAG"} & {dna[i:i + 3] for i in range(0, _size(f) - 5, 3)}:
+                    rename(rec, f, re.sub(r" \[(stop codon|frame broken)\]", "", old))
+    if mollicute or any(another_code(rec, f) for f in own):
         finds = [f for f in finds if f["kind"] not in ("unfused", "broken", "open_before", "spliced", "split")
                  and not (f["kind"] == "piece" and cards.get(f["slug"], {}).get("coding"))]
     # genes of conjugation, left over in many vectors that never use them: no alarm
