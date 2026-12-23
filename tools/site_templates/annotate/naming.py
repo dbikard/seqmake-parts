@@ -336,6 +336,9 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
                         q[int(t[1:-1]) - 1] = t[-1]
                     theirs[name, s] = ("".join(q), url, s, diff.split(), "".join(what))
         fits = [(name, *rest) for (name, _), (q, *rest) in theirs.items() if same(q)]
+        if not fits:                    # without its last few residues, when only one can be meant
+            fits = [(name, *rest) for (name, _), (q, *rest) in theirs.items() if 0 <= q.find(core) <= 8 and len(q) - q.find(core) - len(core) <= 12]
+            fits = fits if len(fits) == 1 else []
         but = ""
         if not fits:                    # two changes that came along with many copies of GFP
             fits = [(name, *rest) for (name, _), (q, *rest) in theirs.items() if same(_usual_gfp(q), _usual_gfp(core))]
@@ -422,7 +425,7 @@ def fill_fusions(rec, cards: dict) -> None:
         for m in room:
             for g in inside:
                 name = re.sub(r" (\[[^\]]*\]|\(\d+-\d+\))$", "", re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])))
-                if 0.9 * int(m[1]) <= _size(g) / 3 <= int(m[1]) and name not in raw:
+                if 0.9 * int(m[1]) <= _size(g) / 3 <= int(m[1]) and re.sub(r" [A-Z]\d+[A-Z]$", "", name) not in raw:
                     fits.append((m, name))
         if len(fits) != 1:
             continue
