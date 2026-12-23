@@ -1172,6 +1172,18 @@ def same_name(yours: str, names, coding: bool = False) -> bool:
     return any("".join(w[i:j]) == _key(yours) for w in (_words(x) for x in names if x) for i in range(len(w)) for j in range(i + 1, len(w) + 1))
 
 
+def _kind_of(f, kind: str = "") -> str:
+    """promoter, end, origin, protein, site or nothing: what sort of element a feature is."""
+    t, words = kind or f.type, own_label(f).lower() + " " + str(f.qualifiers.get("regulatory_class", ""))
+    if t in ("CDS", "protein_domain", "gene", "mat_peptide", "sig_peptide"):
+        return "protein"
+    for what, types, rx in (("origin", ("rep_origin",), r"\bori\b|origin|replic"), ("end", ("terminator", "polyA_signal"), r"terminat|poly.?a|\bpa|3'.?utr"),
+                            ("promoter", ("promoter",), r"promoter|^p[a-z0-9]+$"), ("start", ("RBS",), r"\brbs\b|ribosome"), ("site", ("oriT", "misc_recomb", "protein_bind"), r"\bsite|operator|orit")):
+        if t in types or not kind and re.search(rx, words):
+            return what
+    return ""
+
+
 def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
     """The file's own features against ours: the ones we also place (with our name
     when it differs), and the ones we do not. None when the file had none. Second,
@@ -1214,6 +1226,12 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                     or _overlap(f, best) < 0.6 * _size(f) and _size(f) > _size(best) + 100 and best.type != "rep_origin":     # origins are often drawn wide
                 best = None
         if best is not None and cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f) and (f.type == "CDS" or _size(f) > _size(best) + 200):
+            best = None
+        # two things of different kinds whose names share nothing are not one, unless the two stretches are nearly the same
+        if best is not None and slug_of(best) and not cards.get(slug_of(best), {}).get("mcs") and own_label(f) != f.type and _overlap(f, best) < (0.6 if not _kind_of(f) else 0.9) * max(_size(f), _size(best)) \
+                and _kind_of(f) != _kind_of(best, cards.get(slug_of(best), {}).get("feature_type", "")) \
+                and not same_name(own_label(f), [_label(best), *cards.get(slug_of(best), {}).get("all_names", [])], bool(cards.get(slug_of(best), {}).get("coding"))) \
+                and not {w for w in _words(own_label(f)) if len(w) > 2} & {w for x in [_label(best), *cards.get(slug_of(best), {}).get("all_names", [])] for w in _words(x)} - _PLAIN_WORDS:
             best = None
         s, e = bounds(f, n)
         row = {"yours": own_label(f), "type": f.type, "start": s, "end": e}
@@ -2802,6 +2820,15 @@ def drop_scraps(rec, cards: dict) -> None:
     gone += [f for f in top_parts(rec) if is_piece_of_part(f, cards) and not (c := cards.get(slug_of(f), {})).get("coding") and not c.get("mcs")
              and c.get("feature_type") not in ("protein_bind", "misc_recomb", "rep_origin", "primer_bind", "terminator")
              and (_size(f) < 30 or _size(f) < 40 and _size(f) < 0.5 * (c.get("bp") or 1)) and not re.search("att[BPLR]|lox|FRT|scaffold|MCS|^bom", slug_of(f))]
+    # a short element changed at more than one base in 14 is a relative (L3S2P56 beside L3S2P55), not that part
+    for f in top_parts(rec):
+        c = cards.get(slug_of(f), {})
+        m = re.search(r"\((?:(\d+) changes|([^()]*\d[^()]*))\)$", re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))
+        if m and not c.get("coding") and not c.get("mcs") and (c.get("bp") or 0) <= 120 and str(f.qualifiers["label"][0]) != c.get("name") and not piece_range(m[0]):
+            _, dna, _ = change_tokens(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))
+            k = int(m[1]) if m[1] else len(dna)
+            if k >= 3 and k > 0.07 * _size(f) and not re.search("att|lox|FRT|scaffold|ITR|LTR|TRE|[tT]et", slug_of(f)):
+                gone.append(f)
     # a splice acceptor without its splice site is a stretch of exon or intron
     for f in top_parts(rec):
         span = piece_range(str(f.qualifiers["label"][0]))
@@ -3254,6 +3281,16 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     first = lambda g: bounds(g, n)[0] if g.location.strand != -1 else bounds(g, n)[1]
     rec.features = [f for f in rec.features if not ("kozak" in slug_of(f).lower() and any(
         _overlap(f, g) == _size(f) and (g.location.strand == -f.location.strand or slug_of(g) and abs(first(f) - first(g)) > 12) for g in genes))]
+    # and one that no protein starts at is chance as well
+    def opens(f):
+        s, e = bounds(f, n)
+        ring = rec.seq + rec.seq + rec.seq
+        text = ring[n + s - 1:n + s + 3000] if f.location.strand != -1 else ring[n + e - 3000:n + e].reverse_complement()
+        read = str(text)
+        at = [i for i in range(_size(f) + 4) if read[i:i + 3].upper() == "ATG"]
+        return any(len(str(text[i:i + (len(text) - i) // 3 * 3].translate()).partition("*")[0]) >= 60 for i in at) \
+            or any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes)
+    rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or opens(f)]
     proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
     drop_outmatched(rec, cards)
