@@ -2192,3 +2192,30 @@ def test_part_of_the_enhancer_in_front_makes_it_the_longer_promoter(page):
     changed = whole[61:136] + "G" + whole[137:]
     assert any(x.startswith("PSV40 (61-330)") for x in labels(changed))       # one filler base fits
     assert "SV40 early promoter without enhancer" in labels(_part("SV40_early_promoter_no_enhancer"))
+
+
+@engine
+def test_a_piece_says_what_stands_beyond_the_match(page):
+    text = lambda s: " ".join(f["text"] for f in _annotate(page, _filler(400, 2583) + s + _filler(400, 2584))["insights"]["findings"] if f["kind"] == "piece")
+    turbo = _coded(_part("TurboID"))
+    turned = "ATG" + turbo[231:957] + "CTGCAGGGCGGCACCGGCGGCAGC" + turbo[:231] + "TAA"
+    assert "circularly permuted" in text(turned)
+    tet = _coded(_part("TetA"))
+    assert "goes on in another frame" in text(tet[:144] + "C" + tet[144:293])
+    assert "further" not in text(turbo[231:957])
+
+
+@engine
+def test_promoter_without_its_end_says_so_beside_other_changes(page):
+    whole = _part("TDH3")
+    cut = whole[:628] + whole[629:-23]
+    titles = [f["title"] for f in _annotate(page, _filler(400, 2585) + cut + _filler(400, 2586))["insights"]["findings"]]
+    assert any(t.startswith("TDH3") and "without its last" in t for t in titles), titles
+
+
+@engine
+def test_cre_leaves_the_copy_outside_its_sites(page):
+    lox, pac = _part("loxP"), _coded(_part("PuroR"))
+    s = _part("pUC_ori") + _filler(200, 2587) + pac + _filler(200, 2588) + lox + _filler(100, 2589) + pac + _filler(100, 2590) + lox + _filler(200, 2591)
+    text = " ".join(f["text"] for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("Cre removes"))
+    assert "outside the sites and stays" in text

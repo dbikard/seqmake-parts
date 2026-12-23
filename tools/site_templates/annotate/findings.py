@@ -7,7 +7,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
+    K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
     _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
@@ -139,6 +139,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 title = f"An extra piece of {name}"
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
                         "A complete copy is also on this plasmid.")
+            else:
+                text += beyond_piece(f, a, b, rec, seqs.get(slug))
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
             if any("fpbase" in r[2] for r in c.get("relatives", [])) and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
@@ -388,10 +390,62 @@ def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
             out.append((which, at))
         elif off == 0 and at:
             few = [(which, at)]
+        elif off > 3 and (k := b[:room + 14].find(a[:14])) >= 8:       # a base lost or added close to the end
+            out.append((which, k))
     # a few bases gone at the other end are told as well, where the numbers add up
     if len(out) == 1 and few and few[0][0] != out[0][0] and out[0][1] + few[0][1] == len(q) - len(here):
         out = sorted(out + few)
     return out if sum(k for _, k in out) <= len(q) - len(here) + 40 else []      # what the copy has more of elsewhere
+
+
+def beyond_piece(f, a: int, b: int, rec, part) -> str:
+    """What the match of a piece leaves out: the same protein written with other codons, the rest of the
+    protein read in the other order, or the same bases behind a small insertion."""
+    n, st, size = len(rec.seq), f.location.strand, _size(f)
+    dna, q = (part or ("", ""))[0].partition("|")[0].upper(), ((part or ("", ""))[1] or "").rstrip("*")
+    if st not in (1, -1) or size >= n or not (dna or q):
+        return ""
+    s, e = bounds(f, n)
+    ring = rec.seq.upper() + rec.seq.upper() + rec.seq.upper()
+    far = min(2400, n - size)
+    left, right = ring[n + s - 1 - far:n + s - 1], ring[n + s - 1 + size:n + s - 1 + size + far]
+    if st == -1:
+        left, right = right.reverse_complement(), left.reverse_complement()
+    left, right = str(left), str(right)
+    if len(q) >= 40:
+        k = (3 - (a - 1) % 3) % 3
+        here = str(f.extract(rec.seq)).upper()
+        p, r = (a - 1 + k) // 3, (a - 1 + k) // 3 + (size - k) // 3       # whole residues in the piece
+        up = _translate(rec, (left + here[:k])[(len(left) + k) % 3:]).rpartition("*")[2]
+        cut = (size - k) % 3
+        down = _translate(rec, (here[size - cut:] if cut else "") + right).partition("*")[0]
+        if "*" in _translate(rec, here[k:]).rstrip("*"):
+            return ""
+        x = next((i for i in range(min(p, len(up))) if up[-1 - i] != q[p - 1 - i]), min(p, len(up)))
+        y = next((i for i in range(min(len(q) - r, len(down))) if down[i] != q[r + i]), min(len(q) - r, len(down)))
+        if x + y >= 8:
+            return f" The protein matches further, with other codons: residues {p - x + 1:,}\u2013{r + y:,} of {len(q):,} are here."
+        for rest, side, first in ((q[:p], down, True), (q[r:], up, False)):
+            if len(rest) >= 25 and len(_covered_by(rest, side)) >= 0.9 * len(rest):
+                return (f" The rest of the protein, residues {1 if first else r + 1:,}\u2013{p if first else len(q):,}, is read in the same frame {'behind' if first else 'before'} it: "
+                        "all of the protein is here, with its two parts in the other order (circularly permuted).")
+        # behind a base lost or added the gene goes on in another frame
+        ahead = {i for shift in range(3) for i in _covered_by(q[r:], _translate(rec, right[shift:shift + 3 * (len(q) - r) + 12]), 12)}
+        if ahead and min(ahead) <= 6:
+            last = min(ahead)
+            while last + 1 in ahead:
+                last += 1
+            return f" Behind a base lost or added, the gene goes on in another frame, to residue {r + last + 1:,} of {len(q):,}."
+        return ""
+    for side, want, back in ((right, dna[b:], False), (left[::-1], dna[:a - 1][::-1], True)):
+        for i, j in ((1, 0), (0, 1), (2, 0), (0, 2), (3, 0), (0, 3), (1, 1)):
+            run = 0
+            while i + run < len(side) and j + run < len(want) and side[i + run] == want[j + run]:
+                run += 1
+            if run >= 40:
+                to = a - 1 - j - run + 1 if back else b + j + run
+                return f" Beyond a small change the match goes on, to position {to:,}."
+    return ""
 
 
 def _other_half(f, first: bool, parts: list, cards: dict, rec):
