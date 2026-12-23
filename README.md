@@ -10,20 +10,20 @@ public record its sequence comes from. Browse it at
 **https://dbikard.github.io/seqmake-parts/**, or take the whole of it as GenBank,
 FASTA, JSON or RDF.
 
-**1102 parts** for molecular cloning and synthetic biology (promoters, CDSs,
+**1123 parts** for molecular cloning and synthetic biology (promoters, CDSs,
 terminators, RBSs, operators, origins, markers, tags, regulators), each an
 annotated record with Sequence Ontology typing and located sub-features.
 
-- **1101 of 1102 sequences are traced to a named public source**, with the record
-  and coordinates written on the part: for 1082 a database deposit (a GenBank or
+- **1122 of 1123 sequences are traced to a named public source**, with the record
+  and coordinates written on the part: for 1103 a database deposit (a GenBank or
   UniProt record, an Addgene plasmid, an iGEM part, an FPbase or PDB entry), for the others a paper's
   supplement or a patent, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
-- **1015 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 1015 of them with the supporting passage quoted. A second agent
-  re-reads the cited source to cross-check a claim; 892 have been cross-checked so
-  far (892 confirmed, 0 flagged).
+- **1046 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 1046 of them with the supporting passage quoted. A second agent
+  re-reads the cited source to cross-check a claim; 923 have been cross-checked so
+  far (923 confirmed, 0 flagged).
 - **Parts that were wrong are retired, not deleted**: 31 retired parts keep a page
   at their permanent IRI saying why, and what replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.

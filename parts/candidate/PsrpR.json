@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "slug": "PsrpR",
+  "locus": "PsrpR",
+  "id": "PsrpR",
+  "description": "Synthetic promoter for E. coli that is on until the repressor SrpR is made. It is the output of a NOT gate and one of a set of promoters that ignore each other's repressors.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "TTGACAGCTAGCTCAGTCCTAGGTATATACATACATGCTTGTTTGTTTGTAAAC",
+  "references": [
+    {
+      "authors": "Stanton BC, Nielsen AA, Tamsir A, Clancy K, Peterson T, Voigt CA",
+      "title": "Genomic mining of prokaryotic repressors for orthogonal logic gates.",
+      "journal": "Nat Chem Biol. 2014;10(2):99-105",
+      "pubmed_id": "24316737",
+      "comment": "doi:10.1038/nchembio.1411"
+    },
+    {
+      "authors": "Nielsen AA, Der BS, Shin J, Vaidyanathan P, Paralanov V, Strychalski EA, Ross D, Densmore D, Voigt CA",
+      "title": "Genetic circuit design automation.",
+      "journal": "Science. 2016;352(6281):aac7341",
+      "pubmed_id": "27034378",
+      "comment": "doi:10.1126/science.aac7341"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 54,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PsrpR"
+        ],
+        "synonym": [
+          "pSrpR",
+          "PSrpR",
+          "SrpR promoter"
+        ],
+        "note": [
+          "Built on the strong constitutive promoter J23119 with the SrpR operator placed in it. Starts at the -35 box, as the related part PphlF does. Vectors carry at least 13 more bases upstream."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:MN982376"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "regulated_by": [
+          "SrpR"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank MN982376 (cloning vector JS_segE_C) 1931..1984, within the feature PSrpR, identical over 54 bp; also OP254179 and Addgene 49372 (the plasmid of Stanton et al. 2014), 161952, 203338 and 70730. A designed sequence."
+  },
+  "functional_claims": [
+    {
+      "id": "dynamic_range",
+      "type": "dynamic_range",
+      "label": "The NOT gate made of SrpR and this promoter gave a 207-fold range in E. coli.",
+      "value": {
+        "fold": 207,
+        "host": "E. coli"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24316737",
+        "doi": "10.1038/nchembio.1411",
+        "quote": "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR) with an average induction of 51.3-fold",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high"
+    }
+  ]
+}
