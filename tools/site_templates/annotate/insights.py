@@ -201,6 +201,9 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     f"{_pct(total)} of it.")
             if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
                 text += f" It is not the same all along: it carries {changed}."
+            elif (m := re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))):
+                k = int(m[1]) if m[1] else m[2].count(",") + 1
+                text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
             if slug in whole_slugs:
                 title = f"An extra piece of {name}"
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
