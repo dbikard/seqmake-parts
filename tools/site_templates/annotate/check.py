@@ -310,7 +310,7 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             while true and not starts and q[0] == "M" and int(true[0][1:-1]) <= 4 and all(got[k] != q[k] for k in range(1, int(true[0][1:-1]))):
                 true.pop(0)
             # the last residue before another protein or a linker belongs to the joint
-            if true and int(true[-1][1:-1]) == len(q) and _goes_on(rec, f, n):
+            if true and int(true[-1][1:-1]) == len(q) and _goes_on(rec, f, n) and (followed(rec, f, cards) or len(true) < 2 or int(true[-2][1:-1]) != len(q) - 1):
                 last = len(q)
                 while true and int(true[-1][1:-1]) == last and last > (len(q) - 6 if followed(rec, f, cards) else len(q) - 1):
                     true.pop()
@@ -341,8 +341,46 @@ def recount(rec, cards: dict, seqs: dict) -> None:
         here = str(f.extract(rec.seq)).upper()
         gone = dict(missing_ends(here, d))          # told on their own, not counted
         k = edits(here, d[gone.get("first", 0):len(d) - gone.get("last", 0)])
+        # an alignment that stops before a change next to the end leaves out bases that are here
+        s, e = bounds(f, n)
+        size, short = len(here), len(d) - len(here)
+        if 0 < short <= 10 and not gone:
+            for x in range(short + 1):
+                lo, hi = (s - 1 - x, s - 1 + size + short - x) if f.location.strand == 1 else (s - 1 - short + x, s - 1 + size + x)
+                if rec.annotations.get("topology") != "circular" and (lo < 0 or hi > n):
+                    continue
+                old = f.location
+                _set_span(f, lo, hi, n)
+                j = edits(str(f.extract(rec.seq)).upper(), d)
+                if j < k:
+                    k = j
+                else:
+                    f.location = old
         if k != int(count[1]) and k > 5:
             rename(rec, f, f"{_plain(raw)} ({k} changes)")
+
+
+def begins_later(rec, cards: dict, seqs: dict) -> None:
+    """A protein that has another start codon in the place of its first few residues is whole, not a piece
+    (TagBFP begins MSELIKEN where mTagBFP2 has MVSKGEELIKEN)."""
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q, span = cards.get(slug, {}), _protein(seqs, slug), piece_range(raw)
+        if not span or not c.get("coding") or len(q) < 100 or not 1 < span[0] <= 25 or span[0] % 3 != 1 or span[1] < 3 * len(q) - 2 or len(f.location.parts) > 1 or _size(f) != span[1] - span[0] + 1:
+            continue
+        dna, p = str(f.extract(rec.seq)).upper(), span[0] // 3
+        got = str(f.extract(rec.seq).translate()).rstrip("*")
+        diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[p:], got), p + 1) if x != y]
+        if dna[:3] != "ATG" or "*" in got or len(diff) > 6 or q[0] != "M":
+            continue
+        # the residues next to the new start are its beginning, the others are changes
+        late = max([int(t[1:-1]) for t in diff if int(t[1:-1]) <= p + 6], default=p + 1)
+        diff = [t for t in diff if int(t[1:-1]) > late]
+        _is_whole(f)
+        _drop_changes(rec, raw)
+        rename(rec, f, c.get("name", slug) + (f" [{', '.join(diff)}]" if diff else ""))
+        s, e = bounds(f, len(rec.seq))
+        rec.annotations["starts"][slug, e if f.location.strand == 1 else s] = (got[:late - p + 3], q[:late + 3])
 
 
 def own_starts(rec, cards: dict, seqs: dict) -> None:
@@ -351,6 +389,7 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
     n = len(rec.seq)
     ring = rec.seq + rec.seq + rec.seq
     told = rec.annotations.setdefault("starts", {})
+    begins_later(rec, cards, seqs)
     for f in top_parts(rec):
         slug, raw = slug_of(f), str(f.qualifiers["label"][0])
         c, q = cards.get(slug, {}), _protein(seqs, slug)

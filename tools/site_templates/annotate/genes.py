@@ -793,6 +793,33 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
         if 0 < len(changed) <= 5:
             told = f" It carries {_join(paper_numbers(changed, c) or changed)}."
         x, y = sorted([(lo + 1, hi, a, b), (s, e, span[0], span[1])], key=lambda v: v[2])
+        # what lies between them may be the protein itself, with some residues left out or changed
+        left, right = min(x[0], y[0]), max(x[1], y[1])
+        if near and gap <= 180 and gap % 3 == 0 and left < right and right - left < 3 * len(q) + 60:
+            whole = rec.seq[left - 1:right]
+            whole = str((whole if st == 1 else whole.reverse_complement()).translate())
+            p0, p1 = x[2] // 3, y[3] // 3
+            want = q[p0:p1]
+            cut = len(want) - len(whole)
+            if "*" not in whole and cut >= 0:
+                same = lambda k: sum(u == v for u, v in zip(whole[:k], want[:k])) + sum(u == v for u, v in zip(whole[k:], want[k + cut:]))
+                k = max(range(len(whole) + 1), key=same)
+                if same(k) >= 0.95 * len(whole):
+                    raw, other = str(f.qualifiers["label"][0]), str(g.qualifiers["label"][0])
+                    rec.features = [h for h in rec.features if h is not g and not {raw, other} & set(map(str, h.qualifiers.get("parent", [])))]
+                    _set_span(f, left - 1, right, n)
+                    d1, d2 = p0 + k + 1, p0 + k + cut
+                    diff = [f"{want[i if i < k else i + cut]}{p0 + 1 + (i if i < k else i + cut)}{v}" for i, v in enumerate(whole) if want[i if i < k else i + cut] != v]
+                    f.qualifiers["label"] = [f"{c.get('name', slug)}" + (f" [without {d1}-{d2}]" if cut else f" [{', '.join(diff)}]" if diff else "")]
+                    f.type = "CDS"
+                    for key in ("truncated", "split"):
+                        f.qualifiers.pop(key, None)
+                    if cut:
+                        out.append({"kind": "broken", "tone": "check", "minor": False, "slug": slug, "start": left, "end": right, "score": 88,
+                                    "title": f"{name} without residues {d1}\u2013{d2}",
+                                    "text": f"The reading frame is open, but residues {d1}\u2013{d2} of the catalog's part are not here."
+                                            + (f" It also carries {_join(diff)}." if 0 < len(diff) <= 6 else " The rest is the same." if not diff else "")})
+                    continue
         out.append({"kind": "split", "tone": "found", "minor": False, "slug": slug, "start": s, "end": e, "score": 70,
                     "title": f"{name} is here in two parts" + (f", {gap:,} bp apart" if near else ""),
                     "text": f"Its residues {x[2] // 3 + 1}\u2013{x[3] // 3} are at {x[0]:,}\u2013{x[1]:,}, its residues "

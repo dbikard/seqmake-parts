@@ -42,7 +42,7 @@ def _cut_out(s: str, enzymes: list[str]) -> tuple[int, int]:
     for e in enzymes:
         near, far = _CUTS[e]
         site = _TYPE_IIS[e]
-        edges.append((max(0, s.find(_rc(site)) - near), min(len(s), s.rfind(site) + len(site) + near)))
+        edges.append((max(-2, s.find(_rc(site)) - near), min(len(s) + 2, s.rfind(site) + len(site) + near)))      # the last base of the promoter may go too
     a, b = min(x for x, _ in edges), max(y for _, y in edges)
     return (a, b) if a < b else (0, len(s))
 
@@ -127,6 +127,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                 wide = fr.text(lo - 12, hi + 12, g.location.strand) if lo >= 12 and hi + 12 <= fr.n else ""
                 sticky = (wide[12 + p - far_:12 + p - near_], wide[12 + q + near_:12 + q + far_]) if wide else ()
                 lo, hi = (lo + x, lo + y) if g.location.strand != -1 else (hi - y, hi - x)
+                lo, hi = max(0, lo), min(fr.n, hi) if hi - fr.n in (1, 2) else hi
                 size = hi - lo
                 out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
                                       f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."
@@ -277,6 +278,9 @@ def empty_sites(rec, found: list) -> list[dict]:
     """No guide or spacer is cloned yet: the cloning site is still there."""
     out = []
     seq = str(rec.seq).upper() + (str(rec.seq[:12]).upper() if rec.annotations.get("topology") == "circular" else "")
+    # a scaffold of Cas9 beside another nuclease only: the guide that nuclease needs is another one
+    if any(re.search(r"Cas1[23][a-z]*$", slug_of(g)) for g in top_parts(rec)) and not any(re.search(r"cas9", slug_of(g), re.I) for g in top_parts(rec)):
+        found = [f for f in found if not str(f.qualifiers["label"][0]).startswith("guide cloning")]
     for f in found:
         m = re.match(r"(guide|spacer) cloning site \((.+)\)", f.qualifiers["label"][0])
         if m:

@@ -185,7 +185,7 @@ def drop_scraps(rec, cards: dict) -> None:
             and _size(f) < 60 and _size(f) < 0.4 * (cards[slug_of(f)].get("bp") or 1)]
     # one 21 bp repeat of the SV40 origin, beside a whole one; an intein that shares half of the RecA mini-intein is another one
     gone += [f for f in top_parts(rec) if is_piece_of_part(f, cards)
-             and (slug_of(f).startswith("SV40_ori") and _size(f) < 40 or slug_of(f) == "TMV_omega" and _size(f) < 30 or slug_of(f) == "Mtu_RecA_mini-intein_CM" and _size(f) < 400)]
+             and (cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" and _size(f) < 30 or slug_of(f).startswith("SV40_ori") and _size(f) < 40 or slug_of(f) == "TMV_omega" and _size(f) < 30 or slug_of(f) == "Mtu_RecA_mini-intein_CM" and _size(f) < 400)]
     # a piece that is also changed at more than one base in 20 may come from a relative (the tet promoters, the
     # attP of lambda and HK022, the two RNAs of tobacco rattle virus): it gets no name
     for f in top_parts(rec):
@@ -197,6 +197,9 @@ def drop_scraps(rec, cards: dict) -> None:
             for g in [g for g in rec.features if slug_of(g) and g.type == "protein_bind" and raw in map(str, g.qualifiers.get("parent", []))]:
                 g.qualifiers.pop("parent")
                 rename(rec, g, re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])))
+    # a changed piece of a short element (a terminator of a family, a ribozyme) is a relative of it
+    gone += [f for f in top_parts(rec) if (c := cards.get(slug_of(f), {})).get("feature_type") in ("terminator", "ribozyme", "ncRNA", "misc_RNA", "regulatory") and (c.get("bp") or 999) <= 120
+             and not c.get("coding") and "scaffold" not in slug_of(f) and re.search(r"\(\d+-\d+\) \((?:\d+ changes|.*, .*)\)(?:_\d+)?$", str(f.qualifiers["label"][0]))]
     gone += [f for f in top_parts(rec) if slug_of(f).startswith("TRV_RNA2") and re.search(r"\(\d+-\d+\) \(", str(f.qualifiers["label"][0]))]
     # under 30 bases, or under 40 and less than half of a part that is no gene and no site: what it shares with a relative
     # (the end that all RiboJ have, the -35 and -10 of a promoter), or chance
@@ -439,6 +442,8 @@ def longer_promoter(rec, cards: dict, seqs: dict) -> None:
 
 
 def told_inside(rec, cards: dict, seqs: dict | None = None) -> None:
+    rec.features = [f for f in rec.features if not (f.qualifiers.get("parent") and f.location is not None and _size(f) == 1 and (m := re.fullmatch(r"[acgt]\d+([acgt])(?:_\d+)?", _label(f)))
+                                                     and str(f.extract(rec.seq)).upper() != m[1].upper())]
     # the half that lox66 and lox71 share with loxP does not say which of them it is
     for f in top_parts(rec):
         span = piece_range(str(f.qualifiers["label"][0]))
@@ -466,3 +471,67 @@ def told_inside(rec, cards: dict, seqs: dict | None = None) -> None:
                 gone.append(f)
                 break
     rec.features = [f for f in rec.features if not any(f is x for x in gone)]
+
+
+def part_of_another(rec, cards: dict, seqs: dict) -> None:
+    """A protein with several changes that is, residue for residue, a stretch of another part: the DNA-binding
+    half of Tet-On 3G joined to another activator is no mutated tetR."""
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        own = ((seqs.get(slug) or ("", ""))[1] or "").rstrip("*")
+        if not cards.get(slug, {}).get("coding") or is_piece_of_part(f, cards) or len(own) < 100 or _size(f) % 3 or len(f.location.parts) > 1:
+            continue
+        got = str(f.extract(rec.seq).translate()).rstrip("*")
+        if "*" in got or len(got) < 100 or abs(len(got) - len(own)) > 3 or sum(x != y for x, y in zip(got, own)) < 4:
+            continue
+        core = got[2:-1]
+        fits = [(len(q), o, q.find(core) - 2) for o, v in seqs.items() if o != slug and v and len(q := (v[1] or "").rstrip("*")) >= len(got) and core in q]
+        if not fits:
+            continue
+        size, other, at = min(fits)
+        if at < 0 or size < 1.1 * len(got) and not (at <= 1 and at + len(got) >= size - 1):
+            continue
+        rec.features = [g for g in rec.features if g is f or raw not in map(str, g.qualifiers.get("parent", []))]
+        name = cards[other].get("name", other)
+        f.qualifiers["db_xref"] = [PART_IRI + other]
+        if at + len(got) >= size - 1 and at <= 1:
+            rename(rec, f, name)
+        else:
+            f.type = "misc_feature"
+            f.qualifiers["truncated"] = ["yes"]
+            rename(rec, f, f"{name} ({3 * at + 1}-{3 * (at + len(got))})")
+
+
+def other_cloning_site(rec, cards: dict, seqs: dict) -> None:
+    """A changed piece of one cloning site that is an exact stretch of another one takes that name."""
+    sites = {o: str(v[0]).upper() for o, v in seqs.items() if v and v[0] and cards.get(o, {}).get("mcs")}
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        if slug not in sites or not re.search(r"\(\d+-\d+\) \(.+\)$", re.sub(r"_\d+$", "", raw)):
+            continue
+        got = str(f.extract(rec.seq)).upper()
+        fits = [(len(q), o, q.find(got)) for o, q in sites.items() if o != slug and len(got) >= 30 and got in q]
+        if not fits:
+            continue
+        size, other, at = min(fits)
+        rec.features = [g for g in rec.features if g is f or raw not in map(str, g.qualifiers.get("parent", []))]
+        f.qualifiers["db_xref"] = [PART_IRI + other]
+        name = cards[other].get("name", other)
+        rename(rec, f, name if size == len(got) else f"{name} ({at + 1}-{at + len(got)})")
+
+
+def flag_variants(rec, cards: dict) -> None:
+    """DYKDDDD without its last K, read in a frame of a protein: the FLAG epitope in a shorter form."""
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from seqmake.annotate.orf_detect import detect_orfs
+    if "FLAG" not in cards:
+        return
+    n = len(rec.seq)
+    for o in detect_orfs(rec, min_length_aa=100, start_codons={"ATG"}).orfs:
+        if len(o.segments or []) > 1:
+            continue
+        for m in re.finditer("DYKDDDD(?!K)", o.protein_seq):
+            a, b = (o.start + 3 * m.start(), o.start + 3 * m.end()) if o.strand == 1 else (o.end - 3 * m.end(), o.end - 3 * m.start())
+            f = SeqFeature(SimpleLocation(a, b, o.strand), type="misc_feature", qualifiers={"label": [f"{cards['FLAG'].get('name', 'FLAG')} (1-21)"], "db_xref": [PART_IRI + "FLAG"], "truncated": ["yes"]})
+            if 0 <= a < b <= n and str(f.extract(rec.seq).translate()) == "DYKDDDD" and not any("FLAG" in slug_of(g) and _overlap(f, g) for g in rec.features):
+                rec.features.append(f)
