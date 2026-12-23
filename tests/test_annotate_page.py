@@ -2840,3 +2840,32 @@ def test_a_piece_of_a_protein_is_found_by_its_residues(page):
     assert any(p["label"].startswith("lacZα (19-") for p in r["parts"]), r["parts"]
     told = [f for f in r["insights"]["findings"] if f["slug"] == "lacZalpha"]
     assert told and told[0]["minor"] and "residues in a row are those of" in told[0]["text"], told
+
+
+@engine
+def test_repeats_with_unlike_spacers_look_like_a_crispr_array(page):
+    unit = "GTGAACTGCCGAGTAGGTAGCTGATAAC"
+    row = "".join(unit + _filler(32, 4100 + i) for i in range(6)) + unit
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4031) + row + _filler(300, 4032))
+    told = [f for f in r["insights"]["findings"] if f["kind"] == "repeat"]
+    assert told and "CRISPR array: 7 repeats of 28 bases" in told[0]["title"] and "32 bases" in told[0]["text"], told
+
+
+@engine
+def test_an_intact_relative_is_not_in_pieces(page):
+    import random
+    rnd, q = random.Random(4041), list(_part("AAV-PHP_eB_cap").rstrip("*"))
+    for i in range(130, len(q)):
+        if not 280 <= i < 310 and rnd.random() < 0.5:
+            q[i] = rnd.choice("ADEGKLNQSTV")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4042) + _coded("".join(q)) + _filler(300, 4043))
+    titles = [f["title"] for f in r["insights"]["findings"] if "cap" in f["title"]]
+    assert titles and not any("in pieces" in t for t in titles), titles
+
+
+@engine
+def test_a_fusion_starts_with_the_protein_in_front_of_it(page):
+    pm, cas, ugi = (_coded(_part(s).rstrip("*"))[:-3] for s in ("pmCDA1", "nCas9_D10A", "UGI"))
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4051) + pm[:576] + cas + "GGTGGTTCTGGTGGTTCT" + ugi + "TAA" + _filler(300, 4052))
+    assert any(p["label"].startswith("pmCDA1-nCas9") or "pmCDA1-nCas9" in p["label"] for p in r["parts"]) or any(
+        "pmCDA1-nCas9" in f["label"] for f in r["molecule"]["features"]), [p["label"] for p in r["parts"]]

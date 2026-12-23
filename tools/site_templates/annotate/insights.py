@@ -19,7 +19,7 @@ from record import _label, _names, _overlap, _size, bounds, own_label, slug_of, 
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, without_its_change,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, without_its_change,
     full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
@@ -123,6 +123,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     full_names(rec, cards)
     true_starts(rec, cards, own)
     fill_fusions(rec, cards)
+    leading_piece(rec, cards)
     plain_children(rec, cards, seqs or {})
     lost_sites(rec, cards, seqs or {})
     eight_histidines(rec)

@@ -62,6 +62,16 @@ def rows_of_sites(rec, left: list) -> list[dict]:
             lo -= 1
         x, y = a + best[0] + lo, a + best[-1] + hi
         unit = s[best[0] + lo:best[0] + hi]
+        # repeats and spacers of one length each, no two spacers alike
+        apart = [v - u for u, v in zip(best, best[1:])]
+        between = [s[u + hi:v + lo] for u, v in zip(best, best[1:])]
+        if 23 <= len(unit) <= 40 and max(apart) - min(apart) <= 2 and all(24 <= len(z) <= 50 for z in between) and len(set(between)) == len(between):
+            size = f"{len(between[0])}" if len({*map(len, between)}) == 1 else f"{min(map(len, between))} to {max(map(len, between))}"
+            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 74,
+                        "title": f"This looks like a CRISPR array: {len(best)} repeats of {len(unit)} bases",
+                        "text": f"The repeats read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. "
+                                f"Between them stand spacers of {size} bases, each different. In a CRISPR array, the spacers are what the guide RNAs carry to find their targets."})
+            continue
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
                     "title": f"The same {len(unit)} bases stand here {len(best)} times",
                     "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this are often made on purpose: target sites for a microRNA, or sites that a protein binds, on the DNA or on the RNA."})
@@ -279,7 +289,7 @@ def frame_text(g: dict) -> str:
         inside = min(n, room)
         return (f"The reading frame goes on behind the {into}, for {n:,} codons. The 2A peptide separates what is read there from the protein before it." if two_a
                 else f"The reading frame of {into} goes on into this stretch, "
-                     + (f"to a stop codon after {n:,} codons." if n <= room + 6 else f"through all of its {inside:,} codons and on behind it, to a stop codon after {n:,} codons."))
+                     + (f"to a stop codon after {n:,} codons." if n <= room + 20 else f"through all of its {inside:,} codons and on behind it, to a stop codon after {n:,} codons."))
     if into:
         if two_a:
             return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."

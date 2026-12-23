@@ -351,6 +351,30 @@ def fill_fusions(rec, cards: dict) -> None:
         f.qualifiers["label"] = [new]
 
 
+def leading_piece(rec, cards: dict) -> None:
+    """A fusion starts with the protein in front of it, though that one lacks its last residues (pmCDA1 before nCas9)."""
+    n = len(rec.seq)
+    for f in [f for f in rec.features if f.type == "CDS" and not slug_of(f) and f.qualifiers.get("label") and f.location is not None and f.location.strand in (1, -1)]:
+        raw, (s, e) = str(f.qualifiers["label"][0]), bounds(f, n)
+        if "-" not in raw or not any(raw in map(str, g.qualifiers.get("parent", [])) and slug_of(g) for g in rec.features):
+            continue                    # a gene of the file, or a frame, and no fusion of parts
+        for g in top_parts(rec):
+            c, span, (x, y) = cards.get(slug_of(g), {}), piece_range(str(g.qualifiers["label"][0])), bounds(g, n)
+            if not c.get("coding") or not span or span[0] > 7 or g.location.strand != f.location.strand or _size(g) < 0.8 * (c.get("bp") or 0) or _size(g) < 300 or x > y or s > e:
+                continue
+            gap = s - y - 1 if f.location.strand == 1 else x - e - 1
+            if not 0 <= gap <= 120 or gap % 3 or (_size(g) + span[0] - 1) % 3:
+                continue
+            lo, hi = (x, e) if f.location.strand == 1 else (s, y)
+            text = rec.seq[lo - 1:hi] if f.location.strand == 1 else rec.seq[lo - 1:hi].reverse_complement()
+            text = text[(-(span[0] - 1)) % 3:]
+            if "*" in str(text[:_size(g) + gap + 30][:(_size(g) + gap + 30) // 3 * 3].translate()):
+                continue
+            rename(rec, f, f"{c.get('name', slug_of(g))}-{raw}")
+            _set_span(f, lo - 1, hi, n)
+            break
+
+
 def lead_with_the_protein(rec, cards: dict) -> None:
     """The map cuts long names: "NLS (nucleoplasmin)-dCas9-VP64" would read "NLS (nucleopl...".
     A long fusion is called by its proteins; its small tags are drawn on their own, and the
