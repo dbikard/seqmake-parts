@@ -2983,3 +2983,10 @@ def test_a_piece_goes_on_past_one_other_residue(page):
     q = _part("SYFP2").rstrip("*")
     r = _annotate(page, _part("pUC_ori") + _filler(300, 5081) + _coded(q[:224] + "L" + q[225:229] + _protein(30, 5082)) + _filler(300, 5083))
     assert not any("last 45 bases" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+
+
+@engine
+def test_a_2a_peptide_of_another_virus_is_no_changed_p2a(page):
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5091) + _coded("M" + _protein(120, 5092) + _part("ERBV-1_2A") + _protein(120, 5093)) + _filler(300, 5094))
+    twos = [p["label"] for p in r["parts"] if "2A" in p["label"] and "-" not in p["label"].replace("ERBV-1", "")]
+    assert twos == ["ERBV-1 2A"], twos

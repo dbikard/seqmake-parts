@@ -614,7 +614,7 @@ def near_elements(rec, cards: dict, seqs: dict) -> None:
     circular = rec.annotations.get("topology") == "circular"
     fwd = str(rec.seq).upper()
     texts = {1: fwd, -1: str(Seq(fwd).reverse_complement())}
-    twos = {s: seqs[s][1].rstrip("*") for s in ("P2A", "T2A", "E2A", "F2A") if s in seqs and s in cards}
+    twos = {s: seqs[s][1].rstrip("*") for s in seqs if (s in ("P2A", "T2A", "E2A", "F2A") or s.endswith("_2A")) and s in cards and seqs[s][1]}
 
     def draw(slug, label, a, b, strand, kind):
         lo, hi = (a, b) if strand == 1 else (n - b, n - a)
