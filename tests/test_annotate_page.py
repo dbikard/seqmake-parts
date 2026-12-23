@@ -2183,3 +2183,12 @@ def test_a_feature_named_by_its_gene_says_what_it_is():
     from record import own_label
     f = SeqFeature(SimpleLocation(0, 9, 1), type="regulatory", qualifiers={"gene": ["EF1a"], "regulatory_class": ["terminator"]})
     assert own_label(f) == "EF1a terminator"
+
+
+@engine
+def test_part_of_the_enhancer_in_front_makes_it_the_longer_promoter(page):
+    whole = _part("PSV40")
+    labels = lambda s: [f["label"] for f in _annotate(page, _filler(400, 2581) + s + _filler(400, 2582))["molecule"]["features"]]
+    changed = whole[61:136] + "G" + whole[137:]
+    assert any(x.startswith("PSV40 (61-330)") for x in labels(changed))       # one filler base fits
+    assert "SV40 early promoter without enhancer" in labels(_part("SV40_early_promoter_no_enhancer"))

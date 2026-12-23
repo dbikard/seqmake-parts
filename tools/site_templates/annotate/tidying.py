@@ -397,3 +397,57 @@ def without_its_introns(rec, cards: dict, seqs: dict) -> None:
         _set_span(f, lo + (x if f.location.strand == 1 else size - y), lo + (y if f.location.strand == 1 else size - x), len(rec.seq))
         f.qualifiers["db_xref"] = [PART_IRI + "GFP"]
         rename(rec, f, f"{cards['GFP'].get('name', 'GFP')} ({3 * r0 + 1}-{3 * r1 + 3})")
+
+
+def longer_promoter(rec, cards: dict, seqs: dict) -> None:
+    """The SV40 promoter without its enhancer, where part of the enhancer stands in front of it after
+    all: a long piece of the whole promoter, not the short form."""
+    parent = seqs.get("PSV40", ("", ""))[0].partition("|")[0].upper()
+    n, ring = len(rec.seq), rec.seq + rec.seq + rec.seq
+    for f in list(top_parts(rec)):
+        slug = slug_of(f)
+        short = seqs.get(slug, ("", ""))[0].partition("|")[0].upper()
+        if not slug.startswith("SV40_early_promoter_no_enhancer") or is_piece_of_part(f, cards) or _size(f) != len(short) or not parent or f.location.strand not in (1, -1):
+            continue
+        at = len(parent) - len(short)
+        s, e = bounds(f, n)
+        if s > e or n < 1000:
+            continue
+        ahead = str(ring[n + s - 1 - at:n + s - 1] if f.location.strand == 1 else ring[n + e:n + e + at].reverse_complement()).upper()
+        run = best = 0
+        score = 0
+        for k in range(1, at + 1):          # base by base away from the short form, a change costs three
+            score += 1 if ahead[-k] == parent[at - k] else -3
+            if score > best:
+                best, run = score, k
+        lo, hi = (s - 1 - run, e) if f.location.strand == 1 else (s - 1, e + run)
+        if best < 40 or lo < 0 or hi > n:
+            continue
+        raw = str(f.qualifiers["label"][0])
+        # its elements stay where they are; its changes are counted anew
+        rec.features = [g for g in rec.features if g is f or raw not in map(str, g.qualifiers.get("parent", []))
+                        or not re.match(r"[acgt]\d+[acgt]$|Δ|\d*ins", str(g.qualifiers["label"][0]))]
+        _set_span(f, lo, hi, n)
+        here = str(f.extract(rec.seq)).upper()
+        diff = [f"{x.lower()}{i}{y.lower()}" for i, (x, y) in enumerate(zip(parent[at - run:], here), at - run + 1) if x != y]
+        f.type = "misc_feature"
+        f.qualifiers["truncated"] = ["yes"]
+        f.qualifiers["db_xref"] = [PART_IRI + "PSV40"]
+        rename(rec, f, f"{cards['PSV40'].get('name', 'PSV40')} ({at - run + 1}-{len(parent)})" + (f" ({', '.join(diff) if len(diff) <= 5 else f'{len(diff)} changes'})" if diff else ""))
+
+
+def told_inside(rec, cards: dict) -> None:
+    """A piece drawn over a whole part that already shows that element inside it."""
+    gone = []
+    for f in top_parts(rec):
+        if cards.get(slug_of(f), {}).get("coding") or not is_piece_of_part(f, cards):
+            continue
+        name = re.sub(r" \([^()]*\)", "", str(f.qualifiers["label"][0])).partition("_")[0].strip()
+        for g in top_parts(rec):
+            if g is f or _size(g) <= 1.2 * _size(f) or _overlap(f, g) < 0.95 * _size(f):
+                continue
+            inside = [h for h in rec.features if str(g.qualifiers["label"][0]) in map(str, h.qualifiers.get("parent", []))]
+            if any(str(h.qualifiers["label"][0]).startswith(name) and _overlap(f, h) >= 0.8 * _size(f) for h in inside):
+                gone.append(f)
+                break
+    rec.features = [f for f in rec.features if not any(f is x for x in gone)]

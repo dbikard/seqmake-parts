@@ -28,7 +28,7 @@ from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, without_its_introns, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -98,9 +98,11 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     for f in rec.features:              # "...(4 dropped)..." reads as if something were lost
         for k in ("label", "parent"):
             if f.qualifiers.get(k):
-                f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", str(x)) for x in f.qualifiers[k]]
+                f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", re.sub(r"( \([^()]+\))\1$", r"\1", str(x))) for x in f.qualifiers[k]]
     lead_with_the_protein(rec, cards)
     guides = D.guides(rec, cards)
+    longer_promoter(rec, cards, seqs or {})
+    told_inside(rec, cards)
     drop_scraps(rec, cards)
     other_origins(rec, cards)
     one_row_of_uas(rec)
