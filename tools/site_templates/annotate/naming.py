@@ -216,8 +216,9 @@ def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
 
 def most_alike(rec, cards: dict, seqs: dict) -> set:
     """A protein drawn with several changes, or as a piece with some, when another part of the catalog shares clearly more
-    of it (an mCherry without its first residues drawn as mRFP1): that one names it. Returns the names no longer used."""
-    k, gone = 8, set()
+    of it (an mCherry without its first residues drawn as mRFP1): that one names it. Returns the names no longer used,
+    and what is said of a copy that lacks a few residues inside."""
+    k, gone, finds = 8, set(), []
     for f in top_parts(rec):
         slug, raw = slug_of(f), str(f.qualifiers["label"][0])
         c, q = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*")
@@ -251,6 +252,24 @@ def most_alike(rec, cards: dict, seqs: dict) -> set:
         p, d = seqs[best][1].rstrip("*"), max(set(tally[best]), key=tally[best].count)
         lo, hi = max(0, -d), min(len(got), len(p) - d)          # the residues of the copy that the part has too
         diff = [f"{p[i + d]}{i + d + 1}{got[i]}" for i in range(lo, hi) if p[i + d] != got[i]]
+        if hi - lo >= 0.9 * len(got) and len(diff) > 0.1 * (hi - lo) and not span:
+            # one to three residues lost inside (a BioID one Ala short): the same to both sides of the gap
+            lost = next(((x, d2 - d1) for d1 in range(4) for d2 in range(d1 + 1, d1 + 4) if len(p) - d2 - len(got) in (0, 1)
+                         for x in [next((i for i in range(1, len(got)) if got[i] != p[i + d1]), 0)] if x >= 20 and got[x:] == p[x + d2:x + d2 + len(got) - x]), None)
+            if lost:
+                x, size = lost
+                at = x + next(d1 for d1 in range(4) if got[1:x] == p[1 + d1:x + d1]) + 1
+                where = f"{at}" if size == 1 else f"{at}-{at + size - 1}"
+                _drop_changes(rec, raw)
+                f.qualifiers["db_xref"] = [str(r).rpartition("/")[0] + "/" + best if str(r).endswith("/" + slug) else r for r in f.qualifiers.get("db_xref", [])]
+                _rename_in_fusion(rec, f, c.get("name", slug), cards[best].get("name", best))
+                rename(rec, f, f"{cards[best].get('name', best)} [without {where}]")
+                s0, e0 = bounds(f, len(rec.seq))
+                finds.append({"kind": "difference", "tone": "found", "minor": True, "score": 40, "slug": best, "start": s0, "end": e0,
+                              "title": f"{_names(cards[best], best)} without {'one residue' if size == 1 else f'{size} residues'} inside",
+                              "text": f"Your copy lacks residue{'' if size == 1 else 's'} {where.replace('-', chr(0x2013))} of the catalog's part. The residues to both sides are the same."})
+                gone.add(slug)
+            continue
         if hi - lo < 0.9 * len(got) or len(diff) > 0.1 * (hi - lo):
             continue
         while lo < hi and got[lo] != p[lo + d]:
@@ -289,7 +308,7 @@ def most_alike(rec, cards: dict, seqs: dict) -> set:
             f.qualifiers["truncated"] = ["yes"]
             rename(rec, f, f"{name} ({3 * (lo + d) + 1}-{3 * (hi + d)})")
         gone.add(slug)
-    return gone
+    return gone, finds
 
 
 def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
