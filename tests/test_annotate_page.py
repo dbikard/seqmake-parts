@@ -2008,3 +2008,11 @@ def test_a_border_with_two_changes_is_drawn(page, flip):
     lb = _part("T-DNA_left_border_octopine")
     seq = _filler(300, 2431) + "G" + lb[1:15] + "G" + lb[16:] + _filler(300, 2432)
     assert "T-DNA_left_border_octopine" in {x["slug"] for x in _annotate(page, str(Seq(seq).reverse_complement()) if flip else seq)["parts"]}
+
+
+@pytest.mark.parametrize("kind,want", [("misc_feature", "SV40 NLS"), ("CDS", "dCas9")])
+def test_a_part_of_a_gene_keeps_its_own_name(page, kind, want):
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from insights import own_label
+    f = SeqFeature(SimpleLocation(0, 21, 1), type=kind, qualifiers={"gene": ["dCas9"], "note": ["SV40 NLS"]})
+    assert own_label(f) == want

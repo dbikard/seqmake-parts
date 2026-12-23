@@ -1170,8 +1170,9 @@ def _overlap(a, b) -> int:
 
 def own_label(f) -> str:
     keys = ("label", "gene", "product", "standard_name", "note")
-    if f.type in ("regulatory", "promoter", "terminator", "polyA_signal", "RBS", "enhancer") and 0 < len(str((f.qualifiers.get("note") or [""])[0])) <= 40:
-        keys = ("label", "standard_name", "note", "gene", "product")       # its gene is the one it serves
+    # the gene of these is the one they serve or lie in, not their own name
+    if f.type in ("regulatory", "promoter", "terminator", "polyA_signal", "RBS", "enhancer", "misc_feature", "misc_binding", "protein_bind", "sig_peptide", "mat_peptide", "misc_recomb") and 0 < len(str((f.qualifiers.get("note") or [""])[0])) <= 40:
+        keys = ("label", "standard_name", "note", "gene", "product")
     for k in keys:
         if f.qualifiers.get(k):
             return " ".join(str(f.qualifiers[k][0]).split())[:80]
