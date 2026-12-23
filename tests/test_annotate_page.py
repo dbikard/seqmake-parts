@@ -2976,3 +2976,10 @@ def test_a_tag_nothing_translates_has_no_story(page):
     names = lambda s: [x["common_name"] for x in _annotate(page, s)["insights"]["stories"]]
     shut = names(_part("pUC_ori") + _filler(300, 5071) + "TAATAATAA" + "GCA" * 3 + his + "TAA" + _filler(300, 5072))
     assert not any("His" in x for x in shut), shut
+
+
+@engine
+def test_a_piece_goes_on_past_one_other_residue(page):
+    q = _part("SYFP2").rstrip("*")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5081) + _coded(q[:224] + "L" + q[225:229] + _protein(30, 5082)) + _filler(300, 5083))
+    assert not any("last 45 bases" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]

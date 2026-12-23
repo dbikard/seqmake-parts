@@ -10,18 +10,18 @@ public record its sequence comes from. Browse it at
 **https://dbikard.github.io/seqmake-parts/**, or take the whole of it as GenBank,
 FASTA, JSON or RDF.
 
-**1256 parts** for molecular cloning and synthetic biology (promoters, CDSs,
+**1276 parts** for molecular cloning and synthetic biology (promoters, CDSs,
 terminators, RBSs, operators, origins, markers, tags, regulators), each an
 annotated record with Sequence Ontology typing and located sub-features.
 
-- **1255 of 1256 sequences are traced to a named public source**, with the record
-  and coordinates written on the part: for 1236 a database deposit (a GenBank or
+- **1275 of 1276 sequences are traced to a named public source**, with the record
+  and coordinates written on the part: for 1256 a database deposit (a GenBank or
   UniProt record, an Addgene plasmid, an iGEM part, an FPbase or PDB entry), for the others a paper's
   supplement or a patent, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
-- **1338 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 1338 of them with the supporting passage quoted. A second agent
+- **1387 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 1387 of them with the supporting passage quoted. A second agent
   re-reads the cited source to cross-check a claim; 1097 have been cross-checked so
   far (1097 confirmed, 0 flagged).
 - **Parts that were wrong are retired, not deleted**: 31 retired parts keep a page

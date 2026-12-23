@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "slug": "ERBV-1_2A",
+  "locus": "ERBV-1_2A",
+  "id": "ERBV-1_2A",
+  "description": "Short peptide that lets one yeast mRNA give two separate proteins: the ribosome skips a bond at its end. In baker's yeast it separated them best of 22 such peptides tested. It comes from equine rhinitis B virus; the usual E2A comes from equine rhinitis A virus.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GATNFSLLKLAGDVELNPGP",
+  "references": [
+    {
+      "authors": "Souza-Moreira TM, Navarrete C, Chen X, Zanelli CF, Valentini SR, Furlan M, Nielsen J, Krivoruchko A",
+      "title": "Screening of 2A peptides for polycistronic gene expression in yeast.",
+      "journal": "FEMS Yeast Res. 2018;18(5)",
+      "pubmed_id": "29617770",
+      "comment": "doi:10.1093/femsyr/foy036"
+    },
+    {
+      "authors": "Ren Y, Lin Q, Berro J",
+      "title": "2A peptide from ERBV-1 efficiently separates endogenous protein domains in the fission yeast Schizosaccharomyces pombe.",
+      "journal": "MicroPubl Biol. 2023;2023",
+      "pubmed_id": "37767365",
+      "comment": "doi:10.17912/micropub.biology.000941"
+    },
+    {
+      "authors": "Li D, Liu J, Sun L, Zhang J, Hou J",
+      "title": "Developing polycistronic expression tool in Yarrowia lipolytica.",
+      "journal": "Synth Syst Biotechnol. 2025;10(1):127-132",
+      "pubmed_id": "39493336",
+      "comment": "doi:10.1016/j.synbio.2024.09.010"
+    },
+    {
+      "authors": "Mukherjee M, Wang ZQ",
+      "title": "A well-characterized polycistronic-like gene expression system in yeast.",
+      "journal": "Biotechnol Bioeng. 2023;120(1):260-271",
+      "pubmed_id": "36168285",
+      "comment": "doi:10.1002/bit.28247"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 20,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ERBV-1 2A"
+        ],
+        "synonym": [
+          "ERBV-1 2A peptide",
+          "equine rhinitis B virus 2A",
+          "2A peptide (ERBV-1)"
+        ],
+        "note": [
+          "The bond between the last glycine and proline is not made: the glycine and all before it stay on the first protein, the proline starts the second. Some papers call this peptide E2A, the usual name of the equine rhinitis A virus peptide."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "GenBank:NC_003983.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "s_cerevisiae",
+    "yeast"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NC_003983.1 (equine rhinitis B virus 1, complete genome) 4183..4242, which encodes exactly these 20 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "yeast_efficiency",
+      "type": "domain_function",
+      "label": "In S. cerevisiae the 2A peptide of equine rhinitis B virus separated two fluorescent proteins with 91% efficiency, the best of 22 peptides.",
+      "value": {
+        "efficiency": "91%",
+        "host": "S. cerevisiae",
+        "P2A": "85%"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29617770",
+        "doi": "10.1093/femsyr/foy036",
+        "quote": "Three out of the 22 sequences showed high cleavage efficiency: 2A peptide from Equine rhinitis B virus (91%), Porcine teschovirus-1 (85%) and Operophtera brumata cypovirus-18 (83%)",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which 2A peptide to choose in yeast",
+      "source_read": "abstract"
+    },
+    {
+      "id": "site_dependence",
+      "type": "caveat",
+      "label": "In fission yeast its efficiency ranged from about 70% to about 99% between insertion sites in one protein.",
+      "value": {
+        "host": "Schizosaccharomyces pombe",
+        "efficiency": "70-99%"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "37767365",
+        "doi": "10.17912/micropub.biology.000941",
+        "quote": "range from ~70% to ~99% for End4 at different insertion sites",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "test it at your own site",
+      "source_read": "full_text"
+    }
+  ]
+}

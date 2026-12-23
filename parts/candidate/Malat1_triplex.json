@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "slug": "Malat1_triplex",
+  "locus": "Malat1_triplex",
+  "id": "Malat1_triplex",
+  "description": "RNA structure from the 3' end of the mouse Malat1 RNA that protects an RNA without a poly(A) tail. Placed behind a coding sequence, it lets the message be translated even when a guide RNA is cut off behind it.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GATTCGTCAGTAGGGTTGTAAAGGTTTTTCTTTTCCTGAGAAAACAACCTTTTGTTTTCTCAGGTTTTGCTTTTTGGCCTTTCCCTAGCTTTAAAAAAAAAAAAGCAAAA",
+  "references": [
+    {
+      "authors": "Wilusz JE, JnBaptiste CK, Lu LY, Kuhn CD, Joshua-Tor L, Sharp PA",
+      "title": "A triple helix stabilizes the 3' ends of long noncoding RNAs that lack poly(A) tails.",
+      "journal": "Genes Dev. 2012;26(21):2392-407",
+      "pubmed_id": "23073843",
+      "comment": "doi:10.1101/gad.204438.112"
+    },
+    {
+      "authors": "Nissim L, Perli SD, Fridkin A, Perez-Pinera P, Lu TK",
+      "title": "Multiplexed and programmable regulation of gene networks with an integrated RNA and CRISPR/Cas toolkit in human cells.",
+      "journal": "Mol Cell. 2014;54(4):698-710",
+      "pubmed_id": "24837679",
+      "comment": "doi:10.1016/j.molcel.2014.04.022"
+    },
+    {
+      "authors": "Campa CC, Weisbach NR, Santinha AJ, Incarnato D, Platt RJ",
+      "title": "Multiplexed genome engineering by Cas12a and CRISPR arrays encoded on single transcripts.",
+      "journal": "Nat Methods. 2019;16(9):887-893",
+      "pubmed_id": "31406383",
+      "comment": "doi:10.1038/s41592-019-0508-6"
+    }
+  ],
+  "features": [
+    {
+      "type": "regulatory",
+      "start": 0,
+      "end": 110,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Malat1 triplex"
+        ],
+        "synonym": [
+          "MALAT1 triplex",
+          "MALAT1 triple helix",
+          "Malat1 3' triplex",
+          "MALAT1_3 triplex"
+        ],
+        "note": [
+          "The RNA folds into a triple helix. It does not make the RNA end by itself: the guide RNA behind it is released by Csy4, a ribozyme or Cas12a. Some vectors have one A less in the run of A near the end."
+        ],
+        "db_xref": [
+          "SO:0001979",
+          "GenBank:NR_002847.3",
+          "GenBank:KJ796486.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "regulatory_class": [
+          "other"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NR_002847.3 (mouse Malat1 long non-coding RNA) 6582..6691, identical over 110 bp; also GenBank KJ796486.1 3939..4048, annotated there as MALAT1_3 triplex."
+  },
+  "functional_claims": [
+    {
+      "id": "translation_without_polya",
+      "type": "mechanism",
+      "label": "Placed after a coding sequence, the triple helix allows efficient translation of a transcript that has no poly(A) tail.",
+      "value": {
+        "effect": "translation without a poly(A) tail"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23073843",
+        "doi": "10.1101/gad.204438.112",
+        "quote": "when these structures are placed downstream from an ORF, the transcript is efficiently translated in vivo despite the lack of a poly(A) tail",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what it does in a construct",
+      "source_read": "abstract"
+    },
+    {
+      "id": "with_guide_rna",
+      "type": "application",
+      "label": "In human cells this 110 bp fragment was put between a coding sequence and a guide RNA, to make up for the poly(A) tail lost when Csy4 cuts the guide RNA out.",
+      "value": {
+        "use": "protein and guide RNA from one transcript",
+        "processing": "Csy4"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24837679",
+        "doi": "10.1016/j.molcel.2014.04.022",
+        "quote": "To complement the Csy4-mediated loss of the poly-(A) tail, we cloned a 110 bp fragment derived from the 3’ end of the mouse MALAT1 locus",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "its main use in vectors",
+      "source_read": "full_text"
+    }
+  ]
+}

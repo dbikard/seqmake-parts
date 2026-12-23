@@ -221,7 +221,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
             # the frame of a gene that the file draws here
             named = any(f.type in ("CDS", "gene") and f.location is not None and f.location.strand == o.strand and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
                         and str(f.extract(rec.seq)[3:_size(f) // 3 * 3].translate()).rstrip("*")[-60:] in o.protein_seq for f in own)
-            fits.append((inside * (3 if named else 1) * (1.4 if tagged else 1) * (2 if way == o.strand else 1.4 if not way and _expressed(rec, o.strand, segs, cards or {}) else 1), inside, o, fused, before))
+            fits.append((inside * (3 if named else 1) * (1.4 if tagged else 1) * (2 if way == o.strand else _expressed(rec, o.strand, segs, cards or {}) if not way else 1), inside, o, fused, before))
         if fits:
             top, most, best, partner, opens = max(fits, key=lambda x: x[0])
             # a gene and its mirror image can both be open: neither the length nor the codons tell which is read
@@ -311,8 +311,9 @@ def _from_site_1(rec, a: int, b: int) -> int:
     return {("1", "2"): 1, ("2", "1"): -1}.get((at.get("left"), at.get("right")), 0)
 
 
-def _expressed(rec, strand, segs, cards: dict) -> bool:
-    """A promoter part reads into this frame, or a terminator lies right behind it."""
+def _expressed(rec, strand, segs, cards: dict) -> float:
+    """What speaks for this frame around it: a promoter part that reads into it or a terminator right behind it (1.4), or both (2)."""
+    into = behind = False
     n = len(rec.seq)
     lo, hi = segs[0][0] + 1, segs[-1][1]
     for f in top_parts(rec):
@@ -321,10 +322,10 @@ def _expressed(rec, strand, segs, cards: dict) -> bool:
         kind = cards.get(slug_of(f), {}).get("feature_type")
         s, e = bounds(f, n)
         if kind == "promoter" and ((lo - e if strand == 1 else s - hi) % n) <= 400:
-            return True
+            into = True
         if (kind == "terminator" or "polyA" in slug_of(f)) and ((s - hi if strand == 1 else lo - e) % n) <= 200:
-            return True
-    return False
+            behind = True
+    return 2 if into and behind else 1.4 if into or behind else 1
 
 
 def frame_text(g: dict) -> str:

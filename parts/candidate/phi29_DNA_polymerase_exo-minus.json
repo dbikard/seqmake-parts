@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "slug": "phi29_DNA_polymerase_exo-minus",
+  "locus": "phi29_DNAP_exo",
+  "id": "phi29_DNA_polymerase_exo-minus",
+  "description": "Form of phi29 DNA polymerase that hardly proofreads: one change, D169A, nearly stops it removing bases from the 3' end. It makes more copying errors and is worse at opening double-stranded DNA. It was used in click editors, which write new DNA into the genome of human cells.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MKHMPRKMYSCDFETTTKVEDCRVWAYGYMNIEDHSEYKIGNSLDEFMAWVLKVQADLYFHNLKFDGAFIINWLERNGFKWSADGLPNTYNTIISRMGQWYMIDICLGYKGKRKIHTVIYDSLKKLPFPVKKIAKDFKLTVLKGDIDYHKERPVGYKITPEEYAYIKNAIQIIAEALLIQFKQGLDRMTAGSDSLKGFKDIITTKKFKKVFPTLSLGLDKEVRYAYRGGFTWLNDRFKEKEIGEGMVFDVNSLYPAQMYSRLLPYGEPIVFEGKYVWDEDYPLHIQHIRCEFELKEGYIPTIQIKRSRFYKGNEYLKSSGGEIADLWLSNVDLELMKEHYDLYNVEYISGLKFKATTGLFKDFIDKWTYIKTTSEGAIKQLAKLMLNSLYGKFASNPDVTGKVPYLKENGALGFRLGEEETKDPVYTPMGVFITAWARYTTITAAQACYDRIIYCDTDSIHLTGTEIPDVIKDIVDPKKLGYWAHESTFKRAKYLRQKTYIQDIYMKEVDGKLVEGSPDDYTDIKFSVKCAGMTDKIKKEVTFENFKVGFSRKMKPKPVQVPGGVVLVDDTFTIK",
+  "references": [
+    {
+      "authors": "Esteban JA, Soengas MS, Salas M, Blanco L",
+      "title": "3'-->5' exonuclease active site of phi 29 DNA polymerase. Evidence favoring a metal ion-assisted reaction mechanism.",
+      "journal": "J Biol Chem. 1994;269(50):31946-54",
+      "pubmed_id": "7989370"
+    },
+    {
+      "authors": "Ferreira da Silva J, Tou CJ, King EM, Eller ML, Rufino-Ramos D, Ma L, Cromwell CR, Metovic J, Benning FMC, Chao LH, Eichler FS, Kleinstiver BP",
+      "title": "Click editing enables programmable genome writing using DNA polymerases and HUH endonucleases.",
+      "journal": "Nat Biotechnol. 2025;43(6):923-935",
+      "pubmed_id": "39039307",
+      "comment": "doi:10.1038/s41587-024-02324-x"
+    },
+    {
+      "authors": "Soengas MS, Esteban JA, Lázaro JM, Bernad A, Blasco MA, Salas M, Blanco L",
+      "title": "Site-directed mutagenesis at the Exo III motif of phi 29 DNA polymerase; overlapping structural domains for the 3'-5' exonuclease and strand-displacement activities.",
+      "journal": "EMBO J. 1992;11(11):4227-37",
+      "pubmed_id": "1396603",
+      "comment": "doi:10.1002/j.1460-2075.1992.tb05517.x"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 575,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "phi29 DNA polymerase (exo-)"
+        ],
+        "synonym": [
+          "phi29 DNA polymerase D169A",
+          "exonuclease-deficient phi29 DNA polymerase",
+          "phi29 exo-"
+        ],
+        "note": [
+          "phi29 DNA polymerase with D169A. Single changes of Asp12, Glu14 or Asp66 also cut the exonuclease rate (Esteban et al. 1994)."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniParc:UPI0042C39908"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "variant_of": [
+          "phi29 DNA polymerase"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 168,
+      "end": 169,
+      "strand": 1,
+      "qualifiers": {
+        "parent": [
+          "phi29 DNA polymerase (exo-)"
+        ],
+        "label": [
+          "D169A"
+        ],
+        "note": [
+          "Leaves 0.1% of the 3'-5' exonuclease activity (Soengas et al. 1992)."
+        ],
+        "citation": [
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian",
+    "in_vitro"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniParc UPI0042C39908 (a patent sequence), the whole 575 aa, identical over 575 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "D169A_exonuclease",
+      "type": "sequence_variant",
+      "label": "D169A leaves 0.1% of the exonuclease activity.",
+      "value": {
+        "change": "D169A",
+        "exonuclease_activity": "0.1% of wild type"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1396603",
+        "doi": "10.1002/j.1460-2075.1992.tb05517.x",
+        "quote": "Change of the highly conserved Asp residue into Ala resulted in almost complete inactivation (0.1%) of the 3'-5' exonuclease.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what the change does",
+      "source_read": "abstract"
+    },
+    {
+      "id": "errors",
+      "type": "caveat",
+      "label": "D169A raises the rate at which wrong bases are inserted and extended.",
+      "value": {
+        "change": "D169A",
+        "effect": "more polymerization errors"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1396603",
+        "doi": "10.1002/j.1460-2075.1992.tb05517.x",
+        "quote": "the three mutations in the Exo III motif (Y165F, Y165C and D169A) produced enzymes with an increased frequency of misinsertion and extension of DNA polymerization errors",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "when not to use it",
+      "source_read": "abstract"
+    },
+    {
+      "id": "exonuclease_loss",
+      "type": "sequence_variant",
+      "label": "Changing Asp12, Glu14, Asp66 or Asp169 alone lowers the exonuclease rate about 100,000-fold.",
+      "value": {
+        "residues": [
+          "D12",
+          "E14",
+          "D66",
+          "D169"
+        ],
+        "fold": 100000
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "7989370",
+        "quote": "The critical function of residues Asp12, Glu14, Asp66, and Asp169 is supported by a 10(5)-fold reduction in the exonuclease catalytic rate upon single mutation.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what the change does",
+      "source_read": "abstract"
+    },
+    {
+      "id": "strand_displacement_affected",
+      "type": "caveat",
+      "label": "D169A strongly lowers the ability to replicate phi29 DNA, because strand displacement is defective.",
+      "value": {
+        "change": "D169A",
+        "activity": "strand displacement",
+        "effect": "lower"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1396603",
+        "doi": "10.1002/j.1460-2075.1992.tb05517.x",
+        "quote": "the three mutations in the Exo III motif strongly decreased (80- to 220-fold) the ability to replicate phi 29 DNA, this behaviour being due to a defect in the strand displacement activity",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "a side effect to expect",
+      "source_read": "abstract"
+    },
+    {
+      "id": "click_editing",
+      "type": "application",
+      "label": "In click editors in human cells, editing was generally more efficient with D169A than with the wild-type polymerase.",
+      "value": {
+        "host": "human cells",
+        "change": "D169A"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "39039307",
+        "doi": "10.1038/s41587-024-02324-x",
+        "quote": "Phi29 also permits click editing, with generally increased efficiencies in the unfused configuration and with exonuclease inactivation (D169A).",
+        "quote_source": "primary",
+        "section": "text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which form to choose for editing",
+      "source_read": "full_text"
+    }
+  ]
+}

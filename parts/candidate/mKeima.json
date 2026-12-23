@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "slug": "mKeima",
+  "locus": "mKeima",
+  "id": "mKeima",
+  "description": "Monomeric red fluorescent protein excited by blue light: it absorbs at 440 nm and emits at 620 nm. It can share one laser with a cyan fluorescent protein. Its signal differs in acid, so it is used to follow delivery to lysosomes.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MVSVIAKQMTYKVYMSGTVNGHYFEVEGDGKGKPYEGEQTVKLTVTKGGPLPFAWDILSPQLQYGSIPFTKYPEDIPDYFKQSFPEGYTWERSMNFEDGAVCTVSNDSSIQGNCFIYNVKISGENFPPNGPVMQKKTQGWEPSTERLFARDGMLIGNDYMALKLEGGGHYLCEFKSTYKAKKPVRMPGRHEIDRKLDVTSHNRDYTSVEQCEIAIARHSLLG",
+  "references": [
+    {
+      "authors": "Kogure T, Karasawa S, Araki T, Saito K, Kinjo M, Miyawaki A",
+      "title": "A fluorescent variant of a protein from the stony coral Montipora facilitates dual-color single-laser fluorescence cross-correlation spectroscopy.",
+      "journal": "Nat Biotechnol. 2006;24(5):577-81",
+      "pubmed_id": "16648840",
+      "comment": "doi:10.1038/nbt1207"
+    },
+    {
+      "authors": "Henderson JN, Osborn MF, Koon N, Gepshtein R, Huppert D, Remington SJ",
+      "title": "Excited state proton transfer in the red fluorescent protein mKeima.",
+      "journal": "J Am Chem Soc. 2009;131(37):13212-3",
+      "pubmed_id": "19708654",
+      "comment": "doi:10.1021/ja904665x"
+    },
+    {
+      "authors": "Katayama H, Kogure T, Mizushima N, Yoshimori T, Miyawaki A",
+      "title": "A sensitive and quantitative technique for detecting autophagic events based on lysosomal delivery.",
+      "journal": "Chem Biol. 2011;18(8):1042-52",
+      "pubmed_id": "21867919",
+      "comment": "doi:10.1016/j.chembiol.2011.05.013"
+    },
+    {
+      "authors": "Barbier M, Damron FH",
+      "title": "Rainbow Vectors for Broad-Range Bacterial Fluorescence Labeling.",
+      "journal": "PLoS One. 2016;11(3):e0146827",
+      "pubmed_id": "26937640",
+      "comment": "doi:10.1371/journal.pone.0146827"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 222,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "mKeima"
+        ],
+        "synonym": [
+          "mKeima-Red",
+          "monomeric Keima",
+          "m-Keima"
+        ],
+        "note": [
+          "Derived from a protein of the stony coral Montipora. Some fusions leave out the first methionine."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:Q1JV70",
+          "GenBank:KT878741.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt Q1JV70 (Montipora sp., from GenBank AB209969), the whole 222 aa. GenBank KT878741.1 (pUCP30T-mKeima) encodes the same protein."
+  },
+  "functional_claims": [
+    {
+      "id": "spectrum",
+      "type": "detection",
+      "label": "mKeima is excited best near 440 nm and emits near 620 nm.",
+      "value": {
+        "excitation_nm": 440,
+        "emission_nm": 620
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "19708654",
+        "doi": "10.1021/ja904665x",
+        "quote": "mKeima is an unusual monomeric red fluorescent protein (lambda(em)(max) approximately 620 nm) that is maximally excited in the blue (lambda(ex)(max) approximately 440 nm)",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which light and filter to use",
+      "source_read": "abstract"
+    },
+    {
+      "id": "autophagy",
+      "type": "application",
+      "label": "Keima survives in lysosomes and gives a different signal at acidic and neutral pH, which measures autophagy and mitophagy.",
+      "value": {
+        "use": "autophagy and mitophagy reporter"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "21867919",
+        "doi": "10.1016/j.chembiol.2011.05.013",
+        "quote": "We observed the accumulation inside lysosomal compartments of Keima, a coral-derived acid-stable fluorescent protein that emits different-colored signals at acidic and neutral pHs",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "its main use",
+      "source_read": "abstract"
+    },
+    {
+      "id": "slow_in_e_coli",
+      "type": "caveat",
+      "label": "In E. coli mKeima fluorescence was detected only 3 hours after induction, later than tdTomato, DsRed-Express and E2-Crimson.",
+      "value": {
+        "host": "E. coli",
+        "time": "3 h"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "26937640",
+        "doi": "10.1371/journal.pone.0146827",
+        "quote": "mKeima levels were not significantly detected until 3 H of induction",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "allow time before measuring",
+      "source_read": "full_text"
+    }
+  ]
+}

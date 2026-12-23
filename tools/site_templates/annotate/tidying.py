@@ -681,6 +681,18 @@ def grow_pieces(rec, cards: dict, seqs: dict) -> None:
         down = str(down[:len(down) // 3 * 3].translate())
         x = next((i for i in range(min(p, len(up))) if up[-1 - i] != q[p - 1 - i]), min(p, len(up)))
         y = next((i for i in range(min(len(q) - r, len(down))) if down[i] != q[r + i]), min(len(q) - r, len(down)))
+        # past one other residue, when four or more match again behind it, but not into another part
+        x2, y2 = x, y
+        if x + 5 <= min(p, len(up)) and all(up[-1 - i] == q[p - 1 - i] for i in range(x + 1, x + 5)):
+            x2 = next((i for i in range(x + 1, min(p, len(up))) if up[-1 - i] != q[p - 1 - i]), min(p, len(up)))
+        if y + 5 <= min(len(q) - r, len(down)) and all(down[i] == q[r + i] for i in range(y + 1, y + 5)):
+            y2 = next((i for i in range(y + 1, min(len(q) - r, len(down))) if down[i] != q[r + i]), min(len(q) - r, len(down)))
+        others = [bounds(g, n) for g in top_parts(rec) if g is not f and cards.get(slug_of(g), {}).get("coding")]
+        free = lambda lo, hi: not any(u <= hi and lo <= v for u, v in others)
+        ahead, behind = (s - 3 * x2 - 3, s - 1) if plus else (e + 1, e + 3 * x2 + 3), (e + 1, e + 3 * y2 + 3) if plus else (s - 3 * y2 - 3, s - 1)
+        # and only where it brings the piece close to the end of its protein: that end is then not gone
+        if not f.qualifiers.get("recoded"):
+            x, y = x2 if x2 > x and p - x2 <= 12 and free(*ahead) else x, y2 if y2 > y and len(q) - r - y2 <= 12 and free(*behind) else y
         a2, b2 = 3 * (p - x) + 1 if x else a, 3 * (r + y) if y else b
         if (a2, b2) == (a, b):
             continue
