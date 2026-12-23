@@ -7,8 +7,8 @@ const ENGINE = "engine-{{PYODIDE}}";      // the 20 MB that a new build of the p
 const HEAVY = /\/(pyodide|wheels|fonts)\/|\/catalog-[0-9a-f]+\.json$/;   // named by content or version
 
 // what the page needs besides the engine: kept before the page says it is ready
-const PAGE = ["./", "page.js", "worker.js", "../assets/site.css", "../assets/seqmake-part-view.js", "../assets/suggest.js",
-              "../assets/fonts/fonts.css", "example-pUC19.fasta"];
+const PAGE = ["./", "page.js", "worker.js", "../assets/site.css", "../assets/site.js", "../assets/signs.svg", "../assets/search.json",
+              "../assets/seqmake-part-view.js", "../assets/suggest.js", "../assets/fonts/fonts.css", "example-pUC19.fasta"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();

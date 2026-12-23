@@ -66,8 +66,8 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
 
 
 def test_index_and_part_pages_link_the_annotate_page():
-    assert 'href="annotate/">Annotate</a>' in build_site.TEMPLATE.read_text(encoding="utf-8")
-    assert 'href="../../annotate/">Annotate</a>' in build_site._masthead()
+    assert 'href="annotate/">Annotate</a>' in build_site._header("", home=True)
+    assert 'href="../../annotate/">Annotate</a>' in build_site._header("../../")
 
 
 def test_pyodide_closure_follows_dependencies():

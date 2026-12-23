@@ -23,7 +23,7 @@ from pathlib import Path
 from Bio import SeqIO
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from part_categories import CATEGORIES, category_for  # noqa: E402
+from part_types import PART_TYPES  # noqa: E402
 from part_json import is_sourced  # noqa: E402
 from so_terms import SO_NAMES, so_for  # noqa: E402
 
@@ -156,8 +156,8 @@ def parse_part(gb_path: Path) -> dict | None:
         "source_accession": source_accession,
         "so_term": main_so_id,
         "so_name": main_so_name,
-        # The browse shelf (tools/part_categories.py), derived from the SO term.
-        "category": category_for(main_so_id, main.type),
+        # What a bench biologist calls it (schema/part_types.json).
+        "part_type": canon.get("part_type"),
         "hosts": list(hosts),
         "synonyms": list(q.get("synonym", [])),
         # Collection membership is self-declared on the part's main feature
@@ -278,14 +278,10 @@ def retired_entries(retired: dict) -> list[dict]:
             for slug, m in sorted(retired.items())]
 
 
-def categories_summary(parts: list[dict]) -> list[dict]:
-    """The display categories (tools/part_categories.py) in order, with counts."""
-    out = []
-    for cid, (label, _chip) in CATEGORIES.items():
-        n = sum(p.get("category") == cid for p in parts)
-        if n:
-            out.append({"id": cid, "label": label, "n_parts": n})
-    return out
+def part_types_summary(parts: list[dict]) -> list[dict]:
+    """The part types (schema/part_types.json) in display order, with counts."""
+    return [{"id": tid, "label": t["label"], "definition": t["definition"],
+             "n_parts": sum(p.get("part_type") == tid for p in parts)} for tid, t in PART_TYPES.items()]
 
 
 def load_hosts() -> dict[str, dict]:
@@ -303,7 +299,7 @@ def hosts_summary(parts: list[dict]) -> list[dict]:
 
 def build_agent_index(manifest: dict) -> dict:
     """A compact, one-line-per-part discovery index for agents -- enough to FIND
-    and filter (slug, name, synonyms, type, SO role, category, hosts, status, claim count,
+    and filter (slug, name, synonyms, type, SO role, part type, hosts, status, claim count,
     cognate TFs), not the full detail. An agent narrows here, then fetches each
     part's ``record`` (canonical JSON) or the whole ``catalog`` for sub-features,
     functional claims, and references. Projected from the manifest, so it can
@@ -318,7 +314,7 @@ def build_agent_index(manifest: dict) -> dict:
             "kind": p["kind"],
             "so_term": p["so_term"],
             "so_name": p["so_name"],
-            "category": p.get("category"),
+            "part_type": p.get("part_type"),
             "status": p["status"],
             "sourced": p["sourced"],
             "n_claims": sum(not c.get("superseded_by") for c in p.get("functional_claims", [])),
@@ -366,7 +362,7 @@ def build_agent_index(manifest: dict) -> dict:
         "collections": [
             {"id": c["id"], "name": c["name"], "n_parts": c["n_parts"]}
             for c in manifest["collections"]],
-        "categories": manifest.get("categories", []),
+        "part_types": manifest.get("part_types", []),
         "hosts": manifest.get("hosts", []),
         "retired": [{"slug": r["slug"], "name": r["name"], "replaced_by": r["replaced_by"]}
                     for r in manifest.get("retired", [])],
@@ -402,7 +398,7 @@ candidate) carrying {n['n_functional_claims']} functional claims.
 ## For agents: where to start
 
 1. Discovery index -- one compact line per part (slug, name, synonyms, type, SO
-   role, category, hosts, status, sourced, claim count, cognate TFs). Narrow
+   role, part type, hosts, status, sourced, claim count, cognate TFs). Narrow
    here first:
      {BASE_IRI}/index.json
 2. Full manifest -- every part with its sub-features, functional claims, and
@@ -422,10 +418,10 @@ candidate) carrying {n['n_functional_claims']} functional claims.
 7. Part-record JSON Schema:
      {BASE_IRI}/schema/part.schema.json
 
-## Category and hosts
+## Part type and hosts
 
-`category` is a browse shelf derived from the part's SO term (promoter,
-translation, cds, protein_tag_domain, terminator, origin, viral, ...). `hosts`
+`part_type` is what a bench biologist calls the part (promoter, origin, resistance,
+fluorescent, tag, ...); the top-level `part_types` list defines each value. `hosts`
 lists the organisms or host groups the part is meant to work in, from a small
 vocabulary (e_coli, bacteria, bacterial groups such as pseudomonas, bacillus or
 streptomyces, s_cerevisiae, yeast, mammalian, insect, zebrafish, plants, in_vitro,
@@ -523,7 +519,7 @@ def main() -> None:
              "n_validated": sum(p["status"] == "validated" for p in ms),
              "members": [p["slug"] for p in sorted(ms, key=lambda x: x["name"].lower())]}
             for cid, ms in sorted(collections.items())],
-        "categories": categories_summary(parts),
+        "part_types": part_types_summary(parts),
         "hosts": hosts_summary(parts),
         "retired": retired_entries(load_retired()),
     }

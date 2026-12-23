@@ -307,6 +307,7 @@ const FINAL_SCHEMA = {
     slug: { type: 'string' },
     sequence: { type: 'string' },
     feature_type: { type: 'string' },
+    part_type: { type: 'string', description: 'what a bench biologist calls the part, one id defined in schema/part_types.json: promoter, enhancer_insulator, operator, rbs_utr, terminator, intron, rna, origin, recombination_site, transposon, viral_element, cloning_site, resistance, marker, fluorescent, reporter, regulator, editing, recombinase, replication, viral_protein, tag, localization, linker_cleavage, degron, switch, protein' },
     description: { type: 'string', description: 'one-line summary for the record' },
     provenance: {
       type: 'object',
