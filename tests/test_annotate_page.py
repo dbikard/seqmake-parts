@@ -1770,3 +1770,12 @@ def test_six_histidines_in_another_frame_of_a_gene_are_no_tag(page):
         SeqIO.write(rec, out, "genbank")
         r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
         assert sum(p["slug"] == "6xHis" for p in r["parts"]) == tags, (shift, r["parts"])
+
+
+@engine
+def test_the_guide_site_enzyme_that_cuts_elsewhere_and_a_poly_a(page):
+    s = _part("AtU6-26_promoter") + "TCCCTTCGTTGTCTTCGAGAAGACCT" + _part("sgRNA_scaffold")
+    r = _annotate(page, _filler(300, 1015) + s + _filler(900, 1016) + "GAAGAC" + _filler(300, 1601) + "A" * 60 + _filler(200, 1602))
+    f = next(f for f in r["insights"]["findings"] if f["title"].startswith("No guide"))
+    assert "also cuts elsewhere" in f["text"], f["text"]
+    assert any(p["label"].startswith("poly(A) stretch (60 A)") for p in r["parts"]) or "poly(A) stretch (60 A)" in json.dumps(r["molecule"]["features"], ensure_ascii=False)

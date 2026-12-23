@@ -1081,11 +1081,15 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                 if s > score:
                     best, score = g, s
         # the file's gene is a third longer than ours: a fusion, which the page does not know better
-        if best is not None and not cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f) and _size(f) > _size(best) + 300 \
-                and not any(x[:3] == y[:3] for x in _words(own_label(f)) if x not in ("the", "promoter", "terminator") for y in _words(
-                    " ".join([_label(best), *cards.get(slug_of(best), {}).get("all_names", [])])) if len(y) > 2):
-            best = None                 # the GAL3 promoter of the file holds ARS1: it is more than that
-        if best is not None and f.type == "CDS" and cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f):
+        if best is not None and not cards.get(slug_of(best), {}).get("coding") and slug_of(best):
+            alike = any(x[:3] == y[:3] for x in _words(own_label(f)) if x not in ("the", "promoter", "terminator") for y in _words(
+                " ".join([_label(best), *cards.get(slug_of(best), {}).get("all_names", [])])) if len(y) > 2)
+            held = [g for g in top_parts(rec) if g is not best and _size(g) >= 40 and _overlap(f, g) >= 0.95 * _size(g) and _overlap(best, g) < 0.5 * _size(g)]
+            # the GAL3 promoter of the file holds ARS1, its hsp70 promoter the minimal one, its guide RNA a promoter: they are more than that
+            if not alike and (held or _overlap(f, best) < 0.75 * _size(f) and _size(f) > _size(best) + 300) \
+                    or _overlap(f, best) < 0.6 * _size(f) and _size(f) > _size(best) + 100:
+                best = None
+        if best is not None and cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f) and (f.type == "CDS" or _size(f) > _size(best) + 200):
             best = None
         s, e = bounds(f, n)
         row = {"yours": own_label(f), "type": f.type, "start": s, "end": e}

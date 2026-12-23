@@ -138,11 +138,22 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             elif size <= 24:
                 # U6 and T7 start on a G that often is added in front of a 20-base guide
                 add = 1 if size == 21 and s[0] == "G" else 0
+                # nineteen behind a promoter that ends on the G where the transcript starts: that G is the first of twenty
+                if size == 19 and fr.text(lo - 1, hi, 1)[:1] == "G" and g.location.strand != -1 and lo > 0:
+                    lo, size, s = lo - 1, 20, "G" + s
+                elif size == 19 and g.location.strand == -1 and hi < fr.n and fr.text(lo, hi + 1, -1)[:1] == "G":
+                    hi, size, s = hi + 1, 20, "G" + s
                 if size == 22 and s[:2] in ("TG", "TT") and any(slug_of(p) == "mU6" and fr.between(p, g) == (lo, hi) for p in promoters):
                     add = 2             # the last bases of the promoter, which the catalog part leaves out
                 a, b = (lo + add, hi) if g.location.strand != -1 else (lo, hi - add)
                 out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[add:]}",
                                       f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
+    # the tail of an mRNA template
+    for strand, base in ((1, "A"), (-1, "T")):
+        for m in re.finditer(base + "{30,}", fr.seq):
+            k = m.end() - m.start()
+            out.append(fr.feature(m.start(), m.end(), strand, "misc_feature", f"poly(A) stretch ({k} A)",
+                                  f"{k} A in a row. In a template for RNA made in the tube, such a stretch gives the transcript its poly(A) tail."))
     # a scaffold with other loops (MS2 stem loops) still starts as every SpCas9 scaffold does
     for p in promoters:
         minus = p.location.strand == -1
@@ -219,14 +230,23 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
 def empty_sites(rec, found: list) -> list[dict]:
     """No guide or spacer is cloned yet: the cloning site is still there."""
     out = []
+    seq = str(rec.seq).upper() + (str(rec.seq[:12]).upper() if rec.annotations.get("topology") == "circular" else "")
     for f in found:
         m = re.match(r"(guide|spacer) cloning site \((.+)\)", f.qualifiers["label"][0])
         if m:
             s, e = bounds(f, len(rec.seq))
+            # a site elsewhere cuts the vector as well
+            more = []
+            for enzyme in m[2].split(" and "):
+                site = _TYPE_IIS.get(enzyme, "-")
+                away = [k.start() + 1 for x in (site, _rc(site)) if site != "-" for k in re.finditer(f"(?={x})", seq) if not any(
+                    bounds(g, len(rec.seq))[0] - 20 <= k.start() + 1 <= bounds(g, len(rec.seq))[1] + 20 for g in found if "cloning site" in str(g.qualifiers["label"][0]))]
+                if away:
+                    more.append(f" {enzyme} also cuts elsewhere on this plasmid (its site is at {_join([f'{x:,}' for x in sorted(away)[:4]])}{' and other places' if len(away) > 4 else ''}).")
             out.append({"kind": "design", "tone": "found", "minor": False, "slug": "", "score": 80, "start": s, "end": e,
                         "title": f"No {m[1]} is cloned here yet",
                         "text": f"Cut with {m[2].replace(' and ', ' or ')} to take out these {_size(f):,} bp and put your {m[1]} in their place."
-                                + (" " + x[1] if (x := re.search(r"(\w+ leaves the sticky ends .*)", str(f.qualifiers.get("note", [""])[0]))) else "")})
+                                + (" " + x[1] if (x := re.search(r"(\w+ leaves the sticky ends .*)", str(f.qualifiers.get("note", [""])[0]))) else "") + "".join(more)})
     return out
 
 
