@@ -2952,3 +2952,11 @@ def test_a_gfp_with_a_dark_chromophore_is_no_half_of_a_split_one(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 5041) + _coded(q[:at] + "GGG" + q[at + 3:172] + _protein(40, 5042)) + _filler(300, 5043))
     texts = [f["title"] + f["text"] for f in r["insights"]["findings"]]
     assert not any("BiFC" in t for t in texts) and any("not expected to glow" in t for t in texts), texts
+
+
+@engine
+def test_the_protein_that_shares_the_most_gives_the_name(page):
+    q = _part("mCherry").rstrip("*")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5051) + _coded("M" + _protein(20, 5052) + q[8:]) + _filler(300, 5053))
+    labels = [p["label"] for p in r["parts"]]
+    assert any(x.startswith("mCherry") for x in labels) and not any(x.startswith("mRFP1") for x in labels), labels

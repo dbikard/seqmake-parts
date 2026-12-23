@@ -15,12 +15,12 @@ import re
 
 from seqmake.annotate.orf_detect import detect_orfs
 
-from record import _label, _names, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
+from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
     clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change,
-    full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
+    full_names, halves_of_b0015, lead_with_the_protein, most_alike, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
     complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, spliced_genes, trim_pieces, true_starts,
@@ -75,8 +75,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             if s > e or any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes if slug_of(g)):
                 return False
             within = lambda o: any(a <= s - 1 and e <= b for a, b in (o.segments or [(o.start, o.end)]))
+            # CCATGG reads the same on both strands: the longer frame that starts there is the gene
+            within_ = lambda o: within(o) or (s - 1 <= o.start <= e if o.strand == 1 else s - 1 <= o.end <= e)
             mine = max((o.length_aa for o in long if o.strand == f.location.strand and min(abs((o.start if o.strand == 1 else n - o.end) - (s - 1 if o.strand == 1 else n - e)), n) <= 16), default=300)
-            return any(o.strand != f.location.strand and within(o) and o.length_aa > 2 * mine for o in long)
+            return any(o.strand != f.location.strand and within_(o) and o.length_aa > 2 * mine for o in long)
         rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not drowned(f)]
     # nor does a protein start well inside an exon the file marks, unless a known one does
     exons = [x for x in own if x.type == "exon" and x.location is not None]
@@ -116,6 +118,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     halves_of_b0015(rec, cards, seqs or {})
     exact_sibling(rec, cards, seqs or {})
     trc_not_tac(rec, cards, seqs or {})
+    changed = most_alike(rec, cards, seqs or {})
+    still = {slug_of(f) for f in top_parts(rec)}
+    named = [x for x in named if x["slug"] not in changed or x["slug"] in still]
+    whole = [x for x in whole if x["slug"] not in changed or x["slug"] in still]
     check.after_naming(rec, own, cards, seqs or {})
     nearest_sibling(rec, cards, seqs or {})
     named += without_its_change(rec, cards)
@@ -142,6 +148,12 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     piece_of_a_neighbour(rec, cards, seqs or {})
     read_pieces(rec, cards, seqs or {})
     grow_pieces(rec, cards, seqs or {})
+    for x in whole:                     # where the two parts of a gene are, as far as they reach now
+        two = [(piece_range(_label(f)), bounds(f, len(rec.seq))) for f in top_parts(rec) if x["kind"] == "split" and slug_of(f) == x["slug"] and piece_range(_label(f))]
+        if len(two) == 2 and all((r[0] - 1) % 3 == 0 for r, _ in two):
+            (r1, (a1, b1)), (r2, (a2, b2)) = sorted(two)
+            x["text"] = re.sub(r"^Its residues .*? are at [\d,\u2013]+, its residues .*? at [\d,\u2013]*\d", f"Its residues {r1[0] // 3 + 1}\u2013{r1[1] // 3} are at {a1:,}\u2013{b1:,}, "
+                               f"its residues {r2[0] // 3 + 1}\u2013{r2[1] // 3} at {a2:,}\u2013{b2:,}", x["text"])
     if gone := closer_piece(rec, cards):
         whole = [x for x in whole if (x["slug"], x["start"]) not in gone]
     clean_ends(rec, cards, seqs or {})

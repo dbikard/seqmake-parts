@@ -833,6 +833,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                     text += f" {more} more {'base does' if more == 1 else 'bases do'} not match."
         if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
             text, k = f"Your copy carries {_join(told)}.", len(told)
+            if k != int(count[1]) and (label := str(f.qualifiers["label"][0])).count(f"[{count[1]} "):      # one count on the map and in the text
+                rename(rec, f, label.replace(f"[{count[1]} ", f"[{k} "))
             if papers := paper_numbers(told, c):
                 text += f" Papers number {'it' if k == 1 else 'them'} {_join(papers)}."
             # all of them side by side at one end: a gene that ends, or starts, in other sequence

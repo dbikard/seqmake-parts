@@ -821,7 +821,8 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
         st = f.location.strand
         a, b = 3 * (first + at) + 1, 3 * (first + at + size)
         name = _names(c, slug)
-        g = SeqFeature(SimpleLocation(lo, hi, _strand_of(rec, lo, hi, rest[at:at + size])), type="misc_feature")
+        way = _strand_of(rec, lo, hi, rest[at:at + size])
+        g = SeqFeature(SimpleLocation(lo, hi, way), type="misc_feature")
         g.qualifiers = {"label": [f"{c.get('name', slug)} ({a}-{b})"], "db_xref": [PART_IRI + slug], "truncated": ["yes"], "split": ["yes"]}
         # the two follow each other without a base between them: one piece
         s, e = bounds(f, n)
