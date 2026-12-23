@@ -2482,3 +2482,20 @@ def test_residues_between_a_piece_and_its_rest_are_told_in_the_same_frame(page):
     s = _filler(300, 2751) + "ATG" + _coded(q[:123] + "TR" + q[123:181] + _protein(90, 2752)) + "TAA" + _filler(300, 2753)
     t = [f["text"] for f in _annotate(page, s)["insights"]["findings"] if "Protein A" in f["title"]]
     assert not any("another frame" in x for x in t), t
+
+
+@engine
+def test_ura3_joined_to_another_gene_is_no_selection_marker(page):
+    q = _part("URA3")
+    told = lambda gene: _annotate(page, _part("ColE1") + _filler(300, 2761) + gene + _filler(300, 2762) + _part("Pbla") + _coded(_part("blaTEM-116")))["insights"]["profile"]["selects"]["URA3"]
+    assert told(_coded(q) + "TAA") == ["yeast, without uracil"]
+    assert told("ATG" + _coded(_protein(17, 2763) + q[1:]) + "TAA") == []
+
+
+@engine
+def test_the_note_names_a_promoter_that_the_gene_name_misnames(page):
+    s = _part("pUC_ori") + _filler(1800, 2764)
+    a = len(_part("pUC_ori"))
+    r = _annotate(page, _file(s, ("regulatory", a + 100, a + 1500, 1, {"regulatory_class": "promoter", "gene": "Nos", "note": "derived from rice, ubi1 gene promoter with first intron"})))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert any("ubi1" in x for x in labels) and not any(x.startswith("Nos") for x in labels), labels

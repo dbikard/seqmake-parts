@@ -123,7 +123,9 @@ def profile(rec, cards: dict) -> dict:
         if c.get("lacks") and name not in markers:
             markers.append(name)
             # the notes name the cells when they are not yeast ("Aspergillus, without uracil")
-            selects[name] = [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
+            # without its own start codon it is read from the gene in front of it: a reporter, or behind another promoter
+            fused = _size(f) >= 300 and str(f.extract(rec.seq)[:3]).upper() != "ATG"
+            selects[name] = [] if fused else [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
     # a plasmid of E. coli is selected there by one of its genes: when none is known to do it, say nothing of cells
     if "E. coli" in hosts and markers and not any("bacteria" in x for x in selects.values()):
         selects = {k: (v if v and ", without " in v[0] else []) for k, v in selects.items()}
