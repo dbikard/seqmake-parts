@@ -122,10 +122,11 @@ def profile(rec, cards: dict) -> dict:
                 selects[c["marker"]] = [*was, *(x for x in told if x not in was)] if was and told else []
         if c.get("lacks") and name not in markers:
             markers.append(name)
-            selects[name] = [f"yeast, without {c['lacks']}"]
+            # the notes name the cells when they are not yeast ("Aspergillus, without uracil")
+            selects[name] = [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
     # a plasmid of E. coli is selected there by one of its genes: when none is known to do it, say nothing of cells
     if "E. coli" in hosts and markers and not any("bacteria" in x for x in selects.values()):
-        selects = {k: (v if v and v[0].startswith("yeast, without") else []) for k, v in selects.items()}
+        selects = {k: (v if v and ", without " in v[0] else []) for k, v in selects.items()}
     return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers, "selects": selects,
             "shuttle": "E. coli" in hosts and any(h not in ("E. coli", "other bacteria") for h in hosts)}
 

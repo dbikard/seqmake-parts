@@ -12707,6 +12707,33 @@ part:SYFP2 a sbol:Component ;
     cat:slug "SYFP2" ;
     cat:sourceAccession "NCBI:AAZ65845.1" .
 
+part:S_MAR_IFNB1 a sbol:Component ;
+    rdfs:label "S/MAR (human IFNB1)" ;
+    dcterms:description "Scaffold/matrix attachment region from beside the human interferon-beta gene, used in pEPI-type plasmids. It lets a plasmid replicate and stay in mammalian cells without integrating, provided transcription runs through it. The shorter IFNB1 SAR of retroviral vectors is a piece of it." ;
+    dcterms:references pubmed:19559736,
+        pubmed:20230618,
+        pubmed:2223779,
+        pubmed:31509492,
+        pubmed:9862961 ;
+    dcterms:title "S/MAR (human IFNB1)" ;
+    sbol:displayId "S_MAR_IFNB1" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:S_MAR_IFNB1_sequence ;
+    sbol:role so:0000036 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M83137> ;
+    skos:altLabel "IFNB1 S/MAR",
+        "full-length interferon-beta S/MAR",
+        "pEPI S/MAR" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:S_MAR_IFNB1_claim_episomal,
+        part:S_MAR_IFNB1_claim_retention ;
+    cat:host "mammalian" ;
+    cat:slug "S_MAR_IFNB1" ;
+    cat:sourceAccession "GenBank:M83137" .
+
 part:SaCas9 a sbol:Component ;
     rdfs:label "SaCas9" ;
     dcterms:description "Compact Cas9 from Staphylococcus aureus, small enough to fit in one AAV vector together with its guide RNA. It cuts next to an NNGRRT PAM and needs its own guide RNA scaffold, not the SpCas9 one." ;
@@ -22535,6 +22562,67 @@ part:psbA_terminator_tobacco a sbol:Component ;
     cat:host "plants" ;
     cat:slug "psbA_terminator_tobacco" ;
     cat:sourceAccession "GenBank:Z00044" .
+
+part:pyrG_A_fumigatus a sbol:Component ;
+    rdfs:label "pyrG (A. fumigatus)" ;
+    dcterms:description "Selection marker for Aspergillus, taken from Aspergillus fumigatus: it lets pyrG mutants grow without added uracil or uridine. It works in A. nidulans as well as in A. fumigatus. It differs enough from the A. nidulans pyrG gene that it does not integrate there." ;
+    dcterms:references pubmed:26177455,
+        pubmed:32019798,
+        pubmed:40173139,
+        pubmed:9618589 ;
+    dcterms:title "pyrG (A. fumigatus)" ;
+    sbol:displayId "pyrG_A_fumigatus" ;
+    sbol:hasFeature part:pyrG_A_fumigatus_feature_0,
+        part:pyrG_A_fumigatus_feature_1,
+        part:pyrG_A_fumigatus_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pyrG_A_fumigatus_sequence ;
+    sbol:role so:0000704 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/O13410> ;
+    skos:altLabel "A. fumigatus pyrG",
+        "AFUA_2G08360",
+        "AFUM_pyrG",
+        "AfpyrG",
+        "Aspergillus fumigatus pyrG",
+        "pyrG-AF",
+        "pyrGAf" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pyrG_A_fumigatus_claim_functional,
+        part:pyrG_A_fumigatus_claim_no_native_integration,
+        part:pyrG_A_fumigatus_claim_pfc330_selection ;
+    cat:slug "pyrG_A_fumigatus" ;
+    cat:sourceAccession "UniProt:O13410" .
+
+part:pyrG_A_nidulans a sbol:Component ;
+    rdfs:label "pyrG (A. nidulans)" ;
+    dcterms:description "Selection marker for Aspergillus nidulans: it lets pyrG mutants grow without added uracil or uridine. The gene comes from the same fungus, so a plasmid that carries it can integrate at the chromosome's own pyrG gene." ;
+    dcterms:references pubmed:19908039,
+        pubmed:26177455,
+        pubmed:3328733 ;
+    dcterms:title "pyrG (A. nidulans)" ;
+    sbol:displayId "pyrG_A_nidulans" ;
+    sbol:hasFeature part:pyrG_A_nidulans_feature_0,
+        part:pyrG_A_nidulans_feature_1,
+        part:pyrG_A_nidulans_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pyrG_A_nidulans_sequence ;
+    sbol:role so:0000704 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P10652> ;
+    skos:altLabel "A. nidulans pyrG",
+        "AN6157",
+        "ANpyrG",
+        "Aspergillus nidulans pyrG" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pyrG_A_nidulans_claim_complementation,
+        part:pyrG_A_nidulans_claim_integration ;
+    cat:slug "pyrG_A_nidulans" ;
+    cat:sourceAccession "UniProt:P10652" .
 
 part:rAPOBEC1 a sbol:Component ;
     rdfs:label "rAPOBEC1" ;
@@ -49167,6 +49255,175 @@ part:PQ5_interaction_CymR_p_target a sbol:Participation ;
     sbol:participant part:PQ5_feature_0 ;
     sbol:role sbo:0000642 .
 
+part:PR_cmtO a sbol:Component ;
+    rdfs:label "PR/cmtO promoter" ;
+    dcterms:description "Promoter that cumate switches on, made for Methylobacterium extorquens and also used in Rhizobium etli. The repressor CymR holds it down until cumate is added. Expression then rises with the dose, up to about 10-fold, but some remains without cumate." ;
+    dcterms:references pubmed:23648175,
+        pubmed:33384681 ;
+    dcterms:title "PR/cmtO promoter" ;
+    sbol:displayId "PR_cmtO" ;
+    sbol:hasFeature part:PR_cmtO_feature_0,
+        part:PR_cmtO_feature_1,
+        part:PR_cmtO_feature_2,
+        part:PR_cmtO_sub_CymR ;
+    sbol:hasInteraction part:PR_cmtO_interaction_CymR ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PR_cmtO_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KC296704> ;
+    skos:altLabel "P(R/cmtO)",
+        "PR/cmtO",
+        "pLC290 promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:PR_cmtO_claim_inducer_range,
+        part:PR_cmtO_claim_leakiness,
+        part:PR_cmtO_claim_regulatory_range,
+        part:PR_cmtO_claim_rhizobium ;
+    cat:host "bacteria" ;
+    cat:regulatedBy part:CymR ;
+    cat:slug "PR_cmtO" ;
+    cat:sourceAccession "GenBank:KC296704" .
+
+part:PR_cmtO_claim_inducer_range a cat:FunctionalClaim ;
+    rdfs:label "PR/cmtO responds to 0.1 to 5 µg/ml of cumate (0.6 to 30 µM)." ;
+    dcterms:references pubmed:23648175 ;
+    prov:wasDerivedFrom pubmed:23648175 ;
+    prov:wasGeneratedBy part:PR_cmtO_claim_inducer_range_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "inducer" ;
+    cat:claimValue "{\"host\": \"Methylobacterium extorquens\", \"inducer\": \"cumate\", \"range\": \"0.1-5 \\u00b5g/ml\", \"range_molar\": \"0.6-30 \\u00b5M\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:inducer "cumate" ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "promoter was observed to respond to a range of 0.1 to 5 µg/ml (0.6 to 30 µM) of Q" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Findings" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the dose to use" .
+
+part:PR_cmtO_claim_inducer_range_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:PR_cmtO_claim_leakiness a cat:FunctionalClaim ;
+    rdfs:label "Without cumate, PR/cmtO in M. extorquens still gave about a tenth of its full expression, roughly three times the basal level of the sister promoter PR/tetO." ;
+    dcterms:references pubmed:23648175 ;
+    prov:wasDerivedFrom pubmed:23648175 ;
+    prov:wasGeneratedBy part:PR_cmtO_claim_leakiness_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "leakiness" ;
+    cat:claimValue "{\"basal_fraction\": 0.1, \"basal_vs_PR_tetO\": 3, \"host\": \"Methylobacterium extorquens\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the basal level of expression from P R/cmtO was found to be approximately 3-fold higher than that of P R/tetO" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Findings" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "warns against using it for toxic genes" .
+
+part:PR_cmtO_claim_leakiness_provenance a prov:Activity ;
+    cat:agent "second-reader" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:PR_cmtO_claim_regulatory_range a cat:FunctionalClaim ;
+    rdfs:label "In M. extorquens grown on succinate, cumate raised expression from PR/cmtO about 10-fold; on methanol, about 5-fold." ;
+    dcterms:references pubmed:23648175 ;
+    prov:wasDerivedFrom pubmed:23648175 ;
+    prov:wasGeneratedBy part:PR_cmtO_claim_regulatory_range_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "dynamic_range" ;
+    cat:claimValue "{\"fold\": 10, \"fold_on_methanol\": 5.4, \"host\": \"Methylobacterium extorquens\", \"inducer\": \"cumate\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:foldChange 10.0 ;
+    cat:inducer "cumate" ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "These hybrid promoters, P(R/cmtO) and P(R/tetO), were found to have high levels of expression in M. extorquens with a regulatory range of 10-fold and 30-fold, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract; Table 1" ;
+    cat:sourceTable "Table 1" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how much the promoter can be turned up" .
+
+part:PR_cmtO_claim_regulatory_range_provenance a prov:Activity ;
+    cat:agent "second-reader" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:PR_cmtO_claim_rhizobium a cat:FunctionalClaim ;
+    rdfs:label "In Rhizobium etli, the promoter on the vector pLC290 drove a cloned regulator gene when cumate was added at 5 µg/ml." ;
+    dcterms:references pubmed:33384681 ;
+    prov:wasDerivedFrom pubmed:33384681 ;
+    prov:wasGeneratedBy part:PR_cmtO_claim_rhizobium_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"concentration\": \"5 \\u00b5g/ml\", \"hosts\": [\"Rhizobium etli\"], \"inducer\": \"cumate\", \"vector\": \"pLC290\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:inducer "cumate" ;
+    cat:sourceQuote "gene expressed from the cumate-inducible promotor (P R/cmtO ) was obtained by cloning the RetPC57 coding region in the broad-host range vector pLC290" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Materials and Methods" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "a second host, from another lab" .
+
+part:PR_cmtO_claim_rhizobium_provenance a prov:Activity ;
+    cat:agent "second-reader" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:PR_cmtO_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:23648175 ;
+    dcterms:title "-35" ;
+    sbol:displayId "PR_cmtO_feature_0" ;
+    sbol:hasLocation part:PR_cmtO_feature_0_range ;
+    sbol:role so:0000176 .
+
+part:PR_cmtO_feature_0_range a sbol:Range ;
+    sbol:end 49 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PR_cmtO_sequence ;
+    sbol:start 44 .
+
+part:PR_cmtO_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:23648175 ;
+    dcterms:title "-10" ;
+    sbol:displayId "PR_cmtO_feature_1" ;
+    sbol:hasLocation part:PR_cmtO_feature_1_range ;
+    sbol:role so:0000175 .
+
+part:PR_cmtO_feature_1_range a sbol:Range ;
+    sbol:end 69 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PR_cmtO_sequence ;
+    sbol:start 64 .
+
+part:PR_cmtO_feature_2_range a sbol:Range ;
+    sbol:end 108 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PR_cmtO_sequence ;
+    sbol:start 83 .
+
+part:PR_cmtO_interaction_CymR a sbol:Interaction ;
+    sbol:displayId "PR_cmtO_interaction_CymR" ;
+    sbol:hasParticipation part:PR_cmtO_interaction_CymR_p_agent,
+        part:PR_cmtO_interaction_CymR_p_target ;
+    sbol:type sbo:0000169 .
+
+part:PR_cmtO_interaction_CymR_p_agent a sbol:Participation ;
+    sbol:participant part:PR_cmtO_sub_CymR ;
+    sbol:role sbo:0000020 .
+
+part:PR_cmtO_interaction_CymR_p_target a sbol:Participation ;
+    sbol:participant part:PR_cmtO_feature_2 ;
+    sbol:role sbo:0000642 .
+
 part:PSAD_promoter_claim_high_expression a cat:FunctionalClaim ;
     rdfs:label "The PSAD flanking regions, promoter and terminator together, allow high expression of endogenous and foreign genes in Chlamydomonas." ;
     dcterms:references pubmed:11523806 ;
@@ -55018,6 +55275,56 @@ part:SYFP2_feature_6_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:SYFP2_sequence ;
     sbol:start 207 .
+
+part:S_MAR_IFNB1_claim_episomal a cat:FunctionalClaim ;
+    rdfs:label "The S/MAR next to the human IFNB1 gene gives plasmids stable episomal replication and retention in mammalian cells, once they are stably transfected and selected; it needs transcription through it." ;
+    dcterms:references pubmed:19559736 ;
+    prov:wasDerivedFrom pubmed:19559736 ;
+    prov:wasGeneratedBy part:S_MAR_IFNB1_claim_episomal_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"condition\": \"stably transfected and selected\", \"effect\": \"episomal replication and retention\", \"host\": \"mammalian cells\", \"requires\": \"transcription through the element\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "has been shown to confer a stable episomal replication and retention function within plasmid vectors when stably transfected and selected in mammalian cells. The minimal requirement for the IFNB1 S/MAR to function in DNA replication and episomal retention is transcription through this element." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what the element does and the condition for it" .
+
+part:S_MAR_IFNB1_claim_episomal_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:S_MAR_IFNB1_claim_retention a cat:FunctionalClaim ;
+    rdfs:label "A plasmid with chromosomal S/MARs in place of the SV40 large T-antigen gene stayed in CHO cells for more than 100 generations without selection, at very low copy number." ;
+    dcterms:references pubmed:9862961 ;
+    prov:wasDerivedFrom pubmed:9862961 ;
+    prov:wasGeneratedBy part:S_MAR_IFNB1_claim_retention_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"copy_number\": \"very low\", \"generations\": \">100\", \"host\": \"CHO\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "It occurs in a very low copy number in the cells and is stably maintained over more than 100 generations without selection pressure." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how long such a plasmid lasts" .
+
+part:S_MAR_IFNB1_claim_retention_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:S_MAR_IFNB1_sequence a sbol:Sequence ;
+    sbol:displayId "S_MAR_IFNB1_sequence" ;
+    sbol:elements "GAATTCAGCAAGGTCGCCACGCACAAGATCAATATTAACAATCAGTCATCTCTCTTTAGCAATAAAAAGGTGAAAAATTACATTTTAAAAATGACACCATAGACGATGTATGAAAATAATCTACTTGGAAATAAATCTAGGCAAAGAAGTGCAAGACTGTTACCCAGAAAACTTACAAATTGTAAATGAGAGGTTAGTGAAGATTTAAATGAATGAAGATCTAAATAAACTTATAAATTGTGAGAGAAATTAATGAATGTCTAAGTTAATGCAGAAACGGAGAGACATACTATATTCATGAACTAAAAGACTTAATATTGTGAAGGTATACTTTCTTTTCACATAAATTTGTAGTCAATATGTTCACCCCAAAAAAGCTGTTTGTTAACTTGTCAACCTCATTTCAAAATGTATATAGAAAGCCCAAAGACAATAACAAAAATATTCTTGTAGAACAAAATGGGAAAGAATGTTCCACTAAATATCAAGATTTAGAGCAAAGCATGAGATGTGTGGGGATAGACAGTGAGGCTGATAAAATAGAGTAGAGCTCAGAAACAGACCCATTGATATATGTAAGTGACCTATGAAAAAAATATGGCATTTTACAATGGGAAAATGATGATCTTTTTCTTTTTTAGAAAAACAGGGAAATATATTTATATGTAAAAAATAAAAGGGAACCCATATGTCATACCATACACACAAAAAAATTCCAGTGAATTATAAGTCTAAATGGAGAAGGCAAAACTTTAAATCTTTTAGAAAATAATATAGAAGCATGCCATCATGACTTCAGTGTAGAGAAAAATTTCTTATGACTCAAAGTCCTAACCACAAAGAAAAGATTGTTAATTAGATTGCATGAATATTAAGACTTATTTTTAAAATTAAAAAACCATTAAGAAAAGTCAGGCCATAGAATGACAGAAAATATTTGCAACACCCCAGTAAAGAGAATTGTAATATGCAGATTATAAAAAGAAGTCTTACAAATCAGTAAAAAATAAAACTAGACAAAAATTTGAACAGATGAAAGAGAAACTCTAAATAATCATTACACATGAGAAACTCAATCTCAGAAATCAGAGAACTATCATTGCATATACACTAAATTAGAGAAATATTAAAAGGCTAAGTAACATCTGTGGCAATATTGATGGTATATAACCTTGATATGATGTGATGAGAACAGTACTTTACCCCATGGGCTTCCTCCCCAAACCCTTACCCCAGTATAAATCATGACAAATATACTTTAAAAACCATTACCCTATATCTAACCAGTACTCCTCAAAACTGTCAAGGTCATCAAAAATAAGAAAAGTCTGAGGAACTGTCAAAACTAAGAGGAACCCAAGGAGACATGAGAATTATATGTAATGTGGCATTCTGAATGAGATCCCAGAACAGAAAAAGAACAGTAGCTAAAAAACTAATGAAATATAAATAAAGTTTGAACTTTAGTTTTTTTTAAAAAAGAGTAGCATTAACACGGCAAAGTCATTTTCATATTTTTCTTGAACATTAAGTACAAGTCTATAATTAAAAATTTTTTAAATGTAGTCTGGAACATTGCCAGAAACAGAAGTACAGCAGCTATCTGTGCTGTCGCCTAACTATCCATAGCTGATTGGTCTAAAATGAGATACATCAACGCTCCTCCATGTTTTTTGTTTTCTTTTTAAATGAAAAACTTTATTTTTTAAGAGGAGTTTCAGGTTCATAGCAAAATTGAGAGGAAGGTACATTCAAGCTGAGGAAGTTTTCCTCTATTCCTAGTTTACTGAGAGATTGCATCATGAATGGGTGTTAAATTTTGTCAAATGCTTTTTCTGTGTCTATCAATATGACCATGTGATTTTCTTCTTTAACCTGTTGATGGGACAAATTACGTTAATTGATTTTCAAACGTTGAACCACCCTTACATATCTGGAATAAATTCTACTTGGTTGTGGTGTATATTTTTTGATACATTCTTGGATTCTTTTTGCTAATATTTTGTTGAAAATGTTTGTATCTTTGTTCATGAGAGATATTGGTCTGTTGTTTTCTTTTCTTGTAATGTCATTTTCTAGTTCCGGTATTAAGGTAATGCTGGCCTAGTTGAATGATTTAGGAAGTATTCCCTCTGCTTCTGTCTTCTGAAAGAGATTGTAGAAAGTTGATACAATTTTTTTTTCTTTAAATATCTTGATAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:SaCas9_claim_aav_size_editing a cat:FunctionalClaim ;
     rdfs:label "SaCas9 edits the genome with efficiencies similar to SpCas9 while being more than 1 kb shorter, and fits with its sgRNA expression cassette in a single AAV vector." ;
@@ -77398,6 +77705,187 @@ part:psbA_terminator_tobacco_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pyrG_A_fumigatus_claim_functional a cat:FunctionalClaim ;
+    rdfs:label "The cloned A. fumigatus pyrG gene was functional in pyrG mutants of both A. nidulans and A. fumigatus." ;
+    dcterms:references pubmed:9618589 ;
+    prov:wasDerivedFrom pubmed:9618589 ;
+    prov:wasGeneratedBy part:pyrG_A_fumigatus_claim_functional_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Aspergillus nidulans\", \"Aspergillus fumigatus\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Transformation of both Aspergillus (Emericella) nidulans and A. fumigatus pyrG mutant strains by the use of protoplasts or electroporation established the functionality of the cloned gene." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "hosts in which the marker works" .
+
+part:pyrG_A_fumigatus_claim_functional_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:pyrG_A_fumigatus_claim_no_native_integration a cat:FunctionalClaim ;
+    rdfs:label "In A. nidulans, the A. fumigatus pyrG gene is different enough from the native pyrG gene that it does not integrate at that locus." ;
+    dcterms:references pubmed:40173139 ;
+    prov:wasDerivedFrom pubmed:40173139 ;
+    prov:wasGeneratedBy part:pyrG_A_fumigatus_claim_no_native_integration_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"effect\": \"no integration at the native pyrG locus\", \"host\": \"Aspergillus nidulans\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The pyrGAf gene exhibits sufficient dissimilarity from the native A. nidulans pyrG, preventing integration into the A. nidulans pyrG locus while still encoding a functional orotidine-5’-phosphate decarboxylase" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Materials and methods" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why to choose it over the A. nidulans gene for targeting in A. nidulans" .
+
+part:pyrG_A_fumigatus_claim_no_native_integration_provenance a prov:Activity ;
+    cat:agent "second-reader" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:pyrG_A_fumigatus_claim_pfc330_selection a cat:FunctionalClaim ;
+    rdfs:label "The pFC330 copy of the gene, which has H86Y and S160P, served as the marker to select A. fumigatus transformants on minimal medium." ;
+    dcterms:references pubmed:32019798 ;
+    prov:wasDerivedFrom pubmed:32019798 ;
+    prov:wasGeneratedBy part:pyrG_A_fumigatus_claim_pfc330_selection_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"form\": \"H86Y, S160P\", \"host\": \"Aspergillus fumigatus\", \"medium\": \"minimal medium\", \"vector\": \"pFC330\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The selection of the transformants was performed using MM as selective medium, because the CRISPR-Cas9 vector (pFC330) contains pyrG as an auxotrophic marker." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Materials and Methods" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "shows that the common CRISPR vector's altered copy still works" .
+
+part:pyrG_A_fumigatus_claim_pfc330_selection_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full-text" ;
+    cat:method "ai-extraction" .
+
+part:pyrG_A_fumigatus_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "pyrG exon 1" ;
+    sbol:displayId "pyrG_A_fumigatus_feature_0" ;
+    sbol:hasLocation part:pyrG_A_fumigatus_feature_0_range ;
+    sbol:role so:0000147 .
+
+part:pyrG_A_fumigatus_feature_0_range a sbol:Range ;
+    sbol:end 157 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pyrG_A_fumigatus_sequence ;
+    sbol:start 1 .
+
+part:pyrG_A_fumigatus_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "pyrG intron" ;
+    sbol:displayId "pyrG_A_fumigatus_feature_1" ;
+    sbol:hasLocation part:pyrG_A_fumigatus_feature_1_range ;
+    sbol:role so:0000188 .
+
+part:pyrG_A_fumigatus_feature_1_range a sbol:Range ;
+    sbol:end 225 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pyrG_A_fumigatus_sequence ;
+    sbol:start 158 .
+
+part:pyrG_A_fumigatus_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "pyrG exon 2" ;
+    sbol:displayId "pyrG_A_fumigatus_feature_2" ;
+    sbol:hasLocation part:pyrG_A_fumigatus_feature_2_range ;
+    sbol:role so:0000147 .
+
+part:pyrG_A_fumigatus_feature_2_range a sbol:Range ;
+    sbol:end 905 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pyrG_A_fumigatus_sequence ;
+    sbol:start 226 .
+
+part:pyrG_A_nidulans_claim_complementation a cat:FunctionalClaim ;
+    rdfs:label "A plasmid with the A. nidulans pyrG gene complemented the pyrG89 mutation of A. nidulans, giving on average 1985 stable transformants per microgram of DNA." ;
+    dcterms:references pubmed:3328733 ;
+    prov:wasDerivedFrom pubmed:3328733 ;
+    prov:wasGeneratedBy part:pyrG_A_nidulans_claim_complementation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Aspergillus nidulans\", \"mutation\": \"pyrG89\", \"role\": \"auxotrophic marker\", \"transformants_per_ug\": 1985}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "a plasmid (pJR15) that carries an A. nidulans sequence that complements pyrG89 efficiently. In three experiments, this plasmid gave an average of 1985 stable transformants/micrograms of transforming DNA." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what the marker is used for" .
+
+part:pyrG_A_nidulans_claim_complementation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:pyrG_A_nidulans_claim_integration a cat:FunctionalClaim ;
+    rdfs:label "In five of ten A. nidulans transformants studied, a single copy of the pyrG plasmid had integrated at the pyrG locus." ;
+    dcterms:references pubmed:3328733 ;
+    prov:wasDerivedFrom pubmed:3328733 ;
+    prov:wasGeneratedBy part:pyrG_A_nidulans_claim_integration_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Aspergillus nidulans\", \"single_copy_at_locus\": \"5 of 10\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "In five transformants a single copy of the transforming plasmid had integrated at the pyrG locus" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "where a plasmid with this marker lands" .
+
+part:pyrG_A_nidulans_claim_integration_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:pyrG_A_nidulans_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "pyrG exon 1" ;
+    sbol:displayId "pyrG_A_nidulans_feature_0" ;
+    sbol:hasLocation part:pyrG_A_nidulans_feature_0_range ;
+    sbol:role so:0000147 .
+
+part:pyrG_A_nidulans_feature_0_range a sbol:Range ;
+    sbol:end 157 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pyrG_A_nidulans_sequence ;
+    sbol:start 1 .
+
+part:pyrG_A_nidulans_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "pyrG intron" ;
+    sbol:displayId "pyrG_A_nidulans_feature_1" ;
+    sbol:hasLocation part:pyrG_A_nidulans_feature_1_range ;
+    sbol:role so:0000188 .
+
+part:pyrG_A_nidulans_feature_1_range a sbol:Range ;
+    sbol:end 216 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pyrG_A_nidulans_sequence ;
+    sbol:start 158 .
+
+part:pyrG_A_nidulans_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "pyrG exon 2" ;
+    sbol:displayId "pyrG_A_nidulans_feature_2" ;
+    sbol:hasLocation part:pyrG_A_nidulans_feature_2_range ;
+    sbol:role so:0000147 .
+
+part:pyrG_A_nidulans_feature_2_range a sbol:Range ;
+    sbol:end 884 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pyrG_A_nidulans_sequence ;
+    sbol:start 217 .
+
 part:rAPOBEC1_feature_0 a sbol:SequenceFeature ;
     dcterms:title "CMP/dCMP-type deaminase" ;
     sbol:displayId "rAPOBEC1_feature_0" ;
@@ -81933,6 +82421,17 @@ part:PQ5_sub_CymR a sbol:SubComponent ;
     sbol:displayId "PQ5_sub_CymR" ;
     sbol:instanceOf part:CymR .
 
+part:PR_cmtO_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:23648175 ;
+    dcterms:title "CuO" ;
+    sbol:displayId "PR_cmtO_feature_2" ;
+    sbol:hasLocation part:PR_cmtO_feature_2_range ;
+    sbol:role so:0000057 .
+
+part:PR_cmtO_sub_CymR a sbol:SubComponent ;
+    sbol:displayId "PR_cmtO_sub_CymR" ;
+    sbol:instanceOf part:CymR .
+
 part:PT7_AGG_sequence a sbol:Sequence ;
     sbol:displayId "PT7_AGG_sequence" ;
     sbol:elements "TAATACGACTCACTATAAGG" ;
@@ -83917,6 +84416,12 @@ part:PEST_d1EGFP_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:PR_cmtO_sequence a sbol:Sequence ;
+    sbol:displayId "PR_cmtO_sequence" ;
+    sbol:elements "CAACAACTTATACCATGGCCTACAAAAAGGCAAACAATGGTACTTGACGACTCATCACAACAATTGTAGTTGTAGATTGTAAACAAACAGACAATCTGGTCTGTTTGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:PhlF a sbol:Component ;
     rdfs:label "PhlF" ;
     dcterms:description "Repressor for expression systems induced by DAPG (2,4-diacetylphloroglucinol). It keeps the phlA promoter off until DAPG is added, in its native Pseudomonas and in E. coli. Salicylate has the opposite effect to DAPG." ;
@@ -84183,6 +84688,18 @@ part:piggyBac_right_end_238bp_sequence a sbol:Sequence ;
 part:piggyBac_right_end_A17_sequence a sbol:Sequence ;
     sbol:displayId "piggyBac_right_end_A17_sequence" ;
     sbol:elements "CATGCGTCAATTTTACACATGATTATCTTTAACGTACGTCACAATATGATTATCTTTCTAGGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pyrG_A_fumigatus_sequence a sbol:Sequence ;
+    sbol:displayId "pyrG_A_fumigatus_sequence" ;
+    sbol:elements "ATGTCGTCCAAGTCGCAATTGACTTACGGTGCTCGAGCCAGCAAGCACCCCAATCCTCTGGCAAAGAGACTTTTTGAGATTGCCGAAGCAAAGAAGACAAACGTTACCGTCTCTGCTGATGTGACGACAACCCGAGAACTCCTGGACCTCGCTGACCGTACGGAAGCTGTTGGATCCAATACATATGCCGTCTAGCAATGGACTAATCAACTTTTGATGATACAGGTCTCGGTCCCTACATCGCCGTCATCAAGACACACATCGACATCCTCACCGATTTCAGCGTCGACACTATCAATGGCCTGAATGTGCTGGCTCAAAAGCACAACTTTTTGATCTTCGAGGACCGCAAATTCATCGACATCGGCAATACCGTCCAGAAGCAATACCACGGCGGTGCTCTGAGGATCTCCGAATGGGCCCACATTATCAACTGCAGCGTTCTCCCTGGCGAGGGCATCGTCGAGGCTCTGGCCCAGACCGCATCTGCGCAAGACTTCCCCTATGGTCCTGAGAGAGGACTGTTGGTCCTGGCAGAGATGACCTCCAAAGGATCGCTGGCTACGGGCGAGTATACCAAGGCATCGGTTGACTACGCTCGCAAATACAAGAACTTCGTTATGGGTTTCGTGTCGACGCGGGCCCTGACGGAAGTGCAGTCGGATGTGTCTTCAGCCTCGGAGGATGAAGATTTCGTGGTCTTCACGACGGGTGTGAACCTCTCTTCCAAAGGAGATAAGCTTGGACAGCAATACCAGACTCCTGCATCGGCTATTGGACGCGGTGCCGACTTTATCATCGCCGGTCGAGGCATCTACGCTGCTCCCGACCCGGTTGAAGCTGCACAGCGGTACCAGAAAGAAGGCTGGGAAGCTTATATGGCCAGAGTATGCGGCAAGTCATGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pyrG_A_nidulans_sequence a sbol:Sequence ;
+    sbol:displayId "pyrG_A_nidulans_sequence" ;
+    sbol:elements "ATGTCTTCGAAGTCCCACCTCCCCTACGCAATTCGCGCAACCAACCATCCCAACCCTTTAACATCTAAACTCTTCTCCATCGCCGAGGAGAAGAAAACCAACGTCACCGTCTCCGCAGACGTTACTACTTCCGCCGAGCTCCTCGATCTTGCTGACCGTACATCCTGCACCAATGCCCCTCCAGGATAACAAATAGCTGATGCGTAGTGAGTACAGGCCTAGGCCCCTATATCGCAGTTCTGAAAACCCACATCGACATCCTCACCGATCTCACCCCGTCGACCCTTTCCTCGCTCCAATCCCTCGCGACAAAGCACAACTTCCTCATCTTTGAGGACCGCAAGTTCATCGACATCGGCAACACCGTGCAAAAGCAGTACCACGGTGGCGCTCTCCGCATCTCCGAATGGGCACACATCATCAACTGCGCCATCCTGCCGGGCGAAGGGATCGTCGAGGCCCTCGCACAGACAACCAAGTCTCCTGACTTTAAAGACGCGAATCAACGAGGTCTCCTGATTCTTGCCGAGATGACGAGTAAGGGATCTCTTGCGACAGGGGAGTACACGGCACGCTCGGTTGAGTACGCGCGGAAGTATAAGGGGTTTGTGATGGGATTCGTGAGTACAAGGGCGTTGAGTGAGGTGCTGCCCGAACAGAAAGAGGAGAGCGAGGATTTTGTCGTCTTTACGACTGGGGTGAATCTGTCGGATAAGGGGGATAAGCTGGGGCAGCAGTATCAGACACCTGGGTCGGCGGTTGGGCGAGGTGCGGACTTTATCATTGCGGGTAGGGGCATCTATAAGGCGGACGATCCAGTCGAGGCGGTTCAGAGGTACCGGGAGGAAGGCTGGAAAGCTTACGAGAAAAGAGTTGGACTTTGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -84503,34 +85020,6 @@ part:CaMV_polyA_signal_177_sequence a sbol:Sequence ;
     sbol:elements "TTTCTCCATAAATAATGTGTGAGTAGTTTCCCGATAAGGGAAATTAGGGTTCTTATAGGGTTTCGCTCATGTGTTGAGCATATAAGAAACCCTTAGTATGTATTTGTATTTGTAAAATACTTCTATCAATAAAATTTCTAATTCCTAAAACCAAAATCCAGTACTAAAATCCAGATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:CymR a sbol:Component ;
-    rdfs:label "CymR" ;
-    dcterms:description "Repressor for cumate-inducible expression in bacteria and mammalian cells. It sits on the cumate operator CuO and blocks the promoter until cumate is added." ;
-    dcterms:references pubmed:17083727,
-        pubmed:20562288,
-        pubmed:9150211 ;
-    dcterms:title "CymR" ;
-    sbol:displayId "CymR" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:CymR_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/O33453> ;
-    skos:altLabel "cumate repressor",
-        "cymR",
-        "p-cymene repressor CymR" ;
-    cat:category "cds" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "bacteria",
-        "e_coli",
-        "mammalian" ;
-    cat:regulates part:CuO,
-        part:PCymRC,
-        part:PQ5 ;
-    cat:slug "CymR" ;
-    cat:sourceAccession "UniProt:O33453" .
 
 part:EF1a_lentiGuide_sequence a sbol:Sequence ;
     sbol:displayId "EF1a_lentiGuide_sequence" ;
@@ -84941,6 +85430,35 @@ part:Cre_sequence a sbol:Sequence ;
     sbol:elements "MSNLLTVHQNLPALPVDATSDEVRKNLMDMFRDRQAFSEHTWKMLLSVCRSWAAWCKLNNRKWFPAEPEDVRDYLLYLQARGLAVKTIQQHLGQLNMLHRRSGLPRPSDSNAVSLVMRRIRKENVDAGERAKQALAFERTDFDQVRSLMENSDRCQDIRNLAFLGIAYNTLLRIAEIARIRVKDISRTDGGRMLIHIGRTKTLVSTAGVEKALSLGVTKLVERWISVSGVADDPNNYLFCRVRKNGVAAPSATSQLSTRALEGIFEATHRLIYGAKDDSGQRYLAWSGHSARVGAARDMARAGVSIPEIMQAGGWTNVNIVMNYIRNLDSETGAMVRLLEDGD" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:CymR a sbol:Component ;
+    rdfs:label "CymR" ;
+    dcterms:description "Repressor for cumate-inducible expression in bacteria and mammalian cells. It sits on the cumate operator CuO and blocks the promoter until cumate is added." ;
+    dcterms:references pubmed:17083727,
+        pubmed:20562288,
+        pubmed:9150211 ;
+    dcterms:title "CymR" ;
+    sbol:displayId "CymR" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:CymR_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/O33453> ;
+    skos:altLabel "cumate repressor",
+        "cymR",
+        "p-cymene repressor CymR" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli",
+        "mammalian" ;
+    cat:regulates part:CuO,
+        part:PCymRC,
+        part:PQ5,
+        part:PR_cmtO ;
+    cat:slug "CymR" ;
+    cat:sourceAccession "UniProt:O33453" .
 
 part:GFP1-10_sequence a sbol:Sequence ;
     sbol:displayId "GFP1-10_sequence" ;

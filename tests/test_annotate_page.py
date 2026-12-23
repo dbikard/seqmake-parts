@@ -2449,3 +2449,19 @@ def test_an_end_behind_an_insertion_is_not_lacking(page):
     told = lambda s: [f["title"] for f in _annotate(page, s)["insights"]["findings"] if "Ubi-1" in f["title"]]
     assert not any("without its last" in t for t in told(_filler(300, 2721) + d[:-80] + _filler(150, 2722) + d[-80:] + _filler(300, 2723)))
     assert any("without its last" in t for t in told(_filler(300, 2721) + d[:-80] + _filler(600, 2724)))
+
+
+@engine
+def test_the_uracil_marker_of_aspergillus_is_not_said_to_be_for_yeast(page):
+    s = _part("ColE1") + _filler(300, 2731) + _part("Pbla") + _coded(_part("blaTEM-116")) + _filler(300, 2732) + _part("pyrG_A_nidulans") + _filler(300, 2733)
+    told = _annotate(page, s)["insights"]["profile"]["selects"]
+    assert ["Aspergillus, without uracil"] in told.values(), told
+
+
+def test_only_replicons_name_the_cells_a_plasmid_replicates_in():
+    """``host_names`` is read as "replicates in": a promoter or a marker there would make the page say something false."""
+    import json
+    import re
+    names = json.loads((ROOT / "page_notes.json").read_text())["host_names"]
+    wrong = [k for k in names if not re.search(r"_(?:ori[VM]?|dso|replicon|Rep[A-Z]?|RepF_pE194ts)$|^rep[A-Z]$|^AMA1$", k)]
+    assert not wrong, wrong

@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "slug": "PR_cmtO",
+  "locus": "PR_cmtO",
+  "id": "PR_cmtO",
+  "description": "Promoter that cumate switches on, made for Methylobacterium extorquens and also used in Rhizobium etli. The repressor CymR holds it down until cumate is added. Expression then rises with the dose, up to about 10-fold, but some remains without cumate.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "CAACAACTTATACCATGGCCTACAAAAAGGCAAACAATGGTACTTGACGACTCATCACAACAATTGTAGTTGTAGATTGTAAACAAACAGACAATCTGGTCTGTTTGT",
+  "references": [
+    {
+      "authors": "Chubiz LM, Purswani J, Carroll SM, Marx CJ",
+      "title": "A novel pair of inducible expression vectors for use in Methylobacterium extorquens.",
+      "journal": "BMC Res Notes. 2013;6:183",
+      "pubmed_id": "23648175",
+      "comment": "doi:10.1186/1756-0500-6-183"
+    },
+    {
+      "authors": "Rodríguez S, Correa-Galeote D, Sánchez-Pérez M, Ramírez M, Isidra-Arellano MC, Reyero-Saavedra MDR, Zamorano-Sánchez D, Hernández G, Valdés-López O, Girard L",
+      "title": "A Novel OmpR-Type Response Regulator Controls Multiple Stages of the Rhizobium etli - Phaseolus vulgaris N(2)-Fixing Symbiosis.",
+      "journal": "Front Microbiol. 2020;11:615775",
+      "pubmed_id": "33384681",
+      "comment": "doi:10.3389/fmicb.2020.615775"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 108,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PR/cmtO promoter"
+        ],
+        "synonym": [
+          "PR/cmtO",
+          "P(R/cmtO)",
+          "pLC290 promoter"
+        ],
+        "regulated_by": [
+          "CymR"
+        ],
+        "component": [
+          "CuO"
+        ],
+        "note": [
+          "The PR promoter of the rhizobial phage 16-3 with a cumate operator at its distal end. It runs from the first base of the oligonucleotides that encode PR to the last base of the operator, as in Figure 1B of Chubiz et al. 2013."
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:KC296704"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 43,
+      "end": 49,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-35"
+        ],
+        "parent": [
+          "PR/cmtO promoter"
+        ],
+        "regulatory_class": [
+          "minus_35_signal"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "note": [
+          "TTGACG, marked as the -35 in Figure 1B of Chubiz et al. 2013, among the known RNA polymerase interaction sites."
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "db_xref": [
+          "SO:0000176"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 63,
+      "end": 69,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-10"
+        ],
+        "parent": [
+          "PR/cmtO promoter"
+        ],
+        "regulatory_class": [
+          "minus_10_signal"
+        ],
+        "evidence": [
+          "experimental"
+        ],
+        "note": [
+          "TTGTAG, marked as the -10 in Figure 1B of Chubiz et al. 2013, among the known RNA polymerase interaction sites."
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "db_xref": [
+          "SO:0000175"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 82,
+      "end": 108,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "CuO"
+        ],
+        "parent": [
+          "PR/cmtO promoter"
+        ],
+        "bound_moiety": [
+          "CymR"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "KC296704 (expression vector pLC290; Chubiz et al. 2013) 3281..3388, identical over 108 bp, its pR (3281..3362) and cmtO (3363..3388) features."
+  },
+  "functional_claims": [
+    {
+      "id": "regulatory_range",
+      "type": "dynamic_range",
+      "label": "In M. extorquens grown on succinate, cumate raised expression from PR/cmtO about 10-fold; on methanol, about 5-fold.",
+      "value": {
+        "fold": 10,
+        "fold_on_methanol": 5.4,
+        "inducer": "cumate",
+        "host": "Methylobacterium extorquens"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23648175",
+        "doi": "10.1186/1756-0500-6-183",
+        "quote": "These hybrid promoters, P(R/cmtO) and P(R/tetO), were found to have high levels of expression in M. extorquens with a regulatory range of 10-fold and 30-fold, respectively",
+        "quote_source": "primary",
+        "section": "abstract; Table 1",
+        "table": "Table 1"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full-text",
+        "agent": "second-reader",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "how much the promoter can be turned up",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "inducer_range",
+      "type": "inducer",
+      "label": "PR/cmtO responds to 0.1 to 5 µg/ml of cumate (0.6 to 30 µM).",
+      "value": {
+        "inducer": "cumate",
+        "range": "0.1-5 µg/ml",
+        "range_molar": "0.6-30 µM",
+        "host": "Methylobacterium extorquens"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23648175",
+        "doi": "10.1186/1756-0500-6-183",
+        "quote": "promoter was observed to respond to a range of 0.1 to 5 µg/ml (0.6 to 30 µM) of Q",
+        "quote_source": "primary",
+        "section": "Findings"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full-text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "the dose to use",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "leakiness",
+      "type": "leakiness",
+      "label": "Without cumate, PR/cmtO in M. extorquens still gave about a tenth of its full expression, roughly three times the basal level of the sister promoter PR/tetO.",
+      "value": {
+        "basal_fraction": 0.1,
+        "basal_vs_PR_tetO": 3,
+        "host": "Methylobacterium extorquens"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "23648175",
+        "doi": "10.1186/1756-0500-6-183",
+        "quote": "the basal level of expression from P R/cmtO was found to be approximately 3-fold higher than that of P R/tetO",
+        "quote_source": "primary",
+        "section": "Findings"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full-text",
+        "agent": "second-reader",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "warns against using it for toxic genes"
+    },
+    {
+      "id": "rhizobium",
+      "type": "host_range",
+      "label": "In Rhizobium etli, the promoter on the vector pLC290 drove a cloned regulator gene when cumate was added at 5 µg/ml.",
+      "value": {
+        "hosts": [
+          "Rhizobium etli"
+        ],
+        "inducer": "cumate",
+        "concentration": "5 µg/ml",
+        "vector": "pLC290"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "33384681",
+        "doi": "10.3389/fmicb.2020.615775",
+        "quote": "gene expressed from the cumate-inducible promotor (P R/cmtO ) was obtained by cloning the RetPC57 coding region in the broad-host range vector pLC290",
+        "quote_source": "primary",
+        "section": "Materials and Methods"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full-text",
+        "agent": "second-reader",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "a second host, from another lab"
+    }
+  ]
+}
