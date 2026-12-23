@@ -1897,6 +1897,26 @@ def test_a_change_beside_the_operators_does_not_touch_them(page):
 
 
 @engine
+def test_a_shuttle_vector_with_one_known_origin_says_so(page):
+    from Bio.Seq import Seq
+    from Bio.SeqRecord import SeqRecord
+    rec = SeqRecord(Seq(_part("pUC_ori") + _filler(900, 2251)), id="X", name="X", description="Shuttle vector pX, complete sequence")
+    rec.annotations |= {"molecule_type": "DNA", "topology": "circular"}
+    told = lambda r: [f for f in r["insights"]["findings"] if "shuttle" in f["title"]]
+    assert told(json.loads(page.annotate(rec.format("genbank").encode(), "x.gb", True)))
+    rec.description = "Cloning vector pX"
+    assert not told(json.loads(page.annotate(rec.format("genbank").encode(), "x.gb", True)))
+
+
+@engine
+def test_a_tag_with_a_stop_codon_behind_it(page):
+    flag = _coded(_part("FLAG"))[:-3]
+    told = lambda end: [f["title"] for f in _annotate(page, _part("pUC_ori") + _filler(300, 2261) + "TAAGCCACCATG" + flag + end + _filler(900, 2262))["insights"]["findings"] if f["kind"] == "unfused"]
+    assert told("TAG") and "stop codon stands behind" in told("TAG")[0]
+    assert not told("GGAGGAGCT" + _coded(_part("EGFP")))
+
+
+@engine
 def test_overlapping_repeats_are_one_unit_repeated(page):
     unit = _filler(150, 2231)
     s = _part("pUC_ori") + _filler(400, 2232) + unit * 8 + _filler(400, 2233)

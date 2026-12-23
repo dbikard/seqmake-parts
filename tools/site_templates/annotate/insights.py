@@ -308,6 +308,15 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
                 and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]:
             mine.append(f)
     if not mine:
+        said = rec.annotations.get("said", "")
+        hosts = profile(rec, cards)["replicates_in"]
+        # AAV and lentiviral transfer plasmids are called shuttles too: they have no second origin
+        if hosts == ["E. coli"] and re.search(r"\bshuttle (?:vector|plasmid)", said, re.I) and not any(re.search(r"ITR|LTR|lox|FRT", slug_of(f)) for f in parts):
+            f = known[0]
+            s, e = bounds(f, n)
+            return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 61,
+                     "title": "Your file speaks of a shuttle vector",
+                     "text": "This page recognises only its origin for E. coli. If the plasmid also replicates in another host, the catalog has no part for that origin yet."}]
         return []
     f = min(mine, key=lambda f: (f.type != "rep_origin", bounds(f, n)[0]))
     s, e = bounds(f, n)
@@ -1693,6 +1702,21 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
         tag, text = first(f), ring if st == 1 else back
         near = [(d, g) for g in genes if g.location.strand == st
                 and 0 <= (d := (tag - first(g) - _size(g)) % n) <= 300 and (circular or tag >= first(g) + _size(g))]
+        # a tag in front of an insert, with a stop codon right behind it
+        ring3, at = (text * 3, tag + n) if circular else (text, tag)
+        i = at
+        while i >= max(0, at - 180) and ring3[i:i + 3] not in stops:
+            i -= 3
+        met = next((k for k in range(i, at + 1, 3) if ring3[k:k + 3] == "ATG"), None) if i >= 0 and ring3[i:i + 3] in stops else None
+        shut = next((k for k in range(at + _size(f), at + _size(f) + 10, 3) if ring3[k:k + 3] in stops), None)
+        if not near and met is not None and shut is not None and not introns and not re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I) and not any(
+                g is not f and _size(g) >= 90 and g.type not in ("misc_feature",) and (first(g) - shut % n) % n <= 300 and cards.get(slug_of(g), {}).get("feature_type") in ("terminator", "promoter", "rep_origin")
+                for g in top_parts(rec)):
+            f.qualifiers["unfused"] = ["yes"]
+            out.append({"kind": "unfused", "tone": "found", "minor": True, "slug": slug_of(f), "start": s, "end": e, "score": 46,
+                        "title": f"A stop codon stands behind the {_names(c, slug_of(f))}",
+                        "text": f"The reading frame that holds it starts with an ATG and ends after {(shut - met) // 3} residues, so what follows is not fused to the tag."})
+            continue
         if not near:
             # behind an insert no part explains: a frame of 100 residues or more that stops shortly before the tag, in its frame
             ring2, at = (text * 3, tag + n) if circular else (text, tag)
