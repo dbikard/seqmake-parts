@@ -51,6 +51,14 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     return _join((diff if len(diff) <= 6 else [f"{len(diff)} changed residues"]) + [other] * bool(other)) if diff or other else ""
 
 
+def _begins(f, rec) -> bool:
+    """A start codon stands at the first bases of the feature or just before them, in its frame."""
+    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
+    ring = rec.seq + rec.seq + rec.seq
+    text = str(ring[n + s - 1 - 30:n + s + 5] if f.location.strand != -1 else ring[n + e - 6:n + e + 30].reverse_complement()).upper()
+    return any(text[i:i + 3] == "ATG" for i in range(0, 36, 3))
+
+
 def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     """A piece of a part, where nothing whole explains the same bases."""
     n = len(rec.seq)
@@ -150,7 +158,13 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             elif (m := re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))):
                 k = int(m[1]) if m[1] else m[2].count(",") + 1
                 text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
-            if slug in whole_slugs:
+            told = f.qualifiers.get("recoded")
+            if told:
+                whole_length = len((seqs.get(slug) or ("", ""))[1].rstrip("*"))
+                text = f"{_size(f) // 3} residues in a row are those of {name}: {(a + 2) // 3}–{b // 3} of {whole_length}."
+            if told:
+                pass
+            elif slug in whole_slugs:
                 title = f"An extra piece of {name}"
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
                         "A complete copy is also on this plasmid.")
@@ -212,7 +226,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             title = f"A shorter copy of the {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of it. The whole one is also on this plasmid.")
         q = seqs.get(slug, ("", ""))[0].partition("|")[0].upper()
-        if len(big) == 1 and "differ" not in text and "It is not the same" not in text and "carries" not in text and len(q) == c["bp"] and _size(f) == b - a + 1 \
+        if len(big) == 1 and not f.qualifiers.get("recoded") and "differ" not in text and "It is not the same" not in text and "carries" not in text and len(q) == c["bp"] and _size(f) == b - a + 1 \
                 and (k := sum(x != y for x, y in zip(str(f.extract(rec.seq)).upper(), q[a - 1:b]))):
             text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
         score = 40 + min(30, _size(f) / 20) + (12 if c.get("coding") else 0) \
@@ -220,6 +234,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         # a second LTR cut short is how many retroviral vectors are built, no leftover
         minor = "without its first" in title or all(map(is_minor, big)) or (slug in whole_slugs and "LTR" in slug) or (not c.get("coding") and _size(f) < 150) \
             or slug.startswith("lacZalpha")            # left over beside the cloning site of many vectors
+        # of a protein that does not start here, a remnant is mostly what an earlier plasmid left behind
+        minor = minor or any(g.qualifiers.get("recoded") for g in big) and not (a <= 7 and _begins(f, rec))
         out.append({"kind": "piece", "tone": "found", "minor": minor, "title": title, "text": text,
                     "start": s, "end": e, "slug": slug, "score": score, **cite})
     return out

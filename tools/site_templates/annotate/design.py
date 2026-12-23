@@ -843,7 +843,7 @@ def _cut_from_lacz(f, rec) -> bool:
         return False
     s, e = bounds(f, n)
     return not any(re.match("Plac|lacZ|lacO|Ptac|Ptrc|PT7|PT5|lac_", slug_of(p)) and p.location.strand in (None, 0, f.location.strand)
-                   and ((bounds(p, n)[0] - e if minus else s - bounds(p, n)[1]) - 1) % n <= 600 for p in rec.features if p.location is not None)
+                   and ((bounds(p, n)[0] - e if minus else s - bounds(p, n)[1]) - 1) % n <= 600 for p in rec.features if p.location is not None and not p.qualifiers.get("recoded"))
 
 
 def needs(rec, cards: dict) -> list[dict]:

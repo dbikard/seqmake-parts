@@ -2831,3 +2831,12 @@ def test_a_permuted_green_protein_is_not_named_after_a_yellow_one(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4011) + _coded("MSTRSV" + q + "LKSADE") + _filler(300, 4012))
     assert any(p["slug"] == "cpEGFP" for p in r["parts"]), r["parts"]
     assert not any("YFP" in p["label"] for p in r["parts"]), r["parts"]
+
+
+@engine
+def test_a_piece_of_a_protein_is_found_by_its_residues(page):
+    z = _part("lacZalpha").rstrip("*")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4021) + _coded(z[6:58]) + _filler(300, 4022))
+    assert any(p["label"].startswith("lacZα (19-") for p in r["parts"]), r["parts"]
+    told = [f for f in r["insights"]["findings"] if f["slug"] == "lacZalpha"]
+    assert told and told[0]["minor"] and "residues in a row are those of" in told[0]["text"], told

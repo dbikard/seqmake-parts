@@ -406,6 +406,10 @@ def permuted_core(rec, cards: dict, q: str) -> None:
                 rec.features.append(g)
 
 
+def _yellow(q: str) -> bool:
+    return bool(re.search("T[LF]GYG[VILA]QC", q))       # Gly before the chromophore's Tyr, as in YFP
+
+
 def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
     """A GFP whose second half is read before its first: circularly permuted, as in sensors."""
     out, n = [], len(rec.seq)
@@ -447,7 +451,7 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
         # both halves together say which GFP it is, not the half that was found first
         whole = read[x:y]
         fit = lambda o: len(_covered_by(seqs[o][1].rstrip("*"), whole, 5))
-        slug = slug if not colour(q) else max((o for o, v in seqs.items() if v and 220 <= len((v[1] or "").rstrip("*")) <= 260 and colour(v[1])), key=lambda o: (colour(seqs[o][1]) == colour(whole), fit(o), o == slug, o == "sfGFP"))
+        slug = slug if not colour(q) else max((o for o, v in seqs.items() if v and 220 <= len((v[1] or "").rstrip("*")) <= 260 and colour(v[1])), key=lambda o: (colour(seqs[o][1]) == colour(whole), _yellow(seqs[o][1]) == _yellow(whole), fit(o), o == slug, o == "sfGFP"))
         # the colour is in its chromophore, the name in nearly all of its residues
         true = colour(seqs[slug][1]) == colour(whole) and fit(slug) >= 0.95 * len(seqs[slug][1].rstrip("*"))
         for g in top_parts(rec):
