@@ -155,6 +155,12 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
     for strand, base in ((1, "A"), (-1, "T")):
         for m in re.finditer(base + "{30,}", fr.seq):
             k = m.end() - m.start()
+            # read from a T7, SP6 or T3 promoter on the other strand only, it is a run of U (the end of hepatitis C virus)
+            phage = {p.location.strand for p in top_parts(rec) if re.match(r"PT7|T7lac|SP6|T3_pro|PT3", slug_of(p))}
+            if phage == {-strand}:
+                out.append(fr.feature(m.start(), m.end(), -strand, "misc_feature", f"poly(U) stretch ({k} T)",
+                                      f"{k} T in a row, which the RNA read from the promoter on this strand has as U."))
+                continue
             out.append(fr.feature(m.start(), m.end(), strand, "misc_feature", f"poly(A) stretch ({k} A)",
                                   f"{k} A in a row. In a template for RNA made in the tube, such a stretch gives the transcript its poly(A) tail."))
     # a scaffold with other loops (MS2 stem loops) still starts as every SpCas9 scaffold does

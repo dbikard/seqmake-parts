@@ -774,7 +774,7 @@ def test_a_fusion_keeps_the_full_names_of_its_parts(page):
 @engine
 def test_the_weak_kanamycin_gene_is_told(page):
     r = _annotate(page, _filler(300, 145) + _part("Pneo") + _coded(_changed("kanR_Tn5", "E182D")) + _filler(300, 146))
-    f = next(f for f in r["insights"]["findings"] if f["kind"] == "difference")
+    f = next(f for f in r["insights"]["findings"] if f["slug"] == "kanR_Tn5_E182D")
     assert "less resistant" in f["text"] and not f["minor"] and f["url"].endswith("/2159150/")
 
 
@@ -1889,8 +1889,78 @@ def test_no_kozak_inside_a_protein(page):
 
 
 @engine
+def test_a_change_beside_the_operators_does_not_touch_them(page):
+    p = _part("PA1lacO-1")
+    s = _part("pUC_ori") + _filler(300, 2241) + p[:2] + "TT" + p[4:] + _filler(300, 2242)
+    f = next(f for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("PA1lacO"))
+    assert "lacO." not in f["text"], f
+
+
+@engine
+def test_a_shuttle_vector_with_one_known_origin_says_so(page):
+    from Bio.Seq import Seq
+    from Bio.SeqRecord import SeqRecord
+    rec = SeqRecord(Seq(_part("pUC_ori") + _filler(900, 2251)), id="X", name="X", description="Shuttle vector pX, complete sequence")
+    rec.annotations |= {"molecule_type": "DNA", "topology": "circular"}
+    told = lambda r: [f for f in r["insights"]["findings"] if "shuttle" in f["title"]]
+    assert told(json.loads(page.annotate(rec.format("genbank").encode(), "x.gb", True)))
+    rec.description = "Cloning vector pX"
+    assert not told(json.loads(page.annotate(rec.format("genbank").encode(), "x.gb", True)))
+
+
+@engine
+def test_a_tag_with_a_stop_codon_behind_it(page):
+    flag = _coded(_part("FLAG"))[:-3]
+    told = lambda end: [f["title"] for f in _annotate(page, _part("pUC_ori") + _filler(300, 2261) + "TAAGCCACCATG" + flag + end + _filler(900, 2262))["insights"]["findings"] if f["kind"] == "unfused"]
+    assert told("TAG") and "stop codon stands behind" in told("TAG")[0]
+    assert not told("GGAGGAGCT" + _coded(_part("EGFP")))
+
+
+@engine
+def test_overlapping_repeats_are_one_unit_repeated(page):
+    unit = _filler(150, 2231)
+    s = _part("pUC_ori") + _filler(400, 2232) + unit * 8 + _filler(400, 2233)
+    f = next(f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "repeat")
+    assert f["title"] == "A unit of 150 bp repeats 8 times in a row"
+
+
+@engine
 def test_a_natural_histone_is_not_a_changed_one(page):
     named = json.loads((ROOT / "page_notes.json").read_text())["named"]["histone H2B type 1-K"]
     s = _part("pUC_ori") + _filler(300, 2221) + _coded(_changed("H2B", *named["changes"])) + "TAA" + _filler(300, 2222)
     f = next(f for f in _annotate(page, s)["insights"]["findings"] if "H2B" in f["title"])
     assert f["kind"] == "named" and f["source"].startswith("UniProt")
+
+
+@engine
+def test_lacza_behind_a_cloning_site_is_not_said_to_lack_its_start(page):
+    z = _coded(_part("lacZalpha"))
+    s = _part("pUC_ori") + _filler(300, 2271) + "TAAGCACACATGACCATGGCTGAATTCGAGCTCGGTACCCGGGGATCC" + z[27:] + _filler(300, 2272)
+    texts = [f for f in _annotate(page, s)["insights"]["findings"] if "lacZ" in f["title"]]
+    assert not any("without its first" in f["title"] for f in texts)
+
+
+@engine
+def test_the_closest_published_fluorescent_protein_gives_the_name(page):
+    ypet = json.loads((ROOT / "named_proteins.json").read_text())["proteins"]["YPet"]
+    s = _part("pUC_ori") + _filler(300, 2281) + _coded(_changed(ypet["part"], *[t for t in ypet["changes"] if t != "K207A"])) + _filler(300, 2282)
+    found = _annotate(page, s)["insights"]["findings"]
+    assert [f["title"] for f in found if "YPet" in f["title"]] == ["YPet with A206K"]
+    assert not any("SYFP2 with" in f["title"] for f in found)
+
+
+@engine
+def test_a_whole_gcamp_behind_a_leader_is_named(page):
+    s = _part("pUC_ori") + _filler(300, 2291) + "TAA" + _coded("MLCCMRRTKQVEKNDEDQK" + _part("GCaMP6s")[1:]) + _filler(300, 2292)
+    r = _annotate(page, s)
+    assert "GCaMP6s" in [p["label"] for p in r["parts"]], [p["label"] for p in r["parts"]]
+    assert not any("Calmodulin" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_phage_gene_with_a_stuffer_has_no_introns(page):
+    g = _coded(_part("f1_pIII"))
+    s = _part("pUC_ori") + _filler(300, 2301) + g[:54] + "TCTCGAGTGAATTCTAACTAGTGAGGTACCTAAGTCGACTGATAGCTAAGCTTCTCGAGTGATAAC" + g[54:] + _filler(300, 2302)
+    r = _annotate(page, s)
+    assert not any("intron" in json.dumps(f) for f in r["insights"]["findings"])
+    assert not any("intron" in p["label"] for p in r["parts"])

@@ -182,6 +182,8 @@ def _fresh(rec: SeqRecord, name: str, notes: list[str]) -> SeqRecord:
     out.annotations["molecule_type"] = "DNA"
     if topo in ("circular", "linear"):
         out.annotations["topology"] = topo
+    out.annotations["said"] = " ".join([str(rec.description), str(rec.annotations.get("comment", "")),
+                                        *(str(x.title) for x in rec.annotations.get("references", []))])
     out.annotations["own_features"] = [f for f in rec.features
                                        if f.type != "source" and f.location is not None]
     return out
@@ -340,6 +342,7 @@ def for_download(rec: SeqRecord) -> SeqRecord:
     import copy
     out = copy.deepcopy(rec)
     out.annotations.pop("own_features", None)
+    out.annotations.pop("said", None)
     for f in out.features:
         if f.qualifiers.get("library_tier") or f.qualifiers.get("source"):
             for k in _BOOKKEEPING:
