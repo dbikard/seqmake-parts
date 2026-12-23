@@ -2812,3 +2812,22 @@ def test_a_relative_is_named_after_the_closest_part(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 3992) + _coded("".join(q)) + _filler(300, 3993))
     names = [p["slug"] for p in r["parts"] if p["end"] - p["start"] > 600 and p["slug"] != "pUC_ori"]
     assert not names or names[0].startswith("mNeptune"), names
+
+
+@engine
+def test_a_base_lost_near_the_end_of_a_gene_is_no_row_of_substitutions(page):
+    cds = _coded(_part("lacI").rstrip("*"))
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4001) + cds[:1056] + cds[1057:] + _filler(300, 4002))
+    told = [f for f in r["insights"]["findings"] if f["slug"] == "lacI"]
+    assert any("frame shifts near its end" in f["title"] for f in told), told
+    assert not any("residue changes" in f["title"] for f in told), told
+
+
+@engine
+def test_a_permuted_green_protein_is_not_named_after_a_yellow_one(page):
+    q = _part("cpEGFP")
+    i = q.index("GGTGGSM") + 6
+    q = q[:i] + "G" + q[i + 1:]
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4011) + _coded("MSTRSV" + q + "LKSADE") + _filler(300, 4012))
+    assert any(p["slug"] == "cpEGFP" for p in r["parts"]), r["parts"]
+    assert not any("YFP" in p["label"] for p in r["parts"]), r["parts"]

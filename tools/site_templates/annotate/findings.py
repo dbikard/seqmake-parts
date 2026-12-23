@@ -8,7 +8,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 from record import (
     edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
-    _cells, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
+    _cells, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, split_gene
@@ -843,7 +843,34 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
         if cite.get("url"):
             seen[key] |= {"source": cite["source"], "url": cite["url"]}
+    # changes that all stand at the end of a protein may be one lost base
+    for key, x in seen.items():
+        f = next((f for f in top_parts(rec) if slug_of(f) == key[0] and bounds(f, len(rec.seq))[0] == x["start"]), None)
+        prot = (seqs.get(key[0]) or ("", ""))[1] if f is not None and cards.get(key[0], {}).get("coding") and x["kind"] == "difference" else ""
+        if at := prot and _shifted_end(rec, f, prot):
+            x |= {"title": f"{_names(cards[key[0]], key[0])}: the reading frame shifts near its end", "minor": False,
+                  "text": f"A base is missing or added near codon {at} of {len(prot.rstrip('*'))}. From there on, the bases are those of the catalog's part, "
+                          "but they are read in another frame, so the protein ends in other residues."}
+            if m := re.fullmatch(r"(.+?) \[[^\]]*\](_\d+)?", str(f.qualifiers["label"][0])):
+                rename(rec, f, f"{m[1]} [end in another frame]")
     return list(seen.values())
+
+
+def _shifted_end(rec, f, prot: str) -> int:
+    """The residue from which a protein is read in another frame up to its end, or 0: changes that
+    all stand at its end are one lost base rather than substitutions."""
+    prot, n = prot.rstrip("*"), len(rec.seq)
+    if len(prot) < 60 or f.location.strand not in (1, -1):
+        return 0
+    s, e = bounds(f, n)
+    ring, e = rec.seq + rec.seq + rec.seq, e + (n if e < s else 0)
+    text = ring[n + s - 1:n + e + 30] if f.location.strand == 1 else ring[n + s - 31:n + e].reverse_complement()
+    mine = _translate(rec, str(text))
+    off = [i for i, (x, y) in enumerate(zip(prot, mine), 1) if x != y and i > 1]
+    if len(off) < 4 or len(off) > 0.25 * len(prot) or len(off) < 0.6 * (len(prot) - off[0] + 1):
+        return 0
+    tail = prot[max(off[0], len(prot) - 8):]
+    return off[0] if len(tail) >= 5 and any(tail in _translate(rec, str(text)[k:]) for k in (1, 2)) else 0
 
 
 def hairpin(rec, cards: dict) -> list[dict]:
