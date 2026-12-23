@@ -28,7 +28,7 @@ from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, silent_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, without_its_introns, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -44,7 +44,8 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     n = len(rec.seq)
     first = lambda g: bounds(g, n)[0] if g.location.strand != -1 else bounds(g, n)[1]
     rec.features = [f for f in rec.features if not ("kozak" in slug_of(f).lower() and any(
-        _overlap(f, g) == _size(f) and (g.location.strand == -f.location.strand or slug_of(g) and abs(first(f) - first(g)) > 12) for g in genes))]
+        _overlap(f, g) == _size(f) and (g.location.strand == -f.location.strand or slug_of(g) and abs(first(f) - first(g)) > 12
+                                           or not slug_of(g) and g.type == "CDS" and not any(h.location.strand == f.location.strand and abs(first(f) - first(h)) <= 12 for h in genes)) for g in genes))]
     # and one that no protein starts at is chance as well
     def opens(f):
         s, e = bounds(f, n)
@@ -52,9 +53,21 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         text = ring[n + s - 1:n + s + 3000] if f.location.strand != -1 else ring[n + e - 3000:n + e].reverse_complement()
         read = str(text)
         at = [i for i in range(_size(f) + 4) if read[i:i + 3].upper() == "ATG"]
+        # a hundred codons open in front of it, and no known part begins there: it lies inside a gene
+        ahead = ring[2 * n + e - 3000:2 * n + e] if f.location.strand != -1 else ring[n + s - 1:n + s + 2999].reverse_complement()
+        edge = len(ahead) - _size(f)
+        if at and n >= 3000 and not any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes if slug_of(g)):
+            stop = edge + at[0]
+            if "*" not in str(ahead[max(stop - 300, 0):stop].translate()):
+                return False
         return any(len(str(text[i:i + (len(text) - i) // 3 * 3].translate()).partition("*")[0]) >= 60 for i in at) \
             or any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes)
     rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or opens(f)]
+    # nor does a protein start well inside an exon the file marks, unless a known one does
+    exons = [x for x in own if x.type == "exon" and x.location is not None]
+    rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not any(
+        x.location.strand == f.location.strand and _overlap(f, x) == _size(f) and abs(first(f) - first(x)) > 12 for x in exons)
+        or any(slug_of(g) and g.location.strand == f.location.strand and abs(first(f) - first(g)) <= 12 for g in genes)]
     missed_proteins(rec, cards, seqs or {})
     proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
@@ -105,6 +118,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     flag_variants(rec, cards)
     longer_promoter(rec, cards, seqs or {})
     told_inside(rec, cards, seqs or {})
+    other_cloning_site(rec, cards, seqs or {})
     drop_scraps(rec, cards)
     other_origins(rec, cards)
     one_row_of_uas(rec)

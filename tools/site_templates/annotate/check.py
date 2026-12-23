@@ -341,6 +341,21 @@ def recount(rec, cards: dict, seqs: dict) -> None:
         here = str(f.extract(rec.seq)).upper()
         gone = dict(missing_ends(here, d))          # told on their own, not counted
         k = edits(here, d[gone.get("first", 0):len(d) - gone.get("last", 0)])
+        # an alignment that stops before a change next to the end leaves out bases that are here
+        s, e = bounds(f, n)
+        size, short = len(here), len(d) - len(here)
+        if 0 < short <= 10 and not gone:
+            for x in range(short + 1):
+                lo, hi = (s - 1 - x, s - 1 + size + short - x) if f.location.strand == 1 else (s - 1 - short + x, s - 1 + size + x)
+                if rec.annotations.get("topology") != "circular" and (lo < 0 or hi > n):
+                    continue
+                old = f.location
+                _set_span(f, lo, hi, n)
+                j = edits(str(f.extract(rec.seq)).upper(), d)
+                if j < k:
+                    k = j
+                else:
+                    f.location = old
         if k != int(count[1]) and k > 5:
             rename(rec, f, f"{_plain(raw)} ({k} changes)")
 
@@ -358,9 +373,14 @@ def begins_later(rec, cards: dict, seqs: dict) -> None:
         diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[p:], got), p + 1) if x != y]
         if dna[:3] != "ATG" or "*" in got or len(diff) > 6 or q[0] != "M":
             continue
+        # the residues next to the new start are its beginning, the others are changes
+        late = max([int(t[1:-1]) for t in diff if int(t[1:-1]) <= p + 6], default=p + 1)
+        diff = [t for t in diff if int(t[1:-1]) > late]
         _is_whole(f)
         _drop_changes(rec, raw)
         rename(rec, f, c.get("name", slug) + (f" [{', '.join(diff)}]" if diff else ""))
+        s, e = bounds(f, len(rec.seq))
+        rec.annotations["starts"][slug, e if f.location.strand == 1 else s] = (got[:late - p + 3], q[:late + 3])
 
 
 def own_starts(rec, cards: dict, seqs: dict) -> None:

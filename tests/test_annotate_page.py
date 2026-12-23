@@ -2341,3 +2341,43 @@ def test_a_changed_scrap_of_a_terminator_is_not_that_terminator(page):
     k = k[:8] + ("A" if k[8] != "A" else "C") + k[9:20] + ("A" if k[20] != "A" else "C") + k[21:]
     labels = [f["label"] for f in _annotate(page, _filler(300, 2666) + k + _filler(300, 2667))["molecule"]["features"]]
     assert not any("L3S1P13" in x for x in labels)
+
+
+@engine
+def test_gfp_without_its_chromophore_is_one_protein(page):
+    q = _part("msfGFP")
+    k = q.index("YGVQCFS")
+    s = _filler(300, 2671) + "TAA" + _coded(q[:47] + "S" + q[48:k] + q[k + 13:]) + _filler(300, 2672)
+    r = _annotate(page, s)["insights"]["findings"]
+    assert not any("two parts" in f["title"] for f in r) and any("without residues" in f["title"] for f in r), [f["title"] for f in r]
+
+
+@engine
+def test_a_shorter_natural_beginning_is_no_mutation(page):
+    q = _part("phiC31_integrase")
+    s = _filler(300, 2673) + "TAA" + _coded("M" + q[9:]) + _filler(300, 2674)
+    titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("phiC31")]
+    assert titles == ["phiC31 integrase with another beginning"]
+
+
+@engine
+def test_no_cas9_guide_advice_beside_cas13_only(page):
+    site = "GGTCTTCGAGAAGACCT"
+    s = _filler(300, 2675) + _part("hU6") + "CACC" + site + _part("sgRNA_scaffold") + "TTTTTT" + _filler(200, 2676) + _coded(_part("LwaCas13a")) + _filler(300, 2677)
+    assert not any("cloned here yet" in f["title"] for f in _annotate(page, s)["insights"]["findings"])
+
+
+@engine
+def test_a_cloning_site_that_is_an_exact_piece_of_another_one(page):
+    r = _annotate(page, _filler(300, 2681) + _part("MCS_pUC18_19")[6:] + _filler(300, 2682))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert any(x.startswith("MCS (pUC18/19)") for x in labels), labels
+
+
+@engine
+def test_changes_next_to_the_end_are_counted_once(page):
+    d = list(_part("CMV_with_TSS"))
+    for i in (1, 100, 170, 240, 310, 380, 450, len(d) - 2):
+        d[i] = {"A": "C", "C": "A", "G": "T", "T": "G"}[d[i]]
+    told = [f for f in _annotate(page, _filler(300, 2683) + "".join(d) + _filler(300, 2684))["insights"]["findings"] if f["title"].startswith("CMV promoter")]
+    assert told and all("8 " in f["title"] for f in told), [f["title"] for f in told]

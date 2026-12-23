@@ -502,6 +502,24 @@ def part_of_another(rec, cards: dict, seqs: dict) -> None:
             rename(rec, f, f"{name} ({3 * at + 1}-{3 * (at + len(got))})")
 
 
+def other_cloning_site(rec, cards: dict, seqs: dict) -> None:
+    """A changed piece of one cloning site that is an exact stretch of another one takes that name."""
+    sites = {o: str(v[0]).upper() for o, v in seqs.items() if v and v[0] and cards.get(o, {}).get("mcs")}
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        if slug not in sites or not re.search(r"\(\d+-\d+\) \(.+\)$", re.sub(r"_\d+$", "", raw)):
+            continue
+        got = str(f.extract(rec.seq)).upper()
+        fits = [(len(q), o, q.find(got)) for o, q in sites.items() if o != slug and len(got) >= 30 and got in q]
+        if not fits:
+            continue
+        size, other, at = min(fits)
+        rec.features = [g for g in rec.features if g is f or raw not in map(str, g.qualifiers.get("parent", []))]
+        f.qualifiers["db_xref"] = [PART_IRI + other]
+        name = cards[other].get("name", other)
+        rename(rec, f, name if size == len(got) else f"{name} ({at + 1}-{at + len(got)})")
+
+
 def flag_variants(rec, cards: dict) -> None:
     """DYKDDDD without its last K, read in a frame of a protein: the FLAG epitope in a shorter form."""
     from Bio.SeqFeature import SeqFeature, SimpleLocation
