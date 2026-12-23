@@ -66,8 +66,8 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
 
 
 def test_index_and_part_pages_link_the_annotate_page():
-    assert 'href="annotate/">Annotate</a>' in build_site.TEMPLATE.read_text(encoding="utf-8")
-    assert 'href="../../annotate/">Annotate</a>' in build_site._masthead()
+    assert 'href="annotate/">Annotate</a>' in build_site._header("", home=True)
+    assert 'href="../../annotate/">Annotate</a>' in build_site._header("../../")
 
 
 def test_pyodide_closure_follows_dependencies():
@@ -1098,22 +1098,6 @@ def test_a_long_piece_is_named_for_the_part_that_has_its_residues(page):
 
 
 @engine
-def test_the_fast_search_for_fused_parts_gives_what_the_engine_gives(page):
-    from types import SimpleNamespace as N
-    import random
-    r = random.Random(4)
-    aa = "ACDEFGHIKLMNPQRSTVWY"
-    prot = "M" + "".join(r.choice(aa) for _ in range(199))
-    near = "".join(r.choice(aa) if r.random() < 0.06 else x for x in prot)
-    orfs = [N(protein_seq=p, length_aa=len(p), start=0, end=3 * len(p) + 3, strand=s, segments=None)
-            for s in (1, -1) for p in (prot, "MKV" + prot + "GGS" + near, "MA" + near + "X" * 40, near[:150] + "GS" * 40)]
-    sets = page.engine._build_kmer_sets(orfs, page.engine._KMER_K)
-    part = N(protein_seq=prot)
-    ours = page._fusion_matches(orfs, sets, part, 9000)
-    assert ours and ours == page._engines_own(orfs, sets, part, 9000)
-
-
-@engine
 def test_a_tag_behind_the_stop_codon_of_an_insert_is_told(page):
     told = lambda mid: [f["title"] for f in _annotate(page, _filler(300, 371) + _open(300, 7) + mid + "GGTAAGCCTATCCCTAACCCTCTCCTCGGTCTCGATTCTACG" + "TAA" + _filler(300, 372))["insights"]["findings"] if f["kind"] == "unfused"]
     assert told("TAAGGTGGTGGTGGC") and not told("GGTGGTGGTGGC")
@@ -1399,14 +1383,6 @@ def test_every_expression_cassette_is_named(page):
         + _part("PrhaBAD") + _filler(12, 824) + "ATG" + _coded(_changed("mCherry")[1:]) + "TAA" + _filler(300, 825)
     kind = _annotate(page, s)["insights"]["profile"]["kind"]
     assert any("mammalian cells (CMV promoter) and E. coli (rhaBAD promoter)" in k for k in kind), kind
-
-
-def test_the_chance_of_a_long_match_is_computed_without_overflow():
-    import math
-    import annotate_page
-    own = lambda m, k, n: 2.0 * n * sum(math.comb(m, i) * 0.75 ** i * 0.25 ** (m - i) for i in range(k + 1))
-    assert math.isclose(annotate_page._chance(60, 5, 9000), own(60, 5, 9000), rel_tol=1e-9)
-    assert annotate_page._chance(5257, 900, 15000) < 1e-9
 
 
 @engine

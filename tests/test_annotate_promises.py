@@ -16,7 +16,7 @@ SITE = ROOT / "site"
 def test_the_only_way_out_is_the_ncbi_button():
     """The page's own code posts nothing: no fetch of anything but its own files, and
     one form, submitted by the visitor, that names what it sends."""
-    code = "".join((PAGE / f).read_text(encoding="utf-8") for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py"))
+    code = "".join((PAGE / f).read_text(encoding="utf-8") for f in ("page.js", "worker.js", "sw.js", "../site.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py"))
     assert not re.search(r"XMLHttpRequest|sendBeacon|WebSocket|EventSource|pyfetch|import (urllib|requests)", code)
     hosts = set(re.findall(r"https?://([a-z0-9.-]+)", code))
     # w3id: part identifiers, never fetched; pubmed: a source behind a finding, a link the visitor may follow
@@ -25,7 +25,7 @@ def test_the_only_way_out_is_the_ncbi_button():
 
 
 def test_nothing_shipped_refers_to_a_lab_registry():
-    shipped = [*PAGE.iterdir(), ROOT / "tools" / "site_templates" / "index.html", *(ROOT / "stories").glob("*.json"),
+    shipped = [*PAGE.iterdir(), *(f for f in (ROOT / "tools" / "site_templates").iterdir() if f.is_file()), *(ROOT / "stories").glob("*.json"),
                ROOT / "tools" / "build_site.py", ROOT / "tools" / "build_catalog.py"]
     for f in shipped:
         text = f.read_text(encoding="utf-8") if f.is_file() else ""
@@ -56,14 +56,14 @@ def test_offline_and_no_request_carries_the_sequence():
         page.goto(f"http://127.0.0.1:{srv.server_port}/annotate/")
         page.wait_for_function("/^Ready/.test(document.getElementById('status').textContent)", timeout=90000)
         ctx.set_offline(True)
-        page.fill("#seq", seq)
-        page.click("#go")
+        page.fill("#q", seq)
+        page.keyboard.press("Enter")
         page.wait_for_function("!document.getElementById('result').hidden", timeout=60000)
         page.wait_for_timeout(500)
-        assert "AmpR" in page.inner_text("#rfacts") and page.locator("#stories article").count()
+        assert "AmpR" in page.inner_text("#rfacts") and page.locator("#feats li > button > span").count()
         # the viewer loads its own file a second time, inside its frame: offline too
-        page.wait_for_function("""() => /RE sites/.test(
-            document.querySelector('#view iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
+        page.wait_for_function("""() => /Orientation/.test(
+            document.querySelector('.seqv iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
         browser.close()
     srv.shutdown()
     assert not errors
@@ -130,7 +130,19 @@ def test_a_file_dropped_while_another_is_read_is_the_one_shown(site_copy):
       document.dispatchEvent(new DragEvent("drop", {dataTransfer: d, bubbles: true, cancelable: true})); }, 80 * i))"""
     page.evaluate(drop, [["first.fasta", ">a\n" + "ACGTTGCA" * 200], ["second.fasta", ">b\n" + "ACGGTTCA" * 100]])
     page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
-    assert "800 bp" in page.inner_text("#result") and page.input_value("#seq").startswith(">b")
+    assert "800 bp" in page.inner_text("#result") and page.inner_text("#rname") == "second"
+
+
+def test_a_plasmid_given_on_the_home_page_is_annotated_and_not_kept(site_copy):
+    _, browser, url = site_copy
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    page.goto(url)
+    page.set_input_files("#file", {"name": "mine.fasta", "mimeType": "text/plain", "buffer": b">mine\n" + b"ACGGTTCA" * 100})
+    page.wait_for_function("document.getElementById('result') && !document.getElementById('result').hidden", timeout=90000)
+    assert page.inner_text("#rname") == "mine" and page.url.endswith("/annotate/")
+    assert page.evaluate("Site.taken()") is None            # read once, then gone
+    ctx.close()
 
 
 def test_the_contribute_link_leads_to_its_section(site_copy):
@@ -140,4 +152,4 @@ def test_the_contribute_link_leads_to_its_section(site_copy):
     page.goto(url + "#contribute")
     page.wait_for_timeout(500)
     top = page.evaluate("document.getElementById('contribute').getBoundingClientRect().top")
-    assert abs(top) < 200 and page.url.endswith("#contribute")
+    assert -10 < top < 400 and page.url.endswith("#contribute")

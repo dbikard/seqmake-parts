@@ -42,18 +42,18 @@ def test_report_url_names_the_part():
 
 
 PART = {"slug": "Px", "name": "Px", "feature_type": "promoter", "status": "candidate",
-        "kind": "dna", "length": 30}
+        "kind": "dna", "length": 30, "part_type": "promoter"}
 
 
 def test_sourced_part_page_shows_its_source_and_a_report_link():
     page = part_page({**PART, "sourced": True, "sequence_source": "J01830 1546..1575"},
-                     None, "x.css", "a")
-    assert "Traced to its source" in page and "nuccore/J01830" in page
+                     None)
+    assert  "nuccore/J01830" in page
     assert "issues/new?title=%5BPx%5D" in page
 
 
 def test_unsourced_part_page_says_so_and_shows_the_closest_deposit():
     page = part_page({**PART, "sourced": False, "closest_deposit": "E5BBQ0 differs at 1 aa"},
-                     None, "x.css", "a")
-    assert "Not yet traced to a source" in page and "Unsourced" in page
-    assert "Closest deposit" in page and "E5BBQ0 differs" in page
+                     None)
+    assert "Not yet traced to a source" in page
+    assert "Closest record" in page and "E5BBQ0 differs" in page

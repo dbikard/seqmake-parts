@@ -146,10 +146,9 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   BioBrick prefix or suffix) carries `SO:0001954`: the seqmake annotation engine never reads
   such a part across an insertion or deletion, because chance polylinker arrangements
   would otherwise pass for it (`tests/test_restriction_site_parts.py`).
-  Look the term up on EBI OLS and name it in `so_terms.SO_EXPLICIT`. The site and
-  the manifest's `category` group parts by a display category derived from the SO
-  term (`tools/part_categories.py`); a part bringing a new SO term adds it there
-  (`tests/test_part_categories.py` fails until it does).
+  Look the term up on EBI OLS and name it in `so_terms.SO_EXPLICIT`. The part's
+  `part_type` must take the term: a term new to its type is added to that type's `so`
+  list in `schema/part_types.json` (`tools/validate_parts.py` fails until it is).
 - **Start a name with what the part is.** Lists and maps cut long names at the end,
   so the organism goes last, in parentheses, and only where it is needed:
   `tracrRNA (S. pyogenes)`, `beta-globin intron (rabbit)`, not `S. pyogenes
@@ -296,6 +295,11 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   top-level `collections.json` keyed by the same `<id>` (`name`, `description`,
   `source`, optional `references` and `resources`); the build groups members into a
   collection page and a "Browse by collection" hub.
+- **File the part under one type.** The top-level `part_type` is the plain word a
+  bench scientist would use (`promoter`, `resistance`, `tag`...), from
+  `schema/part_types.json`, which defines each. A part has one type: the use it is
+  best known for. `validate_parts.py` requires it and refuses a type that contradicts
+  the main feature's Sequence Ontology term. `new_part.py --part-type` stamps it.
 - **Name the organisms a part is meant to work in.** The optional top-level `hosts`
   lists them from the small vocabulary in `schema/hosts.json`: `e_coli`, the bacterial
   groups people choose as a chassis (`pseudomonas`, `agrobacterium`, `bacteroides`,
@@ -413,7 +417,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    `GenBank:<acc>` db_xref (→ a nuccore cross-link in the docs/RDF).
 3. **Scaffold the record:**
    ```bash
-   python tools/new_part.py --name "<Name>" --type <promoter|CDS|...> \
+   python tools/new_part.py --name "<Name>" --part-type <promoter|resistance|...> --type <promoter|CDS|...> \
        --sequence <seq>  [--synonym X ...] [--note "<one-line>"] \
        [--source-accession UniProt:Pxxxxx] [--regulated-by <TF>] \
        [--collection <id>]
