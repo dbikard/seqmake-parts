@@ -193,14 +193,19 @@ def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
             other = 20 if colour(q) and colour(got) and colour(q) != colour(got) else 0
             return min(((other if (m := sum(x != y for x, y in zip(got[max(0, -d) + 3:-3], q[max(0, d) + 3:]))) > 3 else 0) + m + abs(len(q) - d - len(got)) // 4, abs(d), d) for d in range(-3, 6))
         here = apart(names[slug])
-        best = min(((apart(q), s) for s, q in names.items() if abs(len(q) - len(got)) <= 6), default=None)
+        # of two as near, the one with the same end (FKBP12 F36V, not the unstable form with a changed end)
+        tail = lambda q: sum(x != y for x, y in zip(q[-3:], got[-3:]))
+        best = min(((apart(q), tail(q), s) for s, q in names.items() if abs(len(q) - len(got)) <= 6), default=None)
         if not best or best[0][0] >= here[0] or best[0][0] > 0.05 * len(got):
             continue
-        (_, _, d), new = best
+        (_, _, d), _, new = best
         q = names[new]
         diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[max(0, d):], got[max(0, -d):]), max(0, d) + 1) if x != y and 3 < i <= len(q) - 3]
         f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + new if str(x).endswith("/" + slug) else x
                                    for x in f.qualifiers.get("db_xref", [])]
+        if d < 0 and not span and _size(f) == 3 * (len(q) - d):       # the residue before the first is not its own
+            lo, hi = bounds(f, len(rec.seq))
+            _set_span(f, lo - 1 - (3 * d if f.location.strand == 1 else 0), hi + (0 if f.location.strand == 1 else 3 * d), len(rec.seq))
         _drop_changes(rec, raw)
         _is_whole(f)
         _rename_in_fusion(rec, f, plain, cards[new]["name"])
@@ -839,6 +844,24 @@ def drop_inner_relatives(rec, cards: dict) -> None:
         if any(g is not f and g.location.strand == f.location.strand and slug_of(g) != slug_of(f) and cards.get(slug_of(g), {}).get("coding")
                and str(g.qualifiers["label"][0]) == cards[slug_of(g)].get("name") and _size(g) > 1.2 * _size(f) and _overlap(f, g) >= 0.98 * _size(f) for g in parts):
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
+
+
+def not_split(rec, cards: dict) -> None:
+    """Half of a split TEV protease, when the protease itself is here and goes on behind it: nothing is split."""
+    for f in [f for f in rec.features if slug_of(f) in ("split_TEV_N", "split_TEV_C")]:
+        whole = next((g for g in rec.features if slug_of(g).startswith("TEV_protease") and g.location.strand == f.location.strand
+                      and _overlap(f, g) >= 0.98 * _size(f) and _size(g) >= _size(f) + 60), None)
+        if whole is None:
+            continue
+        half, name = cards[slug_of(f)].get("name", ""), cards[slug_of(whole)].get("name", "")
+        for g in rec.features:
+            for k in ("label", "parent"):
+                g.qualifiers[k] = [re.sub(rf"(?<![^-])(\[\d+ aa\]-)?{re.escape(half)}(-\[\d+ aa\])?(?![^-])", name, str(x)) if g is not f and "-" + half in "-" + str(x) and str(x) != half else x
+                                   for x in g.qualifiers.get(k, [])]
+                if not g.qualifiers[k]:
+                    del g.qualifiers[k]
+        raw = str(f.qualifiers["label"][0])
+        rec.features = [g for g in rec.features if g is not f and raw not in map(str, g.qualifiers.get("parent", []))]
 
 
 def without_its_change(rec, cards: dict) -> list[dict]:

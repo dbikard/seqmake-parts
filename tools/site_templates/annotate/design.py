@@ -813,7 +813,7 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
             rows.append(row)
             row = []
         row.append((at, f))
-    rows = [x for x in rows + [row] if len(x) >= 6]
+    rows = [x for x in rows + [row] if len(x) >= 4]
     if not rows:
         return []
     makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards) or _size(f) >= 0.85 * (cards.get(slug_of(f), {}).get("bp") or 1)}

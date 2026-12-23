@@ -85,6 +85,7 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0001041": "viral",               # viral_sequence
     "SO:0001954": "cloning",             # restriction_enzyme_region (MCS)
     "SO:0000655": "rna",                 # ncRNA
+    "SO:0005836": "rna",                 # regulatory_region without a class of its own (the SL2 trans-splicing region)
     "SO:0000188": "intron",              # intron
     "SO:0000973": "mobile_end",          # insertion_sequence (IS1)
     "SO:0000164": "intron",              # three_prime_cis_splice_site (splice acceptor regions)

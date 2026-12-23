@@ -2920,3 +2920,35 @@ def test_a_gene_with_another_middle_is_told_as_such(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 5011) + _coded(q[:64] + _protein(46, 5012) + q[110:]) + _filler(300, 5013))
     titles = [f["title"] for f in r["insights"]["findings"] if "trfA" in f["title"]]
     assert titles and not any("two parts" in t for t in titles), [f["title"] for f in r["insights"]["findings"]] + [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_ms2_hairpins_are_found_by_their_shape(page):
+    import random
+    rnd, pair, row = random.Random(5021), {"A": "T", "T": "A", "G": "C", "C": "G"}, ""
+    for i in range(8):
+        a, b = "".join(rnd.choice("ACGT") for _ in range(5)), "".join(rnd.choice("ACGT") for _ in range(2))
+        back = lambda x: "".join(pair[y] for y in reversed(x))
+        row += a + "A" + b + "ATCA" + back(b) + back(a) + _filler(30, 5030 + i)
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5022) + row + _filler(300, 5023))
+    assert any("8 hairpins" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+    r = _annotate(page, _part("pUC_ori") + _filler(6000, 5024))
+    assert not any("hairpins" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_the_stable_fkbp12_is_not_called_the_unstable_one(page):
+    q = list(_part("FKBP12_F36V").rstrip("*"))
+    q[23], q[79], q[94] = "E", "C", "T"
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5031) + _coded("M" + "".join(q)) + _filler(300, 5032))
+    labels = [p["label"] for p in r["parts"]]
+    assert any("F36V" in x for x in labels) and not any("DD" in x for x in labels), labels
+
+
+@engine
+def test_a_gfp_with_a_dark_chromophore_is_no_half_of_a_split_one(page):
+    q = _part("msfGFP").rstrip("*")
+    at = q.index("VTTL") + 4
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5041) + _coded(q[:at] + "GGG" + q[at + 3:172] + _protein(40, 5042)) + _filler(300, 5043))
+    texts = [f["title"] + f["text"] for f in r["insights"]["findings"]]
+    assert not any("BiFC" in t for t in texts) and any("not expected to glow" in t for t in texts), texts

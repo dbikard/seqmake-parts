@@ -19,13 +19,13 @@ from record import _label, _names, _overlap, _size, bounds, own_label, rename, s
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, reverse_tet, without_its_change,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change,
     full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
     complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, spliced_genes, trim_pieces, true_starts,
     whole_genes, without_introns)
-from stretches import rows_of_sites, short_gaps, unexplained
+from stretches import ms2_hairpins, rows_of_sites, short_gaps, unexplained
 from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
@@ -124,6 +124,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     true_starts(rec, cards, own)
     fill_fusions(rec, cards)
     leading_piece(rec, cards)
+    not_split(rec, cards)
     plain_children(rec, cards, seqs or {})
     lost_sites(rec, cards, seqs or {})
     eight_histidines(rec)
@@ -165,6 +166,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
         + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
+    finds += ms2_hairpins(rec)
     finds += [x for x in rows_of_sites(rec, left) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
     finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})
     # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short

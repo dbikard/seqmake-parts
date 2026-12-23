@@ -28,6 +28,34 @@ def repeat_unit(seq: str) -> tuple[str, int] | None:
     return None
 
 
+def ms2_hairpins(rec) -> list[dict]:
+    """Rows of the hairpin that the MS2 coat protein binds: a stem of five pairs, an unpaired A, two pairs, and the
+    loop ANYA. Arrays are often made of copies with other bases in the stems, which no single sequence finds."""
+    n, out = len(rec.seq), []
+    pair = {("A", "T"), ("T", "A"), ("G", "C"), ("C", "G"), ("G", "T"), ("T", "G")}
+    known = [bounds(f, n) for f in rec.features if slug_of(f).startswith("MS2") and "coat" not in slug_of(f)]
+    for st, s in ((1, str(rec.seq).upper()), (-1, str(rec.seq.reverse_complement()).upper())):
+        at = [m.start() for m in re.finditer(r"(?=[ACGT]{5}A[ACGT]{2}A[ACGT][CT]A[ACGT]{7})", s)
+              if all((s[m.start() + i], s[m.start() + 18 - i]) in pair for i in range(5))
+              and all((s[m.start() + 6 + i], s[m.start() + 13 - i]) in pair for i in range(2))]
+        rows, row = [], []
+        for i in at:
+            if row and i - row[-1] < 19:
+                continue
+            if row and i - row[-1] > 120:
+                rows, row = [*rows, row], []
+            row.append(i)
+        for row in [r for r in [*rows, row] if len(r) >= 4]:
+            x, y = (row[0], row[-1] + 19) if st == 1 else (n - row[-1] - 19, n - row[0])
+            if sum(x < e and s0 <= y for s0, e in known) >= 0.5 * len(row):
+                continue
+            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "MS2_stem_loop", "start": x + 1, "end": y, "score": 72,
+                        "title": f"A row of {len(row)} hairpins that the MS2 coat protein can bind",
+                        "text": "Each has the shape it binds: a stem with an unpaired A, and a loop of four bases, ANYA. The other bases of the stems vary from copy to copy. "
+                                "In an RNA, such a row lets you follow or capture it with a fusion of the coat protein."})
+    return out
+
+
 def rows_of_sites(rec, left: list) -> list[dict]:
     """Sixteen bases or more that stand three times or more close together where no part lies and no long frame
     is open: the target sites of a microRNA, or the sites of a DNA-binding protein."""
@@ -59,7 +87,7 @@ def rows_of_sites(rec, left: list) -> list[dict]:
                 row.append(i)
             row = max([*rows, row], key=len)
             # no run of a few bases
-            if len(row) >= 3 and len(set(word)) >= 3 and not any(word[k:] == word[:-k] for k in range(1, 9)) and (best is None or len(row) > len(best)):
+            if len(row) >= 3 and len(set(word)) >= 3 and len({word[k:k + 2] for k in range(15)}) >= 7 and not any(word[k:] == word[:-k] for k in range(1, 9)) and (best is None or len(row) > len(best)):
                 best = row
         if not best:
             continue
