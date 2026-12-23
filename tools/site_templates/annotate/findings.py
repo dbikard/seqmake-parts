@@ -196,6 +196,33 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     return out
 
 
+def another_code(rec, f) -> bool:
+    """A gene of the file that is open only when TGA is read as a residue, as Mycoplasma does."""
+    if f.type != "CDS" or f.location is None or _size(f) < 300 or _size(f) % 3:
+        return False
+    dna = str(f.extract(rec.seq)).upper()
+    inside = [dna[i:i + 3] for i in range(0, len(dna) - 3, 3)]
+    return inside.count("TGA") >= 2 and not {"TAA", "TAG"} & set(inside)
+
+
+def said_ts(rec, own: list, cards: dict, told: list) -> list[dict]:
+    """The file calls the replicon temperature-sensitive, and the catalog's part says nothing of it."""
+    n = len(rec.seq)
+    if any("emperature" in x["title"] for x in told):
+        return []
+    for f in own:
+        if f.location is None or not re.search(r"(?<=[0-9a-z])ts\b|\bts\b|temperature.sensitive", own_label(f)) or not re.search(r"\b(?:rep|ori|p[A-Z0-9])", own_label(f), re.I):
+            continue
+        for g in top_parts(rec):
+            if g.type == "rep_origin" and replicates(g, cards) and _overlap(f, g) >= 0.5 * _size(g) and any(x["kind"] == "difference" and x["slug"] == slug_of(g) for x in told):
+                s, e = bounds(g, n)
+                return [{"kind": "design", "tone": "check", "minor": False, "slug": slug_of(g), "start": s, "end": e, "score": 75,
+                         "title": "Your file calls this replicon temperature-sensitive",
+                         "text": f"It names it \u201c{own_label(f)}\u201d, and the copy here differs from {_names(cards[slug_of(g)], slug_of(g))}. "
+                                 "Such a plasmid is lost when the cells grow at the higher temperature, so check at which one yours is kept."}]
+    return []
+
+
 def other_replicon(rec, own: list, cards: dict) -> list[dict]:
     """An origin or replication protein that the visitor's file names and no catalog part covers, next to a
     known origin: the plasmid may replicate somewhere this page cannot name."""
@@ -212,7 +239,7 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
         if f.location is None or _covered(f, mask) > 0.3 or f.type == "rep_origin" and _size(f) > max(6000, 0.5 * n):
             continue
         name = f"{own_label(f)} {' '.join(map(str, f.qualifiers.get('product', [])))}"
-        if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
+        if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|\bsso\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
                 or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[A-Z]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication", name) \
                 and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]:
             mine.append(f)

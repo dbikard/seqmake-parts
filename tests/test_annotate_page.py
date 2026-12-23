@@ -2106,3 +2106,24 @@ def test_the_tag_at_the_other_end_of_a_protein_is_not_forgotten(page):
     gene = "ATG" + "CATCATCACCATCACCAC" + _coded(_changed("mNeonGreen"))[3:] + "TAA"
     r = _annotate(page, _filler(400, 2521) + _part("PT7") + "AGAAGGAGATATACC" + gene + "GGATCCGAATTCGAGCTCC" + "CACCACCACCACCACCAC" + "TGA" + _filler(400, 2522))
     assert not any(f["kind"] == "unfused" for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_replicon_the_file_calls_temperature_sensitive(page):
+    ori = _part("pAL5000_oriM")
+    here = list(ori)
+    for i in range(700, 1900, 60):
+        here[i] = {"A": "C", "C": "A", "G": "T", "T": "G"}[here[i]]
+    before, seq = _filler(400, 2531), "".join(here)
+    import io
+    from Bio import SeqIO
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    rec = SeqRecord(Seq(before + seq + _filler(400, 2532)), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [SeqFeature(SimpleLocation(len(before), len(before) + len(seq), 1), type="gene", qualifiers={"gene": ["PAL5000ts"]})]
+    out = io.StringIO()
+    SeqIO.write(rec, out, "genbank")
+    r = _annotate(page, out.getvalue())
+    assert any(f["title"].startswith("Your file calls this replicon temperature") for f in r["insights"]["findings"])
+    assert not r["insights"]["profile"]["copies"]

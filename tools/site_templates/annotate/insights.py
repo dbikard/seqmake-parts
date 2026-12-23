@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-from record import _label, _overlap, _size, bounds, own_label, slug_of, top_parts
+from record import _label, _names, _overlap, _size, bounds, own_label, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
@@ -25,7 +25,7 @@ from genes import (
     whole_genes, without_introns)
 from stretches import short_gaps, unexplained
 from findings import (
-    broken_markers, differences, hairpin, held_in_the_er, other_replicon, pieces, repeats, unfused_tags,
+    broken_markers, differences, hairpin, held_in_the_er, other_replicon, said_ts, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
     drop_scraps, eight_histidines, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
@@ -118,6 +118,11 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
         + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
+    finds += said_ts(rec, own, cards, finds)
+    # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short
+    if any(another_code(rec, f) for f in own):
+        finds = [f for f in finds if f["kind"] not in ("unfused", "broken", "open_before", "spliced", "split")
+                 and not (f["kind"] == "piece" and cards.get(f["slug"], {}).get("coding"))]
     # genes of conjugation, left over in many vectors that never use them: no alarm
     for f in finds:
         if f["kind"] == "broken" and f["tone"] == "check" and re.match(r"tra[A-Z]|.*[Mm]ob", f["slug"]):
@@ -146,6 +151,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         finds.append({"kind": "no_origin", "tone": "found", "minor": False, "slug": "", "start": 1, "end": len(rec.seq), "score": 41,
                       "title": "No origin of replication found",
                       "text": "None of the catalog's origins is in this sequence. The sequence may be incomplete, or its origin may be one the catalog does not have."})
+    facts = profile(rec, cards)
+    # a copy number measured for an origin is not one for a copy of it that differs in ten places
+    far = {_names(cards.get(f["slug"], {}), f["slug"]) for f in finds if f["kind"] == "difference" and (m := re.search(r"with (\d+) ", f["title"])) and int(m[1]) >= 10}
+    facts["copies"] = [m for m in facts["copies"] if m["origin"] not in far]
     finds.sort(key=lambda f: -f["score"])
     # main: warnings, then at most two of one kind, so the list stays varied.
     # Everything else is kept as minor, behind the page's "Show minor" switch.
@@ -155,5 +164,5 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         room = f["tone"] == "check" or (len(main) < MAX_FINDINGS and counts[f["kind"]] <= 2)
         (main if room and not f["minor"] else minor).append({**f, "minor": not (room and not f["minor"])})
     return {"findings": main + minor, "unexplained": left[:6], "short_gaps": [g for g in short_gaps(rec, own, guides) if g["start"] not in {x["start"] for x in left[:6]}],
-            "profile": {**profile(rec, cards), "kind": D.kind(rec, cards, guides)}, "guides": guides, "map_check": check, "unmatched": unmatched,
+            "profile": {**facts, "kind": D.kind(rec, cards, guides)}, "guides": guides, "map_check": check, "unmatched": unmatched,
             "stories": stories_for(rec, stories, cards)}

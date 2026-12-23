@@ -138,6 +138,8 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                     fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
                     for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
                     if (x[1] - x[0] if g.location.strand != -1 else x[0] - x[1]) >= 0):
+                if "GCGGCCGC" in s[-30:]:
+                    continue
                 if size <= 45:          # a base or more on either side: which twenty is the guide is not for us to say
                     out.append(fr.feature(lo, hi, g.location.strand, "misc_RNA", f"guide within: {s}",
                                           f"The {size} bases between the promoter and the scaffold; the guide is among them."))
@@ -155,6 +157,8 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                     hi, size, s = hi + 1, 20, "G" + s
                 if size == 22 and s[:2] in ("TG", "TT") and any(slug_of(p) == "mU6" and fr.between(p, g) == (lo, hi) for p in promoters):
                     add = 2             # the last bases of the promoter, which the catalog part leaves out
+                if "GCGGCCGC" in s:     # a cloning site stands where the guide goes
+                    continue
                 a, b = (lo + add, hi) if g.location.strand != -1 else (lo, hi - add)
                 out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[add:]}",
                                       f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
