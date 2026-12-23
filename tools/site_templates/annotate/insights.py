@@ -220,6 +220,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     f"{_pct(total)} of it.")
             if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
                 text += f" It is not the same all along: it carries {changed}."
+                m = re.match(r"(\d+) ", changed)
+                k = int(m[1]) if m else len(re.findall(r"\b[A-Z]\d+[A-Z*]\b", changed))
+                if k >= 4 and k > 0.04 * _size(f) / 3:
+                    title = f"A piece of {name}, or of a relative"
             elif (m := re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))):
                 k = int(m[1]) if m[1] else m[2].count(",") + 1
                 text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
@@ -300,7 +304,7 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
             continue
         name = f"{own_label(f)} {' '.join(map(str, f.qualifiers.get('product', [])))}"
         if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
-                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[ABCE]?\b|replication (?:initiat|protein|associated)|plasmid replication", name) \
+                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[ABCE]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication", name) \
                 and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]:
             mine.append(f)
     if not mine:
@@ -501,8 +505,11 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if key in seen:
             continue
         hit = []
-        for child in rec.features:
-            if raw in map(str, child.qualifiers.get("parent", [])) and not slug_of(child):
+        inside = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", [])) and not slug_of(g)]
+        spots = [g for g in inside if str(g.qualifiers["label"][0]) in tokens]
+        for child in inside:
+            # a sub-feature may have changes in its own name (the operators of PA1lacO-1): that is the part as it is
+            if not spots or any(_overlap(child, g) for g in spots):
                 lab = str(child.qualifiers["label"][0])
                 base, cd, cr = change_tokens(lab)
                 if (cd or cr) and base and base not in hit:
@@ -988,6 +995,18 @@ def repeats(rec, cards: dict) -> list[dict]:
         else:
             text = f"Positions {a + 1:,} and {b + 1:,} start identical stretches, {how}.{what}"
         times = "twice" if len(places) <= 2 else f"{len(places)} times"
+        # copies that overlap are one short unit, repeated
+        unit = min((y - x for x, y in zip(places, places[1:])), default=length)
+        if len(places) > 2 and unit < length and all((y - x) % unit == 0 for x, y in zip(places, places[1:]) if y - x < length):
+            lo, hi = places[0], places[0] + length
+            while lo > 0 and seq[lo - 1] == seq[lo - 1 + unit]:
+                lo -= 1
+            while hi < n and seq[hi] == seq[hi - unit]:
+                hi += 1
+            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": lo + 1, "end": hi, "score": 60 + min(20, length / 100),
+                        "title": f"A unit of {unit:,} bp repeats {(hi - lo) // unit} times in a row",
+                        "text": f"From {lo + 1:,} to {hi:,} the sequence repeats itself every {unit:,} bp."})
+            continue
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": a + 1,
                     "end": (a + length - 1) % n + 1, "score": 60 + min(20, length / 100),
                     "title": f"The same {length:,} bp appear {times}",
@@ -1371,6 +1390,10 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             continue                    # introns or a broken gene: not one reading frame
         if (len(reads[single]) >= 0.85 * len(prot) and open_) or related:
             pairs = {single: reads[single]}
+            # a base lost near the start leaves the first residues in another frame: a piece, not one frame
+            edge = max(0, j[0] - min(reads[single]))
+            if "*" in read[edge:j[0]]:
+                continue
         elif len(union) >= 0.9 * len(prot):
             pairs = reads_of = dict(enumerate(reads))
         else:
@@ -2003,7 +2026,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
         told = f" It differs from {'GFPmut2, the GFP of the catalog,' if slug == 'GFP' else _names(c, slug)} by {_join(listed)}." if len(residues) <= 6 and not re.match(r"\d+ ", residues[0]) else ""
         finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": not what, "score": 60 if what else 40,
                       "title": f"{_names(c, slug)} here is {name}" if what else f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}{' ' + what if what else ''}",
-                      "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "UniProt " if "uniprot" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
+                      "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "UniProt " if "uniprot" in url else "GenBank " if "nuccore" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)
     return finds
@@ -2076,7 +2099,9 @@ def true_starts(rec, cards: dict, own=()) -> None:
         st = f.location.strand
         f.location = SimpleLocation(x, y, st) if y <= n else CompoundLocation(
             [SimpleLocation(x, n, st), SimpleLocation(0, y - n, st)][::1 if plus else -1])
-        aa = (room - at) // 3
+        # the unnamed stretch in front may run past the first part drawn inside
+        was = re.match(r"\[(\d+) aa\]-", raw)
+        aa = max((room - at) // 3, int(was[1]) - at // 3 if was else 0)
         new = re.sub(r"^\[\d+ aa\]-", f"[{aa} aa]-" if aa >= 10 else "", raw)
         for g in rec.features:
             if raw in map(str, g.qualifiers.get("parent", [])):
@@ -2462,7 +2487,7 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
         slug, raw = slug_of(f), str(f.qualifiers["label"][0])
         c, q = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*")
         span = piece_range(raw)
-        if not span or len(q) < 80 or c.get("feature_type") != "CDS" or _size(f) < 90:
+        if not span or len(q) < 55 or c.get("feature_type") != "CDS" or _size(f) < 90:
             continue
         dna = f.extract(rec.seq)
         best = None
@@ -2484,7 +2509,7 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
         def foreign(a, b, least=5):
             m = min(len(a), len(b))
             return len(a) >= least and sum(x == y for x, y in zip(a[-m:] if m else "", b[-m:] if m else "")) < 0.4 * len(a)
-        cut5 = i if foreign(t[:i], q[:p], 1 if p > 12 else 5) else 0
+        cut5 = i if foreign(t[:i], q[:p], 1 if p > 12 or c.get("name", "").startswith("lacZ") else 5) else 0
         tail = t[j:].rstrip("*")
         few = 1 if r < len(q) - 12 else 5
         cut3 = len(tail) if foreign(tail[::-1], q[r:][::-1][-len(tail) or None:], few) and foreign(tail, (q[r:] + " " * len(tail))[:len(tail)], few) else 0

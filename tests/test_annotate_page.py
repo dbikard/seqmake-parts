@@ -1889,6 +1889,22 @@ def test_no_kozak_inside_a_protein(page):
 
 
 @engine
+def test_a_change_beside_the_operators_does_not_touch_them(page):
+    p = _part("PA1lacO-1")
+    s = _part("pUC_ori") + _filler(300, 2241) + p[:2] + "TT" + p[4:] + _filler(300, 2242)
+    f = next(f for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("PA1lacO"))
+    assert "lacO." not in f["text"], f
+
+
+@engine
+def test_overlapping_repeats_are_one_unit_repeated(page):
+    unit = _filler(150, 2231)
+    s = _part("pUC_ori") + _filler(400, 2232) + unit * 8 + _filler(400, 2233)
+    f = next(f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "repeat")
+    assert f["title"] == "A unit of 150 bp repeats 8 times in a row"
+
+
+@engine
 def test_a_natural_histone_is_not_a_changed_one(page):
     named = json.loads((ROOT / "page_notes.json").read_text())["named"]["histone H2B type 1-K"]
     s = _part("pUC_ori") + _filler(300, 2221) + _coded(_changed("H2B", *named["changes"])) + "TAA" + _filler(300, 2222)
