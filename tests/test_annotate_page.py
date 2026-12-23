@@ -2536,3 +2536,35 @@ def test_a_resistance_gene_that_is_expressed_as_cargo_is_no_missing_marker(page)
         r = _annotate(page, _file(front + middle + gene + "TAA" + _filler(400, 2844), ("CDS", a, a + len(gene) + 3, 1, {"gene": "npmX", "product": "aminoglycoside phosphotransferase"})))
         return [f["title"] for f in r["insights"]["findings"] if "resistance gene" in f["title"]]
     assert told(_filler(200, 2845)) and not told(_filler(200, 2845) + _part("PT7") + _filler(60, 2846))
+
+
+@engine
+def test_a_base_that_belongs_to_the_neighbour_is_no_change(page):
+    p = _part("PT7")
+    other = lambda x: "A" if x != "A" else "C"
+    names = lambda s: [f["label"] for f in _annotate(page, _part("pUC_ori") + _filler(500, 2901) + s + _filler(600, 2902))["molecule"]["features"] if "T7 promoter" in f["label"] or f["label"].startswith("PT7")]
+    assert names(p[:-1] + other(p[-1])) == names(p)
+    assert names(p[:9] + other(p[9]) + p[10:]) != names(p)
+
+
+@engine
+def test_a_gene_without_its_middle_is_told_in_pieces(page):
+    q = _coded(_part("TetA"))
+    s = _part("pUC_ori") + _filler(500, 2911) + q[:360] + _filler(120, 2912) + q[700:] + "TAA" + _filler(500, 2913) + _part("Pbla") + _coded(_part("blaTEM-116")) + "TAA" + _filler(200, 2914)
+    titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["slug"] == "TetA"]
+    assert titles and all("in pieces" in t or "interrupted" in t or "separate" in t for t in titles), titles
+
+
+@engine
+def test_a_piece_of_a_protein_reaches_as_far_as_its_residues_match(page):
+    from record import top_parts  # noqa: F401  (the page's modules are importable here)
+    r = _annotate(page, _part("pUC_ori") + _filler(500, 2921) + "TAA" + _coded(_part("TetA")[200:]) + "TAA" + _filler(500, 2922))
+    f = next(f for f in r["insights"]["findings"] if f["slug"] == "TetA")
+    assert "601–" in f["text"] and "other codons" not in f["text"], f
+
+
+@engine
+def test_undetermined_bases_are_no_change(page):
+    p = _part("pUC_ori")
+    r = _annotate(page, p[:300] + "N" + p[300:] + _filler(900, 2931))
+    assert not any("ins" in f["text"] for f in r["insights"]["findings"] if f["slug"] == "pUC_ori")

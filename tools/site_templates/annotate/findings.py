@@ -61,7 +61,16 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     by_slug: dict[str, list] = {}
     for f in parts:
         c = cards.get(slug_of(f), {})
-        if not is_piece_of_part(f, cards) or c.get("mcs") or _covered(f, mask) > 0.3 or f.qualifiers.get("split"):
+        if not is_piece_of_part(f, cards) or c.get("mcs") or _covered(f, mask) > 0.3 or f.qualifiers.get("split") or slug_of(f) == "bom":
+            continue
+        s, e = bounds(f, n)
+        # the spacer between two lox sites of a Cre switch comes from an intron
+        lox = [bounds(g, n) for g in parts if re.match("lox", slug_of(g))]
+        if _size(f) <= 60 and any((s - y) % n <= 15 for _, y in lox) and any((x - e) % n <= 15 for x, _ in lox):
+            continue
+        # told with the larger piece it lies in
+        if not c.get("coding") and any(g is not f and is_piece_of_part(g, cards) and slug_of(g) != slug_of(f) and _size(g) > _size(f) and _overlap(f, g) >= 0.95 * _size(f)
+                                       and g.location.strand == f.location.strand for g in parts):
             continue
         by_slug.setdefault(slug_of(f), []).append(f)
     out = []
@@ -90,7 +99,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
                 # the lost beginning may stand further up: something was put into the gene
                 q = seqs.get(slug, ("", ""))[1]
-                if a - 1 >= 15 and (a - 1) % 3 == 0 and len(q) >= 40:
+                if a - 1 >= 30 and (a - 1) % 3 == 0 and len(q) >= 40:
                     ring = rec.seq.upper() + rec.seq.upper()
                     st, far = f.location.strand, min(n - _size(f), 12000)
                     up = str(ring[(s - 1 - far) % n:(s - 1 - far) % n + far]) if st != -1 else str(ring[e:e + far].reverse_complement())
@@ -146,7 +155,15 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
                         "A complete copy is also on this plasmid.")
             else:
-                text += beyond_piece(f, a, b, rec, seqs.get(slug), cards)
+                more = beyond_piece(f, a, b, rec, seqs.get(slug), cards)
+                rest = None if more else rest_nearby(f, a, b, rec, seqs.get(slug), cards)
+                if rest:
+                    x, y, u, v = rest
+                    title = f"{name} is here in pieces"
+                    text = text.replace(f", {_pct(total)} of it.", ".", 1) + f" Positions {x:,}\u2013{y:,} of it are at {u:,}\u2013{v:,}, on the same strand."
+                elif c.get("feature_type") == "promoter" and b == c["bp"] and total >= 0.5:
+                    title = f"{name} without its first {a - 1:,} bases"
+                text += more
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
             if any("fpbase" in r[2] for r in c.get("relatives", [])) and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
@@ -182,8 +199,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             others = also_in(slug, a, b, cards, seqs)
             if others:
                 text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
-                         if len(others) <= 3 else
-                         f" {len(others)} other parts have the same stretch, among them {_join(others[:2])}.")
+                         if len(others) <= 3 else "")
         else:
             where = _join([f"{x:,}–{y:,}" for x, y in (bounds(g, n) for g in big[:4])])
             twice = len(held) < 0.75 * sum(map(_size, big))         # mostly the same stretch each time
@@ -202,7 +218,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         score = 40 + min(30, _size(f) / 20) + (12 if c.get("coding") else 0) \
             - (15 if slug in whole_slugs else 0) - (14 if is_minor(f) else 0)
         # a second LTR cut short is how many retroviral vectors are built, no leftover
-        minor = all(map(is_minor, big)) or (slug in whole_slugs and "LTR" in slug) or (not c.get("coding") and _size(f) < 150) \
+        minor = "without its first" in title or all(map(is_minor, big)) or (slug in whole_slugs and "LTR" in slug) or (not c.get("coding") and _size(f) < 150) \
             or slug.startswith("lacZalpha")            # left over beside the cloning site of many vectors
         out.append({"kind": "piece", "tone": "found", "minor": minor, "title": title, "text": text,
                     "start": s, "end": e, "slug": slug, "score": score, **cite})
@@ -457,6 +473,47 @@ def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
     return out if sum(k for _, k in out) <= len(q) - len(here) + 40 else []      # what the copy has more of elsewhere
 
 
+def rest_nearby(f, a: int, b: int, rec, part, cards: dict):
+    """Another stretch of the same part within 4 kb on the same strand: (its positions in the part, its place here).
+    A gene with something put into it, or without its middle, is no lone piece."""
+    n, st, (s, e) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq))
+    dna, q = (part or ("", ""))[0].partition("|")[0].upper(), ((part or ("", ""))[1] or "").rstrip("*")
+    if st not in (1, -1) or s > e or n < 2 * _size(f):
+        return None
+    ring = rec.seq.upper() * 3 if rec.annotations.get("topology") == "circular" else None
+    far = min(4000, (n - _size(f)) // 2)
+    sides = [(n + s - 1 - far, n + s - 1), (n + e, n + e + far)] if ring is not None else [(max(0, s - 1 - far), s - 1), (e, min(n, e + far))]
+    best, src = None, ring if ring is not None else rec.seq.upper()
+    for lo, hi in sides:
+        text = str(src[lo:hi] if st == 1 else src[lo:hi].reverse_complement())
+        views = [(text, 1, 0)] if dna else [(_translate(rec, text[k:]), 3, k) for k in range(3)] if q else []
+        want, k, unit = (dna, 25, 1) if dna else (q, 15, 3)
+        first, last = (a - 1) // unit, -(-b // unit)         # what the piece holds already
+        for view, step, shift in views:
+            words = {want[i:i + k]: i for i in [*range(0, first - k + 1), *range(last, len(want) - k + 1)]}
+            i = 0
+            while i <= len(view) - k:
+                j = words.get(view[i:i + k])
+                if j is None:
+                    i += 1
+                    continue
+                run = k
+                while i + run < len(view) and j + run < len(want) and view[i + run] == want[j + run]:
+                    run += 1
+                if best is None or run * step > best[4]:
+                    u, v = i * step + shift, (i + run) * step + shift
+                    x, y = (lo + u, lo + v) if st == 1 else (hi - v, hi - u)
+                    best = (j * step + 1, (j + run) * step, x % n + 1, (y - 1) % n + 1, run * step)
+                i += run
+    if not best:
+        return None
+    x, y = best[2], best[3]
+    # not where it belongs to another part that is here whole
+    if any(g is not f and not is_piece_of_part(g, cards) and _size(g) >= best[4] and bounds(g, n)[0] <= x + 3 and y <= bounds(g, n)[1] + 3 for g in top_parts(rec)):
+        return None
+    return best[:4]
+
+
 def beyond_piece(f, a: int, b: int, rec, part, cards: dict) -> str:
     """What the match of a piece leaves out: the same protein written with other codons, the rest of the
     protein read in the other order, or the same bases behind a small insertion."""
@@ -482,8 +539,6 @@ def beyond_piece(f, a: int, b: int, rec, part, cards: dict) -> str:
             return ""
         x = next((i for i in range(min(p, len(up))) if up[-1 - i] != q[p - 1 - i]), min(p, len(up)))
         y = next((i for i in range(min(len(q) - r, len(down))) if down[i] != q[r + i]), min(len(q) - r, len(down)))
-        if x + y >= 8:
-            return f" The protein matches further, with other codons: residues {p - x + 1:,}\u2013{r + y:,} of {len(q):,} are here."
         for rest, side, first in ((q[:p], down, True), (q[r:], up, False)):
             if len(rest) >= 25 and len(_covered_by(rest, side)) >= 0.9 * len(rest):
                 return (f" The rest of the protein, residues {1 if first else r + 1:,}\u2013{p if first else len(q):,}, is read in the same frame {'behind' if first else 'before'} it: "
@@ -599,7 +654,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         c = cards.get(slug, {})
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         # a residue read as X comes from an undetermined base: it is not known to differ
-        tokens = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", t)]
+        tokens = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", t) and not (t in dna and re.fullmatch(r"\d+ins[A-Z]*[^ACGTa-z\d][A-Z]*", t))]
         both = (seqs or {}).get(slug) or ("", "")
         # the very first or last base alone belongs to the neighbour
         if len(tokens) == 1 and dna and not c.get("coding") and re.fullmatch(r"[acgt]\d+[acgt]", tokens[0]) and int(tokens[0][1:-1]) in (1, len(both[0].partition("|")[0])) and len(both[0].partition("|")[0]) > 60:
@@ -661,7 +716,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                     hit.append(base)
         broken = any(re.search(r"^[A-Z]\d+\*$|^fs@|start lost", t) for t in residues)
         forms = c.get("forms") or {}
-        known = [forms[t]["text"] for t in tokens if t in forms]
+        known = [forms[t]["text"] for t in tokens if t in forms and forms[t]["text"]]
         if form := known_form(f, rec, c):
             known = [form["text"]]
         cite = form or next((forms[t] for t in tokens if t in forms), {})
@@ -680,7 +735,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         s, e = bounds(f, n)
         size = len(both[1].rstrip("*"))
         if residues and not dna and not count_label(tokens) and size >= 60 and all(int(re.sub(r"\D", "", t) or 0) >= size - 5 for t in residues) \
-                and _size(f) == 3 * size and _goes_on(f, rec) and (len(residues) > 1 or residues[0][1:-1] == str(size)):
+                and _size(f) == 3 * size and _goes_on(f, rec) and (len(residues) > 1 or residues[0][1:-1] == str(size) or str(f.extract(rec.seq)[-3:].translate()) != both[1].rstrip("*")[-1]):
             seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 30,
                          "title": f"{name} ends in another way", "text": f"Its last residues differ, from {residues[0]} on, and the reading frame goes on behind them."}
             continue

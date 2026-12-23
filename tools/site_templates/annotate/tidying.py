@@ -547,6 +547,102 @@ def clean_ends(rec, cards: dict, seqs: dict) -> None:
         rename(rec, f, re.sub(r"\(\d+-\d+\)", f"({a}-{b})", m[1] if m else plain, count=1) + (f" ({', '.join(kept)})" if kept else ""))
 
 
+def grow_pieces(rec, cards: dict, seqs: dict) -> None:
+    """A piece of a protein reaches as far as its residues go on matching, whatever their codons."""
+    n = len(rec.seq)
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, span, (s, e) = cards.get(slug, {}), piece_range(raw), bounds(f, n)
+        q = (seqs.get(slug) or ("", ""))[1].rstrip("*")
+        if not span or not c.get("coding") or len(q) < 40 or f.location.strand not in (1, -1) or s > e or len(f.location.parts) > 1 or _size(f) != span[1] - span[0] + 1 or _size(f) < 30:
+            continue
+        a, b = span
+        k = -(a - 1) % 3
+        p, r = (a - 1 + k) // 3, b // 3         # the whole residues of the piece
+        plus, far = f.location.strand == 1, 3 * len(q)
+        left, right = (rec.seq[max(0, s - 1 - far):s - 1], rec.seq[e:e + far]) if plus else (rec.seq[e:e + far].reverse_complement(), rec.seq[max(0, s - 1 - far):s - 1].reverse_complement())
+        here = f.extract(rec.seq)
+        up = str((left + here[:k])[(len(left) + k) % 3:].translate())
+        cut = b - 3 * r
+        down = (here[len(here) - cut:] if cut else here[:0]) + right
+        down = str(down[:len(down) // 3 * 3].translate())
+        x = next((i for i in range(min(p, len(up))) if up[-1 - i] != q[p - 1 - i]), min(p, len(up)))
+        y = next((i for i in range(min(len(q) - r, len(down))) if down[i] != q[r + i]), min(len(q) - r, len(down)))
+        a2, b2 = 3 * (p - x) + 1 if x else a, 3 * (r + y) if y else b
+        if (a2, b2) == (a, b):
+            continue
+        head, tail = a - a2, b2 - b
+        _set_span(f, *((s - 1 - head, e + tail) if plus else (s - 1 - tail, e + head)), n)
+        # drawn whole already, beside this piece
+        if any(g is not f and slug_of(g) == slug and not piece_range(str(g.qualifiers["label"][0])) and _overlap(f, g) >= 0.95 * _size(f) for g in rec.features if g.location is not None):
+            rec.features = [g for g in rec.features if g is not f and raw not in map(str, g.qualifiers.get("parent", []))]
+            continue
+        if a2 == 1 and b2 >= 3 * len(q):
+            for key in ("truncated", "partial_match", "truncated_original_type", "tier"):
+                f.qualifiers.pop(key, None)
+            f.type = c.get("feature_type") or f.type
+        rename(rec, f, re.sub(r"\(\d+-\d+\)", f"({a2}-{b2})", re.sub(r"_\d+$", "", raw), count=1) if not (a2 == 1 and b2 >= 3 * len(q)) else c.get("name", slug))
+
+
+def joints(rec, cards: dict) -> None:
+    """A changed base at the very end of a site, or a few bases matched again behind a gap there, belong to the neighbour."""
+    n = len(rec.seq)
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]))
+        c, (s, e) = cards.get(slug, {}), bounds(f, n)
+        size = c.get("bp") or 0
+        m = re.fullmatch(r"(.+) \(((?:[acgt]\d+[acgt]|Δ\d+(?:-\d+)?)(?:, (?:[acgt]\d+[acgt]|Δ\d+(?:-\d+)?))*)\)", raw)
+        # the arms of a recombination site count to their last base
+        if not m or c.get("coding") or c.get("mcs") or size < 15 or piece_range(raw) or s > e or raw == c.get("name") or re.match("lox|FRT|F3|rox|vox", slug):
+            continue
+        old, cut = m[2].split(", "), 0
+        kept = [t for t in old if not (t[0] != "Δ" and (int(t[1:-1]) <= 2 or int(t[1:-1]) >= size - 1))]
+        if kept and kept[-1][0] == "Δ":
+            first, last = (int(x) for x in (re.findall(r"\d+", kept[-1]) * 2)[:2])
+            if size - last <= 5 and first > size // 2 and not any(t[0] == "Δ" for t in kept[:-1]):
+                kept.pop()
+                cut = size - last
+        if kept == old:
+            continue
+        gone = set(old) - set(kept)
+        rec.features = [g for g in rec.features if not (raw in {re.sub(r"_\d+$", "", str(x)) for x in g.qualifiers.get("parent", [])} and re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])) in gone
+                                                        and _overlap(f, g) >= 0)]
+        name = m[1]
+        if cut:
+            _set_span(f, *((s - 1, e - cut) if f.location.strand == 1 else (s - 1 + cut, e)), n)
+            name += f" (1-{first - 1})"
+            f.qualifiers["truncated"] = ["yes"]
+        rename(rec, f, name + (f" ({', '.join(kept)})" if kept else ""))
+
+
+def fitting_form(rec, cards: dict, seqs: dict) -> None:
+    """A copy that lacks an end of one part may be all of a shorter relative (the f1 origin of pcDNA3)."""
+    from check import edits
+    dna = lambda o: (seqs.get(o) or ("",))[0].partition("|")[0].upper()
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q = cards.get(slug, {}), dna(slug)
+        kind = c.get("feature_type")
+        if kind not in ("promoter", "rep_origin", "terminator") or not q or not 100 <= len(q) <= 1000 or piece_range(raw) or f.location.strand not in (1, -1):
+            continue
+        here = str(f.extract(rec.seq)).upper()
+        if len(q) - len(here) < 8:
+            continue
+        mine, best = edits(here, q), None
+        for o in seqs:
+            p = dna(o)
+            if o != slug and cards.get(o, {}).get("feature_type") == kind and abs(len(p) - len(here)) <= 3 and ((k := edits(here, p)) <= mine - 8) and (best is None or k < best[0]):
+                best = (k, o, p)
+        if not best or best[0] > 0.05 * len(here):
+            continue
+        k, o, p = best
+        true = [f"{x.lower()}{i}{y.lower()}" for i, (x, y) in enumerate(zip(p, here), 1) if x != y] if len(p) == len(here) else []
+        name = cards[o].get("name", o)
+        f.qualifiers["db_xref"] = [PART_IRI + o]
+        rec.features = [g for g in rec.features if raw not in map(str, g.qualifiers.get("parent", [])) or slug_of(g)]
+        rename(rec, f, name if not k else f"{name} ({', '.join(true)})" if 0 < len(true) <= 5 and len(true) == k else f"{name} ({k} change{'s' * (k > 1)})")
+
+
 def other_cloning_site(rec, cards: dict, seqs: dict) -> None:
     """A changed piece of one cloning site that is an exact stretch of another one takes that name."""
     sites = {o: str(v[0]).upper() for o, v in seqs.items() if v and v[0] and cards.get(o, {}).get("mcs")}
