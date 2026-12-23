@@ -19,7 +19,7 @@ from record import _label, _names, _overlap, _size, bounds, own_label, slug_of, 
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, without_its_change,
     full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
@@ -118,6 +118,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     trc_not_tac(rec, cards, seqs or {})
     check.after_naming(rec, own, cards, seqs or {})
     nearest_sibling(rec, cards, seqs or {})
+    named += without_its_change(rec, cards)
     whole = [x for x in whole if not x["title"].startswith(("Another form of", "A relative of")) or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
     true_starts(rec, cards, own)

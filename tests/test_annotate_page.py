@@ -2791,3 +2791,13 @@ def test_the_t7_polymerase_note_points_at_the_promoter(page):
     r = _annotate(page, _part("pUC_ori") + _part("T7lac") + _filler(300, 3971) + _part("T7_terminator") + _filler(300, 3972) + _coded(_part("aadA")))
     told = [f for f in r["insights"]["findings"] if "T7 RNA polymerase" in f["title"]]
     assert told and all(f["slug"] == "T7lac" for f in told), told
+
+
+@engine
+def test_a_part_named_after_a_mutation_does_not_name_a_copy_without_it(page):
+    q = _part("TEV_protease_S219V").rstrip("*")
+    i = q.index("GHKVFM") + 3
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 3981) + _coded("M" + q[:i] + "S" + q[i + 1:]) + _filler(300, 3982))
+    assert not any("S219V" in p["label"] for p in r["parts"]), r["parts"]
+    told = [f["title"] for f in r["insights"]["findings"] if f["slug"] == "TEV_protease_S219V"]
+    assert told == ["TEV protease without the change S219V"], told

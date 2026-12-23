@@ -783,3 +783,27 @@ def drop_inner_relatives(rec, cards: dict) -> None:
         if any(g is not f and g.location.strand == f.location.strand and slug_of(g) != slug_of(f) and cards.get(slug_of(g), {}).get("coding")
                and str(g.qualifiers["label"][0]) == cards[slug_of(g)].get("name") and _size(g) > 1.2 * _size(f) and _overlap(f, g) >= 0.98 * _size(f) for g in parts):
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
+
+
+def without_its_change(rec, cards: dict) -> list[dict]:
+    """A part named after a mutation does not lend its name to a copy that lacks it: TEV protease
+    with Ser219 is not "TEV protease S219V with 1 residue change"."""
+    out = []
+    for f in top_parts(rec):
+        c = cards.get(slug_of(f), {})
+        name, raw = c.get("name") or "", str(f.qualifiers.get("label", [""])[0])
+        named = re.findall(r"\b([A-Z])(\d+)([A-Z])\b", name)
+        _, _, residues = change_tokens(raw)
+        if not c.get("coding") or len(named) != 1 or len(residues) != 1 or piece_range(raw):
+            continue
+        old, at, new = named[0]
+        if not re.fullmatch(new + r"\d+" + old, residues[0]):
+            continue
+        plain = re.sub(r"\s+", " ", re.sub(r"\s*\(?\b" + old + at + new + r"\b\)?", "", name)).strip()
+        s, e = bounds(f, len(rec.seq))
+        _rename_in_fusion(rec, f, raw, plain)
+        rename(rec, f, plain)
+        out.append({"kind": "difference", "tone": "found", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 60,
+                    "title": f"{plain} without the change {old}{at}{new}",
+                    "text": f"The catalog's part carries {old}{at}{new}. Your copy has {old} there, and is otherwise the same."})
+    return out
