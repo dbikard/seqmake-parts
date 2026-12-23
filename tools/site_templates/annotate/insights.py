@@ -25,7 +25,7 @@ from genes import (
     whole_genes, without_introns)
 from stretches import short_gaps, unexplained
 from findings import (
-    broken_markers, differences, hairpin, held_in_the_er, other_replicon, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
+    broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
     drop_scraps, eight_histidines, without_its_introns, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
@@ -115,11 +115,11 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             del rec.annotations["starts"][key]
     left = unexplained(rec, own, cards, guides)
     trim_pieces(rec, cards, seqs or {}, halves=False)       # those that got their name on the way
-    broken = broken_markers(rec, cards)
+    broken = broken_markers(rec, cards, own)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
-        + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) \
+        + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})
     # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short

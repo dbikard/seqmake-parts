@@ -2092,7 +2092,7 @@ def test_changes_packed_at_the_end_of_a_match_are_no_changes():
              "L": "CTG", "E": "GAA", "G": "GGC", "P": "CCG", "D": "GAT", "N": "AAC", "W": "TGG"}
     seq = "".join(codon[x] for x in here)
     f = SeqFeature(SimpleLocation(0, len(seq), 1), type="misc_feature")
-    assert _changes_of_piece(f, 1, len(seq), ("", q), SeqRecord(Seq(seq))) == ""
+    assert _changes_of_piece(f, 1, len(seq), ("", q), SeqRecord(Seq(seq))) == "other residues from 41 on"
 
 
 def test_the_share_of_equal_residues_counts_past_a_gap():
@@ -2192,3 +2192,92 @@ def test_part_of_the_enhancer_in_front_makes_it_the_longer_promoter(page):
     changed = whole[61:136] + "G" + whole[137:]
     assert any(x.startswith("PSV40 (61-330)") for x in labels(changed))       # one filler base fits
     assert "SV40 early promoter without enhancer" in labels(_part("SV40_early_promoter_no_enhancer"))
+
+
+@engine
+def test_a_piece_says_what_stands_beyond_the_match(page):
+    text = lambda s: " ".join(f["text"] for f in _annotate(page, _filler(400, 2583) + s + _filler(400, 2584))["insights"]["findings"] if f["kind"] == "piece")
+    turbo = _coded(_part("TurboID"))
+    turned = "ATG" + turbo[231:957] + "CTGCAGGGCGGCACCGGCGGCAGC" + turbo[:231] + "TAA"
+    assert "circularly permuted" in text(turned)
+    tet = _coded(_part("TetA"))
+    assert "goes on in another frame" in text(tet[:144] + "C" + tet[144:293])
+    assert "further" not in text(turbo[231:957])
+
+
+@engine
+def test_promoter_without_its_end_says_so_beside_other_changes(page):
+    whole = _part("TDH3")
+    cut = whole[:628] + whole[629:-23]
+    titles = [f["title"] for f in _annotate(page, _filler(400, 2585) + cut + _filler(400, 2586))["insights"]["findings"]]
+    assert any(t.startswith("TDH3") and "without its last" in t for t in titles), titles
+
+
+@engine
+def test_cre_leaves_the_copy_outside_its_sites(page):
+    lox, pac = _part("loxP"), _coded(_part("PuroR"))
+    s = _part("pUC_ori") + _filler(200, 2587) + pac + _filler(200, 2588) + lox + _filler(100, 2589) + pac + _filler(100, 2590) + lox + _filler(200, 2591)
+    text = " ".join(f["text"] for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("Cre removes"))
+    assert "outside the sites and stays" in text
+
+
+@engine
+def test_another_beginning_is_no_list_of_point_changes(page):
+    blue = _part("mTagBFP2")
+    s = _filler(400, 2592) + "ATG" + _coded("GSAGSAMSEL" + blue[7:]) + _filler(400, 2593)
+    titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("mTagBFP2")]
+    assert not any("residue change" in t for t in titles), titles
+
+
+@engine
+def test_a_single_change_near_the_end_is_named(page):
+    ch1 = _part("IgG1_CH1_human")
+    assert ch1[96] == "K"
+    s = _filler(400, 2594) + "ATG" + _coded(ch1[:96] + "R" + ch1[97:] + "EPKSCDKTHTCPPCPAPELLGG") + _filler(400, 2595)
+    found = _annotate(page, s)["insights"]["findings"]
+    assert not any("ends in another way" in f["title"] for f in found)
+
+
+@engine
+def test_the_bc2_tag_is_not_named_inside_beta_catenin(page):
+    tag = _part("BC2_tag")
+    s = lambda more: _filler(400, 2596) + "ATG" + _coded("GSGSA" + tag + more + _protein(120, 2597)) + _filler(400, 2598)
+    labels = lambda x: [f["label"] for f in _annotate(page, x)["molecule"]["features"]]
+    assert any("BC2" in x for x in labels(s("GSGSGSG")))
+    assert not any(x == "BC2 tag" for x in labels(s("QSYLDSG")))
+
+
+@engine
+def test_a_resistance_gene_the_file_names_is_told(page):
+    amp = _coded(_part("blaTEM-116"))
+    cat = "ATG" + _coded(_protein(200, 2601))
+    body = _filler(400, 2602) + amp[:600] + _filler(300, 2603)
+    whole = body + cat + _filler(400, 2604)
+    s = _file(whole, ("CDS", len(body), len(body) + len(cat), 1, {"label": "CmR", "product": "chloramphenicol acetyltransferase"}))
+    titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"]]
+    assert "Your file names a resistance gene the catalog does not have" in titles
+    assert not any("only resistance gene" in t for t in titles)
+
+
+@engine
+def test_a_cat_repeat_deep_in_a_short_frame_is_no_tag(page):
+    frame = lambda n: "TAA" + "ATG" + _coded(_protein(n, 2611))[:-3] + "CATCATCATCATCATCAT" + _coded(_protein(19, 2612))
+    tags = lambda s: [f["label"] for f in _annotate(page, _filler(500, 2613) + s + _filler(500, 2614))["molecule"]["features"] if "His" in f["label"]]
+    assert not tags(frame(15))
+    assert tags(frame(4))
+
+
+@engine
+def test_a_named_change_is_marked_only_where_the_copy_has_it(page):
+    prot = _part("mCerulean")
+    k = next(i for i in range(147, 150) if prot[i] == "D")
+    labels = lambda p: [f["label"] for f in _annotate(page, _filler(400, 2615) + _coded(p) + _filler(400, 2616))["molecule"]["features"]]
+    assert "H148D" in labels(prot)
+    assert "H148D" not in labels(prot[:k] + "G" + prot[k + 1:])
+
+
+@engine
+def test_the_beginning_of_another_copy_is_not_the_lost_one(page):
+    dna = _coded(_part("mScarlet-I"))
+    s = _filler(400, 2621) + "ATG" + dna + _filler(500, 2622) + dna[24:] + _filler(400, 2623)
+    assert not any("is interrupted" in f["title"] for f in _annotate(page, s)["insights"]["findings"])

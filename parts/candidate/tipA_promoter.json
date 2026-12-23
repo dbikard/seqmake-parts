@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "slug": "tipA_promoter",
+  "locus": "tipA_promoter",
+  "id": "tipA_promoter",
+  "description": "Thiostrepton-inducible promoter from Streptomyces lividans, used to express genes in Streptomyces and Rhodococcus. It needs the activator protein TipAL, whose gene the Rhodococcus expression vectors carry. Without thiostrepton there is very little transcription.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GGGCTGAGGGAGCCGACGGCACGCGGCGGCTCACGGCGTGGCACGCGGAACGTCCGGGCTTGCACCTCACGTCACGTGAGGAGGCAGCGTGGACGGC",
+  "references": [
+    {
+      "authors": "Murakami T, Holt TG, Thompson CJ",
+      "title": "Thiostrepton-induced gene expression in Streptomyces lividans.",
+      "journal": "J Bacteriol. 1989;171(3):1459-1466",
+      "pubmed_id": "2537819",
+      "comment": "doi:10.1128/jb.171.3.1459-1466.1989"
+    },
+    {
+      "authors": "Holmes DJ, Caso JL, Thompson CJ",
+      "title": "Autogenous transcriptional activation of a thiostrepton-induced gene in Streptomyces lividans.",
+      "journal": "EMBO J. 1993;12(8):3183-3191",
+      "pubmed_id": "7688297",
+      "comment": "doi:10.1002/j.1460-2075.1993.tb05987.x"
+    },
+    {
+      "authors": "Nakashima N, Tamura T",
+      "title": "A novel system for expressing recombinant proteins over a wide temperature range from 4 to 35 degrees C.",
+      "journal": "Biotechnol Bioeng. 2004;86(2):136-148",
+      "pubmed_id": "15052633",
+      "comment": "doi:10.1002/bit.20024"
+    },
+    {
+      "authors": "Akintubosun M, Higgins MA",
+      "title": "Recombinant Protein Expression in Rhodococcus species.",
+      "journal": "Curr Protoc. 2026;6(7):e70408",
+      "pubmed_id": "42376770",
+      "comment": "doi:10.1002/cpz1.70408"
+    },
+    {
+      "authors": "Nakashima N, Tamura T",
+      "title": "Isolation and characterization of a rolling-circle-type plasmid from Rhodococcus erythropolis and application of the plasmid to multiple-recombinant-protein expression.",
+      "journal": "Appl Environ Microbiol. 2004;70(9):5557-5568",
+      "pubmed_id": "15345444",
+      "comment": "doi:10.1128/aem.70.9.5557-5568.2004"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 97,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PtipA"
+        ],
+        "synonym": [
+          "tipA promoter",
+          "tipAp",
+          "thiostrepton-inducible promoter"
+        ],
+        "note": [
+          "Ends at the base before the transcription start. The vectors differ in what follows, so the start site and the 5' untranslated region are left out."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:M24524"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]",
+          "[5]"
+        ]
+      }
+    },
+    {
+      "type": "stem_loop",
+      "start": 50,
+      "end": 95,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "imperfect inverted repeat"
+        ],
+        "parent": [
+          "PtipA"
+        ],
+        "note": [
+          "45 bp, covers the -35 and -10 regions. It was suggested to hide the promoter from RNA polymerase when there is no inducer."
+        ],
+        "db_xref": [
+          "SO:0000313"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 84,
+      "end": 90,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-10"
+        ],
+        "parent": [
+          "PtipA"
+        ],
+        "regulatory_class": [
+          "minus_10_signal"
+        ],
+        "db_xref": [
+          "SO:0000175"
+        ],
+        "note": [
+          "CAGCGT; changed to TATAAT in the constitutive promoter Pnit."
+        ],
+        "citation": [
+          "[5]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank M24524 (Streptomyces lividans tipA promoter region) 4..100, identical over 97 bp. Same bases in GenBank S64314 and, on the other strand, in the expression vector pTip-QC2 (AB127591)."
+  },
+  "functional_claims": [
+    {
+      "id": "induction_fold",
+      "type": "dynamic_range",
+      "label": "Thiostrepton raised transcription from the promoter at least 200-fold in Streptomyces lividans.",
+      "value": {
+        "fold": "at least 200",
+        "direction": "induction",
+        "inducer": "thiostrepton",
+        "host": "Streptomyces lividans"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2537819",
+        "doi": "10.1128/jb.171.3.1459-1466.1989",
+        "quote": "Transcription of the tipA promoter was induced at least 200-fold by thiostrepton.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "tells how strongly the inducer acts"
+    },
+    {
+      "id": "leakiness_low",
+      "type": "leakiness",
+      "label": "Without thiostrepton there is minimal transcription from the promoter in the Rhodococcus vectors.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "42376770",
+        "doi": "10.1002/cpz1.70408",
+        "quote": "In the absence of thiostrepton, transcription from the tipA promoter is minimal.",
+        "quote_source": "primary",
+        "section": "full text"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "matters for toxic proteins"
+    }
+  ]
+}

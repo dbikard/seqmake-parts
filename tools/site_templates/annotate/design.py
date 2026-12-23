@@ -402,6 +402,10 @@ def floxed(rec, cards: dict) -> list[dict]:
             nm = _names(cards.get(slug_of(f), {}), slug_of(f))
             if _size(f) >= 300 and nm not in inside:
                 inside.append(nm)
+        # a guide RNA goes too; a second copy of a gene, outside the sites, stays
+        if any(within(f) and "scaffold" in slug_of(f) for f in whole) and len(inside) <= 2:
+            inside.append("a guide RNA")
+        stay = [x for x in inside if any(x == _names(cards.get(slug_of(f), {}), slug_of(f)) and not within(f) for f in whole)]
         told = None
         for way in (1, -1):
             stops = [f for f in whole if f.location.strand == way and re.search(r"polyA|^SV40_PA", slug_of(f)) and within(f)]
@@ -422,7 +426,8 @@ def floxed(rec, cards: dict) -> list[dict]:
         if not told:
             what = _join(inside[:3]) if 0 < len(inside) <= 3 else f"{size:,} bp"
             told = (f"{enzyme} removes {what}", "", f"Two {name} sites in the same direction stand on either side of {what if inside and len(inside) <= 3 else 'this stretch'}. "
-                    f"{enzyme} cuts out the {size:,} bp between them, and one {name} stays.")
+                    f"{enzyme} cuts out the {size:,} bp between them, and one {name} stays."
+                    + (f" Another copy of {_join(stay)} lies outside the sites and stays too." if stay else ""))
         out.append({"kind": "design", "tone": "found", "minor": False, "slug": told[1], "score": 85, "start": start + 1, "end": (end - 1) % fr.n + 1,
                     "title": told[0], "text": told[2], "arc": (lo, hi)})
     # a site of one pair inside the other pair: one recombination excludes the other
@@ -631,7 +636,7 @@ def _crispr(whole: list, found, also: bool = False) -> str:
     labels = [str(f.qualifiers["label"][0]) for f in found]
     n = sum(x.startswith(("guide: ", "guide within")) for x in labels)
     count = {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
-    spacers, places, slots = (sum(x.startswith(k) for x in labels) for k in ("spacer: ", "guide cloning", "spacer cloning"))
+    spacers, places, slots = (sum(x.startswith(k) and not (k == "spacer: " and re.search("GGTCTC|GAGACC|GAAGAC|GTCTTC", x)) for x in labels) for k in ("spacer: ", "guide cloning", "spacer cloning"))
     here = [w for w, is_it in ((count, n),
                                (_count(spacers, "a spacer between CRISPR repeats", "spacers between CRISPR repeats"), spacers),
                                (_count(places, "an empty cloning site for a guide RNA", "empty cloning sites for guide RNAs"), places),

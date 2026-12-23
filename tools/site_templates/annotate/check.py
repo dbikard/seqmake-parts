@@ -463,6 +463,15 @@ def chance_histidines(rec, own: list, cards: dict) -> None:
         behind = [text[far + size + 3 * i:far + 3 + size + 3 * i] for i in range(20)]
         starts = "ATG" in before[:head]
         ends = any(x in stops for x in behind[:4])
+        # deep inside a short frame that holds nothing known, six histidines are a repeat of CAT, no tag
+        first = max((i for i, x in enumerate(before[:head]) if x == "ATG"), default=0)
+        rest = min(300, n - size)
+        rest = str(ring[n + e:n + e + rest] if st == 1 else ring[n + s - 1 - rest:n + s - 1].reverse_complement()).upper()
+        on = next((i for i in range(len(rest) // 3) if rest[3 * i:3 * i + 3] in stops), 400)
+        if starts and first + on < 90 and first > 10 and not any(
+                g is not f and cards.get(slug_of(g), {}).get("coding") and g.location.strand == st and (bounds(g, n)[0] - s) % 3 == 0
+                and abs(bounds(g, n)[0] - s) <= 3 * 90 for g in top_parts(rec)):
+            starts = False
         in_file = any(g.location is not None and _overlap(f, g) == _size(f) and (
             g.type in ("promoter", "regulatory", "intron", "terminator", "polyA_signal", "rep_origin") or re.search(r"promoter|intron|terminator", own_label(g), re.I)) for g in own)
         x, y = far, far + size          # the whole run of histidines is the tag

@@ -6,7 +6,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    PART_IRI, _covered_by, _overlap, _set_span, _size, _translate, bounds, is_piece_of_part, rename, slug_of, top_parts)
+    PART_IRI, _covered_by, _label, _overlap, _set_span, _size, _translate, bounds, is_piece_of_part, rename, slug_of, top_parts)
 from naming import _free_children, known_form
 
 
@@ -437,6 +437,12 @@ def longer_promoter(rec, cards: dict, seqs: dict) -> None:
 
 
 def told_inside(rec, cards: dict) -> None:
+    # a change that belongs to the catalog's part (or a site, by its residue) is only marked where this copy has that residue
+    rec.features = [f for f in rec.features if not (f.qualifiers.get("parent") and f.location is not None and _size(f) == 3 and (m := re.fullmatch(r"[A-Z]\d+([A-Z])(?:_\d+)?", _label(f)) or re.search(r"site.*\(([ACDEFGHIKLMNPQRSTVWY])\d+\)(?:_\d+)?$", _label(f)))
+                                                     and re.fullmatch("[ACGT]{3}", str(f.extract(rec.seq)).upper()) and str(f.extract(rec.seq).translate()) != m[1])]
+    # the BC2 tag is a stretch of beta-catenin: in that protein it is no tag
+    rec.features = [f for f in rec.features if not (slug_of(f) == "BC2_tag" and f.location is not None and f.location.strand == 1
+                                                     and str((rec.seq + rec.seq)[f.location.end:f.location.end + 21].translate()) == "QSYLDSG")]
     """A piece drawn over a whole part that already shows that element inside it."""
     gone = []
     for f in top_parts(rec):
