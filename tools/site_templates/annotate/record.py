@@ -95,7 +95,8 @@ def is_piece_of_part(f, cards: dict) -> bool:
         return False
     c = cards.get(slug_of(f), {})
     lost = max(span[0] - 1, (c.get("bp") or span[1]) - span[1])
-    return bool(f.qualifiers.get("truncated")) or (c.get("feature_type") == "CDS" and lost >= 15)
+    # less than half of an element is not the element, whatever the engine calls it
+    return bool(f.qualifiers.get("truncated")) or (c.get("feature_type") == "CDS" and lost >= 15) or span[1] - span[0] + 1 < 0.5 * (c.get("bp") or 0)
 
 
 def _pct(x: float) -> str:
@@ -259,3 +260,12 @@ def _set_span(f, lo: int, hi: int, n: int) -> None:
     st, lo, hi = f.location.strand, lo % n, (hi - 1) % n + 1
     f.location = SimpleLocation(lo, hi, st) if lo < hi else CompoundLocation(
         [SimpleLocation(lo, n, st), SimpleLocation(0, hi, st)][::1 if st == 1 else -1])
+
+
+def edits(a: str, b: str) -> int:
+    """The fewest single bases (or residues) changed, added or lost between two sequences."""
+    from Bio.Align import PairwiseAligner
+    if a == b:
+        return 0
+    al = PairwiseAligner(mode="global", match_score=0, mismatch_score=-1, open_gap_score=-1, extend_gap_score=-1)
+    return int(-al.score(a, b))
