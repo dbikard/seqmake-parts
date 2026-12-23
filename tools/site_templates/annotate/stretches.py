@@ -83,7 +83,7 @@ def _past_promoters(rec, o, cards: dict):
         if (site or f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "intron")) and bounds(f, n)[0] <= bounds(f, n)[1]:
             x, y = bounds(f, n)
             e = ((y - first) if o.strand == 1 else (first - x + 1)) % n     # where it ends, counted along the frame
-            spots.append((e - _size(f), e))
+            spots.append((e - _size(f), e - (2 if site else 0)))         # the ATG may begin with the last bases of a site
     for s, e in sorted(spots):
         if s <= at + (150 if at else 0) and at < e < size:
             at = e

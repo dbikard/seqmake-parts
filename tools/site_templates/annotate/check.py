@@ -398,19 +398,29 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         got = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate())
         s, e = bounds(f, n)
         plus = f.location.strand == 1
-        up = ring[n + s - 1 - 18:n + s - 1] if plus else ring[n + e:n + e + 18].reverse_complement()
+        far = ring[n + s - 1 - 180:n + s - 1] if plus else ring[n + e:n + e + 180].reverse_complement()
+        lead = str(far.translate()).rpartition("*")[2]
+        # every ATG in front that opens the same frame; one right behind a ribosome binding site is the start
+        fronts = [len(lead) - i for i, x in enumerate(lead) if x == "M"]
+        ribo = [((s - 1 - bounds(g, n)[1]) if plus else (bounds(g, n)[0] - 1 - e)) % n for g in top_parts(rec)
+                if g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("feature_type") == "RBS"]
+        real = next((k for k in sorted(fronts, reverse=True) if k > 6 and any(-3 <= r - 3 * k <= 15 for r in ribo)), 0)
+        room = real or 6
+        up = ring[n + s - 1 - 3 * room:n + s - 1] if plus else ring[n + e:n + e + 3 * room].reverse_complement()
         long = str(up.translate()) + got[:60]
         # its own start codon: the ATG the feature has, else one within six codons, the one that
         # makes it most like the part first. EGFP's second codon is GTG: that is no start
-        options = [6] if str(f.extract(rec.seq)[:3]).upper() == "ATG" else [i for i in range(13) if long[i] == "M" and "*" not in long[i:]]
+        options = [0] if real else [6] if str(f.extract(rec.seq)[:3]).upper() == "ATG" else [i for i in range(13) if long[i] == "M" and "*" not in long[i:]]
         best = None
         for at in options:
             read = "M" + long[at + 1:]
-            off, shift = min((sum(x != y for x, y in zip(q[10:30], read[10 + d:30 + d])), abs(d), d) for d in range(-7, 8))[::2]
-            if off <= 3 and (best is None or (abs(shift), abs(at - 6)) < best[0]):
-                best = (abs(shift), abs(at - 6)), at, read, shift
+            off, shift = min((sum(x != y for x, y in zip(q[10:30], read[10 + d:30 + d])), abs(d), d) for d in range(-7, 8 if not real else real + 8))[::2]
+            if off <= 3 and (best is None or (abs(shift), abs(at - room)) < best[0]):
+                best = (abs(shift), abs(at - room)), at, read, shift
         if best is None or not best[3]:
             continue
+        if not real and any(k > 6 - best[1] for k in fronts):
+            continue                    # another ATG opens the same frame further ahead: which one is used is not known
         # joined to a protein in front: its first residues are that joint
         if any(g is not f and g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("coding") and _size(g) >= 60
                and 0 <= (gap := ((s - 1 - bounds(g, n)[1]) if plus else (bounds(g, n)[0] - 1 - e)) % n) <= 60 and gap % 3 == 0 for g in top_parts(rec)):
@@ -423,7 +433,7 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         while len(here) > 4 and len(there) > 4 and here[-2:] == there[-2:]:
             here, there = here[:-1], there[:-1]
         down = max(-shift, 0)
-        move = 3 * (at - 6)
+        move = 3 * (at - room)
         x, y = (s - 1 + move, e) if plus else (s - 1, e - move)
         if s > e or x < 0 or y > n:
             continue

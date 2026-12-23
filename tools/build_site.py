@@ -708,7 +708,10 @@ def common_name(p: dict) -> str:
         _COMMON.update({"": ""}, **{slug: s["common_name"] for s in load_stories()
                                       for slug in s["names"] if " and " not in s["common_name"]})
     marker = p.get("marker") or ""
-    return _COMMON.get(p["slug"]) or (marker if "/" not in marker else "")
+    # a marker's promoter carries the marker's name in the part, and is not the marker
+    gene = p.get("feature_type") in ("CDS", "gene", "protein_domain")
+    common = _COMMON.get(p["slug"]) or (marker if gene and "/" not in marker else "")
+    return "" if p.get("feature_type") == "promoter" and common == marker else common
 
 
 def page_notes(slug: str) -> dict:

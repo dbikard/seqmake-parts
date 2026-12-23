@@ -626,6 +626,8 @@ def joints(rec, cards: dict) -> None:
         if kept == old:
             continue
         gone = set(old) - set(kept)
+        if any(t[0] != "Δ" for t in gone):
+            f.qualifiers["edge"] = [str(sum(t[0] != "Δ" for t in gone))]       # the finding on its other changes says so
         rec.features = [g for g in rec.features if not (raw in {re.sub(r"_\d+$", "", str(x)) for x in g.qualifiers.get("parent", [])} and re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])) in gone
                                                         and _overlap(f, g) >= 0)]
         name = m[1]

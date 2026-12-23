@@ -746,13 +746,21 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         k = int(count.group(1)) if count else len(tokens)
         text = (f"Your copy carries {_join(tokens)}." if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions." if c.get("coding")
-                else f"Your copy differs from the catalog's {name} by at least {k} single changes." if len(both[0].partition("|")[0]) <= 3000
+                else f"Your copy differs from the catalog's {name} in at least {k} bases, missing and extra ones counted." if len(both[0].partition("|")[0]) <= 3000
                 else f"Your copy differs from the catalog's {name} at {k} places.")
         if short:
             text += f" It also lacks {_ends_text(short)}."
         elif count and not residues and not beside and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
                                         else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")
+        # what the count leaves out: bases at the very ends, which may be the neighbour's
+        if not c.get("coding") and not count and not short and not beside:
+            deleted = sum(int(x[-1]) - int(x[0]) + 1 for t in tokens if t[0] == "Δ" for x in [re.findall(r"\d+", t)])
+            edge = int((f.qualifiers.get("edge") or ["0"])[0])
+            if not any("ins" in t or "dup" in t for t in tokens):
+                edge += max(0, int(c.get("bp") or 0) - deleted - _size(f))
+            if 0 < edge <= 8:
+                text += f" At its ends, {edge} more {'base does' if edge == 1 else 'bases do'} not match."
         if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
             text, k = f"Your copy carries {_join(told)}.", len(told)
             if papers := paper_numbers(told, c):

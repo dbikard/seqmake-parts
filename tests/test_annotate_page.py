@@ -2630,3 +2630,38 @@ def test_a_reporter_plasmid_is_called_one(page):
     kind = lambda s: _annotate(page, _part("ColE1") + _filler(400, 3321) + s + _filler(300, 3322))["insights"]["profile"]["kind"]
     assert kind(_coded(_part("Nluc")) + "TAA") == ["It carries a reporter gene: NanoLuc."]
     assert kind("") == []
+
+
+@engine
+def test_the_start_behind_a_ribosome_binding_site_is_the_start(page):
+    q = _part("mKate2")
+    front = _part("pUC_ori") + _filler(300, 3401) + "TAA" + _part("T7_g10_leader")
+    s = front + "ATG" + _coded("VSKGEENNMALI" + q[6:]) + "TAA" + _filler(300, 3402)
+    at = len(front)         # the map counts from 0
+    r = _annotate(page, s)
+    assert [f["start"] for f in r["molecule"]["features"] if f["label"].startswith("mKate2")] == [at]
+    assert not any("begins M-A-L-I" in f["text"] for f in r["insights"]["findings"]), r["insights"]["findings"]
+
+
+@engine
+def test_a_base_that_differs_at_the_end_of_a_site_is_counted(page):
+    q = _part("Gateway_attR2")
+    swap = {"A": "G", "G": "A", "C": "T", "T": "C"}
+    copy = swap[q[0]] + q[1:36] + swap[q[36]] + q[37:]
+    found = [f for f in _annotate(page, _part("pUC_ori") + _filler(300, 3411) + copy + _filler(300, 3412))["insights"]["findings"] if f["slug"] == "Gateway_attR2"]
+    assert found and "At its ends, 1 more base does not match." in found[0]["text"], found
+
+
+@engine
+def test_a_frame_that_starts_in_the_last_base_of_a_site_is_whole(page):
+    import random
+    from Bio.Data.CodonTable import standard_dna_table
+    gene = "TG" + "".join(random.Random(3421).choices(sorted(standard_dna_table.forward_table), k=300)) + "TAA"
+    s = _part("Gateway_attL1").rstrip("A") + "A" + gene + _filler(500, 3422) + _part("pUC_ori") + _filler(200, 3423)
+    told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
+    assert "301" in told, told
+
+
+def test_a_markers_promoter_is_not_called_the_marker():
+    import build_site
+    assert build_site.common_name({"slug": "PURA3", "feature_type": "promoter", "marker": "URA3"}) == ""

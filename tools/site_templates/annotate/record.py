@@ -95,7 +95,8 @@ def is_piece_of_part(f, cards: dict) -> bool:
         return False
     c = cards.get(slug_of(f), {})
     lost = max(span[0] - 1, (c.get("bp") or span[1]) - span[1])
-    return bool(f.qualifiers.get("truncated")) or (c.get("feature_type") == "CDS" and lost >= 15)
+    # less than half of an element is not the element, whatever the engine calls it
+    return bool(f.qualifiers.get("truncated")) or (c.get("feature_type") == "CDS" and lost >= 15) or span[1] - span[0] + 1 < 0.5 * (c.get("bp") or 0)
 
 
 def _pct(x: float) -> str:
