@@ -2281,3 +2281,10 @@ def test_the_beginning_of_another_copy_is_not_the_lost_one(page):
     dna = _coded(_part("mScarlet-I"))
     s = _filler(400, 2621) + "ATG" + dna + _filler(500, 2622) + dna[24:] + _filler(400, 2623)
     assert not any("is interrupted" in f["title"] for f in _annotate(page, s)["insights"]["findings"])
+
+
+@engine
+def test_a_marker_behind_an_frt_site_needs_a_start_codon_even_beside_an_intron(page):
+    hyg = _coded(_part("HygR"))[3:]
+    s = _filler(300, 2631) + _part("SV40_small_t_intron") + _filler(300, 2632) + "TAA" + _part("FRT") + "GGCC" + hyg + _filler(400, 2633)
+    assert any("has no start codon here" in f["title"] for f in _annotate(page, s)["insights"]["findings"])
