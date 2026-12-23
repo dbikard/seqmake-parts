@@ -16,6 +16,7 @@ from record import (
     PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, followed, bounds, is_piece_of_part, own_label, rename,
     slug_of, top_parts)
 from findings import missing_ends
+from record import edits
 
 
 def _dna(seqs: dict, slug: str) -> str:
@@ -31,15 +32,6 @@ def _plain(raw: str) -> str:
     raw = re.sub(r"_\d+$", "", raw)
     m = re.fullmatch(r"(.+?) [\[(](?:\d+ changes|[^()\[\]]*\d[^()\[\]]*)[\])]", raw)
     return m[1] if m and any(change_tokens(raw)[1:]) else raw
-
-
-def edits(a: str, b: str) -> int:
-    """The fewest single bases (or residues) changed, added or lost between two sequences."""
-    from Bio.Align import PairwiseAligner
-    if a == b:
-        return 0
-    al = PairwiseAligner(mode="global", match_score=0, mismatch_score=-1, open_gap_score=-1, extend_gap_score=-1)
-    return int(-al.score(a, b))
 
 
 def genes_of_the_file(rec, own: list, cards: dict, seqs: dict) -> list[dict]:

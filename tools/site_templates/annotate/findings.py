@@ -7,7 +7,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
+    edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
     _cells, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
@@ -753,14 +753,22 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         elif count and not residues and not beside and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
                                         else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")
-        # what the count leaves out: bases at the very ends, which may be the neighbour's
-        if not c.get("coding") and not count and not short and not beside:
-            deleted = sum(int(x[-1]) - int(x[0]) + 1 for t in tokens if t[0] == "Δ" for x in [re.findall(r"\d+", t)])
-            edge = int((f.qualifiers.get("edge") or ["0"])[0])
-            if not any("ins" in t or "dup" in t for t in tokens):
-                edge += max(0, int(c.get("bp") or 0) - deleted - _size(f))
-            if 0 < edge <= 8:
-                text += f" At its ends, {edge} more {'base does' if edge == 1 else 'bases do'} not match."
+        # the count of an alignment of the whole: the engine's stops at an end that matches badly
+        d, here = both[0].partition("|")[0].upper(), str(f.extract(rec.seq)).upper()
+        if not c.get("coding") and not beside and not c.get("mcs") and 15 <= len(d) <= 3000:
+            gone = dict(short)
+            true = edits(here, d[gone.get("first", 0):len(d) - gone.get("last", 0)]) - len(re.findall("[^ACGT]", here))
+            if count and true > k:
+                text, k = text.replace(f"at least {k} bases", f"at least {true} bases"), true
+            elif not count:
+                extra = 0
+                for t in tokens:
+                    at = [int(x) for x in re.findall(r"\d+", t)]
+                    ins = re.search(r"ins([ACGT]+)$", t)
+                    extra += at[-1] - at[0] + 1 if t[0] == "Δ" else len(ins[1]) if ins else at[-1] if "ins" in t else 1
+                more = true - extra
+                if more > 0 and not any("dup" in t for t in tokens):
+                    text += f" {more} more {'base does' if more == 1 else 'bases do'} not match."
         if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
             text, k = f"Your copy carries {_join(told)}.", len(told)
             if papers := paper_numbers(told, c):

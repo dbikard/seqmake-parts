@@ -2649,7 +2649,7 @@ def test_a_base_that_differs_at_the_end_of_a_site_is_counted(page):
     swap = {"A": "G", "G": "A", "C": "T", "T": "C"}
     copy = swap[q[0]] + q[1:36] + swap[q[36]] + q[37:]
     found = [f for f in _annotate(page, _part("pUC_ori") + _filler(300, 3411) + copy + _filler(300, 3412))["insights"]["findings"] if f["slug"] == "Gateway_attR2"]
-    assert found and "At its ends, 1 more base does not match." in found[0]["text"], found
+    assert found and "1 more base does not match." in found[0]["text"], found
 
 
 @engine
