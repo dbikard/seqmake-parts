@@ -12,6 +12,8 @@ import re
 
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 
+from seqmake.annotate.label_format import change_tokens
+
 from record import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
 from facts import replicates
 
@@ -110,9 +112,13 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
         if "scaffold" in slug and "RNA" in slug:
             near = [(sp[1] - sp[0], sp) for p in promoters if p.location.strand == g.location.strand
                     and (sp := fr.between(p, g)) and 17 <= sp[1] - sp[0] <= 3000]
+            size, (lo, hi) = min(near, default=(0, (0, 0)))
+            if not near or not _has_site(fr.text(lo, hi, 1)):
+                if own := _processed_guide(fr, g, whole):
+                    out.append(own)
+                    continue
             if not near:
                 continue
-            size, (lo, hi) = min(near)
             s = fr.text(lo, hi, g.location.strand)
             if cut := _cloning_cut(s):
                 x, y = _cut_out(s, cut[:2])
@@ -175,7 +181,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             a, b = (lo - size, lo) if minus else (hi, hi + size)
             add = 1 if size == 21 and m[1][0] == "G" else 0
             a, b = (a, b - add) if minus else (a + add, b)
-            if not any(fr.ends(x) == (a % fr.n, (b - 1) % fr.n + 1) or str(x.qualifiers["label"][0]).endswith(m[1][add:]) for x in out):
+            if not any(_overlap(x, y) for y in [fr.feature(a, b, p.location.strand, "misc_RNA", "", "")] for x in out):
                 out.append(fr.feature(a, b, p.location.strand, "misc_RNA", f"guide: {m[1][add:]}",
                                       f"The {size - add} bases between the promoter and the scaffold: what the guide RNA matches."))
     # a short hairpin RNA: stem, loop and stem again right behind the promoter, then the T run that ends it
@@ -237,6 +243,32 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
     return out
 
 
+def _processed_guide(fr, g, whole: list):
+    """The guide in front of a scaffold where the RNA is cut free by a tRNA or a hammerhead ribozyme."""
+    minus = g.location.strand == -1
+    s0, e0 = fr.ends(g)
+    if not fr.circular and (s0 < 140 or e0 + 140 > fr.n):
+        return None
+    ahead = fr.text(e0 % fr.n, e0 % fr.n + 140, -1) if minus else fr.text((s0 - 140) % fr.n, (s0 - 140) % fr.n + 140, 1)
+    size = 0
+    if m := re.search(r"CTGA[TG]GAG[ACGT]{4,16}GAAAC[ACGT]{3,14}GTC([ACGT]{19,21})$", ahead):
+        size = len(m[1])
+    # any tRNA: its T loop, the stem behind it, and seven bases that pair with its first seven
+    for m in re.finditer(r"(?=TTC[AG]A[ACGT]{2}C)", ahead):
+        k = m.start() + 12
+        stem = _rc(ahead[k:k + 7])
+        if len(stem) == 7 and any(sum(x != y for x, y in zip(stem, ahead[i:i + 7])) <= 1 for i in range(max(0, k - 75), max(0, k - 56))) and 19 <= len(ahead) - k - 8 <= 45:
+            size = len(ahead) - k - 8
+    if not size or _has_site(ahead[-size:]):
+        return None
+    a, b = (e0, e0 + size) if minus else (s0 - size, s0)
+    if size > 24:
+        return fr.feature(a, b, g.location.strand, "misc_RNA", f"guide within: {ahead[-size:]}",
+                          f"The {size} bases between the tRNA and the scaffold; the guide is among them.")
+    return fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {ahead[-size:]}",
+                      f"The {size} bases between the RNA that is cut off in front and the scaffold: what the guide RNA matches.")
+
+
 def empty_sites(rec, found: list) -> list[dict]:
     """No guide or spacer is cloned yet: the cloning site is still there."""
     out = []
@@ -253,6 +285,9 @@ def empty_sites(rec, found: list) -> list[dict]:
                     bounds(g, len(rec.seq))[0] - 20 <= k.start() + 1 <= bounds(g, len(rec.seq))[1] + 20 for g in found if "cloning site" in str(g.qualifiers["label"][0]))]
                 if away:
                     more.append(f" {enzyme} also cuts elsewhere on this plasmid (its site is at {_join([f'{x:,}' for x in sorted(away)[:4]])}{' and other places' if len(away) > 4 else ''}).")
+            twins = [bounds(g, len(rec.seq))[0] for g in found if g is not f and str(g.qualifiers["label"][0]) == str(f.qualifiers["label"][0])]
+            if twins:
+                more.append(f" {m[2].replace(' and ', ' or ')} also opens the empty site at {_join([f'{x:,}' for x in sorted(twins)])}, so what lies between them comes out too.")
             out.append({"kind": "design", "tone": "found", "minor": False, "slug": "", "score": 80, "start": s, "end": e,
                         "title": f"No {m[1]} is cloned here yet",
                         "text": f"Cut with {m[2].replace(' and ', ' or ')} to take out these {_size(f):,} bp and put your {m[1]} in their place."
@@ -305,6 +340,8 @@ def switches(rec, cards: dict) -> list[dict]:
                 continue
             big = max(inside, key=_size)
             name = _names(cards.get(slug_of(big), {}), slug_of(big)) if slug_of(big) else _label(big)
+            if slug_of(big) and _changed_much(big):
+                name = f"a relative of {name}"
             # which way does the promoter in front of the switch point?
             before = [f for f in parts if f.type == "promoter" and slug_of(f) and _size(f) > 60
                       and 0 <= fr.gap(fr.ends(f)[1], ends[0][0]) <= 1500 and f.location.strand != -1]
@@ -318,7 +355,7 @@ def switches(rec, cards: dict) -> list[dict]:
             out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(big), "score": 90,
                         "start": ends[0][0] + 1, "end": (ends[3][1] - 1) % fr.n + 1,
                         "title": f"{enzyme} switches {name} {'on' if off else 'off'}",
-                        "text": f"{name} lies {'against' if off else 'along'} the direction of its promoter, between two unlike pairs of "
+                        "text": f"{name[0].upper() + name[1:] if name.startswith('a relative') else name} lies {'against' if off else 'along'} the direction of its promoter, between two unlike pairs of "
                                 f"{'lox' if enzyme == 'Cre' else 'FRT'} sites that face each other. {enzyme} turns it round and locks it there "
                                 f"(a {'DIO, or FLEX, ' if enzyme == 'Cre' else ''}switch)."})
     if len({slug_of(f)[:3] for v in pairs for f in v}) > 1 or {"lox", "FRT"} <= {k[:3] for k in sites} and out:
@@ -465,9 +502,9 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append("A donor for the human AAVS1 site: it carries both homology arms.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
         out.append("An integrating vector for mycobacteria: it carries the attachment site and the integrase of phage L5.")
-    if told := _editor(rec, whole):
-        out.append(told)
-    if told := _crispr(whole, found):
+    if editor := _editor(rec, whole):
+        out.append(editor)
+    if told := _crispr(whole, found, bool(editor)):
         out.append(told)
     if not out and (told := _golden_gate_part(fr, whole)):
         out.append(told)
@@ -528,6 +565,13 @@ def _golden_gate_part(fr, whole: list) -> str:
 _NUCLEASE = re.compile(r"^(d|n)?(Sp|Sa|Nme|As|Lb|En|Lw|Rfx|Psp)?(Cas9|cas9|Cas12a|Cas13\w*|CasRx|Cpf1)")
 
 
+def _changed_much(f) -> bool:
+    """Three changes or more in the label: it may be a relative of the part it is named after."""
+    lab = str(f.qualifiers["label"][0])
+    m = re.search(r"\[(\d+) (?:changes|mutations)\]", lab)
+    return (int(m[1]) if m else sum(map(len, change_tokens(re.sub(r"_\d+$", "", lab))[1:]))) >= 3
+
+
 _EDITORS = (("adenine base editor", r"TadA"), ("cytosine base editor", r"rAPOBEC1$|AID$"), ("prime editor", r"M-MLV_RT"),
             ("CRISPR silencing plasmid", r"KRAB"), ("CRISPR activation plasmid", r"VP64|Rta_AD"))
 
@@ -558,17 +602,22 @@ def _editor(rec, whole: list) -> str:
         joined = lambda f: not any(min(bounds(f, n)[0], c0) < x < max(bounds(f, n)[0], c0) for x in apart)
         for what, slugs in _EDITORS:
             fused = [f for f in mates if re.match(slugs, slug_of(f)) and joined(f)]
-            dead = "dCas9" in slug_of(cas) or "H840A" in cut and "D10A" in cut
+            dead = "dCas9" in slug_of(cas) or "dCas9" in cut or "H840A" in cut and "D10A" in cut
             if fused and (dead or "CRISPR" not in what):
                 # TadA variants that edit cytosine: a changed TadA, or one that comes with an inhibitor of uracil repair
                 if what.startswith("adenine") and (any("[" in str(f.qualifiers["label"][0]) for f in fused) or any(slug_of(f) == "UGI" for f in whole)):
                     what = "base editor"
-                names = list(dict.fromkeys(name(f) for f in fused))
+                names = list(dict.fromkeys(("a changed " if _changed_much(f) else "") + name(f) for f in fused))
+                cut = ("a changed " if _changed_much(cas) else "") + cut
                 return f"{'An' if what[0] in 'aeiou' else 'A'} {what}: {' and '.join(names)} fused to {cut}."
     return ""
 
 
-def _crispr(whole: list, found) -> str:
+def _count(k: int, one: str, more: str) -> str:
+    return one if k == 1 else f"{ {2: 'two', 3: 'three', 4: 'four'}.get(k, k)} {more}"
+
+
+def _crispr(whole: list, found, also: bool = False) -> str:
     """The nuclease and the guide that are here, or the empty place for one."""
     names = list(dict.fromkeys(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]) for f in whole
                                if _NUCLEASE.match(slug_of(f)) and not re.search("scaffold|repeat", slug_of(f))))
@@ -576,14 +625,17 @@ def _crispr(whole: list, found) -> str:
     labels = [str(f.qualifiers["label"][0]) for f in found]
     n = sum(x.startswith(("guide: ", "guide within")) for x in labels)
     count = {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
+    spacers, places, slots = (sum(x.startswith(k) for x in labels) for k in ("spacer: ", "guide cloning", "spacer cloning"))
     here = [w for w, is_it in ((count, n),
-                               ("a spacer between CRISPR repeats", any(x.startswith("spacer: ") for x in labels)),
-                               ("an empty cloning site for a guide RNA", any(x.startswith("guide cloning") for x in labels)),
-                               ("an empty cloning site for a spacer", any(x.startswith("spacer cloning") for x in labels))) if is_it]
+                               (_count(spacers, "a spacer between CRISPR repeats", "spacers between CRISPR repeats"), spacers),
+                               (_count(places, "an empty cloning site for a guide RNA", "empty cloning sites for guide RNAs"), places),
+                               (_count(slots, "an empty cloning site for a spacer", "empty cloning sites for spacers"), slots)) if is_it]
     if not here and names and any(re.search("sgRNA_scaffold", slug_of(f)) for f in whole):
         here = ["a guide RNA scaffold"]
     if not here:
         return ""
+    if also:                            # what the nuclease is fused to is told already
+        return f"It also carries {_join(here)}." if here != ["a guide RNA scaffold"] else ""
     return f"A CRISPR plasmid: it carries {', '.join(names + here[:-1]) + ' and ' + here[-1] if names or here[:-1] else here[-1]}."
 
 

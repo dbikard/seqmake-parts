@@ -283,7 +283,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
                         _set_span(f, s - 1 - (3 * k if f.location.strand == 1 else 0), e + (0 if f.location.strand == 1 else 3 * k), n)
                         s, e = bounds(f, n)
                 finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": False, "score": 60,
-                              "title": f"{name} with {told}", "text": f"Of the published fluorescent proteins, this one is closest to {name}, a relative of {_names(cards[base], base)}. It differs from {name} by {told}.",
+                              "title": f"{name} with {told}", "text": f"Of the published fluorescent proteins, this one is closest to {name}, a relative of {_names(cards[base], base)}. Behind its first residues, it differs from {name} by {told}.",
                               "source": "FPbase", "url": url})
                 _rename_in_fusion(rec, f, plain, name)
                 rename(rec, f, f"{name} {' '.join(paper_numbers(extra, cards[base]) or extra)}")

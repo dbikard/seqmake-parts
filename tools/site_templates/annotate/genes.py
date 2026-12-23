@@ -8,7 +8,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    MAX_INTRON_BP, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _drop_changes, _join, _label, _names, _overlap, _overlap_span,
+    MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _drop_changes, _join, _label, _names, _overlap, _overlap_span,
     _pct, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename,
     slug_of, top_parts)
 from naming import colour
@@ -207,16 +207,18 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             elif not label.endswith("form]"):
                 pass                    # ``differences`` tells of its changes
             else:
-                like = same / max(len(prot), len(got)) < 0.9 and not related
+                share = same_share(prot, got)
+                like, related = share < 0.9, False
+                goes_on = "*" not in str(f.extract(rec.seq).translate()) and not _stops_after(f, rec)
                 if like:                # another gene of the family (IgG3 beside IgG1): not that part
                     f.qualifiers["like"] = ["yes"]
                 out.append({**row, "kind": "difference", "tone": "found", "minor": True, "score": 40,
                             "title": f"{'A relative' if like or related else 'Another form'} of {name}",
-                            "text": ("It is one open reading frame, about as long as the catalog's. " if abs(len(got) - len(prot)) <= 0.03 * len(prot) else
+                            "text": ("It is read in one frame, which goes on behind it. " if goes_on else
+                                     "It is one open reading frame, about as long as the catalog's. " if abs(len(got) - len(prot)) <= 0.03 * len(prot) else
                                      f"It is one open reading frame of {len(got):,} residues, against {len(prot):,} in the catalog's part. ")
-                                    + ("The protein is a relative of the catalog's, not the same." if related else
-                                       "All but a few of its residues are those of the catalog's." if same / len(prot) > 0.985 else
-                                       f"About {_pct(same / max(len(prot), len(got)))} of the protein is the same as the catalog's."
+                                    + ("All but a few of its residues are those of the catalog's." if share > 0.985 else
+                                       f"About {_pct(share)} of the protein is the same as the catalog's."
                                        + (" It may be another gene of the same family." if like else ""))})
         elif y - x >= 3 * len(prot) + 40:
             broken = c.get("marker") and "bacteria" in _cells(c) and not any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec))
@@ -226,14 +228,14 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             plain = _cells(c) and set(_cells(c)) <= {"bacteria", "E. coli"} or re.match(_PHAGE_GENE, slug)
             label = f"{c.get('name', slug)} [{'interrupted' if broken or plain else 'with introns'}]".replace("[with introns]", "(with introns)")
             out.append({**row, "kind": "broken" if broken else "spliced", "tone": "check" if broken else "found", "minor": not broken, "score": 92 if broken else 50,
-                        "title": f"{name}, interrupted",
+                        "title": f"{name}{' or a relative' if len(prot) - len(union) >= 3 else ''}, interrupted",
                         "text": "The parts that encode the protein are all here, in order, with extra bases between them"
                                 + (". Read as it is, it gives no resistance in bacteria: worth checking." if broken else "." if plain else ", as in a gene with introns.")})
         elif len(set().union(*(m for i, m in reads_of.items() if i != single)) - set(reads[single])) < 10:
             label = f"{c.get('name', slug)} [stop codon]"
             out.append({**row, "kind": "broken", "tone": "check" if c.get("marker") else "found", "minor": not c.get("marker"), "score": 96 if c.get("marker") else 45,
                         "title": f"The reading frame of {name} is interrupted",
-                        "text": "All of the gene is here, but a stop codon inside it would cut the protein short."})
+                        "text": "A stop codon inside it would cut the protein short."})
         else:
             # the relative that all frames together fit best gives the name (superfolder or its monomeric form)
             def fit(o):
@@ -349,10 +351,12 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
     """A GFP whose second half is read before its first: circularly permuted, as in sensors."""
     out, n = [], len(rec.seq)
     ring = rec.seq + rec.seq + rec.seq
+    # those of corals and anemones (mEos, mApple) have a chromophore of their own
+    red = lambda slug, q: "YG" in q[58:72] and any("fpbase" in r[2] for r in cards.get(slug, {}).get("relatives") or [])
     for f in top_parts(rec):
         slug, span = slug_of(f), piece_range(str(f.qualifiers["label"][0]))
         q, st = (seqs.get(slug) or ("", ""))[1].rstrip("*"), f.location.strand
-        if not span or not 220 <= len(q) <= 260 or not colour(q) or st not in (1, -1) or _size(f) % 3:
+        if not span or not 220 <= len(q) <= 260 or not (colour(q) or red(slug, q)) or st not in (1, -1) or _size(f) % 3:
             continue
         p, r = span[0] // 3, span[1] // 3
         if p <= 12 and 130 <= r <= 180:
@@ -384,9 +388,11 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
         # both halves together say which GFP it is, not the half that was found first
         whole = read[x:y]
         fit = lambda o: len(_covered_by(seqs[o][1].rstrip("*"), whole, 5))
-        slug = max((o for o, v in seqs.items() if v and 220 <= len((v[1] or "").rstrip("*")) <= 260 and colour(v[1])), key=lambda o: (fit(o), o == slug, o == "sfGFP"))
+        slug = slug if not colour(q) else max((o for o, v in seqs.items() if v and 220 <= len((v[1] or "").rstrip("*")) <= 260 and colour(v[1])), key=lambda o: (fit(o), o == slug, o == "sfGFP"))
+        # the colour is in its chromophore, the name in nearly all of its residues
+        true = colour(seqs[slug][1]) == colour(whole) and fit(slug) >= 0.95 * len(seqs[slug][1].rstrip("*"))
         for g in top_parts(rec):
-            if g.location.strand == st and piece_range(str(g.qualifiers["label"][0])) and colour((seqs.get(slug_of(g)) or ("", ""))[1]) and (
+            if g.location.strand == st and piece_range(str(g.qualifiers["label"][0])) and (slug_of(g) == slug or colour((seqs.get(slug_of(g)) or ("", ""))[1])) and (
                     g is f or a <= bounds(g, n)[0] + 6 and bounds(g, n)[1] <= b + 6):
                 g.qualifiers["split"] = ["yes"]
                 if slug_of(g) != slug and len(seqs[slug_of(g)][1].rstrip("*")) == len(seqs[slug][1].rstrip("*")):
@@ -395,8 +401,8 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
                     rec.features = [h for h in rec.features if old not in map(str, h.qualifiers.get("parent", []))]
                     g.qualifiers["label"], g.qualifiers["db_xref"] = [new], [PART_IRI + slug]
         out.append({"kind": "split", "tone": "found", "minor": False, "slug": slug, "start": a, "end": b, "score": 72,
-                    "title": f"A circularly permuted {_names(cards[slug], slug)}",
-                    "text": "The second part of the protein comes before the first, joined by a short linker. A GFP rebuilt this way can "
+                    "title": f"A circularly permuted {_names(cards[slug], slug) if true else 'GFP' if colour(whole) else 'relative of ' + _names(cards[slug], slug)}",
+                    "text": "The second part of the protein comes before the first, joined by a short linker. A fluorescent protein rebuilt this way can "
                             "still become fluorescent, and many sensors are made with one.",
                     "source": "PMID 10500161", "url": "https://pubmed.ncbi.nlm.nih.gov/10500161/"})
     return out

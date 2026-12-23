@@ -2061,3 +2061,48 @@ def test_a_motif_whose_residues_are_changed_is_not_drawn(page):
     labels = lambda *c: [f["label"] for f in _annotate(page, _part("pUC_ori") + _filler(400, 2481) + _coded(_changed("blaTEM-116", *c)) + _filler(400, 2482))["molecule"]["features"]]
     site = [x for x in labels() if x.startswith("Active site") and "(E164)" in x]
     assert site and not set(site) & set(labels("E164A"))
+
+
+@engine
+def test_a_guide_is_counted_once_and_read_behind_a_trna(page):
+    guide, scaffold = "GCTTACCGATCTAGGCATCA", _part("sgRNA_scaffold")
+    one = _annotate(page, _filler(400, 2501) + _part("mU6") + "TG" + guide + scaffold + "TTTTTT" + _filler(400, 2502))
+    assert sum(f["label"].startswith("guide") for f in one["molecule"]["features"]) == 1
+    r = _annotate(page, _filler(400, 2503) + _part("tRNA-Gly_rice") + guide + scaffold + "TTTTTT" + _filler(400, 2504))
+    assert any(f["label"] == "guide: " + guide for f in r["molecule"]["features"])
+
+
+@engine
+def test_two_empty_guide_sites_are_two(page):
+    site = "GGTCTTCGAGAAGACCT"
+    one = _part("hU6") + "CACC" + site + _part("sgRNA_scaffold") + "TTTTTT"
+    r = _annotate(page, _filler(400, 2511) + one + _filler(300, 2512) + one + _filler(400, 2513))
+    told = [f["text"] for f in r["insights"]["findings"] if f["title"].startswith("No guide")]
+    assert len(told) == 2 and all("also opens the empty site at" in t for t in told)
+
+
+def test_changes_packed_at_the_end_of_a_match_are_no_changes():
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    from findings import _changes_of_piece
+    q = "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVK"
+    here = q[:40] + "WWWWWW"
+    codon = {"M": "ATG", "K": "AAA", "T": "ACC", "A": "GCG", "Y": "TAT", "I": "ATT", "Q": "CAG", "R": "CGT", "S": "AGC", "F": "TTT", "V": "GTG", "H": "CAT",
+             "L": "CTG", "E": "GAA", "G": "GGC", "P": "CCG", "D": "GAT", "N": "AAC", "W": "TGG"}
+    seq = "".join(codon[x] for x in here)
+    f = SeqFeature(SimpleLocation(0, len(seq), 1), type="misc_feature")
+    assert _changes_of_piece(f, 1, len(seq), ("", q), SeqRecord(Seq(seq))) == ""
+
+
+def test_the_share_of_equal_residues_counts_past_a_gap():
+    from record import same_share
+    a = "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVK"
+    assert abs(same_share(a, a[:30] + a[33:]) - 57 / 60) < 1e-9
+
+
+@engine
+def test_the_tag_at_the_other_end_of_a_protein_is_not_forgotten(page):
+    gene = "ATG" + "CATCATCACCATCACCAC" + _coded(_changed("mNeonGreen"))[3:] + "TAA"
+    r = _annotate(page, _filler(400, 2521) + _part("PT7") + "AGAAGGAGATATACC" + gene + "GGATCCGAATTCGAGCTCC" + "CACCACCACCACCACCAC" + "TGA" + _filler(400, 2522))
+    assert not any(f["kind"] == "unfused" for f in r["insights"]["findings"])

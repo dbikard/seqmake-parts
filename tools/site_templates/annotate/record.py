@@ -174,6 +174,17 @@ def _covered_by(prot: str, read: str, k: int = 7) -> dict[int, int]:
     return out
 
 
+def same_share(a: str, b: str) -> float:
+    """The share of residues two proteins have in common, aligned end to end, of the longer one."""
+    from Bio.Align import PairwiseAligner, substitution_matrices
+    al = PairwiseAligner(mode="global", open_gap_score=-11, extend_gap_score=-1)
+    al.substitution_matrix = substitution_matrices.load("BLOSUM62")
+    clean = lambda s: re.sub("[^ACDEFGHIKLMNPQRSTVWY]", "X", s)
+    a, b = clean(a), clean(b)
+    best = al.align(a, b)[0]
+    return sum(x == y for (s, e), (t, _) in zip(*best.aligned) for x, y in zip(a[s:e], b[t:t + e - s])) / max(len(a), len(b))
+
+
 def _translate(rec, dna: str) -> str:
     return str((rec.seq[:0] + dna[:len(dna) - len(dna) % 3]).translate())
 
