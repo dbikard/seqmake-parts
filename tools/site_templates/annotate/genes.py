@@ -356,6 +356,37 @@ def split_gene(f, prot: str, rec) -> tuple[int, int] | None:
     return None
 
 
+def permuted_core(rec, cards: dict, q: str) -> None:
+    """cpEGFP, the fluorescent core of many sensors: drawn where the end of EGFP runs through the linker into its
+    start, in place of the pieces of other GFPs there. A GCaMP names itself."""
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    n, c, at = len(rec.seq), cards.get("cpEGFP", {}), q.find("GGTGGSM")
+    if at < 0:
+        return
+    fwd = str(rec.seq).upper()
+    for strand, text in ((1, fwd), (-1, str(Seq(fwd).reverse_complement()))):
+        for k in range(3):
+            read = str(Seq(text[k:n - (n - k) % 3]).translate())
+            for m in re.finditer("(?<=[YK]K).{6}M(?=.{0,3}KGE)", read):
+                a = m.start() - at
+                got = read[a:a + len(q)] if a >= 0 else ""
+                diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y]
+                if len(got) != len(q) or "*" in got or len(diff) > 0.1 * len(q):
+                    continue
+                lo, hi = (k + 3 * a, k + 3 * (a + len(q))) if strand == 1 else (n - k - 3 * (a + len(q)), n - k - 3 * a)
+                g = SeqFeature(SimpleLocation(lo, hi, strand), type=c.get("feature_type") or "CDS")
+                over = [f for f in top_parts(rec) if _overlap(f, g) >= 0.8 * min(_size(f), _size(g)) and f.location.strand == strand]
+                if any(_size(f) > 1.25 * _size(g) for f in over):
+                    continue                    # all of a sensor that is a part of its own, or most of it
+                gone = [f for f in over if is_piece_of_part(f, cards)]
+                raws = {str(f.qualifiers["label"][0]) for f in gone}
+                rec.features = [f for f in rec.features if f not in gone and (slug_of(f) or not raws & set(map(str, f.qualifiers.get("parent", []))))]
+                name = c.get("name", "cpEGFP")
+                g.qualifiers = {"label": [name + ("" if not diff else f" [{', '.join(diff)}]" if len(diff) <= 5 else f" [{len(diff)} changes]")], "db_xref": [PART_IRI + "cpEGFP"]}
+                rec.features.append(g)
+
+
 def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
     """A GFP whose second half is read before its first: circularly permuted, as in sensors."""
     out, n = [], len(rec.seq)
@@ -423,6 +454,8 @@ def true_starts(rec, cards: dict, own=()) -> None:
     from Bio.SeqFeature import CompoundLocation, SimpleLocation
     n = len(rec.seq)
     whole = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") in ("promoter", "intron") and not is_piece_of_part(g, cards)]
+    ires = [g for g in top_parts(rec) if "IRES" in slug_of(g) and _size(g) >= 300]
+    whole += ires
     whole += [g for g in own if g.location is not None and g.location.strand in (1, -1) and _size(g) >= 60
               and (g.type == "promoter" or g.type == "regulatory" and "promoter" in str(g.qualifiers.get("regulatory_class", "")) + own_label(g))]
     for f in rec.features:
@@ -436,7 +469,8 @@ def true_starts(rec, cards: dict, own=()) -> None:
         for g in whole:
             a, b = bounds(g, n)
             if g.location.strand == f.location.strand and (first - a) % n < _size(g):
-                cut = max(cut, ((b - s) % n if plus else (e - a) % n) + 1)
+                # the start codon an IRES brings along stands in its last bases
+                cut = max(cut, ((b - s) % n if plus else (e - a) % n) + 1 - (12 if g in ires else 0))
         inside = [g for g in rec.features if g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding")
                   and g.location.strand == f.location.strand and _overlap(f, g) >= 0.9 * _size(g)]
         room = min(((bounds(g, n)[0] - s) % n if plus else (e - bounds(g, n)[1]) % n for g in inside), default=size - 90)

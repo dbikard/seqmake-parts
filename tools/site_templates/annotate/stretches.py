@@ -7,7 +7,7 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.orf_detect import detect_orfs
 
 from record import (
-    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _cells, _join, _label, _names, _overlap, _overlap_span, _size, _translate,
+    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _called, _cells, _join, _label, _names, _overlap, _overlap_span, _size, _translate,
     bounds, coverage_mask, is_piece_of_part, own_label, slug_of, spans, top_parts)
 from compare import _SKIP_OWN
 from genes import gaps
@@ -80,10 +80,11 @@ def _past_promoters(rec, o, cards: dict):
     spots = []
     for f in top_parts(rec):
         site = re.match("Gateway_att[LR]", slug_of(f))         # an insert starts behind the site it was cloned with
-        if (site or f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "intron")) and bounds(f, n)[0] <= bounds(f, n)[1]:
+        ires = "IRES" in slug_of(f) and _size(f) >= 300        # it brings a start codon along in its last bases
+        if (site or f.location.strand == o.strand and (ires or cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "intron"))) and bounds(f, n)[0] <= bounds(f, n)[1]:
             x, y = bounds(f, n)
             e = ((y - first) if o.strand == 1 else (first - x + 1)) % n     # where it ends, counted along the frame
-            spots.append((e - _size(f), e - (2 if site else 0)))         # the ATG may begin with the last bases of a site
+            spots.append((e - _size(f), e - (2 if site else 12 if ires else 0)))         # the ATG may begin with the last bases of a site
     for s, e in sorted(spots):
         if s <= at + (150 if at else 0) and at < e < size:
             at = e
@@ -138,7 +139,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                            key=lambda f: min((bounds(f, n)[0] - b) % n, (a - bounds(f, n)[1]) % n), default=None)
                 if mate is None:
                     continue
-                fused = _names(cards[slug_of(mate)], slug_of(mate))
+                fused = _called(mate, cards)
                 scrap = is_piece_of_part(mate, cards) and _size(mate) < 0.5 * (cards[slug_of(mate)].get("bp") or 0)
                 if (other := next((r[0] for r in cards[slug_of(mate)].get("relatives") or [] if re.match(re.escape(r[0]) + r"(?![A-Za-z0-9.])", _label(mate))), None)):
                     fused = other
@@ -329,7 +330,7 @@ def _runs_on(rec, a: int, b: int, cards: dict) -> tuple[str, str] | None:
         # of several parts in one frame, the one next to the stretch: behind a 2A peptide it is another protein
         far = abs(a - at) if f.location.strand == 1 else abs(at - b)
         if len(read) >= MIN_ORF_AA and 3 * len(read) <= (b - a) + 600 and (best is None or far < closest):
-            best, closest = (read, _names(c, slug_of(f))), far
+            best, closest = (read, _called(f, cards)), far
     return best
 
 

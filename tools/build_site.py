@@ -711,7 +711,8 @@ def common_name(p: dict) -> str:
     # a marker's promoter carries the marker's name in the part, and is not the marker
     gene = p.get("feature_type") in ("CDS", "gene", "protein_domain")
     common = _COMMON.get(p["slug"]) or (marker if gene and "/" not in marker else "")
-    return "" if p.get("feature_type") == "promoter" and common == marker else common
+    # the story of a gene may cover its promoter, which is not to be called the gene
+    return "" if p.get("feature_type") == "promoter" and "promoter" not in common.lower() else common
 
 
 def page_notes(slug: str) -> dict:

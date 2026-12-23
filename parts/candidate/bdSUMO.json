@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "slug": "bdSUMO",
+  "locus": "bdSUMO",
+  "id": "bdSUMO",
+  "description": "SUMO domain of the grass Brachypodium distachyon, used as a removable tag in E. coli and plants. Its partner protease bdSENP1 cuts it off, even at high salt; yeast Ulp1 cuts it about ten times less efficiently than yeast SUMO. In yeast cells it is cut off by the cell's own enzymes.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "HINLKVKGQDGNEVFFRIKRSTQLKKLMNAYCDRQSVDMTAIAFLFDGRRLRAEQTPDELEMEDGDEIDAMLHQTGG",
+  "references": [
+    {
+      "authors": "Frey S, Görlich D",
+      "title": "A new set of highly efficient, tag-cleaving proteases for purifying recombinant proteins.",
+      "journal": "J Chromatogr A. 2014;1337:95-105",
+      "pubmed_id": "24636565",
+      "comment": "doi:10.1016/j.chroma.2014.02.029"
+    },
+    {
+      "authors": "Vera Rodriguez A, Frey S, Görlich D",
+      "title": "Engineered SUMO/protease system identifies Pdr6 as a bidirectional nuclear transport receptor.",
+      "journal": "J Cell Biol. 2019;218(6):2006-2020",
+      "pubmed_id": "31023724",
+      "comment": "doi:10.1083/jcb.201812091"
+    },
+    {
+      "authors": "Islam MR, Choi S, Muthamilselvan T, Shin K, Hwang I",
+      "title": "In Vivo Removal of N-Terminal Fusion Domains From Recombinant Target Proteins Produced in Nicotiana benthamiana.",
+      "journal": "Front Plant Sci. 2020;11:440",
+      "pubmed_id": "32328082",
+      "comment": "doi:10.3389/fpls.2020.00440"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 77,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "bdSUMO"
+        ],
+        "synonym": [
+          "Brachypodium distachyon SUMO",
+          "Brachypodium SUMO",
+          "bdSUMO tag"
+        ],
+        "note": [
+          "Residues 21-97 of the 104 aa Brachypodium distachyon SUMO, ending in Gly-Gly; the disordered N-terminus is left out. It resembles Arabidopsis SUMO1 closely and can be mistaken for it: within this span Arabidopsis SUMO1 has Asn, Ser and Asp where bdSUMO has Thr, Ala and Glu (residues 60, 61 and 81)."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:I1HUL5",
+          "NCBI:XP_003564931.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "collection": [
+          "solubility-tags"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "NCBI XP_003564931.1 (small ubiquitin-related modifier 1, Brachypodium distachyon) residues 21..97, identical over 77 aa; same residues in UniProt I1HUL5 21..97 and in sequence 3 of patent US 12209260 (XPC57208.1) 21..97. These are the residues Islam et al. 2020 fused as a tag. Addgene plasmid 101779 (1381..1611), Addgene plasmid 171017 (228..458) and Addgene plasmid 245740 (5269..5499) encode them."
+  },
+  "functional_claims": [
+    {
+      "id": "bdsenp1",
+      "type": "tag_removal",
+      "label": "bdSENP1 cuts more actively than yeast Ulp1 and tolerates far more salt, so the tag can be removed in 1 M NaCl.",
+      "value": {
+        "protease": "bdSENP1",
+        "salt": "1 M NaCl"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "24636565",
+        "doi": "10.1016/j.chroma.2014.02.029",
+        "quote": "bdSENP1, is even more active and far more salt tolerant than its yeast ortholog scUlp1, allowing efficient tag removal also in high salt buffers containing, e.g. 1M NaCl",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "protease and buffer to use",
+      "source_read": "abstract"
+    },
+    {
+      "id": "ulp1",
+      "type": "tag_removal",
+      "label": "Yeast Ulp1 cuts bdSUMO fusions about 10 times less efficiently than yeast SUMO fusions.",
+      "value": {
+        "protease": "Ulp1",
+        "relative_efficiency": "about 1/10"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "31023724",
+        "doi": "10.1083/jcb.201812091",
+        "quote": "its fusions are cleaved by scUlp1 (the major SUMO-deconjugating enzyme in yeast) already ≈10 times less efficiently than S. cerevisiae (scSUMO) fusions",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "medium",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the usual SUMO protease is a poor choice",
+      "source_read": "full_text"
+    },
+    {
+      "id": "plants",
+      "type": "application",
+      "label": "In Nicotiana benthamiana, co-expressed bdSENP1 removed a p38-bdSUMO fusion from human LIF in the endoplasmic reticulum.",
+      "value": {
+        "host": "Nicotiana benthamiana",
+        "protease": "bdSENP1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "32328082",
+        "doi": "10.3389/fpls.2020.00440",
+        "quote": "the N-terminal foreign domain p38, together with the SUMO domain, was efficiently removed from the C-terminal of His:hLIF by coexpression of bdSENP1 in the ER of plant cells",
+        "quote_source": "primary",
+        "section": "introduction"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "removal inside the plant",
+      "source_read": "full_text"
+    },
+    {
+      "id": "yeast",
+      "type": "caveat",
+      "label": "In yeast cells a bdSUMO-YFP fusion was cut completely, so the tag does not stay on there.",
+      "value": {
+        "host": "S. cerevisiae"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "31023724",
+        "doi": "10.1083/jcb.201812091",
+        "quote": "We then expressed various SUMO–YFP fusions in yeast and found that WT scSUMO or bdSUMO fusions were cleaved completely (Fig. S2 B).",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "not for expression in yeast",
+      "source_read": "full_text"
+    }
+  ]
+}

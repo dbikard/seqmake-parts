@@ -66,6 +66,7 @@ collection:conjugation-tags a sbol:Collection ;
         part:AviTag,
         part:BirA_substrate_peptide,
         part:LPETG_tag,
+        part:PCV2_Rep_HUH_tag,
         part:S6_tag,
         part:SNAPf,
         part:SnoopCatcher,
@@ -177,7 +178,12 @@ collection:solubility-tags a sbol:Collection ;
         part:MBP_Thr3_form,
         part:NusA,
         part:SUMO,
-        part:Trx_tag .
+        part:SUMO1_human,
+        part:SUMO2_human,
+        part:SUMO3_human,
+        part:SUMOstar,
+        part:Trx_tag,
+        part:bdSUMO .
 
 part:121_promoter a sbol:Component ;
     rdfs:label "121 promoter (P. vanderplanki)" ;
@@ -2027,6 +2033,31 @@ part:BioID a sbol:Component ;
     cat:host "e_coli",
         "mammalian" ;
     cat:slug "BioID" .
+
+part:BioID2 a sbol:Component ;
+    rdfs:label "BioID2" ;
+    dcterms:description "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin." ;
+    dcterms:references pubmed:26912792,
+        pubmed:35788163 ;
+    dcterms:title "BioID2" ;
+    sbol:displayId "BioID2" ;
+    sbol:hasFeature part:BioID2_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:BioID2_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MQ048429.1> ;
+    skos:altLabel "A. aeolicus BirA R40G",
+        "BioID2 biotin ligase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:BioID2_claim_background,
+        part:BioID2_claim_biotin_need,
+        part:BioID2_claim_temperature ;
+    cat:host "mammalian" ;
+    cat:slug "BioID2" ;
+    cat:sourceAccession "GenBank:MQ048429.1" .
 
 part:BlastR a sbol:Component ;
     rdfs:label "bsd" ;
@@ -6042,6 +6073,31 @@ part:HIS3 a sbol:Component ;
     cat:host "s_cerevisiae" ;
     cat:slug "HIS3" ;
     cat:sourceAccession "UniProt:P06633" .
+
+part:HIS3_C_glabrata a sbol:Component ;
+    rdfs:label "HIS3 (C. glabrata)" ;
+    dcterms:description "Yeast selection marker from Candida glabrata. It lets his3 mutants of Saccharomyces cerevisiae grow without histidine, as the HIS3 gene of S. cerevisiae itself does." ;
+    dcterms:references pubmed:38109318,
+        pubmed:8522176 ;
+    dcterms:title "HIS3 (C. glabrata)" ;
+    sbol:displayId "HIS3_C_glabrata" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:HIS3_C_glabrata_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q12578> ;
+    skos:altLabel "Candida glabrata HIS3",
+        "CgHIS3",
+        "imidazoleglycerol-phosphate dehydratase (C. glabrata)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:HIS3_C_glabrata_claim_complementation,
+        part:HIS3_C_glabrata_claim_deletion_marker,
+        part:HIS3_C_glabrata_claim_identity_to_sc ;
+    cat:host "s_cerevisiae" ;
+    cat:slug "HIS3_C_glabrata" ;
+    cat:sourceAccession "UniProt:Q12578" .
 
 part:HIS3_promoter a sbol:Component ;
     rdfs:label "HIS3 promoter" ;
@@ -14934,6 +14990,39 @@ part:TurboRFP a sbol:Component ;
     cat:slug "TurboRFP" ;
     cat:sourceAccession "NCBI:ADK12947" .
 
+part:TyrRS_M_jannaschii a sbol:Component ;
+    rdfs:label "TyrRS (M. jannaschii)" ;
+    dcterms:description "Enzyme that attaches tyrosine to the tyrosine tRNA of Methanocaldococcus jannaschii. Engineered forms attach an unnatural amino acid instead and, with the amber suppressor tRNA, put it into proteins in E. coli. The natural form shown here uses ordinary tyrosine." ;
+    dcterms:references pubmed:11313494,
+        pubmed:12754495,
+        pubmed:19856359 ;
+    dcterms:title "TyrRS (M. jannaschii)" ;
+    sbol:displayId "TyrRS_M_jannaschii" ;
+    sbol:hasFeature part:TyrRS_M_jannaschii_feature_0,
+        part:TyrRS_M_jannaschii_feature_1,
+        part:TyrRS_M_jannaschii_feature_2,
+        part:TyrRS_M_jannaschii_feature_3,
+        part:TyrRS_M_jannaschii_feature_4,
+        part:TyrRS_M_jannaschii_feature_5,
+        part:TyrRS_M_jannaschii_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:TyrRS_M_jannaschii_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/Q57834> ;
+    skos:altLabel "M. jannaschii tyrosyl-tRNA synthetase",
+        "MjTyrRS",
+        "MjYRS",
+        "Tyrosine--tRNA ligase (M. jannaschii)" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:TyrRS_M_jannaschii_claim_amber_charging,
+        part:TyrRS_M_jannaschii_claim_use ;
+    cat:host "e_coli" ;
+    cat:slug "TyrRS_M_jannaschii" ;
+    cat:sourceAccession "UniProt:Q57834" .
+
 part:UBQ10_promoter a sbol:Component ;
     rdfs:label "UBQ10 promoter" ;
     dcterms:description "Promoter of the Arabidopsis ubiquitin gene UBQ10, used to express tagged proteins in plants. It includes an intron that raises expression about threefold, so keep it when you subclone." ;
@@ -14958,6 +15047,32 @@ part:UBQ10_promoter a sbol:Component ;
     cat:host "plants" ;
     cat:slug "UBQ10_promoter" ;
     cat:sourceAccession "GenBank:AL161503" .
+
+part:UBQ10_promoter_2kb a sbol:Component ;
+    rdfs:label "UBQ10 promoter (2 kb)" ;
+    dcterms:description "Long form of the promoter of the Arabidopsis ubiquitin gene UBQ10, used for constitutive expression in plants. It holds the short form whole, including its intron, and adds more of the gene's upstream sequence. Whether the extra sequence changes expression is not known." ;
+    dcterms:references pubmed:19309456,
+        pubmed:37012288,
+        pubmed:8385509 ;
+    dcterms:title "UBQ10 promoter (2 kb)" ;
+    sbol:displayId "UBQ10_promoter_2kb" ;
+    sbol:hasFeature part:UBQ10_promoter_2kb_feature_0,
+        part:UBQ10_promoter_2kb_feature_1,
+        part:UBQ10_promoter_2kb_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:UBQ10_promoter_2kb_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/FJ493465> ;
+    skos:altLabel "UBQ10 promoter (long form)",
+        "pUBQ10 (2 kb)" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:UBQ10_promoter_2kb_claim_intron ;
+    cat:host "plants" ;
+    cat:slug "UBQ10_promoter_2kb" ;
+    cat:sourceAccession "GenBank:FJ493465" .
 
 part:UBQ10_terminator a sbol:Component ;
     rdfs:label "UBQ10 terminator" ;
@@ -17069,6 +17184,71 @@ part:copia_promoter a sbol:Component ;
     cat:slug "copia_promoter" ;
     cat:sourceAccession "GenBank:AY727853" .
 
+part:cpEGFP a sbol:Component ;
+    rdfs:label "cpEGFP" ;
+    dcterms:description "Green fluorescent protein cut open beside its chromophore, with its old ends joined by a short linker. Sensors such as GCaMP and dLight place it between or inside other proteins, so that a change of their shape changes its brightness." ;
+    dcterms:references pubmed:10500161,
+        pubmed:19081058,
+        pubmed:19098007,
+        pubmed:19898485,
+        pubmed:29853555 ;
+    dcterms:title "cpEGFP" ;
+    sbol:displayId "cpEGFP" ;
+    sbol:hasFeature part:cpEGFP_feature_0,
+        part:cpEGFP_feature_1,
+        part:cpEGFP_feature_2,
+        part:cpEGFP_feature_3,
+        part:cpEGFP_feature_4,
+        part:cpEGFP_feature_5,
+        part:cpEGFP_feature_6,
+        part:cpEGFP_feature_7,
+        part:cpEGFP_feature_8,
+        part:cpEGFP_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cpEGFP_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/HM143847.1> ;
+    skos:altLabel "circularly permuted EGFP",
+        "circularly permuted GFP",
+        "cpGFP" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:cpEGFP_claim_architecture,
+        part:cpEGFP_claim_dim_alone,
+        part:cpEGFP_claim_gpcr_sensors ;
+    cat:host "any" ;
+    cat:slug "cpEGFP" ;
+    cat:sourceAccession "GenBank:HM143847.1" .
+
+part:cryaa_promoter a sbol:Component ;
+    rdfs:label "cryaa promoter (zebrafish)" ;
+    dcterms:description "Promoter of the zebrafish lens gene cryaa (alpha A-crystallin). Transgenesis vectors use it to make the lens fluoresce, which shows which fish carry the transgene. The signal starts only at about one and a half to two days." ;
+    dcterms:references pubmed:12618137,
+        pubmed:34916605,
+        pubmed:36975217 ;
+    dcterms:title "cryaa promoter (zebrafish)" ;
+    sbol:displayId "cryaa_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cryaa_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/OL604232> ;
+    skos:altLabel "acry promoter",
+        "alpha-cry promoter",
+        "alpha-crystallin promoter (zebrafish)",
+        "alphaA-crystallin promoter (zebrafish)",
+        "cryaa promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:cryaa_promoter_claim_lens_marker,
+        part:cryaa_promoter_claim_onset ;
+    cat:host "zebrafish" ;
+    cat:slug "cryaa_promoter" ;
+    cat:sourceAccession "GenBank:OL604232" .
+
 part:dCas9 a sbol:Component ;
     rdfs:label "dCas9" ;
     dcterms:description "Cas9 that finds its target but does not cut it. Guided to a gene, it can block transcription (CRISPR interference), reversibly, in E. coli and in mammalian cells. It is the Streptococcus pyogenes Cas9 with both nuclease sites mutated." ;
@@ -17613,6 +17793,36 @@ part:gam a sbol:Component ;
     cat:host "e_coli" ;
     cat:slug "gam" ;
     cat:sourceAccession "UniProt:P03702" .
+
+part:gamma_crystallin_promoter_Xenopus a sbol:Component ;
+    rdfs:label "gamma-crystallin promoter (Xenopus)" ;
+    dcterms:description "Promoter of a gamma-crystallin gene of the frog Xenopus laevis, active in the lens. Transgenesis vectors for zebrafish and Xenopus use it to make the eyes fluoresce, which shows which animals carry the transgene." ;
+    dcterms:references pubmed:14597195,
+        pubmed:19653309,
+        pubmed:32779569,
+        pubmed:8514186 ;
+    dcterms:title "gamma-crystallin promoter (Xenopus)" ;
+    sbol:displayId "gamma_crystallin_promoter_Xenopus" ;
+    sbol:hasFeature part:gamma_crystallin_promoter_Xenopus_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:gamma_crystallin_promoter_Xenopus_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JN418198> ;
+    skos:altLabel "Xenopus gamma-crystallin promoter",
+        "cryg1 promoter (Xenopus)",
+        "gamma-cry promoter",
+        "gammaCry promoter",
+        "gcry promoter",
+        "gcry1 promoter (Xenopus)" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:gamma_crystallin_promoter_Xenopus_claim_xenopus,
+        part:gamma_crystallin_promoter_Xenopus_claim_zebrafish ;
+    cat:host "zebrafish" ;
+    cat:slug "gamma_crystallin_promoter_Xenopus" ;
+    cat:sourceAccession "GenBank:JN418198" .
 
 part:gene_7_terminator a sbol:Component ;
     rdfs:label "gene 7 terminator" ;
@@ -20476,6 +20686,33 @@ part:miRFP709 a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "miRFP709" ;
     cat:sourceAccession "NCBI:AOD74928.1" .
+
+part:microID a sbol:Component ;
+    rdfs:label "microID" ;
+    dcterms:description "Shortened BioID2 for finding the neighbors of a protein in living cells. It labels nearby proteins within 10 minutes of adding biotin, when BioID2 has hardly started. Described by one lab so far; ultraID is its more active form." ;
+    dcterms:references pubmed:26912792,
+        pubmed:35688383,
+        pubmed:35788163 ;
+    dcterms:title "microID" ;
+    sbol:displayId "microID" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:microID_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MQ048429.1> ;
+    skos:altLabel "microID biotin ligase",
+        "µID" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:microID_claim_definition,
+        part:microID_claim_hosts,
+        part:microID_claim_speed ;
+    cat:host "e_coli",
+        "mammalian",
+        "s_cerevisiae" ;
+    cat:slug "microID" ;
+    cat:sourceAccession "GenBank:MQ048429.1" .
 
 part:minP a sbol:Component ;
     rdfs:label "minP" ;
@@ -24227,6 +24464,60 @@ part:sopC a sbol:Component ;
     cat:slug "sopC" ;
     cat:sourceAccession "GenBank:X04619" .
 
+part:split_TEV_C a sbol:Component ;
+    rdfs:label "Split TEV protease, C-terminal half" ;
+    dcterms:description "Second half of TEV protease, inactive on its own, with the catalytic cysteine. Fuse it and the first half to two proteins: if these meet in the cell, the protease works again. Some activity can appear without an interaction." ;
+    dcterms:references pubmed:11809930,
+        pubmed:17072307,
+        pubmed:20723762,
+        pubmed:30237357 ;
+    dcterms:title "Split TEV protease, C-terminal half" ;
+    sbol:displayId "split_TEV_C" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:split_TEV_C_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P04517> ;
+    skos:altLabel "C-TEV",
+        "CTEV",
+        "split TEV C-terminal fragment" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:split_TEV_C_claim_rapamycin,
+        part:split_TEV_C_claim_ras,
+        part:split_TEV_C_claim_reconstitution,
+        part:split_TEV_C_claim_shorter ;
+    cat:host "any" ;
+    cat:slug "split_TEV_C" ;
+    cat:sourceAccession "UniProt:P04517" .
+
+part:split_TEV_N a sbol:Component ;
+    rdfs:label "Split TEV protease, N-terminal half" ;
+    dcterms:description "First half of TEV protease, inactive on its own. Fuse it and the other half to two proteins: if these meet in the cell, the protease works again and cuts a reporter. It carries two of the three catalytic residues." ;
+    dcterms:references pubmed:17072307,
+        pubmed:20723762,
+        pubmed:30237357 ;
+    dcterms:title "Split TEV protease, N-terminal half" ;
+    sbol:displayId "split_TEV_N" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:split_TEV_N_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P04517> ;
+    skos:altLabel "N-TEV",
+        "NTEV",
+        "split TEV N-terminal fragment" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:split_TEV_N_claim_rapamycin,
+        part:split_TEV_N_claim_ras,
+        part:split_TEV_N_claim_reconstitution ;
+    cat:host "any" ;
+    cat:slug "split_TEV_N" ;
+    cat:sourceAccession "UniProt:P04517" .
+
 part:sso_LAC-p01 a sbol:Component ;
     rdfs:label "Single-strand origin (LAC-p01)" ;
     dcterms:description "Single-strand origin of a small natural plasmid of Staphylococcus aureus. Plasmids with the LAC-p01 origin need it to be kept stably in the cells." ;
@@ -24438,6 +24729,32 @@ part:tRNA-Pyl a sbol:Component ;
         "mammalian" ;
     cat:slug "tRNA-Pyl" ;
     cat:sourceAccession "GenBank:AE008384" .
+
+part:tRNA-Tyr_CUA_M_jannaschii a sbol:Component ;
+    rdfs:label "tRNA-Tyr amber suppressor (M. jannaschii)" ;
+    dcterms:description "Transfer RNA that reads the UAG stop codon in E. coli. Together with an engineered tyrosyl-tRNA synthetase of Methanocaldococcus jannaschii, it puts an unnatural amino acid where a gene has UAG." ;
+    dcterms:references pubmed:11564556,
+        pubmed:19856359,
+        pubmed:23379331 ;
+    dcterms:title "tRNA-Tyr amber suppressor (M. jannaschii)" ;
+    sbol:displayId "tRNA-Tyr_CUA_M_jannaschii" ;
+    sbol:hasFeature part:tRNA-Tyr_CUA_M_jannaschii_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:tRNA-Tyr_CUA_M_jannaschii_sequence ;
+    sbol:role so:0000655 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MW879730.1> ;
+    skos:altLabel "Mj tRNA-Tyr(CUA)",
+        "MjtRNA-Tyr(CUA)",
+        "MjtRNACUATyr",
+        "tRNATyrCUA (M. jannaschii)" ;
+    cat:category "rna" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:tRNA-Tyr_CUA_M_jannaschii_claim_orthogonality ;
+    cat:host "e_coli" ;
+    cat:slug "tRNA-Tyr_CUA_M_jannaschii" ;
+    cat:sourceAccession "GenBank:MW879730.1" .
 
 part:tRNA-Tyr_SUP4 a sbol:Component ;
     rdfs:label "tRNA-Tyr (S. cerevisiae)" ;
@@ -25037,6 +25354,31 @@ part:ubiquitin a sbol:Component ;
     cat:host "any" ;
     cat:slug "ubiquitin" ;
     cat:sourceAccession "UniProt:P0CG48" .
+
+part:ultraID a sbol:Component ;
+    rdfs:label "ultraID" ;
+    dcterms:description "Small, fast biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it labels nearby proteins within 10 minutes of adding biotin. Its speed is close to that of TurboID, with less labeling before biotin is added." ;
+    dcterms:references pubmed:35788163 ;
+    dcterms:title "ultraID" ;
+    sbol:displayId "ultraID" ;
+    sbol:hasFeature part:ultraID_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ultraID_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "microID L41P",
+        "ultraID biotin ligase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:ultraID_claim_background,
+        part:ultraID_claim_gain_over_microID,
+        part:ultraID_claim_hosts,
+        part:ultraID_claim_speed ;
+    cat:host "e_coli",
+        "mammalian",
+        "s_cerevisiae" ;
+    cat:slug "ultraID" .
 
 part:unc-119_C_briggsae a sbol:Component ;
     rdfs:label "unc-119 (C. briggsae)" ;
@@ -29215,6 +29557,84 @@ part:BioBrick_suffix_sequence a sbol:Sequence ;
     sbol:elements "TACTAGTAGCGGCCGCTGCAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:BioID2_claim_background a cat:FunctionalClaim ;
+    rdfs:label "Cells with BioID2 show some labeling even when no biotin is added, probably from the biotin in serum." ;
+    dcterms:references pubmed:26912792 ;
+    prov:wasDerivedFrom pubmed:26912792 ;
+    prov:wasGeneratedBy part:BioID2_claim_background_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"cells\": \"HEK293\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "we noted some basal biotinylation in the BioID2-LaA cells under conditions with no biotin supplementation" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "needs biotin-depleted serum for timed experiments" .
+
+part:BioID2_claim_background_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:BioID2_claim_biotin_need a cat:FunctionalClaim ;
+    rdfs:label "In HEK293 cells a BioID2 fusion reached full labeling at 0.1 µM biotin, where the same fusion of BioID needed 1 µM." ;
+    dcterms:references pubmed:26912792 ;
+    prov:wasDerivedFrom pubmed:26912792 ;
+    prov:wasGeneratedBy part:BioID2_claim_biotin_need_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"BioID2_uM\": 0.1, \"BioID_uM\": 1, \"cells\": \"HEK293\", \"fusion\": \"lamin A\", \"hours\": 16}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "BioID2-LaA exhibited saturation of biotinylation at 0.1 μM biotin; however, biotinylation by BioID-LaA required 1 μM biotin for maximum biotinylation." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how much biotin to add" .
+
+part:BioID2_claim_biotin_need_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:BioID2_claim_temperature a cat:FunctionalClaim ;
+    rdfs:label "In a test tube BioID2 worked best at 50 °C and BioID at 37 °C, among the temperatures tested." ;
+    dcterms:references pubmed:26912792 ;
+    prov:wasDerivedFrom pubmed:26912792 ;
+    prov:wasGeneratedBy part:BioID2_claim_temperature_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"BioID2_C\": 50, \"BioID_C\": 37, \"system\": \"in vitro\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "biotinylation by BioID2 was optimal at 50ºC, whereas biotinylation by BioID was optimal at 37ºC" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "host temperature" .
+
+part:BioID2_claim_temperature_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:BioID2_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "R40G" ;
+    sbol:displayId "BioID2_feature_0" ;
+    sbol:hasLocation part:BioID2_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:BioID2_feature_0_range a sbol:Range ;
+    sbol:end 39 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:BioID2_sequence ;
+    sbol:start 39 .
 
 part:BioID_claim_function a cat:FunctionalClaim ;
     rdfs:label "The fusion attaches biotin to proteins that are near neighbors of its partner." ;
@@ -36349,7 +36769,7 @@ part:GCaMP6f_feature_0 a sbol:SequenceFeature ;
     dcterms:title "cpEGFP" ;
     sbol:displayId "GCaMP6f_feature_0" ;
     sbol:hasLocation part:GCaMP6f_feature_0_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000316 .
 
 part:GCaMP6f_feature_0_range a sbol:Range ;
     sbol:end 301 ;
@@ -36395,7 +36815,7 @@ part:GCaMP6m_feature_0 a sbol:SequenceFeature ;
     dcterms:title "cpEGFP" ;
     sbol:displayId "GCaMP6m_feature_0" ;
     sbol:hasLocation part:GCaMP6m_feature_0_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000316 .
 
 part:GCaMP6m_feature_0_range a sbol:Range ;
     sbol:end 301 ;
@@ -36474,10 +36894,10 @@ part:GCaMP6s_claim_kinetics_provenance a prov:Activity ;
     cat:method "ai-extraction" .
 
 part:GCaMP6s_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "cpEGFP" ;
+    dcterms:title "cpEGFP (K18H)" ;
     sbol:displayId "GCaMP6s_feature_0" ;
     sbol:hasLocation part:GCaMP6s_feature_0_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000316 .
 
 part:GCaMP6s_feature_0_range a sbol:Range ;
     sbol:end 301 ;
@@ -40477,6 +40897,78 @@ part:HDV_ribozyme_sequence a sbol:Sequence ;
     sbol:displayId "HDV_ribozyme_sequence" ;
     sbol:elements "GGCCGGCATGGTCCCAGCCTCCTCGCTGGCGCCGGCTGGGCAACATGCTTCGGCATGGCGAATGGGAC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:HIS3_C_glabrata_claim_complementation a cat:FunctionalClaim ;
+    rdfs:label "C. glabrata HIS3 complements a his3 mutant of S. cerevisiae (shown with the gene as first cloned, which differs at two residues)." ;
+    dcterms:references pubmed:8522176 ;
+    prov:wasDerivedFrom pubmed:8522176 ;
+    prov:wasGeneratedBy part:HIS3_C_glabrata_claim_complementation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "selection_marker" ;
+    cat:claimValue "{\"form_tested\": \"A161G A182G\", \"host\": \"Saccharomyces cerevisiae his3\", \"marker\": \"histidine prototrophy\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The Candida glabrata (Cg) TRP1 and HIS3 genes have been isolated by complementation of the Saccharomyces cerevisiae (Sc) trp1 and his3 mutants, respectively." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what it selects for and where" .
+
+part:HIS3_C_glabrata_claim_complementation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:HIS3_C_glabrata_claim_deletion_marker a cat:FunctionalClaim ;
+    rdfs:label "A PCR product with C. glabrata HIS3 between two homology arms replaces a gene of S. cerevisiae; transformants are selected without histidine." ;
+    dcterms:references pubmed:38109318 ;
+    prov:wasDerivedFrom pubmed:38109318 ;
+    prov:wasGeneratedBy part:HIS3_C_glabrata_claim_deletion_marker_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"selection\": \"medium without histidine\", \"use\": \"gene deletion\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "transformed with a PCR product containing the Candida glabrata HIS3 gene flanked by sequences complementary to the 5′ and 3′ regions of the GSM1 ORF followed by selection on minimal plates lacking histidine" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "materials and methods" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how it is used" .
+
+part:HIS3_C_glabrata_claim_deletion_marker_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:HIS3_C_glabrata_claim_identity_to_sc a cat:FunctionalClaim ;
+    rdfs:label "The protein is 73% identical to HIS3 of S. cerevisiae." ;
+    dcterms:references pubmed:8522176 ;
+    prov:wasDerivedFrom pubmed:8522176 ;
+    prov:wasGeneratedBy part:HIS3_C_glabrata_claim_identity_to_sc_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"identity_percent\": 73}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Cg HIS3 encodes a polypeptide of 210 aa, whose aa sequence is 73% identical to that of the Sc HIS3." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "tells it from the S. cerevisiae marker" .
+
+part:HIS3_C_glabrata_claim_identity_to_sc_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:HIS3_C_glabrata_sequence a sbol:Sequence ;
+    sbol:displayId "HIS3_C_glabrata_sequence" ;
+    sbol:elements "MAFVKRVTQETNIQLALDLDGGSVSVRESILGKEYASGDGQTIHVHTGVGFLDHMLTALAKHGGWSLILECIGDLHIDDHHTVEDCGIALGQAFKEALGSVRGIKRFGHGFAPLDEALSRAVVDFSNRPFAVVELGLKRERIGQLSTEMIPHFLESFATEARITMHVDCLRGTNDHHRSESAFKALAIAIREARTPTGRDDVPSTKGVLA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:HIS3_feature_0 a sbol:SequenceFeature ;
@@ -49798,6 +50290,104 @@ part:PARS1_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:PCV2_Rep_HUH_tag a sbol:Component ;
+    rdfs:label "PCV2 Rep HUH tag" ;
+    dcterms:description "Protein tag that binds itself covalently to single-stranded DNA carrying a short recognition sequence, within minutes at room temperature. Fused to Cas9, it holds the DNA repair template at the cut site." ;
+    dcterms:references pubmed:17275023,
+        pubmed:28481515,
+        pubmed:30271937,
+        pubmed:39039307 ;
+    dcterms:title "PCV2 Rep HUH tag" ;
+    sbol:displayId "PCV2_Rep_HUH_tag" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PCV2_Rep_HUH_tag_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/CAF25171.1> ;
+    skos:altLabel "PCV tag",
+        "PCV2 HUH endonuclease",
+        "PCV2 HUH tag",
+        "PCV2 Rep endonuclease domain",
+        "PCV2-tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:PCV2_Rep_HUH_tag_claim_hdr,
+        part:PCV2_Rep_HUH_tag_claim_reaction,
+        part:PCV2_Rep_HUH_tag_claim_recognition ;
+    cat:host "any" ;
+    cat:slug "PCV2_Rep_HUH_tag" ;
+    cat:sourceAccession "NCBI:CAF25171.1" .
+
+part:PCV2_Rep_HUH_tag_claim_hdr a cat:FunctionalClaim ;
+    rdfs:label "Tethering the repair oligonucleotide to Cas9 with this tag raised homology-directed repair in human cells, up to 30-fold in some conditions." ;
+    dcterms:references pubmed:30271937 ;
+    prov:wasDerivedFrom pubmed:30271937 ;
+    prov:wasGeneratedBy part:PCV2_Rep_HUH_tag_claim_hdr_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"application\": \"homology-directed repair\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We demonstrate up to a 30-fold enhancement of HDR using several editing assays, including repair of a frameshift and in-frame insertions of protein tags." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "main use with Cas9" .
+
+part:PCV2_Rep_HUH_tag_claim_hdr_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:PCV2_Rep_HUH_tag_claim_reaction a cat:FunctionalClaim ;
+    rdfs:label "Mixed one to one with its target DNA, more than 60 % of a Cas9-PCV2 fusion was joined to it after 15 min at room temperature." ;
+    dcterms:references pubmed:30271937 ;
+    prov:wasDerivedFrom pubmed:30271937 ;
+    prov:wasGeneratedBy part:PCV2_Rep_HUH_tag_claim_reaction_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"ratio\": \"1:1\", \"time_min\": 15, \"yield_pct\": \">60\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "An equimolar ratio of protein to DNA resulted in >60% covalent complex formation (by gel densitometry) after 15 min at room temperature." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "reaction conditions" .
+
+part:PCV2_Rep_HUH_tag_claim_reaction_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:PCV2_Rep_HUH_tag_claim_recognition a cat:FunctionalClaim ;
+    rdfs:label "The tag joins itself to single-stranded DNA that contains AAGTATTACCAGAAA." ;
+    dcterms:references pubmed:28481515 ;
+    prov:wasDerivedFrom pubmed:28481515 ;
+    prov:wasGeneratedBy part:PCV2_Rep_HUH_tag_claim_recognition_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"recognition_sequence\": \"AAGTATTACCAGAAA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "PCV2 18 porcine circovirus 2 2HW0 13.4 9.5 aagtattaccagaaa" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "table 1" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the sequence to add to the oligonucleotide" .
+
+part:PCV2_Rep_HUH_tag_claim_recognition_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:PCV2_Rep_HUH_tag_sequence a sbol:Sequence ;
+    sbol:displayId "PCV2_Rep_HUH_tag_sequence" ;
+    sbol:elements "PSKKNGRSGPQPHKRWVFTLNNPSEDERKKIRDLPISLFDYFIVGEEGNEEGRTPHLQGFANFVKKQTFNKVKWYLGARCHIEKAKGTDQQNKEYCSKEGNLLMECGAPRSQGQR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:PCymRC a sbol:Component ;
     rdfs:label "PCymRC" ;
     dcterms:description "Synthetic bacterial promoter that you switch on with cumate. The repressor CymR keeps it off until cumate is added, so the cell must also make CymR. It was built in E. coli and has also been used in Burkholderia cenocepacia." ;
@@ -56377,6 +56967,252 @@ part:SUMO a sbol:Component ;
     cat:slug "SUMO" ;
     cat:sourceAccession "UniProt:Q12306" .
 
+part:SUMO1_human a sbol:Component ;
+    rdfs:label "SUMO1 (human)" ;
+    dcterms:description "Human SUMO1 in its mature form, ready to be attached to other proteins, for example in E. coli that also makes the human SUMO enzymes. A shorter form serves as a tag in front of proteins. The human protease SENP1 cuts after the final two glycines." ;
+    dcterms:references pubmed:15487983,
+        pubmed:25007328,
+        pubmed:38587192 ;
+    dcterms:title "SUMO1 (human)" ;
+    sbol:displayId "SUMO1_human" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SUMO1_human_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P63165> ;
+    skos:altLabel "SMT3C",
+        "SUMO-1",
+        "UBL1",
+        "hSUMO1",
+        "human SUMO1" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SUMO1_human_claim_senp1,
+        part:SUMO1_human_claim_sumoylation ;
+    cat:host "any" ;
+    cat:slug "SUMO1_human" ;
+    cat:sourceAccession "UniProt:P63165" .
+
+part:SUMO1_human_claim_senp1 a cat:FunctionalClaim ;
+    rdfs:label "The human protease SENP1 cuts the precursors of SUMO1, SUMO2 and SUMO3 in vitro, SUMO1 the most efficiently." ;
+    dcterms:references pubmed:15487983 ;
+    prov:wasDerivedFrom pubmed:15487983 ;
+    prov:wasGeneratedBy part:SUMO1_human_claim_senp1_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"order\": \"SUMO1 > SUMO2 > SUMO3\", \"protease\": \"SENP1\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "SENP1 is capable of processing all SUMO-1, -2 and -3 in vitro; however, the proteolytic efficiency of SUMO-1 is the highest followed by SUMO-2 and -3" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protease to use" .
+
+part:SUMO1_human_claim_senp1_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SUMO1_human_claim_sumoylation a cat:FunctionalClaim ;
+    rdfs:label "Made in E. coli together with the human SUMO-activating and conjugating enzymes, His-tagged SUMO1 is attached to a co-expressed target protein." ;
+    dcterms:references pubmed:25007328 ;
+    prov:wasDerivedFrom pubmed:25007328 ;
+    prov:wasGeneratedBy part:SUMO1_human_claim_sumoylation_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"enzymes\": [\"SAE1/SAE2\", \"Ubc9\"], \"host\": \"E. coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "One system consists of a vector for SUMO conjugation, expressing human SUMO-activating (SAE1/SAE2) and conjugating (Ubc9) enzymes together with His6-tagged SUMO1, 2 or 3, that can be combined with commonly used expression constructs for any gene of interest." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "what the mature form is for" .
+
+part:SUMO1_human_claim_sumoylation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SUMO1_human_sequence a sbol:Sequence ;
+    sbol:displayId "SUMO1_human_sequence" ;
+    sbol:elements "MSDQEAKPSTEDLGDKKEGEYIKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELGMEEEDVIEVYQEQTGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SUMO2_human a sbol:Component ;
+    rdfs:label "SUMO2 (human)" ;
+    dcterms:description "Human SUMO2 in its mature form, ready to be attached to other proteins. Some E. coli vectors use it, often without its first residues, as a removable tag that the human protease SENP2 cuts off. It is almost identical to human SUMO3." ;
+    dcterms:references pubmed:15487983,
+        pubmed:25007328,
+        pubmed:37992757 ;
+    dcterms:title "SUMO2 (human)" ;
+    sbol:displayId "SUMO2_human" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SUMO2_human_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P61956> ;
+    skos:altLabel "SMT3B",
+        "SUMO-2",
+        "hSUMO2",
+        "human SUMO2" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SUMO2_human_claim_senp2,
+        part:SUMO2_human_claim_sumoylation ;
+    cat:host "any" ;
+    cat:slug "SUMO2_human" ;
+    cat:sourceAccession "UniProt:P61956" .
+
+part:SUMO2_human_claim_senp2 a cat:FunctionalClaim ;
+    rdfs:label "Human SENP2 is used to remove a His-SUMO2 tag. It cut the tag poorly from the protein GajA, so a glycine-serine linker was added after SUMO2." ;
+    dcterms:references pubmed:37992757 ;
+    prov:wasDerivedFrom pubmed:37992757 ;
+    prov:wasGeneratedBy part:SUMO2_human_claim_senp2_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"linker\": \"5\\u00d7GS\", \"protease\": \"SENP2\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "hSENP2 did not efficiently cleave N-terminal 6×His-SUMO2-GajAB and the complex was therefore purified with an additional 5×GS linker" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "methods" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what to try when the tag is not cut" .
+
+part:SUMO2_human_claim_senp2_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:SUMO2_human_claim_sumoylation a cat:FunctionalClaim ;
+    rdfs:label "Made in E. coli together with the human SUMO-activating and conjugating enzymes, His-tagged SUMO2 is attached to a co-expressed target protein." ;
+    dcterms:references pubmed:25007328 ;
+    prov:wasDerivedFrom pubmed:25007328 ;
+    prov:wasGeneratedBy part:SUMO2_human_claim_sumoylation_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"enzymes\": [\"SAE1/SAE2\", \"Ubc9\"], \"host\": \"E. coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "One system consists of a vector for SUMO conjugation, expressing human SUMO-activating (SAE1/SAE2) and conjugating (Ubc9) enzymes together with His6-tagged SUMO1, 2 or 3, that can be combined with commonly used expression constructs for any gene of interest." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "what the mature form is for" .
+
+part:SUMO2_human_claim_sumoylation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SUMO2_human_sequence a sbol:Sequence ;
+    sbol:displayId "SUMO2_human_sequence" ;
+    sbol:elements "MADEKPKEGVKTENNDHINLKVAGQDGSVVQFKIKRHTPLSKLMKAYCERQGLSMRQIRFRFDGQPINETDTPAQLEMEDEDTIDVFQQQTGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SUMO3_human a sbol:Component ;
+    rdfs:label "SUMO3 (human)" ;
+    dcterms:description "Human SUMO3 in its mature form, used as a removable tag in front of proteins made in E. coli. The human protease SENP2 cuts it off. It is almost identical to human SUMO2." ;
+    dcterms:references pubmed:15487983,
+        pubmed:25007328,
+        pubmed:28470603,
+        pubmed:29574511 ;
+    dcterms:title "SUMO3 (human)" ;
+    sbol:displayId "SUMO3_human" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SUMO3_human_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P55854> ;
+    skos:altLabel "SMT3A",
+        "SUMO-3",
+        "hSUMO3",
+        "human SUMO3" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SUMO3_human_claim_bmp2,
+        part:SUMO3_human_claim_senp2,
+        part:SUMO3_human_claim_sumoylation ;
+    cat:host "any" ;
+    cat:slug "SUMO3_human" ;
+    cat:sourceAccession "UniProt:P55854" .
+
+part:SUMO3_human_claim_bmp2 a cat:FunctionalClaim ;
+    rdfs:label "With SUMO3 at its N-terminus, about 40 % of human BMP2 was soluble in E. coli; BMP2 became insoluble again once the tag was cut off." ;
+    dcterms:references pubmed:29574511 ;
+    prov:wasDerivedFrom pubmed:29574511 ;
+    prov:wasGeneratedBy part:SUMO3_human_claim_bmp2_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "solubility" ;
+    cat:claimValue "{\"host\": \"E. coli\", \"protein\": \"human BMP2\", \"soluble_fraction_pct_approx\": 40}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "SUMO3 was tagged at the N-terminus of hBMP2 gene (pET21a/SUMO3-hBMP2), transferred in BL21 codon+, and ~ 40% soluble expression was obtained on induction with IPTG. [...] The cleavage of SUMO3 tag from hBMP2 converted it to an insoluble form." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "an example of what the tag does" .
+
+part:SUMO3_human_claim_bmp2_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SUMO3_human_claim_senp2 a cat:FunctionalClaim ;
+    rdfs:label "The human protease SENP2 is used to remove a SUMO3 tag." ;
+    dcterms:references pubmed:28470603 ;
+    prov:wasDerivedFrom pubmed:28470603 ;
+    prov:wasGeneratedBy part:SUMO3_human_claim_senp2_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"protease\": \"SENP2\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "a protocol has been developed and optimized using the human version of small ubiquitin-like modifier 3 (SUMO3) protein and its corresponding protease SenP2" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protease to use" .
+
+part:SUMO3_human_claim_senp2_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SUMO3_human_claim_sumoylation a cat:FunctionalClaim ;
+    rdfs:label "Made in E. coli together with the human SUMO-activating and conjugating enzymes, His-tagged SUMO3 is attached to a co-expressed target protein." ;
+    dcterms:references pubmed:25007328 ;
+    prov:wasDerivedFrom pubmed:25007328 ;
+    prov:wasGeneratedBy part:SUMO3_human_claim_sumoylation_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"enzymes\": [\"SAE1/SAE2\", \"Ubc9\"], \"host\": \"E. coli\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "One system consists of a vector for SUMO conjugation, expressing human SUMO-activating (SAE1/SAE2) and conjugating (Ubc9) enzymes together with His6-tagged SUMO1, 2 or 3, that can be combined with commonly used expression constructs for any gene of interest." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "what the mature form is for" .
+
+part:SUMO3_human_claim_sumoylation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SUMO3_human_sequence a sbol:Sequence ;
+    sbol:displayId "SUMO3_human_sequence" ;
+    sbol:elements "MSEEKPKEGVKTENDHINLKVAGQDGSVVQFKIKRHTPLSKLMKAYCERQGLSMRQIRFRFDGQPINETDTPAQLEMEDEDTIDVFQQQTGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:SUMO_claim_cleavage_specificity__v2 a cat:FunctionalClaim ;
     rdfs:label "Ulp1 still cuts Smt3 when one glycine of its final Gly-Gly is changed to Ala, Ser or Cys (29-99 % cleavage), but hardly or not at all when it is changed to Trp." ;
     dcterms:references pubmed:36293045 ;
@@ -56470,6 +57306,123 @@ part:SUMO_sequence a sbol:Sequence ;
     sbol:elements "MSDSEVNQEAKPEVKPEVKPETHINLKVSDGSSEIFFKIKKTTPLRRLMEAFAKRQGKEMDSLRFLYDGIRIQADQTPEDLDMEDNDIIEAHREQIGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SUMOstar a sbol:Component ;
+    rdfs:label "SUMOstar" ;
+    dcterms:description "Yeast SUMO tag changed so that the SUMO proteases of insect cells no longer cut it. Use it to express fusions in insect or mammalian cells, then remove it with SUMOstar protease, a matching mutant of Ulp1. In yeast part of the fusion is still cut." ;
+    dcterms:references pubmed:18713650,
+        pubmed:25577540,
+        pubmed:31023724 ;
+    dcterms:title "SUMOstar" ;
+    sbol:displayId "SUMOstar" ;
+    sbol:hasFeature part:SUMOstar_feature_0,
+        part:SUMOstar_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SUMOstar_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/AKC92819.1> ;
+    skos:altLabel "SUMO star",
+        "SUMOstar tag",
+        "Smt3 R64T R71E" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SUMOstar_claim_not_cut_in_cells,
+        part:SUMOstar_claim_protease,
+        part:SUMOstar_claim_yeast ;
+    cat:host "any" ;
+    cat:slug "SUMOstar" ;
+    cat:sourceAccession "NCBI:AKC92819.1" .
+
+part:SUMOstar_claim_not_cut_in_cells a cat:FunctionalClaim ;
+    rdfs:label "In insect cells, SUMO was cut off the fusion proteins but SUMOstar was not." ;
+    dcterms:references pubmed:18713650 ;
+    prov:wasDerivedFrom pubmed:18713650 ;
+    prov:wasGeneratedBy part:SUMOstar_claim_not_cut_in_cells_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"host\": \"insect cells (Sf9)\", \"mutations\": [\"R64T\", \"R71E\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Our results show that the native SUMO was indeed cleaved from the fusion proteins in vivo while the SUMOstar tag was not." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the reason to choose this tag" .
+
+part:SUMOstar_claim_not_cut_in_cells_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:SUMOstar_claim_protease a cat:FunctionalClaim ;
+    rdfs:label "SUMOstar protease, a mutant of Ulp1, cuts SUMOstar fusions; it also cuts fusions to ordinary SUMO." ;
+    dcterms:references pubmed:18713650 ;
+    prov:wasDerivedFrom pubmed:18713650 ;
+    prov:wasGeneratedBy part:SUMOstar_claim_protease_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"protease\": \"SUMOstar protease\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "we were able to develop a mutated Ulp1 protease which binds to and processes SUMOstar as well as native SUMO although not as efficiently" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "discussion" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which protease to buy" .
+
+part:SUMOstar_claim_protease_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:SUMOstar_claim_yeast a cat:FunctionalClaim ;
+    rdfs:label "In yeast cells about 30 % of a SUMOstar-YFP fusion was still cut, where a fusion to ordinary SUMO was cut completely." ;
+    dcterms:references pubmed:31023724 ;
+    prov:wasDerivedFrom pubmed:31023724 ;
+    prov:wasGeneratedBy part:SUMOstar_claim_yeast_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"cleaved_pct_approx\": 30, \"host\": \"S. cerevisiae\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "WT scSUMO or bdSUMO fusions were cleaved completely (Fig. S2 B). The SUMOstar fusion was stabilized, but still, around 30% cleavage was evident." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "less stable in yeast" .
+
+part:SUMOstar_claim_yeast_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:SUMOstar_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:18713650 ;
+    dcterms:title "R64T" ;
+    sbol:displayId "SUMOstar_feature_0" ;
+    sbol:hasLocation part:SUMOstar_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:SUMOstar_feature_0_range a sbol:Range ;
+    sbol:end 62 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SUMOstar_sequence ;
+    sbol:start 62 .
+
+part:SUMOstar_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:18713650 ;
+    dcterms:title "R71E" ;
+    sbol:displayId "SUMOstar_feature_1" ;
+    sbol:hasLocation part:SUMOstar_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:SUMOstar_feature_1_range a sbol:Range ;
+    sbol:end 69 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SUMOstar_sequence ;
+    sbol:start 69 .
 
 part:SUP4_terminator_sequence a sbol:Sequence ;
     sbol:displayId "SUP4_terminator_sequence" ;
@@ -63237,6 +64190,193 @@ part:Ty1_tag_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TyrRS_M_jannaschii_claim_amber_charging a cat:FunctionalClaim ;
+    rdfs:label "The wild-type enzyme charges the amber suppressor tRNA far less efficiently than a mutant made for it, by a factor of 65." ;
+    dcterms:references pubmed:12754495 ;
+    prov:wasDerivedFrom pubmed:12754495 ;
+    prov:wasGeneratedBy part:TyrRS_M_jannaschii_claim_amber_charging_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"fold\": 65}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "we created a mutant TyrRS that aminoacylates the amber suppressor tRNA with C34 65 times more efficiently than does the wild-type enzyme" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "the wild-type enzyme works poorly with the amber tRNA" .
+
+part:TyrRS_M_jannaschii_claim_amber_charging_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:TyrRS_M_jannaschii_claim_use a cat:FunctionalClaim ;
+    rdfs:label "Together with its amber suppressor tRNA it had been, by 2009, the most used starting point for synthetases that add unnatural amino acids in E. coli." ;
+    dcterms:references pubmed:19856359 ;
+    prov:wasDerivedFrom pubmed:19856359 ;
+    prov:wasGeneratedBy part:TyrRS_M_jannaschii_claim_use_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"as_of\": 2009, \"host\": \"E. coli\", \"partner\": \"M. jannaschii amber suppressor tRNA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "An engineered M. jannaschii amber suppressor tyrosyl-tRNA/tRNA-synthetase (MjtRNACUATyr /MjYRS) pair has been the most extensively used system for the evolution of aaRS variants that incorporate unnatural amino acids in E. coli." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what the enzyme is used for" .
+
+part:TyrRS_M_jannaschii_claim_use_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:TyrRS_M_jannaschii_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Motif: 'HIGH' region" ;
+    sbol:displayId "TyrRS_M_jannaschii_feature_0" ;
+    sbol:hasLocation part:TyrRS_M_jannaschii_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:TyrRS_M_jannaschii_feature_0_range a sbol:Range ;
+    sbol:end 45 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TyrRS_M_jannaschii_sequence ;
+    sbol:start 37 .
+
+part:TyrRS_M_jannaschii_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Motif: 'KMSKS' region" ;
+    sbol:displayId "TyrRS_M_jannaschii_feature_1" ;
+    sbol:hasLocation part:TyrRS_M_jannaschii_feature_1_range ;
+    sbol:role so:0000417 .
+
+part:TyrRS_M_jannaschii_feature_1_range a sbol:Range ;
+    sbol:end 208 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TyrRS_M_jannaschii_sequence ;
+    sbol:start 204 .
+
+part:TyrRS_M_jannaschii_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (Y32)" ;
+    sbol:displayId "TyrRS_M_jannaschii_feature_2" ;
+    sbol:hasLocation part:TyrRS_M_jannaschii_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:TyrRS_M_jannaschii_feature_2_range a sbol:Range ;
+    sbol:end 32 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TyrRS_M_jannaschii_sequence ;
+    sbol:start 32 .
+
+part:TyrRS_M_jannaschii_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (E36)" ;
+    sbol:displayId "TyrRS_M_jannaschii_feature_3" ;
+    sbol:hasLocation part:TyrRS_M_jannaschii_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:TyrRS_M_jannaschii_feature_3_range a sbol:Range ;
+    sbol:end 36 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TyrRS_M_jannaschii_sequence ;
+    sbol:start 36 .
+
+part:TyrRS_M_jannaschii_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (Q173)" ;
+    sbol:displayId "TyrRS_M_jannaschii_feature_4" ;
+    sbol:hasLocation part:TyrRS_M_jannaschii_feature_4_range ;
+    sbol:role so:0000409 .
+
+part:TyrRS_M_jannaschii_feature_4_range a sbol:Range ;
+    sbol:end 173 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TyrRS_M_jannaschii_sequence ;
+    sbol:start 173 .
+
+part:TyrRS_M_jannaschii_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (S207)" ;
+    sbol:displayId "TyrRS_M_jannaschii_feature_5" ;
+    sbol:hasLocation part:TyrRS_M_jannaschii_feature_5_range ;
+    sbol:role so:0000409 .
+
+part:TyrRS_M_jannaschii_feature_5_range a sbol:Range ;
+    sbol:end 207 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TyrRS_M_jannaschii_sequence ;
+    sbol:start 207 .
+
+part:TyrRS_M_jannaschii_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "Site: Interaction with t-RNA (N143)" ;
+    sbol:displayId "TyrRS_M_jannaschii_feature_6" ;
+    sbol:hasLocation part:TyrRS_M_jannaschii_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:TyrRS_M_jannaschii_feature_6_range a sbol:Range ;
+    sbol:end 143 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:TyrRS_M_jannaschii_sequence ;
+    sbol:start 143 .
+
+part:UBQ10_promoter_2kb_claim_intron a cat:FunctionalClaim ;
+    rdfs:label "Without its 5' intron, a UBQ10 promoter fragment gave on average 3 times less luciferase activity in Arabidopsis leaves; the abstract does not give the length of the fragment." ;
+    dcterms:references pubmed:8385509 ;
+    prov:wasDerivedFrom pubmed:8385509 ;
+    prov:wasGeneratedBy part:UBQ10_promoter_2kb_claim_intron_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"effect_of_intron\": \"about 3-fold\", \"host\": \"Arabidopsis leaves, transient\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The UBQ10 promoter without the 5' intron placed upstream of firefly luciferase (LUX) resulted in an average of 3-fold lower LUX activity than from an equivalent construct with the UBQ10 intron." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "keep the intron" .
+
+part:UBQ10_promoter_2kb_claim_intron_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:UBQ10_promoter_2kb_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "UBQ10 promoter" ;
+    sbol:displayId "UBQ10_promoter_2kb_feature_0" ;
+    sbol:hasLocation part:UBQ10_promoter_2kb_feature_0_range ;
+    sbol:role so:0000167 .
+
+part:UBQ10_promoter_2kb_feature_0_range a sbol:Range ;
+    sbol:end 1987 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:UBQ10_promoter_2kb_sequence ;
+    sbol:start 1354 .
+
+part:UBQ10_promoter_2kb_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:8385509 ;
+    dcterms:title "UBQ10 exon 1 (5' UTR)" ;
+    sbol:displayId "UBQ10_promoter_2kb_feature_1" ;
+    sbol:hasLocation part:UBQ10_promoter_2kb_feature_1_range ;
+    sbol:role so:0000147 .
+
+part:UBQ10_promoter_2kb_feature_1_range a sbol:Range ;
+    sbol:end 1683 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:UBQ10_promoter_2kb_sequence ;
+    sbol:start 1642 .
+
+part:UBQ10_promoter_2kb_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:8385509 ;
+    dcterms:title "UBQ10 5' UTR intron" ;
+    sbol:displayId "UBQ10_promoter_2kb_feature_2" ;
+    sbol:hasLocation part:UBQ10_promoter_2kb_feature_2_range ;
+    sbol:role so:0000188 .
+
+part:UBQ10_promoter_2kb_feature_2_range a sbol:Range ;
+    sbol:end 1987 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:UBQ10_promoter_2kb_sequence ;
+    sbol:start 1684 .
+
 part:UBQ10_promoter_feature_0 a sbol:SequenceFeature ;
     dcterms:references pubmed:8385509 ;
     dcterms:title "UBQ10 exon 1 (5' UTR)" ;
@@ -65513,6 +66653,123 @@ part:barnase_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:bdSUMO a sbol:Component ;
+    rdfs:label "bdSUMO" ;
+    dcterms:description "SUMO domain of the grass Brachypodium distachyon, used as a removable tag in E. coli and plants. Its partner protease bdSENP1 cuts it off, even at high salt; yeast Ulp1 cuts it about ten times less efficiently than yeast SUMO. In yeast cells it is cut off by the cell's own enzymes." ;
+    dcterms:references pubmed:24636565,
+        pubmed:31023724,
+        pubmed:32328082 ;
+    dcterms:title "bdSUMO" ;
+    sbol:displayId "bdSUMO" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:bdSUMO_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/I1HUL5> ;
+    skos:altLabel "Brachypodium SUMO",
+        "Brachypodium distachyon SUMO",
+        "bdSUMO tag" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:bdSUMO_claim_bdsenp1,
+        part:bdSUMO_claim_plants,
+        part:bdSUMO_claim_ulp1,
+        part:bdSUMO_claim_yeast ;
+    cat:host "any" ;
+    cat:slug "bdSUMO" ;
+    cat:sourceAccession "UniProt:I1HUL5" .
+
+part:bdSUMO_claim_bdsenp1 a cat:FunctionalClaim ;
+    rdfs:label "bdSENP1 cuts more actively than yeast Ulp1 and tolerates far more salt, so the tag can be removed in 1 M NaCl." ;
+    dcterms:references pubmed:24636565 ;
+    prov:wasDerivedFrom pubmed:24636565 ;
+    prov:wasGeneratedBy part:bdSUMO_claim_bdsenp1_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"protease\": \"bdSENP1\", \"salt\": \"1 M NaCl\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "bdSENP1, is even more active and far more salt tolerant than its yeast ortholog scUlp1, allowing efficient tag removal also in high salt buffers containing, e.g. 1M NaCl" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "protease and buffer to use" .
+
+part:bdSUMO_claim_bdsenp1_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:bdSUMO_claim_plants a cat:FunctionalClaim ;
+    rdfs:label "In Nicotiana benthamiana, co-expressed bdSENP1 removed a p38-bdSUMO fusion from human LIF in the endoplasmic reticulum." ;
+    dcterms:references pubmed:32328082 ;
+    prov:wasDerivedFrom pubmed:32328082 ;
+    prov:wasGeneratedBy part:bdSUMO_claim_plants_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Nicotiana benthamiana\", \"protease\": \"bdSENP1\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the N-terminal foreign domain p38, together with the SUMO domain, was efficiently removed from the C-terminal of His:hLIF by coexpression of bdSENP1 in the ER of plant cells" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "removal inside the plant" .
+
+part:bdSUMO_claim_plants_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:bdSUMO_claim_ulp1 a cat:FunctionalClaim ;
+    rdfs:label "Yeast Ulp1 cuts bdSUMO fusions about 10 times less efficiently than yeast SUMO fusions." ;
+    dcterms:references pubmed:31023724 ;
+    prov:wasDerivedFrom pubmed:31023724 ;
+    prov:wasGeneratedBy part:bdSUMO_claim_ulp1_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "tag_removal" ;
+    cat:claimValue "{\"protease\": \"Ulp1\", \"relative_efficiency\": \"about 1/10\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "its fusions are cleaved by scUlp1 (the major SUMO-deconjugating enzyme in yeast) already ≈10 times less efficiently than S. cerevisiae (scSUMO) fusions" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the usual SUMO protease is a poor choice" .
+
+part:bdSUMO_claim_ulp1_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:bdSUMO_claim_yeast a cat:FunctionalClaim ;
+    rdfs:label "In yeast cells a bdSUMO-YFP fusion was cut completely, so the tag does not stay on there." ;
+    dcterms:references pubmed:31023724 ;
+    prov:wasDerivedFrom pubmed:31023724 ;
+    prov:wasGeneratedBy part:bdSUMO_claim_yeast_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"S. cerevisiae\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We then expressed various SUMO–YFP fusions in yeast and found that WT scSUMO or bdSUMO fusions were cleaved completely (Fig. S2 B)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "not for expression in yeast" .
+
+part:bdSUMO_claim_yeast_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:bdSUMO_sequence a sbol:Sequence ;
+    sbol:displayId "bdSUMO_sequence" ;
+    sbol:elements "HINLKVKGQDGNEVFFRIKRSTQLKKLMNAYCDRQSVDMTAIAFLFDGRRLRAEQTPDELEMEDGDEIDAMLHQTGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:bet_sequence a sbol:Sequence ;
     sbol:displayId "bet_sequence" ;
     sbol:elements "MSTALATLAGKLAERVGMDSVDPQELITTLRQTAFKGDASDAQFIALLIVANQYGLNPWTKEIYAFPDKQNGIVPVVGVDGWSRIINENQQFDGMDFEQDNESCTCRIYRKDRNHPICVTEWMDECRREPFKTREGREITGPWQSHPKRMLRHKAMIQCARLAFGFAGIYDKDEAERIVENTAYTAERQPERDITPVNDETMQEINTLLIALDKTWDDDLLPLCSQIFRRDIRASSELTQAEAVKALGFLKQKAAEQKVAA" ;
@@ -67597,6 +68854,240 @@ part:copia_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:cpEGFP_claim_architecture a cat:FunctionalClaim ;
+    rdfs:label "The old ends of EGFP are joined by the linker GGTGGS, and new ends are opened next to the chromophore." ;
+    dcterms:references pubmed:19098007 ;
+    prov:wasDerivedFrom pubmed:19098007 ;
+    prov:wasGeneratedBy part:cpEGFP_claim_architecture_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "structure" ;
+    cat:claimValue "{\"linker\": \"GGTGGS\", \"missing_residues\": \"145-148\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "circularly permuted by connecting the native N and C termini with a flexible linker (GGTGGS), and by opening one of the β-strands of the EGFP barrel by elimination of amino acids 145-148" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "where the ends are" .
+
+part:cpEGFP_claim_architecture_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:cpEGFP_claim_dim_alone a cat:FunctionalClaim ;
+    rdfs:label "The cpEGFP of GCaMP2 is dim on its own; it differs from the form here at two residues, 153 and 203." ;
+    dcterms:references pubmed:19081058 ;
+    prov:wasDerivedFrom pubmed:19081058 ;
+    prov:wasGeneratedBy part:cpEGFP_claim_dim_alone_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"absorbance_max_nm\": 399}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "cpEGFP displays Ca2+-independent absorbance and emission properties and resided in a constitutively protonated state with an absorbance maximum at 399 nm and low fluorescence intensity" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "not a bright tag by itself" .
+
+part:cpEGFP_claim_dim_alone_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:cpEGFP_claim_gpcr_sensors a cat:FunctionalClaim ;
+    rdfs:label "Put in place of the third intracellular loop of a dopamine receptor, it reports dopamine by its fluorescence." ;
+    dcterms:references pubmed:29853555 ;
+    prov:wasDerivedFrom pubmed:29853555 ;
+    prov:wasGeneratedBy part:cpEGFP_claim_gpcr_sensors_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"insertion\": \"third intracellular loop\", \"sensor\": \"dLight1\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "We did this by replacing the third intracellular loop (IL3) of the human Dopamine D1 (DRD1), D2 (DRD2) and D4 receptors (DRD4) with a cpGFP module from GCaMP6" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how to build a sensor with it" .
+
+part:cpEGFP_claim_gpcr_sensors_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:cpEGFP_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "EGFP C-terminal part" ;
+    sbol:displayId "cpEGFP_feature_0" ;
+    sbol:hasLocation part:cpEGFP_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_0_range a sbol:Range ;
+    sbol:end 90 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 1 .
+
+part:cpEGFP_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "GGTGGS linker" ;
+    sbol:displayId "cpEGFP_feature_1" ;
+    sbol:hasLocation part:cpEGFP_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_1_range a sbol:Range ;
+    sbol:end 96 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 91 .
+
+part:cpEGFP_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "EGFP N-terminal part" ;
+    sbol:displayId "cpEGFP_feature_2" ;
+    sbol:hasLocation part:cpEGFP_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_2_range a sbol:Range ;
+    sbol:end 241 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 97 .
+
+part:cpEGFP_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "M153K" ;
+    sbol:displayId "cpEGFP_feature_3" ;
+    sbol:hasLocation part:cpEGFP_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_3_range a sbol:Range ;
+    sbol:end 5 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 5 .
+
+part:cpEGFP_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "V163A" ;
+    sbol:displayId "cpEGFP_feature_4" ;
+    sbol:hasLocation part:cpEGFP_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_4_range a sbol:Range ;
+    sbol:end 15 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 15 .
+
+part:cpEGFP_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "S175G" ;
+    sbol:displayId "cpEGFP_feature_5" ;
+    sbol:hasLocation part:cpEGFP_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_5_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 27 .
+
+part:cpEGFP_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "D180Y" ;
+    sbol:displayId "cpEGFP_feature_6" ;
+    sbol:hasLocation part:cpEGFP_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_6_range a sbol:Range ;
+    sbol:end 32 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 32 .
+
+part:cpEGFP_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "T203V" ;
+    sbol:displayId "cpEGFP_feature_7" ;
+    sbol:hasLocation part:cpEGFP_feature_7_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_7_range a sbol:Range ;
+    sbol:end 55 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 55 .
+
+part:cpEGFP_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "A206K" ;
+    sbol:displayId "cpEGFP_feature_8" ;
+    sbol:hasLocation part:cpEGFP_feature_8_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_8_range a sbol:Range ;
+    sbol:end 58 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 58 .
+
+part:cpEGFP_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "V93I" ;
+    sbol:displayId "cpEGFP_feature_9" ;
+    sbol:hasLocation part:cpEGFP_feature_9_range ;
+    sbol:role so:0000110 .
+
+part:cpEGFP_feature_9_range a sbol:Range ;
+    sbol:end 190 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cpEGFP_sequence ;
+    sbol:start 190 .
+
+part:cryaa_promoter_claim_lens_marker a cat:FunctionalClaim ;
+    rdfs:label "In transgenic zebrafish, green or red fluorescence in the lens from this promoter shows which transgenes a fish carries." ;
+    dcterms:references pubmed:34916605 ;
+    prov:wasDerivedFrom pubmed:34916605 ;
+    prov:wasGeneratedBy part:cryaa_promoter_claim_lens_marker_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"role\": \"transgenesis marker\", \"tissue\": \"lens\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "While green fluorescence in the lens manifested the existence of a driver cassette, mCherry in the lens represented an effector" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "figure 3 legend" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "where to look for the signal" .
+
+part:cryaa_promoter_claim_lens_marker_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cryaa_promoter_claim_onset a cat:FunctionalClaim ;
+    rdfs:label "Reporters driven by crystallin promoters come on in zebrafish at about 36 to 48 hours after fertilization, later than heart (myl7) reporters." ;
+    dcterms:references pubmed:36975217 ;
+    prov:wasDerivedFrom pubmed:36975217 ;
+    prov:wasGeneratedBy part:cryaa_promoter_claim_onset_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"onset_hpf\": \"36-48\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "One drawback of crystallin -based reporters poses their expression initiation around 36-48 hpf" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "when to screen" .
+
+part:cryaa_promoter_claim_onset_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:cryaa_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "cryaa_promoter_sequence" ;
+    sbol:elements "AAAATTGTGAAATGCACAGAATGTACATATACAATACATTTCCTACAATAATGCTCTCTTTTCTATTAATAGTGTGCATTCAGTGCAGGATGTTATGTATTTATTTTCTGTAGTGCAAACTTTTTCAAAGAATTTTCCAGTCTAAGCTTTTCAGTCAAGAAAAAAAAAAGCGATTGATTATCTGTGATATTTAAAAAAATTAGCTCTTAAATCTGGTGAACCAAGTGGCCACAACACATTAAATACTGACGTTCTACAGCCATGTAGCTTCATCTGGTCTGGTTTGTTTTGGCAGGCACTTATTTTCCGGTGATAGTTGGCCACAAGAGTATTGTCTGAGCCATTCAGTGCTAGACTGTCATTCTCAGGTCAGAGTCCACCCCGCTGATTCTGCTGACAACACTGTTCCCACCATGAGATAATGCCATTCCAGAGAGATCCATTTGTAAGCCCCTCTTTCTGCAGCACAGGTATATAACCAGGGGTCTGCCTCCACTAAGGCCGGCACACATCATTTGGGGATCTTTGTACTGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:dCas9_feature_0 a sbol:SequenceFeature ;
     dcterms:title "D10A" ;
     sbol:displayId "dCas9_feature_0" ;
@@ -68592,6 +70083,61 @@ part:gam_sequence a sbol:Sequence ;
     sbol:elements "MDINTETEIKQKHSLTPFPVFLISPAFRGRYFHSYFRSSAMNAYYIQDRLEAQSWARHYQQLAREEKEAELADDMEKGLPQHLFESLCIDHLQRHGASKKSITRAFDDDVEFQERMAEHIRYMVETIAHHQVDIDSEV" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:gamma_crystallin_promoter_Xenopus_claim_xenopus a cat:FunctionalClaim ;
+    rdfs:label "In transgenic Xenopus, a fluorescent protein behind this promoter marks the eyes." ;
+    dcterms:references pubmed:19653309 ;
+    prov:wasDerivedFrom pubmed:19653309 ;
+    prov:wasGeneratedBy part:gamma_crystallin_promoter_Xenopus_claim_xenopus_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"Xenopus\", \"role\": \"transgenesis marker\", \"tissue\": \"lens\"}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "two transgenesis constructs pDRCG-SceI and pDPCG-SceI, which differ only in the eye color marker for transgenesis" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "works in Xenopus too" .
+
+part:gamma_crystallin_promoter_Xenopus_claim_xenopus_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:gamma_crystallin_promoter_Xenopus_claim_zebrafish a cat:FunctionalClaim ;
+    rdfs:label "In the gene-trap vectors pGBT-RP8, the promoter drives blue fluorescence in the zebrafish lens, which is used to screen founders." ;
+    dcterms:references pubmed:32779569 ;
+    prov:wasDerivedFrom pubmed:32779569 ;
+    prov:wasGeneratedBy part:gamma_crystallin_promoter_Xenopus_claim_zebrafish_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"zebrafish\", \"role\": \"transgenesis marker\", \"tissue\": \"lens\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "RP8 vectors most notably possess a new 3’ exon trap cassette that uses the γ-crystalline promoter to drive expression of lens-specific tagBFP" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "where to look for the signal" .
+
+part:gamma_crystallin_promoter_Xenopus_claim_zebrafish_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:gamma_crystallin_promoter_Xenopus_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:8514186 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "gamma_crystallin_promoter_Xenopus_feature_0" ;
+    sbol:hasLocation part:gamma_crystallin_promoter_Xenopus_feature_0_range ;
+    sbol:role so:0000174 .
+
+part:gamma_crystallin_promoter_Xenopus_feature_0_range a sbol:Range ;
+    sbol:end 319 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:gamma_crystallin_promoter_Xenopus_sequence ;
+    sbol:start 314 .
 
 part:gene_7_terminator_sequence a sbol:Sequence ;
     sbol:displayId "gene_7_terminator_sequence" ;
@@ -70027,7 +71573,7 @@ part:jGCaMP7f_feature_0 a sbol:SequenceFeature ;
     dcterms:title "cpEGFP" ;
     sbol:displayId "jGCaMP7f_feature_0" ;
     sbol:hasLocation part:jGCaMP7f_feature_0_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000316 .
 
 part:jGCaMP7f_feature_0_range a sbol:Range ;
     sbol:end 301 ;
@@ -70117,10 +71663,10 @@ part:jGCaMP7s_claim_spikes_provenance a prov:Activity ;
     cat:method "ai-extraction" .
 
 part:jGCaMP7s_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "cpEGFP" ;
+    dcterms:title "cpEGFP (K18H)" ;
     sbol:displayId "jGCaMP7s_feature_0" ;
     sbol:hasLocation part:jGCaMP7s_feature_0_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000316 .
 
 part:jGCaMP7s_feature_0_range a sbol:Range ;
     sbol:end 301 ;
@@ -70219,10 +71765,10 @@ part:jGCaMP8f_feature_0_range a sbol:Range ;
     sbol:start 8 .
 
 part:jGCaMP8f_feature_1 a sbol:SequenceFeature ;
-    dcterms:title "cpEGFP" ;
+    dcterms:title "cpEGFP (K18H Q56E)" ;
     sbol:displayId "jGCaMP8f_feature_1" ;
     sbol:hasLocation part:jGCaMP8f_feature_1_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000316 .
 
 part:jGCaMP8f_feature_1_range a sbol:Range ;
     sbol:end 273 ;
@@ -70333,10 +71879,10 @@ part:jGCaMP8m_feature_0_range a sbol:Range ;
     sbol:start 8 .
 
 part:jGCaMP8m_feature_1 a sbol:SequenceFeature ;
-    dcterms:title "cpEGFP" ;
+    dcterms:title "cpEGFP (K18H Q56E)" ;
     sbol:displayId "jGCaMP8m_feature_1" ;
     sbol:hasLocation part:jGCaMP8m_feature_1_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000316 .
 
 part:jGCaMP8m_feature_1_range a sbol:Range ;
     sbol:end 273 ;
@@ -70447,10 +71993,10 @@ part:jGCaMP8s_feature_0_range a sbol:Range ;
     sbol:start 8 .
 
 part:jGCaMP8s_feature_1 a sbol:SequenceFeature ;
-    dcterms:title "cpEGFP" ;
+    dcterms:title "cpEGFP (K18H Q56E)" ;
     sbol:displayId "jGCaMP8s_feature_1" ;
     sbol:hasLocation part:jGCaMP8s_feature_1_range ;
-    sbol:role so:0000110 .
+    sbol:role so:0000316 .
 
 part:jGCaMP8s_feature_1_range a sbol:Range ;
     sbol:end 273 ;
@@ -73919,6 +75465,78 @@ part:miRFP709_feature_2_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:miRFP709_sequence ;
     sbol:start 253 .
+
+part:microID_claim_definition a cat:FunctionalClaim ;
+    rdfs:label "microID is BioID2 cut after residue 171; it still labels its neighbors." ;
+    dcterms:references pubmed:35788163 ;
+    prov:wasDerivedFrom pubmed:35788163 ;
+    prov:wasGeneratedBy part:microID_claim_definition_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"name_in_paper\": \"NBioID2, then microID\", \"parent\": \"BioID2\", \"residues\": \"2-171\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The resulting fragments NBioID2 (BioID2 [2–171]) and CBioID2 (BioID2 [172–233]) were then, respectively, fused to the proteins FKBP (12-kDa FK506-binding protein) and FRB" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "how it differs from BioID2" .
+
+part:microID_claim_definition_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:microID_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "microID and ultraID work in bacteria, yeast and mammalian cells." ;
+    dcterms:references pubmed:35788163 ;
+    prov:wasDerivedFrom pubmed:35788163 ;
+    prov:wasGeneratedBy part:microID_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"E. coli\", \"S. cerevisiae\", \"mammalian cells\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "In conclusion, both microID and ultraID are well suited for PDB in bacteria, yeast, and mammalian cell culture." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "where it can be used" .
+
+part:microID_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:microID_claim_speed a cat:FunctionalClaim ;
+    rdfs:label "After 10 minutes with biotin, microID labeled clearly and BioID2 hardly at all." ;
+    dcterms:references pubmed:35788163 ;
+    prov:wasDerivedFrom pubmed:35788163 ;
+    prov:wasGeneratedBy part:microID_claim_speed_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"cells\": \"HeLa\", \"minutes\": 10}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "With a 10 min labeling time, hardly any biotinylation over background levels was observed for BioID and BioID2 whereas BASU and microID still showed a clear activity." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "labeling time" .
+
+part:microID_claim_speed_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:microID_sequence a sbol:Sequence ;
+    sbol:displayId "microID_sequence" ;
+    sbol:elements "FKNLIWLKEVDSTQERLKEWNVSYGTALVADRQTKGRGGLGRKWLSQEGGLYFSFLLNPKEFENLLQLPLVLGLSVSEALEEITEIPFSLKWPNDVYFQEKKVSGVLCELSKDKLIVGIGINVNQREIPEEIKDRATTLYEITGKDWDRKEVLLKVLKRISENLKKFKEK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:minP_sequence a sbol:Sequence ;
     sbol:displayId "minP_sequence" ;
@@ -81615,6 +83233,167 @@ part:sopC_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:split_TEV_C_claim_rapamycin a cat:FunctionalClaim ;
+    rdfs:label "Fused to FKBP and FRB, the halves cut a reporter in human cells when rapamycin was added; a C-terminal half that ran to residue 242 also gave activity without rapamycin." ;
+    dcterms:references pubmed:20723762 ;
+    prov:wasDerivedFrom pubmed:20723762 ;
+    prov:wasGeneratedBy part:split_TEV_C_claim_rapamycin_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"293T cells\", \"inducer\": \"rapamycin\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:inducer "rapamycin" ;
+    cat:sourceQuote "In the presence of rapamycin (Rap), the split-TEV construct extending to residue 242 cleaved the protease reporter as compared to an empty vector control ( Figure 1B ) . However, significant processing also occurred in the absence of Rap" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "expect background" .
+
+part:split_TEV_C_claim_rapamycin_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:split_TEV_C_claim_ras a cat:FunctionalClaim ;
+    rdfs:label "With the N-terminal half on Ras and the C-terminal half on the Ras-binding domain of Raf, the protease reports active Ras in human cells; the background in control cells was fairly high." ;
+    dcterms:references pubmed:30237357 ;
+    prov:wasDerivedFrom pubmed:30237357 ;
+    prov:wasGeneratedBy part:split_TEV_C_claim_ras_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"HEK293 cells\", \"input\": \"active Ras\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "we fused the N-terminal half of TEVP to Ras and its C-terminal half to the Ras-binding domain (RBD) of Raf, which binds to the active form of Ras [...] though this core circuit provided some selectivity, it also exhibited a relatively high background rate of Casp3 activation in the control cells" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "an example with a natural interaction" .
+
+part:split_TEV_C_claim_ras_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:split_TEV_C_claim_reconstitution a cat:FunctionalClaim ;
+    rdfs:label "The two halves are inactive and regain TEV protease activity only when they are fused to proteins that interact." ;
+    dcterms:references pubmed:17072307 ;
+    prov:wasDerivedFrom pubmed:17072307 ;
+    prov:wasGeneratedBy part:split_TEV_C_claim_reconstitution_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"partner\": \"Split TEV protease, N-terminal half\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We engineered inactive fragments of the NIa protease from the tobacco etch virus (TEV protease) that regain activity only when coexpressed as fusion constructs with interacting proteins." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how the assay works" .
+
+part:split_TEV_C_claim_reconstitution_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:split_TEV_C_claim_shorter a cat:FunctionalClaim ;
+    rdfs:label "Ending the C-terminal half at residue 219 instead of 242 lowered the activity seen without rapamycin." ;
+    dcterms:references pubmed:20723762 ;
+    prov:wasDerivedFrom pubmed:20723762 ;
+    prov:wasGeneratedBy part:split_TEV_C_claim_shorter_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"end_residue\": 219}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Co-expression of FKBP-N-TEV and Frb-C-TEV-219 yielded inducible proteolysis upon addition of Rap with reduced leaky proteolytic activity in mock-treated cells" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "a way to lower background" .
+
+part:split_TEV_C_claim_shorter_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:split_TEV_C_sequence a sbol:Sequence ;
+    sbol:displayId "split_TEV_C_sequence" ;
+    sbol:elements "KSMSSMVSDTSCTFPSSDGIFWKHWIQTKDGQCGSPLVSTRDGFIVGIHSASNFTNTNNYFTSVPKNFMELLTNQEAQQWVSGWRLNADSVLWGGHKVFMVKPEEPFQPVKEATQLMN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:split_TEV_N_claim_rapamycin a cat:FunctionalClaim ;
+    rdfs:label "Fused to FKBP and FRB, the halves cut a reporter in human cells when rapamycin was added; with a C-terminal half that ran to residue 242 there was also activity without rapamycin." ;
+    dcterms:references pubmed:20723762 ;
+    prov:wasDerivedFrom pubmed:20723762 ;
+    prov:wasGeneratedBy part:split_TEV_N_claim_rapamycin_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"293T cells\", \"inducer\": \"rapamycin\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:inducer "rapamycin" ;
+    cat:sourceQuote "In the presence of rapamycin (Rap), the split-TEV construct extending to residue 242 cleaved the protease reporter as compared to an empty vector control ( Figure 1B ) . However, significant processing also occurred in the absence of Rap" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "expect background" .
+
+part:split_TEV_N_claim_rapamycin_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:split_TEV_N_claim_ras a cat:FunctionalClaim ;
+    rdfs:label "With the N-terminal half on Ras and the C-terminal half on the Ras-binding domain of Raf, the protease reports active Ras in human cells; the background in control cells was fairly high." ;
+    dcterms:references pubmed:30237357 ;
+    prov:wasDerivedFrom pubmed:30237357 ;
+    prov:wasGeneratedBy part:split_TEV_N_claim_ras_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"HEK293 cells\", \"input\": \"active Ras\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "we fused the N-terminal half of TEVP to Ras and its C-terminal half to the Ras-binding domain (RBD) of Raf, which binds to the active form of Ras [...] though this core circuit provided some selectivity, it also exhibited a relatively high background rate of Casp3 activation in the control cells" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "an example with a natural interaction" .
+
+part:split_TEV_N_claim_ras_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:split_TEV_N_claim_reconstitution a cat:FunctionalClaim ;
+    rdfs:label "The two halves are inactive and regain TEV protease activity only when they are fused to proteins that interact." ;
+    dcterms:references pubmed:17072307 ;
+    prov:wasDerivedFrom pubmed:17072307 ;
+    prov:wasGeneratedBy part:split_TEV_N_claim_reconstitution_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"partner\": \"Split TEV protease, C-terminal half\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We engineered inactive fragments of the NIa protease from the tobacco etch virus (TEV protease) that regain activity only when coexpressed as fusion constructs with interacting proteins." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how the assay works" .
+
+part:split_TEV_N_claim_reconstitution_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:split_TEV_N_sequence a sbol:Sequence ;
+    sbol:displayId "split_TEV_N_sequence" ;
+    sbol:elements "GESLFKGPRDYNPISSTICHLTNESDGHTTSLYGIGFGPFIITNKHLFRRNNGTLLVQSLHGVFKVKNTTTLQQHLIDGRDMIIIRMPKDFPPFPQKLKFREPQREERICLVTTNFQT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:sso_LAC-p01_claim_maintenance a cat:FunctionalClaim ;
     rdfs:label "Essential for maintenance of the plasmid, where the double-strand origin is essential for replication." ;
     dcterms:references pubmed:27637878 ;
@@ -81866,6 +83645,40 @@ part:tRNA-Pyl_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:tRNA-Pyl_sequence ;
     sbol:start 31 .
+
+part:tRNA-Tyr_CUA_M_jannaschii_claim_orthogonality a cat:FunctionalClaim ;
+    rdfs:label "Suppressor tRNAs derived from the M. jannaschii tyrosine tRNA, together with its tyrosyl-tRNA synthetase, put unnatural amino acids into proteins in E. coli." ;
+    dcterms:references pubmed:11564556 ;
+    prov:wasDerivedFrom pubmed:11564556 ;
+    prov:wasGeneratedBy part:tRNA-Tyr_CUA_M_jannaschii_claim_orthogonality_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"codon\": \"UAG\", \"host\": \"E. coli\", \"partner\": \"M. jannaschii TyrRS\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The mutant suppressor tRNA(Tyr)(CUA) together with the M. jannaschii TyrRS is an excellent orthogonal tRNA-synthetase pair for the in vivo incorporation of unnatural amino acids into proteins." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what the tRNA does and which partner it needs" .
+
+part:tRNA-Tyr_CUA_M_jannaschii_claim_orthogonality_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:tRNA-Tyr_CUA_M_jannaschii_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "anticodon" ;
+    sbol:displayId "tRNA-Tyr_CUA_M_jannaschii_feature_0" ;
+    sbol:hasLocation part:tRNA-Tyr_CUA_M_jannaschii_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:tRNA-Tyr_CUA_M_jannaschii_feature_0_range a sbol:Range ;
+    sbol:end 37 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:tRNA-Tyr_CUA_M_jannaschii_sequence ;
+    sbol:start 35 .
 
 part:tRNA-Tyr_SUP4_claim_guide_promoter a cat:FunctionalClaim ;
     rdfs:label "As the promoter of a ribozyme-guide RNA fusion, this tRNA gave efficient Cas9 editing at nearly every target tried in diploid S288C yeast." ;
@@ -83056,6 +84869,106 @@ part:ubiquitin_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ultraID_claim_background a cat:FunctionalClaim ;
+    rdfs:label "Without added biotin, TurboID labeled almost three times more than ultraID on average." ;
+    dcterms:references pubmed:35788163 ;
+    prov:wasDerivedFrom pubmed:35788163 ;
+    prov:wasGeneratedBy part:ultraID_claim_background_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"cells\": \"HeLa\", \"fold\": 3}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "was consistently observed in all experiments and on average almost 3 times higher than for ultraID" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "background before labeling" .
+
+part:ultraID_claim_background_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:ultraID_claim_gain_over_microID a cat:FunctionalClaim ;
+    rdfs:label "With 10 minutes of labeling ultraID gave 5 to 9 times more biotinylation than microID." ;
+    dcterms:references pubmed:35788163 ;
+    prov:wasDerivedFrom pubmed:35788163 ;
+    prov:wasGeneratedBy part:ultraID_claim_gain_over_microID_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"cells\": \"HeLa\", \"compared_with\": \"microID\", \"fold\": \"5-9\", \"minutes\": 10}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "ultraID yielded 5–9 times higher biotinylation than microID and BASU under these conditions" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what L41P does" .
+
+part:ultraID_claim_gain_over_microID_provenance a prov:Activity ;
+    cat:agent "second reader" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:ultraID_claim_hosts a cat:FunctionalClaim ;
+    rdfs:label "microID and ultraID work in bacteria, yeast and mammalian cells." ;
+    dcterms:references pubmed:35788163 ;
+    prov:wasDerivedFrom pubmed:35788163 ;
+    prov:wasGeneratedBy part:ultraID_claim_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"E. coli\", \"S. cerevisiae\", \"mammalian cells\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "In conclusion, both microID and ultraID are well suited for PDB in bacteria, yeast, and mammalian cell culture." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "where it can be used" .
+
+part:ultraID_claim_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:ultraID_claim_speed a cat:FunctionalClaim ;
+    rdfs:label "In HeLa cells ultraID labels about as well as TurboID in 10 minutes, with less background." ;
+    dcterms:references pubmed:35788163 ;
+    prov:wasDerivedFrom pubmed:35788163 ;
+    prov:wasGeneratedBy part:ultraID_claim_speed_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"cells\": \"HeLa\", \"compared_with\": \"TurboID\", \"minutes\": 10}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "our data show that ultraID yields a labeling efficiency similar to TurboID at labeling times down to 10 min, with the potential advantage of a lower background biotinylation activity" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why to choose it over TurboID" .
+
+part:ultraID_claim_speed_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:ultraID_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "L41P" ;
+    sbol:displayId "ultraID_feature_0" ;
+    sbol:hasLocation part:ultraID_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:ultraID_feature_0_range a sbol:Range ;
+    sbol:end 40 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ultraID_sequence ;
+    sbol:start 40 .
+
 part:unc-119_C_briggsae_claim_rescue a cat:FunctionalClaim ;
     rdfs:label "Genomic clones of the C. briggsae gene completely cure the unc-119 phenotype of C. elegans mutants." ;
     dcterms:references pubmed:8996090 ;
@@ -83998,6 +85911,12 @@ part:BCD2_sequence a sbol:Sequence ;
     sbol:displayId "BCD2_sequence" ;
     sbol:elements "GGGCCCAAGTTCACTTAAAAAGGAGATCAACAATGAAAGCAATTTTCGTACTGAAACATCTTAATCATGCTAAGGAGGTTTTCTA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:BioID2_sequence a sbol:Sequence ;
+    sbol:displayId "BioID2_sequence" ;
+    sbol:elements "FKNLIWLKEVDSTQERLKEWNVSYGTALVADRQTKGRGGLGRKWLSQEGGLYFSFLLNPKEFENLLQLPLVLGLSVSEALEEITEIPFSLKWPNDVYFQEKKVSGVLCELSKDKLIVGIGINVNQREIPEEIKDRATTLYEITGKDWDRKEVLLKVLKRISENLKKFKEKSFKEFKGKIESKMLYLGEEVKLLGEGKITGKLVGLSEKGGALILTEEGIKEILSGEFSLRRS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:BioID_sequence a sbol:Sequence ;
@@ -85360,6 +87279,12 @@ part:dU6-2_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:gamma_crystallin_promoter_Xenopus_sequence a sbol:Sequence ;
+    sbol:displayId "gamma_crystallin_promoter_Xenopus_sequence" ;
+    sbol:elements "TTCTTTAAACTGTTACAAAGTGTTTGGACCAGCAACTGAATTGCACTGTAAATTACCACATCAGGGTCTCCGGGGTCAACGCTGCTAAGCAATGGACTGGAAAATTTGTGACATTGAGTTTTTGGAATAACTGGGAATGCTGGATAACTCTTTGGGTAAAGCTATGGAACAAAAGTACCAGCATGAACTAAGAAATGACTGTCACAGCACAACATCAAACACAATGCAAGACAAAGGTTCTCTGCTTTTGCCTTACTTGACAGAAAAAGTAAGCTCTAGGTTCATCGCATGCAGACAGCAGCAATACATGACATATATAAAGGCTGGCTCTTTTCTCCCTTCCATTGAACTGAAACTTCCACTCAGTCAGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ges-1_promoter_sequence a sbol:Sequence ;
     sbol:displayId "ges-1_promoter_sequence" ;
     sbol:elements "CTAAGCTTAATGAAGTTTATTTCAGATCAGTAATTCGAAATGTTTCTACTGGAATCCGCCAAATTGTCGACAACTCTTTTAAGAAAACGACTAAAATGAACTTGAGTGTTAGCGGCGTCTTCACCAATACCTTTAGTGACGATGTCGAAGTTGACTATAACTGGGACAATATCATCGAATATTCTTACAAATCTTCGGAAACGGAGTATAAGAAAAGAGAGGACGATGGAGACCATACGGAAATAGCTGTTAGAGAGCTCGGAATTCAGCTCAACAATCCGAATCATCAGCTGGAGTACCTGGAATTCTGGATAAAACCTTTACGATATTTTACCGAAGAAGAAAGGACCGAACGATGGAATTGTCTGGAAAAATTCTTCAAGAAGGTTGAGAACTCGAAGGTTGCTAAAATCTCGTTCGTTGGATTCAGGGGATATAAAATTGCAACGATTTTGCAATCTTTCTCACCAGGAACCCTGACACGACTTTATGTCAATGTTGCTGATTCGGATATCTCTCAAATCATCGACGCGGAGCATTGGATTTATCTAAAAAAGATCAGAGTGCTTTCGCCTTCTCCGGTTTCCATTCCGATTGATGCTATTCTTCACATGACACACTTCGACGTTTCTGTGATCCACCTTTCCACTGATGATGTCGCAAAGATCAAAAATGTGAGTGAACAATAAAAAGTTGAAAAAACATTATTTTAAAATAATTACTGGTCGTTCTCGAATCCGCAAGTTTCACAATGGGGATGATCCGTACCAACATCACGGACCCAATGGAAACTGCAAAAATCTTCGGAACGCACATTCATCGTGATGATGTGGATGTTTTGGGTGACATGGATATTAACAAGGACGATGGTCCAGAAGTTCATTTGGATGACGATTGGCATGAGGAGGAGCTCGTGGGGGCTGTGGGGGCGGAGGAGGAGGAGGACGAGGAGGACGAGGAAGAGGAGGACGAGGACGAGGAAGAGGGGATGGCTGATGTCCCGGAAGTCAATGAGGCCGTGCACAGAGTCAACATTAAACTCGGCGACGCTGACATCACCGTTGTGGTGTCTCCGACATACTTGAAGATTGCAAAGAATACTCGTGAAAATTGAACTTTAATTCCTTTCTCTTTTTTTTTGACTCAAAAAATAAATAGTATTTCAAAGGAATCGCATTTCAAACTGATACTTAAGTTTTTCAATAGGTTTTTTTTTTCAGTTTTGATTTTTTTTTGTGCTTAAAGAGAAGACTGTTAGCCACTCAGCCACTTCAGCCATATCGAAACAGTCATATTGGCTCTCTTTCAGATCACTTAAAACTCCGAACTATGATGACGAAAAAATGTTTTCTTGAATTTTCATTTTATTGTGAAATTGAAAACTCTGCATAGCCCGCAGTCACTTGAAAGCACATTTAAGATGGAATCAAATGGTAAGAAAGCTCGTGTAATCAGGAGATTTTATCCGGGGTATGCCGAGGAATATATGGTGCACTCGCATTAGCTGGCATTTTTTGTAATTATCGGATTTCTACCTTTTTCTTAATCTAGTTTGTTATCATTGTCCATCATTTACAACCAAAAATTTGCGTCATTTACAACCAAAAATTGATCTGACAATTATCATAATTCGGTTTTTATTTTCAGAAGAAACGCTCCGATGTGATCCTATAGTGAATATACTTTTCCATCCTCTCTGAAATAAACAATTATGAAGAATGCATCAATTTGCATTCGAAATAACTGCCGTATTTTGTCTATTGGTATGGCTGCAGTACCATTTTTCTTCGCGTCTTTGCGCAGCCTTCGGGCGCTACCAATAAGGCTAAGCCGGGGTAAGTTATTTCAGAATTCTAATCAACTAATCTAAGTCTCATACATCATTGTCAAGTGACGCATTTTTTTAATTTCTATGTTAACTCGACTTTAATATTCTTTTCTGGTTTCACCAGAAAAATGCTGGACTGAAAAATTGAATTTCCCGCGATTTGGGAAAAACCGCAGTTTAAGCTTTTGGCATGAATACAGTGAACACAGGAACAAAAAATTGACTTGTTATTTTGAGTTTATATTAAATGTTAATTTTGCATCTCATATTTTCACAAAACTTGTTTGCTTGAAAAATGTGCAAATAACAAGTGAACATACATCAAGGTTTATGCAGATCAGCACTGATGCAACTGATAGCAAAACTGATAAGGGTCAAAATTTCAGTGGCCAGCACAAACACATACACATTCGTAGTTCGTTTTGTGTTTCGTGTATTTAGCATTTATTTTTCAATTCCGGCAATTTGCCGATTTGCCGGAAATTTTGATTTTTGGCAAATTGCCAGTTTGCCGTTTGCCGAACATCAATTTGCCGAAATTTTTTAGAGGGATCTTTATAAGACGGAAACACTTAAAATTGTGCTTTTTTGGAATTTTTTTCAATGTTTCAATAGAATTAGCTTACATTTAAAATTAGATGTAGGAACGTTTATAGGACGCTTACAATTTTGCCGATTAAAATCGAAGTTCTGAACTTTTCAAAAAATGTGCAAAATTTTTTTTGACAAATTTGACAAATCGGCCGGTTTGTCGATTGTCCGGAATTTTTCAGTTTCGGCGATTTACCGGTTTGCCGGAAAACATCGTTTGCCACCCACACACACATAAAGAGACGAAACAACACACCATCTTCAAAAAATTTGTGAATCTTCATTTCCACGTGGTTTGCAGGGTTTCCCATCCACCCCACTCTATCTCTCCAAGTTGAATTTTGGCAAAATTGACCACACACCGATCAAAAACTATTGTGTGTGTGTGTATTTGTGTCTTCAATAATTCCTGTCTGTGTCTCGCACTATCTATTGACTACAAGAACGTGATCGCAGCTCTACGAAACCTTTACTTTATTTTAGAAATATTTTTTCATGCTATTAGCAAAAAAAAAGTTTTTTTTTGTCTAAGTACACTTAAAATTTTCCAAAATTTTTAAGATTTTTCAAAATGTGCGATCAAAGATCTGACAAAATGCCAAAATTTTGAAGAGGAAATTTAGTCGGCTTCCAAAATTATAAGTGGCAGAAATTGAGCAATTGTCACTTTTTGACAGTAAATAGAAAATTTTTTGAAAAATTTTGAAACGCTTTATTTTGTTACTTGGTCATTTTGGCACCATAGGAGTAGTTTTTAACATTTTCCCCACTGGCGCTACTTCATTTTAAACTTTTCCAAAGATTTTAATTTTTAATTTTAAAAAATTTCATATAATTCGTCTGCGTCTTACAGTTTCAGGCTTCAAAAATCTATTACATATCTTATCTTTGAATTCAG" ;
@@ -85830,6 +87755,12 @@ part:tRNA-Pyl_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:tRNA-Tyr_CUA_M_jannaschii_sequence a sbol:Sequence ;
+    sbol:displayId "tRNA-Tyr_CUA_M_jannaschii_sequence" ;
+    sbol:elements "CCGGCGGTAGTTCAGCAGGGCAGAACGGCGGACTCTAAATCCGCATGGCAGGGGTTCAAATCCCCTCCGCCGGACCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:tetO1_regulated_region a sbol:SequenceFeature ;
     sbol:displayId "tetO1_regulated_region" ;
     sbol:role so:0000057 .
@@ -85850,6 +87781,12 @@ part:tetO_sequence a sbol:Sequence ;
     sbol:displayId "tetO_sequence" ;
     sbol:elements "TCTCTATCATTGATAGAGT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:ultraID_sequence a sbol:Sequence ;
+    sbol:displayId "ultraID_sequence" ;
+    sbol:elements "FKNLIWLKEVDSTQERLKEWNVSYGTALVADRQTKGRGGPGRKWLSQEGGLYFSFLLNPKEFENLLQLPLVLGLSVSEALEEITEIPFSLKWPNDVYFQEKKVSGVLCELSKDKLIVGIGINVNQREIPEEIKDRATTLYEITGKDWDRKEVLLKVLKRISENLKKFKEK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:vph_sequence a sbol:Sequence ;
@@ -86189,6 +88126,12 @@ part:SCP2star_ori_sequence a sbol:Sequence ;
     sbol:displayId "SCP2star_ori_sequence" ;
     sbol:elements "GATCCGCCGTTGTGGGCTCACCGGACCTTGCGGTCCGGTCCGGCAGTGCGTCGCCTCCGGAGGCCGGACCCTGTGGGCTGGTGGTACGCGCCATAGCGGCCTCCTACTAGCGACCCCTCCGCTGCGCTCCGGGGCTACGGGCTACGCCCTTGCGCACACCCCCGGCGGGCTCCTCCGGACCCCCGCCCGCCGGGGCCTGGTCCCCGAGCTGCTGCCCGGTACCTACCGCACCCCCACCCAGCGACGTGCGCACGCGCGCCACCTCGTCGGCTGGGCCCTCCCTGGTGCGGGTGATCAATGGCGGGGGAATCGACCTCAGCCACAGAAAGGCAACCCTGCGGCGGGGGCGACAACGGCGGCGGTACGGAGGTACCTCAGCCGCCCACCGGCAGGACGACGCTTCCTTCCTGCTTGTGGCCGGCCGAGGACAGCGTGCGGTCGCCAGGCGTGATCAGGTGGCATCAGTCGGGACCCGCAAGCCCGCCAGGGCTGAGGACTCGCCGACCGTAGGCGCCGACGAGGACCAGGTGCGCAGGACCGCCGGCCTTCCCCGTAGAAGCTAAGAGCGGCCCGGTATGCCGGGCGGGTAGGAGTCCAGGGCGGTCACCACGGTGTGCGCCGTGGTGCGTGAGTGACGGCGCGCGCCTTCTAGTGAAGAAGGGGCGCATGCTCTTGACCTGGTAAAACGCGCGGCTAAGCGGCTAAAAACCGCCGGTTACTGGGTCAAAAATCGCCGCTTAGCTACCCACCGTGCGTCCCTCGTCGCGCCCGGTCGCCAGGAAGTCGCGTCACCTATGCGTGTGACACGCGGACTAAGCGGCTGTTTTTCGGAGTGGTGACCTGTTAGTTTCCTCTCGTAAGCGGCGGTTCATCGGAGCTAAGGGGTCAAAAACCGCCCCTTAGCGCGAGGATGGGAGAGGCGCGAGTGCCGACGAGGAAGCGCGGGCCGAACATGGCCCTGGTCAACATGGACACCGGAGAGGCGGTGTCCGCCAGGCCGCGGACTCCGCACCAGTTCGACGGGAAGGGGTACACCTTGCAGGCCGTAGGCAGCGACGTCCCCCTGTACTCCCTCGGGCTGGCCGCAGCGGAGTGGGCGACGCTCGAATGGCTCCGCGAACACGGAGGCGCGGCCGGATACGTCCCGGTCACGCCCGAGGAGCTGGGCGAGGACGTCGGCGCCAGCAAGGACACCTGCCGGAAGGCCCTTAACCGGCTGGTCAAGCTCGGGCTTGTGGTCAAGCCGGGCCCGCGATCCGGCTCTTACCAGCTGAACCCCCTCCGATACTGGGAGGGAGCCGGGAGCACGCAGGTCAACGCCTGCCGCCGCATGGCGCCGCCGCGTGTGGCCCCGGACGACAAGGCCATGACCAGGTCCGCCAGCAAGCCCAAGACCATCCCGGCTACCCGCCGCCGCGCCGCAGGAGAGACGCGATGACGACCATGCCCGTAGAAGGCTTCAACCCGGAGCGCGACCTGACCGCCCCGTCGCTGTACTCGCTGAACCTGTCCGCCGCTCAGCACTGCACGCTCGCGTGGGTGGAGGACCACGGCGGCCTGTTTGACGTCATCCCCGTACCGGTCGAAACCGTCGCCGAGGACTGCGGCAACTCCGTCTCCACGGTGCACGAGGCTCTCGCCCGCCTGGAGGCCCTGAACCTCCTCGTGCGGACCTCCGCCGGCCTCTACCGGATCAACGCCCGGTACTACTTCACGCTGCACCCCGAGCTGCGCGAGATGATCACCGCCGCCCTCACGGACCCCCCGGTCACCCCGGACGACCGTGCCCGCGCGCCCCGCAAGGTCAGCAACACCGACGCTCGCCGCCGCCGGACGATCCGCCCCGTCTCTTGACCGCACAACACAGCGCCCCCGCTCCGATCTCCCACGGAGCGGGGGCGCTGATCTATGTGCCAGACGGTCAGTTGCCGCCCTGTACGGGAGGAAGCTCGAAGCCTTCAGGCTGCTCGTGTCCATCGCCAACGAGCGTCTGCGTCACGGCCAGGACGTCGCCCTTCGCGTCGTACTGGACGGTCCGGTACAGCATCACAGGCTTGCTCGCGGAGGGCGGAAGGCCGAAGTCTTCGCACTCGAACCAGGCGAGCATCCGAGCGGTCAGGGTGCGCTCCAGCCGGACGCACCCCGGAATCGTGGGGGCCACAGGCGTTAGAGCCAGGTCCGGCGAGACGCGCGGCGGCGGGATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SUMOstar_sequence a sbol:Sequence ;
+    sbol:displayId "SUMOstar_sequence" ;
+    sbol:elements "DSEVNQEAKPEVKPEVKPETHINLKVSDGSSEIFFKIKKTTPLRRLMEAFAKRQGKEMDSLTFLYDGIEIQADQTPEDLDMEDNDIIEAHREQIGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:SV40_enhancer_sequence a sbol:Sequence ;
@@ -86749,6 +88692,12 @@ part:TetOn3G_sequence a sbol:Sequence ;
     sbol:displayId "TetOn3G_sequence" ;
     sbol:elements "MSRLDKSKVINSALELLNGVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALPIEMLDRHHTHSCPLEGESWQDFLRNNAKSYRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEEQEHQVAKEERETPTTDSMPPLLKQAIELFDRQGAEPAFLFGLELIICGLEKQLKCESGGPTDALDDFDLDMLPADALDDFDLDMLPADALDDFDLDMLPG" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:UBQ10_promoter_2kb_sequence a sbol:Sequence ;
+    sbol:displayId "UBQ10_promoter_2kb_sequence" ;
+    sbol:elements "CAGTCTAGCTCAACAGAGCTTTTAACCCAAATTGGTACAATAGAATACAACTTTAGATCATAATTCTCAAAAGAAAGAGATTCCTTAGCTATTCTATCTGCCACTCCATTTCCTTCTCGGCTTGTATGCACAAGCATAAAATCCTCAAACTTGCTAAGTAGATACTTTATGTCTTGGATAATTGGATTGAGACTTGACAAGCATAACTTTCATGTAACCAAAGACACAAGTTGCTGAGAATCCACCTCAAAAATGATCTTCCTATAATTGAATCGGGATAATGACAGCACAGCCCATCTAAGAGCCTCCACTTCTACTTCCAGCACGCTTCTTACTTTTACCACAGCTCTTGCACCTAACCATAACACCTTCCCTGTATGATCGCGAAGCACCCACCCTAAGCCACATTTTAATCCTTCTGTTGGCCATGCCCCATCAAAGTTGCACTTAACCCAAGATTGTGGTGGAGCTTCCCATGTTTCTCGTCTGTCCCGACGGTGTTGTGGTTGGTGCTTTCCTTACATTCTGAGCCTCTTTCCTTCTAATCCACTCATCTGCATCTTCTTGTGTCCTTACTAATACCTCATTGGTTCCAAATTCCCTCCCTTTAAGCACCAGCTCGTTTCTGTTCTTCCACAGCCTCCCAAGTATCCAAGGGACTAAAGCCTCCACATTCTTCAGATCAGGATATTCTTGTTTAAGATGTTGAACTCTATGGAGGTTTGTATGAACTGATGATCTAGGACCGGATAAGTTCCCTTCTTCATAGCGAACTTATTCAAAGAATGTTTTGTGTATCATTCTTGTTACATTGTTATTAATGAAAAAATATTATTGGTCATTGGACTGAACACGAGTGTTAAATATGGACCAGGCCCCAAATAAGATCCATTGATATATGAATTAAATAACAAGAATAAATCGAGTCACCAAACCACTTGCCTTTTTTAACGAGACTTGTTCACCAACTTGATACAAAAGTCATTATCCTATGCAAATCAATAATCATACAAAAATATCCAATAACACTAAAAAATTAAAAGAAATGGATAATTTCACAATATGTTATACGATAAAGAAGTTACTTTTCCAAGAAATTCACTGATTTTATAAGCCCACTTGCATTAGATAAATGGCAAAAAAAAACAAAAAGGAAAAGAAATAAAGCACGAAGAATTCTAGAAAATACGAAATACGCTTCAATGCAGTGGGACCCACGGTTCAATTATTGCCAATTTTCAGCTCCACCGTATATTTAAAAAATAAAACGATAATGCTAAAAAAATATAAATCGTAACGATCGTTAAATCTCAACGGCTGGATCTTATGACGACCGTTAGAAATTGTGGTTGTCGACGAGTCAGTAATAAACGGCGTCAAAGTGGTTGCAGCCGGCACACACGAGTCGTGTTTATCAACTCAAAGCACAAATACTTTTCCTCAACCTAAAAATAAGGCAATTAGCCAAAAACAACTTTGCGTGTAAACAACGCTCAATACACGTGTCATTTTATTATTAGCTATTGCTTCACCGCCTTAGCTTTCTCGTGACCTAGTCGTCCTCGTCTTTTCTTCTTCTTCTTCTATAAAACAATACCCAAAGAGCTCTTCTTCTTCACAATTCAGATTTCAATTTCTCAAAATCTTAAAAACTTTCTCTCAATTCTCTCTACCGTGATCAAGGTAAATTTCTGTGTTCCTTATTCTCTCAAAATCTTCGATTTTGTTTTCGTTCGATCCCAATTTCGTATATGTTCTTTGGTTTAGATTCTGTTAATCTTAGATCGAAGACGATTTTCTGGGTTTGATCGTTAGATATCATCTTAATTCTCGATTAGGGTTTCATAGATATCATCCGATTTGTTCAAATAATTTGAGTTTTGTCGAATAATTACTCTTCGATTTGTGATTTCTATCTAGATCTGGTGTTAGTTTCTAGTTTGTGCGATCGAATTTGTCGATTAATCTGAGTTTTTCTGATTAACAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:adenovirus_tripartite_leader_sequence a sbol:Sequence ;
@@ -87766,6 +89715,12 @@ part:TRE_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:TyrRS_M_jannaschii_sequence a sbol:Sequence ;
+    sbol:displayId "TyrRS_M_jannaschii_sequence" ;
+    sbol:elements "MDEFEMIKRNTSEIISEEELREVLKKDEKSAYIGFEPSGKIHLGHYLQIKKMIDLQNAGFDIIILLADLHAYLNQKGELDEIRKIGDYNKKVFEAMGLKAKYVYGSEFQLDKDYTLNVYRLALKTTLKRARRSMELIAREDENPKVAEVIYPIMQVNDIHYLGVDVAVGGMEQRKIHMLARELLPKKVVCIHNPVLTGLDGEGKMSSSKGNFIAVDDSPEEIRAKIKKAYCPAGVVEGNPIMEIAKYFLEYPLTIKRPEKFGGDLTVNSYEELESLFKNKELHPMDLKNAVAEELIKILEPIRKRL" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:araC a sbol:Component ;
     rdfs:label "araC" ;
     dcterms:description "Regulator that makes the PBAD promoter respond to arabinose: it turns the promoter on when the sugar is present and holds it off when it is not. pBAD vectors carry the two together, for expression that arabinose tunes and glucose represses." ;
@@ -88015,6 +89970,12 @@ part:TRE3GV_sequence a sbol:Sequence ;
 part:bgaB_sequence a sbol:Sequence ;
     sbol:displayId "bgaB_sequence" ;
     sbol:elements "MNVLSSICYGGDYNPEQWPEEIWYEDAKLMQKAGVNLVSLGIFSWSKIEPSDGVFDFEWLDKVIDILYDHGVYINLGTATATTPAWFVKKYPDSLPIDESGVILSFGSRQHYCPNHPQLITHIKRLVRAIAERYKNHPALKMWHVNNEYACHVSKCFCENCAVAFRKWLKERYKTIDELNERWGTNFWGQRYNHWDEINPPRKAPTFINPSQELDYYRFMNDSILKLFLTEKEILREVTPDIPVSTNFMGSFKPLNYFQWAQHVDIVTWDSYPDPREGLPIQHAMMNDLMRSLRKGQPFILMEQVTSHVNWRDINVPKPPGVMRLWSYATIARGADGIMFFQWRQSRAGAEKFHGAMVPHFLNENNRIYREVTQLGQELKKLDCLVGSRIKAEVAIIFDWENWWAVELSSKPHNKLRYIPIVEAYYRELYKRNIAVDFVRPSDDLTKYKVVIAPMLYMVKEGEDENLRQFVANGGTLIVSFFSGIVDENDRVHLGGYPGPLRDILGIFVEEFVPYPETKVNKIYSNDGEYDCTTWADIIRLEGAEPLATFKGDWYAGLPAVTRNCYGKGEGIYVGTYPDSNYLGRLLEQVFAKHHINPILEVAENVEVQQRETDEWKYLIIINHNDYEVTLSLPEDKIYQNMIDGKCFRGGELRIQGVDVAVLREHDEAGKV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:cpEGFP_sequence a sbol:Sequence ;
+    sbol:displayId "cpEGFP_sequence" ;
+    sbol:elements "NVYIKADKQKNGIKANFKIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYN" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

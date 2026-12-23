@@ -490,12 +490,22 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         arcs = [(s, (e - s) % fr.n) for s, e in ((a, d), (c, b)) if fr.circular or e > s]
         clear = [size for s, size in arcs if ori and not any((o - s) % fr.n < size for o in ori)]
         out.append(f"An AAV vector: {clear[0]:,} bp from ITR to ITR." if len(clear) == 1 else "An AAV vector.")
+    else:                               # one of them cut, or without an arm as in self-complementary vectors
+        spots = []
+        for f in top_parts(rec):
+            if _ITR.match(slug_of(f)) and _size(f) >= 90 and not any(_overlap(f, g) > 0 for g in spots):
+                spots.append(f)
+        if len(spots) == 2 and not by(r"^AAV\d*_(Rep78|cap)$"):
+            out.append("An AAV vector.")
     ltr, psi = by(r"^HIV-1_.*(LTR|R-U5)"), by(r"^HIV-1_psi")
     if len(ltr) >= 2 and psi and by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
         out.append("An HIV-1 provirus: both LTRs, the packaging signal, gag and pol are all here.")
     elif len(ltr) >= 2 and psi and not any(re.match(r"HIV-1_(pol|gag)$", slug_of(f)) and _size(f) >= 900 for f in top_parts(rec)):
         sin = any("SIN" in slug_of(f) for f in ltr)
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
+    elif psi and by(r"^HIV-1_RRE") and by(r"^HIV-1_cPPT") and any(re.match(r"HIV-1_.*LTR", slug_of(f)) for f in top_parts(rec)) \
+            and not any(re.match(r"HIV-1_(pol|gag)$", slug_of(f)) and _size(f) >= 900 for f in top_parts(rec)):
+        out.append("A lentiviral transfer vector.")
     # the first LTR of many retroviral vectors is cut short or a hybrid
     elif len(ends := {fr.ends(f): _size(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 150}) >= 2 and max(ends.values()) >= 250 \
             and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
@@ -512,6 +522,9 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     r1, r2 = by(r"^Gateway_attR1"), by(r"^Gateway_attR2")
     if r1 and r2 and any(fr.gap(fr.ends(a)[1], fr.ends(x)[0]) + _size(x) <= fr.gap(fr.ends(a)[1], fr.ends(b)[0])
                          for a, b in ((r1[0], r2[0]), (r2[0], r1[0])) for x in by(r"^(ccdB|cat|CmR|catA1)") if fr.gap(fr.ends(a)[1], fr.ends(b)[0]) < 5000):
+        out.append("A Gateway destination vector.")
+    # the sites of the MultiSite systems, with the cassette that cells without an insert die of
+    elif len(set(map(slug_of, by(r"^Gateway_attR[1-5]")))) == 2 and by(r"^ccdB") and not (r1 and r2):
         out.append("A Gateway destination vector.")
     elif len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
             (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):

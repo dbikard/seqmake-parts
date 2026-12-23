@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "slug": "SUMOstar",
+  "locus": "SUMOstar",
+  "id": "SUMOstar",
+  "description": "Yeast SUMO tag changed so that the SUMO proteases of insect cells no longer cut it. Use it to express fusions in insect or mammalian cells, then remove it with SUMOstar protease, a matching mutant of Ulp1. In yeast part of the fusion is still cut.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "DSEVNQEAKPEVKPEVKPETHINLKVSDGSSEIFFKIKKTTPLRRLMEAFAKRQGKEMDSLTFLYDGIEIQADQTPEDLDMEDNDIIEAHREQIGG",
+  "references": [
+    {
+      "authors": "Liu L, Spurrier J, Butt TR, Strickler JE",
+      "title": "Enhanced protein expression in the baculovirus/insect cell system using engineered SUMO fusions.",
+      "journal": "Protein Expr Purif. 2008;62(1):21-8",
+      "pubmed_id": "18713650",
+      "comment": "doi:10.1016/j.pep.2008.07.010"
+    },
+    {
+      "authors": "Hildebrandt E, Mulky A, Ding H, Dai Q, Aleksandrov AA, Bajrami B, Diego PA, Wu X, Ray M, Naren AP, Riordan JR, Yao X, DeLucas LJ, Urbatsch IL, Kappes JC",
+      "title": "A stable human-cell system overexpressing cystic fibrosis transmembrane conductance regulator recombinant protein at the cell surface.",
+      "journal": "Mol Biotechnol. 2015;57(5):391-405",
+      "pubmed_id": "25577540",
+      "comment": "doi:10.1007/s12033-014-9830-5"
+    },
+    {
+      "authors": "Vera Rodriguez A, Frey S, Görlich D",
+      "title": "Engineered SUMO/protease system identifies Pdr6 as a bidirectional nuclear transport receptor.",
+      "journal": "J Cell Biol. 2019;218(6):2006-2020",
+      "pubmed_id": "31023724",
+      "comment": "doi:10.1083/jcb.201812091"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 96,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SUMOstar"
+        ],
+        "synonym": [
+          "SUMO star",
+          "SUMOstar tag",
+          "Smt3 R64T R71E"
+        ],
+        "note": [
+          "Residues 3-98 of yeast Smt3 with two changes, R64T and R71E, in the numbering of Smt3. Also written SUMO*. The two residues before it differ between vectors: many have Leu-Gln, a few the Met-Ser of Smt3."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "NCBI:AKC92819.1",
+          "GenBank:KP202880"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "collection": [
+          "solubility-tags"
+        ],
+        "variant_of": [
+          "SUMO"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 61,
+      "end": 62,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "R64T"
+        ],
+        "parent": [
+          "SUMOstar"
+        ],
+        "note": [
+          "Thr here, Arg in SUMO; residue 62 here."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 68,
+      "end": 69,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "R71E"
+        ],
+        "parent": [
+          "SUMOstar"
+        ],
+        "note": [
+          "Glu here, Arg in SUMO; residue 69 here."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank KP202880 (synthetic construct SUMO*-CFTR.FLAG-EGFP), protein AKC92819.1 residues 29..124, identical over 96 aa. The same residues are encoded in KT072898, MF136770, MF188892, MH249034, MZ367587 and MZ367588."
+  },
+  "functional_claims": [
+    {
+      "id": "not_cut_in_cells",
+      "type": "tag_removal",
+      "label": "In insect cells, SUMO was cut off the fusion proteins but SUMOstar was not.",
+      "value": {
+        "host": "insect cells (Sf9)",
+        "mutations": [
+          "R64T",
+          "R71E"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "18713650",
+        "doi": "10.1016/j.pep.2008.07.010",
+        "quote": "Our results show that the native SUMO was indeed cleaved from the fusion proteins in vivo while the SUMOstar tag was not.",
+        "quote_source": "primary",
+        "section": "introduction"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the reason to choose this tag",
+      "source_read": "full_text"
+    },
+    {
+      "id": "protease",
+      "type": "tag_removal",
+      "label": "SUMOstar protease, a mutant of Ulp1, cuts SUMOstar fusions; it also cuts fusions to ordinary SUMO.",
+      "value": {
+        "protease": "SUMOstar protease"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "18713650",
+        "doi": "10.1016/j.pep.2008.07.010",
+        "quote": "we were able to develop a mutated Ulp1 protease which binds to and processes SUMOstar as well as native SUMO although not as efficiently",
+        "quote_source": "primary",
+        "section": "discussion"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "medium",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which protease to buy",
+      "source_read": "full_text"
+    },
+    {
+      "id": "yeast",
+      "type": "tag_removal",
+      "label": "In yeast cells about 30 % of a SUMOstar-YFP fusion was still cut, where a fusion to ordinary SUMO was cut completely.",
+      "value": {
+        "host": "S. cerevisiae",
+        "cleaved_pct_approx": 30
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "31023724",
+        "doi": "10.1083/jcb.201812091",
+        "quote": "WT scSUMO or bdSUMO fusions were cleaved completely (Fig. S2 B). The SUMOstar fusion was stabilized, but still, around 30% cleavage was evident.",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "less stable in yeast",
+      "source_read": "full_text"
+    }
+  ]
+}

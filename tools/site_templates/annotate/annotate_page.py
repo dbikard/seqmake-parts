@@ -447,7 +447,8 @@ def _absent_halves(rec: SeqRecord) -> set[str]:
 def annotate_record(rec: SeqRecord) -> SeqRecord:
     """The record annotated against the catalog; where an inexact copy of one part
     hid another that is there whole, again without the first."""
-    blank, left_out = copy.deepcopy(rec), _absent_halves(rec)
+    # every GFP matches two halves of the permuted one: that is drawn by insights, where the halves are joined
+    blank, left_out = copy.deepcopy(rec), _absent_halves(rec) | {"cpEGFP"}
     annotate_from_library(rec, [p for p in _catalog
                                 if str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1] not in left_out])
     start = len(left_out)
