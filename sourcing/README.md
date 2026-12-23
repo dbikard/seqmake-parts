@@ -55,11 +55,23 @@ claims whose evidence is in the full text or a **figure/table**. Deposit the PDF
 verifier reads the real thing — including *looking at* cited figures, not just their captions.
 
 ```bash
-python tools/papers.py add ~/Downloads/Bertrand1983.pdf --pmid 6311683 --doi 10.1016/0378-1119(83)90046-x
+python tools/papers.py add ~/Downloads/Bertrand1983.pdf --pmid 6311683 --doi "10.1016/0378-1119(83)90046-x"
+python tools/papers.py add ~/Downloads/*MOESM*.xlsx --supplement --pmid 23727987 --note "Tables S2-S3: strengths"
+python tools/papers.py list               # every paper and supplement held
+python tools/papers.py search "L3S2P56"   # find words in all of them, with page numbers
+python tools/papers.py verify             # every file present and unchanged
 python tools/papers.py coverage          # which cited papers we have vs. still need (priority = cited by a claim)
 python tools/papers.py resolve --json --pmid 6311683    # agent: locate full text
 python tools/papers.py render --pmid 6311683 --pages 3  # agent: render a page to PNG to inspect a figure
 ```
+
+Each paper has one folder, `papers/pmid-<pmid>/`: `main.pdf`, `main.txt`, `supplements/` (the
+publisher's file names, with the text of PDFs and spreadsheets beside them) and `paper.json`, the card
+that lists every file with its checksum. File everything through the tool: a file copied in by hand is
+not found by `resolve`, and `verify` reports it. Adding never replaces a different file already held.
+All git worktrees use the main checkout's `papers/` and `sequences/`; set `DNA_PARTS_SOURCES` to keep
+them elsewhere. When a supplement is what is missing, ask for it: `request --pmid <pmid> --supplement
+"Table S2"`. The library is not in git, so back it up like any other data; `git clean -x` would delete it.
 
 The cross-check engine (`.claude/workflows/cross-check.js` / the `cross-check` skill) checks this
 store **first**; `coverage` produces the deposit worklist — the natural place to surface a paywall

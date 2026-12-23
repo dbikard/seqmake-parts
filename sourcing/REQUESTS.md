@@ -13,8 +13,6 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
 
 ---
 
-- [ ] **PMID 15263846 / doi:10.1023/b:jsfg.0000029237.70316.52** — SUMO fusions and SUMO-specific protease for efficient expression and purification of proteins — unblocks: recognition_specificity; application — barrier: paywall
-      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 15263846 --doi 10.1023/b:jsfg.0000029237.70316.52`
 - [ ] **PMID 35780707 / doi:10.1016/j.chroma.2022.463274** — An engineered peptide tag-specific nanobody for immunoaffinity chromatography application enabling efficient product recovery at mild conditions — unblocks: sequence_variant_44d — barrier: paywall
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 35780707 --doi 10.1016/j.chroma.2022.463274`
 - [ ] **PMID 10504710 / doi:10.1038/13732** — A generic protein purification method for protein complex characterization and proteome exploration — unblocks: application,host_range — barrier: paywall
@@ -37,8 +35,6 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2985470 --doi 10.1016/0378-1119(85)90120-9`
 - [ ] **PMID 5339877 / doi:10.1016/0022-2836(67)90341-5** — Characterization by in vitro complementation of a peptide corresponding to an operator-proximal segment of the beta-galactosidase structural gene of Escherichia coli — unblocks: mechanism — barrier: paywall
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 5339877 --doi 10.1016/0022-2836(67)90341-5`
-- [ ] **PMID 3943125 / doi:10.1016/0092-8674(86)90762-2** — Point mutations define a sequence flanking the AUG initiator codon that modulates translation by eukaryotic ribosomes — unblocks: strength, caveat_upstream_aug — barrier: paywall
-      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3943125 --doi 10.1016/0092-8674(86)90762-2`
 - [ ] **PMID 3502707 / doi:10.1128/JVI.61.5.1639-1646.1987** — Evidence that the packaging signal of Moloney murine leukemia virus extends into the gag region — unblocks: MoMLV_gag_5_region/claim:boundary (which gag span the extended packaging signal needs) — barrier: not-in-pmc
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3502707 --doi 10.1128/JVI.61.5.1639-1646.1987`
 - [ ] **PMID 3806670 / doi:10.1016/0022-2836(86)90257-3** — unblocks: 186_attP/host_integration_locus — barrier: abstract_only
@@ -71,8 +67,6 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6204768 --doi 10.1016/0092-8674(84)90412-4`
 - [ ] **PMID 6294468** — unblocks: RSF_ori/boundaries — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6294468`
-- [ ] **PMID 24012791 / doi:10.1016/j.pep.2013.08.021** — unblocks: Strep_tag/sequence_variant — barrier: abstract_only
-      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 24012791 --doi 10.1016/j.pep.2013.08.021`
 - [ ] **PMID 11036651 / doi:10.1016/s0076-6879(00)26063-1** — unblocks: Trx_tag/host_range — barrier: metadata_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 11036651 --doi 10.1016/s0076-6879(00)26063-1`
 - [ ] **PMID 2658218 / doi:10.1016/0968-0004(89)90133-3** — unblocks: enterokinase_site/specificity — barrier: abstract_only
@@ -123,8 +117,6 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6352053 --doi 10.1016/0092-8674(83)90384-7`
 - [ ] **PMID 24373158 / doi:10.1111/jipb.12152** — unblocks: hammerhead_ribozyme/rgr_self_processing — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 24373158 --doi 10.1111/jipb.12152`
-- [ ] **PMID 9047344 / doi:10.1016/s0378-1119(96)00680-4** — unblocks: CBP_tag/binding_affinity — barrier: abstract_only
-      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 9047344 --doi 10.1016/s0378-1119(96)00680-4`
 - [ ] **PMID 27113782 / doi:10.1016/j.jtbi.2016.04.016** — unblocks: E-tag/scfv_linker_stability — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 27113782 --doi 10.1016/j.jtbi.2016.04.016`
 - [ ] **PMID 19464373 / doi:10.1016/j.pep.2009.05.010** — unblocks: HaloTag/sequence_variant — barrier: abstract_only

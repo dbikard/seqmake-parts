@@ -104,18 +104,19 @@
     {
       "id": "solubility_partner",
       "type": "solubility",
-      "label": "Fused to the N-terminus of poorly expressed proteins, SUMO raised their expression and solubility in E. coli.",
+      "label": "Fused in front of poorly expressed proteins, SUMO raised their expression and solubility in E. coli: MMP13 was insoluble with a His tag alone and mostly soluble behind His-SUMO.",
       "value": {
         "function": "solubility_and_expression_enhancement",
         "tag_position": "N-terminal",
-        "applies_to": "under-expressed proteins"
+        "applies_to": "under-expressed proteins",
+        "example": "MMP13 (residues 20-274 and 104-274)"
       },
       "source": {
         "pmid": "15263846",
         "doi": "10.1023/B:JSFG.0000029237.70316.52",
-        "quote": "Here we demonstrate that attachment of SUMO to the N-terminus of under-expressed proteins dramatically enhances their expression in E. coli. [...] Enhanced expression and solubility of proteins fused to SUMO",
+        "quote": "it was always insoluble whereas the 6xHis-SUMO-fused versions of MMP13 were mostly soluble",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -128,8 +129,8 @@
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "the reason to choose the tag",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
     },
     {
       "id": "cleavage_specificity__v2",
@@ -253,6 +254,38 @@
       "usefulness": "high",
       "usefulness_rationale": "protease, scar and proline limit",
       "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "placement_n_terminal",
+      "type": "placement",
+      "label": "SUMO goes in front of the protein: placed after it, as in GFP-SUMO, it did not enhance expression in E. coli.",
+      "value": {
+        "positions": [
+          "N-terminal"
+        ],
+        "host": "Escherichia coli"
+      },
+      "source": {
+        "pmid": "15263846",
+        "doi": "10.1023/B:JSFG.0000029237.70316.52",
+        "quote": "expression of alternative configurations of the fusion (i.e. GFP-SUMO) was not enhanced in E. coli.",
+        "quote_source": "primary",
+        "section": "discussion"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine",
+        "date": "2026-12-23"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "terminus choice",
+      "last_checked": "2026-12-23",
       "source_read": "full_text"
     }
   ],

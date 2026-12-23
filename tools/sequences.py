@@ -39,8 +39,11 @@ import shutil
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from store_location import store_dir  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-STORE = ROOT / "sourcing" / "sequences"
+STORE = store_dir("sequences")
 INDEX = STORE / "index.json"
 
 # extension -> Biopython SeqIO format (raw handled specially)

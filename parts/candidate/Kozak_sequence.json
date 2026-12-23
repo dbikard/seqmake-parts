@@ -106,26 +106,29 @@
       },
       "usefulness": "high",
       "usefulness_rationale": "ranks the positions to keep",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text",
       "supersedes": null
     },
     {
       "id": "strength",
       "type": "strength",
-      "label": "Mutations within ACCATGG changed the proinsulin yield of a cloned preproinsulin gene over a 20-fold range.",
+      "label": "In monkey COS cells, changing only positions -3 and +4 moved proinsulin yield over a 20-fold range. A at -3 worked better than G, and G better than T.",
       "value": {
         "range_fold": 20,
         "readout": "proinsulin yield from a cloned preproinsulin gene",
-        "direction": "optimal context gives the highest yield"
+        "direction": "optimal context gives the highest yield",
+        "host": "monkey COS cells",
+        "order_at_minus3": "A > G > T",
+        "G_at_plus4_gain": "about 5-fold with T at -3, 4-fold with G, 2-fold with A"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "pmid": "3943125",
         "doi": "10.1016/0092-8674(86)90762-2",
-        "quote": "Mutations within that sequence modulate the yield of proinsulin over a 20-fold range.",
+        "quote": "Single nucleotide changes in those positions modulate the yield of proinsulin over a 20-fold range (Figure 2). [...] shows that A functions better than G, and G better than T, in position -3.",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results"
       },
       "cross_checked": true,
       "analysis_status": "verified",
@@ -138,8 +141,8 @@
       "usefulness": "high",
       "usefulness_rationale": "strength slot: how much the context changes expression (about 20-fold)",
       "supersedes": null,
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
     },
     {
       "id": "mechanism_plus4",
@@ -271,17 +274,18 @@
     {
       "id": "caveat_upstream_aug",
       "type": "caveat",
-      "label": "An upstream out-of-frame ATG acts as a barrier to initiation at the intended start, and its own context sets how strong that barrier is",
+      "label": "An upstream out-of-frame ATG acts as a barrier to the intended start: in a very weak context it cut proinsulin only slightly, in better ones 5- to 10-fold.",
       "value": {
-        "design_consequence": "Keep the 5' leader free of upstream ATGs, especially ones in a good context"
+        "design_consequence": "Keep the 5' leader free of upstream ATGs, especially ones in a good context",
+        "reduction_fold": "5-10 in a favourable context"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "source": {
         "pmid": "3943125",
         "doi": "10.1016/0092-8674(86)90762-2",
-        "quote": "Single base substitutions around an upstream, out-of-frame ATG codon affect the efficiency with which it acts as a barrier to initiating at the downstream start site for preproinsulin.",
+        "quote": "In F9, the upstream ATG codon lies in a very weak context and, as expected, synthesis of proinsulin was only slightly reduced. As the context around the upstream ATG codon improves, it becomes a more effective barrier",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results"
       },
       "cross_checked": true,
       "analysis_status": "verified",
@@ -294,8 +298,8 @@
       "usefulness": "high",
       "usefulness_rationale": "design rule: keep the 5' leader free of upstream ATGs",
       "supersedes": null,
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
     },
     {
       "id": "host_range__v2",
@@ -327,6 +331,36 @@
       "last_checked": "2026-12-22",
       "supersedes": null,
       "source_read": "abstract"
+    },
+    {
+      "id": "mechanism_flanking_c",
+      "type": "sequence_variant",
+      "label": "With A at -3 and G at +4, putting C at -1, -2, -4 and -5 made no measurable difference; Cs at -1 and -2 helped at least 4-fold when both of those positions were T.",
+      "value": {
+        "effect_in_optimal_context": "none measured",
+        "effect_in_weak_context": "at least 4-fold (C at -1 and -2)"
+      },
+      "source": {
+        "pmid": "3943125",
+        "doi": "10.1016/0092-8674(86)90762-2",
+        "quote": "introducing C into positions -1, -2, -4, and -5 was without measurable effect in mutants that had the optimal A in position -3 plus G in position +4",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine",
+        "date": "2026-12-23"
+      },
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "says which bases can change without loss",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
     }
   ]
 }

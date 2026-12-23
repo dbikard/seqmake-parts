@@ -13,7 +13,7 @@ report what is now verifiable. See @sourcing/README.md for the handoff contract 
 ## Procedure
 
 1. **List the drop folder.** `ls -la sourcing/incoming/`. Split into:
-   - **Papers** — `*.pdf`. These go into the local paper store (step 2).
+   - **Papers** — `*.pdf`, and their **supplements** in any format. These go into the local paper store (step 2).
    - **Sequence records** — `*.dna` (SnapGene) / `*.gb` / `*.gbk` / `*.fasta` / `*.fa` /
      `*.txt` / `*.seq`. These are routed by **role** (step 3), not by extension.
 
@@ -34,6 +34,10 @@ report what is now verifiable. See @sourcing/README.md for the handoff contract 
      `sourcing/REQUESTS.md` entry** (store-aware), and — with `--move` — **deletes the now-redundant
      source from `incoming/`** once it's safely stored. For a figure-bearing claim, the verifier can
      later `python tools/papers.py render --pmid <pmid> --pages <n>` to inspect the figure.
+   - **Supplements** (`*.sm.pdf`, `*MOESM*`, `*_si_*`, spreadsheets, zips) go with their paper, whether or
+     not the article is held: `python tools/papers.py add <files> --supplement --pmid <pmid> --note "<what
+     it holds>" --move`. A spreadsheet is a supplement unless it is clearly a sequence for a part.
+     Afterwards `python tools/papers.py verify` must report no fault.
    - **Never guess** a PMID/DOI. If you cannot confidently identify a PDF, leave it, list it,
      and ask the human which paper it is.
 

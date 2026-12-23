@@ -1,36 +1,32 @@
 #!/usr/bin/env python3
-"""Local full-text paper store — the paywall companion to ``sourcing/incoming/``.
+"""Local full-text library — the papers and supplements the catalog's claims rest on.
 
-A human drops a (often paywalled) paper PDF into the store, keyed by its PMID/DOI;
-the cross-check agent (and any verifier) reads the *full text* from here instead of
-being stuck on a public abstract. The store is **gitignored** — copyrighted PDFs and
-their extracted text stay local and are never committed; only the part record and its
-citations go into the repo. This is a personal reference cache (think Zotero storage),
-not a redistribution channel.
+A human fetches a paper or a supplement once; it is kept here, keyed by PMID/DOI, so that any
+later check reads the full text, the figures and the supplementary tables instead of an abstract,
+and nobody has to fetch it again. The library is **gitignored**: copyrighted files stay on this
+machine and only citations go into the repo. All git worktrees share the main checkout's library
+(see ``store_location.py``).
 
-The link to claims is implicit and already in the data: every ``functional_claims[].source``
-and every ``references[]`` carries a ``pmid``/``doi``. This tool keys files by those, so
-``resolve`` answers "do we have the paper this claim cites?" and ``coverage`` reports, across
-the whole catalog, which cited papers we hold vs. still need.
-
-Text is not enough: many claims cite a **figure/table** ("Fig 2", "Fig 3B"), where the
-data actually lives. So the store keeps the original PDF and can **render any page to a PNG**
-(``render``) for a vision-capable agent to *inspect the figure* — not just read its caption.
-``resolve`` hands back both the extracted-text path (cheap prose) and the PDF path (figures).
-
-Layout (all under ``sourcing/papers/``, gitignored):
-    pmid-<pmid>.pdf / .txt      deposited file + cached extracted text
-    doi-<slug>.pdf  / .txt      (when there is no PMID)
-    <stem>.fig/p<NN>.png        on-demand page renders for figure inspection (`render`)
-    index.json                  manifest: key -> {files, title, sha256, pages, added}
-    coverage.json               last `coverage` report (cited papers: have vs. missing)
+One folder per paper, under ``sourcing/papers/``:
+    pmid-<pmid>/  (or doi-<slug>/ when there is no PMID)
+        paper.json                 the card: identifiers, title, and every file with its checksum
+        main.pdf / main.txt        the article and its text (pages separated by form feeds)
+        supplements/<name>         supplementary files, under the publisher's own names
+        supplements/<name>.txt     their text (PDF pages; spreadsheets as tab-separated rows)
+        figures/                   pages rendered on demand
+    coverage.json                  last `coverage` report
+The cards are the only record; there is no separate index to fall out of step.
 
 Commands:
-    add <file> --pmid 12345 [--doi 10.x/y] [--title "..."]   ingest a paper
-    resolve [--pmid 12345] [--doi 10.x/y] [--json] [--pdf]   print local path (agent uses this)
-    render  [--pmid 12345] [--doi 10.x/y] --pages 3-5        render PDF pages to PNGs for figure inspection
-    reindex                                                  rebuild index.json from disk
-    coverage [--candidate]                                   cited-paper have/missing report
+    add <file> --pmid 12345 [--doi 10.x/y] [--title ".."] [--move]     file an article
+    add <file>.. --supplement --pmid 12345 [--note ".."] [--move]      file its supplements
+    resolve [--pmid 12345] [--doi 10.x/y] [--json] [--pdf]             where it is (agents use this)
+    list [--pmid ..]                                                   what is held
+    search <regex> [--pmid ..]                                         find words in everything held
+    render --pmid 12345 --pages 3-5 [--file <supplement>]              pages as PNGs, to see figures
+    verify                                                             every file present and unchanged
+    coverage [--candidate]                                             cited papers: held vs. missing
+    request / requests / prune                                         the fetch list, REQUESTS.md
 """
 from __future__ import annotations
 
@@ -43,14 +39,18 @@ import shutil
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from store_location import store_dir  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-STORE = ROOT / "sourcing" / "papers"
-INDEX = STORE / "index.json"
+STORE = store_dir("papers")
 COVERAGE = STORE / "coverage.json"
 REQUESTS = ROOT / "sourcing" / "REQUESTS.md"
 SENTINEL = "_No active requests._"
 PARTS_DIRS = {"validated": ROOT / "parts" / "validated",
               "candidate": ROOT / "parts" / "candidate"}
+# files that are already text: searched as they are
+TEXT_EXTS = {".txt", ".csv", ".tsv", ".fa", ".fasta", ".gb", ".gbk", ".xml", ".html"}
 
 
 # ---------- key / filename helpers ----------
@@ -80,19 +80,44 @@ def basename_for(pmid: str | None, doi: str | None) -> str:
 # ---------- text extraction ----------
 
 def extract_text(pdf: Path) -> tuple[str | None, int]:
-    """Return (text, n_pages). Tries PyMuPDF then pypdf; (None, 0) if neither works."""
+    """(text, pages), pages separated by form feeds. Tries PyMuPDF then pypdf; (None, 0) if neither works."""
     try:
         import fitz  # PyMuPDF
         with fitz.open(pdf) as doc:
-            return "\n".join(page.get_text() for page in doc), doc.page_count
+            return "\f".join(page.get_text() for page in doc), doc.page_count
     except Exception:
         pass
     try:
         from pypdf import PdfReader
         r = PdfReader(str(pdf))
-        return "\n".join((p.extract_text() or "") for p in r.pages), len(r.pages)
+        return "\f".join((p.extract_text() or "") for p in r.pages), len(r.pages)
     except Exception:
         return None, 0
+
+
+def extract_sheets(xlsx: Path) -> str | None:
+    """Every sheet as tab-separated rows under a '## sheet: <name>' line, sheets separated by form feeds."""
+    try:
+        import openpyxl
+        book = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
+    except Exception:
+        return None
+    out = []
+    for sheet in book.worksheets:
+        rows = ["\t".join("" if v is None else str(v).replace("\n", " ") for v in row).rstrip("\t")
+                for row in sheet.iter_rows(values_only=True)]
+        out.append(f"## sheet: {sheet.title}\n" + "\n".join(r for r in rows if r))
+    book.close()
+    return "\f".join(out)
+
+
+def text_of(path: Path) -> tuple[str | None, int]:
+    ext = path.suffix.lower()
+    if ext == ".pdf":
+        return extract_text(path)
+    if ext in (".xlsx", ".xlsm"):
+        return extract_sheets(path), 0
+    return None, 0
 
 
 def sha256(path: Path) -> str:
@@ -103,110 +128,217 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-# ---------- index ----------
-
-def load_index() -> dict:
-    if INDEX.exists():
-        return json.loads(INDEX.read_text())
-    return {"papers": []}
-
-
-def save_index(idx: dict) -> None:
-    STORE.mkdir(parents=True, exist_ok=True)
-    idx["papers"].sort(key=lambda p: (p.get("pmid") or "", p.get("doi") or ""))
-    INDEX.write_text(json.dumps(idx, indent=2) + "\n")
-
+# ---------- the cards ----------
 
 def _now() -> str:
     return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def cards() -> list[dict]:
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(STORE.glob("*/paper.json"))]
+
+
+def save_card(card: dict) -> None:
+    folder = STORE / card["stem"]
+    folder.mkdir(parents=True, exist_ok=True)
+    tmp = folder / "paper.json.tmp"
+    tmp.write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(folder / "paper.json")
+
+
+def _find(pmid: str | None, doi: str | None) -> dict | None:
+    """The card of a paper, whether we hold the article, its supplements or both."""
+    pmid = str(pmid).strip() if pmid else None
+    doi = norm_doi(doi)
+    for c in cards():
+        if (pmid and c.get("pmid") == pmid) or (doi and c.get("doi") == doi):
+            return c
+    return None
+
+
+def _resolve(pmid: str | None, doi: str | None) -> dict | None:
+    """The card, only when the article itself is held."""
+    c = _find(pmid, doi)
+    return c if c and c.get("main") else None
+
+
+def original_name(path: Path) -> str:
+    """The publisher's name, without the '(1)' a browser adds to a repeated download."""
+    stem = re.sub(r"\s*\(\d+\)$", "", path.stem)
+    return re.sub(r"[^\w.+-]+", "_", stem) + path.suffix.lower()
+
+
+def _deposit(src: Path, dest: Path) -> dict:
+    """Copy a file in, check the copy, write its text beside it; the file's entry on the card."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    digest = sha256(src)
+    shutil.copyfile(src, dest)
+    if sha256(dest) != digest:
+        raise OSError(f"the copy of {src} differs from the original")
+    text, pages = text_of(dest)
+    entry = {"file": str(dest.relative_to(dest.parents[1] if dest.parent.name == "supplements" else dest.parent)),
+             "sha256": digest, "added_utc": _now()}
+    if text and text.strip():
+        txt = dest.with_suffix(".txt") if dest.name == "main.pdf" else dest.with_name(dest.name + ".txt")
+        txt.write_text(text, encoding="utf-8")
+        entry["text"] = str(txt.relative_to(STORE / dest.relative_to(STORE).parts[0]))
+    elif dest.suffix.lower() == ".pdf":
+        print("  note: no text extracted (scanned PDF?); read the PDF directly.", file=sys.stderr)
+    if pages:
+        entry["pages"] = pages
+    return entry
+
+
 # ---------- commands ----------
 
 def cmd_add(args) -> int:
-    src = Path(args.file).expanduser()
-    if not src.exists():
-        print(f"error: file not found: {src}", file=sys.stderr)
-        return 1
     pmid = str(args.pmid).strip() if args.pmid else None
     doi = norm_doi(args.doi)
     if not (pmid or doi):
         print("error: provide --pmid and/or --doi", file=sys.stderr)
         return 1
-    STORE.mkdir(parents=True, exist_ok=True)
-    stem = basename_for(pmid, doi)
-    ext = src.suffix.lower() or ".pdf"
-    dest = STORE / f"{stem}{ext}"
-    shutil.copyfile(src, dest)
+    srcs = [Path(f).expanduser() for f in args.file]
+    for s in srcs:
+        if not s.is_file():
+            print(f"error: file not found: {s}", file=sys.stderr)
+            return 1
+    if not args.supplement and len(srcs) > 1:
+        print("error: one article at a time; use --supplement for supplementary files", file=sys.stderr)
+        return 1
+    if not args.supplement and srcs[0].suffix.lower() != ".pdf":
+        print("error: the article must be a PDF; use --supplement for other files", file=sys.stderr)
+        return 1
 
-    txt_name = None
-    pages = 0
-    if ext == ".pdf":
-        text, pages = extract_text(dest)
-        if text and text.strip():
-            txt = STORE / f"{stem}.txt"
-            txt.write_text(text)
-            txt_name = txt.name
+    card = _find(pmid, doi) or {"stem": basename_for(pmid, doi), "pmid": None, "doi": None,
+                                "title": None, "main": None, "supplements": []}
+    for key, value in (("pmid", pmid), ("doi", doi)):
+        if value and card.get(key) and card[key] != value:
+            print(f"error: {card['stem']} is recorded with {key} {card[key]}, not {value}", file=sys.stderr)
+            return 1
+        card[key] = card.get(key) or value
+    card["title"] = args.title or card.get("title")
+    folder = STORE / card["stem"]
+
+    for src in srcs:
+        digest = sha256(src)
+        if args.supplement:
+            same = next((s for s in card["supplements"] if s["sha256"] == digest), None)
+            if same:
+                print(f"already held: {card['stem']}/{same['file']}")
+            else:
+                name = original_name(src)
+                if (folder / "supplements" / name).exists():
+                    print(f"error: another file named {name} is already held for {card['stem']}; "
+                          "rename this one", file=sys.stderr)
+                    return 1
+                entry = _deposit(src, folder / "supplements" / name)
+                if args.note:
+                    entry["note"] = args.note
+                card["supplements"].append(entry)
+                save_card(card)
+                print(f"added {card['stem']}/{entry['file']}")
+        elif card["main"] and card["main"]["sha256"] == digest:
+            save_card(card)
+            print(f"already held: {card['stem']}/main.pdf")
+        elif card["main"] and not args.replace:
+            print(f"error: a different PDF is already held for {card['stem']}; --replace to change it, "
+                  "or --supplement if this is one", file=sys.stderr)
+            return 1
         else:
-            print("  note: no text extracted (scanned PDF?); the agent can still Read the PDF directly.",
-                  file=sys.stderr)
-
-    idx = load_index()
-    # replace any existing entry with the same stem
-    idx["papers"] = [p for p in idx["papers"] if p.get("stem") != stem]
-    idx["papers"].append({
-        "stem": stem, "pmid": pmid, "doi": doi,
-        "title": args.title, "pdf": dest.name, "txt": txt_name,
-        "pages": pages, "sha256": sha256(dest), "added_utc": _now(),
-    })
-    save_index(idx)
-    pruned = _prune_satisfied_requests()  # depositing a paper clears its request
-    moved = False
-    if getattr(args, "move", False):
-        # The copy is checksummed + indexed above, so the source is now redundant.
-        try:
-            if src.resolve() != dest.resolve():
-                src.unlink()
-                moved = True
-        except OSError:
-            pass
-    print(f"added {dest.name}" + (f" (+{txt_name}, {pages} pp)" if txt_name else "")
-          + (f" — cleared {pruned} request(s)" if pruned else "")
-          + (" — removed source from incoming/" if moved else ""))
+            card["main"] = _deposit(src, folder / "main.pdf")
+            save_card(card)
+            print(f"added {card['stem']}/main.pdf ({card['main'].get('pages', 0)} pp)")
+        if args.move and folder.resolve() not in src.resolve().parents:
+            src.unlink()  # its bytes were just checked in the library
+    pruned = _prune_satisfied_requests()
+    if pruned:
+        print(f"cleared {pruned} request(s)")
     return 0
 
 
-def _resolve(pmid: str | None, doi: str | None) -> dict | None:
-    pmid = str(pmid).strip() if pmid else None
-    doi = norm_doi(doi)
-    for p in load_index().get("papers", []):
-        if pmid and p.get("pmid") == pmid:
-            return p
-        if doi and p.get("doi") == doi:
-            return p
-    return None
+def _supplements(card: dict) -> list[dict]:
+    folder = STORE / card["stem"]
+    return [{"file": str(folder / s["file"]), "txt": str(folder / s["text"]) if s.get("text") else None,
+             "note": s.get("note")} for s in card.get("supplements", [])]
 
 
 def cmd_resolve(args) -> int:
-    p = _resolve(args.pmid, args.doi)
-    if not p:
+    card = _find(args.pmid, args.doi)
+    main_held = bool(card and card.get("main"))
+    if not card or not (main_held or args.json):
         if args.json:
             print(json.dumps({"found": False}))
         return 1
-    pdf_path = STORE / p["pdf"]
-    txt_path = STORE / p["txt"] if p.get("txt") else None
-    if args.pdf:                      # caller wants the PDF (to inspect figures)
-        print(pdf_path)
-        return 0
+    folder = STORE / card["stem"]
+    pdf = folder / card["main"]["file"] if main_held else None
+    txt = folder / card["main"]["text"] if main_held and card["main"].get("text") else None
+    if args.pdf:
+        print(pdf or "")
+        return 0 if pdf else 1
     if args.json:
-        print(json.dumps({"found": True,
-                          "txt": str(txt_path) if txt_path else None,
-                          "pdf": str(pdf_path), "pages": p.get("pages"),
-                          "title": p.get("title"),
-                          "hint": "read txt for prose; render/Read the pdf at the cited page to inspect figures"}))
-    else:                            # default: cheapest readable form
-        print(txt_path or pdf_path)
-    return 0
+        print(json.dumps({"found": main_held, "txt": str(txt) if txt else None, "pdf": str(pdf) if pdf else None,
+                          "pages": card["main"].get("pages") if main_held else None,
+                          "title": card.get("title"), "supplements": _supplements(card),
+                          "hint": "read txt for prose; render/Read the pdf at the cited page to inspect figures; "
+                                  "supplements hold methods, sequences and data tables"}))
+    else:
+        print(txt or pdf)
+    return 0 if main_held else 1
+
+
+def cmd_list(args) -> int:
+    held = [c for c in cards() if not (args.pmid or args.doi) or c is not None and
+            ((args.pmid and c.get("pmid") == args.pmid) or (args.doi and c.get("doi") == norm_doi(args.doi)))]
+    for c in held:
+        print(f"{c['stem']}  {c.get('title') or '(no title)'}" + ("" if c.get("main") else "  [article missing]"))
+        for s in c.get("supplements", []):
+            print(f"    {s['file']}" + (f"  - {s['note']}" if s.get("note") else ""))
+    print(f"{len(held)} paper(s), {sum(len(c.get('supplements', [])) for c in held)} supplement(s) in {STORE}")
+    return 0 if held else 1
+
+
+def cmd_search(args) -> int:
+    """Lines matching a pattern in every article and supplement, with page (or sheet) numbers."""
+    rx, hits = re.compile(args.pattern, re.I), 0
+    for c in cards():
+        if args.pmid and c.get("pmid") != args.pmid:
+            continue
+        for e in ([c["main"]] if c.get("main") else []) + c.get("supplements", []):
+            source = e.get("text") or (e["file"] if Path(e["file"]).suffix.lower() in TEXT_EXTS else None)
+            if not source:
+                continue
+            text = (STORE / c["stem"] / source).read_text(encoding="utf-8", errors="replace")
+            for n, page in enumerate(text.split("\f"), 1):
+                for line in page.splitlines():
+                    m = rx.search(line)
+                    if m:
+                        hits += 1
+                        a = max(0, m.start() - 100)
+                        print(f"{c['stem']}/{e['file']} p{n}: {line[a:m.end() + 100].strip()}")
+    return 0 if hits else 1
+
+
+def cmd_verify(args) -> int:
+    """Every file on a card is present and unchanged, and no file lacks a card."""
+    faults, n = [], 0
+    for c in cards():
+        folder = STORE / c["stem"]
+        known = {"paper.json"}
+        for e in ([c["main"]] if c.get("main") else []) + c.get("supplements", []):
+            n += 1
+            known |= {e["file"], e.get("text")}
+            path = folder / e["file"]
+            if not path.exists():
+                faults.append(f"missing: {path}")
+            elif sha256(path) != e["sha256"]:
+                faults.append(f"changed: {path}")
+        faults += [f"not on the card: {p}" for p in folder.rglob("*") if p.is_file()
+                   and str(p.relative_to(folder)) not in known and p.relative_to(folder).parts[0] != "figures"]
+    if STORE.exists():
+        faults += [f"not filed: {p}" for p in STORE.iterdir()
+                   if p.name != COVERAGE.name and not (p / "paper.json").exists()]
+    print("\n".join(faults + [f"{n} file(s) checked, {len(faults)} fault(s)"]))
+    return 1 if faults else 0
 
 
 def _parse_pages(spec: str) -> list[int]:
@@ -224,60 +356,38 @@ def _parse_pages(spec: str) -> list[int]:
 
 def cmd_render(args) -> int:
     """Render PDF pages to PNGs so an agent can visually inspect figures/tables."""
-    p = _resolve(args.pmid, args.doi)
-    if not p:
-        print("error: paper not in store (add it first)", file=sys.stderr)
+    card = _find(args.pmid, args.doi)
+    if not card:
+        print("error: paper not in the library (add it first)", file=sys.stderr)
         return 1
-    pdf = STORE / p["pdf"]
+    folder = STORE / card["stem"]
+    if args.file:
+        entry = next((s for s in card.get("supplements", []) if Path(s["file"]).name == Path(args.file).name), None)
+    else:
+        entry = card.get("main")
+    if not entry or not entry["file"].endswith(".pdf"):
+        print("error: no such PDF held for this paper", file=sys.stderr)
+        return 1
+    pdf = folder / entry["file"]
     try:
         import fitz
     except Exception:
         print("error: PyMuPDF (fitz) not installed — cannot render. The agent can still Read the PDF directly:\n"
               f"  {pdf}", file=sys.stderr)
         return 1
-    outdir = STORE / f"{p['stem']}.fig"
-    outdir.mkdir(parents=True, exist_ok=True)
+    outdir = folder / "figures"
+    outdir.mkdir(exist_ok=True)
+    written = 0
     with fitz.open(pdf) as doc:
-        n = doc.page_count
-        pages = _parse_pages(args.pages) if args.pages else list(range(1, n + 1))
-        written = []
-        for pg in pages:
-            if pg < 1 or pg > n:
-                continue
-            pix = doc[pg - 1].get_pixmap(dpi=args.dpi)
-            out = outdir / f"p{pg:03d}.png"
-            pix.save(out)
-            written.append(out)
-    for w in written:
-        print(w)
+        for pg in _parse_pages(args.pages) if args.pages else range(1, doc.page_count + 1):
+            if 1 <= pg <= doc.page_count:
+                out = outdir / f"{pdf.stem}-p{pg:03d}.png"
+                doc[pg - 1].get_pixmap(dpi=args.dpi).save(out)
+                print(out)
+                written += 1
     if not written:
         print("no pages rendered (check --pages range)", file=sys.stderr)
         return 1
-    return 0
-
-
-def cmd_reindex(args) -> int:
-    if not STORE.exists():
-        print("error: no store yet", file=sys.stderr)
-        return 1
-    idx = {"papers": []}
-    for pdf in sorted(STORE.glob("*.pdf")):
-        stem = pdf.stem
-        m_pmid = re.match(r"pmid-(.+)$", stem)
-        m_doi = re.match(r"doi-(.+)$", stem)
-        txt = STORE / f"{stem}.txt"
-        idx["papers"].append({
-            "stem": stem,
-            "pmid": m_pmid.group(1) if m_pmid else None,
-            "doi": None,  # cannot losslessly recover DOI from slug; re-add to restore it
-            "title": None,
-            "pdf": pdf.name, "txt": txt.name if txt.exists() else None,
-            "pages": extract_text(pdf)[1] if not txt.exists() else 0,
-            "sha256": sha256(pdf), "added_utc": _now(),
-        })
-        _ = m_doi
-    save_index(idx)
-    print(f"reindexed {len(idx['papers'])} paper(s)")
     return 0
 
 
@@ -370,14 +480,23 @@ def _parse_request_entries(tail: list[str]) -> list[dict]:
             if cur:
                 entries.append(cur)
             mp = re.search(r"PMID\s+(\d+)", l)
-            md = re.search(r"doi:([^\s)*]+)", l)
+            md = re.search(r"doi:([^\s*]+)", l)
+            ms = re.search(r"supplement: ([^*]+?)\*\*", l)
             cur = {"pmid": mp.group(1) if mp else None,
-                   "doi": norm_doi(md.group(1)) if md else None, "lines": [l]}
+                   "doi": norm_doi(md.group(1)) if md else None,
+                   "supplement": ms.group(1) if ms else None, "lines": [l]}
         elif cur is not None and s and s != SENTINEL:
             cur["lines"].append(l)
     if cur:
         entries.append(cur)
     return entries
+
+
+def _satisfied(e: dict) -> bool:
+    """A paper request is met by the article; a supplement request, by a supplement of that paper."""
+    if e.get("supplement"):
+        return bool((_find(e["pmid"], e["doi"]) or {}).get("supplements"))
+    return bool(_resolve(e["pmid"], e["doi"]))
 
 
 def cmd_request(args) -> int:
@@ -391,13 +510,16 @@ def cmd_request(args) -> int:
     if not (pmid or doi):
         print("error: provide --pmid and/or --doi", file=sys.stderr)
         return 1
-    if _resolve(pmid, doi):
-        print("already in store — not requesting")
+    if _satisfied({"pmid": pmid, "doi": doi, "supplement": args.supplement}):
+        held = _find(pmid, doi)
+        print("already in store — not requesting: "
+              + ", ".join(s["file"] for s in held["supplements"]) if args.supplement else "already in store — not requesting")
         return 0
     text = REQUESTS.read_text(encoding="utf-8") if REQUESTS.exists() else f"# Source documents needed\n\n---\n\n{SENTINEL}\n"
     head, tail = _split_requests(text)
-    kept = [e for e in _parse_request_entries(tail) if not _resolve(e["pmid"], e["doi"])]
-    dup = any((pmid and e["pmid"] == pmid) or (doi and e["doi"] == doi) for e in kept)
+    kept = [e for e in _parse_request_entries(tail) if not _satisfied(e)]
+    dup = any(((pmid and e["pmid"] == pmid) or (doi and e["doi"] == doi))
+              and bool(e["supplement"]) == bool(args.supplement) for e in kept)
 
     body_lines: list[str] = []
     for e in kept:
@@ -405,9 +527,10 @@ def cmd_request(args) -> int:
     added = False
     if not dup:
         ident = " / ".join([x for x in (f"PMID {pmid}" if pmid else None,
-                                        f"doi:{doi}" if doi else None) if x])
+                                        f"doi:{doi}" if doi else None,
+                                        f"supplement: {args.supplement}" if args.supplement else None) if x])
         title = f" — {args.title}" if args.title else ""
-        deposit = "`python tools/papers.py add <pdf>" + (f" --pmid {pmid}" if pmid else "") \
+        deposit = "`python tools/papers.py add " + ("<files> --supplement" if args.supplement else "<pdf>") + (f" --pmid {pmid}" if pmid else "") \
                   + (f" --doi {doi}" if doi else "") + "`"
         body_lines += [
             f"- [ ] **{ident}**{title} — unblocks: {args.unblocks or 'a functional_claim'} "
@@ -428,7 +551,7 @@ def _prune_satisfied_requests() -> int:
         return 0
     head, tail = _split_requests(REQUESTS.read_text(encoding="utf-8"))
     entries = _parse_request_entries(tail)
-    kept = [e for e in entries if not _resolve(e["pmid"], e["doi"])]
+    kept = [e for e in entries if not _satisfied(e)]
     pruned = len(entries) - len(kept)
     if pruned:
         body_lines: list[str] = []
@@ -460,20 +583,22 @@ def cmd_requests(args) -> int:
     items: list[dict] = []
     seen = set()
 
-    def add(pmid, doi, unblocks):
+    def add(pmid, doi, unblocks, supplement=None):
         pmid = str(pmid).strip() if pmid else None
         doi = norm_doi(doi)
         key = f"pmid:{pmid}" if pmid else (f"doi:{doi}" if doi else None)
-        if not key or key in seen or _resolve(pmid, doi):
+        if key and supplement:
+            key += " supplement"
+        if not key or key in seen or _satisfied({"pmid": pmid, "doi": doi, "supplement": supplement}):
             return
         seen.add(key)
         items.append({"pmid": pmid, "doi": doi, "unblocks": unblocks,
-                      "url": _request_url(pmid, doi)})
+                      "supplement": supplement, "url": _request_url(pmid, doi)})
 
     if REQUESTS.exists():
         _, tail = _split_requests(REQUESTS.read_text(encoding="utf-8"))
         for e in _parse_request_entries(tail):
-            add(e["pmid"], e["doi"], "REQUESTS.md")
+            add(e["pmid"], e["doi"], "REQUESTS.md", e["supplement"])
 
     if args.all:  # every paper a functional_claim cites that we don't yet hold
         for pf in _iter_part_files(args.candidate):
@@ -494,7 +619,8 @@ def cmd_requests(args) -> int:
     print(f"{len(items)} requested paper(s) not in the store:")
     for it in items:
         ident = " ".join(x for x in (f"PMID {it['pmid']}" if it["pmid"] else "",
-                                     f"doi:{it['doi']}" if it["doi"] else "") if x)
+                                     f"doi:{it['doi']}" if it["doi"] else "",
+                                     f"supplement: {it['supplement']}" if it["supplement"] else "") if x)
         print(f"  - {ident}  ({it['unblocks']})  ->  {it['url']}")
     return 0
 
@@ -503,8 +629,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Local full-text paper store for cross-check / verification.")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    a = sub.add_parser("add", help="ingest a paper PDF, keyed by PMID/DOI")
-    a.add_argument("file")
+    a = sub.add_parser("add", help="file an article PDF, or its supplements, under a PMID/DOI")
+    a.add_argument("file", nargs="+")
+    a.add_argument("--supplement", action="store_true", help="these are supplementary files (any format)")
+    a.add_argument("--note", help="what the supplement holds, e.g. 'Table S2: repressor sequences'")
+    a.add_argument("--replace", action="store_true", help="replace the article PDF already held")
     a.add_argument("--pmid")
     a.add_argument("--doi")
     a.add_argument("--title")
@@ -522,12 +651,23 @@ def main() -> int:
     rn = sub.add_parser("render", help="render PDF pages to PNGs for figure/table inspection")
     rn.add_argument("--pmid")
     rn.add_argument("--doi")
+    rn.add_argument("--file", help="a supplement's file name (default: the article)")
     rn.add_argument("--pages", help="e.g. '4' or '3-5' or '2,4,7-9' (default: all pages)")
     rn.add_argument("--dpi", type=int, default=150)
     rn.set_defaults(func=cmd_render)
 
-    ri = sub.add_parser("reindex", help="rebuild index.json from files on disk")
-    ri.set_defaults(func=cmd_reindex)
+    li = sub.add_parser("list", help="papers and supplements held")
+    li.add_argument("--pmid")
+    li.add_argument("--doi")
+    li.set_defaults(func=cmd_list)
+
+    se = sub.add_parser("search", help="find a pattern in every article and supplement held")
+    se.add_argument("pattern")
+    se.add_argument("--pmid")
+    se.set_defaults(func=cmd_search)
+
+    ve = sub.add_parser("verify", help="check that every file is present, unchanged and on its paper's card")
+    ve.set_defaults(func=cmd_verify)
 
     c = sub.add_parser("coverage", help="report cited papers we have vs. still need")
     c.add_argument("--candidate", action="store_true", help="also scan parts/candidate/")
@@ -538,6 +678,7 @@ def main() -> int:
     q.add_argument("--pmid")
     q.add_argument("--doi")
     q.add_argument("--title")
+    q.add_argument("--supplement", help="the supplement needed, e.g. 'Table S2'")
     q.add_argument("--unblocks", help="what this paper would unblock, e.g. 'MBP/claim:ligand'")
     q.add_argument("--barrier", help="paywall | not-in-pmc | login | 403 | other")
     q.set_defaults(func=cmd_request)

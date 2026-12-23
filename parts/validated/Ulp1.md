@@ -8,8 +8,8 @@ In *Saccharomyces cerevisiae*, Ulp1 processes the SUMO precursor to its mature f
 ## Properties
 - **Mechanism:** a cysteine protease with the catalytic triad Cys580, His514 and Asp531 ([PMID 36293045](https://pubmed.ncbi.nlm.nih.gov/36293045/)), which are residues 178, 112 and 129 of this part.
 - **Recognition:** Ulp1 recognises the folded SUMO domain ([PMID 31586598](https://pubmed.ncbi.nlm.nih.gov/31586598/)). It cuts after the Gly-Gly at the end of SUMO ([PMID 36293045](https://pubmed.ncbi.nlm.nih.gov/36293045/)).
-- **Next residue:** any amino acid except proline can follow the cut ([PMID 15263846](https://pubmed.ncbi.nlm.nih.gov/15263846/)).
-- **Conditions:** active over a broad range of buffers and temperatures ([PMID 15263846](https://pubmed.ncbi.nlm.nih.gov/15263846/)).
+- **Next residue:** any amino acid except proline can follow the cut. Asp, Glu, Ile, Leu or Val there slows it up to five times ([PMID 15263846](https://pubmed.ncbi.nlm.nih.gov/15263846/)).
+- **Conditions:** cuts between pH 6 and 10, best at pH 8-9, and from 4 to 37 °C. Salt slows it: 60 % of the substrate was cleaved in 0.5 M NaCl and 30 % in 1 M. It tolerates 2 M urea and 0.3 M imidazole, but not 3 M urea or 1 M guanidine ([PMID 15263846](https://pubmed.ncbi.nlm.nih.gov/15263846/)).
 - **Smaller forms work:** residues 416-621 form an active enzyme ([PMID 31586598](https://pubmed.ncbi.nlm.nih.gov/31586598/)).
 
 ## Use

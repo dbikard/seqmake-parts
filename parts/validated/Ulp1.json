@@ -171,86 +171,105 @@
     {
       "id": "tag_removal__v2",
       "type": "tag_removal",
-      "label": "Ulp1 (SUMO protease 1) removes an N-terminal SUMO tag: it cleaves a variety of SUMO fusions robustly and specifically",
+      "label": "Ulp1 (SUMO protease 1) removes an N-terminal SUMO tag. It cut fusions of diverse sizes and structures, with no unexpected products.",
       "value": {
         "removes_tag": "SUMO"
       },
       "source": {
         "pmid": "15263846",
         "doi": "10.1023/B:JSFG.0000029237.70316.52",
-        "quote": "SUMO protease 1 was able to cleave a variety of SUMO fusions robustly and with impeccable specificity.",
+        "quote": "no unexpected hydrolysis products were generated with either fusion",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "analysis_status": "verified",
       "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "names the tag it removes",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
     },
     {
       "id": "recognition_specificity__v2",
       "type": "recognition_specificity",
-      "label": "Ulp1 efficiently cleaved SUMO-GFP fusions with any amino acid except proline at the +1 position of the cleavage site",
+      "label": "Ulp1 cut SUMO-GFP completely whatever amino acid came first in GFP, except proline. Asp, Glu, Ile, Leu or Val there slowed it up to five times.",
       "value": {
-        "p1prime_constraint": "any residue tolerated except proline"
+        "p1prime_constraint": "any residue tolerated except proline",
+        "slower_with": [
+          "D",
+          "E",
+          "I",
+          "L",
+          "V"
+        ],
+        "slower_up_to_fold": 5
       },
       "source": {
         "pmid": "15263846",
         "doi": "10.1023/B:JSFG.0000029237.70316.52",
-        "quote": "Purified recombinant SUMO-GFPs were efficiently cleaved when any amino acid, except proline, was in the+1 position of the cleavage site.",
+        "quote": "Complete cleavage was observed in all cases except where proline was at the junction. [...] not all junctions are processed with equal velocity",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "analysis_status": "verified",
       "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
-      "usefulness_rationale": "warns that a passenger starting with proline is not released",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "usefulness_rationale": "warns that a protein starting with proline is not released, and which starts need more enzyme or time",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
     },
     {
       "id": "application__v2",
-      "type": "application",
-      "label": "In tests on SUMO fusions, Ulp1 was active over a broad range of buffer and temperature conditions",
+      "type": "conditions",
+      "label": "Ulp1 cuts between pH 6 and 10, best at pH 8-9, and from 4 to 37 °C. It cleaved 60 % of the substrate in 0.5 M NaCl, 30 % in 1 M NaCl and 5 % in 3 M urea; 0.3 M imidazole did not slow it.",
       "value": {
-        "conditions": "broad range of buffer and temperature conditions"
+        "pH_range": "6-10",
+        "pH_optimum": "8-9",
+        "temperature_C": "4-37",
+        "cleavage_percent": {
+          "NaCl 0.5 M": 60,
+          "NaCl 1 M": 30,
+          "urea 2 M": 95,
+          "urea 3 M": 5,
+          "guanidine-HCl 0.5 M": 60,
+          "guanidine-HCl 1 M": 0,
+          "imidazole 0.3 M": 100
+        }
       },
       "source": {
         "pmid": "15263846",
         "doi": "10.1023/B:JSFG.0000029237.70316.52",
-        "quote": "The enzyme was active over a broad range of buffer and temperature conditions.",
+        "quote": "ULP cleaves effectively in buffers ranging from pH 6.0 to 10.0. Optimal cleavage was observed between pH 8.0 and pH 9.0.",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results; Figure 4, Table 2"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "analysis_status": "verified",
       "cross_checked": true,
       "supersedes": null,
-      "usefulness": "medium",
-      "usefulness_rationale": "tells the user conditions are not critical",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "usefulness": "high",
+      "usefulness_rationale": "tells the user which buffers to avoid",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
     },
     {
       "id": "caveat__v2",
