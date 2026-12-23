@@ -146,7 +146,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
                         "A complete copy is also on this plasmid.")
             else:
-                text += beyond_piece(f, a, b, rec, seqs.get(slug))
+                text += beyond_piece(f, a, b, rec, seqs.get(slug), cards)
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
             if any("fpbase" in r[2] for r in c.get("relatives", [])) and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
@@ -349,36 +349,6 @@ _RESISTS = re.compile(r"\b(?:Cm|Cam|Chl|Km|Kan|Amp|Ap|Cb|Erm?|Sm|Str|Spc|Spec|Sp
                       r"\b(?:cat[A-Z]?|aad[A-Z]\d*|aph[A-Z]?|aac[A-Z]?|erm[A-Z]?|dfr[A-Z]\d*|bla[A-Z]*|sul\d)\b")
 
 
-def silent_markers(rec, own: list, cards: dict) -> list[dict]:
-    """A second resistance gene of bacteria behind a terminator, with no promoter known in between: it may be
-    read only once it is in the genome (the vectors that select for integration)."""
-    n, out = len(rec.seq), []
-    genes = [f for f in top_parts(rec) if (c := cards.get(slug_of(f), {})).get("marker") and c.get("coding") and "bacteria" in _cells(c)
-             and not is_piece_of_part(f, cards) and not f.qualifiers.get("unread")]
-    drawn = [f for f in [*top_parts(rec), *own] if f.location is not None and f.location.strand in (1, -1)]
-    said = lambda f, words: cards.get(slug_of(f), {}).get("feature_type") in words or f.type in words or any(w in " ".join(map(str, f.qualifiers.get("regulatory_class", []))) for w in words)
-    if len({slug_of(f) for f in genes}) < 2:
-        return []
-    for f in genes:
-        st, (s, e) = f.location.strand, bounds(f, n)
-        far = lambda g: ((s - 1 - bounds(g, n)[1]) if st == 1 else (bounds(g, n)[0] - 1 - e)) % n
-        before = [(far(g), g) for g in drawn if g is not f and _overlap(f, g) == 0 and far(g) <= 600]
-        ends = [(d, g) for d, g in before if g.location.strand == st and said(g, ("terminator",)) and not re.search("poly.?A|polyadenyl", slug_of(g) + own_label(g) + str(cards.get(slug_of(g), {}).get("name")), re.I)]
-        if not ends:
-            continue
-        d, stop = min(ends, key=lambda x: x[0])
-        if any(x < d and (said(g, ("promoter",)) or g.type in ("CDS", "gene") or cards.get(slug_of(g), {}).get("coding")) for x, g in before) \
-                or any(said(g, ("promoter",)) and _overlap(f, g) for g in drawn) or d < 150:
-            continue
-        a, b = bounds(stop, n)
-        name = _names(cards[slug_of(f)], slug_of(f))
-        out.append({"kind": "marker", "tone": "check", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 80,
-                    "title": f"No promoter found in front of {name}",
-                    "text": f"Between the terminator at {a:,}\u2013{b:,} and this gene, {d:,} bp, neither the catalog nor your file shows a promoter. "
-                            "If there is none, the gene gives resistance only behind a promoter outside the plasmid, as in vectors that select for integration."})
-    return out
-
-
 def named_markers(rec, own: list, cards: dict) -> list:
     """The resistance genes the file names, where the catalog has nothing of that kind."""
     n, out = len(rec.seq), []
@@ -394,9 +364,14 @@ def named_markers(rec, own: list, cards: dict) -> list:
     return out
 
 
-def other_markers(rec, own: list, cards: dict) -> list[dict]:
+def other_markers(rec, own: list, cards: dict, seqs: dict | None = None) -> list[dict]:
     out = []
+    known = [v[1] for o, v in (seqs or {}).items() if cards.get(o, {}).get("marker") and v and v[1]]
     for f in named_markers(rec, own, cards)[:2]:
+        # an inner stretch of a marker the catalog does have is no other gene
+        read = _translate(rec, str(f.extract(rec.seq))).rstrip("*")[1:-1]
+        if any(read in q for q in known):
+            continue
         s, e = bounds(f, len(rec.seq))
         out.append({"kind": "marker", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 63,
                     "title": "Your file names a resistance gene the catalog does not have",
@@ -457,12 +432,12 @@ def _all_changes(f, rec, part, most: int = 12) -> list[str]:
 def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
     """Which ends of a part are not in this copy, eight bases or more, though the rest may have changes."""
     out, few = [], []
-    if len(q) - len(here) < 8 or len(here) < 40:
+    if len(q) - len(here) < 5 or len(here) < 40:
         return out
     room = min(len(q) - 24, len(q) * 2 // 5)
     for which, a, b in (("first", here[:24], q), ("last", here[::-1][:24], q[::-1])):
         off, at = min((sum(x != y for x, y in zip(a, b[k:k + 24])), k) for k in range(room + 1))
-        if off <= 3 and at >= 8:
+        if off <= 3 and at >= 5:
             out.append((which, at))
         elif off == 0 and at:
             few = [(which, at)]
@@ -474,7 +449,7 @@ def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
     return out if sum(k for _, k in out) <= len(q) - len(here) + 40 else []      # what the copy has more of elsewhere
 
 
-def beyond_piece(f, a: int, b: int, rec, part) -> str:
+def beyond_piece(f, a: int, b: int, rec, part, cards: dict) -> str:
     """What the match of a piece leaves out: the same protein written with other codons, the rest of the
     protein read in the other order, or the same bases behind a small insertion."""
     n, st, size = len(rec.seq), f.location.strand, _size(f)
@@ -505,6 +480,13 @@ def beyond_piece(f, a: int, b: int, rec, part) -> str:
             if len(rest) >= 25 and len(_covered_by(rest, side)) >= 0.9 * len(rest):
                 return (f" The rest of the protein, residues {1 if first else r + 1:,}\u2013{p if first else len(q):,}, is read in the same frame {'behind' if first else 'before'} it: "
                         "all of the protein is here, with its two parts in the other order (circularly permuted).")
+        # behind a few residues more, the rest of it in the same frame
+        for i in range(1, 13):
+            run = 0
+            while r + run < len(q) and i + run < len(down) and q[r + run] == down[i + run]:
+                run += 1
+            if run >= 12:
+                return f" Behind {i} residue{'s' * (i > 1)} that the part does not have, it goes on to residue {r + run:,} of {len(q):,}."
         # behind a base lost or added the gene goes on in another frame
         ahead = {i for shift in range(3) for i in _covered_by(q[r:], _translate(rec, right[shift:shift + 3 * (len(q) - r) + 12]), 12)}
         if ahead and min(ahead) <= 6:
@@ -527,6 +509,14 @@ def beyond_piece(f, a: int, b: int, rec, part) -> str:
             run = 60
             while run < len(want) and i + 59 - run >= 0 and side[i + 59 - run] == want[-run - 1]:
                 run += 1
+            # not where it belongs to another whole part (the beginning of CAG in a CMV promoter)
+            spot = (i + 60 - run, i + 60)
+            if back:
+                lo, hi = (s - 1 - spot[1], s - 1 - spot[0]) if st == 1 else (e + spot[0], e + spot[1])
+            else:
+                lo, hi = (e + spot[0], e + spot[1]) if st == 1 else (s - 1 - spot[1], s - 1 - spot[0])
+            if any(not is_piece_of_part(g, cards) and _size(g) > run and bounds(g, n)[0] - 1 <= lo % n + 3 and lo % n + run <= bounds(g, n)[1] + 3 for g in top_parts(rec) if g is not f):
+                continue
             if run < len(want) - 20:
                 x, y = (1, run) if back else (len(dna) - run + 1, len(dna))
                 return f" The {'beginning' if back else 'end'} of the part, positions {x:,}\u2013{y:,}, is here too: a stretch between them is missing."
@@ -603,6 +593,9 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         # a residue read as X comes from an undetermined base: it is not known to differ
         tokens = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+|[A-Z]\d+X|[acgt]\d+[^acgt]", t)]
         both = (seqs or {}).get(slug) or ("", "")
+        # the very first or last base alone belongs to the neighbour
+        if len(tokens) == 1 and dna and not c.get("coding") and re.fullmatch(r"[acgt]\d+[acgt]", tokens[0]) and int(tokens[0][1:-1]) in (1, len(both[0].partition("|")[0])) and len(both[0].partition("|")[0]) > 60:
+            continue
         short = [] if c.get("coding") else missing_ends(str(f.extract(rec.seq)).upper(), both[0].partition("|")[0].upper())
         s, e = bounds(f, n)
         beside = False
@@ -735,6 +728,13 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             text += f" {'The change is in' if k == 1 else 'At least one of them is in'} its {_join([h for h in hit if "crossover" in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
         if slug == "loxP" and any("spacer" in x for x in hit):
             text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
+        if c.get("coding") and both[1] and _size(f) - 3 * len(both[1].rstrip("*")) in (0, 3):
+            # other residues at the very end belong to what follows, but the protein's own are gone
+            want = both[1].rstrip("*")
+            read = _translate(rec, str(f.extract(rec.seq)))[:len(want)]
+            j = next((x for x in range(6) if read[-1 - x:-1 - x + 1 or None] == want[-1 - x:-1 - x + 1 or None]), 6)
+            if 2 <= j < 6 and not any(int(re.sub(r"\D", "", t) or 0) > len(want) - j for t in residues):
+                text += f" Its last {j} residues, {want[-j:]} in the catalog's part, are {read[-j:]} here."
         crossover = slug.startswith("phiC31_att") and any("crossover" in x for x in hit)
         if crossover:
             text += (" The two bases where the strands are exchanged decide which sites join, and in which direction (PMID 15009897). "
@@ -935,6 +935,7 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
     out = []
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
+        promoters = [x for x in top_parts(rec) if cards.get(slug_of(x), {}).get("feature_type") == "promoter" and x.location.strand == f.location.strand]
         if c.get("feature_type") != "protein_domain" or _size(f) > 135 or is_piece_of_part(f, cards):
             continue
         st = f.location.strand
@@ -975,7 +976,9 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
                 continue
             k, first_met = i - 3, 0
             while k >= max(0, i - 9000) and ring2[k:k + 3] not in stops:
-                first_met = k if ring2[k:k + 3] == "ATG" else first_met
+                # an ATG inside a promoter is not where the protein starts
+                if ring2[k:k + 3] == "ATG" and not any((k % n - first(x)) % n < _size(x) for x in promoters):
+                    first_met = k
                 k -= 3
             if first_met and any(slug_of(x) == slug_of(f) and x is not f and x.location is not None and x.location.strand == st
                                  and 0 <= (first(x) - first_met) % n < i - first_met for x in rec.features):

@@ -504,6 +504,49 @@ def part_of_another(rec, cards: dict, seqs: dict) -> None:
             rename(rec, f, f"{name} ({3 * at + 1}-{3 * (at + len(got))})")
 
 
+def clean_ends(rec, cards: dict, seqs: dict) -> None:
+    """A piece ends where it last matches: a changed base or residue at its very end belongs to what follows."""
+    n = len(rec.seq)
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        plain = re.sub(r"_\d+$", "", raw)
+        c, span, (s, e) = cards.get(slug, {}), piece_range(raw), bounds(f, n)
+        m = re.fullmatch(r"(.*\(\d+-\d+\)) \(([acgt]\d+[acgt](?:, [acgt]\d+[acgt])*)\)", plain)
+        if not span or f.location.strand not in (1, -1) or s > e or _size(f) != span[1] - span[0] + 1 or _size(f) < 30 or c.get("mcs"):
+            continue
+        a, b = span
+        prot = (seqs.get(slug) or ("", ""))[1].rstrip("*")
+        if c.get("coding") and prot:
+            step, last = 3, 3
+            if (a - 1) % 3 or b % 3:
+                continue
+            got, want = str(f.extract(rec.seq).translate()), prot[(a - 1) // 3:b // 3]
+        elif m:
+            step, last = 1, 3
+            got, want = str(f.extract(rec.seq)).upper(), (seqs.get(slug) or ("", ""))[0].partition("|")[0].upper()[a - 1:b]
+        else:
+            continue
+        if len(got) != len(want):
+            continue
+        size = len(got)
+        x, y = 0, size
+        while y - x > 20 // step and any(got[i] != want[i] for i in range(x, x + last)):
+            x = max(i + 1 for i in range(x, x + last) if got[i] != want[i])
+        while y - x > 20 // step and any(got[i] != want[i] for i in range(y - last, y)):
+            y = min(i for i in range(y - last, y) if got[i] != want[i])
+        if a == 1:
+            x = 0
+        if (x, y) == (0, size) or y - x < 20 // step:
+            continue
+        head, tail = step * x, step * (size - y)
+        _set_span(f, *((s - 1 + head, e - tail) if f.location.strand == 1 else (s - 1 + tail, e - head)), n)
+        a, b = a + head, b - tail
+        kept = [t for t in m[2].split(", ") if a <= int(t[1:-1]) <= b] if m else []
+        gone = set(m[2].split(", ")) - set(kept) if m else set()
+        rec.features = [g for g in rec.features if not (raw in map(str, g.qualifiers.get("parent", [])) and re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])) in gone)]
+        rename(rec, f, re.sub(r"\(\d+-\d+\)", f"({a}-{b})", m[1] if m else plain, count=1) + (f" ({', '.join(kept)})" if kept else ""))
+
+
 def other_cloning_site(rec, cards: dict, seqs: dict) -> None:
     """A changed piece of one cloning site that is an exact stretch of another one takes that name."""
     sites = {o: str(v[0]).upper() for o, v in seqs.items() if v and v[0] and cards.get(o, {}).get("mcs")}

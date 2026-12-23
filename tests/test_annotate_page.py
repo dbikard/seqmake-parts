@@ -2134,7 +2134,7 @@ def test_a_stop_codon_inside_a_gene_is_placed(page):
     gene = _coded(_changed("lacI"))
     r = _annotate(page, _part("pUC_ori") + _filler(400, 2541) + gene[:3 * 200] + "TAA" + gene[3 * 201:] + "TAA" + _filler(400, 2542))
     told = [f["text"] for f in r["insights"]["findings"] if "lacI" in f["title"] and "interrupted" in f["title"]]
-    assert not told or any("after 200 of" in t or "Worth checking" in t for t in told), told
+    assert not told or any("near residue 200 of" in t or "Worth checking" in t for t in told), told
 
 
 @engine
@@ -2318,17 +2318,6 @@ def test_half_of_an_activator_is_no_changed_repressor(page):
 
 
 @engine
-def test_a_second_marker_behind_a_terminator_without_a_promoter(page):
-    erm = _coded(_part("ermAM"))
-    amp = _part("Pbla") + _coded(_part("blaTEM-116"))
-    stop = _part("rrnB_T1_terminator") if any((ROOT / "parts").glob("*/rrnB_T1_terminator.json")) else _part("L3S2P21")
-    s = lambda p: _filler(300, 2658) + amp + _filler(300, 2659) + stop + _filler(200, 2660) + p + _filler(20, 2661) + erm + _filler(300, 2662)
-    told = lambda x: [f["title"] for f in _annotate(page, x)["insights"]["findings"] if f["title"].startswith("No promoter found")]
-    assert told(s(""))
-    assert not told(s(_part("Pbla")))
-
-
-@engine
 def test_flag_without_its_last_residue(page):
     s = _filler(300, 2663) + "ATG" + _coded("GS" + "DYKDDDDG" + _protein(150, 2664)) + _filler(300, 2665)
     assert any("FLAG" in f["label"] for f in _annotate(page, s)["molecule"]["features"])
@@ -2465,3 +2454,31 @@ def test_only_replicons_name_the_cells_a_plasmid_replicates_in():
     names = json.loads((ROOT / "page_notes.json").read_text())["host_names"]
     wrong = [k for k in names if not re.search(r"_(?:ori[VM]?|dso|replicon|Rep[A-Z]?|RepF_pE194ts)$|^rep[A-Z]$|^AMA1$", k)]
     assert not wrong, wrong
+
+
+@engine
+def test_a_piece_ends_where_it_last_matches(page):
+    d = _part("CaMV_35S_promoter")
+    k = d[41:344] + {"A": "C", "C": "A", "G": "T", "T": "G"}[d[344]]
+    t = [f["text"] for f in _annotate(page, _filler(300, 2741) + k + _filler(300, 2742))["insights"]["findings"] if "35S" in f["title"]]
+    assert t and not any("differs" in x or "carries" in x for x in t), t
+
+
+@engine
+def test_cre_names_the_other_gene_it_turns(page):
+    rc = lambda x: str(__import__("Bio.Seq", fromlist=["Seq"]).Seq(x).reverse_complement())
+    lox, l2, gap = _part("loxP"), _part("lox2272"), _filler(40, 7)
+    inner = rc(_coded(_changed("mCherry")) + "TAA" + _filler(300, 2743) + _coded(_changed("HygR")) + "TAA")
+    s = _filler(200, 8) + _part("CMV") + _filler(60, 9) + lox + gap + l2 + gap + inner + gap + rc(lox) + gap + rc(l2) + _filler(3000, 10)
+    r = _annotate(page, s)
+    t = [f["title"] + f["text"] for f in r["insights"]["findings"] if f["title"].startswith("Cre switches")]
+    assert t, [(f["title"], f["text"][:200]) for f in r["insights"]["findings"]] + [f["label"] for f in r["molecule"]["features"]]
+    assert "mCherry" in t[0] and "Hyg" in t[0], t
+
+
+@engine
+def test_residues_between_a_piece_and_its_rest_are_told_in_the_same_frame(page):
+    q = _part("Protein_A_tag")
+    s = _filler(300, 2751) + "ATG" + _coded(q[:123] + "TR" + q[123:181] + _protein(90, 2752)) + "TAA" + _filler(300, 2753)
+    t = [f["text"] for f in _annotate(page, s)["insights"]["findings"] if "Protein A" in f["title"]]
+    assert not any("another frame" in x for x in t), t

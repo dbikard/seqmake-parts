@@ -227,7 +227,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             # a protein of a phage or a bacterium has no introns: something was put into its gene
             plain = _cells(c) and set(_cells(c)) <= {"bacteria", "E. coli"} or re.match(_PHAGE_GENE, slug)
             label = f"{c.get('name', slug)} [{'interrupted' if broken or plain else 'with introns'}]".replace("[with introns]", "(with introns)")
-            other = len(prot) - len(union) >= 3
+            other = max(union) + 1 - len(union) >= 3        # a tail that is not here is told as such
             if other:
                 f.qualifiers["like"] = ["yes"]
             out.append({**row, "kind": "broken" if broken else "spliced", "tone": "check" if broken else "found", "minor": not broken, "score": 92 if broken else 50,
@@ -240,8 +240,11 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             label = f"{c.get('name', slug)} [stop codon]"
             out.append({**row, "kind": "broken", "tone": "check" if c.get("marker") else "found", "minor": not c.get("marker"), "score": 96 if c.get("marker") else 45,
                         "title": f"The reading frame of {name} is interrupted",
-                        "text": f"A stop codon inside it ends the protein after {stop_at} of the catalog's {len(prot)} residues." if (
+                        "text": f"A stop codon inside it ends the protein near residue {stop_at} of the catalog's {len(prot)}." if (
                             stop_at := next((read.find("*", max(0, j - r)) - (j - r) for r, j in sorted(reads[single].items()) if "*" in read[max(0, j - r):j]), 0)) else "A stop codon inside it would cut the protein short."})
+            if stop_at and not c.get("marker") and stop_at >= 0.88 * len(prot):       # often made so: LacI without its tetramer end
+                out[-1] |= {"title": f"{name} ends early",
+                            "text": f"A stop codon ends the protein near residue {stop_at} of the catalog's {len(prot)}."}
         else:
             # the relative that all frames together fit best gives the name (superfolder or its monomeric form)
             def fit(o):
