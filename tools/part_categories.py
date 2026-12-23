@@ -42,6 +42,7 @@ SO_CATEGORY: dict[str, str] = {
     "SO:0002205": "promoter",            # response_element (arrays of binding sites in front of a minimal promoter)
     "SO:0000165": "promoter",            # enhancer (transcription control, shelved with promoters)
     "SO:0000627": "promoter",            # insulator (transcription control, shelved with promoters)
+    "SO:0000036": "promoter",            # scaffold or matrix attachment region, shelved with the insulators
     "SO:0000057": "operator",            # operator
     "SO:0000139": "translation",         # ribosome_entry_site (RBS, SD, Kozak)
     "SO:0000552": "translation",         # Shine_Dalgarno_sequence
@@ -105,6 +106,7 @@ SO_CHIP: dict[str, str] = {
     "SO:0000165": "Enhancer",
     "SO:0002205": "Response element",
     "SO:0000627": "Insulator",
+    "SO:0000036": "S/MAR",
     "SO:0000204": "5' UTR",
     "SO:0000205": "3' UTR",
     "SO:0000243": "IRES",
