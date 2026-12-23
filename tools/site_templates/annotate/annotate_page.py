@@ -300,7 +300,7 @@ def unlike(f, rec, dna: str) -> str:
         return ""
     n, k = len(dna), len(here)
     if (at := dna.find(here)) >= 0:
-        return f"bases {at + 1:,}\u2013{at + k:,} of {n:,}"
+        return f"its bases {at + 1:,}\u2013{at + k:,} of {n:,}"
     if k == n:
         off = [f"{a.lower()}{i}{b.lower()}" for i, (a, b) in enumerate(zip(dna, here), 1) if a != b]
         return ", ".join(off) if len(off) <= 3 else f"{len(off)} of {n:,} bases differ" if len(off) <= 0.1 * n else "not the same to the base"

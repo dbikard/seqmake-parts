@@ -2903,7 +2903,7 @@ def test_the_table_says_what_is_not_the_same_to_the_base(page):
     end, rre = _part("Tn5_inside_end"), _part("HIV-1_RRE_env_fragment")
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4091) + end[:-1] + "C" + _filler(300, 4092) + rre[:784] + _filler(300, 4093))
     said = {p["slug"]: p["unlike"] for p in r["parts"]}
-    assert said["pUC_ori"] == "" and said["Tn5_inside_end"] == "t19c" and said["HIV-1_RRE_env_fragment"] == "bases 1–784 of 858", said
+    assert said["pUC_ori"] == "" and said["Tn5_inside_end"] == "t19c" and said["HIV-1_RRE_env_fragment"] == "its bases 1–784 of 858", said
 
 
 @engine

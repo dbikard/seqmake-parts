@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "slug": "SL2_trans-splicing_region",
+  "locus": "SL2_trans-splici",
+  "id": "SL2_trans-splicing_region",
+  "description": "Stretch between the C. elegans genes gpd-2 and gpd-3, placed between two coding sequences to make both proteins from one promoter in worms. The transcript is cut there and the second part receives the SL2 leader, so each protein gets its own mRNA.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "gctgtctcatcctactttcacctagttaactgcttgtcttaaaatctatgcttctctttagtatctaaaattttcctagaagcttacaagtatataaatggtctcttctcaataaaggttgtatatttattcatcttattgaatctgccatttcctcgtttttgcgagtttatataccttccaattttctttctattgtattttcaacttctaattttaattcagggaaactgcttcaacgcatc",
+  "references": [
+    {
+      "authors": "Huang T, Kuersten S, Deshpande AM, Spieth J, MacMorris M, Blumenthal T",
+      "title": "Intercistronic region required for polycistronic pre-mRNA processing in Caenorhabditis elegans.",
+      "journal": "Mol Cell Biol. 2001;21(4):1111-20",
+      "pubmed_id": "11158298",
+      "comment": "doi:10.1128/MCB.21.4.1111-1120.2001"
+    },
+    {
+      "authors": "Spieth J, Brooke G, Kuersten S, Lea K, Blumenthal T",
+      "title": "Operons in C. elegans: polycistronic mRNA precursors are processed by trans-splicing of SL2 to downstream coding regions.",
+      "journal": "Cell. 1993;73(3):521-32",
+      "pubmed_id": "8098272",
+      "comment": "doi:10.1016/0092-8674(93)90139-h"
+    }
+  ],
+  "features": [
+    {
+      "type": "regulatory",
+      "start": 0,
+      "end": 245,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SL2 trans-splicing region"
+        ],
+        "synonym": [
+          "gpd-2/gpd-3 intergenic region",
+          "gpd-2/gpd-3 intercistronic region",
+          "gpd-2 SL2"
+        ],
+        "note": [
+          "Everything between the stop codon of gpd-2 and the start codon of gpd-3. A U-rich element of about 20 bases downstream of the cleavage site is important for making the second mRNA (Huang et al. 2001). Addgene 234318 lacks the last 12 bases, and Addgene 171845 carries only the second half. The class \"other\" is used because no regulatory class covers trans-splicing."
+        ],
+        "db_xref": [
+          "SO:0005836",
+          "GenBank:X15254.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ],
+        "regulatory_class": [
+          "other"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 110,
+      "end": 116,
+      "strand": 1,
+      "qualifiers": {
+        "parent": [
+          "SL2 trans-splicing region"
+        ],
+        "label": [
+          "polyA signal"
+        ],
+        "regulatory_class": [
+          "polyA_signal_sequence"
+        ],
+        "db_xref": [
+          "SO:0000551"
+        ],
+        "note": [
+          "AATAAA of gpd-2, as annotated in GenBank X15254.1."
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank X15254.1 (C. elegans gpd-2 and gpd-3 genes) 1674..1918, the whole stretch between the two coding sequences, identical over 245 bp. Addgene 179542, 229875 and 259325 carry the same bases."
+  },
+  "functional_claims": [
+    {
+      "id": "ur_element",
+      "type": "mechanism",
+      "label": "A U-rich element of about 20 bases in this region is sufficient for SL2 trans-splicing when moved to another context.",
+      "value": {
+        "element": "Ur",
+        "length_bp": "about 20"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "11158298",
+        "doi": "10.1128/MCB.21.4.1111-1120.2001",
+        "quote": "This approximately 20-bp element is sufficient for SL2 trans splicing and mRNA accumulation when transplanted to a heterologous context.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what must not be deleted",
+      "source_read": "abstract"
+    },
+    {
+      "id": "any_gene",
+      "type": "application",
+      "label": "Trans-splicing kept its specificity when the gene downstream was replaced by one from another organism.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "11158298",
+        "doi": "10.1128/MCB.21.4.1111-1120.2001",
+        "quote": "when the downstream gene was replaced by a gene from another organism, no loss of trans-splicing specificity was observed",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the region works in front of a foreign gene",
+      "source_read": "abstract"
+    }
+  ]
+}

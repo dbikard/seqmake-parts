@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "slug": "enOsCas12f1",
+  "locus": "enOsCas12f1",
+  "id": "enOsCas12f1",
+  "description": "Very small genome-editing nuclease that recognizes a TTN PAM and works best at TTC. It fits in one AAV vector together with its guide RNAs and has worked in human cells, mice and rice. It is OsCas12f1 with two changes that raise its activity.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MGKGVLAKVMKYELRYLDGCGDFSNMQEQVWALQRQTREILNRSIQIAFQWRCANSEHHRKTGEYLDLKTETGYKRLDGHIYNCLKGQYEDMATSNLNATIQKAWKKYNSSKKEILRGSMSIPSYKMNQPLRLDKNTVKLSEGERNPIVTLTLFSDKFKRAQGVSNVKFSMPLHDGTQRAIFANLMNGTYQLGECQLVYKRPKWFLFVTYKFPPVEHPLDPDKILGVDMGEACALYASTFGEHGYLKIDGGEITKYAKKMEARIRSMQKQAAHCGEGRIGHGTKTRVSVVYQAKDKVARFRDTINHRYSKALIDYALKNQCGTIQMEDLTGIKEDTGFPKFLRHWTYYDLQSKIEAKAAEHGIQVVKINPRHTSQRCSRCGHIDKANRTSQADFCCTKCGFSANADFNASQNISIRNIDKIIAKAIGANRKQT",
+  "references": [
+    {
+      "authors": "Kong X, Zhang H, Li G, Wang Z, Kong X, Wang L, Xue M, Zhang W, Wang Y, Lin J, Zhou J, Shen X, Wei Y, Zhong N, Bai W, Yuan Y, Shi L, Zhou Y, Yang H",
+      "title": "Engineered CRISPR-OsCas12f1 and RhCas12f1 with robust activities and expanded target range for genome editing.",
+      "journal": "Nat Commun. 2023;14(1):2046",
+      "pubmed_id": "37041195",
+      "comment": "doi:10.1038/s41467-023-37829-7"
+    },
+    {
+      "authors": "Wang J, Xuan Q, Cheng B, Lv B, Liang W",
+      "title": "Miniature enOsCas12f1 Enables Targeted Genome Editing in Rice.",
+      "journal": "Plants (Basel). 2025;14(14):2100",
+      "pubmed_id": "40733337",
+      "comment": "doi:10.3390/plants14142100"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 433,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "enOsCas12f1"
+        ],
+        "synonym": [
+          "enhanced OsCas12f1",
+          "OsCas12f1 D52R/T132R"
+        ],
+        "note": [
+          "OsCas12f1 comes from Oscillibacter sp. The authors pair the enzyme with a redesigned guide RNA scaffold, which adds to its activity (Kong et al. 2023). The authors put a nuclear localization signal at both ends, not included here."
+        ],
+        "db_xref": [
+          "SO:0000316"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 51,
+      "end": 52,
+      "strand": 1,
+      "qualifiers": {
+        "parent": [
+          "enOsCas12f1"
+        ],
+        "label": [
+          "D52R"
+        ],
+        "note": [
+          "Raised activity 1.31-fold on its own (Kong et al. 2023)."
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 131,
+      "end": 132,
+      "strand": 1,
+      "qualifiers": {
+        "parent": [
+          "enOsCas12f1"
+        ],
+        "label": [
+          "T132R"
+        ],
+        "note": [
+          "Raised activity further when added to D52R (Kong et al. 2023)."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian",
+    "plants"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniParc UPI003AFB891C (sequence 226 of European patent application EP20230795432), the whole 433 aa. Addgene 197029 encodes the same residues inside a fusion."
+  },
+  "functional_claims": [
+    {
+      "id": "pam",
+      "type": "recognition_specificity",
+      "label": "enOsCas12f1 recognizes a TTN PAM on the 5' side of the target, a wider range than wild-type OsCas12f1 (YTTH).",
+      "value": {
+        "pam": "TTN",
+        "side": "5'",
+        "wild_type_pam": "YTTH"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "37041195",
+        "doi": "10.1038/s41467-023-37829-7",
+        "quote": "enOsCas12f1, recognized PAM as 5’-TTN, showing a broader target range than that of WTOsCas12f1 and Un1Cas12f1_ge4.1",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "decides which sites can be cut",
+      "source_read": "full_text"
+    },
+    {
+      "id": "pam_preference",
+      "type": "recognition_specificity",
+      "label": "In human cells enOsCas12f1 edited best at TTC, then TTA, then TTT; TTG was the weakest PAM.",
+      "value": {
+        "order": [
+          "TTC",
+          "TTA",
+          "TTT",
+          "TTG"
+        ],
+        "cells": "HEK293T"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "37041195",
+        "doi": "10.1038/s41467-023-37829-7",
+        "quote": "indicating the PAM preferences of enOsCas12f1 as 5’-TTC > 5’-TTA > 5’-TTT > 5’-TTG",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which of the possible sites to pick",
+      "source_read": "full_text"
+    },
+    {
+      "id": "aav",
+      "type": "application",
+      "label": "enOsCas12f1 and its guide RNAs fit in a single AAV vector, which was used to edit the muscle of mice.",
+      "value": {
+        "vector": "AAV9",
+        "species": "mouse",
+        "tissue": "skeletal muscle"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "37041195",
+        "doi": "10.1038/s41467-023-37829-7",
+        "quote": "We used AAV serotype 9 (AAV9) for local delivery of enOsCas12f1 / DD-enOsCas12f1 as well as its sgRNA expression cassette to skeletal muscle",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why to choose a small nuclease",
+      "source_read": "full_text"
+    },
+    {
+      "id": "rice",
+      "type": "host_range",
+      "label": "enOsCas12f1 edited a gene in stably transformed rice plants, with about 44% efficiency at a TTC PAM and 6% at a TTT PAM.",
+      "value": {
+        "host": "rice",
+        "efficiency_TTT": "about 6%",
+        "efficiency_TTC": "44.21%"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "40733337",
+        "doi": "10.3390/plants14142100",
+        "quote": "The editing efficiencies of TTT and TTC PAMs were 6.21% and 44.21%, respectively.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "works in plants",
+      "source_read": "abstract"
+    }
+  ]
+}
