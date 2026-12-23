@@ -2300,3 +2300,44 @@ def test_the_rbs_of_a_t7_vector_is_drawn_without_the_first_bases_of_its_leader(p
 def test_half_a_lox_site_is_not_named_after_a_mutant_arm(page):
     s = _filler(400, 2644) + _part("lox66")[9:] + _filler(400, 2645)
     assert not any("lox66" in f["label"] for f in _annotate(page, s)["molecule"]["features"])
+
+
+@engine
+def test_gfp_joined_behind_a_linker_has_no_start_codon_of_its_own(page):
+    gfp = _part("mTurquoise2")
+    s = _filler(300, 2651) + "TAA" + "ATG" + _coded(_protein(90, 2652) + "GGGS" + gfp[1:] + _protein(150, 2653)) + _filler(300, 2654)
+    r = _annotate(page, s)["insights"]
+    assert not any("own start codon" in f["text"] for f in r["findings"])
+
+
+@engine
+def test_half_of_an_activator_is_no_changed_repressor(page):
+    s = _filler(300, 2655) + "ATG" + _coded(_part("TetOn3G")[1:207] + _protein(90, 2656)) + _filler(300, 2657)
+    labels = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert any(x.startswith("Tet-On 3G") for x in labels) and not any(x.startswith("tetR") for x in labels), labels
+
+
+@engine
+def test_a_second_marker_behind_a_terminator_without_a_promoter(page):
+    erm = _coded(_part("ermAM"))
+    amp = _part("Pbla") + _coded(_part("blaTEM-116"))
+    stop = _part("rrnB_T1_terminator") if any((ROOT / "parts").glob("*/rrnB_T1_terminator.json")) else _part("L3S2P21")
+    s = lambda p: _filler(300, 2658) + amp + _filler(300, 2659) + stop + _filler(200, 2660) + p + _filler(20, 2661) + erm + _filler(300, 2662)
+    told = lambda x: [f["title"] for f in _annotate(page, x)["insights"]["findings"] if f["title"].startswith("No promoter found")]
+    assert told(s(""))
+    assert not told(s(_part("Pbla")))
+
+
+@engine
+def test_flag_without_its_last_residue(page):
+    s = _filler(300, 2663) + "ATG" + _coded("GS" + "DYKDDDDG" + _protein(150, 2664)) + _filler(300, 2665)
+    assert any("FLAG" in f["label"] for f in _annotate(page, s)["molecule"]["features"])
+
+
+@engine
+def test_a_changed_scrap_of_a_terminator_is_not_that_terminator(page):
+    t = _part("L3S1P13")
+    k = t[10:51]
+    k = k[:8] + ("A" if k[8] != "A" else "C") + k[9:20] + ("A" if k[20] != "A" else "C") + k[21:]
+    labels = [f["label"] for f in _annotate(page, _filler(300, 2666) + k + _filler(300, 2667))["molecule"]["features"]]
+    assert not any("L3S1P13" in x for x in labels)

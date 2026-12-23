@@ -83,7 +83,9 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     fused = other
                 # it has a start codon of its own: an open frame before it does not make a fusion
                 ms, me = bounds(mate, n)
-                if str(mate.extract(rec.seq)[:3]).upper() in ("ATG", "GTG", "TTG") and (piece_range(_label(mate)) or (1, 0))[0] == 1 \
+                # (GTG and TTG start genes of bacteria; in EGFP and its kin GTG is the second codon)
+                if (str(mate.extract(rec.seq)[:3]).upper() == "ATG" or str(mate.extract(rec.seq)[:3]).upper() in ("GTG", "TTG")
+                        and set(_cells(cards[slug_of(mate)])) <= {"bacteria"} and not any("fpbase" in r[2] for r in cards[slug_of(mate)].get("relatives") or [])) and (piece_range(_label(mate)) or (1, 0))[0] == 1 \
                         and ((ms - b) % n if o.strand == 1 else (a - me) % n) < 100:
                     before = o.start % n + 1 if o.strand == 1 else (o.end - 1) % n + 1
                     # unless a tag, another known protein or a gene of the visitor's file is read in that frame

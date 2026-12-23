@@ -8,7 +8,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 from record import (
     K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
-    _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
+    _cells, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, split_gene
@@ -345,6 +345,36 @@ def unread_markers(rec, cards: dict) -> list[dict]:
 _RESISTS = re.compile(r"\b(?:Cm|Cam|Chl|Km|Kan|Amp|Ap|Cb|Erm?|Sm|Str|Spc|Spec|Sp|Tmp?|Gm|Gen|Hyg|Zeo|Neo|Nat|Bsd|Puro|Nm|Rif|Su|Apr|Apra|Tsr|Thio)[Rr]\b|resistan(?:ce|t)|"
                       r"chloramphenicol (?:O-)?acetyltransferase|beta-lactamase|(?:aminoglycoside|streptomycin|kanamycin|neomycin|spectinomycin|gentamicin|hygromycin)\S*(?: \S+)? ?\S*transferase|"
                       r"\b(?:cat[A-Z]?|aad[A-Z]\d*|aph[A-Z]?|aac[A-Z]?|erm[A-Z]?|dfr[A-Z]\d*|bla[A-Z]*|sul\d)\b")
+
+
+def silent_markers(rec, own: list, cards: dict) -> list[dict]:
+    """A second resistance gene of bacteria behind a terminator, with no promoter known in between: it may be
+    read only once it is in the genome (the vectors that select for integration)."""
+    n, out = len(rec.seq), []
+    genes = [f for f in top_parts(rec) if (c := cards.get(slug_of(f), {})).get("marker") and c.get("coding") and "bacteria" in _cells(c)
+             and not is_piece_of_part(f, cards) and not f.qualifiers.get("unread")]
+    drawn = [f for f in [*top_parts(rec), *own] if f.location is not None and f.location.strand in (1, -1)]
+    said = lambda f, words: cards.get(slug_of(f), {}).get("feature_type") in words or f.type in words or any(w in " ".join(map(str, f.qualifiers.get("regulatory_class", []))) for w in words)
+    if len({slug_of(f) for f in genes}) < 2:
+        return []
+    for f in genes:
+        st, (s, e) = f.location.strand, bounds(f, n)
+        far = lambda g: ((s - 1 - bounds(g, n)[1]) if st == 1 else (bounds(g, n)[0] - 1 - e)) % n
+        before = [(far(g), g) for g in drawn if g is not f and _overlap(f, g) == 0 and far(g) <= 600]
+        ends = [(d, g) for d, g in before if g.location.strand == st and said(g, ("terminator",)) and not re.search("poly.?A|polyadenyl", slug_of(g) + own_label(g) + str(cards.get(slug_of(g), {}).get("name")), re.I)]
+        if not ends:
+            continue
+        d, stop = min(ends, key=lambda x: x[0])
+        if any(x < d and (said(g, ("promoter",)) or g.type in ("CDS", "gene") or cards.get(slug_of(g), {}).get("coding")) for x, g in before) \
+                or any(said(g, ("promoter",)) and _overlap(f, g) for g in drawn) or d < 150:
+            continue
+        a, b = bounds(stop, n)
+        name = _names(cards[slug_of(f)], slug_of(f))
+        out.append({"kind": "marker", "tone": "check", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 80,
+                    "title": f"No promoter found in front of {name}",
+                    "text": f"Between the terminator at {a:,}\u2013{b:,} and this gene, {d:,} bp, neither the catalog nor your file shows a promoter. "
+                            "If there is none, the gene gives resistance only behind a promoter outside the plasmid, as in vectors that select for integration."})
+    return out
 
 
 def named_markers(rec, own: list, cards: dict) -> list:

@@ -310,7 +310,7 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             while true and not starts and q[0] == "M" and int(true[0][1:-1]) <= 4 and all(got[k] != q[k] for k in range(1, int(true[0][1:-1]))):
                 true.pop(0)
             # the last residue before another protein or a linker belongs to the joint
-            if true and int(true[-1][1:-1]) == len(q) and _goes_on(rec, f, n):
+            if true and int(true[-1][1:-1]) == len(q) and _goes_on(rec, f, n) and (followed(rec, f, cards) or len(true) < 2 or int(true[-2][1:-1]) != len(q) - 1):
                 last = len(q)
                 while true and int(true[-1][1:-1]) == last and last > (len(q) - 6 if followed(rec, f, cards) else len(q) - 1):
                     true.pop()
@@ -345,12 +345,31 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             rename(rec, f, f"{_plain(raw)} ({k} changes)")
 
 
+def begins_later(rec, cards: dict, seqs: dict) -> None:
+    """A protein that has another start codon in the place of its first few residues is whole, not a piece
+    (TagBFP begins MSELIKEN where mTagBFP2 has MVSKGEELIKEN)."""
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q, span = cards.get(slug, {}), _protein(seqs, slug), piece_range(raw)
+        if not span or not c.get("coding") or len(q) < 100 or not 1 < span[0] <= 25 or span[0] % 3 != 1 or span[1] < 3 * len(q) - 2 or len(f.location.parts) > 1 or _size(f) != span[1] - span[0] + 1:
+            continue
+        dna, p = str(f.extract(rec.seq)).upper(), span[0] // 3
+        got = str(f.extract(rec.seq).translate()).rstrip("*")
+        diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[p:], got), p + 1) if x != y]
+        if dna[:3] != "ATG" or "*" in got or len(diff) > 6 or q[0] != "M":
+            continue
+        _is_whole(f)
+        _drop_changes(rec, raw)
+        rename(rec, f, c.get("name", slug) + (f" [{', '.join(diff)}]" if diff else ""))
+
+
 def own_starts(rec, cards: dict, seqs: dict) -> None:
     """A protein read here whose start codon is a few codons off: a residue lost or gained
     behind the first one. The feature is drawn from its real start, and how it starts is told."""
     n = len(rec.seq)
     ring = rec.seq + rec.seq + rec.seq
     told = rec.annotations.setdefault("starts", {})
+    begins_later(rec, cards, seqs)
     for f in top_parts(rec):
         slug, raw = slug_of(f), str(f.qualifiers["label"][0])
         c, q = cards.get(slug, {}), _protein(seqs, slug)
