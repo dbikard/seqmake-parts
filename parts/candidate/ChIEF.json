@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "slug": "ChIEF",
+  "locus": "ChIEF",
+  "id": "ChIEF",
+  "description": "Light-gated channel for making neurons fire, a form of C1C2 that closes faster. It follows light pulses faster than 25 per second more reliably than ChR2 and loses less of its current under steady light.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MVSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWITFALSALCLMFYGYQTWKSTCGWEEIYVATIEMIKFIIEYFHEFDEPAVIYSSNGNKTVWLRYAEWLLTCPVVLIHLSNLTGLANDYNKRTMGLLVSDIGTIVWGTTAALSKGYVRVIFFLMGLCYGIYTFFNAAKVYIEAYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV",
+  "references": [
+    {
+      "authors": "Lin JY, Lin MZ, Steinbach P, Tsien RY",
+      "title": "Characterization of engineered channelrhodopsin variants with improved properties and kinetics.",
+      "journal": "Biophys J. 2009;96(5):1803-1814",
+      "pubmed_id": "19254539",
+      "comment": "doi:10.1016/j.bpj.2008.11.034"
+    },
+    {
+      "authors": "Lin JY, Knutsen PM, Muller A, Kleinfeld D, Tsien RY",
+      "title": "ReaChR: a red-shifted variant of channelrhodopsin enables deep transcranial optogenetic excitation.",
+      "journal": "Nat Neurosci. 2013;16(10):1499-1508",
+      "pubmed_id": "23995068",
+      "comment": "doi:10.1038/nn.3502"
+    },
+    {
+      "authors": "Hass CA, Glickfeld LL",
+      "title": "High-fidelity optical excitation of cortico-cortical projections at physiological frequencies.",
+      "journal": "J Neurophysiol. 2016;116(5):2056-2066",
+      "pubmed_id": "27489370",
+      "comment": "doi:10.1152/jn.00456.2016"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 349,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ChIEF"
+        ],
+        "synonym": [
+          "oChIEF"
+        ],
+        "note": [
+          "C1C2 (ChEF) with I170V. One more residue, a valine after the first methionine, puts the change at position 171 of the part. In vectors the protein runs on through NKGTGK before the fluorescent protein. oChIEF is the gene with mammalian codons."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "GenBank:KF437396.1",
+          "NCBI:AHA49647.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "variant_of": [
+          "C1C2"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 170,
+      "end": 171,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "I170V"
+        ],
+        "parent": [
+          "ChIEF"
+        ],
+        "note": [
+          "Val here, Ile in C1C2. Residue 170 of C1C2 is residue 171 of this part. The change speeds up channel closure."
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank KF437396.1 (oChIEF gene) 4..1050, protein AHA49647.1 residues 1..349, identical over 349 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "kinetics",
+      "type": "biophysics",
+      "label": "The I170V change makes the channel close faster and keeps the low inactivation, so it follows stimulation above 25 Hz better.",
+      "value": {
+        "frequency_Hz": ">25",
+        "cells": [
+          "HEK293",
+          "hippocampal neurons"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "19254539",
+        "doi": "10.1016/j.bpj.2008.11.034",
+        "quote": "accelerates the rate of channel closure while retaining reduced inactivation, leading to more consistent responses when stimulated above 25 Hz in both HEK293 cells and cultured hippocampal neurons",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how it differs from the original",
+      "source_read": "abstract",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "axons",
+      "type": "application",
+      "label": "In axons of the mouse visual cortex it could be driven reliably at up to 60 light pulses per second.",
+      "value": {
+        "frequency_Hz": 60,
+        "cells": "mouse cortical axons"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "27489370",
+        "doi": "10.1152/jn.00456.2016",
+        "quote": "oChIEF and Chronos evoked photocurrents that inactivated minimally and could produce reliable axon stimulation at frequencies up to 60 Hz",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "measured by another group",
+      "source_read": "abstract"
+    }
+  ]
+}

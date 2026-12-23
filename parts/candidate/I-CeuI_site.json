@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "slug": "I-CeuI_site",
+  "locus": "I-CeuI_site",
+  "id": "I-CeuI_site",
+  "description": "Cutting site of the homing endonuclease I-CeuI, from the chloroplast of a green alga. Vectors carry it to join DNA pieces, for example in adenovirus vectors. Bacterial 23S ribosomal RNA genes hold it too: the enzyme cuts the E. coli chromosome in seven places.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "TAACTATAACGGTCCTAAGGTAGCGA",
+  "references": [
+    {
+      "authors": "Marshall P, Lemieux C",
+      "title": "Cleavage pattern of the homing endonuclease encoded by the fifth intron in the chloroplast large subunit rRNA-encoding gene of Chlamydomonas eugametos.",
+      "journal": "Gene. 1991;104(2):241-245",
+      "pubmed_id": "1916294",
+      "comment": "doi:10.1016/0378-1119(91)90256-b"
+    },
+    {
+      "authors": "Liu SL, Hessel A, Sanderson KE",
+      "title": "Genomic mapping with I-Ceu I, an intron-encoded endonuclease specific for genes for ribosomal RNA, in Salmonella spp., Escherichia coli, and other bacteria.",
+      "journal": "Proc Natl Acad Sci U S A. 1993;90(14):6874-6878",
+      "pubmed_id": "8341713",
+      "comment": "doi:10.1073/pnas.90.14.6874"
+    },
+    {
+      "authors": "Yung PY, Burke C, Lewis M, Egan S, Kjelleberg S, Thomas T",
+      "title": "Phylogenetic screening of a bacterial, metagenomic library using homing endonuclease restriction and marker insertion.",
+      "journal": "Nucleic Acids Res. 2009;37(21):e144",
+      "pubmed_id": "19767618",
+      "comment": "doi:10.1093/nar/gkp746"
+    },
+    {
+      "authors": "Mizuguchi H, Kay MA",
+      "title": "Efficient construction of a recombinant adenovirus vector by an improved in vitro ligation method.",
+      "journal": "Hum Gene Ther. 1998;9(17):2577-2583",
+      "pubmed_id": "9853524",
+      "comment": "doi:10.1089/hum.1998.9.17-2577"
+    },
+    {
+      "authors": "Marshall P, Lemieux C",
+      "title": "The I-CeuI endonuclease recognizes a sequence of 19 base pairs and preferentially cleaves the coding strand of the Chlamydomonas moewusii chloroplast large subunit rRNA gene.",
+      "journal": "Nucleic Acids Res. 1992;20(23):6401-6407",
+      "pubmed_id": "1475201",
+      "comment": "doi:10.1093/nar/20.23.6401"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_bind",
+      "start": 0,
+      "end": 26,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "I-CeuI site"
+        ],
+        "synonym": [
+          "I-CeuI recognition site",
+          "I-CeuI cut site"
+        ],
+        "note": [
+          "The enzyme cuts after base 18 on this strand and after base 14 on the other, which leaves 4-base 3′ overhangs (CTAA). Its intron inserts after base 13. A 26 bp fragment around that point is enough for cutting; single changes affect cutting only within 19 bp, bases 7-25 (Marshall and Lemieux 1992). A plasmid that carries a bacterial 23S rRNA gene has the site as part of that gene."
+        ],
+        "db_xref": [
+          "SO:0000410"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]",
+          "[5]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank U34922.1 (cloning vector pI-LINK) 105..130, annotated there as the sequence recognized by I-CeuI, identical over 26 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "overhang",
+      "type": "recognition_specificity",
+      "label": "The enzyme makes a staggered cut that leaves the 3′ overhang CTAA.",
+      "value": {
+        "overhang": "CTAA",
+        "end": "3'"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1916294",
+        "doi": "10.1016/0378-1119(91)90256-b",
+        "quote": "produces a staggered cut 5 bp downstream from this site, yielding 4-nucleotide (CTAA), 3'-OH overhangs",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "needed to design ligations",
+      "source_read": "abstract",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "chromosome",
+      "type": "caveat",
+      "label": "The enzyme cuts the Salmonella typhimurium chromosome seven times, once in each ribosomal RNA operon, and that of E. coli K-12 also into seven fragments.",
+      "value": {
+        "cuts": 7,
+        "hosts": [
+          "S. typhimurium",
+          "E. coli K-12"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "8341713",
+        "doi": "10.1073/pnas.90.14.6874",
+        "quote": "This enzyme digests DNA of Salmonella typhimurium at seven sites, each corresponding to one of the rrl genes of the rrn operons, but at no other site.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "do not express the enzyme in E. coli without care",
+      "source_read": "abstract",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "size",
+      "type": "recognition_specificity",
+      "label": "A 26 bp fragment is enough for cutting; within it, 19 bp matter.",
+      "value": {
+        "sufficient_bp": 26,
+        "recognised_bp": 19
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1475201",
+        "doi": "10.1093/nar/20.23.6401",
+        "quote": "Single-base substitutions that completely abolish endonuclease activity delimit a 15-bp sequence whereas those that reduce the cleavage rate define a 19-bp sequence that extends from position -7 to position +12 with respect to the Ce LSU.5 intron insertion site.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how much of the site must be kept",
+      "source_read": "abstract"
+    }
+  ]
+}

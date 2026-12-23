@@ -2148,6 +2148,57 @@ part:BydvJ a sbol:Component ;
     cat:slug "BydvJ" ;
     cat:sourceAccession "GenBank:MN982375" .
 
+part:C1C2 a sbol:Component ;
+    rdfs:label "C1C2" ;
+    dcterms:description "Light-gated channel for making neurons fire, joined from two channels of the alga Chlamydomonas: the first five helices of ChR1 and the last two of ChR2. Blue light opens it. The same chimera is also called ChRWR or ChEF." ;
+    dcterms:references pubmed:19103605,
+        pubmed:19254539,
+        pubmed:22266941,
+        pubmed:33173715 ;
+    dcterms:title "C1C2" ;
+    sbol:displayId "C1C2" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:C1C2_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "C1C2 channelrhodopsin",
+        "C1C2/ChRWR",
+        "ChEF",
+        "ChRWR" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:C1C2_claim_composition,
+        part:C1C2_claim_inactivation,
+        part:C1C2_claim_wavelength ;
+    cat:host "mammalian" ;
+    cat:slug "C1C2" ;
+    cat:sourceAccession "PDB:7E6Y" .
+
+part:C1V1 a sbol:Component ;
+    rdfs:label "C1V1" ;
+    dcterms:description "Light-gated channel that lets green light, rather than blue, make neurons fire. It joins the channels of two algae, Chlamydomonas (ChR1) and Volvox (VChR1). It closes slowly; the E122T and E162T changes make it faster." ;
+    dcterms:references pubmed:21796121,
+        pubmed:23995068,
+        pubmed:30268510 ;
+    dcterms:title "C1V1" ;
+    sbol:displayId "C1V1" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:C1V1_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/JN223416.1> ;
+    skos:altLabel "C1V1 variant 2",
+        "chimeric channelrhodopsin C1V1" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:C1V1_claim_kinetics,
+        part:C1V1_claim_wavelength ;
+    cat:host "mammalian" ;
+    cat:slug "C1V1" ;
+    cat:sourceAccession "GenBank:JN223416.1" .
+
 part:CAG rdfs:label "CAG" ;
     dcterms:isReplacedBy part:CBA_promoter ;
     owl:deprecated true ;
@@ -3270,6 +3321,30 @@ part:Cfa_N-intein a sbol:Component ;
     cat:slug "Cfa_N-intein" ;
     cat:sourceAccession "NCBI:UZN77785.1" .
 
+part:ChIEF a sbol:Component ;
+    rdfs:label "ChIEF" ;
+    dcterms:description "Light-gated channel for making neurons fire, a form of C1C2 that closes faster. It follows light pulses faster than 25 per second more reliably than ChR2 and loses less of its current under steady light." ;
+    dcterms:references pubmed:19254539,
+        pubmed:23995068,
+        pubmed:27489370 ;
+    dcterms:title "ChIEF" ;
+    sbol:displayId "ChIEF" ;
+    sbol:hasFeature part:ChIEF_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ChIEF_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KF437396.1> ;
+    skos:altLabel "oChIEF" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:ChIEF_claim_axons,
+        part:ChIEF_claim_kinetics ;
+    cat:host "mammalian" ;
+    cat:slug "ChIEF" ;
+    cat:sourceAccession "GenBank:KF437396.1" .
+
 part:ChR2 a sbol:Component ;
     rdfs:label "ChR2" ;
     dcterms:description "Light-gated ion channel from the alga Chlamydomonas, used in optogenetics: blue light opens it and makes neurons fire. It is the wild-type channel domain, often fused to a fluorescent protein; mutants such as H134R are used as well." ;
@@ -3663,6 +3738,36 @@ part:Csy4_site a sbol:Component ;
     cat:host "any" ;
     cat:slug "Csy4_site" ;
     cat:sourceAccession "GenBank:CP000438" .
+
+part:Cya_reporter a sbol:Component ;
+    rdfs:label "Cya reporter" ;
+    dcterms:description "Reporter that shows whether a bacterium has injected a protein into a plant or animal cell. It is an enzyme from the whooping cough bacterium, fused behind the protein under test. It makes cyclic AMP only inside the plant or animal cell, where it finds calmodulin." ;
+    dcterms:references pubmed:14702323,
+        pubmed:17873033,
+        pubmed:22046414,
+        pubmed:22558318,
+        pubmed:7885236 ;
+    dcterms:title "Cya reporter" ;
+    sbol:displayId "Cya_reporter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Cya_reporter_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0DKX7> ;
+    skos:altLabel "Cya tag",
+        "Cya translocation reporter",
+        "CyaA catalytic domain",
+        "CyaA'",
+        "calmodulin-dependent adenylate cyclase domain" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Cya_reporter_claim_animal_cells,
+        part:Cya_reporter_claim_plant_cells,
+        part:Cya_reporter_claim_principle ;
+    cat:host "bacteria" ;
+    cat:slug "Cya_reporter" ;
+    cat:sourceAccession "UniProt:P0DKX7" .
 
 part:DHFR-TS_Toxoplasma a sbol:Component ;
     rdfs:label "DHFR-TS (Toxoplasma gondii)" ;
@@ -5058,6 +5163,36 @@ part:FRB rdfs:label "FRB" ;
     skos:historyNote "The wild-type FRB is carried by fewer plasmids than the T2098L form and too few to be its own form (owner's main-form rule, 2026-12-10)" ;
     cat:retired "2026-12-10"^^xsd:date .
 
+part:FRB_wild_type a sbol:Component ;
+    rdfs:label "FRB" ;
+    dcterms:description "Domain of human mTOR that binds FKBP12 when rapamycin is added. Fuse it to one protein and FKBP12 to another, and the drug brings the two together. Rapamycin also binds the cell's own mTOR and slows cell growth; the T2098L form is used with analogs that avoid this." ;
+    dcterms:references pubmed:16426976,
+        pubmed:28954824,
+        pubmed:7539137,
+        pubmed:9223271 ;
+    dcterms:title "FRB" ;
+    sbol:displayId "FRB_wild_type" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:FRB_wild_type_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P42345> ;
+    skos:altLabel "FKBP-rapamycin binding domain",
+        "FKBP12-rapamycin-binding domain",
+        "FRAP FRB",
+        "FRB domain",
+        "mTOR FRB",
+        "wild-type FRB" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:FRB_wild_type_claim_dimerizer,
+        part:FRB_wild_type_claim_growth,
+        part:FRB_wild_type_claim_recruitment ;
+    cat:host "mammalian" ;
+    cat:slug "FRB_wild_type" ;
+    cat:sourceAccession "UniProt:P42345" .
+
 part:FRT a sbol:Component ;
     rdfs:label "FRT" ;
     dcterms:description "The site recognised by FLP recombinase, from a yeast plasmid. Two sites pointing the same way let FLP cut out the DNA between them; two pointing at each other let it flip that DNA. It is often used to remove a resistance marker." ;
@@ -5198,6 +5333,31 @@ part:FokI_cleavage_domain a sbol:Component ;
     cat:host "any" ;
     cat:slug "FokI_cleavage_domain" ;
     cat:sourceAccession "UniProt:P14870" .
+
+part:Fyn_membrane_anchor a sbol:Component ;
+    rdfs:label "Fyn membrane anchor" ;
+    dcterms:description "Start of the human Fyn kinase, used to hold a protein at the plasma membrane. Place it at the N-terminus of your protein: the cell attaches two kinds of fatty acid to it, myristate and palmitate." ;
+    dcterms:references pubmed:26423353,
+        pubmed:27733622,
+        pubmed:28954824,
+        pubmed:9060467 ;
+    dcterms:title "Fyn membrane anchor" ;
+    sbol:displayId "Fyn_membrane_anchor" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Fyn_membrane_anchor_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P06241> ;
+    skos:altLabel "Fyn SH4 domain",
+        "Fyn myristoylation and palmitoylation signal" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Fyn_membrane_anchor_claim_lipids,
+        part:Fyn_membrane_anchor_claim_sufficiency ;
+    cat:host "mammalian" ;
+    cat:slug "Fyn_membrane_anchor" ;
+    cat:sourceAccession "UniProt:P06241" .
 
 part:GAL1 a sbol:Component ;
     rdfs:label "GAL1" ;
@@ -7176,6 +7336,31 @@ part:HygR a sbol:Component ;
     cat:slug "HygR" ;
     cat:sourceAccession "UniProt:P00557" .
 
+part:I-CeuI_site a sbol:Component ;
+    rdfs:label "I-CeuI site" ;
+    dcterms:description "Cutting site of the homing endonuclease I-CeuI, from the chloroplast of a green alga. Vectors carry it to join DNA pieces, for example in adenovirus vectors. Bacterial 23S ribosomal RNA genes hold it too: the enzyme cuts the E. coli chromosome in seven places." ;
+    dcterms:references pubmed:1475201,
+        pubmed:1916294,
+        pubmed:19767618,
+        pubmed:8341713,
+        pubmed:9853524 ;
+    dcterms:title "I-CeuI site" ;
+    sbol:displayId "I-CeuI_site" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:I-CeuI_site_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "I-CeuI cut site",
+        "I-CeuI recognition site" ;
+    cat:category "binding" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:I-CeuI_site_claim_chromosome,
+        part:I-CeuI_site_claim_overhang,
+        part:I-CeuI_site_claim_size ;
+    cat:host "any" ;
+    cat:slug "I-CeuI_site" .
+
 part:I-SceI_endonuclease a sbol:Component ;
     rdfs:label "I-SceI" ;
     dcterms:description "Enzyme that cuts DNA at a site so long that most genomes do not contain it. Put the site where you want a break, and it will cut there, for gene targeting, for linearising a plasmid inside the cell or for transgenesis in fish and insects." ;
@@ -8355,6 +8540,32 @@ part:LbCas12a_direct_repeat a sbol:Component ;
     cat:slug "LbCas12a_direct_repeat" ;
     cat:sourceAccession "GenBank:JNKS01000011" .
 
+part:Lck_membrane_anchor a sbol:Component ;
+    rdfs:label "Lck membrane anchor" ;
+    dcterms:description "Start of the mouse Lck kinase, used to hold a fluorescent protein or another protein at the plasma membrane. Place it at the N-terminus of your protein, where the cell attaches fatty acids to it." ;
+    dcterms:references pubmed:27833100,
+        pubmed:33350383,
+        pubmed:34433013,
+        pubmed:9092949 ;
+    dcterms:title "Lck membrane anchor" ;
+    sbol:displayId "Lck_membrane_anchor" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Lck_membrane_anchor_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P06240> ;
+    skos:altLabel "LCK1-10",
+        "Lck dual acylation motif" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Lck_membrane_anchor_claim_sufficiency,
+        part:Lck_membrane_anchor_claim_zebrafish ;
+    cat:host "mammalian",
+        "zebrafish" ;
+    cat:slug "Lck_membrane_anchor" ;
+    cat:sourceAccession "UniProt:P06240" .
+
 part:LgBiT a sbol:Component ;
     rdfs:label "LgBiT" ;
     dcterms:description "Large piece of split NanoLuc luciferase. With SmBiT, which binds it weakly, it reports whether two proteins meet in living cells. With HiBiT, which binds it tightly, it measures how much of a tagged protein there is." ;
@@ -8596,6 +8807,32 @@ part:LwaCas13a a sbol:Component ;
         "plants" ;
     cat:slug "LwaCas13a" ;
     cat:sourceAccession "NCBI:WP_021746774.1" .
+
+part:Lyn_membrane_anchor a sbol:Component ;
+    rdfs:label "Lyn membrane anchor" ;
+    dcterms:description "Start of the mouse Lyn kinase, used to hold a protein at the plasma membrane. Place it at the N-terminus of your protein, where the cell attaches fatty acids to it." ;
+    dcterms:references pubmed:21297619,
+        pubmed:21647454,
+        pubmed:34635648,
+        pubmed:35534464 ;
+    dcterms:title "Lyn membrane anchor" ;
+    sbol:displayId "Lyn_membrane_anchor" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Lyn_membrane_anchor_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P25911> ;
+    skos:altLabel "Lyn myristoylation motif",
+        "Lyn10" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Lyn_membrane_anchor_claim_targeting ;
+    cat:host "insect",
+        "mammalian",
+        "zebrafish" ;
+    cat:slug "Lyn_membrane_anchor" ;
+    cat:sourceAccession "UniProt:P25911" .
 
 part:M-MLV_RT a sbol:Component ;
     rdfs:label "M-MLV reverse transcriptase" ;
@@ -10405,6 +10642,35 @@ part:PGK1_terminator a sbol:Component ;
     cat:slug "PGK1_terminator" ;
     cat:sourceAccession "NCBI:X59720" .
 
+part:PI-SceI_site a sbol:Component ;
+    rdfs:label "PI-SceI site" ;
+    dcterms:description "Cutting site of the homing endonuclease PI-SceI, a yeast enzyme. The site is so long that it rarely occurs by chance, so vectors carry it to join DNA pieces, for example in adenovirus vectors. In the yeast genome the enzyme cuts at one place." ;
+    dcterms:references pubmed:11600710,
+        pubmed:12219083,
+        pubmed:1437572,
+        pubmed:8408039,
+        pubmed:8913299,
+        pubmed:8932361,
+        pubmed:9853524 ;
+    dcterms:title "PI-SceI site" ;
+    sbol:displayId "PI-SceI_site" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PI-SceI_site_sequence ;
+    sbol:role so:0000410 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "PI-SceI cut site",
+        "PI-SceI recognition site",
+        "VDE recognition site",
+        "VDE site" ;
+    cat:category "binding" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:PI-SceI_site_claim_adenovirus,
+        part:PI-SceI_site_claim_linear_dna,
+        part:PI-SceI_site_claim_size ;
+    cat:host "any" ;
+    cat:slug "PI-SceI_site" .
+
 part:PKI_NES a sbol:Component ;
     rdfs:label "PKI nuclear export signal" ;
     dcterms:description "Nuclear export signal from the human protein PKI, an inhibitor of protein kinase A. Fused to another protein, it has that protein exported quickly from the nucleus." ;
@@ -12132,6 +12398,30 @@ part:RUBY a sbol:Component ;
     cat:host "plants" ;
     cat:slug "RUBY" ;
     cat:sourceAccession "NCBI:UYI58482.1" .
+
+part:ReaChR a sbol:Component ;
+    rdfs:label "ReaChR" ;
+    dcterms:description "Light-gated channel that makes neurons fire in orange to red light, which passes through tissue better than blue light. It is built from Volvox and Chlamydomonas channels and reaches the plasma membrane well." ;
+    dcterms:references pubmed:23995068,
+        pubmed:27803649 ;
+    dcterms:title "ReaChR" ;
+    sbol:displayId "ReaChR" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ReaChR_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KF448069.1> ;
+    skos:altLabel "VCOMET-ReaChR",
+        "red-activatable channelrhodopsin" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:ReaChR_claim_deep_tissue,
+        part:ReaChR_claim_two_photon,
+        part:ReaChR_claim_wavelength ;
+    cat:host "mammalian" ;
+    cat:slug "ReaChR" ;
+    cat:sourceAccession "GenBank:KF448069.1" .
 
 part:RepC a sbol:Component ;
     rdfs:label "RepC" ;
@@ -30487,6 +30777,128 @@ part:BydvJ_feature_0_range a sbol:Range ;
     sbol:sequence part:BydvJ_sequence ;
     sbol:start 54 .
 
+part:C1C2_claim_composition a cat:FunctionalClaim ;
+    rdfs:label "It joins helices 1-5 of ChR1 to helices 6-7 of ChR2." ;
+    dcterms:references pubmed:33173715 ;
+    prov:wasDerivedFrom pubmed:33173715 ;
+    prov:wasGeneratedBy part:C1C2_claim_composition_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"ChR1\": \"1-245\", \"ChR2\": \"207-315\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "consists of 1–245 amino acids (TM1-5) from ChR1 and 207–315 amino acids (TM6-7) from ChR2" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what the chimera is made of" .
+
+part:C1C2_claim_composition_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:C1C2_claim_inactivation a cat:FunctionalClaim ;
+    rdfs:label "Under steady light its current drops by 33%, against 77% for ChR2." ;
+    dcterms:references pubmed:19254539 ;
+    prov:wasDerivedFrom pubmed:19254539 ;
+    prov:wasGeneratedBy part:C1C2_claim_inactivation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"ChR2_percent\": 77, \"inactivation_percent\": 33}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "ChEF undergoes only 33% inactivation, compared with 77% for ChR2." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "advantage over ChR2" .
+
+part:C1C2_claim_inactivation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:C1C2_claim_wavelength a cat:FunctionalClaim ;
+    rdfs:label "It responds best to blue light of about 449 nm." ;
+    dcterms:references pubmed:33173715 ;
+    prov:wasDerivedFrom pubmed:33173715 ;
+    prov:wasGeneratedBy part:C1C2_claim_wavelength_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"cells\": \"ND7/23\", \"peak_nm\": 449}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The estimated action maxima were 449±1 nm (n=6) for the naïve hWR" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which light to use" .
+
+part:C1C2_claim_wavelength_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:C1C2_sequence a sbol:Sequence ;
+    sbol:displayId "C1C2_sequence" ;
+    sbol:elements "MSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWITFALSALCLMFYGYQTWKSTCGWEEIYVATIEMIKFIIEYFHEFDEPAVIYSSNGNKTVWLRYAEWLLTCPVILIHLSNLTGLANDYNKRTMGLLVSDIGTIVWGTTAALSKGYVRVIFFLMGLCYGIYTFFNAAKVYIEAYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:C1V1_claim_kinetics a cat:FunctionalClaim ;
+    rdfs:label "The E122T and the E162T change each make the channel close faster." ;
+    dcterms:references pubmed:21796121 ;
+    prov:wasDerivedFrom pubmed:21796121 ;
+    prov:wasGeneratedBy part:C1V1_claim_kinetics_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"changes\": [\"E122T\", \"E162T\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "the E162T mutation (homologous to a ChETA mutation in ChR2) and the E122T mutation both significantly reduced τoff" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which form to choose" .
+
+part:C1V1_claim_kinetics_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:C1V1_claim_wavelength a cat:FunctionalClaim ;
+    rdfs:label "With E122T it makes neurons fire reliably in 630 nm light." ;
+    dcterms:references pubmed:21796121 ;
+    prov:wasDerivedFrom pubmed:21796121 ;
+    prov:wasGeneratedBy part:C1V1_claim_wavelength_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"form\": \"E122T\", \"wavelength_nm\": 630}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "reliable spiking with 630 nm light could be obtained" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which light to use" .
+
+part:C1V1_claim_wavelength_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:C1V1_sequence a sbol:Sequence ;
+    sbol:displayId "C1V1_sequence" ;
+    sbol:elements "MSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWITFALSALCLMFYGYQTWKSTCGWEEIYVATIEMIKFIIEYFHEFDEPAVIYSSNGNKTVWLRYAEWLLTCPVLLIHLSNLTGLKDDYSKRTMGLLVSDVGCIVWGATSAMCTGWTKILFFLISLSYGMYTYFHAAKVYIEAFHTVPKGICRELVRVMAWTFFVAWGMFPVLFLLGTEGFGHISPYGSAIGHSILDLIAKNMWGVLGNYLRVKIHEHILLYGDIRKKQKITIAGQEMEVETLVAEEED" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:CAG_promoter_claim_ag_promoter_globin_acceptor a cat:FunctionalClaim ;
     rdfs:label "Replacing the 3' splice sequence of the chicken beta-actin promoter with that of rabbit beta-globin raised beta-galactosidase synthesis about 2.5-fold; the hybrid is called the AG promoter." ;
     dcterms:references pubmed:2551778 ;
@@ -32406,6 +32818,62 @@ part:Cfa_N-intein_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ChIEF_claim_axons a cat:FunctionalClaim ;
+    rdfs:label "In axons of the mouse visual cortex it could be driven reliably at up to 60 light pulses per second." ;
+    dcterms:references pubmed:27489370 ;
+    prov:wasDerivedFrom pubmed:27489370 ;
+    prov:wasGeneratedBy part:ChIEF_claim_axons_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"cells\": \"mouse cortical axons\", \"frequency_Hz\": 60}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "oChIEF and Chronos evoked photocurrents that inactivated minimally and could produce reliable axon stimulation at frequencies up to 60 Hz" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "measured by another group" .
+
+part:ChIEF_claim_axons_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ChIEF_claim_kinetics a cat:FunctionalClaim ;
+    rdfs:label "The I170V change makes the channel close faster and keeps the low inactivation, so it follows stimulation above 25 Hz better." ;
+    dcterms:references pubmed:19254539 ;
+    prov:wasDerivedFrom pubmed:19254539 ;
+    prov:wasGeneratedBy part:ChIEF_claim_kinetics_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"cells\": [\"HEK293\", \"hippocampal neurons\"], \"frequency_Hz\": \">25\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "accelerates the rate of channel closure while retaining reduced inactivation, leading to more consistent responses when stimulated above 25 Hz in both HEK293 cells and cultured hippocampal neurons" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how it differs from the original" .
+
+part:ChIEF_claim_kinetics_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ChIEF_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:19254539 ;
+    dcterms:title "I170V" ;
+    sbol:displayId "ChIEF_feature_0" ;
+    sbol:hasLocation part:ChIEF_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:ChIEF_feature_0_range a sbol:Range ;
+    sbol:end 171 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ChIEF_sequence ;
+    sbol:start 171 .
+
 part:ChR2_H134R_claim_photocurrent a cat:FunctionalClaim ;
     rdfs:label "In hippocampal neurons H134R raises the steady-state current of channelrhodopsin-2 2.4-fold and its peak current 1.7-fold." ;
     dcterms:references pubmed:18160630 ;
@@ -33737,6 +34205,78 @@ part:CuO_sequence a sbol:Sequence ;
     sbol:displayId "CuO_sequence" ;
     sbol:elements "ACAAACAGACAATCTGGTCTGTTTGT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Cya_reporter_claim_animal_cells a cat:FunctionalClaim ;
+    rdfs:label "Fused to the Yersinia protein YopE, it raised cyclic AMP in infected HeLa cells." ;
+    dcterms:references pubmed:7885236 ;
+    prov:wasDerivedFrom pubmed:7885236 ;
+    prov:wasGeneratedBy part:Cya_reporter_claim_animal_cells_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"fusion\": \"YopE\", \"host_cell\": \"HeLa\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Infection of a monolayer of HeLa cells by the recombinant Y. enterocolitica strain led to a significant increase of cAMP." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "works for injection into animal cells" .
+
+part:Cya_reporter_claim_animal_cells_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Cya_reporter_claim_plant_cells a cat:FunctionalClaim ;
+    rdfs:label "Fused to the Pseudomonas syringae protein AvrPto, it reports injection into plant cells." ;
+    dcterms:references pubmed:22558318 ;
+    prov:wasDerivedFrom pubmed:22558318 ;
+    prov:wasGeneratedBy part:Cya_reporter_claim_plant_cells_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"fusion\": \"AvrPto\", \"host_cell\": \"Nicotiana benthamiana leaves\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "we showed that P. s. tomato DC3000 efficiently translocates an AvrPto-Cya hybrid protein into the leaves of tomato or Nicotiana benthamiana plants in a T3SS-dependent manner" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "works for injection into plant cells" .
+
+part:Cya_reporter_claim_plant_cells_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cya_reporter_claim_principle a cat:FunctionalClaim ;
+    rdfs:label "The enzyme makes cyclic AMP only once it is inside a eukaryotic cell, where it finds calmodulin." ;
+    dcterms:references pubmed:22558318 ;
+    prov:wasDerivedFrom pubmed:22558318 ;
+    prov:wasGeneratedBy part:Cya_reporter_claim_principle_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"cofactor\": \"calmodulin\", \"product\": \"cAMP\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Cya is a bacterial adenylate cyclase that produces cAMP only when it is delivered into the cytoplasm of eukaryotic cells, where it can bind to its cofactor calmodulin" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how the assay is read" .
+
+part:Cya_reporter_claim_principle_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Cya_reporter_sequence a sbol:Sequence ;
+    sbol:displayId "Cya_reporter_sequence" ;
+    sbol:elements "QQSHQAGYANAADRESGIPAAVLDGIKAVAKEKNATLMFRLVNPHSTSLIAEGVATKGLGVHAKSSDWGLQAGYIPVNPNLSKLFGRAPEVIARADNDVNSSLAHGHTAVDLTLSKERLDYLRQAGLVTGMADGVVASNHAGYEQFEFRVKETSDGRYAVQYRRKGGDDFEAVKVIGNAAGIPLTADIDMFAIMPHLSNFRDSARSSVTSGDSVTDYLARTRRAASEATGGLDRERIDLLWKIARAGARSAVGTEARRQFRYDGDMNIGVITDFELEVRNALNRRAHAVGAQDVVQHGTEQNNPFPEADEKIFVVSATGESQMLTRGQLKEYIGQQRGEGYVFYENRAYGVAGKSLFDDGLGAAPGVPSGRSKFSPDVLETVPASPGLRRPSLGAVERQDSGYDS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:CymR_sequence a sbol:Sequence ;
@@ -36408,39 +36948,160 @@ part:FMV_34S_promoter_feature_0_range a sbol:Range ;
 
 part:FRB_T2098L a sbol:Component ;
     rdfs:label "FRB (T2098L)" ;
-    dcterms:description "Domain of human mTOR that binds an FKBP12 fusion when you add a rapalog, a relative of rapamycin. Use it to bring two proteins together with a drug. One mutation lets it accept rapalogs such as AP21967, which spare the cell's own mTOR." ;
+    dcterms:description "Domain of human mTOR that binds an FKBP12 fusion when you add a rapalog, a relative of rapamycin. Use it to bring two proteins together with a drug. One mutation lets it accept rapalogs such as AP21967, which spare the cell's own mTOR; rapamycin itself works too." ;
     dcterms:references pubmed:16426976,
+        pubmed:17525916,
+        pubmed:18159238,
+        pubmed:26750734,
         pubmed:7539137,
         pubmed:9223271 ;
     dcterms:title "FRB (T2098L)" ;
     sbol:displayId "FRB_T2098L" ;
+    sbol:hasFeature part:FRB_T2098L_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:FRB_T2098L_sequence ;
     sbol:role so:0000417 ;
     sbol:type sbo:0000252 ;
-    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/QJX60194.1> ;
-    skos:altLabel "FKBP-rapamycin binding domain",
-        "FKBP12-rapamycin-binding domain",
-        "FRAP FRB",
-        "FRB",
-        "FRB T2098L",
-        "FRB domain",
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/MG437038.1> ;
+    skos:altLabel "FRB T2098L",
         "FRB(T2098L)",
-        "FRB*",
         "FRB-T2098L",
         "FRBL",
-        "FRBT2098L",
-        "mTOR FRB" ;
+        "FRBT2098L" ;
     cat:category "protein_tag_domain" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:FRB_T2098L_claim_rapalog,
+        part:FRB_T2098L_claim_stability ;
     cat:host "mammalian" ;
     cat:slug "FRB_T2098L" ;
-    cat:sourceAccession "NCBI:QJX60194.1" .
+    cat:sourceAccession "GenBank:MG437038.1" .
 
-part:FRB_T2098L_sequence a sbol:Sequence ;
-    sbol:displayId "FRB_T2098L_sequence" ;
-    sbol:elements "ILWHEMWHEGLEEASRLYFGERNVKGMFEVLEPLHAMMERGPQTLKETSFNQAYGRDLMEAQEWCRKYMKSGNVKDLLQAWDLYYHVFRRISK" ;
+part:FRB_T2098L_claim_rapalog a cat:FunctionalClaim ;
+    rdfs:label "With T2098L, FRB binds the rapalogs AP23102 and AP21967 tightly, and rapamycin still works." ;
+    dcterms:references pubmed:18159238 ;
+    prov:wasDerivedFrom pubmed:18159238 ;
+    prov:wasGeneratedBy part:FRB_T2098L_claim_rapalog_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"change\": \"T2098L\", \"ligands\": [\"AP21967\", \"AP23102\", \"rapamycin\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "While this mutation conserves the capacity of FRB to be dimerized also by rapamycin, it binds with high affinity these rapalogs, such as the AP23102 or AP21967 compounds" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "discussion" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which drug to add" .
+
+part:FRB_T2098L_claim_rapalog_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:FRB_T2098L_claim_stability a cat:FunctionalClaim ;
+    rdfs:label "T2098L makes the domain less stable; unstable FRB mutants gave low protein levels in cells until rapamycin was added." ;
+    dcterms:references pubmed:17525916 ;
+    prov:wasDerivedFrom pubmed:17525916 ;
+    prov:wasGeneratedBy part:FRB_T2098L_claim_stability_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"change\": \"T2098L\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Our results implicate the T2098L point mutation as a key determinant of instability." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "a fusion may be made at a lower level without the drug" .
+
+part:FRB_T2098L_claim_stability_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:FRB_T2098L_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:17525916,
+        pubmed:18159238 ;
+    dcterms:title "T2098L" ;
+    sbol:displayId "FRB_T2098L_feature_0" ;
+    sbol:hasLocation part:FRB_T2098L_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:FRB_T2098L_feature_0_range a sbol:Range ;
+    sbol:end 78 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:FRB_T2098L_sequence ;
+    sbol:start 78 .
+
+part:FRB_wild_type_claim_dimerizer a cat:FunctionalClaim ;
+    rdfs:label "Rapamycin binds FKBP12 with one face and FRB with the other, which brings the two together." ;
+    dcterms:references pubmed:16426976 ;
+    prov:wasDerivedFrom pubmed:16426976 ;
+    prov:wasGeneratedBy part:FRB_wild_type_claim_dimerizer_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"ligand\": \"rapamycin\", \"partner\": \"FKBP12\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Rapamycin has two binding surfaces: one that binds to FKBP12 and the other to the Frb domain of mTor/FRAP, directing their dimerization." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how the part is used" .
+
+part:FRB_wild_type_claim_dimerizer_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:FRB_wild_type_claim_growth a cat:FunctionalClaim ;
+    rdfs:label "Rapamycin itself stops cells from proliferating, because it binds the cell's own mTOR." ;
+    dcterms:references pubmed:9223271 ;
+    prov:wasDerivedFrom pubmed:9223271 ;
+    prov:wasGeneratedBy part:FRB_wild_type_claim_growth_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"drug\": \"rapamycin\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "rapamycin is an inhibitor of cell proliferation, the result of binding to FKBP12-rapamycin-associated protein (FRAP)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "side effect of the inducer" .
+
+part:FRB_wild_type_claim_growth_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:FRB_wild_type_claim_recruitment a cat:FunctionalClaim ;
+    rdfs:label "With FRB fused to a plasma membrane anchor, 200 nM rapamycin quickly recruited an FKBP fusion to the membrane." ;
+    dcterms:references pubmed:28954824 ;
+    prov:wasDerivedFrom pubmed:28954824 ;
+    prov:wasGeneratedBy part:FRB_wild_type_claim_recruitment_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"rapamycin_nM\": 200}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Live-cell imaging demonstrated that the clathrin hook was rapidly recruited to the plasma membrane in response to rapamycin (200 nM)." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "a working dose" .
+
+part:FRB_wild_type_claim_recruitment_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:FRB_wild_type_sequence a sbol:Sequence ;
+    sbol:displayId "FRB_wild_type_sequence" ;
+    sbol:elements "ILWHEMWHEGLEEASRLYFGERNVKGMFEVLEPLHAMMERGPQTLKETSFNQAYGRDLMEAQEWCRKYMKSGNVKDLTQAWDLYYHVFRRISK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -36970,6 +37631,56 @@ part:FokI_cleavage_domain_claim_zfn_fusion_provenance a prov:Activity ;
 part:FokI_cleavage_domain_sequence a sbol:Sequence ;
     sbol:displayId "FokI_cleavage_domain_sequence" ;
     sbol:elements "QLVKSELEEKKSELRHKLKYVPHEYIELIEIARNSTQDRILEMKVMEFFMKVYGYRGKHLGGSRKPDGAIYTVGSPIDYGVIVDTKAYSGGYNLPIGQADEMQRYVEENQTRNKHINPNEWWKVYPSSVTEFKFLFVSGHFKGNYKAQLTRLNHITNCNGAVLSVEELLIGGEMIKAGTLTLEEVRRKFNNGEINF" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Fyn_membrane_anchor_claim_lipids a cat:FunctionalClaim ;
+    rdfs:label "Fast anchoring needs both myristate and palmitate, the latter on cysteine 3." ;
+    dcterms:references pubmed:9060467 ;
+    prov:wasDerivedFrom pubmed:9060467 ;
+    prov:wasGeneratedBy part:Fyn_membrane_anchor_claim_lipids_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "post_translational" ;
+    cat:claimValue "{\"myristoylation\": \"Gly2\", \"palmitoylation\": \"Cys3\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "rapid membrane anchoring is exclusively conferred by the combination of N-myristoylation plus palmitoylation of cysteine-3" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which residues must stay free and intact" .
+
+part:Fyn_membrane_anchor_claim_lipids_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Fyn_membrane_anchor_claim_sufficiency a cat:FunctionalClaim ;
+    rdfs:label "The first 14 residues of Fyn are enough to bring v-Src rapidly to membranes." ;
+    dcterms:references pubmed:9060467 ;
+    prov:wasDerivedFrom pubmed:9060467 ;
+    prov:wasGeneratedBy part:Fyn_membrane_anchor_claim_sufficiency_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"residues\": 14}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "these first 14 amino acids of Fyn were sufficient to induce rapid membrane targeting of v-Src" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows the signal works on another protein" .
+
+part:Fyn_membrane_anchor_claim_sufficiency_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Fyn_membrane_anchor_sequence a sbol:Sequence ;
+    sbol:displayId "Fyn_membrane_anchor_sequence" ;
+    sbol:elements "MGCVQCKDKEATKLTE" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -44379,6 +45090,77 @@ part:HygR_feature_0_range a sbol:Range ;
     sbol:sequence part:HygR_sequence ;
     sbol:start 198 .
 
+part:I-CeuI_site_claim_chromosome a cat:FunctionalClaim ;
+    rdfs:label "The enzyme cuts the Salmonella typhimurium chromosome seven times, once in each ribosomal RNA operon, and that of E. coli K-12 also into seven fragments." ;
+    dcterms:references pubmed:8341713 ;
+    prov:wasDerivedFrom pubmed:8341713 ;
+    prov:wasGeneratedBy part:I-CeuI_site_claim_chromosome_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"cuts\": 7, \"hosts\": [\"S. typhimurium\", \"E. coli K-12\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "This enzyme digests DNA of Salmonella typhimurium at seven sites, each corresponding to one of the rrl genes of the rrn operons, but at no other site." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "do not express the enzyme in E. coli without care" .
+
+part:I-CeuI_site_claim_chromosome_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:I-CeuI_site_claim_overhang a cat:FunctionalClaim ;
+    rdfs:label "The enzyme makes a staggered cut that leaves the 3′ overhang CTAA." ;
+    dcterms:references pubmed:1916294 ;
+    prov:wasDerivedFrom pubmed:1916294 ;
+    prov:wasGeneratedBy part:I-CeuI_site_claim_overhang_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"end\": \"3'\", \"overhang\": \"CTAA\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "produces a staggered cut 5 bp downstream from this site, yielding 4-nucleotide (CTAA), 3'-OH overhangs" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "needed to design ligations" .
+
+part:I-CeuI_site_claim_overhang_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:I-CeuI_site_claim_size a cat:FunctionalClaim ;
+    rdfs:label "A 26 bp fragment is enough for cutting; within it, 19 bp matter." ;
+    dcterms:references pubmed:1475201 ;
+    prov:wasDerivedFrom pubmed:1475201 ;
+    prov:wasGeneratedBy part:I-CeuI_site_claim_size_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"recognised_bp\": 19, \"sufficient_bp\": 26}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Single-base substitutions that completely abolish endonuclease activity delimit a 15-bp sequence whereas those that reduce the cleavage rate define a 19-bp sequence that extends from position -7 to position +12 with respect to the Ce LSU.5 intron insertion site." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how much of the site must be kept" .
+
+part:I-CeuI_site_claim_size_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:I-CeuI_site_sequence a sbol:Sequence ;
+    sbol:displayId "I-CeuI_site_sequence" ;
+    sbol:elements "TAACTATAACGGTCCTAAGGTAGCGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:I-SceI_endonuclease_sequence a sbol:Sequence ;
     sbol:displayId "I-SceI_endonuclease_sequence" ;
     sbol:elements "MKNIKKNQVMNLGPNSKLLKEYKSQLIELNIEQFEAGIGLILGDAYIRSRDEGKTYCMQFEWKNKAYMDHVCLLYDQWVLSPPHKKERVNHLGNLVITWGAQTFKHQAFNKLANLFIVNNKKTIPNNLVENYLTPMSLAYWFMDDGGKWDYNKNSTNKSIVLNTQSFTFEEVEYLVKGLRNKFQLNCYVKINKNKPIIYIDSMSYLIFYNLIKPYLIPQMMYKLPNTISSETFLK" ;
@@ -47454,6 +48236,56 @@ part:LbCas12a_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Lck_membrane_anchor_claim_sufficiency a cat:FunctionalClaim ;
+    rdfs:label "The Lck motif brought two proteins that are normally cytosolic to the plasma membrane of COS cells." ;
+    dcterms:references pubmed:9092949 ;
+    prov:wasDerivedFrom pubmed:9092949 ;
+    prov:wasGeneratedBy part:Lck_membrane_anchor_claim_sufficiency_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"cells\": \"COS\", \"passengers\": [\"chloramphenicol acetyl transferase\", \"galectin-3\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "this motif is sufficient to encode correct lipid modification and to target these chimaeras to the plasma membrane" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows the signal works on other proteins" .
+
+part:Lck_membrane_anchor_claim_sufficiency_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Lck_membrane_anchor_claim_zebrafish a cat:FunctionalClaim ;
+    rdfs:label "A zebrafish line that makes mNeonGreen with this signal has its plasma membranes labelled." ;
+    dcterms:references pubmed:33350383 ;
+    prov:wasDerivedFrom pubmed:33350383 ;
+    prov:wasGeneratedBy part:Lck_membrane_anchor_claim_zebrafish_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"fusion\": \"mNeonGreen\", \"host\": \"zebrafish\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "that ubiquitously labels the plasma membrane with mNG" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "works in a whole animal" .
+
+part:Lck_membrane_anchor_claim_zebrafish_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Lck_membrane_anchor_sequence a sbol:Sequence ;
+    sbol:displayId "Lck_membrane_anchor_sequence" ;
+    sbol:elements "MGCVCSSNPE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:LexA_operator a sbol:Component ;
     rdfs:label "LexA operator" ;
     dcterms:description "Binding site for the bacterial repressor LexA. Copies in front of a minimal promoter make a target that answers to LexA fusion proteins, as in yeast two-hybrid reporters and estradiol-switched plant vectors. Each copy holds two overlapping LexA sites." ;
@@ -47901,6 +48733,34 @@ part:LuxR_feature_0_range a sbol:Range ;
 part:LwaCas13a_sequence a sbol:Sequence ;
     sbol:displayId "LwaCas13a_sequence" ;
     sbol:elements "MKVTKVDGISHKKYIEEGKLVKSTSEENRTSERLSELLSIRLDIYIKNPDNASEEENRIRRENLKKFFSNKVLHLKDSVLYLKNRKEKNAVQDKNYSEEDISEYDLKNKNSFSVLKKILLNEDVNSEELEIFRKDVEAKLNKINSLKYSFEENKANYQKINENNVEKVGGKSKRNIIYDYYRESAKRNDYINNVQEAFDKLYKKEDIEKLFFLIENSKKHEKYKIREYYHKIIGRKNDKENFAKIIYEEIQNVNNIKELIEKIPDMSELKKSQVFYKYYLDKEELNDKNIKYAFCHFVEIEMSQLLKNYVYKRLSNISNDKIKRIFEYQNLKKLIENKLLNKLDTYVRNCGKYNYYLQVGEIATSDFIARNRQNEAFLRNIIGVSSVAYFSLRNILETENENDITGRMRGKTVKNNKGEEKYVSGEVDKIYNENKQNEVKENLKMFYSYDFNMDNKNEIEDFFANIDEAISSIRHGIVHFNLELEGKDIFAFKNIAPSEISKKMFQNEINEKKLKLKIFKQLNSANVFNYYEKDVIIKYLKNTKFNFVNKNIPFVPSFTKLYNKIEDLRNTLKFFWSVPKDKEEKDAQIYLLKNIYYGEFLNKFVKNSKVFFKITNEVIKINKQRNQKTGHYKYQKFENIEKTVPVEYLAIIQSREMINNQDKEEKNTYIDFIQQIFLKGFIDYLNKNNLKYIESNNNNDNNDIFSKIKIKKDNKEKYDKILKNYEKHNRNKEIPHEINEFVREIKLGKILKYTENLNMFYLILKLLNHKELTNLKGSLEKYQSANKEETFSDELELINLLNLDNNRVTEDFELEANEIGKFLDFNENKIKDRKELKKFDTNKIYFDGENIIKHRAFYNIKKYGMLNLLEKIADKAKYKISLKELKEYSNKKNEIEKNYTMQQNLHRKYARPKKDEKFNDEDYKEYEKAIGNIQKYTHLKNKVEFNELNLLQGLLLKILHRLVGYTSIWERDLRFRLKGEFPENHYIEEIFNFDNSKNVKYKSGQIVEKYINFYKELYKDNVEKRSIYSDKKVKKLKQEKKDLYIRNYIAHFNYIPHAEISLLEVLENLRKLLSYDRKLKNAIMKSIVDILKEYGFVATFKIGADKKIEIQTLESEKIVHLKNLKKKKLMTDRNSEELCELVKVMFEYKALE" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Lyn_membrane_anchor_claim_targeting a cat:FunctionalClaim ;
+    rdfs:label "Put in front of an active form of the protein ezrin, the signal placed it all over the plasma membrane." ;
+    dcterms:references pubmed:34635648 ;
+    prov:wasDerivedFrom pubmed:34635648 ;
+    prov:wasGeneratedBy part:Lyn_membrane_anchor_claim_targeting_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "function" ;
+    cat:claimValue "{\"cells\": \"MDA-MB-231\", \"passenger\": \"ezrin T567E\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "MA-ezrin was globally localized to the PM" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "shows the signal works on another protein" .
+
+part:Lyn_membrane_anchor_claim_targeting_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:Lyn_membrane_anchor_sequence a sbol:Sequence ;
+    sbol:displayId "Lyn_membrane_anchor_sequence" ;
+    sbol:elements "MGCIKSKRKD" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -51301,6 +52161,77 @@ part:PGK1_promoter_sequence a sbol:Sequence ;
 part:PGK1_terminator_sequence a sbol:Sequence ;
     sbol:displayId "PGK1_terminator_sequence" ;
     sbol:elements "ATTGAATTGAATTGAAATCGATAGATCAATTTTTTTCTTTTCTCTTTCCCCATCCTTTACGCTAAAATAATAGTTTATTTTATTTTTTGAATATTTTTTATTTATATACGTATATATAGACTATTATTTATCTTTTAATGATTATTAAGATTTTTATTAAAAAAAAATTCGCTCCTCTTTTAATGCCTTTATGCAGTTTTTTTTTCCCATTCGATATTTCTATGTTCGGGTTCAGCGTATTTTAAGTTTAATAACTCGAAAATTCTGCGTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PI-SceI_site_claim_adenovirus a cat:FunctionalClaim ;
+    rdfs:label "With an I-CeuI site, it serves to ligate a gene into an adenovirus vector plasmid." ;
+    dcterms:references pubmed:9853524 ;
+    prov:wasDerivedFrom pubmed:9853524 ;
+    prov:wasGeneratedBy part:PI-SceI_site_claim_adenovirus_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"partner_site\": \"I-CeuI\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "the plasmid for E1-deleted adenovirus vector could be easily prepared by in vitro ligation using the I-CeuI and PI-SceI sites" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "typical use" .
+
+part:PI-SceI_site_claim_adenovirus_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:PI-SceI_site_claim_linear_dna a cat:FunctionalClaim ;
+    rdfs:label "A site of about 30 bp is cut well on supercoiled plasmids; a linear plasmid needs about 40 to 50 bp of the natural sequence." ;
+    dcterms:references pubmed:8932361 ;
+    prov:wasDerivedFrom pubmed:8932361 ;
+    prov:wasGeneratedBy part:PI-SceI_site_claim_linear_dna_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"linear_plasmid_bp\": \"40-50\", \"supercoiled_bp\": 30}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "efficient cleavage is observed with a DNA containing approximatel 30 bp of the natural recognition sequence using supercoiled plasmids, approximately 40-50 bp using linearized plasmids and > 50 bp using synthetic double-stranded oligodeoxynucleotides" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "a site near a DNA end, or in linear DNA, may cut poorly" .
+
+part:PI-SceI_site_claim_linear_dna_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:PI-SceI_site_claim_size a cat:FunctionalClaim ;
+    rdfs:label "The enzyme touches a site of 31 bp, which is not symmetrical." ;
+    dcterms:references pubmed:8913299 ;
+    prov:wasDerivedFrom pubmed:8913299 ;
+    prov:wasGeneratedBy part:PI-SceI_site_claim_size_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "recognition_specificity" ;
+    cat:claimValue "{\"site_bp\": 31}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "makes numerous base-specific and phosphate backbone contacts with its 31 bp asymmetrical recognition site" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why the site is rare" .
+
+part:PI-SceI_site_claim_size_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:PI-SceI_site_sequence a sbol:Sequence ;
+    sbol:displayId "PI-SceI_site_sequence" ;
+    sbol:elements "TCTATGTCGGGTGCGGAGAAAGAGGTAATGAAATGG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -56252,6 +57183,77 @@ part:RUBY_feature_4_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:RUBY_sequence ;
     sbol:start 817 .
+
+part:ReaChR_claim_deep_tissue a cat:FunctionalClaim ;
+    rdfs:label "In mice, red light through the intact skull excited neurons that carry it." ;
+    dcterms:references pubmed:23995068 ;
+    prov:wasDerivedFrom pubmed:23995068 ;
+    prov:wasGeneratedBy part:ReaChR_claim_deep_tissue_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"mouse\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "We used ReaChR expressed in the vibrissa motor cortex to drive spiking and vibrissa motion in awake mice when excited with red light through intact skull." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "its main advantage" .
+
+part:ReaChR_claim_deep_tissue_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ReaChR_claim_two_photon a cat:FunctionalClaim ;
+    rdfs:label "In brain slices, two-photon light made single neurons that carry it fire reliably." ;
+    dcterms:references pubmed:27803649 ;
+    prov:wasDerivedFrom pubmed:27803649 ;
+    prov:wasGeneratedBy part:ReaChR_claim_two_photon_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"illumination\": \"two-photon\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "We demonstrated reliable action potential generation in ReaChR-expressing neurons" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "measured by another group" .
+
+part:ReaChR_claim_two_photon_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ReaChR_claim_wavelength a cat:FunctionalClaim ;
+    rdfs:label "It is best excited with orange to red light, about 590 to 630 nm." ;
+    dcterms:references pubmed:23995068 ;
+    prov:wasDerivedFrom pubmed:23995068 ;
+    prov:wasGeneratedBy part:ReaChR_claim_wavelength_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "biophysics" ;
+    cat:claimValue "{\"wavelength_nm\": \"590-630\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "is optimally excited with orange to red light (λ ∼590-630 nm)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which light to use" .
+
+part:ReaChR_claim_wavelength_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ReaChR_sequence a sbol:Sequence ;
+    sbol:displayId "ReaChR_sequence" ;
+    sbol:elements "MVSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWVVFALSVACLGWYAYQAWRATCGWEEVYVALIEMMKSIIEAFHEFDSPATLWLSSGNGVVWMRYGEWLLTCPVILIHLSNLTGLKDDYSKRTMGLLVSDVGCIVWGATSAMCTGWTKILFFLISLSYGMYTYFHAAKVYIEAFHTVPKGLCRQLVRAMAWLFFVSWGMFPVLFLLGPEGFGHISPYGSAIGHSILDLIAKNMWGVLGNYLRVKIHEHILLYGDIRKKQKITIAGQEMEVETLVAEEEDKYESS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:RepC_RSF1010_sequence a sbol:Sequence ;
     sbol:displayId "RepC_RSF1010_sequence" ;
@@ -87497,6 +88499,12 @@ part:CaMV_35S_promoter_pBI121_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ChIEF_sequence a sbol:Sequence ;
+    sbol:displayId "ChIEF_sequence" ;
+    sbol:elements "MVSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWITFALSALCLMFYGYQTWKSTCGWEEIYVATIEMIKFIIEYFHEFDEPAVIYSSNGNKTVWLRYAEWLLTCPVVLIHLSNLTGLANDYNKRTMGLLVSDIGTIVWGTTAALSKGYVRVIFFLMGLCYGIYTFFNAAKVYIEAYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ChR2_H134R_sequence a sbol:Sequence ;
     sbol:displayId "ChR2_H134R_sequence" ;
     sbol:elements "MDYGGALSAVGRELLFVTNPVVVNGSVLVPEDQCYCAGWIESRGTNGAQTASNVLQWLAAGFSILLLMFYAYQTWKSTCGWEEIYVCAIEMVKVILEFFFEFKNPSMLYLATGHRVQWLRYAEWLLTCPVILIRLSNLTGLSNDYSRRTMGLLVSDIGTIVWGATSAMATGYVKVIFFCLGLCYGANTFFHAAKAYIEGYHTVPKGRCRQVVTGMAWLFFVSWGMFPILFILGPEGFGVLSVYGSTVGHTIIDLMSKNCWGLLGHYLRVLIHEHILIHGDIRKTTKLNIGGTEIEVETLVEDEAEAGAV" ;
@@ -87638,6 +88646,12 @@ part:FMV_34S_promoter_sequence a sbol:Sequence ;
     sbol:displayId "FMV_34S_promoter_sequence" ;
     sbol:elements "GAATTCAGACAAATTTGGGAAAAATCCAGATTATCTGATCTTGAAGATGGAGTCGCTGAAAAATTCTACACAGAAGATAAAGCTACAAAATCCCTCTTCACATTCACAGAAAATGCAGAACCATATCTTGTTCATGCAGCTTTCCGTGCAGGATTAGCAAAGGTAATCTACCCTAGTCCAAATCTCCAAGAACTCAAATGGTTCCCAAGAGATATCGTTAAGGCAATCAAACATTTCCGGAAGAAAGTGTTAAACGCCAAAGACTCAGCAATCTACATCAAGATTTTCAGCAGTCTACCAGATTGGAAACAATCAGAAAGGTTCACGCCTTACCATTTCTTGCAAATTGGTATTTCCAAAGCAAAGAAAGAGCTCCCAAGCACGAAGGCATGTGTCGGAAAAGATTTTCCAACCGAGCAGCAGATGGCAGCAATCAGATCATCAAGTCTGAAAACCATAGTCGAAAAATTACAGGAGATAAAAAATGACTCAACTGTAAAAATCAACTATGACTCAAGCACATGCATCATCTCGAGCAAGTGTACAAAAAAGATTACCACGGAAGAAATTCACAAGGTAAAACTTTTTGAGAAAAGATTGATCAACATCAATCAAATCAATTGTGGAGACCACACAAAGAAATTGTGGTGTAAAATTCTACAGAAAAAGTACGAAGAGCATCTTTGCCAGTACTGCAGTGGGGACCACCCACGTGACAACAAAGAAGTGGCAGACAAGTCACCTCAAAGTGGAACCCATCCACGTGATAAAAGTATCATGGCAGACAGCCGGTACAATAATGGGGAGGACAGCTTGCAAAGCAGCCCATGTGGAAGCCCACTCACAAACGCGTATTACGAACGCAGTGACGACATCCACTCAAGAATTCCATCTATTTAAAGACGGATTCATTCCCATTTGAAGATCATCAATACTCAACCAATA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:FRB_T2098L_sequence a sbol:Sequence ;
+    sbol:displayId "FRB_T2098L_sequence" ;
+    sbol:elements "ILWHEMWHEGLEEASRLYFGERNVKGMFEVLEPLHAMMERGPQTLKETSFNQAYGRDLMEAQEWCRKYMKSGNVKDLLQAWDLYYHVFRRISK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:GST a sbol:Component ;

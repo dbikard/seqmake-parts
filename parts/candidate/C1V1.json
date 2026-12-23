@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "slug": "C1V1",
+  "locus": "C1V1",
+  "id": "C1V1",
+  "description": "Light-gated channel that lets green light, rather than blue, make neurons fire. It joins the channels of two algae, Chlamydomonas (ChR1) and Volvox (VChR1). It closes slowly; the E122T and E162T changes make it faster.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MSRRPWLLALALAVALAAGSAGASTGSDATVPVATQDGPDYVFHRAHERMLFQTSYTLENNGSVICIPNNGQCFCLAWLKSNGTNAEKLAANILQWITFALSALCLMFYGYQTWKSTCGWEEIYVATIEMIKFIIEYFHEFDEPAVIYSSNGNKTVWLRYAEWLLTCPVLLIHLSNLTGLKDDYSKRTMGLLVSDVGCIVWGATSAMCTGWTKILFFLISLSYGMYTYFHAAKVYIEAFHTVPKGICRELVRVMAWTFFVAWGMFPVLFLLGTEGFGHISPYGSAIGHSILDLIAKNMWGVLGNYLRVKIHEHILLYGDIRKKQKITIAGQEMEVETLVAEEED",
+  "references": [
+    {
+      "authors": "Yizhar O, Fenno LE, Prigge M, Schneider F, Davidson TJ, O'Shea DJ, Sohal VS, Goshen I, Finkelstein J, Paz JT, Stehfest K, Fudim R, Ramakrishnan C, Huguenard JR, Hegemann P, Deisseroth K",
+      "title": "Neocortical excitation/inhibition balance in information processing and social dysfunction.",
+      "journal": "Nature. 2011;477(7363):171-178",
+      "pubmed_id": "21796121",
+      "comment": "doi:10.1038/nature10360"
+    },
+    {
+      "authors": "Lin JY, Knutsen PM, Muller A, Kleinfeld D, Tsien RY",
+      "title": "ReaChR: a red-shifted variant of channelrhodopsin enables deep transcranial optogenetic excitation.",
+      "journal": "Nat Neurosci. 2013;16(10):1499-1508",
+      "pubmed_id": "23995068",
+      "comment": "doi:10.1038/nn.3502"
+    },
+    {
+      "authors": "Izquierdo-Serra M, Hirtz JJ, Shababo B, Yuste R",
+      "title": "Two-Photon Optogenetic Mapping of Excitatory Synaptic Connectivity and Strength.",
+      "journal": "iScience. 2018;8:15-28",
+      "pubmed_id": "30268510",
+      "comment": "doi:10.1016/j.isci.2018.09.008"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 344,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "C1V1"
+        ],
+        "synonym": [
+          "C1V1 variant 2",
+          "chimeric channelrhodopsin C1V1"
+        ],
+        "note": [
+          "ChR1 up to tryptophan 163, then VChR1 (Yizhar et al. 2011). The same paper used it with E122T, E162T or both, and with the Kir2.1 trafficking signal behind it, which raised its current. A second chimera of that paper, joined at alanine 145 of ChR1, is not this protein."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "GenBank:JN223416.1",
+          "NCBI:AEL28924.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank JN223416.1 (chimeric channelrhodopsin C1V1 variant 2) 1..1032, protein AEL28924.1, the whole 344 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "kinetics",
+      "type": "sequence_variant",
+      "label": "The E122T and the E162T change each make the channel close faster.",
+      "value": {
+        "changes": [
+          "E122T",
+          "E162T"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "21796121",
+        "doi": "10.1038/nature10360",
+        "quote": "the E162T mutation (homologous to a ChETA mutation in ChR2) and the E122T mutation both significantly reduced τoff",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which form to choose",
+      "source_read": "full_text",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "wavelength",
+      "type": "biophysics",
+      "label": "With E122T it makes neurons fire reliably in 630 nm light.",
+      "value": {
+        "wavelength_nm": 630,
+        "form": "E122T"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "21796121",
+        "doi": "10.1038/nature10360",
+        "quote": "reliable spiking with 630 nm light could be obtained",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which light to use",
+      "source_read": "full_text",
+      "last_checked": "2026-12-23"
+    }
+  ]
+}
