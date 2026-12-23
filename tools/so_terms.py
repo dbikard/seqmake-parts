@@ -147,7 +147,10 @@ SO_BY_TYPE: dict[str, tuple[str, str]] = {
 # Terms used only as an explicit /db_xref (never derived), named here so a
 # reader of the catalog sees their SO name.
 SO_EXPLICIT: dict[str, str] = {
+    "SO:0000014": "INR_motif",
+    "SO:0000015": "DPE_motif",
     "SO:0000315": "TSS",
+    "SO:0001162": "MTE",
     "SO:0000552": "Shine_Dalgarno_sequence",
     "SO:0000942": "attP_site",
     "SO:0000943": "attB_site",

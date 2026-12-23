@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "slug": "DSCP",
+  "locus": "DSCP",
+  "id": "DSCP",
+  "description": "Core promoter for testing enhancers in fruit flies. Alone it gave no detectable expression in the adult central nervous system, so the enhancer in front of it decides where your gene is on. Behind GAL4 binding sites (UAS), the hsp70 core promoter gave twice the expression.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GAGCTCGCCCGGGGATCGAGCGCAGCGGTATAAAAGGGCGCGGGGTGGCTGAGAGCATCAGTTGTGAATGAATGTTCGAGCCGAGCAGACGTGCCGCTGCCTTCGTTAATATCCTTTGAATAAGCCAACTTTGAATCACAAGACGCATACCAAAC",
+  "references": [
+    {
+      "authors": "Pfeiffer BD, Jenett A, Hammonds AS, Ngo TT, Misra S, Murphy C, et al.",
+      "title": "Tools for neuroanatomy and neurogenetics in Drosophila.",
+      "journal": "Proc Natl Acad Sci U S A. 2008;105(28):9715-20",
+      "pubmed_id": "18621688",
+      "comment": "doi:10.1073/pnas.0803697105"
+    },
+    {
+      "authors": "Pfeiffer BD, Ngo TT, Hibbard KL, Murphy C, Jenett A, Truman JW, Rubin GM",
+      "title": "Refinement of tools for targeted gene expression in Drosophila.",
+      "journal": "Genetics. 2010;186(2):735-55",
+      "pubmed_id": "20697123",
+      "comment": "doi:10.1534/genetics.110.119917"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 155,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "DSCP"
+        ],
+        "synonym": [
+          "Drosophila synthetic core promoter",
+          "DSCP basal promoter",
+          "DSCP core promoter"
+        ],
+        "note": [
+          "The 155 bp printed in Fig. 1B of Pfeiffer et al. 2008: the promoter of the eve gene with bases added from the Inr to just behind the DPE. Some piggyBac vectors carry only 78 bp of it, without the first 21 and the last 56 bases."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:AB711112.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 28,
+      "end": 35,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "TATA box"
+        ],
+        "parent": [
+          "DSCP"
+        ],
+        "regulatory_class": [
+          "TATA_box"
+        ],
+        "db_xref": [
+          "SO:0000174"
+        ],
+        "note": [
+          "TATA box as marked in Fig. 1B."
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "evidence": [
+          "experimental"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 57,
+      "end": 63,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Inr"
+        ],
+        "parent": [
+          "DSCP"
+        ],
+        "regulatory_class": [
+          "other"
+        ],
+        "db_xref": [
+          "SO:0000014"
+        ],
+        "note": [
+          "Initiator motif as marked in Fig. 1B."
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "evidence": [
+          "experimental"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 76,
+      "end": 86,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "MTE"
+        ],
+        "parent": [
+          "DSCP"
+        ],
+        "regulatory_class": [
+          "other"
+        ],
+        "db_xref": [
+          "SO:0001162"
+        ],
+        "note": [
+          "Motif ten element as marked in Fig. 1B."
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "evidence": [
+          "experimental"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 86,
+      "end": 92,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "DPE"
+        ],
+        "parent": [
+          "DSCP"
+        ],
+        "regulatory_class": [
+          "other"
+        ],
+        "db_xref": [
+          "SO:0000015"
+        ],
+        "note": [
+          "Downstream promoter element as marked in Fig. 1B."
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "evidence": [
+          "experimental"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "insect"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank AB711112.1 (tetracycline-inducible expression vector p9xtetO-DSCP-DEST) 385..539, annotated there as Drosophila synthetic core promotor, identical over 155 bp; also MN830808.1 complement(4..158). The same 155 bases are printed in Pfeiffer et al. 2008 (PMID 18621688), Fig. 1B."
+  },
+  "functional_claims": [
+    {
+      "id": "no_enhancer",
+      "type": "leakiness",
+      "label": "Without an enhancer, DSCP constructs gave no detectable expression in the adult central nervous system.",
+      "value": {
+        "tissue": "adult CNS",
+        "integration_site": "attP2"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "18621688",
+        "doi": "10.1073/pnas.0803697105",
+        "quote": "constructs that carry the DSCP but no enhancer lack detectable adult CNS expression",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "background of an enhancer test",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "versus_cognate",
+      "type": "function",
+      "label": "With 40 fragments from three genes, DSCP and the gene's own promoter gave the same expression pattern in the fly brain for 85% of the fragments.",
+      "value": {
+        "percent_identical": 85,
+        "genes": [
+          "dac",
+          "earmuff",
+          "toy"
+        ],
+        "fragments": 40
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "18621688",
+        "doi": "10.1073/pnas.0803697105",
+        "quote": "for 85% of the fragments, the patterns they drove when paired with the DSCP or their cognate promoter were identical in all three parameters in each brain structure",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "whether it can stand in for the own promoter of a gene",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "versus_hsp70",
+      "type": "strength",
+      "label": "With UAS and GAL4, the hsp70 basal promoter gave twice the expression of DSCP.",
+      "value": {
+        "fold_hsp70_over_DSCP": 2,
+        "driver": "GAL4-UAS"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "20697123",
+        "doi": "10.1534/genetics.110.119917",
+        "quote": "in the specific case of GAL4-driven UAS expression, the hsp70 basal promoter yielded twofold higher expression levels than the same construct built with the DSCP",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which core promoter to put behind UAS",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    }
+  ]
+}

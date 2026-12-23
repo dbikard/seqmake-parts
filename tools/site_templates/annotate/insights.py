@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import re
 
+from seqmake.annotate.orf_detect import detect_orfs
+
 from record import _label, _names, _overlap, _size, bounds, own_label, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
@@ -65,6 +67,17 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         return any(len(str(text[i:i + (len(text) - i) // 3 * 3].translate()).partition("*")[0]) >= 60 for i in at) \
             or any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes)
     rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or opens(f)]
+    # nor inside a much longer reading frame of the other strand, unless a known protein starts there
+    if any("kozak" in slug_of(f).lower() for f in rec.features):
+        long = [o for o in detect_orfs(rec, min_length_aa=300, start_codons={"ATG"}).orfs]
+        def drowned(f):
+            s, e = bounds(f, n)
+            if s > e or any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes if slug_of(g)):
+                return False
+            within = lambda o: any(a <= s - 1 and e <= b for a, b in (o.segments or [(o.start, o.end)]))
+            mine = max((o.length_aa for o in long if o.strand == f.location.strand and min(abs((o.start if o.strand == 1 else n - o.end) - (s - 1 if o.strand == 1 else n - e)), n) <= 16), default=300)
+            return any(o.strand != f.location.strand and within(o) and o.length_aa > 2 * mine for o in long)
+        rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not drowned(f)]
     # nor does a protein start well inside an exon the file marks, unless a known one does
     exons = [x for x in own if x.type == "exon" and x.location is not None]
     rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not any(
