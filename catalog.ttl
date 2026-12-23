@@ -176,6 +176,31 @@ collection:solubility-tags a sbol:Collection ;
         part:SUMO,
         part:Trx_tag .
 
+part:121_promoter a sbol:Component ;
+    rdfs:label "121 promoter (P. vanderplanki)" ;
+    dcterms:description "Strong, always-on promoter for expressing genes in insect cell lines, from the sleeping chironomid midge Polypedilum vanderplanki. In the midge's Pv11 cells it is much stronger than the OpIE2 promoter. It also works in fly, mosquito, moth and beetle cells, but in mosquito cells OpIE2 was stronger." ;
+    dcterms:references pubmed:31065019,
+        pubmed:33187095 ;
+    dcterms:title "121 promoter (P. vanderplanki)" ;
+    sbol:displayId "121_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:121_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/PX994933> ;
+    skos:altLabel "121 promoter",
+        "121-promoter",
+        "Pv.00443 promoter",
+        "Pv121" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:121_promoter_claim_cell_lines,
+        part:121_promoter_claim_strength ;
+    cat:host "insect" ;
+    cat:slug "121_promoter" ;
+    cat:sourceAccession "GenBank:PX994933" .
+
 part:13xMyc a sbol:Component ;
     rdfs:label "13xMyc" ;
     dcterms:description "Thirteen Myc tags in a row, for detecting a protein with anti-Myc antibodies. In yeast, PCR-based tagging adds it to the C-terminal end of a protein. The 3xMyc tag is a much shorter version." ;
@@ -9847,7 +9872,8 @@ part:PD_E20 a sbol:Component ;
 part:PEM7 a sbol:Component ;
     rdfs:label "PEM7" ;
     dcterms:description "Synthetic bacterial promoter that is always on, usually called EM7. It drives the Zeocin resistance gene in vectors such as pEM7/Zeo, and serves as the constitutive expression promoter of SEVA vectors such as pSEVA2313." ;
-    dcterms:references pubmed:15908923 ;
+    dcterms:references pubmed:15908923,
+        pubmed:30861315 ;
     dcterms:title "PEM7" ;
     sbol:displayId "PEM7" ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
@@ -15473,6 +15499,27 @@ part:ars1_S_pombe a sbol:Component ;
     cat:slug "ars1_S_pombe" ;
     cat:sourceAccession "GenBank:U67875" .
 
+part:atl_terminator a sbol:Component ;
+    rdfs:label "atl terminator" ;
+    dcterms:description "Transcription terminator of the Staphylococcus aureus autolysin gene atl. The shuttle vectors pKK22 and pKK30, and plasmids built on them, carry it by the cloning site to keep transcripts of a cloned gene from running on. There it points in the opposite direction to the trimethoprim resistance gene." ;
+    dcterms:references pubmed:27637878,
+        pubmed:29312199,
+        pubmed:7816834 ;
+    dcterms:title "atl terminator" ;
+    sbol:displayId "atl_terminator" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:atl_terminator_sequence ;
+    sbol:role so:0000141 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/KX085043> ;
+    skos:altLabel "atl transcription terminator" ;
+    cat:category "terminator" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria" ;
+    cat:slug "atl_terminator" ;
+    cat:sourceAccession "GenBank:KX085043" .
+
 part:attP rdfs:label "attP" ;
     dcterms:isReplacedBy part:lambda_attP ;
     owl:deprecated true ;
@@ -16305,6 +16352,32 @@ part:cas9 a sbol:Component ;
     cat:slug "cas9" ;
     cat:sourceAccession "UniProt:Q99ZW2" .
 
+part:catA13 a sbol:Component ;
+    rdfs:label "catA13" ;
+    dcterms:description "Chloramphenicol resistance gene from Campylobacter coli. It is used as a marker in shuttle vectors that move between E. coli and Campylobacter, and also in vectors for Helicobacter pylori. The enzyme inactivates the drug by adding an acetyl group." ;
+    dcterms:references pubmed:2227449,
+        pubmed:22773640,
+        pubmed:8344519 ;
+    dcterms:title "catA13" ;
+    sbol:displayId "catA13" ;
+    sbol:hasFeature part:catA13_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:catA13_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P22782> ;
+    skos:altLabel "CmR (Campylobacter)",
+        "cat (Campylobacter coli)",
+        "type A-13 chloramphenicol O-acetyltransferase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:catA13_claim_works_in_both_hosts ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "catA13" ;
+    cat:sourceAccession "UniProt:P22782" .
+
 part:catP a sbol:Component ;
     rdfs:label "catP" ;
     dcterms:description "Chloramphenicol resistance gene used on shuttle vectors between Clostridium and E. coli, such as pMTL83151. It comes from Clostridium perfringens and is quite different from the usual E. coli marker, CmR." ;
@@ -16589,6 +16662,33 @@ part:dTomato a sbol:Component ;
     cat:host "any" ;
     cat:slug "dTomato" ;
     cat:sourceAccession "NCBI:AAV52168.1" .
+
+part:dU6-1_promoter a sbol:Component ;
+    rdfs:label "dU6-1 promoter" ;
+    dcterms:description "Promoter for expressing CRISPR guide RNAs in fruit flies, from one of the three neighboring Drosophila U6 genes and read by RNA polymerase III. In a side-by-side test it worked better than the U6:2 promoter and less well than the U6:3 promoter. The form used in vectors also carries a fly tRNA gene at its upstream end." ;
+    dcterms:references pubmed:25002478,
+        pubmed:3027083,
+        pubmed:39266668 ;
+    dcterms:title "dU6-1 promoter" ;
+    sbol:displayId "dU6-1_promoter" ;
+    sbol:hasFeature part:dU6-1_promoter_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:dU6-1_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/NT_033777.3> ;
+    skos:altLabel "Drosophila U6-1 promoter",
+        "U6.1 promoter (Drosophila)",
+        "U6:96Aa promoter",
+        "dU6:1 promoter",
+        "snRNA:U6:96Aa promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:dU6-1_promoter_claim_strength ;
+    cat:host "insect" ;
+    cat:slug "dU6-1_promoter" ;
+    cat:sourceAccession "NCBI:NT_033777.3" .
 
 part:dU6-2_promoter a sbol:Component ;
     rdfs:label "dU6-2 promoter" ;
@@ -24575,6 +24675,56 @@ part:zebrafish_ubi_promoter a sbol:Component ;
     cat:host "zebrafish" ;
     cat:slug "zebrafish_ubi_promoter" ;
     cat:sourceAccession "GenBank:OL604235" .
+
+part:121_promoter_claim_cell_lines a cat:FunctionalClaim ;
+    rdfs:label "It was active in S2, SaPe-4, AeAl-2, Sf9, BmN4 and Tc81 cells; OpIE2 was stronger in AeAl-2 mosquito cells." ;
+    dcterms:references pubmed:31065019 ;
+    prov:wasDerivedFrom pubmed:31065019 ;
+    prov:wasGeneratedBy part:121_promoter_claim_cell_lines_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"cells\": [\"S2\", \"SaPe-4\", \"AeAl-2\", \"Sf9\", \"BmN4\", \"Tc81\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "the 121 promoter exhibited transcriptional activity in all cell lines tested" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells in which insect cells it works" .
+
+part:121_promoter_claim_cell_lines_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:121_promoter_claim_strength a cat:FunctionalClaim ;
+    rdfs:label "In Pv11 cells it was much more active than the OpIE2, BmA3 and Bmhsp90 promoters." ;
+    dcterms:references pubmed:31065019 ;
+    prov:wasDerivedFrom pubmed:31065019 ;
+    prov:wasGeneratedBy part:121_promoter_claim_strength_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"cells\": \"Pv11\", \"comparison\": \"higher than OpIE2, BmA3 and Bmhsp90\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "the 121 promoter had a much higher transcriptional activity in Pv11 cells than the OpIE2, BmA3 and Bmhsp90 promoters" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "compares it with common insect promoters" .
+
+part:121_promoter_claim_strength_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:121_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "121_promoter_sequence" ;
+    sbol:elements "CTTCAATTATGATACATGAATAAACAAAATATTAAAGAATAAAATTGTTTTTCTTCATTCATATTGAATTTTTATTTATTATTTTGTTAACTTTTGTCTTTTAAAAATTTCAAAGATATTTCATAAATTCATCTGAAATTCTCAGATTTATAATGTAATGTTGAAAAAATCGTATTTATTTTTTTGCGTAAATGAAAGGGAAATTGATTTCGCAATCCAAAAGAAGAATTTCTTTTACATTTTGTATTTAAAGATACGCAAAAAAGAACACAAATTCATAATAATTTTCAAAGTCAACAGAAGTACATTGCTTCTATAAAAATTATTTAAAATTTAAAATTTGTGAAAAGAATTTTAAAATGTGTGGTAGAAATAAAAATCTTAATAAAAGTCAGTGCGAGTGTCAGCATCATCATCATCATCATTTTTATATCAATGAACAGTTAATAGAACCTGAGGAAAAATCATCAAAATTCAAATGATTCAGCAAACCATCAATACATCACTATTTTTACTTCAACGATAAGCAAATAAATAAAGAAGATTGTCAGCCGAATGTTGCTACACTCGCGAAAAATACAGTAAAAGAACATTTCATTCAACATCAAAAAGCTGCATCTCAAGAAAAAAATTCAGGCTGCTATCACTTTGAACATAATCCAATTGATAAGAAATGGGCACAGTATTTTGAAGAGAGATTTGGAAAATCACATGGACATCACCATTATCATTCGTTCAATAATGATGATTTTCCAAAAATGTTTTTCAACAAAAAATATTTTGAAGGAAGTTTCCTTGATTAAGCAATTCATATATTTGAAAGAGAATTTTTGCATTTGATTTTTTTTTCATAAAAATTAATTTGTCGTTTATAAAACATATTTGTCAGTATGTTTATTTTAAAAAATTTAAATGAGTAAAAAAACTAATGAAAACTATAAATAAGTGAATTTTTATTTCATTTGTACAAACAATGATTATCATCATTATCTCATCAATTTCATCACTTTTAGAGAATTTTCACAAAAAAAAATTATTTTTCTACAGAAAAATCACAAAATAATGAAATTCTTATCAATATAAAAAATGCATGTCATTACCGGCAATTACTCATATACAAAACAAACAAGCACAAACACGTTCAAAATCATATTTTCCTCACTATACAATATAATTATTGTACACATGCTCATTTATTTCACAAGAATTGTAAAGAATATTGTGAGTGTATGTGAAGCATATAAAAAGCAGATTAAATCGTACAACATTCAGTTGACTTATGATTTCTAAACGAATAACATCGTTGGACAAAAGAAAATATTTTCTGAAAAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:13xMyc_sequence a sbol:Sequence ;
     sbol:displayId "13xMyc_sequence" ;
@@ -62670,6 +62820,12 @@ part:ars1_S_pombe_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:atl_terminator_sequence a sbol:Sequence ;
+    sbol:displayId "atl_terminator_sequence" ;
+    sbol:elements "GGATCAAAAGTCATCCCCCCACTATCAATCATGGGGGATGACCTTTGATCCCTTTTTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:bGH_polyA_feature_0 a sbol:SequenceFeature ;
     dcterms:title "AATAAA" ;
     sbol:displayId "bGH_polyA_feature_0" ;
@@ -64309,6 +64465,40 @@ part:cas9_feature_9_range a sbol:Range ;
     sbol:sequence part:cas9_sequence ;
     sbol:start 983 .
 
+part:catA13_claim_works_in_both_hosts a cat:FunctionalClaim ;
+    rdfs:label "The gene is expressed constitutively in both Campylobacter coli and Escherichia coli." ;
+    dcterms:references pubmed:2227449 ;
+    prov:wasDerivedFrom pubmed:2227449 ;
+    prov:wasGeneratedBy part:catA13_claim_works_in_both_hosts_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Campylobacter coli\", \"Escherichia coli\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "expression of the cat gene was constitutive in both C. coli and Escherichia coli" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "one marker serves both hosts of a shuttle vector" .
+
+part:catA13_claim_works_in_both_hosts_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:catA13_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Active site: Proton acceptor (H186)" ;
+    sbol:displayId "catA13_feature_0" ;
+    sbol:hasLocation part:catA13_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:catA13_feature_0_range a sbol:Range ;
+    sbol:end 186 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:catA13_sequence ;
+    sbol:start 186 .
+
 part:catP_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Active site: Proton acceptor (H186)" ;
     sbol:displayId "catP_feature_0" ;
@@ -64991,6 +65181,41 @@ part:dTomato_sequence a sbol:Sequence ;
     sbol:elements "MVSKGEEVIKEFMRFKVRMEGSMNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFMYGSKAYVKHPADIPDYKKLSFPEGFKWERVMNFEDGGLVTVTQDSSLQDGTLIYKVKMRGTNFPPDGPVMQKKTMGWEASTERLYPRDGVLKGEIHQALKLKDGGHYLVEFKTIYMAKKPVQLPGYYYVDTKLDITSHNEDYTIVEQYERSEGRHHLFLYGMDELYK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:dU6-1_promoter_claim_strength a cat:FunctionalClaim ;
+    rdfs:label "With a guide RNA against yellow, the U6:1 promoter gave more mutant offspring than U6:2 and fewer than U6:3." ;
+    dcterms:references pubmed:25002478 ;
+    prov:wasDerivedFrom pubmed:25002478 ;
+    prov:wasGeneratedBy part:dU6-1_promoter_claim_strength_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"U6:1\": \"69 \\u00b1 2%\", \"U6:2\": \"41 \\u00b1 3%\", \"U6:3\": \"99 \\u00b1 1%\", \"measure\": \"yellow offspring among those expected to be wild type without Cas9 cutting\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "69 ± 2%, 41 ± 3%, and 99 ± 1% were phenotypically yellow when the U6:1, U6:2 and U6:3 promoters were used, respectively" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "full text" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "decides which U6 promoter to pick" .
+
+part:dU6-1_promoter_claim_strength_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:dU6-1_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3027083 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "dU6-1_promoter_feature_0" ;
+    sbol:hasLocation part:dU6-1_promoter_feature_0_range ;
+    sbol:role so:0000174 .
+
+part:dU6-1_promoter_feature_0_range a sbol:Range ;
+    sbol:end 774 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:dU6-1_promoter_sequence ;
+    sbol:start 766 .
 
 part:dU6-2_promoter_claim_strength a cat:FunctionalClaim ;
     rdfs:label "The same guide RNA works to different extents from different Drosophila U6 promoters; U6:3 gave the strongest effect." ;
@@ -81832,6 +82057,12 @@ part:cas2_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:catA13_sequence a sbol:Sequence ;
+    sbol:displayId "catA13_sequence" ;
+    sbol:elements "MQFTKIDINNWTRKEYFDHYFGNTPCTYSMTVKLDISKLKKDGKKLYPTLLYGVTTIINRHEEFRTALDENGQVGVFSEMLPCYTVFHKETETFSSIWTEFTADYTEFLQNYQKDIDAFGERMGMSAKPNPPENTFPVSMIPWTSFEGFNLNLKKGYDYLLPIFTFGKYYEEGGKYYIPLSIQVHHAVCDGFHVCRFLDELQDLLNK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:catP_sequence a sbol:Sequence ;
     sbol:displayId "catP_sequence" ;
     sbol:elements "MVFEKIDKNSWNRKEYFDHYFASVPCTYSMTVKVDITQIKEKGMKLYPAMLYYIAMIVNRHSEFRTAINQDGELGIYDEMIPSYTIFHNDTETFSSLWTECKSDFKSFLADYESDTQRYGNNHRMEGKPNAPENIFNVSMIPWSTFDGFNLNLQKGYDYLIPIFTMGKYYKEDNKIILPLAIQVHHAVCDGFHICRFVNELQELINS" ;
@@ -81842,6 +82073,12 @@ part:cat_Gram_sequence a sbol:Sequence ;
     sbol:displayId "cat_Gram_sequence" ;
     sbol:elements "MNFNKIDLDNWKRKEIFNHYLNQQTTFSITTEIDISVLYRNIKQEGYKFYPAFIFLVTRVINSNTAFRTGYNSDGELGYWDKLEPLYTIFDGVSKTFSGIWTPVKNDFKEFYDLYLSDVEKYNGSGKLFPKTPIPENAFSLSIIPWTSFTGFNLNINNNSNYLLPIITAGKFINKGNSIYLPLSLQVHHSVCDGYHAGLFMNSIQELSDRPNDWLL" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:dU6-1_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "dU6-1_promoter_sequence" ;
+    sbol:elements "ATTTTCAACGTCCTCGATAGTATAGTGGTTAGTATCCCCGCCTGTCACGCGGGAGACCGGGGTTCAATTCCCCGTCGGGGAGAATCTGTGATTCTTTTTTTTTTTCTTTTACTTTGTTATATAAACAATTTTTGTTTTAATTGAATCTAATTTGCCATTGCTTTTAGGAATCTCAGGCATCCAGCAAGCGTTTGTCCGCCGAATCGCCCATCAGTGAAGAAGATCCTGTGGCGGCTACGAAAATCTCCCCGGCCATGTCGGCCTCCACCTCCAGCGAAAAACCCATCAGCGAGCTGGCCACCTCTGTGCTGACCCACCGCTTTCCAGACTCCACCTCCTCACCCGGCGAACATGGCCTTGGACGAATGCAGTTGTCGATCCGCTACAGCGCCCAGCGTCAAAAACTAGACGTGACCATACACAAAATCCAGAAGATACCACTTCGCGATCCCAGCAATATCCCCGATCCGTATGTTAAGCTGTATCTGTTGCCTGGACGCACCAAGGAGTCGAAACGCAAGACGAGCGTGATCAAGGACAACTGCAACCCCGTCTACGATGCATCCTTTGAGTACCTGATTTCCATTGCCGAACTCAGGCAGACGGAACTGGAGGTGACGGTGTGCACCCAAAAGGGATTCCTATCCGGCGGTAGTCCCATCATTGGCATGGTAGGTACCCGAAAGCAACCCCTTAGTTACAGACACAGCGCGTACGTCCTTCGCATCCTTATGATTCCCAAGTACATATTCTGCAAGAGTACAGTATATATAGGAAAGATATCCGGGTGAACTTCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:dU6-2_promoter_sequence a sbol:Sequence ;

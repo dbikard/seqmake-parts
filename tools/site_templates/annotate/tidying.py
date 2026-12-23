@@ -202,7 +202,9 @@ def drop_scraps(rec, cards: dict) -> None:
     # (the end that all RiboJ have, the -35 and -10 of a promoter), or chance
     gone += [f for f in top_parts(rec) if is_piece_of_part(f, cards) and not (c := cards.get(slug_of(f), {})).get("coding") and not c.get("mcs")
              and c.get("feature_type") not in ("protein_bind", "misc_recomb", "rep_origin", "primer_bind", "terminator")
-             and (_size(f) < 30 or _size(f) < 40 and _size(f) < 0.5 * (c.get("bp") or 1)) and not re.search("att[BPLR]|lox|FRT|scaffold|MCS|^bom", slug_of(f))]
+             and (_size(f) < 30 or _size(f) < 40 and _size(f) < 0.5 * (c.get("bp") or 1)) and not re.search("att[BPLR]|lox|FRT|scaffold|MCS|^bom", slug_of(f))
+             # the ribosome binding site of the T7 vectors, without the first bases of its leader
+             and not (slug_of(f).startswith("T7_g10_leader") and _size(f) >= 24 and (piece_range(str(f.qualifiers["label"][0])) or (0, 0))[1] >= (c.get("bp") or 0) - 1)]
     # a short element changed at more than one base in 14 is a relative (L3S2P56 beside L3S2P55), not that part
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
@@ -436,7 +438,14 @@ def longer_promoter(rec, cards: dict, seqs: dict) -> None:
         rename(rec, f, f"{cards['PSV40'].get('name', 'PSV40')} ({at - run + 1}-{len(parent)})" + (f" ({', '.join(diff) if len(diff) <= 5 else f'{len(diff)} changes'})" if diff else ""))
 
 
-def told_inside(rec, cards: dict) -> None:
+def told_inside(rec, cards: dict, seqs: dict | None = None) -> None:
+    # the half that lox66 and lox71 share with loxP does not say which of them it is
+    for f in top_parts(rec):
+        span = piece_range(str(f.qualifiers["label"][0]))
+        mine, plain = ((seqs or {}).get(x, ("",))[0].partition("|")[0].upper() for x in (slug_of(f), "loxP"))
+        if span and slug_of(f) in ("lox66", "lox71") and plain and mine[span[0] - 1:span[1]] == plain[span[0] - 1:span[1]]:
+            rename(rec, f, str(f.qualifiers["label"][0]).replace(str(cards[slug_of(f)].get("name", slug_of(f))), str(cards["loxP"].get("name", "loxP")), 1))
+            f.qualifiers["db_xref"] = [PART_IRI + "loxP"]
     # a change that belongs to the catalog's part (or a site, by its residue) is only marked where this copy has that residue
     rec.features = [f for f in rec.features if not (f.qualifiers.get("parent") and f.location is not None and _size(f) == 3 and (m := re.fullmatch(r"[A-Z]\d+([A-Z])(?:_\d+)?", _label(f)) or re.search(r"site.*\(([ACDEFGHIKLMNPQRSTVWY])\d+\)(?:_\d+)?$", _label(f)))
                                                      and re.fullmatch("[ACGT]{3}", str(f.extract(rec.seq)).upper()) and str(f.extract(rec.seq).translate()) != m[1])]

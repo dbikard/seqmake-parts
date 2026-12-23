@@ -320,19 +320,21 @@ def unread_markers(rec, cards: dict) -> list[dict]:
     import design as D
     n, out = len(rec.seq), []
     parts = top_parts(rec)
-    if any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in parts):
-        return []
+    # a start codon may stand in an exon further up, unless a site for recombination is right before the gene
+    intron = any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in parts)
     for f in parts:
         c = cards.get(slug_of(f), {})
         s, e = bounds(f, n)
         if not c.get("marker") or not c.get("coding") or is_piece_of_part(f, cards) or s > e or "[" in str(f.qualifiers["label"][0]) or D._is_read(f, rec):
             continue
-        f.qualifiers["unread"] = ["yes"]
         name, st = _names(c, slug_of(f)), f.location.strand
         # what stands right before it by design: a recombination site, a splice acceptor, a 2A peptide behind one
         door = next((g for g in parts if re.search(r"^FRT|^lox|att[BP]|splice_acceptor|^[PTEF]2A", slug_of(g))
                      and ((s - bounds(g, n)[1] if st == 1 else bounds(g, n)[0] - e) - 1) % n <= 60), None)
         frt = door is not None
+        if intron and not (frt and re.match("FRT|lox|att", slug_of(door))):
+            continue
+        f.qualifiers["unread"] = ["yes"]
         out.append({"kind": "broken", "tone": "found" if frt else "check", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 90,
                     "title": f"{name} has no start codon here",
                     "text": f"It begins right behind the {_names(cards.get(slug_of(door), {}), slug_of(door))}: the gene can only be read once it is joined to a start codon, in the genome for instance." if frt else
