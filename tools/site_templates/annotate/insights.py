@@ -19,7 +19,7 @@ from record import _label, _names, _overlap, _size, bounds, own_label, slug_of, 
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, without_its_change,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, reverse_tet, without_its_change,
     full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
@@ -178,6 +178,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     for f in finds:                     # what a base change does to an origin is told only with a source
         if f["kind"] == "difference" and cards.get(f["slug"], {}).get("feature_type") == "rep_origin" and not f.get("source") and f["tone"] != "check":
             f |= {"minor": True, "score": min(f["score"], 30)}
+    reverse_tet(rec, cards, finds)
     tidy(rec, cards)
     for f in [f for f in rec.features if f.qualifiers.pop("like", None)]:
         old = str(f.qualifiers["label"][0])

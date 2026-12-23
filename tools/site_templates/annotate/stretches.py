@@ -38,6 +38,14 @@ def rows_of_sites(rec, left: list) -> list[dict]:
         if any(g["orf_aa"] >= 100 and (a - g["start"] + 1) % n < g["length"] for g in left) or any(g.get("repeat") and (a - g["start"] + 1) % n < g["length"] for g in left):
             continue
         s, at = ring[a:min(b, len(ring))], {}
+        # the binding site of GAL4 is CGG, any 11 bases, CCG
+        gal = [a - 20 + m.start() for m in re.finditer(r"(?=CGG.{11}CCG)", ring[a - 20:b + 20])] if a >= 20 else []
+        gal = [x for i, x in enumerate(gal) if any(17 <= abs(x - y) <= 60 for y in gal[max(0, i - 2):i + 3])]
+        if len(gal) >= 3 and gal[-1] - gal[0] <= 60 * len(gal):
+            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "GAL4_UAS", "start": gal[0] % n + 1, "end": (gal[-1] + 16) % n + 1, "score": 66,
+                        "title": f"A row of {len(gal)} GAL4 binding sites (UAS)",
+                        "text": "Each has the form of a GAL4 site: CGG, 11 bases, CCG. A minimal promoter behind such a row answers to GAL4, or to an activator fused to its DNA-binding domain."})
+            continue
         for i in range(len(s) - 15):
             at.setdefault(s[i:i + 16], []).append(i)
         best = None

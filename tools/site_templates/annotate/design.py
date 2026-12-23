@@ -646,7 +646,7 @@ def _editor(rec, whole: list) -> str:
     n = len(rec.seq)
     name = lambda f: re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]).replace("cas9", "SpCas9")
     for cas in whole:
-        if not re.match(r"n?cas9$|nCas9|dCas9|cas9|SaCas9|St[13]Cas9|.*Cas12a$", slug_of(cas)) or _size(cas) < 2500:
+        if not re.match(r"n?cas9$|nCas9|dCas9|cas9|[dn]?SaCas9|St[13]Cas9|.*Cas12a$", slug_of(cas)) or _size(cas) < 2500:
             continue
         st = cas.location.strand
         text = str(rec.seq if st == 1 else rec.seq.reverse_complement()).upper() * 2
@@ -667,7 +667,7 @@ def _editor(rec, whole: list) -> str:
         joined = lambda f: not any(min(bounds(f, n)[0], c0) < x < max(bounds(f, n)[0], c0) for x in apart)
         for what, slugs in _EDITORS:
             fused = [f for f in mates if re.match(slugs, slug_of(f)) and joined(f)]
-            dead = "dCas9" in slug_of(cas) or "dCas9" in cut or "H840A" in cut and "D10A" in cut
+            dead = "dCas9" in slug_of(cas) or "dCas9" in cut or "dSaCas9" in slug_of(cas) or "H840A" in cut and "D10A" in cut
             if fused and (dead or "CRISPR" not in what):
                 # TadA variants that edit cytosine: a changed TadA, or one that comes with an inhibitor of uracil repair
                 if what.startswith("adenine") and (any("[" in str(f.qualifiers["label"][0]) for f in fused) or any(slug_of(f) == "UGI" for f in whole)):
@@ -696,7 +696,9 @@ def _crispr(whole: list, found, also: bool = False) -> str:
                                (_count(places, "an empty cloning site for a guide RNA", "empty cloning sites for guide RNAs"), places),
                                (_count(slots, "an empty cloning site for a spacer", "empty cloning sites for spacers"), slots)) if is_it]
     if not here and names and any(re.search("sgRNA_scaffold", slug_of(f)) for f in whole):
-        here = ["a guide RNA scaffold"]
+        # the scaffold of SpCas9 does not serve SaCas9
+        lone = all("SaCas9" in x for x in names) and all(slug_of(f).startswith("sgRNA_scaffold") for f in whole if re.search("sgRNA_scaffold", slug_of(f)))
+        here = ["the guide RNA scaffold of SpCas9, which SaCas9 does not use" if lone else "a guide RNA scaffold"]
     if not here:
         return ""
     if also:                            # what the nuclease is fused to is told already

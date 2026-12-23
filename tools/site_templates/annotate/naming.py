@@ -375,6 +375,35 @@ def leading_piece(rec, cards: dict) -> None:
             break
 
 
+# the changes that turn the tet repressor round (Gossen 1995, Urlinger 2000)
+REVERSE_TET = ({19: "G", 56: "P", 148: "E", 179: "R"}, {71: "K", 95: "N", 101: "S", 102: "D"})
+
+
+def reverse_tet(rec, cards: dict, finds: list) -> None:
+    """A tTA, or a TetR, that carries the changes of rtTA binds with doxycycline, not without it."""
+    for f in top_parts(rec):
+        slug = slug_of(f)
+        if slug not in ("tTA", "tTA-Advanced", "tetR") or f.location.strand not in (1, -1):
+            continue
+        q = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate())
+        hit = next((s for s in REVERSE_TET if sum(q[i - 1:i] == x for i, x in s.items()) >= 3), None)
+        if not q.startswith("M") or not hit:
+            continue
+        name, new = cards[slug].get("name", slug), "reverse TetR" if slug == "tetR" else "rtTA"
+        old = str(f.qualifiers["label"][0])
+        _rename_in_fusion(rec, f, name, new)
+        rename(rec, f, old.replace(name, new, 1))
+        s, e = bounds(f, len(rec.seq))
+        for x in finds:
+            if x["kind"] == "difference" and x["slug"] == slug and x["start"] == s:
+                x |= {"title": f"This is a reverse activator (rtTA), built on {name}" if new == "rtTA" else "This is a reverse TetR",
+                      "text": x["text"] + " Changes among them turn the tet repressor round: it binds tet operators with doxycycline, not without it."}
+            elif x["kind"] == "difference" and x["slug"] == "tetR" and s <= x["start"] <= e:
+                x["title"] = "Its TetR domain is a reverse TetR"
+            if x["kind"] == "design" and f": {name}, the activator" in x["title"]:
+                x["title"] = x["title"].replace(f": {name}, the", f": {new}, the")
+
+
 def lead_with_the_protein(rec, cards: dict) -> None:
     """The map cuts long names: "NLS (nucleoplasmin)-dCas9-VP64" would read "NLS (nucleopl...".
     A long fusion is called by its proteins; its small tags are drawn on their own, and the

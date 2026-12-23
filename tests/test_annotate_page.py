@@ -2879,3 +2879,20 @@ def test_the_gene_of_a_gateway_clone_reads_from_site_1_to_site_2(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4062) + body + _filler(300, 4064))
     rows = [g for g in r["insights"]["unexplained"] if g["orf_aa"] >= 300]
     assert rows and rows[0]["orf"][0] < rows[0]["orf"][1], rows
+
+
+@engine
+def test_a_tta_with_the_changes_of_rtta_is_told_as_one(page):
+    q = list(_part("tTA").rstrip("*"))
+    for i, x in {19: "G", 56: "P", 148: "E", 179: "R"}.items():
+        q[i - 1] = x
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4071) + _coded("".join(q)) + _filler(300, 4072))
+    titles = [f["title"] for f in r["insights"]["findings"]]
+    assert any("reverse activator" in t for t in titles) and not any(t.startswith("tTA") for t in titles), titles
+    assert not any(p["label"].startswith("tTA") for p in r["parts"]), [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_gal4_sites_with_other_inner_bases_are_named(page):
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4081) + "CGGAGCACTGTCCTCCGAACGT" * 5 + _filler(300, 4082))
+    assert any("5 GAL4 binding sites" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
