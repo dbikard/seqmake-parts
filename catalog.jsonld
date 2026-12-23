@@ -83872,7 +83872,11 @@
         "@type": "http://www.w3.org/2001/XMLSchema#decimal",
         "@value": "207"
       },
-      "cat:sourceQuote": "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR) with an average induction of 51.3-fold",
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR), with an average of 51.3-fold",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "results",
       "cat:usefulness": "high",
@@ -103249,9 +103253,14 @@
       "cat:category": "cds",
       "cat:curationStatus": "candidate",
       "cat:documented": false,
-      "cat:hasFunctionalClaim": {
-        "@id": "part:SrpR_claim_dynamic_range"
-      },
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:SrpR_claim_dynamic_range"
+        },
+        {
+          "@id": "part:SrpR_claim_growth_burden"
+        }
+      ],
       "cat:host": [
         "e_coli",
         "bacteria"
@@ -103311,7 +103320,11 @@
         "@type": "http://www.w3.org/2001/XMLSchema#decimal",
         "@value": "207"
       },
-      "cat:sourceQuote": "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR) with an average induction of 51.3-fold",
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR), with an average of 51.3-fold",
       "cat:sourceQuoteFrom": "primary",
       "cat:sourceSection": "results",
       "cat:usefulness": "high",
@@ -103330,6 +103343,41 @@
       "@id": "part:SrpR_claim_dynamic_range_provenance",
       "@type": "prov:Activity",
       "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:SrpR_claim_growth_burden",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "caveat",
+      "cat:claimValue": "{\"host\": \"Escherichia coli\", \"toxic_repressors\": [\"TarA\", \"ScbR\", \"ButR\", \"SmcR\", \"Orf2\", \"HapR\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "Six repressors showed toxicity at high input levels: TarA, ScbR, ButR, SmcR, Orf2 and HapR (with toxicity defined as >25% reduction of growth)",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "says it can be expressed strongly",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:24316737"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:24316737"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:SrpR_claim_growth_burden_provenance"
+      },
+      "rdfs:label": "SrpR was not among the repressors that slowed E. coli growth: of 20 tested as NOT gates, six cut growth by more than 25% when strongly expressed."
+    },
+    {
+      "@id": "part:SrpR_claim_growth_burden_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "annotate-part-engine",
       "cat:fromDoc": "primary",
       "cat:method": "ai-extraction"
     },
