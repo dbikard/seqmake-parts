@@ -2869,3 +2869,13 @@ def test_a_fusion_starts_with_the_protein_in_front_of_it(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4051) + pm[:576] + cas + "GGTGGTTCTGGTGGTTCT" + ugi + "TAA" + _filler(300, 4052))
     assert any(p["label"].startswith("pmCDA1-nCas9") or "pmCDA1-nCas9" in p["label"] for p in r["parts"]) or any(
         "pmCDA1-nCas9" in f["label"] for f in r["molecule"]["features"]), [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_the_gene_of_a_gateway_clone_reads_from_site_1_to_site_2(page):
+    from Bio.Seq import Seq
+    gene = _coded("M" + _protein(400, 4061).lstrip("M"))
+    body = _part("Gateway_attL1") + gene + str(Seq(_part("Gateway_attL2")).reverse_complement()) + _filler(16, 4063) + str(Seq(_part("PT7")).reverse_complement())
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4062) + body + _filler(300, 4064))
+    rows = [g for g in r["insights"]["unexplained"] if g["orf_aa"] >= 300]
+    assert rows and rows[0]["orf"][0] < rows[0]["orf"][1], rows

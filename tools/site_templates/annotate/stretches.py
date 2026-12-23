@@ -133,6 +133,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     out = []
     for a, b in gaps(rec, known, least=MIN_FUSED_BP):
         best, most, partner, rival, opens = None, 0, "", 0, 0
+        way = _from_site_1(rec, a, b)
         fits = []                   # of two frames of about one length, the one behind a promoter is the gene
         for o in orfs:
             segs = o.segments or [(o.start, o.end)]
@@ -177,7 +178,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
             # the frame of a gene that the file draws here
             named = any(f.type in ("CDS", "gene") and f.location is not None and f.location.strand == o.strand and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
                         and str(f.extract(rec.seq)[3:_size(f) // 3 * 3].translate()).rstrip("*")[-60:] in o.protein_seq for f in own)
-            fits.append((inside * (3 if named else 1) * (1.4 if tagged else 1) * (1.4 if _expressed(rec, o.strand, segs, cards or {}) else 1), inside, o, fused, before))
+            fits.append((inside * (3 if named else 1) * (1.4 if tagged else 1) * (2 if way == o.strand else 1.4 if not way and _expressed(rec, o.strand, segs, cards or {}) else 1), inside, o, fused, before))
         if fits:
             top, most, best, partner, opens = max(fits, key=lambda x: x[0])
             # a gene and its mirror image can both be open: neither the length nor the codons tell which is read
@@ -252,6 +253,19 @@ def short_gaps(rec, own=(), known=()) -> list[dict]:
     n = len(rec.seq)
     found = sorted(((b - a, a, b) for a, b in gaps(rec, known, least=60) if b - a < MIN_GAP_BP), reverse=True)[:6]
     return [{"start": a % n + 1, "end": b if b <= n else b - n, "length": size} for size, a, b in sorted(found, key=lambda x: x[1])]
+
+
+def _from_site_1(rec, a: int, b: int) -> int:
+    """In a Gateway clone the gene reads from attB1 or attL1 to attB2 or attL2: the strand it is on, or 0."""
+    n, at = len(rec.seq), {}
+    for f in top_parts(rec):
+        if m := re.match(r"Gateway_att[BL]([12])(?!\d)", slug_of(f)):
+            s, e = bounds(f, n)
+            if (a - e) % n <= 60 or (e - a) % n <= 60:
+                at["left"] = m[1]
+            elif (s - b) % n <= 60 or (b - s) % n <= 60:
+                at["right"] = m[1]
+    return {("1", "2"): 1, ("2", "1"): -1}.get((at.get("left"), at.get("right")), 0)
 
 
 def _expressed(rec, strand, segs, cards: dict) -> bool:
