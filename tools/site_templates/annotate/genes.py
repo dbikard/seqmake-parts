@@ -2,6 +2,7 @@
 or starting elsewhere. The map is corrected and, where it helps, a finding says so."""
 from __future__ import annotations
 
+import os
 import re
 
 from seqmake.annotate.label_format import change_tokens, piece_range
@@ -209,7 +210,22 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             else:
                 share = same_share(prot, got)
                 like, related = share < 0.9, False
+                tail = len(os.path.commonprefix([prot[::-1], got[::-1]]))
+                again = tail >= 0.8 * len(prot) and len(got) > tail     # the same protein, behind another start
+                like = like and not again
                 goes_on = "*" not in str(f.extract(rec.seq).translate()) and not _stops_after(f, rec)
+                if like and not label.endswith("form]"):
+                    pass
+                elif like:              # the part it is closest to gives the name, not the one a piece of it matched
+                    words = {got[i:i + 4] for i in range(len(got) - 3)}
+                    near = sorted(((len(words & {q[i:i + 4] for i in range(len(q) - 3)}), o) for o, (_, q) in seqs.items()
+                                   if q and o != slug and cards.get(o, {}).get("coding") and 0.9 * len(got) <= len(q.rstrip("*")) <= 1.1 * len(got)), reverse=True)[:6]
+                    best, new = max(((same_share(seqs[o][1].rstrip("*"), got), o) for k, o in near if k), default=(0, ""))
+                    if best > share + 0.02:
+                        f.qualifiers["db_xref"] = [str(r).rpartition("/")[0] + "/" + new if str(r).endswith("/" + slug) else r for r in f.qualifiers.get("db_xref", [])]
+                        slug, c, prot, share = new, cards[new], seqs[new][1].rstrip("*"), best
+                        name, label, like = _names(c, slug), f"{c.get('name', slug)} [another form]", share < 0.9
+                        row = {**row, "slug": slug}
                 if like:                # another gene of the family (IgG3 beside IgG1): not that part
                     f.qualifiers["like"] = ["yes"]
                 out.append({**row, "kind": "difference", "tone": "found", "minor": True, "score": 40,
@@ -220,6 +236,9 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                                     + ("All but a few of its residues are those of the catalog's." if share > 0.985 else
                                        f"About {_pct(share)} of the protein is the same as the catalog's."
                                        + (" It may be another gene of the same family, or an engineered form." if like else ""))})
+                if again:
+                    out[-1] |= {"title": f"{name} with another beginning",
+                                "text": f"The last {tail} of its {len(prot)} residues are here, all the same. Other residues stand in front of them."}
         elif y - x >= 3 * len(prot) + 40:
             broken = c.get("marker") and "bacteria" in _cells(c) and not any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec))
             if broken:
@@ -368,7 +387,7 @@ def permuted_core(rec, cards: dict, q: str) -> None:
     for strand, text in ((1, fwd), (-1, str(Seq(fwd).reverse_complement()))):
         for k in range(3):
             read = str(Seq(text[k:n - (n - k) % 3]).translate())
-            for m in re.finditer("(?<=[YK]K).{6}M(?=.{0,3}KGE)", read):
+            for m in re.finditer("(?<=[YK]K).{6}[MG](?=.{0,3}KGE)", read):
                 a = m.start() - at
                 got = read[a:a + len(q)] if a >= 0 else ""
                 diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, got), 1) if x != y]
@@ -385,6 +404,10 @@ def permuted_core(rec, cards: dict, q: str) -> None:
                 name = c.get("name", "cpEGFP")
                 g.qualifiers = {"label": [name + ("" if not diff else f" [{', '.join(diff)}]" if len(diff) <= 5 else f" [{len(diff)} changes]")], "db_xref": [PART_IRI + "cpEGFP"]}
                 rec.features.append(g)
+
+
+def _yellow(q: str) -> bool:
+    return bool(re.search("T[LF]GYG[VILA]QC", q))       # Gly before the chromophore's Tyr, as in YFP
 
 
 def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -428,7 +451,7 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
         # both halves together say which GFP it is, not the half that was found first
         whole = read[x:y]
         fit = lambda o: len(_covered_by(seqs[o][1].rstrip("*"), whole, 5))
-        slug = slug if not colour(q) else max((o for o, v in seqs.items() if v and 220 <= len((v[1] or "").rstrip("*")) <= 260 and colour(v[1])), key=lambda o: (fit(o), o == slug, o == "sfGFP"))
+        slug = slug if not colour(q) else max((o for o, v in seqs.items() if v and 220 <= len((v[1] or "").rstrip("*")) <= 260 and colour(v[1])), key=lambda o: (colour(seqs[o][1]) == colour(whole), _yellow(seqs[o][1]) == _yellow(whole), fit(o), o == slug, o == "sfGFP"))
         # the colour is in its chromophore, the name in nearly all of its residues
         true = colour(seqs[slug][1]) == colour(whole) and fit(slug) >= 0.95 * len(seqs[slug][1].rstrip("*"))
         for g in top_parts(rec):

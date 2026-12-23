@@ -2768,3 +2768,75 @@ def test_an_intron_with_bases_missing_is_not_said_to_splice(page):
         return [f["text"] for f in r["insights"]["findings"] if f["kind"] == "spliced"]
     assert told(intron) and "check that it still splices" not in told(intron)[0], told(intron)
     assert told(intron[26:]) and "check that it still splices" in told(intron[26:])[0], told(intron[26:])
+
+
+@engine
+def test_the_same_protein_behind_other_residues_is_no_relative(page):
+    q = _part("lacZalpha").rstrip("*")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 3951) + _coded("MVLRESLA" + q[8:]) + _filler(300, 3952))
+    told = [f for f in r["insights"]["findings"] if f["slug"] == "lacZalpha" and f["kind"] == "difference"]
+    assert not any("relative" in f["title"] for f in told), told
+    assert not any("a relative" in p["label"] for p in r["parts"]), r["parts"]
+
+
+@engine
+def test_an_origin_in_two_pieces_keeps_its_ranges(page):
+    r = _annotate(page, _filler(300, 3961) + _part("CloDF13_ori")[:83] + _filler(300, 3963) + _part("CloDF13_ori")[42:] + _filler(300, 3962) + _coded(_part("aadA")))
+    label = max((p for p in r["parts"] if p["slug"] == "CloDF13_ori"), key=lambda p: p["end"] - p["start"])["label"]
+    assert re.search(r"4[23]-630", label), label
+
+
+@engine
+def test_the_t7_polymerase_note_points_at_the_promoter(page):
+    r = _annotate(page, _part("pUC_ori") + _part("T7lac") + _filler(300, 3971) + _part("T7_terminator") + _filler(300, 3972) + _coded(_part("aadA")))
+    told = [f for f in r["insights"]["findings"] if "T7 RNA polymerase" in f["title"]]
+    assert told and all(f["slug"] == "T7lac" for f in told), told
+
+
+@engine
+def test_a_part_named_after_a_mutation_does_not_name_a_copy_without_it(page):
+    q = _part("TEV_protease_S219V").rstrip("*")
+    i = q.index("GHKVFM") + 3
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 3981) + _coded("M" + q[:i] + "S" + q[i + 1:]) + _filler(300, 3982))
+    assert not any("S219V" in p["label"] for p in r["parts"]), r["parts"]
+    told = [f["title"] for f in r["insights"]["findings"] if f["slug"] == "TEV_protease_S219V"]
+    assert told == ["TEV protease without the change S219V"], told
+
+
+@engine
+def test_a_relative_is_named_after_the_closest_part(page):
+    import random
+    rnd, q = random.Random(3991), list(_part("mNeptune2_5").rstrip("*"))
+    for i in rnd.sample([i for i in range(100, len(q) - 5) if i > 110], 26):
+        q[i] = rnd.choice("AEKLSTV".replace(q[i], ""))
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 3992) + _coded("".join(q)) + _filler(300, 3993))
+    names = [p["slug"] for p in r["parts"] if p["end"] - p["start"] > 600 and p["slug"] != "pUC_ori"]
+    assert not names or names[0].startswith("mNeptune"), names
+
+
+@engine
+def test_a_base_lost_near_the_end_of_a_gene_is_no_row_of_substitutions(page):
+    cds = _coded(_part("lacI").rstrip("*"))
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4001) + cds[:1056] + cds[1057:] + _filler(300, 4002))
+    told = [f for f in r["insights"]["findings"] if f["slug"] == "lacI"]
+    assert any("frame shifts near its end" in f["title"] for f in told), told
+    assert not any("residue changes" in f["title"] for f in told), told
+
+
+@engine
+def test_a_permuted_green_protein_is_not_named_after_a_yellow_one(page):
+    q = _part("cpEGFP")
+    i = q.index("GGTGGSM") + 6
+    q = q[:i] + "G" + q[i + 1:]
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4011) + _coded("MSTRSV" + q + "LKSADE") + _filler(300, 4012))
+    assert any(p["slug"] == "cpEGFP" for p in r["parts"]), r["parts"]
+    assert not any("YFP" in p["label"] for p in r["parts"]), r["parts"]
+
+
+@engine
+def test_a_piece_of_a_protein_is_found_by_its_residues(page):
+    z = _part("lacZalpha").rstrip("*")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4021) + _coded(z[6:58]) + _filler(300, 4022))
+    assert any(p["label"].startswith("lacZα (19-") for p in r["parts"]), r["parts"]
+    told = [f for f in r["insights"]["findings"] if f["slug"] == "lacZalpha"]
+    assert told and told[0]["minor"] and "residues in a row are those of" in told[0]["text"], told

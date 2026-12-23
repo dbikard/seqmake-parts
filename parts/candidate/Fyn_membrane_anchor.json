@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "slug": "Fyn_membrane_anchor",
+  "locus": "Fyn_membrane_anc",
+  "id": "Fyn_membrane_anchor",
+  "description": "Start of the human Fyn kinase, used to hold a protein at the plasma membrane. Place it at the N-terminus of your protein: the cell attaches two kinds of fatty acid to it, myristate and palmitate.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MGCVQCKDKEATKLTE",
+  "references": [
+    {
+      "authors": "van't Hof W, Resh MD",
+      "title": "Rapid plasma membrane anchoring of newly synthesized p59fyn: selective requirement for NH2-terminal myristoylation and palmitoylation at cysteine-3.",
+      "journal": "J Cell Biol. 1997;136(5):1023-1035",
+      "pubmed_id": "9060467",
+      "comment": "doi:10.1083/jcb.136.5.1023"
+    },
+    {
+      "authors": "Katsura Y, Kubota H, Kunida K, Kanno A, Kuroda S, Ozawa T",
+      "title": "An optogenetic system for interrogating the temporal dynamics of Akt.",
+      "journal": "Sci Rep. 2015;5:14589",
+      "pubmed_id": "26423353",
+      "comment": "doi:10.1038/srep14589"
+    },
+    {
+      "authors": "Wood LA, Larocque G, Clarke NI, Sarkar S, Royle SJ",
+      "title": "New tools for \"hot-wiring\" clathrin-mediated endocytosis with temporal and spatial precision.",
+      "journal": "J Cell Biol. 2017;216(12):4351-4365",
+      "pubmed_id": "28954824",
+      "comment": "doi:10.1083/jcb.201702188"
+    },
+    {
+      "authors": "Gottlieb-Abraham E, Gutman O, Pai GM, Rubio I, Henis YI",
+      "title": "The residue at position 5 of the N-terminal region of Src and Fyn modulates their myristoylation, palmitoylation, and membrane interactions.",
+      "journal": "Mol Biol Cell. 2016;27(24):3926-3936",
+      "pubmed_id": "27733622",
+      "comment": "doi:10.1091/mbc.e16-08-0622"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 16,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Fyn membrane anchor"
+        ],
+        "synonym": [
+          "Fyn SH4 domain",
+          "Fyn myristoylation and palmitoylation signal"
+        ],
+        "note": [
+          "Residues 1-16 of human Fyn, the piece used to anchor other proteins (Katsura et al. 2015; Wood et al. 2017). Myristate goes on glycine 2; cysteines 3 and 6 can take palmitate, and cysteine 3 is the one needed for rapid membrane binding (van 't Hof and Resh 1997). The first 14 residues sufficed to bring v-Src rapidly to membranes. Mouse Fyn has alanine instead of threonine at position 12."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:P06241"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P06241 (tyrosine-protein kinase Fyn, Homo sapiens) residues 1..16, identical over 16 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "sufficiency",
+      "type": "function",
+      "label": "The first 14 residues of Fyn are enough to bring v-Src rapidly to membranes.",
+      "value": {
+        "residues": 14
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "9060467",
+        "doi": "10.1083/jcb.136.5.1023",
+        "quote": "these first 14 amino acids of Fyn were sufficient to induce rapid membrane targeting of v-Src",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "shows the signal works on another protein",
+      "source_read": "full_text",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "lipids",
+      "type": "post_translational",
+      "label": "Fast anchoring needs both myristate and palmitate, the latter on cysteine 3.",
+      "value": {
+        "myristoylation": "Gly2",
+        "palmitoylation": "Cys3"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "9060467",
+        "doi": "10.1083/jcb.136.5.1023",
+        "quote": "rapid membrane anchoring is exclusively conferred by the combination of N-myristoylation plus palmitoylation of cysteine-3",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which residues must stay free and intact",
+      "source_read": "abstract",
+      "last_checked": "2026-12-23"
+    }
+  ],
+  "uniprot_import": {
+    "accession": "UniProt:P06241",
+    "fetched": "2026-12-23",
+    "uniprot_entry_version": 283,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 16,
+    "uniprot_len": 537
+  }
+}

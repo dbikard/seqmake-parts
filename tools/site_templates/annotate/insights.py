@@ -19,7 +19,7 @@ from record import _label, _names, _overlap, _size, bounds, own_label, slug_of, 
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, without_its_change,
     full_names, halves_of_b0015, lead_with_the_protein, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
@@ -30,7 +30,7 @@ from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, without_its_introns, clean_ends, closer_piece, fitting_form, sister_promoter, grow_pieces, joints, other_cloning_site, part_of_another, piece_of_a_neighbour, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, clean_ends, closer_piece, fitting_form, sister_promoter, grow_pieces, read_pieces, joints, other_cloning_site, part_of_another, piece_of_a_neighbour, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -118,6 +118,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     trc_not_tac(rec, cards, seqs or {})
     check.after_naming(rec, own, cards, seqs or {})
     nearest_sibling(rec, cards, seqs or {})
+    named += without_its_change(rec, cards)
     whole = [x for x in whole if not x["title"].startswith(("Another form of", "A relative of")) or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
     true_starts(rec, cards, own)
@@ -137,6 +138,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     told_inside(rec, cards, seqs or {})
     other_cloning_site(rec, cards, seqs or {})
     piece_of_a_neighbour(rec, cards, seqs or {})
+    read_pieces(rec, cards, seqs or {})
     grow_pieces(rec, cards, seqs or {})
     if gone := closer_piece(rec, cards):
         whole = [x for x in whole if (x["slug"], x["start"]) not in gone]

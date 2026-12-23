@@ -6,7 +6,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    PART_IRI, _covered_by, _label, _overlap, _rename_in_fusion, _set_span, _size, _translate, bounds, is_piece_of_part, rename, slug_of, top_parts)
+    PART_IRI, _covered_by, _label, _overlap, _rename_in_fusion, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, rename, slug_of, top_parts)
 from naming import _free_children, known_form
 
 
@@ -323,6 +323,10 @@ def tidy(rec, cards: dict) -> None:
         while new in others:
             k += 1
             new = f"{name}_{k}"
+        span = piece_range(re.sub(r"_\d+$", "", raw))
+        if not real and span and not c.get("coding") and (c.get("bp") or 0) - (span[1] - span[0] + 1) > max(20, 0.05 * (c.get("bp") or 0)) \
+                and any(g is not f and slug_of(g) == slug_of(f) and is_piece_of_part(g, cards) for g in parts):
+            continue                    # another piece of it stands elsewhere: the range tells them apart
         used[name] = k
         for g in rec.features:
             if raw in map(str, g.qualifiers.get("parent", [])):
@@ -575,6 +579,68 @@ def clean_ends(rec, cards: dict, seqs: dict) -> None:
         gone = set(m[2].split(", ")) - set(kept) if m else set()
         rec.features = [g for g in rec.features if not (raw in map(str, g.qualifiers.get("parent", [])) and re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])) in gone)]
         rename(rec, f, re.sub(r"\(\d+-\d+\)", f"({a}-{b})", m[1] if m else plain, count=1) + (f" ({', '.join(kept)})" if kept else ""))
+
+
+MIN_READ_PIECE = 35     # residues in a row
+
+
+def read_pieces(rec, cards: dict, seqs: dict) -> None:
+    """Pieces of a protein that is coded with other codons than the catalog's (the first third of NanoLuc
+    as a tag): the engine looks for pieces base by base, so these are looked for by their residues."""
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    n, k = len(rec.seq), 9
+    mask = coverage_mask([f for f in top_parts(rec) if _size(f) >= 60], n)
+    free, at = [], 0
+    while at < n:
+        if mask[at]:
+            at += 1
+            continue
+        end = mask.find(1, at)
+        end = n if end < 0 else end
+        if end - at >= 3 * MIN_READ_PIECE:
+            free.append((at, end))
+        at = end
+    if not free:
+        return
+    words: dict[str, list] = {}
+    reads = []
+    for a, b in free:
+        for st in (1, -1):
+            text = rec.seq[a:b] if st == 1 else rec.seq[a:b].reverse_complement()
+            for fr in range(3):
+                read = str(Seq(str(text[fr:len(text) - (len(text) - fr) % 3])).translate())
+                reads.append((a, b, st, fr, read))
+                for i in range(0, len(read) - k + 1, k):        # a run of 35 holds three of these words whole
+                    if "*" not in (w := read[i:i + k]):
+                        words.setdefault(w, []).append((len(reads) - 1, i))
+    best: dict[tuple, tuple] = {}
+    drawn = {slug_of(f) for f in top_parts(rec)}        # its other pieces are told with the one on the map
+    for slug, (_, q) in seqs.items():
+        q = (q or "").rstrip("*")
+        if len(q) < 60 or slug in drawn or slug.startswith("lacZ") and slug != "lacZalpha" or not cards.get(slug, {}).get("coding"):
+            continue
+        for j in range(len(q) - k + 1):
+            for r, i in words.get(q[j:j + k], ()):
+                read = reads[r][4]
+                x, y = i, j
+                while x and y and read[x - 1] == q[y - 1]:
+                    x, y = x - 1, y - 1
+                u, v = i + k, j + k
+                while u < len(read) and v < len(q) and read[u] == q[v]:
+                    u, v = u + 1, v + 1
+                if u - x >= MIN_READ_PIECE and (u - x, -len(q)) > best.get((r, x), (0, 0))[:2]:
+                    best[(r, x)] = (u - x, -len(q), slug, y)
+    taken = bytearray(n)
+    for (r, x), (size, _, slug, y) in sorted(best.items(), key=lambda z: (-z[1][0], z[0])):
+        a, b, st, fr, _read = reads[r]
+        lo, hi = (a + fr + 3 * x, a + fr + 3 * (x + size)) if st == 1 else (b - fr - 3 * (x + size), b - fr - 3 * x)
+        if any(taken[lo:hi]):
+            continue
+        taken[lo:hi] = b"\x01" * (hi - lo)
+        f = SeqFeature(SimpleLocation(lo, hi, st), type="misc_feature")
+        f.qualifiers = {"label": [f"{cards[slug].get('name', slug)} ({3 * y + 1}-{3 * (y + size)})"], "db_xref": [PART_IRI + slug], "truncated": ["yes"], "recoded": [f"{y + 1}-{y + size}"]}
+        rec.features.append(f)
 
 
 def grow_pieces(rec, cards: dict, seqs: dict) -> None:

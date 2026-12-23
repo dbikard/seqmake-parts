@@ -843,7 +843,7 @@ def _cut_from_lacz(f, rec) -> bool:
         return False
     s, e = bounds(f, n)
     return not any(re.match("Plac|lacZ|lacO|Ptac|Ptrc|PT7|PT5|lac_", slug_of(p)) and p.location.strand in (None, 0, f.location.strand)
-                   and ((bounds(p, n)[0] - e if minus else s - bounds(p, n)[1]) - 1) % n <= 600 for p in rec.features if p.location is not None)
+                   and ((bounds(p, n)[0] - e if minus else s - bounds(p, n)[1]) - 1) % n <= 600 for p in rec.features if p.location is not None and not p.qualifiers.get("recoded"))
 
 
 def needs(rec, cards: dict) -> list[dict]:
@@ -880,4 +880,12 @@ def needs(rec, cards: dict) -> list[dict]:
             out.append({"kind": "need", "tone": "found" if need.get("minor") or need.get("told") else "check", "minor": bool(need.get("minor")), "slug": slug_of(f), "score": 45 if need.get("minor") else 80 if need.get("told") else 97, "start": s, "end": e,
                         "title": need["title"], "text": need["text"], "source": need["source"], "url": need["url"]})
     # one message per need, though an origin and its protein may both carry it
-    return list({x["title"]: x for x in out}.values())
+    out = list({x["title"]: x for x in out}.values())
+    # it points at the promoter rather than at the terminator
+    for x in out:
+        if x["slug"] == "T7_terminator":
+            p = next((f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("feature_type") == "promoter"
+                      and re.match(r"T7(lac|_|$)|PT7|T7lac", slug_of(f)) and not is_piece_of_part(f, cards)), None)
+            if p is not None:
+                x |= {"slug": slug_of(p), "start": bounds(p, n)[0], "end": bounds(p, n)[1]}
+    return out

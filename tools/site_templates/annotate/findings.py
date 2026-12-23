@@ -8,7 +8,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 from record import (
     edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
-    _cells, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
+    _cells, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, split_gene
@@ -49,6 +49,14 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     if len(diff) > max(3, len(got) // 10):
         return ""
     return _join((diff if len(diff) <= 6 else [f"{len(diff)} changed residues"]) + [other] * bool(other)) if diff or other else ""
+
+
+def _begins(f, rec) -> bool:
+    """A start codon stands at the first bases of the feature or just before them, in its frame."""
+    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
+    ring = rec.seq + rec.seq + rec.seq
+    text = str(ring[n + s - 1 - 30:n + s + 5] if f.location.strand != -1 else ring[n + e - 6:n + e + 30].reverse_complement()).upper()
+    return any(text[i:i + 3] == "ATG" for i in range(0, 36, 3))
 
 
 def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -150,7 +158,13 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             elif (m := re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))):
                 k = int(m[1]) if m[1] else m[2].count(",") + 1
                 text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
-            if slug in whole_slugs:
+            told = f.qualifiers.get("recoded")
+            if told:
+                whole_length = len((seqs.get(slug) or ("", ""))[1].rstrip("*"))
+                text = f"{_size(f) // 3} residues in a row are those of {name}: {(a + 2) // 3}–{b // 3} of {whole_length}."
+            if told:
+                pass
+            elif slug in whole_slugs:
                 title = f"An extra piece of {name}"
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
                         "A complete copy is also on this plasmid.")
@@ -212,7 +226,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             title = f"A shorter copy of the {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of it. The whole one is also on this plasmid.")
         q = seqs.get(slug, ("", ""))[0].partition("|")[0].upper()
-        if len(big) == 1 and "differ" not in text and "It is not the same" not in text and "carries" not in text and len(q) == c["bp"] and _size(f) == b - a + 1 \
+        if len(big) == 1 and not f.qualifiers.get("recoded") and "differ" not in text and "It is not the same" not in text and "carries" not in text and len(q) == c["bp"] and _size(f) == b - a + 1 \
                 and (k := sum(x != y for x, y in zip(str(f.extract(rec.seq)).upper(), q[a - 1:b]))):
             text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
         score = 40 + min(30, _size(f) / 20) + (12 if c.get("coding") else 0) \
@@ -220,6 +234,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         # a second LTR cut short is how many retroviral vectors are built, no leftover
         minor = "without its first" in title or all(map(is_minor, big)) or (slug in whole_slugs and "LTR" in slug) or (not c.get("coding") and _size(f) < 150) \
             or slug.startswith("lacZalpha")            # left over beside the cloning site of many vectors
+        # of a protein that does not start here, a remnant is mostly what an earlier plasmid left behind
+        minor = minor or any(g.qualifiers.get("recoded") for g in big) and not (a <= 7 and _begins(f, rec))
         out.append({"kind": "piece", "tone": "found", "minor": minor, "title": title, "text": text,
                     "start": s, "end": e, "slug": slug, "score": score, **cite})
     return out
@@ -843,7 +859,34 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
         if cite.get("url"):
             seen[key] |= {"source": cite["source"], "url": cite["url"]}
+    # changes that all stand at the end of a protein may be one lost base
+    for key, x in seen.items():
+        f = next((f for f in top_parts(rec) if slug_of(f) == key[0] and bounds(f, len(rec.seq))[0] == x["start"]), None)
+        prot = (seqs.get(key[0]) or ("", ""))[1] if f is not None and cards.get(key[0], {}).get("coding") and x["kind"] == "difference" else ""
+        if at := prot and _shifted_end(rec, f, prot):
+            x |= {"title": f"{_names(cards[key[0]], key[0])}: the reading frame shifts near its end", "minor": False,
+                  "text": f"A base is missing or added near codon {at} of {len(prot.rstrip('*'))}. From there on, the bases are those of the catalog's part, "
+                          "but they are read in another frame, so the protein ends in other residues."}
+            if m := re.fullmatch(r"(.+?) \[[^\]]*\](_\d+)?", str(f.qualifiers["label"][0])):
+                rename(rec, f, f"{m[1]} [end in another frame]")
     return list(seen.values())
+
+
+def _shifted_end(rec, f, prot: str) -> int:
+    """The residue from which a protein is read in another frame up to its end, or 0: changes that
+    all stand at its end are one lost base rather than substitutions."""
+    prot, n = prot.rstrip("*"), len(rec.seq)
+    if len(prot) < 60 or f.location.strand not in (1, -1):
+        return 0
+    s, e = bounds(f, n)
+    ring, e = rec.seq + rec.seq + rec.seq, e + (n if e < s else 0)
+    text = ring[n + s - 1:n + e + 30] if f.location.strand == 1 else ring[n + s - 31:n + e].reverse_complement()
+    mine = _translate(rec, str(text))
+    off = [i for i, (x, y) in enumerate(zip(prot, mine), 1) if x != y and i > 1]
+    if len(off) < 4 or len(off) > 0.25 * len(prot) or len(off) < 0.6 * (len(prot) - off[0] + 1):
+        return 0
+    tail = prot[max(off[0], len(prot) - 8):]
+    return off[0] if len(tail) >= 5 and any(tail in _translate(rec, str(text)[k:]) for k in (1, 2)) else 0
 
 
 def hairpin(rec, cards: dict) -> list[dict]:
