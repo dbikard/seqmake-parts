@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 1193,
+  "n_parts": 1200,
   "n_validated": 77,
-  "n_candidate": 1116,
+  "n_candidate": 1123,
   "n_documented": 77,
-  "n_sourced": 1192,
-  "n_functional_claims": 1180,
+  "n_sourced": 1199,
+  "n_functional_claims": 1199,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -13016,6 +13016,167 @@
       ]
     },
     {
+      "name": "BioID2",
+      "display_name": "BioID2",
+      "marker": null,
+      "slug": "BioID2",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "GenBank:MQ048429.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "mammalian"
+      ],
+      "synonyms": [
+        "BioID2 biotin ligase",
+        "A. aeolicus BirA R40G"
+      ],
+      "collections": [],
+      "description": "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin.",
+      "length": 232,
+      "protein_length_aa": 232,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "R40G",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 38,
+          "end": 39,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Kim DI, Jensen SC, Noble KA, Kc B, Roux KH, Motamedchaboki K, Roux KJ",
+          "title": "An improved smaller biotin ligase for BioID proximity labeling.",
+          "journal": "Mol Biol Cell. 2016;27(8):1188-96",
+          "pmid": "26912792",
+          "doi": "10.1091/mbc.E15-12-0844",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26912792/"
+        },
+        {
+          "authors": "Kubitz L, Bitsch S, Zhao X, Schmitt K, Deweid L, Roehrig A, Barazzone EC, Valerius O, Kolmar H, B\u00e9thune J",
+          "title": "Engineering of ultraID, a compact and hyperactive enzyme for proximity-dependent biotinylation in living cells.",
+          "journal": "Commun Biol. 2022;5(1):657",
+          "pmid": "35788163",
+          "doi": "10.1038/s42003-022-03604-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35788163/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank MQ048429.1 (Sequence 6 from Patent WO2021089984) 1..696, encoding the 232 aa exactly; also UniParc UPI00372545FA, the whole 232 aa, and the vector pLIC-BioID2-HA-HXGPRT (PQ679940.1) 485..1180. It is residues 2-233 of the Aquifex aeolicus enzyme (UniProt O66837) with R40G.",
+      "functional_claims": [
+        {
+          "id": "biotin_need",
+          "type": "conditions",
+          "label": "In HEK293 cells a BioID2 fusion reached full labeling at 0.1 \u00b5M biotin, where the same fusion of BioID needed 1 \u00b5M.",
+          "value": {
+            "BioID2_uM": 0.1,
+            "BioID_uM": 1,
+            "cells": "HEK293",
+            "fusion": "lamin A",
+            "hours": 16
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26912792",
+            "doi": "10.1091/mbc.E15-12-0844",
+            "quote": "BioID2-LaA exhibited saturation of biotinylation at 0.1 \u03bcM biotin; however, biotinylation by BioID-LaA required 1 \u03bcM biotin for maximum biotinylation.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how much biotin to add",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "background",
+          "type": "caveat",
+          "label": "Cells with BioID2 show some labeling even when no biotin is added, probably from the biotin in serum.",
+          "value": {
+            "cells": "HEK293"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26912792",
+            "doi": "10.1091/mbc.E15-12-0844",
+            "quote": "we noted some basal biotinylation in the BioID2-LaA cells under conditions with no biotin supplementation",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "needs biotin-depleted serum for timed experiments",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "temperature",
+          "type": "conditions",
+          "label": "In a test tube BioID2 worked best at 50 \u00b0C and BioID at 37 \u00b0C, among the temperatures tested.",
+          "value": {
+            "BioID2_C": 50,
+            "BioID_C": 37,
+            "system": "in vitro"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "26912792",
+            "doi": "10.1091/mbc.E15-12-0844",
+            "quote": "biotinylation by BioID2 was optimal at 50\u00baC, whereas biotinylation by BioID was optimal at 37\u00baC",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "host temperature",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "BiP signal sequence (Drosophila)",
       "display_name": "BiP signal sequence (Drosophila)",
       "marker": null,
@@ -23882,6 +24043,281 @@
         "part_len": 25,
         "uniprot_len": 69
       }
+    },
+    {
+      "name": "cpEGFP",
+      "display_name": "cpEGFP",
+      "marker": null,
+      "slug": "cpEGFP",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "GenBank:HM143847.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "circularly permuted EGFP",
+        "cpGFP",
+        "circularly permuted GFP"
+      ],
+      "collections": [],
+      "description": "Green fluorescent protein cut open beside its chromophore, with its old ends joined by a short linker. Sensors such as GCaMP and dLight place it between or inside other proteins, so that a change of their shape changes its brightness.",
+      "length": 241,
+      "protein_length_aa": 241,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "EGFP C-terminal part",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 0,
+          "end": 90,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "GGTGGS linker",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 90,
+          "end": 96,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "EGFP N-terminal part",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 96,
+          "end": 241,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "M153K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 4,
+          "end": 5,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "V163A",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 14,
+          "end": 15,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "S175G",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 26,
+          "end": 27,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "D180Y",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 31,
+          "end": 32,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "T203V",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 54,
+          "end": 55,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "A206K",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 57,
+          "end": 58,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "V93I",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 189,
+          "end": 190,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Akerboom J, Rivera JD, Guilbe MM, Malav\u00e9 EC, Hernandez HH, Tian L, Hires SA, Marvin JS, Looger LL, Schreiter ER",
+          "title": "Crystal structures of the GCaMP calcium sensor reveal the mechanism of fluorescence signal change and aid rational design.",
+          "journal": "J Biol Chem. 2009;284(10):6455-64",
+          "pmid": "19098007",
+          "doi": "10.1074/jbc.M807657200",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19098007/"
+        },
+        {
+          "authors": "Tian L, Hires SA, Mao T, Huber D, Chiappe ME, Chalasani SH, Petreanu L, Akerboom J, McKinney SA, Schreiter ER, Bargmann CI, Jayaraman V, Svoboda K, Looger LL",
+          "title": "Imaging neural activity in worms, flies and mice with improved GCaMP calcium indicators.",
+          "journal": "Nat Methods. 2009;6(12):875-81",
+          "pmid": "19898485",
+          "doi": "10.1038/nmeth.1398",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19898485/"
+        },
+        {
+          "authors": "Patriarchi T, Cho JR, Merten K, Howe MW, Marley A, Xiong WH, Folk RW, Broussard GJ, Liang R, Jang MJ, Zhong H, Dombeck D, von Zastrow M, Nimmerjahn A, Gradinaru V, Williams JT, Tian L",
+          "title": "Ultrafast neuronal imaging of dopamine dynamics with designed genetically encoded sensors.",
+          "journal": "Science. 2018;360(6396):eaat4422",
+          "pmid": "29853555",
+          "doi": "10.1126/science.aat4422",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29853555/"
+        },
+        {
+          "authors": "Wang Q, Shui B, Kotlikoff MI, Sondermann H",
+          "title": "Structural basis for calcium sensing by GCaMP2.",
+          "journal": "Structure. 2008;16(12):1817-27",
+          "pmid": "19081058",
+          "doi": "10.1016/j.str.2008.10.008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19081058/"
+        },
+        {
+          "authors": "Baird GS, Zacharias DA, Tsien RY",
+          "title": "Circular permutation and receptor insertion within green fluorescent proteins.",
+          "journal": "Proc Natl Acad Sci U S A. 1999;96(20):11241-6",
+          "pmid": "10500161",
+          "doi": "10.1073/pnas.96.20.11241",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10500161/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank HM143847.1 (GCaMP3 gene, Tian and Looger, 2010) 181..903, encoding the 241 aa exactly; also MH244549.1 (dLight1.1).",
+      "functional_claims": [
+        {
+          "id": "architecture",
+          "type": "structure",
+          "label": "The old ends of EGFP are joined by the linker GGTGGS, and new ends are opened next to the chromophore.",
+          "value": {
+            "linker": "GGTGGS",
+            "missing_residues": "145-148"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19098007",
+            "doi": "10.1074/jbc.M807657200",
+            "quote": "circularly permuted by connecting the native N and C termini with a flexible linker (GGTGGS), and by opening one of the \u03b2-strands of the EGFP barrel by elimination of amino acids 145-148",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where the ends are",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "gpcr_sensors",
+          "type": "application",
+          "label": "Put in place of the third intracellular loop of a dopamine receptor, it reports dopamine by its fluorescence.",
+          "value": {
+            "sensor": "dLight1",
+            "insertion": "third intracellular loop"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "29853555",
+            "doi": "10.1126/science.aat4422",
+            "quote": "We did this by replacing the third intracellular loop (IL3) of the human Dopamine D1 (DRD1), D2 (DRD2) and D4 receptors (DRD4) with a cpGFP module from GCaMP6",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how to build a sensor with it",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "dim_alone",
+          "type": "caveat",
+          "label": "The cpEGFP of GCaMP2 is dim on its own; it differs from the form here at two residues, 153 and 203.",
+          "value": {
+            "absorbance_max_nm": 399
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19081058",
+            "doi": "10.1016/j.str.2008.10.008",
+            "quote": "cpEGFP displays Ca2+-independent absorbance and emission properties and resided in a constitutively protonated state with an absorbance maximum at 399 nm and low fluorescence intensity",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "not a bright tag by itself",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        }
+      ]
     },
     {
       "name": "CPMV 3' UTR",
@@ -37902,9 +38338,9 @@
       "children": [
         {
           "label": "cpEGFP",
-          "feature_type": "misc_feature",
-          "so_term": "SO:0000110",
-          "so_name": "sequence_feature",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
           "start": 60,
           "end": 301,
           "strand": 1,
@@ -37986,9 +38422,9 @@
       "children": [
         {
           "label": "cpEGFP",
-          "feature_type": "misc_feature",
-          "so_term": "SO:0000110",
-          "so_name": "sequence_feature",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
           "start": 60,
           "end": 301,
           "strand": 1,
@@ -38112,10 +38548,10 @@
       "status": "candidate",
       "children": [
         {
-          "label": "cpEGFP",
-          "feature_type": "misc_feature",
-          "so_term": "SO:0000110",
-          "so_name": "sequence_feature",
+          "label": "cpEGFP (K18H)",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
           "start": 60,
           "end": 301,
           "strand": 1,
@@ -44153,6 +44589,162 @@
         "identity": 1.0,
         "sequence_match": true,
         "uniprot_entry_version": 188
+      }
+    },
+    {
+      "name": "HIS3 (C. glabrata)",
+      "display_name": "HIS3 (C. glabrata)",
+      "marker": null,
+      "slug": "HIS3_C_glabrata",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:Q12578",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "s_cerevisiae"
+      ],
+      "synonyms": [
+        "CgHIS3",
+        "Candida glabrata HIS3",
+        "imidazoleglycerol-phosphate dehydratase (C. glabrata)"
+      ],
+      "collections": [],
+      "description": "Yeast selection marker from Candida glabrata. It lets his3 mutants of Saccharomyces cerevisiae grow without histidine, as the HIS3 gene of S. cerevisiae itself does.",
+      "length": 210,
+      "protein_length_aa": 210,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Kitada K, Yamaguchi E, Arisawa M",
+          "title": "Cloning of the Candida glabrata TRP1 and HIS3 genes, and construction of their disruptant strains by sequential integrative transformation.",
+          "journal": "Gene. 1995;165(2):203-6",
+          "pmid": "8522176",
+          "doi": "10.1016/0378-1119(95)00552-h",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8522176/"
+        },
+        {
+          "authors": "Martinez KP, Gasmi N, Jeronimo C, Klimova N, Robert F, Turcotte B",
+          "title": "Yeast zinc cluster transcription factors involved in the switch from fermentation to respiration show interdependency for DNA binding revealing a novel type of DNA recognition.",
+          "journal": "Nucleic Acids Res. 2024;52(5):2242-2259",
+          "pmid": "38109318",
+          "doi": "10.1093/nar/gkad1185",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38109318/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt:Q12578, identical over 210 aa; coded by GenBank CR380958.2 (genome of strain CBS 138) complement(345165..345797), protein CAG61869.1. The synthetic plasmid pUB679 (MK178572) encodes the same protein. The deposit U31470 of the first cloning differs by A161G and A182G.",
+      "functional_claims": [
+        {
+          "id": "complementation",
+          "type": "selection_marker",
+          "label": "C. glabrata HIS3 complements a his3 mutant of S. cerevisiae (shown with the gene as first cloned, which differs at two residues).",
+          "value": {
+            "marker": "histidine prototrophy",
+            "host": "Saccharomyces cerevisiae his3",
+            "form_tested": "A161G A182G"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8522176",
+            "doi": "10.1016/0378-1119(95)00552-h",
+            "quote": "The Candida glabrata (Cg) TRP1 and HIS3 genes have been isolated by complementation of the Saccharomyces cerevisiae (Sc) trp1 and his3 mutants, respectively.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what it selects for and where",
+          "last_checked": "2026-12-23",
+          "source_read": "abstract"
+        },
+        {
+          "id": "deletion_marker",
+          "type": "application",
+          "label": "A PCR product with C. glabrata HIS3 between two homology arms replaces a gene of S. cerevisiae; transformants are selected without histidine.",
+          "value": {
+            "use": "gene deletion",
+            "selection": "medium without histidine"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "38109318",
+            "doi": "10.1093/nar/gkad1185",
+            "quote": "transformed with a PCR product containing the Candida glabrata HIS3 gene flanked by sequences complementary to the 5\u2032 and 3\u2032 regions of the GSM1 ORF followed by selection on minimal plates lacking histidine",
+            "quote_source": "primary",
+            "section": "materials and methods"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how it is used",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "identity_to_sc",
+          "type": "sequence_variant",
+          "label": "The protein is 73% identical to HIS3 of S. cerevisiae.",
+          "value": {
+            "identity_percent": 73
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8522176",
+            "doi": "10.1016/0378-1119(95)00552-h",
+            "quote": "Cg HIS3 encodes a polypeptide of 210 aa, whose aa sequence is 73% identical to that of the Sc HIS3.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "tells it from the S. cerevisiae marker",
+          "last_checked": "2026-12-23",
+          "source_read": "abstract"
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-23",
+        "accession": "UniProt:Q12578",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 134
       }
     },
     {
@@ -53667,9 +54259,9 @@
       "children": [
         {
           "label": "cpEGFP",
-          "feature_type": "misc_feature",
-          "so_term": "SO:0000110",
-          "so_name": "sequence_feature",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
           "start": 60,
           "end": 301,
           "strand": 1,
@@ -53803,10 +54395,10 @@
       "status": "candidate",
       "children": [
         {
-          "label": "cpEGFP",
-          "feature_type": "misc_feature",
-          "so_term": "SO:0000110",
-          "so_name": "sequence_feature",
+          "label": "cpEGFP (K18H)",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
           "start": 60,
           "end": 301,
           "strand": 1,
@@ -53939,10 +54531,10 @@
           "citations": []
         },
         {
-          "label": "cpEGFP",
-          "feature_type": "misc_feature",
-          "so_term": "SO:0000110",
-          "so_name": "sequence_feature",
+          "label": "cpEGFP (K18H Q56E)",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
           "start": 32,
           "end": 273,
           "strand": 1,
@@ -54107,10 +54699,10 @@
           "citations": []
         },
         {
-          "label": "cpEGFP",
-          "feature_type": "misc_feature",
-          "so_term": "SO:0000110",
-          "so_name": "sequence_feature",
+          "label": "cpEGFP (K18H Q56E)",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
           "start": 32,
           "end": 273,
           "strand": 1,
@@ -54272,10 +54864,10 @@
           "citations": []
         },
         {
-          "label": "cpEGFP",
-          "feature_type": "misc_feature",
-          "so_term": "SO:0000110",
-          "so_name": "sequence_feature",
+          "label": "cpEGFP (K18H Q56E)",
+          "feature_type": "CDS",
+          "so_term": "SO:0000316",
+          "so_name": "CDS",
           "start": 32,
           "end": 273,
           "strand": 1,
@@ -65500,6 +66092,168 @@
           "analysis_status": "verified",
           "cross_checked": true,
           "usefulness": "high"
+        }
+      ]
+    },
+    {
+      "name": "microID",
+      "display_name": "microID",
+      "marker": null,
+      "slug": "microID",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "GenBank:MQ048429.1",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "mammalian",
+        "s_cerevisiae",
+        "e_coli"
+      ],
+      "synonyms": [
+        "\u00b5ID",
+        "microID biotin ligase"
+      ],
+      "collections": [],
+      "description": "Shortened BioID2 for finding the neighbors of a protein in living cells. It labels nearby proteins within 10 minutes of adding biotin, when BioID2 has hardly started. Described by one lab so far; ultraID is its more active form.",
+      "length": 170,
+      "protein_length_aa": 170,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Kubitz L, Bitsch S, Zhao X, Schmitt K, Deweid L, Roehrig A, Barazzone EC, Valerius O, Kolmar H, B\u00e9thune J",
+          "title": "Engineering of ultraID, a compact and hyperactive enzyme for proximity-dependent biotinylation in living cells.",
+          "journal": "Commun Biol. 2022;5(1):657",
+          "pmid": "35788163",
+          "doi": "10.1038/s42003-022-03604-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35788163/"
+        },
+        {
+          "authors": "Kim DI, Jensen SC, Noble KA, Kc B, Roux KH, Motamedchaboki K, Roux KJ",
+          "title": "An improved smaller biotin ligase for BioID proximity labeling.",
+          "journal": "Mol Biol Cell. 2016;27(8):1188-96",
+          "pmid": "26912792",
+          "doi": "10.1091/mbc.E15-12-0844",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26912792/"
+        },
+        {
+          "authors": "Johnson BS, Chafin L, Farkas D, Adair J, Elhance A, Farkas L, Bednash JS, Londino JD",
+          "title": "MicroID2: A Novel Biotin Ligase Enables Rapid Proximity-Dependent Proteomics.",
+          "journal": "Mol Cell Proteomics. 2022;21(7):100256",
+          "pmid": "35688383",
+          "doi": "10.1016/j.mcpro.2022.100256",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35688383/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank MQ048429.1 (Sequence 6 from Patent WO2021089984, BioID2) 1..510, encoding the 170 aa exactly. Kubitz et al. 2022 (PMID 35788163) define microID as residues 2-171 of BioID2.",
+      "functional_claims": [
+        {
+          "id": "definition",
+          "type": "sequence_variant",
+          "label": "microID is BioID2 cut after residue 171; it still labels its neighbors.",
+          "value": {
+            "parent": "BioID2",
+            "residues": "2-171",
+            "name_in_paper": "NBioID2, then microID"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35788163",
+            "doi": "10.1038/s42003-022-03604-5",
+            "quote": "The resulting fragments NBioID2 (BioID2 [2\u2013171]) and CBioID2 (BioID2 [172\u2013233]) were then, respectively, fused to the proteins FKBP (12-kDa FK506-binding protein) and FRB",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "how it differs from BioID2",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "speed",
+          "type": "conditions",
+          "label": "After 10 minutes with biotin, microID labeled clearly and BioID2 hardly at all.",
+          "value": {
+            "minutes": 10,
+            "cells": "HeLa"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35788163",
+            "doi": "10.1038/s42003-022-03604-5",
+            "quote": "With a 10 min labeling time, hardly any biotinylation over background levels was observed for BioID and BioID2 whereas BASU and microID still showed a clear activity.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "labeling time",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "hosts",
+          "type": "host_range",
+          "label": "microID and ultraID work in bacteria, yeast and mammalian cells.",
+          "value": {
+            "hosts": [
+              "E. coli",
+              "S. cerevisiae",
+              "mammalian cells"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35788163",
+            "doi": "10.1038/s42003-022-03604-5",
+            "quote": "In conclusion, both microID and ultraID are well suited for PDB in bacteria, yeast, and mammalian cell culture.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where it can be used",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
         }
       ]
     },
@@ -122274,6 +123028,114 @@
       ]
     },
     {
+      "name": "tRNA-Tyr amber suppressor (M. jannaschii)",
+      "display_name": "tRNA-Tyr amber suppressor (M. jannaschii)",
+      "marker": null,
+      "slug": "tRNA-Tyr_CUA_M_jannaschii",
+      "feature_type": "misc_RNA",
+      "kind": "dna",
+      "source_accession": "GenBank:MW879730.1",
+      "so_term": "SO:0000655",
+      "so_name": "ncRNA",
+      "category": "rna",
+      "hosts": [
+        "e_coli"
+      ],
+      "synonyms": [
+        "MjtRNA-Tyr(CUA)",
+        "Mj tRNA-Tyr(CUA)",
+        "MjtRNACUATyr",
+        "tRNATyrCUA (M. jannaschii)"
+      ],
+      "collections": [],
+      "description": "Transfer RNA that reads the UAG stop codon in E. coli. Together with an engineered tyrosyl-tRNA synthetase of Methanocaldococcus jannaschii, it puts an unnatural amino acid where a gene has UAG.",
+      "length": 77,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "anticodon",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 34,
+          "end": 37,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Wang L, Schultz PG",
+          "title": "A general approach for the generation of orthogonal tRNAs.",
+          "journal": "Chem Biol. 2001;8(9):883-90",
+          "pmid": "11564556",
+          "doi": "10.1016/s1074-5521(01)00063-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11564556/"
+        },
+        {
+          "authors": "Guo J, Melan\u00e7on CE 3rd, Lee HS, Groff D, Schultz PG",
+          "title": "Evolution of amber suppressor tRNAs for efficient bacterial production of proteins containing nonnatural amino acids.",
+          "journal": "Angew Chem Int Ed Engl. 2009;48(48):9148-51",
+          "pmid": "19856359",
+          "doi": "10.1002/anie.200904035",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19856359/"
+        },
+        {
+          "authors": "Chatterjee A, Sun SB, Furman JL, Xiao H, Schultz PG",
+          "title": "A versatile platform for single- and multiple-unnatural amino acid mutagenesis in Escherichia coli.",
+          "journal": "Biochemistry. 2013;52(10):1828-37",
+          "pmid": "23379331",
+          "doi": "10.1021/bi4000244",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23379331/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank MW879730.1 (cloning vector pBAD_Ub9-11-14-MjpCNFRS_Mj-tRNA-Tyr.CUA) 1607..1683, annotated there as Mj tRNA Tyr(CUA), identical over 77 bp; also MN882183.1 1823..1899.",
+      "functional_claims": [
+        {
+          "id": "orthogonality",
+          "type": "function",
+          "label": "Suppressor tRNAs derived from the M. jannaschii tyrosine tRNA, together with its tyrosyl-tRNA synthetase, put unnatural amino acids into proteins in E. coli.",
+          "value": {
+            "codon": "UAG",
+            "host": "E. coli",
+            "partner": "M. jannaschii TyrRS"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "11564556",
+            "doi": "10.1016/s1074-5521(01)00063-1",
+            "quote": "The mutant suppressor tRNA(Tyr)(CUA) together with the M. jannaschii TyrRS is an excellent orthogonal tRNA-synthetase pair for the in vivo incorporation of unnatural amino acids into proteins.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the tRNA does and which partner it needs",
+          "last_checked": "2026-12-23",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
       "name": "TRP1",
       "display_name": "TRP1",
       "marker": null,
@@ -124334,6 +125196,212 @@
       ]
     },
     {
+      "name": "TyrRS (M. jannaschii)",
+      "display_name": "TyrRS (M. jannaschii)",
+      "marker": null,
+      "slug": "TyrRS_M_jannaschii",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:Q57834",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "e_coli"
+      ],
+      "synonyms": [
+        "MjTyrRS",
+        "MjYRS",
+        "M. jannaschii tyrosyl-tRNA synthetase",
+        "Tyrosine--tRNA ligase (M. jannaschii)"
+      ],
+      "collections": [],
+      "description": "Enzyme that attaches tyrosine to the tyrosine tRNA of Methanocaldococcus jannaschii. Engineered forms attach an unnatural amino acid instead and, with the amber suppressor tRNA, put it into proteins in E. coli. The natural form shown here uses ordinary tyrosine.",
+      "length": 306,
+      "protein_length_aa": 306,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "Motif: 'HIGH' region",
+          "feature_type": "protein_domain",
+          "so_term": "SO:0000417",
+          "so_name": "polypeptide_domain",
+          "start": 36,
+          "end": 45,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Motif: 'KMSKS' region",
+          "feature_type": "protein_domain",
+          "so_term": "SO:0000417",
+          "so_name": "polypeptide_domain",
+          "start": 203,
+          "end": 208,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Binding site (Y32)",
+          "feature_type": "binding",
+          "so_term": "SO:0000409",
+          "so_name": "binding_site",
+          "start": 31,
+          "end": 32,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Binding site (E36)",
+          "feature_type": "binding",
+          "so_term": "SO:0000409",
+          "so_name": "binding_site",
+          "start": 35,
+          "end": 36,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Binding site (Q173)",
+          "feature_type": "binding",
+          "so_term": "SO:0000409",
+          "so_name": "binding_site",
+          "start": 172,
+          "end": 173,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Binding site (S207)",
+          "feature_type": "binding",
+          "so_term": "SO:0000409",
+          "so_name": "binding_site",
+          "start": 206,
+          "end": 207,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "Site: Interaction with t-RNA (N143)",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 142,
+          "end": 143,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Wang L, Brock A, Herberich B, Schultz PG",
+          "title": "Expanding the genetic code of Escherichia coli.",
+          "journal": "Science. 2001;292(5516):498-500",
+          "pmid": "11313494",
+          "doi": "10.1126/science.1060077",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11313494/"
+        },
+        {
+          "authors": "Kobayashi T, Nureki O, Ishitani R, Yaremchuk A, Tukalo M, Cusack S, Sakamoto K, Yokoyama S",
+          "title": "Structural basis for orthogonal tRNA specificities of tyrosyl-tRNA synthetases for genetic code expansion.",
+          "journal": "Nat Struct Biol. 2003;10(6):425-32",
+          "pmid": "12754495",
+          "doi": "10.1038/nsb934",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12754495/"
+        },
+        {
+          "authors": "Guo J, Melan\u00e7on CE 3rd, Lee HS, Groff D, Schultz PG",
+          "title": "Evolution of amber suppressor tRNAs for efficient bacterial production of proteins containing nonnatural amino acids.",
+          "journal": "Angew Chem Int Ed Engl. 2009;48(48):9148-51",
+          "pmid": "19856359",
+          "doi": "10.1002/anie.200904035",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19856359/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt:Q57834, identical over 306 aa; coded by GenBank L77117.1 (Methanocaldococcus jannaschii DSM 2661 genome) 353825..354745, protein AAB98375.1. The cloning vector pMB1.MjYRS (KU055484.1) 3814..4734 encodes the same protein.",
+      "functional_claims": [
+        {
+          "id": "use",
+          "type": "application",
+          "label": "Together with its amber suppressor tRNA it had been, by 2009, the most used starting point for synthetases that add unnatural amino acids in E. coli.",
+          "value": {
+            "host": "E. coli",
+            "partner": "M. jannaschii amber suppressor tRNA",
+            "as_of": 2009
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19856359",
+            "doi": "10.1002/anie.200904035",
+            "quote": "An engineered M. jannaschii amber suppressor tyrosyl-tRNA/tRNA-synthetase (MjtRNACUATyr /MjYRS) pair has been the most extensively used system for the evolution of aaRS variants that incorporate unnatural amino acids in E. coli.",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what the enzyme is used for",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "amber_charging",
+          "type": "caveat",
+          "label": "The wild-type enzyme charges the amber suppressor tRNA far less efficiently than a mutant made for it, by a factor of 65.",
+          "value": {
+            "fold": 65
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "12754495",
+            "doi": "10.1038/nsb934",
+            "quote": "we created a mutant TyrRS that aminoacylates the amber suppressor tRNA with C34 65 times more efficiently than does the wild-type enzyme",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "the wild-type enzyme works poorly with the amber tRNA",
+          "last_checked": "2026-12-23",
+          "source_read": "abstract"
+        }
+      ],
+      "uniprot_import": {
+        "fetched": "2026-12-23",
+        "accession": "UniProt:Q57834",
+        "status": "match",
+        "identity": 1.0,
+        "sequence_match": true,
+        "uniprot_entry_version": 161
+      }
+    },
+    {
       "name": "U6a promoter (zebrafish)",
       "display_name": "U6a promoter (zebrafish)",
       "marker": null,
@@ -125532,6 +126600,194 @@
         "part_len": 219,
         "uniprot_len": 621
       }
+    },
+    {
+      "name": "ultraID",
+      "display_name": "ultraID",
+      "marker": null,
+      "slug": "ultraID",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": null,
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "mammalian",
+        "s_cerevisiae",
+        "e_coli"
+      ],
+      "synonyms": [
+        "ultraID biotin ligase",
+        "microID L41P"
+      ],
+      "collections": [],
+      "description": "Small, fast biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it labels nearby proteins within 10 minutes of adding biotin. Its speed is close to that of TurboID, with less labeling before biotin is added.",
+      "length": 170,
+      "protein_length_aa": 170,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "L41P",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 39,
+          "end": 40,
+          "strand": 1,
+          "citations": []
+        }
+      ],
+      "references": [
+        {
+          "authors": "Kubitz L, Bitsch S, Zhao X, Schmitt K, Deweid L, Roehrig A, Barazzone EC, Valerius O, Kolmar H, B\u00e9thune J",
+          "title": "Engineering of ultraID, a compact and hyperactive enzyme for proximity-dependent biotinylation in living cells.",
+          "journal": "Commun Biol. 2022;5(1):657",
+          "pmid": "35788163",
+          "doi": "10.1038/s42003-022-03604-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35788163/"
+        }
+      ],
+      "main_citations": [
+        1
+      ],
+      "sourced": true,
+      "sequence_source": "Addgene 222611 (expression plasmid for MAC3-tagged FGFR1) 3510..4019, encoding the 170 aa exactly. Kubitz et al. 2022 (PMID 35788163, open access) define the protein: residues 2-171 of BioID2, with R40G and L41P. An engineered protein: no GenBank or UniParc record of the exact 170 aa was found.",
+      "functional_claims": [
+        {
+          "id": "speed",
+          "type": "conditions",
+          "label": "In HeLa cells ultraID labels about as well as TurboID in 10 minutes, with less background.",
+          "value": {
+            "minutes": 10,
+            "compared_with": "TurboID",
+            "cells": "HeLa"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35788163",
+            "doi": "10.1038/s42003-022-03604-5",
+            "quote": "our data show that ultraID yields a labeling efficiency similar to TurboID at labeling times down to 10 min, with the potential advantage of a lower background biotinylation activity",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "why to choose it over TurboID",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "gain_over_microID",
+          "type": "sequence_variant",
+          "label": "With 10 minutes of labeling ultraID gave 5 to 9 times more biotinylation than microID.",
+          "value": {
+            "fold": "5-9",
+            "minutes": 10,
+            "compared_with": "microID",
+            "cells": "HeLa"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35788163",
+            "doi": "10.1038/s42003-022-03604-5",
+            "quote": "ultraID yielded 5\u20139 times higher biotinylation than microID and BASU under these conditions",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "second reader",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what L41P does",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "background",
+          "type": "caveat",
+          "label": "Without added biotin, TurboID labeled almost three times more than ultraID on average.",
+          "value": {
+            "fold": 3,
+            "cells": "HeLa"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35788163",
+            "doi": "10.1038/s42003-022-03604-5",
+            "quote": "was consistently observed in all experiments and on average almost 3 times higher than for ultraID",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "background before labeling",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        },
+        {
+          "id": "hosts",
+          "type": "host_range",
+          "label": "microID and ultraID work in bacteria, yeast and mammalian cells.",
+          "value": {
+            "hosts": [
+              "E. coli",
+              "S. cerevisiae",
+              "mammalian cells"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "35788163",
+            "doi": "10.1038/s42003-022-03604-5",
+            "quote": "In conclusion, both microID and ultraID are well suited for PDB in bacteria, yeast, and mammalian cell culture.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "full text",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where it can be used",
+          "last_checked": "2026-12-23",
+          "source_read": "full_text"
+        }
+      ]
     },
     {
       "name": "UnaG",
@@ -129892,7 +131148,7 @@
     {
       "id": "cds",
       "label": "Coding sequences",
-      "n_parts": 374
+      "n_parts": 380
     },
     {
       "id": "protein_tag_domain",
@@ -129937,7 +131193,7 @@
     {
       "id": "rna",
       "label": "RNA elements",
-      "n_parts": 48
+      "n_parts": 49
     },
     {
       "id": "intron",
@@ -129956,7 +131212,7 @@
       "id": "e_coli",
       "label": "E. coli",
       "broader": "bacteria",
-      "n_parts": 317
+      "n_parts": 321
     },
     {
       "id": "yeast",
@@ -129968,13 +131224,13 @@
       "id": "s_cerevisiae",
       "label": "S. cerevisiae",
       "broader": "yeast",
-      "n_parts": 75
+      "n_parts": 78
     },
     {
       "id": "mammalian",
       "label": "Mammalian cells",
       "broader": null,
-      "n_parts": 283
+      "n_parts": 286
     },
     {
       "id": "insect",
@@ -130004,7 +131260,7 @@
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 247
+      "n_parts": 248
     }
   ],
   "retired": [

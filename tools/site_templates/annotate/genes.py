@@ -423,6 +423,8 @@ def true_starts(rec, cards: dict, own=()) -> None:
     from Bio.SeqFeature import CompoundLocation, SimpleLocation
     n = len(rec.seq)
     whole = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") in ("promoter", "intron") and not is_piece_of_part(g, cards)]
+    ires = [g for g in top_parts(rec) if "IRES" in slug_of(g) and _size(g) >= 300]
+    whole += ires
     whole += [g for g in own if g.location is not None and g.location.strand in (1, -1) and _size(g) >= 60
               and (g.type == "promoter" or g.type == "regulatory" and "promoter" in str(g.qualifiers.get("regulatory_class", "")) + own_label(g))]
     for f in rec.features:
@@ -436,7 +438,8 @@ def true_starts(rec, cards: dict, own=()) -> None:
         for g in whole:
             a, b = bounds(g, n)
             if g.location.strand == f.location.strand and (first - a) % n < _size(g):
-                cut = max(cut, ((b - s) % n if plus else (e - a) % n) + 1)
+                # the start codon an IRES brings along stands in its last bases
+                cut = max(cut, ((b - s) % n if plus else (e - a) % n) + 1 - (12 if g in ires else 0))
         inside = [g for g in rec.features if g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding")
                   and g.location.strand == f.location.strand and _overlap(f, g) >= 0.9 * _size(g)]
         room = min(((bounds(g, n)[0] - s) % n if plus else (e - bounds(g, n)[1]) % n for g in inside), default=size - 90)

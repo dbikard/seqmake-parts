@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "slug": "BioID2",
+  "locus": "BioID2",
+  "id": "BioID2",
+  "description": "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "FKNLIWLKEVDSTQERLKEWNVSYGTALVADRQTKGRGGLGRKWLSQEGGLYFSFLLNPKEFENLLQLPLVLGLSVSEALEEITEIPFSLKWPNDVYFQEKKVSGVLCELSKDKLIVGIGINVNQREIPEEIKDRATTLYEITGKDWDRKEVLLKVLKRISENLKKFKEKSFKEFKGKIESKMLYLGEEVKLLGEGKITGKLVGLSEKGGALILTEEGIKEILSGEFSLRRS",
+  "references": [
+    {
+      "authors": "Kim DI, Jensen SC, Noble KA, Kc B, Roux KH, Motamedchaboki K, Roux KJ",
+      "title": "An improved smaller biotin ligase for BioID proximity labeling.",
+      "journal": "Mol Biol Cell. 2016;27(8):1188-96",
+      "pubmed_id": "26912792",
+      "comment": "doi:10.1091/mbc.E15-12-0844"
+    },
+    {
+      "authors": "Kubitz L, Bitsch S, Zhao X, Schmitt K, Deweid L, Roehrig A, Barazzone EC, Valerius O, Kolmar H, Béthune J",
+      "title": "Engineering of ultraID, a compact and hyperactive enzyme for proximity-dependent biotinylation in living cells.",
+      "journal": "Commun Biol. 2022;5(1):657",
+      "pubmed_id": "35788163",
+      "comment": "doi:10.1038/s42003-022-03604-5"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 232,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "BioID2"
+        ],
+        "synonym": [
+          "BioID2 biotin ligase",
+          "A. aeolicus BirA R40G"
+        ],
+        "note": [
+          "Biotin ligase of Aquifex aeolicus with the single change R40G, without its first Met, as fusions carry it. BioID is a different enzyme, made from the BirA of E. coli. microID is the first 170 residues of BioID2."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "GenBank:MQ048429.1",
+          "UniParc:UPI00372545FA"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 38,
+      "end": 39,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "R40G"
+        ],
+        "parent": [
+          "BioID2"
+        ],
+        "note": [
+          "Gly here, Arg in the natural enzyme. Residue 39 of this part; the number in the name is that of the natural enzyme."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank MQ048429.1 (Sequence 6 from Patent WO2021089984) 1..696, encoding the 232 aa exactly; also UniParc UPI00372545FA, the whole 232 aa, and the vector pLIC-BioID2-HA-HXGPRT (PQ679940.1) 485..1180. It is residues 2-233 of the Aquifex aeolicus enzyme (UniProt O66837) with R40G."
+  },
+  "functional_claims": [
+    {
+      "id": "biotin_need",
+      "type": "conditions",
+      "label": "In HEK293 cells a BioID2 fusion reached full labeling at 0.1 µM biotin, where the same fusion of BioID needed 1 µM.",
+      "value": {
+        "BioID2_uM": 0.1,
+        "BioID_uM": 1,
+        "cells": "HEK293",
+        "fusion": "lamin A",
+        "hours": 16
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "26912792",
+        "doi": "10.1091/mbc.E15-12-0844",
+        "quote": "BioID2-LaA exhibited saturation of biotinylation at 0.1 μM biotin; however, biotinylation by BioID-LaA required 1 μM biotin for maximum biotinylation.",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how much biotin to add",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "background",
+      "type": "caveat",
+      "label": "Cells with BioID2 show some labeling even when no biotin is added, probably from the biotin in serum.",
+      "value": {
+        "cells": "HEK293"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "26912792",
+        "doi": "10.1091/mbc.E15-12-0844",
+        "quote": "we noted some basal biotinylation in the BioID2-LaA cells under conditions with no biotin supplementation",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "needs biotin-depleted serum for timed experiments",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "temperature",
+      "type": "conditions",
+      "label": "In a test tube BioID2 worked best at 50 °C and BioID at 37 °C, among the temperatures tested.",
+      "value": {
+        "BioID2_C": 50,
+        "BioID_C": 37,
+        "system": "in vitro"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "26912792",
+        "doi": "10.1091/mbc.E15-12-0844",
+        "quote": "biotinylation by BioID2 was optimal at 50ºC, whereas biotinylation by BioID was optimal at 37ºC",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "host temperature",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    }
+  ],
+  "variant_rationale": "Engineered biotin ligase: BirA of Aquifex aeolicus made promiscuous by R40G."
+}

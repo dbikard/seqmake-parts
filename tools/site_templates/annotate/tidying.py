@@ -475,6 +475,36 @@ def told_inside(rec, cards: dict, seqs: dict | None = None) -> None:
     rec.features = [f for f in rec.features if not any(f is x for x in gone)]
 
 
+def piece_of_a_neighbour(rec, cards: dict, seqs: dict) -> None:
+    """A changed piece of one protein that is, residue for residue, the missing piece of a relative drawn on the
+    same plasmid: the first half of a split sfGFP is no GFP with two changes."""
+    prot = lambda o: ((seqs.get(o) or ("", ""))[1] or "").rstrip("*")
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        span, q = piece_range(raw), prot(slug)
+        if not span or not cards.get(slug, {}).get("coding") or (span[0] - 1) % 3 or span[1] % 3 or len(q) < 60 or _size(f) != span[1] - span[0] + 1 or _size(f) < 60 or len(f.location.parts) > 1:
+            continue
+        got = str(f.extract(rec.seq).translate())
+        a = (span[0] - 1) // 3
+        if got[1:] == q[a + 1:a + len(got)]:
+            continue
+        for g in top_parts(rec):
+            other, there, p = slug_of(g), piece_range(str(g.qualifiers["label"][0])), prot(slug_of(g))
+            if other == slug or not there or not cards.get(other, {}).get("coding") or g.location.strand != f.location.strand or abs(len(p) - len(q)) > 3:
+                continue
+            at = p.find(got)
+            # the two pieces are different ones
+            if at < 0 or min(there[1], 3 * (at + len(got))) - max(there[0], 3 * at + 1) > 30:
+                continue
+            name = cards[other].get("name", other)
+            rec.features = [x for x in rec.features if x is f or raw not in map(str, x.qualifiers.get("parent", []))]
+            f.qualifiers["db_xref"] = [PART_IRI + other]
+            for key in ("note", "synonym", "citation"):
+                f.qualifiers.pop(key, None)
+            rename(rec, f, f"{name} ({3 * at + 1}-{3 * (at + len(got))})")
+            break
+
+
 def part_of_another(rec, cards: dict, seqs: dict) -> None:
     """A protein with several changes that is, residue for residue, a stretch of another part: the DNA-binding
     half of Tet-On 3G joined to another activator is no mutated tetR."""

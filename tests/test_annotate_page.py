@@ -2684,3 +2684,36 @@ def test_viral_vectors_with_a_cut_repeat_are_recognised(page):
     assert not any("lentiviral" in k for k in kind(lenti))
     itr = _part("AAV2_ITR")
     assert "An AAV vector." in kind(itr + _filler(900, 3516) + itr[24:137])
+
+
+@engine
+def test_both_halves_of_a_split_protein_have_its_name(page):
+    q = _part("sfGFP")
+    s = _part("pUC_ori") + _filler(300, 3601) + "ATG" + _coded(q[1:65]) + "TAACTATAA" + _filler(500, 3602) + _coded(q[66:]) + "TAA" + _filler(300, 3603)
+    names = [p["label"] for p in _annotate(page, s)["parts"] if "GFP" in p["label"]]
+    assert names and all("sfGFP" in x for x in names), names
+
+
+@engine
+def test_the_myc_tag_behind_its_own_start_codon_is_drawn(page):
+    s = _part("pUC_ori") + _filler(300, 3611) + "ATG" + _coded("ASMQKLISEEDLLMAMEA" + _protein(200, 3612)) + "TAA" + _filler(300, 3613)
+    assert any(p["slug"] == "Myc" for p in _annotate(page, s)["parts"])
+
+
+@engine
+def test_a_fusion_does_not_start_inside_an_ires(page):
+    ires = _part("EMCV_IRES")
+    front = _part("pUC_ori") + _filler(300, 3621)
+    s = front + ires + "GAATTC" + "ATG" + _coded("GS" + _part("SBP_tag") + "GGS" + _part("EGFP")[1:]) + "TAA" + _filler(300, 3622)
+    at = len(front) + len(ires)
+    for f in _annotate(page, s)["molecule"]["features"]:
+        if "EGFP" in f["label"] and "-" in f["label"]:
+            assert f["start"] >= at - 12, f
+
+
+@engine
+def test_the_frame_of_a_named_relative_goes_by_its_name(page):
+    q = _part("mTurquoise2")
+    s = _part("pUC_ori") + _filler(300, 3631) + "ATG" + _coded(q[1:146] + "I" + q[147:] + _protein(250, 3632)) + "TAA" + _filler(300, 3633)
+    told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
+    assert "mTurquoise2" not in told, told

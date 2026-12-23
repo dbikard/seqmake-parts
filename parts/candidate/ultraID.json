@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "slug": "ultraID",
+  "locus": "ultraID",
+  "id": "ultraID",
+  "description": "Small, fast biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it labels nearby proteins within 10 minutes of adding biotin. Its speed is close to that of TurboID, with less labeling before biotin is added.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "FKNLIWLKEVDSTQERLKEWNVSYGTALVADRQTKGRGGPGRKWLSQEGGLYFSFLLNPKEFENLLQLPLVLGLSVSEALEEITEIPFSLKWPNDVYFQEKKVSGVLCELSKDKLIVGIGINVNQREIPEEIKDRATTLYEITGKDWDRKEVLLKVLKRISENLKKFKEK",
+  "references": [
+    {
+      "authors": "Kubitz L, Bitsch S, Zhao X, Schmitt K, Deweid L, Roehrig A, Barazzone EC, Valerius O, Kolmar H, Béthune J",
+      "title": "Engineering of ultraID, a compact and hyperactive enzyme for proximity-dependent biotinylation in living cells.",
+      "journal": "Commun Biol. 2022;5(1):657",
+      "pubmed_id": "35788163",
+      "comment": "doi:10.1038/s42003-022-03604-5"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 170,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "ultraID"
+        ],
+        "synonym": [
+          "ultraID biotin ligase",
+          "microID L41P"
+        ],
+        "note": [
+          "microID with one more change, L41P, next to R40G. The change was found by directed evolution. Without its first Met, from which the numbers in the names of the changes count."
+        ],
+        "db_xref": [
+          "SO:0000316"
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "variant_of": [
+          "microID"
+        ]
+      }
+    },
+    {
+      "type": "misc_feature",
+      "start": 39,
+      "end": 40,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "L41P"
+        ],
+        "parent": [
+          "ultraID"
+        ],
+        "note": [
+          "Pro here, Leu in microID. Residue 40 of this part; the number in the name is that of the natural enzyme."
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian",
+    "s_cerevisiae",
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "Addgene 222611 (expression plasmid for MAC3-tagged FGFR1) 3510..4019, encoding the 170 aa exactly. Kubitz et al. 2022 (PMID 35788163, open access) define the protein: residues 2-171 of BioID2, with R40G and L41P. An engineered protein: no GenBank or UniParc record of the exact 170 aa was found."
+  },
+  "functional_claims": [
+    {
+      "id": "speed",
+      "type": "conditions",
+      "label": "In HeLa cells ultraID labels about as well as TurboID in 10 minutes, with less background.",
+      "value": {
+        "minutes": 10,
+        "compared_with": "TurboID",
+        "cells": "HeLa"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35788163",
+        "doi": "10.1038/s42003-022-03604-5",
+        "quote": "our data show that ultraID yields a labeling efficiency similar to TurboID at labeling times down to 10 min, with the potential advantage of a lower background biotinylation activity",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "why to choose it over TurboID",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "gain_over_microID",
+      "type": "sequence_variant",
+      "label": "With 10 minutes of labeling ultraID gave 5 to 9 times more biotinylation than microID.",
+      "value": {
+        "fold": "5-9",
+        "minutes": 10,
+        "compared_with": "microID",
+        "cells": "HeLa"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35788163",
+        "doi": "10.1038/s42003-022-03604-5",
+        "quote": "ultraID yielded 5–9 times higher biotinylation than microID and BASU under these conditions",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "second reader",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "what L41P does",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "background",
+      "type": "caveat",
+      "label": "Without added biotin, TurboID labeled almost three times more than ultraID on average.",
+      "value": {
+        "fold": 3,
+        "cells": "HeLa"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35788163",
+        "doi": "10.1038/s42003-022-03604-5",
+        "quote": "was consistently observed in all experiments and on average almost 3 times higher than for ultraID",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "background before labeling",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "hosts",
+      "type": "host_range",
+      "label": "microID and ultraID work in bacteria, yeast and mammalian cells.",
+      "value": {
+        "hosts": [
+          "E. coli",
+          "S. cerevisiae",
+          "mammalian cells"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35788163",
+        "doi": "10.1038/s42003-022-03604-5",
+        "quote": "In conclusion, both microID and ultraID are well suited for PDB in bacteria, yeast, and mammalian cell culture.",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "where it can be used",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    }
+  ]
+}

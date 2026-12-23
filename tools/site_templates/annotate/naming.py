@@ -464,6 +464,13 @@ def near_elements(rec, cards: dict, seqs: dict) -> None:
                     lo, hi = (a, b) if strand == 1 else (n - b, n - a)
                     if not any(slug_of(f) in twos and _overlap(f, SeqFeature(SimpleLocation(lo, hi, strand))) for f in rec.features):
                         draw(slug, f"{cards[slug].get('name', slug)} [{', '.join(diff)}]", a, b, strand, "protein_domain")
+    # the Myc epitope right behind a start codon of its own, which takes the place of its first residue
+    for strand, text in texts.items():
+        for k in range(3) if "Myc" in cards else ():
+            read = str(Seq(text[k:n - (n - k) % 3]).translate())
+            for m in re.finditer("MQKLISEEDL", read):
+                a = k + 3 * m.start()
+                draw("Myc", f"{cards['Myc'].get('name', 'Myc')} [E1M]", a, a + 30, strand, "protein_domain")
     core = "TTGTGAGCGGATAACAA"
     if "lacO" in cards and core in seqs.get("lacO", ("",))[0].partition("|")[0].upper():
         for strand, text in texts.items():

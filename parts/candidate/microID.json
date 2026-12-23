@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "slug": "microID",
+  "locus": "microID",
+  "id": "microID",
+  "description": "Shortened BioID2 for finding the neighbors of a protein in living cells. It labels nearby proteins within 10 minutes of adding biotin, when BioID2 has hardly started. Described by one lab so far; ultraID is its more active form.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "FKNLIWLKEVDSTQERLKEWNVSYGTALVADRQTKGRGGLGRKWLSQEGGLYFSFLLNPKEFENLLQLPLVLGLSVSEALEEITEIPFSLKWPNDVYFQEKKVSGVLCELSKDKLIVGIGINVNQREIPEEIKDRATTLYEITGKDWDRKEVLLKVLKRISENLKKFKEK",
+  "references": [
+    {
+      "authors": "Kubitz L, Bitsch S, Zhao X, Schmitt K, Deweid L, Roehrig A, Barazzone EC, Valerius O, Kolmar H, Béthune J",
+      "title": "Engineering of ultraID, a compact and hyperactive enzyme for proximity-dependent biotinylation in living cells.",
+      "journal": "Commun Biol. 2022;5(1):657",
+      "pubmed_id": "35788163",
+      "comment": "doi:10.1038/s42003-022-03604-5"
+    },
+    {
+      "authors": "Kim DI, Jensen SC, Noble KA, Kc B, Roux KH, Motamedchaboki K, Roux KJ",
+      "title": "An improved smaller biotin ligase for BioID proximity labeling.",
+      "journal": "Mol Biol Cell. 2016;27(8):1188-96",
+      "pubmed_id": "26912792",
+      "comment": "doi:10.1091/mbc.E15-12-0844"
+    },
+    {
+      "authors": "Johnson BS, Chafin L, Farkas D, Adair J, Elhance A, Farkas L, Bednash JS, Londino JD",
+      "title": "MicroID2: A Novel Biotin Ligase Enables Rapid Proximity-Dependent Proteomics.",
+      "journal": "Mol Cell Proteomics. 2022;21(7):100256",
+      "pubmed_id": "35688383",
+      "comment": "doi:10.1016/j.mcpro.2022.100256"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 170,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "microID"
+        ],
+        "synonym": [
+          "µID",
+          "microID biotin ligase"
+        ],
+        "note": [
+          "The catalytic part of BioID2 (residues 2-171, counted from its first Met) without the C-terminal domain. It carries the R40G change of BioID2. MicroID2, made by another laboratory, is a different enzyme with more changes."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "GenBank:MQ048429.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "variant_of": [
+          "BioID2"
+        ],
+        "sub_region_of": [
+          "BioID2"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian",
+    "s_cerevisiae",
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank MQ048429.1 (Sequence 6 from Patent WO2021089984, BioID2) 1..510, encoding the 170 aa exactly. Kubitz et al. 2022 (PMID 35788163) define microID as residues 2-171 of BioID2."
+  },
+  "functional_claims": [
+    {
+      "id": "definition",
+      "type": "sequence_variant",
+      "label": "microID is BioID2 cut after residue 171; it still labels its neighbors.",
+      "value": {
+        "parent": "BioID2",
+        "residues": "2-171",
+        "name_in_paper": "NBioID2, then microID"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35788163",
+        "doi": "10.1038/s42003-022-03604-5",
+        "quote": "The resulting fragments NBioID2 (BioID2 [2–171]) and CBioID2 (BioID2 [172–233]) were then, respectively, fused to the proteins FKBP (12-kDa FK506-binding protein) and FRB",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "how it differs from BioID2",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "speed",
+      "type": "conditions",
+      "label": "After 10 minutes with biotin, microID labeled clearly and BioID2 hardly at all.",
+      "value": {
+        "minutes": 10,
+        "cells": "HeLa"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35788163",
+        "doi": "10.1038/s42003-022-03604-5",
+        "quote": "With a 10 min labeling time, hardly any biotinylation over background levels was observed for BioID and BioID2 whereas BASU and microID still showed a clear activity.",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "labeling time",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    },
+    {
+      "id": "hosts",
+      "type": "host_range",
+      "label": "microID and ultraID work in bacteria, yeast and mammalian cells.",
+      "value": {
+        "hosts": [
+          "E. coli",
+          "S. cerevisiae",
+          "mammalian cells"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "35788163",
+        "doi": "10.1038/s42003-022-03604-5",
+        "quote": "In conclusion, both microID and ultraID are well suited for PDB in bacteria, yeast, and mammalian cell culture.",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "where it can be used",
+      "last_checked": "2026-12-23",
+      "source_read": "full_text"
+    }
+  ]
+}
