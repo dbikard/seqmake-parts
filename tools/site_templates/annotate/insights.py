@@ -201,6 +201,15 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                                     "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
                     out[-1]["text"] += f" It carries {changed}."
+                # a cloning site between the start codon and the rest: the gene is read all the same
+                if slug.startswith("lacZalpha") and "interrupted" not in out[-1]["title"] and a > 1 and (a - 1) % 3 == 0:
+                    ring = str(rec.seq + rec.seq).upper()
+                    up = ring[(s - 1 - 600) % n:(s - 1 - 600) % n + 600] if f.location.strand != -1 else str((rec.seq + rec.seq)[e:e + 600].reverse_complement()).upper()
+                    read = _translate(rec, up).rpartition("*")[2]
+                    if (m := read.find("M")) >= 0:
+                        out[-1] |= {"minor": True, "title": f"{name} with another beginning",
+                                    "text": f"Its reading frame is open from a start codon {3 * (len(read) - m):,} bases before the stretch that matches (positions {a:,}\u2013{b:,} of {c['bp']:,})."
+                                            + (f" The rest carries {changed}." if changed else "")}
             continue
         exon = split_gene(f, seqs.get(slug, ("", ""))[1], rec) if len(big) == 1 and not slug.startswith("lacZalpha") else None
         if exon:                        # an intron holds no origin and no resistance gene
@@ -220,6 +229,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     f"{_pct(total)} of it.")
             if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
                 text += f" It is not the same all along: it carries {changed}."
+                forms = c.get("forms") or {}
+                text += "".join(f" {forms[t]['text']}" for t in re.findall(r"[A-Z]\d+[A-Z*]", changed) if t in forms)
                 m = re.match(r"(\d+) ", changed)
                 k = int(m[1]) if m else len(re.findall(r"\b[A-Z]\d+[A-Z*]\b", changed))
                 if k >= 4 and k > 0.04 * _size(f) / 3:
@@ -1254,6 +1265,10 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                     or _overlap(f, best) < 0.6 * _size(f) and _size(f) > _size(best) + 100 and best.type != "rep_origin":     # origins are often drawn wide
                 best = None
         if best is not None and cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f) and (f.type == "CDS" or _size(f) > _size(best) + 200):
+            best = None
+        # an intron of ours may hold a whole gene of the file (env inside the intron of Tat)
+        if best is not None and re.search(r"with introns|split by an intron", _label(best)) and f.type in ("CDS", "gene") and len(f.location.parts) == 1 \
+                and not same_name(own_label(f), [_label(best), *cards.get(slug_of(best), {}).get("all_names", [])], True):
             best = None
         # two things of different kinds whose names share nothing are not one, unless the two stretches are nearly the same
         if best is not None and slug_of(best) and not cards.get(slug_of(best), {}).get("mcs") and own_label(f) != f.type and _overlap(f, best) < (0.6 if not _kind_of(f) else 0.9) * max(_size(f), _size(best)) \

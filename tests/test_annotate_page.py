@@ -1930,3 +1930,11 @@ def test_a_natural_histone_is_not_a_changed_one(page):
     s = _part("pUC_ori") + _filler(300, 2221) + _coded(_changed("H2B", *named["changes"])) + "TAA" + _filler(300, 2222)
     f = next(f for f in _annotate(page, s)["insights"]["findings"] if "H2B" in f["title"])
     assert f["kind"] == "named" and f["source"].startswith("UniProt")
+
+
+@engine
+def test_lacza_behind_a_cloning_site_is_not_said_to_lack_its_start(page):
+    z = _coded(_part("lacZalpha"))
+    s = _part("pUC_ori") + _filler(300, 2271) + "TAAGCACACATGACCATGGCTGAATTCGAGCTCGGTACCCGGGGATCC" + z[27:] + _filler(300, 2272)
+    texts = [f for f in _annotate(page, s)["insights"]["findings"] if "lacZ" in f["title"]]
+    assert not any("without its first" in f["title"] for f in texts)
