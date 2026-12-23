@@ -2611,3 +2611,22 @@ def test_a_frame_over_the_origin_starts_behind_the_promoter(page):
     cut = len(_part("mPGK_promoter")) + 200
     told = " ".join(g["frame"] for g in _annotate(page, whole[cut:] + whole[:cut])["insights"]["unexplained"])
     assert "401 codons" in told or "401 amino acids" in told, told
+
+
+@engine
+def test_every_long_frame_of_a_stretch_is_told(page):
+    # codons drawn at random, as in real genes: the other frames are closed
+    import random
+    from Bio.Data.CodonTable import standard_dna_table
+    codons = sorted(standard_dna_table.forward_table)
+    gene = lambda size, seed: "ATG" + "".join(random.Random(seed).choices(codons, k=size)) + "TAA"
+    genes = _filler(60, 3300) + gene(300, 3310) + _filler(60, 3303) + gene(340, 3311)
+    told = [g["frame"] for g in _annotate(page, _part("pUC_ori") + _filler(200, 3301) + genes + _filler(200, 3302))["insights"]["unexplained"]]
+    assert any("Another long frame" in t and "301 amino acids" in t for t in told), told
+
+
+@engine
+def test_a_reporter_plasmid_is_called_one(page):
+    kind = lambda s: _annotate(page, _part("ColE1") + _filler(400, 3321) + s + _filler(300, 3322))["insights"]["profile"]["kind"]
+    assert kind(_coded(_part("Nluc")) + "TAA") == ["It carries a reporter gene: NanoLuc."]
+    assert kind("") == []

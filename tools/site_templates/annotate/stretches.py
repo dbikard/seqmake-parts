@@ -7,7 +7,7 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.orf_detect import detect_orfs
 
 from record import (
-    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _cells, _label, _names, _overlap, _overlap_span, _size, _translate,
+    MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _cells, _join, _label, _names, _overlap, _overlap_span, _size, _translate,
     bounds, coverage_mask, is_piece_of_part, own_label, slug_of, spans, top_parts)
 from compare import _SKIP_OWN
 from genes import gaps
@@ -79,7 +79,8 @@ def _past_promoters(rec, o, cards: dict):
     first = segs[0][0] if o.strand == 1 else segs[-1][1]
     spots = []
     for f in top_parts(rec):
-        if f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "intron") and bounds(f, n)[0] <= bounds(f, n)[1]:
+        site = re.match("Gateway_att[LR]", slug_of(f))         # an insert starts behind the site it was cloned with
+        if (site or f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "intron")) and bounds(f, n)[0] <= bounds(f, n)[1]:
             x, y = bounds(f, n)
             e = ((y - first) if o.strand == 1 else (first - x + 1)) % n     # where it ends, counted along the frame
             spots.append((e - _size(f), e))
@@ -101,6 +102,11 @@ def _past_promoters(rec, o, cards: dict):
             segs.pop()
         segs[-1] = (segs[-1][0], segs[-1][1] - cut)
     return SimpleNamespace(start=segs[0][0], end=segs[-1][1], segments=segs, strand=o.strand, length_bp=size - 3 * k, length_aa=o.length_aa - k, protein_seq=o.protein_seq[k:])
+
+
+def _shared(o, p) -> int:
+    """The bases two reading frames have in common."""
+    return sum(max(0, min(e, y) - max(s, x)) for s, e in (o.segments or [(o.start, o.end)]) for x, y in (p.segments or [(p.start, p.end)]))
 
 
 def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
@@ -164,7 +170,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
         if fits:
             top, most, best, partner, opens = max(fits, key=lambda x: x[0])
             # a gene and its mirror image can both be open: neither the length nor the codons tell which is read
-            rival = next((o.length_aa for score, _, o, fused, _ in fits if o.strand != best.strand and not fused and not partner and score > 0.8 * top), 0)
+            rival = next((o.length_aa for score, _, o, fused, _ in fits if o.strand != best.strand and not fused and not partner and score > 0.8 * top and _shared(o, best) > 0.5 * o.length_bp), 0)
         size, protein = (best.length_aa, best.protein_seq) if best else (0, "")
         on = False
         # a frame that runs on from a part without a start codon of its own (behind a 2A peptide)
@@ -188,12 +194,21 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                     and name != f.type and name not in said:
                 said.append(name)
                 told = max(told, inside if _size(f) <= 1.3 * (b - a) else 0)
-        out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.95 * (b - a),
+        # long frames beside the first one, in the same stretch
+        more = []
+        for _, inside, o, fused, _ in sorted(fits, key=lambda x: -x[1]):
+            if best and o is not best and not fused and o.length_aa >= 200 and inside >= 0.98 * o.length_bp and not any(_shared(o, p) > 0.1 * o.length_bp for p in [best, *more]) \
+                    and not any(p.strand != o.strand and p.length_bp > 0.8 * o.length_bp and _shared(o, p) > 0.5 * o.length_bp for _, _, p, _, _ in fits):
+                more.append(o)
+        also = [f"{(o.start % n + 1, (o.end - 1) % n + 1)[::o.strand][0]:,} to {(o.start % n + 1, (o.end - 1) % n + 1)[::o.strand][1]:,} ({o.length_aa:,} amino acids)" for o in more[:3]]
+        out.append({"also": [] if on or unit else also, "start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.95 * (b - a),
                     "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= b - a, "orf": orf, "split": getattr(here, "split", ""), "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
                     "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
                     **({"repeat": unit[0], "times": unit[1]} if unit else {})})
     for g in out:
         g["frame"] = frame_text(g)
+        if g["frame"] and g["also"]:
+            g["frame"] += f" {'Another long frame lies' if len(g['also']) == 1 else 'Other long frames lie'} in it too, from {_join(g['also'])}."
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
 
 

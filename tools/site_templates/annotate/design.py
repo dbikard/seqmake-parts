@@ -14,7 +14,7 @@ from Bio.SeqFeature import SeqFeature, SimpleLocation
 
 from seqmake.annotate.label_format import change_tokens
 
-from record import _called, _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+from record import _called, _cells, _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
 from facts import replicates
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
@@ -578,6 +578,11 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     # with a baculovirus promoter the Tn7 ends serve the bacmid
     if by(r"^Tn7L$") and not by(r"^(polyhedrin|p10)_promoter") and any(re.match(r"Tn7R", slug_of(f)) and _size(f) >= 80 for f in top_parts(rec)):
         out.append("It carries both ends of transposon Tn7, which move what lies between them into an attTn7 site.")
+    if by(r"^SacB$") and any(cards.get(slug_of(f), {}).get("marker") and "bacteria" in _cells(cards[slug_of(f)]) for f in whole):
+        out.append("It carries SacB beside a resistance gene: on sucrose, the bacteria that lost it survive.")
+    glows = {"FLuc": "firefly luciferase", "luc_plus": "firefly luciferase", "Rluc": "Renilla luciferase", "hRluc": "Renilla luciferase", "Nluc": "NanoLuc", "GUS": "GUS", "GUSPlus": "GUS", "SEAP": "SEAP"}
+    if not out and (seen := list(dict.fromkeys(glows[slug_of(f)] for f in whole if slug_of(f) in glows))):
+        out.append(f"It carries {'a reporter gene' if len(seen) == 1 else 'reporter genes'}: {_join(seen)}.")
     return out
 
 
