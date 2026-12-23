@@ -1990,3 +1990,21 @@ def test_two_adjoining_pieces_of_one_gene_are_one(page):
     r = _annotate(page, _filler(400, 2411) + p3[60:] + _filler(400, 2412))
     assert not any(f["kind"] == "split" for f in r["insights"]["findings"])
     assert sum("pIII" in x["label"] for x in r["parts"]) == 1
+
+
+@engine
+def test_the_core_of_a_centromere_under_its_own_name_is_matched(page):
+    seq = _filler(300, 2421) + _part("CEN4") + _filler(300, 2422)
+    gb = (f"LOCUS       x {len(seq)} bp ds-DNA circular SYN 01-JAN-2020\nFEATURES             Location/Qualifiers\n"
+          f"     misc_feature    337..447\n                     /note=\"CEN4 of chromosome IV\"\nORIGIN\n        1 {seq}\n//\n")
+    r = json.loads(page.annotate(gb.encode(), "x.gb", True))["insights"]["map_check"]
+    assert not any(x["slug"] == "CEN4" for x in r["new"]), r
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_border_with_two_changes_is_drawn(page, flip):
+    from Bio.Seq import Seq
+    lb = _part("T-DNA_left_border_octopine")
+    seq = _filler(300, 2431) + "G" + lb[1:15] + "G" + lb[16:] + _filler(300, 2432)
+    assert "T-DNA_left_border_octopine" in {x["slug"] for x in _annotate(page, str(Seq(seq).reverse_complement()) if flip else seq)["parts"]}

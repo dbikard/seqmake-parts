@@ -1248,7 +1248,8 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
             if f.type == "CDS" and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and f.location.strand != g.location.strand:
                 continue                # a gene read on the other strand is another gene
             # the core of an element under its own name (CEN4, of which our part is longer)
-            core = slug_of(g) and ov == _size(f) >= 0.25 * _size(g) and any(re.search(r"[a-z]\d", w) for w in {*_words(own_label(f))} & {*_words(str(cards.get(slug_of(g), {}).get("name", "")))})
+            mine = str(cards.get(slug_of(g), {}).get("name", "")).lower()
+            core = ov == _size(f) >= 0.25 * _size(g) and re.search(r"[a-z]\d", mine) and not cards.get(slug_of(g), {}).get("coding") and mine in _words(own_label(f))
             if ov >= 0.5 * _size(f) and ov >= 0.5 * _size(g) or core:
                 s = 2 if core else ov / max(_size(f), _size(g)) + (0.2 if slug_of(g) else 0)
                 if s > score:
@@ -3149,6 +3150,25 @@ def near_elements(rec, cards: dict, seqs: dict) -> None:
                 if not any(re.search("tet|TRE|/TO|CuO", slug_of(f) + str(f.qualifiers.get("label", [""])[0])) and _overlap(f, spot) >= 12
                            and not is_piece_of_part(f, cards) for f in rec.features):
                     draw("tetO2", f"{cards['tetO2'].get('name', 'tetO2')} (2-17)", m.start(), m.end(), strand, "protein_bind")
+    # a T-DNA border with one or two changes; every border has GGATATAT in its middle
+    borders = {k: seqs[k][0].partition("|")[0].upper() for k in seqs if k.startswith("T-DNA_") and "_border" in k and k in cards}
+    for strand, text in texts.items():
+        for m in re.finditer("GGATATAT", text) if borders else ():
+            found = []
+            for slug, q in borders.items():
+                a = m.start() - q.find("GGATATAT")
+                got = text[max(0, a):a + len(q)]
+                if "GGATATAT" in q and len(got) == len(q):
+                    found.append(([f"{x}{i}{y}".lower() for i, (x, y) in enumerate(zip(q, got), 1) if x != y], slug, a, a + len(q)))
+            found.sort(key=lambda x: len(x[0]))
+            if not found or not 1 <= len(found[0][0]) <= 2 or len(found) > 1 and len(found[1][0]) == len(found[0][0]):
+                continue
+            diff, slug, a, b = found[0]
+            spot = SeqFeature(SimpleLocation(a, b, 1) if strand == 1 else SimpleLocation(n - b, n - a, 1))
+            over = [f for f in rec.features if "_border" in slug_of(f) and _overlap(f, spot)]
+            if all(piece_range(str(f.qualifiers["label"][0])) and len(change_tokens(str(f.qualifiers["label"][0]))[1]) >= 1 for f in over):
+                rec.features = [f for f in rec.features if not any(f is g for g in over)]
+                draw(slug, f"{cards[slug].get('name', slug)} ({', '.join(diff)})", a, b, strand, "repeat_region")
     # a scrap of a promoter with changes is an operator or a spacer that others have too
     for f in top_parts(rec):
         if cards.get(slug_of(f), {}).get("feature_type") == "promoter" and piece_range(str(f.qualifiers["label"][0])) \
