@@ -7,7 +7,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
+    _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
     _cells, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
@@ -300,10 +300,12 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
         return []
     f = min(mine, key=lambda f: (f.type != "rep_origin", bounds(f, n)[0]))
     # the origin of a replication protein that is known here
-    if any(cards.get(slug_of(g), {}).get("coding") and replicates(g, cards) and min((bounds(g, n)[0] - bounds(f, n)[1]) % n, (bounds(f, n)[0] - bounds(g, n)[1]) % n) <= 300 for g in parts):
+    if any(cards.get(slug_of(g), {}).get("coding") and re.search(r"(?:^|_)[Rr]ep(?:[A-Z]?\d*(?:_|ts|$))|^trfA|^EBNA", slug_of(g)) and replicates(g, cards) and min((bounds(g, n)[0] - bounds(f, n)[1]) % n, (bounds(f, n)[0] - bounds(g, n)[1]) % n) <= 300 for g in parts):
         return []
     s, e = bounds(f, n)
     label = own_label(f)
+    if len(label) > 60 and f.type == "rep_origin":      # a whole note, not a name
+        label = "origin"
     # only a piece of an origin beside it: the one the file names is the first that works
     if not any(replicates(g, cards) for g in known):
         return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 62,
@@ -509,7 +511,7 @@ def beyond_piece(f, a: int, b: int, rec, part) -> str:
             last = min(ahead)
             while last + 1 in ahead:
                 last += 1
-            return f" Behind a base lost or added, the gene goes on in another frame, to residue {r + last + 1:,} of {len(q):,}."
+            return f" Behind a few bases more or less than in the part, the gene goes on in another frame, to residue {r + last + 1:,} of {len(q):,}."
         return ""
     for side, want, back in ((right, dna[b:], False), (left[::-1], dna[:a - 1][::-1], True)):
         for i, j in ((1, 0), (0, 1), (2, 0), (0, 2), (3, 0), (0, 3), (1, 1)):
@@ -519,6 +521,15 @@ def beyond_piece(f, a: int, b: int, rec, part) -> str:
             if run >= 40:
                 to = a - 1 - j - run + 1 if back else b + j + run
                 return f" Beyond a small change the match goes on, to position {to:,}."
+    # the other end of the part follows, without the stretch in between
+    for side, want, back in ((right, dna[b:], False), (left[::-1], dna[:a - 1][::-1], True)):
+        if len(want) >= 120 and (i := side[:1500].find(want[-60:])) >= 0:
+            run = 60
+            while run < len(want) and i + 59 - run >= 0 and side[i + 59 - run] == want[-run - 1]:
+                run += 1
+            if run < len(want) - 20:
+                x, y = (1, run) if back else (len(dna) - run + 1, len(dna))
+                return f" The {'beginning' if back else 'end'} of the part, positions {x:,}\u2013{y:,}, is here too: a stretch between them is missing."
     return ""
 
 
@@ -594,6 +605,14 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         both = (seqs or {}).get(slug) or ("", "")
         short = [] if c.get("coding") else missing_ends(str(f.extract(rec.seq)).upper(), both[0].partition("|")[0].upper())
         s, e = bounds(f, n)
+        beside = False
+        if short:           # an end that stands right beside it, as a piece of the same part, is not lacking
+            near = [r for g in rec.features if g is not f and slug_of(g) == slug and g.location.strand == f.location.strand and (r := piece_range(str(g.qualifiers["label"][0])))
+                    and min((bounds(g, n)[0] - e) % n, (s - bounds(g, n)[1]) % n) <= 200]
+            whole = len(both[0].partition("|")[0])
+            before = len(short)
+            short = [(w, k) for w, k in short if not any(r[0] <= (whole - k + 9 if w == "last" else 9) and r[1] >= (whole - 9 if w == "last" else k - 9) for r in near)]
+            beside = len(short) < before
         start = rec.annotations.get("starts", {}).get((slug, e if f.location.strand == 1 else s))
         if start:
             start = f"The copy here begins {'-'.join(start[0])}, where the catalog's part has {'-'.join(start[1])}."
@@ -658,13 +677,15 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             continue
         count = re.match(r"(\d+) (?:changes|mutations)", tokens[0])
         k = int(count.group(1)) if count else len(tokens)
+        if beside and count and not residues and (gap := int(c.get("bp") or _size(f)) - _size(f)) > 0:
+            k = max(1, k - gap)         # the bases that stand beside it are not changes
         text = (f"Your copy carries {_join(tokens)}." if not count
                 else f"Your copy differs from the catalog's {name} at {k} positions." if c.get("coding")
                 else f"Your copy differs from the catalog's {name} by at least {k} single changes." if len(both[0].partition("|")[0]) <= 3000
                 else f"Your copy differs from the catalog's {name} at {k} places.")
         if short:
             text += f" It also lacks {_ends_text(short)}."
-        elif count and not residues and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
+        elif count and not residues and not beside and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
                                         else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")
         if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
@@ -767,7 +788,7 @@ def hairpin(rec, cards: dict) -> list[dict]:
         if any(_overlap_span(g, x, x + size, n) >= 0.5 * size and cards.get(slug_of(g), {}).get("feature_type") != "CDS"
                and re.search("ITR|LTR|TIR|IRS|repeat|lox|FRT|att|promoter|terminator|polyA", slug_of(g) + g.type) for g in top_parts(rec) for x in (a, b)):
             continue
-        name = _names(cards.get(slug_of(f), {}), slug_of(f))
+        name = _called(f, cards)
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": slug_of(f), "start": a + 1, "end": (b + size - 1) % n + 1, "score": 75,
                     "title": f"The two arms of a hairpin around the {name}",
                     "text": f"The same {size:,} bp start at {a + 1:,} and at {b + 1:,}, in opposite directions, with the intron between them. "
@@ -843,13 +864,13 @@ def repeats(rec, cards: dict) -> list[dict]:
         for f in top_parts(rec):
             s = (bounds(f, n)[0] - 1 - a + 5) % n if circ else bounds(f, n)[0] - 1 - a + 5
             if s >= 0 and s + _size(f) <= length + 10 and _size(f) >= 0.3 * length:
-                nm = _names(cards.get(slug_of(f), {}), slug_of(f))
+                nm = _called(f, cards)
                 if nm not in names:
                     names.append(nm)
-        around = [_names(cards.get(slug_of(f), {}), slug_of(f)) for f in top_parts(rec)
+        around = [_called(f, cards) for f in top_parts(rec)
                   if _size(f) > 1.2 * length and (a - bounds(f, n)[0] + 1) % n + length <= _size(f)]
         what = f" It is a part of {around[0]}." if around else f" It includes {_join(names[:3])}." if names else ""
-        if not around and any(_overlap_span(f, a, a + length, n) < 0.9 * _size(f) for f in top_parts(rec) if _names(cards.get(slug_of(f), {}), slug_of(f)) in names[:3]):
+        if not around and any(_overlap_span(f, a, a + length, n) < 0.9 * _size(f) for f in top_parts(rec) if _called(f, cards) in names[:3]):
             what = ""
         how = "in the same direction" if kind == "direct" else "in opposite directions"
         ring = seq + (seq[:length - 1] if circ else "")
@@ -980,7 +1001,7 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             own = own or text[i:i + 3] in ("ATG", "GTG", "TTG")
         if own:
             continue
-        tag_name, gene = _names(c, slug_of(f)), _names(cards.get(slug_of(g), {}), slug_of(g))
+        tag_name, gene = _names(c, slug_of(f)), _called(g, cards)
         f.qualifiers["unfused"] = ["yes"]
         if end > a + _size(g):
             gene, short = f"The reading frame of {gene}", gene

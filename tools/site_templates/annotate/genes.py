@@ -8,7 +8,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _drop_changes, _join, _label, _names, _overlap, _overlap_span,
+    _called, MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _drop_changes, _join, _label, _names, _overlap, _overlap_span,
     _pct, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename,
     slug_of, top_parts)
 from naming import colour
@@ -523,7 +523,7 @@ def spliced_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                 rec.features = [h for h in rec.features if h is f or not names & set(map(str, h.qualifiers.get("parent", [])))]
                 out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": slug, "start": left + 1, "end": right, "score": 50,
                             "title": f"{_names(c, slug)} is split by an intron",
-                            "text": f"The {_names(cards.get(slug_of(g), {}), slug_of(g))} lies inside the gene. Joined, the two exons encode the whole protein."})
+                            "text": f"The {_called(g, cards)} lies inside the gene. Joined, the two exons encode the whole protein."})
                 break
             else:
                 continue

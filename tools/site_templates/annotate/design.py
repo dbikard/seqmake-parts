@@ -14,7 +14,7 @@ from Bio.SeqFeature import SeqFeature, SimpleLocation
 
 from seqmake.annotate.label_format import change_tokens
 
-from record import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+from record import _called, _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
 from facts import replicates
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
@@ -403,13 +403,13 @@ def floxed(rec, cards: dict) -> list[dict]:
         size = hi - lo
         inside = []
         for f in sorted(_coding_names(whole, fr, lo, hi, cards), key=lambda f: (fr.ends(f)[0] - lo) % fr.n):
-            nm = _names(cards.get(slug_of(f), {}), slug_of(f))
+            nm = _called(f, cards)
             if _size(f) >= 300 and nm not in inside:
                 inside.append(nm)
         # a guide RNA goes too; a second copy of a gene, outside the sites, stays
         if any(within(f) and "scaffold" in slug_of(f) for f in whole) and len(inside) <= 2:
             inside.append("a guide RNA")
-        stay = [x for x in inside if any(x == _names(cards.get(slug_of(f), {}), slug_of(f)) and not within(f) for f in whole)]
+        stay = [x for x in inside if any(x == _called(f, cards) and not within(f) for f in whole)]
         told = None
         for way in (1, -1):
             stops = [f for f in whole if f.location.strand == way and re.search(r"polyA|^SV40_PA", slug_of(f)) and within(f)]
@@ -422,14 +422,14 @@ def floxed(rec, cards: dict) -> list[dict]:
             driven = any(f.type == "promoter" and f.location.strand == way and _size(f) > 60 and 0 <= before(f) <= 1500 for f in drawn)
             if behind:
                 g = min(behind, key=lambda x: x[:2])[2]
-                gene = _names(cards.get(slug_of(g), {}), slug_of(g)) if slug_of(g) else _label(g)
+                gene = _called(g, cards) if slug_of(g) else _label(g)
                 n = len(stops)
                 told = (f"{enzyme} switches {gene} on" if driven else f"A stop cassette in front of {gene}", slug_of(g),
                         f"{'A poly(A) signal stands' if n == 1 else f'{n} poly(A) signals stand'} between two {name} sites, in front of {gene}. "
                         f"{enzyme} cuts out these {size:,} bp{f', with {_join(inside)}' if 0 < len(inside) <= 3 else ''}{f', and the promoter in front of them then reads on into {gene}' if driven else ''}.")
         if not told:
             what = _join(inside[:3]) if 0 < len(inside) <= 3 else f"{size:,} bp"
-            told = (f"{enzyme} removes {what}", "", f"Two {name} sites in the same direction stand on either side of {what if inside and len(inside) <= 3 else 'this stretch'}. "
+            told = (f"{enzyme} removes {what}" if 0 < len(inside) <= 3 else f"{enzyme} removes the {size:,} bp between two {name} sites", "", f"Two {name} sites in the same direction stand on either side of {what if inside and len(inside) <= 3 else 'this stretch'}. "
                     f"{enzyme} cuts out the {size:,} bp between them, and one {name} stays."
                     + (f" Another copy of {_join(stay)} lies outside the sites and stays too." if stay else ""))
         out.append({"kind": "design", "tone": "found", "minor": False, "slug": told[1], "score": 85, "start": start + 1, "end": (end - 1) % fr.n + 1,

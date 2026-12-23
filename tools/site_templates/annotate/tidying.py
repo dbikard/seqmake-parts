@@ -197,6 +197,8 @@ def drop_scraps(rec, cards: dict) -> None:
             for g in [g for g in rec.features if slug_of(g) and g.type == "protein_bind" and raw in map(str, g.qualifiers.get("parent", []))]:
                 g.qualifiers.pop("parent")
                 rename(rec, g, re.sub(r"_\d+$", "", str(g.qualifiers["label"][0])))
+    # the end of the lacZ alpha of pGEX is read from the vector, not from lacZ
+    gone += [f for f in top_parts(rec) if slug_of(f) == "lacZalpha_pGEX" and (piece_range(str(f.qualifiers["label"][0])) or (0, 0))[0] >= 400]
     # a changed piece of a short element (a terminator of a family, a ribozyme) is a relative of it
     gone += [f for f in top_parts(rec) if (c := cards.get(slug_of(f), {})).get("feature_type") in ("terminator", "ribozyme", "ncRNA", "misc_RNA", "regulatory") and (c.get("bp") or 999) <= 120
              and not c.get("coding") and "scaffold" not in slug_of(f) and re.search(r"\(\d+-\d+\) \((?:\d+ changes|.*, .*)\)(?:_\d+)?$", str(f.qualifiers["label"][0]))]
