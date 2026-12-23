@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "slug": "Pspac",
+  "locus": "Pspac",
+  "id": "Pspac",
+  "description": "IPTG-inducible promoter for Bacillus subtilis. It joins a promoter of the phage SPO1 to the lac operator of E. coli, so control by IPTG needs the Lac repressor in the cell. The pMUTIN vectors use it to control the genes that follow their insertion site.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "TACACAGCCCAGTCCAGACTATTCGGCACTGAAATTATGGGTGAAGTGGTCAAGACCTCACTAGGCACCTTAAAAATAGCGCACCCTGAAGAAGATTTATTTGAGGTAGCCCTTGCCTACCTAGCTTCCAAGAAAGATATCCTAACAGCACAAGAGCGGAAAGATGTTTTGTTCTACATCCAGAACAACCTCTGCTAAAATTCCTGAAAAATTTTGCAAAAAGTTGTTGACTTTATCTACAAGGTGTGGCATAATGTGTGGAATTGTGAGCGGATAACAATT",
+  "references": [
+    {
+      "authors": "Yansura DG, Henner DJ",
+      "title": "Use of the Escherichia coli lac repressor and operator to control gene expression in Bacillus subtilis.",
+      "journal": "Proc Natl Acad Sci U S A. 1984;81(2):439-43",
+      "pubmed_id": "6420789",
+      "comment": "doi:10.1073/pnas.81.2.439"
+    },
+    {
+      "authors": "Vagner V, Dervyn E, Ehrlich SD",
+      "title": "A vector for systematic gene inactivation in Bacillus subtilis.",
+      "journal": "Microbiology (Reading). 1998;144 ( Pt 11):3097-3104",
+      "pubmed_id": "9846745",
+      "comment": "doi:10.1099/00221287-144-11-3097"
+    }
+  ],
+  "features": [
+    {
+      "type": "promoter",
+      "start": 0,
+      "end": 282,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Pspac"
+        ],
+        "synonym": [
+          "spac promoter",
+          "P-spac",
+          "Pspac promoter",
+          "SPAC promoter"
+        ],
+        "note": [
+          "The first 255 bases are SPO1 phage DNA (FJ230960); the rest, with the lac operator, is as in the E. coli lac promoter. The -35 and -10 boxes are read from the sequence; no mapped transcription start was found."
+        ],
+        "db_xref": [
+          "SO:0000167",
+          "GenBank:AF072806"
+        ],
+        "component": [
+          "lacO"
+        ],
+        "regulated_by": [
+          "LacI"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 226,
+      "end": 232,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-35 (predicted)"
+        ],
+        "parent": [
+          "Pspac"
+        ],
+        "regulatory_class": [
+          "minus_35_signal"
+        ],
+        "evidence": [
+          "predicted"
+        ],
+        "db_xref": [
+          "SO:0000176"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 249,
+      "end": 255,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-10 (predicted)"
+        ],
+        "parent": [
+          "Pspac"
+        ],
+        "regulatory_class": [
+          "minus_10_signal"
+        ],
+        "evidence": [
+          "predicted"
+        ],
+        "db_xref": [
+          "SO:0000175"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 261,
+      "end": 282,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "lacO"
+        ],
+        "parent": [
+          "Pspac"
+        ],
+        "note": [
+          "lac operator, as the catalog part lacO."
+        ],
+        "citation": [
+          "[1]"
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "bacteria"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank AF072806 (integrational vector pMUTIN2) 8..289, identical over 282 bp. The same bases are in the vectors OP889290 (pSGC4iN-Pmapr), OR754211 (pTD-Spac-gfp+), EU864234 (pTSC) and CP157215 (a pDG148 derivative)."
+  },
+  "functional_claims": [
+    {
+      "id": "regulation",
+      "type": "regulation",
+      "label": "In the pMUTIN vectors the promoter is tightly regulated and is induced about 1000-fold.",
+      "value": {
+        "fold": "about 1000",
+        "plasmid": "pMUTIN",
+        "host": "Bacillus subtilis"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "9846745",
+        "doi": "10.1099/00221287-144-11-3097",
+        "quote": "All the pMUTIN plasmids carry a lacZ reporter gene and an inducible Pspac promoter, which is tightly regulated and can be induced about 1000-fold.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "last_checked": "2026-12-23"
+    },
+    {
+      "id": "inducer",
+      "type": "inducer",
+      "label": "A promoter of phage SPO1 with the lac operator gave expression controlled by IPTG in B. subtilis.",
+      "value": {
+        "inducer": "IPTG",
+        "host": "Bacillus subtilis"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "6420789",
+        "doi": "10.1073/pnas.81.2.439",
+        "quote": "A similar system was constructed from a promoter of the B. subtilis phage SPO-1 and the leukocyte interferon A gene, which allowed the controlled expression of interferon in B. subtilis.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high",
+      "last_checked": "2026-12-23"
+    }
+  ]
+}

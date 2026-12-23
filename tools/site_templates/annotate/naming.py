@@ -283,7 +283,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
                         _set_span(f, s - 1 - (3 * k if f.location.strand == 1 else 0), e + (0 if f.location.strand == 1 else 3 * k), n)
                         s, e = bounds(f, n)
                 finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": False, "score": 60,
-                              "title": f"{name} with {told}", "text": f"Of the published fluorescent proteins, this one is closest to {name}, a relative of {_names(cards[base], base)}. It differs from {name} by {told}.",
+                              "title": f"{name} with {told}", "text": f"Of the published fluorescent proteins, this one is closest to {name}, a relative of {_names(cards[base], base)}. Behind its first residues, it differs from {name} by {told}.",
                               "source": "FPbase", "url": url})
                 _rename_in_fusion(rec, f, plain, name)
                 rename(rec, f, f"{name} {' '.join(paper_numbers(extra, cards[base]) or extra)}")
@@ -302,7 +302,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
         listed = paper_numbers(residues, c) or residues
         told = f" It differs from {'GFPmut2, the GFP of the catalog,' if slug == 'GFP' else _names(c, slug)} by {_join(listed)}." if len(residues) <= 6 and not re.match(r"\d+ ", residues[0]) else ""
         finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": not what, "score": 60 if what else 40,
-                      "title": f"{_names(c, slug)} here is {name}" if what else f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}{' ' + what if what else ''}",
+                      "title": f"{_names(c, slug)} here is {name}" if what else f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f' as FPbase lists it, but for {but}' if but else ''}.{told.replace(' It differs', ' That sequence differs') if but else told}{' ' + what if what else ''}",
                       "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "UniProt " if "uniprot" in url else "GenBank " if "nuccore" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)

@@ -69,6 +69,8 @@ collection:conjugation-tags a sbol:Collection ;
         part:SnoopCatcher,
         part:SnoopTag,
         part:SpyCatcher,
+        part:SpyCatcher002,
+        part:SpyCatcher003,
         part:SpyTag,
         part:SpyTag002,
         part:SpyTag003,
@@ -9136,6 +9138,29 @@ part:NOS_terminator a sbol:Component ;
     cat:host "plants" ;
     cat:slug "NOS_terminator" .
 
+part:NbALFA a sbol:Component ;
+    rdfs:label "NbALFA" ;
+    dcterms:description "Nanobody that binds the ALFA tag extremely tightly. Fused to a fluorescent protein, it marks ALFA-tagged proteins in living cells. It is also used for immunoprecipitation and Western blots, but it can hardly be separated from the tag again under native conditions." ;
+    dcterms:references pubmed:31562305 ;
+    dcterms:title "NbALFA" ;
+    sbol:displayId "NbALFA" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:NbALFA_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "ALFA nanobody",
+        "NbAlfa",
+        "anti-ALFA nanobody",
+        "anti-ALFA-tag nanobody" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:NbALFA_claim_affinity,
+        part:NbALFA_claim_intracellular ;
+    cat:host "any" ;
+    cat:slug "NbALFA" ;
+    cat:sourceAccession "PDB:6I2G" .
+
 part:Nluc a sbol:Component ;
     rdfs:label "Nluc" ;
     dcterms:description "NanoLuc, a small and very bright luciferase used as a reporter and fusion tag. It needs its own substrate, furimazine, and gives a steady glow that lasts for hours. It was engineered from the luciferase of a deep-sea shrimp." ;
@@ -12265,6 +12290,65 @@ part:SV40_PA_terminator a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "SV40_PA_terminator" ;
     cat:sourceAccession "GenBank:J02400" .
+
+part:SV40_early_promoter_no_enhancer a sbol:Component ;
+    rdfs:label "SV40 early promoter without enhancer" ;
+    dcterms:description "Early promoter of the monkey virus SV40 without its enhancer, which the virus needs to express its early genes. It still contains the SV40 origin, so the plasmid also replicates in cells that make SV40 large T antigen, such as COS7. The longer SV40 promoter, PSV40, has the enhancer too." ;
+    dcterms:references pubmed:1656081,
+        pubmed:6178514,
+        pubmed:6273820,
+        pubmed:6296253,
+        pubmed:6304653 ;
+    dcterms:title "SV40 early promoter without enhancer" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer" ;
+    sbol:hasFeature part:SV40_early_promoter_no_enhancer_feature_0,
+        part:SV40_early_promoter_no_enhancer_feature_1,
+        part:SV40_early_promoter_no_enhancer_feature_2,
+        part:SV40_early_promoter_no_enhancer_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SV40_early_promoter_no_enhancer_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/J02400> ;
+    skos:altLabel "SV40 early promoter, enhancerless",
+        "SV40 promoter (no enhancer)",
+        "enhancerless SV40 promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SV40_early_promoter_no_enhancer_claim_elements,
+        part:SV40_early_promoter_no_enhancer_claim_enhancer_needed,
+        part:SV40_early_promoter_no_enhancer_claim_replication ;
+    cat:host "mammalian" ;
+    cat:slug "SV40_early_promoter_no_enhancer" ;
+    cat:sourceAccession "GenBank:J02400" .
+
+part:SV40_early_promoter_no_enhancer_pGL3 a sbol:Component ;
+    rdfs:label "SV40 early promoter without enhancer (pGL3)" ;
+    dcterms:description "Early promoter of the monkey virus SV40 without its enhancer, in the form of the luciferase vector pGL3-Promoter. It differs from the viral sequence by one base in the SV40 origin, which removes an NcoI site. The difference is not known to matter otherwise." ;
+    dcterms:references pubmed:6178514,
+        pubmed:6273820,
+        pubmed:6296253,
+        pubmed:6304653 ;
+    dcterms:title "SV40 early promoter without enhancer (pGL3)" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_pGL3" ;
+    sbol:hasFeature part:SV40_early_promoter_no_enhancer_pGL3_feature_0,
+        part:SV40_early_promoter_no_enhancer_pGL3_feature_1,
+        part:SV40_early_promoter_no_enhancer_pGL3_feature_2,
+        part:SV40_early_promoter_no_enhancer_pGL3_feature_3,
+        part:SV40_early_promoter_no_enhancer_pGL3_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SV40_early_promoter_no_enhancer_pGL3_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/U47298> ;
+    skos:altLabel "SV40 promoter (pGL3-Promoter)" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "mammalian" ;
+    cat:slug "SV40_early_promoter_no_enhancer_pGL3" ;
+    cat:sourceAccession "GenBank:U47298" .
 
 part:SV40_enhancer a sbol:Component ;
     rdfs:label "SV40 enhancer" ;
@@ -16188,6 +16272,31 @@ part:codA a sbol:Component ;
     cat:slug "codA" ;
     cat:sourceAccession "UniProt:P25524" .
 
+part:copia_promoter a sbol:Component ;
+    rdfs:label "copia promoter (Drosophila)" ;
+    dcterms:description "Promoter of the Drosophila retrotransposon copia, for expression in fly cells. Vectors for cultured Drosophila cells use it to drive a selection marker, such as hygromycin resistance." ;
+    dcterms:references pubmed:15704125,
+        pubmed:16453706,
+        pubmed:2472602 ;
+    dcterms:title "copia promoter (Drosophila)" ;
+    sbol:displayId "copia_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:copia_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AY727853> ;
+    skos:altLabel "copia LTR",
+        "copia long terminal repeat",
+        "copia promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:copia_promoter_claim_downstream_enhancer,
+        part:copia_promoter_claim_essential_regions ;
+    cat:host "insect" ;
+    cat:slug "copia_promoter" ;
+    cat:sourceAccession "GenBank:AY727853" .
+
 part:dCas9 a sbol:Component ;
     rdfs:label "dCas9" ;
     dcterms:description "Cas9 that finds its target but does not cut it. Guided to a gene, it can block transcription (CRISPR interference), reversibly, in E. coli and in mammalian cells. It is the Streptococcus pyogenes Cas9 with both nuclease sites mutated." ;
@@ -17124,6 +17233,58 @@ part:hok_sok a sbol:Component ;
     cat:slug "hok_sok" ;
     cat:sourceAccession "GenBank:X05813" .
 
+part:hr5_enhancer a sbol:Component ;
+    rdfs:label "hr5 enhancer (AcMNPV)" ;
+    dcterms:description "Enhancer of the baculovirus AcMNPV. Many plasmids for insect cells and transgenic insects place it in front of the viral ie1 promoter. It works in either orientation and at a distance from the promoter." ;
+    dcterms:references pubmed:16789258,
+        pubmed:26476358,
+        pubmed:34294769,
+        pubmed:8371342 ;
+    dcterms:title "hr5 enhancer (AcMNPV)" ;
+    sbol:displayId "hr5_enhancer" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hr5_enhancer_sequence ;
+    sbol:role so:0000165 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/L22858> ;
+    skos:altLabel "AcMNPV hr5",
+        "Hr5 enhancer",
+        "homologous region 5",
+        "hr5",
+        "hr5 enhancer" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hr5_enhancer_claim_fold,
+        part:hr5_enhancer_claim_orientation,
+        part:hr5_enhancer_claim_transient_expression ;
+    cat:host "insect" ;
+    cat:slug "hr5_enhancer" ;
+    cat:sourceAccession "GenBank:L22858" .
+
+part:hr5_enhancer_vector_form a sbol:Component ;
+    rdfs:label "hr5 enhancer (pTIE1 form)" ;
+    dcterms:description "Form of the baculovirus enhancer hr5 that many plasmids for insect cells and transgenic insects carry in front of the viral ie1 promoter. It differs from the main form at three bases, and the difference is not known to matter." ;
+    dcterms:references pubmed:16789258,
+        pubmed:34294769 ;
+    dcterms:title "hr5 enhancer (pTIE1 form)" ;
+    sbol:displayId "hr5_enhancer_vector_form" ;
+    sbol:hasFeature part:hr5_enhancer_vector_form_feature_0,
+        part:hr5_enhancer_vector_form_feature_1,
+        part:hr5_enhancer_vector_form_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hr5_enhancer_vector_form_sequence ;
+    sbol:role so:0000165 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AY522575> ;
+    skos:altLabel "hr5 enhancer, pTIE1 form" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "hr5_enhancer_vector_form" ;
+    cat:sourceAccession "GenBank:AY522575" .
+
 part:hsp60_promoter_BCG a sbol:Component ;
     rdfs:label "hsp60 promoter (M. bovis BCG)" ;
     dcterms:description "Promoter of the mycobacterial heat-shock gene hsp60, used to express proteins in mycobacteria. The pMV261 and pMV361 vectors carry it together with its ribosome binding site and the first codons of hsp60, which add a few residues to a protein fused to them." ;
@@ -17333,6 +17494,36 @@ part:human_beta-globin_polyA_signal a sbol:Component ;
     cat:slug "human_beta-globin_polyA_signal" ;
     cat:sourceAccession "NCBI:EU530628" .
 
+part:hyPBase a sbol:Component ;
+    rdfs:label "hyPBase" ;
+    dcterms:description "Hyperactive version of the piggyBac transposase, used to insert transgenes into mammalian genomes. It has seven amino-acid changes. In mouse embryonic stem cells it cut out the transposon 17-fold and inserted it 9-fold better than the normal enzyme." ;
+    dcterms:references pubmed:21205896,
+        pubmed:32357554 ;
+    dcterms:title "hyPBase" ;
+    sbol:displayId "hyPBase" ;
+    sbol:hasFeature part:hyPBase_feature_0,
+        part:hyPBase_feature_1,
+        part:hyPBase_feature_2,
+        part:hyPBase_feature_3,
+        part:hyPBase_feature_4,
+        part:hyPBase_feature_5,
+        part:hyPBase_feature_6 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hyPBase_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/UID85567.1> ;
+    skos:altLabel "HyPBase",
+        "hyperactive PBase",
+        "hyperactive piggyBac transposase" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hyPBase_claim_activity ;
+    cat:host "mammalian" ;
+    cat:slug "hyPBase" ;
+    cat:sourceAccession "NCBI:UID85567.1" .
+
 part:hyg a sbol:Component ;
     rdfs:label "hyg" ;
     dcterms:description "Hygromycin B resistance gene of mycobacterial and Streptomyces vectors. It comes from Streptomyces hygroscopicus, the bacterium that makes the drug. The E. coli hygromycin gene hph, aph(4)-Ia, encodes a different enzyme." ;
@@ -17399,6 +17590,60 @@ part:iRFP713 a sbol:Component ;
     cat:host "mammalian" ;
     cat:slug "iRFP713" ;
     cat:sourceAccession "NCBI:AEL88490.1" .
+
+part:ie1_promoter_AcMNPV a sbol:Component ;
+    rdfs:label "ie1 promoter (AcMNPV)" ;
+    dcterms:description "Promoter of the baculovirus gene ie1, for expression in insect cells. It is active in uninfected cells and throughout infection. Many plasmids place the viral enhancer hr5 in front of it." ;
+    dcterms:references pubmed:1367473,
+        pubmed:26476358,
+        pubmed:7745705,
+        pubmed:7983706,
+        pubmed:8812860 ;
+    dcterms:title "ie1 promoter (AcMNPV)" ;
+    sbol:displayId "ie1_promoter_AcMNPV" ;
+    sbol:hasFeature part:ie1_promoter_AcMNPV_feature_0,
+        part:ie1_promoter_AcMNPV_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ie1_promoter_AcMNPV_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/L22858> ;
+    skos:altLabel "AcIE1 promoter",
+        "AcMNPV ie1 promoter",
+        "IE1 promoter",
+        "ie-1 promoter",
+        "ie1 promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:ie1_promoter_AcMNPV_claim_host_state,
+        part:ie1_promoter_AcMNPV_claim_stable_expression,
+        part:ie1_promoter_AcMNPV_claim_transient_expression ;
+    cat:host "insect" ;
+    cat:slug "ie1_promoter_AcMNPV" ;
+    cat:sourceAccession "GenBank:L22858" .
+
+part:ie1_promoter_AcMNPV_vector_form a sbol:Component ;
+    rdfs:label "ie1 promoter (AcMNPV, vector form)" ;
+    dcterms:description "Form of the baculovirus ie1 promoter that many plasmids for transgenic mosquitoes and other insects carry, often behind the viral enhancer hr5. It differs from the natural promoter by three inserted bases." ;
+    dcterms:references pubmed:7983706 ;
+    dcterms:title "ie1 promoter (AcMNPV, vector form)" ;
+    sbol:displayId "ie1_promoter_AcMNPV_vector_form" ;
+    sbol:hasFeature part:ie1_promoter_AcMNPV_vector_form_feature_0,
+        part:ie1_promoter_AcMNPV_vector_form_feature_1,
+        part:ie1_promoter_AcMNPV_vector_form_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:ie1_promoter_AcMNPV_vector_form_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/OR242269> ;
+    skos:altLabel "AcMNPV ie1 promoter, vector form" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "insect" ;
+    cat:slug "ie1_promoter_AcMNPV_vector_form" ;
+    cat:sourceAccession "GenBank:OR242269" .
 
 part:incC a sbol:Component ;
     rdfs:label "incC" ;
@@ -20866,6 +21111,35 @@ part:pSH71_ori_core rdfs:label "pSH71 ori (core)" ;
     owl:deprecated true ;
     skos:historyNote "A shorter span of the same origin; pSH71 ori now holds the 787 bp that the pNZ8048 family of vectors shares." ;
     cat:retired "2026-12-22"^^xsd:date .
+
+part:pSSU1_ori a sbol:Component ;
+    rdfs:label "pSSU1 ori" ;
+    dcterms:description "Replication region of a small plasmid of Streptococcus suis, for shuttle vectors between S. suis and E. coli such as the pSET series. pSET vectors were also introduced into Salmonella, S. pneumoniae and S. equi." ;
+    dcterms:references pubmed:10568806,
+        pubmed:11322824,
+        pubmed:35758678 ;
+    dcterms:title "pSSU1 ori" ;
+    sbol:displayId "pSSU1_ori" ;
+    sbol:hasFeature part:pSSU1_ori_feature_0,
+        part:pSSU1_ori_feature_1,
+        part:pSSU1_ori_feature_2,
+        part:pSSU1_ori_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:pSSU1_ori_sequence ;
+    sbol:role so:0000296 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AB019522> ;
+    skos:altLabel "pSSU1 origin",
+        "pSSU1 replication region",
+        "pSSU1 replicon" ;
+    cat:category "origin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:pSSU1_ori_claim_host_range ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:slug "pSSU1_ori" ;
+    cat:sourceAccession "GenBank:AB019522" .
 
 part:pSa_ori a sbol:Component ;
     rdfs:label "pSa ori" ;
@@ -45629,6 +45903,54 @@ part:NOS_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:NbALFA_claim_affinity a cat:FunctionalClaim ;
+    rdfs:label "NbALFA binds an ALFA-tagged protein with a dissociation constant of about 26 pM." ;
+    dcterms:references pubmed:31562305 ;
+    prov:wasDerivedFrom pubmed:31562305 ;
+    prov:wasGeneratedBy part:NbALFA_claim_affinity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "binding_affinity" ;
+    cat:claimValue "{\"kd\": \"about 26 pM\", \"method\": \"surface plasmon resonance\", \"partner\": \"ALFA tag\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "SPR assays indicated that the affinity of NbALFA to an ALFA-tagged target was ~26 pM" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:NbALFA_claim_affinity_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:NbALFA_claim_intracellular a cat:FunctionalClaim ;
+    rdfs:label "NbALFA made in the cytoplasm of mammalian cells targets ALFA-tagged proteins in living cells." ;
+    dcterms:references pubmed:31562305 ;
+    prov:wasDerivedFrom pubmed:31562305 ;
+    prov:wasGeneratedBy part:NbALFA_claim_intracellular_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"mammalian cells\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "This shows that NbALFA expressed in the cytoplasm of mammalian cells can be used for targeting ALFA-tagged proteins in living cells." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "figure legend" ;
+    cat:usefulness "high" .
+
+part:NbALFA_claim_intracellular_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:NbALFA_sequence a sbol:Sequence ;
+    sbol:displayId "NbALFA_sequence" ;
+    sbol:elements "EVQLQESGGGLVQPGGSLRLSCTASGVTISALNAMAMGWYRQAPGERRVMVAAVSERGNAMYRESVQGRFTVTRDFTNKMVSLQMDNLKPEDTAVYYCHVLEDRVDSFHDYWGQGTQVTVSS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Nluc_sequence a sbol:Sequence ;
     sbol:displayId "Nluc_sequence" ;
     sbol:elements "MVFTLEDFVGDWRQTAGYNLDQVLEQGGVSSLFQNLGVSVTPIQRIVLSGENGLKIDIHVIIPYEGLSGDQMGQIEKIFKVVYPVDDHHFKVILHYGTLVIDGVTPNMIDYFGRPYEGIAVFDGKKITVTGTLWNGNKIIDERLINPDGSLLFRVTINGVTGWRLCERILA" ;
@@ -49221,6 +49543,124 @@ part:Protein_C_tag_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Pspac a sbol:Component ;
+    rdfs:label "Pspac" ;
+    dcterms:description "IPTG-inducible promoter for Bacillus subtilis. It joins a promoter of the phage SPO1 to the lac operator of E. coli, so control by IPTG needs the Lac repressor in the cell. The pMUTIN vectors use it to control the genes that follow their insertion site." ;
+    dcterms:references pubmed:6420789,
+        pubmed:9846745 ;
+    dcterms:title "Pspac" ;
+    sbol:displayId "Pspac" ;
+    sbol:hasFeature part:Pspac_feature_0,
+        part:Pspac_feature_1,
+        part:Pspac_feature_2,
+        part:Pspac_sub_lacI ;
+    sbol:hasInteraction part:Pspac_interaction_lacI ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Pspac_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF072806> ;
+    skos:altLabel "P-spac",
+        "Pspac promoter",
+        "SPAC promoter",
+        "spac promoter" ;
+    cat:category "promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:Pspac_claim_inducer,
+        part:Pspac_claim_regulation ;
+    cat:host "bacteria" ;
+    cat:regulatedBy part:lacI ;
+    cat:slug "Pspac" ;
+    cat:sourceAccession "GenBank:AF072806" .
+
+part:Pspac_claim_inducer a cat:FunctionalClaim ;
+    rdfs:label "A promoter of phage SPO1 with the lac operator gave expression controlled by IPTG in B. subtilis." ;
+    dcterms:references pubmed:6420789 ;
+    prov:wasDerivedFrom pubmed:6420789 ;
+    prov:wasGeneratedBy part:Pspac_claim_inducer_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "inducer" ;
+    cat:claimValue "{\"host\": \"Bacillus subtilis\", \"inducer\": \"IPTG\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:inducer "IPTG" ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "A similar system was constructed from a promoter of the B. subtilis phage SPO-1 and the leukocyte interferon A gene, which allowed the controlled expression of interferon in B. subtilis." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Pspac_claim_inducer_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Pspac_claim_regulation a cat:FunctionalClaim ;
+    rdfs:label "In the pMUTIN vectors the promoter is tightly regulated and is induced about 1000-fold." ;
+    dcterms:references pubmed:9846745 ;
+    prov:wasDerivedFrom pubmed:9846745 ;
+    prov:wasGeneratedBy part:Pspac_claim_regulation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "regulation" ;
+    cat:claimValue "{\"fold\": \"about 1000\", \"host\": \"Bacillus subtilis\", \"plasmid\": \"pMUTIN\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "All the pMUTIN plasmids carry a lacZ reporter gene and an inducible Pspac promoter, which is tightly regulated and can be induced about 1000-fold." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:Pspac_claim_regulation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:Pspac_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "-35 (predicted)" ;
+    sbol:displayId "Pspac_feature_0" ;
+    sbol:hasLocation part:Pspac_feature_0_range ;
+    sbol:role so:0000176 .
+
+part:Pspac_feature_0_range a sbol:Range ;
+    sbol:end 232 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pspac_sequence ;
+    sbol:start 227 .
+
+part:Pspac_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "-10 (predicted)" ;
+    sbol:displayId "Pspac_feature_1" ;
+    sbol:hasLocation part:Pspac_feature_1_range ;
+    sbol:role so:0000175 .
+
+part:Pspac_feature_1_range a sbol:Range ;
+    sbol:end 255 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pspac_sequence ;
+    sbol:start 250 .
+
+part:Pspac_feature_2_range a sbol:Range ;
+    sbol:end 282 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Pspac_sequence ;
+    sbol:start 262 .
+
+part:Pspac_interaction_lacI a sbol:Interaction ;
+    sbol:displayId "Pspac_interaction_lacI" ;
+    sbol:hasParticipation part:Pspac_interaction_lacI_p_agent,
+        part:Pspac_interaction_lacI_p_target ;
+    sbol:type sbo:0000169 .
+
+part:Pspac_interaction_lacI_p_agent a sbol:Participation ;
+    sbol:participant part:Pspac_sub_lacI ;
+    sbol:role sbo:0000020 .
+
+part:Pspac_interaction_lacI_p_target a sbol:Participation ;
+    sbol:participant part:Pspac_feature_2 ;
+    sbol:role sbo:0000642 .
+
 part:PsrpR a sbol:Component ;
     rdfs:label "PsrpR" ;
     dcterms:description "Synthetic promoter for E. coli that is on until the repressor SrpR is made. It is the output of a NOT gate and one of a set of promoters that ignore each other's repressors." ;
@@ -52798,6 +53238,185 @@ part:SV40_PA_terminator_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:SV40_early_promoter_no_enhancer_claim_elements a cat:FunctionalClaim ;
+    rdfs:label "The SV40 early promoter has two elements: one with the RNA start sites, a TATA-like element and GC-rich sequences, which is complete here, and the 72 bp segments, of which only the last 23 bases are left." ;
+    dcterms:references pubmed:6296253 ;
+    prov:wasDerivedFrom pubmed:6296253 ;
+    prov:wasGeneratedBy part:SV40_early_promoter_no_enhancer_claim_elements_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"absent\": \"complete 72 bp repeats\", \"present\": \"start sites, TATA-like element, GC-rich sequences\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "One is flanked by nucleotides 5231 and 107, and contains the RNA initiation sites at nucleotides 5231-5237, a positioning element resembling the TATAAATA consensus sequence about 20-25 nucleotides upstream, and an RNA polymerase II recognition sequence contributed by short GC-rich sequences clustered between nucleotides 35 and 107" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:SV40_early_promoter_no_enhancer_claim_elements_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SV40_early_promoter_no_enhancer_claim_enhancer_needed a cat:FunctionalClaim ;
+    rdfs:label "In monkey CV1 cells, sequences within the 72 bp repeat, which is not complete here, were crucial for expression of the viral early gene for T antigen." ;
+    dcterms:references pubmed:6273820 ;
+    prov:wasDerivedFrom pubmed:6273820 ;
+    prov:wasGeneratedBy part:SV40_early_promoter_no_enhancer_claim_enhancer_needed_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"host\": \"monkey CV1 cells\", \"missing\": \"complete 72 bp repeat\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "we have unambiguously demonstrated that sequences entirely within the 72 bp repeat, which is located upstream of the SV40 early region, are crucial for T-antigen expression in vivo." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:SV40_early_promoter_no_enhancer_claim_enhancer_needed_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SV40_early_promoter_no_enhancer_claim_replication a cat:FunctionalClaim ;
+    rdfs:label "A plasmid with the SV40 origin, pSLneo, replicates to a high copy number in COS7 cells in transient assays." ;
+    dcterms:references pubmed:1656081 ;
+    prov:wasDerivedFrom pubmed:1656081 ;
+    prov:wasGeneratedBy part:SV40_early_promoter_no_enhancer_claim_replication_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"host\": \"COS7 cells\", \"plasmid\": \"pSLneo\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "In transient replication assays, pSLneo replicates to a high copy number in COS7 cells." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:SV40_early_promoter_no_enhancer_claim_replication_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SV40_early_promoter_no_enhancer_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6304653 ;
+    dcterms:title "21 bp repeat" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_feature_0" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_feature_0_range ;
+    sbol:role so:0000410 .
+
+part:SV40_early_promoter_no_enhancer_feature_0_range a sbol:Range ;
+    sbol:end 47 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_sequence ;
+    sbol:start 27 .
+
+part:SV40_early_promoter_no_enhancer_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6178514 ;
+    dcterms:title "SV40 ori" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_feature_1" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_feature_1_range ;
+    sbol:role so:0000296 .
+
+part:SV40_early_promoter_no_enhancer_feature_1_range a sbol:Range ;
+    sbol:end 182 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_sequence ;
+    sbol:start 47 .
+
+part:SV40_early_promoter_no_enhancer_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6304653 ;
+    dcterms:title "21 bp repeat" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_feature_2" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_feature_2_range ;
+    sbol:role so:0000410 .
+
+part:SV40_early_promoter_no_enhancer_feature_2_range a sbol:Range ;
+    sbol:end 68 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_sequence ;
+    sbol:start 48 .
+
+part:SV40_early_promoter_no_enhancer_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6304653 ;
+    dcterms:title "21 bp repeat" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_feature_3" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_feature_3_range ;
+    sbol:role so:0000410 .
+
+part:SV40_early_promoter_no_enhancer_feature_3_range a sbol:Range ;
+    sbol:end 90 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_sequence ;
+    sbol:start 70 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6304653 ;
+    dcterms:title "21 bp repeat" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_pGL3_feature_0" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_pGL3_feature_0_range ;
+    sbol:role so:0000410 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_0_range a sbol:Range ;
+    sbol:end 47 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_pGL3_sequence ;
+    sbol:start 27 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6178514 ;
+    dcterms:title "SV40 ori (c91g)" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_pGL3_feature_1" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_pGL3_feature_1_range ;
+    sbol:role so:0000296 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_1_range a sbol:Range ;
+    sbol:end 182 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_pGL3_sequence ;
+    sbol:start 47 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6304653 ;
+    dcterms:title "21 bp repeat" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_pGL3_feature_2" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_pGL3_feature_2_range ;
+    sbol:role so:0000410 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_2_range a sbol:Range ;
+    sbol:end 68 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_pGL3_sequence ;
+    sbol:start 48 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6304653 ;
+    dcterms:title "21 bp repeat" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_pGL3_feature_3" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_pGL3_feature_3_range ;
+    sbol:role so:0000410 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_3_range a sbol:Range ;
+    sbol:end 90 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_pGL3_sequence ;
+    sbol:start 70 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "g92c" ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_pGL3_feature_4" ;
+    sbol:hasLocation part:SV40_early_promoter_no_enhancer_pGL3_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:SV40_early_promoter_no_enhancer_pGL3_feature_4_range a sbol:Range ;
+    sbol:end 92 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SV40_early_promoter_no_enhancer_pGL3_sequence ;
+    sbol:start 92 .
+
 part:SV40_enhancer_claim_orientation a cat:FunctionalClaim ;
     rdfs:label "SV40 DNA with the enhancer raised transcription of a rabbit beta-globin gene in either orientation, from 1400 bp upstream to 3300 bp downstream of its start." ;
     dcterms:references pubmed:6277502 ;
@@ -54283,6 +54902,305 @@ part:SpyCatcher a sbol:Component ;
         part:SpyCatcher_claim_structure ;
     cat:host "any" ;
     cat:slug "SpyCatcher" .
+
+part:SpyCatcher002 a sbol:Component ;
+    rdfs:label "SpyCatcher002" ;
+    dcterms:description "Second version of SpyCatcher, a protein that bonds covalently to its partner peptide SpyTag002, about 12 times faster than the original pair. The pair reacts under a wide range of conditions and at either end of a protein. SpyCatcher003 with SpyTag003 is faster still." ;
+    dcterms:references pubmed:29024296,
+        pubmed:31822621 ;
+    dcterms:title "SpyCatcher002" ;
+    sbol:displayId "SpyCatcher002" ;
+    sbol:hasFeature part:SpyCatcher002_feature_0,
+        part:SpyCatcher002_feature_1,
+        part:SpyCatcher002_feature_2,
+        part:SpyCatcher002_feature_3,
+        part:SpyCatcher002_feature_4,
+        part:SpyCatcher002_feature_5,
+        part:SpyCatcher002_feature_6,
+        part:SpyCatcher002_feature_7 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SpyCatcher002_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/ATN39888.1> ;
+    skos:altLabel "SC002",
+        "SpyCatcher 002" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SpyCatcher002_claim_conditions,
+        part:SpyCatcher002_claim_rate ;
+    cat:host "any" ;
+    cat:slug "SpyCatcher002" ;
+    cat:sourceAccession "NCBI:ATN39888.1" .
+
+part:SpyCatcher002_claim_conditions a cat:FunctionalClaim ;
+    rdfs:label "The 002 pair bonds rapidly under a wide range of conditions and at either end of a protein." ;
+    dcterms:references pubmed:29024296 ;
+    prov:wasDerivedFrom pubmed:29024296 ;
+    prov:wasGeneratedBy part:SpyCatcher002_claim_conditions_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"terminus\": \"either\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "We show that the 002 pair bonds rapidly under a wide range of conditions and at either protein terminus." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:SpyCatcher002_claim_conditions_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SpyCatcher002_claim_rate a cat:FunctionalClaim ;
+    rdfs:label "The pair reacts more than 12 times faster than the original SpyTag and SpyCatcher." ;
+    dcterms:references pubmed:31822621 ;
+    prov:wasDerivedFrom pubmed:31822621 ;
+    prov:wasGeneratedBy part:SpyCatcher002_claim_rate_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"partner\": \"SpyTag002\", \"rate_constant\": \"2.0 \\u00d7 10^4 M-1 s-1\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The rate of reaction was improved >12-fold by phage display selection, yielding SpyTag002 and SpyCatcher002" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:SpyCatcher002_claim_rate_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:SpyCatcher002_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "D2T" ;
+    sbol:displayId "SpyCatcher002_feature_0" ;
+    sbol:hasLocation part:SpyCatcher002_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher002_feature_0_range a sbol:Range ;
+    sbol:end 2 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher002_sequence ;
+    sbol:start 2 .
+
+part:SpyCatcher002_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "S9G" ;
+    sbol:displayId "SpyCatcher002_feature_1" ;
+    sbol:hasLocation part:SpyCatcher002_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher002_feature_1_range a sbol:Range ;
+    sbol:end 9 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher002_sequence ;
+    sbol:start 9 .
+
+part:SpyCatcher002_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Q13P" ;
+    sbol:displayId "SpyCatcher002_feature_2" ;
+    sbol:hasLocation part:SpyCatcher002_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher002_feature_2_range a sbol:Range ;
+    sbol:end 13 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher002_sequence ;
+    sbol:start 13 .
+
+part:SpyCatcher002_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "I19T" ;
+    sbol:displayId "SpyCatcher002_feature_3" ;
+    sbol:hasLocation part:SpyCatcher002_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher002_feature_3_range a sbol:Range ;
+    sbol:end 19 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher002_sequence ;
+    sbol:start 19 .
+
+part:SpyCatcher002_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "K37R" ;
+    sbol:displayId "SpyCatcher002_feature_4" ;
+    sbol:hasLocation part:SpyCatcher002_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher002_feature_4_range a sbol:Range ;
+    sbol:end 37 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher002_sequence ;
+    sbol:start 37 .
+
+part:SpyCatcher002_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "Q62H" ;
+    sbol:displayId "SpyCatcher002_feature_5" ;
+    sbol:hasLocation part:SpyCatcher002_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher002_feature_5_range a sbol:Range ;
+    sbol:end 62 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher002_sequence ;
+    sbol:start 62 .
+
+part:SpyCatcher002_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "K105E" ;
+    sbol:displayId "SpyCatcher002_feature_6" ;
+    sbol:hasLocation part:SpyCatcher002_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher002_feature_6_range a sbol:Range ;
+    sbol:end 105 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher002_sequence ;
+    sbol:start 105 .
+
+part:SpyCatcher002_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "I113T" ;
+    sbol:displayId "SpyCatcher002_feature_7" ;
+    sbol:hasLocation part:SpyCatcher002_feature_7_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher002_feature_7_range a sbol:Range ;
+    sbol:end 113 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher002_sequence ;
+    sbol:start 113 .
+
+part:SpyCatcher003 a sbol:Component ;
+    rdfs:label "SpyCatcher003" ;
+    dcterms:description "Third version of SpyCatcher, a protein that forms a covalent bond with its partner peptide SpyTag003 about 400 times faster than the original pair. The reaction takes a few minutes even when both partners are at low nanomolar concentration." ;
+    dcterms:references pubmed:29024296,
+        pubmed:31822621 ;
+    dcterms:title "SpyCatcher003" ;
+    sbol:displayId "SpyCatcher003" ;
+    sbol:hasFeature part:SpyCatcher003_feature_0,
+        part:SpyCatcher003_feature_1,
+        part:SpyCatcher003_feature_2,
+        part:SpyCatcher003_feature_3,
+        part:SpyCatcher003_feature_4 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SpyCatcher003_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/QGX07219.1> ;
+    skos:altLabel "SC003",
+        "SpyCatcher 003" ;
+    cat:category "protein_tag_domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:SpyCatcher003_claim_low_concentration,
+        part:SpyCatcher003_claim_rate ;
+    cat:host "any" ;
+    cat:slug "SpyCatcher003" ;
+    cat:sourceAccession "NCBI:QGX07219.1" .
+
+part:SpyCatcher003_claim_low_concentration a cat:FunctionalClaim ;
+    rdfs:label "The reaction takes a few minutes with both partners at low nanomolar concentration." ;
+    dcterms:references pubmed:31822621 ;
+    prov:wasDerivedFrom pubmed:31822621 ;
+    prov:wasGeneratedBy part:SpyCatcher003_claim_low_concentration_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"concentration\": \"low nanomolar\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Reaction occurs in a few minutes with both partners at low nanomolar concentration." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:SpyCatcher003_claim_low_concentration_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:SpyCatcher003_claim_rate a cat:FunctionalClaim ;
+    rdfs:label "SpyTag003 and SpyCatcher003 react about 400 times faster than the original pair and 28 times faster than the 002 pair." ;
+    dcterms:references pubmed:31822621 ;
+    prov:wasDerivedFrom pubmed:31822621 ;
+    prov:wasGeneratedBy part:SpyCatcher003_claim_rate_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"partner\": \"SpyTag003\", \"rate_constant\": \"5.5 \\u00d7 10^5 M-1 s-1\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "was 5.5 ± 0.6 × 10 5 M −1 s −1 (mean ± 1 SD, n = 3), ∼400-fold faster than the 1.4 × 10 3 M −1 s −1 previously shown for SpyTag/SpyCatcher, and 28-fold faster than the 2.0 × 10 4 M −1 s −1 for SpyTag002/SpyCatcher002" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" .
+
+part:SpyCatcher003_claim_rate_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:SpyCatcher003_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "A89P" ;
+    sbol:displayId "SpyCatcher003_feature_0" ;
+    sbol:hasLocation part:SpyCatcher003_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher003_feature_0_range a sbol:Range ;
+    sbol:end 89 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher003_sequence ;
+    sbol:start 89 .
+
+part:SpyCatcher003_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "T91E" ;
+    sbol:displayId "SpyCatcher003_feature_1" ;
+    sbol:hasLocation part:SpyCatcher003_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher003_feature_1_range a sbol:Range ;
+    sbol:end 91 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher003_sequence ;
+    sbol:start 91 .
+
+part:SpyCatcher003_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Q97D" ;
+    sbol:displayId "SpyCatcher003_feature_2" ;
+    sbol:hasLocation part:SpyCatcher003_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher003_feature_2_range a sbol:Range ;
+    sbol:end 97 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher003_sequence ;
+    sbol:start 97 .
+
+part:SpyCatcher003_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "N103D" ;
+    sbol:displayId "SpyCatcher003_feature_3" ;
+    sbol:hasLocation part:SpyCatcher003_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher003_feature_3_range a sbol:Range ;
+    sbol:end 103 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher003_sequence ;
+    sbol:start 103 .
+
+part:SpyCatcher003_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "K108E" ;
+    sbol:displayId "SpyCatcher003_feature_4" ;
+    sbol:hasLocation part:SpyCatcher003_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:SpyCatcher003_feature_4_range a sbol:Range ;
+    sbol:end 108 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:SpyCatcher003_sequence ;
+    sbol:start 108 .
 
 part:SpyCatcher_claim_application a cat:FunctionalClaim ;
     rdfs:label "When SpyCatcher is fused to the polymer of a hydrogel, SpyTagged proteins can be attached to the gel after it has formed." ;
@@ -62967,6 +63885,54 @@ part:codA_feature_9_range a sbol:Range ;
     sbol:sequence part:codA_sequence ;
     sbol:start 314 .
 
+part:copia_promoter_claim_downstream_enhancer a cat:FunctionalClaim ;
+    rdfs:label "The natural element has an enhancer just downstream of the long terminal repeat, which this promoter lacks." ;
+    dcterms:references pubmed:2472602 ;
+    prov:wasDerivedFrom pubmed:2472602 ;
+    prov:wasGeneratedBy part:copia_promoter_claim_downstream_enhancer_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"missing\": \"downstream enhancer\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "A third control region lies downstream of the long terminal repeat in a region previously believed to contain no cis-acting regulatory sequences. We show by displacement and inversion of this region that it contains a transcriptional enhancer." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:copia_promoter_claim_downstream_enhancer_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:copia_promoter_claim_essential_regions a cat:FunctionalClaim ;
+    rdfs:label "In cultured D. melanogaster cells, high expression needs two regions of the long terminal repeat, one on either side of the main transcription starts." ;
+    dcterms:references pubmed:2472602 ;
+    prov:wasDerivedFrom pubmed:2472602 ;
+    prov:wasGeneratedBy part:copia_promoter_claim_essential_regions_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"host\": \"cultured Drosophila melanogaster cells\", \"region\": \"long terminal repeat, both sides of the transcription starts\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "These regions are both required for high level expression in a cultured Drosophila melanogaster cell line but only the upstream region is required for copia expression in a Drosophila hydei cell line." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:copia_promoter_claim_essential_regions_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:copia_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "copia_promoter_sequence" ;
+    sbol:elements "TGTTGGAATATACTATTCAACCTACAAAAGTAACGTTAAACAACACTACTTTATATTTGATATGAATGGCCACACCTTTTATGCCATAAAACATATTGTAAGAGAATACCACTCTTTTTATTCCTTCTTTCCTTCTTGTACGTTTTTTGCTGTAAGTAGGTCGTGGTGCTGGTGTTGCAGTTGAAATAACTTAAAATATAAATCATAAAACTCAAACATAAACTTGACTATTTATTTATTTATTAAGAAAGGAAATATAAATTATAAATTACAACA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:dCas9_feature_0 a sbol:SequenceFeature ;
     dcterms:title "D10A" ;
     sbol:displayId "dCas9_feature_0" ;
@@ -64489,6 +65455,111 @@ part:hok_sok_feature_0_range a sbol:Range ;
     sbol:sequence part:hok_sok_sequence ;
     sbol:start 304 .
 
+part:hr5_enhancer_claim_fold a cat:FunctionalClaim ;
+    rdfs:label "hr5 raised the expression of linked genes 1,000-fold, in a study of a delayed-early gene of the virus." ;
+    dcterms:references pubmed:16789258 ;
+    prov:wasDerivedFrom pubmed:16789258 ;
+    prov:wasGeneratedBy part:hr5_enhancer_claim_fold_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "dynamic_range" ;
+    cat:claimValue "{\"fold\": \"1,000\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "the homologous region 5 (hr5) enhanced the expression of linked genes 1,000-fold." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:hr5_enhancer_claim_fold_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hr5_enhancer_claim_orientation a cat:FunctionalClaim ;
+    rdfs:label "hr5 works in either orientation and at a distance from the promoter." ;
+    dcterms:references pubmed:16789258 ;
+    prov:wasDerivedFrom pubmed:16789258 ;
+    prov:wasGeneratedBy part:hr5_enhancer_claim_orientation_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"orientation\": \"either\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The hr5 enhancer also exhibited the other characteristics associated with viral enhancer elements, including orientation independence and the abilities to function at a distance from the linked promoter, to regulate heterologous promoters, and to increase the number of RNA polymerase molecules transcribing the linked genes." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:hr5_enhancer_claim_orientation_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hr5_enhancer_claim_transient_expression a cat:FunctionalClaim ;
+    rdfs:label "With hr5 and the ie1 promoter together, a plasmid gave high transient production of a secreted protein in High Five cells, without a virus." ;
+    dcterms:references pubmed:26476358 ;
+    prov:wasDerivedFrom pubmed:26476358 ;
+    prov:wasGeneratedBy part:hr5_enhancer_claim_transient_expression_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"combination\": \"hr5 with the ie1 promoter\", \"host\": \"High Five cells\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "After screening several promoter and enhancer combinations for high levels of TNFR:Fc production, an expression vector containing the Autographa californica multicapsid nucleopolyhedrovirus immediate early 1 (ie1) promoter and homologous region 5 (hr5) enhancer was selected." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:hr5_enhancer_claim_transient_expression_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hr5_enhancer_sequence a sbol:Sequence ;
+    sbol:displayId "hr5_enhancer_sequence" ;
+    sbol:elements "CGCGTAAAACACAATCAAGTATGAGTCATAATCTGATGTCATGTTTTGTACACGGCTCATAACCGAACTGGCTTTACGAGTAGAATTCTACTTGTAATGCACGATCAGTGGATGATGTCATTTGTTTTTCAAATCGAGATGATGTCATGTTTTGCACACGGCTCATAAACTCGCTTTACGAGTAGAATTCTACGTGTAACGCACGATCGATTGATGAGTCATTTGTTTTGCAATATGATATCATACAATATGACTCATTTGTTTTTCAAAACCGAACTTGATTTACGGGTAGAATTCTACTTGTAAAGCACAATCAAAAAGATGATGTCATTTGTTTTTCAAAACTGAACTCGCTTTACGAGTAGAATTCTACGTGTAAAACACAATCAAGAAATGATGTCATTTGTTATAAAAATAAAAGCTGATGTCATGTTTTGCACATGGCTCATAACTAAACTCGCTTTACGGGTAGAATTCTACGCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:hr5_enhancer_vector_form_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "t32g" ;
+    sbol:displayId "hr5_enhancer_vector_form_feature_0" ;
+    sbol:hasLocation part:hr5_enhancer_vector_form_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:hr5_enhancer_vector_form_feature_0_range a sbol:Range ;
+    sbol:end 32 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hr5_enhancer_vector_form_sequence ;
+    sbol:start 32 .
+
+part:hr5_enhancer_vector_form_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "t49c" ;
+    sbol:displayId "hr5_enhancer_vector_form_feature_1" ;
+    sbol:hasLocation part:hr5_enhancer_vector_form_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:hr5_enhancer_vector_form_feature_1_range a sbol:Range ;
+    sbol:end 49 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hr5_enhancer_vector_form_sequence ;
+    sbol:start 49 .
+
+part:hr5_enhancer_vector_form_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "t98c" ;
+    sbol:displayId "hr5_enhancer_vector_form_feature_2" ;
+    sbol:hasLocation part:hr5_enhancer_vector_form_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:hr5_enhancer_vector_form_feature_2_range a sbol:Range ;
+    sbol:end 98 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hr5_enhancer_vector_form_sequence ;
+    sbol:start 98 .
+
 part:hsp60_promoter_BCG_claim_expression_yield a cat:FunctionalClaim ;
     rdfs:label "Vectors using the BCG hsp60 and hsp70 promoters gave E. coli beta-galactosidase at more than 10% of total cell protein." ;
     dcterms:references pubmed:1845119 ;
@@ -64586,6 +65657,111 @@ part:human_beta-globin_polyA_signal_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hyPBase_claim_activity a cat:FunctionalClaim ;
+    rdfs:label "The seven changes together raise excision 17-fold and integration 9-fold over the normal transposase." ;
+    dcterms:references pubmed:21205896 ;
+    prov:wasDerivedFrom pubmed:21205896 ;
+    prov:wasGeneratedBy part:hyPBase_claim_activity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"excision\": \"17-fold\", \"integration\": \"9-fold\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "By combining all mutations, a total of 7 aa substitutions, into a single reading frame, we generated a unique hyperactive piggyBac transposase with 17-fold and ninefold increases in excision and integration, respectively." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:hyPBase_claim_activity_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hyPBase_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "I30V" ;
+    sbol:displayId "hyPBase_feature_0" ;
+    sbol:hasLocation part:hyPBase_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:hyPBase_feature_0_range a sbol:Range ;
+    sbol:end 30 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hyPBase_sequence ;
+    sbol:start 30 .
+
+part:hyPBase_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "S103P" ;
+    sbol:displayId "hyPBase_feature_1" ;
+    sbol:hasLocation part:hyPBase_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:hyPBase_feature_1_range a sbol:Range ;
+    sbol:end 103 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hyPBase_sequence ;
+    sbol:start 103 .
+
+part:hyPBase_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "G165S" ;
+    sbol:displayId "hyPBase_feature_2" ;
+    sbol:hasLocation part:hyPBase_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:hyPBase_feature_2_range a sbol:Range ;
+    sbol:end 165 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hyPBase_sequence ;
+    sbol:start 165 .
+
+part:hyPBase_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "M282V" ;
+    sbol:displayId "hyPBase_feature_3" ;
+    sbol:hasLocation part:hyPBase_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:hyPBase_feature_3_range a sbol:Range ;
+    sbol:end 282 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hyPBase_sequence ;
+    sbol:start 282 .
+
+part:hyPBase_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "S509G" ;
+    sbol:displayId "hyPBase_feature_4" ;
+    sbol:hasLocation part:hyPBase_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:hyPBase_feature_4_range a sbol:Range ;
+    sbol:end 509 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hyPBase_sequence ;
+    sbol:start 509 .
+
+part:hyPBase_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "N538K" ;
+    sbol:displayId "hyPBase_feature_5" ;
+    sbol:hasLocation part:hyPBase_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:hyPBase_feature_5_range a sbol:Range ;
+    sbol:end 538 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hyPBase_sequence ;
+    sbol:start 538 .
+
+part:hyPBase_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "N571S" ;
+    sbol:displayId "hyPBase_feature_6" ;
+    sbol:hasLocation part:hyPBase_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:hyPBase_feature_6_range a sbol:Range ;
+    sbol:end 571 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hyPBase_sequence ;
+    sbol:start 571 .
+
 part:hyg_feature_0 a sbol:SequenceFeature ;
     dcterms:title "Active site: Proton acceptor (D223)" ;
     sbol:displayId "hyg_feature_0" ;
@@ -64675,6 +65851,134 @@ part:iRFP713_sequence a sbol:Sequence ;
     sbol:elements "MAEGSVARQPDLLTCDDEPIHIPGAIQPHGLLLALAADMTIVAGSDNLPELTGLAIGALIGRSAADVFDSETHNRLTIALAEPGAAVGAPITVGFTMRKDAGFIGSWHRHDQLIFLELEPPQRDVAEPQAFFRRTNSAIRRLQAAETLESACAAAAQEVRKITGFDRVMIYRFASDFSGEVIAEDRCAEVESKLGLHYPASTVPAQARRLYTINPVRIIPDINYRPVPVTPDLNPVTGRPIDLSFAILRSVSPVHLEFMRNIGMHGTMSISILRGERLWGLIVCHHRTPYYVDLDGRQACELVAQVLAWQIGVMEE" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:ie1_promoter_AcMNPV_claim_host_state a cat:FunctionalClaim ;
+    rdfs:label "The ie1 promoter is active in uninfected insect cells and throughout infection." ;
+    dcterms:references pubmed:8812860 ;
+    prov:wasDerivedFrom pubmed:8812860 ;
+    prov:wasGeneratedBy part:ie1_promoter_AcMNPV_claim_host_state_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "regulation" ;
+    cat:claimValue "{\"mode\": \"active without infection\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "express foreign genes under the control of a baculovirus ie1 promoter, which is active in uninfected insect cells and throughout infection." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:ie1_promoter_AcMNPV_claim_host_state_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ie1_promoter_AcMNPV_claim_stable_expression a cat:FunctionalClaim ;
+    rdfs:label "The ie1 promoter gave continuous expression of a foreign gene in stably transformed insect cells, at a lower level than the usual baculovirus infection." ;
+    dcterms:references pubmed:1367473 ;
+    prov:wasDerivedFrom pubmed:1367473 ;
+    prov:wasGeneratedBy part:ie1_promoter_AcMNPV_claim_stable_expression_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"lepidopteran cells\", \"mode\": \"stable transformation\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "This approach gave levels of foreign gene expression lower than those usually obtained with the lytic baculovirus expression vector system. Expression, however, was continuous and stable" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:ie1_promoter_AcMNPV_claim_stable_expression_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ie1_promoter_AcMNPV_claim_transient_expression a cat:FunctionalClaim ;
+    rdfs:label "With hr5 and the ie1 promoter together, a plasmid gave high transient production of a secreted protein in High Five cells, without a virus." ;
+    dcterms:references pubmed:26476358 ;
+    prov:wasDerivedFrom pubmed:26476358 ;
+    prov:wasGeneratedBy part:ie1_promoter_AcMNPV_claim_transient_expression_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"combination\": \"hr5 with the ie1 promoter\", \"host\": \"High Five cells\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "After screening several promoter and enhancer combinations for high levels of TNFR:Fc production, an expression vector containing the Autographa californica multicapsid nucleopolyhedrovirus immediate early 1 (ie1) promoter and homologous region 5 (hr5) enhancer was selected." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:ie1_promoter_AcMNPV_claim_transient_expression_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:ie1_promoter_AcMNPV_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:7983706 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "ie1_promoter_AcMNPV_feature_0" ;
+    sbol:hasLocation part:ie1_promoter_AcMNPV_feature_0_range ;
+    sbol:role so:0000174 .
+
+part:ie1_promoter_AcMNPV_feature_0_range a sbol:Range ;
+    sbol:end 522 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ie1_promoter_AcMNPV_sequence ;
+    sbol:start 517 .
+
+part:ie1_promoter_AcMNPV_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:7745705,
+        pubmed:7983706 ;
+    dcterms:title "+1 TSS" ;
+    sbol:displayId "ie1_promoter_AcMNPV_feature_1" ;
+    sbol:hasLocation part:ie1_promoter_AcMNPV_feature_1_range ;
+    sbol:role so:0000315 .
+
+part:ie1_promoter_AcMNPV_feature_1_range a sbol:Range ;
+    sbol:end 549 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ie1_promoter_AcMNPV_sequence ;
+    sbol:start 549 .
+
+part:ie1_promoter_AcMNPV_vector_form_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:7983706 ;
+    dcterms:title "TATA box" ;
+    sbol:displayId "ie1_promoter_AcMNPV_vector_form_feature_0" ;
+    sbol:hasLocation part:ie1_promoter_AcMNPV_vector_form_feature_0_range ;
+    sbol:role so:0000174 .
+
+part:ie1_promoter_AcMNPV_vector_form_feature_0_range a sbol:Range ;
+    sbol:end 525 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ie1_promoter_AcMNPV_vector_form_sequence ;
+    sbol:start 520 .
+
+part:ie1_promoter_AcMNPV_vector_form_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:7983706 ;
+    dcterms:title "+1 TSS" ;
+    sbol:displayId "ie1_promoter_AcMNPV_vector_form_feature_1" ;
+    sbol:hasLocation part:ie1_promoter_AcMNPV_vector_form_feature_1_range ;
+    sbol:role so:0000315 .
+
+part:ie1_promoter_AcMNPV_vector_form_feature_1_range a sbol:Range ;
+    sbol:end 552 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ie1_promoter_AcMNPV_vector_form_sequence ;
+    sbol:start 552 .
+
+part:ie1_promoter_AcMNPV_vector_form_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "insTAG" ;
+    sbol:displayId "ie1_promoter_AcMNPV_vector_form_feature_2" ;
+    sbol:hasLocation part:ie1_promoter_AcMNPV_vector_form_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:ie1_promoter_AcMNPV_vector_form_feature_2_range a sbol:Range ;
+    sbol:end 125 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:ie1_promoter_AcMNPV_vector_form_sequence ;
+    sbol:start 123 .
 
 part:incC_claim_incompatibility a cat:FunctionalClaim ;
     rdfs:label "The 543 bp incC region of F carries five 22 bp direct repeats; a 58 bp piece with two of them makes a compatible plasmid incompatible with F'lac and mini-F." ;
@@ -71875,6 +73179,79 @@ part:pSH71_ori_feature_0_range a sbol:Range ;
     sbol:sequence part:pSH71_ori_sequence ;
     sbol:start 561 .
 
+part:pSSU1_ori_claim_host_range a cat:FunctionalClaim ;
+    rdfs:label "pSET shuttle vectors, which replicate with pSSU1, were introduced into S. suis, S. pneumoniae, S. equi, E. coli and Salmonella." ;
+    dcterms:references pubmed:11322824 ;
+    prov:wasDerivedFrom pubmed:11322824 ;
+    prov:wasGeneratedBy part:pSSU1_ori_claim_host_range_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": \"S. suis, E. coli, Salmonella typhimurium, S. pneumoniae, S. equi ssp. equi\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "These vectors could be introduced into S. suis, E. coli, Salmonella typhimurium, S. pneumoniae, and S. equi ssp. equi by electrotransformation." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" .
+
+part:pSSU1_ori_claim_host_range_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:pSSU1_ori_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:10568806 ;
+    dcterms:title "sso" ;
+    sbol:displayId "pSSU1_ori_feature_0" ;
+    sbol:hasLocation part:pSSU1_ori_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:pSSU1_ori_feature_0_range a sbol:Range ;
+    sbol:end 822 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pSSU1_ori_sequence ;
+    sbol:start 678 .
+
+part:pSSU1_ori_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:10568806 ;
+    dcterms:title "dso" ;
+    sbol:displayId "pSSU1_ori_feature_1" ;
+    sbol:hasLocation part:pSSU1_ori_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:pSSU1_ori_feature_1_range a sbol:Range ;
+    sbol:end 1763 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pSSU1_ori_sequence ;
+    sbol:start 1743 .
+
+part:pSSU1_ori_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:10568806 ;
+    dcterms:title "pSSU1 copG" ;
+    sbol:displayId "pSSU1_ori_feature_2" ;
+    sbol:hasLocation part:pSSU1_ori_feature_2_range ;
+    sbol:role so:0000316 .
+
+part:pSSU1_ori_feature_2_range a sbol:Range ;
+    sbol:end 2091 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pSSU1_ori_sequence ;
+    sbol:start 1954 .
+
+part:pSSU1_ori_feature_3 a sbol:SequenceFeature ;
+    dcterms:references pubmed:10568806 ;
+    dcterms:title "pSSU1 repB" ;
+    sbol:displayId "pSSU1_ori_feature_3" ;
+    sbol:hasLocation part:pSSU1_ori_feature_3_range ;
+    sbol:role so:0000316 .
+
+part:pSSU1_ori_feature_3_range a sbol:Range ;
+    sbol:end 2833 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:pSSU1_ori_sequence ;
+    sbol:start 2153 .
+
 part:pSa_ori_claim_copy_number_measured a cat:FunctionalClaim ;
     rdfs:label "A binary vector with the pSa origin and its repA gene had 4.5 copies per genome in Agrobacterium tumefaciens EHA105, by digital PCR." ;
     dcterms:references pubmed:39496930 ;
@@ -78411,6 +79788,17 @@ part:Protein_C_tag a sbol:Component ;
     cat:slug "Protein_C_tag" ;
     cat:sourceAccession "UniProt:P04070" .
 
+part:Pspac_feature_2 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6420789 ;
+    dcterms:title "lacO" ;
+    sbol:displayId "Pspac_feature_2" ;
+    sbol:hasLocation part:Pspac_feature_2_range ;
+    sbol:role so:0000057 .
+
+part:Pspac_sub_lacI a sbol:SubComponent ;
+    sbol:displayId "Pspac_sub_lacI" ;
+    sbol:instanceOf part:lacI .
+
 part:PsrpR_regulated_region a sbol:SequenceFeature ;
     sbol:displayId "PsrpR_regulated_region" ;
     sbol:role so:0000167 .
@@ -79831,6 +81219,12 @@ part:hPEST_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:ie1_promoter_AcMNPV_sequence a sbol:Sequence ;
+    sbol:displayId "ie1_promoter_AcMNPV_sequence" ;
+    sbol:elements "TCGATGTCTTTGTGATGCGCGCGACATTTTTGTAGGTTATTGATAAAATGAACGGATACGTTGCCCGACATTATCATTAAATCCTTGGCGTAGAATTTGTCGGGTCCATTGTCCGTGTGCGCTAGCATGCCCGTAACGGACCTCGTACTTTTGGCTTCAAAGGTTTTGCGCACAGACAAAATGTGCCACACTTGCAGCTCTGCATGTGTGCGCGTTACCACAAATCCCAACGGCGCAGTGTACTTGTTGTATGCAAATAAATCTCGATAAAGGCGCGGCGCGCGAATGCAGCTGATCACGTACGCTCCTCGTGTTCCGTTCAAGGACGGTGTTATCGACCTCAGATTAATGTTTATCGGCCGACTGTTTTCGTATCCGCTCACCAAACGCGTTTTTGCATTAACATTGTATGTCGGCGGATGTTCTATATCTAATTTGAATAAATAAACGATAACCGCGTTGGTTTTAGAGGGCATAATAAAAGAAATATTGTTATCGTGTTCGCCATTAGGGCAGTATAAATTGACGTTCATGTTGGATATTGTTTCAGTTGCAAGTTGACACTGGCGGCGACAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:mU6_sequence a sbol:Sequence ;
     sbol:displayId "mU6_sequence" ;
     sbol:elements "GATCCGACGCCGCCATCTCTAGGCCCGCGCCGGCCCCCTCGCACAGACTTGTGGGAGAAGCTCGGCTACTCCCCTGCCCCGGTTAATTTGCATATAATATTTCCTAGTAACTATAGAGGCTTAATGTGCGATAAAAGACAGATAATCTGTTCTTTTTAATACTAGCTACATTTTACATGATAGGCTTGGATTTCTATAAGAGATACAAATACTAAATTATTATTTTAAAAAACAGCACAAAAGGAAACTCACCCTAACTGTAAAGTAATTGTGTGTTTTGAGACTATAAATATCCCTTGGAGAAAAGCCTTGTT" ;
@@ -80238,6 +81632,12 @@ part:PphlF_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:Pspac_sequence a sbol:Sequence ;
+    sbol:displayId "Pspac_sequence" ;
+    sbol:elements "TACACAGCCCAGTCCAGACTATTCGGCACTGAAATTATGGGTGAAGTGGTCAAGACCTCACTAGGCACCTTAAAAATAGCGCACCCTGAAGAAGATTTATTTGAGGTAGCCCTTGCCTACCTAGCTTCCAAGAAAGATATCCTAACAGCACAAGAGCGGAAAGATGTTTTGTTCTACATCCAGAACAACCTCTGCTAAAATTCCTGAAAAATTTTGCAAAAAGTTGTTGACTTTATCTACAAGGTGTGGCATAATGTGTGGAATTGTGAGCGGATAACAATT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:PtetA_sequence a sbol:Sequence ;
     sbol:displayId "PtetA_sequence" ;
     sbol:elements "TTGACACTCTATCATTGATAGAGTTATTTT" ;
@@ -80331,6 +81731,18 @@ part:ecDHFR_DD_sequence a sbol:Sequence ;
 part:hU6_sequence a sbol:Sequence ;
     sbol:displayId "hU6_sequence" ;
     sbol:elements "GAGGGCCTATTTCCCATGATTCCTTCATATTTGCATATACGATACAAGGCTGTTAGAGAGATAATTAGAATTAATTTGACTGTAAACACAAAGATATTAGTACAAAATACGTGACGTAGAAAGTAATAATTTCTTGGGTAGTTTGCAGTTTTAAAATTATGTTTTAAAATGGACTATCATATGCTTACCGTAACTTGAAAGTATTTCGATTTCTTGGCTTTATATATCTTGTGGAAAGGACGAAACACC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:hr5_enhancer_vector_form_sequence a sbol:Sequence ;
+    sbol:displayId "hr5_enhancer_vector_form_sequence" ;
+    sbol:elements "CGCGTAAAACACAATCAAGTATGAGTCATAAGCTGATGTCATGTTTTGCACACGGCTCATAACCGAACTGGCTTTACGAGTAGAATTCTACTTGTAACGCACGATCAGTGGATGATGTCATTTGTTTTTCAAATCGAGATGATGTCATGTTTTGCACACGGCTCATAAACTCGCTTTACGAGTAGAATTCTACGTGTAACGCACGATCGATTGATGAGTCATTTGTTTTGCAATATGATATCATACAATATGACTCATTTGTTTTTCAAAACCGAACTTGATTTACGGGTAGAATTCTACTTGTAAAGCACAATCAAAAAGATGATGTCATTTGTTTTTCAAAACTGAACTCGCTTTACGAGTAGAATTCTACGTGTAAAACACAATCAAGAAATGATGTCATTTGTTATAAAAATAAAAGCTGATGTCATGTTTTGCACATGGCTCATAACTAAACTCGCTTTACGGGTAGAATTCTACGCG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:ie1_promoter_AcMNPV_vector_form_sequence a sbol:Sequence ;
+    sbol:displayId "ie1_promoter_AcMNPV_vector_form_sequence" ;
+    sbol:elements "TCGATGTCTTTGTGATGCGCGCGACATTTTTGTAGGTTATTGATAAAATGAACGGATACGTTGCCCGACATTATCATTAAATCCTTGGCGTAGAATTTGTCGGGTCCATTGTCCGTGTGCGCTAGTAGCATGCCCGTAACGGACCTCGTACTTTTGGCTTCAAAGGTTTTGCGCACAGACAAAATGTGCCACACTTGCAGCTCTGCATGTGTGCGCGTTACCACAAATCCCAACGGCGCAGTGTACTTGTTGTATGCAAATAAATCTCGATAAAGGCGCGGCGCGCGAATGCAGCTGATCACGTACGCTCCTCGTGTTCCGTTCAAGGACGGTGTTATCGACCTCAGATTAATGTTTATCGGCCGACTGTTTTCGTATCCGCTCACCAAACGCGTTTTTGCATTAACATTGTATGTCGGCGGATGTTCTATATCTAATTTGAATAAATAAACGATAACCGCGTTGGTTTTAGAGGGCATAATAAAAGAAATATTGTTATCGTGTTCGCCATTAGGGCAGTATAAATTGACGTTCATGTTGGATATTGTTTCAGTTGCAAGTTGACACTGGCGGCGACAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -80562,6 +81974,12 @@ part:SOX2_human_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:SV40_early_promoter_no_enhancer_sequence a sbol:Sequence ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_sequence" ;
+    sbol:elements "GCATCTCAATTAGTCAGCAACCATAGTCCCGCCCCTAACTCCGCCCATCCCGCCCCTAACTCCGCCCAGTTCCGCCCATTCTCCGCCCCATGGCTGACTAATTTTTTTTATTTATGCAGAGGCCGAGGCCGCCTCGGCCTCTGAGCTATTCCAGAAGTAGTGAGGAGGCTTTTTTGGAGGCCTAGGCTTTTGCAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Sce_VMA1_intein_sequence a sbol:Sequence ;
     sbol:displayId "Sce_VMA1_intein_sequence" ;
     sbol:elements "CFAKGTNVLMADGSIECIENIEVGNKVMGKDGRPREVIKLPRGRETMYSVVQKSQHRAHKSDSSREVPELLKFTCNATHELVVRTPRSVRRLSRTIKGVEYFEVITFEMGQKKAPDGRIVELVKEVSKSYPISEGPERANELVESYRKASNKAYFEWTIEARDLSLLGSHVRKATYQTYAPILYENDHFFDYMQKSKFHLTIEGPKVLAYLLGLWIGDGLSDRATFSVDSRDTSLMERVTEYAEKLNLCAEYKDRKEPQVAKTVNLYSKVVRGNGIRNNLNTENPLWDAIVGLGFLKDGVKNIPSFLSTDNIGTRETFLAGLIDSDGYVTDEHGIKATIKTIHTSVRDGLVSLARSLGLVVSVNAEPAKVDMNVTKHKISYAIYMSGGDVLLNVLSKCAGSKKFRPAPAAAFARECRGFYFELQELKEDDYYGITLSDDSDHQFLLGSQVVVHA" ;
@@ -80632,6 +82050,12 @@ part:mCerulean_sequence a sbol:Sequence ;
     sbol:displayId "mCerulean_sequence" ;
     sbol:elements "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTWGVQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNAISDNVYITADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:pSSU1_ori_sequence a sbol:Sequence ;
+    sbol:displayId "pSSU1_ori_sequence" ;
+    sbol:elements "CTAGAAAGCCCCTAGAAGACGAAATAAGGACTTTGAATGAAGTTCTTAAGGAAAAATACGAGGAGTTAGACAAAATCGAGCTACGAGCCTCTGAGAGCCTCTCAGAGCTATCTGGTGTCGAAGGGTATATAAATAACCTAGAAAAACATTCAAGCGCCTTAGAAAGCAAAATAGGGGGCTTAGAAAACGAATATTTAAGACTGGCTAAACAAAATGCCCGATTAAGCGACTTGAAAATCATGTCTGAAAAAGAATTGGCTGAAATTCAGCCGAAAAAAGGCATGTTTGGAAAAGAACATGTCGAATTGACTAAAGAGCAATTTGAGAAATTTAAGGGATTGATATACCGAAGCAAGAATTTAGTTCATGAAAAGGAATTAGAGAATGACCAACTAAGGCGGCAAATGCCTCTGAGAAGCTCAAAAAACGGTTTTGAGGCGAGTTTGCAACGGGCTAAGGATAAAACTAAAGGAGAAAGCATAGACCGCCTTAAAAGCGAAATTAGAGGGCTTAAAAATGAAAACTCGGTTTTGAGACAGCAAAATGACAAAATGCTAGGTAAGTTAAGAGAGTTTATGCCTGATAAAGCGTTAAATAATTTTATTTCTGAACTTAAATCAATAAAACCTATCGTGAAGATAGTTAAAAGAGTTATTGAAAAAGGCTTAGGGCTCTAAGCGATTTATGCCGAGAAAACTCTTGCTAGGAAGCTATGCGAAATAGACTAGTAGGGGTCGAGTCGACAGGCTGAAAGCTTGCCGACCGAACACGACAGTCAGATTTCAGCATAGGTTTCTTCCTAGCAAGAGGAAATTGGAATAAAGAAAGCGTATCAAAGTAAAACTAAAAGGACTAAGTCCTGTGTAATACAGGCCTTAGTCCTTTACTTAAAATAGAATGTCCAACTTTTTGGGGTCAGTATATATTTTAGTCTTTTTTATTCTATAGTTGGGATAGAGATTTGTACTCCTCCTGCGCCATATGCAATTCCGCTTATACCTGCATTTCTTGCTTTTTTAGGTAAACCGAATGAACCACTAACTGATTGACCTCCTTTGCCAGATTTGCTGACAGGATATATTCTAGTAGTGTTATCTGAGAAAGTAACTGTTATCAATCCAGAATATGTATAACTTTTTGATGTATTAGGTTTAACTGACCACCAAACTTCTCGACCACCACCATATAATTCGATTTTTGTATATCCGCCATTTCCGTAACTTGTTTTGTAAGGAACTATTTCACCGGTATAAGAATAATCAGTTGTAGTTGAAATATTTGTATTTGAGGTAGTGACTGTATTATCTGCAAAAACAGTAGAAATGGATATAAATCCTAACATAGAAAAAAGAGTGACAAATACAATTATTGATTTTTTGAAACTTTTCATGAAAGTTTACCTCCGTTTTTTTGTTATAATTATAGCAAAAAAATAATTAAAAAGAAAGCGTTATCATAGAAATGAAAAAGAATTTTATTGCAATTATAAAAAACATATTAAAAAACAAAAATATCCCTAAATATTGTTTTGAAATTATTGAAAAAGATGGAAGTACTTGTTTTCTTTCGACAAATTACTTTGATGTAATTAATTTTGAAATATTAAATATTTTTGGATATATAGGTGTTAAGTTTGAAATTATTACCGCTTATGAAAATGGGAAATTAGTTGAAACGCAAATTATTGTGGATGACATAGAGTTGATAAAAGTTGAAAAATTTTTTGATTAAAGAGAAGAAGAGGGGGCGTACTACGACCCCCCTTTTAAGTGCCGAGTGCCAAATTGCTAAAAAAAGTGCCGTAAAGCTAGATACATCAAGGGTTTAGCTCATGCTACACTTCGGCGACATTTTGGCGACATTTTCGGCGACAAAAAGAAAAAAATACGATAAATGTTGCAATGTATGCACAGTTATGCTACTATGGTTTTATAAATTTTTGAGAGGTGGAACATGAAAAAAAGATTGACGATAACACTCAGTGAATCGGTGCTTGAAAATCTTGAAAAAATGGCAAAAGAGATGGGGTTGTCAAAATCTGCACTGATTTCAGTTGCCTTGGAAAACTACAAGAAAGGTCAAGTAAAATAAAAAAAAGCCGAGCTGGCAGGCGGGCTTTTAAAAGTATTATAACTTGGGTTAATTATAACTTATGGCTAAAGAAAAAGCAAGATACTTCACTTTTTTACTCTATCCTGAGTCAATCCCTAGTGATTGGGAATTGAAATTAGAATTGCTGGGCGTACCTATTGCAGTCAGCCCTTTGCATGATAGAGACAAGAGTGATGTTGAGGGACAACAATATAAAAAACCGCACTATCATGTGATTTATGTTTCAAAAAATCCAGTCACGGCAGATAGTGTGAGAATGAAAATTAAGAGGTCACTTGGAGATAATAGCGTTGCTCTAGTTCAGATAATTAGAACTAGCATTGAGAACACGTATTTATATCTTACGCATGAATCAAAGGACGCTATCGAAAAGAAAAAGCACGTCTATGATAAGGCTGACATAACTTTGCTTAGTAACTTTGATATAGACCGTTATATAACGCTTGACGTCGAAGAGAAAGACGATATGCTCAATGAGGTTTGTGACCTTATTGATGAGTATGATATTGCAAATATGCGTGAATTGAGACGTTTTATTAAACTTCATGGGGCTGAACATGGTTTACCTAGTATCAAAATTATAAATTCAGTTTTACGTTCGCATACTGGGTTAATACGTCTGTATTTTGATGCTGTCTATCAAGAACGTAAGTATGGCAGTAATATCCCTAATGTTAATCAAGAGACAGGCGAGATTTTAAGTGAGGATAGCGATGACTGATAGAAATGAGCTGATTAACGATATTGCAGAGTTGAAAGCAAAAAGAGACAGACTACTGGCTCAAATGAAAGAGGCGGAACAATGGGAAAGCGTAGCGTGGGATAGTTACTATGCAGTCGCAGACCATGTGAAAGCTCTTGAGAAAAAGCAGGAGATAGGTCGAAACTATTGGGAAAGTTCTCAAAGAGCTATTAGTCATCAATTTGACTTTGTGGCTGACCAAGCTAACAAAGTCAAAAAGGTGTTGGCTAAAAAGAGATATGATTTGCTAGATGAGGAAATCGACAAGCTGATGAACGAAGTTCGAGAGCTGGCAGATGTCCTTGGGATTGAGATTGACGAGCTC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:pUC_ori_589_sequence a sbol:Sequence ;
@@ -80775,6 +82199,18 @@ part:PCymRC_sequence a sbol:Sequence ;
 part:RSF1010_MobA_sequence a sbol:Sequence ;
     sbol:displayId "RSF1010_MobA_sequence" ;
     sbol:elements "MAIYHLTAKTGSRSGGQSARAKADYIQREGKYARDMDEVLHAESGHMPEFVERPADYWDAADLYERANGRLFKEVEFALPVELTLDQQKALASEFAQHLTGAERLPYTLAIHAGGGENPHCHLMISERINDGIERPAAQWFKRYNGKTPEKGGAQKTEALKPKAWLEQTREAWADHANRALERAGHDARIDHRTLEAQGIERLPGVHLGPNVVEMEGRGIRTDRADVALNIDTANAQIIDLQEYREAIDHERNRQSEEIQRHQRVSGADRTAGPEHGDTGRRSPAGHEPDPAGQRGAGGGVAESPAPDRGGMGGAGQRVAGGSRRGEQRRAERPERVAGVALEAMANRDAGFHDAYGGAADRIVALARPDATDNRGRLDLAALGGPMKNDRTLQAIGRQLKAMGCERFDIGVRDATTGQMMNREWSAAEVLQNTPWLKRMNAQGNDVYIRPAEQERHGLVLVDDLSEFDLDDMKAEGREPALVVETSPKNYQAWVKVADAAGGELRGQIARTLASEYDADPASADSRHYGRLAGFTNRKDKHTTRAGYQPWVLLRESKGKTATAGPALVQQAGQQIEQAQRQQEKARRLASLELPERQLSRHRRTALDEYRSEMAGLVKRFGDDLSKCDFIAAQKLASRGRSAEEIGKAMAEASPALAERKPGHEADYIERTVSKVMGLPSVQLARAELARAPAPRQRGMDRGGPDFSM" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SV40_early_promoter_no_enhancer_pGL3_sequence a sbol:Sequence ;
+    sbol:displayId "SV40_early_promoter_no_enhancer_pGL3_sequence" ;
+    sbol:elements "GCATCTCAATTAGTCAGCAACCATAGTCCCGCCCCTAACTCCGCCCATCCCGCCCCTAACTCCGCCCAGTTCCGCCCATTCTCCGCCCCATCGCTGACTAATTTTTTTTATTTATGCAGAGGCCGAGGCCGCCTCGGCCTCTGAGCTATTCCAGAAGTAGTGAGGAGGCTTTTTTGGAGGCCTAGGCTTTTGCAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SpyCatcher003_sequence a sbol:Sequence ;
+    sbol:displayId "SpyCatcher003_sequence" ;
+    sbol:elements "VTTLSGLSGEQGPSGDMTTEEDSATHIKFSKRDEDGRELAGATMELRDSSGKTISTWISDGHVKDFYLYPGKYTFVETAAPDGYEVATPIEFTVNEDGQVTVDGEATEGDAHT" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -81220,32 +82656,11 @@ part:bla_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:lacI a sbol:Component ;
-    rdfs:label "lacI" ;
-    dcterms:description "The lac repressor, which keeps promoters with a lac operator switched off until you add IPTG. Expression plasmids for E. coli often carry it, and it also works in mammalian cells when expressed there." ;
-    dcterms:references pubmed:16591435,
-        pubmed:3034429,
-        pubmed:355891 ;
-    dcterms:title "lacI" ;
-    sbol:displayId "lacI" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:lacI_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03023> ;
-    skos:altLabel "lac repressor",
-        "lacI" ;
-    cat:category "cds" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:host "bacteria",
-        "e_coli" ;
-    cat:regulates part:Plac,
-        part:Ptac,
-        part:T7lac,
-        part:lacOsym ;
-    cat:slug "lacI" ;
-    cat:sourceAccession "UniProt:P03023" .
+part:hyPBase_sequence a sbol:Sequence ;
+    sbol:displayId "hyPBase_sequence" ;
+    sbol:elements "MGSSLDDEHILSALLQSDDELVGEDSDSEVSDHVSEDDVQSDTEEAFIDEVHEVQPTSSGSEILDEQNVIEQPGSSLASNRILTLPQRTIRGKNKHCWSTSKPTRRSRVSALNIVRSQRGPTRMCRNIYDPLLCFKLFFTDEIISEIVKWTNAEISLKRRESMTSATFRDTNEDEIYAFFGILVMTAVRKDNHMSTDDLFDRSLSMVYVSVMSRDRFDFLIRCLRMDDKSIRPTLRENDVFTPVRKIWDLFIHQCIQNYTPGAHLTIDEQLLGFRGRCPFRVYIPNKPSKYGIKILMMCDSGTKYMINGMPYLGRGTQTNGVPLGEYYVKELSKPVHGSCRNITCDNWFTSIPLAKNLLQEPYKLTIVGTVRSNKREIPEVLKNSRSRPVGTSMFCFDGPLTLVSYKPKPAKMVYLLSSCDEDASINESTGKPQMVMYYNQTKGGVDTLDQMCSVMTCSRKTNRWPMALLYGMINIACINSFIIYSHNVSSKGEKVQSRKKFMRNLYMGLTSSFMRKRLEAPTLKRYLRDNISNILPKEVPGTSDDSTEEPVMKKRTYCTYCPSKIRRKASASCKKCKKVICREHNIDMCQSCF" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:pUC_ori_sequence a sbol:Sequence ;
     sbol:displayId "pUC_ori_sequence" ;
@@ -81304,6 +82719,12 @@ part:L5_integrase_sequence a sbol:Sequence ;
 part:MoMLV_gag_sequence a sbol:Sequence ;
     sbol:displayId "MoMLV_gag_sequence" ;
     sbol:elements "MGQTVTTPLSLTLGHWKDVERIAHNQSVDVKKRRWVTFCSAEWPTFNVGWPRDGTFNRDLITQVKIKVFSPGPHGHPDQVPYIVTWEALAFDPPPWVKPFVHPKPPPPLPPSAPSLPLEPPRSTPPRSSLYPALTPSLGAKPKPQVLSDSGGPLIDLLTEDPPPYRDPRPPPSDRDGNGGEATPAGEAPDPSPMASRLRGRREPPVADSTTSQAFPLRAGGNGQLQYWPFSSSDLYNWKNNNPSFSEDPGKLTALIESVLITHQPTWDDCQQLLGTLLTGEEKQRVLLEARKAVRGDDGRPTQLPNEVDAAFPLERPDWDYTTQAGRNHLVHYRQLLLAGLQNAGRSPTNLAKVKGITQGPNESPSAFLERLKEAYRRYTPYDPEDPGQETNVSMSFIWQSAPDIGRKLERLEDLKNKTLGDLVREAEKIFNKRETPEEREERIRRETEEKEERRRTEDEQKEKERDRRRHREMSKLLATVVSGQKQDRQGGERRRSQLDRDQCAYCKEKGHWAKDCPKKPRGPRGPRPQTSLLTLDD" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:SpyCatcher002_sequence a sbol:Sequence ;
+    sbol:displayId "SpyCatcher002_sequence" ;
+    sbol:elements "VTTLSGLSGEQGPSGDMTTEEDSATHIKFSKRDEDGRELAGATMELRDSSGKTISTWISDGHVKDFYLYPGKYTFVETAAPDGYEVATAITFTVNEQGQVTVNGEATKGDAHT" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -81378,6 +82799,34 @@ part:blaTEM-116_sequence a sbol:Sequence ;
     sbol:elements "MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRIDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:lacI a sbol:Component ;
+    rdfs:label "lacI" ;
+    dcterms:description "The lac repressor, which keeps promoters with a lac operator switched off until you add IPTG. Expression plasmids for E. coli often carry it, and it also works in mammalian cells when expressed there." ;
+    dcterms:references pubmed:16591435,
+        pubmed:3034429,
+        pubmed:355891 ;
+    dcterms:title "lacI" ;
+    sbol:displayId "lacI" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:lacI_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P03023> ;
+    skos:altLabel "lac repressor",
+        "lacI" ;
+    cat:category "cds" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:regulates part:Plac,
+        part:Pspac,
+        part:Ptac,
+        part:T7lac,
+        part:lacOsym ;
+    cat:slug "lacI" ;
+    cat:sourceAccession "UniProt:P03023" .
 
 part:mCherry_sequence a sbol:Sequence ;
     sbol:displayId "mCherry_sequence" ;

@@ -13,7 +13,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, is_piece_of_part, own_label, rename,
+    PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, followed, bounds, is_piece_of_part, own_label, rename,
     slug_of, top_parts)
 from findings import missing_ends
 
@@ -311,7 +311,10 @@ def recount(rec, cards: dict, seqs: dict) -> None:
                 true.pop(0)
             # the last residue before another protein or a linker belongs to the joint
             if true and int(true[-1][1:-1]) == len(q) and _goes_on(rec, f, n):
-                true.pop()
+                last = len(q)
+                while true and int(true[-1][1:-1]) == last and last > (len(q) - 6 if followed(rec, f, cards) else len(q) - 1):
+                    true.pop()
+                    last -= 1
             said = change_tokens(re.sub(r"_\d+$", "", raw))
             count = re.search(r"\[(\d+) (?:changes|mutations)\]", raw)
             if (int(count[1]) if count else sorted(said[2])) == (len(true) if count else sorted(true)) or any("start" in t for t in said[2]):
@@ -368,6 +371,13 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
             if off <= 3 and (best is None or (abs(shift), abs(at - 6)) < best[0]):
                 best = (abs(shift), abs(at - 6)), at, read, shift
         if best is None or not best[3]:
+            continue
+        # joined to a protein in front: its first residues are that joint
+        if any(g is not f and g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("coding") and _size(g) >= 60
+               and 0 <= (gap := ((s - 1 - bounds(g, n)[1]) if plus else (bounds(g, n)[0] - 1 - e)) % n) <= 60 and gap % 3 == 0 for g in top_parts(rec)):
+            continue
+        ahead = ring[n + s - 1 - 240:n + s - 1] if plus else ring[n + e:n + e + 240].reverse_complement()
+        if "*" not in str(ahead.translate()):
             continue
         _, at, read, shift = best
         here, there = read[:6 + max(shift, 0)], q[:6 + max(-shift, 0)]

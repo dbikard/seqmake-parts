@@ -2061,3 +2061,134 @@ def test_a_motif_whose_residues_are_changed_is_not_drawn(page):
     labels = lambda *c: [f["label"] for f in _annotate(page, _part("pUC_ori") + _filler(400, 2481) + _coded(_changed("blaTEM-116", *c)) + _filler(400, 2482))["molecule"]["features"]]
     site = [x for x in labels() if x.startswith("Active site") and "(E164)" in x]
     assert site and not set(site) & set(labels("E164A"))
+
+
+@engine
+def test_a_guide_is_counted_once_and_read_behind_a_trna(page):
+    guide, scaffold = "GCTTACCGATCTAGGCATCA", _part("sgRNA_scaffold")
+    one = _annotate(page, _filler(400, 2501) + _part("mU6") + "TG" + guide + scaffold + "TTTTTT" + _filler(400, 2502))
+    assert sum(f["label"].startswith("guide") for f in one["molecule"]["features"]) == 1
+    r = _annotate(page, _filler(400, 2503) + _part("tRNA-Gly_rice") + guide + scaffold + "TTTTTT" + _filler(400, 2504))
+    assert any(f["label"] == "guide: " + guide for f in r["molecule"]["features"])
+
+
+@engine
+def test_two_empty_guide_sites_are_two(page):
+    site = "GGTCTTCGAGAAGACCT"
+    one = _part("hU6") + "CACC" + site + _part("sgRNA_scaffold") + "TTTTTT"
+    r = _annotate(page, _filler(400, 2511) + one + _filler(300, 2512) + one + _filler(400, 2513))
+    told = [f["text"] for f in r["insights"]["findings"] if f["title"].startswith("No guide")]
+    assert len(told) == 2 and all("also opens the empty site at" in t for t in told)
+
+
+def test_changes_packed_at_the_end_of_a_match_are_no_changes():
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    from findings import _changes_of_piece
+    q = "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVK"
+    here = q[:40] + "WWWWWW"
+    codon = {"M": "ATG", "K": "AAA", "T": "ACC", "A": "GCG", "Y": "TAT", "I": "ATT", "Q": "CAG", "R": "CGT", "S": "AGC", "F": "TTT", "V": "GTG", "H": "CAT",
+             "L": "CTG", "E": "GAA", "G": "GGC", "P": "CCG", "D": "GAT", "N": "AAC", "W": "TGG"}
+    seq = "".join(codon[x] for x in here)
+    f = SeqFeature(SimpleLocation(0, len(seq), 1), type="misc_feature")
+    assert _changes_of_piece(f, 1, len(seq), ("", q), SeqRecord(Seq(seq))) == ""
+
+
+def test_the_share_of_equal_residues_counts_past_a_gap():
+    from record import same_share
+    a = "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPILSRVGDGTQDNLSGAEKAVQVKVK"
+    assert abs(same_share(a, a[:30] + a[33:]) - 57 / 60) < 1e-9
+
+
+@engine
+def test_the_tag_at_the_other_end_of_a_protein_is_not_forgotten(page):
+    gene = "ATG" + "CATCATCACCATCACCAC" + _coded(_changed("mNeonGreen"))[3:] + "TAA"
+    r = _annotate(page, _filler(400, 2521) + _part("PT7") + "AGAAGGAGATATACC" + gene + "GGATCCGAATTCGAGCTCC" + "CACCACCACCACCACCAC" + "TGA" + _filler(400, 2522))
+    assert not any(f["kind"] == "unfused" for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_replicon_the_file_calls_temperature_sensitive(page):
+    ori = _part("pAL5000_oriM")
+    here = list(ori)
+    for i in range(700, 1900, 60):
+        here[i] = {"A": "C", "C": "A", "G": "T", "T": "G"}[here[i]]
+    before, seq = _filler(400, 2531), "".join(here)
+    import io
+    from Bio import SeqIO
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    rec = SeqRecord(Seq(before + seq + _filler(400, 2532)), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [SeqFeature(SimpleLocation(len(before), len(before) + len(seq), 1), type="gene", qualifiers={"gene": ["PAL5000ts"]})]
+    out = io.StringIO()
+    SeqIO.write(rec, out, "genbank")
+    r = _annotate(page, out.getvalue())
+    assert any(f["title"].startswith("Your file calls this replicon temperature") for f in r["insights"]["findings"])
+    assert not r["insights"]["profile"]["copies"]
+
+
+@engine
+def test_a_stop_codon_inside_a_gene_is_placed(page):
+    gene = _coded(_changed("lacI"))
+    r = _annotate(page, _part("pUC_ori") + _filler(400, 2541) + gene[:3 * 200] + "TAA" + gene[3 * 201:] + "TAA" + _filler(400, 2542))
+    told = [f["text"] for f in r["insights"]["findings"] if "lacI" in f["title"] and "interrupted" in f["title"]]
+    assert not told or any("after 200 of" in t or "Worth checking" in t for t in told), told
+
+
+@engine
+def test_a_few_bases_gone_at_the_other_end_are_told_too(page):
+    whole = _part("maize_Ubi-1_promoter")       # one filler base in front happens to fit
+    r = _annotate(page, _filler(400, 2551) + whole[5:-21] + _filler(400, 2552))
+    assert any("without its first 4 bases and its last 21 bases" in f["title"] for f in r["insights"]["findings"])
+
+
+def _file(whole, *features):
+    """A GenBank file with a sequence and the features of its owner: (type, start, end, strand, qualifiers)."""
+    import io
+    from Bio import SeqIO
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    rec = SeqRecord(Seq(whole), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+    rec.features = [SeqFeature(SimpleLocation(a, b, st), type=kind, qualifiers=q) for kind, a, b, st, q in features]
+    out = io.StringIO()
+    SeqIO.write(rec, out, "genbank")
+    return out.getvalue()
+
+
+@engine
+def test_a_variant_that_the_file_names_and_the_copy_is_not(page):
+    title = lambda r: [f["title"] for f in r["insights"]["findings"] if "normal form" in f["title"]]
+    for slug, name in (("cI", "cI857"), ("cas9", "Cas9 nickase")):
+        gene, before = _coded(_changed(slug)) + "TAA", _filler(400, 2561)
+        r = _annotate(page, _file(before + gene + _filler(400, 2562), ("CDS", 400, 400 + len(gene), 1, {"gene": [name]})))
+        assert title(r), slug
+    gene = _coded(_changed("cI857")) + "TAA"
+    assert not title(_annotate(page, _file(before + gene + _filler(400, 2563), ("CDS", 400, 400 + len(gene), 1, {"gene": ["cI857"]}))))
+
+
+@engine
+def test_the_worm_gfp_without_its_introns_is_a_gfp(page):
+    whole = _part("GFP_Fire_introns")
+    exons = whole[222:376] + whole[427:591]
+    r = _annotate(page, _filler(400, 2571) + exons + _filler(400, 2572))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert any(x.startswith("GFP (") for x in labels) and not any("introns" in x for x in labels), labels
+
+
+def test_a_feature_named_by_its_gene_says_what_it_is():
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from record import own_label
+    f = SeqFeature(SimpleLocation(0, 9, 1), type="regulatory", qualifiers={"gene": ["EF1a"], "regulatory_class": ["terminator"]})
+    assert own_label(f) == "EF1a terminator"
+
+
+@engine
+def test_part_of_the_enhancer_in_front_makes_it_the_longer_promoter(page):
+    whole = _part("PSV40")
+    labels = lambda s: [f["label"] for f in _annotate(page, _filler(400, 2581) + s + _filler(400, 2582))["molecule"]["features"]]
+    changed = whole[61:136] + "G" + whole[137:]
+    assert any(x.startswith("PSV40 (61-330)") for x in labels(changed))       # one filler base fits
+    assert "SV40 early promoter without enhancer" in labels(_part("SV40_early_promoter_no_enhancer"))

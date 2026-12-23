@@ -150,7 +150,12 @@ def own_label(f) -> str:
         keys = ("label", "standard_name", "note", "gene", "product")
     for k in keys:
         if f.qualifiers.get(k):
-            return " ".join(str(f.qualifiers[k][0]).split())[:80]
+            told = " ".join(str(f.qualifiers[k][0]).split())[:80]
+            kind = str((f.qualifiers.get("regulatory_class") or ["other"])[0]).replace("_", " ")
+            # "EF1a" is the promoter of one and the terminator of another
+            return f"{told} {kind}" if k in ("gene", "product") and f.type == "regulatory" and kind != "other" and kind not in told.lower() else told
+    if f.qualifiers.get("bound_moiety"):
+        return " ".join(str(f.qualifiers["bound_moiety"][0]).split())[:80]
     if f.type == "regulatory" and (kind := str((f.qualifiers.get("regulatory_class") or ["other"])[0])) != "other":
         return kind.replace("_", " ")
     return f.type
@@ -172,6 +177,25 @@ def _covered_by(prot: str, read: str, k: int = 7) -> dict[int, int]:
             for d in range(k):
                 out.setdefault(i + d, j + d)
     return out
+
+
+def followed(rec, f, cards: dict) -> bool:
+    """Another protein or tag of the catalog, in the same frame, within twenty residues behind this one."""
+    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
+    plus = f.location.strand == 1
+    return any(g is not f and g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("coding")
+               and 0 <= (gap := ((bounds(g, n)[0] - 1 - e) if plus else (s - 1 - bounds(g, n)[1])) % n) <= 60 and gap % 3 == 0 for g in top_parts(rec))
+
+
+def same_share(a: str, b: str) -> float:
+    """The share of residues two proteins have in common, aligned end to end, of the longer one."""
+    from Bio.Align import PairwiseAligner, substitution_matrices
+    al = PairwiseAligner(mode="global", open_gap_score=-11, extend_gap_score=-1)
+    al.substitution_matrix = substitution_matrices.load("BLOSUM62")
+    clean = lambda s: re.sub("[^ACDEFGHIKLMNPQRSTVWY]", "X", s)
+    a, b = clean(a), clean(b)
+    best = al.align(a, b)[0]
+    return sum(x == y for (s, e), (t, _) in zip(*best.aligned) for x, y in zip(a[s:e], b[t:t + e - s])) / max(len(a), len(b))
 
 
 def _translate(rec, dna: str) -> str:

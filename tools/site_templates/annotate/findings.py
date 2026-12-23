@@ -8,7 +8,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 from record import (
     K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
-    _translate, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
+    _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, split_gene
@@ -34,6 +34,16 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     read = str(f.extract(rec.seq))[skip:]
     got = str(type(rec.seq)(read[:len(read) // 3 * 3]).translate())
     diff = [f"{x}{first + i + 1}{y}" for i, (x, y) in enumerate(zip(prot[first:], got)) if x != y and not (first + i == 0)]
+    # changes packed at an end: the match was carried past a gap, they are no changes of these residues
+    near = lambda run: len(run) >= 4 and abs(int(run[-1][1:-1]) - int(run[0][1:-1])) <= 2 * len(run)
+    last = first + len(got)
+    for k in range(len(diff), 3, -1):
+        if near(diff[-k:]) and last - int(diff[-1][1:-1]) <= 3:
+            diff = diff[:-k]
+            break
+        if near(diff[:k]) and int(diff[0][1:-1]) - first <= 3:
+            diff = diff[k:]
+            break
     return "" if not diff or len(diff) > max(3, len(got) // 10) else _join(diff) if len(diff) <= 6 else f"{len(diff)} changed residues"
 
 
@@ -140,7 +150,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     if a > 9:
                         continue        # told with the first part
                     x, y = bounds(mate, n)
-                    title = f"A fluorescent protein with an insert: {name}"
+                    title = "A fluorescent protein with an insert" + (f": {name}" if slug_of(mate) == slug and not changed and not _changes_of_piece(
+                        mate, *piece_range(str(mate.qualifiers["label"][0])), seqs.get(slug), rec) else "")
                     text = (f"Its {'last' if a <= 9 else 'first'} part is at {x:,}\u2013{y:,}, in the same reading frame: "
                             "one protein, with other residues put into it.")
                     cite = {}
@@ -186,6 +197,63 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     return out
 
 
+def another_code(rec, f) -> bool:
+    """A gene of the file that is open only when TGA is read as a residue, as Mycoplasma does."""
+    if f.type != "CDS" or f.location is None or _size(f) < 300 or _size(f) % 3:
+        return False
+    dna = str(f.extract(rec.seq)).upper()
+    inside = [dna[i:i + 3] for i in range(0, len(dna) - 3, 3)]
+    return inside.count("TGA") >= 2 and not {"TAA", "TAG"} & set(inside)
+
+
+# what a file's name promises of a gene, and the residues that make it so
+_PROMISED = ((r"\bcI ?857\b", r"cI$|cI_ind1$", "The changed residue that makes the repressor sensitive to heat (A67T) is not in this copy, so warming the cells is not expected to switch it off."),
+             (r"nickase|\bnCas9|\bcas9n\b|\bD10A\b|\bH840A\b", r"cas9$", "Both active sites are those of the normal enzyme here (D10 and H840), so it is expected to cut both strands."),
+             (r"\bdCas9|\bdead Cas9", r"cas9$", "Both active sites are those of the normal enzyme here (D10 and H840), so it is expected to cut."))
+
+
+def broken_promises(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
+    """The file names a variant, and the copy is the normal form."""
+    out, n = [], len(rec.seq)
+    for f in own:
+        if f.location is None or f.type not in ("CDS", "gene", "misc_feature"):
+            continue
+        for said, slugs, text in _PROMISED:
+            if not re.search(said, own_label(f), re.I):
+                continue
+            for g in top_parts(rec):
+                q = (seqs.get(slug_of(g)) or ("", ""))[1].rstrip("*")
+                if not re.match(slugs, slug_of(g)) or not q or is_piece_of_part(g, cards) or _overlap(f, g) < 0.8 * _size(g):
+                    continue
+                got = str(g.extract(rec.seq)[:_size(g) // 3 * 3].translate()).rstrip("*")
+                spots = (67,) if "A67T" in text else (10, 840)
+                if len(got) != len(q) or any(got[i - 1] != q[i - 1] for i in spots):
+                    continue
+                s, e = bounds(g, n)
+                if not any(x["slug"] == slug_of(g) for x in out):
+                    out.append({"kind": "design", "tone": "check", "minor": False, "slug": slug_of(g), "start": s, "end": e, "score": 85,
+                                "title": f"Your file calls this {own_label(f)}, but it is the normal form", "text": text})
+    return out
+
+
+def said_ts(rec, own: list, cards: dict, told: list) -> list[dict]:
+    """The file calls the replicon temperature-sensitive, and the catalog's part says nothing of it."""
+    n = len(rec.seq)
+    if any("emperature" in x["title"] for x in told):
+        return []
+    for f in own:
+        if f.location is None or not re.search(r"(?<=[0-9a-z])ts\b|\bts\b|temperature.sensitive", own_label(f)) or not re.search(r"\b(?:rep|ori|p[A-Z0-9])", own_label(f), re.I):
+            continue
+        for g in top_parts(rec):
+            if g.type == "rep_origin" and replicates(g, cards) and _overlap(f, g) >= 0.5 * _size(g) and any(x["kind"] == "difference" and x["slug"] == slug_of(g) for x in told):
+                s, e = bounds(g, n)
+                return [{"kind": "design", "tone": "check", "minor": False, "slug": slug_of(g), "start": s, "end": e, "score": 75,
+                         "title": "Your file calls this replicon temperature-sensitive",
+                         "text": f"It names it \u201c{own_label(f)}\u201d, and the copy here differs from {_names(cards[slug_of(g)], slug_of(g))}. "
+                                 "Such a plasmid is lost when the cells grow at the higher temperature, so check at which one yours is kept."}]
+    return []
+
+
 def other_replicon(rec, own: list, cards: dict) -> list[dict]:
     """An origin or replication protein that the visitor's file names and no catalog part covers, next to a
     known origin: the plasmid may replicate somewhere this page cannot name."""
@@ -202,15 +270,16 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
         if f.location is None or _covered(f, mask) > 0.3 or f.type == "rep_origin" and _size(f) > max(6000, 0.5 * n):
             continue
         name = f"{own_label(f)} {' '.join(map(str, f.qualifiers.get('product', [])))}"
-        if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
-                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[ABCE]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication", name) \
+        if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|\bsso\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
+                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[A-Z]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication", name) \
                 and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]:
             mine.append(f)
     if not mine:
         said = rec.annotations.get("said", "")
         hosts = profile(rec, cards)["replicates_in"]
         # AAV and lentiviral transfer plasmids are called shuttles too: they have no second origin
-        if hosts == ["E. coli"] and re.search(r"\bshuttle (?:vector|plasmid)", said, re.I) and not any(re.search(r"ITR|LTR|lox|FRT", slug_of(f)) for f in parts):
+        if hosts == ["E. coli"] and re.search(r"\bshuttle (?:vector|plasmid)", said, re.I) and not re.search(r"baculo|bacmid", said, re.I) \
+                and not any(re.search(r"ITR|LTR|lox|FRT|att[PB]|integrase|homology|baculo|AcMNPV|lef2|ORF1629|ORF603|polyhedrin", slug_of(f), re.I) for f in parts):
             f = known[0]
             s, e = bounds(f, n)
             return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 61,
@@ -218,6 +287,9 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
                      "text": "This page recognises only its origin for E. coli. If the plasmid also replicates in another host, the catalog has no part for that origin yet."}]
         return []
     f = min(mine, key=lambda f: (f.type != "rep_origin", bounds(f, n)[0]))
+    # the origin of a replication protein that is known here
+    if any(cards.get(slug_of(g), {}).get("coding") and replicates(g, cards) and min((bounds(g, n)[0] - bounds(f, n)[1]) % n, (bounds(f, n)[0] - bounds(g, n)[1]) % n) <= 300 for g in parts):
+        return []
     s, e = bounds(f, n)
     label = own_label(f)
     # only a piece of an origin beside it: the one the file names is the first that works
@@ -306,7 +378,7 @@ def _all_changes(f, rec, part, most: int = 12) -> list[str]:
 
 def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
     """Which ends of a part are not in this copy, eight bases or more, though the rest may have changes."""
-    out = []
+    out, few = [], []
     if len(q) - len(here) < 8 or len(here) < 40:
         return out
     room = min(len(q) - 24, len(q) * 2 // 5)
@@ -314,6 +386,11 @@ def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
         off, at = min((sum(x != y for x, y in zip(a, b[k:k + 24])), k) for k in range(room + 1))
         if off <= 3 and at >= 8:
             out.append((which, at))
+        elif off == 0 and at:
+            few = [(which, at)]
+    # a few bases gone at the other end are told as well, where the numbers add up
+    if len(out) == 1 and few and few[0][0] != out[0][0] and out[0][1] + few[0][1] == len(q) - len(here):
+        out = sorted(out + few)
     return out if sum(k for _, k in out) <= len(q) - len(here) + 40 else []      # what the copy has more of elsewhere
 
 
@@ -356,11 +433,20 @@ def _goes_on(f, rec) -> bool:
 def _same_end(f, rec, prot: str) -> bool:
     """Whether a gene's last twenty residues are those of the catalog's protein."""
     got = str(f.extract(rec.seq)[-3 * (_size(f) // 3):].translate()).rstrip("*")
-    return not prot or got[-20:] == prot.rstrip("*")[-20:]
+    return not prot or not _goes_on(f, rec) and got[-20:] == prot.rstrip("*")[-20:]
 
 
 def _ends_text(gone) -> str:
     return " and ".join(f"its {w} {k} bases" for w, k in gone)
+
+
+def _joined(changes: list, size: int, f, rec, cards: dict) -> list:
+    """The changes without those of the very last residues, where the frame goes on: that is the joint."""
+    last, kept = size, list(changes or [])
+    while followed(rec, f, cards) and _goes_on(f, rec) and kept and int(kept[-1][1:-1]) == last and last > size - 6:
+        kept.pop()
+        last -= 1
+    return kept if len(kept) >= 3 else changes
 
 
 def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
@@ -385,7 +471,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             start = f"The copy here begins {'-'.join(start[0])}, where the catalog's part has {'-'.join(start[1])}."
         tail = rec.annotations.get("tails", {}).get((slug, s, e))
         if tail and not (tokens and re.match(r"\d+ (?:changes|mutations)", tokens[0])):
-            start = " ".join(x for x in (start, f"The last {tail} residues of the catalog's part are not here.") if x)
+            start = " ".join(x for x in (start, f"The last {tail} residues of the catalog's part are not here." + (" The reading frame goes on with others." if _goes_on(f, rec) else "")) if x)
             if not tokens:
                 seen[(slug, s, "tail")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
                                            "title": f"{_names(c, slug)} without its last {tail} residues", "text": start}
@@ -430,7 +516,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if residues and not dna and not count_label(tokens) and size >= 60 and all(int(re.sub(r"\D", "", t) or 0) >= size - 5 for t in residues) \
                 and _size(f) == 3 * size and _goes_on(f, rec):
             seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 30,
-                         "title": f"{name} ends in another way", "text": f"Its last residues differ ({_join(residues)}), and the reading frame goes on behind them."}
+                         "title": f"{name} ends in another way", "text": f"Its last residues differ, from {residues[0]} on, and the reading frame goes on behind them."}
             continue
         what = "residue" if residues else "base"
         if "(split by an intron)" in raw or "(with introns)" in raw:
@@ -446,7 +532,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         elif count and not residues and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
                                         else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")
-        if count and c.get("coding") and (told := _all_changes(f, rec, (seqs or {}).get(slug))):
+        if count and c.get("coding") and (told := _joined(_all_changes(f, rec, (seqs or {}).get(slug)), len(both[1].rstrip("*")), f, rec, cards)):
             text, k = f"Your copy carries {_join(paper_numbers(told, c) or told)}.", len(told)
             # all of them side by side at one end: a gene that ends, or starts, in other sequence
             at, size = [int(t[1:-1]) for t in told], len(seqs[slug][1].rstrip("*"))
@@ -479,7 +565,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if known:
             text += " " + " ".join(dict.fromkeys(known))
         elif hit:
-            text += f" {'The change is in' if k == 1 else 'The changes touch'} its {_join([h for h in hit if "crossover" in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
+            text += f" {'The change is in' if k == 1 else 'At least one of them is in'} its {_join([h for h in hit if "crossover" in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
         if slug == "loxP" and any("spacer" in x for x in hit):
             text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
         crossover = slug.startswith("phiC31_att") and any("crossover" in x for x in hit)
@@ -493,6 +579,10 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                            " The protein would stop early or change after that point. Worth checking."))
             seen[key] = {"kind": "broken", "tone": "check", "score": 98, "slug": slug, "start": s, "end": e,
                          "title": title, "minor": False, "text": text + why}
+            continue
+        # the end of a longer promoter that is here too: its changes are told of that one
+        if not c.get("coding") and c.get("feature_type") == "promoter" and any(g is not f and cards.get(slug_of(g), {}).get("feature_type") == "promoter" and g.location.strand == f.location.strand
+                                                                               and _size(g) > 2 * _size(f) and _overlap(f, g) >= 0.6 * _size(f) for g in top_parts(rec)):
             continue
         # a component's changes are those of the whole it belongs to, which is told on its own
         within = any(g is not f and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and not is_piece_of_part(g, cards)
@@ -693,7 +783,12 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             i -= 3
         met = next((k for k in range(i, at + 1, 3) if ring3[k:k + 3] == "ATG"), None) if i >= 0 and ring3[i:i + 3] in stops else None
         shut = next((k for k in range(at + _size(f), at + _size(f) + 10, 3) if ring3[k:k + 3] in stops), None)
-        if not near and met is not None and shut is not None and not introns and not re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I) and not any(
+        inside = met is not None and any(g.location.strand == st and g is not f and cards.get(slug_of(g), {}).get("coding") and _size(g) >= 150
+                                         and (met % n - first(g)) % n < _size(g) and (met % n - first(g)) % 3 for g in top_parts(rec))
+        # or inside a long frame of another reading: that is the gene there
+        inside = inside or met is not None and met >= 303 and any(not {ring3[k:k + 3] for k in range(met + d - 300, met + d, 3)} & set(stops) for d in (1, 2))
+        # behind a place for an insert, the stop codon is where it belongs
+        if not near and met is not None and at - met <= 60 and not inside and shut is not None and not introns and not re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I) and not any(
                 g is not f and _size(g) >= 90 and g.type not in ("misc_feature",) and (first(g) - shut % n) % n <= 300 and cards.get(slug_of(g), {}).get("feature_type") in ("terminator", "promoter", "rep_origin")
                 for g in top_parts(rec)):
             f.qualifiers["unfused"] = ["yes"]
@@ -715,6 +810,9 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             while k >= max(0, i - 9000) and ring2[k:k + 3] not in stops:
                 first_met = k if ring2[k:k + 3] == "ATG" else first_met
                 k -= 3
+            if first_met and any(slug_of(x) == slug_of(f) and x is not f and x.location is not None and x.location.strand == st
+                                 and 0 <= (first(x) - first_met) % n < i - first_met for x in rec.features):
+                continue                # the protein in front carries another copy of the same tag
             if first_met and (i - first_met) // 3 >= 100:
                 away = at - i - 3
                 f.qualifiers["unfused"] = ["yes"]
@@ -747,8 +845,12 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             continue
         tag_name, gene = _names(c, slug_of(f)), _names(cards.get(slug_of(g), {}), slug_of(g))
         f.qualifiers["unfused"] = ["yes"]
+        if end > a + _size(g):
+            gene, short = f"The reading frame of {gene}", gene
+        else:
+            short = gene
         out.append({"kind": "unfused", "tone": "found", "minor": True, "slug": slug_of(f), "start": s, "end": e, "score": 45,
-                    "title": f"The {tag_name} is not on {gene}",
+                    "title": f"The {tag_name} is not on {short}",
                     "text": f"{gene} ends at its stop codon, {at - end - 3:,} bases before the tag." if at - end - 3 else
                             f"{gene} ends at its stop codon, right before the tag."})
     # copies of one tag in a row (3xFLAG) are told once
@@ -781,7 +883,7 @@ def held_in_the_er(rec, cards: dict) -> list[dict]:
             continue
         seen.add(lo)
         out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(f), "score": 60, "start": lo + 1, "end": (lo + 11) % n + 1,
-                    "title": "This protein ends in KDEL, the signal that keeps proteins in the ER",
-                    "text": f"The reading frame of {_names(c, slug_of(f))} ends in these four residues. They hold a protein in the endoplasmic reticulum once it has entered it.",
+                    "title": "This protein ends in KDEL, a signal that keeps proteins in the ER",
+                    "text": f"The reading frame of {_names(c, slug_of(f))} ends in these four residues. They hold a protein in the endoplasmic reticulum once it has entered it, for which it needs a signal peptide at its start.",
                     "source": "PMID 3545499", "url": "https://pubmed.ncbi.nlm.nih.gov/3545499/"})
     return out

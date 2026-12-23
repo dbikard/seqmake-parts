@@ -79,7 +79,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 if mate is None:
                     continue
                 fused = _names(cards[slug_of(mate)], slug_of(mate))
-                if (other := next((r[0] for r in cards[slug_of(mate)].get("relatives") or [] if _label(mate).startswith(r[0])), None)):
+                if (other := next((r[0] for r in cards[slug_of(mate)].get("relatives") or [] if re.match(re.escape(r[0]) + r"(?![A-Za-z0-9.])", _label(mate))), None)):
                     fused = other
                 # it has a start codon of its own: an open frame before it does not make a fusion
                 ms, me = bounds(mate, n)
@@ -202,7 +202,7 @@ def frame_text(g: dict) -> str:
     two_a = re.search(r"\b[PTEF]2A\b", into or "")
     if g["runs_on"]:
         return (f"The reading frame goes on behind the {into}, for {n:,} codons. The 2A peptide separates what is read there from the protein before it." if two_a
-                else f"The reading frame of {into} goes on into this stretch, for {n:,} codons: they are read as one protein.")
+                else f"The reading frame of {into} goes on into this stretch. All of it, {n:,} codons, is read as one protein.")
     if into:
         if two_a:
             return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."
