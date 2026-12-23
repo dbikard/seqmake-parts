@@ -405,6 +405,10 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
         ribo = [((s - 1 - bounds(g, n)[1]) if plus else (bounds(g, n)[0] - 1 - e)) % n for g in top_parts(rec)
                 if g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("feature_type") == "RBS"]
         real = next((k for k in sorted(fronts, reverse=True) if k > 6 and any(-3 <= r - 3 * k <= 15 for r in ribo)), 0)
+        # a tag in between: that is a tagged protein, not one with another beginning
+        if real and any(g is not f and g.location.strand == f.location.strand and cards.get(slug_of(g), {}).get("coding")
+                        and 0 <= (((s - 1 - bounds(g, n)[1]) if plus else (bounds(g, n)[0] - 1 - e)) % n) < 3 * real for g in top_parts(rec)):
+            real = 0
         room = real or 6
         up = ring[n + s - 1 - 3 * room:n + s - 1] if plus else ring[n + e:n + e + 3 * room].reverse_complement()
         long = str(up.translate()) + got[:60]
