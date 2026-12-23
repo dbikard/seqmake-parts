@@ -1182,7 +1182,7 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
             held = [g for g in top_parts(rec) if g is not best and _size(g) >= 40 and _overlap(f, g) >= 0.95 * _size(g) and _overlap(best, g) < 0.5 * _size(g)]
             # the GAL3 promoter of the file holds ARS1, its hsp70 promoter the minimal one, its guide RNA a promoter: they are more than that
             if not alike and (held or _overlap(f, best) < 0.75 * _size(f) and _size(f) > _size(best) + 300) \
-                    or _overlap(f, best) < 0.6 * _size(f) and _size(f) > _size(best) + 100:
+                    or _overlap(f, best) < 0.6 * _size(f) and _size(f) > _size(best) + 100 and best.type != "rep_origin":     # origins are often drawn wide
                 best = None
         if best is not None and cards.get(slug_of(best), {}).get("coding") and _overlap(f, best) < 0.75 * _size(f) and (f.type == "CDS" or _size(f) > _size(best) + 200):
             best = None
