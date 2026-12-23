@@ -2840,3 +2840,115 @@ def test_a_piece_of_a_protein_is_found_by_its_residues(page):
     assert any(p["label"].startswith("lacZα (19-") for p in r["parts"]), r["parts"]
     told = [f for f in r["insights"]["findings"] if f["slug"] == "lacZalpha"]
     assert told and told[0]["minor"] and "residues in a row are those of" in told[0]["text"], told
+
+
+@engine
+def test_repeats_with_unlike_spacers_look_like_a_crispr_array(page):
+    unit = "GTGAACTGCCGAGTAGGTAGCTGATAAC"
+    row = "".join(unit + _filler(32, 4100 + i) for i in range(6)) + unit
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4031) + row + _filler(300, 4032))
+    told = [f for f in r["insights"]["findings"] if f["kind"] == "repeat"]
+    assert told and "CRISPR array: 7 repeats of 28 bases" in told[0]["title"] and "32 bases" in told[0]["text"], told
+
+
+@engine
+def test_an_intact_relative_is_not_in_pieces(page):
+    import random
+    rnd, q = random.Random(4041), list(_part("AAV-PHP_eB_cap").rstrip("*"))
+    for i in range(130, len(q)):
+        if not 280 <= i < 310 and rnd.random() < 0.5:
+            q[i] = rnd.choice("ADEGKLNQSTV")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4042) + _coded("".join(q)) + _filler(300, 4043))
+    titles = [f["title"] for f in r["insights"]["findings"] if "cap" in f["title"]]
+    assert titles and not any("in pieces" in t for t in titles), titles
+
+
+@engine
+def test_a_fusion_starts_with_the_protein_in_front_of_it(page):
+    pm, cas, ugi = (_coded(_part(s).rstrip("*"))[:-3] for s in ("pmCDA1", "nCas9_D10A", "UGI"))
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4051) + pm[:576] + cas + "GGTGGTTCTGGTGGTTCT" + ugi + "TAA" + _filler(300, 4052))
+    assert any(p["label"].startswith("pmCDA1-nCas9") or "pmCDA1-nCas9" in p["label"] for p in r["parts"]) or any(
+        "pmCDA1-nCas9" in f["label"] for f in r["molecule"]["features"]), [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_the_gene_of_a_gateway_clone_reads_from_site_1_to_site_2(page):
+    from Bio.Seq import Seq
+    gene = _coded("M" + _protein(400, 4061).lstrip("M"))
+    body = _part("Gateway_attL1") + gene + str(Seq(_part("Gateway_attL2")).reverse_complement()) + _filler(16, 4063) + str(Seq(_part("PT7")).reverse_complement())
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4062) + body + _filler(300, 4064))
+    rows = [g for g in r["insights"]["unexplained"] if g["orf_aa"] >= 300]
+    assert rows and rows[0]["orf"][0] < rows[0]["orf"][1], rows
+
+
+@engine
+def test_a_tta_with_the_changes_of_rtta_is_told_as_one(page):
+    q = list(_part("tTA").rstrip("*"))
+    for i, x in {19: "G", 56: "P", 148: "E", 179: "R"}.items():
+        q[i - 1] = x
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4071) + _coded("".join(q)) + _filler(300, 4072))
+    titles = [f["title"] for f in r["insights"]["findings"]]
+    assert any("reverse activator" in t for t in titles) and not any(t.startswith("tTA") for t in titles), titles
+    assert not any(p["label"].startswith("tTA") for p in r["parts"]), [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_gal4_sites_with_other_inner_bases_are_named(page):
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4081) + "CGGAGCACTGTCCTCCGAACGT" * 5 + _filler(300, 4082))
+    assert any("5 GAL4 binding sites" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+
+
+@engine
+def test_the_table_says_what_is_not_the_same_to_the_base(page):
+    end, rre = _part("Tn5_inside_end"), _part("HIV-1_RRE_env_fragment")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 4091) + end[:-1] + "C" + _filler(300, 4092) + rre[:784] + _filler(300, 4093))
+    said = {p["slug"]: p["unlike"] for p in r["parts"]}
+    assert said["pUC_ori"] == "" and said["Tn5_inside_end"] == "t19c" and said["HIV-1_RRE_env_fragment"] == "its bases 1–784 of 858", said
+
+
+@engine
+def test_facing_t7_promoters_are_told(page):
+    from Bio.Seq import Seq
+    t7 = _part("PT7")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5001) + t7 + _filler(700, 5002) + str(Seq(t7).reverse_complement()) + _filler(300, 5003))
+    assert any("face each other, 700 bp" in k for k in r["insights"]["profile"]["kind"]), r["insights"]["profile"]["kind"]
+
+
+@engine
+def test_a_gene_with_another_middle_is_told_as_such(page):
+    q = _part("trfA").rstrip("*")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5011) + _coded(q[:64] + _protein(46, 5012) + q[110:]) + _filler(300, 5013))
+    titles = [f["title"] for f in r["insights"]["findings"] if "trfA" in f["title"]]
+    assert titles and not any("two parts" in t for t in titles), [f["title"] for f in r["insights"]["findings"]] + [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_ms2_hairpins_are_found_by_their_shape(page):
+    import random
+    rnd, pair, row = random.Random(5021), {"A": "T", "T": "A", "G": "C", "C": "G"}, ""
+    for i in range(8):
+        a, b = "".join(rnd.choice("ACGT") for _ in range(5)), "".join(rnd.choice("ACGT") for _ in range(2))
+        back = lambda x: "".join(pair[y] for y in reversed(x))
+        row += a + "A" + b + "ATCA" + back(b) + back(a) + _filler(30, 5030 + i)
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5022) + row + _filler(300, 5023))
+    assert any("8 hairpins" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+    r = _annotate(page, _part("pUC_ori") + _filler(6000, 5024))
+    assert not any("hairpins" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_the_stable_fkbp12_is_not_called_the_unstable_one(page):
+    q = list(_part("FKBP12_F36V").rstrip("*"))
+    q[23], q[79], q[94] = "E", "C", "T"
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5031) + _coded("M" + "".join(q)) + _filler(300, 5032))
+    labels = [p["label"] for p in r["parts"]]
+    assert any("F36V" in x for x in labels) and not any("DD" in x for x in labels), labels
+
+
+@engine
+def test_a_gfp_with_a_dark_chromophore_is_no_half_of_a_split_one(page):
+    q = _part("msfGFP").rstrip("*")
+    at = q.index("VTTL") + 4
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 5041) + _coded(q[:at] + "GGG" + q[at + 3:172] + _protein(40, 5042)) + _filler(300, 5043))
+    texts = [f["title"] + f["text"] for f in r["insights"]["findings"]]
+    assert not any("BiFC" in t for t in texts) and any("not expected to glow" in t for t in texts), texts

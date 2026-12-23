@@ -193,14 +193,19 @@ def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
             other = 20 if colour(q) and colour(got) and colour(q) != colour(got) else 0
             return min(((other if (m := sum(x != y for x, y in zip(got[max(0, -d) + 3:-3], q[max(0, d) + 3:]))) > 3 else 0) + m + abs(len(q) - d - len(got)) // 4, abs(d), d) for d in range(-3, 6))
         here = apart(names[slug])
-        best = min(((apart(q), s) for s, q in names.items() if abs(len(q) - len(got)) <= 6), default=None)
+        # of two as near, the one with the same end (FKBP12 F36V, not the unstable form with a changed end)
+        tail = lambda q: sum(x != y for x, y in zip(q[-3:], got[-3:]))
+        best = min(((apart(q), tail(q), s) for s, q in names.items() if abs(len(q) - len(got)) <= 6), default=None)
         if not best or best[0][0] >= here[0] or best[0][0] > 0.05 * len(got):
             continue
-        (_, _, d), new = best
+        (_, _, d), _, new = best
         q = names[new]
         diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[max(0, d):], got[max(0, -d):]), max(0, d) + 1) if x != y and 3 < i <= len(q) - 3]
         f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + new if str(x).endswith("/" + slug) else x
                                    for x in f.qualifiers.get("db_xref", [])]
+        if d < 0 and not span and _size(f) == 3 * (len(q) - d):       # the residue before the first is not its own
+            lo, hi = bounds(f, len(rec.seq))
+            _set_span(f, lo - 1 - (3 * d if f.location.strand == 1 else 0), hi + (0 if f.location.strand == 1 else 3 * d), len(rec.seq))
         _drop_changes(rec, raw)
         _is_whole(f)
         _rename_in_fusion(rec, f, plain, cards[new]["name"])
@@ -351,6 +356,59 @@ def fill_fusions(rec, cards: dict) -> None:
         f.qualifiers["label"] = [new]
 
 
+def leading_piece(rec, cards: dict) -> None:
+    """A fusion starts with the protein in front of it, though that one lacks its last residues (pmCDA1 before nCas9)."""
+    n = len(rec.seq)
+    for f in [f for f in rec.features if f.type == "CDS" and not slug_of(f) and f.qualifiers.get("label") and f.location is not None and f.location.strand in (1, -1)]:
+        raw, (s, e) = str(f.qualifiers["label"][0]), bounds(f, n)
+        if "-" not in raw or not any(raw in map(str, g.qualifiers.get("parent", [])) and slug_of(g) for g in rec.features):
+            continue                    # a gene of the file, or a frame, and no fusion of parts
+        for g in top_parts(rec):
+            c, span, (x, y) = cards.get(slug_of(g), {}), piece_range(str(g.qualifiers["label"][0])), bounds(g, n)
+            if not c.get("coding") or not span or span[0] > 7 or g.location.strand != f.location.strand or _size(g) < 0.8 * (c.get("bp") or 0) or _size(g) < 300 or x > y or s > e:
+                continue
+            gap = s - y - 1 if f.location.strand == 1 else x - e - 1
+            if not 0 <= gap <= 120 or gap % 3 or (_size(g) + span[0] - 1) % 3:
+                continue
+            lo, hi = (x, e) if f.location.strand == 1 else (s, y)
+            text = rec.seq[lo - 1:hi] if f.location.strand == 1 else rec.seq[lo - 1:hi].reverse_complement()
+            text = text[(-(span[0] - 1)) % 3:]
+            if "*" in str(text[:_size(g) + gap + 30][:(_size(g) + gap + 30) // 3 * 3].translate()):
+                continue
+            rename(rec, f, f"{c.get('name', slug_of(g))}-{raw}")
+            _set_span(f, lo - 1, hi, n)
+            break
+
+
+# the changes that turn the tet repressor round (Gossen 1995, Urlinger 2000)
+REVERSE_TET = ({19: "G", 56: "P", 148: "E", 179: "R"}, {71: "K", 95: "N", 101: "S", 102: "D"})
+
+
+def reverse_tet(rec, cards: dict, finds: list) -> None:
+    """A tTA, or a TetR, that carries the changes of rtTA binds with doxycycline, not without it."""
+    for f in top_parts(rec):
+        slug = slug_of(f)
+        if slug not in ("tTA", "tTA-Advanced", "tetR") or f.location.strand not in (1, -1):
+            continue
+        q = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate())
+        hit = next((s for s in REVERSE_TET if sum(q[i - 1:i] == x for i, x in s.items()) >= 3), None)
+        if not q.startswith("M") or not hit:
+            continue
+        name, new = cards[slug].get("name", slug), "reverse TetR" if slug == "tetR" else "rtTA"
+        old = str(f.qualifiers["label"][0])
+        _rename_in_fusion(rec, f, name, new)
+        rename(rec, f, old.replace(name, new, 1))
+        s, e = bounds(f, len(rec.seq))
+        for x in finds:
+            if x["kind"] == "difference" and x["slug"] == slug and x["start"] == s:
+                x |= {"title": f"This is a reverse activator (rtTA), built on {name}" if new == "rtTA" else "This is a reverse TetR",
+                      "text": x["text"] + " Changes among them turn the tet repressor round: it binds tet operators with doxycycline, not without it."}
+            elif x["kind"] == "difference" and x["slug"] == "tetR" and s <= x["start"] <= e:
+                x["title"] = "Its TetR domain is a reverse TetR"
+            if x["kind"] == "design" and f": {name}, the activator" in x["title"]:
+                x["title"] = x["title"].replace(f": {name}, the", f": {new}, the")
+
+
 def lead_with_the_protein(rec, cards: dict) -> None:
     """The map cuts long names: "NLS (nucleoplasmin)-dCas9-VP64" would read "NLS (nucleopl...".
     A long fusion is called by its proteins; its small tags are drawn on their own, and the
@@ -383,11 +441,14 @@ def full_names(rec, cards: dict) -> None:
     """The name of a fusion leaves out what stands in brackets right behind a part's name:
     ChR2(H134R) fused to YFP is not ChR2-YFP."""
     names = [(slug_of(g), g) for g in rec.features if slug_of(g)]
+    spaces = sorted({c["name"] for c in cards.values() if " " in (c.get("name") or "")}, key=len, reverse=True)
     for f in rec.features:
         raw = str((f.qualifiers.get("label") or [""])[0])
         if f.type != "CDS" or slug_of(f) or "-" not in raw:
             continue
-        new = raw
+        new = raw                       # the engine writes the spaces of a name as underscores
+        for spaced in spaces if "_" in raw else ():
+            new = re.sub(rf"(?<![^-]){re.escape(spaced.replace(' ', '_'))}(?![^-_])", lambda m: spaced, new)
         for s, g in names:
             m = re.fullmatch(r"([^\s()]+)(\([^\s()]+\))", cards.get(s, {}).get("name", ""))
             if m and _overlap(f, g) >= 0.9 * _size(g):
@@ -783,6 +844,24 @@ def drop_inner_relatives(rec, cards: dict) -> None:
         if any(g is not f and g.location.strand == f.location.strand and slug_of(g) != slug_of(f) and cards.get(slug_of(g), {}).get("coding")
                and str(g.qualifiers["label"][0]) == cards[slug_of(g)].get("name") and _size(g) > 1.2 * _size(f) and _overlap(f, g) >= 0.98 * _size(f) for g in parts):
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
+
+
+def not_split(rec, cards: dict) -> None:
+    """Half of a split TEV protease, when the protease itself is here and goes on behind it: nothing is split."""
+    for f in [f for f in rec.features if slug_of(f) in ("split_TEV_N", "split_TEV_C")]:
+        whole = next((g for g in rec.features if slug_of(g).startswith("TEV_protease") and g.location.strand == f.location.strand
+                      and _overlap(f, g) >= 0.98 * _size(f) and _size(g) >= _size(f) + 60), None)
+        if whole is None:
+            continue
+        half, name = cards[slug_of(f)].get("name", ""), cards[slug_of(whole)].get("name", "")
+        for g in rec.features:
+            for k in ("label", "parent"):
+                g.qualifiers[k] = [re.sub(rf"(?<![^-])(\[\d+ aa\]-)?{re.escape(half)}(-\[\d+ aa\])?(?![^-])", name, str(x)) if g is not f and "-" + half in "-" + str(x) and str(x) != half else x
+                                   for x in g.qualifiers.get(k, [])]
+                if not g.qualifiers[k]:
+                    del g.qualifiers[k]
+        raw = str(f.qualifiers["label"][0])
+        rec.features = [g for g in rec.features if g is not f and raw not in map(str, g.qualifiers.get("parent", []))]
 
 
 def without_its_change(rec, cards: dict) -> list[dict]:

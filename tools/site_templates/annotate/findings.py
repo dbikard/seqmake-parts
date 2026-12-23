@@ -51,6 +51,31 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     return _join((diff if len(diff) <= 6 else [f"{len(diff)} changed residues"]) + [other] * bool(other)) if diff or other else ""
 
 
+def _open_between(rec, f, a: int, b: int, rest) -> bool:
+    """One open frame joins the piece and the other stretch of the protein, about as far apart as in the
+    protein itself: it is not broken, but another protein that shares both."""
+    x, y, u, v = rest
+    n, st, (s, e) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq))
+    if s > e or u > v:
+        return False
+    lo, hi = min(s, u), max(e, v)
+    text = rec.seq[lo - 1:hi] if st == 1 else rec.seq[lo - 1:hi].reverse_complement()
+    here = (u - s) if st == 1 else (e - v)          # from the start of one to the start of the other
+    first = a if here > 0 else x
+    if (here - (x - a)) % 3 or abs(here - (x - a)) > 0.15 * max(abs(x - a), 300):
+        return False
+    return "*" not in _translate(rec, str(text)[-(first - 1) % 3:])
+
+
+def _dark(f, a: int, part, rec) -> str:
+    """The three residues of the chromophore, when residue 66 or 67 of GFP is one that makes none."""
+    q = (part or ("", ""))[1] or ""
+    at = q.find("VTTL") + 4
+    i = at - (a - 1) // 3
+    here = _translate(rec, str(f.extract(rec.seq))[-(a - 1) % 3:])[i:i + 3] if at > 3 and (a - 1) % 3 == 0 and i >= 0 else ""
+    return here if len(here) == 3 and q[at + 2] == "G" and (here[1] not in "YWHF" or here[2] != "G") else ""
+
+
 def _begins(f, rec) -> bool:
     """A start codon stands at the first bases of the feature or just before them, in its frame."""
     n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
@@ -175,12 +200,25 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     x, y, u, v = rest
                     title = f"{name} is here in pieces"
                     text = text.replace(f", {_pct(total)} of it.", ".", 1) + f" Positions {x:,}\u2013{y:,} of it are at {u:,}\u2013{v:,}, on the same strand."
+                    if c.get("coding") and _open_between(rec, f, a, b, rest):
+                        title = f"A relative of {name}, or a chimera with it"
+                        text = (f"One reading frame runs through both stretches that match {name}: positions {a:,}\u2013{b:,} of it are at {s:,}\u2013{e:,}, and {x:,}\u2013{y:,} at {u:,}\u2013{v:,}. "
+                                "Nothing interrupts it, but what stands between them is not the same as in the catalog's part.")
+                        for g in big:
+                            g.qualifiers["like"] = ["yes"]
                 elif c.get("feature_type") == "promoter" and b == c["bp"] and total >= 0.5:
                     title = f"{name} without its first {a - 1:,} bases"
                 text += more
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
-            if any("fpbase" in r[2] for r in c.get("relatives", [])) and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
+            shared = False
+            glows = any("fpbase" in r[2] for r in c.get("relatives", []))
+            dark = glows and _dark(f, a, seqs.get(slug), rec)
+            if dark:
+                title = f"A piece of {name} with another chromophore"
+                text = (f"These {_size(f):,} bp match positions {a:,}\u2013{b:,} of {name}. The chromophore is made of residues 65 to 67, "
+                        f"which are {dark} here: this copy is not expected to glow.")
+            if glows and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
                 title = f"{'The first' if a <= 9 else 'The last'} part of {name}, about {'two thirds' if a <= 9 else 'one third'}"
                 text = ("Fluorescent proteins are split near here for complementation assays (BiFC): the two halves light up "
                         "when the proteins they are fused to meet.")
@@ -213,7 +251,12 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             others = also_in(slug, a, b, cards, seqs)
             if others:
                 text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
-                         if len(others) <= 3 else "")
+                         if len(others) <= 3 else f" {len(others)} other parts have the same stretch." if glows else "")
+                if glows and len(others) > 3 and _size(f) < 0.5 * c["bp"]:     # which colour it is from cannot be told
+                    title = f"A piece of a fluorescent protein: {name} or a relative"
+                    shared = True
+                    for g in big:
+                        g.qualifiers["like"] = ["yes"]
         else:
             where = _join([f"{x:,}–{y:,}" for x, y in (bounds(g, n) for g in big[:4])])
             twice = len(held) < 0.75 * sum(map(_size, big))         # mostly the same stretch each time
@@ -234,6 +277,9 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         # a second LTR cut short is how many retroviral vectors are built, no leftover
         minor = "without its first" in title or all(map(is_minor, big)) or (slug in whole_slugs and "LTR" in slug) or (not c.get("coding") and _size(f) < 150) \
             or slug.startswith("lacZalpha")            # left over beside the cloning site of many vectors
+        if not c.get("coding") and title == f"A piece of {name}" and (m := re.search(r"It differs in (\d+) places", text)) and int(m[1]) >= 4 and int(m[1]) > 0.03 * _size(f):
+            title += ", or of a relative"
+        minor = minor or len(big) == 1 and shared
         # of a protein that does not start here, a remnant is mostly what an earlier plasmid left behind
         minor = minor or any(g.qualifiers.get("recoded") for g in big) and not (a <= 7 and _begins(f, rec))
         out.append({"kind": "piece", "tone": "found", "minor": minor, "title": title, "text": text,

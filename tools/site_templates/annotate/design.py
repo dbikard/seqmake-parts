@@ -534,7 +534,16 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
         elif any(re.search(r"^baculovirus_lef2", slug_of(f)) for f in whole):
             out.append("A baculovirus transfer vector.")
-    if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$|[hm]?U6|H1_)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+    # two T7 promoters that face each other, with nothing but an insert or other phage promoters between them
+    facing = ""
+    for p in by(r"^(T7lac|PT7(_AGG)?)$"):
+        for q in by(r"^(T7lac|PT7(_AGG)?)$"):
+            if p.location.strand == 1 and q.location.strand == -1 and 100 <= (gap := fr.gap(fr.ends(p)[1], fr.ends(q)[0])) <= 4000 and not any(
+                    g is not p and g is not q and _size(g) >= 30 and fr.gap(fr.ends(p)[1], fr.ends(g)[0]) < gap for g in whole):
+                facing = f"Two T7 promoters face each other, {gap:,} bp apart: T7 RNA polymerase reads what lies between them on both strands, and the two RNAs can pair, as for RNA interference."
+    if facing:
+        out.append(facing)
+    elif not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$|[hm]?U6|H1_)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
     else:                               # a T7 promoter that reads to a T7 terminator, over something and past no other promoter
         for p in by(r"^(T7lac|PT7)$"):
@@ -646,7 +655,7 @@ def _editor(rec, whole: list) -> str:
     n = len(rec.seq)
     name = lambda f: re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]).replace("cas9", "SpCas9")
     for cas in whole:
-        if not re.match(r"n?cas9$|nCas9|dCas9|cas9|SaCas9|St[13]Cas9|.*Cas12a$", slug_of(cas)) or _size(cas) < 2500:
+        if not re.match(r"n?cas9$|nCas9|dCas9|cas9|[dn]?SaCas9|St[13]Cas9|.*Cas12a$", slug_of(cas)) or _size(cas) < 2500:
             continue
         st = cas.location.strand
         text = str(rec.seq if st == 1 else rec.seq.reverse_complement()).upper() * 2
@@ -667,7 +676,7 @@ def _editor(rec, whole: list) -> str:
         joined = lambda f: not any(min(bounds(f, n)[0], c0) < x < max(bounds(f, n)[0], c0) for x in apart)
         for what, slugs in _EDITORS:
             fused = [f for f in mates if re.match(slugs, slug_of(f)) and joined(f)]
-            dead = "dCas9" in slug_of(cas) or "dCas9" in cut or "H840A" in cut and "D10A" in cut
+            dead = "dCas9" in slug_of(cas) or "dCas9" in cut or "dSaCas9" in slug_of(cas) or "H840A" in cut and "D10A" in cut
             if fused and (dead or "CRISPR" not in what):
                 # TadA variants that edit cytosine: a changed TadA, or one that comes with an inhibitor of uracil repair
                 if what.startswith("adenine") and (any("[" in str(f.qualifiers["label"][0]) for f in fused) or any(slug_of(f) == "UGI" for f in whole)):
@@ -696,7 +705,9 @@ def _crispr(whole: list, found, also: bool = False) -> str:
                                (_count(places, "an empty cloning site for a guide RNA", "empty cloning sites for guide RNAs"), places),
                                (_count(slots, "an empty cloning site for a spacer", "empty cloning sites for spacers"), slots)) if is_it]
     if not here and names and any(re.search("sgRNA_scaffold", slug_of(f)) for f in whole):
-        here = ["a guide RNA scaffold"]
+        # the scaffold of SpCas9 does not serve SaCas9
+        lone = all("SaCas9" in x for x in names) and all(slug_of(f).startswith("sgRNA_scaffold") for f in whole if re.search("sgRNA_scaffold", slug_of(f)))
+        here = ["the guide RNA scaffold of SpCas9, which SaCas9 does not use" if lone else "a guide RNA scaffold"]
     if not here:
         return ""
     if also:                            # what the nuclease is fused to is told already
@@ -802,7 +813,7 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
             rows.append(row)
             row = []
         row.append((at, f))
-    rows = [x for x in rows + [row] if len(x) >= 6]
+    rows = [x for x in rows + [row] if len(x) >= 4]
     if not rows:
         return []
     makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards) or _size(f) >= 0.85 * (cards.get(slug_of(f), {}).get("bp") or 1)}

@@ -28,6 +28,41 @@ def repeat_unit(seq: str) -> tuple[str, int] | None:
     return None
 
 
+# protein: (name of its parts, pairs above the unpaired A, loop, the loop in words)
+_COAT_SITES = {"MS2": (2, "A[ACGT][CT]A", 4, "a loop of four bases, ANYA"), "PP7": (4, "ATATGG", 6, "the loop ATATGG")}
+
+
+def coat_hairpins(rec) -> list[dict]:
+    """Rows of the hairpin that the coat protein of MS2 or PP7 binds: a stem of five pairs, an unpaired A, two pairs
+    or four, and a loop with bases of its own. Arrays are often made of copies with other bases in the stems, which no single sequence finds."""
+    n, out = len(rec.seq), []
+    pair = {("A", "T"), ("T", "A"), ("G", "C"), ("C", "G"), ("G", "T"), ("T", "G")}
+    both = ((1, str(rec.seq).upper()), (-1, str(rec.seq.reverse_complement()).upper()))
+    for who, (upper, loop, size, words) in _COAT_SITES.items():
+        known = [bounds(f, n) for f in rec.features if slug_of(f).startswith(who) and "coat" not in slug_of(f)]
+        long = 11 + 2 * upper + size
+        for st, s in both:
+            at = [m.start() for m in re.finditer(rf"(?=[ACGT]{{5}}A[ACGT]{{{upper}}}{loop}[ACGT]{{{upper + 5}}})", s)
+                  if all((s[m.start() + i], s[m.start() + long - 1 - i]) in pair for i in range(5))
+                  and all((s[m.start() + 6 + i], s[m.start() + long - 6 - i]) in pair for i in range(upper))]
+            rows, row = [], []
+            for i in at:
+                if row and i - row[-1] < long:
+                    continue
+                if row and i - row[-1] > 120:
+                    rows, row = [*rows, row], []
+                row.append(i)
+            for row in [r for r in [*rows, row] if len(r) >= 4]:
+                x, y = (row[0], row[-1] + long) if st == 1 else (n - row[-1] - long, n - row[0])
+                if sum(x < e and s0 <= y for s0, e in known) >= 0.5 * len(row):
+                    continue
+                out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": f"{who}_stem_loop", "start": x + 1, "end": y, "score": 72,
+                            "title": f"A row of {len(row)} hairpins that the {who} coat protein can bind",
+                            "text": f"Each has the shape it binds: a stem with an unpaired A, and {words}. The other bases of the stems vary from copy to copy. "
+                                    "In an RNA, such a row lets you follow or capture it with a fusion of the coat protein."})
+    return out
+
+
 def rows_of_sites(rec, left: list) -> list[dict]:
     """Sixteen bases or more that stand three times or more close together where no part lies and no long frame
     is open: the target sites of a microRNA, or the sites of a DNA-binding protein."""
@@ -38,6 +73,14 @@ def rows_of_sites(rec, left: list) -> list[dict]:
         if any(g["orf_aa"] >= 100 and (a - g["start"] + 1) % n < g["length"] for g in left) or any(g.get("repeat") and (a - g["start"] + 1) % n < g["length"] for g in left):
             continue
         s, at = ring[a:min(b, len(ring))], {}
+        # the binding site of GAL4 is CGG, any 11 bases, CCG
+        gal = [a - 20 + m.start() for m in re.finditer(r"(?=CGG.{11}CCG)", ring[a - 20:b + 20])] if a >= 20 else []
+        gal = [x for i, x in enumerate(gal) if any(17 <= abs(x - y) <= 60 for y in gal[max(0, i - 2):i + 3])]
+        if len(gal) >= 3 and gal[-1] - gal[0] <= 60 * len(gal):
+            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "GAL4_UAS", "start": gal[0] % n + 1, "end": (gal[-1] + 16) % n + 1, "score": 66,
+                        "title": f"A row of {len(gal)} GAL4 binding sites (UAS)",
+                        "text": "Each has the form of a GAL4 site: CGG, 11 bases, CCG. A minimal promoter behind such a row answers to GAL4, or to an activator fused to its DNA-binding domain."})
+            continue
         for i in range(len(s) - 15):
             at.setdefault(s[i:i + 16], []).append(i)
         best = None
@@ -51,7 +94,7 @@ def rows_of_sites(rec, left: list) -> list[dict]:
                 row.append(i)
             row = max([*rows, row], key=len)
             # no run of a few bases
-            if len(row) >= 3 and len(set(word)) >= 3 and not any(word[k:] == word[:-k] for k in range(1, 9)) and (best is None or len(row) > len(best)):
+            if len(row) >= 3 and len(set(word)) >= 3 and len({word[k:k + 2] for k in range(15)}) >= 7 and not any(word[k:] == word[:-k] for k in range(1, 9)) and (best is None or len(row) > len(best)):
                 best = row
         if not best:
             continue
@@ -62,6 +105,16 @@ def rows_of_sites(rec, left: list) -> list[dict]:
             lo -= 1
         x, y = a + best[0] + lo, a + best[-1] + hi
         unit = s[best[0] + lo:best[0] + hi]
+        # repeats and spacers of one length each, no two spacers alike
+        apart = [v - u for u, v in zip(best, best[1:])]
+        between = [s[u + hi:v + lo] for u, v in zip(best, best[1:])]
+        if 23 <= len(unit) <= 40 and max(apart) - min(apart) <= 2 and all(24 <= len(z) <= 50 for z in between) and len(set(between)) == len(between):
+            size = f"{len(between[0])}" if len({*map(len, between)}) == 1 else f"{min(map(len, between))} to {max(map(len, between))}"
+            out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 74,
+                        "title": f"This looks like a CRISPR array: {len(best)} repeats of {len(unit)} bases",
+                        "text": f"The repeats read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. "
+                                f"Between them stand spacers of {size} bases, each different. In a CRISPR array, the spacers are what the guide RNAs carry to find their targets."})
+            continue
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
                     "title": f"The same {len(unit)} bases stand here {len(best)} times",
                     "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this are often made on purpose: target sites for a microRNA, or sites that a protein binds, on the DNA or on the RNA."})
@@ -123,6 +176,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     out = []
     for a, b in gaps(rec, known, least=MIN_FUSED_BP):
         best, most, partner, rival, opens = None, 0, "", 0, 0
+        way = _from_site_1(rec, a, b)
         fits = []                   # of two frames of about one length, the one behind a promoter is the gene
         for o in orfs:
             segs = o.segments or [(o.start, o.end)]
@@ -167,7 +221,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
             # the frame of a gene that the file draws here
             named = any(f.type in ("CDS", "gene") and f.location is not None and f.location.strand == o.strand and _size(f) >= 90 and _overlap_span(f, a, b, n) >= 0.5 * _size(f)
                         and str(f.extract(rec.seq)[3:_size(f) // 3 * 3].translate()).rstrip("*")[-60:] in o.protein_seq for f in own)
-            fits.append((inside * (3 if named else 1) * (1.4 if tagged else 1) * (1.4 if _expressed(rec, o.strand, segs, cards or {}) else 1), inside, o, fused, before))
+            fits.append((inside * (3 if named else 1) * (1.4 if tagged else 1) * (2 if way == o.strand else 1.4 if not way and _expressed(rec, o.strand, segs, cards or {}) else 1), inside, o, fused, before))
         if fits:
             top, most, best, partner, opens = max(fits, key=lambda x: x[0])
             # a gene and its mirror image can both be open: neither the length nor the codons tell which is read
@@ -244,6 +298,19 @@ def short_gaps(rec, own=(), known=()) -> list[dict]:
     return [{"start": a % n + 1, "end": b if b <= n else b - n, "length": size} for size, a, b in sorted(found, key=lambda x: x[1])]
 
 
+def _from_site_1(rec, a: int, b: int) -> int:
+    """In a Gateway clone the gene reads from attB1 or attL1 to attB2 or attL2: the strand it is on, or 0."""
+    n, at = len(rec.seq), {}
+    for f in top_parts(rec):
+        if m := re.match(r"Gateway_att[BL]([12])(?!\d)", slug_of(f)):
+            s, e = bounds(f, n)
+            if (a - e) % n <= 60 or (e - a) % n <= 60:
+                at["left"] = m[1]
+            elif (s - b) % n <= 60 or (b - s) % n <= 60:
+                at["right"] = m[1]
+    return {("1", "2"): 1, ("2", "1"): -1}.get((at.get("left"), at.get("right")), 0)
+
+
 def _expressed(rec, strand, segs, cards: dict) -> bool:
     """A promoter part reads into this frame, or a terminator lies right behind it."""
     n = len(rec.seq)
@@ -279,7 +346,7 @@ def frame_text(g: dict) -> str:
         inside = min(n, room)
         return (f"The reading frame goes on behind the {into}, for {n:,} codons. The 2A peptide separates what is read there from the protein before it." if two_a
                 else f"The reading frame of {into} goes on into this stretch, "
-                     + (f"to a stop codon after {n:,} codons." if n <= room + 6 else f"through all of its {inside:,} codons and on behind it, to a stop codon after {n:,} codons."))
+                     + (f"to a stop codon after {n:,} codons." if n <= room + 20 else f"through all of its {inside:,} codons and on behind it, to a stop codon after {n:,} codons."))
     if into:
         if two_a:
             return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."
