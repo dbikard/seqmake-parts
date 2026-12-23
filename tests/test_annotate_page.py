@@ -1871,3 +1871,26 @@ def test_a_gene_of_the_same_family_is_a_relative(page):
     s = _part("pUC_ori") + _filler(300, 2121) + "ATG" + _coded(q[:110] + "ELKTPLGDTTHTCPRCPEPKSCDTPPPCPRCPEPKSCDTPPPCPRCP" + q[110:]) + "TGA" + _filler(300, 2122)
     f = [f for f in _annotate(page, s)["insights"]["findings"] if "IgG1" in f["title"]]
     assert not any(f_["title"].startswith("Another form") for f_ in f), f
+
+
+@engine
+@pytest.mark.parametrize("k", [6, 7, 8, 9, 10, 12])
+@pytest.mark.parametrize("codon", ["CAC", "CAT"])
+def test_a_long_histidine_tag_is_drawn(page, k, codon):
+    r = _annotate(page, "ATG" + "GCTAAAGGTGAA" * 20 + codon * k + "TAA" + _filler(600, 2201))
+    assert f"{k}xHis" in [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_no_kozak_inside_a_protein(page):
+    g = _coded(_part("EGFP"))
+    s = _part("pUC_ori") + _filler(300, 2211) + g[:300] + "GCCGCCATGG" + g[310:] + _filler(300, 2212)
+    assert not any("Kozak" in p["label"] for p in _annotate(page, s)["parts"])
+
+
+@engine
+def test_a_natural_histone_is_not_a_changed_one(page):
+    named = json.loads((ROOT / "page_notes.json").read_text())["named"]["histone H2B type 1-K"]
+    s = _part("pUC_ori") + _filler(300, 2221) + _coded(_changed("H2B", *named["changes"])) + "TAA" + _filler(300, 2222)
+    f = next(f for f in _annotate(page, s)["insights"]["findings"] if "H2B" in f["title"])
+    assert f["kind"] == "named" and f["source"].startswith("UniProt")

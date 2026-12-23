@@ -746,7 +746,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 said.append(name)
                 told = max(told, inside if _size(f) <= 1.3 * (b - a) else 0)
         out.append({"start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.95 * (b - a),
-                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= 0.9 * (b - a), "orf": orf, "split": getattr(here, "split", ""), "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
+                    "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= b - a, "orf": orf, "split": getattr(here, "split", ""), "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
                     "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
                     **({"repeat": unit[0], "times": unit[1]} if unit else {})})
     for g in out:
@@ -1198,6 +1198,11 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
         # a promoter of the file is not our gene, whatever it was drawn over
         if best is not None and cards.get(slug_of(best), {}).get("coding") and (
                 f.type in ("promoter", "terminator", "polyA_signal", "enhancer") or re.search(r"promoter|terminator", own_label(f), re.I) and f.type not in ("CDS", "gene")):
+            best = None
+        # the file has a gene for it, and this feature is another thing drawn over it
+        if best is not None and cards.get(slug_of(best), {}).get("coding") and f.type not in ("CDS", "gene", "sig_peptide", "mat_peptide", "transit_peptide") and any(
+                g is not f and g.type == "CDS" and _overlap(g, best) >= 0.75 * max(_size(g), _size(best)) for g in own) \
+                and not same_name(own_label(f), [_label(best), *cards.get(slug_of(best), {}).get("all_names", [])], True):
             best = None
         # the file's gene is a third longer than ours: a fusion, which the page does not know better
         if best is not None and not cards.get(slug_of(best), {}).get("coding") and slug_of(best):
@@ -1980,7 +1985,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
         told = f" It differs from {'GFPmut2, the GFP of the catalog,' if slug == 'GFP' else _names(c, slug)} by {_join(listed)}." if len(residues) <= 6 and not re.match(r"\d+ ", residues[0]) else ""
         finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": not what, "score": 60 if what else 40,
                       "title": f"{_names(c, slug)} here is {name}" if what else f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f', but for {but}' if but else ''}.{told}{' ' + what if what else ''}",
-                      "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
+                      "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "UniProt " if "uniprot" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)
     return finds
@@ -2014,12 +2019,14 @@ def _drop_changes(rec, raw: str) -> None:
                     and re.fullmatch(r"[A-Z]\d+[A-Z]", str(g.qualifiers["label"][0])))]
 
 
-def true_starts(rec, cards: dict) -> None:
+def true_starts(rec, cards: dict, own=()) -> None:
     """A reading frame that opens inside a promoter or its intron starts at its first ATG
     behind that part: what lies before is not translated."""
     from Bio.SeqFeature import CompoundLocation, SimpleLocation
     n = len(rec.seq)
     whole = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") in ("promoter", "intron") and not is_piece_of_part(g, cards)]
+    whole += [g for g in own if g.location is not None and g.location.strand in (1, -1) and _size(g) >= 60
+              and (g.type == "promoter" or g.type == "regulatory" and "promoter" in str(g.qualifiers.get("regulatory_class", "")) + own_label(g))]
     for f in rec.features:
         raw = str((f.qualifiers.get("label") or [""])[0])
         if f.type != "CDS" or slug_of(f) or f.location is None or "source" in f.type or f.location.strand not in (1, -1):
@@ -2121,6 +2128,7 @@ def eight_histidines(rec) -> None:
             rec.features = [g for g in rec.features if not any(g is x for x in again)]
             if not any(slug_of(g) == "6xHis" and g is not f for g in top_parts(rec)):
                 f.qualifiers["label"] = [f"{6 + left + right}xHis"]
+            f.qualifiers["note"] = [x for x in f.qualifiers.get("note", []) if "original_label" not in str(x)]
 
 
 def lead_with_the_protein(rec, cards: dict) -> None:
@@ -2536,7 +2544,9 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
         rec.features.append(g)
         f.qualifiers["split"] = ["yes"]
         s, e = bounds(f, n)
-        gap = min((s - 1 - hi) % n, (lo - e) % n)
+        # from the end of the first part to the start of the second, as the gene is read
+        front, back = ((s, e), (lo + 1, hi)) if a > span[0] else ((lo + 1, hi), (s, e))
+        gap = (back[0] - 1 - front[1]) % n if st == 1 else (front[0] - 1 - back[1]) % n
         near = g.location.strand == st and gap <= 3000
         changed = [f"{q[p + x]}{p + x + 1}{t[i + x]}" for x in range(min(j - i, r - p)) if t[i + x] != q[p + x]] if j - i == r - p else []
         told = ""
@@ -3238,9 +3248,12 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     import design as D
     near_elements(rec, cards, seqs or {})
     # a Kozak sequence starts proteins: inside a gene of the other strand it is chance
+    # and inside one of its own strand too, unless it is where a protein of a fusion starts
     genes = [g for g in [*own, *top_parts(rec)] if g.location is not None and _size(g) >= 300 and (g.type == "CDS" or cards.get(slug_of(g), {}).get("coding"))]
+    n = len(rec.seq)
+    first = lambda g: bounds(g, n)[0] if g.location.strand != -1 else bounds(g, n)[1]
     rec.features = [f for f in rec.features if not ("kozak" in slug_of(f).lower() and any(
-        g.location.strand == -f.location.strand and _overlap(f, g) == _size(f) for g in genes))]
+        _overlap(f, g) == _size(f) and (g.location.strand == -f.location.strand or slug_of(g) and abs(first(f) - first(g)) > 12) for g in genes))]
     proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
     drop_outmatched(rec, cards)
@@ -3274,7 +3287,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     check.after_naming(rec, own, cards, seqs or {})
     whole = [x for x in whole if not x["title"].startswith("Another form of") or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
-    true_starts(rec, cards)
+    true_starts(rec, cards, own)
     fill_fusions(rec, cards)
     plain_children(rec, cards, seqs or {})
     eight_histidines(rec)
