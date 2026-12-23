@@ -1,37 +1,27 @@
-// The annotation page: input, the worker that runs the engine, and the result.
+// The annotation page: the worker that runs the engine, and the result, a map over a sequence with
+// one list of the plasmid's features beside them. The box, files and drops are in ../assets/site.js.
 "use strict";
 (function () {
+  const { esc, num, plural, sign } = Site;
   const $ = (id) => document.getElementById(id);
-  const seq = $("seq"), go = $("go"), status = $("status"), inbox = $("inbox");
-  const MAX_FILE = 5e6;
-  let file = null;          // {name, bytes} when a file was opened or dropped
-  let busy = false, again = false, ready = false, lastId = 0, dlUrl = null;
+  const status = $("status");
+  let busy = false, again = false, ready = false, lastId = 0, dlUrl = null, worker = null;
+  let input = null;         // {name, bytes, circular}: the plasmid being looked at
   let cards = {};           // slug -> build_site.part_card
-  let worker = null, shown = null;
+  let shown = null;         // the result on the page
 
-  // theme toggle, shared with the rest of the site
-  const KEY = "seqmake-parts-theme";
-  try { const t = localStorage.getItem(KEY); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
-  const tt = $("themeToggle");
-  if (tt) tt.onclick = () => {
-    const n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", n);
-    try { localStorage.setItem(KEY, n); } catch (e) {}
-  };
-
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const num = (n) => Number(n).toLocaleString("en-US");
   const range = (o) => `${num(o.start)}–${num(o.end)}`;
-  const plural = (n, one, many) => `${num(n)} ${n === 1 ? one : (many || one + "s")}`;
   const list = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
-  const suggest = (label, about) => `<button type="button" class="sugbtn" ${Object.entries(about).filter(([, v]) => v)
+  const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  const suggest = (label, about, cls = "") => `<button type="button" class="sugbtn ${cls}" ${Object.entries(about).filter(([, v]) => v)
     .map(([k, v]) => `data-${k}="${esc(v)}"`).join(" ")}>${label}</button>`;
   const partUrl = (slug) => `../parts/${encodeURIComponent(slug)}/`;
 
   function say(text, err) { status.textContent = text; status.classList.toggle("err", !!err); }
-  function refresh() {
-    go.disabled = busy || !(file || seq.value.trim());
-    $("bar").hidden = !busy;
+  function view(result) {
+    $("start").hidden = result; $("result").hidden = !result; $("bar").hidden = !busy;
+    document.body.classList.toggle("full", result);
+    if (!result) Site.ink("");
   }
 
   // ---------------------------------------------------------------- the engine
@@ -39,30 +29,30 @@
     worker = new Worker("worker.js");
     worker.onmessage = (ev) => {
       const m = ev.data;
-      if (m.type === "status") { if (!busy) say(m.text + " You can paste your sequence already."); }
+      if (m.type === "status") { if (!busy) say(m.text + " You can give your plasmid already."); }
       else if (m.type === "ready") {
         ready = true;
         cards = m.info.parts || {};
         kept.then(() => { if (!busy && !shown) say(`Ready. ${num(m.info.n_parts)} parts loaded.`); });
       } else if (m.type === "result") {
         if (m.id !== lastId) return;
-        busy = false; refresh();
-        if (again) { again = false; run(); return; }        // another file came in meanwhile: this result is not shown
+        busy = false;
+        if (again) { again = false; run(); return; }        // another plasmid came in meanwhile: this result is not shown
         const r = JSON.parse(m.json);
-        if (r.error) { $("result").hidden = true; say(r.error, true); return; }
+        if (r.error) { shown = null; view(false); say(r.error, true); return; }
         say(`Done in ${m.seconds} s, on your computer.`);
         show(r);
       } else if (m.type === "error") {
-        busy = false; refresh();
+        busy = false;
         if (again && !m.boot) { again = false; run(); return; }
-        again = false;
+        again = false; view(false);
+        const what = m.text.trim().split("\n").pop().slice(0, 200);
         say(m.boot ? m.text + " Check your connection and reload the page."
-                   : "The annotation stopped on an unexpected problem. This is our fault, not your file’s: please tell us. (" + m.text.trim().split("\n").pop().slice(0, 200) + ")", true);
-        if (!m.boot) status.insertAdjacentHTML("beforeend", " " + suggest("Report this problem", { suggest: "finding", part: "annotation page",
-          field: "error", now: m.text.trim().split("\n").pop().slice(0, 200) }));
+                   : `The annotation stopped on an unexpected problem. This is our fault, not your file’s: please tell us. (${what})`, true);
+        if (!m.boot) status.insertAdjacentHTML("beforeend", " " + suggest("Report this problem", { suggest: "finding", part: "annotation page", field: "error", now: what }));
       }
     };
-    worker.onerror = () => { busy = false; refresh(); say("The annotation engine could not start. Try reloading the page, or another browser.", true); };
+    worker.onerror = () => { busy = false; view(false); say("The annotation engine could not start. Try reloading the page, or another browser.", true); };
     worker.postMessage({ type: "boot" });
   }
   // "Ready" promises that the page works offline: wait until its files are kept
@@ -89,240 +79,236 @@
   function run() {
     if (!worker) { setTimeout(run, 150); return; }
     if (busy) { again = true; return; }
-    let name, bytes;
-    if (file) { name = file.name; bytes = file.bytes.slice(0); }
-    else { name = ""; bytes = new TextEncoder().encode(seq.value).buffer; }
-    if (!bytes.byteLength) return;
-    busy = true; refresh();
+    busy = true; view(false);
     say(ready ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…");
-    worker.postMessage({ type: "annotate", id: ++lastId, name, bytes,
-                         circular: $("circular").checked }, [bytes]);
+    const bytes = input.bytes.slice(0);
+    worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular }, [bytes]);
   }
-
-  async function openFile(f) {
-    if (f.size > MAX_FILE) { say(`${f.name} is ${(f.size / 1e6).toFixed(1)} MB. This page takes plasmids of up to 200,000 bp.`, true); return; }
-    const buf = await f.arrayBuffer();
-    file = { name: f.name, bytes: buf };
-    seq.value = new Uint8Array(buf.slice(0, 1))[0] === 9 ? `[SnapGene file ${f.name}]`
-      : new TextDecoder().decode(buf);
-    refresh(); run();
+  function give(name, bytes) {
+    if (!bytes.byteLength) return;
+    const head = new Uint8Array(bytes.slice(0, 5));
+    // a GenBank or SnapGene file says itself whether it is circular
+    input = { name, bytes, circular: true, tells: head[0] === 9 || new TextDecoder().decode(head) === "LOCUS" };
+    run();
   }
-
-  go.onclick = run;
-  seq.addEventListener("input", () => { file = null; refresh(); });
-  seq.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
-  $("open").onclick = () => $("file").click();
-  $("file").addEventListener("change", (e) => { if (e.target.files[0]) openFile(e.target.files[0]); e.target.value = ""; });
-  // a file dropped anywhere on the page is meant for it, not for the browser
-  ["dragenter", "dragover"].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); inbox.classList.add("drag"); }));
-  ["dragleave", "drop"].forEach((t) => document.addEventListener(t, () => inbox.classList.remove("drag")));
-  document.addEventListener("drop", (e) => {
-    e.preventDefault();
-    if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]);
-    else { const t = e.dataTransfer.getData("text"); if (t) { file = null; seq.value = t; refresh(); run(); } }
-  });
-  $("example").onclick = async () => {
-    try {
-      const text = await (await fetch("example-pUC19.fasta")).text();
-      file = null; seq.value = text; $("circular").checked = true; refresh(); run();
-    } catch (e) { say("The example could not be loaded. Check your connection.", true); }
-  };
+  Site.onPlasmid = give;
+  async function example() {
+    try { give("", await (await fetch("example-pUC19.fasta")).arrayBuffer()); }
+    catch (e) { say("The example could not be loaded. Check your connection.", true); }
+  }
+  $("example").onclick = example;
+  const asked = Site.params();
+  if (asked.has("example")) example();
+  else if (asked.has("mine")) Site.taken().then((p) => { if (p) give(p.name, p.bytes); });
+  if (asked.has("mine")) history.replaceState(null, "", location.pathname);
 
   // ---------------------------------------------------------------- the result
-  function toggle(btn, more, less, set) {
-    let open = false;
-    const paint = () => { btn.textContent = open ? less : more; btn.setAttribute("aria-expanded", open); set(open); };
-    btn.onclick = () => { open = !open; paint(); };
-    paint();
+  let items = [], mol = null, sel = null, kid = null, minor = false, cuts = false, map = null, seq = null, toExact = null;
+  const isMinor = (f) => (f.qualifiers?.tier || []).includes("minor");
+  const bare = (label) => label.replace(/_\d+$/, "");
+
+  // the everyday name of a part where only one feature here would carry it, else its exact name
+  function everyday(parts) {
+    const names = new Map(), used = new Map();
+    for (const p of parts) {
+      const common = p.piece ? "" : (cards[p.slug]?.common || "").replace(/ \([^()]*\)$/, "");
+      if (common) used.set(common, (used.get(common) || new Set()).add(p.label));
+    }
+    for (const [common, labels] of used) if (labels.size === 1 && !parts.some((p) => p.label === common)) names.set([...labels][0], common);
+    return names;
   }
 
-  const names = (slug, label) => {      // "T7 promoter" with the precise name after it
-    const c = cards[slug] || {};
-    const short = (c.common || "").replace(/ \([^()]*\)$/, "");      // one bracket is enough
-    const common = short.toLowerCase() !== label.toLowerCase() ? short : "";
-    return common ? `${esc(common)} <span class="alt">${esc(label)}</span>` : esc(label);
-  };
-  const link = (slug, html) => `<a href="${partUrl(slug)}" data-slug="${esc(slug)}">${html}</a>`;
-
-  function mark(o) {                    // show a finding's place on the strip
-    const s = $("strip"), n = shown.length;
-    s.querySelectorAll("u").forEach((x) => x.remove());
-    if (!o) return;
-    (o.start <= o.end ? [[o.start, o.end]] : [[o.start, n], [1, o.end]]).forEach(([a, b]) => {
-      const u = document.createElement("u");
-      u.style.left = 100 * (a - 1) / n + "%"; u.style.width = 100 * (b - a + 1) / n + "%";
-      s.appendChild(u);
+  function prepare(r) {
+    const names = everyday(r.parts), name = (l) => names.get(l) || names.get(bare(l)) || l;
+    const told = new Set(r.insights.stories.map((s) => s.slug)), seen = new Set();
+    items = r.parts.filter((p) => minor || !p.minor || (told.has(p.slug) && !r.parts.some((q) => q.slug === p.slug && !q.minor)))
+      .map((p) => ({ ...p, exact: p.label, label: name(p.label), type: cards[p.slug]?.part_type }));
+    for (const x of r.insights.map_check?.only_yours || []) items.push({ own: true, label: x.yours, exact: x.yours, start: x.start, end: x.end, inside: x.inside });
+    items.sort((a, b) => a.start - b.start || b.end - a.end);
+    for (const x of items) {
+      const s = !x.own && r.insights.stories.find((q) => q.slug === x.slug);
+      if (s) { x.story = s; x.first = !seen.has(s.key); seen.add(s.key); }
+    }
+    const color = {};
+    for (const x of items) if (x.type) color[x.type] ||= Site.typeColor(x.type);
+    // the item a feature of the map belongs to
+    const itemOf = (f) => {
+      const here = (x) => x.start === f.start + 1 && x.end === f.end;
+      return items.find((x) => here(x) && (x.exact === f.label || x.exact === bare(f.label))) || items.find((x) => here(x) && !x.own) || items.find(here);
+    };
+    const features = r.molecule.features.filter((f) => minor || !isMinor(f) || (!f.parent && itemOf(f)?.story)).map((f) => {
+      const q = { ...f.qualifiers }; delete q.tier;
+      if (f.parent) return { ...f, qualifiers: q, label: f.label, parent: name(f.parent) };
+      const x = itemOf(f);
+      return { ...f, qualifiers: q, label: name(f.label), color: color[x?.type] || "#94a3b8", item: x };
     });
+    mol = { ...r.molecule, features };
+    toExact = new Map(features.filter((f) => f.item).map((f) => [f.item, f]));
+    for (const x of items) {
+      const f = toExact.get(x), L = r.length, len = (a, b) => (b - a + L) % L, at = new Set();
+      x.kids = !f ? [] : features.filter((k) => k.parent === f.label && len(f.start, k.start) <= len(f.start, f.end || L))
+        .filter((k) => { const p = `${k.start}-${k.end}`; return !at.has(p) && at.add(p); })
+        .sort((a, b) => len(f.start, a.start) - len(f.start, b.start));
+    }
   }
 
-  function strip(r) {
-    $("strip").innerHTML = r.parts.filter((p) => !p.minor).flatMap((p) => {
-      const c = cards[p.slug] || {};
-      const col = `var(--c-cat-${c.category || "other"})`;
-      const seg = (a, b) => `<i style="left:${100 * (a - 1) / r.length}%;width:${100 * (b - a + 1) / r.length}%;background:${col}"></i>`;
-      return p.start <= p.end ? [seg(p.start, p.end)] : [seg(p.start, r.length), seg(1, p.end)];
-    }).join("");
+  // ---- map and sequence, kept on one feature
+  const key = (f) => f && { label: f.label, start: f.start, end: f.end };
+  const kidName = (f) => bare(f.label);
+  function clicked(other) {
+    return (k) => {
+      const f = k && mol.features.find((g) => g.start === k.start && g.end === k.end && (g.label === k.label || kidName(g) === k.label));
+      other().select(f ? key(f) : null);
+      const top = f?.parent ? items.findIndex((x) => x.kids.includes(f)) : f ? items.indexOf(f.item) : -1;
+      sel = top < 0 ? null : top; kid = f?.parent && sel !== null ? items[sel].kids.indexOf(f) : null;
+      paint(true);
+    };
+  }
+  function views() {
+    const box = document.querySelector(".map"), sites = cuts ? shown.restriction_sites.filter((e) => e.suppliers >= 6) : undefined;
+    const clean = { ...mol, features: mol.features.map(({ item, ...f }) => f) };
+    const inMap = { ...clean, features: clean.features.map((f) => f.parent ? { ...f, color: "#0b1220" } : f) };
+    map = SeqmakePartView.mount(box, inMap, { height: Math.round(Math.min(600, box.clientWidth * .86)), panels: ["map"], selectMain: false, bare: true,
+      restrictionSites: sites, onSelect: clicked(() => seq), mapConfig: Site.MAP });
+    Site.fit(box);
+    seq = SeqmakePartView.mount(document.querySelector(".seqv"), clean, { height: 400, panels: ["sequence"], selectMain: false, bare: true,
+      restrictionSites: sites, onSelect: clicked(() => map) });
+  }
+  function point() {
+    const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]);
+    map.select(f ? key(f) : null); seq.select(f ? key(f) : null);
+  }
+  function pick(i, k = null) { sel = i; kid = k; point(); paint(true); }
+
+  // ---- the list: every feature once, in map order; the picked one opens in place
+  const sources = (s) => `<p class="src">${s.original ? `Original paper: ${esc(s.original.citation)}. ` : ""}Sources: ${s.sources.map((x) => out(x.url, x.label)).join(", ")}</p>`;
+  const DIFFERS = new Set(["difference", "piece", "named"]);
+  function opened(x) {
+    if (x.own) return `<div class="in"><p>Named by your file; no part here matches it${x.inside ? `. It lies in ${esc(x.inside)}` : ""}.</p>
+      <p>${suggest("Know what this is? Add it", { suggest: "missing" })}</p></div>`;
+    const c = cards[x.slug] || {}, s = x.story, own = shown.insights.findings.filter((q) => q.slug === x.slug);
+    const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + fs.map((q) => `<p><b>${esc(q.title)}.</b> ${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("") : "";
+    return `<div class="in"><p>${esc(c.type || "")}${x.label !== c.name ? `, ${esc(c.name || x.exact)}` : ""}</p>`
+      + (c.about ? `<p>${esc(c.about)}</p>` : "")
+      + (s ? `<h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}` : "")
+      + block("Differences from the reference sequence", own.filter((q) => DIFFERS.has(q.kind)))
+      + (x.unlike && !own.some((q) => DIFFERS.has(q.kind)) ? `<h2>Differences from the reference sequence</h2><p>${esc(x.unlike)}</p>` : "")
+      + block("On this plasmid", own.filter((q) => !DIFFERS.has(q.kind)))
+      + (x.kids.length ? `<h2>Sub-features</h2><ul class="plist">${x.kids.map((k, j) => `<li><button data-kid="${j}"${j === kid ? ' aria-current="true"' : ""}><b>${esc(kidName(k))}</b><span>${num(k.start + 1)}–${num(k.end)}</span></button></li>`).join("")}</ul>` : "")
+      + `<p class="acts"><a class="btn" href="${partUrl(x.slug)}">Part page</a>`
+      + suggest("Suggest an edit", s ? { suggest: "text", part: x.slug, name: s.common_name, field: "story", file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }
+        : { suggest: "part", part: x.slug, name: c.name }, "btn") + "</p></div>";
+  }
+  function paint(scroll) {
+    Site.ink(sel === null ? "" : items[sel].type);
+    $("nfeats").textContent = `Features (${items.length})`;
+    $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}"><button data-i="${i}" aria-expanded="${on}">`
+      + `${x.type ? sign(x.type) : "<span></span>"}<b>${esc(x.label)}</b><small>${range(x)}</small>`
+      + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${on ? opened(x) : ""}</li>`; }).join("");
+    if (!scroll || sel === null) return;
+    const li = $("feats").querySelector(".open"), panel = $("panel");
+    if (getComputedStyle(panel).overflowY === "auto") panel.scrollTop += li.getBoundingClientRect().top - panel.getBoundingClientRect().top;
   }
 
   function findings(all) {
-    const main = all.filter((f) => !f.minor), minor = all.filter((f) => f.minor);
-    const li = (f, i) => `<li class="${f.tone}${f.minor ? " minor" : ""}" data-i="${i}">`
-      + (f.tone === "check" ? '<div class="tag">Worth checking</div>' : "")
-      + `<h4>${esc(f.title)}</h4><p>${esc(f.text)}${f.url ? ` (<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source)}</a>)` : ""}</p>`
-      + `<div class="where">${range(f)}${f.slug ? ` · ${link(f.slug, "about this part")} · `
-        + suggest("Not right?", { suggest: "finding", part: f.slug, field: "result on the annotation page", private: `${f.title}. ${f.text}` }) : ""}</div></li>`;
-    const ordered = [...main, ...minor];
-    const btn = $("moref");
-    btn.hidden = !minor.length;
-    toggle(btn, `Show ${plural(minor.length, "minor finding")}`, "Hide minor findings", (open) => {
-      $("finds").innerHTML = ordered.slice(0, open ? undefined : main.length).map(li).join("");
-      $("nofinds").hidden = open || !!main.length;
-    });
-    $("nofinds").textContent = "Nothing unusual: the parts found here match the catalog’s sequences.";
-    $("sfind").classList.toggle("quiet", !main.length);
-    if (!main.length && minor.length) $("nofinds").textContent = "Nothing major: only small differences and short pieces.";
-    const at = (e) => { const x = e.target.closest("li[data-i]"); if (x) mark(ordered[+x.dataset.i]); };
-    $("finds").onmouseover = at; $("finds").onfocusin = at; $("finds").onmouseleave = () => mark(null);
+    const one = (f, i) => `<div class="fbox"><h4>${esc(f.title)}</h4><p>${esc(f.text)}${f.url ? ` (${out(f.url, f.source)})` : ""}</p>`
+      + `<div class="where src"><button class="linkbtn" data-f="${i}">${range(f)}</button>`
+      + suggest("Not right?", { suggest: "finding", part: f.slug || "annotation page", field: "result on the annotation page", private: `${f.title}. ${f.text}` }) + "</div></div>";
+    const block = (title, tone) => { const h = all.map((f, i) => (minor || !f.minor) && (f.tone === "check") === tone ? one(f, i) : "").join(""); return h && `<h2>${title}</h2>${h}`; };
+    $("findings").innerHTML = block("Worth checking", true) + block("About this plasmid", false);
   }
-
-  function stories(all) {
-    $("sstory").hidden = !all.length;
-    if (!all.length) return;
-    const art = (s) => `<article><a class="who" href="${partUrl(s.slug)}">${esc(s.common_name)}</a>`
-      + `<h4>${esc(s.hook)}</h4><p>${esc(s.text)}</p><div class="src">`
-      + (s.original ? `Original paper: ${esc(s.original.citation)}. ` : "")
-      + "Sources: " + s.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join(", ")
-      + "</div>" + suggest("Suggest an improvement", { suggest: "text", part: s.slug, name: s.common_name, field: "story",
-        file: `stories/${s.key}.json`, now: `${s.hook} ${s.text}` }) + "</article>";
-    $("morest").hidden = all.length <= 4;
-    toggle($("morest"), `Show all ${all.length} stories`, "Show fewer", (open) => {
-      $("stories").innerHTML = all.slice(0, open ? undefined : 4).map(art).join("");
-    });
-  }
-
   function fileCheck(c) {
-    $("sfile").hidden = !c;
+    $("filecheck").hidden = !c;
     if (!c) return;
-    const renamed = c.matched.filter((m) => !m.same_name);
-    $("fsum").innerHTML = `We found <b>${num(c.matched.length)}</b> of the ${plural(c.n_own, "feature")} in your file`
-      + (c.new.length ? `, and <b>${plural(c.new.length, "part")}</b> it does not mention` : "") + "."
-      + (c.only_yours.length ? " What only your file names stays on the map and in the download, marked “from your file”." : "");
-    const table = (head, rows) => `<table class="found"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
-    const block = (title, head, rows) => rows.length ? `<details class="flist"><summary>${title}</summary>${table(head, rows)}</details>` : "";
+    const renamed = c.matched.filter((m) => !m.same_name), link = (x, t) => x.slug ? `<a href="${partUrl(x.slug)}">${esc(t)}</a>` : esc(t);
+    const table = (title, head, rows) => rows.length ? `<details class="flist"><summary>${title}</summary><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></details>` : "";
     const pos = (x) => `<td class="num">${range(x)}</td>`;
-    $("flists").innerHTML =
-      block(`${plural(c.new.length, "part")} your file does not mention`, ["Part", "Position"],
-        c.new.map((x) => `<tr><td>${link(x.slug, names(x.slug, x.label))}</td>${pos(x)}</tr>`))
-      + block(`${plural(c.only_yours.length, "feature")} only your file has`, ["Your name", "Position", ""],
-        c.only_yours.map((x) => `<tr><td>${esc(x.yours)}</td>${pos(x)}<td>${x.inside ? "inside " + esc(x.inside) : ""}</td></tr>`))
-      + block(`${plural(renamed.length, "feature")} the catalog has another name for`, ["Your name", "In the catalog, at this place", "Position"],
-        renamed.map((x) => `<tr><td>${esc(x.yours)}</td><td>${x.slug ? link(x.slug, names(x.slug, x.ours)) : esc(x.ours)}</td>${pos(x)}</tr>`));
+    $("filecheck").innerHTML = `<h2>Compared with your file</h2><p>${num(c.matched.length)} of the ${plural(c.n_own, "feature")} in your file match a part here`
+      + (c.new.length ? `, and ${plural(c.new.length, "part")} found here ${c.new.length === 1 ? "is" : "are"} not in your file` : "") + "."
+      + (c.only_yours.length ? " What only your file names stays on the map and in the download." : "") + "</p>"
+      + table(`${plural(c.new.length, "part")} not in your file`, ["Part", "Position"], c.new.map((x) => `<tr><td>${link(x, x.label)}</td>${pos(x)}</tr>`))
+      + table(`${plural(renamed.length, "feature")} with another name here`, ["In your file", "Here", "Position"], renamed.map((x) => `<tr><td>${esc(x.yours)}</td><td>${link(x, x.ours)}</td>${pos(x)}</tr>`));
   }
-
   function gaps(all, short) {
-    $("sgap").hidden = !all.length && !short.length;
-    $("shortgaps").hidden = !short.length;
-    $("shortgaps").textContent = short.length ? `${all.length ? "Shorter stretches" : "Short stretches"} without a known part: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.` : "";
-    $("gaps").innerHTML = all.map((g, i) => {
-      const prot = g.orf_aa > 0 && !!g.frame, both = prot && g.rival_aa > 0;
-      const what = esc(g.frame);
+    $("gaps").hidden = !all.length && !short.length;
+    $("gaps").innerHTML = "<h2>No known part here</h2>" + (all.length ? "<p>Often this is your insert.</p>" : "") + all.map((g, i) => {
+      const prot = g.orf_aa > 0 && !!g.frame, both = prot && g.rival_aa > 0, protein = prot && !both;
       const said = g.yours.length ? ` Your file ${g.all_yours ? "calls it" : "has here:"} ${esc(list(g.yours))}.` : "";
-      return `<div class="gap" data-i="${i}"><b>${range(g)}</b><span>${num(g.length)} bp.${said} ${what}</span>`
+      return `<div class="gap"><button class="linkbtn" data-g="${i}"><b>${range(g)}</b></button> ${num(g.length)} bp.${said} ${esc(g.frame)}`
         + `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
         + Object.entries({ CMD: "Put", PROGRAM: both ? "blastx" : prot ? "blastp" : "blastn", DATABASE: prot ? "nr" : "nt",
-                           QUERY: prot && !both ? g.protein : g.seq }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
-        + `<button class="ghostbtn" title="Sends ${prot && !both ? "this protein sequence" : "these " + num(g.length) + " bases"} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${prot && !both ? "protein" : "stretch"})</button></form>`
-        + suggest("Know what this is? Add it to the catalog", { suggest: "missing", private: g.seq }) + "</div>";
-    }).join("");
-    $("gaps").onmouseover = (e) => { const x = e.target.closest(".gap"); if (x) mark(all[+x.dataset.i]); };
-    $("gaps").onmouseleave = () => mark(null);
+                           QUERY: protein ? g.protein : g.seq }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
+        + `<button class="btn" title="Sends ${protein ? "this protein sequence" : `these ${num(g.length)} bases`} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${protein ? "protein" : "stretch"})</button></form>`
+        + suggest("Know what this is? Add it", { suggest: "missing", private: g.seq }) + "</div>";
+    }).join("") + (short.length ? `<p class="src">${all.length ? "Shorter stretches" : "Short stretches"}: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.</p>` : "");
   }
-
-  function partsTable(all) {
-    const minor = all.filter((p) => p.minor).length;
-    $("found").hidden = !all.length; $("nofound").hidden = !!all.length;
-    $("morep").hidden = !minor;
-    toggle($("morep"), `Show ${num(minor)} minor`, "Hide minor", (open) => {
-      $("found").querySelector("tbody").innerHTML = all.filter((p) => open || !p.minor).map((p) =>
-        `<tr class="${p.minor ? "minor" : ""}"><td>${link(p.slug, names(p.slug, p.label))}`
-        + `${p.piece ? '<span class="mtag">piece</span>' : ""}${p.unlike ? `<span class="unlike">${esc(p.unlike)}</span>` : ""}</td><td>${esc((cards[p.slug] || {}).type || p.type)}</td>`
-        + `<td class="num">${range(p)}</td><td class="num">${p.strand}</td></tr>`).join("");
-    });
-  }
-
-  function show(r) {
-    shown = r;
-    const x = r.insights, p = x.profile;
-    $("result").hidden = false;
-    $("rname").textContent = r.name === "sequence" ? "Your sequence" : r.name;
-    const nParts = new Set(r.parts.filter((q) => !q.minor).map((q) => q.slug)).size;
-    $("rmeta").innerHTML = [`${num(r.length)} bp`, r.topology, plural(nParts, "catalog part")]
-      .map((s) => `<span>${esc(s)}</span>`).join("");
-    const facts = p.kind.map(esc);      // then where it replicates, and what selects for it: a gene that works in one kind of cell says which
-    if (p.replicates_in.length) facts.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
+  function facts(p) {
+    const f = p.kind.map(esc), short = (s) => s.replace(/ \(.*\)$/, "");
+    if (p.replicates_in.length) f.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
     for (const c of p.copies || []) {
-      const bare = (s) => s.replace(/ \(.*\)$/, "");
-      const where = bare(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
-      facts.push(`Copy number with the ${esc(bare(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>).`);
+      const where = short(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
+      f.push(`Copy number with the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
     }
-    if (p.markers.length) facts.push(`Selection: ${list(p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length === 1 ? ` (${esc(list(p.selects[m]))})` : ""}`))}.`);
-    $("rfacts").innerHTML = facts.join(" ");
-    $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join("");
-    $("rnotes").hidden = !r.notes.length;
-    strip(r); findings(x.findings); stories(x.stories); fileCheck(x.map_check); gaps(x.unexplained, x.short_gaps || []); partsTable(r.parts);
-    // the map draws no narrower than this: on a phone, draw it at that size and shrink it
-    const view = $("view"), room = view.parentElement.clientWidth, need = 520;
-    const k = room < need ? room / need : 1;
-    view.style.cssText = k < 1 ? `width:${need}px;transform:scale(${k});transform-origin:0 0;margin-bottom:${-(1 - k) * 500}px` : "";
-    window.SeqmakePartView.mount(view, r.molecule,
-      { height: k < 1 ? 500 : 560,
-        panels: k < 1 ? ["map"] : ["features", "map", "sequence"], selectMain: false,
-        restrictionSites: r.restriction_sites });
+    if (p.markers.length) f.push(`Selection: ${list(p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length === 1 ? ` (${esc(list(p.selects[m]))})` : ""}`))}.`);
+    return f.join(" ");
+  }
+
+  function draw() {
+    const was = sel === null ? null : items[sel];
+    prepare(shown);
+    const i = was ? items.findIndex((x) => x.start === was.start && x.end === was.end && x.exact === was.exact) : -1;
+    sel = i < 0 ? null : i; kid = null;
+    findings(shown.insights.findings); paint(false); views();
+    if (sel !== null) point();
+  }
+  function show(r) {
+    shown = r; sel = kid = null; minor = false; cuts = false;
+    view(true);
+    const x = r.insights, name = r.name === "sequence" ? "Your sequence" : r.name;
+    document.title = `${name}, annotated`;
+    $("rname").textContent = name;
+    $("rmeta").textContent = `${num(r.length)} bp, ${r.topology}.`;
+    $("rfacts").innerHTML = facts(x.profile);
+    $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join(""); $("rnotes").hidden = !r.notes.length;
+    $("topology").hidden = !!input?.tells; $("topology").textContent = `Annotate as ${r.topology === "circular" ? "linear" : "circular"}`;
+    $("cutters").setAttribute("aria-pressed", "false");
+    const hidden = r.parts.filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
+    $("minor").hidden = !hidden && !notes; $("minor").setAttribute("aria-pressed", "false");
+    $("minor").textContent = `Show ${[hidden && plural(hidden, "minor feature"), notes && plural(notes, "minor remark")].filter(Boolean).join(" and ")}`;
+    gaps(x.unexplained, x.short_gaps || []); fileCheck(x.map_check);
+    draw();
+    const slug = Site.params().get("part"), i = slug ? items.findIndex((q) => q.slug === slug) : -1;
+    if (i >= 0) pick(i);
     if (dlUrl) URL.revokeObjectURL(dlUrl);
     dlUrl = URL.createObjectURL(new Blob([r.genbank], { type: "text/plain" }));
-    $("dlgb").href = dlUrl;
-    $("dlgb").download = (r.molecule.name || "annotated") + ".gb";
-    $("result").focus({ preventScroll: true });
-    $("result").scrollIntoView({ block: "start",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    $("dlgb").href = dlUrl; $("dlgb").download = (r.molecule.name || "annotated") + ".gb";
+    $("panel").scrollTop = 0; scrollTo(0, 0);
+    $("rname").focus({ preventScroll: true });
   }
 
-  // ---------------------------------------------------------------- the hover card
-  const card = document.createElement("div");
-  card.className = "hovercard";
-  card.hidden = true;
-  card.setAttribute("role", "tooltip");
-  document.body.appendChild(card);
-  function cardHtml(slug) {
-    const c = cards[slug];
-    if (!c) return "";
-    const facts = [c.type, c.length, c.sourced ? "traced to a public record" : "source not established"].filter(Boolean);
-    return `<div class="hc-name">${esc(c.common || c.name)}</div>`
-      + (c.common && c.common !== c.name ? `<div class="hc-piece">Catalog name: ${esc(c.name)}</div>` : "")
-      + (c.synonyms.length ? `<div class="hc-syn">Also known as ${c.synonyms.map(esc).join(", ")}</div>` : "")
-      + `<div class="hc-facts">${facts.map(esc).join(" · ")}</div>`
-      + (c.about ? `<div class="hc-about">${esc(c.about)}</div>` : "");
+  $("cutters").onclick = () => { cuts = !cuts; $("cutters").setAttribute("aria-pressed", cuts); views(); if (sel !== null) point(); };
+  $("minor").onclick = () => { minor = !minor; $("minor").setAttribute("aria-pressed", minor); draw(); };
+  $("topology").onclick = () => { input.circular = shown.topology !== "circular"; run(); };
+  // a stretch of the plasmid that is no feature: the feature it touches most is opened, else it is only pointed out
+  function goTo(o) {
+    const same = items.findIndex((x) => x.start === o.start && x.end === o.end), of = items.findIndex((x) => o.slug && x.slug === o.slug), at = same >= 0 ? same : of;
+    if (at >= 0) return pick(at);
+    const f = { label: "This stretch", type: "misc_feature", strand: 0, start: o.start - 1, end: o.end, qualifiers: {}, color: "#94a3b8" };
+    const base = mol; mol = { ...mol, features: [...mol.features, f] }; sel = kid = null; paint(false); views(); mol = base;
+    map.select(key(f)); seq.select(key(f));
   }
-  function showCard(a) {
-    const html = cardHtml(a.dataset.slug);
-    if (!html) return;
-    card.innerHTML = html;
-    card.hidden = false;
-    const r = a.getBoundingClientRect();
-    const w = Math.min(380, window.innerWidth - 24);
-    card.style.width = w + "px";
-    card.style.left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + window.scrollX + "px";
-    const below = r.bottom + 8 + card.offsetHeight < window.innerHeight;
-    card.style.top = (below ? r.bottom + 8 : r.top - 8 - card.offsetHeight) + window.scrollY + "px";
-  }
-  const hide = () => { card.hidden = true; };
-  const res = $("result");
-  ["mouseover", "focusin"].forEach((t) => res.addEventListener(t, (e) => {
-    const a = e.target.closest("a[data-slug]"); if (a) showCard(a); }));
-  ["mouseout", "focusout"].forEach((t) => res.addEventListener(t, (e) => {
-    if (e.target.closest("a[data-slug]")) hide(); }));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
-  window.addEventListener("scroll", hide, { passive: true });
-
-  refresh();
+  $("panel").addEventListener("click", (e) => {
+    const k = e.target.closest("[data-kid]"), a = e.target.closest("[data-i]"), f = e.target.closest("[data-f]"), g = e.target.closest("[data-g]");
+    if (k) pick(sel, kid === +k.dataset.kid ? null : +k.dataset.kid);
+    else if (a) pick(+a.dataset.i === sel ? null : +a.dataset.i);
+    else if (f) goTo(shown.insights.findings[+f.dataset.f]);
+    else if (g) goTo(shown.insights.unexplained[+g.dataset.g]);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!shown || $("result").hidden || e.target.closest("input,textarea,select,dialog") || e.ctrlKey || e.metaKey || e.altKey) return;
+    const n = items.length;
+    if (e.key === "Escape") pick(null);
+    else if (e.key === "ArrowRight" && n) pick(sel === null ? 0 : (sel + 1) % n);
+    else if (e.key === "ArrowLeft" && n) pick(sel === null ? n - 1 : (sel + n - 1) % n);
+  });
 })();

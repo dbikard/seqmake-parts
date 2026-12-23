@@ -1,0 +1,23 @@
+// A part's sequence, with its sub-features on it, in the viewer the site shares with seqmake.
+"use strict";
+(() => {
+  const { $, esc, num } = Site, box = $("#viewer");
+  if (!box) return;
+  const mol = JSON.parse($("script", box).textContent), unit = mol.kind === "protein" ? "residues" : "bases";
+  const main = mol.features.find((f) => !f.parent), kids = mol.features.filter((f) => f.parent);
+  if (main) main.color = Site.typeColor(box.dataset.t);
+  let map = null, seq = null;
+  const picked = (other) => (f) => {
+    other()?.select(f);
+    const k = f && kids.find((q) => q.label === f.label && q.start === f.start);
+    const note = k && [].concat(k.qualifiers?.note || []).join(" ");
+    $(".pnote").innerHTML = k ? `<b>${esc(k.label)}</b>, ${unit} ${num(k.start + 1)}–${num(k.end)}${note ? `. ${esc(note)}` : ""}` : "";
+  };
+  const o = { selectMain: true, bare: true, mapConfig: Site.MAP }, n = mol.length_bp || mol.watson.length, rows = Math.ceil(n / 70);
+  // on a short part the sequence shows every sub-feature at once; a map would only repeat it
+  if (kids.length && n > 600) {
+    map = SeqmakePartView.mount($(".pmap"), mol, { ...o, height: 200, panels: ["map"], onSelect: picked(() => seq) });
+    Site.fit($(".pmap"), 420);
+  }
+  seq = SeqmakePartView.mount($(".pseq"), mol, { ...o, height: Math.min(460, 90 + rows * (kids.length ? 46 : 22)), panels: ["sequence"], onSelect: picked(() => map) });
+})();

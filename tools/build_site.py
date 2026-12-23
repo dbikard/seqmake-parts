@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
-"""Static-site generator: the index, part pages and annotate page.
+"""Static-site generator.
 
-The site is the redesign (proposals/site-redesign/), promoted to production:
-  * ``site/index.html``            — the browse/search/filter SPA; cards LINK to the
-                                     static part pages (no in-page drawer).
-  * ``site/parts/<slug>/index.html`` — a static part page in the same design: header +
-                                     meta, the embedded ``seqmake-part-view`` widget, the
-                                     full functional claims (confidence / usefulness /
-                                     verification-status badges, source quote + link),
-                                     references, and downloads. Server-rendered HTML at the
-                                     SAME URL the live w3id IRIs + agent-layer index.json
-                                     already point to (``…/parts/<slug>/``).
-  * ``site/assets/site.css``       — the shared design (extracted from the prototype).
-  * ``site/assets/seqmake-part-view.js`` — the vendored viewer widget.
-  * ``site/parts_index.json``      — the browse index (also used by external consumers).
+  ``site/index.html``             home: the box (a plasmid or a part's name) and the part types
+  ``site/parts/index.html``       browse: every part by type, narrowed by assets/browse.js
+  ``site/parts/<slug>/``          one page per part, at the address its permanent IRI leads to
+  ``site/annotate/``              the annotation page and its engine
+  ``site/collections/<id>/``      a collection, at the address its permanent IRI leads to
+  ``site/assets/``                style, scripts, fonts, the type signs, search.json, the viewer shared
+                                  with seqmake (vendored, never edited here)
 
-Reads ``catalog.json`` (the manifest build_catalog.py emits) for everything except the
-widget's sequence/features, which come from each part's ``.gb`` via ``build_molecule_json``.
-Run AFTER ``build_catalog.py`` (it produces catalog.json + the parts/files/ downloads).
+Templates are in ``tools/site_templates/``; ``type_signs.json`` there gives each part type its color
+and sign. The site's name is written once, in ``NAME``. Reads ``catalog.json`` for everything except
+the viewer's sequence and features, which come from each part's ``.gb``. Run AFTER ``build_catalog.py``.
 
 Usage:  python tools/build_site.py  [--out site]
 """
@@ -37,12 +31,10 @@ import markdown
 
 from build_catalog import build_molecule_json, load_hosts  # the real widget contract
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
-from part_categories import CATEGORIES, category_for, category_label, chip_label
+from part_types import PART_TYPES, chip_label
 
 ROOT = Path(__file__).resolve().parent.parent
-# The production SPA template (a copy of the proposals/site-redesign prototype; production
-# must not depend on a proposals/ file). Its <style> is extracted to assets/site.css at build.
-TEMPLATE = ROOT / "tools" / "site_templates" / "index.html"
+TEMPLATES = ROOT / "tools" / "site_templates"
 WIDGET = ROOT / "docs" / "assets" / "seqmake-part-view.js"
 # Self-hosted fonts (SIL OFL 1.1): no page fetches from a font CDN, so visitors'
 # IPs never reach Google.
@@ -56,21 +48,86 @@ ANNOTATE_WHEEL = ROOT / "docs" / "assets" / "annotate"
 E = html.escape
 
 
-def _category(part: dict) -> str | None:
-    """The part's browse category (tools/part_categories.py): the manifest's
-    ``category``, or derived from its SO term and feature key."""
-    return part.get("category") or category_for(part.get("so_term"), part.get("feature_type"))
+NAME = "SeqMake Parts"
+REPO = "https://github.com/dbikard/seqmake-parts"
+SITE_URL = "https://dbikard.github.io/seqmake-parts/"
 
 
 def tlabel(part: dict) -> str:
-    """The short type chip of a part: specific where its SO term says more than
-    its category (IRES, polyA signal, oriT), else the category's singular."""
-    return chip_label(part.get("so_term"), _category(part), part.get("so_name"))
+    """The short type of a part: its SO term where that says more (IRES, polyA signal, oriT)."""
+    return chip_label(part.get("so_term"), part.get("part_type"))
 
 
-def cat_var(cat: str | None) -> str:
-    """The CSS colour variable of a category (defined in the site template)."""
-    return f"var(--c-cat-{cat or 'other'})"
+# ---------------------------------------------------------------- the frame of every page
+
+def type_signs() -> dict[str, dict]:
+    signs = json.loads((TEMPLATES / "type_signs.json").read_text(encoding="utf-8"))
+    return {t: signs[t] for t in PART_TYPES}
+
+
+def signs_svg() -> str:
+    """Every type's sign, as one file the pages take their drawings from."""
+    return ('<svg xmlns="http://www.w3.org/2000/svg">' + "".join(
+        f'<symbol id="{t}" viewBox="0 0 {n} {n}"><path d="{x["path"]}" fill="none" stroke="currentColor" '
+        f'stroke-width="{2.8 if x["sbol"] else 3}" stroke-linejoin="round" stroke-linecap="round"/></symbol>'
+        for t, x in type_signs().items() for n in (45 if x["sbol"] else 48,)) + "</svg>\n")
+
+
+def site_css() -> str:
+    return (TEMPLATES / "site.css").read_text(encoding="utf-8") + "\n/* the color of each part type */\n" + "".join(
+        f".i-{t}{{--i:{x['color']}}}\n" for t, x in type_signs().items())
+
+
+def sign(t: str, root: str) -> str:
+    return f'<svg class="sign" aria-hidden="true"><use href="{root}assets/signs.svg#{t}"/></svg>'
+
+
+def _header(root: str, band: str = "", home: bool = False, here: str = "") -> str:
+    """Name, menu and the one box; ``band`` is the part type that gives it its color."""
+    def item(key, href, text):
+        return f'<a href="{root}{href}"{" aria-current=" + chr(34) + "page" + chr(34) if key == here else ""}>{text}</a>'
+    menu = (item("annotate", "annotate/", "Annotate") + item("browse", "parts/", "Browse parts")
+            + item("example", "annotate/?example=pUC19", "Example plasmid") + item("contribute", "#contribute", "Contribute"))
+    ph = "Paste a sequence, or type the name of a part"
+    box = (f'<div class="box"><div class="picker"><label class="vh" for="q">{ph}</label>'
+           f'<input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" '
+           f'autocomplete="off" spellcheck="false" placeholder="{ph}"><ul id="qlist" role="listbox" aria-label="Parts" hidden></ul></div>'
+           '<button class="btn" id="open">Open a file</button>'
+           '<input type="file" id="file" accept=".gb,.gbk,.gbff,.genbank,.ape,.fa,.fas,.fasta,.fna,.txt,.seq,.dna" hidden></div>')
+    hint = (f'<p class="hint"><span>Try <a href="{root}parts/EGFP/">EGFP</a>, <a href="{root}parts/pUC_ori/">pUC ori</a> or '
+            f'<a href="{root}annotate/?example=pUC19">the plasmid pUC19</a>.</span>'
+            '<span>GenBank, FASTA and SnapGene files.</span><span>Your sequence stays on your computer.</span></p>') if home else ""
+    return (f'<header class="band{" i-" + band if band else ""}"><div class="w top"><a class="home" href="{root or "./"}">{NAME}</a>'
+            f'<nav aria-label="Site">{menu}<button type="button" data-theme-toggle>Dark</button></nav></div>'
+            f'<div class="w {"ask" if home else "slim"}">{"<h1>Annotate a plasmid, or look up a part</h1>" if home else ""}{box}{hint}</div></header>')
+
+
+def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: bool = False, here: str = "",
+         head: str = "", scripts: str = "") -> str:
+    """A whole page. The theme is set before anything is drawn, so a dark page never flashes white."""
+    return f"""<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}{"" if home else " | " + NAME}</title>
+<meta name="description" content="{E(desc[:180])}">
+{head}<script>try{{document.documentElement.dataset.theme=localStorage.getItem("seqmake-parts-theme")||"light"}}catch(e){{}}</script>
+<link rel="stylesheet" href="{root}assets/fonts/fonts.css">
+<link rel="stylesheet" href="{root}assets/site.css">
+<script src="{root}assets/site.js"></script>
+</head>
+<body>
+{_header(root, band, home, here)}
+<main>
+{body}
+</main>
+<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}#about">About</a><a href="{root}parts/">All parts</a>
+<a href="{REPO}">GitHub</a><a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
+<script src="{root}assets/suggest.js"></script>
+{scripts}</body>
+</html>
+"""
 
 
 # ---------------------------------------------------------------- part page
@@ -84,7 +141,7 @@ def _src_link(s: dict) -> str:
            else f"doi:{s['doi']}" if s.get("doi") else "source")
     loc = ", ".join(x for x in (s.get("figure"), s.get("table"), s.get("page")) if x)
     a = f'<a href="{E(url)}" target="_blank" rel="noopener">{E(lab)}</a>' if url else E(lab)
-    return a + (f" · {E(loc)}" if loc else "")
+    return a + (f", {E(loc)}" if loc else "")
 
 
 def current_claims(p: dict) -> list[dict]:
@@ -109,12 +166,12 @@ def copy_numbers(p: dict) -> list[dict]:
     return out
 
 
-def _copy_row(p: dict) -> str:
+def _copy_html(p: dict) -> str:
     lines = "".join(
-        f'<li><b>{E(c["copies"])}</b> {E(c["unit"])} · {E(", ".join(x for x in (c["plasmid"] + (" in " + c["host"] if c["host"] else ""), c["condition"]) if x))}'
+        f'<li><b>{E(c["copies"])}</b> {E(c["unit"])}, {E(", ".join(x for x in (c["plasmid"] + (" in " + c["host"] if c["host"] else ""), c["condition"]) if x))}'
         f' ({_a(c["url"], E(c["source"]))})</li>' for c in copy_numbers(p))
-    return (f'<ul class="copies">{lines}</ul><div class="cnote">Measured on the plasmid named: another plasmid '
-            'with this origin can differ.</div>') if lines else ""
+    return (f'<h2>Copy number</h2><ul class="copies">{lines}</ul><p class="src">Measured on the plasmid named: another plasmid '
+            'with this origin can differ.</p>') if lines else ""
 
 
 def lede(p: dict) -> str:
@@ -144,54 +201,38 @@ def _status_badge(c: dict) -> str:
     st = c.get("analysis_status")
     what = "abstract" if c.get("source_read") == "abstract" else "source"
     if is_confirmed(c):
-        return f'<span class="cbadge cc" title="A second agent read the cited {what} and found it supports this">✓ checked against the {what}</span>'
+        return f'<span class="ok" title="A second agent read the cited {what} and found it supports this">Checked against the {what}</span>'
     if is_corrected(c):
-        return f'<span class="cbadge cc" title="A second agent read the cited {what} and corrected the claim to what it says">✎ corrected from the {what}</span>'
+        return f'<span class="ok" title="A second agent read the cited {what} and corrected the claim to what it says">Corrected from the {what}</span>'
     if st == "flagged":
-        return '<span class="cbadge fl" title="A second agent read the cited source: it supports this only in part, or has been superseded">⚑ partly supported</span>'
+        return '<span class="warn" title="A second agent read the cited source: it supports this only in part, or has been superseded">Partly supported</span>'
     if st == "sources-pending" and what == "abstract":
-        return '<span class="cbadge sp" title="The abstract does not settle this claim, and the full text could not be read">full text not read yet</span>'
+        return '<span title="The abstract does not settle this claim, and the full text could not be read">Full text not read yet</span>'
     if st == "sources-pending" and c.get("source_read") == "full_text":
-        return '<span class="cbadge sp" title="A review supports this; the original paper has not been read">supported by a review</span>'
+        return '<span title="A review supports this; the original paper has not been read">Supported by a review</span>'
     if st == "sources-pending":
-        return '<span class="cbadge sp" title="The cited source could not be read yet">source not read yet</span>'
-    return '<span class="cbadge pd" title="No second agent has checked this against the cited source yet">not checked yet</span>'
+        return '<span title="The cited source could not be read yet">Source not read yet</span>'
+    return '<span title="No second agent has checked this against the cited source yet">Not checked yet</span>'
 
 
 def _claim_html(c: dict) -> str:
-    conf = (f'<span class="cbadge cf-{E(c["confidence"])}">{E(c["confidence"])} confidence</span>'
-            if c.get("confidence") else "")
-    use = (f'<span class="cbadge us">★ {E(c["usefulness"])} usefulness</span>'
-           if c.get("usefulness") else "")
     src = c.get("source", {})
     # only words taken from the source go in quotation marks; a "catalog-doc" passage is ours
     q = ("" if not src.get("quote") else
-         f'<div class="cl-quote own">Our summary: {E(src["quote"])}</div>'
-         if src.get("quote_source") == "catalog-doc" else
-         f'<div class="cl-quote">“{E(src["quote"])}”</div>')
-    cm = (f'<div class="cl-quote" style="font-style:normal;border-color:var(--gold)">⚠ {E(c["comment"])}</div>'
-          if c.get("comment") else "")
-    ctype = E((c.get("type") or "").replace("_", " "))
-    return (f'<div class="claimcard">'
-            f'<div class="cl-top"><span class="typechip">{ctype}</span>'
-            f'{conf}{use}{_status_badge(c)}</div>'
-            f'<p class="cl-label">{E(c.get("label",""))}</p>{q}{cm}'
-            f'<div class="cl-src">{_src_link(c.get("source", {}))}</div></div>')
+         f'<p class="src">Our summary: {E(src["quote"])}</p>' if src.get("quote_source") == "catalog-doc" else
+         f'<blockquote>“{E(src["quote"])}”</blockquote>')
+    note = f'<p class="src warn">{E(c["comment"])}</p>' if c.get("comment") else ""
+    return (f'<div class="claim"><p>{E(c.get("label", ""))}</p>{q}{note}'
+            f'<p class="src">{_src_link(src)}. {_status_badge(c)}</p></div>')
 
 
 def _ref_html(r: dict) -> str:
-    doi = None
     m = re.search(r"doi:(\S+)", r.get("comment", "") or "")
-    if m:
-        doi = m.group(1)
     pmid = r.get("pubmed_id") or r.get("pmid")
-    url = (f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid
-           else f"https://doi.org/{doi}" if doi else "")
-    link = f' <a href="{E(url)}" target="_blank" rel="noopener">{("PMID " + E(pmid)) if pmid else "link"}</a>' if url else ""
-    bits = "".join(x for x in (
-        f' — {E(r["authors"])}' if r.get("authors") else "",
-        f' · {E(r["journal"])}' if r.get("journal") else "") )
-    return f'<div class="refitem"><span class="rt">{E(r.get("title",""))}</span>{bits}{link}</div>'
+    url = (f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else f"https://doi.org/{m[1]}" if m else "")
+    title = E((r.get("title") or (f"PMID {pmid}" if pmid else "Link")).rstrip("."))
+    by = ". ".join(E(r[k].rstrip(".")) for k in ("authors", "journal") if r.get(k))
+    return f'<li>{_a(url, title) if url else title} <span class="src">{by}</span></li>'
 
 
 # Accessions and identifiers inside a free-text sequence_source, linked to their
@@ -242,28 +283,10 @@ def linkify_source(text: str) -> str:
     return "".join(out)
 
 
-REPO = "https://github.com/dbikard/seqmake-parts"
-
-
-def _masthead(toggle: bool = False, root: str = "../../") -> str:
-    """The index page's masthead, for a page below the site root (``root`` is the
-    relative path back to it: ``../../`` from parts/<slug>/)."""
-    btn = ('<button class="iconbtn" id="themeToggle" aria-label="Toggle dark mode" '
-           'title="Toggle theme">◑</button>') if toggle else ""
-    return ('<header class="masthead"><div class="row">'
-            f'<a class="wordmark" href="{root}"><b>SeqMake</b><span class="div"></span>'
-            '<small>Parts&nbsp;·&nbsp;Knowledge&nbsp;Base</small></a><div class="spacer"></div>'
-            f'<a class="navlink keep" href="{root}">Browse</a>'
-            f'<a class="navlink keep" href="{root}annotate/">Annotate</a>'
-            f'<a class="navlink" href="{root}#contribute">Contribute</a>'
-            f'<a class="navlink" href="{REPO}">GitHub</a>{btn}'
-            '</div><div class="ladder"></div></header>')
-
-
-def suggest_button(label: str, **about: str) -> str:
+def suggest_button(label: str, cls: str = "", **about: str) -> str:
     """Opens the suggestion form (suggest.js) on what the button is next to."""
     data = " ".join(f'data-{k}="{E(v)}"' for k, v in about.items() if v)
-    return f'<button type="button" class="sugbtn" {data}>{label}</button>'
+    return f'<button type="button" class="{("sugbtn " + cls).strip()}" {data}>{label}</button>'
 
 
 def report_url(part: dict) -> str:
@@ -275,43 +298,39 @@ def report_url(part: dict) -> str:
 
 
 def _source_html(part: dict) -> str:
-    """The 'Sequence source' section: the deposit the sequence was taken from, or,
-    for an unsourced part, what is known and an invitation to name the deposit."""
+    """Where the sequence was taken from, or, for an unsourced part, what is known and an
+    invitation to name the record."""
     if part.get("sourced"):
-        return ('<div class="dsec">Sequence source</div>'
-                '<div class="srcbox ok"><div class="srchead">'
-                '<span class="srcbadge ok">≡ Traced to its source</span></div>'
-                f'<p>{linkify_source(part.get("sequence_source", ""))}</p></div>')
+        return f'<h2>Sequence source</h2><p>{linkify_source(part.get("sequence_source", ""))}</p>'
     closest = part.get("closest_deposit")
-    near = (f'<p><span class="dk">Closest deposit</span> {linkify_source(closest)}</p>'
-            if closest else "")
-    return ('<div class="dsec">Sequence source</div>'
-            '<div class="srcbox no"><div class="srchead">'
-            '<span class="srcbadge no">○ Not yet traced to a source</span></div>'
-            '<p>No public record found so far carries this exact sequence. Use it to find '
-            'the element in a map, and check it against your own source before relying on it.</p>'
-            f'{near}<p>Know where it comes from? '
-            f'<a href="{E(report_url(part))}" target="_blank" rel="noopener">Tell us</a>.</p></div>')
+    near = f'<p>Closest record: {linkify_source(closest)}</p>' if closest else ""
+    return ('<h2>Sequence source</h2><p>Not yet traced to a source. No public record found so far carries this exact sequence. '
+            'Use it to find the element on a map, and check it against your own source before relying on it.</p>'
+            f'{near}<p>Know where it comes from? <a href="{E(report_url(part))}" target="_blank" rel="noopener">Tell us</a>.</p>')
 
 
-def _mol_mount(mol: dict | None) -> str:
+def _viewer(part: dict, mol: dict | None) -> str:
     if not mol:
         return ""
     j = json.dumps(mol, separators=(",", ":")).replace("<", "\\u003c")
-    return ('<div class="partview"><div data-part-view data-height="380">'
-            f'<script type="application/json">{j}</script></div></div>')
+    return (f'<h2>Sequence ({_length(part)})</h2><div id="viewer" data-t="{part.get("part_type")}"><div class="pmap"></div><div class="pseq"></div>'
+            f'<p class="pnote" aria-live="polite"></p><script type="application/json">{j}</script></div>')
+
+
+def _length(part: dict) -> str:
+    n = part.get("length")
+    return "" if n is None else f"{n:,} {'aa' if part.get('kind') == 'protein' else 'bp'}"
 
 
 def story_html(slug: str) -> str:
-    """Where the part came from, for a part that has a story (stories/*.json)."""
+    """The part's history, for a part that has one (stories/*.json)."""
     out = []
     for s in map(public_story, load_stories()):
         if slug in s["applies_to"]:
             src = ", ".join(_a(x["url"], E(x["label"])) for x in s["sources"])
             orig = f'Original paper: {E(s["original"]["citation"])}. ' if s["original"] else ""
-            out.append(f'<div class="dsec">Where it came from</div><div class="story"><h2>{E(s["hook"])}</h2>'
-                       f'<p>{E(s["text"])}</p><p class="ssrc">{orig}Sources: {src}</p>'
-                       + suggest_button("Suggest an improvement", suggest="text", part=slug, field="story",
+            out.append(f'<div class="story"><h2>{E(s["hook"])}</h2><p>{E(s["text"])}</p><p class="src">{orig}Sources: {src}</p>'
+                       + suggest_button("Suggest an edit", suggest="text", part=slug, field="story",
                                         file=f"stories/{s['key']}.json", now=f"{s['hook']} {s['text']}") + "</div>")
     return "".join(out)
 
@@ -330,191 +349,173 @@ def doc_html(slug: str, desc: str = "") -> str:
         text = "## " + rest
     text = re.sub(r"\]\(([A-Za-z0-9_.-]+)\.md\)", r"](../\1/)", text)
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
-    return f'<div class="dsec">In detail</div><div class="prose">{body}</div>'
+    return f'<h2>In detail</h2><div class="prose">{re.sub(r"<(/?)h2>", r"<\1h3>", body)}</div>'
 
 
-def part_page(part: dict, mol: dict | None, css_href: str, asset_dir: str) -> str:
-    slug, name = part["slug"], part["name"]
-    kind = part.get("kind")
-    length = part.get("length")
-    length_lbl = (f"{length} {'aa' if kind == 'protein' else 'bp'}" if length is not None else "—")
-    base = f"https://dbikard.github.io/seqmake-parts/parts/{slug}/"
-    srcbadge = ('<span class="badge val" title="Sequence taken from a named public source">'
-                '<span class="seal">≡</span>Sourced</span>' if part.get("sourced") else
-                '<span class="badge cand" title="No public source yet known to carry this exact sequence">'
-                '<span class="seal"></span>Unsourced</span>')
-    mk = (f' <span class="mk" title="Resistance it confers">({E(part["marker"])})</span>'
-          if part.get("marker") else "")
-    hosts = load_hosts()
-    host_lbl = ", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts)
-    n_refs = len(part.get("references", []) or [])
-    meta = "".join(f"<span>{E(x)}</span>" for x in (
-        tlabel(part), part.get("so_term") or "", length_lbl,
-        "protein" if kind == "protein" else "dsDNA", part.get("source_accession") or "",
-        f"{n_refs} reference{'' if n_refs == 1 else 's'}") if x)
+_KIND = {"parent": "The original form", "variant": "A variant of this part", "sibling": "Another variant of the same part",
+         "longer": "A longer form", "shorter": "A shorter form", "whole": "Contains this part", "piece": "Is part of it"}
 
-    def _names(key):
+
+@functools.lru_cache(maxsize=1)
+def relations() -> dict[str, dict[str, str]]:
+    """slug -> {related slug: how}, both ways round, from what each record declares."""
+    recs = {d["slug"]: d for d in (json.loads(f.read_text(encoding="utf-8")) for f in (ROOT / "parts").glob("*/*.json"))}
+    named = {d["features"][0]["qualifiers"]["label"][0]: s for s, d in recs.items()}
+    rel: dict[str, dict[str, str]] = {s: {} for s in recs}
+
+    def add(a, b, how):
+        if a != b and a in rel and b in rel:
+            rel[a].setdefault(b, how)
+    for slug in sorted(recs):
+        q = recs[slug]["features"][0]["qualifiers"]
+        for key, there, here in (("variant_of", "parent", "variant"), ("sub_region_of", "longer", "shorter"), ("component", "piece", "whole")):
+            for n in q.get(key, []):
+                o = n if n in recs else named.get(n, "")
+                # a region inside something of another kind is a piece of it, not a shorter form
+                other = key == "sub_region_of" and o in recs and recs[o].get("part_type") != recs[slug].get("part_type")
+                add(slug, o, "whole" if other else there)
+                add(o, slug, "piece" if other else here)
+    for slug in rel:
+        for parent in [o for o, how in rel[slug].items() if how == "parent"]:
+            for o in [o for o, how in rel[parent].items() if how == "variant"]:
+                add(slug, o, "sibling")
+    return rel
+
+
+def _related_html(slug: str, names: dict[str, str]) -> str:
+    order = list(_KIND)
+    rows = sorted(((order.index(how), names[o].lower(), o) for o, how in relations().get(slug, {}).items() if o in names))
+    li = [f'<li><a href="../{E(o)}/">{E(names[o])}</a><br><span class="src">{_KIND[order[k]]}</span></li>' for k, _, o in rows]
+    if not li:
+        return ""
+    more = f'<details><summary>{len(li) - 8} more</summary><ul class="tlist">{"".join(li[8:])}</ul></details>' if len(li) > 9 else "".join(li[8:])
+    return f'<h2>Variants and related parts</h2><ul class="tlist">{"".join(li[:8])}{"" if len(li) > 9 else more}</ul>{more if len(li) > 9 else ""}'
+
+
+def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None) -> str:
+    """A part: what it is, its history, its sequence with the sub-features on it, what is known about it and from where."""
+    slug, name, t, root = part["slug"], part["name"], part.get("part_type") or "", "../../"
+    names = names or {}
+    file = f"parts/{part.get('status')}/{slug}.json"
+    marker = f' <small title="The resistance it gives">({E(part["marker"])})</small>' if part.get("marker") else ""
+    desc, common, hosts = lede(part), common_name(part), load_hosts()
+    also = [x for x in [common, *(part.get("synonyms") or [])] if x and x.lower() != name.lower() and x != part.get("marker")]
+
+    def linked(key):
         out = []
-        for r in part.get(key, []) or []:
-            out.append(r.get("name") if isinstance(r, dict) else r)
-        return ", ".join(E(x) for x in out if x)
-
-    def _row(k, v):
-        return f'<div class="drow2"><div class="dk">{k}</div><div>{v}</div></div>' if v else ""
-
-    syn = ("".join(f"<span>{E(s)}</span>" for s in part.get("synonyms", []) or []))
-    syn = f'<div class="drow2"><div class="dk">Synonyms</div><div class="synlist">{syn}</div></div>' if syn else ""
-    claims = current_claims(part)
+        for r in part.get(key) or []:
+            n, o = (r.get("name"), r.get("slug")) if isinstance(r, dict) else (r, None)
+            if n:
+                out.append(f'<a href="../{E(o)}/">{E(n)}</a>' if o in names else E(n))
+        return ", ".join(out)
+    collections = ", ".join(f'<a href="../../collections/{E(c)}/">{E(COLLECTIONS.get(c, {}).get("name", c))}</a>' for c in part.get("collections") or [])
+    facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
+        ("Length", _length(part)), ("Also called", E(", ".join(dict.fromkeys(also)))),
+        ("Works in", E(", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts))),
+        ("Regulated by", linked("regulated_by")), ("Regulates", linked("regulates")), ("Collection", collections)) if v)
+    claims = [c for c in current_claims(part) if c.get("type") != "copy_number"]
     replaced = [c for c in part.get("functional_claims") or [] if c.get("superseded_by")]
-    old_html = (f'<details class="oldclaims"><summary>{len(replaced)} earlier wording{"s" * (len(replaced) > 1)} '
-                'that a check replaced</summary>' + "".join(_claim_html(c) for c in replaced) + "</details>") if replaced else ""
-    claims_html = (f'<div class="dsec">Sourced claims · {len(claims)}</div>'
-                   + "".join(_claim_html(c) for c in claims) + old_html) if claims else (
-        '<div class="dsec">Sourced claims</div>'
-        '<p style="color:var(--ink-faint);font-style:italic">No structured functional claims yet — see the references.</p>')
-    refs = part.get("references", []) or []
-    refs_html = (f'<div class="dsec">References</div>' + "".join(_ref_html(r) for r in refs)) if refs else ""
+    old = (f'<details><summary>{len(replaced)} earlier wording{"s" * (len(replaced) > 1)} that a check replaced</summary>'
+           + "".join(_claim_html(c) for c in replaced) + "</details>") if replaced else ""
+    known = f'<h2>Characterization</h2>{"".join(_claim_html(c) for c in claims)}{old}' if claims or old else ""
+    refs = part.get("references") or []
     uni = part.get("uniprot_import", {}).get("accession") if isinstance(part.get("uniprot_import"), dict) else None
-    desc = lede(part)
-    common = common_name(part)
-    cvar = cat_var(_category(part))
-    collections = ", ".join(f'<a href="../../collections/{E(c)}/">{E(COLLECTIONS.get(c, {}).get("name", c))}</a>'
-                            for c in part.get("collections") or [])
-    return f"""<!doctype html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(part.get("display_name") or name)} — SeqMake Parts</title>
-<meta name="description" content="{E(desc[:180])}">
-<link rel="stylesheet" href="{css_href.replace('site.css', 'fonts/fonts.css')}">
-<link rel="stylesheet" href="{css_href}">
-</head>
-<body>
-{_masthead(toggle=True)}
-<section class="detail" id="detail">
-  <div class="dwrap" style="--type:{cvar}">
-    <a class="backbtn" href="../../">← Back to catalog</a>
-    <div class="dtop"><span class="typechip">{E(tlabel(part))}</span>{srcbadge}</div>
-    <h1 class="dt">{E(name)}{mk}</h1>
-    {f'<p class="dcommon">{E(common)}</p>' if common and common.lower() != name.lower() and common != part.get("marker") else ''}
-    <div class="dmeta">{meta}</div>
-    {f'<p class="dlede">{E(desc)}</p>' if desc else ''}
-    {suggest_button("Suggest an improvement", suggest="text", part=slug, name=name, field="description",
-                    file=f"parts/{part.get('status')}/{slug}.json", now=desc)}
-    {story_html(slug)}
-    {_mol_mount(mol)}
-    {_row("Copy number", _copy_row(part))}{syn}{_row("Category", E(category_label(_category(part), part.get("so_name"))))}{_row("Works in", E(host_lbl))}{_row("Collection", collections)}{_row("Regulated by", _names("regulated_by"))}{_row("Regulates", _names("regulates"))}
-    {doc_html(slug, part.get("description") or "")}
-    {_source_html(part)}
-    {claims_html}{refs_html}
-    <div class="dsec">Get this part</div>
-    <div class="dlbtns">
-      <a class="dlbtn" href="../files/{slug}.gb">⬇ GenBank</a>
-      <a class="dlbtn" href="../files/{slug}.fasta">⬇ FASTA</a>
-      <a class="dlbtn" href="../files/{slug}.ttl">⬇ RDF</a>
-      <a class="dlbtn" href="../files/{slug}.json">↗ JSON record</a>
-      {f'<a class="dlbtn" href="https://www.uniprot.org/uniprotkb/{E(uni)}" target="_blank" rel="noopener">↗ UniProt</a>' if uni else ''}
-    </div>
-    <div class="dsec">Something wrong, or missing?</div>
-    <p class="reportline">A wrong sequence, position, name or citation, or something useful this page should say:
-      one sentence is enough. Every suggestion is checked against its source before it is merged.</p>
-    <div class="dlbtns">{suggest_button("Suggest an improvement", suggest="part", part=slug, name=name,
-                                        file=f"parts/{part.get('status')}/{slug}.json")}
-      <noscript><a class="dlbtn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></div>
-  </div>
-</section>
-<script>/* a phone has no room for the details beside the sequence, and the page gives them anyway */
-const narrowView=innerWidth<600?document.querySelector("[data-part-view]"):null;if(narrowView)narrowView.removeAttribute("data-part-view");</script>
-<script src="{asset_dir}/seqmake-part-view.js"></script>
-<script>if(narrowView)SeqmakePartView.mount(narrowView,JSON.parse(narrowView.querySelector("script").textContent),{{height:380,panels:["sequence"]}});</script>
-<script src="{asset_dir}/suggest.js"></script>
-<script>
-(function(){{const KEY="seqmake-parts-theme";try{{const t=localStorage.getItem(KEY);if(t)document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}
-document.getElementById("themeToggle").onclick=function(){{const c=document.documentElement.getAttribute("data-theme");const n=c==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{{localStorage.setItem(KEY,n);}}catch(e){{}}}};}})();
-</script>
-</body>
-</html>
-"""
+    files = ", ".join(f'<a href="../files/{slug}.{x}">{label}</a>' for x, label in (("gb", "GenBank"), ("fasta", "FASTA"), ("json", "JSON"), ("ttl", "RDF")))
+    body = f"""<div class="phead band i-{t}"><div class="w">
+<a class="kind" href="../?t={t}">{sign(t, root)}<span>{E(tlabel(part))}</span></a>
+<h1>{E(name)}{marker}</h1>
+{f'<p class="lede">{E(desc)}</p>' if desc else ""}
+<p class="acts"><button type="button" class="btn" data-copy="{E(slug)}" data-name="{E(name)}">Copy sequence</button>
+<a class="btn" href="../files/{slug}.gb" download>Download GenBank</a>
+{suggest_button("Suggest an edit", cls="btn", suggest="text", part=slug, name=name, field="description", file=file, now=desc)}</p>
+</div></div>
+<div class="w pbody">
+<div>{story_html(slug)}{_viewer(part, mol)}{doc_html(slug, part.get("description") or "")}{known}</div>
+<div><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}{_source_html(part)}
+{f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}
+<h2>Files</h2><p>{files}{", " + _a(f"https://www.uniprot.org/uniprotkb/{uni}", "UniProt") if uni else ""}</p>
+<h2>Something wrong, or missing?</h2>
+<p>One sentence is enough. Every suggestion is checked against its source before it is merged.</p>
+<p class="acts">{suggest_button("Suggest an edit", cls="btn", suggest="part", part=slug, name=name, file=file)}
+<noscript><a class="btn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></p></div>
+</div>"""
+    return page(part.get("display_name") or name, desc, body, root, band=t,
+                scripts=f'<script src="{root}assets/seqmake-part-view.js"></script>\n<script src="{root}assets/part.js"></script>\n')
 
 
-# ---------------------------------------------------------------- index page
+# ---------------------------------------------------------------- home, browse and search
 
-def index_data(parts: list[dict]) -> dict:
-    """Lightweight browse index — the fields the SPA grid/facets/search use (no
-    per-claim prose / sequence; those live on the part pages)."""
-    def tf(p):
-        return [r.get("name") if isinstance(r, dict) else r for r in (p.get("regulated_by") or [])]
-    out = []
-    for p in parts:
-        fcs = current_claims(p)
-        out.append({
-            "name": p["name"], "mk": p.get("marker") or "", "slug": p["slug"],
-            "type": p.get("feature_type"), "cat": _category(p), "chip": tlabel(p), "hosts": p.get("hosts") or [],
-            "so_name": p.get("so_name"), "so_term": p.get("so_term"), "kind": p.get("kind"),
-            "status": p.get("status"), "documented": bool(p.get("documented")),
-            "len": p.get("length"), "aa": p.get("protein_length_aa"),
-            "syn": p.get("synonyms", []) or [], "desc": lede(p),
-            "cols": [c.get("name") if isinstance(c, dict) else c for c in (p.get("collections") or [])],
-            "acc": p.get("source_accession") or "",
-            "src": bool(p.get("sourced")),
-            "tf": [x for x in tf(p) if x],
-            "regs": [r.get("name") if isinstance(r, dict) else r for r in (p.get("regulates") or [])],
-            "nclaims": len(fcs), "claim_types": sorted({c.get("type") for c in fcs if c.get("type")}),
-            "nrefs": len(p.get("references", []) or []),
-            "uniprot": (p.get("uniprot_import") or {}).get("accession"),
-        })
-    return out
+def search_index(parts: list[dict]) -> dict:
+    """What the box looks parts up in (assets/search.json), see ``index`` in site.js."""
+    hosts, rows = load_hosts(), []
+    told = {slug for s in load_stories() for slug in s["applies_to"]}
+    for p in sorted(parts, key=lambda p: p["name"].lower()):
+        common = common_name(p) or (p.get("marker") or "")
+        rows.append({"s": p["slug"], "n": p["name"], "c": "" if common.lower() == p["name"].lower() or "/" in common else common,
+                     "y": [x for x in p.get("synonyms") or [] if x != p["name"]], "t": p.get("part_type"), "l": p.get("length"),
+                     "u": "aa" if p.get("kind") == "protein" else "bp", "o": int(p["slug"] in told), "a": _first_sentence(lede(p)),
+                     "x": " ".join([tlabel(p), PART_TYPES[p["part_type"]]["label"], p.get("marker") or "", *(hosts[h]["label"] for h in p.get("hosts") or []),
+                                    *(r["name"] if isinstance(r, dict) else r for k in ("regulated_by", "regulates") for r in p.get(k) or []),
+                                    p.get("source_accession") or ""])})
+    # forms that share an everyday name are told apart by their own: "CMV promoter (pEGFP form)"
+    shared: dict[str, list[dict]] = {}
+    for r in rows:
+        shared.setdefault((r["c"] or r["n"]).lower(), []).append(r)
+    for same in shared.values():
+        for r in (sorted(same, key=lambda r: ("parent" in relations().get(r["s"], {}).values(), len(r["n"])))[1:] if len(same) > 1 else ()):
+            r["c"] = ""
+    return {"parts": rows}
 
 
-def extract_css(template_html: str) -> str:
-    return re.search(r"<style>(.*?)</style>", template_html, re.S).group(1).strip() + "\n"
+def home_page(manifest: dict) -> str:
+    parts = manifest["parts"]
+    counts = {t: sum(p.get("part_type") == t for p in parts) for t in PART_TYPES}
+
+    def wall(level):
+        return "".join(f'<a class="i-{t}" data-t="{t}" href="parts/?t={t}" title="{E(x["definition"])}">{sign(t, "")}<b>{E(x["label"])}</b>'
+                       f'<span>{counts[t]}</span></a>' for t, x in PART_TYPES.items() if x["level"] == level and counts[t])
+    claims = [c for p in parts for c in current_claims(p)]
+    body = (TEMPLATES / "index.html").read_text(encoding="utf-8")
+    for k, v in {"N_PARTS": f"{len(parts):,}", "DNA_TYPES": wall("dna"), "PROTEIN_TYPES": wall("protein"), "N_CLAIMS": str(len(claims)),
+                 "N_CONFIRMED": str(sum(map(is_confirmed, claims))), "N_CORRECTED": str(sum(map(is_corrected, claims)))}.items():
+        body = body.replace("{{" + k + "}}", v)
+    return page(f"{NAME}: annotate a plasmid, or look up a part",
+                "Annotate your plasmid in the browser, and learn what its parts do and where they came from.", body, "", home=True)
 
 
-def build_index_html(template_html: str, manifest: dict, css_href: str) -> tuple[str, dict]:
-    """Adapt the SPA template: external CSS, injected browse data, cards LINK to the
-    static part pages."""
-    html_src = template_html
-    data = {
-        "meta": {k: manifest.get(v) for k, v in {
-            "n_parts": "n_parts", "n_validated": "n_validated", "n_candidate": "n_candidate",
-            "n_documented": "n_documented", "n_sourced": "n_sourced",
-            "n_claims": "n_functional_claims"}.items()},
-        "types": _types_list(manifest),
-        "hosts": _hosts_list(manifest),
-        "collections": manifest.get("collections", []),
-        "parts": index_data(manifest["parts"]),
-    }
-    payload = "window.CATALOG = " + json.dumps(data, separators=(",", ":")) + ";"
-
-    # the search button names the live part count
-    html_src = html_src.replace("Search parts, synonyms", f"Search {manifest['n_parts']} parts, synonyms")
-    # external stylesheet
-    html_src = re.sub(r"<style>.*?</style>",
-                      f'<link rel="stylesheet" href="{css_href}">', html_src, flags=re.S)
-    claims = [c for p in manifest["parts"] for c in current_claims(p)]
-    html_src = html_src.replace("{{N_CLAIMS}}", str(len(claims))).replace(
-        "{{N_CONFIRMED}}", str(sum(map(is_confirmed, claims)))).replace(
-        "{{N_CORRECTED}}", str(sum(map(is_corrected, claims))))
-    # inject the browse data in place of the data.js file
-    html_src = html_src.replace('<script src="data.js"></script>', f"<script>{payload}</script>")
-    return html_src, data
+def _part_rows(parts: list[dict], root: str) -> str:
+    """One row per part: its sign, name, first sentence and length."""
+    return "".join(
+        f'<li class="i-{p["part_type"]}" data-s="{E(p["slug"])}" data-t="{p["part_type"]}" data-h="{" ".join(p.get("hosts") or [])}">'
+        f'<span class="sg">{sign(p["part_type"], root)}</span><div><a href="{root}parts/{E(p["slug"])}/">{E(p.get("display_name") or p["name"])}</a>'
+        f'<p>{E(_first_sentence(lede(p), 160))}</p></div><span class="ln">{_length(p)}</span>'
+        f'<button type="button" class="btn" data-copy="{E(p["slug"])}" data-name="{E(p["name"])}" aria-label="Copy the sequence of {E(p["name"])}">Copy</button></li>'
+        for p in parts)
 
 
-def _types_list(manifest: dict) -> list[dict]:
-    """The browse facet: one entry per display category (tools/part_categories.py),
-    in the categories' order, with part counts. ``type`` is the category id the
-    SPA filters on and ``label`` its plural name."""
-    order = {c: i for i, c in enumerate(CATEGORIES)}
-    types: dict[str, dict] = {}
-    for p in manifest["parts"]:
-        c = _category(p)
-        e = types.setdefault(c, {"type": c, "label": category_label(c, p.get("so_name")),
-                                 "total": 0, "validated": 0})
-        e["total"] += 1
-        if p.get("status") == "validated":
-            e["validated"] += 1
-    return sorted(types.values(), key=lambda e: (order.get(e["type"], len(order)), e["label"]))
+def browse_page(manifest: dict) -> str:
+    """Every part, by type: readable and followed without scripts, narrowed with them (browse.js)."""
+    by: dict[str, list[dict]] = {}
+    for p in sorted(manifest["parts"], key=lambda p: p["name"].lower()):
+        by.setdefault(p["part_type"], []).append(p)
+    sections = "".join(f'<section data-t="{t}"><h2>{E(x["label"])}</h2><ul class="blist">{_part_rows(by[t], "../")}</ul></section>'
+                       for t, x in PART_TYPES.items() if t in by)
+    types = "".join(f'<option value="{t}" title="{E(x["definition"])}">{E(x["label"])}</option>' for t, x in PART_TYPES.items() if t in by)
+    hosts = "".join(f'<option value="{h["id"]}">{"&nbsp;&nbsp;" if h["broader"] else ""}{E(h["label"])} ({h["total"]})</option>'
+                    for h in _hosts_list(manifest) if h["id"] != "any")
+    broader = {h: x.get("broader") for h, x in load_hosts().items() if x.get("broader")}
+    cols = ", ".join(f'<a href="../collections/{E(c["id"])}/">{E(c["name"])}</a>' for c in manifest.get("collections", []))
+    body = f"""<div class="w page"><h1 id="ptitle">All parts</h1><p id="pabout"></p>
+<div class="bar" id="filters" hidden><label>Type <select id="ftype"><option value="">All types</option>{types}</select></label>
+<label>Works in <select id="fhost"><option value="">Any host</option>{hosts}</select></label>
+<input id="ftext" type="search" placeholder="Name or words" aria-label="Name or words" autocomplete="off"><span class="src" id="fcount" role="status"></span></div>
+<ul class="blist" id="found" hidden></ul>
+<p id="none" hidden>No part fits. <button type="button" class="sugbtn" data-suggest="missing">Add a part</button></p>
+{sections}
+<h2>Collections</h2><p>{cols}</p></div>
+<script type="application/json" id="hosts">{json.dumps(broader)}</script>"""
+    return page("All parts", f"All {len(manifest['parts'])} parts, by type.", body, "../", here="browse",
+                scripts='<script src="../assets/browse.js"></script>\n')
 
 
 def _hosts_list(manifest: dict) -> list[dict]:
@@ -547,98 +548,29 @@ def renamed_slugs() -> dict[str, str]:
     return out
 
 
-def retired_page(entry: dict, names: dict[str, str], css_href: str) -> str:
+def retired_page(entry: dict, names: dict[str, str]) -> str:
     """The page served at a retired part's permanent IRI (``…/parts/<slug>/``):
     what it was, when and why it was retired, and the part that replaced it."""
-    slug, name = entry["slug"], entry["name"]
     new = entry.get("replaced_by")
-    repl = (f'<p class="dlede"><strong>Replaced by:</strong> '
-            f'<a href="../{E(new)}/">{E(names.get(new, new))}</a></p>') if new else ""
-    return f"""<!doctype html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(name)} (retired) — SeqMake Parts</title>
-<meta name="description" content="{E(entry['reason'][:180])}">
-<meta name="robots" content="noindex">
-<link rel="stylesheet" href="{css_href.replace('site.css', 'fonts/fonts.css')}">
-<link rel="stylesheet" href="{css_href}">
-</head>
-<body>
-{_masthead()}
-<section class="detail" id="detail" data-slug="{E(slug)}">
-  <div class="dwrap" style="--type:var(--c-cat-other)">
-    <a class="backbtn" href="../../">← Back to catalog</a>
-    <div class="dtop"><span class="badge cand"><span class="seal"></span>Retired {E(entry['retired'])}</span></div>
-    <h1 class="dt">{E(name)}</h1>
-    <p class="dlede">This part is no longer in the catalog. {E(entry['reason'])}</p>
-    {repl}
-    <div class="dsec">Permanent identifier</div>
-    <p><code>{E(entry['iri'])}</code> stays resolvable and is not reused for another part.</p>
-  </div>
-</section>
-</body>
-</html>
-"""
+    repl = f'<p><b>Replaced by:</b> <a href="../{E(new)}/">{E(names.get(new, new))}</a></p>' if new else ""
+    return page(f"{entry['name']} (retired)", entry["reason"], f"""<div class="w page" data-slug="{E(entry['slug'])}">
+<h1>{E(entry['name'])}</h1>
+<p>This part was retired on {E(entry['retired'])}. {E(entry['reason'])}</p>
+{repl}
+<p class="src"><code>{E(entry['iri'])}</code> stays resolvable and is not reused for another part.</p></div>""",
+                "../../", head='<meta name="robots" content="noindex">\n')
 
 
 COLLECTIONS = json.loads((ROOT / "collections.json").read_text(encoding="utf-8"))
-SITE_URL = "https://dbikard.github.io/seqmake-parts/"
-
-
-def _plain_page(title: str, desc: str, body: str, root: str) -> str:
-    """A page of text and links in the part pages' style, readable without JavaScript."""
-    return f"""<!doctype html>
-<html lang="en" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)} — SeqMake Parts</title>
-<meta name="description" content="{E(desc[:180])}">
-<link rel="stylesheet" href="{root}assets/fonts/fonts.css">
-<link rel="stylesheet" href="{root}assets/site.css">
-</head>
-<body>
-{_masthead(root=root)}
-<section class="detail" id="detail">
-  <div class="dwrap">
-    <a class="backbtn" href="{root}">← Back to catalog</a>
-    <h1 class="dt">{E(title)}</h1>
-{body}
-  </div>
-</section>
-</body>
-</html>
-"""
-
-
-def _part_lines(parts: list[dict], root: str) -> str:
-    """One line per part: its name, linked, and the first sentence about it."""
-    return '<ul class="partlist">' + "".join(
-        f'<li><a href="{root}parts/{E(p["slug"])}/">{E(p.get("display_name") or p["name"])}</a>'
-        f' <span>{E(_first_sentence(lede(p), 160))}</span></li>' for p in parts) + "</ul>"
 
 
 def collection_page(col: dict, parts: list[dict], description: str) -> str:
     """The page a collection's permanent IRI (``…/collection/<id>``) redirects to."""
-    links = "".join(f'<li><a href="{E(r["url"])}" target="_blank" rel="noopener">{E(r["title"])}</a></li>'
-                    for r in col.get("resources") or [] if r.get("url"))
+    links = "".join(f'<li>{_a(r["url"], E(r["title"]))}</li>' for r in col.get("resources") or [] if r.get("url"))
     refs = "".join(_ref_html(r) for r in col.get("references") or [])
-    return _plain_page(col["name"], description, f"""    <p class="dlede">{E(description)}</p>
-    <div class="dsec">Parts · {len(parts)}</div>{_part_lines(parts, "../../")}
-    {f'<div class="dsec">References</div>{refs}' if refs else ''}
-    {f'<div class="dsec">Links</div><ul>{links}</ul>' if links else ''}""", "../../")
-
-
-def all_parts_page(parts: list[dict]) -> str:
-    """Every part as a plain link, by category: the list search engines and readers
-    without JavaScript can follow."""
-    groups: dict[str, list[dict]] = {}
-    for p in sorted(parts, key=lambda p: p["name"].lower()):
-        groups.setdefault(category_label(_category(p), p.get("so_name")), []).append(p)
-    body = "".join(f'<div class="dsec">{E(g)} · {len(ps)}</div>{_part_lines(ps, "../")}' for g, ps in sorted(groups.items()))
-    return _plain_page("All parts", f"All {len(parts)} parts of the catalog, by category.", body, "../")
+    return page(col["name"], description, f"""<div class="w page"><h1>{E(col["name"])}</h1><p>{E(description)}</p>
+<h2>Parts ({len(parts)})</h2><ul class="blist">{_part_rows(parts, "../../")}</ul>
+{f'<h2>References</h2><ul class="tlist">{refs}</ul>' if refs else ''}{f'<h2>Links</h2><ul class="tlist">{links}</ul>' if links else ''}</div>""", "../../")
 
 
 # ---------------------------------------------------------------- annotate page
@@ -750,7 +682,7 @@ def part_card(p: dict) -> dict:
             "length": f"{length} {unit}" if length is not None else "",
             "bp": (length or 0) * (3 if p.get("kind") == "protein" else 1),
             "feature_type": p.get("feature_type"), "coding": coding,
-            "category": _category(p) or "other", "mcs": p.get("so_term") == "SO:0001954" or p["slug"].startswith("MCS_"),
+            "part_type": p.get("part_type") or "", "mcs": p.get("so_term") == "SO:0001954" or p["slug"].startswith("MCS_"),
             "marker": p.get("marker") or "", **page_notes(p["slug"]),
             "common": common_name(p), "hosts": annotate_hosts(p.get("hosts") or []),
             "copies": copy_numbers(p), "status": p.get("status"), "sourced": bool(p.get("sourced")),
@@ -796,21 +728,21 @@ def build_annotate(out: Path, manifest: dict) -> int:
     (d / "sw.js").write_text(sw.replace("{{BUILD}}", build).replace("{{PYODIDE}}", PYODIDE_VERSION), encoding="utf-8")
     rel = bundle["release"]
     engine_version = meta["wheel"].split("-")[1]
-    page = (ANNOTATE_SRC / "index.html").read_text(encoding="utf-8")
+    body = (ANNOTATE_SRC / "index.html").read_text(encoding="utf-8")
     for k, v in {
-        "{{MASTHEAD}}": _masthead(toggle=True, root="../"),
         "{{N_PARTS}}": str(len(bundle["files"])),
         "{{WHEEL}}": E(wheel_rel),
         "{{ENGINE_VERSION}}": E(engine_version),
         "{{ENGINE_COMMIT}}": E(meta["commit"][:8]),
         "{{CATALOG_VERSION}}": E(f"release {rel}" if rel else "as of this build"),
         "{{PYODIDE_VERSION}}": PYODIDE_VERSION,
-        "{{REPO}}": REPO,
     }.items():
-        page = page.replace(k, v)
-    if "{{" in page:
-        raise SystemExit("annotate/index.html: unfilled placeholder " + page[page.index("{{"):][:40])
-    (d / "index.html").write_text(page, encoding="utf-8")
+        body = body.replace(k, v)
+    if "{{" in body:
+        raise SystemExit("annotate/index.html: unfilled placeholder " + body[body.index("{{"):][:40])
+    (d / "index.html").write_text(page(
+        "Annotate a plasmid", "Annotate your own plasmid in the browser: a map of its parts, what they do and where they came from. "
+        "The sequence stays on your computer.", body, "../", here="annotate"), encoding="utf-8")
     return len(bundle["files"])
 
 
@@ -827,27 +759,24 @@ def main() -> int:
     (out / "parts").mkdir(parents=True)
 
     manifest = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-    template_html = TEMPLATE.read_text(encoding="utf-8")
-
-    # assets — site.css is the template's <style>, extracted once (single source)
-    (out / "assets" / "site.css").write_text(extract_css(template_html), encoding="utf-8")
+    assets = out / "assets"
+    (assets / "site.css").write_text(site_css(), encoding="utf-8")
+    (assets / "signs.svg").write_text(signs_svg(), encoding="utf-8")
+    (assets / "search.json").write_text(json.dumps(search_index(manifest["parts"]), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    for name in ("site.js", "browse.js", "part.js", "suggest.js"):
+        shutil.copyfile(TEMPLATES / name, assets / name)
     if WIDGET.exists():
-        shutil.copyfile(WIDGET, out / "assets" / "seqmake-part-view.js")
-    shutil.copyfile(ROOT / "tools" / "site_templates" / "suggest.js", out / "assets" / "suggest.js")
-    shutil.copytree(FONTS, out / "assets" / "fonts")
+        shutil.copyfile(WIDGET, assets / "seqmake-part-view.js")
+    shutil.copytree(FONTS, assets / "fonts")
 
-    # index
-    index_html, data = build_index_html(template_html, manifest, "assets/site.css")
-    (out / "index.html").write_text(index_html, encoding="utf-8")
-    (out / "parts_index.json").write_text(json.dumps(data, separators=(",", ":")) + "\n",
-                                          encoding="utf-8")
+    (out / "index.html").write_text(home_page(manifest), encoding="utf-8")
 
     # downloads (built by build_catalog.py)
     if FILES_SRC.exists():
         shutil.copytree(FILES_SRC, out / "parts" / "files")
 
     # one static page per part
-    n = 0
+    n, names = 0, {p["slug"]: p["name"] for p in manifest["parts"]}
     for p in manifest["parts"]:
         slug, status = p["slug"], p.get("status")
         gb = ROOT / "parts" / ("validated" if status == "validated" else "candidate") / f"{slug}.gb"
@@ -855,20 +784,17 @@ def main() -> int:
             mol = build_molecule_json(gb)
         except Exception:
             mol = None
-        page = part_page(p, mol, "../../assets/site.css", "../../assets")
         d = out / "parts" / slug
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page, encoding="utf-8")
+        (d / "index.html").write_text(part_page(p, mol, names), encoding="utf-8")
         n += 1
 
     # a retired part's permanent IRI still resolves: a page saying why it went
-    names = {p["slug"]: p["name"] for p in manifest["parts"]}
     retired = manifest.get("retired", [])
     for r in retired:
         d = out / "parts" / r["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(retired_page(r, names, "../../assets/site.css"),
-                                      encoding="utf-8")
+        (d / "index.html").write_text(retired_page(r, names), encoding="utf-8")
 
     # a renamed part's old address leads to the new one
     for old, new in renamed_slugs().items():
@@ -889,7 +815,7 @@ def main() -> int:
         members = [by_slug[m] for m in c["members"] if m in by_slug]
         (d / "index.html").write_text(collection_page(c, members, COLLECTIONS[c["id"]].get("description", "")), encoding="utf-8")
         pages.append(f"collections/{c['id']}/")
-    (out / "parts" / "index.html").write_text(all_parts_page(manifest["parts"]), encoding="utf-8")
+    (out / "parts" / "index.html").write_text(browse_page(manifest), encoding="utf-8")
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{E(SITE_URL + p)}</loc></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
