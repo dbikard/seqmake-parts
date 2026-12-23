@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "slug": "SV40_small_t_intron_region",
+  "locus": "SV40_small_t_intron_region",
+  "id": "SV40_small_t_intron_region",
+  "description": "Piece of the SV40 early region that many vectors keep between the inserted gene and the SV40 poly(A) signal. It holds the small t intron and a middle piece of the large T antigen gene. Splicing can start inside your gene instead and delete part of it.",
+  "molecule_type": "DNA",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "GATCTTTGTGAAGGAACCTTACTTCTGTGGTGTGACATAATTGGACAAACTACCTACAGAGATTTAAAGCTCTAAGGTAAATATAAAATTTTTAAGTGTATAATGTGTTAAACTACTGATTCTAATTGTTTGTGTATTTTAGATTCCAACCTATGGAACTGATGAATGGGAGCAGTGGTGGAATGCCTTTAATGAGGAAAACCTGTTTTGCTCAGAAGAAATGCCATCTAGTGATGATGAGGCTACTGCTGACTCTCAACATTCTACTCCTCCAAAAAAGAAGAGAAAGGTAGAAGACCCCAAGGACTTTCCTTCAGAATTGCTAAGTTTTTTGAGTCATGCTGTGTTTAGTAATAGAACTCTTGCTTGCTTTGCTATTTACACCACAAAGGAAAAAGCTGCACTGCTATACAAGAAAATTATGGAAAAATATTCTGTAACCTTTATAAGTAGGCATAACAGTTATAATCATAACATACTGTTTTTTCTTACTCCACACAGGCATAGAGTGTCTGCTATTAATAACTATGCTCAAAAATTGTGTACCTTTAGCTTTTTAATTTGTAAAGGGGTTAATAAGGAATATTTGATGTATAGTGCCTTGACTAGAGATC",
+  "references": [
+    {
+      "authors": "Fiers W, Contreras R, Haegemann G, Rogiers R, Van de Voorde A, Van Heuverswyn H, Van Herreweghe J, Volckaert G, Ysebaert M",
+      "title": "Complete nucleotide sequence of SV40 DNA.",
+      "journal": "Nature. 1978;273(5658):113-20",
+      "pubmed_id": "205802",
+      "comment": "doi:10.1038/273113a0"
+    },
+    {
+      "authors": "Huang MT, Gorman CM",
+      "title": "The simian virus 40 small-t intron, present in many common expression vectors, leads to aberrant splicing.",
+      "journal": "Mol Cell Biol. 1990;10(4):1805-10",
+      "pubmed_id": "1690852",
+      "comment": "doi:10.1128/mcb.10.4.1805-1810.1990"
+    }
+  ],
+  "features": [
+    {
+      "type": "misc_feature",
+      "start": 0,
+      "end": 614,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SV40 small t intron region"
+        ],
+        "synonym": [
+          "SV40 small t splice region",
+          "SV40 small t antigen intron fragment",
+          "SV40 t intron region"
+        ],
+        "note": [
+          "614 bp fragment with a GATC site at each end. The first 76 bases are the end of the small t coding sequence with its stop codon and one more base. Then come the 66 bp small t intron and the first 472 bases of the second large T exon, which include the codons of the SV40 nuclear localization signal PKKKRKV. Many vectors join it directly to the SV40 poly(A) signal region. Some vectors carry a form that lacks 153 bases near the end (bases 435 to 587)."
+        ],
+        "db_xref": [
+          "SO:0001041",
+          "GenBank:J02400"
+        ],
+        "component": [
+          "SV40 small t intron"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    },
+    {
+      "type": "intron",
+      "start": 76,
+      "end": 142,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SV40 small t intron"
+        ],
+        "parent": [
+          "SV40 small t intron region"
+        ],
+        "db_xref": [
+          "SO:0000188"
+        ],
+        "citation": [
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "mammalian",
+    "insect"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "J02400 (SV40 complete genome) complement(4100..4713), identical over 614 bp."
+  },
+  "functional_claims": [
+    {
+      "id": "aberrant_splicing",
+      "type": "caveat",
+      "label": "Transcripts of nearly any cDNA placed in front of the small t intron can be spliced from inside the coding sequence, which deletes part of it.",
+      "value": {
+        "effect": "cryptic splicing into the upstream gene"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "1690852",
+        "doi": "10.1128/mcb.10.4.1805-1810.1990",
+        "quote": "transcripts from virtually any cDNA positioned upstream of the small-t intron could contain alternative 5' splice sites and therefore be subject to deletions within the protein-coding region",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high"
+    }
+  ]
+}

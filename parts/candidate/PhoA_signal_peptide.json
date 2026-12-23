@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "slug": "PhoA_signal_peptide",
+  "locus": "PhoA_signal_peptide",
+  "id": "PhoA_signal_peptide",
+  "description": "Signal peptide of E. coli alkaline phosphatase. Fused in front of a protein, it sends that protein to the periplasm, where the signal is cut off. It exports proteins after they are made, so it can fail with ones that fold fast, such as thioredoxin.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MKQSTIALALLPLLFTPVTKA",
+  "references": [
+    {
+      "authors": "Huber D, Boyd D, Xia Y, Olma MH, Gerstein M, Beckwith J",
+      "title": "Use of thioredoxin as a reporter to identify a subset of Escherichia coli signal sequences that promote signal recognition particle-dependent translocation.",
+      "journal": "J Bacteriol. 2005;187(9):2983-91",
+      "pubmed_id": "15838024",
+      "comment": "doi:10.1128/JB.187.9.2983-2991.2005"
+    },
+    {
+      "authors": "Schierle CF, Berkmen M, Huber D, Kumamoto C, Boyd D, Beckwith J",
+      "title": "The DsbA signal sequence directs efficient, cotranslational export of passenger proteins to the Escherichia coli periplasm via the signal recognition particle pathway.",
+      "journal": "J Bacteriol. 2003;185(19):5706-13",
+      "pubmed_id": "13129941",
+      "comment": "doi:10.1128/JB.185.19.5706-5713.2003"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 21,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PhoA signal peptide"
+        ],
+        "synonym": [
+          "phoA signal sequence",
+          "PhoA leader",
+          "alkaline phosphatase signal peptide"
+        ],
+        "note": [
+          "The natural 21 residue signal."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:P00634"
+        ],
+        "citation": [
+          "[1]",
+          "[2]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "e_coli"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P00634 (PPB_ECOLI), residues 1..21, its signal peptide."
+  },
+  "functional_claims": [
+    {
+      "id": "posttranslational",
+      "type": "caveat",
+      "label": "The PhoA signal exports after translation and did not export thioredoxin.",
+      "value": {
+        "failed_passenger": "thioredoxin 1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "15838024",
+        "doi": "10.1128/JB.187.9.2983-2991.2005",
+        "quote": "two commonly used signal sequences, those of PhoA and MalE, which promote export by a posttranslational mechanism, do not export thioredoxin",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract",
+      "usefulness": "high"
+    }
+  ],
+  "uniprot_import": {
+    "accession": "UniProt:P00634",
+    "fetched": "2026-12-23",
+    "uniprot_entry_version": 231,
+    "status": "length_variant",
+    "identity": 1.0,
+    "part_len": 21,
+    "uniprot_len": 471
+  }
+}

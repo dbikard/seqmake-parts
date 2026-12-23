@@ -1732,3 +1732,41 @@ def test_a_cloning_site_inside_a_gene(page):
     r = _annotate(page, _filler(400, 1401) + s + _filler(1200, 1402))
     told = [f for f in r["insights"]["findings"] if "without residues" in f["title"]]
     assert len(told) == 1 and "141–159" in told[0]["title"] and "BsaI" in told[0]["text"], r["insights"]["findings"]
+
+
+@engine
+def test_a_gfp_without_a_stretch_and_a_permuted_one(page):
+    q = _part("EGFP").rstrip("*")
+    r = _annotate(page, _filler(400, 1501) + "TAA" + _coded(q[:115] + "D" + q[140:]) + _filler(1200, 1502))
+    assert any("without residues 116–140" in f["title"] for f in r["insights"]["findings"]), r["insights"]["findings"]
+    q = _part("sfGFP").rstrip("*")
+    r = _annotate(page, _filler(400, 1503) + "TAA" + _coded("M" + q[145:] + "GGTGGS" + q[:144]) + _filler(1200, 1504))
+    told = [f["title"] for f in r["insights"]["findings"] if "permuted" in f["title"]]
+    assert told == ["A circularly permuted sfGFP"], told
+
+
+@engine
+def test_puromycin_resistance_without_a_mammalian_promoter_names_no_cells(page):
+    s = _filler(700, 1505) + "TAA" + _coded(_part("PuroR").rstrip("*")) + _filler(700, 1506) + _part("pUC_ori") + _filler(300, 1507)
+    assert _annotate(page, s)["insights"]["profile"]["selects"].get("PuroR", []) == []
+
+
+@engine
+def test_six_histidines_in_another_frame_of_a_gene_are_no_tag(page):
+    import io
+    from Bio import SeqIO
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    # ...S TTT TTT E...: read one base on, the threonines are histidines
+    gene = _coded("M" + _protein(120, 1508)) [:-3] + "TCATCACCACCACCACCACCACTGA" + "AG" + _coded(_protein(80, 1509))
+    s = _filler(400, 1510) + gene + _filler(900, 1511)
+    at = s.index("CACCACCACCACCACCAC")
+    for shift, tags in ((1, 0), (0, 1)):
+        rec = SeqRecord(Seq(s), id="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+        start = 400 + (at - 400) % 3 + shift
+        rec.features = [SeqFeature(SimpleLocation(start, start + 600, 1), type="CDS", qualifiers={"gene": ["lacA"]})]
+        out = io.StringIO()
+        SeqIO.write(rec, out, "genbank")
+        r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
+        assert sum(p["slug"] == "6xHis" for p in r["parts"]) == tags, (shift, r["parts"])

@@ -312,6 +312,18 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             rename(rec, f, _plain(raw) + (f" [{', '.join(true)}]" if 0 < len(true) <= 5 else f" [{len(true)} changes]" if true else ""))
             continue
         d = _dna(seqs, slug)
+        # an alignment carried past a gap for a few chance bases: the copy ends at the gap
+        toks = change_tokens(re.sub(r"_\d+$", "", raw))[1]
+        if d and toks and not c.get("coding") and f.location.strand in (1, -1) and (m := re.fullmatch(r"Δ(\d+)(?:-(\d+))?", toks[-1])):
+            left = len(d) - int(m[2] or m[1])       # of the part, behind the gap
+            moved = sum(int(x[2] or x[1]) - int(x[1]) + 1 for t in toks[:-1] if (x := re.fullmatch(r"Δ(\d+)(?:-(\d+))?", t)))
+            first = span[0] if span else 1
+            cut = _size(f) - (int(m[1]) - first - moved)    # of the copy, behind it
+            s, e = bounds(f, n)
+            if left >= 12 and 0 < cut < 8 and not any("ins" in t for t in toks) and s <= e:
+                _drop_changes(rec, raw)
+                _set_span(f, *((s - 1, e - cut) if f.location.strand == 1 else (s - 1 + cut, e)), n)
+                raw = rename(rec, f, f"{c.get('name', slug)}" + (f" ({first}-{int(m[1]) - 1})" if span else "") + (f" ({', '.join(toks[:-1])})" if toks[:-1] else ""))
         count = re.search(r"\((\d+) changes\)", raw)
         if span or c.get("coding") or not d or not count or len(d) > 3000:
             continue
@@ -438,6 +450,11 @@ def chance_histidines(rec, own: list, cards: dict) -> None:
         around = text[far - 6:far] + text[far + size:far + size + 6]
         repeat = sum(around[i:i + 3] in ("CAC", "ACC", "CCA", "CAT", "ATC", "TCA") for i in range(0, 12, 3)) >= 2
         named = any(re.search(r"his", own_label(g), re.I) and _overlap(f, g) >= 0.5 * _size(f) for g in own if g.location is not None)
+        # inside a gene of the file, in another frame or on the other strand: LacA is not His-tagged
+        inside = [g for g in own if g.type == "CDS" and g.location is not None and len(g.location.parts) == 1 and _size(g) >= 150 and _overlap(f, g) == _size(f)]
+        if not named and any(g.location.strand != st or ((bounds(g, n)[0] - s) if st == 1 else (bounds(g, n)[1] - bounds(f, n)[1])) % 3 for g in inside if bounds(g, n)[0] <= bounds(g, n)[1]):
+            rec.features.remove(f)
+            continue
         if named or not in_file and (starts or ends) and (not repeat or "ATG" in before[:min(head, 12)]):
             continue
         rec.features.remove(f)

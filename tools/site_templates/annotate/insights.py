@@ -918,6 +918,8 @@ def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
         return []                       # it also selects Pichia with many copies
     if own == ["mammalian cells"] and any(_cells(cards[slug_of(g)]) == ["insect cells"] for g in promoters):
         return []                       # vectors of fly cells use the same genes
+    if own == ["mammalian cells"] and not any("mammalian cells" in _cells(cards[slug_of(g)]) for g in promoters):
+        return []                       # trypanosomes, algae and others are selected with the same genes
     here = {x for g in promoters if _leads_to(g, f, n) for x in _cells(cards[slug_of(g)])}
     if near and "bacteria" not in own and not here & set(own):
         # behind a promoter of other cells the gene selects those; behind one whose cells are not known, nothing is said
@@ -1272,7 +1274,17 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                 f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + to if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
                 slug, c = to, cards[to]
                 name, label, row = _names(c, slug), f"{c.get('name', slug)} [another form]", {**row, "slug": slug}
-            if not label.endswith("form]"):
+            m = reads[single]
+            keys = sorted(m)
+            lost = max(((q - p - 1 - (m[q] - m[p] - 1), p + 2, q) for p, q in zip(keys, keys[1:]) if q - p > 8), default=(0, 0, 0))
+            if label.endswith("form]") and lost[0] >= 8 and not related and len(m) >= 0.97 * (len(prot) - (lost[2] - lost[1] + 1)):
+                label = f"{c.get('name', slug)} [without {lost[1]}-{lost[2]}]"
+                put = lost[2] - lost[1] + 1 - lost[0]
+                out.append({**row, "kind": "broken", "tone": "check", "minor": False, "score": 88,
+                            "title": f"{name} without residues {lost[1]}–{lost[2]}",
+                            "text": f"The reading frame is open, but residues {lost[1]}–{lost[2]} of the catalog's part are not here"
+                                    + (f"; {put} other{' stands' if put == 1 else 's stand'} in their place" if put > 0 else "") + ". The rest is the same or nearly so."})
+            elif not label.endswith("form]"):
                 pass                    # ``differences`` tells of its changes
             else:
                 out.append({**row, "kind": "difference", "tone": "found", "minor": True, "score": 40,
@@ -1689,10 +1701,19 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
         x, y = (0, own + hits[-1] + 1) if first else (hits[0], len(read))
         a, b = (lo + 3 * x, lo + 3 * y) if st == 1 else (hi - 3 * y, hi - 3 * x)
         a, b = a % n + 1, (b - 1) % n + 1
+        # both halves together say which GFP it is, not the half that was found first
+        whole = read[x:y]
+        fit = lambda o: len(_covered_by(seqs[o][1].rstrip("*"), whole, 5))
+        slug = max((o for o, v in seqs.items() if v and 220 <= len((v[1] or "").rstrip("*")) <= 260 and colour(v[1])), key=lambda o: (fit(o), o == slug, o == "sfGFP"))
         for g in top_parts(rec):
             if g.location.strand == st and piece_range(str(g.qualifiers["label"][0])) and colour((seqs.get(slug_of(g)) or ("", ""))[1]) and (
                     g is f or a <= bounds(g, n)[0] + 6 and bounds(g, n)[1] <= b + 6):
                 g.qualifiers["split"] = ["yes"]
+                if slug_of(g) != slug and len(seqs[slug_of(g)][1].rstrip("*")) == len(seqs[slug][1].rstrip("*")):
+                    old, (u, v) = str(g.qualifiers["label"][0]), piece_range(str(g.qualifiers["label"][0]))
+                    new = f"{cards[slug].get('name', slug)} ({u}-{v})"
+                    rec.features = [h for h in rec.features if old not in map(str, h.qualifiers.get("parent", []))]
+                    g.qualifiers["label"], g.qualifiers["db_xref"] = [new], [PART_IRI + slug]
         out.append({"kind": "split", "tone": "found", "minor": False, "slug": slug, "start": a, "end": b, "score": 72,
                     "title": f"A circularly permuted {_names(cards[slug], slug)}",
                     "text": "The second part of the protein comes before the first, joined by a short linker. A GFP rebuilt this way can "
@@ -2309,9 +2330,9 @@ def trim_pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         def foreign(a, b, least=5):
             m = min(len(a), len(b))
             return len(a) >= least and sum(x == y for x, y in zip(a[-m:] if m else "", b[-m:] if m else "")) < 0.4 * len(a)
-        cut5 = i if foreign(t[:i], q[:p], 2 if p > 12 else 5) else 0
+        cut5 = i if foreign(t[:i], q[:p], 1 if p > 12 else 5) else 0
         tail = t[j:].rstrip("*")
-        few = 2 if r < len(q) - 12 else 5
+        few = 1 if r < len(q) - 12 else 5
         cut3 = len(tail) if foreign(tail[::-1], q[r:][::-1][-len(tail) or None:], few) and foreign(tail, (q[r:] + " " * len(tail))[:len(tail)], few) else 0
         if cut5 or cut3:
             a = k + 3 * i if cut5 else 0
