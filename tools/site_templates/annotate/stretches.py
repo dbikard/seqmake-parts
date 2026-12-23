@@ -79,8 +79,10 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 if mate is None:
                     continue
                 fused = _names(cards[slug_of(mate)], slug_of(mate))
+                scrap = is_piece_of_part(mate, cards) and _size(mate) < 0.5 * (cards[slug_of(mate)].get("bp") or 0)
                 if (other := next((r[0] for r in cards[slug_of(mate)].get("relatives") or [] if re.match(re.escape(r[0]) + r"(?![A-Za-z0-9.])", _label(mate))), None)):
                     fused = other
+                fused = f"a piece of {fused}" if scrap else fused
                 # it has a start codon of its own: an open frame before it does not make a fusion
                 ms, me = bounds(mate, n)
                 # (GTG and TTG start genes of bacteria; in EGFP and its kin GTG is the second codon)
@@ -200,7 +202,7 @@ def frame_text(g: dict) -> str:
         flip = g["repeat"][::-1].translate(str.maketrans("ACGT", "TGCA"))
         return f"The {len(g['repeat'])} bases {g['repeat']} ({flip} on the other strand), repeated {g['times']} times."
     if not n:
-        return "No open reading frame of 100 codons or more lies wholly inside it."
+        return ""
     two_a = re.search(r"\b[PTEF]2A\b", into or "")
     if g["runs_on"]:
         room = g.get("length", 3 * n) // 3            # the frame may stop inside the stretch, or go on behind it into parts already told
@@ -211,11 +213,16 @@ def frame_text(g: dict) -> str:
     if into:
         if two_a:
             return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."
+        if into.startswith("a piece of "):
+            return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and {into}."
+        if g["opens"] and (g.get("marker") or re.search(r"\bMob\b", into)):
+            return ""                   # an open frame that runs into a gene of the backbone by chance
         if g["opens"]:
             return f"{one} leads from this stretch into {into}, which has a start codon of its own."
         return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and {into}: they are read as one protein."
-    if g["rival_aa"]:
-        return f"Two long open reading frames lie in it, wholly or in part, one on each strand, of {n:,} and {g['rival_aa']:,} codons."
+    # on real plasmids most frames under 200 codons are no gene, nor are those that leave the stretch or face another
+    if g["rival_aa"] or not g.get("yours") and n < 200 or g["beyond"] and n < 300:
+        return ""
     return (f"{one} lies partly in it." if g["beyond"]
             else f"{one} lies in it." if g.get("split") else f"An open reading frame in it{where} would encode {n:,} amino acids.")
 
@@ -241,10 +248,11 @@ def _runs_on(rec, a: int, b: int, cards: dict) -> tuple[str, str] | None:
         s, e = bounds(f, n)
         if f.location.strand == 1:
             at = next((x for x in (e, e + n) if -3 <= a - x <= 60), None)
-            dna = str(ring[at:at + 6000]) if at is not None else ""
+            dna = str(ring[at:at + n]) if at is not None else ""
         else:
             at = next((x for x in (s - 1, s - 1 + n) if -3 <= x - b <= 60), None)
-            dna = str(ring[max(0, at - 6000):at].reverse_complement()) if at is not None else ""
+            top = None if at is None else at + n if at < n and len(ring) > n else at
+            dna = str(ring[max(0, top - n):top].reverse_complement()) if at is not None else ""
         read = _translate(rec, dna).partition("*")[0]
         # behind this signal: the tail of large T antigen itself, which vectors keep between the small t intron and the poly(A) signal
         if at is None or slug_of(f) == "SV40_NLS" and read.startswith("EDPKDFP"):

@@ -28,7 +28,7 @@ from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, without_its_introns, clean_ends, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, clean_ends, fitting_form, grow_pieces, joints, other_cloning_site, part_of_another, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -119,7 +119,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     longer_promoter(rec, cards, seqs or {})
     told_inside(rec, cards, seqs or {})
     other_cloning_site(rec, cards, seqs or {})
+    grow_pieces(rec, cards, seqs or {})
     clean_ends(rec, cards, seqs or {})
+    fitting_form(rec, cards, seqs or {})
+    joints(rec, cards)
     drop_scraps(rec, cards)
     other_origins(rec, cards)
     one_row_of_uas(rec)
@@ -163,12 +166,12 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         at = g.get("opens") or 0        # an ATG inside a promoter or an origin starts nothing
         # the second half of a protein turned round (circularly permuted) stands before the first
         turned = any("circularly permuted" in f["title"] and f["start"] - 1500 <= g["end"] <= f["end"] for f in finds)
-        if at and not turned and not g.get("marker") and not any(bounds(x, len(rec.seq))[0] <= at <= bounds(x, len(rec.seq))[1] for x in top_parts(rec)
+        if at and not turned and not g.get("marker") and not re.search(r"\bMob\b", g["into"]) and not any(bounds(x, len(rec.seq))[0] <= at <= bounds(x, len(rec.seq))[1] for x in top_parts(rec)
                                                   if cards.get(slug_of(x), {}).get("feature_type") in ("promoter", "rep_origin")):
             finds.append({"kind": "open_before", "tone": "check", "minor": True, "slug": "", "start": g["start"], "end": g["end"], "score": 36,
                           "title": f"The reading frame is open before {g['into']}",
                           "text": f"{g['into']} has its own start codon, but its reading frame is already open from a start codon at {g['opens']:,}. "
-                                  "Translation that starts there would make a longer protein."})
+                                  "Translation that starts there makes a longer protein: right if a fusion is what you want."})
     if rec.annotations.get("topology") == "circular" and len(rec.seq) >= 1500 and not any(
             cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" for f in rec.features) and not any(f.type == "rep_origin" for f in own) \
             and not any(re.search(r"\b(ori|rep)", own_label(f), re.I) for f in own):

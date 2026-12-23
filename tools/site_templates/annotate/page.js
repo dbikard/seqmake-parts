@@ -224,7 +224,7 @@
     $("shortgaps").hidden = !short.length;
     $("shortgaps").textContent = short.length ? `${all.length ? "Shorter stretches" : "Short stretches"} without a known part: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.` : "";
     $("gaps").innerHTML = all.map((g, i) => {
-      const prot = g.orf_aa > 0, both = prot && g.rival_aa > 0;
+      const prot = g.orf_aa > 0 && !!g.frame, both = prot && g.rival_aa > 0;
       const what = esc(g.frame);
       const said = g.yours.length ? ` Your file ${g.all_yours ? "calls it" : "has here:"} ${esc(list(g.yours))}.` : "";
       return `<div class="gap" data-i="${i}"><b>${range(g)}</b><span>${num(g.length)} bp.${said} ${what}</span>`
