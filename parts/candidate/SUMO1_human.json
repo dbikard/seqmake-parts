@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "slug": "SUMO1_human",
+  "locus": "SUMO1_human",
+  "id": "SUMO1_human",
+  "description": "Human SUMO1 in its mature form, ready to be attached to other proteins, for example in E. coli that also makes the human SUMO enzymes. A shorter form serves as a tag in front of proteins. The human protease SENP1 cuts after the final two glycines.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MSDQEAKPSTEDLGDKKEGEYIKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELGMEEEDVIEVYQEQTGG",
+  "references": [
+    {
+      "authors": "Xu Z, Au SW",
+      "title": "Mapping residues of SUMO precursors essential in differential maturation by SUMO-specific protease, SENP1.",
+      "journal": "Biochem J. 2005;386(Pt 2):325-30",
+      "pubmed_id": "15487983",
+      "comment": "doi:10.1042/BJ20041210"
+    },
+    {
+      "authors": "Weber AR, Schuermann D, Schär P",
+      "title": "Versatile recombinant SUMOylation system for the production of SUMO-modified protein.",
+      "journal": "PLoS One. 2014;9(7):e102157",
+      "pubmed_id": "25007328",
+      "comment": "doi:10.1371/journal.pone.0102157"
+    },
+    {
+      "authors": "Gapińska M, Zajko W, Skowronek K, Figiel M, Krawczyk PS, Egorov AA, Dziembowski A, Johansson MJO, Nowotny M",
+      "title": "Structure-functional characterization of Lactococcus AbiA phage defense system.",
+      "journal": "Nucleic Acids Res. 2024;52(8):4723-4738",
+      "pubmed_id": "38587192",
+      "comment": "doi:10.1093/nar/gkae230"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 97,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SUMO1 (human)"
+        ],
+        "synonym": [
+          "human SUMO1",
+          "hSUMO1",
+          "SUMO-1",
+          "SMT3C",
+          "UBL1"
+        ],
+        "note": [
+          "Mature human SUMO1: residues 1-97 of the 101 aa precursor, ending in Gly-Gly. The cell removes the first Met. Tag vectors often lack the flexible N-terminus and start at residue 18."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:P63165"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "collection": [
+          "solubility-tags"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P63165 (SUMO1_HUMAN) residues 1..97, identical over 97 aa. Same residues in the protein encoded by the Gateway entry clone LT733205 (pENTR223-SUMO1). The tags in PDB 8OZ7, 8R0S and 8BFI carry residues 18..97, and the GenBank construct PV254723 residues 2..97."
+  },
+  "functional_claims": [
+    {
+      "id": "senp1",
+      "type": "tag_removal",
+      "label": "The human protease SENP1 cuts the precursors of SUMO1, SUMO2 and SUMO3 in vitro, SUMO1 the most efficiently.",
+      "value": {
+        "protease": "SENP1",
+        "order": "SUMO1 > SUMO2 > SUMO3"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "15487983",
+        "doi": "10.1042/BJ20041210",
+        "quote": "SENP1 is capable of processing all SUMO-1, -2 and -3 in vitro; however, the proteolytic efficiency of SUMO-1 is the highest followed by SUMO-2 and -3",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which protease to use",
+      "source_read": "abstract"
+    },
+    {
+      "id": "sumoylation",
+      "type": "application",
+      "label": "Made in E. coli together with the human SUMO-activating and conjugating enzymes, His-tagged SUMO1 is attached to a co-expressed target protein.",
+      "value": {
+        "host": "E. coli",
+        "enzymes": [
+          "SAE1/SAE2",
+          "Ubc9"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25007328",
+        "doi": "10.1371/journal.pone.0102157",
+        "quote": "One system consists of a vector for SUMO conjugation, expressing human SUMO-activating (SAE1/SAE2) and conjugating (Ubc9) enzymes together with His6-tagged SUMO1, 2 or 3, that can be combined with commonly used expression constructs for any gene of interest.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "what the mature form is for",
+      "source_read": "abstract"
+    }
+  ]
+}

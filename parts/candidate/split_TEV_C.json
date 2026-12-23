@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "slug": "split_TEV_C",
+  "locus": "split_TEV_C",
+  "id": "split_TEV_C",
+  "description": "Second half of TEV protease, inactive on its own, with the catalytic cysteine. Fuse it and the first half to two proteins: if these meet in the cell, the protease works again. Some activity can appear without an interaction.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "KSMSSMVSDTSCTFPSSDGIFWKHWIQTKDGQCGSPLVSTRDGFIVGIHSASNFTNTNNYFTSVPKNFMELLTNQEAQQWVSGWRLNADSVLWGGHKVFMVKPEEPFQPVKEATQLMN",
+  "references": [
+    {
+      "authors": "Wehr MC, Laage R, Bolz U, Fischer TM, Grünewald S, Scheek S, Bach A, Nave KA, Rossner MJ",
+      "title": "Monitoring regulated protein-protein interactions using split TEV.",
+      "journal": "Nat Methods. 2006;3(12):985-93",
+      "pubmed_id": "17072307",
+      "comment": "doi:10.1038/nmeth967"
+    },
+    {
+      "authors": "Gray DC, Mahrus S, Wells JA",
+      "title": "Activation of specific apoptotic caspases with an engineered small-molecule-activated protease.",
+      "journal": "Cell. 2010;142(4):637-46",
+      "pubmed_id": "20723762",
+      "comment": "doi:10.1016/j.cell.2010.07.014"
+    },
+    {
+      "authors": "Gao XJ, Chong LS, Kim MS, Elowitz MB",
+      "title": "Programmable protein circuits in living cells.",
+      "journal": "Science. 2018;361(6408):1252-1258",
+      "pubmed_id": "30237357",
+      "comment": "doi:10.1126/science.aat5062"
+    },
+    {
+      "authors": "Kapust RB, Tözsér J, Fox JD, Anderson DE, Cherry S, Copeland TD, Waugh DS",
+      "title": "Tobacco etch virus protease: mechanism of autolysis and rational design of stable mutants with wild-type catalytic proficiency.",
+      "journal": "Protein Eng. 2001;14(12):993-1000",
+      "pubmed_id": "11809930",
+      "comment": "doi:10.1093/protein/14.12.993"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 118,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "Split TEV protease, C-terminal half"
+        ],
+        "synonym": [
+          "CTEV",
+          "C-TEV",
+          "split TEV C-terminal fragment"
+        ],
+        "note": [
+          "Residues 119-236 of the TEV protease with the S219V change, which makes the protease far more stable against cutting itself. Gao et al. 2018 fused this form to the Ras-binding domain of Raf. Gray et al. 2010 compared ends at residues 242 and 219 and chose 219 for its lower background."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:P04517",
+          "NCBI:ABF71454.1"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "sub_region_of": [
+          "TEV protease S219V"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "GenBank ABF71454.1 (TEV protease encoded in DQ516974) residues 120..237, identical over 118 aa. Addgene plasmid 116075 (5127..5480) and Addgene plasmid 179671 (1139..1492) encode exactly this half as a fusion. The TEV polyprotein, UniProt P04517, has Ser where this half has Val at residue 219 of the protease."
+  },
+  "functional_claims": [
+    {
+      "id": "reconstitution",
+      "type": "mechanism",
+      "label": "The two halves are inactive and regain TEV protease activity only when they are fused to proteins that interact.",
+      "value": {
+        "partner": "Split TEV protease, N-terminal half"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "17072307",
+        "doi": "10.1038/nmeth967",
+        "quote": "We engineered inactive fragments of the NIa protease from the tobacco etch virus (TEV protease) that regain activity only when coexpressed as fusion constructs with interacting proteins.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "how the assay works",
+      "source_read": "abstract"
+    },
+    {
+      "id": "rapamycin",
+      "type": "application",
+      "label": "Fused to FKBP and FRB, the halves cut a reporter in human cells when rapamycin was added; a C-terminal half that ran to residue 242 also gave activity without rapamycin.",
+      "value": {
+        "host": "293T cells",
+        "inducer": "rapamycin"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "20723762",
+        "doi": "10.1016/j.cell.2010.07.014",
+        "quote": "In the presence of rapamycin (Rap), the split-TEV construct extending to residue 242 cleaved the protease reporter as compared to an empty vector control ( Figure 1B ) . However, significant processing also occurred in the absence of Rap",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "expect background",
+      "source_read": "full_text"
+    },
+    {
+      "id": "shorter",
+      "type": "mechanism",
+      "label": "Ending the C-terminal half at residue 219 instead of 242 lowered the activity seen without rapamycin.",
+      "value": {
+        "end_residue": 219
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "20723762",
+        "doi": "10.1016/j.cell.2010.07.014",
+        "quote": "Co-expression of FKBP-N-TEV and Frb-C-TEV-219 yielded inducible proteolysis upon addition of Rap with reduced leaky proteolytic activity in mock-treated cells",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "a way to lower background",
+      "source_read": "full_text"
+    },
+    {
+      "id": "ras",
+      "type": "application",
+      "label": "With the N-terminal half on Ras and the C-terminal half on the Ras-binding domain of Raf, the protease reports active Ras in human cells; the background in control cells was fairly high.",
+      "value": {
+        "host": "HEK293 cells",
+        "input": "active Ras"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "30237357",
+        "doi": "10.1126/science.aat5062",
+        "quote": "we fused the N-terminal half of TEVP to Ras and its C-terminal half to the Ras-binding domain (RBD) of Raf, which binds to the active form of Ras [...] though this core circuit provided some selectivity, it also exhibited a relatively high background rate of Casp3 activation in the control cells",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "an example with a natural interaction",
+      "source_read": "full_text"
+    }
+  ]
+}

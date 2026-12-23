@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "slug": "PCV2_Rep_HUH_tag",
+  "locus": "PCV2_Rep_HUH_tag",
+  "id": "PCV2_Rep_HUH_tag",
+  "description": "Protein tag that binds itself covalently to single-stranded DNA carrying a short recognition sequence, within minutes at room temperature. Fused to Cas9, it holds the DNA repair template at the cut site.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "PSKKNGRSGPQPHKRWVFTLNNPSEDERKKIRDLPISLFDYFIVGEEGNEEGRTPHLQGFANFVKKQTFNKVKWYLGARCHIEKAKGTDQQNKEYCSKEGNLLMECGAPRSQGQR",
+  "references": [
+    {
+      "authors": "Lovendahl KN, Hayward AN, Gordon WR",
+      "title": "Sequence-Directed Covalent Protein-DNA Linkages in a Single Step Using HUH-Tags.",
+      "journal": "J Am Chem Soc. 2017;139(20):7030-7035",
+      "pubmed_id": "28481515",
+      "comment": "doi:10.1021/jacs.7b02572"
+    },
+    {
+      "authors": "Aird EJ, Lovendahl KN, St Martin A, Harris RS, Gordon WR",
+      "title": "Increasing Cas9-mediated homology-directed repair efficiency through covalent tethering of DNA repair template.",
+      "journal": "Commun Biol. 2018;1:54",
+      "pubmed_id": "30271937",
+      "comment": "doi:10.1038/s42003-018-0054-2"
+    },
+    {
+      "authors": "Ferreira da Silva J, Tou CJ, King EM, Eller ML, Rufino-Ramos D, Ma L, Cromwell CR, Metovic J, Benning FMC, Chao LH, Eichler FS, Kleinstiver BP",
+      "title": "Click editing enables programmable genome writing using DNA polymerases and HUH endonucleases.",
+      "journal": "Nat Biotechnol. 2025;43(6):923-935",
+      "pubmed_id": "39039307",
+      "comment": "doi:10.1038/s41587-024-02324-x"
+    },
+    {
+      "authors": "Vega-Rocha S, Byeon IJ, Gronenborn B, Gronenborn AM, Campos-Olivas R",
+      "title": "Solution structure, divalent metal and DNA binding of the endonuclease domain from the replication initiation protein from porcine circovirus 2.",
+      "journal": "J Mol Biol. 2007;367(2):473-87",
+      "pubmed_id": "17275023",
+      "comment": "doi:10.1016/j.jmb.2007.01.002"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 115,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "PCV2 Rep HUH tag"
+        ],
+        "synonym": [
+          "PCV2 HUH tag",
+          "PCV2 HUH endonuclease",
+          "PCV tag",
+          "PCV2-tag",
+          "PCV2 Rep endonuclease domain"
+        ],
+        "note": [
+          "Residues 2-116 of the porcine circovirus 2 replication protein: its HUH endonuclease domain, which nicks its recognition sequence and stays joined to the DNA through Tyr96. Lovendahl et al. 2017 list the recognition sequence as AAGTATTACCAGAAA; Ferreira da Silva et al. 2025 use the 13 bases AAGTATTACCAGC. The reaction was run with Mn2+ or Mg2+. EDTA blocked the same reaction of a related tag."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "NCBI:CAF25171.1",
+          "PDB:2HW0"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "collection": [
+          "conjugation-tags"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "PDB 2HW0, chain A (NCBI 2HW0_A) residues 1..115, identical over 115 aa; same residues in GenBank CAF25171.1 (replicase encoded in the synthetic PCV2 genome AJ623306) 2..116. UniProt Q8BB16 (another PCV2 isolate) differs at three residues. Addgene plasmid 208961 (415..759) encodes the same residues."
+  },
+  "functional_claims": [
+    {
+      "id": "recognition",
+      "type": "recognition_specificity",
+      "label": "The tag joins itself to single-stranded DNA that contains AAGTATTACCAGAAA.",
+      "value": {
+        "recognition_sequence": "AAGTATTACCAGAAA"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28481515",
+        "doi": "10.1021/jacs.7b02572",
+        "quote": "PCV2 18 porcine circovirus 2 2HW0 13.4 9.5 aagtattaccagaaa",
+        "quote_source": "primary",
+        "section": "table 1"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the sequence to add to the oligonucleotide",
+      "source_read": "full_text"
+    },
+    {
+      "id": "reaction",
+      "type": "conditions",
+      "label": "Mixed one to one with its target DNA, more than 60 % of a Cas9-PCV2 fusion was joined to it after 15 min at room temperature.",
+      "value": {
+        "time_min": 15,
+        "yield_pct": ">60",
+        "ratio": "1:1"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "30271937",
+        "doi": "10.1038/s42003-018-0054-2",
+        "quote": "An equimolar ratio of protein to DNA resulted in >60% covalent complex formation (by gel densitometry) after 15 min at room temperature.",
+        "quote_source": "primary",
+        "section": "results"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "reaction conditions",
+      "source_read": "full_text"
+    },
+    {
+      "id": "hdr",
+      "type": "application",
+      "label": "Tethering the repair oligonucleotide to Cas9 with this tag raised homology-directed repair in human cells, up to 30-fold in some conditions.",
+      "value": {
+        "application": "homology-directed repair"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "30271937",
+        "doi": "10.1038/s42003-018-0054-2",
+        "quote": "We demonstrate up to a 30-fold enhancement of HDR using several editing assays, including repair of a frameshift and in-frame insertions of protein tags.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "main use with Cas9",
+      "source_read": "abstract"
+    }
+  ]
+}

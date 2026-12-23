@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "slug": "SUMO3_human",
+  "locus": "SUMO3_human",
+  "id": "SUMO3_human",
+  "description": "Human SUMO3 in its mature form, used as a removable tag in front of proteins made in E. coli. The human protease SENP2 cuts it off. It is almost identical to human SUMO2.",
+  "molecule_type": "protein",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MSEEKPKEGVKTENDHINLKVAGQDGSVVQFKIKRHTPLSKLMKAYCERQGLSMRQIRFRFDGQPINETDTPAQLEMEDEDTIDVFQQQTGG",
+  "references": [
+    {
+      "authors": "Hanif MU, Yaseen A, Gul R, Mirza MU, Nawaz MH, Ahmed SS, Aziz S, Chaudhary S, Khan AA, Shoaib M",
+      "title": "Small Ubiquitin-Like Modifier Protein 3 Enhances the Solubilization of Human Bone Morphogenetic Protein 2 in E. coli.",
+      "journal": "Appl Biochem Biotechnol. 2018;186(1):256-270",
+      "pubmed_id": "29574511",
+      "comment": "doi:10.1007/s12010-018-2736-0"
+    },
+    {
+      "authors": "Besir H",
+      "title": "A Generic Protocol for Purifying Disulfide-Bonded Domains and Random Protein Fragments Using Fusion Proteins with SUMO3 and Cleavage by SenP2 Protease.",
+      "journal": "Methods Mol Biol. 2017;1586:141-154",
+      "pubmed_id": "28470603",
+      "comment": "doi:10.1007/978-1-4939-6887-9_9"
+    },
+    {
+      "authors": "Weber AR, Schuermann D, Schär P",
+      "title": "Versatile recombinant SUMOylation system for the production of SUMO-modified protein.",
+      "journal": "PLoS One. 2014;9(7):e102157",
+      "pubmed_id": "25007328",
+      "comment": "doi:10.1371/journal.pone.0102157"
+    },
+    {
+      "authors": "Xu Z, Au SW",
+      "title": "Mapping residues of SUMO precursors essential in differential maturation by SUMO-specific protease, SENP1.",
+      "journal": "Biochem J. 2005;386(Pt 2):325-30",
+      "pubmed_id": "15487983",
+      "comment": "doi:10.1042/BJ20041210"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 92,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "SUMO3 (human)"
+        ],
+        "synonym": [
+          "human SUMO3",
+          "hSUMO3",
+          "SUMO-3",
+          "SMT3A"
+        ],
+        "note": [
+          "Mature human SUMO3: residues 1-92 of the 103 aa precursor, ending in Gly-Gly. Some tag vectors have Leu-Gln in place of the first two residues. Some older papers use the names SUMO-2 and SUMO-3 the other way round."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:P55854"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "collection": [
+          "solubility-tags"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "any"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P55854 (SUMO3_HUMAN) residues 1..92, identical over 92 aa. Same residues in the proteins encoded by the cloning vector KJ633124 (pSUMO3_ck4) and the Gateway entry clone LT733206 (pENTR223-SUMO3). Residues 3..92 are in the tags of the cloning vectors KJ633125 (pSUMO3_ck5) and PZ530652 and in the proteins ANW06329 and ANW06330."
+  },
+  "functional_claims": [
+    {
+      "id": "bmp2",
+      "type": "solubility",
+      "label": "With SUMO3 at its N-terminus, about 40 % of human BMP2 was soluble in E. coli; BMP2 became insoluble again once the tag was cut off.",
+      "value": {
+        "protein": "human BMP2",
+        "soluble_fraction_pct_approx": 40,
+        "host": "E. coli"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "29574511",
+        "doi": "10.1007/s12010-018-2736-0",
+        "quote": "SUMO3 was tagged at the N-terminus of hBMP2 gene (pET21a/SUMO3-hBMP2), transferred in BL21 codon+, and ~ 40% soluble expression was obtained on induction with IPTG. [...] The cleavage of SUMO3 tag from hBMP2 converted it to an insoluble form.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "an example of what the tag does",
+      "source_read": "abstract"
+    },
+    {
+      "id": "senp2",
+      "type": "tag_removal",
+      "label": "The human protease SENP2 is used to remove a SUMO3 tag.",
+      "value": {
+        "protease": "SENP2"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "28470603",
+        "doi": "10.1007/978-1-4939-6887-9_9",
+        "quote": "a protocol has been developed and optimized using the human version of small ubiquitin-like modifier 3 (SUMO3) protein and its corresponding protease SenP2",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "which protease to use",
+      "source_read": "abstract"
+    },
+    {
+      "id": "sumoylation",
+      "type": "application",
+      "label": "Made in E. coli together with the human SUMO-activating and conjugating enzymes, His-tagged SUMO3 is attached to a co-expressed target protein.",
+      "value": {
+        "host": "E. coli",
+        "enzymes": [
+          "SAE1/SAE2",
+          "Ubc9"
+        ]
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "25007328",
+        "doi": "10.1371/journal.pone.0102157",
+        "quote": "One system consists of a vector for SUMO conjugation, expressing human SUMO-activating (SAE1/SAE2) and conjugating (Ubc9) enzymes together with His6-tagged SUMO1, 2 or 3, that can be combined with commonly used expression constructs for any gene of interest.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-23"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "medium",
+      "usefulness_rationale": "what the mature form is for",
+      "source_read": "abstract"
+    }
+  ]
+}

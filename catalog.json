@@ -4,12 +4,12 @@
     "version": "2026.12.03.1",
     "date": "2026-12-03"
   },
-  "n_parts": 1200,
+  "n_parts": 1211,
   "n_validated": 77,
-  "n_candidate": 1123,
+  "n_candidate": 1134,
   "n_documented": 77,
-  "n_sourced": 1199,
-  "n_functional_claims": 1199,
+  "n_sourced": 1210,
+  "n_functional_claims": 1228,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -11637,6 +11637,191 @@
       "sourced": true,
       "sequence_source": "KM234320 (Boolean integrase logic vector AND gate BCD-RFP, 2015) 605..689, identical over 85 bp; the earliest of about 50 exact GenBank deposits (2015 onward), among them the pBG vectors (KT192132) and pSEVA/pTn7 vectors.",
       "functional_claims": []
+    },
+    {
+      "name": "bdSUMO",
+      "display_name": "bdSUMO",
+      "marker": null,
+      "slug": "bdSUMO",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:I1HUL5",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "Brachypodium distachyon SUMO",
+        "Brachypodium SUMO",
+        "bdSUMO tag"
+      ],
+      "collections": [
+        "solubility-tags"
+      ],
+      "description": "SUMO domain of the grass Brachypodium distachyon, used as a removable tag in E. coli and plants. Its partner protease bdSENP1 cuts it off, even at high salt; yeast Ulp1 cuts it about ten times less efficiently than yeast SUMO. In yeast cells it is cut off by the cell's own enzymes.",
+      "length": 77,
+      "protein_length_aa": 77,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Frey S, G\u00f6rlich D",
+          "title": "A new set of highly efficient, tag-cleaving proteases for purifying recombinant proteins.",
+          "journal": "J Chromatogr A. 2014;1337:95-105",
+          "pmid": "24636565",
+          "doi": "10.1016/j.chroma.2014.02.029",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24636565/"
+        },
+        {
+          "authors": "Vera Rodriguez A, Frey S, G\u00f6rlich D",
+          "title": "Engineered SUMO/protease system identifies Pdr6 as a bidirectional nuclear transport receptor.",
+          "journal": "J Cell Biol. 2019;218(6):2006-2020",
+          "pmid": "31023724",
+          "doi": "10.1083/jcb.201812091",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31023724/"
+        },
+        {
+          "authors": "Islam MR, Choi S, Muthamilselvan T, Shin K, Hwang I",
+          "title": "In Vivo Removal of N-Terminal Fusion Domains From Recombinant Target Proteins Produced in Nicotiana benthamiana.",
+          "journal": "Front Plant Sci. 2020;11:440",
+          "pmid": "32328082",
+          "doi": "10.3389/fpls.2020.00440",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32328082/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "NCBI XP_003564931.1 (small ubiquitin-related modifier 1, Brachypodium distachyon) residues 21..97, identical over 77 aa; same residues in UniProt I1HUL5 21..97 and in sequence 3 of patent US 12209260 (XPC57208.1) 21..97. These are the residues Islam et al. 2020 fused as a tag. Addgene plasmid 101779 (1381..1611), Addgene plasmid 171017 (228..458) and Addgene plasmid 245740 (5269..5499) encode them.",
+      "functional_claims": [
+        {
+          "id": "bdsenp1",
+          "type": "tag_removal",
+          "label": "bdSENP1 cuts more actively than yeast Ulp1 and tolerates far more salt, so the tag can be removed in 1 M NaCl.",
+          "value": {
+            "protease": "bdSENP1",
+            "salt": "1 M NaCl"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "24636565",
+            "doi": "10.1016/j.chroma.2014.02.029",
+            "quote": "bdSENP1, is even more active and far more salt tolerant than its yeast ortholog scUlp1, allowing efficient tag removal also in high salt buffers containing, e.g. 1M NaCl",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "protease and buffer to use",
+          "source_read": "abstract"
+        },
+        {
+          "id": "ulp1",
+          "type": "tag_removal",
+          "label": "Yeast Ulp1 cuts bdSUMO fusions about 10 times less efficiently than yeast SUMO fusions.",
+          "value": {
+            "protease": "Ulp1",
+            "relative_efficiency": "about 1/10"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "31023724",
+            "doi": "10.1083/jcb.201812091",
+            "quote": "its fusions are cleaved by scUlp1 (the major SUMO-deconjugating enzyme in yeast) already \u224810 times less efficiently than S. cerevisiae (scSUMO) fusions",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the usual SUMO protease is a poor choice",
+          "source_read": "full_text"
+        },
+        {
+          "id": "plants",
+          "type": "application",
+          "label": "In Nicotiana benthamiana, co-expressed bdSENP1 removed a p38-bdSUMO fusion from human LIF in the endoplasmic reticulum.",
+          "value": {
+            "host": "Nicotiana benthamiana",
+            "protease": "bdSENP1"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "32328082",
+            "doi": "10.3389/fpls.2020.00440",
+            "quote": "the N-terminal foreign domain p38, together with the SUMO domain, was efficiently removed from the C-terminal of His:hLIF by coexpression of bdSENP1 in the ER of plant cells",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "removal inside the plant",
+          "source_read": "full_text"
+        },
+        {
+          "id": "yeast",
+          "type": "caveat",
+          "label": "In yeast cells a bdSUMO-YFP fusion was cut completely, so the tag does not stay on there.",
+          "value": {
+            "host": "S. cerevisiae"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "31023724",
+            "doi": "10.1083/jcb.201812091",
+            "quote": "We then expressed various SUMO\u2013YFP fusions in yeast and found that WT scSUMO or bdSUMO fusions were cleaved completely (Fig. S2 B).",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "not for expression in yeast",
+          "source_read": "full_text"
+        }
+      ]
     },
     {
       "name": "bet",
@@ -25162,6 +25347,132 @@
       }
     },
     {
+      "name": "cryaa promoter (zebrafish)",
+      "display_name": "cryaa promoter (zebrafish)",
+      "marker": null,
+      "slug": "cryaa_promoter",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:OL604232",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "zebrafish"
+      ],
+      "synonyms": [
+        "cryaa promoter",
+        "acry promoter",
+        "alpha-cry promoter",
+        "alpha-crystallin promoter (zebrafish)",
+        "alphaA-crystallin promoter (zebrafish)"
+      ],
+      "collections": [],
+      "description": "Promoter of the zebrafish lens gene cryaa (alpha A-crystallin). Transgenesis vectors use it to make the lens fluoresce, which shows which fish carry the transgene. The signal starts only at about one and a half to two days.",
+      "length": 534,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Kurita R, Sagara H, Aoki Y, Link BA, Arai K, Watanabe S",
+          "title": "Suppression of lens growth by alphaA-crystallin promoter-driven expression of diphtheria toxin results in disruption of retinal cell organization in zebrafish.",
+          "journal": "Dev Biol. 2003;255(1):113-27",
+          "pmid": "12618137",
+          "doi": "10.1016/s0012-1606(02)00079-9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12618137/"
+        },
+        {
+          "authors": "Hong J, Lee JG, Sohn KC, Lee K, Lee S, Lee J, Hong J, Choi D, Hong Y, Jin HS, Choi DK, Lee SU, Kee Y, Jung J, Bae YK, Hwang RH, Hur GM, Lee JS, Ro H",
+          "title": "IQ-Switch is a QF-based innocuous, silencing-free, and inducible gene switch system in zebrafish.",
+          "journal": "Commun Biol. 2021;4(1):1405",
+          "pmid": "34916605",
+          "doi": "10.1038/s42003-021-02923-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34916605/"
+        },
+        {
+          "authors": "Kemmler CL, Moran HR, Murray BF, Scoresby A, Klem JR, Eckert RL, Lepovsky E, Bertho S, Nieuwenhuize S, Burger S, D'Agati G, Betz C, Puller AC, Felker A, Ditrychova K, B\u00f6tschi S, Affolter M, Rohner N, Lovely CB, Kwan KM, Burger A, Mosimann C",
+          "title": "Next-generation plasmids for transgenesis in zebrafish and beyond.",
+          "journal": "Development. 2023;150(8)",
+          "pmid": "36975217",
+          "doi": "10.1242/dev.201531",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36975217/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank OL604232 (expression vector with alpha-cry:EGFP) 4014..4547, identical over 534 bp. Same bases in OL604231 4348..4881 and OL604235 7502..8035.",
+      "closest_deposit": "NC_141021.1 (zebrafish, chromosome 1) 31878332..31878865: 8 substitutions.",
+      "functional_claims": [
+        {
+          "id": "lens_marker",
+          "type": "application",
+          "label": "In transgenic zebrafish, green or red fluorescence in the lens from this promoter shows which transgenes a fish carries.",
+          "value": {
+            "role": "transgenesis marker",
+            "tissue": "lens"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "34916605",
+            "doi": "10.1038/s42003-021-02923-3",
+            "quote": "While green fluorescence in the lens manifested the existence of a driver cassette, mCherry in the lens represented an effector",
+            "quote_source": "primary",
+            "section": "figure 3 legend"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where to look for the signal",
+          "source_read": "full_text"
+        },
+        {
+          "id": "onset",
+          "type": "conditions",
+          "label": "Reporters driven by crystallin promoters come on in zebrafish at about 36 to 48 hours after fertilization, later than heart (myl7) reporters.",
+          "value": {
+            "onset_hpf": "36-48"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "36975217",
+            "doi": "10.1242/dev.201531",
+            "quote": "One drawback of crystallin -based reporters poses their expression initiation around 36-48 hpf",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "when to screen",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "CspRecT",
       "display_name": "CspRecT",
       "marker": null,
@@ -35951,6 +36262,158 @@
         "sequence_match": true,
         "uniprot_entry_version": 105
       }
+    },
+    {
+      "name": "gamma-crystallin promoter (Xenopus)",
+      "display_name": "gamma-crystallin promoter (Xenopus)",
+      "marker": null,
+      "slug": "gamma_crystallin_promoter_Xenopus",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:JN418198",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "zebrafish"
+      ],
+      "synonyms": [
+        "gcry promoter",
+        "gcry1 promoter (Xenopus)",
+        "gamma-cry promoter",
+        "gammaCry promoter",
+        "Xenopus gamma-crystallin promoter",
+        "cryg1 promoter (Xenopus)"
+      ],
+      "collections": [],
+      "description": "Promoter of a gamma-crystallin gene of the frog Xenopus laevis, active in the lens. Transgenesis vectors for zebrafish and Xenopus use it to make the eyes fluoresce, which shows which animals carry the transgene.",
+      "length": 371,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "TATA box",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000174",
+          "so_name": "TATA_box",
+          "start": 313,
+          "end": 319,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Smolich BD, Tarkington SK, Saha MS, Stathakis DG, Grainger RM",
+          "title": "Characterization of Xenopus laevis gamma-crystallin-encoding genes.",
+          "journal": "Gene. 1993;128(2):189-95",
+          "pmid": "8514186",
+          "doi": "10.1016/0378-1119(93)90562-h",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8514186/"
+        },
+        {
+          "authors": "Davidson AE, Balciunas D, Mohn D, Shaffer J, Hermanson S, Sivasubbu S, Cliff MP, Hackett PB, Ekker SC",
+          "title": "Efficient gene delivery and gene expression in zebrafish using the Sleeping Beauty transposon.",
+          "journal": "Dev Biol. 2003;263(2):191-202",
+          "pmid": "14597195",
+          "doi": "10.1016/j.ydbio.2003.07.013",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14597195/"
+        },
+        {
+          "authors": "Ichino N, Serres MR, Urban RM, Urban MD, Treichel AJ, Schaefbauer KJ, Tallant LE, Varshney GK, Skuster KJ, McNulty MS, Daby CL, Wang Y, Liao HK, El-Rass S, Ding Y, Liu W, Anderson JL, Wishman MD, Sabharwal A, Schimmenti LA, Sivasubbu S, Balciunas D, Hammerschmidt M, Farber SA, Wen XY, Xu X, McGrail M, Essner JJ, Burgess SM, Clark KJ, Ekker SC",
+          "title": "Building the vertebrate codex using the gene breaking protein trap library.",
+          "journal": "Elife. 2020;9",
+          "pmid": "32779569",
+          "doi": "10.7554/eLife.54572",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32779569/"
+        },
+        {
+          "authors": "Rankin SA, Hasebe T, Zorn AM, Buchholz DR",
+          "title": "Improved cre reporter transgenic Xenopus.",
+          "journal": "Dev Dyn. 2009;238(9):2401-8",
+          "pmid": "19653309",
+          "doi": "10.1002/dvdy.22043",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19653309/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank JN418198 (cloning vector pT2gammaCryK2) 2037..2407, identical over 371 bp. Same bases in MT815590, MT815591 and MT815592 (cloning vectors pGBT-RP8). JF330265, MN025426 and LC942664 carry the last 291 bp only.",
+      "closest_deposit": "NC_054372.1 (Xenopus laevis chromosome 1S) 95592574..95592946: 3 substitutions, and 2 bases that the vectors lack. The older gene record M99579.1 covers bases 11..371 of the part and differs there at 36 single bases, 31 of them bases that it lacks.",
+      "functional_claims": [
+        {
+          "id": "zebrafish",
+          "type": "application",
+          "label": "In the gene-trap vectors pGBT-RP8, the promoter drives blue fluorescence in the zebrafish lens, which is used to screen founders.",
+          "value": {
+            "role": "transgenesis marker",
+            "tissue": "lens",
+            "host": "zebrafish"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "32779569",
+            "doi": "10.7554/eLife.54572",
+            "quote": "RP8 vectors most notably possess a new 3\u2019 exon trap cassette that uses the \u03b3-crystalline promoter to drive expression of lens-specific tagBFP",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "where to look for the signal",
+          "source_read": "full_text"
+        },
+        {
+          "id": "xenopus",
+          "type": "application",
+          "label": "In transgenic Xenopus, a fluorescent protein behind this promoter marks the eyes.",
+          "value": {
+            "role": "transgenesis marker",
+            "tissue": "lens",
+            "host": "Xenopus"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "19653309",
+            "doi": "10.1002/dvdy.22043",
+            "quote": "two transgenesis constructs pDRCG-SceI and pDPCG-SceI, which differ only in the eye color marker for transgenesis",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "works in Xenopus too",
+          "source_read": "full_text"
+        }
+      ]
     },
     {
       "name": "Gateway attB1",
@@ -80945,6 +81408,172 @@
       "functional_claims": []
     },
     {
+      "name": "PCV2 Rep HUH tag",
+      "display_name": "PCV2 Rep HUH tag",
+      "marker": null,
+      "slug": "PCV2_Rep_HUH_tag",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "NCBI:CAF25171.1",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "PCV2 HUH tag",
+        "PCV2 HUH endonuclease",
+        "PCV tag",
+        "PCV2-tag",
+        "PCV2 Rep endonuclease domain"
+      ],
+      "collections": [
+        "conjugation-tags"
+      ],
+      "description": "Protein tag that binds itself covalently to single-stranded DNA carrying a short recognition sequence, within minutes at room temperature. Fused to Cas9, it holds the DNA repair template at the cut site.",
+      "length": 115,
+      "protein_length_aa": 115,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Lovendahl KN, Hayward AN, Gordon WR",
+          "title": "Sequence-Directed Covalent Protein-DNA Linkages in a Single Step Using HUH-Tags.",
+          "journal": "J Am Chem Soc. 2017;139(20):7030-7035",
+          "pmid": "28481515",
+          "doi": "10.1021/jacs.7b02572",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28481515/"
+        },
+        {
+          "authors": "Aird EJ, Lovendahl KN, St Martin A, Harris RS, Gordon WR",
+          "title": "Increasing Cas9-mediated homology-directed repair efficiency through covalent tethering of DNA repair template.",
+          "journal": "Commun Biol. 2018;1:54",
+          "pmid": "30271937",
+          "doi": "10.1038/s42003-018-0054-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30271937/"
+        },
+        {
+          "authors": "Ferreira da Silva J, Tou CJ, King EM, Eller ML, Rufino-Ramos D, Ma L, Cromwell CR, Metovic J, Benning FMC, Chao LH, Eichler FS, Kleinstiver BP",
+          "title": "Click editing enables programmable genome writing using DNA polymerases and HUH endonucleases.",
+          "journal": "Nat Biotechnol. 2025;43(6):923-935",
+          "pmid": "39039307",
+          "doi": "10.1038/s41587-024-02324-x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39039307/"
+        },
+        {
+          "authors": "Vega-Rocha S, Byeon IJ, Gronenborn B, Gronenborn AM, Campos-Olivas R",
+          "title": "Solution structure, divalent metal and DNA binding of the endonuclease domain from the replication initiation protein from porcine circovirus 2.",
+          "journal": "J Mol Biol. 2007;367(2):473-87",
+          "pmid": "17275023",
+          "doi": "10.1016/j.jmb.2007.01.002",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17275023/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "PDB 2HW0, chain A (NCBI 2HW0_A) residues 1..115, identical over 115 aa; same residues in GenBank CAF25171.1 (replicase encoded in the synthetic PCV2 genome AJ623306) 2..116. UniProt Q8BB16 (another PCV2 isolate) differs at three residues. Addgene plasmid 208961 (415..759) encodes the same residues.",
+      "functional_claims": [
+        {
+          "id": "recognition",
+          "type": "recognition_specificity",
+          "label": "The tag joins itself to single-stranded DNA that contains AAGTATTACCAGAAA.",
+          "value": {
+            "recognition_sequence": "AAGTATTACCAGAAA"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "28481515",
+            "doi": "10.1021/jacs.7b02572",
+            "quote": "PCV2 18 porcine circovirus 2 2HW0 13.4 9.5 aagtattaccagaaa",
+            "quote_source": "primary",
+            "section": "table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the sequence to add to the oligonucleotide",
+          "source_read": "full_text"
+        },
+        {
+          "id": "reaction",
+          "type": "conditions",
+          "label": "Mixed one to one with its target DNA, more than 60 % of a Cas9-PCV2 fusion was joined to it after 15 min at room temperature.",
+          "value": {
+            "time_min": 15,
+            "yield_pct": ">60",
+            "ratio": "1:1"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30271937",
+            "doi": "10.1038/s42003-018-0054-2",
+            "quote": "An equimolar ratio of protein to DNA resulted in >60% covalent complex formation (by gel densitometry) after 15 min at room temperature.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "reaction conditions",
+          "source_read": "full_text"
+        },
+        {
+          "id": "hdr",
+          "type": "application",
+          "label": "Tethering the repair oligonucleotide to Cas9 with this tag raised homology-directed repair in human cells, up to 30-fold in some conditions.",
+          "value": {
+            "application": "homology-directed repair"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30271937",
+            "doi": "10.1038/s42003-018-0054-2",
+            "quote": "We demonstrate up to a 30-fold enhancement of HDR using several editing assays, including repair of a frameshift and in-frame insertions of protein tags.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "main use with Cas9",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
       "name": "PcW promoter",
       "display_name": "PcW promoter",
       "marker": null,
@@ -109552,6 +110181,350 @@
       "functional_claims": []
     },
     {
+      "name": "Split TEV protease, C-terminal half",
+      "display_name": "Split TEV protease, C-terminal half",
+      "marker": null,
+      "slug": "split_TEV_C",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P04517",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "CTEV",
+        "C-TEV",
+        "split TEV C-terminal fragment"
+      ],
+      "collections": [],
+      "description": "Second half of TEV protease, inactive on its own, with the catalytic cysteine. Fuse it and the first half to two proteins: if these meet in the cell, the protease works again. Some activity can appear without an interaction.",
+      "length": 118,
+      "protein_length_aa": 118,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Wehr MC, Laage R, Bolz U, Fischer TM, Gr\u00fcnewald S, Scheek S, Bach A, Nave KA, Rossner MJ",
+          "title": "Monitoring regulated protein-protein interactions using split TEV.",
+          "journal": "Nat Methods. 2006;3(12):985-93",
+          "pmid": "17072307",
+          "doi": "10.1038/nmeth967",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17072307/"
+        },
+        {
+          "authors": "Gray DC, Mahrus S, Wells JA",
+          "title": "Activation of specific apoptotic caspases with an engineered small-molecule-activated protease.",
+          "journal": "Cell. 2010;142(4):637-46",
+          "pmid": "20723762",
+          "doi": "10.1016/j.cell.2010.07.014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20723762/"
+        },
+        {
+          "authors": "Gao XJ, Chong LS, Kim MS, Elowitz MB",
+          "title": "Programmable protein circuits in living cells.",
+          "journal": "Science. 2018;361(6408):1252-1258",
+          "pmid": "30237357",
+          "doi": "10.1126/science.aat5062",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30237357/"
+        },
+        {
+          "authors": "Kapust RB, T\u00f6zs\u00e9r J, Fox JD, Anderson DE, Cherry S, Copeland TD, Waugh DS",
+          "title": "Tobacco etch virus protease: mechanism of autolysis and rational design of stable mutants with wild-type catalytic proficiency.",
+          "journal": "Protein Eng. 2001;14(12):993-1000",
+          "pmid": "11809930",
+          "doi": "10.1093/protein/14.12.993",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11809930/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank ABF71454.1 (TEV protease encoded in DQ516974) residues 120..237, identical over 118 aa. Addgene plasmid 116075 (5127..5480) and Addgene plasmid 179671 (1139..1492) encode exactly this half as a fusion. The TEV polyprotein, UniProt P04517, has Ser where this half has Val at residue 219 of the protease.",
+      "functional_claims": [
+        {
+          "id": "reconstitution",
+          "type": "mechanism",
+          "label": "The two halves are inactive and regain TEV protease activity only when they are fused to proteins that interact.",
+          "value": {
+            "partner": "Split TEV protease, N-terminal half"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "17072307",
+            "doi": "10.1038/nmeth967",
+            "quote": "We engineered inactive fragments of the NIa protease from the tobacco etch virus (TEV protease) that regain activity only when coexpressed as fusion constructs with interacting proteins.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how the assay works",
+          "source_read": "abstract"
+        },
+        {
+          "id": "rapamycin",
+          "type": "application",
+          "label": "Fused to FKBP and FRB, the halves cut a reporter in human cells when rapamycin was added; a C-terminal half that ran to residue 242 also gave activity without rapamycin.",
+          "value": {
+            "host": "293T cells",
+            "inducer": "rapamycin"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20723762",
+            "doi": "10.1016/j.cell.2010.07.014",
+            "quote": "In the presence of rapamycin (Rap), the split-TEV construct extending to residue 242 cleaved the protease reporter as compared to an empty vector control ( Figure 1B ) . However, significant processing also occurred in the absence of Rap",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "expect background",
+          "source_read": "full_text"
+        },
+        {
+          "id": "shorter",
+          "type": "mechanism",
+          "label": "Ending the C-terminal half at residue 219 instead of 242 lowered the activity seen without rapamycin.",
+          "value": {
+            "end_residue": 219
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20723762",
+            "doi": "10.1016/j.cell.2010.07.014",
+            "quote": "Co-expression of FKBP-N-TEV and Frb-C-TEV-219 yielded inducible proteolysis upon addition of Rap with reduced leaky proteolytic activity in mock-treated cells",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "a way to lower background",
+          "source_read": "full_text"
+        },
+        {
+          "id": "ras",
+          "type": "application",
+          "label": "With the N-terminal half on Ras and the C-terminal half on the Ras-binding domain of Raf, the protease reports active Ras in human cells; the background in control cells was fairly high.",
+          "value": {
+            "host": "HEK293 cells",
+            "input": "active Ras"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30237357",
+            "doi": "10.1126/science.aat5062",
+            "quote": "we fused the N-terminal half of TEVP to Ras and its C-terminal half to the Ras-binding domain (RBD) of Raf, which binds to the active form of Ras [...] though this core circuit provided some selectivity, it also exhibited a relatively high background rate of Casp3 activation in the control cells",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "an example with a natural interaction",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
+      "name": "Split TEV protease, N-terminal half",
+      "display_name": "Split TEV protease, N-terminal half",
+      "marker": null,
+      "slug": "split_TEV_N",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "UniProt:P04517",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "NTEV",
+        "N-TEV",
+        "split TEV N-terminal fragment"
+      ],
+      "collections": [],
+      "description": "First half of TEV protease, inactive on its own. Fuse it and the other half to two proteins: if these meet in the cell, the protease works again and cuts a reporter. It carries two of the three catalytic residues.",
+      "length": 118,
+      "protein_length_aa": 118,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Wehr MC, Laage R, Bolz U, Fischer TM, Gr\u00fcnewald S, Scheek S, Bach A, Nave KA, Rossner MJ",
+          "title": "Monitoring regulated protein-protein interactions using split TEV.",
+          "journal": "Nat Methods. 2006;3(12):985-93",
+          "pmid": "17072307",
+          "doi": "10.1038/nmeth967",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17072307/"
+        },
+        {
+          "authors": "Gray DC, Mahrus S, Wells JA",
+          "title": "Activation of specific apoptotic caspases with an engineered small-molecule-activated protease.",
+          "journal": "Cell. 2010;142(4):637-46",
+          "pmid": "20723762",
+          "doi": "10.1016/j.cell.2010.07.014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20723762/"
+        },
+        {
+          "authors": "Gao XJ, Chong LS, Kim MS, Elowitz MB",
+          "title": "Programmable protein circuits in living cells.",
+          "journal": "Science. 2018;361(6408):1252-1258",
+          "pmid": "30237357",
+          "doi": "10.1126/science.aat5062",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30237357/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank ABF71454.1 (TEV protease encoded in DQ516974) residues 2..119, identical over 118 aa; same residues in the TEV polyprotein, UniProt P04517 2038..2155. Addgene plasmid 116097 (4431..4784) encodes this half as a fusion.",
+      "functional_claims": [
+        {
+          "id": "reconstitution",
+          "type": "mechanism",
+          "label": "The two halves are inactive and regain TEV protease activity only when they are fused to proteins that interact.",
+          "value": {
+            "partner": "Split TEV protease, C-terminal half"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "17072307",
+            "doi": "10.1038/nmeth967",
+            "quote": "We engineered inactive fragments of the NIa protease from the tobacco etch virus (TEV protease) that regain activity only when coexpressed as fusion constructs with interacting proteins.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "how the assay works",
+          "source_read": "abstract"
+        },
+        {
+          "id": "rapamycin",
+          "type": "application",
+          "label": "Fused to FKBP and FRB, the halves cut a reporter in human cells when rapamycin was added; with a C-terminal half that ran to residue 242 there was also activity without rapamycin.",
+          "value": {
+            "host": "293T cells",
+            "inducer": "rapamycin"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "20723762",
+            "doi": "10.1016/j.cell.2010.07.014",
+            "quote": "In the presence of rapamycin (Rap), the split-TEV construct extending to residue 242 cleaved the protease reporter as compared to an empty vector control ( Figure 1B ) . However, significant processing also occurred in the absence of Rap",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "expect background",
+          "source_read": "full_text"
+        },
+        {
+          "id": "ras",
+          "type": "application",
+          "label": "With the N-terminal half on Ras and the C-terminal half on the Ras-binding domain of Raf, the protease reports active Ras in human cells; the background in control cells was fairly high.",
+          "value": {
+            "host": "HEK293 cells",
+            "input": "active Ras"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "30237357",
+            "doi": "10.1126/science.aat5062",
+            "quote": "we fused the N-terminal half of TEVP to Ras and its C-terminal half to the Ras-binding domain (RBD) of Raf, which binds to the active form of Ras [...] though this core circuit provided some selectivity, it also exhibited a relatively high background rate of Casp3 activation in the control cells",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "an example with a natural interaction",
+          "source_read": "full_text"
+        }
+      ]
+    },
+    {
       "name": "Spot tag",
       "display_name": "Spot tag",
       "marker": null,
@@ -113252,6 +114225,619 @@
         "part_len": 98,
         "uniprot_len": 101
       }
+    },
+    {
+      "name": "SUMO1 (human)",
+      "display_name": "SUMO1 (human)",
+      "marker": null,
+      "slug": "SUMO1_human",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P63165",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "human SUMO1",
+        "hSUMO1",
+        "SUMO-1",
+        "SMT3C",
+        "UBL1"
+      ],
+      "collections": [
+        "solubility-tags"
+      ],
+      "description": "Human SUMO1 in its mature form, ready to be attached to other proteins, for example in E. coli that also makes the human SUMO enzymes. A shorter form serves as a tag in front of proteins. The human protease SENP1 cuts after the final two glycines.",
+      "length": 97,
+      "protein_length_aa": 97,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Xu Z, Au SW",
+          "title": "Mapping residues of SUMO precursors essential in differential maturation by SUMO-specific protease, SENP1.",
+          "journal": "Biochem J. 2005;386(Pt 2):325-30",
+          "pmid": "15487983",
+          "doi": "10.1042/BJ20041210",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15487983/"
+        },
+        {
+          "authors": "Weber AR, Schuermann D, Sch\u00e4r P",
+          "title": "Versatile recombinant SUMOylation system for the production of SUMO-modified protein.",
+          "journal": "PLoS One. 2014;9(7):e102157",
+          "pmid": "25007328",
+          "doi": "10.1371/journal.pone.0102157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25007328/"
+        },
+        {
+          "authors": "Gapi\u0144ska M, Zajko W, Skowronek K, Figiel M, Krawczyk PS, Egorov AA, Dziembowski A, Johansson MJO, Nowotny M",
+          "title": "Structure-functional characterization of Lactococcus AbiA phage defense system.",
+          "journal": "Nucleic Acids Res. 2024;52(8):4723-4738",
+          "pmid": "38587192",
+          "doi": "10.1093/nar/gkae230",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38587192/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P63165 (SUMO1_HUMAN) residues 1..97, identical over 97 aa. Same residues in the protein encoded by the Gateway entry clone LT733205 (pENTR223-SUMO1). The tags in PDB 8OZ7, 8R0S and 8BFI carry residues 18..97, and the GenBank construct PV254723 residues 2..97.",
+      "functional_claims": [
+        {
+          "id": "senp1",
+          "type": "tag_removal",
+          "label": "The human protease SENP1 cuts the precursors of SUMO1, SUMO2 and SUMO3 in vitro, SUMO1 the most efficiently.",
+          "value": {
+            "protease": "SENP1",
+            "order": "SUMO1 > SUMO2 > SUMO3"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "15487983",
+            "doi": "10.1042/BJ20041210",
+            "quote": "SENP1 is capable of processing all SUMO-1, -2 and -3 in vitro; however, the proteolytic efficiency of SUMO-1 is the highest followed by SUMO-2 and -3",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which protease to use",
+          "source_read": "abstract"
+        },
+        {
+          "id": "sumoylation",
+          "type": "application",
+          "label": "Made in E. coli together with the human SUMO-activating and conjugating enzymes, His-tagged SUMO1 is attached to a co-expressed target protein.",
+          "value": {
+            "host": "E. coli",
+            "enzymes": [
+              "SAE1/SAE2",
+              "Ubc9"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25007328",
+            "doi": "10.1371/journal.pone.0102157",
+            "quote": "One system consists of a vector for SUMO conjugation, expressing human SUMO-activating (SAE1/SAE2) and conjugating (Ubc9) enzymes together with His6-tagged SUMO1, 2 or 3, that can be combined with commonly used expression constructs for any gene of interest.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "what the mature form is for",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "SUMO2 (human)",
+      "display_name": "SUMO2 (human)",
+      "marker": null,
+      "slug": "SUMO2_human",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P61956",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "human SUMO2",
+        "hSUMO2",
+        "SUMO-2",
+        "SMT3B"
+      ],
+      "collections": [
+        "solubility-tags"
+      ],
+      "description": "Human SUMO2 in its mature form, ready to be attached to other proteins. Some E. coli vectors use it, often without its first residues, as a removable tag that the human protease SENP2 cuts off. It is almost identical to human SUMO3.",
+      "length": 93,
+      "protein_length_aa": 93,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Antine SP, Johnson AG, Mooney SE, Leavitt A, Mayer ML, Yirmiya E, Amitai G, Sorek R, Kranzusch PJ",
+          "title": "Structural basis of Gabija anti-phage defence and viral immune evasion.",
+          "journal": "Nature. 2024;625(7994):360-365",
+          "pmid": "37992757",
+          "doi": "10.1038/s41586-023-06855-2",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37992757/"
+        },
+        {
+          "authors": "Xu Z, Au SW",
+          "title": "Mapping residues of SUMO precursors essential in differential maturation by SUMO-specific protease, SENP1.",
+          "journal": "Biochem J. 2005;386(Pt 2):325-30",
+          "pmid": "15487983",
+          "doi": "10.1042/BJ20041210",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15487983/"
+        },
+        {
+          "authors": "Weber AR, Schuermann D, Sch\u00e4r P",
+          "title": "Versatile recombinant SUMOylation system for the production of SUMO-modified protein.",
+          "journal": "PLoS One. 2014;9(7):e102157",
+          "pmid": "25007328",
+          "doi": "10.1371/journal.pone.0102157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25007328/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P61956 (SUMO2_HUMAN) residues 1..93, identical over 93 aa. Same residues in the proteins encoded by the Gateway entry clone LT733123 (pENTR223-SUMO2) and the cDNA clone BC071645. The tags in PDB 8U7I and 8EFK carry residues 9..93.",
+      "functional_claims": [
+        {
+          "id": "senp2",
+          "type": "tag_removal",
+          "label": "Human SENP2 is used to remove a His-SUMO2 tag. It cut the tag poorly from the protein GajA, so a glycine-serine linker was added after SUMO2.",
+          "value": {
+            "protease": "SENP2",
+            "linker": "5\u00d7GS"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "37992757",
+            "doi": "10.1038/s41586-023-06855-2",
+            "quote": "hSENP2 did not efficiently cleave N-terminal 6\u00d7His-SUMO2-GajAB and the complex was therefore purified with an additional 5\u00d7GS linker",
+            "quote_source": "primary",
+            "section": "methods"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "what to try when the tag is not cut",
+          "source_read": "full_text"
+        },
+        {
+          "id": "sumoylation",
+          "type": "application",
+          "label": "Made in E. coli together with the human SUMO-activating and conjugating enzymes, His-tagged SUMO2 is attached to a co-expressed target protein.",
+          "value": {
+            "host": "E. coli",
+            "enzymes": [
+              "SAE1/SAE2",
+              "Ubc9"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25007328",
+            "doi": "10.1371/journal.pone.0102157",
+            "quote": "One system consists of a vector for SUMO conjugation, expressing human SUMO-activating (SAE1/SAE2) and conjugating (Ubc9) enzymes together with His6-tagged SUMO1, 2 or 3, that can be combined with commonly used expression constructs for any gene of interest.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "what the mature form is for",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "SUMO3 (human)",
+      "display_name": "SUMO3 (human)",
+      "marker": null,
+      "slug": "SUMO3_human",
+      "feature_type": "CDS",
+      "kind": "protein",
+      "source_accession": "UniProt:P55854",
+      "so_term": "SO:0000316",
+      "so_name": "CDS",
+      "category": "cds",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "human SUMO3",
+        "hSUMO3",
+        "SUMO-3",
+        "SMT3A"
+      ],
+      "collections": [
+        "solubility-tags"
+      ],
+      "description": "Human SUMO3 in its mature form, used as a removable tag in front of proteins made in E. coli. The human protease SENP2 cuts it off. It is almost identical to human SUMO2.",
+      "length": 92,
+      "protein_length_aa": 92,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [],
+      "references": [
+        {
+          "authors": "Hanif MU, Yaseen A, Gul R, Mirza MU, Nawaz MH, Ahmed SS, Aziz S, Chaudhary S, Khan AA, Shoaib M",
+          "title": "Small Ubiquitin-Like Modifier Protein 3 Enhances the Solubilization of Human Bone Morphogenetic Protein 2 in E. coli.",
+          "journal": "Appl Biochem Biotechnol. 2018;186(1):256-270",
+          "pmid": "29574511",
+          "doi": "10.1007/s12010-018-2736-0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29574511/"
+        },
+        {
+          "authors": "Besir H",
+          "title": "A Generic Protocol for Purifying Disulfide-Bonded Domains and Random Protein Fragments Using Fusion Proteins with SUMO3 and Cleavage by SenP2 Protease.",
+          "journal": "Methods Mol Biol. 2017;1586:141-154",
+          "pmid": "28470603",
+          "doi": "10.1007/978-1-4939-6887-9_9",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28470603/"
+        },
+        {
+          "authors": "Weber AR, Schuermann D, Sch\u00e4r P",
+          "title": "Versatile recombinant SUMOylation system for the production of SUMO-modified protein.",
+          "journal": "PLoS One. 2014;9(7):e102157",
+          "pmid": "25007328",
+          "doi": "10.1371/journal.pone.0102157",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25007328/"
+        },
+        {
+          "authors": "Xu Z, Au SW",
+          "title": "Mapping residues of SUMO precursors essential in differential maturation by SUMO-specific protease, SENP1.",
+          "journal": "Biochem J. 2005;386(Pt 2):325-30",
+          "pmid": "15487983",
+          "doi": "10.1042/BJ20041210",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15487983/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourced": true,
+      "sequence_source": "UniProt P55854 (SUMO3_HUMAN) residues 1..92, identical over 92 aa. Same residues in the proteins encoded by the cloning vector KJ633124 (pSUMO3_ck4) and the Gateway entry clone LT733206 (pENTR223-SUMO3). Residues 3..92 are in the tags of the cloning vectors KJ633125 (pSUMO3_ck5) and PZ530652 and in the proteins ANW06329 and ANW06330.",
+      "functional_claims": [
+        {
+          "id": "bmp2",
+          "type": "solubility",
+          "label": "With SUMO3 at its N-terminus, about 40 % of human BMP2 was soluble in E. coli; BMP2 became insoluble again once the tag was cut off.",
+          "value": {
+            "protein": "human BMP2",
+            "soluble_fraction_pct_approx": 40,
+            "host": "E. coli"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "29574511",
+            "doi": "10.1007/s12010-018-2736-0",
+            "quote": "SUMO3 was tagged at the N-terminus of hBMP2 gene (pET21a/SUMO3-hBMP2), transferred in BL21 codon+, and ~ 40% soluble expression was obtained on induction with IPTG. [...] The cleavage of SUMO3 tag from hBMP2 converted it to an insoluble form.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "an example of what the tag does",
+          "source_read": "abstract"
+        },
+        {
+          "id": "senp2",
+          "type": "tag_removal",
+          "label": "The human protease SENP2 is used to remove a SUMO3 tag.",
+          "value": {
+            "protease": "SENP2"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "28470603",
+            "doi": "10.1007/978-1-4939-6887-9_9",
+            "quote": "a protocol has been developed and optimized using the human version of small ubiquitin-like modifier 3 (SUMO3) protein and its corresponding protease SenP2",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which protease to use",
+          "source_read": "abstract"
+        },
+        {
+          "id": "sumoylation",
+          "type": "application",
+          "label": "Made in E. coli together with the human SUMO-activating and conjugating enzymes, His-tagged SUMO3 is attached to a co-expressed target protein.",
+          "value": {
+            "host": "E. coli",
+            "enzymes": [
+              "SAE1/SAE2",
+              "Ubc9"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "25007328",
+            "doi": "10.1371/journal.pone.0102157",
+            "quote": "One system consists of a vector for SUMO conjugation, expressing human SUMO-activating (SAE1/SAE2) and conjugating (Ubc9) enzymes together with His6-tagged SUMO1, 2 or 3, that can be combined with commonly used expression constructs for any gene of interest.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "medium",
+          "usefulness_rationale": "what the mature form is for",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
+      "name": "SUMOstar",
+      "display_name": "SUMOstar",
+      "marker": null,
+      "slug": "SUMOstar",
+      "feature_type": "protein_domain",
+      "kind": "protein",
+      "source_accession": "NCBI:AKC92819.1",
+      "so_term": "SO:0000417",
+      "so_name": "polypeptide_domain",
+      "category": "protein_tag_domain",
+      "hosts": [
+        "any"
+      ],
+      "synonyms": [
+        "SUMO star",
+        "SUMOstar tag",
+        "Smt3 R64T R71E"
+      ],
+      "collections": [
+        "solubility-tags"
+      ],
+      "description": "Yeast SUMO tag changed so that the SUMO proteases of insect cells no longer cut it. Use it to express fusions in insect or mammalian cells, then remove it with SUMOstar protease, a matching mutant of Ulp1. In yeast part of the fusion is still cut.",
+      "length": 96,
+      "protein_length_aa": 96,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "R64T",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 61,
+          "end": 62,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "R71E",
+          "feature_type": "misc_feature",
+          "so_term": "SO:0000110",
+          "so_name": "sequence_feature",
+          "start": 68,
+          "end": 69,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Liu L, Spurrier J, Butt TR, Strickler JE",
+          "title": "Enhanced protein expression in the baculovirus/insect cell system using engineered SUMO fusions.",
+          "journal": "Protein Expr Purif. 2008;62(1):21-8",
+          "pmid": "18713650",
+          "doi": "10.1016/j.pep.2008.07.010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18713650/"
+        },
+        {
+          "authors": "Hildebrandt E, Mulky A, Ding H, Dai Q, Aleksandrov AA, Bajrami B, Diego PA, Wu X, Ray M, Naren AP, Riordan JR, Yao X, DeLucas LJ, Urbatsch IL, Kappes JC",
+          "title": "A stable human-cell system overexpressing cystic fibrosis transmembrane conductance regulator recombinant protein at the cell surface.",
+          "journal": "Mol Biotechnol. 2015;57(5):391-405",
+          "pmid": "25577540",
+          "doi": "10.1007/s12033-014-9830-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25577540/"
+        },
+        {
+          "authors": "Vera Rodriguez A, Frey S, G\u00f6rlich D",
+          "title": "Engineered SUMO/protease system identifies Pdr6 as a bidirectional nuclear transport receptor.",
+          "journal": "J Cell Biol. 2019;218(6):2006-2020",
+          "pmid": "31023724",
+          "doi": "10.1083/jcb.201812091",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31023724/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank KP202880 (synthetic construct SUMO*-CFTR.FLAG-EGFP), protein AKC92819.1 residues 29..124, identical over 96 aa. The same residues are encoded in KT072898, MF136770, MF188892, MH249034, MZ367587 and MZ367588.",
+      "functional_claims": [
+        {
+          "id": "not_cut_in_cells",
+          "type": "tag_removal",
+          "label": "In insect cells, SUMO was cut off the fusion proteins but SUMOstar was not.",
+          "value": {
+            "host": "insect cells (Sf9)",
+            "mutations": [
+              "R64T",
+              "R71E"
+            ]
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18713650",
+            "doi": "10.1016/j.pep.2008.07.010",
+            "quote": "Our results show that the native SUMO was indeed cleaved from the fusion proteins in vivo while the SUMOstar tag was not.",
+            "quote_source": "primary",
+            "section": "introduction"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "the reason to choose this tag",
+          "source_read": "full_text"
+        },
+        {
+          "id": "protease",
+          "type": "tag_removal",
+          "label": "SUMOstar protease, a mutant of Ulp1, cuts SUMOstar fusions; it also cuts fusions to ordinary SUMO.",
+          "value": {
+            "protease": "SUMOstar protease"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "18713650",
+            "doi": "10.1016/j.pep.2008.07.010",
+            "quote": "we were able to develop a mutated Ulp1 protease which binds to and processes SUMOstar as well as native SUMO although not as efficiently",
+            "quote_source": "primary",
+            "section": "discussion"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "which protease to buy",
+          "source_read": "full_text"
+        },
+        {
+          "id": "yeast",
+          "type": "tag_removal",
+          "label": "In yeast cells about 30 % of a SUMOstar-YFP fusion was still cut, where a fusion to ordinary SUMO was cut completely.",
+          "value": {
+            "host": "S. cerevisiae",
+            "cleaved_pct_approx": 30
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "31023724",
+            "doi": "10.1083/jcb.201812091",
+            "quote": "WT scSUMO or bdSUMO fusions were cleaved completely (Fig. S2 B). The SUMOstar fusion was stabilized, but still, around 30% cleavage was evident.",
+            "quote_source": "primary",
+            "section": "results"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "high",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "less stable in yeast",
+          "source_read": "full_text"
+        }
+      ]
     },
     {
       "name": "SUP4 terminator",
@@ -126145,6 +127731,134 @@
       "functional_claims": []
     },
     {
+      "name": "UBQ10 promoter (2 kb)",
+      "display_name": "UBQ10 promoter (2 kb)",
+      "marker": null,
+      "slug": "UBQ10_promoter_2kb",
+      "feature_type": "promoter",
+      "kind": "dna",
+      "source_accession": "GenBank:FJ493465",
+      "so_term": "SO:0000167",
+      "so_name": "promoter",
+      "category": "promoter",
+      "hosts": [
+        "plants"
+      ],
+      "synonyms": [
+        "pUBQ10 (2 kb)",
+        "UBQ10 promoter (long form)"
+      ],
+      "collections": [],
+      "description": "Long form of the promoter of the Arabidopsis ubiquitin gene UBQ10, used for constitutive expression in plants. It holds the short form whole, including its intron, and adds more of the gene's upstream sequence. Whether the extra sequence changes expression is not known.",
+      "length": 1987,
+      "protein_length_aa": null,
+      "regulated_by": [],
+      "regulates": [],
+      "documented": false,
+      "status": "candidate",
+      "children": [
+        {
+          "label": "UBQ10 promoter",
+          "feature_type": "promoter",
+          "so_term": "SO:0000167",
+          "so_name": "promoter",
+          "start": 1353,
+          "end": 1987,
+          "strand": 1,
+          "citations": []
+        },
+        {
+          "label": "UBQ10 exon 1 (5' UTR)",
+          "feature_type": "exon",
+          "so_term": "SO:0000147",
+          "so_name": "exon",
+          "start": 1641,
+          "end": 1683,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        },
+        {
+          "label": "UBQ10 5' UTR intron",
+          "feature_type": "intron",
+          "so_term": "SO:0000188",
+          "so_name": "intron",
+          "start": 1683,
+          "end": 1987,
+          "strand": 1,
+          "citations": [
+            1
+          ]
+        }
+      ],
+      "references": [
+        {
+          "authors": "Norris SR, Meyer SE, Callis J",
+          "title": "The intron of Arabidopsis thaliana polyubiquitin genes is conserved in location and is a quantitative determinant of chimeric gene expression.",
+          "journal": "Plant Mol Biol. 1993;21(5):895-906",
+          "pmid": "8385509",
+          "doi": "10.1007/BF00027120",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8385509/"
+        },
+        {
+          "authors": "Guiziou S, Maranas CJ, Chu JC, Nemhauser JL",
+          "title": "An integrase toolbox to record gene-expression during plant development.",
+          "journal": "Nat Commun. 2023;14(1):1844",
+          "pmid": "37012288",
+          "doi": "10.1038/s41467-023-37607-5",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37012288/"
+        },
+        {
+          "authors": "Geldner N, D\u00e9nervaud-Tendon V, Hyman DL, Mayer U, Stierhof YD, Chory J",
+          "title": "Rapid, combinatorial analysis of membrane compartments in intact plants with a multicolor marker set.",
+          "journal": "Plant J. 2009;59(1):169-78",
+          "pmid": "19309456",
+          "doi": "10.1111/j.1365-313X.2009.03851.x",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19309456/"
+        }
+      ],
+      "main_citations": [
+        1,
+        2,
+        3
+      ],
+      "sourced": true,
+      "sequence_source": "GenBank FJ493465 (cloning vector pNIGEL07) 33..2019, identical over 1987 bp. Same bases in FJ524332 (pNIGEL13) 33..2019, OQ415143 112..2098 and the Arabidopsis thaliana genome, NC_003075.7 (chromosome 4) 2716572..2718558.",
+      "functional_claims": [
+        {
+          "id": "intron",
+          "type": "strength",
+          "label": "Without its 5' intron, a UBQ10 promoter fragment gave on average 3 times less luciferase activity in Arabidopsis leaves; the abstract does not give the length of the fragment.",
+          "value": {
+            "effect_of_intron": "about 3-fold",
+            "host": "Arabidopsis leaves, transient"
+          },
+          "ontology": {},
+          "source": {
+            "pmid": "8385509",
+            "doi": "10.1007/BF00027120",
+            "quote": "The UBQ10 promoter without the 5' intron placed upstream of firefly luciferase (LUX) resulted in an average of 3-fold lower LUX activity than from an equivalent construct with the UBQ10 intron.",
+            "quote_source": "primary",
+            "section": "abstract"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "abstract",
+            "agent": "add-part",
+            "date": "2026-12-23"
+          },
+          "confidence": "medium",
+          "analysis_status": "pending",
+          "cross_checked": false,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "keep the intron",
+          "source_read": "abstract"
+        }
+      ]
+    },
+    {
       "name": "UBQ10 terminator",
       "display_name": "UBQ10 terminator",
       "marker": null,
@@ -130778,7 +132492,7 @@
           "url": "http://sequenceontology.org/browser/current_release/term/SO:0000417"
         }
       ],
-      "n_parts": 16,
+      "n_parts": 17,
       "n_validated": 9,
       "members": [
         "A1_tag",
@@ -130786,6 +132500,7 @@
         "birA",
         "BirA_substrate_peptide",
         "LPETG_tag",
+        "PCV2_Rep_HUH_tag",
         "S6_tag",
         "SNAPf",
         "SnoopCatcher",
@@ -131117,14 +132832,19 @@
           "url": "http://sequenceontology.org/browser/current_release/term/SO:0000316"
         }
       ],
-      "n_parts": 6,
+      "n_parts": 11,
       "n_validated": 5,
       "members": [
+        "bdSUMO",
         "GST",
         "MBP",
         "MBP_Thr3_form",
         "NusA",
         "SUMO",
+        "SUMO1_human",
+        "SUMO2_human",
+        "SUMO3_human",
+        "SUMOstar",
         "Trx_tag"
       ]
     }
@@ -131133,7 +132853,7 @@
     {
       "id": "promoter",
       "label": "Promoters",
-      "n_parts": 254
+      "n_parts": 257
     },
     {
       "id": "operator",
@@ -131148,12 +132868,12 @@
     {
       "id": "cds",
       "label": "Coding sequences",
-      "n_parts": 380
+      "n_parts": 383
     },
     {
       "id": "protein_tag_domain",
       "label": "Protein tags and domains",
-      "n_parts": 156
+      "n_parts": 161
     },
     {
       "id": "terminator",
@@ -131242,13 +132962,13 @@
       "id": "zebrafish",
       "label": "Zebrafish",
       "broader": null,
-      "n_parts": 23
+      "n_parts": 25
     },
     {
       "id": "plants",
       "label": "Plants",
       "broader": null,
-      "n_parts": 91
+      "n_parts": 92
     },
     {
       "id": "in_vitro",
@@ -131260,7 +132980,7 @@
       "id": "any",
       "label": "Organism-independent",
       "broader": null,
-      "n_parts": 248
+      "n_parts": 256
     }
   ],
   "retired": [
