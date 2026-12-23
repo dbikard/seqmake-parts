@@ -24,6 +24,7 @@ SCHEMA = ROOT / "schema" / "part.schema.json"
 PARTS = ROOT / "parts"
 CLAIM_TYPES = ROOT / "schema" / "claim_types.json"
 HOSTS = ROOT / "schema" / "hosts.json"
+PART_TYPES = ROOT / "schema" / "part_types.json"
 
 
 def _claim_vocab() -> tuple[set[str], set[str]]:
@@ -196,6 +197,34 @@ def _host_problems(name: str, data: dict, vocab: dict[str, dict]) -> list[str]:
     return out
 
 
+def part_types() -> dict[str, dict]:
+    """The part types (``schema/part_types.json``), in display order: id -> entry."""
+    return {t["id"]: t for t in json.loads(PART_TYPES.read_text(encoding="utf-8"))["types"]}
+
+
+def _part_type_problems(name: str, data: dict, vocab: dict[str, dict]) -> list[str]:
+    """Every part has one ``part_type``, and it agrees with the Sequence Ontology
+    term of the main feature: a promoter cannot be filed under the terminators. SO
+    calls every protein a CDS or a polypeptide domain, so a protein type is only
+    checked for being one."""
+    t = data.get("part_type")
+    if t not in vocab:
+        return [f"{name}: part_type {t!r} is not in schema/part_types.json"]
+    main = next((f for f in data.get("features") or [] if not f.get("parent")), None)
+    if main is None:
+        return []
+    q = main.get("qualifiers") or {}
+    stated = next((x for x in q.get("db_xref", []) if x.startswith("SO:")), None)
+    term = stated or (so_for(main["type"], qualifiers=q) or ("",))[0]
+    # CDS, gene (one with introns, or a cassette of several), polypeptide_domain
+    allowed = {"SO:0000316", "SO:0000704", "SO:0000417"} if vocab[t]["level"] == "protein" \
+        else vocab[t]["so"]
+    if term not in allowed:
+        return [f"{name}: part_type {t!r} does not take {term} (the main feature's term); "
+                f"see schema/part_types.json"]
+    return []
+
+
 def _coordinate_problems(name: str, data: dict) -> list[str]:
     """Every feature must lie within the sequence: 0 <= start < end <= len(seq).
     The JSON Schema can bound start/end individually but can't compare them or
@@ -219,6 +248,7 @@ def _coordinate_problems(name: str, data: dict) -> list[str]:
 def problems() -> list[str]:
     validator = Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8")))
     hosts = host_vocab()
+    types = part_types()
     out: list[str] = []
     for d in (ROOT / "parts" / "validated", ROOT / "parts" / "candidate"):
         for jf in sorted(d.glob("*.json")):
@@ -237,6 +267,7 @@ def problems() -> list[str]:
             out.extend(_claim_type_problems(jf.name, data))
             out.extend(_so_coverage_problems(jf.name, data))
             out.extend(_host_problems(jf.name, data, hosts))
+            out.extend(_part_type_problems(jf.name, data, types))
             md = jf.with_suffix(".md")
             is_validated = d.name == "validated"
             if is_validated:

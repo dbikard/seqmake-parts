@@ -9,10 +9,10 @@ Ontology ``db_xref``). The author then adds sub-features, references, and
 functional_claims, and — to validate the part — a sibling ``<slug>.md``.
 
 Usage:
-    python tools/new_part.py --name PphlF --type promoter --sequence tctga...
-    python tools/new_part.py --name bla --type CDS --sequence-file bla.txt \
+    python tools/new_part.py --name PphlF --part-type promoter --type promoter --sequence tctga...
+    python tools/new_part.py --name bla --part-type resistance --type CDS --sequence-file bla.txt \
         --source-accession UniProt:P62593
-    python tools/new_part.py --name "pBR322 pas/DnaA" --type regulatory \
+    python tools/new_part.py --name "pBR322 pas/DnaA" --part-type origin --type regulatory \
         --from J01749:2352..2447:- --pmid 6279609
 
 ``--from ACC:start..end[:-]`` fetches the bases from the deposit itself
@@ -118,7 +118,8 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
                    regulated_by: list[str] | None = None,
                    collections: list[str] | None = None,
                    typing: dict[str, list[str]] | None = None,
-                   hosts: list[str] | None = None) -> dict:
+                   hosts: list[str] | None = None,
+                   part_type: str = "") -> dict:
     """A schema-valid canonical-record dict with only the main feature filled in.
 
     ``sequence`` must come from a cited source (never from memory); the
@@ -155,6 +156,7 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
         "id": slug[:16] or "part",
         "description": note or name,
         "molecule_type": "protein" if is_protein else "DNA",
+        **({"part_type": part_type} if part_type else {}),
         "locus_annotations": {"topology": "linear"},
         "sequence": seq,
         "references": [],
@@ -181,6 +183,9 @@ def build_skeleton(name: str, feature_type: str, sequence: str, *,
 def main() -> None:
     ap = argparse.ArgumentParser(description="Scaffold a new canonical part JSON.")
     ap.add_argument("--name", required=True)
+    ap.add_argument("--part-type", required=True,
+                    help="what the part is filed under, from schema/part_types.json "
+                         "(promoter, resistance, tag, ...)")
     ap.add_argument("--type", required=True,
                     help="GenBank feature type (promoter, CDS, terminator, RBS, ...)")
     g = ap.add_mutually_exclusive_group(required=True)
@@ -238,7 +243,8 @@ def main() -> None:
     data = build_skeleton(
         args.name, args.type, seq, synonyms=args.synonym, note=args.note,
         source_accession=args.source_accession, regulated_by=args.regulated_by,
-        collections=args.collection, typing=typing, hosts=args.host)
+        collections=args.collection, typing=typing, hosts=args.host,
+        part_type=args.part_type)
     if source:
         data["provenance"]["sequence_source"] = source
     if args.variant_of:
