@@ -10,8 +10,12 @@ from __future__ import annotations
 
 import re
 
-from insights import (PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, change_tokens,
-                      missing_ends, is_piece_of_part, own_label, piece_range, rename, slug_of, top_parts)
+from seqmake.annotate.label_format import change_tokens, piece_range
+
+from record import (
+    PART_IRI, _drop_changes, _is_whole, _overlap, _set_span, _size, bounds, is_piece_of_part, own_label, rename,
+    slug_of, top_parts)
+from findings import missing_ends
 
 
 def _dna(seqs: dict, slug: str) -> str:
@@ -159,6 +163,8 @@ def fits_better(rec, cards: dict, seqs: dict) -> None:
             continue                    # drawn there already
         name, size = cards[new].get("name", new), len(_dna(seqs, new))
         lo, hi = i - a + 1, i + len(here) + b
+        if hi - lo + 1 < 0.6 * size and _size(f) >= 0.9 * len(q):
+            continue                    # one element of a longer part (the beta-actin promoter in CBh) keeps its own name
         _set_span(f, s - 1 - (a if st == 1 else b), e + (b if st == 1 else a), n)
         f.qualifiers["db_xref"] = [PART_IRI + new]
         whole = hi - lo + 1 == size

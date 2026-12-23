@@ -28,6 +28,7 @@ from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.qualifiers import feature_label, is_minor
 
 import insights as I
+from record import _overlap, bounds, is_piece_of_part, own_label, whole_circle
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 IUPAC_DNA = set("ACGTURYSWKMBDHVN")
@@ -202,13 +203,13 @@ def add_own_features(rec: SeqRecord, unmatched: list) -> None:
         g.qualifiers = {k: [str(x) for x in (v if isinstance(v, list) else [v])]
                         for k, v in f.qualifiers.items()
                         if k not in ("source", "parent", "tier", "translation")}
-        g.qualifiers["label"] = [I.own_label(f)]
+        g.qualifiers["label"] = [own_label(f)]
         g.qualifiers["note"] = [FROM_FILE, *g.qualifiers.get("note", [])]
         if f.type.startswith("primer") or (
                 f.type == "CDS" and len(f.location) <= 30
-                and any(I._overlap(f, x) == len(f.location) for x in silent)):
+                and any(_overlap(f, x) == len(f.location) for x in silent)):
             g.qualifiers["tier"] = ["minor"]
-        if I.own_label(f) == f.type:        # a mark without a name says nothing on a map
+        if own_label(f) == f.type:        # a mark without a name says nothing on a map
             g.qualifiers["tier"] = ["minor"]
         rec.features.append(g)
 
@@ -267,7 +268,7 @@ def molecule_info(rec: SeqRecord) -> dict:
             quals["synonym"] = quals.get("synonym", []) + common
         feat = {"type": f.type, "strand": -1 if f.location.strand == -1 else 1,
                 "label": feature_label(f, f.type), "qualifiers": quals}
-        if isinstance(f.location, CompoundLocation) and I.whole_circle(f, n):
+        if isinstance(f.location, CompoundLocation) and whole_circle(f, n):
             feat["start"], feat["end"] = 0, n
         elif isinstance(f.location, CompoundLocation):
             feat["segments"] = [[int(p.start), int(p.end)] for p in f.location.parts]
@@ -297,14 +298,14 @@ def parts_table(rec: SeqRecord) -> list[dict]:
         if not slug or f.location is None:
             continue
         s, e = int(f.location.start), int(f.location.end)
-        if I.whole_circle(f, len(rec.seq)):
+        if whole_circle(f, len(rec.seq)):
             s, e = 0, len(rec.seq)
         elif isinstance(f.location, CompoundLocation):
             s, e = feature_span(f, len(rec.seq),
                                 rec.annotations.get("topology") == "circular").clockwise_bounds()
         rows.append({"label": display_label(f), "type": f.type, "slug": slug,
                      "start": s + 1, "end": e, "strand": "-" if f.location.strand == -1 else "+",
-                     "minor": is_minor(f), "piece": I.is_piece_of_part(f, _cards)})
+                     "minor": is_minor(f), "piece": is_piece_of_part(f, _cards)})
     rows.sort(key=lambda r: (r["start"], -r["end"]))
     return rows
 
@@ -401,7 +402,7 @@ def _outranked(rec: SeqRecord) -> set[str]:
 def _around(rec: SeqRecord, f, margin: int) -> tuple[int, str]:
     """The bases of a feature with ``margin`` more on each side, and where it starts in them."""
     n = len(rec.seq)
-    lo, hi = I.bounds(f, n)
+    lo, hi = bounds(f, n)
     lo -= 1
     if hi <= lo:
         hi += n
@@ -414,7 +415,7 @@ def _around(rec: SeqRecord, f, margin: int) -> tuple[int, str]:
 def _in_frame(rec: SeqRecord, f, codons: int) -> str:
     """What a coding feature and ``codons`` more on each side of it encode, in its frame."""
     n = len(rec.seq)
-    lo, hi = I.bounds(f, n)
+    lo, hi = bounds(f, n)
     lo -= 1
     if hi <= lo:
         hi += n

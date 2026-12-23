@@ -215,7 +215,7 @@
         c.new.map((x) => `<tr><td>${link(x.slug, names(x.slug, x.label))}</td>${pos(x)}</tr>`))
       + block(`${plural(c.only_yours.length, "feature")} only your file has`, ["Your name", "Position", ""],
         c.only_yours.map((x) => `<tr><td>${esc(x.yours)}</td>${pos(x)}<td>${x.inside ? "inside " + esc(x.inside) : ""}</td></tr>`))
-      + block(`${plural(renamed.length, "feature")} under another name`, ["Your name", "Our name", "Position"],
+      + block(`${plural(renamed.length, "feature")} the catalog has another name for`, ["Your name", "In the catalog, at this place", "Position"],
         renamed.map((x) => `<tr><td>${esc(x.yours)}</td><td>${x.slug ? link(x.slug, names(x.slug, x.ours)) : esc(x.ours)}</td>${pos(x)}</tr>`));
   }
 

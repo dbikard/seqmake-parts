@@ -1,7 +1,7 @@
 """What a plasmid was built to do, read from how its parts lie to each other: the
 guide between a promoter and a guide scaffold, the site where a guide is cloned,
 a cassette that Cre turns round, the piece an AAV or a lentivirus packages. Pure
-functions over an annotated record, like insights.py.
+functions over an annotated record, like the modules insights.py calls.
 
 Every statement follows from the order and direction of parts that are whole on
 the plasmid. Nothing here says that a design works.
@@ -12,7 +12,8 @@ import re
 
 from Bio.SeqFeature import SeqFeature, SimpleLocation
 
-from insights import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, replicates, slug_of, top_parts
+from record import _join, _label, _names, _overlap, _size, bounds, is_piece_of_part, slug_of, top_parts
+from facts import replicates
 
 COMPUTED = "Read by this page from the parts on either side; not a catalog part."
 # Enzymes that cut beside their site, used to clone guides without a trace.
@@ -410,7 +411,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     ltr, psi = by(r"^HIV-1_.*(LTR|R-U5)"), by(r"^HIV-1_psi")
     if len(ltr) >= 2 and psi and by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$"):
         out.append("An HIV-1 provirus: both LTRs, the packaging signal, gag and pol are all here.")
-    elif len(ltr) >= 2 and psi:
+    elif len(ltr) >= 2 and psi and not any(re.match(r"HIV-1_(pol|gag)$", slug_of(f)) and _size(f) >= 900 for f in top_parts(rec)):
         sin = any("SIN" in slug_of(f) for f in ltr)
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
     # the first LTR of many retroviral vectors is cut short or a hybrid
@@ -440,6 +441,16 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus transfer vector.")
     if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
+    else:                               # a T7 promoter that reads to a T7 terminator, over something and past no other promoter
+        for p in by(r"^(T7lac|PT7)$"):
+            for t in by(r"^T7_terminator"):
+                gap = fr.gap(fr.ends(p)[1], fr.ends(t)[0]) if p.location.strand == 1 else fr.gap(fr.ends(t)[1], fr.ends(p)[0])
+                if p.location.strand == t.location.strand and 150 <= gap <= 9000 and not any(
+                        cards.get(slug_of(g), {}).get("feature_type") in ("promoter", "rep_origin", "terminator") and g is not p and g is not t and _size(g) >= 19 and g.location.strand == p.location.strand
+                        and (fr.gap(fr.ends(p)[1], fr.ends(g)[0]) if p.location.strand == 1 else fr.gap(fr.ends(g)[1], fr.ends(p)[0])) < gap for g in whole):
+                    cassettes_t7 = "It has a T7 cassette: T7 RNA polymerase reads what lies between its promoter and the T7 terminator."
+                    if cassettes_t7 not in out:
+                        out.append(cassettes_t7)
     for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1"),
                               (r"^SB_left_ITR", r"^SB_right_ITR", "Sleeping Beauty")):
         if by(left) and by(right):
@@ -470,6 +481,8 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         if any(re.match("CEN|2micron|2u|two_micron", slug_of(f)) for f in whole) \
                 and (name := _expresses(rec, whole, cards, "yeast", r"^(CYC1|ADH\d|TDH\d|PGK1|ENO\d|TPI1|TEF1|HXT7|ACT1|SUP4)\w*terminator")):
             cassettes.append(f"yeast ({name})")
+        if name := _expresses(rec, whole, cards, "plants", r"^(NOS|OCS|MAS|HSP18_2|rbcS-\w+|gene_7)_terminator|^CaMV_(poly|PA|35S_(term|poly))"):
+            cassettes.append(f"plants ({name})")
         if name := _expresses(rec, whole, cards, "insect"):
             cassettes.append(f"insect cells ({name})")
         if name := _expresses_in_coli(rec, whole, cards):
