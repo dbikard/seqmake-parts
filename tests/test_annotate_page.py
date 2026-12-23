@@ -2568,3 +2568,20 @@ def test_undetermined_bases_are_no_change(page):
     p = _part("pUC_ori")
     r = _annotate(page, p[:300] + "N" + p[300:] + _filler(900, 2931))
     assert not any("ins" in f["text"] for f in r["insights"]["findings"] if f["slug"] == "pUC_ori")
+
+
+@engine
+def test_a_row_of_short_sites_is_told(page):
+    site = _filler(20, 3001)
+    row = "".join(site + _filler(4, 3010 + i) for i in range(4))
+    finds = lambda s: [f for f in _annotate(page, _part("pUC_ori") + _filler(80, 3002) + s + _filler(70, 3003))["insights"]["findings"] if f["kind"] == "repeat"]
+    told = finds(row)
+    assert len(told) == 1 and "stand here 4 times" in told[0]["title"] and site in told[0]["text"], told
+    assert not finds(_filler(96, 3004))
+
+
+@engine
+def test_a_frame_that_stops_near_the_end_of_the_stretch_is_not_called_open(page):
+    s = _part("pUC_ori") + _filler(400, 3021) + _coded(_part("mTurquoise2") + _protein(180, 3022)) + "TAA" + _part("T7_terminator") + _filler(300, 3023)
+    told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
+    assert "to a stop codon after 180 codons" in told and "through all" not in told, told

@@ -497,7 +497,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         sin = any("SIN" in slug_of(f) for f in ltr)
         out.append(f"A lentiviral transfer vector{', self-inactivating (SIN)' if sin else ''}.")
     # the first LTR of many retroviral vectors is cut short or a hybrid
-    elif len({fr.ends(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 250}) >= 2 \
+    elif len(ends := {fr.ends(f): _size(f) for f in top_parts(rec) if re.search(r"^(MSCV|MoMLV|MoMuLV).*LTR", slug_of(f)) and _size(f) >= 150}) >= 2 and max(ends.values()) >= 250 \
             and by(r"^(MESV|MoMLV|MoMuSV)_psi"):
         out.append("A retroviral transfer vector.")
     if by(r"^HIV-1_gag$") and by(r"^HIV-1_pol$") and not (len(ltr) >= 2 and psi):
@@ -521,7 +521,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
         elif any(re.search(r"^baculovirus_lef2", slug_of(f)) for f in whole):
             out.append("A baculovirus transfer vector.")
-    if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+    if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$|[hm]?U6|H1_)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
     else:                               # a T7 promoter that reads to a T7 terminator, over something and past no other promoter
         for p in by(r"^(T7lac|PT7)$"):

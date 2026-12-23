@@ -28,6 +28,46 @@ def repeat_unit(seq: str) -> tuple[str, int] | None:
     return None
 
 
+def rows_of_sites(rec, left: list) -> list[dict]:
+    """Sixteen bases or more that stand three times or more close together where no part lies and no long frame
+    is open: the target sites of a microRNA, or the sites of a DNA-binding protein."""
+    n, out = len(rec.seq), []
+    ring = (rec.seq + rec.seq if rec.annotations.get("topology") == "circular" else rec.seq)
+    ring = str(ring).upper()
+    for a, b in gaps(rec, [], least=50):
+        if any(g["orf_aa"] >= 100 and (a - g["start"] + 1) % n < g["length"] for g in left) or any(g.get("repeat") and (a - g["start"] + 1) % n < g["length"] for g in left):
+            continue
+        s, at = ring[a:min(b, len(ring))], {}
+        for i in range(len(s) - 15):
+            at.setdefault(s[i:i + 16], []).append(i)
+        best = None
+        for word, spots in at.items():
+            rows, row = [], []
+            for i in spots:             # copies that do not overlap, less than 100 bases apart
+                if row and i - row[-1] < 16:
+                    continue
+                if row and i - row[-1] > 100:
+                    rows, row = [*rows, row], []
+                row.append(i)
+            row = max([*rows, row], key=len)
+            # no run of a few bases
+            if len(row) >= 3 and len(set(word)) >= 3 and not any(word[k:] == word[:-k] for k in range(1, 9)) and (best is None or len(row) > len(best)):
+                best = row
+        if not best:
+            continue
+        step, lo, hi = min(y - x for x, y in zip(best, best[1:])), 0, 16
+        while hi < min(step, 40) and best[-1] + hi < len(s) and len({s[i + hi] for i in best}) == 1:
+            hi += 1
+        while hi - lo < min(step, 40) and best[0] + lo > 0 and len({s[i + lo - 1] for i in best}) == 1:
+            lo -= 1
+        x, y = a + best[0] + lo, a + best[-1] + hi
+        unit = s[best[0] + lo:best[0] + hi]
+        out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
+                    "title": f"The same {len(unit)} bases stand here {len(best)} times",
+                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this are often made on purpose: target sites for a microRNA, or sites that a protein binds, on the DNA or on the RNA."})
+    return out
+
+
 def _past_promoters(rec, o, cards: dict):
     """A frame drawn from an ATG inside the promoter that reads into it starts at the first ATG
     behind the promoter (and behind a T7 promoter that follows it)."""
@@ -209,7 +249,7 @@ def frame_text(g: dict) -> str:
         inside = min(n, room)
         return (f"The reading frame goes on behind the {into}, for {n:,} codons. The 2A peptide separates what is read there from the protein before it." if two_a
                 else f"The reading frame of {into} goes on into this stretch, "
-                     + (f"to a stop codon after {n:,} codons." if n < room - 6 else f"through all of its {inside:,} codons" + ("." if n <= room + 6 else f" and on behind it, to a stop codon after {n:,} codons.")))
+                     + (f"to a stop codon after {n:,} codons." if n <= room + 6 else f"through all of its {inside:,} codons and on behind it, to a stop codon after {n:,} codons."))
     if into:
         if two_a:
             return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."
