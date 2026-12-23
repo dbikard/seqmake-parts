@@ -54,6 +54,8 @@ def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
         return sorted(here) if here and "bacteria" not in here else []
     if near and "plants" not in own and all(_cells(cards[slug_of(g)]) == ["plants"] for g in near):
         return ["plants"]
+    if not here and len(own) > 1:
+        return ["?"] if "bacteria" in own else []       # it works in several kinds of cell, and nothing here says in which
     told = [x for x in own if x in here] or own
     if "plants" in told and len(told) > 1 and _transferred(f, rec, cards) is False:
         told = [x for x in told if x != "plants"]
@@ -97,9 +99,11 @@ def profile(rec, cards: dict) -> dict:
                 and not _NOT_A_REPLICON.match(slug):
             if name not in origins:
                 origins.append(name)
+                if slug == "pSa_ori":
+                    continue            # measured with its own repA, which the catalog does not have
                 # a value measured with rop is not one for a plasmid that lost it
                 fits = [m for m in c.get("copies") or [] if not related and present.issuperset(m["with"]) and present.isdisjoint(m["without"])]
-                copies += [{**m, "origin": name} for m in fits[:1]]
+                copies += [{**m, "origin": name, "slug": slug} for m in fits[:1]]
                 # a replication protein with a changed residue may set another copy number
                 if not re.match("pUC|ColE1|p15A|CloDF|RSF_ori|ColA", slug) and any(
                         re.match("rep|Rep|trfA|RSF1010_Rep|pir", slug_of(g)) and "[" in _label(g) for g in top_parts(rec)):
@@ -126,6 +130,15 @@ def profile(rec, cards: dict) -> dict:
             # without its own start codon it is read from the gene in front of it: a reporter, or behind another promoter
             fused = _size(f) >= 300 and str(f.extract(rec.seq)[:3]).upper() != "ATG"
             selects[name] = [] if fused else [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
+    # each was measured alone: beside an origin that makes more copies the lower number does not hold
+    if any(re.match("pUC|ColE1|p15A|CloDF|RSF_ori", m["slug"]) for m in copies):
+        both = any(m["slug"].startswith("RSF1010") for m in copies)
+        copies = [m for m in copies if not re.match("RK2|pBBR1|RSF1010", m["slug"]) and not (both and re.match("p15A|CloDF|RSF_ori", m["slug"]))]
+    # the only gene that can select the plasmid in E. coli does so
+    open_ = [k for k, v in selects.items() if "?" in v]
+    alone = len(open_) == 1 and "E. coli" in hosts and not any("bacteria" in v for v in selects.values())
+    for k in open_:
+        selects[k] = [x for x in selects[k] if x != "?"] or (["bacteria"] if alone else [])
     # a plasmid of E. coli is selected there by one of its genes: when none is known to do it, say nothing of cells
     if "E. coli" in hosts and markers and not any("bacteria" in x for x in selects.values()):
         selects = {k: (v if v and ", without " in v[0] else []) for k, v in selects.items()}

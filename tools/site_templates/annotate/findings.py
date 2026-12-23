@@ -282,7 +282,7 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
         if f.location is None or _covered(f, mask) > 0.3 or f.type == "rep_origin" and _size(f) > max(6000, 0.5 * n):
             continue
         name = f"{own_label(f)} {' '.join(map(str, f.qualifiers.get('product', [])))}"
-        if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|\bsso\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
+        if f.type != "gene" and _size(f) >= 100 and re.search(r"autonomous(?:ly)? replicati", name, re.I) or f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|\bsso\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
                 or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[A-Z]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication|\b[Dd]naA\b", name) \
                 and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and (re.search(r"\b[Dd]naA\b", name) or "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]):
             mine.append(f)
@@ -364,13 +364,21 @@ def named_markers(rec, own: list, cards: dict) -> list:
     return out
 
 
+def _is_cargo(f, rec, cards: dict) -> bool:
+    """A resistance gene behind a promoter for making protein, on a plasmid with a marker of its own: it is what the plasmid expresses."""
+    n, (s, e) = len(rec.seq), bounds(f, len(rec.seq))
+    made = any(re.match("PT7|T7lac|T7_promoter|ParaBAD|PrhaBAD|Ptac|Ptrc|PT5", slug_of(p)) and p.location.strand == f.location.strand
+               and ((s - bounds(p, n)[1] if f.location.strand == 1 else bounds(p, n)[0] - e) - 1) % n <= 350 for p in top_parts(rec))
+    return made and any(cards.get(slug_of(g), {}).get("marker") and not is_piece_of_part(g, cards) for g in top_parts(rec))
+
+
 def other_markers(rec, own: list, cards: dict, seqs: dict | None = None) -> list[dict]:
     out = []
     known = [v[1] for o, v in (seqs or {}).items() if cards.get(o, {}).get("marker") and v and v[1]]
     for f in named_markers(rec, own, cards)[:2]:
         # an inner stretch of a marker the catalog does have is no other gene
         read = _translate(rec, str(f.extract(rec.seq))).rstrip("*")[1:-1]
-        if any(read in q for q in known):
+        if any(read in q for q in known) or _is_cargo(f, rec, cards):
             continue
         s, e = bounds(f, len(rec.seq))
         out.append({"kind": "marker", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 63,
@@ -991,6 +999,8 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
                             "text": f"The open reading frame of {(i - first_met) // 3:,} residues in front of it ends "
                                     + (f"{away:,} bases before the tag." if away else "right before the tag.")})
             continue
+        if re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I):
+            continue                    # no tag: it serves the protein it is read with
         d, g = min(near, key=lambda x: x[0])
         if any(slug_of(x) == slug_of(f) and bounds(x, n) != (s, e) and x.location.strand == st
                and min((first(x) - first(g)) % n, (first(g) - first(x)) % n) <= _size(g) + 150 and not _behind_stop(x, g, text, n, st, circular) for x in rec.features if x.location is not None):

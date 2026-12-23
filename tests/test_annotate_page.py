@@ -2499,3 +2499,40 @@ def test_the_note_names_a_promoter_that_the_gene_name_misnames(page):
     r = _annotate(page, _file(s, ("regulatory", a + 100, a + 1500, 1, {"regulatory_class": "promoter", "gene": "Nos", "note": "derived from rice, ubi1 gene promoter with first intron"})))
     labels = [f["label"] for f in r["molecule"]["features"]]
     assert any("ubi1" in x for x in labels) and not any(x.startswith("Nos") for x in labels), labels
+
+
+@engine
+def test_a_site_right_in_front_of_the_scaffold_is_a_place_for_a_guide(page):
+    r = _annotate(page, _part("pUC_ori") + _filler(400, 2801) + "GAGACC" + _filler(300, 2802) + "GGTCTCA" + _part("sgRNA_scaffold") + _filler(300, 2803))
+    assert any(f["label"] == "guide cloning site (BsaI)" for f in r["molecule"]["features"]), [f["label"] for f in r["molecule"]["features"]]
+
+
+@engine
+def test_the_lower_copy_number_is_not_told_beside_a_stronger_origin(page):
+    both = _annotate(page, _part("pUC_ori") + _filler(500, 2811) + _part("pBBR1_oriV") + _filler(200, 2812) + _coded(_part("pBBR1_Rep")) + "TAA" + _filler(300, 2813))["insights"]["profile"]
+    assert len(both["origins"]) == 2 and [c["slug"] for c in both["copies"]] == ["pUC_ori"], both
+
+
+@engine
+def test_the_reading_frame_is_followed_to_its_stop_codon(page):
+    long = _protein(2300, 2821)
+    s = _part("pUC_ori") + _filler(400, 2822) + _coded(_part("mTurquoise2") + long) + "TAA" + _filler(500, 2823)
+    told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
+    assert "after 2,300 codons" in told or "all of its 2,300 codons" in told, told
+
+
+@engine
+def test_frames_that_are_seldom_genes_are_not_told(page):
+    r = _annotate(page, _part("pUC_ori") + _filler(400, 2831) + _coded(_protein(130, 2832)) + "TAA" + _filler(500, 2833))
+    assert not any("would encode" in g["frame"] or "No open reading frame" in g["frame"] for g in r["insights"]["unexplained"])
+
+
+@engine
+def test_a_resistance_gene_that_is_expressed_as_cargo_is_no_missing_marker(page):
+    gene = _coded(_protein(260, 2841))
+    front = _part("ColE1") + _filler(300, 2842) + _part("Pbla") + _coded(_part("blaTEM-116")) + "TAA" + _filler(300, 2843)
+    def told(middle):
+        a = len(front + middle)
+        r = _annotate(page, _file(front + middle + gene + "TAA" + _filler(400, 2844), ("CDS", a, a + len(gene) + 3, 1, {"gene": "npmX", "product": "aminoglycoside phosphotransferase"})))
+        return [f["title"] for f in r["insights"]["findings"] if "resistance gene" in f["title"]]
+    assert told(_filler(200, 2845)) and not told(_filler(200, 2845) + _part("PT7") + _filler(60, 2846))
