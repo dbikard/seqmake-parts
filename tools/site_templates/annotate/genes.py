@@ -214,6 +214,18 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                 again = tail >= 0.8 * len(prot) and len(got) > tail     # the same protein, behind another start
                 like = like and not again
                 goes_on = "*" not in str(f.extract(rec.seq).translate()) and not _stops_after(f, rec)
+                if like and not label.endswith("form]"):
+                    pass
+                elif like:              # the part it is closest to gives the name, not the one a piece of it matched
+                    words = {got[i:i + 4] for i in range(len(got) - 3)}
+                    near = sorted(((len(words & {q[i:i + 4] for i in range(len(q) - 3)}), o) for o, (_, q) in seqs.items()
+                                   if q and o != slug and cards.get(o, {}).get("coding") and 0.9 * len(got) <= len(q.rstrip("*")) <= 1.1 * len(got)), reverse=True)[:6]
+                    best, new = max(((same_share(seqs[o][1].rstrip("*"), got), o) for k, o in near if k), default=(0, ""))
+                    if best > share + 0.02:
+                        f.qualifiers["db_xref"] = [str(r).rpartition("/")[0] + "/" + new if str(r).endswith("/" + slug) else r for r in f.qualifiers.get("db_xref", [])]
+                        slug, c, prot, share = new, cards[new], seqs[new][1].rstrip("*"), best
+                        name, label, like = _names(c, slug), f"{c.get('name', slug)} [another form]", share < 0.9
+                        row = {**row, "slug": slug}
                 if like:                # another gene of the family (IgG3 beside IgG1): not that part
                     f.qualifiers["like"] = ["yes"]
                 out.append({**row, "kind": "difference", "tone": "found", "minor": True, "score": 40,

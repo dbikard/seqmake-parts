@@ -2801,3 +2801,14 @@ def test_a_part_named_after_a_mutation_does_not_name_a_copy_without_it(page):
     assert not any("S219V" in p["label"] for p in r["parts"]), r["parts"]
     told = [f["title"] for f in r["insights"]["findings"] if f["slug"] == "TEV_protease_S219V"]
     assert told == ["TEV protease without the change S219V"], told
+
+
+@engine
+def test_a_relative_is_named_after_the_closest_part(page):
+    import random
+    rnd, q = random.Random(3991), list(_part("mNeptune2_5").rstrip("*"))
+    for i in rnd.sample([i for i in range(100, len(q) - 5) if i > 110], 26):
+        q[i] = rnd.choice("AEKLSTV".replace(q[i], ""))
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 3992) + _coded("".join(q)) + _filler(300, 3993))
+    names = [p["slug"] for p in r["parts"] if p["end"] - p["start"] > 600 and p["slug"] != "pUC_ori"]
+    assert not names or names[0].startswith("mNeptune"), names

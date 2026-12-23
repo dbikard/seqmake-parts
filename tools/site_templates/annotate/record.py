@@ -228,7 +228,7 @@ def _rename_in_fusion(rec, f, old: str, new: str) -> None:
     for g in rec.features:
         raw = str((g.qualifiers.get("label") or [""])[0])
         if g.type == "CDS" and not slug_of(g) and _overlap(f, g) >= 0.9 * _size(f):
-            told = re.sub(rf"(?<![\w(]){re.escape(old)}(?![\w(])", new, raw, count=1)
+            told = re.sub(rf"(?<![\w(]){re.escape(old)}(?![\w(]| [A-Za-z(])", new, raw, count=1)
             if told != raw:
                 for k in rec.features:
                     if raw in map(str, k.qualifiers.get("parent", [])):
