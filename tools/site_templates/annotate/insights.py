@@ -1056,7 +1056,7 @@ def _leads_to(promoter, gene, n: int, most: int = 1000) -> bool:
 
 
 # origins that work only with their own replication protein
-_HELPED = {"RK2_oriV": "trfA", "pWV01_ori": "repA_pWV01|repA_pSH71", "pBBR1_oriV": "pBBR1_Rep", "pVS1_oriV": "pVS1_RepA", "RSF1010_oriV": "RSF1010_RepA"}
+_HELPED = {"RK2_oriV": "trfA", "pWV01_ori": "repA_pWV01|repA_pSH71", "pBBR1_oriV": "pBBR1_Rep", "pVS1_oriV": "pVS1_RepA", "pJV1_ori": "pJV1_Rep", "RSF1010_oriV": "RSF1010_RepA"}
 
 
 def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:

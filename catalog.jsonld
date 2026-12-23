@@ -4597,6 +4597,56 @@
       }
     },
     {
+      "@id": "part:ACT1_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "ACT1_promoter",
+      "cat:sourceAccession": "GenBank:KY132001",
+      "dcterms:description": "Promoter for expressing genes in budding yeast, from the actin gene.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28130422"
+      },
+      "dcterms:title": "ACT1 promoter",
+      "rdfs:label": "ACT1 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY132001"
+      },
+      "sbol:displayId": "ACT1_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ACT1_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pACT1",
+        "PACT1",
+        "ACT1p",
+        "yeast actin promoter"
+      ]
+    },
+    {
+      "@id": "part:ACT1_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ACT1_promoter_sequence",
+      "sbol:elements": "TTAAAAACATATGCCTCACCCTAACATATTTTCCAATTAACCCTCAATATTTCTCTGTCACCCGGCCTCTATTTTCCATTTTCTTCTTTACCCGCCACGCGTTTTTTTCTTTCAAATTTTTTTCTTCCTTCTTCTTTTTCTTCCACGTCCTCTTGCATAAATAAATAAACCGTTTTGAAACCAAACTCGCCTCTCTCTCTCCTTTTTGAAATATTTTTGGGTTTGTTTGATCCTTTCCTTCCCAATCTCTCTTGTTTAATATATATTCATTTATATCACGCTCTCTTTTTATCTTCCTTTTTTTCCTCTCTCTTGTATTCTTCCTTCCCCTTTCTACTCAAACCAAGAAGAAAAAGAAAAGGTCAATCTTTGTTAAAGAATAGGATCTTCTACTACATCAGCTTTTAGATTTTTCACGCTTACTGCTTTTTTCTTCCCAAGATCGAAAATTTACTGAATTAACA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:ACT1_terminator",
       "@type": "sbol:Component",
       "cat:category": "terminator",
@@ -4933,6 +4983,88 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "ADH1_terminator_sequence",
       "sbol:elements": "GCGAATTTCTTATGATTTATGATTTTTATTATTAAATAAGTTATAAAAAAAATAAGTGTATACAAATTTTAAAGTGACTCTTAGGTTTTAAAACGAAAATTCTTATTCTTGAGTAACTCTTTCCTGTAGGTCAGGTTGCTTTCTCAGGTATAGCATGAGGTCGCTCTTATTGACCACACCTCTACCGG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:ADH2_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:ADH2_promoter_claim_ethanol_induction"
+      },
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "ADH2_promoter",
+      "cat:sourceAccession": "GenBank:AB355936",
+      "dcterms:description": "Yeast promoter that is off on glucose and strong on ethanol, from an alcohol dehydrogenase gene. In minimal medium it comes on only weakly when a glucose culture runs out of glucose.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26112740"
+      },
+      "dcterms:title": "ADH2 promoter",
+      "rdfs:label": "ADH2 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AB355936"
+      },
+      "sbol:displayId": "ADH2_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ADH2_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pADH2",
+        "PADH2",
+        "ADH2p"
+      ]
+    },
+    {
+      "@id": "part:ADH2_promoter_claim_ethanol_induction",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "regulation",
+      "cat:claimValue": "{\"on\": \"ethanol\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "The ADH2 promoter was repressed on most carbon sources; it was strongly induced on ethanol, and also showed low level activity on galactose.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26112740"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:26112740"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ADH2_promoter_claim_ethanol_induction_provenance"
+      },
+      "rdfs:label": "Repressed on most carbon sources and strongly induced on ethanol."
+    },
+    {
+      "@id": "part:ADH2_promoter_claim_ethanol_induction_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ADH2_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ADH2_promoter_sequence",
+      "sbol:elements": "TATCTAAAAATTGCCTTATGATCCGTCTCTCCGGTTACAGCCTGTGTAACTGATTAATCCTGCCTTTCTAATCACCATTCTAATGTTTTAATTAAGGGATTTTGTCTTCATTAACGGCTTTCGCTCATAAAAATGTTATGACGTTTTGCCCGCAGGCGGGAAACCATCCACTTCACGAGACTGATCTCCTCTGCCGGAACACCGGGCATCTCCAACTTATAAGTTGGAGAAATAAGAGAATTTCAGATTGAGAGAATGAAAAAAAAAAAAAAAAAAAAGGCAGAGGAGAGCATAGAAATGGGGTTCACTTTTTGGTAAAGCTATAGCATGCCTATCACATATAAATAGAGTGCCAGTAGCGACTTTTTTCACACTCGAAATACTCTTACTACTGCTCTCTTGTTGTTTTTATCACTTCTTGTTTCTTCTTGGTAAATAGAATATCAAGCTACAAAAAGCATACAATCAACTATCAACTATTAACTATATCGTAATACACA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -13291,6 +13423,60 @@
       }
     },
     {
+      "@id": "part:CCW12_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "CCW12_promoter",
+      "cat:sourceAccession": "GenBank:KR232312",
+      "dcterms:description": "Promoter for expressing genes in budding yeast, from CCW12, a gene for a cell wall protein. It is one of the promoters of the yeast toolkit.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:25871405"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25984720"
+        }
+      ],
+      "dcterms:title": "CCW12 promoter",
+      "rdfs:label": "CCW12 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KR232312"
+      },
+      "sbol:displayId": "CCW12_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:CCW12_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pCCW12",
+        "PCCW12",
+        "CCW12p"
+      ]
+    },
+    {
+      "@id": "part:CCW12_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "CCW12_promoter_sequence",
+      "sbol:elements": "CACCCATGAACCACACGGTTAGTCCAAAAGGGGCAGTTCAGATTCCAGATGCGGGAATTAGCTTGCTGCCACCCTCACCTCACTAACGCTGCGGTGTGCGGATACTTCATGCTATTTATAGACGCGCGTGTCGGAATCAGCACGCGCAAGAACCAAATGGGAAAATCGGAATGGGTCCAGAACTGCTTTGAGTGCTGGCTATTGGCGTCTGATTTCCGTTTTGGGAATCCTTTGCCGCGCGCCCCTCTCAAAACTCCGCACAAGTCCCAGAAAGCGGGAAAGAAATAAAACGCCACCAAAAAAAAAAAAATAAAAGCCAATCCTCGAAGCGTGGGTGGTAGGCCCTGGATTATCCCGTACAAGTATTTCTCAGGAGTAAAAAAACCGTTTGTTTTGGAATTTCCCATTTCGCGGCCACCTACGCCGCTATCTTTGCAACAACTATCTGCGATAACTCAGCAAATTTTGCATATTCGTGTTGCAGTATTGCGATAATGGGAGTCTTACTTCCAACATAACGGCAGAAAGAAATGTGAGAAAATTTTGCATCCTTTGCCTCCGTTCAAGTATATAAAGTCGGCATGCTTGATAATCTTTCTTTCCATCCTACATTGTTCTAATTATTCTTATTCTCCTTTATTCTTTCCTAACATACCAAGAAATTAATCTTCTGTCATTCGCTTAAACACTATATCAATA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:CEN4",
       "@type": "sbol:Component",
       "cat:category": "origin",
@@ -16066,6 +16252,93 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "CUP1_promoter_sequence",
       "sbol:elements": "CTAGTTAGAAAAAGACATTTTTGCTGTCAGTCACTGTCAAGAGATTCTTTTGCTGGCATTTCTTCTAGAAGCAAAAAGAGCGATGCGTCTTTTCCGCTGAACCGTTCCAGCAAAAAAGACTACCAACGCAATATGGATTGTCAGAATCATATAAAAGAGAAGCAAATAACTCCTTGTCTTGTATCAATTGCATTATAATATCTTCTTGTTAGTGCAATATCATATAGAAGTCATC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:CYC1_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:CYC1_promoter_claim_weak"
+      },
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "CYC1_promoter",
+      "cat:sourceAccession": "GenBank:DQ232602",
+      "dcterms:description": "Weak constitutive promoter for budding yeast, from the gene for cytochrome c. One vector set offers it beside the ADH promoter and the stronger TEF and GPD promoters, so that you can choose the expression level.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7737504"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3025665"
+        }
+      ],
+      "dcterms:title": "CYC1 promoter",
+      "rdfs:label": "CYC1 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/DQ232602"
+      },
+      "sbol:displayId": "CYC1_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:CYC1_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pCYC1",
+        "PCYC1",
+        "CYC1p"
+      ]
+    },
+    {
+      "@id": "part:CYC1_promoter_claim_weak",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "strength",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "The expression system is comprised of cassettes composed of a weak CYC1 promoter, the ADH promoter or the stronger TEF and GPD promoters",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7737504"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:7737504"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:CYC1_promoter_claim_weak_provenance"
+      },
+      "rdfs:label": "Called weak in a vector set that also has the ADH promoter and the stronger TEF and GPD promoters."
+    },
+    {
+      "@id": "part:CYC1_promoter_claim_weak_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:CYC1_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "CYC1_promoter_sequence",
+      "sbol:elements": "GCGTTGGTTGGTGGATCAAGCCCACGCGTAGGCAATCCTCGAGCAGATCCGCCAGGCGTGTATATAGCGTGGATGGCCAGGCAACTTTAGTGCTGACACATACAGGCATATATATATGTGTGCGACGACACATGATCATATGGCATGCATGTGCTCTGTATGTATATAAAACTCTTGTTTTCTTCTTTTCTCTAAATATTCTTTCCTTATACATTAGGTCCTTTGTAGCATAAATTACTATACTTCTATAGACACGCAAACACAAATACACACACTAAATTA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -25021,6 +25294,202 @@
       }
     },
     {
+      "@id": "part:ENO1_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "ENO1_terminator",
+      "cat:sourceAccession": "GenBank:KY985381",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from an enolase gene.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:25871405"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:28886218"
+        }
+      ],
+      "dcterms:title": "ENO1 terminator",
+      "rdfs:label": "ENO1 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY985381"
+      },
+      "sbol:displayId": "ENO1_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ENO1_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tENO1",
+        "TENO1",
+        "ENO1t",
+        "enolase 1 terminator (yeast)"
+      ]
+    },
+    {
+      "@id": "part:ENO1_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ENO1_terminator_sequence",
+      "sbol:elements": "AGCTTTTGATTAAGCCTTCTAGTCCAAAAAACACGTTTTTTTGTCATTTATTTCATTTTCTTAGAATAGTTTAGTTTATTCATTTTATAGTCACGAATGTTTTATGATTCTATATAGGGTTGCAAACAAGCATTTTTCATTTTATGTTAAAACAATTTCAGGTTTACCTTTTATTCTGCTTGTGGTGACGCGTGTATCCGCCCGCTCTTTTGGTCACCCATGTAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:ENO2_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:ENO2_promoter_claim_strong_on_glucose"
+      },
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "ENO2_promoter",
+      "cat:sourceAccession": "GenBank:KY131994",
+      "dcterms:description": "Strong promoter for expressing genes in budding yeast, from an enolase gene. It was among the three strongest of a set tested in cells growing on glucose.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:26112740"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        }
+      ],
+      "dcterms:title": "ENO2 promoter",
+      "rdfs:label": "ENO2 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY131994"
+      },
+      "sbol:displayId": "ENO2_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ENO2_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pENO2",
+        "PENO2",
+        "ENO2p"
+      ]
+    },
+    {
+      "@id": "part:ENO2_promoter_claim_strong_on_glucose",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "strength",
+      "cat:claimValue": "{\"carbon_source\": \"glucose\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "PTDH3, PENO2 and PADH1 were the three strongest promoters during mid-log phase",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26112740"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:26112740"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ENO2_promoter_claim_strong_on_glucose_provenance"
+      },
+      "rdfs:label": "One of the three strongest promoters of the set in mid-log phase on glucose."
+    },
+    {
+      "@id": "part:ENO2_promoter_claim_strong_on_glucose_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ENO2_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ENO2_promoter_sequence",
+      "sbol:elements": "CGCTCAGCATCTGCTTCTTCCCAAAGATGAACGCGGCGTTATGTCACTAACGACGTGCACCAACTTGCGGAAAGTGGAATCCCGTTCCAAAACTGGCATCCACTAATTGATACATCTACACACCGCACGCCTTTTTTCTGAAGCCCACTTTCGTGGACTTTGCCATATGCAAAATTCATGAAGTGTGATACCAAGTCAGCATACACCTCACTAGGGTAGTTTCTTTGGTTGTATTGATCATTTGGTTCATCGTGGTTCATTAATTTTTTTTCTCCATTGCTTTCTGGCTTTGATCTTACTATCATTTGGATTTTTGTCGAAGGTTGTAGAATTGTATGTGACAAGTGGCACCAAGCATATATAAAAAAAAAAAGCATTATCTTCCTACCAGAGTTGATTGTTAAAAACGTATTTATAGCAAACGCAATTGTAATTAATTCTTATTTTGTATCTTTTCTTCCCTTGTCTCAATCTTTTATTTTTATTTTATTTTTCTTTTCTTAGTTTCTTTCATAACACCAAGCAACTAATACTATAACATACAATAATA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:ENO2_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "ENO2_terminator",
+      "cat:sourceAccession": "GenBank:KY131994",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from the enolase gene ENO2.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25871405"
+        }
+      ],
+      "dcterms:title": "ENO2 terminator",
+      "rdfs:label": "ENO2 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY131994"
+      },
+      "sbol:displayId": "ENO2_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ENO2_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tENO2",
+        "TENO2",
+        "ENO2t"
+      ]
+    },
+    {
+      "@id": "part:ENO2_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ENO2_terminator_sequence",
+      "sbol:elements": "AGTGCTTTTAACTAAGAATTATTAGTCTTTTCTGCTTATTTTTTCATCATAGTTTAGAACACTTTATATTAACGAATAGTTTATGAATCTATTTAGGTTTAAAAATTGATACAGTTTTATAAGTTACTTTTTCAAAGACTCGTGCTGTCTATTGCATAATGCACTGGAAGGGGAAAAAAAAGGTGCACACGCGTGGCTTTTTCTTGAATTTGCAGTTTGAAAAAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:ERT2",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -25641,6 +26110,61 @@
       "sbol:elements": "VKQTLNFDLLKLAGDVESNPGP",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:FBA1_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "FBA1_promoter",
+      "cat:sourceAccession": "GenBank:KF170380",
+      "dcterms:description": "Promoter for expressing genes in budding yeast, from the gene for the glycolysis enzyme fructose-bisphosphate aldolase.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:24269999"
+        }
+      ],
+      "dcterms:title": "FBA1 promoter",
+      "rdfs:label": "FBA1 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KF170380"
+      },
+      "sbol:displayId": "FBA1_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:FBA1_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pFBA1",
+        "PFBA1",
+        "FBA1p",
+        "aldolase promoter (yeast)"
+      ]
+    },
+    {
+      "@id": "part:FBA1_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "FBA1_promoter_sequence",
+      "sbol:elements": "CTACTTGGCTTCACATACGTTGCATACGTCGATATAGATAATAATGATAATGACAGCAGGATTATCGTAATACGTAATAGTTGAAAATCTCAAAAATGTGTGGGTCATTACGTAAATAATGATAGGAATGGGATTCTTCTATTTTTCCTTTTTCCATTCTAGCAGCCGTCGGGAAAACGTGGCATCCTCTCTTTCGGGCTCAATTGGAGTCACGCTGCCGTGAGCATCCTCTCTTTCCATATCTAACAACTGAGCACGTAACCAATGGAAAAGCATGAGCTTAGCGTTGCTCCAAAAAAGTATTGGATGGTTAATACCATTTGTCTGTTCTCTTCTGACTTTGACTCCTCAAAAAAAAAAAATCTACAATCAACAGATCGCTTCAATTACGCCCTCACAAAAACTTTTTTCCTTCTTCTTCGCCCACGTTAAATTTTATCCCTCATGTTGTCTAACGGATTTCTGCACTTGATTTATTATAAAAAGACAAAGACATAATACTTCTCTATCAATTTCAGTTATTGTTCTTCCTTGCGTTATTCTTCTGTTCTTCTTTTTCTTTTGTCATATATAACCATAACCAAGTAATACATATTCAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -29014,6 +29538,89 @@
       }
     },
     {
+      "@id": "part:GAL7_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:GAL7_promoter_claim_galactose"
+      },
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "GAL7_promoter",
+      "cat:sourceAccession": "GenBank:KM216416",
+      "dcterms:description": "Galactose-inducible promoter for budding yeast, from the GAL7 gene of the galactose cluster.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9707436"
+      },
+      "dcterms:title": "GAL7 promoter",
+      "rdfs:label": "GAL7 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KM216416"
+      },
+      "sbol:displayId": "GAL7_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:GAL7_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pGAL7",
+        "PGAL7",
+        "GAL7p"
+      ]
+    },
+    {
+      "@id": "part:GAL7_promoter_claim_galactose",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "inducer",
+      "cat:claimValue": "{\"inducer\": \"galactose\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:inducer": "galactose",
+      "cat:sourceQuote": "Both genes are part of the galactose (GAL) gene cluster which is transcriptionally activated to high levels in the presence of galactose.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9707436"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9707436"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:GAL7_promoter_claim_galactose_provenance"
+      },
+      "rdfs:label": "The GAL genes, GAL7 among them, are activated to high levels by galactose."
+    },
+    {
+      "@id": "part:GAL7_promoter_claim_galactose_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:GAL7_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "GAL7_promoter_sequence",
+      "sbol:elements": "AAGTAGAGGGGGTAATTTTTCCCCTTTATTTTGTTCATACATTCTTAAATTGCTTTGCCTCTCCTTTTGGAAAGCTATACTTCGGAGCACTGTTGAGCGAAGGCTCATTAGATATATTTTCTGTCATTTTCCTTAACCCAAAAATAAGGGAAAGGGTCCAAAAAGCGCTCGGACAACTGTTGACCGTGATCCGAAGGACTGGCTATACAGTGTTCACAAAATAGCCAAGCTGAAAATAATGTGTAGCTATGTTCAGTTAGTTTGGCTAGCAAAGATATAAAAGCAGGTCGGAAATATTTATGGGCATTATTATGCAGAGCATCAACATGATAAAAAAAAACAGTTGAATATTCCCTCAAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:GB1",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -30620,6 +31227,109 @@
       "sbol:elements": "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYITADKQKNGIKANFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:GPM1_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "GPM1_promoter",
+      "cat:sourceAccession": "GenBank:KY131998",
+      "dcterms:description": "Promoter for expressing genes in budding yeast, from the gene for the glycolysis enzyme phosphoglycerate mutase.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:28130422"
+      },
+      "dcterms:title": "GPM1 promoter",
+      "rdfs:label": "GPM1 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY131998"
+      },
+      "sbol:displayId": "GPM1_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:GPM1_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pGPM1",
+        "PGPM1",
+        "GPM1p"
+      ]
+    },
+    {
+      "@id": "part:GPM1_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "GPM1_promoter_sequence",
+      "sbol:elements": "AAGCTTCGTCTTTTCTTGAAGAAAAGAGGAAGCTCGCTAAATGGGATTCCACTTTCCGTTCCCTGCCAGCTGATGGAAAAAGGTTAGTGGAACGATGAAGAATAAAAAGAGAGATCCACTGAGGTGAAATTTCAGCTGACAGCGAGTTTCATGATCGTGATGAACAATGGTAACGAGTTGTGGCTGTTGCCAGGGAGGGTGGTTCTCAACTTTTAATGTATGGCCAAATCGCTACTTGGGTTTGTTATATAACAAAGAAGAAATAATGAACTGATTCTCTTCCTCCTTCTTGTCCTTTCTTAATTCTGTTGTAATTACCTTCCTTTGTAATTTTTTTTGTAATTATTCTTCTTAATAATCCAAACAAACACACATATTACAATA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:GPM1_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "GPM1_terminator",
+      "cat:sourceAccession": "GenBank:KY131998",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from the gene for the glycolysis enzyme phosphoglycerate mutase.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29753070"
+        }
+      ],
+      "dcterms:title": "GPM1 terminator",
+      "rdfs:label": "GPM1 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY131998"
+      },
+      "sbol:displayId": "GPM1_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:GPM1_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tGPM1",
+        "TGPM1",
+        "GPM1t"
+      ]
+    },
+    {
+      "@id": "part:GPM1_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "GPM1_terminator_sequence",
+      "sbol:elements": "GTCTGAAGAATGAATGATTTGATGATTTCTTTTTCCCTCCATTTTTCTTACTGAATATATCAATGATATAGACTTGTATAGTTTATTATTTCAAATTAAGTAGCTATATATAGTCAAGATAACGTTTGTTTGACACGATTACATTATTCGTCGACATCTTTTTTCAGCCTGTCGTGGTAGCAATTTGAGGAGTATTATTAATTGAATAGGTTCATTTTGCGCTCGCATAAACAGTTTTCGTCAGGGACAGTATGTTGGAATGAGTGGTAATTAATGGTGACATGACATGTTATAGCAATA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -50012,6 +50722,51 @@
       }
     },
     {
+      "@id": "part:L3S2P56",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "e_coli",
+      "cat:slug": "L3S2P56",
+      "cat:sourceAccession": "GenBank:MK995073",
+      "dcterms:description": "Synthetic transcription terminator for E. coli, from a published library of 582 natural and synthetic terminators. It has the same hairpin as L3S2P55 but different bases in front of it.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23727987"
+      },
+      "dcterms:title": "L3S2P56",
+      "rdfs:label": "L3S2P56",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MK995073"
+      },
+      "sbol:displayId": "L3S2P56",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:L3S2P56_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": "L3S2P56 terminator"
+    },
+    {
+      "@id": "part:L3S2P56_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "L3S2P56_sequence",
+      "sbol:elements": "CTCGGTACCAAATTTTCGAAAAAAGACGCTGAAAAGCGTCTTTTTTCGTTTTGGTCC",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:L3S3P21",
       "@type": "sbol:Component",
       "cat:category": "terminator",
@@ -61426,6 +62181,63 @@
       }
     },
     {
+      "@id": "part:PDC1_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "PDC1_terminator",
+      "cat:sourceAccession": "GenBank:KY131995",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from the pyruvate decarboxylase gene PDC1.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:28886218"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29753070"
+        }
+      ],
+      "dcterms:title": "PDC1 terminator",
+      "rdfs:label": "PDC1 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY131995"
+      },
+      "sbol:displayId": "PDC1_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:PDC1_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tPDC1",
+        "TPDC1",
+        "PDC1t"
+      ]
+    },
+    {
+      "@id": "part:PDC1_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "PDC1_terminator_sequence",
+      "sbol:elements": "GCGATTTAATCTCTAATTATTAGTTAAAGTTTTATAAGCATTTTTATGTAACGAAAAATAAATTGGTTCATATTATTACTGCACTGTCACTTACCATGGAAAGACCAGACAAGAAGTTGCCGACAGTCTGTTGAATTGGCCTGGTTAGGCTTAAGTCTGGGTCCGCTTCTTTACAAATTTGGAGAATTTCTCTTAAACGATATGTATATTCTTTTCGTTGGAAAAGATGTCTTCCAAAAAAAAAACCGATGAATTAGTGGAACCAAGGAAAAAAAAAGAGGTATCCTTGATTAAGGAACA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:PDGFRB_TM_domain",
       "@type": "sbol:Component",
       "cat:category": "protein_tag_domain",
@@ -61838,6 +62650,98 @@
       "sbol:elements": "SHGFPPEVEEQDDGTLPMSCAQESGMDRHPAACASARINV",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:PGK1_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:PGK1_promoter_claim_glucose_constant"
+      },
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "PGK1_promoter",
+      "cat:sourceAccession": "GenBank:KF154123",
+      "dcterms:description": "Strong promoter for expressing genes in budding yeast, from the phosphoglycerate kinase gene. It works best on glucose; on ethanol its activity is much lower. The PGK promoter of mammalian vectors is a different element.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:20625983"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:24161108"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:26112740"
+        }
+      ],
+      "dcterms:title": "PGK1 promoter (yeast)",
+      "rdfs:label": "PGK1 promoter (yeast)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KF154123"
+      },
+      "sbol:displayId": "PGK1_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:PGK1_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pPGK1",
+        "PPGK1",
+        "PGK1p",
+        "yeast PGK1 promoter",
+        "S. cerevisiae PGK1 promoter"
+      ]
+    },
+    {
+      "@id": "part:PGK1_promoter_claim_glucose_constant",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "strength",
+      "cat:claimValue": "{}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "TEF1 and PGK1 promoters showed the most constant activity pattern at different glucose concentrations.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:20625983"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:20625983"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PGK1_promoter_claim_glucose_constant_provenance"
+      },
+      "rdfs:label": "TEF1 and PGK1 were the most constant of the promoters compared at different glucose concentrations."
+    },
+    {
+      "@id": "part:PGK1_promoter_claim_glucose_constant_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PGK1_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "PGK1_promoter_sequence",
+      "sbol:elements": "GTGAGTAAGGAAAGAGTGAGGAACTATCGCATACCTGCATTTAAAGATGCCGATTTGGGCGCGAATCCTTTATTTTGGCTTCACCCTCATACTATTATCAGGGCCAGAAAAAGGAAGTGTTTCCCTCCTTCTTGAATTGATGTTACCCTCATAAAGCACGTGGCCTCTTATCGAGAAAGAAATTACCGTCGCTCGTGATTTGTTTGCAAAAAGAACAAAACTGAAAAAACCCAGACACGCTCGACTTCCTGTCTTCCTATTGATTGCAGCTTCCAATTTCGTCACACAACAAGGTCCTAGCGACGGCTCACAGGTTTTGTAACAAGCAATCGAAGGTTCTGGAATGGCGGGAAAGGGTTTAGTACCACATGCTATGATGCCCACTGTGATCTCCAGAGCAAAGTTCGTTCGATCGTACTGTTACTCTCTCTCTTTCAAACAGAATTGTCCGAATCGTGTGACAACAACAGCCTGTTCTCACACACTCTTTTCTTCTAACCAAGGGGGTGGTTTAGTTTAGTAGAACCTCGTGAAACTTACATTTACATATATATAAACTTGCATAAATTGGTCAATGCAAGAAATACATATTTGGTCTTTTCTAATTCGTAGTTTTTCAAGTTCTTAGATGCTTTCTTTTTCTCTTTTTTACAGATCATCAAGGAAGTAATTATCTACTTTTTACAACAAATATAAAACA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -72531,6 +73435,60 @@
       }
     },
     {
+      "@id": "part:RPL18B_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "RPL18B_promoter",
+      "cat:sourceAccession": "GenBank:KR262888",
+      "dcterms:description": "Promoter for expressing genes in budding yeast, from a gene for a ribosomal protein. It is one of the promoters of the yeast toolkit.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:25871405"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25984720"
+        }
+      ],
+      "dcterms:title": "RPL18B promoter",
+      "rdfs:label": "RPL18B promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KR262888"
+      },
+      "sbol:displayId": "RPL18B_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:RPL18B_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pRPL18B",
+        "PRPL18B",
+        "RPL18Bp"
+      ]
+    },
+    {
+      "@id": "part:RPL18B_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "RPL18B_promoter_sequence",
+      "sbol:elements": "AAGAGGATGTCCAATATTTTTTTTAAGGAATAAGGATACTTCAAGACTAGATTCCCCCCTGCATTCCCATCAGAACCGTAAACCTTGGCGCTTTCCTTGGGAAGTATTCAAGAAGTGCCTTGTCCGGTTTCTGTGGCTCACAAACCAGCGCGCCCGATATGGCTTTCTTTTCACTTATGAATGTACCAGTACGGGACAATTAGAACGCTCCTGTAACAATCTCTTTGCAAATGTGGGGTTACATTCTAACCATGTCACACTGCTGACGAAATTCAAAGTAAAAAAAAATGGGACCACGTCTTGAGAACGATAGATTTTCTTTATTTTACATTGAACAGTCGTTGTCTCAGCGCGCTTTATGTTTTCATTCATACTTCATATTATAAAATAACAAAAGAAGAATTTCATATTCACGCCCAAGAAATCAGGCTGCTTTCCAAATGCAATTGACACTTCATTAGCCATCACACAAAACTCTTTCTTGCTGGAGCTTCTTTTAAAAAAGACCTCAGTACACCAAACACGTTACCCGACCTCGTTATTTTACGACAACTATGATAAAATTCTGAAGAAAAAATAAAAAAATTTTCATACTTCTTGCTTTTATTTAAACCATTGAATGATTTCTTTTGAACAAAACTACCTGTTTCACCAAAGGAAATAGAAAGAAAAAATCAATTAGAAGAAAACAAAAAACAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:RPR1_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -77444,6 +78402,51 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "SP6_promoter_sequence",
       "sbol:elements": "ATTTAGGTGACACTATAGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:SSA1_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "SSA1_terminator",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from the heat shock protein gene SSA1.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:25871405"
+      },
+      "dcterms:title": "SSA1 terminator",
+      "rdfs:label": "SSA1 terminator",
+      "sbol:displayId": "SSA1_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:SSA1_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tSSA1",
+        "TSSA1",
+        "SSA1t"
+      ]
+    },
+    {
+      "@id": "part:SSA1_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "SSA1_terminator_sequence",
+      "sbol:elements": "GCCAATTGGTGCGGCAATTGATAATAACGAAAATGTCTTTTAATGATCTGGGTATAATGAGGAATTTTCCGAACGTTTTTACTTTATATATATATATACATGTAACATATATTCTATACGCTATAGAGAAAGGAAATTTTTCAATTAAAAAAAAAATAGAGAAAGAGTTTCACTTCTTGATTATCGCTAACACTAATGGTTGAAGTACTGCTACTTTAATTTTAT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -85677,6 +86680,60 @@
       }
     },
     {
+      "@id": "part:TDH1_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "TDH1_terminator",
+      "cat:sourceAccession": "GenBank:KR232312",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from a gene for the glycolysis enzyme glyceraldehyde-3-phosphate dehydrogenase.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:25871405"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25984720"
+        }
+      ],
+      "dcterms:title": "TDH1 terminator",
+      "rdfs:label": "TDH1 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KR232312"
+      },
+      "sbol:displayId": "TDH1_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TDH1_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tTDH1",
+        "TTDH1",
+        "TDH1t"
+      ]
+    },
+    {
+      "@id": "part:TDH1_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TDH1_terminator_sequence",
+      "sbol:elements": "ATAAAGCAATCTTGATGAGGATAATGATTTTTTTTTGAATATACATAAATACTACCGTTTTTCTGCTAGATTTTGTGATGACGTAAATAAGTACATATTACTTTTTAAGCCAAGACAAGATTAAGCATTAACTTTACCCTTTTCTTTCTAAGTTTCAATATTAGTTATCACTGTTTAAAAGTTATGGCGAGAACGTCGGCGGTTAAAATATATTACCCTGAACG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:TDH3",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -85738,6 +86795,61 @@
       }
     },
     {
+      "@id": "part:TDH3_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "TDH3_terminator",
+      "cat:sourceAccession": "GenBank:MW584250",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from the glyceraldehyde-3-phosphate dehydrogenase gene TDH3.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:28886218"
+        }
+      ],
+      "dcterms:title": "TDH3 terminator",
+      "rdfs:label": "TDH3 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MW584250"
+      },
+      "sbol:displayId": "TDH3_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TDH3_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tTDH3",
+        "TTDH3",
+        "TDH3t",
+        "GPD terminator (yeast)"
+      ]
+    },
+    {
+      "@id": "part:TDH3_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TDH3_terminator_sequence",
+      "sbol:elements": "GTGAATTTACTTTAAATCTTGCATTTAAATAAATTTTCTTTTTATAGCTTTATGACTTAGTTTCAATTTATATACTATTTTAATGACATTTTCGATTCATTGATTGAAAGCTTTGTGTTTTTTCTTGATGCGCTATTGCATTGTTCTTGTCTTTTTCGCCACATGTAATATCTGTAGTAGATACCTGATACATTGTGGATGCTGAGTGAAATTTTAGTTAATAATGGAGGCGCTCTTAATAATTTTGGGGATATTGGCTTTTTTTTTTAAAGTTTACAAATGAATTTTTTCCGCCAGGAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:TEF1",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -85785,6 +86897,150 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "TEF1_sequence",
       "sbol:elements": "GATCCCCCACACACCATAGCTTCAAAATGTTTCTACTCCTTTTTTACTCTTCCAGATTTTCTCGGACTCCGCGCATCGCCGTACCACTTCAAAACACCCAAGCACAGCATACTAAATTTCCCCTCTTTCTTCCTCTAGGGTGTCGTTAATTACCCGTACTAAAGGTTTGGAAAAGAAAAAAGAGACCGCCTCGTTTCTTTTTCTTCGTCGAAAAAGGCAATAAAAATTTTTATCACGTTTCTTTTTCTTGAAAATTTTTTTTTTTGATTTTTTTCTCTTTCGATGACCTCCCATTGATATTTAAGTTAATAAACGGTCTTCAATTTCTCAAGTTTCAGTTTCATTTTTCTTGTTCTATTACAACTTTTTTTACTTCTTGCTCATTAGAAAGAAAGCATAGCAATCTAATCTAAG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:TEF1_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "TEF1_terminator",
+      "cat:sourceAccession": "GenBank:KY132000",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from a gene for elongation factor EF-1 alpha. The TEF terminator of the kanMX marker comes from another fungus and is a different element.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:28886218"
+        }
+      ],
+      "dcterms:title": "TEF1 terminator",
+      "rdfs:label": "TEF1 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY132000"
+      },
+      "sbol:displayId": "TEF1_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TEF1_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tTEF1",
+        "TTEF1",
+        "TEF1t"
+      ]
+    },
+    {
+      "@id": "part:TEF1_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TEF1_terminator_sequence",
+      "sbol:elements": "GGAGATTGATAAGACTTTTCTAGTTGCATATCTTTTATATTTAAATCTTATCTATTAGTTAATTTTTTGTAATTTATCCTTATATATAGTCTGGTTATTCTAAAATATCATTTCAGTATCTAAAAATTCCCCTCTTTTTTCAGTTATATCTTAACAGGCGACAGTCCAAATGTTGATTTATCCCAGTCCGATTCATCAGGGTTGTGAAGCATTTTGTCAATGGTCGAAATCACATCAGTAATAGTGCCTCTTACTTGCCTCATAGAATTTCTTTCTCTTAACGTCACCGTTTGGTCTTTTATAGTTTCGAAATCTATGGTGATACCAAATGGTGTTCCCAATTCATCGTT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:TEF2_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:TEF2_promoter_claim_ethanol"
+      },
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "TEF2_promoter",
+      "cat:sourceAccession": "GenBank:KY131992",
+      "dcterms:description": "Constitutive promoter for expressing genes in budding yeast, from a gene for elongation factor EF-1 alpha. It works on glucose, galactose and ethanol, though less on the last two. In glucose cultures its activity falls as the glucose runs out.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:26112740"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25871405"
+        }
+      ],
+      "dcterms:title": "TEF2 promoter",
+      "rdfs:label": "TEF2 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY131992"
+      },
+      "sbol:displayId": "TEF2_promoter",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TEF2_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pTEF2",
+        "PTEF2",
+        "TEF2p"
+      ]
+    },
+    {
+      "@id": "part:TEF2_promoter_claim_ethanol",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "strength",
+      "cat:claimValue": "{\"carbon_source\": \"ethanol\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:sourceQuote": "The ADH2, TEF1, TEF2, and SSA1 promoters were the four strongest promoters during growth on ethanol, and all showed similar levels of activity (Figure 1d).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:26112740"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:26112740"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:TEF2_promoter_claim_ethanol_provenance"
+      },
+      "rdfs:label": "Among the four strongest promoters during growth on ethanol."
+    },
+    {
+      "@id": "part:TEF2_promoter_claim_ethanol_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:TEF2_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TEF2_promoter_sequence",
+      "sbol:elements": "TTACCCATAAGGTTGTTTGTGACGGCGTCGTACAAGAGAACGTGGGAACTTTTTAGGCTCACCAAAAAAGAAAGAAAAAATACGAGTTGCTGACAGAAGCCTCAAGAAAAAAAAAATTCTTCTTCGACTATGCTGGAGGCAGAGATGATCGAGCCGGTAGTTAACTATATATAGCTAAATTGGTTCCATCACCTTCTTTTCTGGTGTCGCTCCTTCTAGTGCTATTTCTGGCTTTTCCTATTTTTTTTTTTCCATTTTTCTTTCTCTCTTTCTAATATATAAATTCTCTTGCATTTTCTATTTTTCTCTCTATCTATTCTACTTGTTTATTCCCTTCAAGGTTTTTTTTTAAGGAGTACTTGTTTTTAGAATATACGGTCAACGAACTATAATTAACTAAAC",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -86481,6 +87737,60 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "TPI1_promoter_sequence",
       "sbol:elements": "CCTACGTTAGTGTGAGCGGGATTTAAACTGTGAGGACCTTAATACATTCAGACACTTCTGCGGTATCACCCTACTTATTCCCTTCGAGATTATATCTAGGAACCCATCAGGTTGGTGGAAGATTACCCGTTCTAAGACTTTTCAGCTTCCTCTATTGATGTTACACCTGGACACCCCTTTTCTGGCATCCAGTTTTTAATCTTCAGTGGCATGTGAGATTCTCCGAAATTAATTAAAGCAATCACACAATTCTCTCGGATACCACCTCGGTTGAAACTGACAGGTGGTTTGTTACGCATGCTAATGCAAAGGAGCCTATATACCTTTGGCTCGGCTGCTGTAACAGGGAATATAAAGGGCAGCATAATTTAGGAGTTTAGTGAACTTGCAACATTTACTATTTTCCCTTCTTACGTAAATATTTTTCTTTTTAATTCTAAATCAATCTTTTTCAATTTTTTGTTTGTATTCTTTTCTTGCTTAAATCTATAACTACAAAAAACACATACATAAACTAAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:TPI1_terminator",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "s_cerevisiae",
+      "cat:slug": "TPI1_terminator",
+      "cat:sourceAccession": "GenBank:KY131999",
+      "dcterms:description": "Terminator for genes expressed in budding yeast, from the gene for the glycolysis enzyme triose phosphate isomerase.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:28130422"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:29753070"
+        }
+      ],
+      "dcterms:title": "TPI1 terminator",
+      "rdfs:label": "TPI1 terminator",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KY131999"
+      },
+      "sbol:displayId": "TPI1_terminator",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:TPI1_terminator_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "tTPI1",
+        "TTPI1",
+        "TPI1t"
+      ]
+    },
+    {
+      "@id": "part:TPI1_terminator_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "TPI1_terminator_sequence",
+      "sbol:elements": "GATTAATATAATTATATAAAAATATTATCTTCTTTTCTTTATATCTAGTGTTATGTAAAATAAATTGATGACTACGGAAAGCTTTTTTATATTGTTTCTTTTTCATTCTGAGCCACTTAAATTTCGTGAATGTTCTTGTAAGGGACGGTAGATTTACAAGTGATACAACAAAAAGCAAGGCGCTTTTTCTAATAAAAAGAAGAAAAGCATTTAACAATTGAACACCTCTATATCAACGAAGAATATTACTTTGTCTCTAAATCCTTGTAAAATGTGTACGATCTCTATATGGGTTACTCA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -117739,6 +119049,50 @@
       }
     },
     {
+      "@id": "part:mApple",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "any",
+      "cat:slug": "mApple",
+      "cat:sourceAccession": "NCBI:ABC66097",
+      "dcterms:description": "Monomeric red fluorescent protein for labelling cells and proteins. It is excited by yellow-green light and emits at slightly shorter wavelengths than mCherry.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:18454154"
+      },
+      "dcterms:title": "mApple",
+      "rdfs:label": "mApple",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/ABC66097"
+      },
+      "sbol:displayId": "mApple",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:mApple_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      }
+    },
+    {
+      "@id": "part:mApple_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "mApple_sequence",
+      "sbol:elements": "MVSKGEENNMAIIKEFMRFKVHMEGSVNGHEFEIEGEGEGRPYEAFQTAKLKVTKGGPLPFAWDILSPQFMYGSKVYIKHPADIPDYFKLSFPEGFRWERVMNFEDGGIIHVNQDSSLQDGVFIYKVKLRGTNFPSDGPVMQKKTMGWEASEERMYPEDGALKSEIKKRLKLKDGGHYAAEVKTTYKAKKPVQLPGAYIVDIKLDIVSHNEDYTIVEQYERAEGRHSTGGMDELYK",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:mCMV_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -128983,6 +130337,301 @@
       }
     },
     {
+      "@id": "part:pES213_ori",
+      "@type": "sbol:Component",
+      "cat:category": "origin",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:pES213_ori_claim_copy_number"
+        },
+        {
+          "@id": "part:pES213_ori_claim_minimal_replicon"
+        },
+        {
+          "@id": "part:pES213_ori_claim_stability"
+        },
+        {
+          "@id": "part:pES213_ori_claim_poor_in_e_coli"
+        }
+      ],
+      "cat:host": "bacteria",
+      "cat:slug": "pES213_ori",
+      "cat:sourceAccession": "GenBank:AY465897",
+      "dcterms:description": "Origin of replication for Vibrio fischeri, used in the pVSV shuttle vectors. It needs no protein from its plasmid, and the vectors are kept in V. fischeri without antibiotic. It works poorly in E. coli, so they carry a second origin that needs a pir strain.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:16122560"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:16391121"
+        }
+      ],
+      "dcterms:title": "pES213 ori",
+      "rdfs:label": "pES213 ori",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/AY465897"
+      },
+      "sbol:displayId": "pES213_ori",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:pES213_ori_feature_0"
+        },
+        {
+          "@id": "part:pES213_ori_feature_1"
+        },
+        {
+          "@id": "part:pES213_ori_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pES213_ori_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000296"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pES213 origin",
+        "pES213 oriV"
+      ]
+    },
+    {
+      "@id": "part:pES213_ori_claim_copy_number",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "copy_number",
+      "cat:claimValue": "{\"condition\": \"LBS medium, 28 \\u00b0C, no antibiotic\", \"copies\": \"9.4\", \"host\": \"Vibrio fischeri\", \"plasmid\": \"pES213Kn\", \"unit\": \"per genome\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "we estimated that there are an average of 9.4 pES213Kn copies per genome",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "discussion",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16122560"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16122560"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pES213_ori_claim_copy_number_provenance"
+      },
+      "rdfs:label": "The pES213 derivative pES213Kn had about 9.4 copies per genome in V. fischeri."
+    },
+    {
+      "@id": "part:pES213_ori_claim_copy_number_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pES213_ori_claim_minimal_replicon",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"host\": \"Vibrio fischeri\", \"rep_protein\": \"none from the plasmid\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "An 863-bp fragment of pES213 with features characteristic of theta-type replicons conferred replication without requiring any pES213 open reading frame (ORF).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16122560"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16122560"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pES213_ori_claim_minimal_replicon_provenance"
+      },
+      "rdfs:label": "An 863 bp fragment of pES213 replicates in V. fischeri without any of the plasmid's open reading frames."
+    },
+    {
+      "@id": "part:pES213_ori_claim_minimal_replicon_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pES213_ori_claim_poor_in_e_coli",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "limitation",
+      "cat:claimValue": "{\"host\": \"E. coli\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "the pES213 replication origin functions poorly in E. coli, resulting in plasmid instability and selective pressure for alterations to the origin",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16391121"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16391121"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pES213_ori_claim_poor_in_e_coli_provenance"
+      },
+      "rdfs:label": "The origin works poorly in E. coli, where plasmids relying on it are unstable."
+    },
+    {
+      "@id": "part:pES213_ori_claim_poor_in_e_coli_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pES213_ori_claim_stability",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"host\": \"Vibrio fischeri\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "derivatives of V. fischeri plasmid pES213 were retained by approximately 99% of symbionts even 3 days after infection",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16391121"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:16391121"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pES213_ori_claim_stability_provenance"
+      },
+      "rdfs:label": "Plasmids derived from pES213 were kept by about 99% of V. fischeri cells three days after infection of the squid host, without selection."
+    },
+    {
+      "@id": "part:pES213_ori_claim_stability_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pES213_ori_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16122560"
+      },
+      "dcterms:title": "DnaA box",
+      "sbol:displayId": "pES213_ori_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:pES213_ori_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:pES213_ori_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 159,
+      "sbol:orientation": {
+        "@id": "sbol:reverseComplement"
+      },
+      "sbol:sequence": {
+        "@id": "part:pES213_ori_sequence"
+      },
+      "sbol:start": 151
+    },
+    {
+      "@id": "part:pES213_ori_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16122560"
+      },
+      "dcterms:title": "inverted repeat 1",
+      "sbol:displayId": "pES213_ori_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:pES213_ori_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000294"
+      }
+    },
+    {
+      "@id": "part:pES213_ori_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 209,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pES213_ori_sequence"
+      },
+      "sbol:start": 178
+    },
+    {
+      "@id": "part:pES213_ori_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:16122560"
+      },
+      "dcterms:title": "inverted repeat 2",
+      "sbol:displayId": "pES213_ori_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:pES213_ori_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000294"
+      }
+    },
+    {
+      "@id": "part:pES213_ori_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 314,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pES213_ori_sequence"
+      },
+      "sbol:start": 283
+    },
+    {
+      "@id": "part:pES213_ori_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pES213_ori_sequence",
+      "sbol:elements": "ACTATCAATAGAACGTGTATTTATAGCATGATATTAGGTGTAGTATTTGCGGTTGTATTTGCACTATATTGTATAAAATTGCTTGATGAAAACGGTTATGAATACAGTTATAACCTAACCCAAATAACCCCGACAGGTATTCATTTAATGTATGTAAAATCACACAAAGAATAGAAACAAAAAAGCCACTCAAAAGAGTGGCTTTTTTGTCTATGAACCAGAGGATCATAAAATTGATCATTGAGATCTTGAGCATTTAGCCGTAACCTTATGCCCAGATGTGAAAAAACCAAGCCTGCAAGCTTGGTTTTTTCGAAATACTTAACTACGTTTAGACGGCGTTGTAAGTCCTTTCATGATAGATCATATCACATAAGAACTGCAAGTATTTCCAAGCAATCAGTGGTTGGGTTTAGAGTCACTAGGGTTGTGGGACAGCATCATGCGGTTGGTTTTCATACCATATTTCGCCCAGATACTGGACGAGAGACTAGCGTAACATCCGATAACGCACACCAAATGAGTGGACTGAAGCAAGAACTAGCGTAAGCAGCTAGGCAAAGAGGCTTGTAGATTGGGGAAACCCTTGCAAGGTACTGATGCAGAGGTCGGCAGAGAACGGTGAGGATGGGGGCAATACAGCCCGTAATCTCTGCACTTGAATAGTGTATTAGAATTCAAGCGAATGATGGCGATGAACGGCTCCAGTCGGCAAGCAATCAGGGTTCACACTAGAGTGATAAACTTAGCGAAAGCGGTTATCCTCTAGGGTGAGTATTACCGAAATCTAGCTCAAAACTCACCTATCAGCATACATGCCGACTTCTTTTGCTCTTCAATTCAAAAAGAATTAAAAAGAAAAT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:pGA1_ori",
       "@type": "sbol:Component",
       "cat:category": "origin",
@@ -129230,6 +130879,312 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "pIJ101_ori_sequence",
       "sbol:elements": "GGAGCGAGTTAGTGCGAAGTGGGCCCACTTGCGAGCCGGGCGATGTGCCGGGCGGCCCGCTCCTGGCGGTCGTCGGCGTCGTCGTCCTGGTCGTCGTCCTGCTCTCGCCGTCGGCGTGCAGTTGCTTCCTCGCGGCGCTGGGCGAGGGCGGCGAGCATGTCGGCGTACGCCTCGGCCACCTCCCCCGCCGTGAGCACCACCACTGTGTCGGCCGCGTCCGCCAGCGCCAGGACCTCCCGCACCCGTTCGCCCACGGCCGCCGGGTCCTCGTTGCCGTCCTTGCCTTCGGCGGCCCGCGTCGCCTCGAGGTCGAGGGCGCGGCGGGTGACCGCGTGCCATCCGTCCTCGGTCACGGCGACCCCGGCCCGCAGCTCCCCGCCGTCGGCGTCGGCCGCCAGGAGCAGATCGAGGTCGTCGGCCTCGGTGTCGCCGCCGTCGAGCCCGAGCATCTGCCGCAGGTAGCGGGTCCATTCGATGGCCCGGCGTCCCCGCGTTGCCCGCTCGTACTCGTGCCAGCGCGAGAGGTTCCACTCCAGCGAGCCGACCCCGGCGGCGTCGTCCTCGGTCATGCCGCCGGTCAGGTCCCCGATCCGTCCGAGGAGTTCGAACGGGGCGACGTTCCCGCCGGTCGCCGTCTTGAGGTCGGCGCGGGCGAGTTCGAGGGCGGGCGCCTTCCCGTCCTGGGTCTTGGCGATGTACTCGGCGAGGTCGTTGGCGTCGCGCTCGGTCTCCAGCCGCTTGAAGTCCACGCCGTGCCGGTCGTCGGGCGTGAAGGCGGGGTTGACCTTGCGCAGGGCGGCGGTCCACACGGACCGCCAGTGCCCCTGCCACTCGTCGAGCGCGGCGCCGGTCGGCTCGAAGGTGGCGACGATCTGCTTCGCGGACCGCTCCCCCTCGGTCCGGCCGCCGACCAGGACGATCGCGTGGATGTGCGGGTGCCAGCCGTTGATCTGCCCCACGGTCACCTCGGTCGCGCGGATCATGCCGACGTACCCGATCCGGTCTCGGATGCCCTCGCGGTCGGCGGCCCGGTGCCCGTCCTTGGCCCGGCGTCCGGCCCACGTGCCGCCCGTGATCAGTCGCTGGTAGGCGCCCGGCCGCCGGGGGCTGTCCGGCGTCTTCCGGGTGCCCTGGAGGGCGTCCATGAGGTCCGCGAGCCGGTCCGTGTGCCCATGGCGGGCCGTGAAGGTGACCAGGTAGGCGGTCCCCCCGCGCTTGATCCACTCGACCACGGCGGCGGTGATCTCCTCGGCCCGCTTGTGCCGGATCGTGGCGGCGCAGACCGGGCAGAGCCAGATCCGCCCGCACCGCATCAGGCCCAGGACCACGGACGTTCCGGCCGCCGTCTGGGCGACGATCACGCCGGAGGCAGGGTCCATCAGGGCCCGGCCGCAGCCCTTGCACGCGGCGTCCCCGCTGATCCGCCACAGCGTCCGGCGGCGGCTGTACCGGGCGGCTTTCCGCAGTCGGGCAGCCTCGGTCCGCGACGTGCTTCCTACTTCCCAGAGGCTGTCGCCTCTCGGGCTCTCCCCATCCACCCCGTCCGGAGAAACCGCAGGTCGGAGGGGTGCGGGAAACTCTGTTGTTTCTTTCCCAAGGTGTTCGCTTTTGCCTCGGGCGGCATCTCGCGTCACACGCGCGTTCGCCCGCTTCGCTGCCATCCGGCAGCGGTCTGAGCAGTAGATACGCGGCCGTTTGCCCGGTGTGTGGGCAATTGCGGTCCCGCAGTGGCAGCGGGGCCCGGCGGCCCGATCTGGCAATGCCTCGGCATCGCTCCGTACTCTGGGCACGAGCAACGTTCCTGTCTCGCCCGGCTAAGGGGCGCGAGTCTGGGAGCGGACGGGTCGGAGGTGCGAAGTCCGGCCCGTTGCTCTTTGGTCTGGTGGGAATCCTGGCACCAATCGGGCCAGAGGTTCCCTCCGCCACTCCCGACGCCCCTTGGGGCTGGTGTGACTTGGAGGGCCGAAGAGAGCCCCGCCGGGTATCCGGCGGGGCTTTGACGTGCGGTCAGTGCGTGTGTCGGCGAGCGATGGCCACGAGGCCCTGGAAGCCGAGCGGTCCGGCGAAGTCGGCCCAGTCGCAACCGGGCTCAGCGCAGTGGGCGGACCAGCCACCGCCGTTGGGGTCCTGGACCAGGTTCACGGTCCCCTCGGTCAGGCGTCCGTCGAAGTCGGTCATGGTCGGTCTCCTGGTGGGTGGGGGCGGGGCGCCAGCACGAAGTGCCGGCGCCCCGCGGGGG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:pJV1_Rep",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "bacteria",
+      "cat:slug": "pJV1_Rep",
+      "cat:sourceAccession": "NCBI:AAA91008.1",
+      "dcterms:description": "Replication protein of the Streptomyces plasmid pJV1. It starts rolling-circle replication at the pJV1 origin, just in front of its gene. Shuttle vectors for Streptomyces and related bacteria carry both.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8234485"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7582009"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1547947"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:42133059"
+        }
+      ],
+      "dcterms:title": "pJV1 Rep",
+      "rdfs:label": "pJV1 Rep",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/AAA91008.1"
+      },
+      "sbol:displayId": "pJV1_Rep",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pJV1_Rep_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": "rep (pJV1)"
+    },
+    {
+      "@id": "part:pJV1_Rep_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pJV1_Rep_sequence",
+      "sbol:elements": "MLNRVSGIDACGGCGRRVLDPDTGVIYAKSSRGYVVTIGLVRCGRIWFCPECSSAIRRGRTEEIKTGALRHLAAGGTLAVVVLTARHNQTTDLDSLVAALWGGPLLDDKGAPVLDRSGKPRRAPGAYQRMLTAPAFYGRPEARRTRKDGTQYVRPAEDGIRHRIGYIGMVRAAEVTRSKKNGYHPHLNLLVFLGGELSGTPAKGDVVGHFEPSETDLGDWEDWLREMWAGALKRADPKFEPSTDCDTPGCKCKGKGHGVMVSIVRSADDVALIEYLTKNQDGKRERPDSVDQDLEAAGAAAMETARLDSKTGRGRKSMTPFQILYRLWDIEVAGLDPDMAEGYGTPKQLRAWWAQYEEALAGRRAIEWTRGLRRHVDLDGDDDEETDLQYVYEPEAAPLDGGVVLTSDAMRLVVGADAELDLDDVVRAEAYYSAVDVVTGLGGRADHVRVATAEELAEVQEVLFARTQERAEESRRQRRIAEHEAEQAAAHRKRQELARCLGLLVRQRGGTQDDSAADNFVAHIHANR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:pJV1_ori",
+      "@type": "sbol:Component",
+      "cat:category": "origin",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:pJV1_ori_claim_copy_number"
+        },
+        {
+          "@id": "part:pJV1_ori_claim_copy_number_2"
+        },
+        {
+          "@id": "part:pJV1_ori_claim_compatibility"
+        },
+        {
+          "@id": "part:pJV1_ori_claim_stability"
+        }
+      ],
+      "cat:host": "bacteria",
+      "cat:slug": "pJV1_ori",
+      "cat:sourceAccession": "GenBank:U23762",
+      "dcterms:description": "Origin of replication for Streptomyces and related bacteria, used in shuttle vectors such as pFD666. It needs the pJV1 Rep protein, whose gene follows it on the vectors.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8234485"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7582009"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:1547947"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:42133059"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3025335"
+        }
+      ],
+      "dcterms:title": "pJV1 ori",
+      "rdfs:label": "pJV1 ori",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/U23762"
+      },
+      "sbol:displayId": "pJV1_ori",
+      "sbol:hasFeature": {
+        "@id": "part:pJV1_ori_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pJV1_ori_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000296"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pJV1 origin",
+        "pJV1 replication origin"
+      ]
+    },
+    {
+      "@id": "part:pJV1_ori_claim_compatibility",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "incompatibility_group",
+      "cat:claimValue": "{\"compatible_with\": \"pIJ101\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "utilizes the origin of replication (ori) of the broad-host-range plasmid, pJV1, from Streptomyces phaeochromogenes, for replication in actinomycetes and is compatible with vectors derived from pIJ101",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:1547947"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:1547947"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pJV1_ori_claim_compatibility_provenance"
+      },
+      "rdfs:label": "The pJV1-based vector pFD666 is compatible with vectors derived from pIJ101."
+    },
+    {
+      "@id": "part:pJV1_ori_claim_compatibility_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pJV1_ori_claim_copy_number",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "copy_number",
+      "cat:claimValue": "{\"condition\": \"liquid TSB medium, 3 days\", \"copies\": \"2-3\", \"host\": \"Saccharopolyspora erythraea DSM40517\", \"plasmid\": \"pYS191\", \"unit\": \"per chromosome\", \"with_parts\": [\"pJV1_Rep\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "This data suggests that pYS191 is maintained in the Sacch. erythraea DSM40517 at 2\u20133 copies per chromosome and in S. albidoflavus at 7\u20138 copies per chromosome.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:42133059"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:42133059"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pJV1_ori_claim_copy_number_provenance"
+      },
+      "rdfs:label": "The shuttle vector pYS191 had 2 to 3 copies per chromosome in Saccharopolyspora erythraea."
+    },
+    {
+      "@id": "part:pJV1_ori_claim_copy_number_2",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "copy_number",
+      "cat:claimValue": "{\"condition\": \"liquid TSB medium, 3 days\", \"copies\": \"7-8\", \"host\": \"Streptomyces albidoflavus Del14\", \"plasmid\": \"pYS191\", \"unit\": \"per chromosome\", \"with_parts\": [\"pJV1_Rep\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "This data suggests that pYS191 is maintained in the Sacch. erythraea DSM40517 at 2\u20133 copies per chromosome and in S. albidoflavus at 7\u20138 copies per chromosome.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:42133059"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:42133059"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pJV1_ori_claim_copy_number_2_provenance"
+      },
+      "rdfs:label": "The same vector had 7 to 8 copies per chromosome in Streptomyces albidoflavus."
+    },
+    {
+      "@id": "part:pJV1_ori_claim_copy_number_2_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pJV1_ori_claim_copy_number_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pJV1_ori_claim_stability",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "limitation",
+      "cat:claimValue": "{\"host\": \"Saccharopolyspora erythraea\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "After three passages, only 0.05\u20130.09% of Sacch. erythraea and 0.01\u20130.02% of S. albidoflavus cells retained the vectors.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:42133059"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:42133059"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pJV1_ori_claim_stability_provenance"
+      },
+      "rdfs:label": "Without antibiotic, pYS191 is lost: after three passages fewer than 0.1% of cells still carried it."
+    },
+    {
+      "@id": "part:pJV1_ori_claim_stability_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pJV1_ori_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8234485"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:7582009"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:42133059"
+        }
+      ],
+      "dcterms:title": "Rep nick region",
+      "sbol:displayId": "pJV1_ori_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:pJV1_ori_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000410"
+      }
+    },
+    {
+      "@id": "part:pJV1_ori_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 492,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pJV1_ori_sequence"
+      },
+      "sbol:start": 483
+    },
+    {
+      "@id": "part:pJV1_ori_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pJV1_ori_sequence",
+      "sbol:elements": "CGAGACGTCGCCGGCCGCGCCCGTGTGGTCGAGCTGGTGACTCACCACCAGGAGCACGCCGACGTCTGCGTCCTGACGACCGGTGGGGCCTCTGAGGCATCCGCGCGGCGAGCCACGCGTGAGGCGGGCGATGCGGCAGGATCTACCCGAACAACTCCAGAAAAAGCGAAACGGCCAGGGGTCCTAATCCCTGACCGCTTCTGACGTCCACCCGGCTACCAACCAAGGGACTCGTCTGTGTCCAGCGTAAGGGACGCTTTGGCGTCCGCAACCCCCTCTTTGATCGGCGCGCCGACTCAGTCGCCCGCCCGCGTCCCCGCCGGCCCCCGTTGCCGCTGCGGCGCCGCCCTCACGATCACCCCCGGCAAGCGAGCCAAGGAGTTCTGCTCCGAGGCGTGCAAGAAGCGGGCCGCGCGGGCCCGGAAGGCCGCCGACCGAGCCGCCGAGGCCGCCCGTGAGACCGCCCCTGGCAAAAAGGGACGCCTAGGTAAAGGGTTGACAGAGTTTTCCCACCCCCCACTGACCAGCGACTTTGCGGAAGTGGCAGTCGTGGGAGGAACGGGAGAGTCCGAGAGGGCGGCAGCCCTTTCGGAACAGACCACAAGGCGCGCGGCGACCGCTGCCGTACGCCGCTACCAGGGCCGCAAG",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
