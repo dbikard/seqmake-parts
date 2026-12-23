@@ -1812,3 +1812,11 @@ def test_the_protein_of_the_worm_gfp_has_its_name():
     exons = "".join(part["sequence"][f["start"]:f["end"]] for f in part["features"] if f["type"] == "exon")
     from Bio.Seq import Seq
     assert str(Seq(exons).translate()).rstrip("*") == _changed(named["part"], *named["changes"]).rstrip("*")
+
+
+@engine
+def test_a_phic31_site_with_other_crossover_bases(page):
+    b = _part("phiC31_attB_70bp")
+    f = next(
+        x for x in _annotate(page, _part("pUC_ori") + _filler(300, 1801) + b[:34] + "C" + b[35:] + _filler(300, 1802))["insights"]["findings"] if "phiC31" in x["title"])
+    assert "which sites join" in f["text"] and not f["minor"]

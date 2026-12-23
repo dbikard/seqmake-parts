@@ -514,9 +514,13 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if known:
             text += " " + " ".join(dict.fromkeys(known))
         elif hit:
-            text += f" {'The change is in' if k == 1 else 'The changes touch'} its {_join(hit[:3])}.".replace(" / 7 bp overlap", "")
+            text += f" {'The change is in' if k == 1 else 'The changes touch'} its {_join([h for h in hit if "crossover" in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
         if slug == "loxP" and any("spacer" in x for x in hit):
             text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
+        crossover = slug.startswith("phiC31_att") and any("crossover" in x for x in hit)
+        if crossover:
+            text += (" The two bases where the strands are exchanged decide which sites join, and in which direction (PMID 15009897). "
+                     "Sites with other bases there are used in pairs, to join several fragments in order (PMID 24225316).")
         if broken:
             start_only = not any(re.search(r"^[A-Z]\d+\*$|^fs@", t) for t in residues)
             title, why = ((f"The start codon of {name} is changed", " Worth checking.") if start_only else
@@ -530,7 +534,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                      and _size(g) > 1.1 * _size(f) and _overlap(f, g) >= 0.95 * _size(f) for g in top_parts(rec))
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
                      "title": f"{name} with {k} {'difference' if not residues and (count or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its last {tail} residues' if tail and start else ', and another beginning' if start else ''}", "text": text,
-                     "minor": usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit}),
+                     "minor": not crossover and (usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit})),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
         if cite.get("url"):
             seen[key] |= {"source": cite["source"], "url": cite["url"]}
