@@ -5029,6 +5029,227 @@
       }
     },
     {
+      "@id": "part:ACT2_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:ACT2_promoter_claim_tissue_expression"
+        },
+        {
+          "@id": "part:ACT2_promoter_claim_protoplast_expression"
+        }
+      ],
+      "cat:host": "plants",
+      "cat:slug": "ACT2_promoter",
+      "cat:sourceAccession": "NCBI:NC_003074",
+      "dcterms:description": "Promoter of the Arabidopsis actin gene ACT2, used to express genes in plants. It is active in nearly all vegetative tissues, with little or no activity in seed coats, hypocotyls, gynoecia or pollen sacs. It includes the intron that lies just before the start codon in the gene.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:8758981"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32444777"
+        }
+      ],
+      "dcterms:title": "ACT2 promoter",
+      "rdfs:label": "ACT2 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/NC_003074"
+      },
+      "sbol:displayId": "ACT2_promoter",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:ACT2_promoter_feature_0"
+        },
+        {
+          "@id": "part:ACT2_promoter_feature_1"
+        },
+        {
+          "@id": "part:ACT2_promoter_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ACT2_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pACT2",
+        "AtACT2 promoter",
+        "actin 2 promoter (Arabidopsis)",
+        "ACT2p"
+      ]
+    },
+    {
+      "@id": "part:ACT2_promoter_claim_protoplast_expression",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"cells\": \"Arabidopsis protoplasts\", \"expressed\": \"serine integrases, Bxb1 among them\", \"readout\": \"EGFP switched on by inversion\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "For A. thaliana protoplasts, EGFP-expressing cells were detected after cotransformation with the pIE + pSG vectors corresponding to Int 2, 4, 7, 9, 13, phiC31, or Bxb1",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "shows that this exact sequence works in transient expression",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32444777"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:32444777"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ACT2_promoter_claim_protoplast_expression_provenance"
+      },
+      "rdfs:label": "In Arabidopsis protoplasts, integrase genes behind the actin 2 promoter gave working integrase, which flipped a GFP reporter on."
+    },
+    {
+      "@id": "part:ACT2_promoter_claim_protoplast_expression_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ACT2_promoter_claim_tissue_expression",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "regulation",
+      "cat:claimValue": "{\"little_or_none\": \"seed coats, hypocotyls, gynoecia, pollen sacs\", \"reporter\": \"GUS\", \"strong\": \"nearly all vegetative tissues\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "The ACT2/GUS construct was expressed strongly in nearly all the vegetative tissues in seedlings, juvenile plants, and mature plants. These activities persisted in older tissues. Little or no expression was observed in seed coats, hypocotyls, gynoecia, or pollen sacs.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "says where the promoter is active",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8758981"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:8758981"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ACT2_promoter_claim_tissue_expression_provenance"
+      },
+      "rdfs:label": "Joined to GUS, a fragment with the ACT2 promoter, its leader intron and the first 19 codons was strongly active in nearly all vegetative tissues of Arabidopsis, and little or not at all in seed coats, hypocotyls, gynoecia and pollen sacs."
+    },
+    {
+      "@id": "part:ACT2_promoter_claim_tissue_expression_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ACT2_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8758981"
+      },
+      "dcterms:title": "TATA box",
+      "sbol:displayId": "ACT2_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:ACT2_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000174"
+      }
+    },
+    {
+      "@id": "part:ACT2_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 753,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:ACT2_promoter_sequence"
+      },
+      "sbol:start": 748
+    },
+    {
+      "@id": "part:ACT2_promoter_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8758981"
+      },
+      "dcterms:title": "ACT2 exon 1 (5' UTR)",
+      "sbol:displayId": "ACT2_promoter_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:ACT2_promoter_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000147"
+      }
+    },
+    {
+      "@id": "part:ACT2_promoter_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 949,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:ACT2_promoter_sequence"
+      },
+      "sbol:start": 782
+    },
+    {
+      "@id": "part:ACT2_promoter_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8758981"
+      },
+      "dcterms:title": "ACT2 5' UTR intron",
+      "sbol:displayId": "ACT2_promoter_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:ACT2_promoter_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000188"
+      }
+    },
+    {
+      "@id": "part:ACT2_promoter_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 1392,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:ACT2_promoter_sequence"
+      },
+      "sbol:start": 950
+    },
+    {
+      "@id": "part:ACT2_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ACT2_promoter_sequence",
+      "sbol:elements": "AAAATTTAGAACGAACTTAATTATGATCTCAAATACATTGATACATATCTCATCTAGATCTAGGTTATCATTATGTAAGAAAGTTTTGACGAATATGGCACGACAAAATGGCTAGACTCGATGTAATTGGTATCTCAACTCAACATTATACTTATACCAAACATTAGTTAGACAAAATTTAAACAACTATTTTTTATGTATGCAAGAGTCAGCATATGTATAATTGATTCAGAATCGTTTTGACGAGTTCGGATGTAGTAGTAGCCATTATTTAATGTACATACTAATCGTGAATAGTGAATATGATGAAACATTGTATCTTATTGTATAAATATCCATAAACACATCATGAAAGACACTTTCTTTCACGGTCTGAATTAATTATGATACAATTCTAATAGAAAACGAATTAAATTACGTTGAATTGTATGAAATCTAATTGAACAAGCCAACCACGACGACGACTAACGTTGCCTGGATTGACTCGGTTTAAGTTAACCACTAAAAAAACGGAGCTGTCATGTAACACGCGGATCGAGCAGGTCACAGTCATGAAGCCATCAAAGCAAAAGAACTAATCCAAGGGCTGAGATGATTAATTAGTTTAAAAATTAGTTAACACGAGGGAAAAGGCTGTCTGACAGCCAGGTCACGTTATCTTTACCTGTGGTCGAAATGATTCGTGTCTGTCGATTTTAATTATTTTTTTGAAAGGCCGAAAATAAAGTTGTAAGAGATAAACCCGCCTATATAAATTCATATATTTTCCTCTCCGCTTTGAATTGTCTCGTTGTCCTCCTCACTTTCATCAGCCGTTTTGAATCTCCGGCGACTTGACAGAGAAGAACAAGGAAGAAGACTAAGAGAGAAAGTAAGAGATAATCCAGGAGATTCATTCTCCGTTTTGAATCTTCCTCAATCTCATCTTCTTCCGCTCTTTCTTTCCAAGGTAATAGGAACTTTCTGGATCTACTTTATTTGCTGGATCTCGATCTTGTTTTCTCAATTTCCTTGAGATCTGGAATTCGTTTAATTTGGATCTGTGAACCTCCACTAAATCTTTTGGTTTTACTAGAATCGATCTAAGTTGACCGATCAGTTAGCTCGATTATAGCTACCAGAATTTGGCTTGACCTTGATGGAGAGATCCATGTTCATGTTACCTGGGAAATGATTTGTATATGTGAATTGAAATCTGAACTGTTGAAGTTAGATTGAATCTGAACACTGTCAATGTTAGATTGAATCTGAACACTGTTTAAGGTTAGATGAAGTTTGTGTATAGATTCTTCGAAACTTTAGGATTTGTAGTGTCGTACGTTGAACAGAAAGCTATTTCTGATTCAATCAGGGTTTATTTGACTGTATTGAACTCTTTTTGTGTGTTTGCAGCTCATAAAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:ADE2",
       "@type": "sbol:Component",
       "cat:category": "cds",
@@ -21477,6 +21698,12 @@
         },
         {
           "@id": "part:PCymRC"
+        },
+        {
+          "@id": "part:PQ5"
+        },
+        {
+          "@id": "part:PR_cmtO"
         }
       ],
       "cat:slug": "CymR",
@@ -48283,6 +48510,180 @@
       }
     },
     {
+      "@id": "part:IFNB1_SAR",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:IFNB1_SAR_claim_t_cell_expression"
+        },
+        {
+          "@id": "part:IFNB1_SAR_claim_orientation"
+        },
+        {
+          "@id": "part:IFNB1_SAR_claim_silencing"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "IFNB1_SAR",
+      "cat:sourceAccession": "GenBank:M83137",
+      "dcterms:description": "Scaffold attachment region from upstream of the human interferon-beta gene. Retroviral vectors carry it to keep a transgene expressed. In human T cells it raised expression, above all in resting cells, but only in one orientation; the other way round it lowered expression.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2223779"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9557654"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10684282"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:10365668"
+        }
+      ],
+      "dcterms:title": "IFNB1 SAR",
+      "rdfs:label": "IFNB1 SAR",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/M83137"
+      },
+      "sbol:displayId": "IFNB1_SAR",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:IFNB1_SAR_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000036"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "IFN-SAR",
+        "interferon-beta SAR",
+        "IFN-beta S/MAR",
+        "beta-interferon scaffold attachment region",
+        "interferon-beta MAR"
+      ]
+    },
+    {
+      "@id": "part:IFNB1_SAR_claim_orientation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"forward\": \"expression lower than without the SAR\", \"works\": \"reverse, relative to the natural interferon-beta locus\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The enhancing effect was observed only when the SAR sequence was present in the reverse orientation",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "full text",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells which way round to clone it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9557654"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9557654"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:IFNB1_SAR_claim_orientation_provenance"
+      },
+      "rdfs:label": "The interferon-beta SAR raised expression from a retroviral vector only in reverse orientation relative to its natural place at the interferon-beta gene; forward, it lowered expression."
+    },
+    {
+      "@id": "part:IFNB1_SAR_claim_orientation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:IFNB1_SAR_claim_silencing",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"cells\": \"CEMSS\", \"orientation\": \"reverse\", \"position\": \"immediately upstream of the 3' LTR\", \"time\": \"4 months\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "when the human beta interferon scaffold attachment region (IFN-SAR) was inserted into the vector immediately upstream of the 3' long terminal repeat (LTR), expression was maintained for the length of the study (4 months).",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "says when the element helps",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:10684282"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:10684282"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:IFNB1_SAR_claim_silencing_provenance"
+      },
+      "rdfs:label": "In the CEMSS T cell line, a retroviral vector with the interferon-beta SAR just before the 3' LTR kept its expression for 4 months, while the vector without it lost expression."
+    },
+    {
+      "@id": "part:IFNB1_SAR_claim_silencing_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:IFNB1_SAR_claim_t_cell_expression",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"cells\": \"primary human T cells\", \"effect\": \"higher transgene expression, particularly in quiescent cells\", \"vector\": \"retroviral\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "Incorporation of a DNA fragment from the scaffold attachment region (SAR) of the human beta interferon gene into the vector improved transgene expression, particularly in quiescent cells.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "names the use and the orientation effect",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9557654"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9557654"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:IFNB1_SAR_claim_t_cell_expression_provenance"
+      },
+      "rdfs:label": "In a retroviral vector, an 800 bp interferon-beta SAR fragment improved transgene expression in primary human T cells, particularly in quiescent cells."
+    },
+    {
+      "@id": "part:IFNB1_SAR_claim_t_cell_expression_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:IFNB1_SAR_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "IFNB1_SAR_sequence",
+      "sbol:elements": "AACTTGTCAACCTCATTTCAAAATGTATATAGAAAGCCCAAAGACAATAACAAAAATATTCTTGTAGAACAAAATGGGAAAGAATGTTCCACTAAATATCAAGATTTAGAGCAAAGCATGAGATGTGTGGGGATAGACAGTGAGGCTGATAAAATAGAGTAGAGCTCAGAAACAGACCCATTGATATATGTAAGTGACCTATGAAAAAAATATGGCATTTTACAATGGGAAAATGATGATCTTTTTCTTTTTTAGAAAAACAGGGAAATATATTTATATGTAAAAAATAAAAGGGAACCCATATGTCATACCATACACACAAAAAAATTCCAGTGAATTATAAGTCTAAATGGAGAAGGCAAAACTTTAAATCTTTTAGAAAATAATATAGAAGCATGCCATCATGACTTCAGTGTAGAGAAAAATTTCTTATGACTCAAAGTCCTAACCACAAAGAAAAGATTGTTAATTAGATTGCATGAATATTAAGACTTATTTTTAAAATTAAAAAACCATTAAGAAAAGTCAGGCCATAGAATGACAGAAAATATTTGCAACACCCCAGTAAAGAGAATTGTAATATGCAGATTATAAAAAGAAGTCTTACAAATCAGTAAAAAATAAAACTAGACAAAAATTTGAACAGATGAAAGAGAAACTCTAAATAATCATTACACATGAGAAACTCAATCTCAGAAATCAGAGAACTATCATTGCATATACACTAAATTAGAGAAATATTAAAAGGCTAAGTAACATCTGTGGCAATATTGATGGTATATAACCTTGATATGATGTGATGAGAACAG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:IS1",
       "@type": "sbol:Component",
       "cat:category": "mobile_end",
@@ -53709,6 +54110,88 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "L3S1P22_sequence",
       "sbol:elements": "GACGAACAATAAGGCCGCAAATCGCGGCCTTTTTTATTGATAACAAAA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:L3S1P52",
+      "@type": "sbol:Component",
+      "cat:category": "terminator",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:L3S1P52_claim_terminator_strength"
+      },
+      "cat:host": "e_coli",
+      "cat:slug": "L3S1P52",
+      "cat:sourceAccession": "GenBank:MG323871",
+      "dcterms:description": "Synthetic transcription terminator for E. coli, from a published library of 582 natural and synthetic terminators. In that library it was one of the strong ones, cutting expression of the gene behind it by more than a hundredfold.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23727987"
+      },
+      "dcterms:title": "L3S1P52",
+      "rdfs:label": "L3S1P52",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/MG323871"
+      },
+      "sbol:displayId": "L3S1P52",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:L3S1P52_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000141"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      }
+    },
+    {
+      "@id": "part:L3S1P52_claim_terminator_strength",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "termination_efficiency",
+      "cat:claimValue": "{\"TS\": \"278.5 \\u00b1 28.2 (s.d.)\", \"reference\": \"reporter without terminator, TS = 1\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "L3S1P52; Average Strength 278.5408828867914; Standard Deviation of Strength 28.187040541101585",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Supplementary Table 3",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "lets you compare terminators of the library",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23727987"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23727987"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:L3S1P52_claim_terminator_strength_provenance"
+      },
+      "rdfs:label": "Average terminator strength 279 in E. coli: the fold by which it cuts expression of the gene behind it, where no terminator gives 1. The authors call terminators above 50 strong."
+    },
+    {
+      "@id": "part:L3S1P52_claim_terminator_strength_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:L3S1P52_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "L3S1P52_sequence",
+      "sbol:elements": "TCTAACTAAAAAGGCCTCCCAAATCGGGGGGCCTTTTTTATTGATAACAAAA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },
@@ -67931,6 +68414,730 @@
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:PQ5",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:PQ5_claim_induction_ratio"
+        },
+        {
+          "@id": "part:PQ5_claim_host_range"
+        },
+        {
+          "@id": "part:PQ5_claim_other_hosts_induction"
+        },
+        {
+          "@id": "part:PQ5_claim_inactive_agrobacterium"
+        }
+      ],
+      "cat:host": "bacteria",
+      "cat:regulatedBy": {
+        "@id": "part:CymR"
+      },
+      "cat:slug": "PQ5",
+      "cat:sourceAccession": "GenBank:KF536588",
+      "dcterms:description": "Bacterial promoter that you switch on with cumate, for sphingomonads and some other Alphaproteobacteria such as Caulobacter crescentus. The cell must also make the repressor CymR, which holds it down until cumate is added. Described by one lab so far, which found it essentially inactive in Agrobacterium tumefaciens.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "dcterms:title": "PQ5",
+      "rdfs:label": "PQ5",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KF536588"
+      },
+      "sbol:displayId": "PQ5",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:PQ5_feature_0"
+        },
+        {
+          "@id": "part:PQ5_feature_1"
+        },
+        {
+          "@id": "part:PQ5_feature_2"
+        },
+        {
+          "@id": "part:PQ5_feature_3"
+        },
+        {
+          "@id": "part:PQ5_sub_CymR"
+        }
+      ],
+      "sbol:hasInteraction": {
+        "@id": "part:PQ5_interaction_CymR"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:PQ5_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "PQ5 promoter",
+        "cumate-inducible promoter PQ5"
+      ]
+    },
+    {
+      "@id": "part:PQ5_claim_host_range",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"hosts\": [\"Caulobacter crescentus\", \"Paracoccus denitrificans\", \"Methylobacterium extorquens\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "Moreover, it was also functional in other Alphaproteobacteria, such as the model organisms Caulobacter crescentus, Paracoccus denitrificans, and Methylobacterium extorquens.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "names the hosts it was tested in",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PQ5_claim_host_range_provenance"
+      },
+      "rdfs:label": "PQ5 also works in Caulobacter crescentus, Paracoccus denitrificans and Methylobacterium extorquens."
+    },
+    {
+      "@id": "part:PQ5_claim_host_range_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PQ5_claim_inactive_agrobacterium",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"activity\": \"<2 Miller units with or without cumate\", \"not_in\": [\"Agrobacterium tumefaciens\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "PQ5 was essentially inactive in A. tumefaciens (<2 Miller units with or without cumate; data not shown)",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "names a host where it does not work",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PQ5_claim_inactive_agrobacterium_provenance"
+      },
+      "rdfs:label": "PQ5 is essentially inactive in Agrobacterium tumefaciens, with or without cumate."
+    },
+    {
+      "@id": "part:PQ5_claim_inactive_agrobacterium_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PQ5_claim_induction_ratio",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "dynamic_range",
+      "cat:claimValue": "{\"fold\": \"2 to 3 orders of magnitude\", \"hosts\": \"different sphingomonads\", \"inducer\": \"cumate\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:inducer": "cumate",
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "The resulting promoter, termed PQ5, responds rapidly to the inducer cumate and shows a maximal induction ratio of 2 to 3 orders of magnitude in the different sphingomonads tested.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells how much expression changes on induction",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PQ5_claim_induction_ratio_provenance"
+      },
+      "rdfs:label": "In sphingomonads, cumate raises expression from PQ5 by up to 2 to 3 orders of magnitude."
+    },
+    {
+      "@id": "part:PQ5_claim_induction_ratio_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PQ5_claim_other_hosts_induction",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "dynamic_range",
+      "cat:claimValue": "{\"fold\": \"about 1,000 to 5,000\", \"hosts\": [\"Caulobacter crescentus\", \"Paracoccus denitrificans\", \"Methylobacterium extorquens\"], \"inducer\": \"cumate\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:inducer": "cumate",
+      "cat:sourceQuote": "the promoter was inducible in the other species tested with induction ratios of approximately 1,000- to 5,000-fold",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "results",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells how much expression changes outside sphingomonads",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PQ5_claim_other_hosts_induction_provenance"
+      },
+      "rdfs:label": "In Caulobacter crescentus, Paracoccus denitrificans and Methylobacterium extorquens, cumate raised expression from PQ5 about 1,000- to 5,000-fold."
+    },
+    {
+      "@id": "part:PQ5_claim_other_hosts_induction_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PQ5_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "dcterms:title": "CuO",
+      "sbol:displayId": "PQ5_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:PQ5_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:PQ5_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 27,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:PQ5_sequence"
+      },
+      "sbol:start": 2
+    },
+    {
+      "@id": "part:PQ5_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "dcterms:title": "CuO",
+      "sbol:displayId": "PQ5_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:PQ5_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:PQ5_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 97,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:PQ5_sequence"
+      },
+      "sbol:start": 72
+    },
+    {
+      "@id": "part:PQ5_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "dcterms:title": "-35",
+      "sbol:displayId": "PQ5_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:PQ5_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000176"
+      }
+    },
+    {
+      "@id": "part:PQ5_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 39,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:PQ5_sequence"
+      },
+      "sbol:start": 34
+    },
+    {
+      "@id": "part:PQ5_feature_3",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23995928"
+      },
+      "dcterms:title": "-10",
+      "sbol:displayId": "PQ5_feature_3",
+      "sbol:hasLocation": {
+        "@id": "part:PQ5_feature_3_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000175"
+      }
+    },
+    {
+      "@id": "part:PQ5_feature_3_range",
+      "@type": "sbol:Range",
+      "sbol:end": 63,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:PQ5_sequence"
+      },
+      "sbol:start": 57
+    },
+    {
+      "@id": "part:PQ5_interaction_CymR",
+      "@type": "sbol:Interaction",
+      "sbol:displayId": "PQ5_interaction_CymR",
+      "sbol:hasParticipation": [
+        {
+          "@id": "part:PQ5_interaction_CymR_p_agent"
+        },
+        {
+          "@id": "part:PQ5_interaction_CymR_p_target"
+        }
+      ],
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000169"
+      }
+    },
+    {
+      "@id": "part:PQ5_interaction_CymR_p_agent",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:PQ5_sub_CymR"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000020"
+      }
+    },
+    {
+      "@id": "part:PQ5_interaction_CymR_p_target",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:PQ5_feature_0"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000642"
+      }
+    },
+    {
+      "@id": "part:PQ5_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "PQ5_sequence",
+      "sbol:elements": "AACAAACAGACAATCTGGTCTGTTTGTACATGGTTGACGGATCGCCGCGAAGCCGCTAACTGCGCCGGTTAACAAACAGACAATCTGGTCTGTTTGTA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:PQ5_sub_CymR",
+      "@type": "sbol:SubComponent",
+      "sbol:displayId": "PQ5_sub_CymR",
+      "sbol:instanceOf": {
+        "@id": "part:CymR"
+      }
+    },
+    {
+      "@id": "part:PR_cmtO",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:PR_cmtO_claim_regulatory_range"
+        },
+        {
+          "@id": "part:PR_cmtO_claim_inducer_range"
+        },
+        {
+          "@id": "part:PR_cmtO_claim_leakiness"
+        },
+        {
+          "@id": "part:PR_cmtO_claim_rhizobium"
+        }
+      ],
+      "cat:host": "bacteria",
+      "cat:regulatedBy": {
+        "@id": "part:CymR"
+      },
+      "cat:slug": "PR_cmtO",
+      "cat:sourceAccession": "GenBank:KC296704",
+      "dcterms:description": "Promoter that cumate switches on, made for Methylobacterium extorquens and also used in Rhizobium etli. The repressor CymR holds it down until cumate is added. Expression then rises with the dose, up to about 10-fold, but some remains without cumate.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:23648175"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:33384681"
+        }
+      ],
+      "dcterms:title": "PR/cmtO promoter",
+      "rdfs:label": "PR/cmtO promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/KC296704"
+      },
+      "sbol:displayId": "PR_cmtO",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:PR_cmtO_feature_0"
+        },
+        {
+          "@id": "part:PR_cmtO_feature_1"
+        },
+        {
+          "@id": "part:PR_cmtO_feature_2"
+        },
+        {
+          "@id": "part:PR_cmtO_sub_CymR"
+        }
+      ],
+      "sbol:hasInteraction": {
+        "@id": "part:PR_cmtO_interaction_CymR"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:PR_cmtO_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "PR/cmtO",
+        "P(R/cmtO)",
+        "pLC290 promoter"
+      ]
+    },
+    {
+      "@id": "part:PR_cmtO_claim_inducer_range",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "inducer",
+      "cat:claimValue": "{\"host\": \"Methylobacterium extorquens\", \"inducer\": \"cumate\", \"range\": \"0.1-5 \\u00b5g/ml\", \"range_molar\": \"0.6-30 \\u00b5M\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:inducer": "cumate",
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "promoter was observed to respond to a range of 0.1 to 5 \u00b5g/ml (0.6 to 30 \u00b5M) of Q",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Findings",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "the dose to use",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PR_cmtO_claim_inducer_range_provenance"
+      },
+      "rdfs:label": "PR/cmtO responds to 0.1 to 5 \u00b5g/ml of cumate (0.6 to 30 \u00b5M)."
+    },
+    {
+      "@id": "part:PR_cmtO_claim_inducer_range_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PR_cmtO_claim_leakiness",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "leakiness",
+      "cat:claimValue": "{\"basal_fraction\": 0.1, \"basal_vs_PR_tetO\": 3, \"host\": \"Methylobacterium extorquens\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "the basal level of expression from P R/cmtO was found to be approximately 3-fold higher than that of P R/tetO",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Findings",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "warns against using it for toxic genes",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PR_cmtO_claim_leakiness_provenance"
+      },
+      "rdfs:label": "Without cumate, PR/cmtO in M. extorquens still gave about a tenth of its full expression, roughly three times the basal level of the sister promoter PR/tetO."
+    },
+    {
+      "@id": "part:PR_cmtO_claim_leakiness_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PR_cmtO_claim_regulatory_range",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "dynamic_range",
+      "cat:claimValue": "{\"fold\": 10, \"fold_on_methanol\": 5.4, \"host\": \"Methylobacterium extorquens\", \"inducer\": \"cumate\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:foldChange": {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "10"
+      },
+      "cat:inducer": "cumate",
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "These hybrid promoters, P(R/cmtO) and P(R/tetO), were found to have high levels of expression in M. extorquens with a regulatory range of 10-fold and 30-fold, respectively",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract; Table 1",
+      "cat:sourceTable": "Table 1",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "how much the promoter can be turned up",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PR_cmtO_claim_regulatory_range_provenance"
+      },
+      "rdfs:label": "In M. extorquens grown on succinate, cumate raised expression from PR/cmtO about 10-fold; on methanol, about 5-fold."
+    },
+    {
+      "@id": "part:PR_cmtO_claim_regulatory_range_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PR_cmtO_claim_rhizobium",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"concentration\": \"5 \\u00b5g/ml\", \"hosts\": [\"Rhizobium etli\"], \"inducer\": \"cumate\", \"vector\": \"pLC290\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:inducer": "cumate",
+      "cat:sourceQuote": "gene expressed from the cumate-inducible promotor (P R/cmtO ) was obtained by cloning the RetPC57 coding region in the broad-host range vector pLC290",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Materials and Methods",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "a second host, from another lab",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:33384681"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:33384681"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:PR_cmtO_claim_rhizobium_provenance"
+      },
+      "rdfs:label": "In Rhizobium etli, the promoter on the vector pLC290 drove a cloned regulator gene when cumate was added at 5 \u00b5g/ml."
+    },
+    {
+      "@id": "part:PR_cmtO_claim_rhizobium_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:PR_cmtO_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "dcterms:title": "-35",
+      "sbol:displayId": "PR_cmtO_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:PR_cmtO_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000176"
+      }
+    },
+    {
+      "@id": "part:PR_cmtO_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 49,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:PR_cmtO_sequence"
+      },
+      "sbol:start": 44
+    },
+    {
+      "@id": "part:PR_cmtO_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "dcterms:title": "-10",
+      "sbol:displayId": "PR_cmtO_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:PR_cmtO_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000175"
+      }
+    },
+    {
+      "@id": "part:PR_cmtO_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 69,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:PR_cmtO_sequence"
+      },
+      "sbol:start": 64
+    },
+    {
+      "@id": "part:PR_cmtO_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:23648175"
+      },
+      "dcterms:title": "CuO",
+      "sbol:displayId": "PR_cmtO_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:PR_cmtO_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:PR_cmtO_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 108,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:PR_cmtO_sequence"
+      },
+      "sbol:start": 83
+    },
+    {
+      "@id": "part:PR_cmtO_interaction_CymR",
+      "@type": "sbol:Interaction",
+      "sbol:displayId": "PR_cmtO_interaction_CymR",
+      "sbol:hasParticipation": [
+        {
+          "@id": "part:PR_cmtO_interaction_CymR_p_agent"
+        },
+        {
+          "@id": "part:PR_cmtO_interaction_CymR_p_target"
+        }
+      ],
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000169"
+      }
+    },
+    {
+      "@id": "part:PR_cmtO_interaction_CymR_p_agent",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:PR_cmtO_sub_CymR"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000020"
+      }
+    },
+    {
+      "@id": "part:PR_cmtO_interaction_CymR_p_target",
+      "@type": "sbol:Participation",
+      "sbol:participant": {
+        "@id": "part:PR_cmtO_feature_2"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SBO:0000642"
+      }
+    },
+    {
+      "@id": "part:PR_cmtO_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "PR_cmtO_sequence",
+      "sbol:elements": "CAACAACTTATACCATGGCCTACAAAAAGGCAAACAATGGTACTTGACGACTCATCACAACAATTGTAGTTGTAGATTGTAAACAAACAGACAATCTGGTCTGTTTGT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:PR_cmtO_sub_CymR",
+      "@type": "sbol:SubComponent",
+      "sbol:displayId": "PR_cmtO_sub_CymR",
+      "sbol:instanceOf": {
+        "@id": "part:CymR"
       }
     },
     {
@@ -85417,6 +86624,147 @@
       "sbol:elements": "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKLICTTGKLPVPWPTLVTTLGYGVQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYITADKQKNGIKANFKIRHNIEDGGVQLADHYQQNTPIGDGPVLLPDNHYLSYQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYK",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:S_MAR_IFNB1",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:S_MAR_IFNB1_claim_episomal"
+        },
+        {
+          "@id": "part:S_MAR_IFNB1_claim_retention"
+        }
+      ],
+      "cat:host": "mammalian",
+      "cat:slug": "S_MAR_IFNB1",
+      "cat:sourceAccession": "GenBank:M83137",
+      "dcterms:description": "Scaffold/matrix attachment region from beside the human interferon-beta gene, used in pEPI-type plasmids. It lets a plasmid replicate and stay in mammalian cells without integrating, provided transcription runs through it. The shorter IFNB1 SAR of retroviral vectors is a piece of it.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:2223779"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9862961"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19559736"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:20230618"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:31509492"
+        }
+      ],
+      "dcterms:title": "S/MAR (human IFNB1)",
+      "rdfs:label": "S/MAR (human IFNB1)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/M83137"
+      },
+      "sbol:displayId": "S_MAR_IFNB1",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:S_MAR_IFNB1_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000036"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pEPI S/MAR",
+        "IFNB1 S/MAR",
+        "full-length interferon-beta S/MAR"
+      ]
+    },
+    {
+      "@id": "part:S_MAR_IFNB1_claim_episomal",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"condition\": \"stably transfected and selected\", \"effect\": \"episomal replication and retention\", \"host\": \"mammalian cells\", \"requires\": \"transcription through the element\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "has been shown to confer a stable episomal replication and retention function within plasmid vectors when stably transfected and selected in mammalian cells. The minimal requirement for the IFNB1 S/MAR to function in DNA replication and episomal retention is transcription through this element.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what the element does and the condition for it",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:19559736"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:19559736"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:S_MAR_IFNB1_claim_episomal_provenance"
+      },
+      "rdfs:label": "The S/MAR next to the human IFNB1 gene gives plasmids stable episomal replication and retention in mammalian cells, once they are stably transfected and selected; it needs transcription through it."
+    },
+    {
+      "@id": "part:S_MAR_IFNB1_claim_episomal_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:S_MAR_IFNB1_claim_retention",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"copy_number\": \"very low\", \"generations\": \">100\", \"host\": \"CHO\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "It occurs in a very low copy number in the cells and is stably maintained over more than 100 generations without selection pressure.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "how long such a plasmid lasts",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9862961"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9862961"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:S_MAR_IFNB1_claim_retention_provenance"
+      },
+      "rdfs:label": "A plasmid with chromosomal S/MARs in place of the SV40 large T-antigen gene stayed in CHO cells for more than 100 generations without selection, at very low copy number."
+    },
+    {
+      "@id": "part:S_MAR_IFNB1_claim_retention_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:S_MAR_IFNB1_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "S_MAR_IFNB1_sequence",
+      "sbol:elements": "GAATTCAGCAAGGTCGCCACGCACAAGATCAATATTAACAATCAGTCATCTCTCTTTAGCAATAAAAAGGTGAAAAATTACATTTTAAAAATGACACCATAGACGATGTATGAAAATAATCTACTTGGAAATAAATCTAGGCAAAGAAGTGCAAGACTGTTACCCAGAAAACTTACAAATTGTAAATGAGAGGTTAGTGAAGATTTAAATGAATGAAGATCTAAATAAACTTATAAATTGTGAGAGAAATTAATGAATGTCTAAGTTAATGCAGAAACGGAGAGACATACTATATTCATGAACTAAAAGACTTAATATTGTGAAGGTATACTTTCTTTTCACATAAATTTGTAGTCAATATGTTCACCCCAAAAAAGCTGTTTGTTAACTTGTCAACCTCATTTCAAAATGTATATAGAAAGCCCAAAGACAATAACAAAAATATTCTTGTAGAACAAAATGGGAAAGAATGTTCCACTAAATATCAAGATTTAGAGCAAAGCATGAGATGTGTGGGGATAGACAGTGAGGCTGATAAAATAGAGTAGAGCTCAGAAACAGACCCATTGATATATGTAAGTGACCTATGAAAAAAATATGGCATTTTACAATGGGAAAATGATGATCTTTTTCTTTTTTAGAAAAACAGGGAAATATATTTATATGTAAAAAATAAAAGGGAACCCATATGTCATACCATACACACAAAAAAATTCCAGTGAATTATAAGTCTAAATGGAGAAGGCAAAACTTTAAATCTTTTAGAAAATAATATAGAAGCATGCCATCATGACTTCAGTGTAGAGAAAAATTTCTTATGACTCAAAGTCCTAACCACAAAGAAAAGATTGTTAATTAGATTGCATGAATATTAAGACTTATTTTTAAAATTAAAAAACCATTAAGAAAAGTCAGGCCATAGAATGACAGAAAATATTTGCAACACCCCAGTAAAGAGAATTGTAATATGCAGATTATAAAAAGAAGTCTTACAAATCAGTAAAAAATAAAACTAGACAAAAATTTGAACAGATGAAAGAGAAACTCTAAATAATCATTACACATGAGAAACTCAATCTCAGAAATCAGAGAACTATCATTGCATATACACTAAATTAGAGAAATATTAAAAGGCTAAGTAACATCTGTGGCAATATTGATGGTATATAACCTTGATATGATGTGATGAGAACAGTACTTTACCCCATGGGCTTCCTCCCCAAACCCTTACCCCAGTATAAATCATGACAAATATACTTTAAAAACCATTACCCTATATCTAACCAGTACTCCTCAAAACTGTCAAGGTCATCAAAAATAAGAAAAGTCTGAGGAACTGTCAAAACTAAGAGGAACCCAAGGAGACATGAGAATTATATGTAATGTGGCATTCTGAATGAGATCCCAGAACAGAAAAAGAACAGTAGCTAAAAAACTAATGAAATATAAATAAAGTTTGAACTTTAGTTTTTTTTAAAAAAGAGTAGCATTAACACGGCAAAGTCATTTTCATATTTTTCTTGAACATTAAGTACAAGTCTATAATTAAAAATTTTTTAAATGTAGTCTGGAACATTGCCAGAAACAGAAGTACAGCAGCTATCTGTGCTGTCGCCTAACTATCCATAGCTGATTGGTCTAAAATGAGATACATCAACGCTCCTCCATGTTTTTTGTTTTCTTTTTAAATGAAAAACTTTATTTTTTAAGAGGAGTTTCAGGTTCATAGCAAAATTGAGAGGAAGGTACATTCAAGCTGAGGAAGTTTTCCTCTATTCCTAGTTTACTGAGAGATTGCATCATGAATGGGTGTTAAATTTTGTCAAATGCTTTTTCTGTGTCTATCAATATGACCATGTGATTTTCTTCTTTAACCTGTTGATGGGACAAATTACGTTAATTGATTTTCAAACGTTGAACCACCCTTACATATCTGGAATAAATTCTACTTGGTTGTGGTGTATATTTTTTGATACATTCTTGGATTCTTTTTGCTAATATTTTGTTGAAAATGTTTGTATCTTTGTTCATGAGAGATATTGGTCTGTTGTTTTCTTTTCTTGTAATGTCATTTTCTAGTTCCGGTATTAAGGTAATGCTGGCCTAGTTGAATGATTTAGGAAGTATTCCCTCTGCTTCTGTCTTCTGAAAGAGATTGTAGAAAGTTGATACAATTTTTTTTTCTTTAAATATCTTGATAG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
@@ -117693,6 +119041,170 @@
       }
     },
     {
+      "@id": "part:ges-1_promoter",
+      "@type": "sbol:Component",
+      "cat:category": "promoter",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:ges-1_promoter_claim_intestine_expression"
+        },
+        {
+          "@id": "part:ges-1_promoter_claim_gata_sites"
+        }
+      ],
+      "cat:slug": "ges-1_promoter",
+      "cat:sourceAccession": "NCBI:NC_003283",
+      "dcterms:description": "Promoter of a gut esterase gene of the worm C. elegans, used to express genes in the worm's intestine. The gene switches on early in the embryo, when the developing gut has only four to eight cells. A pair of GATA sites in the promoter is needed for gut expression.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7649372"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:2020855"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:30125270"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:25048458"
+        }
+      ],
+      "dcterms:title": "ges-1 promoter",
+      "rdfs:label": "ges-1 promoter",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/protein/NC_003283"
+      },
+      "sbol:displayId": "ges-1_promoter",
+      "sbol:hasFeature": {
+        "@id": "part:ges-1_promoter_feature_0"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:ges-1_promoter_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000167"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "ges-1p",
+        "Pges-1",
+        "gut esterase 1 promoter"
+      ]
+    },
+    {
+      "@id": "part:ges-1_promoter_claim_gata_sites",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "regulation",
+      "cat:claimValue": "{\"deletion\": \"36 bp with two tandem WGATAR sites\", \"effect\": \"gut expression lost, pharynx/tail expression gained\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "Deletions of a 36-bp DNA region containing two tandem WGATAR sequences are sufficient to cause this gut-to-pharynx/tail switch in expression pattern.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "keep this region when shortening the promoter",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7649372"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:7649372"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ges-1_promoter_claim_gata_sites_provenance"
+      },
+      "rdfs:label": "Deleting a 36 bp region with two tandem GATA sites, about 1100 bp upstream of the ges-1 start codon, moved expression of the ges-1 gene from the gut to the pharynx and tail in embryos."
+    },
+    {
+      "@id": "part:ges-1_promoter_claim_gata_sites_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ges-1_promoter_claim_intestine_expression",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"onset\": \"about 150 min after the first cleavage\", \"organism\": \"Caenorhabditis elegans\", \"tissue\": \"intestine\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceFigure": "Fig 3h",
+      "cat:sourceQuote": "Promoter ges-1p drives ligase expression approximately 150 minutes after the first cell cleavage.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "figure legend",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "says where and when the promoter is active",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30125270"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:30125270"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:ges-1_promoter_claim_intestine_expression_provenance"
+      },
+      "rdfs:label": "In transgenic C. elegans, the ges-1 promoter drives expression in the intestine from about 150 minutes after the first cell division."
+    },
+    {
+      "@id": "part:ges-1_promoter_claim_intestine_expression_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "primary",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:ges-1_promoter_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:7649372"
+      },
+      "dcterms:title": "tandem GATA sites",
+      "sbol:displayId": "ges-1_promoter_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:ges-1_promoter_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000165"
+      }
+    },
+    {
+      "@id": "part:ges-1_promoter_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 2199,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:ges-1_promoter_sequence"
+      },
+      "sbol:start": 2182
+    },
+    {
+      "@id": "part:ges-1_promoter_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "ges-1_promoter_sequence",
+      "sbol:elements": "CTAAGCTTAATGAAGTTTATTTCAGATCAGTAATTCGAAATGTTTCTACTGGAATCCGCCAAATTGTCGACAACTCTTTTAAGAAAACGACTAAAATGAACTTGAGTGTTAGCGGCGTCTTCACCAATACCTTTAGTGACGATGTCGAAGTTGACTATAACTGGGACAATATCATCGAATATTCTTACAAATCTTCGGAAACGGAGTATAAGAAAAGAGAGGACGATGGAGACCATACGGAAATAGCTGTTAGAGAGCTCGGAATTCAGCTCAACAATCCGAATCATCAGCTGGAGTACCTGGAATTCTGGATAAAACCTTTACGATATTTTACCGAAGAAGAAAGGACCGAACGATGGAATTGTCTGGAAAAATTCTTCAAGAAGGTTGAGAACTCGAAGGTTGCTAAAATCTCGTTCGTTGGATTCAGGGGATATAAAATTGCAACGATTTTGCAATCTTTCTCACCAGGAACCCTGACACGACTTTATGTCAATGTTGCTGATTCGGATATCTCTCAAATCATCGACGCGGAGCATTGGATTTATCTAAAAAAGATCAGAGTGCTTTCGCCTTCTCCGGTTTCCATTCCGATTGATGCTATTCTTCACATGACACACTTCGACGTTTCTGTGATCCACCTTTCCACTGATGATGTCGCAAAGATCAAAAATGTGAGTGAACAATAAAAAGTTGAAAAAACATTATTTTAAAATAATTACTGGTCGTTCTCGAATCCGCAAGTTTCACAATGGGGATGATCCGTACCAACATCACGGACCCAATGGAAACTGCAAAAATCTTCGGAACGCACATTCATCGTGATGATGTGGATGTTTTGGGTGACATGGATATTAACAAGGACGATGGTCCAGAAGTTCATTTGGATGACGATTGGCATGAGGAGGAGCTCGTGGGGGCTGTGGGGGCGGAGGAGGAGGAGGACGAGGAGGACGAGGAAGAGGAGGACGAGGACGAGGAAGAGGGGATGGCTGATGTCCCGGAAGTCAATGAGGCCGTGCACAGAGTCAACATTAAACTCGGCGACGCTGACATCACCGTTGTGGTGTCTCCGACATACTTGAAGATTGCAAAGAATACTCGTGAAAATTGAACTTTAATTCCTTTCTCTTTTTTTTTGACTCAAAAAATAAATAGTATTTCAAAGGAATCGCATTTCAAACTGATACTTAAGTTTTTCAATAGGTTTTTTTTTTCAGTTTTGATTTTTTTTTGTGCTTAAAGAGAAGACTGTTAGCCACTCAGCCACTTCAGCCATATCGAAACAGTCATATTGGCTCTCTTTCAGATCACTTAAAACTCCGAACTATGATGACGAAAAAATGTTTTCTTGAATTTTCATTTTATTGTGAAATTGAAAACTCTGCATAGCCCGCAGTCACTTGAAAGCACATTTAAGATGGAATCAAATGGTAAGAAAGCTCGTGTAATCAGGAGATTTTATCCGGGGTATGCCGAGGAATATATGGTGCACTCGCATTAGCTGGCATTTTTTGTAATTATCGGATTTCTACCTTTTTCTTAATCTAGTTTGTTATCATTGTCCATCATTTACAACCAAAAATTTGCGTCATTTACAACCAAAAATTGATCTGACAATTATCATAATTCGGTTTTTATTTTCAGAAGAAACGCTCCGATGTGATCCTATAGTGAATATACTTTTCCATCCTCTCTGAAATAAACAATTATGAAGAATGCATCAATTTGCATTCGAAATAACTGCCGTATTTTGTCTATTGGTATGGCTGCAGTACCATTTTTCTTCGCGTCTTTGCGCAGCCTTCGGGCGCTACCAATAAGGCTAAGCCGGGGTAAGTTATTTCAGAATTCTAATCAACTAATCTAAGTCTCATACATCATTGTCAAGTGACGCATTTTTTTAATTTCTATGTTAACTCGACTTTAATATTCTTTTCTGGTTTCACCAGAAAAATGCTGGACTGAAAAATTGAATTTCCCGCGATTTGGGAAAAACCGCAGTTTAAGCTTTTGGCATGAATACAGTGAACACAGGAACAAAAAATTGACTTGTTATTTTGAGTTTATATTAAATGTTAATTTTGCATCTCATATTTTCACAAAACTTGTTTGCTTGAAAAATGTGCAAATAACAAGTGAACATACATCAAGGTTTATGCAGATCAGCACTGATGCAACTGATAGCAAAACTGATAAGGGTCAAAATTTCAGTGGCCAGCACAAACACATACACATTCGTAGTTCGTTTTGTGTTTCGTGTATTTAGCATTTATTTTTCAATTCCGGCAATTTGCCGATTTGCCGGAAATTTTGATTTTTGGCAAATTGCCAGTTTGCCGTTTGCCGAACATCAATTTGCCGAAATTTTTTAGAGGGATCTTTATAAGACGGAAACACTTAAAATTGTGCTTTTTTGGAATTTTTTTCAATGTTTCAATAGAATTAGCTTACATTTAAAATTAGATGTAGGAACGTTTATAGGACGCTTACAATTTTGCCGATTAAAATCGAAGTTCTGAACTTTTCAAAAAATGTGCAAAATTTTTTTTGACAAATTTGACAAATCGGCCGGTTTGTCGATTGTCCGGAATTTTTCAGTTTCGGCGATTTACCGGTTTGCCGGAAAACATCGTTTGCCACCCACACACACATAAAGAGACGAAACAACACACCATCTTCAAAAAATTTGTGAATCTTCATTTCCACGTGGTTTGCAGGGTTTCCCATCCACCCCACTCTATCTCTCCAAGTTGAATTTTGGCAAAATTGACCACACACCGATCAAAAACTATTGTGTGTGTGTGTATTTGTGTCTTCAATAATTCCTGTCTGTGTCTCGCACTATCTATTGACTACAAGAACGTGATCGCAGCTCTACGAAACCTTTACTTTATTTTAGAAATATTTTTTCATGCTATTAGCAAAAAAAAAGTTTTTTTTTGTCTAAGTACACTTAAAATTTTCCAAAATTTTTAAGATTTTTCAAAATGTGCGATCAAAGATCTGACAAAATGCCAAAATTTTGAAGAGGAAATTTAGTCGGCTTCCAAAATTATAAGTGGCAGAAATTGAGCAATTGTCACTTTTTGACAGTAAATAGAAAATTTTTTGAAAAATTTTGAAACGCTTTATTTTGTTACTTGGTCATTTTGGCACCATAGGAGTAGTTTTTAACATTTTCCCCACTGGCGCTACTTCATTTTAAACTTTTCCAAAGATTTTAATTTTTAATTTTAAAAAATTTCATATAATTCGTCTGCGTCTTACAGTTTCAGGCTTCAAAAATCTATTACATATCTTATCTTTGAATTCAG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:gfa2_promoter",
       "@type": "sbol:Component",
       "cat:category": "promoter",
@@ -119697,6 +121209,104 @@
         "5' HH ribozyme",
         "hammerhead ribozyme (gRNA)"
       ]
+    },
+    {
+      "@id": "part:hammerhead_ribozyme_TMV_vectors",
+      "@type": "sbol:Component",
+      "cat:category": "rna",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:hammerhead_ribozyme_TMV_vectors_claim_transfection_gain"
+      },
+      "cat:host": "plants",
+      "cat:slug": "hammerhead_ribozyme_TMV_vectors",
+      "cat:sourceAccession": "GenBank:JX971629",
+      "dcterms:description": "Self-cutting RNA placed behind the viral sequence in tobacco mosaic virus vectors for plants, such as TRBO. It is there to cut the transcript close to the end of the virus and remove the plasmid-derived RNA that follows. It resembles the ribozyme of tobacco ringspot virus satellite RNA.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:23166857"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:17720752"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:8514842"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:18640637"
+        }
+      ],
+      "dcterms:title": "hammerhead ribozyme (TMV vectors)",
+      "rdfs:label": "hammerhead ribozyme (TMV vectors)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/JX971629"
+      },
+      "sbol:displayId": "hammerhead_ribozyme_TMV_vectors",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:hammerhead_ribozyme_TMV_vectors_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000380"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "TobRV ribozyme",
+        "TMV vector ribozyme",
+        "sTRSV ribozyme (TMV vectors)"
+      ]
+    },
+    {
+      "@id": "part:hammerhead_ribozyme_TMV_vectors_claim_transfection_gain",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"gain\": \"two-fold\", \"measure\": \"transfection frequency\", \"plant\": \"tobacco\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "Transcripts with non-viral sequences at the 3'-end initiated infections, while precise transcript termination with a synthetic ribozyme sequence increased transfection frequencies two-fold.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "says why the vectors carry a ribozyme",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:8514842"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:8514842"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:hammerhead_ribozyme_TMV_vectors_claim_transfection_gain_provenance"
+      },
+      "rdfs:label": "In tobacco, a synthetic ribozyme that ends the TMV transcript precisely doubled the frequency of infection from Agrobacterium. Whether it had this exact sequence is not stated."
+    },
+    {
+      "@id": "part:hammerhead_ribozyme_TMV_vectors_claim_transfection_gain_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:hammerhead_ribozyme_TMV_vectors_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "hammerhead_ribozyme_TMV_vectors_sequence",
+      "sbol:elements": "CCCGGATGTGTTTTCCGGGCTGATGAGTCCGTGAGGACGAAACCTGG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:hammerhead_ribozyme_claim_rgr_self_processing",
@@ -150123,6 +151733,482 @@
       "@type": "sbol:Sequence",
       "sbol:displayId": "psbA_terminator_tobacco_sequence",
       "sbol:elements": "GATCCTGGCCTAGTCTATAGGAGGTTTTGAAAAGAAAGGAGCAATAATCATTTTCTTGTTCTATCAAGAGGGTGCTATTGCTCCTTTCTTTTTTTCTTTTTATTTATTTACTAGTATTTTACTTACATAGACTTTTTTGTTTACATTATAGAAAAAGAAGGAGAGGTTATTTTCTTGCATTTATTCATG",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:pyrG_A_fumigatus_claim_functional"
+        },
+        {
+          "@id": "part:pyrG_A_fumigatus_claim_pfc330_selection"
+        },
+        {
+          "@id": "part:pyrG_A_fumigatus_claim_no_native_integration"
+        }
+      ],
+      "cat:slug": "pyrG_A_fumigatus",
+      "cat:sourceAccession": "UniProt:O13410",
+      "dcterms:description": "Selection marker for Aspergillus, taken from Aspergillus fumigatus: it lets pyrG mutants grow without added uracil or uridine. It works in A. nidulans as well as in A. fumigatus. It differs enough from the A. nidulans pyrG gene that it does not integrate there.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:9618589"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:26177455"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:32019798"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:40173139"
+        }
+      ],
+      "dcterms:title": "pyrG (A. fumigatus)",
+      "rdfs:label": "pyrG (A. fumigatus)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/O13410"
+      },
+      "sbol:displayId": "pyrG_A_fumigatus",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:pyrG_A_fumigatus_feature_0"
+        },
+        {
+          "@id": "part:pyrG_A_fumigatus_feature_1"
+        },
+        {
+          "@id": "part:pyrG_A_fumigatus_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pyrG_A_fumigatus_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000704"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "AfpyrG",
+        "pyrGAf",
+        "pyrG-AF",
+        "AFUM_pyrG",
+        "AFUA_2G08360",
+        "A. fumigatus pyrG",
+        "Aspergillus fumigatus pyrG"
+      ]
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_claim_functional",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "host_range",
+      "cat:claimValue": "{\"hosts\": [\"Aspergillus nidulans\", \"Aspergillus fumigatus\"]}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "Transformation of both Aspergillus (Emericella) nidulans and A. fumigatus pyrG mutant strains by the use of protoplasts or electroporation established the functionality of the cloned gene.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "hosts in which the marker works",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9618589"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9618589"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pyrG_A_fumigatus_claim_functional_provenance"
+      },
+      "rdfs:label": "The cloned A. fumigatus pyrG gene was functional in pyrG mutants of both A. nidulans and A. fumigatus."
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_claim_functional_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_claim_no_native_integration",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"effect\": \"no integration at the native pyrG locus\", \"host\": \"Aspergillus nidulans\"}",
+      "cat:confidence": "medium",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The pyrGAf gene exhibits sufficient dissimilarity from the native A. nidulans pyrG, preventing integration into the A. nidulans pyrG locus while still encoding a functional orotidine-5\u2019-phosphate decarboxylase",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Materials and methods",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "why to choose it over the A. nidulans gene for targeting in A. nidulans",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:40173139"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:40173139"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pyrG_A_fumigatus_claim_no_native_integration_provenance"
+      },
+      "rdfs:label": "In A. nidulans, the A. fumigatus pyrG gene is different enough from the native pyrG gene that it does not integrate at that locus."
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_claim_no_native_integration_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "second-reader",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_claim_pfc330_selection",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"form\": \"H86Y, S160P\", \"host\": \"Aspergillus fumigatus\", \"medium\": \"minimal medium\", \"vector\": \"pFC330\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "The selection of the transformants was performed using MM as selective medium, because the CRISPR-Cas9 vector (pFC330) contains pyrG as an auxotrophic marker.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "Materials and Methods",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "shows that the common CRISPR vector's altered copy still works",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:32019798"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:32019798"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pyrG_A_fumigatus_claim_pfc330_selection_provenance"
+      },
+      "rdfs:label": "The pFC330 copy of the gene, which has H86Y and S160P, served as the marker to select A. fumigatus transformants on minimal medium."
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_claim_pfc330_selection_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "full-text",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "pyrG exon 1",
+      "sbol:displayId": "pyrG_A_fumigatus_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:pyrG_A_fumigatus_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000147"
+      }
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 157,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pyrG_A_fumigatus_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "pyrG intron",
+      "sbol:displayId": "pyrG_A_fumigatus_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:pyrG_A_fumigatus_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000188"
+      }
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 225,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pyrG_A_fumigatus_sequence"
+      },
+      "sbol:start": 158
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "pyrG exon 2",
+      "sbol:displayId": "pyrG_A_fumigatus_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:pyrG_A_fumigatus_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000147"
+      }
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 905,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pyrG_A_fumigatus_sequence"
+      },
+      "sbol:start": 226
+    },
+    {
+      "@id": "part:pyrG_A_fumigatus_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pyrG_A_fumigatus_sequence",
+      "sbol:elements": "ATGTCGTCCAAGTCGCAATTGACTTACGGTGCTCGAGCCAGCAAGCACCCCAATCCTCTGGCAAAGAGACTTTTTGAGATTGCCGAAGCAAAGAAGACAAACGTTACCGTCTCTGCTGATGTGACGACAACCCGAGAACTCCTGGACCTCGCTGACCGTACGGAAGCTGTTGGATCCAATACATATGCCGTCTAGCAATGGACTAATCAACTTTTGATGATACAGGTCTCGGTCCCTACATCGCCGTCATCAAGACACACATCGACATCCTCACCGATTTCAGCGTCGACACTATCAATGGCCTGAATGTGCTGGCTCAAAAGCACAACTTTTTGATCTTCGAGGACCGCAAATTCATCGACATCGGCAATACCGTCCAGAAGCAATACCACGGCGGTGCTCTGAGGATCTCCGAATGGGCCCACATTATCAACTGCAGCGTTCTCCCTGGCGAGGGCATCGTCGAGGCTCTGGCCCAGACCGCATCTGCGCAAGACTTCCCCTATGGTCCTGAGAGAGGACTGTTGGTCCTGGCAGAGATGACCTCCAAAGGATCGCTGGCTACGGGCGAGTATACCAAGGCATCGGTTGACTACGCTCGCAAATACAAGAACTTCGTTATGGGTTTCGTGTCGACGCGGGCCCTGACGGAAGTGCAGTCGGATGTGTCTTCAGCCTCGGAGGATGAAGATTTCGTGGTCTTCACGACGGGTGTGAACCTCTCTTCCAAAGGAGATAAGCTTGGACAGCAATACCAGACTCCTGCATCGGCTATTGGACGCGGTGCCGACTTTATCATCGCCGGTCGAGGCATCTACGCTGCTCCCGACCCGGTTGAAGCTGCACAGCGGTACCAGAAAGAAGGCTGGGAAGCTTATATGGCCAGAGTATGCGGCAAGTCATGA",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:pyrG_A_nidulans",
+      "@type": "sbol:Component",
+      "cat:category": "cds",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": [
+        {
+          "@id": "part:pyrG_A_nidulans_claim_complementation"
+        },
+        {
+          "@id": "part:pyrG_A_nidulans_claim_integration"
+        }
+      ],
+      "cat:slug": "pyrG_A_nidulans",
+      "cat:sourceAccession": "UniProt:P10652",
+      "dcterms:description": "Selection marker for Aspergillus nidulans: it lets pyrG mutants grow without added uracil or uridine. The gene comes from the same fungus, so a plasmid that carries it can integrate at the chromosome's own pyrG gene.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3328733"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:26177455"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:19908039"
+        }
+      ],
+      "dcterms:title": "pyrG (A. nidulans)",
+      "rdfs:label": "pyrG (A. nidulans)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P10652"
+      },
+      "sbol:displayId": "pyrG_A_nidulans",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:pyrG_A_nidulans_feature_0"
+        },
+        {
+          "@id": "part:pyrG_A_nidulans_feature_1"
+        },
+        {
+          "@id": "part:pyrG_A_nidulans_feature_2"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:pyrG_A_nidulans_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000704"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "ANpyrG",
+        "A. nidulans pyrG",
+        "Aspergillus nidulans pyrG",
+        "AN6157"
+      ]
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_claim_complementation",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"host\": \"Aspergillus nidulans\", \"mutation\": \"pyrG89\", \"role\": \"auxotrophic marker\", \"transformants_per_ug\": 1985}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "a plasmid (pJR15) that carries an A. nidulans sequence that complements pyrG89 efficiently. In three experiments, this plasmid gave an average of 1985 stable transformants/micrograms of transforming DNA.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "what the marker is used for",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3328733"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3328733"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pyrG_A_nidulans_claim_complementation_provenance"
+      },
+      "rdfs:label": "A plasmid with the A. nidulans pyrG gene complemented the pyrG89 mutation of A. nidulans, giving on average 1985 stable transformants per microgram of DNA."
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_claim_complementation_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_claim_integration",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "verified",
+      "cat:claimType": "application",
+      "cat:claimValue": "{\"host\": \"Aspergillus nidulans\", \"single_copy_at_locus\": \"5 of 10\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": true,
+      "cat:lastChecked": {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-12-23"
+      },
+      "cat:sourceQuote": "In five transformants a single copy of the transforming plasmid had integrated at the pyrG locus",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "medium",
+      "cat:usefulnessRationale": "where a plasmid with this marker lands",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:3328733"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:3328733"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:pyrG_A_nidulans_claim_integration_provenance"
+      },
+      "rdfs:label": "In five of ten A. nidulans transformants studied, a single copy of the pyrG plasmid had integrated at the pyrG locus."
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_claim_integration_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "add-part",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "pyrG exon 1",
+      "sbol:displayId": "pyrG_A_nidulans_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:pyrG_A_nidulans_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000147"
+      }
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 157,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pyrG_A_nidulans_sequence"
+      },
+      "sbol:start": 1
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "pyrG intron",
+      "sbol:displayId": "pyrG_A_nidulans_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:pyrG_A_nidulans_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000188"
+      }
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 216,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pyrG_A_nidulans_sequence"
+      },
+      "sbol:start": 158
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "pyrG exon 2",
+      "sbol:displayId": "pyrG_A_nidulans_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:pyrG_A_nidulans_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000147"
+      }
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 884,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:pyrG_A_nidulans_sequence"
+      },
+      "sbol:start": 217
+    },
+    {
+      "@id": "part:pyrG_A_nidulans_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "pyrG_A_nidulans_sequence",
+      "sbol:elements": "ATGTCTTCGAAGTCCCACCTCCCCTACGCAATTCGCGCAACCAACCATCCCAACCCTTTAACATCTAAACTCTTCTCCATCGCCGAGGAGAAGAAAACCAACGTCACCGTCTCCGCAGACGTTACTACTTCCGCCGAGCTCCTCGATCTTGCTGACCGTACATCCTGCACCAATGCCCCTCCAGGATAACAAATAGCTGATGCGTAGTGAGTACAGGCCTAGGCCCCTATATCGCAGTTCTGAAAACCCACATCGACATCCTCACCGATCTCACCCCGTCGACCCTTTCCTCGCTCCAATCCCTCGCGACAAAGCACAACTTCCTCATCTTTGAGGACCGCAAGTTCATCGACATCGGCAACACCGTGCAAAAGCAGTACCACGGTGGCGCTCTCCGCATCTCCGAATGGGCACACATCATCAACTGCGCCATCCTGCCGGGCGAAGGGATCGTCGAGGCCCTCGCACAGACAACCAAGTCTCCTGACTTTAAAGACGCGAATCAACGAGGTCTCCTGATTCTTGCCGAGATGACGAGTAAGGGATCTCTTGCGACAGGGGAGTACACGGCACGCTCGGTTGAGTACGCGCGGAAGTATAAGGGGTTTGTGATGGGATTCGTGAGTACAAGGGCGTTGAGTGAGGTGCTGCCCGAACAGAAAGAGGAGAGCGAGGATTTTGTCGTCTTTACGACTGGGGTGAATCTGTCGGATAAGGGGGATAAGCTGGGGCAGCAGTATCAGACACCTGGGTCGGCGGTTGGGCGAGGTGCGGACTTTATCATTGCGGGTAGGGGCATCTATAAGGCGGACGATCCAGTCGAGGCGGTTCAGAGGTACCGGGAGGAAGGCTGGAAAGCTTACGAGAAAAGAGTTGGACTTTGA",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
       },

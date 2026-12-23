@@ -480,7 +480,8 @@ def near_elements(rec, cards: dict, seqs: dict) -> None:
             spot = SeqFeature(SimpleLocation(a, b, 1) if strand == 1 else SimpleLocation(n - b, n - a, 1))
             over = [f for f in rec.features if "_border" in slug_of(f) and _overlap(f, spot)]
             if all(piece_range(str(f.qualifiers["label"][0])) and len(change_tokens(str(f.qualifiers["label"][0]))[1]) >= 1 for f in over):
-                rec.features = [f for f in rec.features if not any(f is g for g in over)]
+                old = {str(g.qualifiers["label"][0]) for g in over}
+                rec.features = [f for f in rec.features if not any(f is g for g in over) and not old & set(map(str, f.qualifiers.get("parent", [])))]
                 draw(slug, f"{cards[slug].get('name', slug)} ({', '.join(diff)})", a, b, strand, "repeat_region")
     # a scrap of a promoter with changes is an operator or a spacer that others have too
     for f in top_parts(rec):

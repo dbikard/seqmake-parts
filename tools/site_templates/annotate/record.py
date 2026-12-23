@@ -237,6 +237,12 @@ def _is_whole(f) -> None:
         f.qualifiers.pop(k, None)
 
 
+def _called(f, cards: dict) -> str:
+    """What a sentence calls a drawn part: a protein that turned out to be a named relative goes by that name."""
+    c, plain = cards.get(slug_of(f), {}), re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]))
+    return next((r[0] for r in c.get("relatives") or [] if plain == r[0]), None) or _names(c, slug_of(f))
+
+
 def _drop_changes(rec, raw: str) -> None:
     """Take the marks of single changes off a feature that turned out to be another part."""
     rec.features = [g for g in rec.features if not (raw in map(str, g.qualifiers.get("parent", [])) and g.type == "misc_feature"

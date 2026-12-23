@@ -6,7 +6,7 @@ import re
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    _covered, _key, _label, _names, _overlap, _size, bounds, coverage_mask, own_label, slug_of, top_parts)
+    _called, _covered, _key, _label, _names, _overlap, _size, bounds, coverage_mask, own_label, slug_of, top_parts)
 
 
 _SKIP_OWN = {"source", "primer_bind", "primer", "gene", "misc_difference", "variation", "conflict",
@@ -153,5 +153,5 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
             continue
         s, e = bounds(g, n)
         new.append({"label": _label(g), "slug": slug_of(g), "start": s, "end": e,
-                    "common": _names(cards.get(slug_of(g), {}), slug_of(g))})
+                    "common": _called(g, cards)})
     return {"n_own": len(own), "matched": matched, "only_yours": only_yours, "new": new}, keep

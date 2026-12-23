@@ -2381,3 +2381,87 @@ def test_changes_next_to_the_end_are_counted_once(page):
         d[i] = {"A": "C", "C": "A", "G": "T", "T": "G"}[d[i]]
     told = [f for f in _annotate(page, _filler(300, 2683) + "".join(d) + _filler(300, 2684))["insights"]["findings"] if f["title"].startswith("CMV promoter")]
     assert told and all("8 " in f["title"] for f in told), [f["title"] for f in told]
+
+
+@engine
+def test_an_origin_the_file_names_beside_a_resistance_gene(page):
+    s = _part("pUC_ori") + _filler(200, 2691) + _filler(1200, 2692) + _coded(_part("PuroR")) + _filler(200, 2693)
+    a = len(_part("pUC_ori")) + 200
+    r = _annotate(page, _file(s, ("rep_origin", a + 1, a + 1195, 1, {"label": "Mm_oriC"})))
+    assert any("names a replicon" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_the_vector_end_of_the_pgex_lacz_part_is_no_lacz(page):
+    s = _filler(300, 2694) + _part("lacZalpha_pGEX")[447:525] + _filler(300, 2695)
+    assert not any("lacZ" in f["label"] for f in _annotate(page, s)["molecule"]["features"])
+
+
+@engine
+def test_the_end_of_an_origin_that_stands_beside_it_is_not_lacking(page):
+    d = list(_part("pRE8424_ori"))
+    for i in range(20, len(d), 40):
+        d[i] = {"A": "C", "C": "A", "G": "T", "T": "G"}[d[i]]
+    d = "".join(d)
+    s = _filler(300, 2696) + d[:-84] + d[-430:] + _filler(300, 2697)
+    assert not any("lacks its last" in f["text"] for f in _annotate(page, s)["insights"]["findings"])
+
+
+@engine
+def test_a_cat_gene_without_a_bacterial_start_is_not_said_to_select_bacteria(page):
+    amp = _part("Pbla") + _coded(_part("blaTEM-116")) + _part("ColE1")
+    cat = _coded(_part("CmR"))
+    told = lambda front: _annotate(page, amp + _filler(300, 2698) + front + cat + _filler(300, 2699))["insights"]["profile"]["selects"].get("CmR")
+    assert told("TTATTTCTTCTGGTTTTTTGACGAGT") == []
+    assert told("TTTCAGGAGCTAAGGAAGCTAAA") == ["bacteria"]
+
+
+@engine
+def test_the_far_end_of_a_promoter_with_its_middle_missing_is_told(page):
+    d = _part("maize_Ubi-1_promoter")
+    s = _filler(300, 2701) + d[:1232] + d[1722:] + _filler(300, 2702)
+    r = _annotate(page, s)["insights"]["findings"]
+    assert any("Ubi-1" in f["title"] and "a stretch between them is missing" in f["text"] or "490" in f["text"] for f in r), [(f["title"], f["text"]) for f in r]
+
+
+@engine
+def test_a_border_carries_only_its_own_changes(page):
+    s = _filler(300, 2703) + "TGGCAGGATATATTCAGTTGTAAAT" + _filler(300, 2704)
+    labels = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert "g14t" not in labels and "g16a" not in labels, labels
+
+
+@engine
+def test_what_cre_removes_goes_by_the_name_on_the_map(page):
+    q = list(_part("DsRed-Express"))
+    for t in "V71A S117T F118L I125R V127T S131P K163Q S179T S197T A217S".split():      # dimer2, but for one inserted residue
+        assert q[int(t[1:-1]) - 1] == t[0]
+        q[int(t[1:-1]) - 1] = t[-1]
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 2711) + _part("loxP") + _filler(100, 2712) + _coded("".join(q)) + _filler(100, 2713) + _part("loxP") + _filler(300, 2714))
+    names = {f["label"].split(" [")[0] for f in r["molecule"]["features"]}
+    told = [f["title"] for f in r["insights"]["findings"] if f["title"].startswith("Cre removes")]
+    assert told and told[0].removeprefix("Cre removes ") in names, (told, names)
+
+
+@engine
+def test_an_end_behind_an_insertion_is_not_lacking(page):
+    d = _part("maize_Ubi-1_promoter")
+    told = lambda s: [f["title"] for f in _annotate(page, s)["insights"]["findings"] if "Ubi-1" in f["title"]]
+    assert not any("without its last" in t for t in told(_filler(300, 2721) + d[:-80] + _filler(150, 2722) + d[-80:] + _filler(300, 2723)))
+    assert any("without its last" in t for t in told(_filler(300, 2721) + d[:-80] + _filler(600, 2724)))
+
+
+@engine
+def test_the_uracil_marker_of_aspergillus_is_not_said_to_be_for_yeast(page):
+    s = _part("ColE1") + _filler(300, 2731) + _part("Pbla") + _coded(_part("blaTEM-116")) + _filler(300, 2732) + _part("pyrG_A_nidulans") + _filler(300, 2733)
+    told = _annotate(page, s)["insights"]["profile"]["selects"]
+    assert ["Aspergillus, without uracil"] in told.values(), told
+
+
+def test_only_replicons_name_the_cells_a_plasmid_replicates_in():
+    """``host_names`` is read as "replicates in": a promoter or a marker there would make the page say something false."""
+    import json
+    import re
+    names = json.loads((ROOT / "page_notes.json").read_text())["host_names"]
+    wrong = [k for k in names if not re.search(r"_(?:ori[VM]?|dso|replicon|Rep[A-Z]?|RepF_pE194ts)$|^rep[A-Z]$|^AMA1$", k)]
+    assert not wrong, wrong
