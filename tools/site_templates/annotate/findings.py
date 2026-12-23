@@ -213,7 +213,7 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
             continue
         name = f"{own_label(f)} {' '.join(map(str, f.qualifiers.get('product', [])))}"
         if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
-                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[ABCE]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication", name) \
+                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[A-Z]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication", name) \
                 and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]:
             mine.append(f)
     if not mine:

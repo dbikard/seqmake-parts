@@ -227,10 +227,14 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             # a protein of a phage or a bacterium has no introns: something was put into its gene
             plain = _cells(c) and set(_cells(c)) <= {"bacteria", "E. coli"} or re.match(_PHAGE_GENE, slug)
             label = f"{c.get('name', slug)} [{'interrupted' if broken or plain else 'with introns'}]".replace("[with introns]", "(with introns)")
+            other = len(prot) - len(union) >= 3
+            if other:
+                f.qualifiers["like"] = ["yes"]
             out.append({**row, "kind": "broken" if broken else "spliced", "tone": "check" if broken else "found", "minor": not broken, "score": 92 if broken else 50,
-                        "title": f"{name}{' or a relative' if len(prot) - len(union) >= 3 else ''}, interrupted",
-                        "text": "The parts that encode the protein are all here, in order, with extra bases between them"
-                                + (". Read as it is, it gives no resistance in bacteria: worth checking." if broken else "." if plain else ", as in a gene with introns.")})
+                        "title": f"{name}{' or a relative' if other else ''}, interrupted",
+                        "text": ("The parts that encode the protein are here, in order," if other else "The parts that encode the protein are all here, in order,") + " with extra bases between them"
+                                + (". Read as it is, it gives no resistance in bacteria: worth checking." if broken else "." if plain else ", as in a gene with introns.")
+                                + (" At least three of its residues are not those of the catalog's." if other else "")})
         elif len(set().union(*(m for i, m in reads_of.items() if i != single)) - set(reads[single])) < 10:
             label = f"{c.get('name', slug)} [stop codon]"
             out.append({**row, "kind": "broken", "tone": "check" if c.get("marker") else "found", "minor": not c.get("marker"), "score": 96 if c.get("marker") else 45,
