@@ -2092,7 +2092,7 @@ def test_changes_packed_at_the_end_of_a_match_are_no_changes():
              "L": "CTG", "E": "GAA", "G": "GGC", "P": "CCG", "D": "GAT", "N": "AAC", "W": "TGG"}
     seq = "".join(codon[x] for x in here)
     f = SeqFeature(SimpleLocation(0, len(seq), 1), type="misc_feature")
-    assert _changes_of_piece(f, 1, len(seq), ("", q), SeqRecord(Seq(seq))) == ""
+    assert _changes_of_piece(f, 1, len(seq), ("", q), SeqRecord(Seq(seq))) == "other residues from 41 on"
 
 
 def test_the_share_of_equal_residues_counts_past_a_gap():
@@ -2219,3 +2219,29 @@ def test_cre_leaves_the_copy_outside_its_sites(page):
     s = _part("pUC_ori") + _filler(200, 2587) + pac + _filler(200, 2588) + lox + _filler(100, 2589) + pac + _filler(100, 2590) + lox + _filler(200, 2591)
     text = " ".join(f["text"] for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("Cre removes"))
     assert "outside the sites and stays" in text
+
+
+@engine
+def test_another_beginning_is_no_list_of_point_changes(page):
+    blue = _part("mTagBFP2")
+    s = _filler(400, 2592) + "ATG" + _coded("GSAGSAMSEL" + blue[7:]) + _filler(400, 2593)
+    titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["title"].startswith("mTagBFP2")]
+    assert not any("residue change" in t for t in titles), titles
+
+
+@engine
+def test_a_single_change_near_the_end_is_named(page):
+    ch1 = _part("IgG1_CH1_human")
+    assert ch1[96] == "K"
+    s = _filler(400, 2594) + "ATG" + _coded(ch1[:96] + "R" + ch1[97:] + "EPKSCDKTHTCPPCPAPELLGG") + _filler(400, 2595)
+    found = _annotate(page, s)["insights"]["findings"]
+    assert not any("ends in another way" in f["title"] for f in found)
+
+
+@engine
+def test_the_bc2_tag_is_not_named_inside_beta_catenin(page):
+    tag = _part("BC2_tag")
+    s = lambda more: _filler(400, 2596) + "ATG" + _coded("GSGSA" + tag + more + _protein(120, 2597)) + _filler(400, 2598)
+    labels = lambda x: [f["label"] for f in _annotate(page, x)["molecule"]["features"]]
+    assert any("BC2" in x for x in labels(s("GSGSGSG")))
+    assert not any(x == "BC2 tag" for x in labels(s("QSYLDSG")))

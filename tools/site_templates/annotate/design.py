@@ -636,7 +636,7 @@ def _crispr(whole: list, found, also: bool = False) -> str:
     labels = [str(f.qualifiers["label"][0]) for f in found]
     n = sum(x.startswith(("guide: ", "guide within")) for x in labels)
     count = {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
-    spacers, places, slots = (sum(x.startswith(k) for x in labels) for k in ("spacer: ", "guide cloning", "spacer cloning"))
+    spacers, places, slots = (sum(x.startswith(k) and not (k == "spacer: " and re.search("GGTCTC|GAGACC|GAAGAC|GTCTTC", x)) for x in labels) for k in ("spacer: ", "guide cloning", "spacer cloning"))
     here = [w for w, is_it in ((count, n),
                                (_count(spacers, "a spacer between CRISPR repeats", "spacers between CRISPR repeats"), spacers),
                                (_count(places, "an empty cloning site for a guide RNA", "empty cloning sites for guide RNAs"), places),

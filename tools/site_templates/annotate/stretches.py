@@ -230,6 +230,8 @@ def _runs_on(rec, a: int, b: int, cards: dict) -> tuple[str, str] | None:
         c = cards.get(slug_of(f), {})
         if not c.get("coding") or _size(f) % 3 or str(f.extract(rec.seq)[-3:]).upper() in ("TAA", "TAG", "TGA"):
             continue
+        if slug_of(f) == "BC2_tag" and str((rec.seq + rec.seq + rec.seq)[f.location.end:f.location.end + 21].translate() if f.location.strand == 1 else "") == "QSYLDSG":
+            continue                    # beta-catenin itself, from which the tag was taken
         if is_piece_of_part(f, cards) and _size(f) < 150:       # a few codons that many relatives share name no protein
             continue
         if not any(o.strand == f.location.strand and _in_orf(f, o.segments or [(o.start, o.end)]) and str(f.extract(rec.seq).translate()) in o.protein_seq for o in read_here):

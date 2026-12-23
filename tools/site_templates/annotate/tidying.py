@@ -437,6 +437,9 @@ def longer_promoter(rec, cards: dict, seqs: dict) -> None:
 
 
 def told_inside(rec, cards: dict) -> None:
+    # the BC2 tag is a stretch of beta-catenin: in that protein it is no tag
+    rec.features = [f for f in rec.features if not (slug_of(f) == "BC2_tag" and f.location is not None and f.location.strand == 1
+                                                     and str((rec.seq + rec.seq)[f.location.end:f.location.end + 21].translate()) == "QSYLDSG")]
     """A piece drawn over a whole part that already shows that element inside it."""
     gone = []
     for f in top_parts(rec):

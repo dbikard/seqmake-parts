@@ -36,15 +36,19 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     diff = [f"{x}{first + i + 1}{y}" for i, (x, y) in enumerate(zip(prot[first:], got)) if x != y and not (first + i == 0)]
     # changes packed at an end: the match was carried past a gap, they are no changes of these residues
     near = lambda run: len(run) >= 4 and abs(int(run[-1][1:-1]) - int(run[0][1:-1])) <= 2 * len(run)
-    last = first + len(got)
+    last, other = first + len(got), ""
     for k in range(len(diff), 3, -1):
         if near(diff[-k:]) and last - int(diff[-1][1:-1]) <= 3:
+            other = f"other residues from {diff[-k][1:-1]} on" if k >= 6 else ""
             diff = diff[:-k]
             break
         if near(diff[:k]) and int(diff[0][1:-1]) - first <= 3:
+            other = f"other residues up to {diff[k - 1][1:-1]}" if k >= 6 else ""
             diff = diff[k:]
             break
-    return "" if not diff or len(diff) > max(3, len(got) // 10) else _join(diff) if len(diff) <= 6 else f"{len(diff)} changed residues"
+    if len(diff) > max(3, len(got) // 10):
+        return ""
+    return _join((diff if len(diff) <= 6 else [f"{len(diff)} changed residues"]) + [other] * bool(other)) if diff or other else ""
 
 
 def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -169,6 +173,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text += " It starts at the start codon and a stop codon follows: a shortened gene."
             if c.get("coding") and a > 60 and b >= c["bp"] - 3 and _stops_after(f, rec) and (whole_frame := _frame_before(f, rec)) >= 60:
                 text += f" It is the end of a reading frame of {whole_frame + _size(f) // 3:,} residues."
+                ring3, far = rec.seq + rec.seq + rec.seq, 3 * whole_frame
+                ahead = _translate(rec, str(ring3[n + s - 1 - far:n + s - 1] if f.location.strand == 1 else ring3[n + e:n + e + far].reverse_complement())) if far < n else ""
+                if ahead and len(_covered_by(ahead, (seqs.get(slug) or ("", ""))[1], 6)) >= 0.7 * len(ahead):      # the same protein, with parts of it left out
+                    text = text.rpartition(" It is the end")[0] + f" What is read before it, {whole_frame:,} residues, is {name} too, with stretches of the protein left out."
             others = also_in(slug, a, b, cards, seqs)
             if others:
                 text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
@@ -273,8 +281,8 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
             continue
         name = f"{own_label(f)} {' '.join(map(str, f.qualifiers.get('product', [])))}"
         if f.type == "rep_origin" and _size(f) >= 60 and not re.search(r"\bf1\b|\bsso\b|M13|phage|SV40|ssDNA|single.strand|transfer", name, re.I) \
-                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[A-Z]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication", name) \
-                and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]:
+                or f.type in ("CDS", "gene") and _size(f) >= 300 and re.search(r"\bRep[A-Z]?\b|replication (?:initiat|protein|associated|factor)|plasmid replication|\b[Dd]naA\b", name) \
+                and not re.search(r"repressor|reporter|repeat|AAV|gemini|\b[AL]?C[1-4]\b", name, re.I) and (re.search(r"\b[Dd]naA\b", name) or "TAATATTAC" not in str(f.extract(rec.seq)).upper() + ring[bounds(f, n)[0] - 1 + n - 400:bounds(f, n)[1] + n + 400]):
             mine.append(f)
     if not mine:
         said = rec.annotations.get("said", "")
@@ -564,11 +572,18 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         at_start = bool(residues) and not dna and all(re.fullmatch(r"[A-Z][23][A-Z]", t) for t in residues)
         # and the very last one by what a gene was joined to
         at_start = at_start or len(residues) == 1 and not dna and re.fullmatch(rf"[A-Z]{len((seqs or {}).get(slug, ('', ''))[1].rstrip('*'))}[A-Z]", residues[0]) is not None
+        # changed residues side by side right behind the start: the gene got another beginning, not point mutations
+        at = [int(re.sub(r"\D", "", t) or 0) for t in residues]
+        if len(at) >= 2 and not dna and not count_label(tokens) and not start and not known and not broken and max(at) <= 10 and max(at) - min(at) < 2 * len(at) and len(both[1]) >= 100:
+            s, e = bounds(f, n)
+            seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 30,
+                         "title": f"{name} starts in another way", "text": f"Its first {max(at)} residues are not those of the catalog's part, which begins {both[1][:max(at)]}. The rest is the same."}
+            continue
         usual = not broken and (bool(form) or all(forms.get(t, {}).get("usual") for t in tokens))
         s, e = bounds(f, n)
         size = len(both[1].rstrip("*"))
         if residues and not dna and not count_label(tokens) and size >= 60 and all(int(re.sub(r"\D", "", t) or 0) >= size - 5 for t in residues) \
-                and _size(f) == 3 * size and _goes_on(f, rec):
+                and _size(f) == 3 * size and _goes_on(f, rec) and (len(residues) > 1 or residues[0][1:-1] == str(size)):
             seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 30,
                          "title": f"{name} ends in another way", "text": f"Its last residues differ, from {residues[0]} on, and the reading frame goes on behind them."}
             continue
