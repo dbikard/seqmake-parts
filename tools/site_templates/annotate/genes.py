@@ -8,7 +8,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    MAX_INTRON_BP, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _drop_changes, _join, _label, _names, _overlap,
+    MAX_INTRON_BP, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _drop_changes, _join, _label, _names, _overlap, _overlap_span,
     _pct, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename,
     slug_of, top_parts)
 from naming import colour
@@ -168,6 +168,8 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             continue
         if min(union) > 1 and str(window[x:x + 3]).upper() not in ("GTG", "TTG") and "M" not in _translate(rec, str(window)[x % 3:x + 45]).rpartition("*")[2]:
             continue
+        if small and any(g is not f and cards.get(slug_of(g), {}).get("coding") and _overlap_span(g, s, e if e > s else e + n, n) >= 30 for g in top_parts(rec)):
+            continue                    # pieces of several relatives: which one it is, ``nearest_part`` tells
         done.append((slug, s))
         strand = f.location.strand
         f.location = SimpleLocation(s, e, strand) if s < e else CompoundLocation(
