@@ -69,24 +69,38 @@ def rows_of_sites(rec, left: list) -> list[dict]:
 
 
 def _past_promoters(rec, o, cards: dict):
-    """A frame drawn from an ATG inside the promoter that reads into it starts at the first ATG
-    behind the promoter (and behind a T7 promoter that follows it)."""
+    """A frame drawn from an ATG inside the promoter or intron that reads into it starts at the first ATG
+    behind it (and behind a T7 promoter that follows it)."""
     from types import SimpleNamespace
-    if len(o.segments or []) > 1:
-        return o
-    lo, hi = (o.segments or [(o.start, o.end)])[0]
-    n, at = len(rec.seq), 0
-    spots = sorted((bounds(f, n)[0] - 1 - lo, bounds(f, n)[1] - lo) if o.strand == 1 else (hi - bounds(f, n)[1], hi - bounds(f, n)[0] + 1)
-                   for f in top_parts(rec) if f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") == "promoter"
-                   and bounds(f, n)[0] <= bounds(f, n)[1])
-    for s, e in spots:
-        if s <= at + (150 if at else 0) and at < e < hi - lo:
+    segs = list(o.segments or [(o.start, o.end)])
+    if len(segs) > 2 or len(segs) == 2 and not (segs[0][1] == len(rec.seq) and segs[1][0] == 0):
+        return o                        # exons; two pieces that meet at the origin of the circle are one
+    n, at, size = len(rec.seq), 0, sum(e - s for s, e in segs)
+    first = segs[0][0] if o.strand == 1 else segs[-1][1]
+    spots = []
+    for f in top_parts(rec):
+        if f.location.strand == o.strand and cards.get(slug_of(f), {}).get("feature_type") in ("promoter", "intron") and bounds(f, n)[0] <= bounds(f, n)[1]:
+            x, y = bounds(f, n)
+            e = ((y - first) if o.strand == 1 else (first - x + 1)) % n     # where it ends, counted along the frame
+            spots.append((e - _size(f), e))
+    for s, e in sorted(spots):
+        if s <= at + (150 if at else 0) and at < e < size:
             at = e
     k = o.protein_seq.find("M", (at + 2) // 3) if at else 0
     if k <= 0 or o.length_aa - k < 60:
         return o
-    s, e = (lo + 3 * k, hi) if o.strand == 1 else (lo, hi - 3 * k)
-    return SimpleNamespace(start=s, end=e, segments=[(s, e)], strand=o.strand, length_bp=e - s, length_aa=o.length_aa - k, protein_seq=o.protein_seq[k:])
+    cut = 3 * k
+    if o.strand == 1:
+        while cut >= segs[0][1] - segs[0][0]:
+            cut -= segs[0][1] - segs[0][0]
+            segs.pop(0)
+        segs[0] = (segs[0][0] + cut, segs[0][1])
+    else:
+        while cut >= segs[-1][1] - segs[-1][0]:
+            cut -= segs[-1][1] - segs[-1][0]
+            segs.pop()
+        segs[-1] = (segs[-1][0], segs[-1][1] - cut)
+    return SimpleNamespace(start=segs[0][0], end=segs[-1][1], segments=segs, strand=o.strand, length_bp=size - 3 * k, length_aa=o.length_aa - k, protein_seq=o.protein_seq[k:])
 
 
 def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:

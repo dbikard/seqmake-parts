@@ -787,7 +787,7 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
     rows = [x for x in rows + [row] if len(x) >= 6]
     if not rows:
         return []
-    makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
+    makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards) or _size(f) >= 0.85 * (cards.get(slug_of(f), {}).get("bp") or 1)}
               and re.match(r"(tTA|rtTA|TetOn)", s)]
     s, e = rows[0][0][0] + 1, fr.ends(rows[0][-1][1])[1]
     if len(rows[0]) > 14:               # an array to mark a place on a chromosome: no promoter

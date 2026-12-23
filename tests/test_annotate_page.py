@@ -2585,3 +2585,29 @@ def test_a_frame_that_stops_near_the_end_of_the_stretch_is_not_called_open(page)
     s = _part("pUC_ori") + _filler(400, 3021) + _coded(_part("mTurquoise2") + _protein(180, 3022)) + "TAA" + _part("T7_terminator") + _filler(300, 3023)
     told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
     assert "to a stop codon after 180 codons" in told and "through all" not in told, told
+
+
+@engine
+def test_a_changed_protein_is_named_after_its_nearest_part(page):
+    q = _part("SpyCatcher003")
+    s = _part("pUC_ori") + _filler(400, 3101) + "ATG" + _coded(q[:48] + ("A" if q[48] != "A" else "G") + q[49:]) + "TAA" + _filler(400, 3102)
+    names = [f["label"] for f in _annotate(page, s)["molecule"]["features"] if "SpyCatcher" in f["label"]]
+    assert any(x.startswith("SpyCatcher003 [") for x in names) and not any(x.startswith("SpyCatcher002") for x in names), names
+
+
+@engine
+def test_a_shortened_rtta_is_no_changed_tta(page):
+    q = _part("rtTA3")
+    s = _part("pUC_ori") + _filler(400, 3201) + _coded(q[:234]) + "GGATCCGGA" + _coded(_part("P2A")) + _coded(_part("PuroR")[1:]) + "TAA" + _filler(400, 3202)
+    r = _annotate(page, s)
+    names = [f["label"] for f in r["molecule"]["features"]]
+    assert any(x.startswith("rtTA3") for x in names) and not any("tTA-Advanced" in x or x.startswith("tetR") for x in names), names
+
+
+@engine
+def test_a_frame_over_the_origin_starts_behind_the_promoter(page):
+    gene = "ATG" + _coded(_protein(400, 3211)) + "TAA"
+    whole = _part("mPGK_promoter") + _filler(20, 3212) + gene + _filler(500, 3213) + _part("pUC_ori") + _filler(300, 3214)
+    cut = len(_part("mPGK_promoter")) + 200
+    told = " ".join(g["frame"] for g in _annotate(page, whole[cut:] + whole[:cut])["insights"]["unexplained"])
+    assert "401 codons" in told or "401 amino acids" in told, told

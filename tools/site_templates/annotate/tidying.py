@@ -6,7 +6,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    PART_IRI, _covered_by, _label, _overlap, _set_span, _size, _translate, bounds, is_piece_of_part, rename, slug_of, top_parts)
+    PART_IRI, _covered_by, _label, _overlap, _rename_in_fusion, _set_span, _size, _translate, bounds, is_piece_of_part, rename, slug_of, top_parts)
 from naming import _free_children, known_form
 
 
@@ -582,6 +582,27 @@ def grow_pieces(rec, cards: dict, seqs: dict) -> None:
                 f.qualifiers.pop(key, None)
             f.type = c.get("feature_type") or f.type
         rename(rec, f, re.sub(r"\(\d+-\d+\)", f"({a2}-{b2})", re.sub(r"_\d+$", "", raw), count=1) if not (a2 == 1 and b2 >= 3 * len(q)) else c.get("name", slug))
+
+
+def closer_piece(rec, cards: dict) -> set:
+    """A protein drawn as a changed form of one part, on residues that are another part's to the letter but for a
+    missing end: it is that other one (rtTA3 without its last residues is no changed tTA). Returns what was dropped."""
+    n, gone = len(rec.seq), set()
+    for f in top_parts(rec):
+        raw, c = str(f.qualifiers["label"][0]), cards.get(slug_of(f), {})
+        if not c.get("coding") or piece_range(raw) or not re.search(r"\[(?:another form|\d+ changes|[^\]]*,[^\]]*,[^\]]*)\](?:_\d+)?$", raw):
+            continue
+        for g in top_parts(rec):
+            lab, d = str(g.qualifiers["label"][0]), cards.get(slug_of(g), {})
+            if g is f or slug_of(g) == slug_of(f) or not d.get("coding") or not piece_range(lab) or "[" in lab or g.location.strand != f.location.strand \
+                    or _overlap(f, g) < 0.85 * _size(f) or _size(g) < 0.85 * (d.get("bp") or 1):
+                continue
+            rec.features = [x for x in rec.features if x is not f and (slug_of(x) or raw not in map(str, x.qualifiers.get("parent", [])))]
+            gone.add((slug_of(f), bounds(f, n)[0]))
+            for old in (c.get("name", ""), "tetR") if re.match("r?tTA", slug_of(g)) else (c.get("name", ""),):
+                _rename_in_fusion(rec, g, old, d.get("name", slug_of(g)))
+            break
+    return gone
 
 
 def joints(rec, cards: dict) -> None:
