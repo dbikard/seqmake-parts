@@ -270,6 +270,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 slug_of(g) == slug and not is_piece_of_part(g, cards) and _size(g) >= 0.97 * c.get("bp", 0) for g in top_parts(rec)):
             title = f"A shorter copy of the {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of it. The whole one is also on this plasmid.")
+        q = seqs.get(slug, ("", ""))[0].partition("|")[0].upper()
+        if len(big) == 1 and "differ" not in text and "It is not the same" not in text and "carries" not in text and len(q) == c["bp"] and _size(f) == b - a + 1 \
+                and (k := sum(x != y for x, y in zip(str(f.extract(rec.seq)).upper(), q[a - 1:b]))):
+            text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
         score = 40 + min(30, _size(f) / 20) + (12 if c.get("coding") else 0) \
             - (15 if slug in whole_slugs else 0) - (14 if is_minor(f) else 0)
         # a second LTR cut short is how many retroviral vectors are built, no leftover
