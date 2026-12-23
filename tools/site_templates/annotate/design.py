@@ -396,7 +396,10 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append("An AAV packaging plasmid: it carries rep and cap.")
     if by(r"^T-DNA_left") and by(r"^T-DNA_right"):
         out.append("A binary vector for Agrobacterium: it carries both T-DNA borders.")
-    if by(r"^Gateway_attR1") and by(r"^Gateway_attR2"):
+    # between the sites of a destination vector stands what kills or marks a cell that took no insert
+    r1, r2 = by(r"^Gateway_attR1"), by(r"^Gateway_attR2")
+    if r1 and r2 and any(fr.gap(fr.ends(a)[1], fr.ends(x)[0]) + _size(x) <= fr.gap(fr.ends(a)[1], fr.ends(b)[0])
+                         for a, b in ((r1[0], r2[0]), (r2[0], r1[0])) for x in by(r"^(ccdB|cat|CmR|catA1)") if fr.gap(fr.ends(a)[1], fr.ends(b)[0]) < 5000):
         out.append("A Gateway destination vector.")
     elif len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
             (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):
@@ -406,12 +409,17 @@ def kind(rec, cards: dict, found=()) -> list[str]:
             out.append("A baculovirus donor plasmid: its insert moves into a bacmid between the Tn7 ends.")
         elif any(re.search(r"^baculovirus_lef2", slug_of(f)) for f in whole):
             out.append("A baculovirus transfer vector.")
-    if by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+    if not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
         out.append("A T7 expression vector.")
     for left, right, name in ((r"^piggyBac_left", r"^piggyBac_right", "piggyBac"), (r"^Tol2_left", r"^Tol2_right", "Tol2"), (r"^Tol1_left", r"^Tol1_right", "Tol1"),
                               (r"^SB_left_ITR", r"^SB_right_ITR", "Sleeping Beauty")):
         if by(left) and by(right):
             out.append(f"A {name} transposon vector: it carries both transposon ends.")
+    ends5, tnp = by(r"^Tn5_(mosaic|inside|outside)_end"), by(r"^Tn5_transposase")
+    if len(ends5) == 2 and tnp and ends5[0].location.strand != ends5[1].location.strand and by(r"^R6K"):
+        out.append("A mini-Tn5 delivery plasmid: the transposase moves what lies between the two transposon ends into the genome.")
+    if by(r"^AAVS1_left") and by(r"^AAVS1_right"):
+        out.append("A donor for the human AAVS1 site: it carries both homology arms.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
         out.append("An integrating vector for mycobacteria: it carries the attachment site and the integrase of phage L5.")
     if told := _editor(rec, whole):

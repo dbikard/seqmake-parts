@@ -693,7 +693,7 @@ def public_story(s: dict) -> dict:
             seen.add(url)
             sources.append({"url": url, "label": f"PMID {src['pmid']}" if src.get("pmid") else
                             src.get("doi") or _record_name(url)})
-    return {"key": s["key"], "applies_to": s["applies_to"], "common_name": s["common_name"],
+    return {"key": s["key"], "applies_to": s["applies_to"], "common_name": s["common_name"], "names": s["names"],
             "hook": s["hook"], "text": " ".join(s["story"]), "sources": sources,
             "original": s.get("original_reference")}
 

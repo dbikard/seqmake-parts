@@ -1568,11 +1568,11 @@ def test_a_residue_lost_or_gained_behind_the_start_codon_is_told(page):
     q = _changed("EGFP")
     for prot, reads in ((q[0] + q[2:], "M-S-K-G"), ("MA" + q[1:], "M-A-V-S")):
         r = _annotate(page, _filler(300, 990) + _coded(prot) + _filler(900, 991))
-        told = [f for f in r["insights"]["findings"] if "another start" in f["title"]]
+        told = [f for f in r["insights"]["findings"] if "another beginning" in f["title"]]
         assert told and reads in told[0]["text"], r["insights"]["findings"]
         assert not re.search(r"residue change", told[0]["title"])
     r = _annotate(page, _filler(300, 990) + _coded(q) + _filler(900, 991))
-    assert not any("another start" in f["title"] for f in r["insights"]["findings"])
+    assert not any("another beginning" in f["title"] for f in r["insights"]["findings"])
 
 
 @engine
@@ -1633,7 +1633,7 @@ def test_the_gtg_of_egfps_valine_is_no_start_codon(page):
     # behind other codons, in frame, with and without its own ATG
     for ahead, prot in (("MKLSRPVAT", q), ("MKLSRPVAKLD", q[1:])):
         r = _annotate(page, _filler(300, 1003) + _coded(ahead + prot) + _filler(900, 1004))
-        assert not any("another start" in f["title"] for f in r["insights"]["findings"]), r["insights"]["findings"]
+        assert not any("another beginning" in f["title"] for f in r["insights"]["findings"]), r["insights"]["findings"]
 
 
 @engine
@@ -1694,3 +1694,32 @@ def test_two_like_lox_sites_in_one_direction(page):
     # facing each other they turn the stretch round: nothing is removed
     back = str(__import__("Bio.Seq", fromlist=["Seq"]).Seq(lox).reverse_complement())
     assert not [t for t, _ in say(_filler(300, 1207) + lox + gene + back + _filler(500, 1205) + ori + _filler(500, 1206)) if "removes" in t]
+
+
+@engine
+def test_a_changed_copy_goes_by_its_closest_relative(page):
+    # the lac promoter of pJET: lacUV5 and two changes in its operator
+    lac = list(_part("Plac").upper())
+    for at, base in ((28, "A"), (29, "A"), (41, "A"), (53, "T")):
+        lac[at - 1] = base
+    r = _annotate(page, _filler(400, 1301) + "".join(lac) + _filler(900, 1302))
+    slugs = [p["slug"] for p in r["parts"] if not p["minor"] and p["slug"].startswith("Plac")]
+    assert slugs == ["PlacUV5"], slugs
+
+
+@engine
+def test_kinds_of_vector_need_what_makes_them_one(page):
+    from Bio.Seq import Seq
+    kind = lambda s: _annotate(page, s)["insights"]["profile"]["kind"]
+    r1, r2 = _part("Gateway_attR1"), str(Seq(_part("Gateway_attR2")).reverse_complement())
+    body = _filler(500, 1303) + _part("pUC_ori") + _filler(500, 1304)
+    assert not any("Gateway destination" in k for k in kind(r1 + _filler(700, 1305) + r2 + body))
+    assert any("Gateway destination" in k for k in kind(r1 + _filler(200, 1305) + "ATG" + _coded(_part("ccdB").rstrip("*")[1:]) + "TAA" + _filler(100, 1306) + r2 + body))
+
+
+@engine
+def test_the_beginning_of_a_gene_that_is_not_here_is_no_row_of_changes(page):
+    lacz = "GTGCTCTCGCGGAGG" + _coded(_part("lacZalpha_pUC18").rstrip("*")[5:]) + "TAA"
+    r = _annotate(page, _filler(400, 1307) + "TAA" + lacz + _filler(900, 1308))
+    p, = [p for p in r["parts"] if p["slug"] == "lacZalpha_pUC18"]
+    assert "T2" not in p["label"] and "(16-" in p["label"], p["label"]
