@@ -306,7 +306,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
                       "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "UniProt " if "uniprot" in url else "GenBank " if "nuccore" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
         # the marks inside are the changes of the part it was made from, not its own
         old = str(f.qualifiers["label"][0])
-        rec.features = [g for g in rec.features if not (old in map(str, g.qualifiers.get("parent", [])) and re.fullmatch(r"[A-Z]\d+[A-Z]", str(g.qualifiers.get("label", [""])[0])))]
+        rec.features = [g for g in rec.features if not ("fpbase" in url and old in map(str, g.qualifiers.get("parent", [])) and re.fullmatch(r"[A-Z]\d+[A-Z]", str(g.qualifiers.get("label", [""])[0])))]
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)
     return finds

@@ -324,8 +324,9 @@ def tidy(rec, cards: dict) -> None:
             k += 1
             new = f"{name}_{k}"
         span = piece_range(re.sub(r"_\d+$", "", raw))
-        if not real and span and not c.get("coding") and (c.get("bp") or 0) - (span[1] - span[0] + 1) > max(20, 0.05 * (c.get("bp") or 0)):
-            continue                    # more than a few bases are missing: the range stays in its name
+        if not real and span and not c.get("coding") and (c.get("bp") or 0) - (span[1] - span[0] + 1) > max(20, 0.05 * (c.get("bp") or 0)) \
+                and any(g is not f and slug_of(g) == slug_of(f) and is_piece_of_part(g, cards) for g in parts):
+            continue                    # another piece of it stands elsewhere: the range tells them apart
         used[name] = k
         for g in rec.features:
             if raw in map(str, g.qualifiers.get("parent", [])):

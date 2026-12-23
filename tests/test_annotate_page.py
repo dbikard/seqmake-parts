@@ -2780,9 +2780,9 @@ def test_the_same_protein_behind_other_residues_is_no_relative(page):
 
 
 @engine
-def test_an_origin_that_lacks_many_bases_keeps_its_range(page):
-    r = _annotate(page, _filler(300, 3961) + _part("CloDF13_ori")[42:] + _filler(300, 3962) + _coded(_part("aadA")))
-    label = next(p["label"] for p in r["parts"] if p["slug"] == "CloDF13_ori")
+def test_an_origin_in_two_pieces_keeps_its_ranges(page):
+    r = _annotate(page, _filler(300, 3961) + _part("CloDF13_ori")[:83] + _filler(300, 3963) + _part("CloDF13_ori")[42:] + _filler(300, 3962) + _coded(_part("aadA")))
+    label = max((p for p in r["parts"] if p["slug"] == "CloDF13_ori"), key=lambda p: p["end"] - p["start"])["label"]
     assert re.search(r"4[23]-630", label), label
 
 
