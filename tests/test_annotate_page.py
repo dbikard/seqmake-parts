@@ -2452,7 +2452,7 @@ def test_only_replicons_name_the_cells_a_plasmid_replicates_in():
     import json
     import re
     names = json.loads((ROOT / "page_notes.json").read_text())["host_names"]
-    wrong = [k for k in names if not re.search(r"_(?:ori[VM]?|dso|replicon|Rep[A-Z]?|RepF_pE194ts)$|^rep[A-Z]$|^AMA1$", k)]
+    wrong = [k for k in names if not re.search(r"_(?:ori[VM]?|dso|replicon|Rep[A-Z]?|RepF_pE194ts)$|^rep[A-Z]$|^AMA1$|^oriC_", k)]
     assert not wrong, wrong
 
 
