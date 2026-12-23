@@ -304,6 +304,9 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
         finds.append({"kind": "named", "tone": "found", "slug": slug, "start": s, "end": e, "minor": not what, "score": 60 if what else 40,
                       "title": f"{_names(c, slug)} here is {name}" if what else f"{name}, a relative of {_names(c, slug)}", "text": f"Its residues are those of {name}{also}{f' as FPbase lists it, but for {but}' if but else ''}.{'' if but else told}{' ' + what if what else ''}",
                       "source": "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "UniProt " if "uniprot" in url else "GenBank " if "nuccore" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2], "url": url})
+        # the marks inside are the changes of the part it was made from, not its own
+        old = str(f.qualifiers["label"][0])
+        rec.features = [g for g in rec.features if not (old in map(str, g.qualifiers.get("parent", [])) and re.fullmatch(r"[A-Z]\d+[A-Z]", str(g.qualifiers.get("label", [""])[0])))]
         _rename_in_fusion(rec, f, plain, name)
         rename(rec, f, name)
     return finds

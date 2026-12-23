@@ -2768,3 +2768,26 @@ def test_an_intron_with_bases_missing_is_not_said_to_splice(page):
         return [f["text"] for f in r["insights"]["findings"] if f["kind"] == "spliced"]
     assert told(intron) and "check that it still splices" not in told(intron)[0], told(intron)
     assert told(intron[26:]) and "check that it still splices" in told(intron[26:])[0], told(intron[26:])
+
+
+@engine
+def test_the_same_protein_behind_other_residues_is_no_relative(page):
+    q = _part("lacZalpha").rstrip("*")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 3951) + _coded("MVLRESLA" + q[8:]) + _filler(300, 3952))
+    told = [f for f in r["insights"]["findings"] if f["slug"] == "lacZalpha" and f["kind"] == "difference"]
+    assert not any("relative" in f["title"] for f in told), told
+    assert not any("a relative" in p["label"] for p in r["parts"]), r["parts"]
+
+
+@engine
+def test_an_origin_that_lacks_many_bases_keeps_its_range(page):
+    r = _annotate(page, _filler(300, 3961) + _part("CloDF13_ori")[42:] + _filler(300, 3962) + _coded(_part("aadA")))
+    label = next(p["label"] for p in r["parts"] if p["slug"] == "CloDF13_ori")
+    assert re.search(r"4[23]-630", label), label
+
+
+@engine
+def test_the_t7_polymerase_note_points_at_the_promoter(page):
+    r = _annotate(page, _part("pUC_ori") + _part("T7lac") + _filler(300, 3971) + _part("T7_terminator") + _filler(300, 3972) + _coded(_part("aadA")))
+    told = [f for f in r["insights"]["findings"] if "T7 RNA polymerase" in f["title"]]
+    assert told and all(f["slug"] == "T7lac" for f in told), told

@@ -2,6 +2,7 @@
 or starting elsewhere. The map is corrected and, where it helps, a finding says so."""
 from __future__ import annotations
 
+import os
 import re
 
 from seqmake.annotate.label_format import change_tokens, piece_range
@@ -209,6 +210,9 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             else:
                 share = same_share(prot, got)
                 like, related = share < 0.9, False
+                tail = len(os.path.commonprefix([prot[::-1], got[::-1]]))
+                again = tail >= 0.8 * len(prot) and len(got) > tail     # the same protein, behind another start
+                like = like and not again
                 goes_on = "*" not in str(f.extract(rec.seq).translate()) and not _stops_after(f, rec)
                 if like:                # another gene of the family (IgG3 beside IgG1): not that part
                     f.qualifiers["like"] = ["yes"]
@@ -220,6 +224,9 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                                     + ("All but a few of its residues are those of the catalog's." if share > 0.985 else
                                        f"About {_pct(share)} of the protein is the same as the catalog's."
                                        + (" It may be another gene of the same family, or an engineered form." if like else ""))})
+                if again:
+                    out[-1] |= {"title": f"{name} with another beginning",
+                                "text": f"The last {tail} of its {len(prot)} residues are here, all the same. Other residues stand in front of them."}
         elif y - x >= 3 * len(prot) + 40:
             broken = c.get("marker") and "bacteria" in _cells(c) and not any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec))
             if broken:
