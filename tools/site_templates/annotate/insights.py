@@ -1496,7 +1496,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             if broken:
                 f.qualifiers["unread"] = ["yes"]
             # a protein of a phage or a bacterium has no introns: something was put into its gene
-            plain = _cells(c) and set(_cells(c)) <= {"bacteria", "E. coli"} or re.match("f1_|M13|T7_", slug)
+            plain = _cells(c) and set(_cells(c)) <= {"bacteria", "E. coli"} or re.match(_PHAGE_GENE, slug)
             label = f"{c.get('name', slug)} [{'interrupted' if broken or plain else 'with introns'}]".replace("[with introns]", "(with introns)")
             out.append({**row, "kind": "broken" if broken else "spliced", "tone": "check" if broken else "found", "minor": not broken, "score": 92 if broken else 50,
                         "title": f"{name}, interrupted",
@@ -1586,6 +1586,9 @@ def _runs_in(f, rec) -> bool:
     ring = rec.seq + rec.seq
     dna = ring[(s - 61) % n:(s - 61) % n + 60] if f.location.strand != -1 else ring[e:e + 60].reverse_complement()
     return "*" not in str(dna.translate())
+
+
+_PHAGE_GENE = r"f1_p|M13_|T7_lys|phiX"      # genes that no splicing reads
 
 
 def split_gene(f, prot: str, rec) -> tuple[int, int] | None:
@@ -2531,7 +2534,7 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
         near = [(sum(x != y for x, y in zip(read[1:], v[1].rstrip("*")[1:])) + (20 if colour(v[1]) and colour(v[1]) != colour(read) else 0), o != name, o)
                 for o, v in seqs.items() if v[1] and len(v[1].rstrip("*")) == len(read) and cards.get(o, {}).get("feature_type") == "CDS"]
         miss, _, name = min(near, default=(99, 0, name))
-        if miss > 0.05 * len(read) or _cells(cards[name]) == ["bacteria"] and cards[name].get("marker"):
+        if miss > 0.05 * len(read) or _cells(cards[name]) == ["bacteria"] and cards[name].get("marker") or re.match(_PHAGE_GENE, name):
             continue
         q = seqs[name][1].rstrip("*")
         changed = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, read), 1) if x != y and i > 1]
