@@ -440,7 +440,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append("A mini-Tn5 delivery plasmid: the transposase moves what lies between the two transposon ends into the genome.")
     arms = {slug_of(f) for f in top_parts(rec) if slug_of(f).startswith("baculovirus_") and _size(f) >= 400}     # one arm is often shorter
     if len(arms) >= 2 and by(r"_ori|ColE1|p15A"):
-        out.append("A baculovirus transfer vector: what lies between the two arms goes into the viral genome in insect cells.")
+        out.append("It carries both arms of a baculovirus transfer vector: in insect cells, what lies between them can go into the viral genome.")
     if by(r"^AAVS1_left") and by(r"^AAVS1_right"):
         out.append("A donor for the human AAVS1 site: it carries both homology arms.")
     if {"L5_attP", "L5_integrase"} <= {slug_of(f) for f in whole}:
