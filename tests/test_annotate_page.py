@@ -2257,3 +2257,20 @@ def test_a_resistance_gene_the_file_names_is_told(page):
     titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"]]
     assert "Your file names a resistance gene the catalog does not have" in titles
     assert not any("only resistance gene" in t for t in titles)
+
+
+@engine
+def test_a_cat_repeat_deep_in_a_short_frame_is_no_tag(page):
+    frame = lambda n: "TAA" + "ATG" + _coded(_protein(n, 2611))[:-3] + "CATCATCATCATCATCAT" + _coded(_protein(19, 2612))
+    tags = lambda s: [f["label"] for f in _annotate(page, _filler(500, 2613) + s + _filler(500, 2614))["molecule"]["features"] if "His" in f["label"]]
+    assert not tags(frame(15))
+    assert tags(frame(4))
+
+
+@engine
+def test_a_named_change_is_marked_only_where_the_copy_has_it(page):
+    prot = _part("mCerulean")
+    k = next(i for i in range(147, 150) if prot[i] == "D")
+    labels = lambda p: [f["label"] for f in _annotate(page, _filler(400, 2615) + _coded(p) + _filler(400, 2616))["molecule"]["features"]]
+    assert "H148D" in labels(prot)
+    assert "H148D" not in labels(prot[:k] + "G" + prot[k + 1:])

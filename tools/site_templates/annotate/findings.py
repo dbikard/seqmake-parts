@@ -57,7 +57,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     parts = top_parts(rec)
     whole = [f for f in parts if not is_piece_of_part(f, cards)]
     mask = coverage_mask(whole, n)
-    whole_slugs = {slug_of(f) for f in whole}
+    whole_slugs = {slug_of(f) for f in whole if _size(f) >= 0.97 * (cards.get(slug_of(f), {}).get("bp") or 1)}
     by_slug: dict[str, list] = {}
     for f in parts:
         c = cards.get(slug_of(f), {})
