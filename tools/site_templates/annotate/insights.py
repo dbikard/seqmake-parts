@@ -332,6 +332,11 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
     f = min(mine, key=lambda f: (f.type != "rep_origin", bounds(f, n)[0]))
     s, e = bounds(f, n)
     label = own_label(f)
+    # only a piece of an origin beside it: the one the file names is the first that works
+    if not any(replicates(g, cards) for g in known):
+        return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 62,
+                 "title": "Your file names a replicon the catalog does not have",
+                 "text": f"{'It marks an origin' if label in ('rep_origin', 'origin', 'ori') else 'It calls it ' + chr(8220) + label + chr(8221)}, at {s:,}\u2013{e:,}. This page cannot say in which hosts it works."}]
     return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": s, "end": e, "score": 62,
              "title": "Your file names a second replicon",
              "text": f"{'It marks an origin' if label in ('rep_origin', 'origin', 'ori') else 'It calls it ' + chr(8220) + label + chr(8221)}, at {s:,}\u2013{e:,}. The catalog has no part for it, so the hosts listed here may be incomplete."}]
@@ -1242,8 +1247,10 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
             ov = _overlap(f, g)
             if f.type == "CDS" and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and f.location.strand != g.location.strand:
                 continue                # a gene read on the other strand is another gene
-            if ov >= 0.5 * _size(f) and ov >= 0.5 * _size(g):
-                s = ov / max(_size(f), _size(g)) + (0.2 if slug_of(g) else 0)
+            # the core of an element under its own name (CEN4, of which our part is longer)
+            core = slug_of(g) and ov == _size(f) >= 0.25 * _size(g) and any(re.search(r"[a-z]\d", w) for w in {*_words(own_label(f))} & {*_words(str(cards.get(slug_of(g), {}).get("name", "")))})
+            if ov >= 0.5 * _size(f) and ov >= 0.5 * _size(g) or core:
+                s = 2 if core else ov / max(_size(f), _size(g)) + (0.2 if slug_of(g) else 0)
                 if s > score:
                     best, score = g, s
         # a promoter of the file is not our gene, whatever it was drawn over
@@ -2688,6 +2695,19 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
         name = _names(c, slug)
         g = SeqFeature(SimpleLocation(lo, hi, _strand_of(rec, lo, hi, rest[at:at + size])), type="misc_feature")
         g.qualifiers = {"label": [f"{c.get('name', slug)} ({a}-{b})"], "db_xref": [PART_IRI + slug], "truncated": ["yes"], "split": ["yes"]}
+        # the two follow each other without a base between them: one piece
+        s, e = bounds(f, n)
+        x, y = ((s, e, *span), (lo + 1, hi, a, b)) if a > span[0] else ((lo + 1, hi, a, b), (s, e, *span))
+        if g.location.strand == st and s <= e and lo + 1 <= hi and y[2] == x[3] + 1 and (y[0] == x[1] + 1 if st == 1 else x[0] == y[1] + 1):
+            old, joined = str(f.qualifiers["label"][0]), f"{c.get('name', slug)} ({x[2]}-{y[3]})"
+            gone = [h for h in parts if h is not f and slug_of(h) == slug and piece_range(_label(h)) and _overlap(g, h) >= 0.5 * _size(h)]
+            rec.features = [h for h in rec.features if not any(h is z for z in gone)]
+            _set_span(f, min(s - 1, lo), max(e, hi), n)
+            for h in rec.features:
+                if old in map(str, h.qualifiers.get("parent", [])):
+                    h.qualifiers["parent"] = [joined]
+            f.qualifiers["label"], f.qualifiers["truncated"] = [joined], ["yes"]
+            continue
         over = [h for h in parts if any(h is x for x in rec.features) and _overlap(g, h) >= 0.5 * _size(g)]
         # a short piece that several relatives share was named for one of them: this protein has it too
         if any(not piece_range(str(h.qualifiers["label"][0])) or cards.get(slug_of(h), {}).get("feature_type") != "CDS"
@@ -3027,6 +3047,10 @@ def tidy(rec, cards: dict) -> None:
     differs only in bases that no gene reads. What differs stays in the feature's note
     and in the findings."""
     n = len(rec.seq)
+    # the right half of Tn5 (IS50R) lacks the one base that makes the neo promoter in the left half
+    for f in [f for f in top_parts(rec) if slug_of(f) == "Pneo" and "t30g" in change_tokens(str(f.qualifiers["label"][0]))[1]]:
+        _free_children(rec, str(f.qualifiers["label"][0]))
+        rec.features = [g for g in rec.features if g is not f]
     parts = top_parts(rec)
     origins = [f for f in parts if f.type == "rep_origin"]
     for f in origins:
