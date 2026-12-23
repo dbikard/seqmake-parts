@@ -102,7 +102,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     lead_with_the_protein(rec, cards)
     guides = D.guides(rec, cards)
     longer_promoter(rec, cards, seqs or {})
-    told_inside(rec, cards)
+    told_inside(rec, cards, seqs or {})
     drop_scraps(rec, cards)
     other_origins(rec, cards)
     one_row_of_uas(rec)

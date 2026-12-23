@@ -2288,3 +2288,15 @@ def test_a_marker_behind_an_frt_site_needs_a_start_codon_even_beside_an_intron(p
     hyg = _coded(_part("HygR"))[3:]
     s = _filler(300, 2631) + _part("SV40_small_t_intron") + _filler(300, 2632) + "TAA" + _part("FRT") + "GGCC" + hyg + _filler(400, 2633)
     assert any("has no start codon here" in f["title"] for f in _annotate(page, s)["insights"]["findings"])
+
+
+@engine
+def test_the_rbs_of_a_t7_vector_is_drawn_without_the_first_bases_of_its_leader(page):
+    s = _filler(400, 2641) + _part("T7_g10_leader_NcoI")[6:] + "ATG" + _coded(_protein(150, 2642)) + _filler(400, 2643)
+    assert any(f["label"].startswith("T7 g10 leader") for f in _annotate(page, s)["molecule"]["features"])
+
+
+@engine
+def test_half_a_lox_site_is_not_named_after_a_mutant_arm(page):
+    s = _filler(400, 2644) + _part("lox66")[9:] + _filler(400, 2645)
+    assert not any("lox66" in f["label"] for f in _annotate(page, s)["molecule"]["features"])
