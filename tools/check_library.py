@@ -101,6 +101,8 @@ ALLOW_SHORT = {
 }
 # Non-coding parts that overlap a coding sequence by nature.
 ALLOW_ORF = {
+    "ie1 promoter (AcMNPV)": "its other strand holds most of the neighbouring viral gene Ac146",
+    "ie1 promoter (AcMNPV, vector form)": "its other strand holds most of the neighbouring viral gene Ac146",
     "amyE front homology arm (Bacillus subtilis)": "homology arm: the start of the amyE gene it recombines with, not expressed",
     "pNG2 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
     "pBL1 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
