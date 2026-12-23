@@ -215,11 +215,11 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                 out.append({**row, "kind": "difference", "tone": "found", "minor": True, "score": 40,
                             "title": f"{'A relative' if like or related else 'Another form'} of {name}",
                             "text": ("It is read in one frame, which goes on behind it. " if goes_on else
-                                     "It is one open reading frame, about as long as the catalog's. " if abs(len(got) - len(prot)) <= 0.03 * len(prot) else
-                                     f"It is one open reading frame of {len(got):,} residues, against {len(prot):,} in the catalog's part. ")
+                                     "It is read in one frame, about as long as the catalog's. " if abs(len(got) - len(prot)) <= 0.03 * len(prot) else
+                                     f"It is read in one frame, {len(got):,} residues against {len(prot):,} in the catalog's part. ")
                                     + ("All but a few of its residues are those of the catalog's." if share > 0.985 else
                                        f"About {_pct(share)} of the protein is the same as the catalog's."
-                                       + (" It may be another gene of the same family." if like else ""))})
+                                       + (" It may be another gene of the same family, or an engineered form." if like else ""))})
         elif y - x >= 3 * len(prot) + 40:
             broken = c.get("marker") and "bacteria" in _cells(c) and not any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec))
             if broken:
@@ -239,7 +239,8 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             label = f"{c.get('name', slug)} [stop codon]"
             out.append({**row, "kind": "broken", "tone": "check" if c.get("marker") else "found", "minor": not c.get("marker"), "score": 96 if c.get("marker") else 45,
                         "title": f"The reading frame of {name} is interrupted",
-                        "text": "A stop codon inside it would cut the protein short."})
+                        "text": f"A stop codon inside it ends the protein after {stop_at} of the catalog's {len(prot)} residues." if (
+                            stop_at := next((read.find("*", max(0, j - r)) - (j - r) for r, j in sorted(reads[single].items()) if "*" in read[max(0, j - r):j]), 0)) else "A stop codon inside it would cut the protein short."})
         else:
             # the relative that all frames together fit best gives the name (superfolder or its monomeric form)
             def fit(o):

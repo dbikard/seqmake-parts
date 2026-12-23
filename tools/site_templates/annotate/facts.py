@@ -98,6 +98,8 @@ def profile(rec, cards: dict) -> dict:
                         re.match("rep|Rep|trfA|RSF1010_Rep|pir", slug_of(g)) and "[" in _label(g) for g in top_parts(rec)):
                     copies = [m for m in copies if m["origin"] != name]
             for h in c.get("hosts", []):
+                if slug == "pSa_ori":
+                    continue            # only with the RepA of a helper plasmid, as ``needs`` tells
                 where = c.get("host_name") if h == "bacteria" and c.get("host_name") else _HOST.get(h)
                 if where and where not in hosts:
                     hosts.append(where)

@@ -150,7 +150,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     if a > 9:
                         continue        # told with the first part
                     x, y = bounds(mate, n)
-                    title = f"A fluorescent protein with an insert: {name}"
+                    title = "A fluorescent protein with an insert" + (f": {name}" if slug_of(mate) == slug and not changed and not _changes_of_piece(
+                        mate, *piece_range(str(mate.qualifiers["label"][0])), seqs.get(slug), rec) else "")
                     text = (f"Its {'last' if a <= 9 else 'first'} part is at {x:,}\u2013{y:,}, in the same reading frame: "
                             "one protein, with other residues put into it.")
                     cite = {}
@@ -347,7 +348,7 @@ def _all_changes(f, rec, part, most: int = 12) -> list[str]:
 
 def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
     """Which ends of a part are not in this copy, eight bases or more, though the rest may have changes."""
-    out = []
+    out, few = [], []
     if len(q) - len(here) < 8 or len(here) < 40:
         return out
     room = min(len(q) - 24, len(q) * 2 // 5)
@@ -355,6 +356,11 @@ def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
         off, at = min((sum(x != y for x, y in zip(a, b[k:k + 24])), k) for k in range(room + 1))
         if off <= 3 and at >= 8:
             out.append((which, at))
+        elif off == 0 and at:
+            few = [(which, at)]
+    # a few bases gone at the other end are told as well, where the numbers add up
+    if len(out) == 1 and few and few[0][0] != out[0][0] and out[0][1] + few[0][1] == len(q) - len(here):
+        out = sorted(out + few)
     return out if sum(k for _, k in out) <= len(q) - len(here) + 40 else []      # what the copy has more of elsewhere
 
 
@@ -529,7 +535,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if known:
             text += " " + " ".join(dict.fromkeys(known))
         elif hit:
-            text += f" {'The change is in' if k == 1 else 'The changes touch'} its {_join([h for h in hit if "crossover" in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
+            text += f" {'The change is in' if k == 1 else 'At least one of them is in'} its {_join([h for h in hit if "crossover" in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
         if slug == "loxP" and any("spacer" in x for x in hit):
             text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
         crossover = slug.startswith("phiC31_att") and any("crossover" in x for x in hit)
@@ -751,7 +757,8 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
                                          and (met % n - first(g)) % n < _size(g) and (met % n - first(g)) % 3 for g in top_parts(rec))
         # or inside a long frame of another reading: that is the gene there
         inside = inside or met is not None and met >= 303 and any(not {ring3[k:k + 3] for k in range(met + d - 300, met + d, 3)} & set(stops) for d in (1, 2))
-        if not near and met is not None and not inside and shut is not None and not introns and not re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I) and not any(
+        # behind a place for an insert, the stop codon is where it belongs
+        if not near and met is not None and at - met <= 60 and not inside and shut is not None and not introns and not re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I) and not any(
                 g is not f and _size(g) >= 90 and g.type not in ("misc_feature",) and (first(g) - shut % n) % n <= 300 and cards.get(slug_of(g), {}).get("feature_type") in ("terminator", "promoter", "rep_origin")
                 for g in top_parts(rec)):
             f.qualifiers["unfused"] = ["yes"]

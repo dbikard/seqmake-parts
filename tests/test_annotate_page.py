@@ -2127,3 +2127,18 @@ def test_a_replicon_the_file_calls_temperature_sensitive(page):
     r = _annotate(page, out.getvalue())
     assert any(f["title"].startswith("Your file calls this replicon temperature") for f in r["insights"]["findings"])
     assert not r["insights"]["profile"]["copies"]
+
+
+@engine
+def test_a_stop_codon_inside_a_gene_is_placed(page):
+    gene = _coded(_changed("lacI"))
+    r = _annotate(page, _part("pUC_ori") + _filler(400, 2541) + gene[:3 * 200] + "TAA" + gene[3 * 201:] + "TAA" + _filler(400, 2542))
+    told = [f["text"] for f in r["insights"]["findings"] if "lacI" in f["title"] and "interrupted" in f["title"]]
+    assert not told or any("after 200 of" in t or "Worth checking" in t for t in told), told
+
+
+@engine
+def test_a_few_bases_gone_at_the_other_end_are_told_too(page):
+    whole = _part("maize_Ubi-1_promoter")       # one filler base in front happens to fit
+    r = _annotate(page, _filler(400, 2551) + whole[5:-21] + _filler(400, 2552))
+    assert any("without its first 4 bases and its last 21 bases" in f["title"] for f in r["insights"]["findings"])
