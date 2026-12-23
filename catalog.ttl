@@ -57532,7 +57532,8 @@ part:PsrpR_claim_dynamic_range a cat:FunctionalClaim ;
     cat:confidence "high" ;
     cat:crossChecked true ;
     cat:foldChange 207.0 ;
-    cat:sourceQuote "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR) with an average induction of 51.3-fold" ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR), with an average of 51.3-fold" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "results" ;
     cat:usefulness "high" .
@@ -65214,13 +65215,36 @@ part:SrpR_claim_dynamic_range a cat:FunctionalClaim ;
     cat:confidence "high" ;
     cat:crossChecked true ;
     cat:foldChange 207.0 ;
-    cat:sourceQuote "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR) with an average induction of 51.3-fold" ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "The dynamic ranges of the gates vary from 207-fold (SrpR) to 5-fold (SmcR and ButR), with an average of 51.3-fold" ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "results" ;
     cat:usefulness "high" .
 
 part:SrpR_claim_dynamic_range_provenance a prov:Activity ;
     cat:agent "add-part" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:SrpR_claim_growth_burden a cat:FunctionalClaim ;
+    rdfs:label "SrpR was not among the repressors that slowed E. coli growth: of 20 tested as NOT gates, six cut growth by more than 25% when strongly expressed." ;
+    dcterms:references pubmed:24316737 ;
+    prov:wasDerivedFrom pubmed:24316737 ;
+    prov:wasGeneratedBy part:SrpR_claim_growth_burden_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"Escherichia coli\", \"toxic_repressors\": [\"TarA\", \"ScbR\", \"ButR\", \"SmcR\", \"Orf2\", \"HapR\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-23"^^xsd:date ;
+    cat:sourceQuote "Six repressors showed toxicity at high input levels: TarA, ScbR, ButR, SmcR, Orf2 and HapR (with toxicity defined as >25% reduction of growth)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "says it can be expressed strongly" .
+
+part:SrpR_claim_growth_burden_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
@@ -94482,7 +94506,8 @@ part:SrpR a sbol:Component ;
     cat:category "cds" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
-    cat:hasFunctionalClaim part:SrpR_claim_dynamic_range ;
+    cat:hasFunctionalClaim part:SrpR_claim_dynamic_range,
+        part:SrpR_claim_growth_burden ;
     cat:host "bacteria",
         "e_coli" ;
     cat:regulates part:PsrpR ;

@@ -1,9 +1,14 @@
 # SeqMake Parts
 
 **What is on your plasmid?** [Paste a sequence](https://dbikard.github.io/seqmake-parts/annotate/)
-and get a map of its known parts, what is unusual about your copy, and where each
-part came from, with the papers. It runs in your browser and the sequence stays on
+and get a map of its known parts, including pieces your file may not name; what they
+do and where they came from, with the papers; and how your copy differs. It runs in your browser and the sequence stays on
 your computer, unless you click a BLAST link, which sends that stretch to NCBI.
+
+Most plasmids carry pieces that nobody in the lab can explain: where they came from,
+or whether they still do anything. This project is meant to help people learn something
+new about their plasmids, and to give AI agents annotations good enough to really help
+with plasmid design.
 
 Behind it is an open knowledge base of standard biological parts, each traced to the
 public record its sequence comes from. Browse it at
@@ -20,10 +25,10 @@ annotated record with Sequence Ontology typing and located sub-features.
   supplement or a patent, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
-- **1413 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 1413 of them with the supporting passage quoted. A second agent
-  re-reads the cited source to cross-check a claim; 1115 have been cross-checked so
-  far (1115 confirmed, 0 flagged).
+- **1414 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 1414 of them with the supporting passage quoted. A second agent
+  re-reads the cited source to cross-check a claim; 1116 have been cross-checked so
+  far (1116 confirmed, 0 flagged).
 - **Parts that were wrong are retired, not deleted**: 31 retired parts keep a page
   at their permanent IRI saying why, and what replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
