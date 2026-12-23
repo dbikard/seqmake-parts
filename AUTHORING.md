@@ -146,10 +146,9 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   BioBrick prefix or suffix) carries `SO:0001954`: the seqmake annotation engine never reads
   such a part across an insertion or deletion, because chance polylinker arrangements
   would otherwise pass for it (`tests/test_restriction_site_parts.py`).
-  Look the term up on EBI OLS and name it in `so_terms.SO_EXPLICIT`. The site and
-  the manifest's `category` group parts by a display category derived from the SO
-  term (`tools/part_categories.py`); a part bringing a new SO term adds it there
-  (`tests/test_part_categories.py` fails until it does).
+  Look the term up on EBI OLS and name it in `so_terms.SO_EXPLICIT`. The part's
+  `part_type` must take the term: a term new to its type is added to that type's `so`
+  list in `schema/part_types.json` (`tools/validate_parts.py` fails until it is).
 - **Start a name with what the part is.** Lists and maps cut long names at the end,
   so the organism goes last, in parentheses, and only where it is needed:
   `tracrRNA (S. pyogenes)`, `beta-globin intron (rabbit)`, not `S. pyogenes
