@@ -1820,3 +1820,15 @@ def test_a_phic31_site_with_other_crossover_bases(page):
     f = next(
         x for x in _annotate(page, _part("pUC_ori") + _filler(300, 1801) + b[:34] + "C" + b[35:] + _filler(300, 1802))["insights"]["findings"] if "phiC31" in x["title"])
     assert "which sites join" in f["text"] and not f["minor"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_fluorescent_protein_with_tags_inside_is_not_split(page, flip):
+    g = _coded(_part("EGFP"))
+    s = _part("pUC_ori") + _filler(300, 1901) + g[:516] + "GGTAGCTACCCATACGATGTTCCAGATTACGCTGGTAGC" * 3 + g[519:] + _filler(300, 1902)
+    if flip:
+        from Bio.Seq import Seq
+        s = str(Seq(s).reverse_complement())
+    f = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece"]
+    assert not any("BiFC" in x["text"] for x in f) and sum("same reading frame" in x["text"] for x in f) <= 1, f

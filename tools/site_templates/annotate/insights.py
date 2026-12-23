@@ -234,6 +234,16 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text = ("Fluorescent proteins are split near here for complementation assays (BiFC): the two halves light up "
                         "when the proteins they are fused to meet.")
                 cite = {"source": "PMID 11983170", "url": "https://pubmed.ncbi.nlm.nih.gov/11983170/"}
+                if mate := _other_half(f, a <= 9, parts, cards, rec):
+                    if a > 9:
+                        continue        # told with the first part
+                    x, y = bounds(mate, n)
+                    title = f"A fluorescent protein with an insert: {name}"
+                    text = (f"Its {'last' if a <= 9 else 'first'} part is at {x:,}\u2013{y:,}, in the same reading frame: "
+                            "one protein, with other residues put into it.")
+                    cite = {}
+                if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
+                    text += f" This part carries {changed}."
             ring = str(rec.seq + rec.seq).upper()
             behind = ring[e - 6:e + 40] if f.location.strand != -1 else str((rec.seq + rec.seq)[(s - 41) % n:(s - 41) % n + 46].reverse_complement()).upper()
             intron = c.get("coding") and b < c["bp"] - 30 and re.search("GTAAGTTTAAA|GTAAGTTTGAT", behind)
@@ -395,6 +405,30 @@ def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
         if off <= 3 and at >= 8:
             out.append((which, at))
     return out if sum(k for _, k in out) <= len(q) - len(here) + 40 else []      # what the copy has more of elsewhere
+
+
+def _other_half(f, first: bool, parts: list, cards: dict, rec):
+    """The other end of a fluorescent protein, further on in the same open frame."""
+    n, st = len(rec.seq), f.location.strand
+    s, e = bounds(f, n)
+    for g in parts:
+        c, span = cards.get(slug_of(g), {}), piece_range(str(g.qualifiers["label"][0]))
+        if g is f or not span or g.location.strand != st or not any("fpbase" in r[2] for r in c.get("relatives", [])):
+            continue
+        if not (span[1] >= c["bp"] - 12 and span[0] >= 380 if first else span[0] <= 9 and span[1] <= 560):
+            continue
+        x, y = bounds(g, n)
+        lo, hi = (e, x - 1) if first == (st == 1) else (y, s - 1)       # what lies between, 0-based
+        gap = (hi - lo) % n
+        if gap > 900:
+            continue
+        mid = (rec.seq + rec.seq)[lo % n:lo % n + gap]
+        mid = mid if st == 1 else mid.reverse_complement()
+        lead = (-(piece_range(str((f if first else g).qualifiers["label"][0]))[1])) % 3      # bases that finish the last codon
+        if (gap - lead) % 3 == (1 - (span[0] if first else piece_range(str(f.qualifiers["label"][0]))[0])) % 3 \
+                and "*" not in str(mid[lead:lead + (gap - lead) // 3 * 3].translate()):
+            return g
+    return None
 
 
 def _same_end(f, rec, prot: str) -> bool:
@@ -1137,6 +1171,10 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                 s = ov / max(_size(f), _size(g)) + (0.2 if slug_of(g) else 0)
                 if s > score:
                     best, score = g, s
+        # a promoter of the file is not our gene, whatever it was drawn over
+        if best is not None and cards.get(slug_of(best), {}).get("coding") and (
+                f.type in ("promoter", "terminator", "polyA_signal", "enhancer") or re.search(r"promoter|terminator", own_label(f), re.I) and f.type not in ("CDS", "gene")):
+            best = None
         # the file's gene is a third longer than ours: a fusion, which the page does not know better
         if best is not None and not cards.get(slug_of(best), {}).get("coding") and slug_of(best):
             alike = any(x[:3] == y[:3] for x in _words(own_label(f)) if x not in ("the", "promoter", "terminator") for y in _words(
@@ -3200,6 +3238,13 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     drop_scraps(rec, cards)
     other_origins(rec, cards)
     one_row_of_uas(rec)
+    for f in top_parts(rec):            # the file's gene starts further up, in the same frame: ours is not its beginning
+        s, e = bounds(f, len(rec.seq))
+        key = (slug_of(f), e if f.location.strand == 1 else s)
+        if key in rec.annotations.get("starts", {}) and any(
+                g.type == "CDS" and g.location is not None and g.location.strand == f.location.strand and _size(g) > _size(f) + 8 and _overlap(f, g) >= 0.95 * _size(f)
+                and ((s - bounds(g, len(rec.seq))[0]) if f.location.strand == 1 else (bounds(g, len(rec.seq))[1] - e)) % 3 == 0 for g in own):
+            del rec.annotations["starts"][key]
     left = unexplained(rec, own, cards, guides)
     broken = broken_markers(rec, cards)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
