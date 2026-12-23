@@ -436,11 +436,14 @@ def full_names(rec, cards: dict) -> None:
     """The name of a fusion leaves out what stands in brackets right behind a part's name:
     ChR2(H134R) fused to YFP is not ChR2-YFP."""
     names = [(slug_of(g), g) for g in rec.features if slug_of(g)]
+    spaces = sorted({c["name"] for c in cards.values() if " " in (c.get("name") or "")}, key=len, reverse=True)
     for f in rec.features:
         raw = str((f.qualifiers.get("label") or [""])[0])
         if f.type != "CDS" or slug_of(f) or "-" not in raw:
             continue
-        new = raw
+        new = raw                       # the engine writes the spaces of a name as underscores
+        for spaced in spaces if "_" in raw else ():
+            new = re.sub(rf"(?<![^-]){re.escape(spaced.replace(' ', '_'))}(?![^-_])", lambda m: spaced, new)
         for s, g in names:
             m = re.fullmatch(r"([^\s()]+)(\([^\s()]+\))", cards.get(s, {}).get("name", ""))
             if m and _overlap(f, g) >= 0.9 * _size(g):
