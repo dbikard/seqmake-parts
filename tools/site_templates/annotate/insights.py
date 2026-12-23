@@ -23,7 +23,7 @@ from naming import (
     full_names, halves_of_b0015, lead_with_the_protein, most_alike, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
-    complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, spliced_genes, trim_pieces, true_starts,
+    complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, shortened_genes, spliced_genes, trim_pieces, true_starts,
     whole_genes, without_introns)
 from stretches import coat_hairpins, rows_of_sites, short_gaps, unexplained
 from findings import (
@@ -111,6 +111,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     whole = whole_genes(rec, cards, seqs or {})
     split += spliced_genes(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
+    whole += shortened_genes(rec, cards, seqs or {})
     without_its_introns(rec, cards, seqs or {})
     permuted_core(rec, cards, core)
     turned = permuted(rec, cards, seqs or {})

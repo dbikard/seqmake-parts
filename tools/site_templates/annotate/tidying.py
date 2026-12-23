@@ -600,16 +600,20 @@ def read_pieces(rec, cards: dict, seqs: dict) -> None:
             continue
         end = mask.find(1, at)
         end = n if end < 0 else end
-        if end - at >= 3 * MIN_READ_PIECE:
-            free.append((at, end))
+        free.append((at, end))
         at = end
+    ring = rec.seq
+    # the numbering of a circle starts somewhere, and a gene that lies there goes on past the end
+    if rec.annotations.get("topology") == "circular" and len(free) > 1 and free[0][0] == 0 and free[-1][1] == n:
+        ring, free = rec.seq + rec.seq, [*free[1:-1], (free[-1][0], n + free[0][1])]
+    free = [(a, b) for a, b in free if b - a >= 3 * MIN_READ_PIECE]
     if not free:
         return
     words: dict[str, list] = {}
     reads = []
     for a, b in free:
         for st in (1, -1):
-            text = rec.seq[a:b] if st == 1 else rec.seq[a:b].reverse_complement()
+            text = ring[a:b] if st == 1 else ring[a:b].reverse_complement()
             for fr in range(3):
                 read = str(Seq(str(text[fr:len(text) - (len(text) - fr) % 3])).translate())
                 reads.append((a, b, st, fr, read))
@@ -633,7 +637,7 @@ def read_pieces(rec, cards: dict, seqs: dict) -> None:
                     u, v = u + 1, v + 1
                 if u - x >= MIN_READ_PIECE and (u - x, -len(q)) > best.get((r, x), (0, 0))[:2]:
                     best[(r, x)] = (u - x, -len(q), slug, y)
-    taken = bytearray(n)
+    taken = bytearray(len(ring))
     for (r, x), (size, _, slug, y) in sorted(best.items(), key=lambda z: (-z[1][0], z[0])):
         a, b, st, fr, _read = reads[r]
         lo, hi = (a + fr + 3 * x, a + fr + 3 * (x + size)) if st == 1 else (b - fr - 3 * (x + size), b - fr - 3 * x)
@@ -651,11 +655,12 @@ def read_pieces(rec, cards: dict, seqs: dict) -> None:
             if u > v or (3 * (y + size) > r[0] + 30 if ahead else 3 * y + 1 < r[1] - 30):
                 return False
             first, last = min(lo, u - 1), max(hi, v)
-            text = rec.seq[first:last] if st == 1 else rec.seq[first:last].reverse_complement()
+            text = ring[first:last] if st == 1 else ring[first:last].reverse_complement()
             return "*" not in _translate(rec, str(text)[0 if ahead else (1 - r[0]) % 3:])
         if any(alike((seqs.get(slug_of(g)) or ("", ""))[1]) and one_protein(g) for g in near):
             continue
-        f = SeqFeature(SimpleLocation(lo, hi, st), type="misc_feature")
+        f = SeqFeature(SimpleLocation(0, 1, st), type="misc_feature")
+        _set_span(f, lo, hi, n)
         f.qualifiers = {"label": [f"{cards[slug].get('name', slug)} ({3 * y + 1}-{3 * (y + size)})"], "db_xref": [PART_IRI + slug], "truncated": ["yes"], "recoded": [f"{y + 1}-{y + size}"]}
         rec.features.append(f)
 
@@ -663,17 +668,22 @@ def read_pieces(rec, cards: dict, seqs: dict) -> None:
 def grow_pieces(rec, cards: dict, seqs: dict) -> None:
     """A piece of a protein reaches as far as its residues go on matching, whatever their codons."""
     n = len(rec.seq)
+    circular = rec.annotations.get("topology") == "circular"
     for f in top_parts(rec):
         slug, raw = slug_of(f), str(f.qualifiers["label"][0])
         c, span, (s, e) = cards.get(slug, {}), piece_range(raw), bounds(f, n)
         q = (seqs.get(slug) or ("", ""))[1].rstrip("*")
-        if not span or not c.get("coding") or len(q) < 40 or f.location.strand not in (1, -1) or s > e or len(f.location.parts) > 1 or _size(f) != span[1] - span[0] + 1 or _size(f) < 30:
+        if not span or not c.get("coding") or len(q) < 40 or f.location.strand not in (1, -1) or len(f.location.parts) > 1 and s <= e or _size(f) != span[1] - span[0] + 1 or _size(f) < 30:
             continue
         a, b = span
         k = -(a - 1) % 3
         p, r = (a - 1 + k) // 3, b // 3         # the whole residues of the piece
         plus, far = f.location.strand == 1, 3 * len(q)
-        left, right = (rec.seq[max(0, s - 1 - far):s - 1], rec.seq[e:e + far]) if plus else (rec.seq[e:e + far].reverse_complement(), rec.seq[max(0, s - 1 - far):s - 1].reverse_complement())
+        ring, x = (rec.seq + rec.seq + rec.seq, n + s - 1) if circular else (rec.seq, s - 1)
+        far = min(far, n - _size(f))
+        left, right = ring[max(0, x - far):x], ring[x + _size(f):x + _size(f) + far]
+        if not plus:
+            left, right = right.reverse_complement(), left.reverse_complement()
         here = f.extract(rec.seq)
         up = str((left + here[:k])[(len(left) + k) % 3:].translate())
         cut = b - 3 * r
@@ -688,7 +698,9 @@ def grow_pieces(rec, cards: dict, seqs: dict) -> None:
         if y + 5 <= min(len(q) - r, len(down)) and all(down[i] == q[r + i] for i in range(y + 1, y + 5)):
             y2 = next((i for i in range(y + 1, min(len(q) - r, len(down))) if down[i] != q[r + i]), min(len(q) - r, len(down)))
         others = [bounds(g, n) for g in top_parts(rec) if g is not f and cards.get(slug_of(g), {}).get("coding")]
-        free = lambda lo, hi: not any(u <= hi and lo <= v for u, v in others)
+        others = [(u, v if v >= u else v + n) for u, v in others]
+        free = lambda lo, hi: not any(u + d <= hi and lo <= v + d for u, v in others for d in ((-n, 0, n) if circular else (0,)))
+        e = s - 1 + _size(f)            # past the end of the circle when the piece lies over it
         ahead, behind = (s - 3 * x2 - 3, s - 1) if plus else (e + 1, e + 3 * x2 + 3), (e + 1, e + 3 * y2 + 3) if plus else (s - 3 * y2 - 3, s - 1)
         # and only where it brings the piece close to the end of its protein: that end is then not gone
         if not f.qualifiers.get("recoded"):

@@ -466,8 +466,8 @@ def propose(slug: str, r: dict) -> None:
         span = cb[1:] if cb else (None, None)
     meta = record_meta(best["nuc"], *span)
     ref = meta["references"][0] if meta["references"] else None
-    extra = (f" UniProt:{best['uniprot']} (canonical sequence; match); the oldest "
-             "deposit behind the exact UniProt entry.")
+    extra = (f" UniProt:{best['uniprot']} has the same sequence; {best['nuc']} is the oldest "
+             "deposit behind that entry.")
     r["proposal"] = {
         "sequence_source": source_string(best["nuc"], meta["definition"],
                                          f"protein {best['protein_id']}", r["length"], "aa",

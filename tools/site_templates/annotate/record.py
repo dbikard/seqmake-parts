@@ -244,7 +244,7 @@ def _is_whole(f) -> None:
 
 def _called(f, cards: dict) -> str:
     """What a sentence calls a drawn part: a protein that turned out to be a named relative goes by that name."""
-    c, plain = cards.get(slug_of(f), {}), re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]))
+    c, plain = cards.get(slug_of(f), {}), re.sub(r"( \(with introns\))?(_\d+)?$", "", str(f.qualifiers["label"][0]))
     return next((r[0] for r in c.get("relatives") or [] if plain == r[0]), None) or _names(c, slug_of(f))
 
 

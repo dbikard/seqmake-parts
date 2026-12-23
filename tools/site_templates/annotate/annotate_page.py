@@ -302,7 +302,7 @@ def unlike(f, rec, dna: str) -> str:
     if (at := dna.find(here)) >= 0:
         return f"its bases {at + 1:,}\u2013{at + k:,} of {n:,}"
     off = [f"{a.lower()}{i}{b.lower()}" for i, (a, b) in enumerate(zip(dna, here), 1) if a != b] if k == n else []
-    if 0 < len(off) <= 3:
+    if 0 < len(off) <= 3 and edits(here, dna) == len(off):      # one base put in moves those behind it
         return ", ".join(off)
     size = "" if k == n else f"{k:,} bases, {n:,} in the catalog"
     if n > 3000 or abs(n - k) > 0.05 * n or (apart := edits(here, dna)) > 0.15 * n:

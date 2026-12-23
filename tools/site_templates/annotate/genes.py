@@ -375,6 +375,53 @@ def split_gene(f, prot: str, rec) -> tuple[int, int] | None:
     return None
 
 
+def first_exon(f, prot: str, rec) -> tuple[int, int, int, int, int] | None:
+    """Both exons of a gene whose second one is the piece ``f``: (start and end of the first, start and end
+    of the second, residues that are those of ``prot``), 1-based. The first is read upstream on the same strand from
+    its start codon, the intron runs GT...AG, and the two joined are one frame as long as the protein's."""
+    span, n, st = piece_range(str(f.qualifiers["label"][0])), len(rec.seq), f.location.strand
+    q = (prot or "").rstrip("*")
+    if not span or len(q) < 60 or not 36 < span[0] < 3 * len(q) * 0.7 or 3 * len(q) - span[1] > 45 or st not in (1, -1) or _size(f) != span[1] - span[0] + 1:
+        return None
+    s, e = bounds(f, n)
+    if s > e:
+        return None
+    # the strand it is read on, cut so that the piece starts at ``at``
+    circular = rec.annotations.get("topology") == "circular"
+    ring = rec.seq if st == 1 else rec.seq.reverse_complement()
+    at = s - 1 if st == 1 else n - e
+    ring, at = (ring + ring, at + n) if circular else (ring, at)
+    from_ = max(0, at - MAX_INTRON_BP)
+    ring = str(ring[from_:at + 3 * len(q)]).upper()
+    at = at - from_ + -(span[0] - 1) % 3
+    r = (span[0] + 1) // 3              # residues before the first whole one of the piece
+    read = lambda a, b: _translate(rec, ring[a:b])
+    while r > 0 and at >= 3:            # the exon goes on before the piece, with a residue changed here and there
+        five = read(max(at - 15, at % 3), at)
+        if five[-1] != q[r - 1] and sum(x == y for x, y in zip(five[::-1], q[:r][::-1])) < 4 or five[-1] == "*":
+            break
+        at, r = at - 3, r - 1
+    end = at + 3 * (len(q) - r)
+    if r < 12 or "*" in read(at, end) or ring[end:end + 3] not in ("TAA", "TAG", "TGA"):
+        return None
+    for back in range(-6, 10):          # where the second exon starts: right behind an AG
+        x = at - back
+        if x < 60 or ring[x - 2:x] != "AG":
+            continue
+        head = 3 * r - back             # bases of the protein in the first exon
+        for i in range(max(0, x - MAX_INTRON_BP), x - head - 40):
+            if ring[i:i + 3] != "ATG" or ring[i + head:i + head + 2] != "GT":
+                continue
+            whole = _translate(rec, ring[i:i + head] + ring[x:end])
+            one = sum(u == v for u, v in zip(whole[:head // 3], q))
+            if "*" in whole or len(whole) != len(q) or one < 0.75 * (head // 3) or whole[1:6] != q[1:6]:
+                continue
+            shift = from_ - (n if circular else 0)
+            place = lambda a, b: ((a + shift) % n + 1, (b + shift - 1) % n + 1) if st == 1 else (n - (b + shift - 1) % n, n - (a + shift) % n)
+            return (*place(i, i + head), *place(x, end), sum(u == v for u, v in zip(whole, q)))
+    return None
+
+
 def permuted_core(rec, cards: dict, q: str) -> None:
     """cpEGFP, the fluorescent core of many sensors: drawn where the end of EGFP runs through the linker into its
     start, in place of the pieces of other GFPs there. A GCaMP names itself."""
@@ -711,14 +758,18 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
         f.qualifiers = {"label": [f"{card.get('name', name)} (with introns)"], "db_xref": [PART_IRI + name]}
         f.type = "gene"
         _set_span(f, lo, hi, n)
+        # a published relative of the part, to the residue, goes by its own name
+        kin = next(((r[0], r[2], " ".join(r[3:])) for r in card.get("relatives") or [] if changed and sorted(r[1].split()) == sorted(changed)), None)
+        if kin:
+            f.qualifiers["label"] = [f"{kin[0]} (with introns)"]
         gone = [g for g in others if _overlap(f, g) >= 0.9 * _size(g)]
         names = {str(g.qualifiers["label"][0]) for g in gone}
         rec.features = [g for g in rec.features if not any(g is x for x in gone) and not names & set(map(str, g.qualifiers.get("parent", [])))]
         a, b = bounds(f, n)
         out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": name, "start": a, "end": b, "score": 50,
-                    "title": f"{_names(card, name)} with {len(exons) - 1} intron{'s' if len(exons) > 2 else ''}",
+                    "title": f"{kin[0] if kin else _names(card, name)} with {len(exons) - 1} intron{'s' if len(exons) > 2 else ''}",
                     "text": f"Its {len(exons)} exons, joined, encode the whole protein" + (
-                        "." if not changed else f", with {_join(paper_numbers(changed, card) or changed)}." if len(changed) <= 8 else f", with {len(changed)} changed residues.")})
+                        f". {kin[2]}".rstrip() if kin else "." if not changed else f", with {_join(paper_numbers(changed, card) or changed)}." if len(changed) <= 8 else f", with {len(changed)} changed residues.")})
     return out
 
 
@@ -892,6 +943,85 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
                     "text": f"Its residues {x[2] // 3 + 1}\u2013{x[3] // 3} are at {x[0]:,}\u2013{x[1]:,}, its residues "
                             f"{y[2] // 3 + 1}\u2013{y[3] // 3} at {y[0]:,}\u2013{y[1]:,}."
                             + (" What lies between them is read in the same protein, and the catalog's part does not have it." if near and not other and _open_between(rec, f, g) else f" As many residues stand between them as in the catalog's part, but they are not the same." if other else "") + told})
+    return out
+
+
+def _left_out(q: str, read: str):
+    """The long stretches of protein ``q`` that ``read`` lacks, and the residues of ``q`` where the two differ
+    besides, both from 1; None when ``read`` is not ``q`` from its first to its last residue."""
+    from Bio.Align import PairwiseAligner, substitution_matrices
+    if read[:1] != "M" or not 0.3 * len(q) <= len(read) <= len(q) - 10 or set(read + q) - set("ACDEFGHIKLMNPQRSTVWY") \
+            or sum(x == y for x, y in zip(read[:9], q)) < 7 or read[-9:] != q[-9:]:
+        return None
+    al = PairwiseAligner(mode="global", open_gap_score=-11, extend_gap_score=-1)
+    al.substitution_matrix = substitution_matrices.load("BLOSUM62")
+    blocks = list(zip(*al.align(q, read)[0].aligned))
+    gone, other = [], set()
+    for (a, b), (x, _) in blocks:
+        other |= {a + i + 1 for i in range(b - a) if q[a + i] != read[x + i]}
+    for ((_, a), (_, x)), ((b, _), (y, _)) in zip(blocks, blocks[1:]):
+        if b - a >= 10 and x == y:
+            gone.append((int(a) + 1, int(b)))
+        elif b - a >= 10 or y - x >= 10:
+            return None
+        else:
+            other |= set(range(a + 1, max(a + 1, b) + 1))
+    return (gone, sorted(map(int, other))) if 1 <= len(gone) <= 2 and len(other) <= 0.05 * len(read) else None
+
+
+def shortened_genes(rec, cards: dict, seqs: dict) -> list[dict]:
+    """A gene from its start codon to its stop, with a stretch of it left out and the reading frame kept: the
+    piece behind the gap is drawn by the engine, and what stands before it is the same protein."""
+    n, out = len(rec.seq), []
+    for f in top_parts(rec):
+        slug, raw, st = slug_of(f), str(f.qualifiers["label"][0]), f.location.strand
+        c, q, span = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*"), piece_range(raw)
+        if not span or c.get("feature_type") != "CDS" or len(q) < 100 or span[0] <= 60 or span[0] % 3 != 1 or st not in (1, -1) \
+                or slug.startswith("lacZ") or len(f.location.parts) > 1 or f not in rec.features:
+            continue
+        ahead, (s, e) = 3 * _frame_before(f, rec), bounds(f, n)
+        lo, hi = (s - 1 - ahead, e) if st == 1 else (s - 1, e + ahead)
+        if not ahead or lo < 0 or hi > n:
+            continue
+        # from the start codon to the stop, which may stand right behind the piece
+        a, b = (lo, min(n, hi + 45)) if st == 1 else (max(0, lo - 45), hi)
+        text = rec.seq[a:b] if st == 1 else rec.seq[a:b].reverse_complement()
+        read, stop, _ = str(text[:len(text) // 3 * 3].translate()).partition("*")
+        twins = [q, *((seqs.get(slug_of(g)) or ("", ""))[1] for g in top_parts(rec) if g is not f and g.location.strand == st)]
+        # the gene's own start codon, which need not be the first ATG of the frame
+        head = next((i for i, x in enumerate(read) if x == "M" and any(p and sum(u == v for u, v in zip(read[i:i + 9], p)) >= 7 for p in twins)), 0)
+        read = read[head:]
+        lo, hi = (lo + 3 * head, lo + 3 * (head + len(read))) if st == 1 else (hi - 3 * (head + len(read)), hi - 3 * head)
+        # what stands before the gap may be drawn as a piece too, of this part or of its twin
+        others = [g for g in top_parts(rec) if g is not f and piece_range(str(g.qualifiers["label"][0])) and g.location.strand == st
+                  and cards.get(slug_of(g), {}).get("feature_type") == "CDS" and lo <= bounds(g, n)[0] - 1 < bounds(g, n)[1] <= hi + 3]
+        if any(g is not f and g not in others and slug_of(g) == slug for g in top_parts(rec)):
+            continue
+        fits = []
+        for one in dict.fromkeys([slug, *map(slug_of, others)]) if stop else ():
+            p = (seqs.get(one) or ("", ""))[1].rstrip("*")
+            if len(p) >= 100 and (found := _left_out(p, read)):
+                fits.append((len(found[1]), one, found))
+        if not fits:
+            continue
+        _, one, found = min(fits, key=lambda x: x[0])
+        if one != slug:                     # the twin is the closer of the two
+            f.qualifiers["db_xref"] = next(g for g in others if slug_of(g) == one).qualifiers["db_xref"]
+            slug, c = one, cards.get(one, {})
+        gone, other = found
+        dropped = {raw, *(str(g.qualifiers["label"][0]) for g in others)}
+        rec.features = [g for g in rec.features if g not in others and not dropped & set(map(str, g.qualifiers.get("parent", [])))]
+        _set_span(f, lo, hi, n)
+        f.type = "CDS"
+        for key in ("truncated", "partial_match", "truncated_original_type", "tier"):
+            f.qualifiers.pop(key, None)
+        rename(rec, f, f"{c.get('name', slug)} [without {', '.join(f'{x}-{y}' for x, y in gone)}]")
+        stretch = _join([f"{x}\u2013{y}" for x, y in gone])
+        near = "" if not other else f" Residue {other[0]} differs as well." if len(other) == 1 else \
+            f" Residues {other[0]}\u2013{other[-1]} differ as well." if other[-1] - other[0] < 10 else f" {len(other)} other residues differ as well."
+        out.append({"kind": "broken", "tone": "check", "minor": False, "slug": slug, "start": lo + 1, "end": hi, "score": 88,
+                    "title": f"{_names(c, slug)} without residues {stretch}",
+                    "text": f"The reading frame is open from its start codon to its stop codon, but residues {stretch} of the catalog's part are not here.{near}"})
     return out
 
 

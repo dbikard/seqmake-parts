@@ -230,7 +230,7 @@ def closest_form(rec, cards: dict, seqs: dict) -> None:
             continue
         here = str(f.extract(rec.seq)).upper()
         off = lambda p: sum(x != y for x, y in zip(here, p))
-        mine = off(q)
+        mine = min(off(q), edits(here, q))      # one base put in moves all the others, and is one change
         # a shorter relative that is here to the letter, over two or more of the changes
         core = next((o for o in seqs if o != slug and cards.get(o, {}).get("feature_type") == "promoter" and 25 <= len(p := _dna(seqs, o)) < len(q)
                      and (at := here.find(p)) >= 0 and sum(x != y for x, y in zip(p, q[at:at + len(p)])) >= 2), "")
