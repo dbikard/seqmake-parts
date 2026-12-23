@@ -124,6 +124,9 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                 out.append(fr.feature(lo, hi, g.location.strand, "misc_feature", f"guide cloning site ({_join(cut[:2])})",
                                       f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."
                                       + (f" {cut[0]} leaves the sticky ends {sticky[0]} in front of the guide and {sticky[1]} behind it." if sticky else "")))
+            elif size > 300 and any(cards.get(slug_of(h), {}).get("coding") and _size(h) >= 200 and lo <= x[0] - 1 and x[1] <= hi for h in top_parts(rec)
+                                    for x in [bounds(h, fr.n)]):
+                continue                # a cassette (ccdB, a marker) stands where the guide will go
             elif 24 < size and not _has_site(s[-60:]) and not any(
                     fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
                     for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]

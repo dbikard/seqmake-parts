@@ -288,6 +288,8 @@ def recount(rec, cards: dict, seqs: dict) -> None:
             # without a start codon, and unlike the part from the second residue on: the beginning is not here
             lead = next((i for i in range(1, len(q)) if q[i] == got[i]), len(q))
             if lead >= 4 and len(q) >= 40 and q[0] == "M" and str(f.extract(rec.seq)[:3]).upper() != "ATG" and not span:
+                # one chance match in a foreign stretch is not the beginning
+                lead = next((i for i in range(lead, min(len(q) - 8, lead + 40)) if q[i] == got[i] and sum(x == y for x, y in zip(q[i:i + 8], got[i:i + 8])) >= 7), lead)
                 _drop_changes(rec, raw)
                 minus, (s, e) = f.location.strand == -1, bounds(f, n)
                 if s <= e:

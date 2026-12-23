@@ -1845,3 +1845,29 @@ def test_an_operator_with_another_promoter_is_not_a_changed_core(page):
     c = _part("Pxyl_tet_core")
     r = _annotate(page, _part("pUC_ori") + _filler(200, 2011) + c[:4] + ("A" if c[4] != "A" else "T") + c[5:] + _filler(300, 2012))
     assert not any("core" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_a_cassette_before_the_scaffold_is_no_guide(page):
+    r = _annotate(page, _part("pUC_ori") + _part("AtU6-26_promoter") + _filler(60, 2101) + _coded(_part("ccdB")) + _filler(60, 2102) + _part("sgRNA_scaffold") + _filler(200, 2103))
+    assert not any(f["label"].startswith("guide:") for f in r["parts"]) and "guide: " not in json.dumps(r["molecule"]["features"])
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_piece_of_a_gene_goes_as_far_as_its_match(page, flip):
+    q = _part("TurboID")
+    s = _part("pUC_ori") + _filler(300, 2111) + "ATG" + _coded(q[:140]) + "TGA" + _filler(300, 2112)
+    if flip:
+        from Bio.Seq import Seq
+        s = str(Seq(s).reverse_complement())
+    f = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece" and "Turbo" in f["title"]]
+    assert f and "These 420 bp match positions 1\u2013420" in f[0]["text"], f
+
+
+@engine
+def test_a_gene_of_the_same_family_is_a_relative(page):
+    q = _part("IgG1_heavy_constant_region_human")
+    s = _part("pUC_ori") + _filler(300, 2121) + "ATG" + _coded(q[:110] + "ELKTPLGDTTHTCPRCPEPKSCDTPPPCPRCPEPKSCDTPPPCPRCP" + q[110:]) + "TGA" + _filler(300, 2122)
+    f = [f for f in _annotate(page, s)["insights"]["findings"] if "IgG1" in f["title"]]
+    assert not any(f_["title"].startswith("Another form") for f_ in f), f
