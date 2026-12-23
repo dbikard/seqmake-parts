@@ -2274,3 +2274,10 @@ def test_a_named_change_is_marked_only_where_the_copy_has_it(page):
     labels = lambda p: [f["label"] for f in _annotate(page, _filler(400, 2615) + _coded(p) + _filler(400, 2616))["molecule"]["features"]]
     assert "H148D" in labels(prot)
     assert "H148D" not in labels(prot[:k] + "G" + prot[k + 1:])
+
+
+@engine
+def test_the_beginning_of_another_copy_is_not_the_lost_one(page):
+    dna = _coded(_part("mScarlet-I"))
+    s = _filler(400, 2621) + "ATG" + dna + _filler(500, 2622) + dna[24:] + _filler(400, 2623)
+    assert not any("is interrupted" in f["title"] for f in _annotate(page, s)["insights"]["findings"])

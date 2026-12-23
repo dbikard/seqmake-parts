@@ -98,8 +98,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     if (at := max(frames)) >= 0:
                         gap = far - at - (a - 1)
                         x = (s - 1 - far + at) % n + 1 if st != -1 else (e + far - at - (a - 1)) % n + 1
-                        out[-1] |= {"title": f"{name} is interrupted", "minor": out[-1]["minor"] or slug.startswith("lacZalpha"),
-                                    "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
+                        # the beginning of another copy is not the lost one
+                        if not any(g is not f and slug_of(g) == slug and bounds(g, n)[0] <= x + 3 and x + a - 5 <= bounds(g, n)[1] and _size(g) > 1.5 * (a - 1) for g in parts):
+                            out[-1] |= {"title": f"{name} is interrupted", "minor": out[-1]["minor"] or slug.startswith("lacZalpha"),
+                                        "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
                     out[-1]["text"] += f" It carries {changed}."
                 # a cloning site between the start codon and the rest: the gene is read all the same
