@@ -102,8 +102,8 @@ self-contained, iframe-isolated widget at
 [`docs/assets/seqmake-part-view.js`](docs/assets/seqmake-part-view.js) — a
 **vendored build** of the upstream viewer widget, not hand-edited. `build_site.py`
 inlines each part's `MoleculeInfo` (sequence + features) into the page as a
-`<script type="application/json">` child of a `<div data-part-view>`, which the
-widget hydrates on load. The bundle is **auto-copied** from the viewer's source
+`<script type="application/json">` in `#viewer`, which `part.js` hands to the widget
+(a map, when the part is long enough to need one, over the sequence). The bundle is **auto-copied** from the viewer's source
 repo on each new version; the copy step must also update the provenance sidecar
 [`seqmake-part-view.version.json`](docs/assets/seqmake-part-view.version.json)
 (source / version / commit / built / **sha256**). The bundle is minified and not
@@ -111,6 +111,13 @@ hand-reviewed, so the sidecar is how each update stays auditable, and
 `tests/test_widget_bundle.py` fails in CI if the committed bundle doesn't match
 the recorded `sha256` (a partial copy, or a forgotten sidecar update). (When the
 viewer ships as an npm package this becomes a CDN/package reference instead.)
+
+## Website
+
+`tools/build_site.py` writes every page; the scripts, the style and the home page's text are in
+[`tools/site_templates/`](tools/site_templates/). The site's name is written once, as `NAME` in
+`build_site.py`. A part type's color and sign are in `type_signs.json`
+([SBOL Visual](https://sbolstandard.org/visual-about/) glyphs where there is one).
 
 ## Annotation page
 

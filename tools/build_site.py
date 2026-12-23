@@ -138,7 +138,7 @@ def _src_link(s: dict) -> str:
     url = (f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/" if s.get("pmid")
            else f"https://doi.org/{s['doi']}" if s.get("doi") else s.get("url", ""))
     lab = (f"PMID {s['pmid']}" if s.get("pmid")
-           else f"doi:{s['doi']}" if s.get("doi") else "source")
+           else f"doi:{s['doi']}" if s.get("doi") else _record_name(url) if url else "Source")
     loc = ", ".join(x for x in (s.get("figure"), s.get("table"), s.get("page")) if x)
     a = f'<a href="{E(url)}" target="_blank" rel="noopener">{E(lab)}</a>' if url else E(lab)
     return a + (f", {E(loc)}" if loc else "")
@@ -399,7 +399,7 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
     file = f"parts/{part.get('status')}/{slug}.json"
     marker = f' <small title="The resistance it gives">({E(part["marker"])})</small>' if part.get("marker") else ""
     desc, common, hosts = lede(part), common_name(part), load_hosts()
-    also = [x for x in [common, *(part.get("synonyms") or [])] if x and x.lower() != name.lower() and x != part.get("marker")]
+    also = [x for x in [common, *(part.get("synonyms") or [])] if x and x.replace("_", " ").lower() != name.replace("_", " ").lower() and x != part.get("marker")]
 
     def linked(key):
         out = []
@@ -477,7 +477,7 @@ def home_page(manifest: dict) -> str:
     claims = [c for p in parts for c in current_claims(p)]
     body = (TEMPLATES / "index.html").read_text(encoding="utf-8")
     for k, v in {"N_PARTS": f"{len(parts):,}", "DNA_TYPES": wall("dna"), "PROTEIN_TYPES": wall("protein"), "N_CLAIMS": str(len(claims)),
-                 "N_CONFIRMED": str(sum(map(is_confirmed, claims))), "N_CORRECTED": str(sum(map(is_corrected, claims)))}.items():
+                 "N_CONFIRMED": str(sum(map(is_confirmed, claims)))}.items():
         body = body.replace("{{" + k + "}}", v)
     return page(f"{NAME}: annotate a plasmid, or look up a part",
                 "Annotate your plasmid in the browser, and learn what its parts do and where they came from.", body, "", home=True)
