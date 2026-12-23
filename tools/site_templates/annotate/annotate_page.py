@@ -499,6 +499,12 @@ def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
     rec = annotate_record(rec)
     found = I.insights(rec, own, _cards, _stories, _seqs)
     rows = parts_table(rec)
+    # a part a finding tells the differences of has them in the table in the same words
+    told = {(x["slug"], x["start"], x["end"]): x["title"] for x in found["findings"] if x["kind"] == "difference" and x.get("slug")}
+    for row in rows:
+        m = re.search(r" with (\d+ (?:difference|base change)s?(?:, without .*)?)$", told.get((row["slug"], row["start"], row["end"]), ""))
+        if m and re.search(r"\d differences$", row["unlike"]):
+            row["unlike"] = m[1]
     n_ours = sum(f.type != "source" for f in rec.features)
     rec.features += found.pop("guides")
     add_own_features(rec, found.pop("unmatched"))
