@@ -135,6 +135,15 @@ def rows_of_sites(rec, left: list) -> list[dict]:
                         "text": f"The repeats read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. "
                                 f"Between them stand spacers of {size} bases, each different. In a CRISPR array, the spacers are what the guide RNAs carry to find their targets."})
             continue
+        # a shorter unit that stands there more often is the site itself
+        span = ring[x:y]
+        for k in range(min(len(unit) - 1, 15), 8, -1):
+            words = {unit[i:i + k]: len(re.findall(unit[i:i + k], span)) for i in range(len(unit) - k + 1)}
+            word = max(words, key=words.get)
+            if words[word] > len(best) and len(set(word)) >= 3:
+                best, unit = [m.start() for m in re.finditer(word, span)], word
+                x, y = x + best[0], x + best[-1] + k
+                break
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
                     "title": f"The same {len(unit)} bases stand here {len(best)} times",
                     "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this are often made on purpose: target sites for a microRNA, or sites that a protein binds, on the DNA or on the RNA."})
@@ -225,8 +234,10 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 # it has a start codon of its own: an open frame before it does not make a fusion
                 ms, me = bounds(mate, n)
                 # (GTG and TTG start genes of bacteria; in EGFP and its kin GTG is the second codon)
-                if (str(mate.extract(rec.seq)[:3]).upper() == "ATG" or str(mate.extract(rec.seq)[:3]).upper() in ("GTG", "TTG")
-                        and set(_cells(cards[slug_of(mate)])) <= {"bacteria"} and not any("fpbase" in r[2] for r in cards[slug_of(mate)].get("relatives") or [])) and (piece_range(_label(mate)) or (1, 0))[0] == 1 \
+                ahead3 = str(rec.seq[ms - 10:ms - 1] if o.strand == 1 else rec.seq[me:me + 9].reverse_complement()).upper() if 10 <= ms <= me <= n - 9 else ""
+                # or a residue or two behind one: a gene with a residue added after its first
+                if (str(mate.extract(rec.seq)[:3]).upper() == "ATG" or "ATG" in (ahead3[:3], ahead3[3:6], ahead3[6:]) and cards[slug_of(mate)].get("met") or str(mate.extract(rec.seq)[:3]).upper() in ("GTG", "TTG")
+                        and set(_cells(cards[slug_of(mate)])) <= {"bacteria"} and not any("fpbase" in r[2] for r in cards[slug_of(mate)].get("relatives") or [])) and (piece_range(_label(mate)) or (1, 0))[0] <= 7 \
                         and ((ms - b) % n if o.strand == 1 else (a - me) % n) < 100:
                     before = o.start % n + 1 if o.strand == 1 else (o.end - 1) % n + 1
                     # unless a tag, another known protein or a gene of the visitor's file is read in that frame

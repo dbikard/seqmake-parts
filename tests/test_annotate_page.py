@@ -3190,3 +3190,91 @@ def test_repc_starts_where_the_plasmid_s_record_says(page):
     r = _annotate(page, _filler(300, 6181) + "ATGGCACATCGCTCGCTGATCGGC" + "GTG" + _coded(q[1:]) + _filler(300, 6182))
     f = next(p for p in r["parts"] if p["slug"] == "RepC_RSF1010")
     assert f["start"] == 325 and not any("RepC" in x["title"] for x in r["insights"]["findings"])
+
+
+def _titles(r):
+    return [f["title"] for f in r["insights"]["findings"]]
+
+
+@engine
+def test_a_leftover_of_lacz_alpha_has_no_other_beginning(page):
+    """Without a lac promoter in front, an ATG further up is no start of the gene."""
+    left = _coded(_part("lacZalpha")[6:]) + "TAA"
+    r = _annotate(page, _filler(300, 6201) + "ATG" + "GCAGCC" * 12 + left + _filler(300, 6202))
+    assert not any("another beginning" in x for x in _titles(r))
+
+
+@engine
+def test_a_gene_with_a_residue_after_its_start_is_no_fusion(page):
+    """MSVFTL...: NanoLuc with a serine after the first Met starts there, whatever is open before it."""
+    q = _part("Nluc")
+    gene = "ATG" + _coded("S" + q[1:]) + "TAA"
+    r = _annotate(page, _part("pUC_ori") + "TAATTAATTAA" + "ATG" + _coded("IWGNFRCFDVQPPPTPTTTSSKQQRAHPPSFFCRHHLHPLPTFTHAHTHETDK" * 2)[:-3] + gene + _filler(300, 6212))
+    assert not any("read as one protein" in (g.get("frame") or "") for g in r["insights"]["unexplained"])
+
+
+@engine
+def test_the_natural_receptor_is_no_dreadd(page):
+    q = _part("hM3D_Gq")
+    plain = q[:148] + "Y" + q[149:238] + "A" + q[239:]
+    r = _annotate(page, _filler(300, 6221) + _coded(plain[:259] + _part("mCherry") + plain[490:]) + "TAA" + _filler(300, 6222))
+    told = [f for f in r["insights"]["findings"] if f["slug"] == "hM3D_Gq"]
+    assert not any(f["title"].startswith("A relative of") for f in told), told
+
+
+@engine
+def test_sites_of_two_standards_make_no_golden_gate_part(page):
+    inner = _filler(300, 6231)
+    for left, right, wanted in (("CCAT", "TCAG", False), ("CCAT", "AATG", True)):
+        s = _part("pUC_ori") + _filler(200, 6232) + "GGTCTCA" + left + inner + right + "TGAGACC" + _filler(200, 6233)
+        assert any("Golden Gate part" in k for k in _annotate(page, s)["insights"]["profile"]["kind"]) == wanted
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_two_bseri_sites_in_front_of_a_scaffold_are_an_empty_place(page, flip):
+    s = _filler(300, 6241) + _part("hU6") + "GCTAGCACTCCTCAGTGACGAGGAGTCAGTAGC" + _part("sgRNA_scaffold") + "TTTTTT" + _filler(300, 6242)
+    r = _annotate(page, _turned(s, flip))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert "guide cloning site (BseRI)" in labels and not any(x.startswith("guide within") for x in labels)
+
+
+@engine
+def test_a_quadruplet_codon_near_the_end_is_told(page):
+    """LuxA with AGGG at codon 357, as the engine draws it when the bases match up to there."""
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    import findings
+    q = _part("LuxA").rstrip("*")
+    s = _filler(300, 6251) + _coded(q[:356])[:1068] + "AGGG" + "CTATTATATTATGGCGGTGGCGGTAGCGGCGGTGGCGGTAGC" + _filler(300, 6252)
+    for flip in (False, True):
+        a, b = (300, 1380) if not flip else (len(s) - 1380, len(s) - 300)
+        f = SeqFeature(SimpleLocation(a, b, -1 if flip else 1), type="CDS", qualifiers={
+            "label": ["LuxA [S357R, L358A, L359I, Y360I]"], "db_xref": ["https://w3id.org/seqmake/parts/part/LuxA"]})
+        rec = SeqRecord(Seq(_turned(s, flip)), annotations={"molecule_type": "DNA", "topology": "circular"}, features=[f])
+        card = {"LuxA": {"name": "LuxA", "coding": True, "feature_type": "CDS", "bp": 1080}}
+        assert [x["title"] for x in findings.differences(rec, card, {"LuxA": ("", q)})] == ["LuxA has one base more at codon 357"]
+
+
+@engine
+@pytest.mark.parametrize("slug,at,new,name", [("CRY2PHR", 490, "G", "CRY2olig"), ("ChR2", 132, "C", "CatCh"), ("rep_pSC101", 93, "R", "240 per cell")])
+def test_a_change_with_a_name_is_told_with_it(page, slug, at, new, name):
+    q = _part(slug)
+    r = _annotate(page, _filler(300, 6261) + _coded(q[:at - 1] + new + q[at:]) + "TAA" + _filler(300, 6262))
+    assert any(name in f["text"] and f.get("source") for f in r["insights"]["findings"] if f["slug"] == slug)
+
+
+@engine
+def test_the_smallest_unit_of_a_row_is_counted(page):
+    s = _filler(400, 6271) + "AATTAGAGTGAGGACGATCGGAGTGAGGAAAATTAGAGTGAGGACGATCGGAGTGAGGATAATTAGAGTGAGGACGATC" + _filler(400, 6272)
+    assert "The same 9 bases stand here 5 times" in _titles(_annotate(page, s))
+
+
+@engine
+def test_two_halves_of_a_changed_gfp_turned_round_are_one_protein(page):
+    """Halves that lack residues in the middle, as in the dark acceptor of a sensor: no two pieces, one permuted protein."""
+    q = _part("Citrine")
+    s = _filler(300, 6281) + "ATG" + _coded(q[174:239] + "GGTGGS" + q[:48] + "A" + q[49:145])[:-3] + "TAA" + _filler(300, 6282)
+    told = [f["title"] for f in _annotate(page, s)["insights"]["findings"]]
+    assert sum("ermuted" in x for x in told) == 1 and not any("separate pieces" in x for x in told), told

@@ -84,6 +84,37 @@ def _begins(f, rec) -> bool:
     return any(text[i:i + 3] == "ATG" for i in range(0, 36, 3))
 
 
+def turned_glows(rec, cards: dict, finds: list[dict]) -> None:
+    """A fluorescent protein whose second half comes first, in one reading frame: a circularly permuted one, no scraps."""
+    n, ring = len(rec.seq), rec.seq + rec.seq
+    glows = [f for f in top_parts(rec) if any("fpbase" in r[2] for r in cards.get(slug_of(f), {}).get("relatives") or []) and piece_range(str(f.qualifiers["label"][0]))]
+    for f in glows:
+        for g in glows:
+            a, b = (piece_range(str(x.qualifiers["label"][0])) for x in (f, g))
+            if f is g or slug_of(f) != slug_of(g) or f.location.strand != g.location.strand or a[0] < 380 or b[1] > 560 or b[0] > 200:
+                continue
+            (s, e), (x, y) = bounds(f, n), bounds(g, n)
+            lo, hi = (s, y) if f.location.strand == 1 else (x, e)
+            size, apart = (hi - lo) % n + 1, ((x - e) if f.location.strand == 1 else (s - y)) % n
+            if apart > 360 or size % 3 or any("ermuted" in z["title"] and z["start"] <= hi and lo <= z["end"] for z in finds):
+                continue                    # told already, by its name
+            read = ring[lo - 1:lo - 1 + size]
+            lead = (1 - a[0]) % 3
+            if "*" in _translate(rec, str(read if f.location.strand == 1 else read.reverse_complement())[lead:]):
+                continue
+            name = _names(cards[slug_of(f)], slug_of(f))
+            inner = [h for h in top_parts(rec) if h not in (f, g) and is_piece_of_part(h, cards) and cards.get(slug_of(h), {}).get("coding") and _overlap_span(h, lo, hi, n) >= 0.9 * _size(h)]
+            gone = {(bounds(h, n), slug_of(h)) for h in inner}
+            finds[:] = [z for z in finds if not (z["kind"] == "piece" and (z["slug"] == slug_of(f) and z["start"] in (s, x) or ((z["start"], z["end"]), z["slug"]) in gone))]
+            rec.features = [h for h in rec.features if h not in inner]
+            finds.append({"kind": "piece", "tone": "found", "minor": False, "score": 64, "slug": slug_of(f), "start": lo, "end": hi,
+                          "title": "A circularly permuted fluorescent protein",
+                          "text": f"Its second half comes first: what matches {name} from residue {(a[0] + 2) // 3} on is at {s:,}\u2013{e:,}, "
+                                  f"and what matches its first half at {x:,}\u2013{y:,}, in one reading frame. Many fluorescent sensors are built this way. "
+                                  "Relatives of this protein have the same stretches, so the colour is not certain."})
+            return
+
+
 def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     """A piece of a part, where nothing whole explains the same bases."""
     n = len(rec.seq)
@@ -163,7 +194,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     ring = str(rec.seq + rec.seq).upper()
                     up = ring[(s - 1 - 600) % n:(s - 1 - 600) % n + 600] if f.location.strand != -1 else str((rec.seq + rec.seq)[e:e + 600].reverse_complement()).upper()
                     read = _translate(rec, up).rpartition("*")[2]
-                    if (m := read.find("M")) >= 0:
+                    # only behind a lac promoter: elsewhere it is a remnant, or an insert stands between it and its start
+                    behind_lac = any(g.location.strand == f.location.strand and re.match(r"lac_operator|lacO|PlacZ|Plac|lac_promoter|lacUV5", slug_of(g))
+                                     and ((s - 1 - bounds(g, n)[1]) if f.location.strand != -1 else (bounds(g, n)[0] - 1 - e)) % n <= 400 for g in top_parts(rec))
+                    if behind_lac and (m := read.find("M")) >= 0:
                         out[-1] |= {"minor": True, "title": f"{name} with another beginning",
                                     "text": f"Its reading frame is open from a start codon {3 * (len(read) - m):,} bases before the stretch that matches (positions {a:,}\u2013{b:,} of {c['bp']:,})."
                                             + (f" The rest carries {changed}." if changed else "")}
@@ -816,7 +850,10 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 if (cd or cr) and base and base not in hit:
                     hit.append(base)
         broken = any(re.search(r"^[A-Z]\d+\*$|^fs@|start lost", t) for t in residues)
-        forms = c.get("forms") or {}
+        forms = dict(c.get("forms") or {})
+        for pair in [k for k in forms if "+" in k]:
+            if set(pair.split("+")) <= set(tokens):
+                forms |= dict.fromkeys(pair.split("+"), forms[pair])
         known = [forms[t]["text"] for t in tokens if t in forms and forms[t]["text"]]
         if form := known_form(f, rec, c):
             known = [form["text"]]
@@ -837,6 +874,17 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         size = len(both[1].rstrip("*"))
         if residues and not dna and not count_label(tokens) and size >= 60 and all(int(re.sub(r"\D", "", t) or 0) >= size - 5 for t in residues) \
                 and _size(f) == 3 * size and _goes_on(f, rec) and (len(residues) > 1 or residues[0][1:-1] == str(size) or str(f.extract(rec.seq)[-3:].translate()) != both[1].rstrip("*")[-1]):
+            first = min(int(re.sub(r"\D", "", t)) for t in residues)
+            ring, far = rec.seq + rec.seq, 3 * (first - 1)
+            tail = str(ring[s - 1 + far:s - 1 + far + 60] if f.location.strand == 1 else ring[e + n - far - 60:e + n - far].reverse_complement())
+            # with one or two bases left out, the last residues are the part's own again
+            own_end = both[1].rstrip("*")[first:]
+            if len(own_end) >= 3 and (more := next((k for k in (1, 2) if _translate(rec, tail[3 + k:]).startswith(own_end)), 0)):
+                seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": False, "score": 60,
+                             "title": f"{name} has {'one base' if more == 1 else 'two bases'} more at codon {first}",
+                             "text": f"The gene reads {tail[:3 + more]} at codon {first} of {size}, and its last residues follow in the frame behind it. "
+                                     "Read three by three, the frame is lost there. Some plasmids carry this on purpose, to test a tRNA that reads four bases."}
+                continue
             seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": True, "score": 30,
                          "title": f"{name} ends in another way", "text": f"Its last residues differ, from {residues[0]} on, and the reading frame goes on behind them."}
             continue
@@ -944,7 +992,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
                      "title": f"{name}{kin} with {k} {'difference' if not residues and (count or mixed or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its first {head} residues' if head else f', without its last {tail} residues' if tail and start else ', and another beginning' if start else ''}", "text": text,
                      "minor": not crossover and (usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit})),
-                     "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0)}
+                     "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0) + (14 if known and not usual else 0)}    # what a change does comes first
         if cite.get("url"):
             seen[key] |= {"source": cite["source"], "url": cite["url"]}
     # changes that all stand at the end of a protein may be one lost base
