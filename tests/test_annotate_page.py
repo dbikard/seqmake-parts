@@ -3309,8 +3309,19 @@ def test_the_exons_around_a_known_intron_are_no_proteins_of_their_own(page):
 
 
 @engine
-@pytest.mark.parametrize("slug", ["ratiometric_pHluorin", "superecliptic_pHluorin", "H2B_mouse", "amilCP", "TATAlox"])
+@pytest.mark.parametrize("slug", ["ratiometric_pHluorin", "superecliptic_pHluorin", "H2B_mouse", "amilCP", "TATAlox", "RLuc8"])
 def test_near_relatives_are_named_themselves(page, slug):
     q = _part(slug)
     s = _filler(300, 6331) + (q if set(q) <= set("ACGT") else _coded(q)) + _filler(300, 6332)
     assert [p["slug"] for p in _annotate(page, s)["parts"]][:1] == [slug]
+
+
+@engine
+@pytest.mark.parametrize("slug,changes,name", [("IgG1_Fc_human", ((45, "A"), (109, "A")), "DAPA"), ("MS2_coat_protein", ((76, "E"), (82, "G")), "A81G"),
+                                               ("luc_plus", ((188, "Q"), (261, "Q")), "FlucDM")])
+def test_two_changes_with_one_name(page, slug, changes, name):
+    q = list(_part(slug))
+    for at, new in changes:
+        q[at - 1] = new
+    r = _annotate(page, _filler(300, 6341) + _coded("".join(q)) + _filler(300, 6342))
+    assert any(name in f["text"] and f.get("source") for f in r["insights"]["findings"] if f["slug"] == slug)
