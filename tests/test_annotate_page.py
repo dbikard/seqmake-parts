@@ -3325,3 +3325,38 @@ def test_two_changes_with_one_name(page, slug, changes, name):
         q[at - 1] = new
     r = _annotate(page, _filler(300, 6341) + _coded("".join(q)) + _filler(300, 6342))
     assert any(name in f["text"] and f.get("source") for f in r["insights"]["findings"] if f["slug"] == slug)
+
+
+def test_no_name_in_the_page_code_is_undefined():
+    """A name that is used and never imported only fails on the rare plasmid that reaches the line."""
+    import ast
+    import builtins
+    for f in sorted((ROOT / "tools" / "site_templates" / "annotate").glob("*.py")):
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        known = set(dir(builtins)) | {"__file__", "__name__"}
+        for x in ast.walk(tree):
+            if isinstance(x, (ast.FunctionDef, ast.ClassDef)):
+                known.add(x.name)
+            elif isinstance(x, (ast.Import, ast.ImportFrom)):
+                known |= {(a.asname or a.name).split(".")[0] for a in x.names}
+            elif isinstance(x, ast.Name) and not isinstance(x.ctx, ast.Load):
+                known.add(x.id)
+            elif isinstance(x, ast.arg):
+                known.add(x.arg)
+            elif isinstance(x, ast.ExceptHandler) and x.name:
+                known.add(x.name)
+        used = {(x.id, x.lineno) for x in ast.walk(tree) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load)}
+        assert not {u for u in used if u[0] not in known}, f.name
+
+
+@engine
+def test_a_changed_operator_inside_a_gene_is_chance(page):
+    """tetO with two bases put in, in the middle of an open frame and far from any promoter."""
+    site = _part("tetO")
+    q = "MDKKPLDVLISATGLWMSRTGTLHKIKHHEVSRSKIYIEMACGDHLVVNNSRSCRTARAFRHHKYRKTCKRCRVSDEDINNFLTRSTESKNSVKVRVVSAPKVKKAMPKSVSRAPKPLENSVSAKASTNTSRSVPSPAKSTPNSSVPA"
+    one = _coded(q)[:-3]
+    for k in range(3):
+        mid = "GCC"[:k] + site[:12] + "GT" + site[12:]
+        mid += "GCC"[:(3 - len(mid)) % 3]
+        r = _annotate(page, _filler(300, 6351) + one + mid + one + "TAA" + _filler(300, 6352))
+        assert "genbank" in r and not any(p["slug"] == "tetO" and "ins" in p["label"] for p in r["parts"] if "*" not in mid), r["parts"]

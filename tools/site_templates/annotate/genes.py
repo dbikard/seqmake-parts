@@ -510,7 +510,8 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
                     new = f"{cards[slug].get('name', slug)} ({u}-{v})"
                     rec.features = [h for h in rec.features if old not in map(str, h.qualifiers.get("parent", []))]
                     g.qualifiers["label"], g.qualifiers["db_xref"] = [new], [PART_IRI + slug]
-        out.append({"kind": "split", "tone": "found", "minor": False, "slug": slug, "start": a, "end": b, "score": 72,
+        drawn = slug if any(slug_of(g) == slug and _overlap_span(g, a, b, n) for g in top_parts(rec)) else slug_of(f)     # a finding needs its part on the map
+        out.append({"kind": "split", "tone": "found", "minor": False, "slug": drawn, "start": a, "end": b, "score": 72,
                     "title": f"A circularly permuted {_names(cards[slug], slug) if true else 'GFP' if colour(whole) else 'relative of ' + _names(cards[slug], slug)}",
                     "text": "The second part of the protein comes before the first, joined by a short linker. A fluorescent protein rebuilt this way can "
                             "still become fluorescent, and many sensors are made with one.",

@@ -7,7 +7,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    PART_IRI, _drop_changes, _is_whole, _join, _names, _overlap, _rename_in_fusion, _set_span, _size, _translate,
+    PART_IRI, _drop_changes, _is_whole, _join, _names, _overlap, _overlap_span, _rename_in_fusion, _set_span, _size, _translate,
     bounds, is_piece_of_part, paper_numbers, rename, slug_of, top_parts)
 
 
