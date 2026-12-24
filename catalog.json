@@ -9,7 +9,7 @@
   "n_candidate": 1220,
   "n_documented": 77,
   "n_sourced": 1296,
-  "n_functional_claims": 1638,
+  "n_functional_claims": 1639,
   "parts": [
     {
       "name": "1.9 kb stuffer (pLKO.1)",
@@ -113737,7 +113737,7 @@
         "RepA A56V"
       ],
       "collections": [],
-      "description": "Replication protein of pSC101 plasmids that are kept at 30 \u00b0C and lost when the culture is warmed, useful for removing a plasmid after use. It differs from the normal protein by one amino acid. pKD46 is temperature-sensitive too, but does not carry this change.",
+      "description": "Replication protein of pSC101 plasmids that are grown at 30 \u00b0C and lost at about 42 \u00b0C, useful for removing a plasmid after use. In strains such as DH5\u03b1 and JM109 the plasmid already fails at 37 \u00b0C. The protein differs from the normal one by one amino acid. pKD46 is temperature-sensitive too, but does not carry this change.",
       "length": 316,
       "protein_length_aa": 316,
       "regulated_by": [],
@@ -113831,9 +113831,10 @@
           "source": {
             "pmid": "10607913",
             "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB019610",
-            "quote": "They are isogenic apart from the ts mutations in the repA gene",
+            "quote": "We sequenced the entire pSC101 region (Frag. I) of pTH18kr, pTH18ks1 and pTH18ks5, but found no mutations other than the original mutations",
             "quote_source": "primary",
-            "section": "abstract"
+            "section": "results",
+            "doi": "10.1016/s0378-1119(99)00434-5"
           },
           "provenance": {
             "method": "record comparison",
@@ -113847,71 +113848,71 @@
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "the one change that makes the replicon temperature-sensitive",
-          "last_checked": "2026-12-22",
+          "last_checked": "2026-12-24",
           "source_read": "full_text"
         },
         {
           "id": "copy_number_30c",
           "type": "copy_number",
-          "label": "At 30 C the ts-replication pTH18 plasmids hold about 14 copies per chromosome, against 5 for the isogenic temperature-resistant ones.",
+          "label": "At 30 \u00b0C, small vectors with this RepA (pTH18cs1, pTH18ks1) hold about 14 copies per chromosome, against 5 to 6 for the same vectors with normal RepA. The authors trace the rise to this mutation, and only where the region after repA is deleted: the parent plasmid pHSG415s has 4 to 6.",
           "value": {
             "copies": "14",
             "unit": "per chromosome",
             "plasmid": "temperature-sensitive pTH18 plasmids",
             "host": "",
-            "condition": "30 \u00b0C; 5 for the temperature-resistant ones"
+            "condition": "30 \u00b0C; 5 to 6 with normal RepA"
           },
           "confidence": "high",
           "source": {
             "pmid": "10607913",
             "doi": "10.1016/s0378-1119(99)00434-5",
-            "quote": "The copy numbers of the ts-Rep, tr and ts-Seg plasmids were 14, 5 and 1 per chromosome at 30 degrees C, respectively.",
+            "quote": "Rather unexpectedly, the copy number of ts-Rep plasmids like pTH18cs1 and pTH18ks1 was increased compared to that of their parental plasmid, pHSG415s, whereas no significant changes of copy number were observed in tr and ts-Seg plasmids.",
             "quote_source": "primary",
-            "section": "abstract"
+            "section": "results, Table 2"
           },
           "cross_checked": true,
           "analysis_status": "verified",
           "provenance": {
             "method": "ai-extraction",
-            "from": "abstract",
+            "from": "primary",
             "agent": "ai-assistant",
             "date": "2026-12-09"
           },
           "usefulness": "high",
           "usefulness_rationale": "copy number at the permissive temperature",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract",
+          "last_checked": "2026-12-24",
+          "source_read": "full_text",
           "supersedes": null
         },
         {
           "id": "temperature_sensitive_replication__v2",
           "type": "conditions",
-          "label": "Vectors of the pTH18/pTH19 set, some with this RepA, are fairly stable at 30 \u00b0C but not above 37 \u00b0C or 41.5 \u00b0C, depending on the repA mutation and the host strain.",
+          "label": "Plasmids with this RepA stop replicating abruptly at 41.5 \u00b0C. At 37 \u00b0C the result depends on the strain: HB101 keeps them, but JM109 and DH5\u03b1 no longer grow on the antibiotic.",
           "value": {
-            "permissive": "30 C",
-            "restrictive": "above 37 C or 41.5 C, depending on repA mutation and host strain"
+            "permissive": "30 \u00b0C",
+            "restrictive": "41.5 \u00b0C; already 37 \u00b0C in JM109 and DH5\u03b1"
           },
-          "confidence": "medium",
+          "confidence": "high",
           "source": {
             "pmid": "10607913",
             "doi": "10.1016/s0378-1119(99)00434-5",
-            "quote": "pTH18cs1, pTH19cs1, pTH18ks1 and pTH19ks1 are temperature-sensitive (ts) in DNA replication (ts-Rep) ... These plasmids are fairly stable when inherited at 30 degrees C, but not above 37 degrees C or 41.5 degrees C, depending on the repA mutations and host strains.",
+            "quote": "The ts-Rep plasmids were more ts in JM109 and DH5a than in HB101L+, probably because they could not replicate even at 37\u00b0C in the former strains.",
             "quote_source": "primary",
-            "section": "abstract"
+            "section": "conclusions"
           },
           "cross_checked": true,
           "analysis_status": "verified",
           "provenance": {
             "method": "ai-extraction",
-            "from": "abstract",
+            "from": "primary",
             "agent": "ai-assistant",
             "date": "2026-12-09"
           },
           "usefulness": "high",
           "usefulness_rationale": "permissive and restrictive temperatures",
-          "last_checked": "2026-12-22",
+          "last_checked": "2026-12-24",
           "supersedes": null,
-          "source_read": "abstract"
+          "source_read": "full_text"
         }
       ]
     },
@@ -144683,63 +144684,104 @@
         {
           "id": "solubility_partner__v2",
           "type": "solubility",
-          "label": "In general, fusion to thioredoxin dramatically increases the solubility of heterologous proteins made in the E. coli cytoplasm",
+          "label": "Eleven mammalian cytokines and growth factors fused to the end of thioredoxin were made mainly or entirely in soluble form in the E. coli cytoplasm, at 5 to 20% of cell protein. The growth temperature was chosen for each, from 15 to 37 \u00b0C.",
           "value": {
-            "host": "Escherichia coli cytoplasm"
+            "host": "Escherichia coli cytoplasm",
+            "proteins_tested": 11,
+            "growth_temperature": "15 to 37 \u00b0C, chosen for each protein"
           },
           "source": {
             "pmid": "7763371",
             "doi": "10.1038/nbt0293-187",
-            "quote": "In general we find that linkage to thioredoxin dramatically increases the solubility of heterologous proteins synthesized in the E. coli cytoplasm",
+            "quote": "all of the fusion proteins were present mainly or entirely in the soluble cellular fraction under the growth conditions chosen",
             "quote_source": "primary",
-            "section": "abstract"
+            "section": "results"
           },
           "provenance": {
             "method": "ai-extraction",
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
+          "confidence": "high",
           "analysis_status": "verified",
           "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "the reason to choose the tag",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "last_checked": "2026-12-24",
+          "source_read": "full_text"
         },
         {
           "id": "osmotic_shock_release__v2",
           "type": "application",
-          "label": "Thioredoxin can be released from the E. coli cytoplasm by osmotic shock or freeze/thaw; some thioredoxin fusions keep this property, which gives a convenient purification step",
+          "label": "Osmotic shock releases thioredoxin itself completely from E. coli, but only part of a fusion: about 30% for MIP-1\u03b1 and up to 70% for IL-11. Freezing and thawing with EDTA works as well, and release is best while the cells are still growing fast.",
           "value": {
             "release_method": [
               "osmotic shock",
-              "freeze/thaw"
+              "freeze/thaw with EDTA"
             ],
             "compartment": "cytoplasm",
-            "applies_to": "some fusions"
+            "released": {
+              "thioredoxin alone": "all",
+              "MIP-1\u03b1 fusion": "about 30%",
+              "IL-11 fusion": "up to 70%"
+            }
           },
           "source": {
             "pmid": "7763371",
             "doi": "10.1038/nbt0293-187",
-            "quote": "Two additional properties of E. coli thioredoxin, its ability to be specifically released from the E. coli cytoplasm by osmotic shock or freeze/thaw treatments and its intrinsic thermal stability, are retained by some fusions and provide convenient purification steps.",
+            "quote": "Up to 70% of the thioredoxin/IL-11 fusion could be osmotically released from the cytoplasm",
             "quote_source": "primary",
-            "section": "abstract"
+            "section": "results, Fig. 4"
           },
           "provenance": {
             "method": "ai-extraction",
             "from": "primary",
             "agent": "annotate-part-engine"
           },
-          "confidence": "medium",
+          "confidence": "high",
           "analysis_status": "verified",
           "cross_checked": true,
           "supersedes": null,
           "usefulness": "high",
           "usefulness_rationale": "a purification step that works for some fusions only",
-          "last_checked": "2026-12-22",
-          "source_read": "abstract"
+          "last_checked": "2026-12-24",
+          "source_read": "full_text"
+        },
+        {
+          "id": "dimeric_partners_inactive",
+          "type": "caveat",
+          "label": "Soluble does not always mean active: fusions of BMP-2 and M-CSF, which work as covalently linked dimers, were inactive, perhaps because thioredoxin keeps them from pairing. MIP-1\u03b1 was active only after the tag was cut off.",
+          "value": {
+            "inactive_as_fusion": [
+              "BMP-2",
+              "M-CSF",
+              "MIP-1\u03b1"
+            ],
+            "active_after_cleavage": [
+              "MIP-1\u03b1"
+            ]
+          },
+          "source": {
+            "pmid": "7763371",
+            "doi": "10.1038/nbt0293-187",
+            "quote": "were inactive in bioassays, perhaps due to their inability to form dimers when fused to thioredoxin",
+            "quote_source": "primary",
+            "section": "results, Table 1"
+          },
+          "provenance": {
+            "method": "ai-extraction",
+            "from": "primary",
+            "agent": "annotate-part-engine"
+          },
+          "confidence": "high",
+          "analysis_status": "verified",
+          "cross_checked": true,
+          "supersedes": null,
+          "usefulness": "high",
+          "usefulness_rationale": "says when to cut the tag off",
+          "last_checked": "2026-12-24",
+          "source_read": "full_text"
         },
         {
           "id": "thermostability__v2",

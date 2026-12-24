@@ -143,63 +143,104 @@
     {
       "id": "solubility_partner__v2",
       "type": "solubility",
-      "label": "In general, fusion to thioredoxin dramatically increases the solubility of heterologous proteins made in the E. coli cytoplasm",
+      "label": "Eleven mammalian cytokines and growth factors fused to the end of thioredoxin were made mainly or entirely in soluble form in the E. coli cytoplasm, at 5 to 20% of cell protein. The growth temperature was chosen for each, from 15 to 37 °C.",
       "value": {
-        "host": "Escherichia coli cytoplasm"
+        "host": "Escherichia coli cytoplasm",
+        "proteins_tested": 11,
+        "growth_temperature": "15 to 37 °C, chosen for each protein"
       },
       "source": {
         "pmid": "7763371",
         "doi": "10.1038/nbt0293-187",
-        "quote": "In general we find that linkage to thioredoxin dramatically increases the solubility of heterologous proteins synthesized in the E. coli cytoplasm",
+        "quote": "all of the fusion proteins were present mainly or entirely in the soluble cellular fraction under the growth conditions chosen",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "analysis_status": "verified",
       "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "the reason to choose the tag",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "last_checked": "2026-12-24",
+      "source_read": "full_text"
     },
     {
       "id": "osmotic_shock_release__v2",
       "type": "application",
-      "label": "Thioredoxin can be released from the E. coli cytoplasm by osmotic shock or freeze/thaw; some thioredoxin fusions keep this property, which gives a convenient purification step",
+      "label": "Osmotic shock releases thioredoxin itself completely from E. coli, but only part of a fusion: about 30% for MIP-1α and up to 70% for IL-11. Freezing and thawing with EDTA works as well, and release is best while the cells are still growing fast.",
       "value": {
         "release_method": [
           "osmotic shock",
-          "freeze/thaw"
+          "freeze/thaw with EDTA"
         ],
         "compartment": "cytoplasm",
-        "applies_to": "some fusions"
+        "released": {
+          "thioredoxin alone": "all",
+          "MIP-1α fusion": "about 30%",
+          "IL-11 fusion": "up to 70%"
+        }
       },
       "source": {
         "pmid": "7763371",
         "doi": "10.1038/nbt0293-187",
-        "quote": "Two additional properties of E. coli thioredoxin, its ability to be specifically released from the E. coli cytoplasm by osmotic shock or freeze/thaw treatments and its intrinsic thermal stability, are retained by some fusions and provide convenient purification steps.",
+        "quote": "Up to 70% of the thioredoxin/IL-11 fusion could be osmotically released from the cytoplasm",
         "quote_source": "primary",
-        "section": "abstract"
+        "section": "results, Fig. 4"
       },
       "provenance": {
         "method": "ai-extraction",
         "from": "primary",
         "agent": "annotate-part-engine"
       },
-      "confidence": "medium",
+      "confidence": "high",
       "analysis_status": "verified",
       "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
       "usefulness_rationale": "a purification step that works for some fusions only",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "last_checked": "2026-12-24",
+      "source_read": "full_text"
+    },
+    {
+      "id": "dimeric_partners_inactive",
+      "type": "caveat",
+      "label": "Soluble does not always mean active: fusions of BMP-2 and M-CSF, which work as covalently linked dimers, were inactive, perhaps because thioredoxin keeps them from pairing. MIP-1α was active only after the tag was cut off.",
+      "value": {
+        "inactive_as_fusion": [
+          "BMP-2",
+          "M-CSF",
+          "MIP-1α"
+        ],
+        "active_after_cleavage": [
+          "MIP-1α"
+        ]
+      },
+      "source": {
+        "pmid": "7763371",
+        "doi": "10.1038/nbt0293-187",
+        "quote": "were inactive in bioassays, perhaps due to their inability to form dimers when fused to thioredoxin",
+        "quote_source": "primary",
+        "section": "results, Table 1"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "says when to cut the tag off",
+      "last_checked": "2026-12-24",
+      "source_read": "full_text"
     },
     {
       "id": "thermostability__v2",

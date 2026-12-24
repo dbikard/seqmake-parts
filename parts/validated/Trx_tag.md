@@ -9,7 +9,7 @@ Thioredoxin is a 12-kDa *E. coli* enzyme that oxidises dithiols, and reduces and
 - **Active site:** `CGPC`, residues 33-36 of this part. The literature calls the two cysteines Cys32 and Cys35 ([PMID 2181145](https://pubmed.ncbi.nlm.nih.gov/2181145/)), because it does not count the initiator Met.
 - **Solubility depends on the passenger:** in one comparison of tags, about half of a thioredoxin-GFP fusion was soluble, but fusions to MMP13 and GDF8 were insoluble ([PMID 16322573](https://pubmed.ncbi.nlm.nih.gov/16322573/)).
 - **Heat:** thioredoxin melts at about 85 °C. Heating affinity-purified fusions for minutes raised the purity of two transmembrane constructs, but heating the crude extract did not work for them ([PMID 34191368](https://pubmed.ncbi.nlm.nih.gov/34191368/)).
-- **Osmotic shock:** thioredoxin is released from the cytoplasm by osmotic shock or freeze/thaw, and some fusions keep this property ([PMID 7763371](https://pubmed.ncbi.nlm.nih.gov/7763371/)).
+- **Osmotic shock:** osmotic shock releases thioredoxin itself completely, but only part of a fusion: about 30% for MIP-1α and up to 70% for IL-11 ([PMID 7763371](https://pubmed.ncbi.nlm.nih.gov/7763371/)).
 - **Peptide insertion:** short peptides can be inserted in the active-site loop ([PMID 7763371](https://pubmed.ncbi.nlm.nih.gov/7763371/)).
 
 ## Use
