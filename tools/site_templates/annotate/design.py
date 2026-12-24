@@ -277,6 +277,10 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                                   f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
             continue
         ends = [m.start() for m in re.finditer("T{5,}", s) if 18 <= m.start() <= 28] + [d for d in near if d <= 30]
+        if not ends:                    # the last guide of an array, as long as the one before it, with a tRNA behind
+            text = fr.text((edge - 160) % fr.n, (edge - 160) % fr.n + 160, -1) if minus else fr.text(edge, edge + 160, 1)
+            before = {d - _size(g) for a, b in map(fr.ends, twelve) if 34 <= (d := ((a - fr.ends(g)[0]) if minus else (edge - b)) % fr.n) <= 60}
+            ends = [k for k in before if 18 <= k <= 28 and any(_trna_starts(text[k + more:]) for more in range(11))]
         # a run of T inside it would end the transcript: what stands behind the last repeat of an array is no guide
         if ends and not _has_site(s[:min(ends)]) and not re.search("T{5}", s[:min(ends)]):
             size = min(ends)
@@ -305,6 +309,12 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                 out.append(fr.feature(*((edge - size, edge) if minus else (edge, edge + size)), a.location.strand, "misc_RNA", f"spacer: {s[:size]}",
                                       f"The {size} bases behind the last repeat, up to the T run where the RNA ends."))
     return out
+
+
+def _trna_starts(s: str) -> bool:
+    """A tRNA begins with the first base: its first seven bases pair with the seven behind its T loop."""
+    return any(sum(x != y for x, y in zip(_rc(s[m.start() + 12:m.start() + 19]), s[:7])) <= 1 for m in re.finditer(r"(?=TTC[AG]A[ACGT]{2}C)", s[:95])
+               if 50 <= m.start() <= 78 and len(s) >= m.start() + 19)
 
 
 def _processed_guide(fr, g, whole: list):
@@ -671,6 +681,18 @@ def _golden_gate_part(fr, whole: list) -> str:
         return ""
     ring = fr.seq + fr.seq[:40]
     ori = [fr.ends(f)[0] for f in whole if f.type == "rep_origin"]
+    held = [bounds(f, fr.n)[0] - 1 for f in whole if re.match("ccdB|lacZ|sacB|cat|CmR", slug_of(f))]
+    # the enzyme that opens an empty vector: its sites lie inside what it cuts out, and leave with it
+    for name, site, skip, over in (("BsaI", "GGTCTC", 1, 4), ("BsmBI", "CGTCTC", 1, 4), ("BbsI", "GAAGAC", 2, 4), ("SapI", "GCTCTTC", 1, 3)):
+        fwd = [m.start() for m in re.finditer(site, ring) if m.start() < fr.n]
+        rev = [m.start() for m in re.finditer(_rc(site), ring) if m.start() < fr.n]
+        if len(fwd) != 1 or len(rev) != 1:
+            continue
+        a, b = (rev[0] - skip - over) % fr.n, (fwd[0] + len(site) + skip) % fr.n        # first bases of the left and the right overhang
+        size = (b - a) % fr.n
+        left, right = fr.text(a, a + over, 1), fr.text(b, b + over, 1)
+        if 40 <= size <= 6000 and left != right and ori and not any((o - a) % fr.n < size for o in ori) and any((h - a) % fr.n < size for h in held):
+            return f"An empty Golden Gate vector: {name} cuts out {size + over:,} bp, its own sites with them, and leaves the overhangs {left} and {right}."
     for name, site, skip in (("BsaI", "GGTCTC", 1), ("BsmBI", "CGTCTC", 1), ("BbsI", "GAAGAC", 2)):
         fwd = [m.start() for m in re.finditer(site, ring) if m.start() < fr.n]
         rev = [m.start() for m in re.finditer(_rc(site), ring) if m.start() < fr.n]
@@ -681,8 +703,8 @@ def _golden_gate_part(fr, whole: list) -> str:
         size = (b - a) % fr.n
         left, right = fr.text(a, a + 4, 1), fr.text(b, b + 4, 1)
         if 10 <= size <= 6000 and left != right and any({left, right} <= x for x in _OVERHANGS) and ori and not any((o - a) % fr.n < size for o in ori):
-            if any((bounds(f, fr.n)[0] - 1 - a) % fr.n < size for f in whole if re.match("ccdB|lacZ|sacB|cat|CmR", slug_of(f))):
-                return f"An empty Golden Gate vector: {name} cuts out {size + 4:,} bp and leaves the overhangs {left} and {right}."
+            if any((h - a) % fr.n < size for h in held):       # it releases what is cloned here later: which enzyme opens the vector is not known
+                continue
             return f"A Golden Gate part: {name} cuts out {size + 4:,} bp with the overhangs {left} and {right}."
     return ""
 
@@ -732,7 +754,8 @@ def _editor(rec, whole: list) -> str:
                 # TadA variants that edit cytosine: a changed TadA, or one that comes with an inhibitor of uracil repair
                 if what.startswith("adenine") and (any("[" in str(f.qualifiers["label"][0]) for f in fused) or any(slug_of(f) == "UGI" for f in whole)):
                     what = "base editor"
-                names = list(dict.fromkeys(("a changed " if _changed_much(f) else "") + name(f) for f in fused))
+                kin = lambda f: "a relative of " if re.search(r"\[(another form|a relative)\]", str(f.qualifiers["label"][0])) or f.qualifiers.get("like") else "a changed " if _changed_much(f) else ""
+                names = list(dict.fromkeys(kin(f) + name(f) for f in fused))
                 cut = ("a changed " if _changed_much(cas) else "") + cut
                 return f"{'An' if what[0] in 'aeiou' else 'A'} {what}: {' and '.join(names)} fused to {cut}."
     return ""
@@ -770,7 +793,8 @@ def _crispr(whole: list, found, also: bool = False) -> str:
     count = ("at least " if more else "") + {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
     spacers, places, slots = (sum(x.startswith(k) and not (k == "spacer: " and re.search("GGTCTC|GAGACC|GAAGAC|GTCTTC", x)) for x in labels) for k in ("spacer: ", "guide cloning", "spacer cloning"))
     here = [w for w, is_it in ((count, n),
-                               (_count(spacers, "a spacer in a CRISPR array", "spacers in a CRISPR array"), spacers),
+                               ("a guide RNA" if spacers == 1 and sum("Cas13" in slug_of(f) and "repeat" in slug_of(f) for f in whole) == 1 else
+                                _count(spacers, "a spacer in a CRISPR array", "spacers in a CRISPR array"), spacers),
                                (_count(places, "an empty cloning site for a guide RNA", "empty cloning sites for guide RNAs"), places),
                                (_count(slots, "an empty cloning site for a spacer", "empty cloning sites for spacers"), slots)) if is_it]
     if not here and names and any(re.search("sgRNA_scaffold", slug_of(f)) for f in whole):

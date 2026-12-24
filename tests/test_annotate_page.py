@@ -3313,7 +3313,7 @@ def test_the_exons_around_a_known_intron_are_no_proteins_of_their_own(page):
 def test_near_relatives_are_named_themselves(page, slug):
     q = _part(slug)
     s = _filler(300, 6331) + (q if set(q) <= set("ACGT") else _coded(q)) + _filler(300, 6332)
-    assert [p["slug"] for p in _annotate(page, s)["parts"]][:1] == [slug]
+    assert [p["slug"] for p in _annotate(page, s)["molecule"]["features"]][:1] == [slug]
 
 
 @engine
@@ -3436,3 +3436,45 @@ def test_two_tatalox_sites_are_a_cre_pair(page):
     site = _part("TATAlox")
     r = _annotate(page, _filler(300, 6401) + site + _filler(270, 6402) + site + _filler(300, 6403) + _part("ColE1") + _filler(200, 6404))
     assert any(f["title"].startswith("Cre removes the 270 bp") for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+
+
+@engine
+def test_the_enzyme_that_opens_a_golden_gate_vector(page):
+    """The enzyme whose sites leave with the stuffer opens the vector; the one whose sites stay releases the insert later."""
+    clean = lambda s: s.replace("GGTCTC", "GGTCTA").replace("GAGACC", "GAGACA").replace("GCTCTTC", "GCTCTTA").replace("GAAGAGC", "GAAGAGA")
+    stuffer = "ATGA" + "GAAGAGC" + _filler(60, 6411) + _coded(_part("lacZalpha")) + _filler(60, 6412) + "GCTCTTC" + "AGGT"
+    s = clean(_part("pUC_ori")) + clean(_filler(200, 6413)) + "GGTCTCA" + "AATG" + stuffer + "GCTT" + "TGAGACC" + clean(_filler(300, 6414))
+    kinds = _annotate(page, s)["insights"]["profile"]["kind"]
+    assert any("SapI cuts out" in k and "ATG and GGT" in k for k in kinds) and not any("BsaI" in k for k in kinds), kinds
+    # nothing says which enzyme opens it
+    s = clean(_part("pUC_ori")) + _filler(200, 6415) + "GGTCTCA" + "AATG" + _coded(_part("lacZalpha")) + "GCTT" + "TGAGACC" + _filler(300, 6416)
+    assert not any("Golden Gate" in k for k in _annotate(page, s)["insights"]["profile"]["kind"])
+
+
+@engine
+def test_third_untouched_set(page):
+    find = lambda s: _annotate(page, s)["insights"]["findings"]
+    # bases lost inside a gene
+    dna = _coded(_part("lacI"))
+    told = find(_filler(300, 6421) + dna[:300] + dna[320:] + _filler(300, 6422))
+    assert any(f["slug"] == "lacI" and "missing inside" in f["title"] for f in told) or not any("in two parts" in f["title"] for f in told), [f["title"] for f in told]
+    # what a piece says of the natural residues is about the piece
+    told = find(_filler(300, 6423) + _coded(_part("blaTEM-116")[:55])[:-3] + _filler(300, 6424) + _coded(_part("blaTEM-116")) + _filler(200, 6425))
+    assert not any("natural residues" in f["text"] and "piece" in f["title"] for f in told)
+    # M-S-K where the part has M-V-S-K is no change
+    q = _part("Venus")
+    told = find(_filler(300, 6426) + _coded("M" + q[2:174])[:-3] + _filler(300, 6427))
+    assert not any("V2M" in f["text"] for f in told)
+    # a relative of the deaminase is not called by its name
+    tad = list(_part("TadA_7_10"))
+    for i in range(20, 160, 9):
+        tad[i] = "A" if tad[i] != "A" else "S"
+    kinds = _annotate(page, _filler(300, 6428) + _coded("".join(tad) + _part("nCas9_D10A")) + _filler(300, 6429))["insights"]["profile"]["kind"]
+    assert not any(re.search(r"editor: TadA", k) for k in kinds), kinds
+
+
+@engine
+def test_the_last_guide_of_a_cas12a_array(page):
+    rep, trna = _part("LbCas12a_direct_repeat"), "GGCTCGTTGGTCTAGGGGTATGATTCTCGCTTAGGGTGCGAGAGGTCCCGGGTTCAAATCCCGGACGAGCCC"
+    s = _filler(300, 6431) + _part("hU6") + rep + "CTGACTGCTCACTAGATGTTGAA" + rep + "CTAGGACCAGCCTGAGAGAGTTG" + trna + "TTTTTTT" + _filler(300, 6432)
+    assert sum(f["label"].startswith("guide: ") for f in _annotate(page, s)["molecule"]["features"]) == 2

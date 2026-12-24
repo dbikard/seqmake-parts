@@ -112,6 +112,7 @@ ALLOW_ORF = {
                                   "mosaic virus gene VI reading frame (V00141 5776..7338), which the vectors do not express",
     "IS5": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
            "mobile element, not the gene",
+    "IS10L": "insertion sequence, as IS10R",
     "IS10R": "insertion sequence: its transposase gene fills most of the element, and the part is the whole "
              "mobile element, not the gene",
     "hSyn promoter": "G+C-rich human synapsin I promoter fragment (M55301); its long ORF is chance, it is not a gene",

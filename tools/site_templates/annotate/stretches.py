@@ -404,8 +404,8 @@ def frame_text(g: dict) -> str:
         flip = g["repeat"][::-1].translate(str.maketrans("ACGT", "TGCA"))
         return f"The {len(g['repeat'])} bases {g['repeat']} ({flip} on the other strand), repeated {g['times']} times."
     if g.get("worm"):
-        return (f"It holds {'a short intron' if g['worm'] == 1 else str(g['worm']) + ' short introns'} of the kind used in C. elegans vectors: "
-                "the protein can only be read once they are spliced out.")
+        return ("It holds a short intron of the kind used in C. elegans vectors: "
+                "the cell cuts it out of the RNA." if g["worm"] == 1 else f"It holds {g['worm']} short introns of the kind used in C. elegans vectors: the cell cuts them out of the RNA.")
     if not n:
         return ""
     two_a = re.search(r"\b[PTEF]2A\b", into or "")

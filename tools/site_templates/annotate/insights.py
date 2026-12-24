@@ -15,6 +15,8 @@ import re
 
 from seqmake.annotate.orf_detect import detect_orfs
 
+from record import paper_numbers, _join
+from findings import _changes_of_piece
 from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
@@ -183,6 +185,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             (r1, (a1, b1)), (r2, (a2, b2)) = sorted(two)
             x["text"] = re.sub(r"^Its residues .*? are at [\d,\u2013]+, its residues .*? at [\d,\u2013]*\d", f"Its residues {r1[0] // 3 + 1}\u2013{r1[1] // 3} are at {a1:,}\u2013{b1:,}, "
                                f"its residues {r2[0] // 3 + 1}\u2013{r2[1] // 3} at {a2:,}\u2013{b2:,}", x["text"])
+            both = [f for f in top_parts(rec) if slug_of(f) == x["slug"] and piece_range(_label(f)) in (r1, r2)]
+            said = sorted({t for f in both for t in re.findall(r"\b[A-Z]\d+[A-Z]\b", _changes_of_piece(f, *piece_range(_label(f)), (seqs or {}).get(x["slug"]), rec))}, key=lambda t: int(t[1:-1]))
+            if 0 < len(said) <= 5 and "carries" not in x["text"]:       # D10A in the first part of a Cas9
+                x["text"] += f" It carries {_join(paper_numbers(said, cards.get(x['slug'], {})) or said)}."
             gap = min((a2 - b1 - 1) % len(rec.seq), (a1 - b2 - 1) % len(rec.seq))
             x["title"] = re.sub(r", [\d,]+ bp apart$", f", {gap:,} bp apart", x["title"])
     if gone := closer_piece(rec, cards):
@@ -247,7 +253,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         at = g.get("opens") or 0        # an ATG inside a promoter or an origin starts nothing
         # the second half of a protein turned round (circularly permuted) stands before the first
         turned = any("circularly permuted" in f["title"] and f["start"] - 1500 <= g["end"] <= f["end"] for f in finds)
-        if at and not turned and not g.get("marker") and not re.search(r"\bMob\b", g["into"]) and not any(bounds(x, len(rec.seq))[0] <= at <= bounds(x, len(rec.seq))[1] for x in top_parts(rec)
+        if at and not turned and not g.get("marker") and not re.search(r"\bMob\b|\bRep[A-Z]?\b", g["into"]) and not any(bounds(x, len(rec.seq))[0] <= at <= bounds(x, len(rec.seq))[1] for x in top_parts(rec)
                                                   if cards.get(slug_of(x), {}).get("feature_type") in ("promoter", "rep_origin")):
             finds.append({"kind": "open_before", "tone": "check", "minor": True, "slug": "", "start": g["start"], "end": g["end"], "score": 36,
                           "title": f"The reading frame is open before {g['into']}",

@@ -34,7 +34,7 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     first = (a - 1 + skip) // 3
     read = str(f.extract(rec.seq))[skip:]
     got = str(type(rec.seq)(read[:len(read) // 3 * 3]).translate())
-    diff = [f"{x}{first + i + 1}{y}" for i, (x, y) in enumerate(zip(prot[first:], got)) if x != y and not (first + i == 0)]
+    diff = [f"{x}{first + i + 1}{y}" for i, (x, y) in enumerate(zip(prot[first:], got)) if x != y and not (first + i == 0) and not (first + i == 1 and x + y == "VM")]      # M-S-K where the part has M-V-S-K
     # changes packed at an end: the match was carried past a gap, they are no changes of these residues
     near = lambda run: len(run) >= 4 and abs(int(run[-1][1:-1]) - int(run[0][1:-1])) <= 2 * len(run)
     last, other = first + len(got), ""
@@ -326,8 +326,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             # the barrel of GFP and its like, not the infrared ones made from phytochromes
             if fluorescent and slug != "cpEGFP" and 650 <= c["bp"] <= 760 and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
                 title = f"{'The first' if a <= 9 else 'The last'} part of {name}, about {'two thirds' if a <= 9 else 'one third'}"
-                text = ("Fluorescent proteins are split near here for complementation assays (BiFC): the two halves light up "
-                        "when the proteins they are fused to meet.")
+                text = ("On its own it does not glow. Fluorescent proteins are often split near here for complementation assays (BiFC), "
+                        "where two halves light up when the proteins they are fused to meet.")
                 cite = {"source": "PMID 11983170", "url": "https://pubmed.ncbi.nlm.nih.gov/11983170/"}
                 if mate := _other_half(f, a <= 9, parts, cards, rec):
                     if a > 9:

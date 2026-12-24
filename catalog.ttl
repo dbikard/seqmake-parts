@@ -7892,6 +7892,46 @@ part:IS1 a sbol:Component ;
     cat:slug "IS1" ;
     cat:sourceAccession "GenBank:X52534" .
 
+part:IS10L a sbol:Component ;
+    rdfs:label "IS10L" ;
+    dcterms:description "Jumping DNA element, the left end of transposon Tn10. It resembles IS10-right, the active end, but moves on its own only rarely. If your plasmid has it unexpectedly, check which gene or promoter it interrupts." ;
+    dcterms:references pubmed:10781570,
+        pubmed:6283536 ;
+    dcterms:title "IS10L" ;
+    sbol:displayId "IS10L" ;
+    sbol:hasFeature part:IS10L_feature_0,
+        part:IS10L_feature_1,
+        part:IS10L_feature_10,
+        part:IS10L_feature_11,
+        part:IS10L_feature_12,
+        part:IS10L_feature_13,
+        part:IS10L_feature_14,
+        part:IS10L_feature_15,
+        part:IS10L_feature_16,
+        part:IS10L_feature_2,
+        part:IS10L_feature_3,
+        part:IS10L_feature_4,
+        part:IS10L_feature_5,
+        part:IS10L_feature_6,
+        part:IS10L_feature_7,
+        part:IS10L_feature_8,
+        part:IS10L_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:IS10L_sequence ;
+    sbol:role so:0000973 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/AF162223> ;
+    skos:altLabel "IS10-L",
+        "IS10-left" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:IS10L_claim_activity ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:partType "transposon" ;
+    cat:slug "IS10L" ;
+    cat:sourceAccession "GenBank:AF162223" .
+
 part:IS10R a sbol:Component ;
     rdfs:label "IS10R" ;
     dcterms:description "Jumping DNA element, one of the two ends of transposon Tn10. Some laboratory E. coli strains carry it, and it can hop into a plasmid during cloning. If your plasmid has it unexpectedly, check which gene or promoter it interrupts." ;
@@ -48754,6 +48794,233 @@ part:IFNB1_SAR_sequence a sbol:Sequence ;
     sbol:elements "AACTTGTCAACCTCATTTCAAAATGTATATAGAAAGCCCAAAGACAATAACAAAAATATTCTTGTAGAACAAAATGGGAAAGAATGTTCCACTAAATATCAAGATTTAGAGCAAAGCATGAGATGTGTGGGGATAGACAGTGAGGCTGATAAAATAGAGTAGAGCTCAGAAACAGACCCATTGATATATGTAAGTGACCTATGAAAAAAATATGGCATTTTACAATGGGAAAATGATGATCTTTTTCTTTTTTAGAAAAACAGGGAAATATATTTATATGTAAAAAATAAAAGGGAACCCATATGTCATACCATACACACAAAAAAATTCCAGTGAATTATAAGTCTAAATGGAGAAGGCAAAACTTTAAATCTTTTAGAAAATAATATAGAAGCATGCCATCATGACTTCAGTGTAGAGAAAAATTTCTTATGACTCAAAGTCCTAACCACAAAGAAAAGATTGTTAATTAGATTGCATGAATATTAAGACTTATTTTTAAAATTAAAAAACCATTAAGAAAAGTCAGGCCATAGAATGACAGAAAATATTTGCAACACCCCAGTAAAGAGAATTGTAATATGCAGATTATAAAAAGAAGTCTTACAAATCAGTAAAAAATAAAACTAGACAAAAATTTGAACAGATGAAAGAGAAACTCTAAATAATCATTACACATGAGAAACTCAATCTCAGAAATCAGAGAACTATCATTGCATATACACTAAATTAGAGAAATATTAAAAGGCTAAGTAACATCTGTGGCAATATTGATGGTATATAACCTTGATATGATGTGATGAGAACAG" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:IS10L_claim_activity a cat:FunctionalClaim ;
+    rdfs:label "IS10-left can provide the functions Tn10 needs to move, but at a much lower level than IS10-right." ;
+    dcterms:references pubmed:6283536 ;
+    prov:wasDerivedFrom pubmed:6283536 ;
+    prov:wasGeneratedBy part:IS10L_claim_activity_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"compared_with\": \"IS10-right\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-24"^^xsd:date ;
+    cat:sourceQuote "IS10-right provides all of the Tn10-encoded functions used for normal Tn10 transposition. IS10-left can also provide these functions but at a much reduced level." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how likely it is to move again" .
+
+part:IS10L_claim_activity_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:IS10L_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "IS10 outside end" ;
+    sbol:displayId "IS10L_feature_0" ;
+    sbol:hasLocation part:IS10L_feature_0_range ;
+    sbol:role so:0000481 .
+
+part:IS10L_feature_0_range a sbol:Range ;
+    sbol:end 23 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 1 .
+
+part:IS10L_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:6283536 ;
+    dcterms:title "IS10-left transposase" ;
+    sbol:displayId "IS10L_feature_1" ;
+    sbol:hasLocation part:IS10L_feature_1_range ;
+    sbol:role so:0000316 .
+
+part:IS10L_feature_10 a sbol:SequenceFeature ;
+    dcterms:title "a425g" ;
+    sbol:displayId "IS10L_feature_10" ;
+    sbol:hasLocation part:IS10L_feature_10_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_10_range a sbol:Range ;
+    sbol:end 425 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 425 .
+
+part:IS10L_feature_11 a sbol:SequenceFeature ;
+    dcterms:title "g903a" ;
+    sbol:displayId "IS10L_feature_11" ;
+    sbol:hasLocation part:IS10L_feature_11_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_11_range a sbol:Range ;
+    sbol:end 903 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 903 .
+
+part:IS10L_feature_12 a sbol:SequenceFeature ;
+    dcterms:title "t1249c" ;
+    sbol:displayId "IS10L_feature_12" ;
+    sbol:hasLocation part:IS10L_feature_12_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_12_range a sbol:Range ;
+    sbol:end 1249 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 1249 .
+
+part:IS10L_feature_13 a sbol:SequenceFeature ;
+    dcterms:title "a1268g" ;
+    sbol:displayId "IS10L_feature_13" ;
+    sbol:hasLocation part:IS10L_feature_13_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_13_range a sbol:Range ;
+    sbol:end 1268 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 1268 .
+
+part:IS10L_feature_14 a sbol:SequenceFeature ;
+    dcterms:title "a1271t, g1272a" ;
+    sbol:displayId "IS10L_feature_14" ;
+    sbol:hasLocation part:IS10L_feature_14_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_14_range a sbol:Range ;
+    sbol:end 1272 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 1271 .
+
+part:IS10L_feature_15 a sbol:SequenceFeature ;
+    dcterms:title "t1281c" ;
+    sbol:displayId "IS10L_feature_15" ;
+    sbol:hasLocation part:IS10L_feature_15_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_15_range a sbol:Range ;
+    sbol:end 1281 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 1281 .
+
+part:IS10L_feature_16 a sbol:SequenceFeature ;
+    dcterms:title "c1300t" ;
+    sbol:displayId "IS10L_feature_16" ;
+    sbol:hasLocation part:IS10L_feature_16_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_16_range a sbol:Range ;
+    sbol:end 1300 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 1300 .
+
+part:IS10L_feature_1_range a sbol:Range ;
+    sbol:end 1316 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 108 .
+
+part:IS10L_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "IS10 inside end" ;
+    sbol:displayId "IS10L_feature_2" ;
+    sbol:hasLocation part:IS10L_feature_2_range ;
+    sbol:role so:0000481 .
+
+part:IS10L_feature_2_range a sbol:Range ;
+    sbol:end 1329 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 1307 .
+
+part:IS10L_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "g24t, g25a" ;
+    sbol:displayId "IS10L_feature_3" ;
+    sbol:hasLocation part:IS10L_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_3_range a sbol:Range ;
+    sbol:end 25 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 24 .
+
+part:IS10L_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "a27c" ;
+    sbol:displayId "IS10L_feature_4" ;
+    sbol:hasLocation part:IS10L_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_4_range a sbol:Range ;
+    sbol:end 27 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 27 .
+
+part:IS10L_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "g47a" ;
+    sbol:displayId "IS10L_feature_5" ;
+    sbol:hasLocation part:IS10L_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_5_range a sbol:Range ;
+    sbol:end 47 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 47 .
+
+part:IS10L_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "g83c" ;
+    sbol:displayId "IS10L_feature_6" ;
+    sbol:hasLocation part:IS10L_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_6_range a sbol:Range ;
+    sbol:end 83 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 83 .
+
+part:IS10L_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "g107a" ;
+    sbol:displayId "IS10L_feature_7" ;
+    sbol:hasLocation part:IS10L_feature_7_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_7_range a sbol:Range ;
+    sbol:end 107 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 107 .
+
+part:IS10L_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "a203c" ;
+    sbol:displayId "IS10L_feature_8" ;
+    sbol:hasLocation part:IS10L_feature_8_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_8_range a sbol:Range ;
+    sbol:end 203 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 203 .
+
+part:IS10L_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "t410c" ;
+    sbol:displayId "IS10L_feature_9" ;
+    sbol:hasLocation part:IS10L_feature_9_range ;
+    sbol:role so:0000110 .
+
+part:IS10L_feature_9_range a sbol:Range ;
+    sbol:end 410 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:IS10L_sequence ;
+    sbol:start 410 .
 
 part:IS10R_claim_artefact a cat:FunctionalClaim ;
     rdfs:label "IS10 may jump from the E. coli genome into a plasmid during cloning, particularly into large BAC vectors." ;
@@ -103888,6 +104155,12 @@ part:SacB_sequence a sbol:Sequence ;
     sbol:displayId "SacB_sequence" ;
     sbol:elements "MNIKKFAKQATVLTFTTALLAGGATQAFAKETNQKPYKETYGISHITRHDMLQIPEQQKNEKYQVPEFDSSTIKNISSAKGLDVWDSWPLQNADGTVANYHGYHIVFALAGDPKNADDTSIYMFYQKVGETSIDSWKNAGRVFKDSDKFDANDSILKDQTQEWSGSATFTSDGKIRLFYTDFSGKHYGKQTLTTAQVNVSASDSSLNINGVEDYKSIFDGDGKTYQNVQQFIDEGNYSSGDNHTLRDPHYVEDKGHKYLVFEANTGTEDGYQGEESLFNKAYYGKSTSFFRQESQKLLQSDKKRTAELANGALGMIELNDDYTLKKVMKPLIASNTVTDEIERANVFKMNGKWYLFTDSRGSKMTIDGITSNDIYMLGYVSNSLTGPYKPLNKTGLVLKMDLDPNDVTFTYSHFAVPQAKGNNVVITSYMTNRGFYADKQSTFAPSFLLNIKGKKTSVVKDSILEQGQLTVNK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:IS10L_sequence a sbol:Sequence ;
+    sbol:displayId "IS10L_sequence" ;
+    sbol:elements "CTGATGAATCCCCTAATGATTTTTATCAAAATCATTAAGTTAAGGTAGATACACATCTTGTCATATGATCAAATGGTTTCGCCAAAAATCAATAATCAGACAACAAAATGTGCGAACTCGATATTTTACACGACTCTCTTTACCAATTCTGCCCCGAATTACACTTAAAACGACTCAACAGCTTAACGTTGGCTTGCCACGCCTTACTTGACTGTAAAACTCTCACTCTTACCGAACTTGGCCGTAACCTGCCAACCAAAGCGAGAACAAAACATAACATCAAACGAATCGACCGATTGTTAGGTAATCGTCACCTCCACAAAGAGCGACTCGCTGTATACCGTTGGCATGCTAGCTTTATCTGTTCGGGCAATACGATGCCCATTGTACTTGTTGACTGGTCTGATATCCGTGAGCAAAAACGGCTTATGGTATTGCGAGCTTCAGTCGCACTACACGGTCGTTCTGTTACTCTTTATGAGAAAGCGTTCCCGCTTTCAGAGCAATGTTCAAAGAAAGCTCATGACCAATTTCTAGCCGACCTTGCGAGCATTCTACCGAGTAACACCACACCGCTCATTGTCAGTGATGCTGGCTTTAAAGTGCCATGGTATAAATCCGTTGAGAAGCTGGGTTGGTACTGGTTAAGTCGAGTAAGAGGAAAAGTACAATATGCAGACCTAGGAGCGGAAAACTGGAAACCTATCAGCAACTTACATGATATGTCATCTAGTCACTCAAAGACTTTAGGCTATAAGAGGCTGACTAAAAGCAATCCAATCTCATGCCAAATTCTATTGTATAAATCTCGCTCTAAAGGCCGAAAAAATCAGCGCTCGACACGGACTCATTGTCACCACCCGTCACCTAAAATCTACTCAGCGTCGGCAAAGGAGCCATGGATTCTAGCAACTAACTTACCTGTTGAAATTCGAACACCCAAACAACTTGTTAATATCTATTCGAAGCGAATGCAGATTGAAGAAACCTTCCGAGACTTGAAAAGTCCTGCCTACGGACTAGGCCTACGCCATAGCCGAACGAGCAGCTCAGAGCGTTTTGATATCATGCTGCTAATCGCCCTGATGCTTCAACTAACATGTTGGCTTGCGGGCGTTCATGCTCAGAAACAAGGTTGGGACAAGCACTTCCAGGCTAACACAGTCAGAAATCGAAACGTACTCTCAACAGTTCGCTTAGGCATGGAAGTTTTGCGGCATTCTGGCTACACAATAACAAGGGAAGACTCACTCGTGGCTGCAACCCTGCTTACTCAAAATCTATTCACACATGGTTACGTTTTGGGGAAATTATGAGGGGATCTCTCAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:DHFR-TS_Toxoplasma_sequence a sbol:Sequence ;
