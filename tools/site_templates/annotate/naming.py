@@ -388,7 +388,10 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
             if near and near[0] <= 2 and 2 * near[0] <= len(mine) and len(mine) >= 4:
                 _, _, name, extra, url, base = near
                 f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
-                told = _join(paper_numbers(extra, cards[base]) or extra)
+                size, ends = len(seqs[base][1].rstrip("*")), ""
+                if extra and all(int(re.search(r"\d+", t)[0]) >= size - 2 for t in extra):
+                    extra, ends = [], " Its last residues are others, where it is joined to what follows."
+                told = _join(paper_numbers(extra, cards[base]) or extra) if extra else ""
                 if nearly:
                     _is_whole(f)
                 _drop_changes(rec, raw)
@@ -402,10 +405,11 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
                         _set_span(f, s - 1 - (3 * k if f.location.strand == 1 else 0), e + (0 if f.location.strand == 1 else 3 * k), n)
                         s, e = bounds(f, n)
                 finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": False, "score": 60,
-                              "title": f"{name} with {told}", "text": f"Of the published fluorescent proteins, this one is closest to {name}, a relative of {_names(cards[base], base)}. Behind its first residues, it differs from {name} by {told}.",
+                              "title": f"{name} with {told}" if told else f"{name}, a relative of {_names(cards[base], base)}",
+                              "text": f"Of the published fluorescent proteins, this one is closest to {name}, a relative of {_names(cards[base], base)}." + (f" Behind its first residues, it differs from {name} by {told}." if told else ends),
                               "source": "FPbase", "url": url})
                 _rename_in_fusion(rec, f, plain, name)
-                rename(rec, f, f"{name} {' '.join(paper_numbers(extra, cards[base]) or extra)}")
+                rename(rec, f, f"{name} {' '.join(paper_numbers(extra, cards[base]) or extra)}".strip())
                 continue
         if not fits:
             continue
@@ -1079,11 +1083,16 @@ def natural_kin(rec, cards: dict, seqs: dict, finds: list[dict]) -> None:
         c, q = cards.get(x.get("slug"), {}), (seqs.get(x.get("slug")) or ("", ""))[1].rstrip("*")
         if not c.get("marks") or not q or not x["title"].startswith(("A relative of", "A piece of")):
             continue
-        if text is None:
+        if x["title"].startswith("A piece of"):       # only in the piece itself: a whole copy may be here too
+            own = rec.seq[x["start"] - 1:x["end"]] if x["start"] <= x["end"] else rec.seq[x["start"] - 1:] + rec.seq[:x["end"]]
+            here = " ".join(_translate(rec, str(s[k:])) for s in (own, own.reverse_complement()) for k in range(3))
+        elif text is None:
             ring = rec.seq + rec.seq[:3000]
             text = " ".join(_translate(rec, str(s[k:])) for s in (ring, ring.reverse_complement()) for k in range(3))
         around = lambda at, r: q[max(0, at - 6):at - 1] + r + q[at:at + 5]
-        if all(around(at, old) in text and around(at, new) not in text for at, old, new in c["marks"]):
+        if not x["title"].startswith("A piece of"):
+            here = text
+        if all(around(at, old) in here and around(at, new) not in here for at, old, new in c["marks"]):
             made = _join([f"{old}{at}{new}" for at, old, new in c["marks"]][:6])
             x["text"] += f" The changes that make the engineered protein ({made}) are not here: at those places it has the natural residues."
             if x["title"].startswith("A relative of"):

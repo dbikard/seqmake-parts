@@ -981,6 +981,12 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
         gap = (back[0] - 1 - front[1]) % n if st == 1 else (front[0] - 1 - back[1]) % n
         near = g.location.strand == st and gap <= 3000
         changed = [f"{q[p + x]}{p + x + 1}{t[i + x]}" for x in range(min(j - i, r - p)) if t[i + x] != q[p + x]] if j - i == r - p else []
+        for u, v, p0, p1 in ((s, e, span[0] - 1, span[1]),):         # and those in the part that was drawn first
+            own = rec.seq[u - 1:v] if u <= v else rec.seq[u - 1:] + rec.seq[:v]
+            own = str(own if st == 1 else own.reverse_complement())
+            if len(own) == p1 - p0 and p0 % 3 == 0:
+                changed = sorted({*changed, *(f"{y0}{p0 // 3 + k + 1}{x0}" for k, (x0, y0) in enumerate(zip(_translate(rec, own), q[p0 // 3:p1 // 3])) if x0 != y0 and p0 // 3 + k)},
+                                 key=lambda t: int(t[1:-1]))
         told = ""
         if 0 < len(changed) <= 5:
             told = f" It carries {_join(paper_numbers(changed, c) or changed)}."
@@ -1014,6 +1020,12 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
                     continue
         if near and any(f", {gap:,} bp apart" in o["title"] and any(abs(o[k] - z) < 100 for k in ("start", "end") for z in (s, e, lo + 1, hi)) for o in out):
             continue                    # another form of the gene, told already
+        lost = y[2] - 1 - x[3] - gap     # bases of the gene that are not here, where the two parts nearly meet
+        if near and gap <= 30 and lost > 0 and lost % 3 and st == way:
+            out.append({"kind": "broken", "tone": "check", "minor": False, "slug": slug, "start": min(x[0], y[0]), "end": max(x[1], y[1]), "score": 88,
+                        "title": f"{name} with {lost} base{'s' * (lost > 1)} missing inside",
+                        "text": f"They are missing behind residue {x[3] // 3} of {len(q)}, and the reading frame shifts there: the whole protein is not made."})
+            continue
         # as many residues between them as the part has there, and other ones
         other = near and gap > 0 and gap % 3 == 0 and gap // 3 == y[2] // 3 - x[3] // 3 and _open_between(rec, f, g)
         out.append({"kind": "split", "tone": "found", "minor": False, "slug": slug, "start": s, "end": e, "score": 70,
