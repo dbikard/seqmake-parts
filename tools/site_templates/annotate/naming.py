@@ -1065,7 +1065,7 @@ def lox_inside(rec, cards: dict, finds: list[dict]) -> None:
             continue
         for g in top_parts(rec):
             s, e = bounds(g, n)
-            if re.match("lox", slug_of(g)) and x["start"] < s and e < x["end"]:
+            if re.match("(TATA)?lox", slug_of(g)) and x["start"] < s and e < x["end"]:
                 x["title"] = f"{_names(cards[x['slug']], x['slug'])} with a {cards[slug_of(g)].get('name', 'lox')} site inside"
                 x["text"] = f"The site stands at {s:,}\u2013{e:,}, within the promoter, and explains most of what differs from the catalog's copy."
                 break

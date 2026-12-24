@@ -3429,3 +3429,10 @@ def test_second_untouched_set(page):
     intron = "GTAAGTTTAAACATATATATACTAACTAACCCTGATTATTTAAATTTTCAG"
     r = _annotate(page, _filler(300, 6397) + cam[:120] + intron + cam[120:] + _filler(300, 6398))
     assert not any("in pieces" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+
+
+@engine
+def test_two_tatalox_sites_are_a_cre_pair(page):
+    site = _part("TATAlox")
+    r = _annotate(page, _filler(300, 6401) + site + _filler(270, 6402) + site + _filler(300, 6403) + _part("ColE1") + _filler(200, 6404))
+    assert any(f["title"].startswith("Cre removes the 270 bp") for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]

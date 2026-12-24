@@ -323,7 +323,7 @@ def tidy(rec, cards: dict) -> None:
             continue
         _, dna, residues = change_tokens(re.sub(r"_\d+$", "", raw))
         real = [t for t in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", t)]
-        if real and re.match(r"lox|FRT|.*_att[BP]|Gateway_att", slug_of(f)):
+        if real and re.match(r"(?:TATA)?lox|FRT|.*_att[BP]|Gateway_att", slug_of(f)):
             continue                    # one base decides what such a site recombines with
         count = re.match(r"(\d+) ", real[0]) if real else None
         if not c.get("coding") and count and int(count[1]) > 0.05 * _size(f):
@@ -763,7 +763,7 @@ def joints(rec, cards: dict) -> None:
         size = c.get("bp") or 0
         m = re.fullmatch(r"(.+) \(((?:[acgt]\d+[acgt]|Δ\d+(?:-\d+)?)(?:, (?:[acgt]\d+[acgt]|Δ\d+(?:-\d+)?))*)\)", raw)
         # the arms of a recombination site count to their last base
-        if not m or c.get("coding") or c.get("mcs") or size < 15 or piece_range(raw) or s > e or raw == c.get("name") or re.match("lox|FRT|F3|rox|vox|Gateway_att[LRP]", slug):
+        if not m or c.get("coding") or c.get("mcs") or size < 15 or piece_range(raw) or s > e or raw == c.get("name") or re.match("(TATA)?lox|FRT|F3|rox|vox|Gateway_att[LRP]", slug):
             continue
         old, cut = m[2].split(", "), 0
         kept = [t for t in old if not (t[0] != "Δ" and (int(t[1:-1]) <= 2 or int(t[1:-1]) >= size - 1))]
