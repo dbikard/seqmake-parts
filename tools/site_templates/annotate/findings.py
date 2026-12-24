@@ -583,7 +583,7 @@ def rest_nearby(f, a: int, b: int, rec, part, cards: dict):
         return None
     x, y = best[2], best[3]
     # not where it belongs to another part that is here whole
-    if any(g is not f and not is_piece_of_part(g, cards) and _size(g) + 3 >= best[4] and bounds(g, n)[0] <= x + 3 and y <= bounds(g, n)[1] + 3 for g in top_parts(rec)):
+    if any(g is not f and not is_piece_of_part(g, cards) and _size(g) + 3 >= best[4] and _overlap_span(g, x - 1, x - 1 + best[4], n) >= best[4] - 6 for g in top_parts(rec)):
         return None
     return best[:4]
 

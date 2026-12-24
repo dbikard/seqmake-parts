@@ -3074,3 +3074,12 @@ def test_a_gfp_with_introns_goes_by_the_form_its_residues_are(page):
     assert not any(x["slug"] == "GFPmut3" or "GFPmut3" in x["label"] for x in r["parts"])
     told = [f["title"] for f in r["insights"]["findings"] if f["kind"] == "spliced"]
     assert not told or "S65C" in told[0], told
+
+
+@pytest.mark.parametrize("turn", [0, 60, 4000])
+def test_a_cut_itr_is_not_joined_to_the_whole_one(page, turn):
+    """Wherever the numbering starts, also inside the whole copy: its bases are not the rest of the cut one."""
+    itr = json.loads((ROOT / "parts" / "candidate" / "AAV2_vector_ITR.json").read_text(encoding="utf-8"))["sequence"].upper()
+    seq = itr + PUC19[:2600] + itr[:58] + PUC19[500:2600]
+    seq = seq[turn:] + seq[:turn]
+    assert not [f for f in _annotate(page, seq)["insights"]["findings"] if "in pieces" in f["title"]]
