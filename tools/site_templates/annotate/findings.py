@@ -187,7 +187,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             continue
         s, e = bounds(f, n)
         # the spacer between two lox sites of a Cre switch comes from an intron
-        lox = [bounds(g, n) for g in parts if re.match("lox", slug_of(g))]
+        lox = [bounds(g, n) for g in parts if re.match("(TATA)?lox", slug_of(g))]
         if _size(f) <= 60 and any((s - y) % n <= 15 for _, y in lox) and any((x - e) % n <= 15 for x, _ in lox):
             continue
         # told with the larger piece it lies in
@@ -525,10 +525,10 @@ def unread_markers(rec, cards: dict) -> list[dict]:
             continue
         name, st = _names(c, slug_of(f)), f.location.strand
         # what stands right before it by design: a recombination site, a splice acceptor, a 2A peptide behind one
-        door = next((g for g in parts if re.search(r"^FRT|^lox|att[BP]|splice_acceptor|^[PTEF]2A", slug_of(g))
+        door = next((g for g in parts if re.search(r"^FRT|^(?:TATA)?lox|att[BP]|splice_acceptor|^[PTEF]2A", slug_of(g))
                      and ((s - bounds(g, n)[1] if st == 1 else bounds(g, n)[0] - e) - 1) % n <= 60), None)
         frt = door is not None
-        if intron and not (frt and re.match("FRT|lox|att", slug_of(door))):
+        if intron and not (frt and re.match("FRT|(TATA)?lox|att", slug_of(door))):
             continue
         ring = rec.seq + rec.seq + rec.seq
         ahead = str(ring[n + s - 91:n + s + 11] if st == 1 else ring[n + e - 12:n + e + 90].reverse_complement()).upper()

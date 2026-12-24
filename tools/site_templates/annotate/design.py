@@ -21,7 +21,7 @@ COMPUTED = "Read by this page from the parts on either side; not a catalog part.
 # Enzymes that cut beside their site, used to clone guides without a trace.
 _TYPE_IIS = {"BbsI": "GAAGAC", "BsaI": "GGTCTC", "BsmBI": "CGTCTC", "SapI": "GCTCTTC", "AarI": "CACCTGC", "BfuAI": "ACCTGC"}
 _ITR = re.compile(r"^AAV2_(vector_)?ITR")
-_LOX = re.compile(r"^(lox|FRT)")
+_LOX = re.compile(r"^((?:TATA)?lox|FRT)")
 
 
 def _rc(s: str) -> str:
@@ -421,7 +421,7 @@ def switches(rec, cards: dict) -> list[dict]:
             after = [f for f in parts if f.type == "promoter" and slug_of(f) and _size(f) > 60
                      and 0 <= fr.gap(ends[3][1], fr.ends(f)[0]) <= 1500 and f.location.strand == -1]
             drive = 1 if before and not after else -1 if after and not before else 0
-            enzyme = "Cre" if order[0].startswith("lox") else "Flp"
+            enzyme = "Cre" if "lox" in order[0] else "Flp"
             if not drive or not big.location.strand:
                 continue
             off = big.location.strand != drive
@@ -439,7 +439,7 @@ def switches(rec, cards: dict) -> list[dict]:
                  "which of these enzymes the cell has: one, the other or both."}]
     # a stop cassette of the other enzyme between the promoter and the switch: the gene needs both
     for v in sites.values() if out else ():
-        other = {"lox": "Cre", "FRT": "Flp"}.get(slug_of(v[0])[:3])
+        other = {"lox": "Cre", "FRT": "Flp"}.get(slug_of(v[0]).removeprefix("TATA")[:3])
         mine = "Cre" if out[0]["title"].startswith("Cre") else "Flp"
         if len(v) != 2 or v[0].location.strand != v[1].location.strand or other in (None, mine):
             continue
@@ -481,7 +481,7 @@ def floxed(rec, cards: dict) -> list[dict]:
         lo, hi, start, end = free[0]
         within = lambda f: any(lo <= fr.ends(f)[0] + k and fr.ends(f)[0] + k + _size(f) <= hi for k in (0, fr.n))
         name = str(cards.get(slug, {}).get("name") or slug)
-        enzyme = "Cre" if slug.startswith("lox") else "Flp"
+        enzyme = "Cre" if "lox" in slug else "Flp"
         size = hi - lo
         inside = []
         for f in sorted(_coding_names(whole, fr, lo, hi, cards), key=lambda f: (fr.ends(f)[0] - lo) % fr.n):
