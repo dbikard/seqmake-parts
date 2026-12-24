@@ -252,6 +252,15 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                         out[-1] |= {"title": f"{name} with an insert",
                                     "text": f"All of its {len(prot)} residues are here, with {put} others between residues {len(head)} and {len(head) + 1}."}
         elif y - x >= 3 * len(prot) + 40:
+            if glows(c) and len(union) < len(prot):     # another relative may fit better, whole (mNeptune2.5 beside mCardinal)
+                frames = [str(window[i:len(window) - (len(window) - i) % 3].translate()) for i in range(3)]
+                held = lambda o: set().union(*(_covered_by(seqs[o][1].rstrip("*"), t) for t in frames))
+                near = [o for o, v in seqs.items() if v[1] and glows(cards.get(o, {})) and abs(len(v[1].rstrip("*")) - len(prot)) <= 6]
+                to = max(near, key=lambda o: (len(held(o)), o == slug), default=slug)
+                if to != slug and len(held(to)) > len(union):
+                    f.qualifiers["db_xref"] = [str(r).rpartition("/")[0] + "/" + to if str(r).endswith("/" + slug) else r for r in f.qualifiers.get("db_xref", [])]
+                    slug, c, prot, union = to, cards[to], seqs[to][1].rstrip("*"), held(to)
+                    name, row = _names(c, slug), {**row, "slug": slug}
             broken = c.get("marker") and "bacteria" in _cells(c) and not any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec))
             if broken:
                 f.qualifiers["unread"] = ["yes"]
