@@ -203,6 +203,11 @@ def same_share(a: str, b: str) -> float:
     return sum(x == y for (s, e), (t, _) in zip(*best.aligned) for x, y in zip(a[s:e], b[t:t + e - s])) / max(len(a), len(b))
 
 
+def glows(card: dict) -> bool:
+    """A fluorescent protein."""
+    return card.get("part_type") == "fluorescent"
+
+
 def _translate(rec, dna: str) -> str:
     return str((rec.seq[:0] + dna[:len(dna) - len(dna) % 3]).translate())
 

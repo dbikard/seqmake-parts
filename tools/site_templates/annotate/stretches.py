@@ -7,6 +7,7 @@ from seqmake.annotate.label_format import piece_range
 from seqmake.annotate.orf_detect import detect_orfs
 
 from record import (
+    glows,
     MIN_FUSED_BP, MIN_GAP_BP, MIN_ORF_AA, _called, _cells, _join, _label, _names, _overlap, _overlap_span, _size, _translate,
     bounds, coverage_mask, is_piece_of_part, own_label, slug_of, spans, top_parts)
 from compare import _SKIP_OWN
@@ -262,7 +263,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 ahead3 = str(rec.seq[ms - 10:ms - 1] if o.strand == 1 else rec.seq[me:me + 9].reverse_complement()).upper() if 10 <= ms <= me <= n - 9 else ""
                 # or a residue or two behind one: a gene with a residue added after its first
                 if (str(mate.extract(rec.seq)[:3]).upper() == "ATG" or "ATG" in (ahead3[:3], ahead3[3:6], ahead3[6:]) and cards[slug_of(mate)].get("met") or str(mate.extract(rec.seq)[:3]).upper() in ("GTG", "TTG")
-                        and set(_cells(cards[slug_of(mate)])) <= {"bacteria"} and not any("fpbase" in r[2] for r in cards[slug_of(mate)].get("relatives") or [])) and (piece_range(_label(mate)) or (1, 0))[0] <= 7 \
+                        and set(_cells(cards[slug_of(mate)])) <= {"bacteria"} and not glows(cards[slug_of(mate)])) and (piece_range(_label(mate)) or (1, 0))[0] <= 7 \
                         and ((ms - b) % n if o.strand == 1 else (a - me) % n) < 100:
                     before = o.start % n + 1 if o.strand == 1 else (o.end - 1) % n + 1
                     # unless a tag, another known protein or a gene of the visitor's file is read in that frame

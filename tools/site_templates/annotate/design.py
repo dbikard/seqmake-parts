@@ -277,7 +277,8 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                                   f"{' or '.join(cut[:2])} cuts out these {size} bp; the guide goes in their place."))
             continue
         ends = [m.start() for m in re.finditer("T{5,}", s) if 18 <= m.start() <= 28] + [d for d in near if d <= 30]
-        if ends and not _has_site(s[:min(ends)]):
+        # a run of T inside it would end the transcript: what stands behind the last repeat of an array is no guide
+        if ends and not _has_site(s[:min(ends)]) and not re.search("T{5}", s[:min(ends)]):
             size = min(ends)
             a, b = (edge - size, edge) if minus else (edge, edge + size)
             out.append(fr.feature(a, b, g.location.strand, "misc_RNA", f"guide: {s[:size]}",
@@ -435,7 +436,7 @@ def switches(rec, cards: dict) -> list[dict]:
         if not out:
             return []
         return [{**out[0], "title": "A switch for Cre and Flp", "text": "Sites for both recombinases stand here head to head: what is made depends on "
-                 "which of the two enzymes the cell has."}]
+                 "which of these enzymes the cell has: one, the other or both."}]
     # a stop cassette of the other enzyme between the promoter and the switch: the gene needs both
     for v in sites.values() if out else ():
         other = {"lox": "Cre", "FRT": "Flp"}.get(slug_of(v[0])[:3])
@@ -742,15 +743,18 @@ def _count(k: int, one: str, more: str) -> str:
 
 
 def t7_blocked(rec, cards: dict) -> bool:
-    """Another promoter of 150 bases or more, on the same strand, stands between each T7 promoter and its terminator:
-    the T7 promoter is a leftover, and the gene is read from the other one."""
+    """Another promoter of 150 bases or more, on the same strand, stands between each T7 promoter and its terminator, or
+    only genes read the other way do: the T7 promoter is a leftover."""
     fr = Frame(rec)
     whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
     t7 = [f for f in whole if re.match(r"(T7lac|PT7(_AGG)?)$", slug_of(f))]
     ends = [f for f in whole if slug_of(f).startswith("T7_terminator")]
     pairs = [(p, t) for p in t7 for t in ends if p.location.strand == t.location.strand and (sp := fr.between(p, t)) and sp[1] - sp[0] < 0.9 * fr.n]
     others = [g for g in whole if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and _size(g) >= 150]
-    return bool(pairs) and all(any(g.location.strand == p.location.strand and (a := fr.between(p, g)) and (b := fr.between(p, t)) and a[1] - a[0] < b[1] - b[0]
+    genes = [g for g in whole if cards.get(slug_of(g), {}).get("coding") and _size(g) >= 300]
+    # all the genes up to the terminator are read the other way
+    away = lambda p, t: (side := {g.location.strand for g in genes if (a := fr.between(p, g)) and a[1] - a[0] < fr.between(p, t)[1] - fr.between(p, t)[0]}) and p.location.strand not in side
+    return bool(pairs) and all(away(p, t) or any(g.location.strand == p.location.strand and (a := fr.between(p, g)) and (b := fr.between(p, t)) and a[1] - a[0] < b[1] - b[0]
                                    for g in others) for p, t in pairs)
 
 

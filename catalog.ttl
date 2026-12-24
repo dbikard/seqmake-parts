@@ -14784,6 +14784,25 @@ part:Src_myristoylation_sequence a sbol:Component ;
     cat:partType "localization" ;
     cat:slug "Src_myristoylation_sequence" .
 
+part:SspB_nano a sbol:Component ;
+    rdfs:label "SspB (nano)" ;
+    dcterms:description "The partner of iLID in a light switch that brings two proteins together. This bacterial protein binds the short peptide that iLID shows under blue light. Fuse one protein to iLID and the other to SspB." ;
+    dcterms:references pubmed:25535392,
+        pubmed:27529180 ;
+    dcterms:title "SspB (nano)" ;
+    sbol:displayId "SspB_nano" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:SspB_nano_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "SspB Nano",
+        "SspB adaptor for iLID" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:partType "switch" ;
+    cat:slug "SspB_nano" .
+
 part:Ssp_DnaB_mini-intein a sbol:Component ;
     rdfs:label "Ssp DnaB mini-intein (C1A)" ;
     dcterms:description "Self-cleaving intein that frees the protein fused behind it when the pH and temperature are shifted. With a chitin-binding domain in front, it lets a target protein be purified without a protease." ;
@@ -20591,6 +20610,26 @@ part:hyg a sbol:Component ;
     cat:partType "resistance" ;
     cat:slug "hyg" ;
     cat:sourceAccession "UniProt:P09979" .
+
+part:iLID a sbol:Component ;
+    rdfs:label "iLID" ;
+    dcterms:description "One half of a light switch that brings two proteins together. Blue light sets free a short peptide in its last helix, which then binds the other half, SspB. In the dark they come apart again." ;
+    dcterms:references pubmed:25535392,
+        pubmed:27529180 ;
+    dcterms:title "iLID" ;
+    sbol:displayId "iLID" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:iLID_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "improved light-induced dimer",
+        "improved light-inducible dimer" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:partType "switch" ;
+    cat:slug "iLID" ;
+    cat:sourceAccession "PDB:4WF0" .
 
 part:iRFP670 a sbol:Component ;
     rdfs:label "iRFP670" ;
@@ -68682,6 +68721,12 @@ part:SrpR_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:SspB_nano_sequence a sbol:Sequence ;
+    sbol:displayId "SspB_nano_sequence" ;
+    sbol:elements "SSPKRPKLLREYYDWLVDNSFTPYLVVDATYLGVNVPVEYVKDGQIVLNLSASATGNLQLTNDFIQFNARFKGVSRELYIPMGAALAIYARENGDGVMFEPEEIYDELNIG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:Ssp_DnaB_mini-intein_claim_c1a a cat:FunctionalClaim ;
     rdfs:label "Changing the first cysteine to alanine, together with changes in the flanking residues, gave controlled C-terminal cleavage." ;
     dcterms:references pubmed:10231563 ;
@@ -81843,6 +81888,12 @@ part:hyg_feature_0_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:hyg_sequence ;
     sbol:start 223 .
+
+part:iLID_sequence a sbol:Sequence ;
+    sbol:displayId "iLID_sequence" ;
+    sbol:elements "LATTLERIEKNFVITDPRLPDNPIIFASDSFLQLTEYSREEILGRNCRFLQGPETDRATVRKIRDAIDNQTEVTVQLINYTKSGKKFWNVFHLQPMRDYKGDVQYFIGVQLDGTERLHGAAEREAVCLIKKTAFQIAEAANDENYF" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:iRFP670_claim_brightness a cat:FunctionalClaim ;
     rdfs:label "In HeLa cells without added biliverdin, iRFP670 gave the highest signal of the new iRFPs, 119% of that of iRFP713." ;
