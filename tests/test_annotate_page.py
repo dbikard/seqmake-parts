@@ -3111,3 +3111,55 @@ def test_the_shortened_ms2_coat_protein_is_not_called_broken(page):
     r = _annotate(page, _filler(300, 6003) + _coded(q) + _filler(300, 6004))
     assert [p["slug"] for p in r["parts"] if "coat" in p["label"]] == ["MS2_coat_protein_dlFG_V29I"]
     assert not any(f["kind"] == "broken" for f in r["insights"]["findings"])
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_switch_behind_a_stop_of_the_other_enzyme_needs_both(page, flip):
+    from Bio.Seq import Seq
+    rc = lambda s: str(Seq(s).reverse_complement())
+    lox, lox2, frt = _part("loxP"), _part("lox2272"), _part("FRT")
+    seq = _part("CMV_with_TSS") + _filler(60, 6101) + frt + _filler(40, 6102) + _part("bGH_polyA") + _filler(40, 6103) + frt + _filler(20, 6104) \
+        + lox + "GCTAGCTTAA" + lox2 + _filler(20, 6105) + rc(_coded(_changed("EGFP"))) + _filler(20, 6106) + rc(lox) + "GCTAGCTTAA" + rc(lox2) \
+        + _filler(300, 6107) + _part("pUC_ori") + _filler(1200, 6108)
+    titles = [f["title"] for f in _annotate(page, _turned(seq, flip))["insights"]["findings"] if f["kind"] == "design"]
+    assert "EGFP needs both Cre and Flp" in titles and "A switch for Cre and Flp" not in titles, titles
+
+
+@engine
+def test_a_start_codon_of_a_cloning_site_is_not_the_beginning(page):
+    q = _changed("EGFP")
+    front = lambda x: [f["title"] for f in _annotate(page, _filler(300, 6111) + "TAA" + x + _coded(q[1:]) + _filler(300, 6112) + "GTCTTC" + _filler(300, 6113))["insights"]["findings"] if "beginning" in f["title"]]
+    assert not front("ATGAAGACAGGATCC") and front("ATGAAAACAGGATCC")
+
+
+@engine
+def test_a_frame_through_worm_introns_is_not_read(page):
+    intron = "GTAAGTTTAAACAGTTCGGTACTAACTAACCATACATATTTAAATTTTCAG"
+    r = _annotate(page, _filler(300, 6121) + _open(150, 9) + intron + _open(150, 10)[3:] + _filler(300, 6122))
+    assert "C. elegans vectors" in json.dumps(r) and "open reading frame of" not in " ".join(g.get("frame", "") for g in r["insights"]["unexplained"])
+
+
+@engine
+def test_a_long_histidine_tag_keeps_its_length_in_the_fusion_name(page):
+    r = _annotate(page, _filler(300, 6131) + "ATG" + "CATCAC" * 5 + "GGATCC" + _coded(_changed("EGFP")) + _filler(300, 6132))
+    names = [f["label"] for f in r["molecule"]["features"] if f["type"] == "CDS"]
+    assert any(x.startswith("10xHis") for x in names) and not any(x.startswith("6xHis") for x in names), names
+
+
+@engine
+def test_changes_are_told_as_papers_number_them(page):
+    q = _part("SUMOstar")
+    r = _annotate(page, _filler(300, 6141) + "ATG" + _coded(q[:74] + "A" + q[75:]) + _filler(300, 6142))
+    assert any("T75A" in f["text"] and "T77A" in f["text"] for f in r["insights"]["findings"]), r["insights"]["findings"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_hairpin_in_the_mir30_backbone_names_its_target(page, flip):
+    from Bio.Seq import Seq
+    arm = "CTGGTAGCTGTCAAGATCTTA"
+    made = lambda other: _filler(300, 6151) + "TGCTGTTGACAGTGAGCGA" + arm + "TAGTGAAGCCACAGATGTA" + other + "GTGCCTACTGCC" + _filler(300, 6152)
+    told = lambda s: [f["text"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if "silences a gene" in f["title"]]
+    assert len(got := told(made(str(Seq(arm).reverse_complement())))) == 1 and arm in got[0]
+    assert not told(made(_filler(21, 6153)))
