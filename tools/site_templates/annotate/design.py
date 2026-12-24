@@ -295,6 +295,14 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
                                   f"spacer cloning site ({_join(cut[:2])})" if cut else f"spacer: {s}",
                                   f"{' or '.join(cut[:2])} cuts out these {size} bp; the spacer goes in their place." if cut
                                   else f"The {size} bases between two repeats."))
+        elif "Cas13" in slug_of(a):     # the repeat of Cas13 stands in front of its guide: the last one runs to the T run that ends the RNA
+            minus = a.location.strand == -1
+            edge = fr.ends(a)[0] if minus else fr.ends(a)[1]
+            s = fr.text((edge - 45) % fr.n, (edge - 45) % fr.n + 45, -1) if minus else fr.text(edge, edge + 45, 1)
+            if (m := re.search("T{5,}", s)) and 20 <= m.start() <= 32 and not _has_site(s[:m.start()]):
+                size = m.start()
+                out.append(fr.feature(*((edge - size, edge) if minus else (edge, edge + size)), a.location.strand, "misc_RNA", f"spacer: {s[:size]}",
+                                      f"The {size} bases behind the last repeat, up to the T run where the RNA ends."))
     return out
 
 
@@ -584,7 +592,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
                 facing = f"Two T7 promoters face each other, {gap:,} bp apart: T7 RNA polymerase reads what lies between them on both strands, and the two RNAs can pair, as for RNA interference."
     if facing:
         out.append(facing)
-    elif not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$|[hm]?U6|H1_)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$"):
+    elif not by(r"^(Ptac|Ptrc|ParaBAD|PrhaBAD|PLtet|PR$|PL$|[hm]?U6|H1_)") and by(r"^T7_terminator") and by(r"^(T7lac|PT7)$") and by(r"^(T7lac|T7_g10_leader.*)$") and not t7_blocked(rec, cards):
         out.append("A T7 expression vector.")
     else:                               # a T7 promoter that reads to a T7 terminator, over something and past no other promoter
         for p in by(r"^(T7lac|PT7)$"):
@@ -733,6 +741,19 @@ def _count(k: int, one: str, more: str) -> str:
     return one if k == 1 else f"{ {2: 'two', 3: 'three', 4: 'four'}.get(k, k)} {more}"
 
 
+def t7_blocked(rec, cards: dict) -> bool:
+    """Another promoter of 150 bases or more, on the same strand, stands between each T7 promoter and its terminator:
+    the T7 promoter is a leftover, and the gene is read from the other one."""
+    fr = Frame(rec)
+    whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
+    t7 = [f for f in whole if re.match(r"(T7lac|PT7(_AGG)?)$", slug_of(f))]
+    ends = [f for f in whole if slug_of(f).startswith("T7_terminator")]
+    pairs = [(p, t) for p in t7 for t in ends if p.location.strand == t.location.strand and (sp := fr.between(p, t)) and sp[1] - sp[0] < 0.9 * fr.n]
+    others = [g for g in whole if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and _size(g) >= 150]
+    return bool(pairs) and all(any(g.location.strand == p.location.strand and (a := fr.between(p, g)) and (b := fr.between(p, t)) and a[1] - a[0] < b[1] - b[0]
+                                   for g in others) for p, t in pairs)
+
+
 def _crispr(whole: list, found, also: bool = False) -> str:
     """The nuclease and the guide that are here, or the empty place for one."""
     names = list(dict.fromkeys(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]).split(" [")[0]) for f in whole
@@ -745,7 +766,7 @@ def _crispr(whole: list, found, also: bool = False) -> str:
     count = ("at least " if more else "") + {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
     spacers, places, slots = (sum(x.startswith(k) and not (k == "spacer: " and re.search("GGTCTC|GAGACC|GAAGAC|GTCTTC", x)) for x in labels) for k in ("spacer: ", "guide cloning", "spacer cloning"))
     here = [w for w, is_it in ((count, n),
-                               (_count(spacers, "a spacer between CRISPR repeats", "spacers between CRISPR repeats"), spacers),
+                               (_count(spacers, "a spacer in a CRISPR array", "spacers in a CRISPR array"), spacers),
                                (_count(places, "an empty cloning site for a guide RNA", "empty cloning sites for guide RNAs"), places),
                                (_count(slots, "an empty cloning site for a spacer", "empty cloning sites for spacers"), slots)) if is_it]
     if not here and names and any(re.search("sgRNA_scaffold", slug_of(f)) for f in whole):
@@ -928,7 +949,7 @@ def needs(rec, cards: dict) -> list[dict]:
                     and ((bounds(f, n)[0] - bounds(p, n)[1] if f.location.strand == 1 else bounds(p, n)[0] - bounds(f, n)[1]) - 1) % n <= 200
                     for p in top_parts(rec))):
                 continue                # silent until induced: a counterselection marker
-            if need.get("sole_origin") and plain:
+            if need.get("sole_origin") and plain or slug_of(f) == "T7_terminator" and t7_blocked(rec, cards):
                 continue
             if need.get("with") and not any(slug_of(g) in need["with"] and not is_piece_of_part(g, cards) for g in top_parts(rec)):
                 continue

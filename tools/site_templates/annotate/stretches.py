@@ -196,6 +196,29 @@ def _shared(o, p) -> int:
 _WORM_INTRON = re.compile(r"GTAAGTTTAAAC[ACGT]{20,45}TTTCAG")
 
 
+def _cut_by_intron(rec, o, cards: dict) -> bool:
+    """A frame that stops inside a known intron, or starts behind one and is open through the splice, is an exon:
+    neither its end nor its start is that of the protein."""
+    n, st = len(rec.seq), o.strand
+    if o.segments and len(o.segments) > 1:
+        return False
+    first, last = (o.start, o.end - 1) if st == 1 else (o.end - 1, o.start)       # first and last base, 0-based
+    for f in top_parts(rec):
+        if cards.get(slug_of(f), {}).get("feature_type") != "intron" or f.location.strand != st:
+            continue
+        s, e = bounds(f, n)
+        if s > e:
+            continue
+        if s - 1 <= last < e and not s - 1 <= first < e and (s - 1 - first if st == 1 else first - e + 1) >= 90:
+            return True
+        gap = (first - e) if st == 1 else (s - 2 - first)
+        if 0 <= gap <= 1500 and s > 300 and e + 300 < n:         # with the intron out, the frame goes on 100 codons further up
+            joined = rec.seq[s - 301:s - 1] + rec.seq[e:first] if st == 1 else rec.seq[e:e + 300].reverse_complement() + rec.seq[first + 1:s - 1].reverse_complement()
+            if "*" not in _translate(rec, str(joined[len(joined) % 3:])):
+                return True
+    return False
+
+
 def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     """The stretches the catalog does not explain, each with the longest open reading
     frame that fills it, so the visitor can look it up. A frame may run on into a known
@@ -204,6 +227,8 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     n = len(rec.seq)
     seq = str(rec.seq).upper()
     orfs = [p for o in detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs for p in _at_2a(rec, _past_promoters(rec, o, cards or {}))]
+    exons = [o for o in orfs if _cut_by_intron(rec, o, cards or {})]
+    orfs = [o for o in orfs if o not in exons and not any(_shared(o, x) > 0.4 * o.length_bp for x in exons)]
     big = coverage_mask([f for f in top_parts(rec) if _size(f) >= 90], n)
     coding = [f for f in top_parts(rec) if (cards or {}).get(slug_of(f), {}).get("coding") and _size(f) >= 90]
     out = []
