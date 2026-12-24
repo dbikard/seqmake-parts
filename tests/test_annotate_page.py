@@ -3163,3 +3163,30 @@ def test_a_hairpin_in_the_mir30_backbone_names_its_target(page, flip):
     told = lambda s: [f["text"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if "silences a gene" in f["title"]]
     assert len(got := told(made(str(Seq(arm).reverse_complement())))) == 1 and arm in got[0]
     assert not told(made(_filler(21, 6153)))
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_operators_of_another_promoter_are_named_for_it(page, flip):
+    """The seven operators of TRE3G in front of another minimal promoter are not TRE-Tight."""
+    tight = _part("TRE-Tight_promoter")
+    s = _filler(300, 6161) + _part("TRE3G_promoter")[:255] + tight[tight.index("AGCAGAGCTCGTTTAG") - 12:] + _filler(300, 6162)
+    r = _annotate(page, _turned(s, flip))
+    got = [p["label"] for p in r["parts"] if p["slug"].startswith("TRE")]
+    assert got and got[0].startswith("TRE3G promoter (1-") and not any("Tight" in x for x in got), got
+
+
+@engine
+def test_every_guide_of_a_row_counts_also_one_with_an_enzyme_site(page):
+    front, scaffold = _filler(120, 6171), _part("sgRNA_scaffold")
+    row = "".join(front + g + scaffold for g in ("GTGTGAAAGAAACAATTGAG", "TTGGTAGTAGCGACTCCATG", "TTGATTGTCTTCTCAAGCAG"))
+    r = _annotate(page, _part("CaMV_35S_promoter") + row + _filler(400, 6172) + _part("pUC_ori"))
+    assert "three guide RNAs" in " ".join(r["insights"]["profile"]["kind"])
+
+
+@engine
+def test_repc_starts_where_the_plasmid_s_record_says(page):
+    q = _part("RepC_RSF1010")
+    r = _annotate(page, _filler(300, 6181) + "ATGGCACATCGCTCGCTGATCGGC" + "GTG" + _coded(q[1:]) + _filler(300, 6182))
+    f = next(p for p in r["parts"] if p["slug"] == "RepC_RSF1010")
+    assert f["start"] == 325 and not any("RepC" in x["title"] for x in r["insights"]["findings"])

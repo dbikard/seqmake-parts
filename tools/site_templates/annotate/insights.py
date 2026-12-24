@@ -21,7 +21,7 @@ from facts import profile, stories_for
 from naming import (
     clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change,
     full_names, halves_of_b0015, lead_with_the_protein, most_alike, name_changes, near_elements, nearest_part,
-    one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
+    one_name_per_gene, plain_children, right_gateway_sites, longest_run_names, trc_not_tac, true_names, whole_relatives)
 from genes import (
     complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, shortened_genes, spliced_genes, trim_pieces, true_starts,
     whole_genes, without_introns)
@@ -137,6 +137,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     halves_of_b0015(rec, cards, seqs or {})
     exact_sibling(rec, cards, seqs or {})
     trc_not_tac(rec, cards, seqs or {})
+    longest_run_names(rec, cards, seqs or {})
     changed, lacking = most_alike(rec, cards, seqs or {})
     still = {slug_of(f) for f in top_parts(rec)}
     named = [x for x in named if x["slug"] not in changed or x["slug"] in still]
