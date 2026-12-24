@@ -39,6 +39,17 @@ def test_wheel_sidecar_has_provenance_and_matches_the_wheel():
     assert sorted(p.name for p in WHEEL_DIR.glob("*.whl")) == [meta["wheel"]]
 
 
+@engine
+def test_the_installed_engine_is_the_one_the_page_ships():
+    """These tests mean nothing on another engine: pip install --force-reinstall --no-deps docs/assets/annotate/*.whl"""
+    import zipfile
+    import seqmake.annotate as installed
+    root = Path(installed.__file__).parents[2]
+    with zipfile.ZipFile(next(WHEEL_DIR.glob("*.whl"))) as z:
+        other = [n for n in z.namelist() if n.endswith(".py") and (not (root / n).exists() or (root / n).read_bytes() != z.read(n))]
+    assert not other, other
+
+
 # ------------------------------------------------------------- site build
 
 def test_build_annotate_writes_a_complete_page(tmp_path):
@@ -3083,3 +3094,20 @@ def test_a_cut_itr_is_not_joined_to_the_whole_one(page, turn):
     seq = itr + PUC19[:2600] + itr[:58] + PUC19[500:2600]
     seq = seq[turn:] + seq[:turn]
     assert not [f for f in _annotate(page, seq)["insights"]["findings"] if "in pieces" in f["title"]]
+
+
+@engine
+def test_an_intein_that_lost_its_first_cysteine_says_so(page):
+    """C1A stops splicing: the first residue is a change, not another beginning."""
+    q = _part("Mtu_RecA_mini-intein_CM").rstrip("*")
+    assert q[0] == "C"
+    r = _annotate(page, _filler(300, 6001) + _coded("M" + _protein(60, 6) + "A" + q[1:] + _protein(60, 7)) + _filler(300, 6002))
+    assert any("C1A" in p["label"] for p in r["parts"]), [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_the_shortened_ms2_coat_protein_is_not_called_broken(page):
+    q = _part("MS2_coat_protein_dlFG_V29I").rstrip("*")
+    r = _annotate(page, _filler(300, 6003) + _coded(q) + _filler(300, 6004))
+    assert [p["slug"] for p in r["parts"] if "coat" in p["label"]] == ["MS2_coat_protein_dlFG_V29I"]
+    assert not any(f["kind"] == "broken" for f in r["insights"]["findings"])

@@ -371,10 +371,12 @@ def open_fronts(rec, cards: dict, seqs: dict) -> None:
         got = str(f.extract(rec.seq).translate()).rstrip("*")
         if "*" in got or got[0] == "M" or "M" not in lead:
             continue
-        _is_whole(f)
+        if q[0] != "M" and lost == 1:   # one changed first residue is a change (the C1A of an intein)
+            continue
         behind = ring[n + e:n + e + reach] if plus else ring[n + s - 1 - reach:n + s - 1].reverse_complement()
         if lost >= 6 and any(q[1:lost] in str(x[k:len(x) - (len(x) - k) % 3].translate()) for x in (behind, far) for k in range(3)):
             continue                    # its first residues are here, elsewhere: in pieces, or circularly permuted
+        _is_whole(f)
         if lead[-1] == "M":             # the start codon stands right in front
             _set_span(f, s - 1 - 3 * plus, e + 3 * (not plus), n)
             s, e = bounds(f, n)
