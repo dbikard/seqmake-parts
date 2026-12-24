@@ -43,8 +43,6 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 12963335 --doi 10.1016/s1046-5928(03)00168-2`
 - [ ] **PMID 383387** — unblocks: P2/regulation — barrier: metadata_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 383387`
-- [ ] **PMID 7763371 / doi:10.1038/nbt0293-187** — unblocks: Trx_tag/solubility_partner — barrier: abstract_only
-      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 7763371 --doi 10.1038/nbt0293-187`
 - [ ] **PMID 2549372** — unblocks: GmR/function — barrier: metadata_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 2549372`
 - [ ] **PMID 2843437 / doi:10.1016/0378-1119(88)90004-2** — unblocks: MBP/affinity_purification — barrier: abstract_only
@@ -57,8 +55,6 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 8179197 --doi 10.1006/abio.1994.1060`
 - [ ] **PMID 6295884** — unblocks: kanR_Tn5/function — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 6295884`
-- [ ] **PMID 10607913 / doi:10.1016/s0378-1119(99)00434-5** — unblocks: repA101ts/temperature_sensitive_replication — barrier: abstract_only
-      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 10607913 --doi 10.1016/s0378-1119(99)00434-5`
 - [ ] **doi:10.1038/nbt1188-1321** — unblocks: 6xHis/purification_use — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --doi 10.1038/nbt1188-1321`
 - [ ] **PMID 11694294 / doi:10.1016/s0165-022x(01)00213-5** — unblocks: FLAG/antibody_recognition — barrier: abstract_only
