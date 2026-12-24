@@ -41,6 +41,13 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     import design as D
     seqs = dict(seqs or {})
     core = (seqs.pop("cpEGFP", None) or ("", ""))[1].rstrip("*")      # drawn by permuted_core alone
+    # a piece the engine names after the part it is, but links to a longer one that holds it
+    named = {c.get("name"): s for s, c in cards.items()}
+    for f in top_parts(rec):
+        base, span = re.sub(r" \(\d+-\d+\).*$", "", _label(f)), piece_range(_label(f))
+        to = named.get(base)
+        if span and to and to != slug_of(f) and str(f.extract(rec.seq)).upper() == (seqs.get(to) or ("",))[0].partition("|")[0].upper()[span[0] - 1:span[1]]:
+            f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + to if str(x).endswith("/" + slug_of(f)) else x for x in f.qualifiers.get("db_xref", [])]
     near_elements(rec, cards, seqs or {})
     # a Kozak sequence starts proteins: inside a gene of the other strand it is chance
     # and inside one of its own strand too, unless it is where a protein of a fusion starts
@@ -176,6 +183,8 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             (r1, (a1, b1)), (r2, (a2, b2)) = sorted(two)
             x["text"] = re.sub(r"^Its residues .*? are at [\d,\u2013]+, its residues .*? at [\d,\u2013]*\d", f"Its residues {r1[0] // 3 + 1}\u2013{r1[1] // 3} are at {a1:,}\u2013{b1:,}, "
                                f"its residues {r2[0] // 3 + 1}\u2013{r2[1] // 3} at {a2:,}\u2013{b2:,}", x["text"])
+            gap = min((a2 - b1 - 1) % len(rec.seq), (a1 - b2 - 1) % len(rec.seq))
+            x["title"] = re.sub(r", [\d,]+ bp apart$", f", {gap:,} bp apart", x["title"])
     if gone := closer_piece(rec, cards):
         whole = [x for x in whole if (x["slug"], x["start"]) not in gone]
     clean_ends(rec, cards, seqs or {})

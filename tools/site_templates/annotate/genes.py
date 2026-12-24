@@ -156,6 +156,8 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
         spots = sorted((r, 3 * j + i) for i, m in pairs.items() for r, j in m.items())
         x = max(0, spots[0][1] - 3 * spots[0][0])
         y = min(len(window), spots[-1][1] + 3 * (len(prot) - spots[-1][0]))
+        if len(pairs) == 1 and (stop := read.find("*", j[-1])) >= 0:
+            y = min(y, 3 * stop + single)
         if y - x < 0.85 * 3 * len(prot):
             continue                    # the end comes before the start: circularly permuted, as in GCaMP
         if len(pairs) == 1 and y - x > 3 * len(prot) + max(60, 0.15 * 3 * len(prot)):
@@ -558,8 +560,12 @@ def whole_after_all(rec, cards: dict, seqs: dict) -> None:
             continue
         new = SeqFeature(SimpleLocation(0, 1, st), type="CDS")
         _set_span(new, lo, hi, n)
-        if any(g is not f and cards.get(slug_of(g), {}).get("coding") and _overlap(g, new) > 0.2 * min(_size(g), _size(new)) for g in top_parts(rec)):
+        rest = [g for g in top_parts(rec) if g is not f and slug_of(g) == slug and g.location.strand == st and is_piece_of_part(g, cards) and _overlap(g, new) >= 0.95 * _size(g)]
+        if any(g is not f and g not in rest and cards.get(slug_of(g), {}).get("coding") and _overlap(g, new) > 0.2 * min(_size(g), _size(new)) for g in top_parts(rec)):
             continue
+        for g in rest:
+            old = str(g.qualifiers["label"][0])
+            rec.features = [h for h in rec.features if h is not g and old not in map(str, h.qualifiers.get("parent", []))]
         kin = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", []))]
         _drop_changes(rec, raw)
         f.location = new.location
@@ -811,6 +817,11 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
                for g in top_parts(rec) if not is_piece_of_part(g, cards)):
             continue
         lo, hi = (lo, hi) if st == 1 else (n - hi, n - lo)
+        # the same protein as another part but for its first residues (mTagBFP2, which starts in another way than TagBFP)
+        twin = next((o for o, v in seqs.items() if changed and v[1] and o != name and abs(len(v[1].rstrip("*")) - len(read)) <= 12
+                     and cards.get(o, {}).get("feature_type") == "CDS" and v[1].rstrip("*")[-len(read) + 14:] == read[14:]), None)
+        if twin:
+            name, changed = twin, []
         card = cards[name]
         others = [g for g in top_parts(rec) if g is not f and cards.get(slug_of(g), {}).get("coding") and is_piece_of_part(g, cards)]
         f.qualifiers = {"label": [f"{card.get('name', name)} (with introns)"], "db_xref": [PART_IRI + name]}
@@ -826,7 +837,7 @@ def exon_chains(rec, cards: dict, seqs: dict) -> list[dict]:
         a, b = bounds(f, n)
         out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": name, "start": a, "end": b, "score": 50,
                     "title": f"{kin[0] if kin else _names(card, name)} with {len(exons) - 1} intron{'s' if len(exons) > 2 else ''}",
-                    "text": f"Its {len(exons)} exons, joined, encode the whole protein" + (
+                    "text": f"Its {len(exons)} exons, joined, encode the {'' if twin else 'whole '}protein" + (" but for its first residues" if twin else "") + (
                         f". {kin[2]}".rstrip() if kin else "." if not changed else f", with {_join(paper_numbers(changed, card) or changed)}." if len(changed) <= 8 else f", with {len(changed)} changed residues.")})
     return out
 

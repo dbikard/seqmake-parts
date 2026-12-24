@@ -52,6 +52,33 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     return _join((diff if len(diff) <= 6 else [f"{len(diff)} changed residues"]) + [other] * bool(other)) if diff or other else ""
 
 
+def _one_intron(rec, f, a: int, b: int, rest: tuple) -> bool:
+    """Between two stretches of a protein, in their order, stands an intron of 40 to 150 bases: a cut from GT to AG
+    leaves a reading frame of the right length."""
+    n, st, (s, e), (x, y, u, v) = len(rec.seq), f.location.strand, bounds(f, len(rec.seq)), rest
+    if s > e or u > v:
+        return False
+    (p, q, lo, _), (p2, _, lo2, _) = sorted([(a, b, s, e), (x, y, u, v)])
+    first, second = ((s, e), (u, v)) if (p, q) == (a, b) else ((u, v), (s, e))
+    if st == 1 and first[1] >= second[0] or st == -1 and second[1] >= first[0] or (p - 1) % 3:
+        return False
+    text = rec.seq[first[0] - 1:second[1]] if st == 1 else rec.seq[second[0] - 1:first[1]].reverse_complement()
+    text, want = str(text).upper(), p2 - p              # from the start of one to the start of the other, in the protein
+    at = (second[0] - first[0]) if st == 1 else (first[1] - second[1])
+    extra = at - want
+    if not 38 <= extra <= 160 or "*" not in _translate(rec, text):
+        return False
+    inner = text[first[1] - first[0] - 8:at + 8]
+    shift = first[1] - first[0] - 8
+    for m in re.finditer("(?=GT[AG])", inner):
+        for size in range(max(38, extra - 6), extra + 7):
+            cut = inner[m.start():m.start() + size]
+            if len(cut) == size and cut.endswith("AG") and (extra - size) % 3 == 0 \
+                    and "*" not in _translate(rec, text[:shift + m.start()] + text[shift + m.start() + size:]).rstrip("*"):
+                return True
+    return False
+
+
 def _turned_round(rec, f, a: int, b: int, rest: tuple) -> bool:
     """The end of a protein is read before its beginning, close by and in one open frame."""
     n, (s, e), st = len(rec.seq), bounds(f, len(rec.seq)), f.location.strand
@@ -167,8 +194,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         if not c.get("coding") and any(g is not f and is_piece_of_part(g, cards) and slug_of(g) != slug_of(f) and _size(g) > _size(f) and _overlap(f, g) >= 0.95 * _size(f)
                                        and g.location.strand == f.location.strand for g in parts):
             continue
-        by_slug.setdefault(slug_of(f), []).append(f)
-    for slug, fs in by_slug.items():
+        by_slug.setdefault((slug_of(f), f.location.strand), []).append(f)      # those read the other way are another copy
+    for (slug, _), fs in by_slug.items():
         c = cards.get(slug, {})
         big = [f for f in fs if _size(f) >= MIN_PIECE_BP]
         if not big or not c.get("bp"):
@@ -264,7 +291,15 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 rest = None if more else rest_nearby(f, a, b, rec, seqs.get(slug), cards)
                 if rest:
                     x, y, u, v = rest
+                    if c.get("coding") and _one_intron(rec, f, a, b, rest):
+                        out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": slug, "start": min(s, u), "end": max(e, v), "score": 50,
+                                    "title": f"{name} or a relative, with an intron",
+                                    "text": f"Positions {min(a, x):,}\u2013{min(b, y):,} and {max(a, x):,}\u2013{max(b, y):,} of it are here in one gene. What stands between them holds an intron: without it the reading frame runs through."})
+                        continue
                     title = f"{name} is here in pieces"
+                    if slug.startswith("GCaMP") and a > 850 and not any(glows(cards.get(slug_of(g), {})) and _overlap_span(g, max(0, s - 1500), e + 1500, n) for g in parts):
+                        out.append({"kind": "piece", "title": f"The calmodulin of {name}", "text": text.replace(f", {_pct(total)} of it.", ".", 1), "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 40})
+                        continue
                     text = text.replace(f", {_pct(total)} of it.", ".", 1) + f" Positions {x:,}\u2013{y:,} of it are at {u:,}\u2013{v:,}, on the same strand."
                     if glows(c) and slug != "cpEGFP" and _turned_round(rec, f, a, b, rest):
                         title = f"A circularly permuted relative of {name}"
@@ -335,6 +370,15 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             text = (f"They sit at {where} and " + (f"match much the same stretch of the part, {_pct(total)} of it." if twice else
                                                    f"together make up {_pct(total)} of the part.")
                     + (" A complete copy is also on this plasmid." if slug in whole_slugs else ""))
+            spots = sorted(bounds(g, n) for g in big)
+            if c.get("coding") and not twice and all(u <= v for u, v in spots) and spots[-1][1] - spots[0][0] < 1.3 * c["bp"]:
+                lo, hi = spots[0][0], spots[-1][1]
+                end = min(big, key=lambda g: bounds(g, n)[0] if f.location.strand != -1 else -bounds(g, n)[1])      # the one read first
+                lead = (1 - (piece_range(str(end.qualifiers["label"][0])) or (1, 0))[0]) % 3
+                read = rec.seq[lo - 1:hi] if f.location.strand != -1 else rec.seq[lo - 1:hi].reverse_complement()
+                if "*" not in _translate(rec, str(read)[lead:]):
+                    title = f"{name} or a relative, with differences inside"
+                    text = f"One reading frame runs through all {len(big)} stretches that match it, at {where}. What stands between them is not the same as in the catalog's part."
         if slug in whole_slugs and "LTR" in slug and len(big) == 1 and any(
                 slug_of(g) == slug and not is_piece_of_part(g, cards) and _size(g) >= 0.97 * c.get("bp", 0) for g in top_parts(rec)):
             title = f"A shorter copy of the {name}"
@@ -439,7 +483,8 @@ def other_replicon(rec, own: list, cards: dict) -> list[dict]:
         said = rec.annotations.get("said", "")
         hosts = profile(rec, cards)["replicates_in"]
         # AAV and lentiviral transfer plasmids are called shuttles too: they have no second origin
-        if hosts == ["E. coli"] and re.search(r"\bshuttle (?:vector|plasmid)", said, re.I) and not re.search(r"baculo|bacmid", said, re.I) \
+        yeast = any(re.match(r"ARS|CEN\d|2u|2mu|AMA1", slug_of(f), re.I) for f in parts)
+        if hosts == ["E. coli"] and not yeast and re.search(r"\bshuttle (?:vector|plasmid)", said, re.I) and not re.search(r"baculo|bacmid", said, re.I) \
                 and not any(re.search(r"ITR|LTR|lox|FRT|att[PB]|integrase|homology|baculo|AcMNPV|lef2|ORF1629|ORF603|polyhedrin", slug_of(f), re.I) for f in parts):
             f = known[0]
             s, e = bounds(f, n)
@@ -715,7 +760,7 @@ def beyond_piece(f, a: int, b: int, rec, part, cards: dict) -> str:
                 lo, hi = (s - 1 - spot[1], s - 1 - spot[0]) if st == 1 else (e + spot[0], e + spot[1])
             else:
                 lo, hi = (e + spot[0], e + spot[1]) if st == 1 else (s - 1 - spot[1], s - 1 - spot[0])
-            if any(slug_of(g) != slug_of(f) and _size(g) > run and _overlap_span(g, lo % n + 1, lo % n + run, n) >= run - 6 for g in top_parts(rec)):
+            if any(g is not f and _size(g) > run and _overlap_span(g, lo % n + 1, lo % n + run, n) >= run - 6 for g in top_parts(rec)):
                 continue
             if run < len(want) - 20:
                 x, y = (1, run) if back else (len(dna) - run + 1, len(dna))
@@ -1298,7 +1343,7 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             lo = first_met % n if st == 1 else (-first_met - size) % n
             if any(g.location.strand == -st and cards.get(slug_of(g), {}).get("coding") and _overlap_span(g, lo, lo + size, n) >= 90 for g in top_parts(rec)):
                 continue                # that frame is the back of a gene
-            again = any(slug_of(x) == slug_of(f) and x is not f and x.location is not None and x.location.strand == st
+            again = any((slug_of(x) == slug_of(f) or slug_of(x).endswith("xHis") and slug_of(f).endswith("xHis")) and x is not f and x.location is not None and x.location.strand == st
                         and 0 <= (first(x) - first_met) % n < size for x in rec.features)     # another copy of the tag is on it
             away = at - i - 3
             f.qualifiers["unfused"] = ["yes"]
@@ -1311,7 +1356,7 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             continue                    # no tag: it serves the protein it is read with
         d, g = min(near, key=lambda x: x[0])
         # the protein may carry another copy of the same tag
-        again = any(slug_of(x) == slug_of(f) and bounds(x, n) != (s, e) and x.location.strand == st
+        again = any((slug_of(x) == slug_of(f) or slug_of(x).endswith("xHis") and slug_of(f).endswith("xHis")) and bounds(x, n) != (s, e) and x.location.strand == st
                     and min((first(x) - first(g)) % n, (first(g) - first(x)) % n) <= _size(g) + 150 and not _behind_stop(x, g, text, n, st, circular) for x in rec.features if x.location is not None)
         text = text + text if circular else text
         a = first(g)

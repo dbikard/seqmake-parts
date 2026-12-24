@@ -187,6 +187,10 @@ def drop_scraps(rec, cards: dict) -> None:
     # one 21 bp repeat of the SV40 origin, beside a whole one; an intein that shares half of the RecA mini-intein is another one
     gone += [f for f in top_parts(rec) if is_piece_of_part(f, cards)
              and (cards.get(slug_of(f), {}).get("feature_type") == "rep_origin" and _size(f) < 30 or slug_of(f).startswith("SV40_ori") and _size(f) < 40 or slug_of(f) == "TMV_omega" and _size(f) < 30 or slug_of(f) == "Mtu_RecA_mini-intein_CM" and _size(f) < 400)]
+    # the last bases of a protein's end, given to a relative (the human p65 domain and the end of the mouse one)
+    wholes = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("coding") and not is_piece_of_part(g, cards)]
+    gone += [f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("coding") and is_piece_of_part(f, cards) and _size(f) <= 120
+             and any(g.location.strand == f.location.strand and (over := _overlap(f, g)) >= 0.7 * _size(f) and _size(f) - over <= 24 for g in wholes)]
     # the core all att sites share, inside a whole one of them
     sites = [g for g in top_parts(rec) if slug_of(g).startswith("Gateway_att") and not is_piece_of_part(g, cards)]
     gone += [f for f in top_parts(rec) if slug_of(f).startswith("Gateway_att") and is_piece_of_part(f, cards) and any(_overlap(f, g) >= 0.8 * _size(f) for g in sites)]

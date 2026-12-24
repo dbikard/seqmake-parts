@@ -576,8 +576,8 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     # the sites of the MultiSite systems, with the cassette that cells without an insert die of
     elif len(set(map(slug_of, by(r"^Gateway_attR[1-5]")))) == 2 and by(r"^ccdB") and not (r1 and r2):
         out.append("A Gateway destination vector.")
-    elif len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
-            (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3"))):
+    elif not (by(r"^T-DNA_left") and by(r"^T-DNA_right")) and (len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
+            (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3")))):
         out.append("A Gateway entry plasmid: what lies between its att sites moves into a destination vector.")
     if by(r"^polyhedrin_promoter"):
         if by(r"^Tn7L") and by(r"^Tn7R"):
