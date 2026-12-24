@@ -3406,3 +3406,26 @@ def test_a_t7_promoter_with_only_genes_read_away_from_it(page):
     away = (_part("CAG_promoter") + _coded(_part("sfGFP")))[::-1].translate(str.maketrans("ACGT", "TGCA"))
     r = _annotate(page, _filler(300, 6377) + _part("PT7") + _part("lacO") + _part("T7_g10_leader_NcoI") + _filler(200, 6378) + away + _filler(200, 6379) + _part("T7_terminator") + _filler(300, 6380))
     assert not any("T7 expression" in k for k in r["insights"]["profile"]["kind"]) and not any("T7 RNA polymerase" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_second_untouched_set(page):
+    """Faults readers found on plasmids kept out of all earlier work."""
+    # the two halves of a CMV promoter pair, read away from each other, are two copies
+    cmv = _part("CMV_pcDNA3_form")
+    rc = lambda s: s[::-1].translate(str.maketrans("ACGT", "TGCA"))
+    r = _annotate(page, _filler(300, 6391) + rc(cmv[232:]) + "GATC" + cmv[505:] + _filler(300, 6392))
+    assert not any("separate pieces" in f["title"] for f in r["insights"]["findings"])
+    # the paper's numbers for a relative of EGFP
+    q = list(_part("mVenus"))
+    q[46], q[48] = "F", "S"
+    r = _annotate(page, _filler(300, 6393) + _coded("".join(q)) + _filler(300, 6394))
+    assert any("L46F" in f["text"] for f in r["insights"]["findings"] if f["slug"] == "mVenus")
+    # a longer His tag of the same protein is a His tag
+    r = _annotate(page, _filler(300, 6395) + "ATGGGC" + "CACCAT" * 3 + "CAC" + "GGCAGC" + _coded(_part("sfGFP"))[3:] + "CTCGAGCACCACCACCACCACCACTGA" + _filler(300, 6396))
+    assert not any(f["title"].endswith("(6xHis) is not on sfGFP") for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+    # an intron of a kind the catalog does not know, inside calmodulin
+    cam = _coded(_part("Calmodulin_human"))
+    intron = "GTAAGTTTAAACATATATATACTAACTAACCCTGATTATTTAAATTTTCAG"
+    r = _annotate(page, _filler(300, 6397) + cam[:120] + intron + cam[120:] + _filler(300, 6398))
+    assert not any("in pieces" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
