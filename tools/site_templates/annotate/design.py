@@ -138,6 +138,21 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
     whole = [f for f in top_parts(rec) if not is_piece_of_part(f, cards)]
     promoters = [f for f in top_parts(rec) if f.type == "promoter" or cards.get(slug_of(f), {}).get("feature_type") == "promoter"]
     out = []
+
+    def same_front(g, s: str) -> bool:
+        """The one enzyme site lies in the guide itself, and another scaffold here has the same bases in front of its guide:
+        a row of guides, not a cloning site."""
+        if _has_site(s[-60:-20]) or len([1 for site in _TYPE_IIS.values() for x in (site, _rc(site)) if x in s[-20:]]) != 1:
+            return False
+        front = s[-50:-20]
+        for h in whole:
+            if h is not g and slug_of(h) == slug_of(g):
+                a, b = fr.ends(h)
+                other = fr.text(b + 20, b + 50, -1) if h.location.strand == -1 else fr.text((a - 50) % fr.n, (a - 50) % fr.n + 30, 1)
+                if any(front[i:i + 14] in other for i in range(len(front) - 13)):
+                    return True
+        return False
+
     for g in whole:
         slug = slug_of(g)
         if "scaffold" in slug and "RNA" in slug:
@@ -156,7 +171,7 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             elif size > 300 and any(cards.get(slug_of(h), {}).get("coding") and _size(h) >= 200 and lo <= x[0] - 1 and x[1] <= hi for h in top_parts(rec)
                                     for x in [bounds(h, fr.n)]):
                 continue                # a cassette (ccdB, a marker) stands where the guide will go
-            elif 24 < size and not _has_site(s[-60:]) and not any(
+            elif 24 < size and (not _has_site(s[-60:]) or same_front(g, s)) and not any(
                     fr.gap(*(x if g.location.strand != -1 else x[::-1])) <= 20 for h in whole if h is not g
                     for x in [(fr.ends(h)[1], hi) if g.location.strand != -1 else (fr.ends(h)[0], lo)]
                     if (x[1] - x[0] if g.location.strand != -1 else x[0] - x[1]) >= 0):
@@ -714,7 +729,9 @@ def _crispr(whole: list, found, also: bool = False) -> str:
     names = ["SpCas9" if x == "cas9" else x for x in names]
     labels = [str(f.qualifiers["label"][0]) for f in found]
     n = sum(x.startswith(("guide: ", "guide within")) for x in labels)
-    count = {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
+    # a scaffold more, with neither a guide nor an empty place read in front of it: the number is a minimum
+    more = n and n + sum(x.startswith("guide cloning") for x in labels) < sum(bool(re.search("sgRNA_scaffold", slug_of(f))) for f in whole)
+    count = ("at least " if more else "") + {1: "a guide RNA", 2: "two guide RNAs", 3: "three guide RNAs", 4: "four guide RNAs"}.get(n, f"{n} guide RNAs")
     spacers, places, slots = (sum(x.startswith(k) and not (k == "spacer: " and re.search("GGTCTC|GAGACC|GAAGAC|GTCTTC", x)) for x in labels) for k in ("spacer: ", "guide cloning", "spacer cloning"))
     here = [w for w, is_it in ((count, n),
                                (_count(spacers, "a spacer between CRISPR repeats", "spacers between CRISPR repeats"), spacers),

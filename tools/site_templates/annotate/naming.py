@@ -779,6 +779,50 @@ def halves_of_b0015(rec, cards: dict, seqs: dict) -> None:
             break
 
 
+def longest_run_names(rec, cards: dict, seqs: dict) -> None:
+    """A promoter drawn as another with one base in twenty or more changed, when a third part shares a long stretch of it
+    base for base (the operators of TRE3G in front of another minimal promoter, drawn as TRE-Tight): that stretch gets its name."""
+    def run(here: str, q: str) -> tuple[int, int, int]:
+        """The longest stretch the two share base for base: its length, and where it starts in each."""
+        best, k = (0, 0, 0), 20
+        words: dict[str, list[int]] = {}
+        for j in range(len(q) - k + 1):
+            words.setdefault(q[j:j + k], []).append(j)
+        for i in range(len(here) - k + 1):
+            for j in words.get(here[i:i + k], ()):
+                if i and j and here[i - 1] == q[j - 1]:
+                    continue
+                e = k
+                while i + e < len(here) and j + e < len(q) and here[i + e] == q[j + e]:
+                    e += 1
+                best = max(best, (e, i, j))
+        return best
+    n = len(rec.seq)
+    others = {s: v[0].partition("|")[0].upper() for s, v in seqs.items() if v[0] and cards.get(s, {}).get("feature_type") == "promoter"}
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        m = re.search(r"\((\d+) changes\)|\[(\d+) changes\]", raw)
+        if not m or f.type != "promoter" or slug not in others or int(m[1] or m[2]) < 0.05 * _size(f) or f.location.strand not in (1, -1) or len(f.location.parts) > 1:
+            continue
+        here = str(f.extract(rec.seq)).upper()
+        near = [s for s, q in others.items() if s != slug and len(q) >= 150 and any(q[i:i + 40] in here for i in range(0, len(q) - 39, 20))]
+        best = max(((run(here, others[s]), s) for s in near), default=None)
+        if not best or best[0][0] < max(150, 3 * run(here, others[slug])[0]):
+            continue
+        (size, at, start), new = best
+        lo, hi = bounds(f, n)
+        _set_span(f, lo - 1 + at if f.location.strand == 1 else hi - at - size, lo - 1 + at + size if f.location.strand == 1 else hi - at, n)
+        # the operators inside stay with it, the marks of changes against the other promoter go
+        rec.features = [g for g in rec.features if raw not in map(str, g.qualifiers.get("parent", [])) or slug_of(g) and _overlap(f, g) == _size(g)]
+        f.qualifiers["db_xref"] = [PART_IRI + new]
+        for k in ("note", "synonym"):
+            f.qualifiers.pop(k, None)
+        whole = size == len(others[new])
+        if not whole:
+            f.qualifiers["truncated"] = ["yes"]
+        rename(rec, f, cards[new].get("name", new) + ("" if whole else f" ({start + 1}-{start + size})"))
+
+
 def trc_not_tac(rec, cards: dict, seqs: dict) -> None:
     """trc is tac with one more base between its two boxes. Read as tac with an insertion it
     would have the wrong name: it is trc, and the operator behind it stands on its own."""
