@@ -21,13 +21,13 @@ from facts import profile, stories_for
 from naming import (
     clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change,
     full_names, halves_of_b0015, lead_with_the_protein, most_alike, name_changes, near_elements, nearest_part,
-    one_name_per_gene, plain_children, right_gateway_sites, longest_run_names, trc_not_tac, true_names, whole_relatives)
+    one_name_per_gene, plain_children, right_gateway_sites, chance_sites, longest_run_names, lox_inside, natural_kin, trc_not_tac, true_names, whole_relatives)
 from genes import (
     complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, shortened_genes, spliced_genes, trim_pieces, true_starts,
     whole_genes, without_introns)
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from findings import (
-    broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, repeats, unfused_tags,
+    broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
     unread_markers)
 from tidying import (
     drop_scraps, eight_histidines, without_its_introns, clean_ends, closer_piece, fitting_form, sister_promoter, grow_pieces, read_pieces, joints, other_cloning_site, part_of_another, piece_of_a_neighbour, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
@@ -138,6 +138,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     exact_sibling(rec, cards, seqs or {})
     trc_not_tac(rec, cards, seqs or {})
     longest_run_names(rec, cards, seqs or {})
+    chance_sites(rec, cards)
     changed, lacking = most_alike(rec, cards, seqs or {})
     still = {slug_of(f) for f in top_parts(rec)}
     named = [x for x in named if x["slug"] not in changed or x["slug"] in still]
@@ -198,6 +199,9 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
         + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
+    natural_kin(rec, cards, seqs or {}, finds)
+    turned_glows(rec, cards, finds)
+    lox_inside(rec, cards, finds)
     finds += coat_hairpins(rec)
     finds += [x for x in rows_of_sites(rec, left) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
     finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})

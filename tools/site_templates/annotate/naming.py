@@ -1038,6 +1038,57 @@ def not_split(rec, cards: dict) -> None:
         rec.features = [g for g in rec.features if g is not f and raw not in map(str, g.qualifiers.get("parent", []))]
 
 
+def chance_sites(rec, cards: dict) -> None:
+    """A binding site of 30 bases or less with three or more changed, or some missing or extra, inside an open reading frame of 300 codons and with no
+    promoter or other site within 100 bases, is chance."""
+    n, ring = len(rec.seq), rec.seq + rec.seq
+    tops = top_parts(rec)
+    for f in tops:
+        raw = str(f.qualifiers["label"][0])
+        m = re.search(r"[(\[](\d+) changes[)\]]", raw)
+        if f.type != "protein_bind" or _size(f) > 30 or n < 1200 or not (m and int(m[1]) >= 3 or re.search(r"\dins[ACGT]|Δ\d", raw)):
+            continue
+        s, e = bounds(f, n)
+        if any(g is not f and (g.type in ("protein_bind", "promoter") or cards.get(slug_of(g), {}).get("feature_type") == "promoter") and _overlap_span(g, s - 100, e + 100, n) for g in tops):
+            continue
+        around = ring[(s - 460) % n:(s - 460) % n + 919]
+        if any("*" not in _translate(rec, str(x)[k:]) for x in (around, around.reverse_complement()) for k in range(3)):
+            rec.features = [g for g in rec.features if g is not f]
+
+
+def lox_inside(rec, cards: dict, finds: list[dict]) -> None:
+    """A lox site put into a promoter (the mouse U6 promoter of pSico) explains most of the changes there."""
+    n = len(rec.seq)
+    for x in finds:
+        if x["kind"] != "difference" or cards.get(x["slug"], {}).get("feature_type") != "promoter":
+            continue
+        for g in top_parts(rec):
+            s, e = bounds(g, n)
+            if re.match("lox", slug_of(g)) and x["start"] < s and e < x["end"]:
+                x["title"] = f"{_names(cards[x['slug']], x['slug'])} with a {cards[slug_of(g)].get('name', 'lox')} site inside"
+                x["text"] = f"The site stands at {s:,}\u2013{e:,}, within the promoter, and explains most of what differs from the catalog's copy."
+                break
+
+
+def natural_kin(rec, cards: dict, seqs: dict, finds: list[dict]) -> None:
+    """A relative of an engineered protein that has none of its changes is a form of the natural protein
+    (a sensor built on the M3 receptor is no DREADD): what is said of it says so."""
+    text = None
+    for x in finds:
+        c, q = cards.get(x.get("slug"), {}), (seqs.get(x.get("slug")) or ("", ""))[1].rstrip("*")
+        if not c.get("marks") or not q or not x["title"].startswith(("A relative of", "A piece of")):
+            continue
+        if text is None:
+            ring = rec.seq + rec.seq[:3000]
+            text = " ".join(_translate(rec, str(s[k:])) for s in (ring, ring.reverse_complement()) for k in range(3))
+        around = lambda at, r: q[max(0, at - 6):at - 1] + r + q[at:at + 5]
+        if all(around(at, old) in text and around(at, new) not in text for at, old, new in c["marks"]):
+            made = _join([f"{old}{at}{new}" for at, old, new in c["marks"]][:6])
+            x["text"] += f" The changes that make the engineered protein ({made}) are not here: at those places it has the natural residues."
+            if x["title"].startswith("A relative of"):
+                x["title"] = f"Related to {_names(c, x['slug'])}, without its changes"
+
+
 def without_its_change(rec, cards: dict) -> list[dict]:
     """A part named after a mutation does not lend its name to a copy that lacks it: TEV protease
     with Ser219 is not "TEV protease S219V with 1 residue change"."""

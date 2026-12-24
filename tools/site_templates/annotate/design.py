@@ -95,6 +95,12 @@ class Frame:
         return SeqFeature(loc, type=kind, qualifiers={"label": [label], "note": [note, COMPUTED]})
 
 
+def _bseri_door(s: str) -> tuple[int, int] | None:
+    """What two BseRI sites that point outwards cut out in front of a scaffold (GAGGAG, 10 and 8 bases on)."""
+    p, q = s.find("CTCCTC"), s.rfind("GAGGAG")
+    return (max(0, p - 8), min(len(s), q + 14)) if 0 <= p < q and p <= 12 and len(s) - q - 6 <= 12 else None
+
+
 def _cutters(s: str) -> list[str]:
     """Enzymes of _TYPE_IIS with a site in each direction, so that both ends are cut."""
     return [e for e, site in _TYPE_IIS.items() if site in s and _rc(site) in s
@@ -166,7 +172,11 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             if not near:
                 continue
             s = fr.text(lo, hi, g.location.strand)
-            if cut := _cloning_cut(s):
+            if (door := _bseri_door(s)) and not _has_site(s):
+                a, b = (lo + door[0], lo + door[1]) if g.location.strand != -1 else (hi - door[1], hi - door[0])
+                out.append(fr.feature(a, b, g.location.strand, "misc_feature", "guide cloning site (BseRI)",
+                                      f"BseRI cuts out these {b - a} bp; the guide goes in their place."))
+            elif cut := _cloning_cut(s):
                 out.append(_guide_door(fr, lo, hi, g.location.strand, cut))
             elif size > 300 and any(cards.get(slug_of(h), {}).get("coding") and _size(h) >= 200 and lo <= x[0] - 1 and x[1] <= hi for h in top_parts(rec)
                                     for x in [bounds(h, fr.n)]):
@@ -639,9 +649,10 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     return out
 
 
-# the overhangs of the MoClo, yeast toolkit and GreenGate standards
-_OVERHANGS = {"GGAG", "TGAC", "TCCC", "TACT", "CCAT", "AATG", "AGCC", "TTCG", "GCTT", "GGTA", "CGCT",
-              "CCCT", "ACCT", "AACA", "GGCT", "TCAG", "CTGC", "ACTA", "GTAT", "AACG", "TATG", "ATCC", "GCTG", "TACA", "GAGT", "CCGA"}
+# the overhangs of the MoClo, GreenGate and yeast toolkit standards; the two ends of a part follow one of them
+_OVERHANGS = ({"GGAG", "TGAC", "TCCC", "TACT", "CCAT", "AATG", "AGCC", "TTCG", "GCTT", "GGTA", "CGCT"},
+              {"ACCT", "AACA", "GGCT", "TCAG", "CTGC", "ACTA", "GTAT"},
+              {"CCCT", "AACG", "TATG", "ATCC", "GCTG", "TACA", "GAGT", "CCGA"})
 
 
 def _golden_gate_part(fr, whole: list) -> str:
@@ -660,7 +671,7 @@ def _golden_gate_part(fr, whole: list) -> str:
         b = rev[0] - skip - 4               # the first base of the right one
         size = (b - a) % fr.n
         left, right = fr.text(a, a + 4, 1), fr.text(b, b + 4, 1)
-        if 10 <= size <= 6000 and left != right and {left, right} <= _OVERHANGS and ori and not any((o - a) % fr.n < size for o in ori):
+        if 10 <= size <= 6000 and left != right and any({left, right} <= x for x in _OVERHANGS) and ori and not any((o - a) % fr.n < size for o in ori):
             if any((bounds(f, fr.n)[0] - 1 - a) % fr.n < size for f in whole if re.match("ccdB|lacZ|sacB|cat|CmR", slug_of(f))):
                 return f"An empty Golden Gate vector: {name} cuts out {size + 4:,} bp and leaves the overhangs {left} and {right}."
             return f"A Golden Gate part: {name} cuts out {size + 4:,} bp with the overhangs {left} and {right}."
@@ -861,7 +872,7 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
         return []
     return [{"kind": "design", "tone": "found", "minor": False, "slug": "tetO2" if "tetO2" in cards else "", "score": 58, "start": s, "end": e,
              "title": "A Tet promoter: " + (f"{makers[0]}, the activator it needs, is here too" if makers else "it needs an activator that is not on this plasmid"),
-             "text": f"{len(rows[0])} Tet operators stand in a row here. The gene behind them is made where the activator tTA or rtTA is present: tTA works without "
+             "text": f"{len(rows[0])} Tet operators stand in a row here. A gene read from them is made where the activator tTA or rtTA is present: tTA works without "
                      "tetracycline or doxycycline, rtTA with it.",
              "source": "PMID 1319065, PMID 7792603", "url": "https://pubmed.ncbi.nlm.nih.gov/7792603/"}]
 

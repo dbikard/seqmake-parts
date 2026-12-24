@@ -647,11 +647,24 @@ def common_name(p: dict) -> str:
     return "" if p.get("feature_type") == "promoter" and "promoter" not in common.lower() else common
 
 
+def part_file(slug: str) -> dict:
+    path = next(iter((ROOT / "parts").glob(f"*/{slug}.json")), None)
+    return json.loads(path.read_text(encoding="utf-8")) if path else {}
+
+
+def own_marks(slug: str) -> list | None:
+    """The single residues that make an engineered protein what it is, as [position, natural residue, residue here]."""
+    d = part_file(slug)
+    if d.get("molecule_type") != "protein":
+        return None
+    return [[f["start"] + 1, m[1], m[2]] for f in d["features"][1:] if f["end"] - f["start"] == 1
+            and (m := re.fullmatch(r"([A-Z])\d+([A-Z])", f["qualifiers"]["label"][0])) and d["sequence"][f["start"]] == m[2]] or None
+
+
 def own_numbering(slug: str) -> list | None:
     """Where the changes marked in a protein part are all numbered as papers do, a fixed number of residues
     off its own count (SUMOstar's R64T is residue 62), any other change in it is told in that count too."""
-    path = next(iter((ROOT / "parts").glob(f"*/{slug}.json")), None)
-    d = json.loads(path.read_text(encoding="utf-8")) if path else {}
+    d = part_file(slug)
     if d.get("molecule_type") != "protein":
         return None
     marked = [(f["start"] + 1, m) for f in d["features"][1:] if f["end"] - f["start"] == 1
@@ -678,6 +691,8 @@ def page_notes(slug: str) -> dict:
                     _NAMED.setdefault(base, []).append([f"{name} ({dead})", " ".join(p["changes"]), p["url"], what if "PAM" in what else ""])
     found["relatives"] = _NAMED.get(slug)
     found["numbering"] = found["numbering"] or own_numbering(slug)
+    found["marks"] = own_marks(slug)
+    found["met"] = part_file(slug).get("molecule_type") == "protein" and part_file(slug)["sequence"][0] == "M"
     return {k: [{x: y for x, y in n.items() if x != "quote"} for n in v] if k == "needs" else v for k, v in found.items() if v}
 
 
