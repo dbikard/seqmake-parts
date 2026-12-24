@@ -398,12 +398,28 @@ def switches(rec, cards: dict) -> list[dict]:
                                 f"{'lox' if enzyme == 'Cre' else 'FRT'} sites that face each other. {enzyme} turns it round and locks it there "
                                 f"(a {'DIO, or FLEX, ' if enzyme == 'Cre' else ''}switch)."
                                 + (f" {_join(more[:3])} {'turns' if len(more) == 1 else 'turn'} with it." if more else "")})
-    if len({slug_of(f)[:3] for v in pairs for f in v}) > 1 or {"lox", "FRT"} <= {k[:3] for k in sites} and out:
-        both = [v for v in pairs]
-        if not out or not both:
+    if len({slug_of(f)[:3] for v in pairs for f in v}) > 1:
+        if not out:
             return []
         return [{**out[0], "title": "A switch for Cre and Flp", "text": "Sites for both recombinases stand here head to head: what is made depends on "
                  "which of the two enzymes the cell has."}]
+    # a stop cassette of the other enzyme between the promoter and the switch: the gene needs both
+    for v in sites.values() if out else ():
+        other = {"lox": "Cre", "FRT": "Flp"}.get(slug_of(v[0])[:3])
+        mine = "Cre" if out[0]["title"].startswith("Cre") else "Flp"
+        if len(v) != 2 or v[0].location.strand != v[1].location.strand or other in (None, mine):
+            continue
+        a, b = sorted((fr.ends(x) for x in v), key=lambda x: (x[0] - fr.ends(v[0])[0]) % fr.n)
+        if (b[0] - a[1]) % fr.n > (a[0] - b[1]) % fr.n:
+            a, b = b, a
+        front, back = out[0]["start"] - 1, out[0]["end"]
+        way = 1 if 0 <= (front - b[1]) % fr.n <= 1500 else -1 if 0 <= (a[0] - back) % fr.n <= 1500 else 0
+        stops = [f for f in parts if way and f.location.strand == way and re.search(r"polyA|^SV40_PA", slug_of(f))
+                 and (fr.ends(f)[0] - a[1]) % fr.n + _size(f) <= (b[0] - a[1]) % fr.n]
+        if stops and " on" in out[0]["title"][-3:]:
+            gene = out[0]["title"].removeprefix(f"{mine} switches ").removesuffix(" on")
+            out[0] |= {"title": f"{gene[0].upper() + gene[1:] if gene.startswith('a relative') else gene} needs both Cre and Flp",
+                       "text": out[0]["text"] + f" In front of it, two {slug_of(v[0])} sites in the same direction flank a stop made of poly(A) signals: {other} has to cut that out as well."}
     return out[:1]
 
 

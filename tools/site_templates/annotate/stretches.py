@@ -32,6 +32,26 @@ def repeat_unit(seq: str) -> tuple[str, int] | None:
 _COAT_SITES = {"MS2": (2, "A[ACGT][CT]A", 4, "a loop of four bases, ANYA"), "PP7": (4, "ATATGG", 6, "the loop ATATGG")}
 
 
+# a target between the flanks and the loop of miR-30a, as in the shRNA libraries built on it
+_MIR30 = re.compile(r"TGTTGACAGTGAGCG[ACGT]([ACGT]{21})TAGTGAAGCCACAGATGTA([ACGT]{21})[ACGT]TGCC")
+
+
+def silencing_hairpin(rec) -> list[dict]:
+    """The short hairpin cloned in a miR-30a backbone, with the sequence it is aimed at."""
+    n, plus, flip = len(rec.seq), str(rec.seq).upper(), str.maketrans("ACGT", "TGCA")
+    found = {}
+    for way, one in ((1, plus), (-1, plus[::-1].translate(flip))):
+        for m in _MIR30.finditer(one + (one[:120] if rec.annotations.get("topology") == "circular" else "")):
+            pairs = sum(x == y for x, y in zip(m[1], m[2][::-1].translate(flip)))
+            a, b = m.start(1), m.end(2)
+            if pairs >= 17 and a < n:
+                found[(a if way == 1 else n - b) % n] = (m[1], (b - 1) % n + 1 if way == 1 else (n - a - 1) % n + 1)
+    return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": a + 1, "end": e, "score": 80,
+             "title": "A short hairpin that silences a gene is cloned here",
+             "text": f"It stands in the backbone of the microRNA miR-30a. The small RNA made from it pairs with {arm} in the target's messenger RNA."}
+            for a, (arm, e) in sorted(found.items())][:2]
+
+
 def coat_hairpins(rec) -> list[dict]:
     """Rows of the hairpin that the coat protein of MS2 or PP7 binds: a stem of five pairs, an unpaired A, two pairs
     or four, and a loop with bases of its own. Arrays are often made of copies with other bases in the stems, which no single sequence finds."""
@@ -163,6 +183,10 @@ def _shared(o, p) -> int:
     return sum(max(0, min(e, y) - max(s, x)) for s, e in (o.segments or [(o.start, o.end)]) for x, y in (p.segments or [(p.start, p.end)]))
 
 
+# the synthetic introns of C. elegans vectors (gtaagtttaaac ... ttttcag)
+_WORM_INTRON = re.compile(r"GTAAGTTTAAAC[ACGT]{20,45}TTTCAG")
+
+
 def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     """The stretches the catalog does not explain, each with the longest open reading
     frame that fills it, so the visitor can look it up. A frame may run on into a known
@@ -228,6 +252,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
             rival = next((o.length_aa for score, _, o, fused, _ in fits if o.strand != best.strand and not fused and not partner and score > 0.8 * top and _shared(o, best) > 0.5 * o.length_bp), 0)
         size, protein = (best.length_aa, best.protein_seq) if best else (0, "")
         on = False
+        worm = len(_WORM_INTRON.findall((seq + seq)[a:b])) or len(_WORM_INTRON.findall((seq + seq)[a:b][::-1].translate(str.maketrans("ACGT", "TGCA"))))
         # a frame that runs on from a part without a start codon of its own (behind a 2A peptide)
         if run := _runs_on(rec, a, b, cards or {}):
             if 3 * len(run[0]) > 0.7 * most:
@@ -237,6 +262,8 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
             continue
         unit = repeat_unit((seq + seq)[a:b])
         if unit:
+            size, protein, partner, on, rival, opens = 0, "", "", False, 0, 0
+        if worm:                        # read through introns, a frame says nothing of the protein
             size, protein, partner, on, rival, opens = 0, "", "", False, 0, 0
         here = None if best is None or on or not size else best
         held = sum(max(0, min(e + d, b) - max(s + d, a)) for s, e in (here.segments or [(here.start, here.end)]) for d in (0, n)) if here else 0
@@ -259,7 +286,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
         out.append({"also": [] if on or unit else also, "start": a % n + 1, "end": b if b <= n else b - n, "length": b - a, "yours": said[:4], "all_yours": len(said) == 1 and told >= 0.95 * (b - a),
                     "seq": (seq + seq)[a:b], "into": partner, "runs_on": on, "opens": opens, "beyond": bool(here) and held < here.length_bp - 3, "whole": held >= b - a, "orf": orf, "split": getattr(here, "split", ""), "marker": opens and any(_names(c, k) == partner and c.get("marker") and "bacteria" in _cells(c) for k, c in (cards or {}).items()),
                     "orf_aa": size, "protein": protein, "rival_aa": 0 if on else rival,
-                    **({"repeat": unit[0], "times": unit[1]} if unit else {})})
+                    **({"repeat": unit[0], "times": unit[1]} if unit else {}), **({"worm": worm} if worm else {})})
     for g in out:
         g["frame"] = frame_text(g)
         if g["frame"] and g["also"]:
@@ -339,6 +366,9 @@ def frame_text(g: dict) -> str:
     if g.get("repeat"):
         flip = g["repeat"][::-1].translate(str.maketrans("ACGT", "TGCA"))
         return f"The {len(g['repeat'])} bases {g['repeat']} ({flip} on the other strand), repeated {g['times']} times."
+    if g.get("worm"):
+        return (f"It holds {'a short intron' if g['worm'] == 1 else str(g['worm']) + ' short introns'} of the kind used in C. elegans vectors: "
+                "the protein can only be read once they are spliced out.")
     if not n:
         return ""
     two_a = re.search(r"\b[PTEF]2A\b", into or "")

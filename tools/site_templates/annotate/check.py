@@ -462,6 +462,11 @@ def own_starts(rec, cards: dict, seqs: dict) -> None:
             here, there = here[:-1], there[:-1]
         down = max(-shift, 0)
         move = 3 * (at - room)
+        # a chance ATG in a type IIS cloning site that is cut away when the gene is cloned
+        head = str(up[3 * at:] + f.extract(rec.seq)[:6]).upper()
+        if any((x in head or y in head) and sum(str(ring[:n + 5]).upper().count(z) for z in (x, y)) >= 2
+               for x, y in (("GAAGAC", "GTCTTC"), ("GGTCTC", "GAGACC"), ("CGTCTC", "GAGACG"), ("GCTCTTC", "GAAGAGC"))):
+            continue
         x, y = (s - 1 + move, e) if plus else (s - 1, e - move)
         if s > e or x < 0 or y > n:
             continue

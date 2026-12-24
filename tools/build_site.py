@@ -647,6 +647,19 @@ def common_name(p: dict) -> str:
     return "" if p.get("feature_type") == "promoter" and "promoter" not in common.lower() else common
 
 
+def own_numbering(slug: str) -> list | None:
+    """Where the changes marked in a protein part are all numbered as papers do, a fixed number of residues
+    off its own count (SUMOstar's R64T is residue 62), any other change in it is told in that count too."""
+    path = next(iter((ROOT / "parts").glob(f"*/{slug}.json")), None)
+    d = json.loads(path.read_text(encoding="utf-8")) if path else {}
+    if d.get("molecule_type") != "protein":
+        return None
+    marked = [(f["start"] + 1, m) for f in d["features"][1:] if f["end"] - f["start"] == 1
+              and (m := re.fullmatch(r"[A-Z](\d+)([A-Z])", f["qualifiers"]["label"][0])) and d["sequence"][f["start"]] == m[2]]
+    off = {at - int(m[1]) for at, m in marked}
+    return [[3, len(d["sequence"]), off.pop()]] if len(marked) > 1 and len(off) == 1 and off != {0} else None
+
+
 def page_notes(slug: str) -> dict:
     """What page_notes.json holds on a part: what its replicon needs, its known forms, its host in words."""
     if not _NOTES:
@@ -664,6 +677,7 @@ def page_notes(slug: str) -> dict:
                 for base, dead in (("nCas9_D10A", "D10A"), ("nCas9_H840A", "H840A"), ("dCas9", "D10A, H840A")):
                     _NAMED.setdefault(base, []).append([f"{name} ({dead})", " ".join(p["changes"]), p["url"], what if "PAM" in what else ""])
     found["relatives"] = _NAMED.get(slug)
+    found["numbering"] = found["numbering"] or own_numbering(slug)
     return {k: [{x: y for x, y in n.items() if x != "quote"} for n in v] if k == "needs" else v for k, v in found.items() if v}
 
 

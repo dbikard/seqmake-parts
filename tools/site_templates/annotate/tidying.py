@@ -84,6 +84,7 @@ def eight_histidines(rec) -> None:
             rec.features = [g for g in rec.features if not any(g is x for x in again)]
             if not any(slug_of(g) == "6xHis" and g is not f for g in top_parts(rec)):
                 f.qualifiers["label"] = [f"{6 + left + right}xHis"]
+                _rename_in_fusion(rec, f, "6xHis", f"{6 + left + right}xHis")
             f.qualifiers["note"] = [x for x in f.qualifiers.get("note", []) if "original_label" not in str(x)]
 
 
