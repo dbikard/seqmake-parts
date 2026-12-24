@@ -3278,3 +3278,85 @@ def test_two_halves_of_a_changed_gfp_turned_round_are_one_protein(page):
     s = _filler(300, 6281) + "ATG" + _coded(q[174:239] + "GGTGGS" + q[:48] + "A" + q[49:145])[:-3] + "TAA" + _filler(300, 6282)
     told = [f["title"] for f in _annotate(page, s)["insights"]["findings"]]
     assert sum("ermuted" in x for x in told) == 1 and not any("separate pieces" in x for x in told), told
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_the_last_guide_of_a_cas13_array_counts(page, flip):
+    dr = _part("RfxCas13d_direct_repeat")
+    guides = ("GTGACAGCCCTCCGACGGAAGAC", "CAGAACTGAGCATTGCTAACGCA", "CAGACGAAGAAAGTCAGCGGACA")
+    s = _filler(300, 6301) + _part("hU6") + "".join(dr + g for g in guides[1:]) + "TTTTTTT" + _filler(300, 6302)
+    labels = [f["label"] for f in _annotate(page, _turned(s, flip))["molecule"]["features"]]
+    assert {f"spacer: {g}" for g in guides[1:]} <= set(labels), labels
+
+
+@engine
+def test_a_leftover_t7_promoter_makes_no_t7_vector(page):
+    lead = _part("PT7") + "GGGAGACCACAACGG" + _part("T7_g10_leader_NcoI")
+    gene = "ATG" + _coded(_part("mCherry")[1:])
+    real = _annotate(page, lead + gene + _part("T7_terminator") + _filler(400, 6311) + _part("pUC_ori"))
+    left = _annotate(page, lead + _filler(200, 6312) + _part("CMV_enhancer") + _part("CMV_pcDNA3_form") + gene + _part("T7_terminator") + _filler(400, 6313) + _part("pUC_ori"))
+    t7 = lambda r: any("T7 expression vector" in k for k in r["insights"]["profile"]["kind"]) or any("T7 RNA polymerase" in f["title"] for f in r["insights"]["findings"])
+    assert t7(real) and not t7(left)
+
+
+@engine
+def test_the_exons_around_a_known_intron_are_no_proteins_of_their_own(page):
+    prot = "MPKPAVESEFSKVLKKHFPGERFRSSYMKRGGKILAAQGEEAVVAYLQGKSEEEPPNFQPDNKSRVTAEYQKWLEVMSRAHE"
+    s = _filler(300, 6321) + "TAA" + _coded(prot * 3)[:-3] + "CAG" + _part("ST-LS1_IV2_intron") + "GTT" + _coded("KESTVLIRAGS" * 6 + prot * 3) + _filler(300, 6322)
+    for g in _annotate(page, s)["insights"]["unexplained"]:
+        assert not g.get("frame"), g["frame"]
+
+
+@engine
+@pytest.mark.parametrize("slug", ["ratiometric_pHluorin", "superecliptic_pHluorin", "H2B_mouse", "amilCP", "TATAlox", "RLuc8"])
+def test_near_relatives_are_named_themselves(page, slug):
+    q = _part(slug)
+    s = _filler(300, 6331) + (q if set(q) <= set("ACGT") else _coded(q)) + _filler(300, 6332)
+    assert [p["slug"] for p in _annotate(page, s)["parts"]][:1] == [slug]
+
+
+@engine
+@pytest.mark.parametrize("slug,changes,name", [("IgG1_Fc_human", ((45, "A"), (109, "A")), "DAPA"), ("MS2_coat_protein", ((76, "E"), (82, "G")), "A81G"),
+                                               ("luc_plus", ((188, "Q"), (261, "Q")), "FlucDM")])
+def test_two_changes_with_one_name(page, slug, changes, name):
+    q = list(_part(slug))
+    for at, new in changes:
+        q[at - 1] = new
+    r = _annotate(page, _filler(300, 6341) + _coded("".join(q)) + _filler(300, 6342))
+    assert any(name in f["text"] and f.get("source") for f in r["insights"]["findings"] if f["slug"] == slug)
+
+
+def test_no_name_in_the_page_code_is_undefined():
+    """A name that is used and never imported only fails on the rare plasmid that reaches the line."""
+    import ast
+    import builtins
+    for f in sorted((ROOT / "tools" / "site_templates" / "annotate").glob("*.py")):
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        known = set(dir(builtins)) | {"__file__", "__name__"}
+        for x in ast.walk(tree):
+            if isinstance(x, (ast.FunctionDef, ast.ClassDef)):
+                known.add(x.name)
+            elif isinstance(x, (ast.Import, ast.ImportFrom)):
+                known |= {(a.asname or a.name).split(".")[0] for a in x.names}
+            elif isinstance(x, ast.Name) and not isinstance(x.ctx, ast.Load):
+                known.add(x.id)
+            elif isinstance(x, ast.arg):
+                known.add(x.arg)
+            elif isinstance(x, ast.ExceptHandler) and x.name:
+                known.add(x.name)
+        used = {(x.id, x.lineno) for x in ast.walk(tree) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load)}
+        assert not {u for u in used if u[0] not in known}, f.name
+
+
+@engine
+def test_a_changed_operator_inside_a_gene_is_chance(page):
+    """tetO with two bases put in, in the middle of an open frame and far from any promoter."""
+    site = _part("tetO")
+    q = "MDKKPLDVLISATGLWMSRTGTLHKIKHHEVSRSKIYIEMACGDHLVVNNSRSCRTARAFRHHKYRKTCKRCRVSDEDINNFLTRSTESKNSVKVRVVSAPKVKKAMPKSVSRAPKPLENSVSAKASTNTSRSVPSPAKSTPNSSVPA"
+    one = _coded(q)[:-3]
+    for k in range(3):
+        mid = "GCC"[:k] + site[:12] + "GT" + site[12:]
+        mid += "GCC"[:(3 - len(mid)) % 3]
+        r = _annotate(page, _filler(300, 6351) + one + mid + one + "TAA" + _filler(300, 6352))
+        assert "genbank" in r and not any(p["slug"] == "tetO" and "ins" in p["label"] for p in r["parts"] if "*" not in mid), r["parts"]

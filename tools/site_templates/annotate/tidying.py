@@ -204,6 +204,8 @@ def drop_scraps(rec, cards: dict) -> None:
     gone += [f for f in top_parts(rec) if (c := cards.get(slug_of(f), {})).get("feature_type") in ("terminator", "ribozyme", "ncRNA", "misc_RNA", "regulatory") and (c.get("bp") or 999) <= 120
              and not c.get("coding") and "scaffold" not in slug_of(f) and re.search(r"\(\d+-\d+\) \((?:\d+ changes|.*, .*)\)(?:_\d+)?$", str(f.qualifiers["label"][0]))]
     gone += [f for f in top_parts(rec) if slug_of(f).startswith("TRV_RNA2") and re.search(r"\(\d+-\d+\) \(", str(f.qualifiers["label"][0]))]
+    # the end of the small t region without its intron is coding sequence of large T
+    gone += [f for f in top_parts(rec) if slug_of(f) == "SV40_small_t_intron_region" and (r := piece_range(str(f.qualifiers["label"][0]))) and r[0] > 100]
     # a dozen and a half bases of a polyadenylation signal are chance
     gone += [f for f in top_parts(rec) if is_piece_of_part(f, cards) and "polyA" in slug_of(f) and _size(f) < 25 and _size(f) < 0.6 * (cards.get(slug_of(f), {}).get("bp") or 1)]
     # under 30 bases, or under 40 and less than half of a part that is no gene and no site: what it shares with a relative

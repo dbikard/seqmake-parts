@@ -686,7 +686,7 @@ def beyond_piece(f, a: int, b: int, rec, part, cards: dict) -> str:
                 lo, hi = (s - 1 - spot[1], s - 1 - spot[0]) if st == 1 else (e + spot[0], e + spot[1])
             else:
                 lo, hi = (e + spot[0], e + spot[1]) if st == 1 else (s - 1 - spot[1], s - 1 - spot[0])
-            if any(not is_piece_of_part(g, cards) and _size(g) > run and bounds(g, n)[0] - 1 <= lo % n + 3 and lo % n + run <= bounds(g, n)[1] + 3 for g in top_parts(rec) if g is not f):
+            if any(slug_of(g) != slug_of(f) and _size(g) > run and _overlap_span(g, lo % n + 1, lo % n + run, n) >= run - 6 for g in top_parts(rec)):
                 continue
             if run < len(want) - 20:
                 x, y = (1, run) if back else (len(dna) - run + 1, len(dna))
