@@ -3478,3 +3478,23 @@ def test_the_last_guide_of_a_cas12a_array(page):
     rep, trna = _part("LbCas12a_direct_repeat"), "GGCTCGTTGGTCTAGGGGTATGATTCTCGCTTAGGGTGCGAGAGGTCCCGGGTTCAAATCCCGGACGAGCCC"
     s = _filler(300, 6431) + _part("hU6") + rep + "CTGACTGCTCACTAGATGTTGAA" + rep + "CTAGGACCAGCCTGAGAGAGTTG" + trna + "TTTTTTT" + _filler(300, 6432)
     assert sum(f["label"].startswith("guide: ") for f in _annotate(page, s)["molecule"]["features"]) == 2
+
+
+@engine
+def test_adenoviral_vectors_and_gateway_sites_in_a_virus(page):
+    rc = lambda s: s[::-1].translate(str.maketrans("ACGT", "TGCA"))
+    kinds = lambda s: _annotate(page, s)["insights"]["profile"]["kind"]
+    s = _part("Ad5_ITR") + _filler(80, 6441) + _part("Ad5_psi") + _filler(600, 6442) + rc(_part("Ad5_ITR")) + _filler(200, 6443) + _part("ColE1")
+    assert "An adenoviral vector: it carries both ITRs and the packaging signal of adenovirus 5." in kinds(s)
+    sites = _part("Gateway_attL1") + _filler(600, 6444) + rc(_part("Gateway_attL2"))
+    assert any("Gateway entry" in k for k in kinds(_filler(200, 6445) + sites + _filler(200, 6446) + _part("ColE1")))
+    assert not any("Gateway entry" in k for k in kinds(s[:-len(_part("ColE1"))] + sites + _filler(200, 6447) + _part("ColE1")))
+
+
+@engine
+def test_a_domain_is_counted_as_in_its_whole_protein(page):
+    q = list(_part("DNMT3A_catalytic_domain"))
+    assert q[202] == "E"
+    q[202] = "G"
+    r = _annotate(page, _filler(300, 6451) + "ATG" + _coded("".join(q)) + _filler(300, 6452))
+    assert any("E814G" in f["text"] for f in r["insights"]["findings"]), [f["text"] for f in r["insights"]["findings"]]

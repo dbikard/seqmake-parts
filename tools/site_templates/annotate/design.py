@@ -576,6 +576,8 @@ def kind(rec, cards: dict, found=()) -> list[str]:
         out.append("A retroviral packaging plasmid: it makes MoMLV Gag and Pol.")
     if by(r"^AAV\d*_Rep78$") and by(r"^AAV\d+_cap$") and not itr:
         out.append("An AAV packaging plasmid: it carries rep and cap.")
+    if len(by(r"^Ad5_ITR")) == 2 and by(r"^Ad5_psi"):
+        out.append("An adenoviral vector: it carries both ITRs and the packaging signal of adenovirus 5.")
     if by(r"^T-DNA_left") and by(r"^T-DNA_right"):
         out.append("A binary vector for Agrobacterium: it carries both T-DNA borders.")
     # between the sites of a destination vector stands what kills or marks a cell that took no insert
@@ -586,7 +588,7 @@ def kind(rec, cards: dict, found=()) -> list[str]:
     # the sites of the MultiSite systems, with the cassette that cells without an insert die of
     elif len(set(map(slug_of, by(r"^Gateway_attR[1-5]")))) == 2 and by(r"^ccdB") and not (r1 and r2):
         out.append("A Gateway destination vector.")
-    elif not (by(r"^T-DNA_left") and by(r"^T-DNA_right")) and (len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
+    elif not (by(r"^T-DNA_left") and by(r"^T-DNA_right")) and not any("viral" in x for x in out) and (len(by(r"^Gateway_attL[1-5]")) == 2 or any(by(a) and by(b) for a, b in (
             (r"^Gateway_attL4", r"^Gateway_attR1"), (r"^Gateway_attR2", r"^Gateway_attL3")))):
         out.append("A Gateway entry plasmid: what lies between its att sites moves into a destination vector.")
     if by(r"^polyhedrin_promoter"):
