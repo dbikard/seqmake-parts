@@ -3360,3 +3360,49 @@ def test_a_changed_operator_inside_a_gene_is_chance(page):
         mid += "GCC"[:(3 - len(mid)) % 3]
         r = _annotate(page, _filler(300, 6351) + one + mid + one + "TAA" + _filler(300, 6352))
         assert "genbank" in r and not any(p["slug"] == "tetO" and "ins" in p["label"] for p in r["parts"] if "*" not in mid), r["parts"]
+
+
+@engine
+def test_a_turned_round_mapple_and_a_marker_behind_an_intron(page):
+    """Red sensors carry a permuted mApple; a marker whose first exon lies further up has its start codon there."""
+    red = _part("mApple")
+    late, early = red[171:236], red[12:75]                      # only these two are close to mApple, as in R-iLACCO
+    r = _annotate(page, _filler(300, 6361) + _coded("M" + late + "GGTGGSMVSKGEEDNMAII" + early + "DETRKAPQLDSTVGHKLN") + _filler(300, 6362))
+    told = [f["title"] for f in r["insights"]["findings"] if f["slug"] == "mApple"]
+    assert told and not any("in pieces" in t for t in told), told
+    gene = _coded(_part("SAT1"))[3:]
+    for ahead, silent in (("TAAATGACTGTCATACTAACCCATTTTTATAG", True), ("TAAATGACTGTCATTCAAACCCATTTTTATCG", False)):
+        r = _annotate(page, _filler(300, 6363) + ahead + gene + _filler(300, 6364))
+        assert silent != any("no start codon" in f["title"] for f in r["insights"]["findings"]), ahead
+
+
+@engine
+def test_a_protein_with_changes_near_its_ends_is_whole(page):
+    q = list(_part("TagBFP"))
+    for at, new in ((6, "R"), (11, "I"), (41, "I"), (86, "Q")):
+        q[at - 1] = new
+    r = _annotate(page, _filler(300, 6371) + _coded("".join(q)) + _filler(300, 6372))
+    assert any(p["slug"] == "TagBFP" and all(t in p["label"] for t in ("K6R", "M11I", "M41I", "E86Q")) for p in r["parts"]), r["parts"]
+
+
+@engine
+def test_tags_behind_a_signal_peptide_are_an_insert(page):
+    q = _part("dLNGFR")
+    r = _annotate(page, _filler(300, 6373) + _coded(q[:32] + "SAWSHPQFEKGSGDTYRYIGSGGKPIPNPLLGLDST" + q[32:]) + _filler(300, 6374))
+    told = [f for f in r["insights"]["findings"] if f["slug"] == "dLNGFR"]
+    assert told and not any("another beginning" in f["title"] for f in told), told
+
+
+@engine
+def test_nothing_behind_the_last_cas12a_repeat(page):
+    rep, one = _part("LbCas12a_direct_repeat"), "ATTTCCCAGCATGCCCTGCGAGG"
+    r = _annotate(page, _filler(300, 6375) + _part("hU6") + rep + one + rep + "CGAGTTTTCTTTTTGTTTCTCGAG" + _part("SV40_PA_terminator") + _filler(300, 6376))
+    guides = [f["label"] for f in r["parts"] + r.get("edits", []) if str(f.get("label", "")).startswith("guide: ")]
+    assert "CGAGTTTTC" not in r["genbank"].replace(" ", "").split("ORIGIN")[0] and one in r["genbank"], guides
+
+
+@engine
+def test_a_t7_promoter_with_only_genes_read_away_from_it(page):
+    away = (_part("CAG_promoter") + _coded(_part("sfGFP")))[::-1].translate(str.maketrans("ACGT", "TGCA"))
+    r = _annotate(page, _filler(300, 6377) + _part("PT7") + _part("lacO") + _part("T7_g10_leader_NcoI") + _filler(200, 6378) + away + _filler(200, 6379) + _part("T7_terminator") + _filler(300, 6380))
+    assert not any("T7 expression" in k for k in r["insights"]["profile"]["kind"]) and not any("T7 RNA polymerase" in f["title"] for f in r["insights"]["findings"])

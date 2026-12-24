@@ -7,6 +7,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
+    glows,
     edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
     _cells, _set_span, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
 from facts import profile, replicates
@@ -51,6 +52,23 @@ def _changes_of_piece(f, a: int, b: int, seq: tuple | None, rec) -> str:
     return _join((diff if len(diff) <= 6 else [f"{len(diff)} changed residues"]) + [other] * bool(other)) if diff or other else ""
 
 
+def _turned_round(rec, f, a: int, b: int, rest: tuple) -> bool:
+    """The end of a protein is read before its beginning, close by and in one open frame."""
+    n, (s, e), st = len(rec.seq), bounds(f, len(rec.seq)), f.location.strand
+    x, y, u, v = rest
+    late, early = ((a, b, s, e), (x, y, u, v)) if a > x else ((x, y, u, v), (a, b, s, e))
+    if late[0] <= early[1] or st not in (1, -1):
+        return False
+    lo, hi = (late[2], early[3]) if st == 1 else (early[2], late[3])
+    size, apart = (hi - lo) % n + 1, ((early[2] - late[3]) if st == 1 else (late[2] - early[3])) % n
+    if apart > 400 or size > 1200:
+        return False
+    read = (rec.seq + rec.seq)[lo - 1:lo - 1 + size]
+    read = str(read if st == 1 else read.reverse_complement())[(1 - late[0]) % 3:]
+    first = ((early[2] - late[2]) if st == 1 else (late[3] - early[3])) % n
+    return (first - early[0] + late[0]) % 3 == 0 and "*" not in _translate(rec, read)
+
+
 def _open_between(rec, f, a: int, b: int, rest) -> bool:
     """One open frame joins the piece and the other stretch of the protein, about as far apart as in the
     protein itself: it is not broken, but another protein that shares both."""
@@ -87,9 +105,9 @@ def _begins(f, rec) -> bool:
 def turned_glows(rec, cards: dict, finds: list[dict]) -> None:
     """A fluorescent protein whose second half comes first, in one reading frame: a circularly permuted one, no scraps."""
     n, ring = len(rec.seq), rec.seq + rec.seq
-    glows = [f for f in top_parts(rec) if any("fpbase" in r[2] for r in cards.get(slug_of(f), {}).get("relatives") or []) and piece_range(str(f.qualifiers["label"][0]))]
-    for f in glows:
-        for g in glows:
+    shining = [f for f in top_parts(rec) if glows(cards.get(slug_of(f), {})) and slug_of(f) != "cpEGFP" and piece_range(str(f.qualifiers["label"][0]))]
+    for f in shining:
+        for g in shining:
             a, b = (piece_range(str(x.qualifiers["label"][0])) for x in (f, g))
             if f is g or slug_of(f) != slug_of(g) or f.location.strand != g.location.strand or a[0] < 380 or b[1] > 560 or b[0] > 200:
                 continue
@@ -189,6 +207,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                                         "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
                     out[-1]["text"] += f" It carries {changed}."
+                    if papers := paper_numbers(re.findall(r"\b[A-Z]\d+[A-Z*]\b", changed), c):
+                        out[-1]["text"] += f" Papers number {'it' if len(papers) == 1 else 'them'} {_join(papers)}."
                 # a cloning site between the start codon and the rest: the gene is read all the same
                 if slug.startswith("lacZalpha") and "interrupted" not in out[-1]["title"] and a > 1 and (a - 1) % 3 == 0:
                     ring = str(rec.seq + rec.seq).upper()
@@ -246,7 +266,11 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     x, y, u, v = rest
                     title = f"{name} is here in pieces"
                     text = text.replace(f", {_pct(total)} of it.", ".", 1) + f" Positions {x:,}\u2013{y:,} of it are at {u:,}\u2013{v:,}, on the same strand."
-                    if c.get("coding") and _open_between(rec, f, a, b, rest):
+                    if glows(c) and slug != "cpEGFP" and _turned_round(rec, f, a, b, rest):
+                        title = f"A circularly permuted relative of {name}"
+                        text = (f"Its second part comes first: positions {max((a, b), (x, y))[0]:,}\u2013{max((a, b), (x, y))[1]:,} of {name} are read before positions {min((a, b), (x, y))[0]:,}\u2013{min((a, b), (x, y))[1]:,}, "
+                                "in one reading frame. Many fluorescent sensors are built this way.")
+                    elif c.get("coding") and _open_between(rec, f, a, b, rest):
                         title = f"A relative of {name}, or a chimera with it"
                         text = (f"One reading frame runs through both stretches that match {name}: positions {a:,}\u2013{b:,} of it are at {s:,}\u2013{e:,}, and {x:,}\u2013{y:,} at {u:,}\u2013{v:,}. "
                                 "Nothing interrupts it, but what stands between them is not the same as in the catalog's part.")
@@ -258,13 +282,14 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
             shared = False
-            glows = any("fpbase" in r[2] for r in c.get("relatives", []))
-            dark = glows and _dark(f, a, seqs.get(slug), rec)
+            fluorescent = glows(c)
+            dark = fluorescent and _dark(f, a, seqs.get(slug), rec)
             if dark:
                 title = f"A piece of {name} with another chromophore"
                 text = (f"These {_size(f):,} bp match positions {a:,}\u2013{b:,} of {name}. The chromophore is made of residues 65 to 67, "
                         f"which are {dark} here: this copy is not expected to glow.")
-            if glows and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
+            # the barrel of GFP and its like, not the infrared ones made from phytochromes
+            if fluorescent and slug != "cpEGFP" and 650 <= c["bp"] <= 760 and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
                 title = f"{'The first' if a <= 9 else 'The last'} part of {name}, about {'two thirds' if a <= 9 else 'one third'}"
                 text = ("Fluorescent proteins are split near here for complementation assays (BiFC): the two halves light up "
                         "when the proteins they are fused to meet.")
@@ -297,8 +322,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             others = also_in(slug, a, b, cards, seqs)
             if others:
                 text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
-                         if len(others) <= 3 else f" {len(others)} other parts have the same stretch." if glows else "")
-                if glows and len(others) > 3 and _size(f) < 0.5 * c["bp"]:     # which colour it is from cannot be told
+                         if len(others) <= 3 else f" {len(others)} other parts have the same stretch." if fluorescent else "")
+                if fluorescent and len(others) > 3 and _size(f) < 0.5 * c["bp"]:     # which colour it is from cannot be told
                     title = f"A piece of a fluorescent protein: {name} or a relative"
                     shared = True
                     for g in big:
@@ -460,6 +485,10 @@ def unread_markers(rec, cards: dict) -> list[dict]:
         frt = door is not None
         if intron and not (frt and re.match("FRT|lox|att", slug_of(door))):
             continue
+        ring = rec.seq + rec.seq + rec.seq
+        ahead = str(ring[n + s - 91:n + s + 11] if st == 1 else ring[n + e - 12:n + e + 90].reverse_complement()).upper()
+        if re.search("TACTAAC[ACGT]{2,60}[CT]AG[ACGT]{0,25}$", ahead):
+            continue                    # the end of a yeast intron stands right before it: the start codon is in the exon before
         f.qualifiers["unread"] = ["yes"]
         out.append({"kind": "broken", "tone": "found" if frt else "check", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 90,
                     "title": f"{name} has no start codon here",
@@ -700,7 +729,7 @@ def _other_half(f, first: bool, parts: list, cards: dict, rec):
     s, e = bounds(f, n)
     for g in parts:
         c, span = cards.get(slug_of(g), {}), piece_range(str(g.qualifiers["label"][0]))
-        if g is f or not span or g.location.strand != st or not any("fpbase" in r[2] for r in c.get("relatives", [])):
+        if g is f or not span or g.location.strand != st or not glows(c):
             continue
         if not (span[1] >= c["bp"] - 12 and span[0] >= 380 if first else span[0] <= 9 and span[1] <= 560):
             continue
@@ -1275,7 +1304,7 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             f.qualifiers["unfused"] = ["yes"]
             out.append({"kind": "unfused", "tone": "found", "minor": True, "slug": slug_of(f), "start": s, "end": e, "score": 44,
                         "title": f"A stop codon lies before the {_names(c, slug_of(f))}" + (f" at {s:,}\u2013{e:,}" if again else ""),
-                        "text": f"The open reading frame of {size // 3:,} residues in front of it ends "
+                        "text": "The open reading frame in front of it ends "
                                 + (f"{away:,} base{'s' * (away > 1)} before {'this copy of ' if again else ''}the {what}." if away else f"right before {'this copy of ' if again else ''}the {what}.")})
             continue
         if re.search("2A$|linker|signal|intein|NLS|NES", slug_of(f), re.I):

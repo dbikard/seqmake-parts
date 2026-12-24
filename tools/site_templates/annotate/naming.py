@@ -7,6 +7,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
+    glows,
     PART_IRI, _drop_changes, _is_whole, _join, _names, _overlap, _overlap_span, _rename_in_fusion, _set_span, _size, _translate,
     bounds, is_piece_of_part, paper_numbers, rename, slug_of, top_parts)
 
@@ -379,7 +380,7 @@ def true_names(rec, cards: dict, seqs: dict) -> list[dict]:
                 but = _join([f"{x}{at}{y}" for at, x, y, text in (
                     (80, "Q", "R", "HMKRHDFF"), (80, "R", "Q", "HMKQHDFF"), (231, "H", "L", "ITLGMDEL"), (231, "L", "H", "ITHGMDEL"))
                     if text in core and text not in q])
-        if not fits and any("fpbase" in r[2] for r in c.get("relatives", [])) and core:
+        if not fits and glows(c) and core and slug in seqs and slug != "cpEGFP":
             # no published protein is the same: one that is much closer than the catalog's part gives the name (YPet with A206K)
             off = lambda q: [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[-len(core):], core), len(q) - len(core) + 1) if x != y] if len(core) <= len(q) <= len(core) + 8 else ["?"] * 99
             mine = off(seqs[slug][1].rstrip("*"))

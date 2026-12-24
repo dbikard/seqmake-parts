@@ -9,7 +9,8 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    _called, MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _drop_changes, _join, _label, _names, _overlap, _overlap_span,
+    glows,
+    _called, _is_whole, MAX_INTRON_BP, same_share, MIN_GAP_BP, PART_IRI, _cells, _covered_by, _drop_changes, _join, _label, _names, _overlap, _overlap_span,
     _pct, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename,
     slug_of, top_parts)
 from naming import colour
@@ -239,6 +240,15 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                 if again:
                     out[-1] |= {"title": f"{name} with another beginning",
                                 "text": f"The last {tail} of its {len(prot)} residues are here, all the same. Other residues stand in front of them."}
+                    far, (s, e), n = 3 * (len(prot) - tail + 150), bounds(f, len(rec.seq)), len(rec.seq)
+                    inner, ring = 3 * (len(got) - tail), rec.seq + rec.seq + rec.seq        # what the feature already holds in front of the run
+                    front = str((ring[n + s - 1 - far:n + s - 1 + inner] if f.location.strand == 1 else ring[n + e - inner:n + e + far].reverse_complement()).translate())
+                    head = prot[:len(prot) - tail]
+                    at = front.rfind(head) if len(head) >= 8 else -1
+                    if at >= 0 and "*" not in front[at:]:
+                        put = len(front) - at - len(head)
+                        out[-1] |= {"title": f"{name} with an insert",
+                                    "text": f"All of its {len(prot)} residues are here, with {put} others between residues {len(head)} and {len(head) + 1}."}
         elif y - x >= 3 * len(prot) + 40:
             broken = c.get("marker") and "bacteria" in _cells(c) and not any(cards.get(slug_of(g), {}).get("feature_type") == "intron" for g in top_parts(rec))
             if broken:
@@ -462,7 +472,7 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
     out, n = [], len(rec.seq)
     ring = rec.seq + rec.seq + rec.seq
     # those of corals and anemones (mEos, mApple) have a chromophore of their own
-    red = lambda slug, q: "YG" in q[58:72] and any("fpbase" in r[2] for r in cards.get(slug, {}).get("relatives") or [])
+    red = lambda slug, q: "YG" in q[58:72] and glows(cards.get(slug, {}))
     for f in top_parts(rec):
         slug, span = slug_of(f), piece_range(str(f.qualifiers["label"][0]))
         q, st = (seqs.get(slug) or ("", ""))[1].rstrip("*"), f.location.strand
@@ -517,6 +527,53 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
                             "still become fluorescent, and many sensors are made with one.",
                     "source": "PMID 10500161", "url": "https://pubmed.ncbi.nlm.nih.gov/10500161/"})
     return out
+
+
+def whole_after_all(rec, cards: dict, seqs: dict) -> None:
+    """A protein drawn from its longest unchanged run, or without its first residues, whose frame goes on as nearly the
+    same protein up to both of its ends: it is all here, with changes."""
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    n, circular = len(rec.seq), rec.annotations.get("topology") == "circular"
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q, st = cards.get(slug, {}), (seqs.get(slug) or ("", ""))[1].rstrip("*"), f.location.strand
+        if not c.get("coding") or len(q) < 60 or st not in (1, -1) or "split" in f.qualifiers or f.qualifiers.get("recoded") or _size(f) >= 3 * len(q) or len(f.location.parts) > 1:
+            continue
+        span, got = piece_range(raw), str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate())
+        if span and (span[0] - 1) % 3:
+            continue
+        k = (span[0] - 1) // 3 if span else next((k for k in range(3, 41) if got[:12] == q[k:k + 12]), 0)
+        if not span and (not k or got[:12] == q[:12]):
+            continue
+        s, e = bounds(f, n)
+        ahead, behind = 3 * k, 3 * (len(q) - k) - _size(f)
+        lo, hi = (s - 1 - ahead, e + behind) if st == 1 else (s - 1 - behind, e + ahead)
+        if behind < 0 or hi - lo >= n or not circular and (lo < 0 or hi > n):
+            continue
+        bit = (rec.seq + rec.seq + rec.seq)[n + lo:n + hi]
+        here = str((bit if st == 1 else bit.reverse_complement()).translate())
+        diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q, here), 1) if x != y and i > 1]
+        ends = [(q[:k], here[:k]), (q[-(behind // 3):], here[-(behind // 3):])] if behind >= 3 else [(q[:k], here[:k])]
+        if "*" in here or len(diff) > 0.12 * len(q) or any(sum(x == y for x, y in zip(a, b)) < 0.6 * len(a) for a, b in ends):
+            continue
+        new = SeqFeature(SimpleLocation(0, 1, st), type="CDS")
+        _set_span(new, lo, hi, n)
+        if any(g is not f and cards.get(slug_of(g), {}).get("coding") and _overlap(g, new) > 0.2 * min(_size(g), _size(new)) for g in top_parts(rec)):
+            continue
+        kin = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", []))]
+        _drop_changes(rec, raw)
+        f.location = new.location
+        _is_whole(f)
+        label = c.get("name", slug) + (f" [{', '.join(diff)}]" if 0 < len(diff) <= 5 else f" [{len(diff)} changes]" if diff else "")
+        label = rename(rec, f, label)
+        for g in kin:
+            if g in rec.features:
+                g.qualifiers["parent"] = [label if str(x) == raw else x for x in g.qualifiers["parent"]]
+        for t in diff if len(diff) <= 5 else []:
+            at = 3 * (int(t[1:-1]) - 1)
+            g = SeqFeature(SimpleLocation(0, 1, st), type="misc_feature", qualifiers={"label": [t], "parent": [label]})
+            _set_span(g, *((lo + at, lo + at + 3) if st == 1 else (hi - at - 3, hi - at)), n)
+            rec.features.append(g)
 
 
 def true_starts(rec, cards: dict, own=()) -> None:
