@@ -103,6 +103,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     left = {str(f.qualifiers["label"][0]) for f in rec.features if "kozak" in slug_of(f).lower()}
     rec.features = [f for f in rec.features if not any("Kozak" in str(x) and str(x) not in left for x in f.qualifiers.get("parent", []))]
     missed_proteins(rec, cards, seqs or {})
+    check.open_fronts(rec, cards, seqs or {})
     proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
     drop_outmatched(rec, cards)
