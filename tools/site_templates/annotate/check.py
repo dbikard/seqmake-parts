@@ -230,7 +230,7 @@ def closest_form(rec, cards: dict, seqs: dict) -> None:
             continue
         here = str(f.extract(rec.seq)).upper()
         off = lambda p: sum(x != y for x, y in zip(here, p))
-        mine = off(q)
+        mine = min(off(q), edits(here, q))      # one base put in moves all the others, and is one change
         # a shorter relative that is here to the letter, over two or more of the changes
         core = next((o for o in seqs if o != slug and cards.get(o, {}).get("feature_type") == "promoter" and 25 <= len(p := _dna(seqs, o)) < len(q)
                      and (at := here.find(p)) >= 0 and sum(x != y for x, y in zip(p, q[at:at + len(p)])) >= 2), "")
@@ -350,6 +350,38 @@ def recount(rec, cards: dict, seqs: dict) -> None:
                     f.location = old
         if k != int(count[1]) and k > 5:
             rename(rec, f, f"{_plain(raw)} ({k} changes)")
+
+
+def open_fronts(rec, cards: dict, seqs: dict) -> None:
+    """The engine draws a protein without its first residues as a piece. One that is read from a start
+    codon further up in the same frame is no piece: it is drawn whole, and its beginning is told."""
+    n, ring = len(rec.seq), rec.seq + rec.seq + rec.seq
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, q, span = cards.get(slug, {}), _protein(seqs, slug), piece_range(raw)
+        if not span or not c.get("coding") or len(q) < 60 or f.location.strand not in (1, -1) or span[0] % 3 != 1 or len(f.location.parts) > 1:
+            continue
+        lost = span[0] // 3
+        if not 1 <= lost <= min(40, len(q) // 10) or span[1] < 3 * len(q) - 2 or _size(f) != span[1] - span[0] + 1:
+            continue
+        s, e = bounds(f, n)
+        plus, reach = f.location.strand == 1, min(6000, n - _size(f)) // 3 * 3
+        far = ring[n + s - 1 - reach:n + s - 1] if plus else ring[n + e:n + e + reach].reverse_complement()
+        lead = str(far.translate()).rpartition("*")[2]
+        got = str(f.extract(rec.seq).translate()).rstrip("*")
+        if "*" in got or got[0] == "M" or "M" not in lead:
+            continue
+        if q[0] != "M" and lost == 1:   # one changed first residue is a change (the C1A of an intein)
+            continue
+        behind = ring[n + e:n + e + reach] if plus else ring[n + s - 1 - reach:n + s - 1].reverse_complement()
+        if lost >= 6 and any(q[1:lost] in str(x[k:len(x) - (len(x) - k) % 3].translate()) for x in (behind, far) for k in range(3)):
+            continue                    # its first residues are here, elsewhere: in pieces, or circularly permuted
+        _is_whole(f)
+        if lead[-1] == "M":             # the start codon stands right in front
+            _set_span(f, s - 1 - 3 * plus, e + 3 * (not plus), n)
+            s, e = bounds(f, n)
+            rec.annotations.setdefault("starts", {})[slug, e if plus else s] = ("M" + got[:3], q[:lost + 3])
+        rename(rec, f, re.sub(r" \(\d+-\d+\)", "", raw, count=1))
 
 
 def begins_later(rec, cards: dict, seqs: dict) -> None:

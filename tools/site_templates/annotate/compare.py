@@ -117,6 +117,13 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
             best = None
         s, e = bounds(f, n)
         row = {"yours": own_label(f), "type": f.type, "start": s, "end": e}
+        # a gene the file writes in exons, of which one is drawn here under the same name
+        exon = next((g for g in ours if best is None and f.type == "CDS" and len(f.location.parts) > 1 and s <= e and "split" in g.qualifiers and g.location.strand == f.location.strand
+                     and _overlap(f, g) >= 0.9 * _size(g) and same_name(own_label(f), [_label(g), *cards.get(slug_of(g), {}).get("all_names", []), cards.get(slug_of(g), {}).get("name", "")], True)), None)
+        if exon is not None:
+            ours_hit.add(id(exon))
+            matched.append({**row, "ours": _label(exon), "common": _names(cards.get(slug_of(exon), {}), "") or _label(exon), "slug": slug_of(exon), "same_name": True})
+            continue
         if best is None:
             inside = next((g for g in ours if _overlap(f, g) >= 0.8 * _size(f)), None)
             c = cards.get(slug_of(inside), {}) if inside is not None else {}
@@ -146,9 +153,18 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
             same = False
         matched.append({**row, "ours": _label(best), "common": theirs, "slug": slug_of(best), "same_name": same})
     own_mask = coverage_mask(own, n)
+
+    def drawn_shorter(g) -> bool:
+        """The file has it under the same name, on fewer bases: a ribosome binding site of nine,
+        or the hairpin of a terminator, which a shorter part of ours fits as well."""
+        c = cards.get(slug_of(g), {})
+        kind = _kind_of(g, c.get("feature_type", ""))
+        return any(f.type not in _SKIP_OWN and f.location is not None and f.location.strand == g.location.strand and _size(f) and _overlap(f, g) >= 0.8 * _size(f)
+                   and _kind_of(f) == kind and same_name(own_label(f), [_label(g), c.get("name", ""), c.get("common", ""), *c.get("all_names", [])], bool(c.get("coding")))
+                   for f in everything)
     new = []
     for g in top_parts(rec):
-        if id(g) in ours_hit or is_minor(g) or _covered(g, own_mask) > 0.5 or any(
+        if id(g) in ours_hit or is_minor(g) or drawn_shorter(g) or _covered(g, own_mask) > 0.5 or any(
                 f.type in ("gene", "exon") and f.location is not None and _overlap(f, g) > 0.5 * max(_size(f), _size(g)) for f in everything):
             continue
         s, e = bounds(g, n)

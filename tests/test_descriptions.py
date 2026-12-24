@@ -32,3 +32,30 @@ def test_each_rule(text, what):
 
 def test_ordinary_names_are_not_taken_for_accessions():
     assert c.problems("J23119", "Strong synthetic promoter for E. coli, about ten times stronger than J23105 in one set of tests.") == []
+
+
+@pytest.mark.parametrize("text", [
+    "UniProt:P0C2P0 (canonical sequence; match, identity 1.0), verified by tools/import_uniprot_features.py",
+    "UniProt:P13249 (canonical sequence; normalized_to_canonical, identity 0.9)",
+    "AAK73773.1 residues 22-36, independently fetched and confirmed by Python string search",
+    "The -35 box (seq[18:24]=TTGCTT)",
+    "Source-verified to PDB 8RMO chain F",
+])
+def test_the_page_names_the_record_not_our_scripts(text):
+    note = {"features": [{"qualifiers": {"label": ["x"], "note": [text]}}]}
+    assert c.workshop_talk({"provenance": {"sequence_source": text}}) and c.workshop_talk(note)
+
+
+@pytest.mark.parametrize("text", [
+    "UniProt:P0C2P0, identical over 130 aa.",
+    "Engineered site; canonical sequence per Hartley, Temple & Brasch 2000.",
+    "Tol1 works independently of Tol2.",
+    "M21778, 10 differences over 2,239 bp (99.55% the same), no gaps",
+])
+def test_a_plain_source_passes(text):
+    assert c.workshop_talk({"provenance": {"sequence_source": text}}) == []
+
+
+def test_no_part_talks_of_our_scripts():
+    parts = Path(__file__).resolve().parent.parent / "parts"
+    assert [x for f in parts.glob("*/*.json") for x in c.workshop_talk(json.loads(f.read_text(encoding="utf-8")))] == []

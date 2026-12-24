@@ -623,6 +623,10 @@ for me, is there something I should know?
 
 `tools/check_descriptions.py` checks what a machine can (rules 1, 4 and 5); the rest is for the reader.
 
+It also reads `provenance.sequence_source`, `provenance.closest_deposit`, the notes and the claims, which stand on
+the part page too. They name the public record and how it compares ("UniProt:P0C2P0, identical over 130 aa."), never
+the script, the fetch or the check behind it, and positions are written as bases or residues counted from 1.
+
 ## Copy number of an origin
 
 An origin gives the copy number measured for a plasmid that carries it, as a `copy_number` claim with this

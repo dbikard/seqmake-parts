@@ -2,6 +2,8 @@
 """Descriptions are written for a person (AUTHORING.md, "Writing a description").
 
 Checks what a machine can: length, sentence length, no name repeated in front, no database talk.
+The source of the sequence, the notes and the claims stand on the part page too: they name the public
+record and how it compares, never the script or the steps that compared them.
 
     python tools/check_descriptions.py            # every part
     python tools/check_descriptions.py p15A bla   # some parts
@@ -24,6 +26,23 @@ FORBIDDEN = {
     "database talk": r"\b(?:records?|deposit(?:s|ed)?|catalog|retired|this part|the part|canonical|GenBank|UniProt|annotated)\b",
     "a quotation": r"(?:^|\s)['‘“\"][^'’”\"]{8,}['’”\"]",
 }
+
+WORKSHOP = re.compile(
+    r"\btools/|\w\.py\b|\b(?:source_finder|BioPython|PairwiseAligner|efetch|REST (?:API|fetch))\b|\bPython (?:string|substring|script)"
+    r"|\bidentity (?:1\.0|0\.\d)|\bnormali[sz]ed_\w+|canonical (?:sequence|isoform)[;,)]|\bbyte|\bseq\[\d"
+    r"|\bsource-verified\b|\bindependent(?:ly)?(?: \w+)? (?:re-?)?e?fetch|\bas stored\b|\bstored (?:site|sequence|strand|form)\b"
+    r"|\bstored on its\b|not a sequence_source", re.I)
+
+
+def workshop_talk(part: dict) -> list[str]:
+    """Texts of the part page that name our scripts or our checking instead of the public record."""
+    prov = part.get("provenance") or {}
+    texts = [(k, prov.get(k)) for k in ("sequence_source", "closest_deposit")]
+    texts += [(f"note of feature {i}", " ".join(f["qualifiers"].get("note") or [])) for i, f in enumerate(part.get("features") or [])]
+    texts += [(f"claim {i} {k}", c.get(k)) for i, c in enumerate(part.get("functional_claims") or [])
+              for k in ("label", "comment", "usefulness_rationale")]
+    return [f"{where}: our own checking, not the public record: {m[0]!r}" for where, x in texts
+            if isinstance(x, str) and (m := WORKSHOP.search(x))]
 
 
 def sentences(text: str) -> list[str]:
@@ -52,7 +71,7 @@ def main(slugs: list[str]) -> int:
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         n += 1
-        found = problems(d["features"][0]["qualifiers"]["label"][0], d.get("description") or "")
+        found = problems(d["features"][0]["qualifiers"]["label"][0], d.get("description") or "") + workshop_talk(d)
         bad += bool(found)
         for x in found:
             print(f"{d['slug']}: {x}")

@@ -23,7 +23,7 @@ from naming import (
     full_names, halves_of_b0015, lead_with_the_protein, most_alike, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, trc_not_tac, true_names, whole_relatives)
 from genes import (
-    complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, spliced_genes, trim_pieces, true_starts,
+    complete_domains, cut_tails, exon_chains, missed_proteins, only_ends, permuted, permuted_core, shortened_genes, spliced_genes, trim_pieces, true_starts,
     whole_genes, without_introns)
 from stretches import coat_hairpins, rows_of_sites, short_gaps, unexplained
 from findings import (
@@ -103,6 +103,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     left = {str(f.qualifiers["label"][0]) for f in rec.features if "kozak" in slug_of(f).lower()}
     rec.features = [f for f in rec.features if not any("Kozak" in str(x) and str(x) not in left for x in f.qualifiers.get("parent", []))]
     missed_proteins(rec, cards, seqs or {})
+    check.open_fronts(rec, cards, seqs or {})
     proven = check.before_naming(rec, own, cards, seqs or {})
     waiting_tags(rec, cards, seqs or {})
     drop_outmatched(rec, cards)
@@ -111,6 +112,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     whole = whole_genes(rec, cards, seqs or {})
     split += spliced_genes(rec, cards, seqs or {})
     whole += trim_pieces(rec, cards, seqs or {})
+    whole += shortened_genes(rec, cards, seqs or {})
     without_its_introns(rec, cards, seqs or {})
     permuted_core(rec, cards, core)
     turned = permuted(rec, cards, seqs or {})

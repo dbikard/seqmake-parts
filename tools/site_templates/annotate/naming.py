@@ -185,6 +185,15 @@ def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
         dna_ = f.extract(rec.seq)
         k = (1 - span[0]) % 3 if span else 0
         got = str(dna_[k:len(dna_) - (len(dna_) - k) % 3].translate()).rstrip("*")
+        # cut where its last residues differ: they may be those of a sibling
+        short = 3 * len(names[slug]) - span[1] if nearly and span else 0
+        if 0 < short <= 15:
+            lo, hi = bounds(f, len(rec.seq))
+            ring, m = rec.seq + rec.seq + rec.seq, len(rec.seq)
+            more = str((ring[m + hi:m + hi + short] if f.location.strand == 1 else ring[m + lo - 1 - short:m + lo - 1].reverse_complement()).translate())
+            got, short = (got + more, short) if "*" not in more and len(more) * 3 == short else (got, 0)
+        else:
+            short = 0
         if len(got) < 100 or "*" in got:
             continue
 
@@ -196,8 +205,12 @@ def nearest_part(rec, cards: dict, seqs: dict) -> list[str]:
         # of two as near, the one with the same end (FKBP12 F36V, not the unstable form with a changed end)
         tail = lambda q: sum(x != y for x, y in zip(q[-3:], got[-3:]))
         best = min(((apart(q), tail(q), s) for s, q in names.items() if abs(len(q) - len(got)) <= 6), default=None)
-        if not best or best[0][0] >= here[0] or best[0][0] > 0.05 * len(got):
+        if not best or best[0][0] > 0.05 * len(got) or (
+                (best[0][0], best[1]) >= (here[0], tail(names[slug])) if short else best[0][0] >= here[0]):
             continue
+        if short:
+            lo, hi = bounds(f, len(rec.seq))
+            _set_span(f, lo - 1 - (short if f.location.strand == -1 else 0), hi + (short if f.location.strand == 1 else 0), len(rec.seq))
         (_, _, d), _, new = best
         q = names[new]
         diff = [f"{x}{i}{y}" for i, (x, y) in enumerate(zip(q[max(0, d):], got[max(0, -d):]), max(0, d) + 1) if x != y and 3 < i <= len(q) - 3]

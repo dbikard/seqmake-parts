@@ -39,6 +39,17 @@ def test_wheel_sidecar_has_provenance_and_matches_the_wheel():
     assert sorted(p.name for p in WHEEL_DIR.glob("*.whl")) == [meta["wheel"]]
 
 
+@engine
+def test_the_installed_engine_is_the_one_the_page_ships():
+    """These tests mean nothing on another engine: pip install --force-reinstall --no-deps docs/assets/annotate/*.whl"""
+    import zipfile
+    import seqmake.annotate as installed
+    root = Path(installed.__file__).parents[2]
+    with zipfile.ZipFile(next(WHEEL_DIR.glob("*.whl"))) as z:
+        other = [n for n in z.namelist() if n.endswith(".py") and (not (root / n).exists() or (root / n).read_bytes() != z.read(n))]
+    assert not other, other
+
+
 # ------------------------------------------------------------- site build
 
 def test_build_annotate_writes_a_complete_page(tmp_path):
@@ -1098,22 +1109,6 @@ def test_a_long_piece_is_named_for_the_part_that_has_its_residues(page):
 
 
 @engine
-def test_the_fast_search_for_fused_parts_gives_what_the_engine_gives(page):
-    from types import SimpleNamespace as N
-    import random
-    r = random.Random(4)
-    aa = "ACDEFGHIKLMNPQRSTVWY"
-    prot = "M" + "".join(r.choice(aa) for _ in range(199))
-    near = "".join(r.choice(aa) if r.random() < 0.06 else x for x in prot)
-    orfs = [N(protein_seq=p, length_aa=len(p), start=0, end=3 * len(p) + 3, strand=s, segments=None)
-            for s in (1, -1) for p in (prot, "MKV" + prot + "GGS" + near, "MA" + near + "X" * 40, near[:150] + "GS" * 40)]
-    sets = page.engine._build_kmer_sets(orfs, page.engine._KMER_K)
-    part = N(protein_seq=prot)
-    ours = page._fusion_matches(orfs, sets, part, 9000)
-    assert ours and ours == page._engines_own(orfs, sets, part, 9000)
-
-
-@engine
 def test_a_tag_behind_the_stop_codon_of_an_insert_is_told(page):
     told = lambda mid: [f["title"] for f in _annotate(page, _filler(300, 371) + _open(300, 7) + mid + "GGTAAGCCTATCCCTAACCCTCTCCTCGGTCTCGATTCTACG" + "TAA" + _filler(300, 372))["insights"]["findings"] if f["kind"] == "unfused"]
     assert told("TAAGGTGGTGGTGGC") and not told("GGTGGTGGTGGC")
@@ -1401,14 +1396,6 @@ def test_every_expression_cassette_is_named(page):
     assert any("mammalian cells (CMV promoter) and E. coli (rhaBAD promoter)" in k for k in kind), kind
 
 
-def test_the_chance_of_a_long_match_is_computed_without_overflow():
-    import math
-    import annotate_page
-    own = lambda m, k, n: 2.0 * n * sum(math.comb(m, i) * 0.75 ** i * 0.25 ** (m - i) for i in range(k + 1))
-    assert math.isclose(annotate_page._chance(60, 5, 9000), own(60, 5, 9000), rel_tol=1e-9)
-    assert annotate_page._chance(5257, 900, 15000) < 1e-9
-
-
 @engine
 def test_a_provirus_is_no_transfer_vector(page):
     s = _filler(300, 831) + _part("HIV-1_LTR")
@@ -1499,10 +1486,13 @@ def test_an_open_frame_before_a_gene_is_no_fusion(page):
 
 
 @engine
-def test_a_second_his_tag_behind_the_stop_is_not_told_of_a_tagged_protein(page):
+def test_a_second_his_tag_behind_the_stop_is_told_by_its_place(page):
     h = "CATCATCATCATCATCAC"
     s = _filler(300, 951) + "ATG" + h + _coded(_changed("EGFP")) + "TAAGCTTGCA" + h + "TGA" + _filler(900, 952)
-    assert not any(f["kind"] == "unfused" for f in _annotate(page, s)["insights"]["findings"])
+    told = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "unfused"]
+    a = s.rindex(h) + 1
+    assert [f["title"] for f in told] == [f"The His tag (6xHis) at {a:,}\u2013{a + 17:,} is not on EGFP"]
+    assert "before this copy of the tag" in told[0]["text"] and told[0]["minor"]
 
 
 @engine
@@ -2102,10 +2092,11 @@ def test_the_share_of_equal_residues_counts_past_a_gap():
 
 
 @engine
-def test_the_tag_at_the_other_end_of_a_protein_is_not_forgotten(page):
+def test_the_tag_at_the_other_end_of_a_protein_is_told_by_its_place(page):
     gene = "ATG" + "CATCATCACCATCACCAC" + _coded(_changed("mNeonGreen"))[3:] + "TAA"
     r = _annotate(page, _filler(400, 2521) + _part("PT7") + "AGAAGGAGATATACC" + gene + "GGATCCGAATTCGAGCTCC" + "CACCACCACCACCACCAC" + "TGA" + _filler(400, 2522))
-    assert not any(f["kind"] == "unfused" for f in r["insights"]["findings"])
+    told = [f for f in r["insights"]["findings"] if f["kind"] == "unfused"]
+    assert len(told) == 1 and " at " in told[0]["title"] and "this copy of the tag" in told[0]["text"]
 
 
 @engine
@@ -3000,3 +2991,123 @@ def test_a_bioid_one_residue_short_is_no_changed_turboid(page):
     labels = [p["label"] for p in r["parts"]]
     assert any(x.startswith("BioID") for x in labels) and not any("TurboID" in x for x in labels), labels
     assert any("without one residue inside" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+
+
+def _turned(seq, flip=False, by=0):
+    from Bio.Seq import Seq
+    seq = seq[by:] + seq[:by]
+    return str(Seq(seq).reverse_complement()) if flip else seq
+
+
+@engine
+def test_a_shorter_feature_of_the_file_is_not_missing_from_it(page):
+    before = _filler(300, 2701)
+    seq = before + _part("rrnBT2") + _filler(300, 2702)
+    a = len(before) + 6
+    news = lambda *own: [x["slug"] for x in json.loads(page.annotate(_file(seq, *own).encode(), "x.gb", True))["insights"]["map_check"]["new"]]
+    assert not any(x.startswith("rrnBT2") for x in news(("terminator", a, a + 55, 1, {"label": ["rrnB T2 terminator"]})))
+    assert any(x.startswith("rrnBT2") for x in news(("misc_feature", 10, 60, 1, {"label": ["spacer"]})))
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_protein_without_its_first_residues_says_so(page, flip):
+    s = _filler(300, 2711) + "ATG" + _coded(_protein(60, 5) + _changed("mEGFP")[5:]) + _filler(600, 2712)
+    told = [f for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if "mEGFP" in f["title"]]
+    assert [f["title"] for f in told] == ["mEGFP without its first 5 residues"] and "MVSKG" in told[0]["text"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_piece_of_a_gene_across_the_numbering_start_is_one(page, flip):
+    piece = _coded(_changed("TetA"))[3 * 97:3 * 190]
+    before = _filler(300, 2721)
+    whole = _part("pUC_ori") + before + piece + _filler(600, 2722)
+    pieces = lambda s: [x for x in _annotate(page, s)["parts"] if x["slug"] == "TetA"]
+    plain = pieces(_turned(whole, flip))
+    cut = pieces(_turned(whole, flip, whole.index(piece) + 100))
+    assert len(plain) == len(cut) == 1 and plain[0]["label"] == cut[0]["label"] and cut[0]["start"] > cut[0]["end"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_tag_behind_the_stop_of_an_unnamed_frame_says_so(page, flip):
+    tag, orf = "CATCATCACCATCACCAC", _open(300, 5)
+    told = lambda s: [f for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if f["kind"] == "unfused"]
+    s = _filler(300, 2731) + orf + "TAAGGATCCGAATTCGAGCTAA" + tag + "TGA" + _filler(300, 2732)
+    assert [f["title"] for f in told(s)] == ["A stop codon lies before the His tag (6xHis)"]
+    assert not told(_filler(300, 2731) + orf + "GGATCCGAATTC" + tag + "TGA" + _filler(300, 2732))        # on the protein
+
+
+@engine
+def test_an_insertion_does_not_rename_a_t7_promoter(page):
+    p = _part("PT7")
+    r = _annotate(page, _filler(400, 2741) + p[:14] + "G" + p[14:18] + "A" + p[19:] + _filler(400, 2742))
+    assert not any(x["slug"] == "PT7_AGG" for x in r["parts"])
+    r = _annotate(page, _filler(400, 2741) + _part("PT7_AGG") + _filler(400, 2742))
+    assert any(x["slug"] == "PT7_AGG" for x in r["parts"])
+
+
+@engine
+@pytest.mark.parametrize("flip, cut", [(False, 0), (True, 0), (False, 700)])
+def test_rev_split_by_its_intron_is_told_with_both_exons(page, flip, cut):
+    rev = _coded(_changed("HIV-1_Rev"))
+    if not rev.startswith("ATG"):
+        rev = "ATG" + rev
+    # the junction as in HIV-1: 76 bases in the first exon, the intron GT...AG
+    intron = "GTAAGTAGTA" + _filler(900, 2751) + "TTTTTTTTCTTCCACACAG"
+    before = _filler(500, 2752)
+    whole = before + rev[:76] + intron + rev[76:] + _filler(800, 2753)
+    found = [f for f in _annotate(page, _turned(whole, flip, cut))["insights"]["findings"] if f["slug"] == "HIV-1_Rev"]
+    assert [f["title"] for f in found] == ["HIV-1 Rev is split by an intron"], found
+    n, a = len(whole), len(before)
+    spans = [(a, a + 76), (a + 76 + len(intron), a + len(intron) + len(rev) - 3)]     # to the last residue, as the part is drawn
+    for x, y in spans:
+        x, y = (x - cut) % n, (y - cut - 1) % n + 1
+        assert (f"{n - y + 1:,}\u2013{n - x:,}" if flip else f"{x + 1:,}\u2013{y:,}") in found[0]["text"], found[0]["text"]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_resistance_gene_with_a_stretch_left_out_is_no_marker(page, flip):
+    gene = _coded(_changed("kanR_Tn903"))
+    s = _part("p15A") + _filler(300, 2761) + gene[:3 * 103] + gene[3 * 185:] + _filler(400, 2762)
+    x = _annotate(page, _turned(s, flip))["insights"]
+    told = [f for f in x["findings"] if f["kind"] == "broken"]
+    assert [f["title"] for f in told] == ["KanR (aph(3')-Ia) without residues 104\u2013185"] and told[0]["end"] - told[0]["start"] + 1 in (len(gene) - 246, len(gene) - 249)
+    assert not any("Kan" in m for m in x["profile"]["markers"])
+
+
+@engine
+def test_a_gfp_with_introns_goes_by_the_form_its_residues_are(page):
+    gene = _part("GFP_Fire_introns")
+    r = _annotate(page, _filler(300, 2771) + gene + _filler(300, 2772))
+    assert not any(x["slug"] == "GFPmut3" or "GFPmut3" in x["label"] for x in r["parts"])
+    told = [f["title"] for f in r["insights"]["findings"] if f["kind"] == "spliced"]
+    assert not told or "S65C" in told[0], told
+
+
+@pytest.mark.parametrize("turn", [0, 60, 4000])
+def test_a_cut_itr_is_not_joined_to_the_whole_one(page, turn):
+    """Wherever the numbering starts, also inside the whole copy: its bases are not the rest of the cut one."""
+    itr = json.loads((ROOT / "parts" / "candidate" / "AAV2_vector_ITR.json").read_text(encoding="utf-8"))["sequence"].upper()
+    seq = itr + PUC19[:2600] + itr[:58] + PUC19[500:2600]
+    seq = seq[turn:] + seq[:turn]
+    assert not [f for f in _annotate(page, seq)["insights"]["findings"] if "in pieces" in f["title"]]
+
+
+@engine
+def test_an_intein_that_lost_its_first_cysteine_says_so(page):
+    """C1A stops splicing: the first residue is a change, not another beginning."""
+    q = _part("Mtu_RecA_mini-intein_CM").rstrip("*")
+    assert q[0] == "C"
+    r = _annotate(page, _filler(300, 6001) + _coded("M" + _protein(60, 6) + "A" + q[1:] + _protein(60, 7)) + _filler(300, 6002))
+    assert any("C1A" in p["label"] for p in r["parts"]), [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_the_shortened_ms2_coat_protein_is_not_called_broken(page):
+    q = _part("MS2_coat_protein_dlFG_V29I").rstrip("*")
+    r = _annotate(page, _filler(300, 6003) + _coded(q) + _filler(300, 6004))
+    assert [p["slug"] for p in r["parts"] if "coat" in p["label"]] == ["MS2_coat_protein_dlFG_V29I"]
+    assert not any(f["kind"] == "broken" for f in r["insights"]["findings"])

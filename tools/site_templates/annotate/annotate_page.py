@@ -43,48 +43,6 @@ _stories: dict[str, dict] = {}          # part slug -> its sourced story
 FROM_FILE = "from your file"            # the note on a visitor's own feature
 
 
-def _fusion_matches(orfs: list, orf_kmer_sets: list, part, seq_len: int, min_identity: float = 0.90, k: int = engine._KMER_K) -> list:
-    """The engine's search for a coding part inside longer reading frames, with the same results.
-    The engine compares the part at every position of the frame, which took 20 s in the browser
-    for a Cas9 in a long fusion; this looks only where a stretch of it is exact
-    (``_near_match_positions``, which the engine uses for domains). Drop it once the engine does."""
-    prot = part.protein_seq
-    size = len(prot or "")
-    if size < 5:
-        return []
-    most, matches, seen = int(size * (1 - min_identity)), [], set()
-    words = {prot[i:i + k] for i in range(size - k + 1)}
-    for orf, held in zip(orfs, orf_kmer_sets):
-        read = orf.protein_seq
-        if len(read) < size or orf.length_aa == size:
-            continue
-        exact = prot in read
-        if not exact and (not held or not words or len(words & held) / len(words) < engine._KMER_THRESHOLD):
-            continue
-        for pos in engine._near_match_positions(read, prot, 0 if exact else most):
-            there = read[pos:pos + size]
-            off = 0 if exact else len(engine.substitution_tokens(prot, there, limit=most)) + engine._unread_residues(prot, there)
-            if off > most:
-                continue
-            start, end, segments = engine._domain_to_dna_coords(orf, pos, size, seq_len)
-            if (start, end, orf.strand) not in seen:
-                seen.add((start, end, orf.strand))
-                matches.append((start, end, orf.strand, 1.0 - off / size, orf.start, orf.end, segments))
-    return matches
-
-
-def _chance(match_len: int, mismatches: int, genome_len: int) -> float:
-    """engine._dna_spurious_expected in logarithms: its binomials overflow on long parts (AMA1)."""
-    from math import exp, lgamma, log
-    return 2.0 * genome_len * sum(exp(lgamma(match_len + 1) - lgamma(k + 1) - lgamma(match_len - k + 1)
-                                      + k * log(0.75) + (match_len - k) * log(0.25)) for k in range(min(mismatches, match_len) + 1))
-
-
-engine._dna_spurious_expected = _chance
-_engines_own = engine._find_cds_fusion_matches
-engine._find_cds_fusion_matches = _fusion_matches
-
-
 def init(catalog_dir: str, cards_json: str = "", stories_json: str = "") -> str:
     """Load the catalog once; ``cards_json`` is the bundle's per-part cards
     (names, synonyms), used for the downloaded GenBank. Returns JSON
@@ -302,7 +260,7 @@ def unlike(f, rec, dna: str) -> str:
     if (at := dna.find(here)) >= 0:
         return f"its bases {at + 1:,}\u2013{at + k:,} of {n:,}"
     off = [f"{a.lower()}{i}{b.lower()}" for i, (a, b) in enumerate(zip(dna, here), 1) if a != b] if k == n else []
-    if 0 < len(off) <= 3:
+    if 0 < len(off) <= 3 and edits(here, dna) == len(off):      # one base put in moves those behind it
         return ", ".join(off)
     size = "" if k == n else f"{k:,} bases, {n:,} in the catalog"
     if n > 3000 or abs(n - k) > 0.05 * n or (apart := edits(here, dna)) > 0.15 * n:

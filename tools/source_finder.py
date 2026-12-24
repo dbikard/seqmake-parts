@@ -202,11 +202,13 @@ def protein_source(part: dict) -> dict | None:
          if str(x).startswith(("UniProt:", "NCBI:"))), None)
     if not acc:
         return None
+    n, same = len(part.get("sequence") or ""), imp.get("identity")
+    # what the visitor reads: the record, and how the part compares with it
+    source = (f"{acc}, identical over {n} aa." if same == 1 and n else
+              f"{acc}, {same:.2%} identical: name the differences." if same is not None else f"{acc}.")
     return {"kind": "protein", "accession": acc,
             "match": imp.get("status"), "identity": imp.get("identity"),
-            "sequence_source": (f"{acc} (canonical sequence; {imp.get('status', 'see UniProt')}"
-                                f"{', identity ' + str(imp.get('identity')) if imp.get('identity') is not None else ''}),"
-                                " verified by tools/import_uniprot_features.py")}
+            "sequence_source": source}
 
 
 # ---- BLAST orchestration (reuses blast.py) ---------------------------------
