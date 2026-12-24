@@ -20483,6 +20483,32 @@ part:jGCaMP8s a sbol:Component ;
     cat:slug "jGCaMP8s" ;
     cat:sourceAccession "NCBI:UPU99502.1" .
 
+part:kanR_KanMX a sbol:Component ;
+    rdfs:label "aph(3')-Ia (KanMX)" ;
+    dcterms:description "The G418 (geneticin) resistance gene of the yeast kanMX cassettes, such as those of the pFA6a and pUG6 vectors. It is the kanamycin resistance enzyme of Tn903 with another beginning." ;
+    dcterms:references pubmed:6270337,
+        pubmed:7747518 ;
+    dcterms:title "aph(3')-Ia (KanMX)" ;
+    sbol:displayId "kanR_KanMX" ;
+    sbol:hasFeature part:kanR_KanMX_feature_0,
+        part:kanR_KanMX_feature_1,
+        part:kanR_KanMX_feature_2,
+        part:kanR_KanMX_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:kanR_KanMX_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/CAA05683.1> ;
+    skos:altLabel "KanMX",
+        "kanMX4",
+        "kanMX6" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "yeast" ;
+    cat:partType "resistance" ;
+    cat:slug "kanR_KanMX" ;
+    cat:sourceAccession "NCBI:CAA05683.1" .
+
 part:kanR_Tn5 a sbol:Component ;
     rdfs:label "aph(3')-IIa" ;
     dcterms:description "Kanamycin and neomycin resistance gene of transposon Tn5, also known as neo or nptII. It selects bacteria with kanamycin and mammalian cells with G418. This is the original Tn5 enzyme; many vectors carry a version with one amino acid changed, R177S." ;
@@ -80169,6 +80195,54 @@ part:jGCaMP8s_feature_2_range a sbol:Range ;
     sbol:sequence part:jGCaMP8s_sequence ;
     sbol:start 276 .
 
+part:kanR_KanMX_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Aminoglycoside phosphotransferase" ;
+    sbol:displayId "kanR_KanMX_feature_0" ;
+    sbol:hasLocation part:kanR_KanMX_feature_0_range ;
+    sbol:role so:0000417 .
+
+part:kanR_KanMX_feature_0_range a sbol:Range ;
+    sbol:end 260 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_KanMX_sequence ;
+    sbol:start 29 .
+
+part:kanR_KanMX_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Active site: Proton acceptor (D196)" ;
+    sbol:displayId "kanR_KanMX_feature_1" ;
+    sbol:hasLocation part:kanR_KanMX_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:kanR_KanMX_feature_1_range a sbol:Range ;
+    sbol:end 196 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_KanMX_sequence ;
+    sbol:start 196 .
+
+part:kanR_KanMX_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (N201)" ;
+    sbol:displayId "kanR_KanMX_feature_2" ;
+    sbol:hasLocation part:kanR_KanMX_feature_2_range ;
+    sbol:role so:0000409 .
+
+part:kanR_KanMX_feature_2_range a sbol:Range ;
+    sbol:end 201 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_KanMX_sequence ;
+    sbol:start 201 .
+
+part:kanR_KanMX_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "Binding site (D214)" ;
+    sbol:displayId "kanR_KanMX_feature_3" ;
+    sbol:hasLocation part:kanR_KanMX_feature_3_range ;
+    sbol:role so:0000409 .
+
+part:kanR_KanMX_feature_3_range a sbol:Range ;
+    sbol:end 214 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:kanR_KanMX_sequence ;
+    sbol:start 214 .
+
 part:kanR_Tn5_E182D_claim_reduced_activity a cat:FunctionalClaim ;
     rdfs:label "E182D substantially reduces the enzyme activity; plants and bacteria with it are less resistant." ;
     dcterms:references pubmed:2159150 ;
@@ -99900,6 +99974,12 @@ part:hRluc_sequence a sbol:Sequence ;
 part:jGCaMP7s_sequence a sbol:Sequence ;
     sbol:displayId "jGCaMP7s_sequence" ;
     sbol:elements "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRVIGRLSSLENVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKELFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:kanR_KanMX_sequence a sbol:Sequence ;
+    sbol:displayId "kanR_KanMX_sequence" ;
+    sbol:elements "MGKEKTHVSRPRLNSNMDADLYGYKWARDNVGQSGATIYRLYGKPDAPELFLKHGKGSVANDVTDEMVRLNWLTEFMPLPTIKHFIRTPDDAWLLTTAIPGKTAFQVLEEYPDSGENIVDALAVFLRRLHSIPVCNCPFNSDRVFRLAQAQSRMNNGLVDASDFDDERNGWPVEQVWKEMHKLLPFSPDSVVTHGDFSLDNLIFDEGKLIGCIDVGRVGIADRYQDLAILWNCLGEFSPSLQKRLFQKYGIDNPDMNKLQFHLMLDEFF" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
