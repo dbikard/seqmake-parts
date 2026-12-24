@@ -3313,7 +3313,7 @@ def test_the_exons_around_a_known_intron_are_no_proteins_of_their_own(page):
 def test_near_relatives_are_named_themselves(page, slug):
     q = _part(slug)
     s = _filler(300, 6331) + (q if set(q) <= set("ACGT") else _coded(q)) + _filler(300, 6332)
-    assert [p["slug"] for p in _annotate(page, s)["molecule"]["features"]][:1] == [slug]
+    assert [p["slug"] for p in _annotate(page, s)["parts"]][:1] == [slug]
 
 
 @engine

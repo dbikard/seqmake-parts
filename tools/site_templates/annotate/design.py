@@ -692,7 +692,8 @@ def _golden_gate_part(fr, whole: list) -> str:
         size = (b - a) % fr.n
         left, right = fr.text(a, a + over, 1), fr.text(b, b + over, 1)
         if 40 <= size <= 6000 and left != right and ori and not any((o - a) % fr.n < size for o in ori) and any((h - a) % fr.n < size for h in held):
-            return f"An empty Golden Gate vector: {name} cuts out {size + over:,} bp, its own sites with them, and leaves the overhangs {left} and {right}."
+            known = {left, right} == {"ATG", "GGT"} if over == 3 else any({left, right} <= w for w in _OVERHANGS)
+            return f"An empty {'Golden Gate' if known else 'cloning'} vector: {name} cuts out {size + over:,} bp, its own sites with them, and leaves the overhangs {left} and {right}."
     for name, site, skip in (("BsaI", "GGTCTC", 1), ("BsmBI", "CGTCTC", 1), ("BbsI", "GAAGAC", 2)):
         fwd = [m.start() for m in re.finditer(site, ring) if m.start() < fr.n]
         rev = [m.start() for m in re.finditer(_rc(site), ring) if m.start() < fr.n]
