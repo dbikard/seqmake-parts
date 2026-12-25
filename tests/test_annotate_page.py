@@ -2363,17 +2363,17 @@ def test_the_lower_copy_number_is_not_told_beside_a_stronger_origin(page):
 
 
 @engine
-def test_the_reading_frame_is_followed_to_its_stop_codon(page):
+def test_a_long_reading_frame_goes_on_into_the_stretch(page):
     long = _protein(2300, 2821)
     s = _part("pUC_ori") + _filler(400, 2822) + _coded(_part("mTurquoise2") + long) + "TAA" + _filler(500, 2823)
     told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
-    assert "after 2,300 codons" in told or "all of its 2,300 codons" in told, told
+    assert "goes on into this stretch" in told and "stop codon after" not in told, told
 
 
 @engine
 def test_frames_that_are_seldom_genes_are_not_told(page):
     r = _annotate(page, _part("pUC_ori") + _filler(400, 2831) + _coded(_protein(130, 2832)) + "TAA" + _filler(500, 2833))
-    assert not any("would encode" in g["frame"] or "No open reading frame" in g["frame"] for g in r["insights"]["unexplained"])
+    assert not any("open reading frame" in g["frame"] for g in r["insights"]["unexplained"])
 
 
 @engine
