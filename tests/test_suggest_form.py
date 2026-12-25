@@ -87,3 +87,19 @@ def test_the_visitors_sequence_is_sent_only_if_they_tick_it(page):
     page.check("#sg-priv")
     assert insert[:20] in page.inner_text("#sg-privt")      # shown before it is sent
     assert insert[:20] in sent(page)[1]["body"]
+
+
+def test_every_page_has_a_link_to_report_a_mistake(page):
+    pages = [p for p in SITE.rglob("index.html") if "pyodide" not in p.parts]
+    without = [str(p.relative_to(SITE)) for p in pages if 'data-suggest="mistake"' not in p.read_text(encoding="utf-8")
+               and "http-equiv" not in p.read_text(encoding="utf-8")]
+    assert len(pages) > 1000 and not without, without[:5]
+    page.goto(page.base + "parts/EGFP/")
+    page.locator("footer [data-suggest=mistake]").click()
+    assert page.inner_text("#sg-t") == "Report a mistake"
+    page.fill("#sg-new", "The excitation peak is wrong.")
+    url, q = sent(page)
+    assert "EGFP" in q["title"] and "The excitation peak is wrong." in q["body"]
+    # an annotated plasmid fills the window and has no footer: the link is under its feature list
+    page.goto(page.base + "annotate/")
+    assert page.locator(".acts [data-suggest=mistake]").count() == 1

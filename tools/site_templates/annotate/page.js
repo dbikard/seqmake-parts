@@ -25,9 +25,11 @@
   }
 
   // ---------------------------------------------------------------- the engine
+  let tries = 0;
   function start() {
-    worker = new Worker("worker.js");
+    const mine = worker = new Worker("worker.js");
     worker.onmessage = (ev) => {
+      if (worker !== mine) return;          // a late word from one that was given up
       const m = ev.data;
       if (m.type === "status") { if (!busy) say(m.text + " You can give your plasmid already."); }
       else if (m.type === "ready") {
@@ -43,6 +45,12 @@
         say(`Done in ${m.seconds} s, on your computer.`);
         show(r);
       } else if (m.type === "error") {
+        if (m.boot && tries < 2) {          // one dropped download must not end the visit: start again, with a fresh worker
+          tries++; worker.terminate(); worker = null;
+          say("A download was interrupted. Trying again…");
+          setTimeout(() => { start(); if (busy) { busy = false; again = false; run(); } }, 700 * tries);
+          return;
+        }
         busy = false;
         if (again && !m.boot) { again = false; run(); return; }
         again = false; view(false);
