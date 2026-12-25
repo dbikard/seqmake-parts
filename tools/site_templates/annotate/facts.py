@@ -26,11 +26,17 @@ def _leads_to(promoter, gene, n: int, most: int = 1000) -> bool:
 _HELPED = {"RK2_oriV": "trfA", "pWV01_ori": "repA_pWV01|repA_pSH71", "pBBR1_oriV": "pBBR1_Rep", "pVS1_oriV": "pVS1_RepA", "pJV1_ori": "pJV1_Rep", "RSF1010_oriV": "RSF1010_RepA"}
 
 
+def _core_of_em7(g) -> bool:
+    """Its first 46 bases hold both boxes and the start of the RNA: the form of many vectors."""
+    span = piece_range(_label(g)) if slug_of(g) == "PEM7" else None
+    return bool(span) and span[0] <= 2 and span[1] >= 46
+
+
 def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
     """The kinds of cell in which this copy of a resistance gene selects; empty when that is
     not known, None when it is no marker here (cat as a reporter)."""
     n, own = len(rec.seq), _cells(c)
-    promoters = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and not is_piece_of_part(g, cards)
+    promoters = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and (not is_piece_of_part(g, cards) or _core_of_em7(g))
                  and not re.match(r"P?T7|P?T3|P?SP6", slug_of(g))         # read by a phage's polymerase only
                  and (slug_of(g) != "CMV" or "TATATAAGCAGAGCT" in str(g.extract(rec.seq)).upper())]     # without its TATA box it is an enhancer
     near = [g for g in promoters if _leads_to(g, f, n, 300)]

@@ -3557,3 +3557,9 @@ def test_a_cmv_without_its_tata_box_does_not_tell_of_mammalian_cells(page):
 def test_a_marker_behind_a_fly_promoter_selects_fly_cells(page):
     told = _annotate(page, _part("pUC_ori") + _filler(300, 6471) + _part("Pbla") + _coded(_part("blaTEM-116")) + "TAA" + _filler(300, 6472) + _part("hsp70_promoter") + _filler(60, 6473) + _coded(_part("bsr")) + "TAA" + _filler(300, 6474))["insights"]["profile"]["selects"]
     assert "insect cells" in told["BlastR"] and "mammalian cells" not in told["BlastR"] and "bacteria" not in told["BlastR"], told
+
+
+@engine
+def test_the_core_of_em7_drives_a_marker_in_bacteria(page):
+    told = _annotate(page, _filler(300, 6481) + _part("mPGK_promoter") + _filler(20, 6482) + _part("PEM7")[:49] + "ACC" + _coded(_part("kanR_Tn5")) + "TAA" + _filler(300, 6483))["insights"]["profile"]["selects"]
+    assert told["NeoR/KanR"] == ["bacteria", "mammalian cells"], told

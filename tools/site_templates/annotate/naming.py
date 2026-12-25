@@ -1100,7 +1100,8 @@ def lox_arms(rec, cards: dict, seqs: dict) -> None:
         got = rec.seq[lo - 1 - x:hi + y]
         got = str(got if f.location.strand == 1 else got.reverse_complement()).upper()
         diff = [f"{p.lower()}{i}{r.lower()}" for i, (p, r) in enumerate(zip(q, got), 1) if p != r]
-        if not 0 < len(diff) <= 6:
+        # two thirds of the arm are still those of the site: more changes may be chance
+        if not 0 < 3 * len(diff) <= x + y:
             continue
         _drop_changes(rec, raw)
         _free_children(rec, raw)

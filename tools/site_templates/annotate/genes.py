@@ -232,7 +232,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             elif not label.endswith("form]"):
                 pass                    # ``differences`` tells of its changes
             elif (put := max(((m[q] - m[p] - 1 - (q - p - 1), p + 1) for p, q in zip(keys, keys[1:]) if q - p <= 4), default=(0, 0)))[0] >= 10 \
-                    and abs(len(got) - put[0] - len(prot)) <= 5 and len(m) >= 0.97 * len(prot):
+                    and abs(len(got) - put[0] - len(prot)) <= 5 and len(m) >= 0.97 * len(prot) and not _open_intron(str(f.extract(rec.seq)).upper(), prot):
                 label = f"{c.get('name', slug)} [{put[0]} residues put in]"
                 out.append({**row, "kind": "difference", "tone": "found", "minor": False, "score": 60,
                             "title": f"{name} with {put[0]} other residues put in",
