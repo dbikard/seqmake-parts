@@ -363,11 +363,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 title = f"An exon of {name}"
                 text = f"These {_size(f):,} bp are positions {a:,}–{b:,} of {name}. A synthetic intron of the kind used in worm vectors follows, so the gene goes on behind it."
             if c.get("feature_type") == "CDS" and a <= 3 and b < c["bp"] - 30 and _stops_after(f, rec) and not cite and not _runs_in(f, rec):
-                if slug == "HIV-1_Tat" and b >= 210 and any(slug_of(g) == "HIV-1_Rev" and g.location.strand == f.location.strand and piece_range(_label(g)) for g in top_parts(rec)):
-                    title = f"{name} is split by an intron"
-                    text = "This is its first exon, up to the stop codon that is read when the RNA is not spliced. The second exon lies in the same place as that of Rev, in another frame."
-                else:
-                    text += " It starts at the start codon and a stop codon follows: a shortened gene."
+                text += " It starts at the start codon and a stop codon follows."
             if c.get("coding") and a > 60 and b >= c["bp"] - 3 and _stops_after(f, rec) and (whole_frame := _frame_before(f, rec)) >= 60:
                 text += f" It is the end of a reading frame of {whole_frame + _size(f) // 3:,} residues."
                 ring3, far = rec.seq + rec.seq + rec.seq, 3 * whole_frame
@@ -1116,7 +1112,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             text += f" {'The change is in' if k == 1 else 'At least one of them is in'} its {_join([h for h in hit if "crossover" in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
         if slug == "loxP" and any("spacer" in x for x in hit):
             text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
-        if c.get("coding") and both[1] and _size(f) - 3 * len(both[1].rstrip("*")) in (0, 3):
+        if c.get("coding") and both[1] and _size(f) - 3 * len(both[1].rstrip("*")) in (0, 3) and not re.search("Δ|ins", raw):
             # other residues at the very end belong to what follows, but the protein's own are gone
             want = both[1].rstrip("*")
             read = _translate(rec, str(f.extract(rec.seq)))[:len(want)]
