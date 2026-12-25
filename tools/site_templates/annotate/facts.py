@@ -135,6 +135,10 @@ def profile(rec, cards: dict) -> dict:
             # in a plasmid with nothing else for yeast it is a marker of E. coli mutants (one-hybrid reporters), or for integration
             if ", without " not in c["lacks"] and not any("yeast" in _cells(d) for g in top_parts(rec) if slug_of(g) != slug and not (d := cards.get(slug_of(g), {})).get("lacks")):
                 fused = True
+            # behind another promoter these two are the reporters of one-hybrid and two-hybrid plasmids
+            own = {"HIS3": "HIS3_promoter", "URA3": "PURA3"}.get(slug)
+            if own and not any(slug_of(g).startswith(own) and _leads_to(g, f, len(rec.seq), 300) for g in top_parts(rec)):
+                fused = True
             selects[name] = [] if fused else [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
     # each was measured alone: beside an origin that makes more copies the lower number does not hold
     if any(re.match("pUC|ColE1|p15A|CloDF|RSF_ori", m["slug"]) for m in copies):

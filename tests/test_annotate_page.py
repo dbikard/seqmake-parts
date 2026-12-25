@@ -469,8 +469,8 @@ def test_cre_switch_is_read_from_its_four_sites(page):
     gap = _filler(40, 7)
     body = lambda g: _filler(200, 8) + _part("CMV") + _filler(60, 9) + lox + gap + lox2272 + gap + g + gap + rc(lox) + gap + rc(lox2272) + _filler(200, 10)
     title = lambda g: [f["title"] for f in _annotate(page, body(g))["insights"]["findings"] if f["kind"] == "design"]
-    assert len(title(gene)) == 1 and title(gene)[0].startswith("Cre switches") and title(gene)[0].endswith(" on")
-    assert title(rc(gene))[0].endswith(" off")
+    assert len(title(gene)) == 1 and title(gene)[0].startswith("Cre turns") and title(gene)[0].endswith(" into the direction of its promoter")
+    assert title(rc(gene))[0].endswith(" out of the direction of its promoter")
     whole = body(gene)          # the answer does not depend on where the file starts, nor on its strand
     for turn in range(150, len(whole), 450):
         for s in (whole, rc(whole)):
@@ -1190,11 +1190,11 @@ def test_chance_scraps_of_a_leader_and_a_second_origin_form_are_not_drawn(page):
 
 
 @engine
-def test_a_tet_promoter_says_it_needs_its_activator(page):
+def test_a_row_of_tet_operators_says_what_binds_it(page):
     row = "".join(_part("tetO2") + "GTTTACCACTCCCTATCA"[:17] for _ in range(7))
-    told = lambda s: [f for f in _annotate(page, _filler(300, 801) + s + _filler(300, 802))["insights"]["findings"] if "Tet promoter" in f["title"]]
+    told = lambda s: [f for f in _annotate(page, _filler(300, 801) + s + _filler(300, 802))["insights"]["findings"] if "Tet operators" in f["title"]]
     f, = told(row)
-    assert "not on this plasmid" in f["title"] and "7 Tet operators" in f["text"]
+    assert f["title"] == "A row of 7 Tet operators" and "complete promoter it is made without one" in f["text"]
     f, = told(row + _filler(400, 803) + _coded(_changed("tTA")))
     assert "is here too" in f["title"]
     assert not told(_part("CMV") + _part("tetO2") + "GA" + _part("tetO2"))
@@ -1562,7 +1562,7 @@ def test_two_like_lox_sites_in_one_direction(page):
     say = lambda s: [(f["title"], f["text"]) for f in _annotate(page, s)["insights"]["findings"] if "loxP" in f["text"]]
     stop = _part("CMV") + _filler(30, 1201) + lox + _filler(200, 1202) + poly + _filler(100, 1203) + lox + _filler(20, 1204) + gene
     (title, text), = say(stop + _filler(500, 1205) + ori + _filler(500, 1206))
-    assert title == "Cre switches mCherry on" and "reads on into mCherry" in text
+    assert title == "Cre removes a stop in front of mCherry" and "alone" not in text
     (title, text), = say(_filler(300, 1207) + lox + _filler(50, 1208) + gene + _filler(50, 1209) + lox + _filler(500, 1205) + ori + _filler(500, 1206))
     assert title == "Cre removes mCherry", title
     # facing each other they turn the stretch round: nothing is removed
@@ -2320,7 +2320,7 @@ def test_cre_names_the_other_gene_it_turns(page):
     inner = rc(_coded(_changed("mCherry")) + "TAA" + _filler(300, 2743) + _coded(_changed("HygR")) + "TAA")
     s = _filler(200, 8) + _part("CMV") + _filler(60, 9) + lox + gap + l2 + gap + inner + gap + rc(lox) + gap + rc(l2) + _filler(3000, 10)
     r = _annotate(page, s)
-    t = [f["title"] + f["text"] for f in r["insights"]["findings"] if f["title"].startswith("Cre switches")]
+    t = [f["title"] + f["text"] for f in r["insights"]["findings"] if f["title"].startswith("Cre turns")]
     assert t, [(f["title"], f["text"][:200]) for f in r["insights"]["findings"]] + [f["label"] for f in r["molecule"]["features"]]
     assert "mCherry" in t[0] and "Hyg" in t[0], t
 
@@ -2336,8 +2336,7 @@ def test_residues_between_a_piece_and_its_rest_are_told_in_the_same_frame(page):
 @engine
 def test_ura3_joined_to_another_gene_is_no_selection_marker(page):
     q = _part("URA3")
-    told = lambda gene: _annotate(page, _part("ColE1") + _filler(300, 2761) + gene + _filler(300, 2762) + _part("Pbla") + _coded(_part("blaTEM-116"))
-                                  + _filler(600, 2763) + _part("PURA3") + _filler(600, 2764))["insights"]["profile"]["selects"]["URA3"]
+    told = lambda gene: _annotate(page, _part("ColE1") + _filler(300, 2761) + _part("PURA3") + gene + _filler(300, 2762) + _part("Pbla") + _coded(_part("blaTEM-116")))["insights"]["profile"]["selects"]["URA3"]
     assert told(_coded(q) + "TAA") == ["yeast, without uracil"]
     assert told("ATG" + _coded(_protein(17, 2763) + q[1:]) + "TAA") == []
 
@@ -2994,7 +2993,7 @@ def test_a_hairpin_in_the_mir30_backbone_names_its_target(page, flip):
     from Bio.Seq import Seq
     arm = "CTGGTAGCTGTCAAGATCTTA"
     made = lambda other: _filler(300, 6151) + "TGCTGTTGACAGTGAGCGA" + arm + "TAGTGAAGCCACAGATGTA" + other + "GTGCCTACTGCC" + _filler(300, 6152)
-    told = lambda s: [f["text"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if "silences a gene" in f["title"]]
+    told = lambda s: [f["text"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if "short hairpin RNA" in f["title"]]
     assert len(got := told(made(str(Seq(arm).reverse_complement())))) == 1 and arm in got[0]
     assert not told(made(_filler(21, 6153)))
 
@@ -3372,3 +3371,53 @@ def test_the_t7_note_promises_no_protein():
     """Behind a T7 promoter may stand an aptamer, or a gene with a promoter of its own."""
     from pathlib import Path
     assert "make the protein" not in (Path(__file__).parent.parent / "page_notes.json").read_text(encoding="utf-8")
+
+
+def _behind_stops(first, second, between=""):
+    stop = lambda site, k: _part(site) + _filler(60, k) + _part("bGH_polyA") + _filler(60, k + 1) + _part(site)
+    return _part("CMV_with_TSS") + _filler(40, 6201) + (stop(first, 6202) + _filler(40, 6204) if first else "") + stop(second, 6205) + _filler(20, 6207) + between \
+        + _coded(_changed("mCherry")) + "TAA" + _filler(400, 6208) + _part("pUC_ori") + _filler(900, 6209)
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_cre_alone_does_not_switch_on_a_gene_behind_two_stops(page, flip):
+    told = lambda s: {f["title"]: f["text"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if f["kind"] == "design"}
+    two = told(_behind_stops("FRT", "loxP"))
+    assert "Cre alone does not switch mCherry on" in two["Cre removes a stop in front of mCherry"], two
+    assert "alone" not in told(_behind_stops("", "loxP"))["Cre removes a stop in front of mCherry"]
+
+
+@engine
+def test_a_gene_with_its_own_promoter_behind_a_stop_does_not_wait_for_cre(page):
+    titles = [f["title"] for f in _annotate(page, _behind_stops("", "loxP", _part("PSV40") + _filler(20, 6211)))["insights"]["findings"]]
+    assert not any("stop in front of" in t or "switches" in t for t in titles), titles
+
+
+@engine
+def test_a_switch_behind_a_rox_stop_needs_dre_too(page):
+    from Bio.Seq import Seq
+    rc = lambda s: str(Seq(s).reverse_complement())
+    lox, lox2, rox = _part("loxP"), _part("lox2272"), _part("rox")
+    seq = _part("CMV_with_TSS") + _filler(60, 6221) + rox + _filler(40, 6222) + _part("bGH_polyA") + _filler(40, 6223) + rox + _filler(20, 6224) \
+        + lox + "GCTAGCTTAA" + lox2 + _filler(20, 6225) + rc(_coded(_changed("EGFP"))) + _filler(20, 6226) + rc(lox) + "GCTAGCTTAA" + rc(lox2) \
+        + _filler(300, 6227) + _part("pUC_ori") + _filler(1200, 6228)
+    titles = [f["title"] for f in _annotate(page, seq)["insights"]["findings"] if f["kind"] == "design"]
+    assert "EGFP needs both Cre and Dre" in titles, titles
+
+
+@engine
+def test_a_nickase_with_another_change_is_not_called_the_normal_form(page):
+    q = _changed("cas9")
+    q = q[:862] + "A" + q[863:]
+    gene, before = _coded(q) + "TAA", _filler(400, 6231)
+    r = _annotate(page, _file(before + gene + _filler(400, 6232), ("CDS", 400, 400 + len(gene), 1, {"gene": ["Cas9 nickase"]})))
+    assert not any("normal form" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+def test_his3_behind_another_promoter_names_no_medium(page):
+    told = lambda p: _annotate(page, _part("ColE1") + _filler(300, 6241) + p + _coded(_part("HIS3")) + "TAA" + _filler(300, 6242) + _part("PURA3")
+                               + _filler(300, 6243) + _part("Pbla") + _coded(_part("blaTEM-116")))["insights"]["profile"]["selects"].get("HIS3")
+    assert told(_part("HIS3_promoter")) == ["yeast, without histidine"]
+    assert not told(_filler(200, 6244))
