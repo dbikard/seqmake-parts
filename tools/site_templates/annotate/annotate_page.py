@@ -19,7 +19,7 @@ import re
 
 from Bio import SeqIO
 from Bio.Seq import Seq, UndefinedSequenceError
-from Bio.SeqFeature import CompoundLocation
+from Bio.SeqFeature import CompoundLocation, SeqFeature
 from Bio.SeqRecord import SeqRecord
 
 from seqmake.annotate import annotate_from_library, load_catalog
@@ -28,6 +28,7 @@ from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.qualifiers import feature_label, is_minor
 
 import insights as I
+import stretches
 from record import _overlap, bounds, edits, is_piece_of_part, own_label, whole_circle
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
@@ -41,6 +42,7 @@ _cards: dict[str, dict] = {}            # part slug -> its facts (build_site.par
 _stories: dict[str, dict] = {}          # part slug -> its sourced story
 
 FROM_FILE = "from your file"            # the note on a visitor's own feature
+ORF_NOTE = "open reading frame found by Plasmidpedia in the sequence, from ATG to stop codon"
 
 
 def init(catalog_dir: str, cards_json: str = "", stories_json: str = "") -> str:
@@ -176,6 +178,18 @@ def add_own_features(rec: SeqRecord, unmatched: list) -> None:
         if own_label(f) == f.type or len(f.location) < 10:        # a mark without a name, or on a few bases, says nothing on a map
             g.qualifiers["tier"] = ["minor"]
         rec.features.append(g)
+
+
+def add_open_frames(rec: SeqRecord) -> list[dict]:
+    """The open reading frames nothing else explains join the record as CDS; returns their rows for the list."""
+    rows = stretches.open_frames(rec, _cards)
+    for row in rows:
+        if (where := row.pop("location")) is None:
+            continue                    # drawn already
+        rec.features.append(SeqFeature(where, type="CDS", qualifiers={
+            "label": [row["label"]], "note": [ORF_NOTE], "codon_start": ["1"], "translation": [row["protein"]],
+            **({"tier": ["minor"]} if row["minor"] else {})}))
+    return rows
 
 
 def _is_own(f) -> bool:
@@ -330,6 +344,7 @@ def for_download(rec: SeqRecord) -> SeqRecord:
     out = copy.deepcopy(rec)
     out.annotations.pop("own_features", None)
     out.annotations.pop("said", None)
+    out.features = [f for f in out.features if not (is_minor(f) and ORF_NOTE in f.qualifiers.get("note", []))]      # short frames stay on the page
     for f in out.features:
         if f.qualifiers.get("library_tier") or f.qualifiers.get("source"):
             for k in _BOOKKEEPING:
@@ -472,12 +487,14 @@ def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
     n_ours = sum(f.type != "source" for f in rec.features)
     rec.features += found.pop("guides")
     add_own_features(rec, found.pop("unmatched"))
+    frames = add_open_frames(rec)
+    beside = stretches.beside_frames(rec, found["unexplained"], frames)
     out = io.StringIO()
     SeqIO.write(for_download(rec), out, "genbank")
     return json.dumps({
         "name": rec.description or rec.name, "length": len(rec.seq),
         "topology": rec.annotations["topology"], "notes": notes,
-        "molecule": molecule_info(rec), "parts": rows, "insights": found,
+        "molecule": molecule_info(rec), "parts": rows, "orfs": frames, "beside": beside, "insights": found,
         "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features),
         "restriction_sites": restriction_sites(rec),
         "genbank": out.getvalue(),

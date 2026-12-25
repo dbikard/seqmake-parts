@@ -132,9 +132,10 @@
     items = r.parts.filter((p) => minor || !p.minor || (told.has(p.slug) && !r.parts.some((q) => q.slug === p.slug && !q.minor)))
       .map((p) => ({ ...p, exact: p.label, label: name(p.label), type: cards[p.slug]?.part_type }));
     for (const x of r.insights.map_check?.only_yours || []) items.push({ own: true, label: x.yours, exact: x.yours, start: x.start, end: x.end, inside: x.inside });
+    for (const x of r.orfs) if (minor || !x.minor) items.push({ ...x, orf: true, exact: x.label });
     items.sort((a, b) => a.start - b.start || b.end - a.end);
     for (const x of items) {
-      const s = !x.own && r.insights.stories.find((q) => q.slug === x.slug);
+      const s = x.slug && r.insights.stories.find((q) => q.slug === x.slug);
       if (s) { x.story = s; x.first = !seen.has(s.key); seen.add(s.key); }
     }
     const color = {};
@@ -191,7 +192,14 @@
   // ---- the list: every feature once, in map order; the picked one opens in place
   const sources = (s) => `<p class="src">${s.original ? `Original paper: ${esc(s.original.citation)}. ` : ""}Sources: ${s.sources.map((x) => out(x.url, x.label)).join(", ")}</p>`;
   const DIFFERS = new Set(["difference", "piece", "named"]);
+  // sends a sequence to NCBI, and only when pressed
+  const search = (program, query, what) => `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
+    + Object.entries({ CMD: "Put", PROGRAM: program, DATABASE: program === "blastn" ? "nt" : "nr", QUERY: query }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
+    + `<button class="btn" title="Sends ${what === "protein" ? "this protein sequence" : `these ${num(query.length)} bases`} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${what})</button></form>`;
   function opened(x) {
+    if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ATG at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
+      <p>${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
+      ${search("blastp", x.protein, "protein")}<p>${suggest("Know what this is? Add it", { suggest: "missing", private: x.seq })}</p></div>`;
     if (x.own) return `<div class="in"><p>Named by your file; no part here matches it${x.inside ? `. It lies in ${esc(x.inside)}` : ""}.</p>
       <p>${suggest("Know what this is? Add it", { suggest: "missing" })}</p></div>`;
     const c = cards[x.slug] || {}, s = x.story, own = shown.insights.findings.filter((q) => q.slug === x.slug);
@@ -211,7 +219,7 @@
     Site.ink(sel === null ? "" : items[sel].type);
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}"><button data-i="${i}" aria-expanded="${on}">`
-      + `${x.type ? sign(x.type) : ""}<b>${esc(x.label)}</b><small>${range(x)}</small>`
+      + `${x.type || x.orf ? sign(x.type || "protein") : ""}<b>${esc(x.label)}</b><small>${range(x)}</small>`
       + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const li = $("feats").querySelector(".open"), panel = $("panel");
@@ -239,14 +247,11 @@
   }
   function gaps(all, short) {
     $("gaps").hidden = !all.length && !short.length;
-    $("gaps").innerHTML = "<h2>No known part here</h2>" + (all.length ? "<p>Often this is your insert.</p>" : "") + all.map((g, i) => {
+    $("gaps").innerHTML = "<h2>No known part here</h2>" + all.map((g, i) => {
       const prot = g.orf_aa > 0 && !!g.frame, both = prot && g.rival_aa > 0, protein = prot && !both;
       const said = g.yours.length ? ` Your file ${g.all_yours ? "calls it" : "has here:"} ${esc(list(g.yours))}.` : "";
       return `<div class="gap"><button class="linkbtn" data-g="${i}"><b>${range(g)}</b></button> ${num(g.length)} bp.${said} ${esc(g.frame)}`
-        + `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
-        + Object.entries({ CMD: "Put", PROGRAM: both ? "blastx" : prot ? "blastp" : "blastn", DATABASE: prot ? "nr" : "nt",
-                           QUERY: protein ? g.protein : g.seq }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
-        + `<button class="btn" title="Sends ${protein ? "this protein sequence" : `these ${num(g.length)} bases`} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${protein ? "protein" : "stretch"})</button></form>`
+        + search(both ? "blastx" : prot ? "blastp" : "blastn", protein ? g.protein : g.seq, protein ? "protein" : "stretch")
         + suggest("Know what this is? Add it", { suggest: "missing", private: g.seq }) + "</div>";
     }).join("") + (short.length ? `<p class="src">${all.length ? "Shorter stretches" : "Short stretches"}: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.</p>` : "");
   }
@@ -280,10 +285,10 @@
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join(""); $("rnotes").hidden = !r.notes.length;
     $("topology").hidden = !!input?.tells; $("topology").textContent = `Annotate as ${r.topology === "circular" ? "linear" : "circular"}`;
     $("cutters").setAttribute("aria-pressed", "false");
-    const hidden = r.parts.filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
+    const hidden = [...r.parts, ...r.orfs].filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
     $("minor").hidden = !hidden && !notes; $("minor").setAttribute("aria-pressed", "false");
     $("minor").textContent = `Show ${[hidden && plural(hidden, "minor feature"), notes && plural(notes, "minor remark")].filter(Boolean).join(" and ")}`;
-    gaps(x.unexplained, x.short_gaps || []); fileCheck(x.map_check);
+    gaps(r.beside, x.short_gaps || []); fileCheck(x.map_check);
     draw();
     const slug = Site.params().get("part"), i = slug ? items.findIndex((q) => q.slug === slug) : -1;
     if (i >= 0) pick(i);
@@ -310,7 +315,7 @@
     if (k) pick(sel, kid === +k.dataset.kid ? null : +k.dataset.kid);
     else if (a) pick(+a.dataset.i === sel ? null : +a.dataset.i);
     else if (f) goTo(shown.insights.findings[+f.dataset.f]);
-    else if (g) goTo(shown.insights.unexplained[+g.dataset.g]);
+    else if (g) goTo(shown.beside[+g.dataset.g]);
   });
   document.addEventListener("keydown", (e) => {
     if (!shown || $("result").hidden || e.target.closest("input,textarea,select,dialog") || e.ctrlKey || e.metaKey || e.altKey) return;
