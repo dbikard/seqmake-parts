@@ -1085,6 +1085,37 @@ def nearest_sibling(rec, cards: dict, seqs: dict) -> None:
         rename(rec, f, name)
 
 
+def whole_inside_piece(rec, cards: dict, seqs: dict) -> None:
+    """A piece of one protein that holds the whole of another part, over half of its length: the whole part names it.
+    TetR in rtTA gives way to another protein, and its VP16 domain stays."""
+    n = len(rec.seq)
+    prots = [(s, q) for s, v in seqs.items() if len(q := (v[1] or "").rstrip("*")) >= 40 and cards.get(s, {}).get("coding")]
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        span = piece_range(raw)
+        if not span or not cards.get(slug, {}).get("coding") or f.location.strand not in (1, -1) or f.location.parts[1:]:
+            continue
+        lead = (1 - span[0]) % 3
+        dna = f.extract(rec.seq)[lead:]
+        got = str(dna[:len(dna) // 3 * 3].translate())
+        inside = [(len(q), s) for s, q in prots if s != slug and len(q) < len(got) <= 2 * len(q) and q in got]
+        if not inside:
+            continue
+        size, new = max(inside)
+        at = lead + 3 * got.index(dict(prots)[new])
+        lo, hi = bounds(f, n)
+        lo, hi = (lo - 1 + at, lo - 1 + at + 3 * size) if f.location.strand == 1 else (hi - at - 3 * size, hi - at)
+        _drop_changes(rec, raw)
+        _free_children(rec, raw)
+        rec.features = [g for g in rec.features if g is f or slug_of(g) != new or not _overlap(f, g)]
+        _set_span(f, lo, hi, n)
+        f.qualifiers["db_xref"] = [PART_IRI + new]
+        for k in ("note", "synonym", "citation", "truncated", "split"):
+            f.qualifiers.pop(k, None)
+        f.type = "CDS"
+        rename(rec, f, cards[new].get("name", new))
+
+
 def _free_children(rec, raw: str) -> None:
     """Sub-features that are parts themselves stay on the map without their parent; the rest go with it."""
     kids = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", []))]

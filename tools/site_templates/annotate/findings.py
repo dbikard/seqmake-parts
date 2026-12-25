@@ -442,7 +442,7 @@ def broken_promises(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
                     continue
                 got = str(g.extract(rec.seq)[:_size(g) // 3 * 3].translate()).rstrip("*")
                 spots = (67,) if "A67T" in text else (10, 840)
-                if len(got) != len(q) or any(got[i - 1] != q[i - 1] for i in spots):
+                if len(got) != len(q) or any(got[i - 1] != q[i - 1] for i in spots) or "A67T" not in text and got[1:] != q[1:]:
                     continue
                 s, e = bounds(g, n)
                 if not any(x["slug"] == slug_of(g) for x in out):
@@ -1370,6 +1370,8 @@ def unfused_tags(rec, cards: dict) -> list[dict]:
             lo = first_met % n if st == 1 else (-first_met - size) % n
             if any(g.location.strand == -st and cards.get(slug_of(g), {}).get("coding") and _overlap_span(g, lo, lo + size, n) >= 90 for g in top_parts(rec)):
                 continue                # that frame is the back of a gene
+            if any(slug_of(g) == "ccdB" and g.location.strand == st and _overlap_span(g, lo, lo + size, n) >= 30 for g in top_parts(rec)):
+                continue                # the insert takes the place of ccdB and of its stop codon
             again = any((slug_of(x) == slug_of(f) or slug_of(x).endswith("xHis") and slug_of(f).endswith("xHis")) and x is not f and x.location is not None and x.location.strand == st
                         and 0 <= (first(x) - first_met) % n < size for x in rec.features)     # another copy of the tag is on it
             away = at - i - 3

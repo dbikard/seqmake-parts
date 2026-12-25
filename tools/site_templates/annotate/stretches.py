@@ -48,8 +48,8 @@ def silencing_hairpin(rec) -> list[dict]:
             if pairs >= 17 and a < n:
                 found[(a if way == 1 else n - b) % n] = (m[1], (b - 1) % n + 1 if way == 1 else (n - a - 1) % n + 1)
     return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": a + 1, "end": e, "score": 80,
-             "title": "A short hairpin that silences a gene is cloned here",
-             "text": f"It stands in the backbone of the microRNA miR-30a. The small RNA made from it pairs with {arm} in the target's messenger RNA."}
+             "title": "A short hairpin RNA is cloned here",
+             "text": f"It stands in the backbone of the microRNA miR-30a. The small RNA made from it matches messenger RNAs that contain {arm}. Search that sequence to see what it is aimed at: control hairpins look the same."}
             for a, (arm, e) in sorted(found.items())][:2]
 
 
@@ -120,15 +120,16 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
         if not best:
             continue
         step, lo, hi = min(y - x for x, y in zip(best, best[1:])), 0, 16
-        while hi < min(step, 40) and best[-1] + hi < len(s) and len({s[i + hi] for i in best}) == 1:
+        # a repeat may go on into the part drawn beside it
+        while hi < min(step, 40) and a + best[-1] + hi < len(ring) and len({ring[a + i + hi] for i in best}) == 1:
             hi += 1
-        while hi - lo < min(step, 40) and best[0] + lo > 0 and len({s[i + lo - 1] for i in best}) == 1:
+        while hi - lo < min(step, 40) and a + best[0] + lo > 0 and len({ring[a + i + lo - 1] for i in best}) == 1:
             lo -= 1
         x, y = a + best[0] + lo, a + best[-1] + hi
-        unit = s[best[0] + lo:best[0] + hi]
+        unit = ring[a + best[0] + lo:a + best[0] + hi]
         # repeats and spacers of one length each, no two spacers alike
         apart = [v - u for u, v in zip(best, best[1:])]
-        between = [s[u + hi:v + lo] for u, v in zip(best, best[1:])]
+        between = [ring[a + u + hi:a + v + lo] for u, v in zip(best, best[1:])]
         if 23 <= len(unit) <= 40 and max(apart) - min(apart) <= 2 and all(24 <= len(z) <= 50 for z in between) and len(set(between)) == len(between):
             size = f"{len(between[0])}" if len({*map(len, between)}) == 1 else f"{min(map(len, between))} to {max(map(len, between))}"
             out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 74,
@@ -151,7 +152,7 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
             continue                    # repeats that belong to a part, such as the promoter beside them
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
                     "title": f"The same {len(unit)} bases stand here {len(best)} times",
-                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this can be made on purpose, as target sites for a microRNA or for a protein, or be natural repeats."})
+                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this can be target sites for a microRNA or a protein, copies of an RNA aptamer or of a tag, or natural repeats."})
     return out
 
 

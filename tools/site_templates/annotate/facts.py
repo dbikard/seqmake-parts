@@ -57,6 +57,8 @@ def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
     if not here and len(own) > 1:
         return ["?"] if "bacteria" in own else []       # it works in several kinds of cell, and nothing here says in which
     told = [x for x in own if x in here] or own
+    if own and "bacteria" not in own and any(slug_of(g) == "PEM7" for g in near):
+        told = ["bacteria", *told]      # EM7 is put in front of a resistance gene to select in E. coli as well
     if "plants" in told and len(told) > 1 and _transferred(f, rec, cards) is False:
         told = [x for x in told if x != "plants"]
     return told
@@ -134,6 +136,10 @@ def profile(rec, cards: dict) -> dict:
             fused = _size(f) >= 300 and str(f.extract(rec.seq)[:3]).upper() != "ATG"
             # in a plasmid with nothing else for yeast it is a marker of E. coli mutants (one-hybrid reporters), or for integration
             if ", without " not in c["lacks"] and not any("yeast" in _cells(d) for g in top_parts(rec) if slug_of(g) != slug and not (d := cards.get(slug_of(g), {})).get("lacks")):
+                fused = True
+            # behind another promoter these two are the reporters of one-hybrid and two-hybrid plasmids
+            own = {"HIS3": "HIS3_promoter", "URA3": "PURA3"}.get(slug)
+            if own and not any(slug_of(g).startswith(own) and _leads_to(g, f, len(rec.seq), 300) for g in top_parts(rec)):
                 fused = True
             selects[name] = [] if fused else [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
     # each was measured alone: beside an origin that makes more copies the lower number does not hold
