@@ -581,6 +581,23 @@ def unequal_itrs(rec, cards: dict) -> list[dict]:
              "text": "It lacks 11 bases of the inner hairpin, a form that many AAV vectors carry."}]
 
 
+def joined_att(rec, cards: dict) -> list[dict]:
+    """A piece of attP that goes on as a piece of the attB of the same phage, or the reverse: what recombination
+    between the two leaves."""
+    fr, out = Frame(rec), []
+    half = [(m[1], m[2], f) for f in top_parts(rec) if is_piece_of_part(f, cards) and (m := re.match(r"(?!Gateway)(.+)_att([PB])", slug_of(f)))]
+    for phage, kind, f in half:
+        for other, kind2, g in half:
+            if phage != other or kind == kind2 or f.location.strand != g.location.strand:
+                continue
+            (a, b), (c, d) = fr.ends(f), fr.ends(g)
+            if (c - a) % fr.n < (a - c) % fr.n and (c - a) % fr.n <= _size(f) + 2 and (d - b) % fr.n < fr.n // 2 and d != b:
+                out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(f), "score": 72, "start": a + 1, "end": (d - 1) % fr.n + 1,
+                            "title": f"A {phage.replace('_', ' ')} attL or attR site",
+                            "text": "Half of it is attP and half is attB. That is what the integrase leaves when it recombines the two."})
+    return out
+
+
 def tet_promoters(rec, cards: dict) -> list[dict]:
     """A promoter behind six or more Tet operators does nothing without the activator: say so,
     and whether the activator is on the plasmid."""
@@ -599,11 +616,11 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
     makers = [c.get("name", s) for s, c in cards.items() if s in {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards) or _size(f) >= 0.85 * (cards.get(slug_of(f), {}).get("bp") or 1)}
               and re.match(r"(tTA|rtTA|TetOn)", s)]
     s, e = rows[0][0][0] + 1, fr.ends(rows[0][-1][1])[1]
-    if len(rows[0]) > 14:               # an array to mark a place on a chromosome: no promoter
+    if len(ops) > 28:                   # an array to mark a place on a chromosome: no promoter
         return []
     return [{"kind": "design", "tone": "found", "minor": False, "slug": "tetO2" if "tetO2" in cards else "", "score": 58, "start": s, "end": e,
              "title": f"A row of {len(rows[0])} Tet operators" + (f": {makers[0]}, the activator that binds them, is here too" if makers else ""),
-             "text": "The activator tTA binds them without tetracycline or doxycycline, rtTA with it. In front of a minimal promoter, as in TRE vectors, a gene is made "
+             "text": "TetR binds them, and so do the activators made from it: tTA without tetracycline or doxycycline, rtTA with it. In front of a minimal promoter, as in TRE vectors, a gene is made "
                      "only where such an activator is present. In front of a complete promoter it is made without one.",
              "source": "PMID 1319065, PMID 7792603", "url": "https://pubmed.ncbi.nlm.nih.gov/7792603/"}]
 
