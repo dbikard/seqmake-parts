@@ -866,7 +866,7 @@ def test_a_protein_with_another_inserted_in_it_is_found_in_two_parts(page, flip)
     seq = str(Seq(seq).reverse_complement()) if flip else seq
     r = _annotate(page, seq)
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "split")
-    assert f["title"] == f"EGFP is here in two parts, {3 * len(insert)} bp apart" and "read in the same protein" in f["text"]
+    assert f["title"] == "EGFP with something put in" and "One reading frame runs through both" in f["text"]
     assert not any("not on this plasmid" in f["text"] for f in r["insights"]["findings"])
 
 
@@ -3563,3 +3563,55 @@ def test_a_marker_behind_a_fly_promoter_selects_fly_cells(page):
 def test_the_core_of_em7_drives_a_marker_in_bacteria(page):
     told = _annotate(page, _filler(300, 6481) + _part("mPGK_promoter") + _filler(20, 6482) + _part("PEM7")[:49] + "ACC" + _coded(_part("kanR_Tn5")) + "TAA" + _filler(300, 6483))["insights"]["profile"]["selects"]
     assert told["NeoR/KanR"] == ["bacteria", "mammalian cells"], told
+
+
+@engine
+def test_em7_alone_beside_an_sv40_promoter_with_one_repeat(page):
+    sv = _part("PSV40")
+    told = lambda p: _annotate(page, _filler(300, 6501) + p + _filler(40, 6502) + _part("PEM7") + _coded(_changed("PuroR")) + "TAA" + _filler(300, 6503))["insights"]["profile"]["selects"].get("PuroR")
+    assert told(sv) == ["bacteria", "mammalian cells"]
+    assert told(sv[:13] + sv[85:]) == ["bacteria", "mammalian cells"]
+    assert not told("")
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_repressor_with_a_domain_in_the_middle_is_not_in_two_parts(page, flip):
+    q = _changed("araC")
+    told, labels = _say(page, _turned(_filler(300, 6511) + "ATG" + _coded(q[1:145] + _protein(140, 6512) + q[169:]) + "TAA" + _filler(300, 6513), flip))
+    assert not any("two parts" in t for t in told) and any("araC" in x for x in labels), told
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_the_guide_rna_of_tnpb_is_no_piece_of_its_gene(page, flip):
+    gene, rna = _part("TnpB_ISDra2"), _part("reRNA_scaffold_ISDra2")
+    s = _filler(300, 6521) + _coded(gene[335:373])[:-1] + rna + _filler(300, 6523)       # the RNA starts in codon 373 of the gene
+    _, labels = _say(page, _turned(s, flip))
+    assert any("reRNA" in x for x in labels) and not any("TnpB" in x for x in labels), labels
+
+
+@engine
+def test_part_of_an_intron_is_not_said_to_lack_its_beginning(page):
+    q = _part("human_beta-globin_intron")
+    told, _ = _say(page, _filler(300, 6531) + q[84:] + _filler(300, 6532))
+    assert not any("without" in t for t in told), told
+
+
+@engine
+def test_a_domain_without_a_start_codon_has_none(page):
+    q = _changed("AsLOV2")
+    s = _filler(300, 6541) + "TAACTAAATG" + _coded(_protein(150, 6542)) + "TTG" + _coded(q[1:12] + "T" + q[13:118]) + "TAA" + _filler(300, 6543)
+    r = _annotate(page, s)["insights"]
+    text = " ".join([f["text"] for f in r["findings"]] + [str(g["frame"]) for g in r["unexplained"]])
+    assert "start codon of its own" not in text and "its own start codon" not in text, text
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_the_start_of_a_shortened_mscv_ltr_is_no_mnd_promoter(page, flip):
+    ltr = _part("MSCV_3prime_LTR")
+    _, labels = _say(page, _turned(_filler(500, 6551) + _part("MND_promoter")[:62] + ltr[225:] + _filler(500, 6552), flip))
+    assert any("LTR" in x for x in labels) and not any("MND" in x for x in labels), labels
+    _, labels = _say(page, _filler(500, 6551) + _part("MND_promoter") + _filler(500, 6552))
+    assert "MND promoter" in labels, labels
