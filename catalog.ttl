@@ -21453,7 +21453,6 @@ part:lacZalpha_pGEX a sbol:Component ;
     dcterms:references pubmed:3047011 ;
     dcterms:title "lacZα (pGEX)" ;
     sbol:displayId "lacZalpha_pGEX" ;
-    sbol:hasFeature part:lacZalpha_pGEX_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lacZalpha_pGEX_sequence ;
     sbol:role so:0000316 ;
@@ -21479,8 +21478,7 @@ part:lacZalpha_pUC18 a sbol:Component ;
     dcterms:title "lacZα (pUC18)" ;
     sbol:displayId "lacZalpha_pUC18" ;
     sbol:hasFeature part:lacZalpha_pUC18_feature_0,
-        part:lacZalpha_pUC18_feature_1,
-        part:lacZalpha_pUC18_feature_2 ;
+        part:lacZalpha_pUC18_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lacZalpha_pUC18_sequence ;
     sbol:role so:0000316 ;
@@ -21509,8 +21507,7 @@ part:lacZalpha_pUC19 a sbol:Component ;
     dcterms:title "lacZα (pUC19)" ;
     sbol:displayId "lacZalpha_pUC19" ;
     sbol:hasFeature part:lacZalpha_pUC19_feature_0,
-        part:lacZalpha_pUC19_feature_1,
-        part:lacZalpha_pUC19_feature_2 ;
+        part:lacZalpha_pUC19_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lacZalpha_pUC19_sequence ;
     sbol:role so:0000316 ;
@@ -84476,17 +84473,11 @@ part:lacZalpha_claim_structure_provenance a prov:Activity ;
     cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
-part:lacZalpha_pGEX_feature_0 a sbol:SequenceFeature ;
-    dcterms:title "vector-encoded C-terminus" ;
-    sbol:displayId "lacZalpha_pGEX_feature_0" ;
-    sbol:hasLocation part:lacZalpha_pGEX_feature_0_range ;
-    sbol:role so:0000110 .
-
-part:lacZalpha_pGEX_feature_0_range a sbol:Range ;
-    sbol:end 175 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:lacZalpha_pGEX_sequence ;
-    sbol:start 148 .
+part:lacZalpha_pGEX_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pGEX_sequence" ;
+    sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGV" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:lacZalpha_pUC18_claim_mechanism a cat:FunctionalClaim ;
     rdfs:label "In alpha-complementation, the alpha-donor peptide restores the region that the M15 acceptor protein lacks, beta-galactosidase residues 11-41." ;
@@ -84558,18 +84549,6 @@ part:lacZalpha_pUC18_feature_1_range a sbol:Range ;
     sbol:sequence part:lacZalpha_pUC18_sequence ;
     sbol:start 26 .
 
-part:lacZalpha_pUC18_feature_2 a sbol:SequenceFeature ;
-    dcterms:title "vector-encoded C-terminus" ;
-    sbol:displayId "lacZalpha_pUC18_feature_2" ;
-    sbol:hasLocation part:lacZalpha_pUC18_feature_2_range ;
-    sbol:role so:0000110 .
-
-part:lacZalpha_pUC18_feature_2_range a sbol:Range ;
-    sbol:end 107 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:lacZalpha_pUC18_sequence ;
-    sbol:start 79 .
-
 part:lacZalpha_pUC19_claim_mechanism a cat:FunctionalClaim ;
     rdfs:label "In alpha-complementation, the alpha-donor peptide restores the region that the M15 acceptor protein lacks, beta-galactosidase residues 11-41." ;
     dcterms:references pubmed:1093175 ;
@@ -84639,18 +84618,6 @@ part:lacZalpha_pUC19_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:lacZalpha_pUC19_sequence ;
     sbol:start 25 .
-
-part:lacZalpha_pUC19_feature_2 a sbol:SequenceFeature ;
-    dcterms:title "vector-encoded C-terminus" ;
-    sbol:displayId "lacZalpha_pUC19_feature_2" ;
-    sbol:hasLocation part:lacZalpha_pUC19_feature_2_range ;
-    sbol:role so:0000110 .
-
-part:lacZalpha_pUC19_feature_2_range a sbol:Range ;
-    sbol:end 107 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:lacZalpha_pUC19_sequence ;
-    sbol:start 79 .
 
 part:lacZalpha_sequence a sbol:Sequence ;
     sbol:displayId "lacZalpha_sequence" ;
@@ -101814,12 +101781,6 @@ part:lacOsym_sub_lacI a sbol:SubComponent ;
     sbol:displayId "lacOsym_sub_lacI" ;
     sbol:instanceOf part:lacI .
 
-part:lacZalpha_pGEX_sequence a sbol:Sequence ;
-    sbol:displayId "lacZalpha_pGEX_sequence" ;
-    sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGVGISLSTARCTNASGVRQPSEAVVWLCRS" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:lambda_attP a sbol:Component ;
     rdfs:label "lambda attP" ;
     dcterms:description "Attachment site of phage lambda. On a plasmid, it lets lambda integrase and the host protein IHF insert that plasmid into the E. coli chromosome at attB. This is the shortest version shown to work fully." ;
@@ -102751,6 +102712,18 @@ part:ie1_promoter_AcMNPV_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:lacZalpha_pUC18_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pUC18_sequence" ;
+    sbol:elements "MTMITNSSSVPGDPLESTCRHASLALAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:lacZalpha_pUC19_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pUC19_sequence" ;
+    sbol:elements "MTMITPSLHACRSTLEDPRVPSSNSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:mU6_sequence a sbol:Sequence ;
     sbol:displayId "mU6_sequence" ;
     sbol:elements "GATCCGACGCCGCCATCTCTAGGCCCGCGCCGGCCCCCTCGCACAGACTTGTGGGAGAAGCTCGGCTACTCCCCTGCCCCGGTTAATTTGCATATAATATTTCCTAGTAACTATAGAGGCTTAATGTGCGATAAAAGACAGATAATCTGTTCTTTTTAATACTAGCTACATTTTACATGATAGGCTTGGATTTCTATAAGAGATACAAATACTAAATTATTATTTTAAAAAACAGCACAAAAGGAAACTCACCCTAACTGTAAAGTAATTGTGTGTTTTGAGACTATAAATATCCCTTGGAGAAAAGCCTTGTT" ;
@@ -103340,18 +103313,6 @@ part:jGCaMP8s_sequence a sbol:Sequence ;
 part:kanR_Tn5_sequence a sbol:Sequence ;
     sbol:displayId "kanR_Tn5_sequence" ;
     sbol:elements "MIEQDGLHAGSPAAWVERLFGYDWAQQTIGCSDAAVFRLSAQGRPVLFVKTDLSGALNELQDEAARLSWLATTGVPCAAVLDVVTEAGRDWLLLGEVPGQDLLSSHLAPAEKVSIMADAMRRLHTLDPATCPFDHQAKHRIERARTRMEAGLVDQDDLDEEHQGLAPAELFARLKARMPDGEDLVVTHGDACLPNIMVENGRFSGFIDCGRLGVADRYQDIALATRDIAEELGGEWADRFLVLYGIAAPDSQRIAFYRLLDEFF" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:lacZalpha_pUC18_sequence a sbol:Sequence ;
-    sbol:displayId "lacZalpha_pUC18_sequence" ;
-    sbol:elements "MTMITNSSSVPGDPLESTCRHASLALAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRLMRYFLLTHLCGISHRIWCTLSTICSDAA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:lacZalpha_pUC19_sequence a sbol:Sequence ;
-    sbol:displayId "lacZalpha_pUC19_sequence" ;
-    sbol:elements "MTMITPSLHACRSTLEDPRVPSSNSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRLMRYFLLTHLCGISHRIWCTLSTICSDAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

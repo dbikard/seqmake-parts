@@ -1901,12 +1901,6 @@ def test_an_origin_the_file_names_beside_a_resistance_gene(page):
 
 
 @engine
-def test_the_vector_end_of_the_pgex_lacz_part_is_no_lacz(page):
-    s = _filler(300, 2694) + _part("lacZalpha_pGEX")[447:525] + _filler(300, 2695)
-    assert not any("lacZ" in f["label"] for f in _annotate(page, s)["molecule"]["features"])
-
-
-@engine
 def test_the_end_of_an_origin_that_stands_beside_it_is_not_lacking(page):
     d = list(_part("pRE8424_ori"))
     for i in range(20, len(d), 40):
@@ -3147,9 +3141,3 @@ def test_the_heat_shock_promoter_is_named_for_the_gene_it_drives(page):
     s = _filler(400, 2721) + _part("hsp-16_41_promoter") + "ATG" + _coded(_protein(150, 2722)) + _filler(500, 2723)
     labels = [p["label"] for p in _annotate(page, s)["parts"]]
     assert any(x.startswith("hsp-16.41 promoter") for x in labels) and not any(x.startswith("hsp-16.2 ") for x in labels)
-
-
-@engine
-def test_the_vector_encoded_end_of_lacz_alpha_alone_is_not_the_gene(page):
-    s = _filler(400, 2731) + _coded(_part("lacZalpha_pUC18")[78:]) + "TAA" + _filler(500, 2732)
-    assert not any(p["slug"].startswith("lacZ") for p in _annotate(page, s)["parts"])
