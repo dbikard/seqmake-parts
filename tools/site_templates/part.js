@@ -21,4 +21,5 @@
     Site.fit($(".pmap"), 420);
   }
   seq = SeqmakePartView.mount($(".pseq"), mol, { ...o, height: Math.min(460, 90 + rows * (kids.length ? 46 : 22)), panels: ["sequence"], onSelect: picked(() => map) });
+  Site.recount($(".pseq"));
 })();

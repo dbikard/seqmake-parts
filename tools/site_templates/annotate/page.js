@@ -207,6 +207,7 @@
     Site.fit(box);
     seq = SeqmakePartView.mount(document.querySelector(".seqv"), clean, { height: 400, panels: ["sequence"], selectMain: false, bare: true,
       restrictionSites: sites, onSelect: clicked(() => map), orfControl: orfControl() });
+    Site.recount(document.querySelector(".seqv"));
   }
   function update() {                      // other features in the same views
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]), feature = f ? key(f) : null, [inMap, clean] = molecules();
