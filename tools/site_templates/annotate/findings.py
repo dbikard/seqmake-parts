@@ -222,6 +222,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
                             "score": 66, "title": f"Matches {name}, except for its {_join(lost)} bases",
                             "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
+                if moved := _moved_end(rec, f, a, b, c, seqs.get(slug)):
+                    out[-1] |= {"minor": False, "title": f"{name} with {moved[0]}", "text": moved[1]}
                 # a start codon stands right where the match begins: complete, from a later start
                 first = ring3[n + s - 4:n + s + 2] if f.location.strand != -1 else ring3[n + e - 3:n + e + 3][::-1].translate(str.maketrans("ACGT", "TGCA"))
                 if 30 > a - 1 - 30 and (a - 1) % 3 == 0 and c["bp"] - b < 3 and "ATG" in (first[:3], first[3:]):
@@ -304,8 +306,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     x, y, u, v = rest
                     if c.get("coding") and _one_intron(rec, f, a, b, rest):
                         out.append({"kind": "spliced", "tone": "found", "minor": True, "slug": slug, "start": min(s, u), "end": max(e, v), "score": 50,
-                                    "title": f"{name} or a relative, with an intron",
-                                    "text": f"Positions {min(a, x):,}\u2013{min(b, y):,} and {max(a, x):,}\u2013{max(b, y):,} of it are here in one gene. What stands between them holds an intron: without it the reading frame runs through."})
+                                    "title": f"Matches {name} in two stretches",
+                                    "text": f"Positions {min(a, x):,}\u2013{min(b, y):,} and {max(a, x):,}\u2013{max(b, y):,} of it are here in one gene."})
                         continue
                     title = f"Matches {name} in two stretches"
                     if slug.startswith("GCaMP") and a > 850 and not any(glows(cards.get(slug_of(g), {})) and _overlap_span(g, max(0, s - 1500), e + 1500, n) for g in parts):
@@ -317,7 +319,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                         text = (f"Its second part comes first: positions {max((a, b), (x, y))[0]:,}\u2013{max((a, b), (x, y))[1]:,} of {name} are read before positions {min((a, b), (x, y))[0]:,}\u2013{min((a, b), (x, y))[1]:,}, "
                                 "in one reading frame. Many fluorescent sensors are built this way.")
                     elif c.get("coding") and _open_between(rec, f, a, b, rest):
-                        title = f"A relative of {name}, or a chimera with it"
+                        title = f"Like {name}, with a stretch that differs"
                         text = (f"One reading frame runs through both stretches that match {name}: positions {a:,}\u2013{b:,} of it are at {s:,}\u2013{e:,}, and {x:,}\u2013{y:,} at {u:,}\u2013{v:,}. "
                                 "Nothing interrupts it, but what stands between them is not the same as in the catalog's part.")
                         for g in big:
@@ -378,7 +380,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
                          if len(others) <= 3 else f" {len(others)} other parts have the same stretch." if fluorescent else "")
                 if fluorescent and len(others) > 3 and _size(f) < 0.5 * c["bp"]:     # which colour it is from cannot be told
-                    title = f"Matches part of a fluorescent protein: {name} or a relative"
+                    title = f"Matches part of {name} and of others"
                     shared = True
                     for g in big:
                         g.qualifiers["like"] = ["yes"]
@@ -396,7 +398,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 lead = (1 - (piece_range(str(end.qualifiers["label"][0])) or (1, 0))[0]) % 3
                 read = rec.seq[lo - 1:hi] if f.location.strand != -1 else rec.seq[lo - 1:hi].reverse_complement()
                 if "*" not in _translate(rec, str(read)[lead:]):
-                    title = f"{name} or a relative, with differences inside"
+                    title = f"Like {name}, with stretches that differ"
                     text = f"One reading frame runs through all {len(big)} stretches that match it, at {where}. What stands between them is not the same as in the catalog's part."
         if slug in whole_slugs and "LTR" in slug and len(big) == 1 and any(
                 slug_of(g) == slug and not is_piece_of_part(g, cards) and _size(g) >= 0.97 * c.get("bp", 0) for g in top_parts(rec)):
@@ -556,7 +558,7 @@ def unread_markers(rec, cards: dict) -> list[dict]:
         f.qualifiers["unread"] = ["yes"]
         out.append({"kind": "broken", "tone": "found" if frt else "check", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 90,
                     "title": f"{name} has no start codon here",
-                    "text": f"It begins right behind the {_names(cards.get(slug_of(door), {}), slug_of(door))}: the gene can only be read once it is joined to a start codon, in the genome for instance." if frt else
+                    "text": f"It begins right behind the {_names(cards.get(slug_of(door), {}), slug_of(door))}." if frt else
                             "In its reading frame a stop codon comes before it, with no start codon in between. Unless it is made to be joined to one in the genome, it gives no resistance: worth checking."})
     return out
 
@@ -604,7 +606,37 @@ def other_markers(rec, own: list, cards: dict, seqs: dict | None = None) -> list
     return out
 
 
-def broken_markers(rec, cards: dict, own=()) -> list[dict]:
+def _moved_end(rec, f, a: int, b: int, c: dict, held) -> tuple[str, str] | None:
+    """The end of a gene that a piece lacks stands right beside it, a few bases nearer or further than it should:
+    the gene is all there but for the bases lost or put in where the piece begins. (what to call it, what to say)"""
+    prot, n = ((held or ("", ""))[1] or "").rstrip("*"), len(rec.seq)
+    if not c.get("coding") or len(prot) < 30 or f.location.strand not in (1, -1) or a == 1 and c["bp"] - b < 24:
+        return None
+    s, e = bounds(f, n)
+    ring = rec.seq + rec.seq + rec.seq
+    g0, g1 = (n + s - 1, n + e + (n if e < s else 0))
+    if f.location.strand == -1:
+        ring, g0, g1 = ring.reverse_complement(), 3 * n - g1, 3 * n - g0
+    for at, lo, look, off in ((a, g0 - a - 11, prot[1:(a - 1) // 3 - 1], 3), (b, g1 - 12, prot[b // 3 + 2:], 3 * (b // 3 + 2) - b)):
+        if len(look) < 8 or lo < 0:
+            continue
+        window = ring[lo:lo + (g0 - lo if at == a else 3 * len(look) + 40)]
+        for k in range(3):
+            i = str(window[k:len(window) - (len(window) - k) % 3].translate()).find(look)
+            if i < 0:
+                continue
+            start = lo + k + 3 * i
+            more = (g0 - start) - (a - 1 - off) if at == a else (start - g1) - off
+            if not more or abs(more) > 12:
+                continue
+            much = f"{abs(more)} {'base' if abs(more) == 1 else 'bases'}"
+            return (f"{much} {'too many' if more > 0 else 'missing'}",
+                    f"All of the gene is here, but {much} {'is' if abs(more) == 1 else 'are'} {'put in' if more > 0 else 'missing'} near position {at:,}"
+                    + (", which breaks its reading frame." if more % 3 else "."))
+    return None
+
+
+def broken_markers(rec, cards: dict, own=(), seqs: dict | None = None) -> list[dict]:
     """The only resistance gene in sight is incomplete. Published plasmids carry
     many cut-down markers next to a whole one (a site used for cloning, a
     knock-out cassette): those are pieces, not something to check."""
@@ -628,6 +660,8 @@ def broken_markers(rec, cards: dict, own=()) -> list[dict]:
                     "score": 95, "minor": False, "title": f"The only resistance gene found, {c['marker']}, is incomplete",
                     "text": f"Positions {a:,}–{b:,} of {c['bp']:,} were matched ({_pct(frac)}). "
                             "Worth checking if you select with it."})
+        if moved := _moved_end(rec, f, a, b, c, (seqs or {}).get(slug_of(f))):
+            out[-1] |= {"title": f"The only resistance gene found, {c['marker']}, has {moved[0]}", "text": moved[1] + " Worth checking if you select with it."}
     return out
 
 
@@ -1100,9 +1134,9 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if not c.get("coding") and count and _size(f) >= 150 and k > 0.1 * _size(f):
             f.qualifiers["like"] = ["yes"]          # the map does not call it the part itself
         # several changes nobody has described: it may be a natural relative and not our part, changed
-        kin = " or a relative," if not known and not usual and not broken and (k >= 3 if c.get("coding") else k >= 3 and (_size(f) < 300 or k > 0.05 * _size(f))) else ""
+        kin = "Closest to " if not known and not usual and not broken and (k >= 3 if c.get("coding") else k >= 3 and (_size(f) < 300 or k > 0.05 * _size(f))) else ""
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
-                     "title": f"{name}{kin} with {k} {'difference' if not residues and (count or mixed or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its first {head} residues' if head else f', without its last {tail} residues' if tail and start else ', and another beginning' if start else ''}", "text": text,
+                     "title": f"{kin}{name}{',' if kin else ''} with {k} {'difference' if not residues and (count or mixed or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its first {head} residues' if head else f', without its last {tail} residues' if tail and start else ', and another beginning' if start else ''}", "text": text,
                      "minor": not crossover and (usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit})),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0) + (14 if known and not usual else 0)}    # what a change does comes first
         if cite.get("url"):

@@ -137,7 +137,8 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
                                 "slug": slug_of(inside), "same_name": True})
                 continue
             row["inside"] = _label(inside) if inside is not None else ""
-            only_yours.append(row)
+            if not any(all(r[k] == row[k] for k in ("yours", "start", "end")) for r in only_yours):      # a gene written as gene and as CDS
+                only_yours.append(row)
             keep.append(f)
             continue
         ours_hit.add(id(best))

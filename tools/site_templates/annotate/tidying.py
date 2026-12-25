@@ -193,7 +193,7 @@ def drop_scraps(rec, cards: dict) -> None:
     # the MND promoter begins as the LTRs do that it was made from
     n = len(rec.seq)
     gone += [f for f in top_parts(rec) if slug_of(f) == "MND_promoter" and is_piece_of_part(f, cards) and _size(f) < 150
-             and any("LTR" in slug_of(g) and g.location.strand == f.location.strand and _overlap_span(g, bounds(f, n)[0] - 10, bounds(f, n)[1] + 10, n) for g in top_parts(rec))]
+             and any(re.search("LTR|SFFV", slug_of(g)) and g.location.strand == f.location.strand and _overlap_span(g, bounds(f, n)[0] - 10, bounds(f, n)[1] + 10, n) for g in top_parts(rec))]
     # the guide RNA of TnpB is read from the end of its gene
     gone += [f for f in top_parts(rec) if slug_of(f).startswith("TnpB") and is_piece_of_part(f, cards)
              and any(slug_of(g).startswith("reRNA_scaffold") and g.location.strand == f.location.strand

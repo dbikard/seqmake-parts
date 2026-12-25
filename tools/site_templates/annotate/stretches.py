@@ -426,11 +426,8 @@ def frame_text(g: dict) -> str:
         return ""
     two_a = re.search(r"\b[PTEF]2A\b", into or "")
     if g["runs_on"]:
-        room = g.get("length", 3 * n) // 3            # the frame may stop inside the stretch, or go on behind it into parts already told
-        inside = min(n, room)
         return (f"The reading frame goes on behind the {into}, for {n:,} codons. The 2A peptide separates what is read there from the protein before it." if two_a
-                else f"The reading frame of {into} goes on into this stretch, "
-                     + (f"to a stop codon after {n:,} codons." if n <= room + 20 else f"through all of its {inside:,} codons and on behind it, to a stop codon after {n:,} codons."))
+                else f"The reading frame of {into} goes on into this stretch.")       # not how far: an intron may end it earlier or later
     if into:
         if two_a:
             return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."
@@ -440,7 +437,7 @@ def frame_text(g: dict) -> str:
             return ""                   # an open frame that runs into a gene of the backbone by chance
         if g["opens"]:
             return f"{one} leads from this stretch into {into}, which has a start codon of its own."
-        return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and {into}: they are read as one protein."
+        return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and {into}."
     # on real plasmids most frames under 200 codons are no gene, nor are those that leave the stretch or face another
     if g["rival_aa"] or not g.get("yours") and n < 200 or g["beyond"] and n < 300:
         return ""

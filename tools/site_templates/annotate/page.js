@@ -211,7 +211,7 @@
     Site.ink(sel === null ? "" : items[sel].type);
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}"><button data-i="${i}" aria-expanded="${on}">`
-      + `${x.type ? sign(x.type) : "<span></span>"}<b>${esc(x.label)}</b><small>${range(x)}</small>`
+      + `${x.type ? sign(x.type) : ""}<b>${esc(x.label)}</b><small>${range(x)}</small>`
       + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const li = $("feats").querySelector(".open"), panel = $("panel");
@@ -257,7 +257,7 @@
       const where = short(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
       f.push(`Copy number with the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
     }
-    if (p.markers.length) f.push(`Selection: ${list(p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length === 1 ? ` (${esc(list(p.selects[m]))})` : ""}`))}.`);
+    if (p.markers.length) f.push(`Selection genes: ${p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length ? `, used in ${esc(list(p.selects[m]))}` : ""}`).join("; ")}.`);
     return f.join(" ");
   }
 

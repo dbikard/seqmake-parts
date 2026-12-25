@@ -21,7 +21,7 @@ from record import _label, _names, piece_range, _overlap, _size, bounds, own_lab
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_parent, join_pieces, lox_arms, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change, whole_inside_piece,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_parent, same_ten_box, join_pieces, lox_arms, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change, whole_inside_piece,
     full_names, halves_of_b0015, lead_with_the_protein, most_alike, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, chance_sites, longest_run_names, lox_inside, natural_kin, trc_not_tac, true_names, whole_relatives)
 from genes import (
@@ -157,6 +157,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     nearest_sibling(rec, cards, seqs or {})
     lox_arms(rec, cards, seqs or {})
     exact_parent(rec, cards, seqs or {})
+    same_ten_box(rec, cards, seqs or {})
     named += without_its_change(rec, cards)
     whole = [x for x in whole if not x["title"].startswith(("Another form of", "A relative of")) or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
@@ -213,7 +214,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             del rec.annotations["starts"][key]
     left = unexplained(rec, own, cards, guides)
     trim_pieces(rec, cards, seqs or {}, halves=False)       # those that got their name on the way
-    broken = broken_markers(rec, cards, own)
+    broken = broken_markers(rec, cards, own, seqs)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) + D.joined_att(rec, cards) \
@@ -271,10 +272,6 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         finds.append({"kind": "no_origin", "tone": "found", "minor": False, "slug": "", "start": 1, "end": len(rec.seq), "score": 41,
                       "title": "No origin of replication found",
                       "text": "None of the catalog's origins is in this sequence. The sequence may be incomplete, or its origin may be one the catalog does not have."})
-    if any(re.match(r"(?:Cre|Flp|Dre) (?:turns .* into the direction|removes a stop)", f["title"]) for f in finds):
-        for f in finds:                 # the activator alone makes nothing of a gene that stands the wrong way round
-            if "Tet operators" in f["title"]:
-                f["text"] += " A recombinase has to act on this plasmid first, too."
     facts = profile(rec, cards)
     # a copy number measured for an origin is not one for a copy of it that differs in ten places
     far = {_names(cards.get(f["slug"], {}), f["slug"]) for f in finds if f["kind"] == "difference" and (m := re.search(r"with (\d+) ", f["title"])) and int(m[1]) >= 10}
