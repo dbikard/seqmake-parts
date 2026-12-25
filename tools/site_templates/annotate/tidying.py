@@ -7,7 +7,7 @@ from Bio.Seq import Seq
 
 from seqmake.annotate.label_format import change_tokens, piece_range
 
-from record import PART_IRI, _overlap, _overlap_span, _rename_in_fusion, _size, bounds, is_piece_of_part, rename, slug_of, top_parts
+from record import PART_IRI, _label, _overlap, _rename_in_fusion, _size, bounds, is_piece_of_part, slug_of, top_parts
 from naming import _free_children, known_form
 
 
@@ -28,6 +28,15 @@ def starts_a_protein(rec, own: list, cards: dict) -> None:
         if start < 0 or "*" in str(Seq(text[start:start + 300]).translate()) or any(_overlap(f, g) for g in genes):
             gone.add(str(f.qualifiers["label"][0]))
     rec.features = [f for f in rec.features if not {str(x) for k in ("label", "parent") for x in f.qualifiers.get(k, [])} & gone]
+
+
+def marks_that_hold(rec) -> None:
+    """A mark on one residue, a site ("Active site (E166)") or a named change ("H148D"), stays where the copy has that residue."""
+    def holds(f):
+        lab = re.sub(r"_\d+$", "", _label(f))
+        m = re.search(r"\(([A-Z])\d+\)$", lab) or re.fullmatch(r"[A-Z]\d+([A-Z])", lab)
+        return slug_of(f) or not m or _size(f) != 3 or not f.qualifiers.get("parent") or str(f.extract(rec.seq).translate()) == m[1]
+    rec.features = [f for f in rec.features if holds(f)]
 
 
 def waiting_tags(rec, cards: dict, seqs: dict) -> None:

@@ -25,7 +25,7 @@ from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpi
 from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
     unread_markers)
-from tidying import eight_histidines, other_origins, starts_a_protein, tidy, waiting_tags
+from tidying import marks_that_hold, eight_histidines, other_origins, starts_a_protein, tidy, waiting_tags
 
 
 MAX_FINDINGS = 5
@@ -61,6 +61,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         for k in ("label", "parent"):
             if f.qualifiers.get(k):
                 f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", re.sub(r"( \([^()]+\))\1$", r"\1", str(x))) for x in f.qualifiers[k]]
+    marks_that_hold(rec)
     lead_with_the_protein(rec, cards)
     guides = D.guides(rec, cards)
     for x in whole:                     # where the two parts of a gene are, as far as they reach now

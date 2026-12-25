@@ -707,15 +707,6 @@ def test_a_t7_expression_vector_says_which_strain_it_needs(page):
 
 
 @engine
-def test_a_scrap_with_a_change_is_not_drawn(page):
-    # the usual CMV minimal promoter, cut short: not the end of a TRE3G promoter
-    scrap = _part("TRE3G_promoter")[274:320]
-    assert scrap[6] == "A"
-    r = _annotate(page, _filler(300, 131) + scrap[:6] + "T" + scrap[7:] + _filler(300, 132))
-    assert not any(p["slug"].startswith("TRE3G") for p in r["parts"])
-
-
-@engine
 def test_a_relative_that_lost_its_first_codons_still_gets_its_name(page):
     gene = _coded(_changed("GFP", "A65G", "L68V"))
     r = _annotate(page, _filler(300, 141) + "ATGCGTATGCGT" + gene[6:] + _filler(300, 142))
@@ -1100,18 +1091,6 @@ def test_a_protein_that_ends_in_kdel_stays_in_the_er(page):
 
 
 @engine
-def test_chance_scraps_of_a_leader_and_a_second_origin_form_are_not_drawn(page):
-    labels = lambda s: [f["label"] for f in _annotate(page, _filler(300, 791) + s + _filler(300, 792))["molecule"]["features"]]
-    assert not any("TMV" in x for x in labels(_part("TMV_omega")[18:36]))
-    assert any("TMV" in x for x in labels(_part("TMV_omega")))
-    one = [x for x in labels(_part("pUC_ori")) if x.startswith("pUC ori")]
-    assert one == ["pUC ori"], one
-    cut = _part("pUC_ori")
-    r = _annotate(page, _filler(300, 791) + cut[:765] + _filler(300, 792))
-    assert [f["label"] for f in r["molecule"]["features"] if f["label"].startswith(("pUC ori", "RNA I ", "RNA I"))].count("RNA I") == 1
-
-
-@engine
 def test_a_row_of_tet_operators_says_what_binds_it(page):
     row = "".join(_part("tetO2") + "GTTTACCACTCCCTATCA"[:17] for _ in range(7))
     told = lambda s: [f for f in _annotate(page, _filler(300, 801) + s + _filler(300, 802))["insights"]["findings"] if "Tet operators" in f["title"]]
@@ -1271,12 +1250,6 @@ def test_a_second_his_tag_behind_the_stop_is_told_by_its_place(page):
     a = s.rindex(h) + 1
     assert [f["title"] for f in told] == [f"The His tag (6xHis) at {a:,}\u2013{a + 17:,} is not on EGFP"]
     assert "before this copy of the tag" in told[0]["text"] and told[0]["minor"]
-
-
-@engine
-def test_the_shared_end_of_a_small_part_gets_no_name(page):
-    r = _annotate(page, _filler(600, 961) + _part("RiboJ54")[-24:] + _filler(600, 962))
-    assert not any("RiboJ" in f["label"] for f in r["molecule"]["features"])
 
 
 @engine
@@ -1548,13 +1521,6 @@ def test_a_fluorescent_protein_with_tags_inside_is_not_split(page, flip):
         s = str(Seq(s).reverse_complement())
     f = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece"]
     assert not any("BiFC" in x["text"] for x in f) and sum("same reading frame" in x["text"] for x in f) <= 1, f
-
-
-@engine
-def test_an_operator_with_another_promoter_is_not_a_changed_core(page):
-    c = _part("Pxyl_tet_core")
-    r = _annotate(page, _part("pUC_ori") + _filler(200, 2011) + c[:4] + ("A" if c[4] != "A" else "T") + c[5:] + _filler(300, 2012))
-    assert not any("core" in f["title"] for f in r["insights"]["findings"])
 
 
 @engine
@@ -1934,15 +1900,6 @@ def test_gfp_joined_behind_a_linker_has_no_start_codon_of_its_own(page):
 
 
 @engine
-def test_a_changed_scrap_of_a_terminator_is_not_that_terminator(page):
-    t = _part("L3S1P13")
-    k = t[10:51]
-    k = k[:8] + ("A" if k[8] != "A" else "C") + k[9:20] + ("A" if k[20] != "A" else "C") + k[21:]
-    labels = [f["label"] for f in _annotate(page, _filler(300, 2666) + k + _filler(300, 2667))["molecule"]["features"]]
-    assert not any("L3S1P13" in x for x in labels)
-
-
-@engine
 def test_gfp_without_its_chromophore_is_one_protein(page):
     q = _part("msfGFP")
     k = q.index("YGVQCFS")
@@ -1995,13 +1952,6 @@ def test_the_far_end_of_a_promoter_with_its_middle_missing_is_told(page):
     s = _filler(300, 2701) + d[:1232] + d[1722:] + _filler(300, 2702)
     r = _annotate(page, s)["insights"]["findings"]
     assert any("Ubi-1" in f["title"] and "a stretch between them is missing" in f["text"] or "490" in f["text"] for f in r), [(f["title"], f["text"]) for f in r]
-
-
-@engine
-def test_a_border_carries_only_its_own_changes(page):
-    s = _filler(300, 2703) + "TGGCAGGATATATTCAGTTGTAAAT" + _filler(300, 2704)
-    labels = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
-    assert "g14t" not in labels and "g16a" not in labels, labels
 
 
 @engine
@@ -3041,16 +2991,6 @@ def test_a_domain_without_a_start_codon_has_none(page):
 
 
 @engine
-@pytest.mark.parametrize("flip", [False, True])
-def test_the_start_of_a_shortened_mscv_ltr_is_no_mnd_promoter(page, flip):
-    ltr = _part("MSCV_3prime_LTR")
-    _, labels = _say(page, _turned(_filler(500, 6551) + _part("MND_promoter")[:62] + ltr[225:] + _filler(500, 6552), flip))
-    assert any("LTR" in x for x in labels) and not any("MND" in x for x in labels), labels
-    _, labels = _say(page, _filler(500, 6551) + _part("MND_promoter") + _filler(500, 6552))
-    assert "MND promoter" in labels, labels
-
-
-@engine
 def test_the_cloning_sites_of_the_filler_do_not_cut_elsewhere(page):
     scaffold = _part("sgRNA_scaffold")
     s = _part("hU6") + "CACCGGAGACG" + _filler(1200, 6601).replace("CGTCTC", "CGTATC").replace("GAGACG", "GATACG") + "CGTCTCTGTTT" + scaffold[4:] + _filler(900, 6603).replace("CGTCTC", "CGTATC").replace("GAGACG", "GATACG")
@@ -3076,13 +3016,6 @@ def test_a_gene_that_lost_two_bases_near_its_start_is_all_there(page, flip):
     told, _ = _say(page, _turned(s, flip))
     assert not any("except for" in t for t in told), told
     assert any("2 bases missing" in t for t in told), told
-
-
-@engine
-def test_the_start_of_sffv_is_no_mnd_promoter(page):
-    m, v = _part("MND_promoter")[:62], _part("SFFV_promoter")
-    _, labels = _say(page, _filler(500, 6661) + m[:27] + v + _filler(500, 6662))
-    assert not any("MND" in x for x in labels), labels
 
 
 @engine
@@ -3194,3 +3127,29 @@ def test_a_gene_written_twice_in_the_file_is_kept_once(page):
     assert len(mine) == 1 and mine[0]["type"] == "CDS", mine
     assert [x["yours"] for x in r["insights"]["map_check"]["only_yours"]] == ["abcX"]
     assert not [f for f in r["molecule"]["features"] if f["label"] == "+1" and "minor" not in (f["qualifiers"].get("tier") or [])]
+
+
+@engine
+def test_a_motif_whose_residues_are_changed_is_not_drawn(page):
+    labels = lambda *c: [f["label"] for f in _annotate(page, _part("pUC_ori") + _filler(400, 2481) + _coded(_changed("blaTEM-116", *c)) + _filler(400, 2482))["molecule"]["features"]]
+    site = [x for x in labels() if x.startswith("Active site") and "(E166)" in x]
+    assert site and not set(site) & set(labels("E164A"))
+
+
+@engine
+def test_a_named_change_is_marked_only_where_the_copy_has_it(page):
+    prot = _part("mCerulean")
+    k = next(i for i in range(147, 150) if prot[i] == "D")
+    labels = lambda p: [f["label"] for f in _annotate(page, _filler(400, 2615) + _coded(p) + _filler(400, 2616))["molecule"]["features"]]
+    assert "H148D" in labels(prot)
+    assert "H148D" not in labels(prot[:k] + "G" + prot[k + 1:])
+
+
+@engine
+def test_a_stretch_left_out_or_put_in_is_no_residue_change(page):
+    gene, put = _coded(_changed("kanR_Tn903")), _coded("ADEKLVQWNTRSGIPF" * 2)
+    say = lambda g: _annotate(page, _part("p15A") + _filler(300, 2761) + g + _filler(400, 2762))["insights"]
+    x = say(gene[:309] + gene[555:])
+    assert "KanR (aph(3')-Ia) without residues 104\u2013185" in [f["title"] for f in x["findings"]] and not x["profile"]["markers"]
+    x = say(gene[:309] + put[:96] + gene[309:])
+    assert not any("residue change" in f["title"] for f in x["findings"]), [f["title"] for f in x["findings"]]

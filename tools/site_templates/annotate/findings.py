@@ -999,7 +999,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         more = [(int(a), int(k)) for t in residues for a, k in re.findall(r"^(\d+)ins(\d+)aa$", t) if int(k) >= 10]
         if (lost or more) and not count_label(tokens):
             s, e = bounds(f, n)
-            stretch = _join([f"{a}\u2013{b}" for a, b in lost])
+            stretch = _join([f"{a}\u2013{b}" for a, b in lost]) if lost else ""
             told = [f"Residues {stretch} of the catalog's part are not here."] * bool(lost) + [f"{k} residues that the catalog's part does not have follow its residue {a}." for a, k in more]
             other = [t for t in residues if not re.match(r"Δ\d+-|\d+ins\d+aa", t)]
             seen[key] = {"kind": "broken" if lost else "difference", "tone": "check" if lost and c.get("marker") else "found", "slug": slug, "start": s, "end": e, "minor": False, "score": 88 if lost and c.get("marker") else 55,
