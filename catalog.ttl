@@ -40670,25 +40670,27 @@ part:FactorXa_site a sbol:Component ;
     cat:hasFunctionalClaim part:FactorXa_site_claim_context_dependence__v2,
         part:FactorXa_site_claim_function,
         part:FactorXa_site_claim_natural_origin,
-        part:FactorXa_site_claim_recognition_specificity ;
+        part:FactorXa_site_claim_reaction_conditions,
+        part:FactorXa_site_claim_recognition_specificity,
+        part:FactorXa_site_claim_site_can_be_hidden ;
     cat:host "any" ;
     cat:partType "linker_cleavage" ;
     cat:slug "FactorXa_site" .
 
 part:FactorXa_site_claim_context_dependence__v2 a cat:FunctionalClaim ;
-    rdfs:label "Factor Xa can also cut at other sites in the protein of interest, so the product should be characterised after cleavage" ;
+    rdfs:label "Factor Xa can also cut inside the protein of interest: in one fusion with the membrane protein RbsC it also cut after the sequence VSGR, and a change of buffer reduced this second cut to a trace. Check the size of the product." ;
     dcterms:references pubmed:12963335 ;
     prov:wasDerivedFrom pubmed:12963335 ;
     prov:wasGeneratedBy part:FactorXa_site_claim_context_dependence__v2_provenance ;
     cat:analysisStatus "verified" ;
     cat:claimType "caveat" ;
-    cat:claimValue "{\"limitation\": \"secondary_cleavage\", \"mitigation\": \"characterise the cleaved protein\"}" ;
-    cat:confidence "medium" ;
+    cat:claimValue "{\"example\": \"RbsC, cut after VSGR\", \"limitation\": \"secondary_cleavage\", \"mitigation\": \"adjust the buffer; check the mass of the product\"}" ;
+    cat:confidence "high" ;
     cat:crossChecked true ;
-    cat:lastChecked "2026-12-22"^^xsd:date ;
-    cat:sourceQuote "It is emphasized that while these enzymes are quite specific for cleavage at the inserted cleavage site, proteolysis can frequently occur at other site(s) in the protein of interest." ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "there was also cleavage at site in the RbsC protein at a VSGR (residues 6–9) sequence" ;
     cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "title and abstract" ;
+    cat:sourceSection "review text, on Zaitseva et al." ;
     cat:usefulness "high" ;
     cat:usefulnessRationale "a failure mode to check for" .
 
@@ -40741,6 +40743,28 @@ part:FactorXa_site_claim_natural_origin_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
+part:FactorXa_site_claim_reaction_conditions a cat:FunctionalClaim ;
+    rdfs:label "Factor Xa needs calcium: add CaCl2 to the reaction, at pH 7 to 8 with about 0.1 to 0.15 M NaCl." ;
+    dcterms:references pubmed:12963335 ;
+    prov:wasDerivedFrom pubmed:12963335 ;
+    prov:wasGeneratedBy part:FactorXa_site_claim_reaction_conditions_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"NaCl\": \"0.1 to 0.15 M\", \"additive\": \"CaCl2\", \"pH\": \"7.0 to 8.0\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "Due to its metal ion-dependent conformation, CaCl2 should be included in factor Xa mediated cleavage reactions." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "comment" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "needed to set up the digestion" .
+
+part:FactorXa_site_claim_reaction_conditions_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:FactorXa_site_claim_recognition_specificity a cat:FunctionalClaim ;
     rdfs:label "Factor Xa recognises IEGR and cuts after the arginine" ;
     dcterms:references pubmed:6330564 ;
@@ -40759,6 +40783,28 @@ part:FactorXa_site_claim_recognition_specificity a cat:FunctionalClaim ;
     cat:usefulnessRationale "cut position" .
 
 part:FactorXa_site_claim_recognition_specificity_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:FactorXa_site_claim_site_can_be_hidden a cat:FunctionalClaim ;
+    rdfs:label "Some fusions resist factor Xa, probably because the folded protein hides the site. A fusion of maltose-binding protein to a domain of CFTR was cut only after treatment with a little SDS." ;
+    dcterms:references pubmed:12963335 ;
+    prov:wasDerivedFrom pubmed:12963335 ;
+    prov:wasGeneratedBy part:FactorXa_site_claim_site_can_be_hidden_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"examples\": [\"GST fused to rat hydroxy acid oxidase\", \"maltose-binding protein fused to CFTR NBF1\"], \"limitation\": \"site_inaccessible\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "It was suggested that the factor Xa cleavage site between the two proteins was inaccessible to factor Xa." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "review text, on Belmouden et al. and Ko et al." ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "explains a digestion that fails" .
+
+part:FactorXa_site_claim_site_can_be_hidden_provenance a prov:Activity ;
     cat:agent "annotate-part-engine" ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
@@ -98021,6 +98067,7 @@ part:thrombin_site a sbol:Component ;
     cat:hasFunctionalClaim part:thrombin_site_claim_extended_specificity,
         part:thrombin_site_claim_lvprc_variant,
         part:thrombin_site_claim_mechanism,
+        part:thrombin_site_claim_natural_origin,
         part:thrombin_site_claim_off_target_caveat__v2,
         part:thrombin_site_claim_origin_engineering ;
     cat:host "any" ;
@@ -98093,20 +98140,42 @@ part:thrombin_site_claim_mechanism_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
+part:thrombin_site_claim_natural_origin a cat:FunctionalClaim ;
+    rdfs:label "The site comes from bovine factor XIII, a blood-clotting protein that thrombin cuts when it activates it." ;
+    dcterms:references pubmed:12963335 ;
+    prov:wasDerivedFrom pubmed:12963335 ;
+    prov:wasGeneratedBy part:thrombin_site_claim_natural_origin_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"derived_from\": \"bovine coagulation factor XIII\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "The most common linker sequence is LVPRG or LVPRGS, which is derived from the sequence in bovine factor XIII that is cleaved by thrombin during the activation process" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "says where the site comes from" .
+
+part:thrombin_site_claim_natural_origin_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:thrombin_site_claim_off_target_caveat__v2 a cat:FunctionalClaim ;
-    rdfs:label "Thrombin can also cut at other sites in the protein of interest, so the product should be characterised after cleavage" ;
+    rdfs:label "Thrombin can also cut inside the protein of interest, more so in a long digestion: one fusion gave the right product after 1 hour, a mixture after 3 hours, and only a shortened protein after 24 hours. Check the size of the product, since activity alone does not prove it is intact." ;
     dcterms:references pubmed:12963335 ;
     prov:wasDerivedFrom pubmed:12963335 ;
     prov:wasGeneratedBy part:thrombin_site_claim_off_target_caveat__v2_provenance ;
     cat:analysisStatus "verified" ;
     cat:claimType "caveat" ;
-    cat:claimValue "{\"caveat\": \"off_target_cleavage\", \"mitigation\": \"characterise the cleaved protein\"}" ;
-    cat:confidence "medium" ;
+    cat:claimValue "{\"caveat\": \"off_target_cleavage\", \"example\": \"mouse MRP14 (S100A9) fused to GST\", \"mitigation\": \"short digestion; check the mass of the product\"}" ;
+    cat:confidence "high" ;
     cat:crossChecked true ;
-    cat:lastChecked "2026-12-22"^^xsd:date ;
-    cat:sourceQuote "It is emphasized that while these enzymes are quite specific for cleavage at the inserted cleavage site, proteolysis can frequently occur at other site(s) in the protein of interest. It is necessary to characterize the protein of interest after cleavage from the affinity label" ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "This fragment resulted from the thrombin cleavage at the sequence NNPRGHGH near the carboxyl terminus." ;
     cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" ;
+    cat:sourceSection "review text, on Raftery et al." ;
     cat:usefulness "high" ;
     cat:usefulnessRationale "a failure mode to check for" .
 
