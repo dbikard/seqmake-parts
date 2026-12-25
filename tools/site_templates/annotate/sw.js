@@ -35,23 +35,24 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   if (HEAVY.test(url.pathname)) {              // from the cache when it is there
     e.respondWith((async () => {
-      const c = await caches.open(ENGINE);
-      const hit = await c.match(e.request, { ignoreVary: true });
+      // storage that is full or blocked must not stop the page: then it comes from the network
+      const c = await caches.open(ENGINE).catch(() => null);
+      const hit = c && await c.match(e.request, { ignoreVary: true }).catch(() => null);
       if (hit) return hit;
       const r = await fetch(e.request);
-      if (r.ok) keep(c, e.request, r.clone()).catch(() => {});
+      if (r.ok && c) keep(c, e.request, r.clone()).catch(() => {});
       return r;
     })());
     return;
   }
   e.respondWith((async () => {                 // the page itself: fresh when online
-    const c = await caches.open(CACHE);
+    const c = await caches.open(CACHE).catch(() => null);
     try {
       const r = await fetch(e.request);
-      if (r.ok) c.put(e.request, r.clone()).catch(() => {});
+      if (r.ok && c) c.put(e.request, r.clone()).catch(() => {});
       return r;
     } catch (err) {
-      const hit = await c.match(e.request, { ignoreSearch: true, ignoreVary: true });
+      const hit = c && await c.match(e.request, { ignoreSearch: true, ignoreVary: true });
       if (hit) return hit;
       throw err;
     }

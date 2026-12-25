@@ -1,7 +1,7 @@
 // "Suggest an edit": a small form next to any statement on the site. It sends
 // nothing itself: it opens a filled-in GitHub issue, or copies the text, or copies
 // instructions for the visitor's own AI agent. Buttons carry what they are about:
-//   data-suggest="text|part|missing|finding"  data-part  data-file  data-field
+//   data-suggest="text|part|missing|finding|mistake"  data-part  data-file  data-field
 //   data-now       the statement, shown and sent
 //   data-private   text that describes the visitor's own plasmid: sent only if ticked
 "use strict";
@@ -81,9 +81,9 @@
   function asText() {
     const f = fields(), row = (k, v) => v ? `${k}: ${v}\n` : "";
     return missing()
-      ? `Missing part for the SeqMake parts catalog (${REPO})\n\n` + row("Name", f.name) + row("What it is", f.what)
+      ? `Missing part for Plasmidpedia (${REPO})\n\n` + row("Name", f.name) + row("What it is", f.what)
         + row("Source", f.source) + row("Sequence", f.sequence)
-      : `Suggestion for the SeqMake parts catalog (${REPO})\n\n` + row("Part", f.part) + row("Where", f.where)
+      : `Suggestion for Plasmidpedia (${REPO})\n\n` + row("Part", f.part) + row("Where", f.where)
         + row("Now", f.now) + row("Should say", f.proposed) + row("Evidence", f.evidence);
   }
   function forAgent() {
@@ -100,7 +100,7 @@
       + "before you open a pull request or an issue in my name.\n";
   }
 
-  const TITLES = { missing: "Add a part", finding: "Something wrong with this result?" };
+  const TITLES = { missing: "Add a part", finding: "Something wrong with this result?", mistake: "Report a mistake" };
   function open(btn) {
     if (!box) build();
     const $ = (id) => box.querySelector("#" + id);

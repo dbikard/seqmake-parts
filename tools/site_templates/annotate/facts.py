@@ -145,8 +145,7 @@ def profile(rec, cards: dict) -> dict:
     # a plasmid of E. coli is selected there by one of its genes: when none is known to do it, say nothing of cells
     if "E. coli" in hosts and markers and not any("bacteria" in x for x in selects.values()):
         selects = {k: (v if v and ", without " in v[0] else []) for k, v in selects.items()}
-    return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers, "selects": selects,
-            "shuttle": "E. coli" in hosts and any(h not in ("E. coli", "other bacteria") for h in hosts)}
+    return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers, "selects": selects}
 
 
 def _closed(f, rec, cards: dict) -> bool:

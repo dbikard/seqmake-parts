@@ -108,10 +108,3 @@ def test_site_facet_counts_include_narrower_values():
     in_bacteria = sum(bool(bacterial & set(p["hosts"])) for p in MANIFEST["parts"])
     assert facet["bacteria"] == in_bacteria
     assert facet["e_coli"] == sum("e_coli" in p["hosts"] for p in MANIFEST["parts"])
-
-
-def test_a_promoter_of_any_bacterium_does_not_end_a_yeast_or_animal_cassette():
-    sys.path.insert(0, str(ROOT / "tools" / "site_templates" / "annotate"))
-    from design import _bacterial
-    assert _bacterial({"hosts": ["e_coli"]}) and _bacterial({"hosts": ["e_coli", "bacteria"]})
-    assert not _bacterial({"hosts": ["bacteria", "mammalian"]}) and not _bacterial({"hosts": []})

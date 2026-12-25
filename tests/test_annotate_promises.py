@@ -153,3 +153,32 @@ def test_the_contribute_link_leads_to_its_section(site_copy):
     page.wait_for_timeout(500)
     top = page.evaluate("document.getElementById('contribute').getBoundingClientRect().top")
     assert -10 < top < 400 and page.url.endswith("#contribute")
+
+
+def test_one_dropped_download_does_not_end_the_visit(site_copy):
+    """The engine is some 20 files: when one is cut off, the page tries again by itself."""
+    _, browser, url = site_copy
+    ctx = browser.new_context(service_workers="block")
+    cut = []
+    ctx.route("**/annotate/catalog-*.json", lambda r: (cut.append(1), r.abort()) if not cut else r.continue_())
+    page = ctx.new_page()
+    page.goto(url + "annotate/?example=pUC19")
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    assert cut and "pUC19" in page.inner_text("#rname")
+    ctx.close()
+
+
+@pytest.mark.parametrize("height", [560, 900])
+def test_the_end_of_the_sequence_can_be_reached_in_a_low_window(site_copy, height):
+    _, browser, url = site_copy
+    page = browser.new_page(viewport={"width": 1280, "height": height})
+    page.goto(url + "annotate/?example=pUC19")
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    page.wait_for_selector(".seqv iframe")
+    page.mouse.move(380, 300)               # over the map
+    for _ in range(4):
+        page.mouse.wheel(0, 400)
+        page.wait_for_timeout(100)
+    box = page.locator(".seqv iframe").bounding_box()
+    assert box["height"] >= 240 and box["y"] + box["height"] <= height + 1
+    page.close()

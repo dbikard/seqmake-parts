@@ -123,7 +123,7 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 {body}
 </main>
 <footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}#about">About</a><a href="{root}parts/">All parts</a>
-<a href="{REPO}">GitHub</a><a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
+<a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
 </html>

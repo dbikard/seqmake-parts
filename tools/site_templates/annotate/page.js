@@ -25,9 +25,11 @@
   }
 
   // ---------------------------------------------------------------- the engine
+  let tries = 0;
   function start() {
-    worker = new Worker("worker.js");
+    const mine = worker = new Worker("worker.js");
     worker.onmessage = (ev) => {
+      if (worker !== mine) return;          // a late word from one that was given up
       const m = ev.data;
       if (m.type === "status") { if (!busy) say(m.text + " You can give your plasmid already."); }
       else if (m.type === "ready") {
@@ -43,6 +45,12 @@
         say(`Done in ${m.seconds} s, on your computer.`);
         show(r);
       } else if (m.type === "error") {
+        if (m.boot && tries < 2) {          // one dropped download must not end the visit: start again, with a fresh worker
+          tries++; worker.terminate(); worker = null;
+          say("A download was interrupted. Trying again…");
+          setTimeout(() => { start(); if (busy) { busy = false; again = false; run(); } }, 700 * tries);
+          return;
+        }
         busy = false;
         if (again && !m.boot) { again = false; run(); return; }
         again = false; view(false);
@@ -243,8 +251,8 @@
     }).join("") + (short.length ? `<p class="src">${all.length ? "Shorter stretches" : "Short stretches"}: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.</p>` : "");
   }
   function facts(p) {
-    const f = p.kind.map(esc), short = (s) => s.replace(/ \(.*\)$/, "");
-    if (p.replicates_in.length) f.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
+    const f = [], short = (s) => s.replace(/ \(.*\)$/, "");
+    if (p.replicates_in.length) f.push(`Replicates in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
     for (const c of p.copies || []) {
       const where = short(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
       f.push(`Copy number with the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
