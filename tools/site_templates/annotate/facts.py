@@ -44,7 +44,7 @@ def profile(rec, cards: dict) -> dict:
         if re.search(r"\[(frame broken|stop codon)\]", _label(f)) and "frame" not in (c.get("forms") or {}):
             continue
         # nor does a resistance gene select that lacks ten residues or more of its protein
-        if c.get("marker") and (m := re.search(r"\[without ([\d, -]+)\]", _label(f))) and sum(int(b) - int(a) + 1 for a, b in re.findall(r"(\d+)-(\d+)", m[1])) >= 10:
+        if c.get("marker") and "[" in _label(f) and sum(int(b) - int(a) + 1 for a, b in re.findall(r"Δ(\d+)-(\d+)", _label(f).partition("[")[2])) >= 10:
             continue
         name = _names(c, slug)
         if slug in _HELPED and not any(re.match(_HELPED[slug], x) for x in present):

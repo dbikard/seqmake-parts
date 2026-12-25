@@ -19,13 +19,13 @@ from findings import _changes_of_piece
 from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
-from naming import full_names, lead_with_the_protein, plain_children, lox_inside
+from naming import full_names, lead_with_the_protein, lox_inside, plain_children, published_names, reverse_tet, without_its_change
 from genes import exon_chains, spliced_genes, whole_genes
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
     unread_markers)
-from tidying import drop_scraps, eight_histidines, other_origins, starts_a_protein, tidy, waiting_tags
+from tidying import eight_histidines, other_origins, starts_a_protein, tidy, waiting_tags
 
 
 MAX_FINDINGS = 5
@@ -51,6 +51,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     split += spliced_genes(rec, cards, seqs or {})
     drawn = {slug_of(f) for f in top_parts(rec)}
     whole = [x for x in whole if x["slug"] in drawn]
+    named = published_names(rec, cards, seqs) + without_its_change(rec, cards)
     check.after_naming(rec, own, cards, seqs or {})
     whole = [x for x in whole if not x["title"].startswith(("Another form of", "A relative of")) or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
@@ -74,7 +75,6 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
                 x["text"] += f" It carries {_join(paper_numbers(said, cards.get(x['slug'], {})) or said)}."
             gap = min((a2 - b1 - 1) % len(rec.seq), (a1 - b2 - 1) % len(rec.seq))
             x["title"] = re.sub(r", [\d,]+ bp apart$", f", {gap:,} bp apart", x["title"])
-    drop_scraps(rec, cards)
     other_origins(rec, cards)
     for f in top_parts(rec):            # the file's gene starts further up, in the same frame: ours is not its beginning
         s, e = bounds(f, len(rec.seq))
@@ -87,9 +87,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken = broken_markers(rec, cards, own, seqs)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
-    finds = unfused_tags(rec, cards) + split + broken + whole + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) + D.joined_att(rec, cards) \
+    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) + D.joined_att(rec, cards) \
         + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
+    reverse_tet(rec, cards, finds)
     turned_glows(rec, cards, finds)
     lox_inside(rec, cards, finds)
     finds += coat_hairpins(rec)

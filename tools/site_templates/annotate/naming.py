@@ -5,7 +5,11 @@ from __future__ import annotations
 import re
 
 
-from record import _names, _overlap, _size, _translate, bounds, is_piece_of_part, slug_of, top_parts
+from seqmake.annotate.label_format import change_tokens, piece_range
+
+from record import (
+    _drop_changes, _is_whole, _join, _names, _overlap, _rename_in_fusion, _size, _translate, bounds, is_piece_of_part, paper_numbers, rename, slug_of,
+    top_parts)
 
 
 def known_form(f, rec, c: dict) -> dict | None:
@@ -127,3 +131,95 @@ def lox_inside(rec, cards: dict, finds: list[dict]) -> None:
                 x["text"] = f"The site stands at {s:,}\u2013{e:,}, within the promoter, and explains most of what differs from the catalog's copy."
                 break
 
+
+def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
+    """A protein drawn as a changed copy of a part, whose residues behind the first three are those of a
+    published relative (mEYFP, SpG, dCas9 by D839A): it goes by the name it was published under."""
+    finds, table = [], {}
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, span = cards.get(slug, {}), piece_range(raw)
+        plain, _, residues = change_tokens(re.sub(r"_\d+$", "", raw))
+        nearly = bool(span) and span[0] <= 12 and span[1] >= c.get("bp", 0) - 12
+        if not c.get("coding") or not (nearly or residues and not span):
+            continue
+        core = _translate(rec, str(f.extract(rec.seq))[(1 - span[0]) % 3 if span else 0:]).rstrip("*")[3:]
+        if len(core) < 80 or "*" in core:
+            continue
+        for s, card in cards.items() if not table else ():
+            for name, diff, url, *what in card.get("relatives") or []:
+                q = list((seqs.get(s) or ("", ""))[1].rstrip("*"))
+                for t in diff.split() if q else ():
+                    q[int(t[1:-1]) - 1] = t[-1]
+                table.setdefault("".join(q), []).append((name, url, s, diff.split(), "".join(what)))
+        fits = [x for q, them in table.items() if 0 <= (j := q.find(core)) <= 8 and len(q) - j - len(core) <= 3 for x in them]
+        if not fits:
+            continue
+        name, url, base, diff, what = min(fits, key=lambda x: x[0].lower())
+        c = cards[base]
+        f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
+        _is_whole(f)
+        _drop_changes(rec, raw)
+        others = sorted({x[0] for x in fits if x[0] != name})
+        told = f" It differs from {_names(c, base)} by {_join(paper_numbers(diff, c) or diff)}." if len(diff) <= 6 and not what else ""
+        s, e = bounds(f, len(rec.seq))
+        site = "FPbase" if "fpbase" in url else ("PMID " if "pubmed" in url else "UniProt " if "uniprot" in url else "GenBank " if "nuccore" in url else "Addgene ") + url.rstrip("/").rpartition("/")[2]
+        finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": not what, "score": 60 if what else 40,
+                      "title": f"{_names(c, base)} here is {name}" if what else f"{name}, a relative of {_names(c, base)}",
+                      "text": f"Its residues are those of {name}{', also called ' + _join(others) if others else ''}.{told}{' ' + what if what else ''}",
+                      "source": site, "url": url})
+        _rename_in_fusion(rec, f, plain, name)
+        rename(rec, f, name)
+    return finds
+
+
+def without_its_change(rec, cards: dict) -> list[dict]:
+    """A part named after a mutation does not lend its name to a copy that lacks it: TEV protease
+    with Ser219 is not "TEV protease S219V with 1 residue change"."""
+    out = []
+    for f in top_parts(rec):
+        c = cards.get(slug_of(f), {})
+        name, raw = c.get("name") or "", str(f.qualifiers.get("label", [""])[0])
+        named = re.findall(r"\b([A-Z])(\d+)([A-Z])\b", name)
+        _, _, residues = change_tokens(raw)
+        if not c.get("coding") or len(named) != 1 or len(residues) != 1 or piece_range(raw):
+            continue
+        old, at, new = named[0]
+        if not re.fullmatch(new + r"\d+" + old, residues[0]):
+            continue
+        plain = re.sub(r"\s+", " ", re.sub(r"\s*\(?\b" + old + at + new + r"\b\)?", "", name)).strip()
+        s, e = bounds(f, len(rec.seq))
+        _rename_in_fusion(rec, f, raw, plain)
+        rename(rec, f, plain)
+        out.append({"kind": "difference", "tone": "found", "minor": False, "slug": slug_of(f), "start": s, "end": e, "score": 60,
+                    "title": f"{plain} without the change {old}{at}{new}",
+                    "text": f"The catalog's part carries {old}{at}{new}. Your copy has {old} there, and is otherwise the same."})
+    return out
+
+
+REVERSE_TET = ({19: "G", 56: "P", 148: "E", 179: "R"}, {71: "K", 95: "N", 101: "S", 102: "D"})
+
+
+def reverse_tet(rec, cards: dict, finds: list) -> None:
+    """A tTA, or a TetR, that carries the changes of rtTA binds with doxycycline, not without it."""
+    for f in top_parts(rec):
+        slug = slug_of(f)
+        if slug not in ("tTA", "tTA-Advanced", "tetR") or f.location.strand not in (1, -1):
+            continue
+        q = str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate())
+        hit = next((s for s in REVERSE_TET if sum(q[i - 1:i] == x for i, x in s.items()) >= 3), None)
+        if not q.startswith("M") or not hit:
+            continue
+        name, new = cards[slug].get("name", slug), "reverse TetR" if slug == "tetR" else "rtTA"
+        old = str(f.qualifiers["label"][0])
+        _rename_in_fusion(rec, f, name, new)
+        rename(rec, f, old.replace(name, new, 1))
+        s, e = bounds(f, len(rec.seq))
+        for x in finds:
+            if x["kind"] == "difference" and x["slug"] == slug and x["start"] == s:
+                x |= {"title": f"This is a reverse activator (rtTA), built on {name}" if new == "rtTA" else "This is a reverse TetR",
+                      "text": x["text"] + " Changes among them turn the tet repressor round: it binds tet operators with doxycycline, not without it."}
+            elif x["kind"] == "difference" and x["slug"] == "tetR" and s <= x["start"] <= e:
+                x["title"] = "Its TetR domain is a reverse TetR"
+            if x["kind"] == "design" and f": {name}, the activator" in x["title"]:
+                x["title"] = x["title"].replace(f": {name}, the", f": {new}, the")

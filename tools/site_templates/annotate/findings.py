@@ -994,6 +994,18 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 base, cd, cr = change_tokens(lab)
                 if (cd or cr) and base and base not in hit:
                     hit.append(base)
+        # a stretch of ten residues or more left out or put in is no "residue change"
+        lost = [(int(a), int(b)) for t in residues for a, b in re.findall(r"^Δ(\d+)-(\d+)$", t) if int(b) - int(a) >= 9]
+        more = [(int(a), int(k)) for t in residues for a, k in re.findall(r"^(\d+)ins(\d+)aa$", t) if int(k) >= 10]
+        if (lost or more) and not count_label(tokens):
+            s, e = bounds(f, n)
+            stretch = _join([f"{a}\u2013{b}" for a, b in lost])
+            told = [f"Residues {stretch} of the catalog's part are not here."] * bool(lost) + [f"{k} residues that the catalog's part does not have follow its residue {a}." for a, k in more]
+            other = [t for t in residues if not re.match(r"Δ\d+-|\d+ins\d+aa", t)]
+            seen[key] = {"kind": "broken" if lost else "difference", "tone": "check" if lost and c.get("marker") else "found", "slug": slug, "start": s, "end": e, "minor": False, "score": 88 if lost and c.get("marker") else 55,
+                         "title": f"{name} without residues {stretch}" if lost else f"{name} with {_join([str(k) for _, k in more])} residues put in",
+                         "text": " ".join(told) + (f" It also carries {_join(other)}." if other else "") + " The reading frame stays open to the end."}
+            continue
         broken = any(re.search(r"^[A-Z]\d+\*$|^fs@|start lost", t) for t in residues)
         forms = dict(c.get("forms") or {})
         for pair in [k for k in forms if "+" in k]:
