@@ -3153,3 +3153,27 @@ def test_a_stretch_left_out_or_put_in_is_no_residue_change(page):
     assert "KanR (aph(3')-Ia) without residues 104\u2013185" in [f["title"] for f in x["findings"]] and not x["profile"]["markers"]
     x = say(gene[:309] + put[:96] + gene[309:])
     assert not any("residue change" in f["title"] for f in x["findings"]), [f["title"] for f in x["findings"]]
+
+
+@engine
+def test_a_relative_of_clover_without_its_chromophore_does_not_glow(page):
+    gfp = _part("Clover")
+    i = gfp.index("VTTFGYG") + 4
+    dark = _coded(gfp[:i] + "GGG" + gfp[i + 3:173])
+    s = _filler(400, 2701) + dark + _coded(_protein(60, 2702)) + _filler(500, 2703)
+    r = _annotate(page, s)
+    assert any("not expected to glow" in f["text"] for f in r["insights"]["findings"]), [(f["title"], f["text"]) for f in r["insights"]["findings"]]
+
+
+@engine
+def test_a_marker_behind_a_2a_whose_frame_is_closed_is_worth_checking(page):
+    s = _filler(400, 2711) + "TAA" + _coded(_part("P2A")) + _coded(_part("PuroR"))[3:] + _filler(500, 2712)
+    f = next(f for f in _annotate(page, s)["insights"]["findings"] if "has no start codon here" in f["title"])
+    assert f["tone"] == "check" and "stop codon comes before it" in f["text"]
+
+
+@engine
+def test_the_heat_shock_promoter_is_named_for_the_gene_it_drives(page):
+    s = _filler(400, 2721) + _part("hsp-16_41_promoter") + "ATG" + _coded(_protein(150, 2722)) + _filler(500, 2723)
+    labels = [p["label"] for p in _annotate(page, s)["parts"]]
+    assert any(x.startswith("hsp-16.41 promoter") for x in labels) and not any(x.startswith("hsp-16.2 ") for x in labels)

@@ -20424,6 +20424,32 @@ part:hsp-16_2_promoter a sbol:Component ;
     cat:slug "hsp-16_2_promoter" ;
     cat:sourceAccession "GenBank:M14334.1" .
 
+part:hsp-16_41_promoter a sbol:Component ;
+    rdfs:label "hsp-16.41 promoter (C. elegans)" ;
+    dcterms:description "Heat-inducible promoter of a C. elegans small heat shock gene, used to switch on a gene in the worm by a heat shock, best in the intestine and the pharynx. It shares its DNA with the hsp-16.2 promoter, which points the other way. It does not respond to heat in early embryos or in developing germ cells." ;
+    dcterms:references pubmed:1550963,
+        pubmed:3017958 ;
+    dcterms:title "hsp-16.41 promoter (C. elegans)" ;
+    sbol:displayId "hsp-16_41_promoter" ;
+    sbol:hasFeature part:hsp-16_41_promoter_feature_0,
+        part:hsp-16_41_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hsp-16_41_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M14334.1> ;
+    skos:altLabel "Phsp-16.41",
+        "hsp-16.41 promoter",
+        "hsp-16.41p",
+        "hsp16-41 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hsp-16_41_promoter_claim_no_early_embryo,
+        part:hsp-16_41_promoter_claim_tissues ;
+    cat:partType "promoter" ;
+    cat:slug "hsp-16_41_promoter" ;
+    cat:sourceAccession "GenBank:M14334.1" .
+
 part:hsp60_promoter_BCG a sbol:Component ;
     rdfs:label "hsp60 promoter (M. bovis BCG)" ;
     dcterms:description "Promoter of the mycobacterial heat-shock gene hsp60, used to express proteins in mycobacteria. The pMV261 and pMV361 vectors carry it together with its ribosome binding site and the first codons of hsp60, which add a few residues to a protein fused to them." ;
@@ -82235,6 +82261,74 @@ part:hsp-16_2_promoter_feature_1_range a sbol:Range ;
     sbol:sequence part:hsp-16_2_promoter_sequence ;
     sbol:start 287 .
 
+part:hsp-16_41_promoter_claim_no_early_embryo a cat:FunctionalClaim ;
+    rdfs:label "The hsp16 genes are not heat inducible during gametogenesis or early embryogenesis." ;
+    dcterms:references pubmed:1550963 ;
+    prov:wasDerivedFrom pubmed:1550963 ;
+    prov:wasGeneratedBy part:hsp-16_41_promoter_claim_no_early_embryo_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"C. elegans\", \"not_inducible_in\": [\"gametogenesis\", \"early embryogenesis\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "their heat inducibility is developmentally restricted; they are not heat inducible during gametogenesis or early embryogenesis" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "stages where a heat shock will not switch it on" .
+
+part:hsp-16_41_promoter_claim_no_early_embryo_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hsp-16_41_promoter_claim_tissues a cat:FunctionalClaim ;
+    rdfs:label "The hsp16-41 promoter works better in intestine and pharynx than the hsp16-48 promoter, which works better in muscle and hypodermis." ;
+    dcterms:references pubmed:1550963 ;
+    prov:wasDerivedFrom pubmed:1550963 ;
+    prov:wasGeneratedBy part:hsp-16_41_promoter_claim_tissues_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"C. elegans\", \"stronger_in\": [\"intestine\", \"pharynx\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The hsp16-48 promoter was shown to direct greater expression of beta-galactosidase in muscle and hypodermis, whereas the hsp16-41 promoter was more efficient in intestine and pharyngeal tissue." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which tissues respond best" .
+
+part:hsp-16_41_promoter_claim_tissues_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hsp-16_41_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3017958 ;
+    dcterms:title "heat shock element 2" ;
+    sbol:displayId "hsp-16_41_promoter_feature_0" ;
+    sbol:hasLocation part:hsp-16_41_promoter_feature_0_range ;
+    sbol:role so:0002205 .
+
+part:hsp-16_41_promoter_feature_0_range a sbol:Range ;
+    sbol:end 106 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:hsp-16_41_promoter_sequence ;
+    sbol:start 93 .
+
+part:hsp-16_41_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3017958 ;
+    dcterms:title "heat shock element 1" ;
+    sbol:displayId "hsp-16_41_promoter_feature_1" ;
+    sbol:hasLocation part:hsp-16_41_promoter_feature_1_range ;
+    sbol:role so:0002205 .
+
+part:hsp-16_41_promoter_feature_1_range a sbol:Range ;
+    sbol:end 260 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hsp-16_41_promoter_sequence ;
+    sbol:start 247 .
+
 part:hsp60_promoter_BCG_claim_expression_yield a cat:FunctionalClaim ;
     rdfs:label "Vectors using the BCG hsp60 and hsp70 promoters gave E. coli beta-galactosidase at more than 10% of total cell protein." ;
     dcterms:references pubmed:1845119 ;
@@ -102629,6 +102723,12 @@ part:hPEST_sequence a sbol:Sequence ;
 part:hsp-16_2_promoter_sequence a sbol:Sequence ;
     sbol:displayId "hsp-16_2_promoter_sequence" ;
     sbol:elements "GATCAAGAGCATTTGAATCAGAATATGGAGAACGGAGCATGAGCATTTTCGAAGTTTTTTAGATGCACTAGAACAAAGCGTGTTGGCTTCCTCTGAGCCCGCTTTCCTTATATACCCGCATTCTGCAGCCTTACAGAATGTTCTAGAAGGTCCTAGATGCATTCGTTTGAAAATACTCCCGGTGGGTGCAAAGAGACGCAGACGGAAAATGTATCTGGGTCTCTTTATTGTGTACACTACTTTTCCATGTACCGAATGTGAGTCGCCCTCCTTTTGCAACAAGCAGCTCGAATGTTCTAGAAAAAGGTGGAAAATAGTATAAATACCGTTGAAAATAAATACCGAACAACATTTGCTCTAATTGTGAAATTAGAAATCTTCAAACTATAATC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:hsp-16_41_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "hsp-16_41_promoter_sequence" ;
+    sbol:elements "GATTATAGTTTGAAGATTTCTAATTTCACAATTAGAGCAAATGTTGTTCGGTATTTATTTTCAACGGTATTTATACTATTTTCCACCTTTTTCTAGAACATTCGAGCTGCTTGTTGCAAAAGGAGGGCGACTCACATTCGGTACATGGAAAAGTAGTGTACACAATAAAGAGACCCAGATACATTTTCCGTCTGCGTCTCTTTGCACCCACCGGGAGTATTTTCAAACGAATGCATCTAGGACCTTCTAGAACATTCTGTAAGGCTGCAGAATGCGGGTATATAAGGAAAGCGGGCTCAGAGGAAGCCAACACGCTTTGTTCTAGTGCATCTAAAAAACTTCGAAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

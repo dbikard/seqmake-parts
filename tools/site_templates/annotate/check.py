@@ -183,9 +183,10 @@ def drop_other_forms(rec, cards: dict) -> None:
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
 
 
-def chance_histidines(rec, cards: dict) -> None:
+def chance_histidines(rec, own: list, cards: dict) -> None:
     """Six histidines are a tag near an end of their reading frame or beside a known protein in the
-    same frame. Elsewhere they are a run inside a natural protein, or chance."""
+    same frame, and never in another frame of a gene of the file. Elsewhere they are a run inside a
+    natural protein, or chance."""
     n, near = len(rec.seq), 40
     ring = rec.seq + rec.seq + rec.seq
     for f in top_parts(rec) if n >= 300 else ():
@@ -203,7 +204,9 @@ def chance_histidines(rec, cards: dict) -> None:
         beside = any(g is not f and cards.get(slug_of(g), {}).get("coding") and g.location.strand == st and _size(g) >= 24
                      and ((bounds(g, n)[0] - s) if st == 1 else (bounds(g, n)[1] - e)) % 3 == 0
                      and min((s - bounds(g, n)[1]) % n, (bounds(g, n)[0] - e) % n) <= reach for g in top_parts(rec))
-        if not opens and not beside:
+        astray = any(g.type == "CDS" and g.location is not None and len(g.location.parts) == 1 and _size(g) >= 150 and _overlap(f, g) == _size(f)
+                     and (g.location.strand != st or ((bounds(g, n)[0] - s) if st == 1 else (bounds(g, n)[1] - e)) % 3) for g in own)
+        if astray or not opens and not beside:
             rec.features.remove(f)
 
 
@@ -214,4 +217,4 @@ def before_naming(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
 def after_naming(rec, own: list, cards: dict, seqs: dict) -> None:
     own_starts(rec, cards, seqs)
     drop_other_forms(rec, cards)
-    chance_histidines(rec, cards)
+    chance_histidines(rec, own, cards)
