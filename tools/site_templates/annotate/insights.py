@@ -219,7 +219,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     turned_glows(rec, cards, finds)
     lox_inside(rec, cards, finds)
     finds += coat_hairpins(rec)
-    finds += [x for x in rows_of_sites(rec, left) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
+    finds += [x for x in rows_of_sites(rec, left, seqs or {}) if not any(y["kind"] == "repeat" and y["start"] <= x["end"] and x["start"] <= y["end"] for y in finds)]
     finds += said_ts(rec, own, cards, finds) + broken_promises(rec, own, cards, seqs or {})
     # genes written in another code (TGA is a residue in Mycoplasma): what is read here in the usual one is no gene cut short
     mollicute = any(slug_of(f).startswith("oriC_M_mycoides") for f in top_parts(rec))

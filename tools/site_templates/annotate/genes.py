@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 
+from Bio.Seq import Seq
 from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
@@ -89,6 +90,21 @@ def missed_proteins(rec, cards: dict, seqs: dict) -> None:
         label = c.get("name", slug) + ("" if not diff else f" [{', '.join(diff)}]" if len(diff) <= 5 else f" [{len(diff)} mutations]")
         g.qualifiers = {"label": [label], "db_xref": [PART_IRI + slug]}
         rec.features.append(g)
+
+
+def _open_intron(dna: str, prot: str) -> tuple[int, int] | None:
+    """The bases (from, to) of an intron that happens to be open in the frame of the gene: with GT...AG taken out,
+    the gene reads as the protein again."""
+    more = len(dna) - len(dna) % 3 - 3 * len(prot) - (3 if dna[-3:] in ("TAA", "TAG", "TGA") else 0)
+    if more < 36:
+        return None
+    got = str(Seq(dna[:len(dna) - len(dna) % 3]).translate())
+    same = 3 * len(os.path.commonprefix([got[1:], prot[1:]])) + 3
+    for i in range(max(0, same - 12), same + 6):
+        if dna[i:i + 2] == "GT" and dna[i + more - 2:i + more] == "AG" \
+                and str(Seq(dna[:i] + dna[i + more:]).translate()).rstrip("*")[1:] == prot[1:]:
+            return i, i + more
+    return None
 
 
 def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
@@ -239,6 +255,10 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                                     + ("All but a few of its residues are those of the catalog's." if share > 0.985 else
                                        f"About {_pct(share)} of the protein is the same as the catalog's."
                                        + (" It may be another gene of the same family, or an engineered form." if like else ""))})
+                if f.location.strand in (1, -1) and (cut := _open_intron(str(f.extract(rec.seq)).upper(), prot)):
+                    u, v = (s + cut[0] + 1, s + cut[1]) if f.location.strand == 1 else (e - cut[1] + 1, e - cut[0])
+                    out[-1] |= {"title": f"{name} with an intron",
+                                "text": f"Bases {u:,}\u2013{v:,} begin with GT and end with AG, as introns do. Without them the gene codes for exactly the catalog's protein."}
                 if again:
                     out[-1] |= {"title": f"{name} with another beginning",
                                 "text": f"The last {tail} of its {len(prot)} residues are here, all the same. Other residues stand in front of them."}
@@ -475,7 +495,7 @@ def permuted_core(rec, cards: dict, q: str) -> None:
 
 
 def _yellow(q: str) -> bool:
-    return bool(re.search("T[LF]GYG[VILA]QC", q))       # Gly before the chromophore's Tyr, as in YFP
+    return bool(re.search("T[LF]GYG[VILA][QM]C", q))       # Gly before the chromophore's Tyr, as in YFP
 
 
 def permuted(rec, cards: dict, seqs: dict) -> list[dict]:

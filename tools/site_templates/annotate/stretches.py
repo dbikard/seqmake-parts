@@ -84,7 +84,7 @@ def coat_hairpins(rec) -> list[dict]:
     return out
 
 
-def rows_of_sites(rec, left: list) -> list[dict]:
+def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
     """Sixteen bases or more that stand three times or more close together where no part lies and no long frame
     is open: the target sites of a microRNA, or the sites of a DNA-binding protein."""
     n, out = len(rec.seq), []
@@ -136,6 +136,7 @@ def rows_of_sites(rec, left: list) -> list[dict]:
                         "text": f"The repeats read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. "
                                 f"Between them stand spacers of {size} bases, each different. In a CRISPR array, the spacers are what the guide RNAs carry to find their targets."})
             continue
+        whole = unit
         # a shorter unit that stands there more often is the site itself
         span = ring[x:y]
         for k in range(min(len(unit) - 1, 15), 8, -1):
@@ -145,9 +146,12 @@ def rows_of_sites(rec, left: list) -> list[dict]:
                 best, unit = [m.start() for m in re.finditer(word, span)], word
                 x, y = x + best[0], x + best[-1] + k
                 break
+        other = whole[::-1].translate(str.maketrans("ACGT", "TGCA"))
+        if any(whole in (d := v[0].upper()) or other in d for v in (seqs or {}).values()):
+            continue                    # repeats that belong to a part, such as the promoter beside them
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
                     "title": f"The same {len(unit)} bases stand here {len(best)} times",
-                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this are often made on purpose: target sites for a microRNA, or sites that a protein binds, on the DNA or on the RNA."})
+                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this can be made on purpose, as target sites for a microRNA or for a protein, or be natural repeats."})
     return out
 
 

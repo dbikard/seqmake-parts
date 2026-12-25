@@ -213,10 +213,14 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         if total >= 0.9:            # nearly whole: a gene that lost an end is worth a line
             lost = [f"first {a - 1:,}" if a - 1 >= 15 else "", f"last {c['bp'] - b:,}" if c["bp"] - b >= 15 else ""]
             lost = [x for x in lost if x]
+            ring3 = str(rec.seq + rec.seq + rec.seq).upper()
+            head, tail = (a - 1, c["bp"] - b) if f.location.strand != -1 else (c["bp"] - b, a - 1)
+            if re.search("[^ACGT]", ring3[n + s - 1 - head:n + s - 1] + ring3[n + e:n + e + tail]):
+                continue                # bases the file leaves open (N, R, Y...): nothing shows that the end is missing
             if c.get("coding") and c.get("feature_type") == "CDS" and len(big) == 1 and lost and slug not in whole_slugs:
                 out.append({"kind": "piece", "tone": "found", "slug": slug, "start": s, "end": e,
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
-                            "score": 66, "title": f"{name} without its {_join(lost)} bases",
+                            "score": 66, "title": f"Matches {name}, except for its {_join(lost)} bases",
                             "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
                 # the lost beginning may stand further up: something was put into the gene
                 q = seqs.get(slug, ("", ""))[1]
@@ -262,7 +266,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             continue
         cite = {}
         if len(big) == 1:
-            title = f"A piece of {name}"
+            title = f"Matches part of {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}, "
                     f"{_pct(total)} of it.")
             if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
@@ -272,7 +276,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 m = re.match(r"(\d+) ", changed)
                 k = int(m[1]) if m else len(re.findall(r"\b[A-Z]\d+[A-Z*]\b", changed))
                 if k >= 4 and k > 0.04 * _size(f) / 3:
-                    title = f"A piece of {name}, or of a relative"
+                    title = f"Matches part of {name}, or of a relative"
             elif (m := re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))):
                 k = int(m[1]) if m[1] else m[2].count(",") + 1
                 text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
@@ -283,7 +287,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             if told:
                 pass
             elif slug in whole_slugs:
-                title = f"An extra piece of {name}"
+                title = f"Another match to part of {name}"
                 text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}. "
                         "A complete copy is also on this plasmid.")
             else:
@@ -296,7 +300,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                                     "title": f"{name} or a relative, with an intron",
                                     "text": f"Positions {min(a, x):,}\u2013{min(b, y):,} and {max(a, x):,}\u2013{max(b, y):,} of it are here in one gene. What stands between them holds an intron: without it the reading frame runs through."})
                         continue
-                    title = f"{name} is here in pieces"
+                    title = f"Matches {name} in two stretches"
                     if slug.startswith("GCaMP") and a > 850 and not any(glows(cards.get(slug_of(g), {})) and _overlap_span(g, max(0, s - 1500), e + 1500, n) for g in parts):
                         out.append({"kind": "piece", "title": f"The calmodulin of {name}", "text": text.replace(f", {_pct(total)} of it.", ".", 1), "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 40})
                         continue
@@ -320,11 +324,12 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             fluorescent = glows(c)
             dark = fluorescent and _dark(f, a, seqs.get(slug), rec)
             if dark:
-                title = f"A piece of {name} with another chromophore"
+                title = f"Matches part of {name}, with another chromophore"
                 text = (f"These {_size(f):,} bp match positions {a:,}\u2013{b:,} of {name}. The chromophore is made of residues 65 to 67, "
                         f"which are {dark} here: this copy is not expected to glow.")
             # the barrel of GFP and its like, not the infrared ones made from phytochromes
-            if fluorescent and slug != "cpEGFP" and 650 <= c["bp"] <= 760 and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525):
+            if fluorescent and slug != "cpEGFP" and 650 <= c["bp"] <= 760 and not dark and (a <= 9 and 450 <= b <= 525 or b >= c["bp"] - 12 and 460 <= a <= 525) \
+                    and (_other_half(f, a <= 9, parts, cards, rec) or not _rest_beside(f, a, b, rec, seqs.get(slug))):
                 title = f"{'The first' if a <= 9 else 'The last'} part of {name}, about {'two thirds' if a <= 9 else 'one third'}"
                 text = ("On its own it does not glow. Fluorescent proteins are often split near here for complementation assays (BiFC), "
                         "where two halves light up when the proteins they are fused to meet.")
@@ -359,14 +364,14 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 text += (f" {_join(others)} {'has' if len(others) == 1 else 'have'} the same stretch."
                          if len(others) <= 3 else f" {len(others)} other parts have the same stretch." if fluorescent else "")
                 if fluorescent and len(others) > 3 and _size(f) < 0.5 * c["bp"]:     # which colour it is from cannot be told
-                    title = f"A piece of a fluorescent protein: {name} or a relative"
+                    title = f"Matches part of a fluorescent protein: {name} or a relative"
                     shared = True
                     for g in big:
                         g.qualifiers["like"] = ["yes"]
         else:
             where = _join([f"{x:,}–{y:,}" for x, y in (bounds(g, n) for g in big[:4])])
             twice = len(held) < 0.75 * sum(map(_size, big))         # mostly the same stretch each time
-            title = f"{len(big)} {'similar' if twice else 'separate'} pieces of {name}"
+            title = f"{len(big)} stretches match {'the same part' if twice else 'parts'} of {name}"
             text = (f"They sit at {where} and " + (f"match much the same stretch of the part, {_pct(total)} of it." if twice else
                                                    f"together make up {_pct(total)} of the part.")
                     + (" A complete copy is also on this plasmid." if slug in whole_slugs else ""))
@@ -392,7 +397,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
         # a second LTR cut short is how many retroviral vectors are built, no leftover
         minor = "without its first" in title or all(map(is_minor, big)) or (slug in whole_slugs and "LTR" in slug) or (not c.get("coding") and _size(f) < 150) \
             or slug.startswith("lacZalpha")            # left over beside the cloning site of many vectors
-        if not c.get("coding") and title == f"A piece of {name}" and (m := re.search(r"It differs in (\d+) places", text)) and int(m[1]) >= 4 and int(m[1]) > 0.03 * _size(f):
+        if not c.get("coding") and title == f"Matches part of {name}" and (m := re.search(r"It differs in (\d+) places", text)) and int(m[1]) >= 4 and int(m[1]) > 0.03 * _size(f):
             title += ", or of a relative"
         minor = minor or len(big) == 1 and shared
         # of a protein that does not start here, a remnant is mostly what an earlier plasmid left behind
@@ -653,6 +658,23 @@ def missing_ends(here: str, q: str) -> list[tuple[str, int]]:
     if len(out) == 1 and few and few[0][0] != out[0][0] and out[0][1] + few[0][1] == len(q) - len(here):
         out = sorted(out + few)
     return out if sum(k for _, k in out) <= len(q) - len(here) + 40 else []      # what the copy has more of elsewhere
+
+
+def _rest_beside(f, a: int, b: int, rec, part) -> bool:
+    """Whether residues of the missing part of a protein stand within 1.5 kb on the same strand, whatever their codons:
+    then it is no half of a split protein (a sensor holds the two parts in the other order)."""
+    q, n, st = ((part or ("", ""))[1] or "").rstrip("*"), len(rec.seq), f.location.strand
+    gone = q[b // 3:] if a <= 9 else q[:a // 3]
+    if st not in (1, -1) or len(gone) < 30:
+        return False
+    (s, _), size = bounds(f, n), _size(f)
+    far = min(1500, (n - size) // 2)
+    ring = rec.seq.upper() * 3 if rec.annotations.get("topology") == "circular" else "N" * n + rec.seq.upper() + "N" * n
+    for side in (ring[n + s - 1 - far:n + s - 1], ring[n + s - 1 + size:n + s - 1 + size + far]):
+        text = str(side if st == 1 else side.reverse_complement())
+        if any(len(_covered_by(gone, _translate(rec, text[k:]), 6)) >= 0.4 * len(gone) for k in range(3)):
+            return True
+    return False
 
 
 def rest_nearby(f, a: int, b: int, rec, part, cards: dict):
