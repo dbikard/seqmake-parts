@@ -163,7 +163,7 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
             continue
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
                     "title": f"The same {len(unit)} bases stand here {len(best)} times",
-                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this can be target sites for a microRNA or a protein, copies of an RNA aptamer or of a tag, or natural repeats."})
+                    "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand."})
     return out
 
 

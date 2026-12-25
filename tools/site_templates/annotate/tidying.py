@@ -6,7 +6,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    PART_IRI, _covered_by, _label, _overlap, _rename_in_fusion, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, rename, slug_of, top_parts)
+    PART_IRI, _covered_by, _label, _overlap, _overlap_span, _rename_in_fusion, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, rename, slug_of, top_parts)
 from naming import _free_children, known_form
 
 
@@ -190,6 +190,10 @@ def drop_scraps(rec, cards: dict) -> None:
     wholes = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("coding") and not is_piece_of_part(g, cards)]
     gone += [f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("coding") and is_piece_of_part(f, cards) and _size(f) <= 120
              and any(g.location.strand == f.location.strand and (over := _overlap(f, g)) >= 0.7 * _size(f) and _size(f) - over <= 24 for g in wholes)]
+    # the MND promoter begins as the LTRs do that it was made from
+    n = len(rec.seq)
+    gone += [f for f in top_parts(rec) if slug_of(f) == "MND_promoter" and is_piece_of_part(f, cards) and _size(f) < 150
+             and any("LTR" in slug_of(g) and g.location.strand == f.location.strand and _overlap_span(g, bounds(f, n)[0] - 10, bounds(f, n)[1] + 10, n) for g in top_parts(rec))]
     # the guide RNA of TnpB is read from the end of its gene
     gone += [f for f in top_parts(rec) if slug_of(f).startswith("TnpB") and is_piece_of_part(f, cards)
              and any(slug_of(g).startswith("reRNA_scaffold") and g.location.strand == f.location.strand

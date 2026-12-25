@@ -866,7 +866,7 @@ def test_a_protein_with_another_inserted_in_it_is_found_in_two_parts(page, flip)
     seq = str(Seq(seq).reverse_complement()) if flip else seq
     r = _annotate(page, seq)
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "split")
-    assert f["title"] == f"EGFP is here in two parts, {3 * len(insert)} bp apart" and "read in the same protein" in f["text"]
+    assert f["title"] == "EGFP with something put in" and "One reading frame runs through both" in f["text"]
     assert not any("not on this plasmid" in f["text"] for f in r["insights"]["findings"])
 
 
@@ -3605,3 +3605,13 @@ def test_a_domain_without_a_start_codon_has_none(page):
     r = _annotate(page, s)["insights"]
     text = " ".join([f["text"] for f in r["findings"]] + [str(g["frame"]) for g in r["unexplained"]])
     assert "start codon of its own" not in text and "its own start codon" not in text, text
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_the_start_of_a_shortened_mscv_ltr_is_no_mnd_promoter(page, flip):
+    ltr = _part("MSCV_3prime_LTR")
+    _, labels = _say(page, _turned(_filler(500, 6551) + _part("MND_promoter")[:62] + ltr[225:] + _filler(500, 6552), flip))
+    assert any("LTR" in x for x in labels) and not any("MND" in x for x in labels), labels
+    _, labels = _say(page, _filler(500, 6551) + _part("MND_promoter") + _filler(500, 6552))
+    assert "MND promoter" in labels, labels
