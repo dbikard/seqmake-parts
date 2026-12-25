@@ -279,7 +279,7 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
                 ahead3 = str(rec.seq[ms - 10:ms - 1] if o.strand == 1 else rec.seq[me:me + 9].reverse_complement()).upper() if 10 <= ms <= me <= n - 9 else ""
                 # or a residue or two behind one: a gene with a residue added after its first
                 if (str(mate.extract(rec.seq)[:3]).upper() == "ATG" or "ATG" in (ahead3[:3], ahead3[3:6], ahead3[6:]) and cards[slug_of(mate)].get("met") or str(mate.extract(rec.seq)[:3]).upper() in ("GTG", "TTG")
-                        and set(_cells(cards[slug_of(mate)])) <= {"bacteria"} and not glows(cards[slug_of(mate)])) and (piece_range(_label(mate)) or (1, 0))[0] <= 7 \
+                        and _cells(cards[slug_of(mate)]) == ["bacteria"] and not glows(cards[slug_of(mate)])) and (piece_range(_label(mate)) or (1, 0))[0] <= 7 \
                         and ((ms - b) % n if o.strand == 1 else (a - me) % n) < 100:
                     before = o.start % n + 1 if o.strand == 1 else (o.end - 1) % n + 1
                     # unless a tag, another known protein or a gene of the visitor's file is read in that frame
@@ -445,7 +445,7 @@ def frame_text(g: dict) -> str:
     if g["rival_aa"] or not g.get("yours") and n < 200 or g["beyond"] and n < 300:
         return ""
     return (f"{one} lies partly in it." if g["beyond"]
-            else f"{one} lies in it." if g.get("split") else f"An open reading frame in it{where} would encode {n:,} amino acids.")
+            else f"{one} lies in it." if g.get("split") else f"An open reading frame in it{where} has {n:,} codons.")
 
 
 def _runs_on(rec, a: int, b: int, cards: dict) -> tuple[str, str] | None:
@@ -477,6 +477,10 @@ def _runs_on(rec, a: int, b: int, cards: dict) -> tuple[str, str] | None:
         read = _translate(rec, dna).partition("*")[0]
         # behind this signal: the tail of large T antigen itself, which vectors keep between the small t intron and the poly(A) signal
         if at is None or slug_of(f) == "SV40_NLS" and read.startswith("EDPKDFP"):
+            continue
+        # the RNA is spliced, or cuts itself, before the ribosome gets there
+        reach = (at, max(at + 3 * len(read), b) + 60) if f.location.strand == 1 else (min(top - 3 * len(read), a) - 60, top)
+        if any(g.location.strand == f.location.strand and re.search("intron|ribozyme|Twister", slug_of(g)) and _overlap_span(g, *reach, n) >= 20 for g in top_parts(rec)):
             continue
         # of several parts in one frame, the one next to the stretch: behind a 2A peptide it is another protein
         far = abs(a - at) if f.location.strand == 1 else abs(at - b)

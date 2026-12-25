@@ -190,6 +190,10 @@ def drop_scraps(rec, cards: dict) -> None:
     wholes = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("coding") and not is_piece_of_part(g, cards)]
     gone += [f for f in top_parts(rec) if cards.get(slug_of(f), {}).get("coding") and is_piece_of_part(f, cards) and _size(f) <= 120
              and any(g.location.strand == f.location.strand and (over := _overlap(f, g)) >= 0.7 * _size(f) and _size(f) - over <= 24 for g in wholes)]
+    # the guide RNA of TnpB is read from the end of its gene
+    gone += [f for f in top_parts(rec) if slug_of(f).startswith("TnpB") and is_piece_of_part(f, cards)
+             and any(slug_of(g).startswith("reRNA_scaffold") and g.location.strand == f.location.strand
+                     and (_overlap(f, g) or (g.location.start - f.location.end if f.location.strand == 1 else f.location.start - g.location.end) in range(6)) for g in top_parts(rec))]
     # the core all att sites share, inside a whole one of them
     sites = [g for g in top_parts(rec) if slug_of(g).startswith("Gateway_att") and not is_piece_of_part(g, cards)]
     gone += [f for f in top_parts(rec) if slug_of(f).startswith("Gateway_att") and is_piece_of_part(f, cards) and any(_overlap(f, g) >= 0.8 * _size(f) for g in sites)]

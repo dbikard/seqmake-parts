@@ -324,6 +324,9 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             g.qualifiers["like"] = ["yes"]
                 elif c.get("feature_type") == "promoter" and b == c["bp"] and total >= 0.5:
                     title = f"{name} without its first {a - 1:,} bases"
+                    # the part may be the shortened form of an intron whose other half stands further up
+                    if "intron" in slug and not slug.startswith(("CAG", "PCAG")):
+                        title = f"Matches part of {name}"
                 text += more
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
@@ -939,6 +942,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if not tokens and short:
             seen[(slug, s)] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 28,
                                "title": f"{_names(c, slug)} without {_ends_text(short)}", "text": f"The other {_size(f):,} bases of the part are here."}
+            if "intron" in slug:        # the part may be the shortened form of an intron that is whole here
+                seen[(slug, s)] |= {"title": f"Matches part of {_names(c, slug)}", "text": f"These {_size(f):,} bp are the same as in the catalog's part. The rest differs or is not here."}
             continue
         if not tokens or raw == c.get("name") or re.sub(r"_\d+$", "", raw) == c.get("name"):
             continue
