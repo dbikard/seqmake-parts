@@ -84,6 +84,11 @@ def coat_hairpins(rec) -> list[dict]:
     return out
 
 
+def _translated(dna: str, k: int) -> str:
+    from Bio.Seq import Seq
+    return str(Seq(dna[k:len(dna) - (len(dna) - k) % 3]).translate())
+
+
 def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
     """Sixteen bases or more that stand three times or more close together where no part lies and no long frame
     is open: the target sites of a microRNA, or the sites of a DNA-binding protein."""
@@ -150,6 +155,12 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
         other = whole[::-1].translate(str.maketrans("ACGT", "TGCA"))
         if any(whole in (d := v[0].upper()) or other in d for v in (seqs or {}).values()):
             continue                    # repeats that belong to a part, such as the promoter beside them
+        # all copies in one frame, and that frame codes for glycine and serine only
+        if not any(v % 3 for v in apart) and any(set(_translated(z, k)) == {"G", "S"} for z in (whole, other) for k in range(3)):
+            out.append({"kind": "repeat", "tone": "found", "minor": True, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 40,
+                        "title": "A linker of glycines and serines",
+                        "text": f"The same {len(unit)} bases stand here {len(best)} times. In one frame they code for glycine and serine only, the usual flexible linker between two protein domains."})
+            continue
         out.append({"kind": "repeat", "tone": "found", "minor": False, "slug": "", "start": x % n + 1, "end": (y - 1) % n + 1, "score": 62,
                     "title": f"The same {len(unit)} bases stand here {len(best)} times",
                     "text": f"They read {unit}, or {unit[::-1].translate(str.maketrans('ACGT', 'TGCA'))} on the other strand. Rows like this can be target sites for a microRNA or a protein, copies of an RNA aptamer or of a tag, or natural repeats."})

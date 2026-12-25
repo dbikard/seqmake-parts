@@ -1085,6 +1085,55 @@ def nearest_sibling(rec, cards: dict, seqs: dict) -> None:
         rename(rec, f, name)
 
 
+def lox_arms(rec, cards: dict, seqs: dict) -> None:
+    """A lox, FRT or rox site with one arm changed on purpose is a whole site with changes, not a piece."""
+    n = len(rec.seq)
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        span, q = piece_range(raw), (seqs.get(slug) or ("",))[0].partition("|")[0].upper()
+        if not span or not re.match("(TATA)?lox|FRT|rox", slug) or not 32 <= len(q) <= 34 or span[1] - span[0] < 20 or f.location.strand not in (1, -1) or len(f.location.parts) > 1:
+            continue
+        lo, hi = bounds(f, n)
+        x, y = (span[0] - 1, len(q) - span[1]) if f.location.strand == 1 else (len(q) - span[1], span[0] - 1)
+        if lo - 1 - x < 0 or hi + y > n or _size(f) != span[1] - span[0] + 1:
+            continue
+        got = rec.seq[lo - 1 - x:hi + y]
+        got = str(got if f.location.strand == 1 else got.reverse_complement()).upper()
+        diff = [f"{p.lower()}{i}{r.lower()}" for i, (p, r) in enumerate(zip(q, got), 1) if p != r]
+        if not 0 < len(diff) <= 6:
+            continue
+        _drop_changes(rec, raw)
+        _free_children(rec, raw)
+        _set_span(f, lo - 1 - x, hi + y, n)
+        for k in ("truncated", "note"):
+            f.qualifiers.pop(k, None)
+        rename(rec, f, f"{cards.get(slug, {}).get('name', slug)} " + (f"({', '.join(diff)})" if len(diff) <= 5 else f"({len(diff)} changes)"))
+
+
+def join_pieces(rec, cards: dict, seqs: dict) -> None:
+    """Two pieces of one gene parted by a changed codon or a few, as many bases here as in the part: one piece."""
+    n = len(rec.seq)
+    for f in top_parts(rec):
+        for g in top_parts(rec):
+            if f is g or slug_of(f) != slug_of(g) or not cards.get(slug_of(f), {}).get("coding") or f.location.strand != g.location.strand \
+                    or f.location.strand not in (1, -1) or not all(any(h is x for h in rec.features) for x in (f, g)):
+                continue
+            u, v = (piece_range(str(h.qualifiers["label"][0])) for h in (f, g))
+            (s, e), (x, y) = bounds(f, n), bounds(g, n)
+            if not u or not v or not u[1] < v[0] or s > e or x > y:
+                continue
+            gap = x - e - 1 if f.location.strand == 1 else s - y - 1
+            if gap != v[0] - u[1] - 1 or not 0 <= gap <= 30 or _size(f) != u[1] - u[0] + 1 or _size(g) != v[1] - v[0] + 1:
+                continue
+            for h in (f, g):
+                _drop_changes(rec, str(h.qualifiers["label"][0]))
+                _free_children(rec, str(h.qualifiers["label"][0]))
+            rec.features = [h for h in rec.features if h is not g]
+            _set_span(f, min(s, x) - 1, max(e, y), n)
+            c = cards[slug_of(f)]
+            rename(rec, f, f"{c.get('name', slug_of(f))} ({u[0]}-{v[1]})")
+
+
 def whole_inside_piece(rec, cards: dict, seqs: dict) -> None:
     """A piece of one protein that holds the whole of another part, over half of its length: the whole part names it.
     TetR in rtTA gives way to another protein, and its VP16 domain stays."""
