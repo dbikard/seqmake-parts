@@ -319,7 +319,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                         text = (f"Its second part comes first: positions {max((a, b), (x, y))[0]:,}\u2013{max((a, b), (x, y))[1]:,} of {name} are read before positions {min((a, b), (x, y))[0]:,}\u2013{min((a, b), (x, y))[1]:,}, "
                                 "in one reading frame. Many fluorescent sensors are built this way.")
                     elif c.get("coding") and _open_between(rec, f, a, b, rest):
-                        title = f"Matches {name} in two stretches, in one reading frame"
+                        title = f"Like {name}, with a stretch that differs"
                         text = (f"One reading frame runs through both stretches that match {name}: positions {a:,}\u2013{b:,} of it are at {s:,}\u2013{e:,}, and {x:,}\u2013{y:,} at {u:,}\u2013{v:,}. "
                                 "Nothing interrupts it, but what stands between them is not the same as in the catalog's part.")
                         for g in big:
@@ -398,7 +398,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 lead = (1 - (piece_range(str(end.qualifiers["label"][0])) or (1, 0))[0]) % 3
                 read = rec.seq[lo - 1:hi] if f.location.strand != -1 else rec.seq[lo - 1:hi].reverse_complement()
                 if "*" not in _translate(rec, str(read)[lead:]):
-                    title = f"Matches {name} in {len(big)} stretches, in one reading frame"
+                    title = f"Like {name}, with stretches that differ"
                     text = f"One reading frame runs through all {len(big)} stretches that match it, at {where}. What stands between them is not the same as in the catalog's part."
         if slug in whole_slugs and "LTR" in slug and len(big) == 1 and any(
                 slug_of(g) == slug and not is_piece_of_part(g, cards) and _size(g) >= 0.97 * c.get("bp", 0) for g in top_parts(rec)):

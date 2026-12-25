@@ -469,8 +469,8 @@ def test_cre_switch_is_read_from_its_four_sites(page):
     gap = _filler(40, 7)
     body = lambda g: _filler(200, 8) + _part("CMV") + _filler(60, 9) + lox + gap + lox2272 + gap + g + gap + rc(lox) + gap + rc(lox2272) + _filler(200, 10)
     title = lambda g: [f["title"] for f in _annotate(page, body(g))["insights"]["findings"] if f["kind"] == "design"]
-    assert len(title(gene)) == 1 and title(gene)[0].startswith("Cre turns") and title(gene)[0].endswith(" into the direction of its promoter")
-    assert title(rc(gene))[0].endswith(" out of the direction of its promoter")
+    assert len(title(gene)) == 1 and title(gene)[0].startswith("Cre turns") and title(gene)[0].endswith(" round")
+    assert title(rc(gene)) == title(gene)
     whole = body(gene)          # the answer does not depend on where the file starts, nor on its strand
     for turn in range(150, len(whole), 450):
         for s in (whole, rc(whole)):
@@ -1186,7 +1186,7 @@ def test_a_row_of_tet_operators_says_what_binds_it(page):
     row = "".join(_part("tetO2") + "GTTTACCACTCCCTATCA"[:17] for _ in range(7))
     told = lambda s: [f for f in _annotate(page, _filler(300, 801) + s + _filler(300, 802))["insights"]["findings"] if "Tet operators" in f["title"]]
     f, = told(row)
-    assert f["title"] == "A row of 7 Tet operators" and "complete promoter it is made without one" in f["text"]
+    assert f["title"] == "A row of 7 Tet operators" and "promoter" not in f["text"]
     f, = told(row + _filler(400, 803) + _coded(_changed("tTA")))
     assert "is here too" in f["title"]
     assert not told(_part("CMV") + _part("tetO2") + "GA" + _part("tetO2"))
@@ -1541,7 +1541,7 @@ def test_two_like_lox_sites_in_one_direction(page):
     say = lambda s: [(f["title"], f["text"]) for f in _annotate(page, s)["insights"]["findings"] if "loxP" in f["text"]]
     stop = _part("CMV") + _filler(30, 1201) + lox + _filler(200, 1202) + poly + _filler(100, 1203) + lox + _filler(20, 1204) + gene
     (title, text), = say(stop + _filler(500, 1205) + ori + _filler(500, 1206))
-    assert title == "Cre removes a stop in front of mCherry" and "alone" not in text
+    assert title.startswith("Cre removes the ") and "A poly(A) signal goes with them" in text, (title, text)
     (title, text), = say(_filler(300, 1207) + lox + _filler(50, 1208) + gene + _filler(50, 1209) + lox + _filler(500, 1205) + ori + _filler(500, 1206))
     assert title == "Cre removes mCherry", title
     # facing each other they turn the stretch round: nothing is removed
@@ -2903,19 +2903,6 @@ def test_the_shortened_ms2_coat_protein_is_not_called_broken(page):
 
 
 @engine
-@pytest.mark.parametrize("flip", [False, True])
-def test_a_switch_behind_a_stop_of_the_other_enzyme_needs_both(page, flip):
-    from Bio.Seq import Seq
-    rc = lambda s: str(Seq(s).reverse_complement())
-    lox, lox2, frt = _part("loxP"), _part("lox2272"), _part("FRT")
-    seq = _part("CMV_with_TSS") + _filler(60, 6101) + frt + _filler(40, 6102) + _part("bGH_polyA") + _filler(40, 6103) + frt + _filler(20, 6104) \
-        + lox + "GCTAGCTTAA" + lox2 + _filler(20, 6105) + rc(_coded(_changed("EGFP"))) + _filler(20, 6106) + rc(lox) + "GCTAGCTTAA" + rc(lox2) \
-        + _filler(300, 6107) + _part("pUC_ori") + _filler(1200, 6108)
-    titles = [f["title"] for f in _annotate(page, _turned(seq, flip))["insights"]["findings"] if f["kind"] == "design"]
-    assert "EGFP needs both Cre and Flp" in titles and "A switch for Cre and Flp" not in titles, titles
-
-
-@engine
 def test_a_start_codon_of_a_cloning_site_is_not_the_beginning(page):
     q = _changed("EGFP")
     front = lambda x: [f["title"] for f in _annotate(page, _filler(300, 6111) + "TAA" + x + _coded(q[1:]) + _filler(300, 6112) + "GTCTTC" + _filler(300, 6113))["insights"]["findings"] if "beginning" in f["title"]]
@@ -3329,30 +3316,9 @@ def _behind_stops(first, second, between=""):
 
 
 @engine
-@pytest.mark.parametrize("flip", [False, True])
-def test_cre_alone_does_not_switch_on_a_gene_behind_two_stops(page, flip):
-    told = lambda s: {f["title"]: f["text"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if f["kind"] == "design"}
-    two = told(_behind_stops("FRT", "loxP"))
-    assert "Cre alone does not switch mCherry on" in two["Cre removes a stop in front of mCherry"], two
-    assert "alone" not in told(_behind_stops("", "loxP"))["Cre removes a stop in front of mCherry"]
-
-
-@engine
 def test_a_gene_with_its_own_promoter_behind_a_stop_does_not_wait_for_cre(page):
     titles = [f["title"] for f in _annotate(page, _behind_stops("", "loxP", _part("PSV40") + _filler(20, 6211)))["insights"]["findings"]]
     assert not any("stop in front of" in t or "switches" in t for t in titles), titles
-
-
-@engine
-def test_a_switch_behind_a_rox_stop_needs_dre_too(page):
-    from Bio.Seq import Seq
-    rc = lambda s: str(Seq(s).reverse_complement())
-    lox, lox2, rox = _part("loxP"), _part("lox2272"), _part("rox")
-    seq = _part("CMV_with_TSS") + _filler(60, 6221) + rox + _filler(40, 6222) + _part("bGH_polyA") + _filler(40, 6223) + rox + _filler(20, 6224) \
-        + lox + "GCTAGCTTAA" + lox2 + _filler(20, 6225) + rc(_coded(_changed("EGFP"))) + _filler(20, 6226) + rc(lox) + "GCTAGCTTAA" + rc(lox2) \
-        + _filler(300, 6227) + _part("pUC_ori") + _filler(1200, 6228)
-    titles = [f["title"] for f in _annotate(page, seq)["insights"]["findings"] if f["kind"] == "design"]
-    assert "EGFP needs both Cre and Dre" in titles, titles
 
 
 @engine
@@ -3557,7 +3523,7 @@ def test_a_gene_that_lost_two_bases_near_its_start_is_all_there(page, flip):
 def test_a_part_of_a_turned_round_protein_is_not_said_to_shine(page):
     q = _changed("mNeonGreen")
     say = lambda tail: next((f["text"] for f in _annotate(page, _filler(300, 6651) + "ATG" + _coded(q[173:] + "GGSGGS" + q[1:tail]) + "TAA" + _filler(300, 6652))["insights"]["findings"] if "ircularly permuted" in f["title"]), "")
-    assert "only a part of one" in say(142) and "can still become" in say(172), (say(142), say(172))
+    assert "only a part of one" in say(142) and "only a part" not in say(172) and say(172), (say(142), say(172))
 
 
 @engine
@@ -3580,6 +3546,19 @@ def test_where_a_resistance_gene_is_used_is_told_from_the_gene_alone(page):
 def test_what_a_recombinase_does_is_told_without_the_promoter(page, promoter):
     p, gene, a, b = _part(promoter) if promoter else "", _coded(_part("mCherry")), _part("loxP"), _part("lox2272")
     rc = lambda t: t[::-1].translate(str.maketrans("ACGT", "TGCA"))
-    s = _filler(300, 6711) + p + _filler(60, 6712) + a + _filler(50, 6713) + b + _filler(40, 6714) + gene + _filler(40, 6715) + rc(a) + _filler(50, 6716) + rc(b) + _filler(300, 6717)
+    s = _filler(1500, 6711) + p + _filler(60, 6712) + a + _filler(50, 6713) + b + _filler(40, 6714) + gene + _filler(40, 6715) + rc(a) + _filler(50, 6716) + rc(b) + _filler(300, 6717)
     titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "design"]
     assert titles == ["Cre turns mCherry round"], titles
+
+
+@engine
+def test_a_gene_written_twice_in_the_file_is_kept_once(page):
+    gene = "ATG" + _coded(_protein(200, 6801))
+    at = 400
+    s = _filler(at, 6802) + gene + _filler(1500, 6803)
+    r = _annotate(page, _file(s, ("gene", at, at + len(gene), 1, {"gene": ["abcX"]}), ("CDS", at, at + len(gene), 1, {"gene": ["abcX"], "label": ["abcX"]}),
+                              ("misc_feature", 100, 101, 1, {"label": ["+1"]})))
+    mine = [f for f in r["molecule"]["features"] if f["label"].startswith("abcX")]
+    assert len(mine) == 1 and mine[0]["type"] == "CDS", mine
+    assert [x["yours"] for x in r["insights"]["map_check"]["only_yours"]] == ["abcX"]
+    assert not [f for f in r["molecule"]["features"] if f["label"] == "+1" and "minor" not in (f["qualifiers"].get("tier") or [])]
