@@ -30,7 +30,9 @@ def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
     """The kinds of cell in which this copy of a resistance gene selects; empty when that is
     not known, None when it is no marker here (cat as a reporter)."""
     n, own = len(rec.seq), _cells(c)
-    promoters = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and not is_piece_of_part(g, cards)]
+    promoters = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and not is_piece_of_part(g, cards)
+                 and not re.match(r"P?T7|P?T3|P?SP6", slug_of(g))         # read by a phage's polymerase only
+                 and (slug_of(g) != "CMV" or "TATATAAGCAGAGCT" in str(g.extract(rec.seq)).upper())]     # without its TATA box it is an enhancer
     near = [g for g in promoters if _leads_to(g, f, n, 300)]
     if own == ["bacteria"] and re.match("cat|CmR", slug_of(f)) and "bacteria" not in {x for g in near for x in _cells(cards[slug_of(g)])} \
             and any(re.search("poly_?A|SV40_PA", slug_of(g)) and _leads_to(f, g, n, 1200) for g in top_parts(rec)):
@@ -49,16 +51,19 @@ def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
     if own == ["mammalian cells"] and not any("mammalian cells" in _cells(cards[slug_of(g)]) for g in promoters):
         return []                       # trypanosomes, algae and others are selected with the same genes
     here = {x for g in promoters if _leads_to(g, f, n) for x in _cells(cards[slug_of(g)])}
-    if near and "bacteria" not in own and not here & set(own):
-        # behind a promoter of other cells the gene selects those; behind one whose cells are not known, nothing is said
-        return sorted(here) if here and "bacteria" not in here else []
     if near and "plants" not in own and all(_cells(cards[slug_of(g)]) == ["plants"] for g in near):
         return ["plants"]
-    if not here and len(own) > 1:
-        return ["?"] if "bacteria" in own else []       # it works in several kinds of cell, and nothing here says in which
-    told = [x for x in own if x in here] or own
+    told = [x for x in own if x in here]
     if own and "bacteria" not in own and any(slug_of(g) == "PEM7" for g in near):
         told = ["bacteria", *told]      # EM7 is put in front of a resistance gene to select in E. coli as well
+    if not told:
+        if near and here and "bacteria" not in here:
+            return sorted(here)         # behind a promoter of other cells the gene selects those
+        if near and own != ["bacteria"]:
+            return []                   # a promoter whose cells are not known
+        if len(own) > 1:                # it works in several kinds of cell, and nothing here says in which
+            return ["?"] if "bacteria" in own else []
+        told = own
     if "plants" in told and len(told) > 1 and _transferred(f, rec, cards) is False:
         told = [x for x in told if x != "plants"]
     return told

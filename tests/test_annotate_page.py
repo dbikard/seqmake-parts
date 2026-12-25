@@ -3478,3 +3478,11 @@ def test_a_lacz_alpha_with_another_cloning_site_lacks_nothing(page):
     q = _part("lacZ_alpha").rstrip("*")
     r = _annotate(page, _part("Plac") + _filler(30, 6361) + "ATGACC" + _coded("YD" + q[2:18] + q[27:]) + "GGCGCCTGA" + _filler(300, 6362))
     assert any("lacZ" in p["label"] for p in r["parts"]) and not any("without residues" in f["title"] for f in r["insights"]["findings"]), [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_a_t7_promoter_does_not_make_a_marker_select_in_bacteria(page):
+    told = lambda p: _annotate(page, _part("pUC_ori") + _filler(300, 6371) + p + _filler(300, 6372) + _part("PSV40") + _filler(60, 6373) + _coded(_part("kanR_Tn5"))
+                               + "TAA" + _filler(300, 6374) + _part("Pbla") + _coded(_part("blaTEM-116")) + "TAA")["insights"]["profile"]["selects"]
+    alone, behind = told(""), told(_part("PT7"))
+    assert alone == behind and any("mammalian cells" in v and "bacteria" not in v for v in alone.values()), (alone, behind)
