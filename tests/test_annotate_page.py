@@ -3583,3 +3583,70 @@ def test_what_a_recombinase_does_is_told_without_the_promoter(page, promoter):
     s = _filler(300, 6711) + p + _filler(60, 6712) + a + _filler(50, 6713) + b + _filler(40, 6714) + gene + _filler(40, 6715) + rc(a) + _filler(50, 6716) + rc(b) + _filler(300, 6717)
     titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "design"]
     assert titles == ["Cre turns mCherry round"], titles
+
+
+def _orfs(page, seq, name=""):
+    r = _annotate(page, seq, name)
+    drawn = {(f["start"], f["end"], f["strand"]) for f in r["molecule"]["features"] if f["label"].startswith("ORF (")}
+    return r, [o for o in r["orfs"] if not o["minor"]], drawn
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+@pytest.mark.parametrize("by", [0, 700])
+def test_an_open_reading_frame_without_a_part_is_a_feature(page, flip, by):
+    """On both strands, and over the first base of a circle: on the map, in the list and in the GenBank file."""
+    import io
+    from Bio import SeqIO
+    from Bio.Seq import Seq
+    gene = _open(300, 7001)
+    s = _turned("TAA" + _filler(297, 7002) + "TAACTAACTAA" + gene + "TAA" + _part("pUC_ori") + _filler(300, 7003), flip, by)
+    r, orfs, drawn = _orfs(page, s)
+    o = next(o for o in orfs if o["codons"] == 300)
+    assert o["protein"] == str(Seq(gene).translate()) and o["strand"] == "-+"[not flip] and o["label"] == "ORF (300 codons)"
+    assert (o["start"] > o["end"]) == (by == 700)
+    assert (o["start"] - 1, o["end"], -1 if flip else 1) in drawn
+    f = next(f for f in SeqIO.read(io.StringIO(r["genbank"]), "genbank").features if f.qualifiers.get("label") == [o["label"]])
+    assert f.type == "CDS" and "open reading frame" in f.qualifiers["note"][0]
+    assert str(f.extract(Seq(s)).translate()) == o["protein"] + "*" and f.qualifiers["translation"] == [o["protein"]]
+    # the panel of unexplained stretches does not tell it again
+    inside = lambda g: (o["start"] - g["start"]) % len(s) < g["length"] or (g["start"] - o["start"]) % len(s) < 903
+    assert r["insights"]["unexplained"] and not any(inside(g) or "300 codons" in g["frame"] for g in r["beside"]), r["beside"]
+
+
+@engine
+def test_a_frame_inside_a_known_part_is_not_drawn(page):
+    r, orfs, drawn = _orfs(page, _filler(300, 7011) + _part("pUC_ori") + _coded(_part("mCherry").rstrip("*")) + _filler(300, 7012))
+    assert any(p["slug"] == "mCherry" for p in r["parts"]) and not r["orfs"] and not drawn, r["orfs"]
+
+
+@engine
+def test_a_gene_of_the_file_is_not_drawn_twice(page):
+    before = _filler(300, 7021) + "TAACTAACTAA"
+    s = before + _open(300, 7022) + "TAA" + _part("pUC_ori") + _filler(300, 7023)
+    a = len(before)
+    assert any(o["codons"] == 300 for o in _orfs(page, s)[1])
+    r, orfs, drawn = _orfs(page, _file(s, ("CDS", a, a + 903, 1, {"label": ["my gene"]})), "x.gb")
+    assert not any(o["codons"] == 300 for o in orfs) and sum(f["label"] == "my gene" for f in r["molecule"]["features"]) == 1
+    # and a downloaded file given back keeps one of each
+    again, orfs, _ = _orfs(page, _annotate(page, s)["genbank"], "x.gb")
+    assert sum(f["label"] == "ORF (300 codons)" for f in again["molecule"]["features"]) == 1 and not orfs
+
+
+@engine
+def test_a_short_frame_is_minor_and_not_in_the_download(page):
+    s = _filler(300, 7031) + "TAACTAACTAA" + _open(120, 7032) + "TAA" + _part("pUC_ori") + _filler(300, 7033)
+    r = _annotate(page, s)
+    assert [o["minor"] for o in r["orfs"] if o["codons"] == 120] == [True]
+    f = next(f for f in r["molecule"]["features"] if f["label"] == "ORF (120 codons)")
+    assert f["qualifiers"]["tier"] == ["minor"] and "ORF (120 codons)" not in r["genbank"]
+
+
+@engine
+def test_a_frame_fused_to_a_known_protein_is_listed_once(page):
+    s = _filler(300, 7041) + "TAACTAACTAA" + _open(300, 7042) + _coded(_part("mCherry").rstrip("*")) + _part("pUC_ori") + _filler(300, 7043)
+    r, orfs, _ = _orfs(page, s)
+    o, = [o for o in orfs if o["codons"] > 500 and o["strand"] == "+"]      # the made-up gene is open on the other strand too
+    assert any("mCherry" in x for x in o["holds"]), o["holds"]
+    whole = [f for f in r["molecule"]["features"] if f["type"] == "CDS" and f["strand"] == 1 and f["end"] - f["start"] > 1500]
+    assert len(whole) == 1 and (whole[0]["start"] + 1, whole[0]["end"]) == (o["start"], o["end"]), whole
