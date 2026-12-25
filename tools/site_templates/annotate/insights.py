@@ -35,7 +35,6 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     import check
     import design as D
     seqs = dict(seqs or {})
-    seqs.pop("cpEGFP", None)
     # a piece the engine names after the part it is, but links to a longer one that holds it
     named = {c.get("name"): s for s, c in cards.items()}
     for f in top_parts(rec):

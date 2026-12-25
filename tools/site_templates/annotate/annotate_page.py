@@ -366,103 +366,6 @@ def for_download(rec: SeqRecord) -> SeqRecord:
     return out
 
 
-def _outranked(rec: SeqRecord) -> set[str]:
-    """The slugs of parts drawn only as an inexact copy or piece where another catalog
-    part of that size lies whole and exact: the engine can call an exact EGFP "sfGFP
-    (7-714)", or PlacUV5 a Plac with changes."""
-    drawn: dict[str, list] = {}
-    for f in rec.features:
-        if slug := _part_slug(f):
-            drawn.setdefault(slug, []).append(f)
-
-    def beaten(slug: str, f) -> bool:
-        size = len(f.location)
-        dna, protein = _seqs.get(slug, ("", ""))
-        if protein:
-            if f.type != "misc_feature" or size % 3 or size < 300:
-                return False
-            around = _in_frame(rec, f, 20)
-            # inside a fusion a protein often lacks its start codon
-            return protein not in around and any(
-                len(q) * 3 >= 0.9 * size and (q[1:] if q[0] == "M" else q) in around
-                for s, (_, q) in _seqs.items() if q and s != slug)
-        if not dna or size < 25 or str(f.extract(rec.seq)).upper() == dna.partition("|")[0]:
-            return False
-        lo, around = _around(rec, f, 60)
-        for s, (q, _) in _seqs.items():
-            fwd, _, rev = q.partition("|")
-            if s == slug or not 0.9 * size <= len(fwd) <= size + 120:
-                continue
-            for x in (fwd, rev):
-                at = around.find(x)
-                if at >= 0 and min(at + len(x), lo + size) - max(at, lo) >= 0.9 * size:
-                    return True
-        return False
-
-    return {slug for slug, feats in drawn.items() if all(beaten(slug, f) for f in feats)}
-
-
-def _around(rec: SeqRecord, f, margin: int) -> tuple[int, str]:
-    """The bases of a feature with ``margin`` more on each side, and where it starts in them."""
-    n = len(rec.seq)
-    lo, hi = bounds(f, n)
-    lo -= 1
-    if hi <= lo:
-        hi += n
-    if rec.annotations.get("topology") == "circular":
-        return margin, "".join(str(rec.seq[i % n]) for i in range(lo - margin, hi + margin)).upper()
-    left = min(margin, lo)
-    return left, str(rec.seq[lo - left:hi + margin]).upper()
-
-
-def _in_frame(rec: SeqRecord, f, codons: int) -> str:
-    """What a coding feature and ``codons`` more on each side of it encode, in its frame."""
-    n = len(rec.seq)
-    lo, hi = bounds(f, n)
-    lo -= 1
-    if hi <= lo:
-        hi += n
-    if rec.annotations.get("topology") == "circular":
-        dna = Seq("".join(str(rec.seq[i % n]) for i in range(lo - 3 * codons, hi + 3 * codons)))
-    else:
-        dna = rec.seq[lo - 3 * min(codons, lo // 3):hi + 3 * min(codons, (n - hi) // 3)]
-    return str((dna.reverse_complement() if f.location.strand == -1 else dna).translate())
-
-
-def _absent_halves(rec: SeqRecord) -> set[str]:
-    """The large pieces of split fluorescent proteins that are not here exactly. A whole
-    protein of the same family holds each of them with a few changes, which says nothing."""
-    halves = {s: _seqs[s][1].rstrip("*") for s in _seqs if s.endswith("1-10")}
-    if not halves:
-        return set()
-    seq = rec.seq + rec.seq[:3000] if rec.annotations.get("topology") == "circular" else rec.seq
-    frames = [str(q[k:len(q) - (len(q) - k) % 3].translate()) for q in (seq, seq.reverse_complement()) for k in range(3)]
-    gone = {s for s, q in halves.items() if not any(q[1:] in t for t in frames)}
-    # DddA cut at G1397 runs through G1333: nothing is split there
-    pair = [_seqs[s][1].rstrip("*") if s in _seqs else "" for s in ("DddA_G1333_N-half", "DddA_G1333_C-half")]
-    joined = lambda t: any(sum(x == y for x, y in zip(t[max(0, m.start() - 12):m.start()], pair[0][-12:])) >= 9
-                           for m in re.finditer(pair[1][:7], t))
-    if all(pair) and any(map(joined, frames)):
-        gone |= {"DddA_G1333_N-half", "DddA_G1333_C-half"}
-    return gone
-
-
-def annotate_record(rec: SeqRecord) -> SeqRecord:
-    """The record annotated against the catalog; where an inexact copy of one part
-    hid another that is there whole, again without the first."""
-    # every GFP matches two halves of the permuted one: that is drawn by insights, where the halves are joined
-    blank, left_out = copy.deepcopy(rec), _absent_halves(rec) | {"cpEGFP"}
-    annotate_from_library(rec, [p for p in _catalog
-                                if str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1] not in left_out])
-    start = len(left_out)
-    while (worse := _outranked(rec)) and len(left_out) < start + 8:
-        left_out |= worse
-        rec = copy.deepcopy(blank)
-        annotate_from_library(rec, [p for p in _catalog
-                                    if str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1] not in left_out])
-    return rec
-
-
 ORFS = {"shown": True, "least": 150, "alt": False}      # until the visitor chooses
 _last: tuple | None = None              # the annotated record without its open frames, and its unexplained stretches
 
@@ -498,7 +401,7 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
     if _catalog is None:
         return json.dumps({"error": "The catalog is not loaded yet."})
     own = rec.annotations.pop("own_features", [])
-    rec = annotate_record(rec)
+    annotate_from_library(rec, _catalog)
     found = I.insights(rec, own, _cards, _stories, _seqs)
     rows = parts_table(rec)
     # a part a finding tells the differences of has them in the table in the same words
