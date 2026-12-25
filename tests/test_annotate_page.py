@@ -3177,3 +3177,9 @@ def test_the_heat_shock_promoter_is_named_for_the_gene_it_drives(page):
     s = _filler(400, 2721) + _part("hsp-16_41_promoter") + "ATG" + _coded(_protein(150, 2722)) + _filler(500, 2723)
     labels = [p["label"] for p in _annotate(page, s)["parts"]]
     assert any(x.startswith("hsp-16.41 promoter") for x in labels) and not any(x.startswith("hsp-16.2 ") for x in labels)
+
+
+@engine
+def test_the_vector_encoded_end_of_lacz_alpha_alone_is_not_the_gene(page):
+    s = _filler(400, 2731) + _coded(_part("lacZalpha_pUC18")[78:]) + "TAA" + _filler(500, 2732)
+    assert not any(p["slug"].startswith("lacZ") for p in _annotate(page, s)["parts"])

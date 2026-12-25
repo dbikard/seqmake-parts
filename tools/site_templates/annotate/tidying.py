@@ -186,6 +186,10 @@ def tidy(rec, cards: dict) -> None:
     for f in [f for f in top_parts(rec) if slug_of(f) == "Pneo" and "t30g" in change_tokens(str(f.qualifiers["label"][0]))[1]]:
         _free_children(rec, str(f.qualifiers["label"][0]))
         rec.features = [g for g in rec.features if g is not f]
+    # the end of a lacZ alpha that is read from the DNA of the vector, without any of the gene
+    for f in [f for f in top_parts(rec) if (end := cards.get(slug_of(f), {}).get("vector_end")) and (span := piece_range(str(f.qualifiers["label"][0]))) and span[0] >= end - 6]:
+        _free_children(rec, str(f.qualifiers["label"][0]))
+        rec.features = [g for g in rec.features if g is not f]
     parts = top_parts(rec)
     origins = [f for f in parts if f.type == "rep_origin"]
     for f in origins:

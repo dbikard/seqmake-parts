@@ -21453,6 +21453,7 @@ part:lacZalpha_pGEX a sbol:Component ;
     dcterms:references pubmed:3047011 ;
     dcterms:title "lacZα (pGEX)" ;
     sbol:displayId "lacZalpha_pGEX" ;
+    sbol:hasFeature part:lacZalpha_pGEX_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lacZalpha_pGEX_sequence ;
     sbol:role so:0000316 ;
@@ -84475,11 +84476,17 @@ part:lacZalpha_claim_structure_provenance a prov:Activity ;
     cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
-part:lacZalpha_pGEX_sequence a sbol:Sequence ;
-    sbol:displayId "lacZalpha_pGEX_sequence" ;
-    sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGVGISLSTARCTNASGVRQPSEAVVWLCRS" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:lacZalpha_pGEX_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "vector-encoded C-terminus" ;
+    sbol:displayId "lacZalpha_pGEX_feature_0" ;
+    sbol:hasLocation part:lacZalpha_pGEX_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:lacZalpha_pGEX_feature_0_range a sbol:Range ;
+    sbol:end 175 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:lacZalpha_pGEX_sequence ;
+    sbol:start 148 .
 
 part:lacZalpha_pUC18_claim_mechanism a cat:FunctionalClaim ;
     rdfs:label "In alpha-complementation, the alpha-donor peptide restores the region that the M15 acceptor protein lacks, beta-galactosidase residues 11-41." ;
@@ -101806,6 +101813,12 @@ part:lacOsym_regulated_region a sbol:SequenceFeature ;
 part:lacOsym_sub_lacI a sbol:SubComponent ;
     sbol:displayId "lacOsym_sub_lacI" ;
     sbol:instanceOf part:lacI .
+
+part:lacZalpha_pGEX_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pGEX_sequence" ;
+    sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGVGISLSTARCTNASGVRQPSEAVVWLCRS" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:lambda_attP a sbol:Component ;
     rdfs:label "lambda attP" ;
