@@ -23,7 +23,6 @@ from Bio.SeqFeature import CompoundLocation, SeqFeature
 from Bio.SeqRecord import SeqRecord
 
 from seqmake.annotate import annotate_from_library, load_catalog
-from seqmake.annotate import auto_annotate as engine
 from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.qualifiers import feature_label, is_minor
 
