@@ -446,7 +446,7 @@ def switches(rec, cards: dict) -> list[dict]:
         if not out:
             return []
         return [{**out[0], "title": "A switch for Cre and Flp", "text": "Sites for both recombinases stand here head to head: what is made depends on "
-                 "which of these enzymes the cell has: one, the other or both."}]
+                 "which recombinases the cell has."}]
     # a stop cassette of the other enzyme between the promoter and the switch: the gene needs both
     for v in sites.values() if out else ():
         other = {"lox": "Cre", "FRT": "Flp"}.get(slug_of(v[0]).removeprefix("TATA")[:3])

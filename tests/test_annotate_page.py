@@ -2336,7 +2336,8 @@ def test_residues_between_a_piece_and_its_rest_are_told_in_the_same_frame(page):
 @engine
 def test_ura3_joined_to_another_gene_is_no_selection_marker(page):
     q = _part("URA3")
-    told = lambda gene: _annotate(page, _part("ColE1") + _filler(300, 2761) + gene + _filler(300, 2762) + _part("Pbla") + _coded(_part("blaTEM-116")))["insights"]["profile"]["selects"]["URA3"]
+    told = lambda gene: _annotate(page, _part("ColE1") + _filler(300, 2761) + gene + _filler(300, 2762) + _part("Pbla") + _coded(_part("blaTEM-116"))
+                                  + _filler(600, 2763) + _part("PURA3") + _filler(600, 2764))["insights"]["profile"]["selects"]["URA3"]
     assert told(_coded(q) + "TAA") == ["yeast, without uracil"]
     assert told("ATG" + _coded(_protein(17, 2763) + q[1:]) + "TAA") == []
 
@@ -3326,3 +3327,48 @@ def test_the_two_parts_of_a_sensor_are_no_split_protein(page):
     first = "".join(codon[x] for i, x in enumerate(q[:150]) if i % 23 != 22)          # as sensors have it: other codons, a few changes
     r = _annotate(page, _filler(3000, 9109) + "ATG" + gene[3 * 171:].removesuffix("TAA") + "GGTGGCACCGGCGGCAGC" + first + "TAA" + _filler(3000, 9110))
     assert not [f for f in r["insights"]["findings"] if "does not glow" in f["text"]]
+
+
+@engine
+def test_attl5_is_not_attl4_with_a_change(page):
+    site = _part("Gateway_attL5")
+    r = _annotate(page, _filler(3000, 9111) + site[:54] + "a".upper() + site[55:] + _filler(1000, 9112))
+    names = [p["label"] for p in r["parts"] if "attL" in p["label"]]
+    assert names and all("attL5" in x for x in names), names
+
+
+@engine
+def test_a_yeast_marker_in_a_plasmid_without_anything_for_yeast_names_no_cells(page):
+    r = _annotate(page, _filler(500, 9113) + _part("pSC101_ori") + _filler(500, 9114) + _coded(_part("HIS3").rstrip("*")) + _filler(500, 9115))
+    p = r["insights"]["profile"]
+    assert "HIS3" in p["markers"] and not p["selects"].get("HIS3"), p
+
+
+@engine
+def test_a_piece_is_named_after_the_part_that_has_it_unchanged(page):
+    turbo = _part("TurboID").rstrip("*")
+    r = _annotate(page, _filler(1500, 9116) + _coded(turbo[79:]) + _filler(1500, 9117) + _filler(500, 9118) + _part("MSCV_3prime_LTR")[221:] + _filler(500, 9119))
+    names = [p["label"] for p in r["parts"]]
+    assert any(x.startswith("TurboID") for x in names) and not any("miniTurbo" in x or "MoMLV" in x for x in names), names
+
+
+@engine
+def test_undetermined_residues_are_no_differences(page):
+    gene = _coded(_part("EBNA1").rstrip("*"))
+    for i in range(300, 1800, 45):
+        gene = gene[:i] + "NNN" + gene[i + 3:]
+    r = _annotate(page, _filler(1500, 9120) + gene + _filler(1500, 9121))
+    assert not [f for f in r["insights"]["findings"] if "nother form" in f["title"]]
+
+
+@engine
+def test_a_gene_from_a_later_start_codon_lacks_nothing(page):
+    r = _annotate(page, _filler(1500, 9122) + _coded("M" + _part("aac3-IVa").rstrip("*")[10:]) + _filler(1500, 9123))
+    titles = [f["title"] for f in r["insights"]["findings"] if f.get("slug") == "aac3-IVa"]
+    assert not any("except for" in t or "without" in t for t in titles), titles
+
+
+def test_the_t7_note_promises_no_protein():
+    """Behind a T7 promoter may stand an aptamer, or a gene with a promoter of its own."""
+    from pathlib import Path
+    assert "make the protein" not in (Path(__file__).parent.parent / "page_notes.json").read_text(encoding="utf-8")

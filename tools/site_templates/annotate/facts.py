@@ -132,6 +132,9 @@ def profile(rec, cards: dict) -> dict:
             # the notes name the cells when they are not yeast ("Aspergillus, without uracil")
             # without its own start codon it is read from the gene in front of it: a reporter, or behind another promoter
             fused = _size(f) >= 300 and str(f.extract(rec.seq)[:3]).upper() != "ATG"
+            # in a plasmid with nothing else for yeast it is a marker of E. coli mutants (one-hybrid reporters), or for integration
+            if ", without " not in c["lacks"] and not any("yeast" in _cells(d) for g in top_parts(rec) if slug_of(g) != slug and not (d := cards.get(slug_of(g), {})).get("lacks")):
+                fused = True
             selects[name] = [] if fused else [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
     # each was measured alone: beside an origin that makes more copies the lower number does not hold
     if any(re.match("pUC|ColE1|p15A|CloDF|RSF_ori", m["slug"]) for m in copies):
