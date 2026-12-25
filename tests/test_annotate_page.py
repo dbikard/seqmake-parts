@@ -3470,7 +3470,7 @@ def test_tadcbed_is_said_to_favour_cytosine(page):
 def test_blasticidin_resistance_behind_em7_selects_bacteria_too(page):
     told = lambda p: _annotate(page, _part("pUC_ori") + _filler(300, 6351) + _part("PSV40") + p + _coded(_changed("BlastR")) + "TAA" + _filler(300, 6352))["insights"]["profile"]["selects"]["BlastR"]
     assert told(_part("PEM7") + "ACC") == ["bacteria", "mammalian cells"]
-    assert "bacteria" not in told("ACC")
+    assert "bacteria" not in told("ACC") and "bacteria" not in told(_part("PT7") + "GGGACC")
 
 
 @engine
