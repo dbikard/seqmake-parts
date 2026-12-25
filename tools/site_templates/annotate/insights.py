@@ -21,7 +21,7 @@ from record import _label, _names, piece_range, _overlap, _size, bounds, own_lab
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_parent, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_parent, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change, whole_inside_piece,
     full_names, halves_of_b0015, lead_with_the_protein, most_alike, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, chance_sites, longest_run_names, lox_inside, natural_kin, trc_not_tac, true_names, whole_relatives)
 from genes import (
@@ -180,6 +180,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     piece_of_a_neighbour(rec, cards, seqs or {})
     read_pieces(rec, cards, seqs or {})
     grow_pieces(rec, cards, seqs or {})
+    whole_inside_piece(rec, cards, seqs or {})
     for x in whole:                     # where the two parts of a gene are, as far as they reach now
         two = [(piece_range(_label(f)), bounds(f, len(rec.seq))) for f in top_parts(rec) if x["kind"] == "split" and slug_of(f) == x["slug"] and piece_range(_label(f))]
         if len(two) == 2 and all((r[0] - 1) % 3 == 0 for r, _ in two):
@@ -213,7 +214,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     broken = broken_markers(rec, cards, own)
     broken += [x for x in unread_markers(rec, cards) if x["slug"] not in {b["slug"] for b in broken}]
     taken = {f["slug"] for f in broken}
-    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
+    finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) + D.joined_att(rec, cards) \
         + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
     # a copy that turned out to be a published relative is that one, not the part with another beginning

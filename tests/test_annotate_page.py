@@ -3421,3 +3421,60 @@ def test_his3_behind_another_promoter_names_no_medium(page):
                                + _filler(300, 6243) + _part("Pbla") + _coded(_part("blaTEM-116")))["insights"]["profile"]["selects"].get("HIS3")
     assert told(_part("HIS3_promoter")) == ["yeast, without histidine"]
     assert not told(_filler(200, 6244))
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_gene_that_lost_bases_in_the_middle_is_not_told_as_two_parts(page, flip):
+    g = _coded(_changed("mCerulean", "N171Q", "I172R", "E173A", "S176A", "V177L")) + "TAA"
+    s = _filler(400, 6301) + g[:432] + g[494:] + _filler(400, 6302)
+    titles = [f["title"] for f in _annotate(page, _turned(s, flip))["insights"]["findings"] if "Cerulean" in f["title"]]
+    assert titles and not any("two parts" in t for t in titles), titles
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_the_vp16_domain_fused_to_another_repressor_is_no_piece_of_rtta(page, flip):
+    q = _changed("rtTA")
+    s = _filler(400, 6311) + "ATG" + _coded(_protein(200, 6312) + q[206:]) + "TAA" + _filler(400, 6313)
+    labels = [p["label"] for p in _annotate(page, _turned(s, flip))["parts"]]
+    assert "VP16 activation domain" in labels and not any("TA (" in x for x in labels), labels
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_half_of_attp_and_half_of_attb_are_one_joined_site(page, flip):
+    p, b = _part("Bxb1_attP"), _part("Bxb1_attB")
+    core = max((p[i:i + n] for n in range(4, 13) for i in range(len(p) - n) if p[i:i + n] in b), key=len)
+    s = p[:p.index(core)] + b[b.index(core):]
+    titles = [f["title"] for f in _annotate(page, _turned(_filler(500, 6321) + s + _filler(500, 6322), flip))["insights"]["findings"]]
+    assert "A Bxb1 attL or attR site" in titles, titles
+    titles = [f["title"] for f in _annotate(page, _filler(500, 6321) + p + _filler(500, 6322) + b + _filler(300, 6323))["insights"]["findings"]]
+    assert not any("attL or attR" in t for t in titles), titles
+
+
+@engine
+def test_a_repeat_goes_on_into_the_tag_beside_it(page):
+    unit = "GAATTCTGCAGATATCATGGGTAAGCCTATCCC"
+    told = [f for f in _annotate(page, _filler(400, 6331) + unit * 3 + "TAACCCTCTCCTCGGTCTCGATTCTACG" + _filler(400, 6332))["insights"]["findings"] if "bases stand here" in f["title"]]
+    assert [f["title"] for f in told] == ["The same 33 bases stand here 3 times"], told
+
+
+@engine
+def test_tadcbed_is_said_to_favour_cytosine(page):
+    text = " ".join(f["text"] for f in _annotate(page, _filler(300, 6341) + _coded(_changed("TadA-8e", "E27K", "V28A")) + "TAA" + _filler(300, 6342))["insights"]["findings"])
+    assert "TadCBEd" in text, text
+
+
+@engine
+def test_blasticidin_resistance_behind_em7_selects_bacteria_too(page):
+    told = lambda p: _annotate(page, _part("pUC_ori") + _filler(300, 6351) + _part("PSV40") + p + _coded(_changed("BlastR")) + "TAA" + _filler(300, 6352))["insights"]["profile"]["selects"]["BlastR"]
+    assert told(_part("PEM7") + "ACC") == ["bacteria", "mammalian cells"]
+    assert "bacteria" not in told("ACC") and "bacteria" not in told(_part("PT7") + "GGGACC")
+
+
+@engine
+def test_a_lacz_alpha_with_another_cloning_site_lacks_nothing(page):
+    q = _part("lacZ_alpha").rstrip("*")
+    r = _annotate(page, _part("Plac") + _filler(30, 6361) + "ATGACC" + _coded("YD" + q[2:18] + q[27:]) + "GGCGCCTGA" + _filler(300, 6362))
+    assert any("lacZ" in p["label"] for p in r["parts"]) and not any("without residues" in f["title"] for f in r["insights"]["findings"]), [p["label"] for p in r["parts"]]

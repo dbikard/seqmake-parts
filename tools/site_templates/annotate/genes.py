@@ -219,7 +219,10 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             m = reads[single]
             keys = sorted(m)
             lost = max(((q - p - 1 - (m[q] - m[p] - 1), p + 2, q) for p, q in zip(keys, keys[1:]) if q - p > 8), default=(0, 0, 0))
-            if label.endswith("form]") and lost[0] >= 8 and not related and len(m) >= 0.97 * (len(prot) - (lost[2] - lost[1] + 1)):
+            # the cloning site in lacZ alpha differs from one vector to the next: nothing is missing
+            if label.endswith("form]") and lost[0] >= 8 and re.match("lacZ_?alpha", slug) and lost[2] < 50:
+                label = f"{c.get('name', slug)} [another cloning site]"
+            elif label.endswith("form]") and lost[0] >= 8 and not related and len(m) >= 0.97 * (len(prot) - (lost[2] - lost[1] + 1)):
                 label = f"{c.get('name', slug)} [without {lost[1]}-{lost[2]}]"
                 put = lost[2] - lost[1] + 1 - lost[0]
                 out.append({**row, "kind": "broken", "tone": "check", "minor": False, "score": 88,
@@ -1043,7 +1046,7 @@ def trim_pieces(rec, cards: dict, seqs: dict, halves: bool = True) -> list[dict]
         if near and any(f", {gap:,} bp apart" in o["title"] and any(abs(o[k] - z) < 100 for k in ("start", "end") for z in (s, e, lo + 1, hi)) for o in out):
             continue                    # another form of the gene, told already
         lost = y[2] - 1 - x[3] - gap     # bases of the gene that are not here, where the two parts nearly meet
-        if near and gap <= 30 and lost > 0 and lost % 3 and st == way:
+        if near and gap <= 60 and lost > 0 and lost % 3 and st == way:
             out.append({"kind": "broken", "tone": "check", "minor": False, "slug": slug, "start": min(x[0], y[0]), "end": max(x[1], y[1]), "score": 88,
                         "title": f"{name} with {lost} base{'s' * (lost > 1)} missing inside",
                         "text": f"They are missing behind residue {x[3] // 3} of {len(q)}, and the reading frame shifts there: the whole protein is not made."})

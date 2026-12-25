@@ -57,6 +57,8 @@ def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
     if not here and len(own) > 1:
         return ["?"] if "bacteria" in own else []       # it works in several kinds of cell, and nothing here says in which
     told = [x for x in own if x in here] or own
+    if own and "bacteria" not in own and any(slug_of(g) == "PEM7" for g in near):
+        told = ["bacteria", *told]      # EM7 is put in front of a resistance gene to select in E. coli as well
     if "plants" in told and len(told) > 1 and _transferred(f, rec, cards) is False:
         told = [x for x in told if x != "plants"]
     return told
