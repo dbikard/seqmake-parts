@@ -222,6 +222,11 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
                             "score": 66, "title": f"Matches {name}, except for its {_join(lost)} bases",
                             "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
+                # a start codon stands right where the match begins: complete, from a later start
+                first = ring3[n + s - 4:n + s + 2] if f.location.strand != -1 else ring3[n + e - 3:n + e + 3][::-1].translate(str.maketrans("ACGT", "TGCA"))
+                if 30 > a - 1 - 30 and (a - 1) % 3 == 0 and c["bp"] - b < 3 and "ATG" in (first[:3], first[3:]):
+                    out[-1] |= {"minor": True, "title": f"{name} from a later start codon",
+                                "text": f"Its reading frame starts with ATG at residue {(a - 1) // 3 + (0 if first[:3] == 'ATG' else 1)} of the catalog's part; from there on it is the same."}
                 # the lost beginning may stand further up: something was put into the gene
                 q = seqs.get(slug, ("", ""))[1]
                 if a - 1 >= 30 and (a - 1) % 3 == 0 and len(q) >= 40:
@@ -1003,7 +1008,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         if not c.get("coding") and not beside and not c.get("mcs") and 15 <= len(d) <= 3000:
             gone = dict(short)
             true = edits(here, d[gone.get("first", 0):len(d) - gone.get("last", 0)]) - len(re.findall("[^ACGT]", here))
-            if count and true > k:
+            if count and (true > k or re.search("[^ACGT]", here)):
                 text, k = text.replace(f"at least {k} bases", f"at least {true} bases"), true
             elif not count:
                 extra = 0

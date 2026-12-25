@@ -21,7 +21,7 @@ from record import _label, _names, piece_range, _overlap, _size, bounds, own_lab
 from compare import map_check
 from facts import profile, stories_for
 from naming import (
-    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change,
+    clean_joints, defined_variants, drop_inner_relatives, drop_outmatched, exact_parent, exact_sibling, nearest_sibling, fill_fusions, leading_piece, not_split, reverse_tet, without_its_change,
     full_names, halves_of_b0015, lead_with_the_protein, most_alike, name_changes, near_elements, nearest_part,
     one_name_per_gene, plain_children, right_gateway_sites, chance_sites, longest_run_names, lox_inside, natural_kin, trc_not_tac, true_names, whole_relatives)
 from genes import (
@@ -155,6 +155,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     whole = [x for x in whole if x["slug"] not in changed or x["slug"] in still] + lacking
     check.after_naming(rec, own, cards, seqs or {})
     nearest_sibling(rec, cards, seqs or {})
+    exact_parent(rec, cards, seqs or {})
     named += without_its_change(rec, cards)
     whole = [x for x in whole if not x["title"].startswith(("Another form of", "A relative of")) or any(slug_of(f) == x["slug"] and "[another form]" in _label(f) for f in top_parts(rec))]
     full_names(rec, cards)
@@ -215,6 +216,8 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     finds = unfused_tags(rec, cards) + split + broken + whole + named + D.empty_sites(rec, guides) + D.needs(rec, cards) + (D.switches(rec, cards) or D.floxed(rec, cards)) + D.unequal_itrs(rec, cards) + held_in_the_er(rec, cards) + D.tet_promoters(rec, cards) \
         + silencing_hairpin(rec) + (hairpin(rec, cards) or repeats(rec, cards)) + differences(rec, cards, seqs) + other_replicon(rec, own, cards) + other_markers(rec, own, cards, seqs) \
         + [p for p in pieces(rec, cards, seqs or {}) if p["slug"] not in taken]
+    # a copy that turned out to be a published relative is that one, not the part with another beginning
+    finds = [x for x in finds if not ("another beginning" in x["title"] and any(y["kind"] == "named" and y["slug"] == x["slug"] and abs(y["end"] - x["end"]) < 30 for y in finds))]
     natural_kin(rec, cards, seqs or {}, finds)
     turned_glows(rec, cards, finds)
     lox_inside(rec, cards, finds)

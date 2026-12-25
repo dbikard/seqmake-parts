@@ -202,6 +202,8 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
         if len(pairs) == 1:
             # read whole, it may be the catalog's own protein: one that starts without Met
             got = str(rec.seq[:0] + f.extract(rec.seq).translate()).rstrip("*")
+            if "X" in got and len(got) == len(prot):        # residues the file leaves open are no differences
+                got = "".join(p if q == "X" else q for p, q in zip(prot, got))
             diff = [f"{p}{i}{q}" for i, (p, q) in enumerate(zip(prot, got), 1) if p != q and i > 1] if len(got) == len(prot) else None
             label = f"{c.get('name', slug)} [another form]"
             if diff is not None and len(diff) <= 5:

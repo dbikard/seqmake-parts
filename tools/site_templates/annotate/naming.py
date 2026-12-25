@@ -595,8 +595,89 @@ def full_names(rec, cards: dict) -> None:
             f.qualifiers["label"] = [new]
 
 
+def _other_core(rec, cards: dict, seqs: dict) -> None:
+    """The arms of attL3, attL4 and attL5 are much alike: the seven bases that recombine say which one it is."""
+    cores = {"3": "TGTATAATAAA", "4": "TGTATAGAAAA", "5": "TGTATACAAAA"}
+    for f in top_parts(rec):
+        m = re.fullmatch(r"Gateway_att([LRBP])([345])", slug_of(f))
+        if not m or is_piece_of_part(f, cards):
+            continue
+        s = str(f.extract(rec.seq)).upper()
+        s += "|" + s[::-1].translate(str.maketrans("ACGT", "TGCA"))
+        found = [k for k, v in cores.items() if v in s]
+        slug = f"Gateway_att{m[1]}{found[0]}" if len(found) == 1 else ""
+        q = (seqs.get(slug) or ("",))[0].partition("|")[0].upper()
+        if not q or found[0] == m[2] or slug not in cards:
+            continue
+        (lo, hi), n, old, best = (bounds(f, len(rec.seq))[0] - 1, bounds(f, len(rec.seq))[1]), len(rec.seq), f.location, None
+        for x in range(lo - 12, hi + 12 - len(q) + 1) if lo < hi else ():
+            if x < 0 or x + len(q) > n:
+                continue
+            _set_span(f, x, x + len(q), n)
+            diff = [f"{a.lower()}{i}{b.lower()}" for i, (a, b) in enumerate(zip(q, str(f.extract(rec.seq)).upper()), 1) if a != b]
+            if best is None or len(diff) < len(best[1]):
+                best = (x, diff)
+        f.location = old
+        if best is None or len(best[1]) > 0.1 * len(q):
+            continue
+        _set_span(f, best[0], best[0] + len(q), n)
+        raw = str(f.qualifiers["label"][0])             # the marks inside were those of the other site
+        rec.features = [g for g in rec.features if raw not in map(str, g.qualifiers.get("parent", []))]
+        f.qualifiers["db_xref"] = [PART_IRI + slug]
+        for k in ("note", "synonym", "citation", "truncated", "partial_match", "tier"):
+            f.qualifiers.pop(k, None)
+        rename(rec, f, cards[slug]["name"] + ("" if not best[1] else f" ({', '.join(best[1])})" if len(best[1]) <= 5 else f" ({len(best[1])} changes)"))
+
+
+def exact_parent(rec, cards: dict, seqs: dict) -> None:
+    """A piece that matches one part with changes, or beside a longer match to another, when that other part has the
+    very same stretch without a change: it names the piece."""
+    n = len(rec.seq)
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        c, span = cards.get(slug, {}), piece_range(raw)
+        if not span or not c or _size(f) < 100 or f.location.strand not in (1, -1) or "intron" in raw:
+            continue
+        dna = str(f.extract(rec.seq)).upper()
+        lead = (1 - span[0]) % 3 if c.get("coding") else 0
+        got = str(f.extract(rec.seq)[lead:len(dna) - (len(dna) - lead) % 3].translate()) if c.get("coding") else ""
+        hold = lambda o: (at := seqs[o][1].find(got)) * 3 + 1 - lead if got and seqs[o][1] and got in seqs[o][1] else \
+            0 if got or cards.get(o, {}).get("coding") else seqs[o][0].partition("|")[0].upper().find(dna) + 1
+        if not c.get("coding") and not dna or got and ("*" in got or "X" in got or len(got) < 40):
+            continue
+        whole = (seqs.get(slug) or ("", ""))
+        mine = got in (whole[1] or "") if got else dna in whole[0].partition("|")[0].upper()
+        cut = (0, 0)
+        if not got and not mine:        # a base or two at an end may match the other part by chance
+            holds = lambda t: any(t in seqs[o][0].partition("|")[0].upper() for o in seqs if o != slug and o in cards and not cards[o].get("coding"))
+            cut = next(((x, y) for x, y in sorted(((x, y) for x in range(4) for y in range(4)), key=sum) if holds(dna[x:len(dna) - y])), (0, 0))
+            dna = dna[cut[0]:len(dna) - cut[1]]
+        # those drawn close by on the same strand come first
+        beside = {}
+        for g in top_parts(rec):
+            if g is not f and slug_of(g) != slug and g.location.strand == f.location.strand and piece_range(str(g.qualifiers["label"][0])) \
+                    and min((bounds(g, n)[0] - bounds(f, n)[1]) % n, (bounds(f, n)[0] - bounds(g, n)[1]) % n) <= 3000:
+                beside[slug_of(g)] = max(beside.get(slug_of(g), 0), _size(g))
+        others = [o for o in seqs if o != slug and o in cards and (o in beside or not mine) and bool(cards[o].get("coding")) == bool(got) and hold(o) > 0]
+        others = [o for o in others if not mine or beside[o] > _size(f)]
+        if not others:
+            continue
+        new = max(others, key=lambda o: (beside.get(o, 0), -len(seqs[o][0]), o))
+        a = hold(new)
+        if any(cut):
+            (s, e), (x, y) = bounds(f, n), cut if f.location.strand == 1 else cut[::-1]
+            _set_span(f, s - 1 + x, e - y + (n if e < s else 0), n)
+        _drop_changes(rec, raw)
+        _free_children(rec, raw)
+        f.qualifiers["db_xref"] = [PART_IRI + new]
+        for k in ("note", "synonym", "citation"):
+            f.qualifiers.pop(k, None)
+        rename(rec, f, f"{cards[new].get('name', new)} ({a}-{a + _size(f) - 1})")
+
+
 def right_gateway_sites(rec, cards: dict, seqs: dict | None = None) -> None:
     """attL1 and attL2 share most of their length: the bases of the core say which one it is."""
+    _other_core(rec, cards, seqs or {})
     for f in top_parts(rec):
         m = re.fullmatch(r"Gateway_att([LRBP])([12])", slug_of(f))
         if not m:
