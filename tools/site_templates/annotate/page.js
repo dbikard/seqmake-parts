@@ -219,7 +219,7 @@
     Site.ink(sel === null ? "" : items[sel].type);
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}"><button data-i="${i}" aria-expanded="${on}">`
-      + `${x.type || x.orf ? sign(x.type || "protein") : "<span></span>"}<b>${esc(x.label)}</b><small>${range(x)}</small>`
+      + `${x.type || x.orf ? sign(x.type || "protein") : ""}<b>${esc(x.label)}</b><small>${range(x)}</small>`
       + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const li = $("feats").querySelector(".open"), panel = $("panel");

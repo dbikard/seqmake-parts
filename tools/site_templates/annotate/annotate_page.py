@@ -158,7 +158,13 @@ def add_own_features(rec: SeqRecord, unmatched: list) -> None:
     import copy
     silent = [g for g in rec.features if g.location is not None and _part_slug(g)
               and g.type not in ("CDS", "gene", "protein_domain", "sig_peptide", "source")]
-    for f in unmatched:
+    seen = set()
+    # many files write a gene twice, as gene and as CDS: the CDS says more
+    for f in sorted(unmatched, key=lambda f: f.type == "gene"):
+        spot = (str(f.location), own_label(f))
+        if spot in seen:
+            continue
+        seen.add(spot)
         g = copy.deepcopy(f)
         g.qualifiers = {k: [str(x) for x in (v if isinstance(v, list) else [v])]
                         for k, v in f.qualifiers.items()
@@ -169,7 +175,7 @@ def add_own_features(rec: SeqRecord, unmatched: list) -> None:
                 f.type == "CDS" and len(f.location) <= 30
                 and any(_overlap(f, x) == len(f.location) for x in silent)):
             g.qualifiers["tier"] = ["minor"]
-        if own_label(f) == f.type:        # a mark without a name says nothing on a map
+        if own_label(f) == f.type or len(f.location) < 10:        # a mark without a name, or on a few bases, says nothing on a map
             g.qualifiers["tier"] = ["minor"]
         rec.features.append(g)
 
