@@ -23046,6 +23046,38 @@ part:msfGFP a sbol:Component ;
     cat:slug "msfGFP" ;
     cat:sourceAccession "NCBI:AYN72676.1" .
 
+part:mutL_E32K a sbol:Component ;
+    rdfs:label "mutL E32K" ;
+    dcterms:description "Mutant E. coli MutL that blocks mismatch repair even in cells with a normal MutL of their own. In recombineering it keeps the cell from repairing small changes, such as a single base, back to the original. Express it only briefly: while it is made, mutations build up faster across the genome." ;
+    dcterms:references pubmed:10734142,
+        pubmed:26884157,
+        pubmed:35673614,
+        pubmed:36436701,
+        pubmed:8692687 ;
+    dcterms:title "mutL E32K" ;
+    sbol:displayId "mutL_E32K" ;
+    sbol:hasFeature part:mutL_E32K_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:mutL_E32K_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/UOX75813.1> ;
+    skos:altLabel "MutL-E32K",
+        "MutLE32K",
+        "dominant negative mutL",
+        "mutL(E32K)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:mutL_E32K_claim_background_mutations,
+        part:mutL_E32K_claim_dominant_negative,
+        part:mutL_E32K_claim_other_enterobacteria,
+        part:mutL_E32K_claim_point_mutation_editing ;
+    cat:host "bacteria",
+        "e_coli" ;
+    cat:partType "editing" ;
+    cat:slug "mutL_E32K" ;
+    cat:sourceAccession "NCBI:UOX75813.1" .
+
 part:myo-2_promoter a sbol:Component ;
     rdfs:label "myo-2 promoter (C. elegans)" ;
     dcterms:description "Promoter of a C. elegans pharynx muscle myosin gene. With a fluorescent protein behind it, as in pCFJ90, the pharynx lights up and shows which worms carry the plasmid." ;
@@ -87497,6 +87529,105 @@ part:msfGFP_feature_0_range a sbol:Range ;
     sbol:sequence part:msfGFP_sequence ;
     sbol:start 206 .
 
+part:mutL_E32K_claim_background_mutations a cat:FunctionalClaim ;
+    rdfs:label "While it is induced, spontaneous rifampicin-resistant mutants are about 20 times more frequent than in the wild type; uninduced, there was no significant difference." ;
+    dcterms:references pubmed:35673614 ;
+    prov:wasDerivedFrom pubmed:35673614 ;
+    prov:wasGeneratedBy part:mutL_E32K_claim_background_mutations_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"assay\": \"rifampicin resistance\", \"fold\": 20, \"host\": \"E. coli MG1655\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "induction of the mutator mutL resulted in an average mutation frequency of about 1.3 × 10^-5, an ∼20-fold increase over the wild-type" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results 3.4" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "why to express it only briefly" .
+
+part:mutL_E32K_claim_background_mutations_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:mutL_E32K_claim_dominant_negative a cat:FunctionalClaim ;
+    rdfs:label "Inhibits mismatch repair in vitro even when normal MutL is present." ;
+    dcterms:references pubmed:10734142 ;
+    prov:wasDerivedFrom pubmed:10734142 ;
+    prov:wasGeneratedBy part:mutL_E32K_claim_dominant_negative_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"change\": \"E32K\", \"effect\": \"dominant negative\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "MutL-E32K also acts in dominant negative manner in the presence of wild type MutL in vitro, inhibiting the overall mismatch repair reaction, as well as MutH activation." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what the change does" .
+
+part:mutL_E32K_claim_dominant_negative_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:mutL_E32K_claim_other_enterobacteria a cat:FunctionalClaim ;
+    rdfs:label "pORTMAGE plasmids, which carry a dominant-negative mismatch repair protein, were used to edit Salmonella enterica as well as E. coli." ;
+    dcterms:references pubmed:26884157 ;
+    rdfs:comment "The abstract does not name the change; that a pORTMAGE plasmid carries mutL E32K is shown by sequencing in Sanders et al. 2023 (PMID 36436701), Table 2." ;
+    prov:wasDerivedFrom pubmed:26884157 ;
+    prov:wasGeneratedBy part:mutL_E32K_claim_other_enterobacteria_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "host_range" ;
+    cat:claimValue "{\"hosts\": [\"Escherichia coli\", \"Salmonella enterica\"]}" ;
+    cat:confidence "medium" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Finally, we applied pORTMAGE to study a set of antibiotic resistance-conferring mutations in Salmonella enterica and E. coli." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "where it has been used" .
+
+part:mutL_E32K_claim_other_enterobacteria_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:mutL_E32K_claim_point_mutation_editing a cat:FunctionalClaim ;
+    rdfs:label "In E. coli making the editing DNA from a retron, inducing it gave a single-base change in rpoB in 0.2% of cells on average, or 18% with Cas9 counterselection." ;
+    dcterms:references pubmed:35673614 ;
+    prov:wasDerivedFrom pubmed:35673614 ;
+    prov:wasGeneratedBy part:mutL_E32K_claim_point_mutation_editing_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"efficiency\": \"0.2%\", \"efficiency_with_cas9\": \"18%\", \"host\": \"E. coli MG1655\", \"target\": \"rpoB\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the induction of mutL enabled rpoB mutations with an average recombination efficiency of 0.2% and 18% without and with Cas9 counterselection (Figure 3B)" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results 3.4" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the use it is chosen for" .
+
+part:mutL_E32K_claim_point_mutation_editing_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:mutL_E32K_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:10734142,
+        pubmed:8692687 ;
+    dcterms:title "E32K" ;
+    sbol:displayId "mutL_E32K_feature_0" ;
+    sbol:hasLocation part:mutL_E32K_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:mutL_E32K_feature_0_range a sbol:Range ;
+    sbol:end 32 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:mutL_E32K_sequence ;
+    sbol:start 32 .
+
 part:myo-2_promoter_claim_tissue a cat:FunctionalClaim ;
     rdfs:label "The upstream sequence of myo-2 drives expression in the muscles of the pharynx." ;
     dcterms:references pubmed:8244003 ;
@@ -101504,6 +101635,12 @@ part:mini-AID_sequence a sbol:Sequence ;
 part:msfGFP_sequence a sbol:Sequence ;
     sbol:displayId "msfGFP_sequence" ;
     sbol:elements "MSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATNGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKRHDFFKSAMPEGYVQERTISFKDDGTYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNFNSHNVYITADKQKNGIKANFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSKLSKDPNEKRDHMVLLEFVTAAGITHGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:mutL_E32K_sequence a sbol:Sequence ;
+    sbol:displayId "mutL_E32K_sequence" ;
+    sbol:elements "MPIQVLPPQLANQIAAGEVVERPASVVKELVKNSLDAGATRIDIDIERGGAKLIRIRDNGCGIKKDELALALARHATSKIASLDDLEAIISLGFRGEALASISSVSRLTLTSRTAEQQEAWQAYAEGRDMNVTVKPAAHPVGTTLEVLDLFYNTPARRKFLRTEKTEFNHIDEIIRRIALARFDVTINLSHNGKIVRQYRAVPEGGQKERRLGAICGTAFLEQALAIEWQHGDLTLRGWVADPNHTTPALAEIQYCYVNGRMMRDRLINHAIRQACEDKLGADQQPAFVLYLEIDPHQVDVNVHPAKHEVRFHQSRLVHDFIYQGVLSVLQQQLETPLPLDDEPQPAPRSIPENRVAAGRNHFAEPAAREPVAPRYTPAPASGSRPAAPWPNAQPGYQKQQGEVYRQLLQTPAPMQKLKAPEPQEPALAANSQSFGRVLTIVHSDCALLERDGNISLLSLPVAERWLRQAQLTPGEAPVCAQPLLIPLRLKVSAEEKSALEKAQSALAELGIDFQSDAQHVTIRAVPLPLRQQNLQILIPELIGYLAKQSVFEPGNIAQWIARNLMSEHAQWSMAQAITLLADVERLCPQLVKTPPGGLLQSVDLHPAIKALKDE" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
