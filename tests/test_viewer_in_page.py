@@ -152,3 +152,27 @@ def test_map_sequence_and_list_stay_on_one_feature(viewer):
     page.evaluate("document.activeElement.blur()")
     page.keyboard.press("Escape")
     assert page.locator("#feats > li.open").count() == 0
+
+
+def test_the_orf_button_changes_map_list_and_download_and_keeps_the_place(viewer):
+    page, frame = viewer.page, viewer.frame
+    page.locator("#feats > li", has_text="AmpR promoter").locator("button").first.click()
+    listed = lambda: page.locator("#feats b", has_text="ORF (").count()
+    drawn = lambda: page.query_selector(".map iframe").content_frame().locator("svg text", has_text="ORF (").count()
+    before = listed()
+    frame.locator("button", has_text="ORFs").click()
+    frame.get_by_role("button", name="30", exact=True).click()
+    page.wait_for_function("n => [...document.querySelectorAll('#feats b')].filter(b => /^ORF [(]/.test(b.textContent)).length > n", arg=before, timeout=10000)
+    page.wait_for_timeout(300)
+    n = listed()
+    assert drawn() == n and f"ORFs {n}" in frame.evaluate("() => document.body.innerText")
+    assert frame.get_by_role("dialog").count() == 1                              # still open for the next choice
+    assert "AmpR promoter" in page.locator("#feats > li.open").inner_text()
+    in_file = "() => fetch(document.getElementById('dlgb').href).then(r => r.text()).then(t => t.split('open reading frame found').length - 1)"
+    assert page.evaluate(in_file) == n
+    frame.get_by_role("button", name="Shown", exact=True).click()
+    page.wait_for_function("![...document.querySelectorAll('#feats b')].some(b => /^ORF [(]/.test(b.textContent))", timeout=10000)
+    page.wait_for_timeout(300)
+    assert drawn() == 0 and page.evaluate(in_file) == 0
+    frame.get_by_role("button", name="150", exact=True).click()                  # the settings stay for the next plasmid: put them back
+    page.wait_for_timeout(800)

@@ -44,6 +44,9 @@
         if (r.error) { shown = null; view(false); say(r.error, true); return; }
         say(`Done in ${m.seconds} s, on your computer.`);
         show(r);
+      } else if (m.type === "orfs") {
+        if (m.id !== orfs.asked || busy || !shown) return;
+        orfs.asked = 0; reframe(JSON.parse(m.json));
       } else if (m.type === "error") {
         if (m.boot && tries < 2) {          // one dropped download must not end the visit: start again, with a fresh worker
           tries++; worker.terminate(); worker = null;
@@ -90,7 +93,7 @@
     busy = true; view(false);
     say(ready ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…");
     const bytes = input.bytes.slice(0);
-    worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular }, [bytes]);
+    worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular, orfs: JSON.stringify(orfs.set) }, [bytes]);
   }
   function give(name, bytes) {
     if (!bytes.byteLength) return;
@@ -112,6 +115,25 @@
 
   // ---------------------------------------------------------------- the result
   let items = [], mol = null, sel = null, kid = null, minor = false, cuts = false, map = null, seq = null, toExact = null;
+  // ---- open reading frames: seqmake's control in the sequence toolbar, its settings kept in this browser
+  const orfs = { set: { shown: true, least: 150, alt: false }, asked: 0, last: 0, due: false };
+  try { Object.assign(orfs.set, JSON.parse(localStorage.getItem("orfs") || "{}")); } catch { /* the usual settings */ }
+  function setOrfs(change) {
+    Object.assign(orfs.set, change);
+    try { localStorage.setItem("orfs", JSON.stringify(orfs.set)); } catch { /* for this visit only */ }
+    if (orfs.due) return;
+    orfs.due = true;                       // one click may set two things
+    setTimeout(() => {
+      orfs.due = false; orfs.asked = ++orfs.last;
+      worker.postMessage({ type: "orfs", id: orfs.asked, orfs: JSON.stringify(orfs.set) });
+      update();
+    });
+  }
+  const orfControl = () => ({
+    enabled: orfs.set.shown, setEnabled: (shown) => setOrfs({ shown }), minLengthAa: orfs.set.least, setMinLengthAa: (least) => setOrfs({ least }),
+    altStarts: orfs.set.alt, setAltStarts: (alt) => setOrfs({ alt }), count: shown.orfs.length, loading: !!orfs.asked,
+    note: (orfs.set.least <= 75 ? "At this length, most are there by chance. " : "") + "Those inside known parts are not shown.",
+  });
   const isMinor = (f) => (f.qualifiers?.tier || []).includes("minor");
   const bare = (label) => label.replace(/_\d+$/, "");
 
@@ -132,7 +154,7 @@
     items = r.parts.filter((p) => minor || !p.minor || (told.has(p.slug) && !r.parts.some((q) => q.slug === p.slug && !q.minor)))
       .map((p) => ({ ...p, exact: p.label, label: name(p.label), type: cards[p.slug]?.part_type }));
     for (const x of r.insights.map_check?.only_yours || []) items.push({ own: true, label: x.yours, exact: x.yours, start: x.start, end: x.end, inside: x.inside });
-    for (const x of r.orfs) if (minor || !x.minor) items.push({ ...x, orf: true, exact: x.label });
+    for (const x of r.orfs) items.push({ ...x, orf: true, exact: x.label });
     items.sort((a, b) => a.start - b.start || b.end - a.end);
     for (const x of items) {
       const s = x.slug && r.insights.stories.find((q) => q.slug === x.slug);
@@ -173,15 +195,22 @@
       paint(true);
     };
   }
+  function molecules() {
+    const clean = { ...mol, features: mol.features.map(({ item, ...f }) => f) };
+    return [{ ...clean, features: clean.features.map((f) => f.parent ? { ...f, color: "#0b1220" } : f) }, clean];
+  }
   function views() {
     const box = document.querySelector(".map"), sites = cuts ? shown.restriction_sites.filter((e) => e.suppliers >= 6) : undefined;
-    const clean = { ...mol, features: mol.features.map(({ item, ...f }) => f) };
-    const inMap = { ...clean, features: clean.features.map((f) => f.parent ? { ...f, color: "#0b1220" } : f) };
+    const [inMap, clean] = molecules();
     map = SeqmakePartView.mount(box, inMap, { height: Math.round(Math.min(600, box.clientWidth * .86)), panels: ["map"], selectMain: false, bare: true,
       restrictionSites: sites, onSelect: clicked(() => seq), mapConfig: Site.MAP });
     Site.fit(box);
     seq = SeqmakePartView.mount(document.querySelector(".seqv"), clean, { height: 400, panels: ["sequence"], selectMain: false, bare: true,
-      restrictionSites: sites, onSelect: clicked(() => map) });
+      restrictionSites: sites, onSelect: clicked(() => map), orfControl: orfControl() });
+  }
+  function update() {                      // other features in the same views
+    const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]), feature = f ? key(f) : null, [inMap, clean] = molecules();
+    map.update({ molecule: inMap, feature }); seq.update({ molecule: clean, feature, orfControl: orfControl() });
   }
   function point() {
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]);
@@ -197,7 +226,7 @@
     + Object.entries({ CMD: "Put", PROGRAM: program, DATABASE: program === "blastn" ? "nt" : "nr", QUERY: query }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
     + `<button class="btn" title="Sends ${what === "protein" ? "this protein sequence" : `these ${num(query.length)} bases`} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${what})</button></form>`;
   function opened(x) {
-    if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ATG at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
+    if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ${esc(x.seq.slice(0, 3))} at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
       <p>${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
       ${search("blastp", x.protein, "protein")}<p>${suggest("Know what this is? Add it", { suggest: "missing", private: x.seq })}</p></div>`;
     if (x.own) return `<div class="in"><p>Named by your file; no part here matches it${x.inside ? `. It lies in ${esc(x.inside)}` : ""}.</p>
@@ -266,16 +295,27 @@
     return f.join(" ");
   }
 
-  function draw() {
+  function refill() {                      // the features again, on the same one
     const was = sel === null ? null : items[sel];
     prepare(shown);
     const i = was ? items.findIndex((x) => x.start === was.start && x.end === was.end && x.exact === was.exact) : -1;
     sel = i < 0 ? null : i; kid = null;
-    findings(shown.insights.findings); paint(false); views();
+  }
+  function draw() {
+    refill(); findings(shown.insights.findings); paint(false); views();
     if (sel !== null) point();
   }
+  function reframe(r) {                    // other open reading frames
+    Object.assign(shown, r);
+    refill(); paint(false); update(); gaps(r.beside, shown.insights.short_gaps || []); offer(r.genbank);
+  }
+  function offer(genbank) {
+    if (dlUrl) URL.revokeObjectURL(dlUrl);
+    dlUrl = URL.createObjectURL(new Blob([genbank], { type: "text/plain" }));
+    $("dlgb").href = dlUrl; $("dlgb").download = (shown.molecule.name || "annotated") + ".gb";
+  }
   function show(r) {
-    shown = r; sel = kid = null; minor = false; cuts = false;
+    shown = r; sel = kid = null; minor = false; cuts = false; orfs.asked = 0;
     view(true);
     const x = r.insights, name = r.name === "sequence" ? "Your sequence" : r.name;
     document.title = `${name}, annotated`;
@@ -285,16 +325,14 @@
     $("rnotes").innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join(""); $("rnotes").hidden = !r.notes.length;
     $("topology").hidden = !!input?.tells; $("topology").textContent = `Annotate as ${r.topology === "circular" ? "linear" : "circular"}`;
     $("cutters").setAttribute("aria-pressed", "false");
-    const hidden = [...r.parts, ...r.orfs].filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
+    const hidden = r.parts.filter((p) => p.minor).length, notes = x.findings.filter((f) => f.minor).length;
     $("minor").hidden = !hidden && !notes; $("minor").setAttribute("aria-pressed", "false");
     $("minor").textContent = `Show ${[hidden && plural(hidden, "minor feature"), notes && plural(notes, "minor remark")].filter(Boolean).join(" and ")}`;
     gaps(r.beside, x.short_gaps || []); fileCheck(x.map_check);
     draw();
     const slug = Site.params().get("part"), i = slug ? items.findIndex((q) => q.slug === slug) : -1;
     if (i >= 0) pick(i);
-    if (dlUrl) URL.revokeObjectURL(dlUrl);
-    dlUrl = URL.createObjectURL(new Blob([r.genbank], { type: "text/plain" }));
-    $("dlgb").href = dlUrl; $("dlgb").download = (r.molecule.name || "annotated") + ".gb";
+    offer(r.genbank);
     $("panel").scrollTop = 0; scrollTo(0, 0);
     $("rname").focus({ preventScroll: true });
   }

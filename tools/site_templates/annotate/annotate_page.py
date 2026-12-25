@@ -42,7 +42,7 @@ _cards: dict[str, dict] = {}            # part slug -> its facts (build_site.par
 _stories: dict[str, dict] = {}          # part slug -> its sourced story
 
 FROM_FILE = "from your file"            # the note on a visitor's own feature
-ORF_NOTE = "open reading frame found by Plasmidpedia in the sequence, from ATG to stop codon"
+ORF_NOTE = "open reading frame found by Plasmidpedia in the sequence, from start codon to stop codon"
 
 
 def init(catalog_dir: str, cards_json: str = "", stories_json: str = "") -> str:
@@ -180,15 +180,19 @@ def add_own_features(rec: SeqRecord, unmatched: list) -> None:
         rec.features.append(g)
 
 
-def add_open_frames(rec: SeqRecord) -> list[dict]:
-    """The open reading frames nothing else explains join the record as CDS; returns their rows for the list."""
-    rows = stretches.open_frames(rec, _cards)
+def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
+    """The open reading frames nothing else explains join the record as CDS; returns their rows for the list.
+    ``asked`` is what the visitor chose: ``shown``, ``least`` (codons), ``alt`` (GTG and TTG start one too).
+    A frame the engine drew itself, as a fusion, is listed whatever was chosen: it stays on the map."""
+    rows = stretches.open_frames(rec, _cards, asked["least"], ("ATG", "GTG", "TTG") if asked["alt"] else ("ATG",)) if asked["shown"] else []
+    listed = {(r["start"], r["end"], r["strand"]) for r in rows if r["location"] is None}
+    rows += [r for r in stretches.open_frames(rec, _cards) if r["location"] is None and (r["start"], r["end"], r["strand"]) not in listed]
     for row in rows:
         if (where := row.pop("location")) is None:
             continue                    # drawn already
         rec.features.append(SeqFeature(where, type="CDS", qualifiers={
             "label": [row["label"]], "note": [ORF_NOTE], "codon_start": ["1"], "translation": [row["protein"]],
-            **({"tier": ["minor"]} if row["minor"] else {})}))
+            **({} if row["seq"].startswith("ATG") else {"transl_table": ["11"]})}))
     return rows
 
 
@@ -344,7 +348,6 @@ def for_download(rec: SeqRecord) -> SeqRecord:
     out = copy.deepcopy(rec)
     out.annotations.pop("own_features", None)
     out.annotations.pop("said", None)
-    out.features = [f for f in out.features if not (is_minor(f) and ORF_NOTE in f.qualifiers.get("note", []))]      # short frames stay on the page
     for f in out.features:
         if f.qualifiers.get("library_tier") or f.qualifiers.get("source"):
             for k in _BOOKKEEPING:
@@ -461,9 +464,30 @@ def annotate_record(rec: SeqRecord) -> SeqRecord:
     return rec
 
 
-def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
+ORFS = {"shown": True, "least": 150, "alt": False}      # until the visitor chooses
+_last: tuple | None = None              # the annotated record without its open frames, and its unexplained stretches
+
+
+def with_frames(asked: dict | None = None) -> dict:
+    """What depends on the open reading frames asked for, of the record annotated last."""
+    bare, left = _last
+    rec = copy.copy(bare)
+    rec.features = list(bare.features)
+    frames = add_open_frames(rec, {**ORFS, **(asked or {})})
+    out = io.StringIO()
+    SeqIO.write(for_download(rec), out, "genbank")
+    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames), "genbank": out.getvalue()}
+
+
+def frames(asked: str) -> str:
+    """The visitor changed what open reading frames to show."""
+    return json.dumps(with_frames(json.loads(asked)))
+
+
+def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str = "") -> str:
     """Annotate the visitor's input; returns JSON for the page. ``circular``
     applies when the input does not say (FASTA, bare bases)."""
+    global _last
     if hasattr(data, "to_py"):          # a JS Uint8Array from the worker
         data = data.to_py()
     try:
@@ -487,15 +511,11 @@ def annotate(data: bytes, filename: str = "", circular: bool = True) -> str:
     n_ours = sum(f.type != "source" for f in rec.features)
     rec.features += found.pop("guides")
     add_own_features(rec, found.pop("unmatched"))
-    frames = add_open_frames(rec)
-    beside = stretches.beside_frames(rec, found["unexplained"], frames)
-    out = io.StringIO()
-    SeqIO.write(for_download(rec), out, "genbank")
+    _last = rec, found["unexplained"]
     return json.dumps({
         "name": rec.description or rec.name, "length": len(rec.seq),
         "topology": rec.annotations["topology"], "notes": notes,
-        "molecule": molecule_info(rec), "parts": rows, "orfs": frames, "beside": beside, "insights": found,
+        **with_frames(json.loads(orfs or "{}")), "parts": rows, "insights": found,
         "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features),
         "restriction_sites": restriction_sites(rec),
-        "genbank": out.getvalue(),
     })
