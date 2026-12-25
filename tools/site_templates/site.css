@@ -99,7 +99,9 @@ footer .w>:first-child{margin-right:auto}
 .phead h1 small{font-size:.5em}
 .phead .lede{max-width:66ch;font-size:19px;margin:12px 0 0}
 .phead .btn{border-color:#fff;background:#fff;color:#17181C}
-.pbody{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px 48px;padding-block:32px 60px}
+.pbody{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:34px 48px;grid-template-rows:auto 1fr;padding-block:32px 60px}
+/* the sequence, and under it what there is to read; the short facts stand beside both. On a phone: sequence, facts, reading */
+.pbody>.side{grid-area:1/2/span 2}
 .pbody h2{font-size:27px;margin:34px 0 10px}
 .pbody>div>h2:first-child,.pbody>div>.story:first-child h2{margin-top:0}
 .pbody h3{font-size:20px;margin:18px 0 4px}
@@ -216,6 +218,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 }
 @media(max-width:940px){
   .w{padding-inline:16px}
+  .pbody>.side{grid-area:auto}
   .bench,.pbody,.about,.contribute .ways{grid-template-columns:minmax(0,1fr)}
   .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wall a{height:126px}

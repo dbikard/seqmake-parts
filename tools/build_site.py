@@ -465,14 +465,15 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
 {suggest_button("Suggest an edit", cls="btn", suggest="text", part=slug, name=name, field="description", file=file, now=desc)}</p>
 </div></div>
 <div class="w pbody">
-<div>{story_html(slug)}{_viewer(part, mol)}{doc_html(slug, part.get("description") or "")}{known}</div>
-<div><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}{_source_html(part)}
-{f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}
+<div>{story_html(slug)}{_viewer(part, mol)}</div>
+<div class="side"><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}
 <h2>Files</h2><p>{files}{", " + _a(f"https://www.uniprot.org/uniprotkb/{uni}", "UniProt") if uni else ""}</p>
 <h2>Something wrong, or missing?</h2>
 <p>One sentence is enough. Every suggestion is checked against its source before it is merged.</p>
 <p class="acts">{suggest_button("Suggest an edit", cls="btn", suggest="part", part=slug, name=name, file=file)}
 <noscript><a class="btn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></p></div>
+<div>{_source_html(part)}{doc_html(slug, part.get("description") or "")}{known}
+{f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}</div>
 </div>"""
     return page(part.get("display_name") or name, desc, body, root, band=t,
                 scripts=f'<script src="{root}assets/seqmake-part-view.js"></script>\n<script src="{root}assets/part.js"></script>\n')
