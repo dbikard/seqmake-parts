@@ -593,16 +593,6 @@ def _is_read(f, rec) -> bool:
     return False
 
 
-def _cut_from_lacz(f, rec) -> bool:
-    """A ccdB without a start codon of its own is read from lacZ alpha: with nothing of lac close in front, an insert has parted them."""
-    n, minus = len(rec.seq), f.location.strand == -1
-    if str(f.extract(rec.seq)[:3]).upper() == "ATG":
-        return False
-    s, e = bounds(f, n)
-    return not any(re.match("Plac|lacZ|lacO|Ptac|Ptrc|PT7|PT5|lac_", slug_of(p)) and p.location.strand in (None, 0, f.location.strand)
-                   and ((bounds(p, n)[0] - e if minus else s - bounds(p, n)[1]) - 1) % n <= 600 for p in rec.features if p.location is not None and not p.qualifiers.get("recoded"))
-
-
 def needs(rec, cards: dict) -> list[dict]:
     """What a replicon asks of the strain or the incubator, from the parts' sourced notes."""
     out, n = [], len(rec.seq)
@@ -620,11 +610,11 @@ def needs(rec, cards: dict) -> list[dict]:
             label = str(f.qualifiers["label"][0])
             if any(slug_of(g) in need.get("unless", ()) and not is_piece_of_part(g, cards) for g in top_parts(rec)):
                 continue
-            if slug_of(f) == "ccdB" and (not _is_read(f, rec) or _cut_from_lacz(f, rec) or any(
+            if slug_of(f) == "ccdB" and (str(f.extract(rec.seq)[:3]).upper() != "ATG" or any(
                     re.match("ParaBAD|PrhaBAD|PtetA?$|Ptet", slug_of(p)) and p.location.strand == f.location.strand
                     and ((bounds(f, n)[0] - bounds(p, n)[1] if f.location.strand == 1 else bounds(p, n)[0] - bounds(f, n)[1]) - 1) % n <= 200
                     for p in top_parts(rec))):
-                continue                # silent until induced: a counterselection marker
+                continue                # joined to lacZ alpha, where an insert breaks it, or silent until induced
             if need.get("sole_origin") and plain or slug_of(f) == "T7_terminator" and t7_blocked(rec, cards):
                 continue
             if need.get("with") and not any(slug_of(g) in need["with"] and not is_piece_of_part(g, cards) for g in top_parts(rec)):

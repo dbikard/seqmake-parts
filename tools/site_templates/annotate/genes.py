@@ -286,7 +286,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             # a stretch of residues that no frame has: they are gone, not shifted
             here = sorted(union)
             lost = max(((q - p - 1, p + 1, q - 1) for p, q in zip(here, here[1:])), default=(0, 0, 0))
-            if lost[0] >= 10:
+            if lost[0] >= 6:
                 left = max(3 * j + i for i, m in reads_of.items() for r, j in m.items() if r == lost[1] - 1) + 3
                 right = min(3 * j + i for i, m in reads_of.items() for r, j in m.items() if r == lost[2] + 1)
                 stuff = str(window[left - 6:right + 6]).upper()
@@ -303,7 +303,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             out.append({**row, "kind": "broken", "tone": "found" if known else "check", "minor": bool(known), "score": 96,
                         "title": f"The reading frame of {name} is interrupted",
                         **({"source": known["source"], "url": known["url"]} if known else {}),
-                        "text": "All of the gene is here, but bases added or lost inside it split it over more than one reading frame. "
+                        "text": "Bases added or lost inside the gene split it over more than one reading frame. "
                                 + (known["text"] if known else "Worth checking.")})
         f.qualifiers["label"] = [label]
         for g in rec.features:

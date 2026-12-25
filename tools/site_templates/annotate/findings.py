@@ -114,10 +114,10 @@ def _open_between(rec, f, a: int, b: int, rest) -> bool:
 def _dark(f, a: int, part, rec) -> str:
     """The three residues of the chromophore, when residue 66 or 67 of GFP is one that makes none."""
     q = (part or ("", ""))[1] or ""
-    at = q.find("VTTL") + 4
-    i = at - (a - 1) // 3
-    here = _translate(rec, str(f.extract(rec.seq))[-(a - 1) % 3:])[i:i + 3] if at > 3 and (a - 1) % 3 == 0 and i >= 0 else ""
-    return here if len(here) == 3 and q[at + 2] == "G" and (here[1] not in "YWHF" or here[2] != "G") else ""
+    m = re.search(r"(?:VTT[LF]|LS[PH].F).[YWHF]G", q)
+    i = m.end() - 3 - (a - 1) // 3 if m else -1
+    here = _translate(rec, str(f.extract(rec.seq))[-(a - 1) % 3:])[i:i + 3] if i >= 0 and (a - 1) % 3 == 0 else ""
+    return here if len(here) == 3 and (here[1] not in "YWHF" or here[2] != "G") else ""
 
 
 def _begins(f, rec) -> bool:
@@ -540,8 +540,8 @@ def unread_markers(rec, cards: dict) -> list[dict]:
         if not c.get("marker") or not c.get("coding") or is_piece_of_part(f, cards) or s > e or "[" in str(f.qualifiers["label"][0]) or D._is_read(f, rec):
             continue
         name, st = _names(c, slug_of(f)), f.location.strand
-        # what stands right before it by design: a recombination site, a splice acceptor, a 2A peptide behind one
-        door = next((g for g in parts if re.search(r"^FRT|^(?:TATA)?lox|att[BP]|splice_acceptor|^[PTEF]2A", slug_of(g))
+        # what stands right before it by design: a recombination site, a splice acceptor
+        door = next((g for g in parts if re.search(r"^FRT|^(?:TATA)?lox|att[BP]|splice_acceptor", slug_of(g))
                      and ((s - bounds(g, n)[1] if st == 1 else bounds(g, n)[0] - e) - 1) % n <= 60), None)
         frt = door is not None
         if intron and not (frt and re.match("FRT|(TATA)?lox|att", slug_of(door))):
@@ -1052,6 +1052,10 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 else f"Your copy differs from the catalog's {name} at {k} places.")
         if short:
             text += f" It also lacks {_ends_text(short)}."
+        elif c.get("coding") and (span := piece_range(raw)):
+            for side, lost in (("first", (span[0] - 1) // 3), ("last", (int(c.get("bp") or 0) - span[1]) // 3)):
+                if lost >= 5:
+                    text += f" The {side} {lost} residues of {name} are not here."
         elif count and not residues and not beside and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
                                         else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")

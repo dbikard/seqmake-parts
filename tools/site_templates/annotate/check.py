@@ -183,57 +183,28 @@ def drop_other_forms(rec, cards: dict) -> None:
             rec.features = [x for x in rec.features if x is not f and raw not in map(str, x.qualifiers.get("parent", []))]
 
 
-def chance_histidines(rec, own: list, cards: dict) -> None:
-    """Six histidines outside every gene: a tag has a start codon shortly before it or a stop codon
-    shortly behind, and does not lie in a promoter of the file or in a long run of ACC repeats."""
-    n = len(rec.seq)
+def chance_histidines(rec, cards: dict) -> None:
+    """Six histidines are a tag near an end of their reading frame or beside a known protein in the
+    same frame. Elsewhere they are a run inside a natural protein, or chance."""
+    n, near = len(rec.seq), 40
     ring = rec.seq + rec.seq + rec.seq
-    stops = ("TAA", "TAG", "TGA")
-    genes = [g for g in rec.features if g.location is not None and g.location.strand and g.type in ("CDS", "gene") and _size(g) >= 90]
     for f in top_parts(rec) if n >= 300 else ():
-        if slug_of(f) != "6xHis" or any(_overlap(f, g) == _size(f) and g.location.strand == f.location.strand for g in genes):
+        if not re.fullmatch(r"\d+xHis", slug_of(f)):
             continue
         s, e = bounds(f, n)
         e += n if e < s else 0
-        st = f.location.strand
-        far = 3 * min(1200, (n - 100) // 3)
-        text = ring[n + s - 1 - far:n + e + 60] if st == 1 else ring[n + s - 1 - 60:n + e + far].reverse_complement()
-        text = str(text).upper()
-        size = _size(f)
-        before = [text[far - 3 * i:far + 3 - 3 * i] for i in range(1, far // 3)]
-        head = next((i for i, x in enumerate(before) if x in stops), len(before))
-        behind = [text[far + size + 3 * i:far + 3 + size + 3 * i] for i in range(20)]
-        starts = "ATG" in before[:head]
-        ends = any(x in stops for x in behind[:4])
-        # deep inside a short frame that holds nothing known, six histidines are a repeat of CAT, no tag
-        first = max((i for i, x in enumerate(before[:head]) if x == "ATG"), default=0)
-        rest = min(300, n - size)
-        rest = str(ring[n + e:n + e + rest] if st == 1 else ring[n + s - 1 - rest:n + s - 1].reverse_complement()).upper()
-        on = next((i for i in range(len(rest) // 3) if rest[3 * i:3 * i + 3] in stops), 400)
-        if starts and first + on < 90 and first > 10 and not any(
-                g is not f and cards.get(slug_of(g), {}).get("coding") and g.location.strand == st and (bounds(g, n)[0] - s) % 3 == 0
-                and abs(bounds(g, n)[0] - s) <= 3 * 90 for g in top_parts(rec)):
-            starts = False
-        in_file = any(g.location is not None and _overlap(f, g) == _size(f) and (
-            g.type in ("promoter", "regulatory", "intron", "terminator", "polyA_signal", "rep_origin") or re.search(r"promoter|intron|terminator", own_label(g), re.I)) for g in own)
-        x, y = far, far + size          # the whole run of histidines is the tag
-        while text[x - 3:x] in ("CAT", "CAC"):
-            x -= 3
-        while text[y:y + 3] in ("CAT", "CAC"):
-            y += 3
-        behind = [text[y + 3 * i:y + 3 + 3 * i] for i in range(20)]
-        ends = any(z in stops for z in behind[:4])
-        around = text[x - 6:x] + text[y:y + 6]
-        repeat = sum(around[i:i + 3] in ("CAC", "ACC", "CCA", "CAT", "ATC", "TCA") for i in range(0, 12, 3)) >= 2
-        named = any(re.search(r"his", own_label(g), re.I) and _overlap(f, g) >= 0.5 * _size(f) for g in own if g.location is not None)
-        # inside a gene of the file, in another frame or on the other strand: LacA is not His-tagged
-        inside = [g for g in own if g.type == "CDS" and g.location is not None and len(g.location.parts) == 1 and _size(g) >= 150 and _overlap(f, g) == _size(f)]
-        if not named and any(g.location.strand != st or ((bounds(g, n)[0] - s) if st == 1 else (bounds(g, n)[1] - bounds(f, n)[1])) % 3 for g in inside if bounds(g, n)[0] <= bounds(g, n)[1]):
+        st, reach = f.location.strand, 3 * near
+        ahead, behind = ring[n + s - 1 - reach:n + s - 1], ring[n + e:n + e + reach]
+        if st == -1:
+            ahead, behind = behind.reverse_complement(), ahead.reverse_complement()
+        ahead, behind = str(ahead.translate()), str(behind.translate())
+        ahead = ahead.rpartition("*")[2]
+        opens = "M" in ahead[-12:] or "M" in ahead and "*" not in behind[:30] or "*" in behind.lstrip("H")[:4]
+        beside = any(g is not f and cards.get(slug_of(g), {}).get("coding") and g.location.strand == st and _size(g) >= 24
+                     and ((bounds(g, n)[0] - s) if st == 1 else (bounds(g, n)[1] - e)) % 3 == 0
+                     and min((s - bounds(g, n)[1]) % n, (bounds(g, n)[0] - e) % n) <= reach for g in top_parts(rec))
+        if not opens and not beside:
             rec.features.remove(f)
-            continue
-        if named or not in_file and (starts or ends) and (not repeat or "ATG" in before[:min(head, 12)]):
-            continue
-        rec.features.remove(f)
 
 
 def before_naming(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
@@ -243,4 +214,4 @@ def before_naming(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
 def after_naming(rec, own: list, cards: dict, seqs: dict) -> None:
     own_starts(rec, cards, seqs)
     drop_other_forms(rec, cards)
-    chance_histidines(rec, own, cards)
+    chance_histidines(rec, cards)
