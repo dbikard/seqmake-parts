@@ -9890,6 +9890,37 @@ part:MIR319a_precursor a sbol:Component ;
     cat:slug "MIR319a_precursor" ;
     cat:sourceAccession "GenBank:NR_142347" .
 
+part:MND_promoter a sbol:Component ;
+    rdfs:label "MND promoter" ;
+    dcterms:description "Strong promoter made from the LTR of a mouse retrovirus. Lentiviral vectors use it to express genes in blood cells, for example the receptor of CAR-T cells. Blood cancers arose in some patients whose blood stem cells were treated with such a vector, and were linked to this promoter." ;
+    dcterms:references pubmed:12915559,
+        pubmed:23786330,
+        pubmed:33869653,
+        pubmed:40887817,
+        pubmed:42759984,
+        pubmed:7815539 ;
+    dcterms:title "MND promoter" ;
+    sbol:displayId "MND_promoter" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:MND_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/HW639927.1> ;
+    skos:altLabel "MND",
+        "MND U3 promoter",
+        "MNDU3",
+        "MNDU3 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:MND_promoter_claim_blood_lineages,
+        part:MND_promoter_claim_car_t_function,
+        part:MND_promoter_claim_car_transduction,
+        part:MND_promoter_claim_insertion_risk ;
+    cat:host "mammalian" ;
+    cat:partType "promoter" ;
+    cat:slug "MND_promoter" ;
+    cat:sourceAccession "GenBank:HW639927.1" .
+
 part:MS2_coat_protein a sbol:Component ;
     rdfs:label "MS2 coat protein" ;
     dcterms:description "Phage protein that grips a short RNA hairpin, the MS2 stem loop. Fuse it to a fluorescent protein, an effector or an activator to bring that protein to any RNA carrying the hairpin, for RNA imaging or guide-RNA-based gene activation." ;
@@ -16849,6 +16880,30 @@ part:VP16_AD a sbol:Component ;
     cat:partType "regulator" ;
     cat:slug "VP16_AD" ;
     cat:sourceAccession "UniProt:P06492" .
+
+part:VP48 a sbol:Component ;
+    rdfs:label "VP48" ;
+    dcterms:description "Transcription activator made of three copies of a short activating piece of the herpes simplex virus protein VP16; VP64 has four. The Tet activators tTA-Advanced and rtTA-Advanced carry it at their end. Fused to dCas9 it switched on reporter genes but not the human gene IL1RN, which a fusion with ten copies did." ;
+    dcterms:references pubmed:23979020,
+        pubmed:9207017 ;
+    dcterms:title "VP48" ;
+    sbol:displayId "VP48" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:VP48_sequence ;
+    sbol:role so:0000417 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/ABC65842.1> ;
+    skos:altLabel "3xVP16 minimal activation domain",
+        "VP16 trimer",
+        "trimeric VP16 minimal activation domain" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:VP48_claim_dcas9_reporter,
+        part:VP48_claim_il1rn_not_activated ;
+    cat:host "mammalian" ;
+    cat:partType "regulator" ;
+    cat:slug "VP48" ;
+    cat:sourceAccession "NCBI:ABC65842.1" .
 
 part:VP64 a sbol:Component ;
     rdfs:label "VP64" ;
@@ -54554,6 +54609,96 @@ part:MIR319a_precursor_feature_0_range a sbol:Range ;
     sbol:sequence part:MIR319a_precursor_sequence ;
     sbol:start 154 .
 
+part:MND_promoter_claim_blood_lineages a cat:FunctionalClaim ;
+    rdfs:label "In a lentiviral vector in transplanted mice, it gave much higher expression than the EF1a and WAS promoters in all blood lineages examined." ;
+    dcterms:references pubmed:23786330 ;
+    prov:wasDerivedFrom pubmed:23786330 ;
+    prov:wasGeneratedBy part:MND_promoter_claim_blood_lineages_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"compared_with\": [\"EF1a promoter\", \"WAS promoter\"], \"system\": \"mouse transplant recipients, GFP reporter\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Compared with the EF1α and the WASp promoters, expression from the MND promoter in mouse transplant recipients was much higher in all lineages examined." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how it compares with common alternatives" .
+
+part:MND_promoter_claim_blood_lineages_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:MND_promoter_claim_car_t_function a cat:FunctionalClaim ;
+    rdfs:label "BCMA CAR-T cells made with this promoter and no WPRE controlled tumors less well in mice than those made with the EF1a promoter and WPRE." ;
+    dcterms:references pubmed:42759984 ;
+    prov:wasDerivedFrom pubmed:42759984 ;
+    prov:wasGeneratedBy part:MND_promoter_claim_car_t_function_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"compared_with\": \"EF1a promoter with WPRE\", \"model\": \"MM.1S myeloma in NSG mice\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "In vivo, independently of the BCMA binder moiety, EF1α+WPRE-driven CAR-T cells demonstrated superior cytokine secretion and tumor control" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "choice of promoter for a CAR" .
+
+part:MND_promoter_claim_car_t_function_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:MND_promoter_claim_car_transduction a cat:FunctionalClaim ;
+    rdfs:label "In making CAR-T cells, a lentiviral vector with this promoter transduced more of the cells than one with the EF1a promoter." ;
+    dcterms:references pubmed:33869653 ;
+    prov:wasDerivedFrom pubmed:33869653 ;
+    prov:wasGeneratedBy part:MND_promoter_claim_car_transduction_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"cells\": \"CAR-T cells\", \"compared_with\": \"EF1a promoter\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "the use of the MND promoter increased the transduction rate" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "medium" ;
+    cat:usefulnessRationale "choice of promoter for a CAR" .
+
+part:MND_promoter_claim_car_transduction_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:MND_promoter_claim_insertion_risk a cat:FunctionalClaim ;
+    rdfs:label "Blood cancers after the gene therapy Skysona (blood stem cells, lentiviral vector) were linked to its strong MNDU3 promoter, probably combined with intensive conditioning and growth-factor support." ;
+    dcterms:references pubmed:40887817 ;
+    prov:wasDerivedFrom pubmed:40887817 ;
+    prov:wasGeneratedBy part:MND_promoter_claim_insertion_risk_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"context\": \"lentiviral gene therapy of blood stem cells\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "cancers associated with Skysona are mechanistically linked to the use of a potent viral MNDU3 promoter probably combined with intensive conditioning and growth-factor support" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "safety of a strong viral promoter in stem cells" .
+
+part:MND_promoter_claim_insertion_risk_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:MND_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "MND_promoter_sequence" ;
+    sbol:elements "TTTATTTAGTCTCCAGAAAAAGGGGGGAATGAAAGACCCCACCTGTAGGTTTGGCAAGCTAGGATCAAGGTTAGGAACAGAGAGACAGCAGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGTTGGAACAGCAGAATATGGGCCAAACAGGATATCTGTGGTAAGCAGTTCCTGCCCCGGCTCAGGGCCAAGAACAGATGGTCCCCAGATGCGGTCCCGCCCTCAGCAGTTTCTAGAGAACCATCAGATGTTTCCAGGGTGCCCCAAGGACCTGAAATGACCCTGTGCCTTATTTGAACTAACCAATCAGTTCGCTTCTCGCTTCTGTTCGCGCGCTTCTGCTCCCCGAGCTCAATAAAAGAGCCCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:MS2_coat_protein_claim_rna_tethering a cat:FunctionalClaim ;
     rdfs:label "A GFP fusion to MS2 coat protein was used to follow a reporter mRNA carrying MS2-binding sites in living yeast cells." ;
     dcterms:references pubmed:9809065 ;
@@ -74411,6 +74556,54 @@ part:VP16_AD_claim_gal4_vp16_provenance a prov:Activity ;
 part:VP16_AD_sequence a sbol:Sequence ;
     sbol:displayId "VP16_AD_sequence" ;
     sbol:elements "APPTDVSLGDELHLDGEDVAMAHADALDDFDLDMLGDGDSPGPGFTPHDSAPYGALDMADFEFEQMFTDALGIDEYGG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:VP48_claim_dcas9_reporter a cat:FunctionalClaim ;
+    rdfs:label "Fused to dCas9 with a guide RNA against the tet operator, it activated a reporter in HeLa cells almost as efficiently as rtTA with doxycycline." ;
+    dcterms:references pubmed:23979020 ;
+    prov:wasDerivedFrom pubmed:23979020 ;
+    prov:wasGeneratedBy part:VP48_claim_dcas9_reporter_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"fusion\": \"dCas9-VP48\", \"host\": \"HeLa cells\", \"target\": \"TetO::tdTomato\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "activated the TetO::tdTomato reporter in the absence of doxycycline at almost the same efficiency as the positive control" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "what it can do on dCas9" .
+
+part:VP48_claim_dcas9_reporter_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:VP48_claim_il1rn_not_activated a cat:FunctionalClaim ;
+    rdfs:label "dCas9-VP48 with six guide RNAs did not switch on the human gene IL1RN; dCas9 with ten VP16 copies (VP160) did, with several guide RNAs." ;
+    dcterms:references pubmed:23979020 ;
+    prov:wasDerivedFrom pubmed:23979020 ;
+    prov:wasGeneratedBy part:VP48_claim_il1rn_not_activated_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"alternative\": \"VP160\", \"target\": \"IL1RN\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Initially, we transfected dCas9VP48 with all 6 sgRNAs, but failed to induce IL1RN gene expression" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "Results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "when to choose a stronger activator" .
+
+part:VP48_claim_il1rn_not_activated_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
+part:VP48_sequence a sbol:Sequence ;
+    sbol:displayId "VP48_sequence" ;
+    sbol:elements "DALDDFDLDMLPADALDDFDLDMLPADALDDFDLDML" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
