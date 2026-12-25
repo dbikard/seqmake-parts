@@ -149,7 +149,7 @@
     {
       "id": "inducer",
       "type": "inducer",
-      "label": "Doxycycline switches rtTA on: in HeLa cells with an integrated reporter it induced expression more than a thousandfold.",
+      "label": "Doxycycline switches rtTA on: in HeLa cells with an integrated reporter it induced expression more than a thousandfold. Anhydrotetracycline also works well; tetracycline itself is less effective.",
       "value": {
         "inducer": "doxycycline",
         "mode": "activates",
@@ -166,7 +166,7 @@
       },
       "provenance": {
         "method": "ai-extraction",
-        "from": "abstract",
+        "from": "primary",
         "agent": "add-part",
         "date": "2026-12-22"
       },
@@ -175,8 +175,8 @@
       "cross_checked": true,
       "supersedes": null,
       "usefulness": "high",
-      "last_checked": "2026-12-22",
-      "source_read": "abstract"
+      "last_checked": "2026-12-25",
+      "source_read": "full_text"
     },
     {
       "id": "background",
@@ -235,6 +235,101 @@
       "supersedes": null,
       "usefulness": "high",
       "last_checked": "2026-12-22",
+      "source_read": "full_text"
+    },
+    {
+      "id": "dose_response",
+      "type": "inducer",
+      "label": "In HeLa cells doxycycline did nothing below 10 ng/mL; above that expression rose steadily, up to a maximum at 1 µg/mL. Above 3 µg/mL doxycycline is slightly toxic to the cells.",
+      "value": {
+        "inducer": "doxycycline",
+        "threshold": "10 ng/mL",
+        "maximum": "1 µg/mL",
+        "toxic_above": "3 µg/mL",
+        "cells": "HeLa"
+      },
+      "source": {
+        "pmid": "7792603",
+        "doi": "10.1126/science.7792603",
+        "quote": "doxycycline was apparently ineffective at concentrations below 10 ng/ml",
+        "quote_source": "primary",
+        "section": "results, Fig. 4B"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "the concentrations to use",
+      "last_checked": "2026-12-25",
+      "source_read": "full_text"
+    },
+    {
+      "id": "induction_speed",
+      "type": "induction_kinetics",
+      "label": "After doxycycline is added, expression rises 100-fold in 5.5 hours and is complete in less than 24 hours (luciferase in HeLa cells).",
+      "value": {
+        "fold_at_5.5_h": 100,
+        "complete": "under 24 h",
+        "cells": "HeLa"
+      },
+      "source": {
+        "pmid": "7792603",
+        "doi": "10.1126/science.7792603",
+        "quote": "erase activity was induced 100-fold after 5.5 hours and reached fully induced levels in less than 24 hours",
+        "quote_source": "primary",
+        "section": "results, Fig. 4C"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "when to harvest",
+      "last_checked": "2026-12-25",
+      "source_read": "full_text"
+    },
+    {
+      "id": "four_changes",
+      "type": "origin",
+      "label": "rtTA comes from a random mutant of the Tet repressor with four changed amino acids, E71K, D95N, L101S and G102D, which make it bind DNA with doxycycline instead of without.",
+      "value": {
+        "changes": [
+          "E71K",
+          "D95N",
+          "L101S",
+          "G102D"
+        ]
+      },
+      "source": {
+        "pmid": "7792603",
+        "doi": "10.1126/science.7792603",
+        "quote": "One mutant that exhibits a dependence on Tc for repression has four amino acid exchanges in TetR",
+        "quote_source": "primary",
+        "section": "text and Fig. 2"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "primary",
+        "agent": "annotate-part-engine"
+      },
+      "confidence": "high",
+      "analysis_status": "verified",
+      "cross_checked": true,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "says what separates rtTA from tTA",
+      "last_checked": "2026-12-25",
       "source_read": "full_text"
     }
   ],

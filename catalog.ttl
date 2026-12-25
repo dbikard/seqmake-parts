@@ -2484,6 +2484,8 @@ part:CAG_promoter a sbol:Component ;
     cat:curationStatus "validated" ;
     cat:documented true ;
     cat:hasFunctionalClaim part:CAG_promoter_claim_ag_promoter_globin_acceptor,
+        part:CAG_promoter_claim_composition,
+        part:CAG_promoter_claim_strength_four_lines,
         part:CAG_promoter_claim_strength_ubiquitous__v2,
         part:CAG_promoter_claim_ubiquitous_transgenic ;
     cat:host "mammalian" ;
@@ -26605,7 +26607,10 @@ part:rtTA a sbol:Component ;
     cat:documented false ;
     cat:hasFunctionalClaim part:rtTA_claim_background,
         part:rtTA_claim_dose,
-        part:rtTA_claim_inducer ;
+        part:rtTA_claim_dose_response,
+        part:rtTA_claim_four_changes,
+        part:rtTA_claim_inducer,
+        part:rtTA_claim_induction_speed ;
     cat:host "mammalian" ;
     cat:partType "regulator" ;
     cat:slug "rtTA" ;
@@ -33765,6 +33770,50 @@ part:CAG_promoter_claim_ag_promoter_globin_acceptor_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
+part:CAG_promoter_claim_composition a cat:FunctionalClaim ;
+    rdfs:label "The CAG promoter was made by joining the enhancer of human cytomegalovirus to the AG promoter, which is the chicken beta-actin promoter with a splice acceptor from rabbit beta-globin." ;
+    dcterms:references pubmed:1660837 ;
+    prov:wasDerivedFrom pubmed:1660837 ;
+    prov:wasGeneratedBy part:CAG_promoter_claim_composition_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"pieces\": [\"CMV enhancer\", \"chicken beta-actin promoter\", \"rabbit beta-globin splice acceptor\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "we have engineered another promoter, designated the CAG promoter, by connecting the CMV-IE enhancer sequence to the AG promoter" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results, section a" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what the promoter is made of" .
+
+part:CAG_promoter_claim_composition_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:CAG_promoter_claim_strength_four_lines a cat:FunctionalClaim ;
+    rdfs:label "In transient transfection the CAG promoter was strong in all four cell lines tested (L, F9, CHO and HepG2). The CMV promoter was about as strong in L and CHO cells, but almost silent in F9 embryonal carcinoma cells." ;
+    dcterms:references pubmed:1660837 ;
+    prov:wasDerivedFrom pubmed:1660837 ;
+    prov:wasGeneratedBy part:CAG_promoter_claim_strength_four_lines_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "strength" ;
+    cat:claimValue "{\"relative_activity\": {\"CHO\": {\"CAG\": 5.4, \"CMV\": 4.7}, \"F9\": {\"CAG\": 1.7, \"CMV\": 0.1}, \"HepG2\": {\"CAG\": 2.5, \"CMV\": 0.9}, \"L\": {\"CAG\": 11.0, \"CMV\": 11.4}}, \"unit\": \"relative to the chicken beta-actin promoter in the same cells\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "it showed only weak activity in F9 cells, an undifferentiated embryonal carcinoma cell line" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results, Table I" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "helps to choose between CAG and CMV" .
+
+part:CAG_promoter_claim_strength_four_lines_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:CAG_promoter_claim_strength_ubiquitous__v2 a cat:FunctionalClaim ;
     rdfs:label "In lentiviral vectors tested in eight mammalian cell types, the CAG promoter was consistently strong, like EF1A; the CMV promoter varied most between cell types." ;
     dcterms:references pubmed:20485554 ;
@@ -34330,7 +34379,7 @@ part:CBh_hybrid_intron_sequence a sbol:Sequence ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:CBh_promoter_claim_cns a cat:FunctionalClaim ;
-    rdfs:label "Delivered by AAV vectors, the CBh promoter gives strong, long-term expression throughout the central nervous system." ;
+    rdfs:label "Delivered by AAV9 to mice, the CBh promoter gives strong expression in neurons, motor neurons included, and in astrocytes. In spinal cord and dorsal root ganglia it was unchanged from 3 to 10 weeks, while the CMV promoter lost much of its expression." ;
     dcterms:references pubmed:21476867 ;
     prov:wasDerivedFrom pubmed:21476867 ;
     prov:wasGeneratedBy part:CBh_promoter_claim_cns_provenance ;
@@ -34339,10 +34388,10 @@ part:CBh_promoter_claim_cns a cat:FunctionalClaim ;
     cat:claimValue "{\"expression\": \"strong, long-term, ubiquitous\", \"tissue\": \"central nervous system\"}" ;
     cat:confidence "high" ;
     cat:crossChecked true ;
-    cat:lastChecked "2026-12-22"^^xsd:date ;
-    cat:sourceQuote "Thus the 800-bp CBh promoter provides strong, long-term, and ubiquitous CNS expression" ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "expression of GFP with the scAAV9/CMV vectors was significantly reduced, but the scAAV9/CBh vectors showed unchanged levels of expression" ;
     cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" ;
+    cat:sourceSection "results, Fig. 4" ;
     cat:usefulness "high" .
 
 part:CBh_promoter_claim_cns_provenance a prov:Activity ;
@@ -95842,8 +95891,53 @@ part:rtTA_claim_dose_provenance a prov:Activity ;
     cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
+part:rtTA_claim_dose_response a cat:FunctionalClaim ;
+    rdfs:label "In HeLa cells doxycycline did nothing below 10 ng/mL; above that expression rose steadily, up to a maximum at 1 µg/mL. Above 3 µg/mL doxycycline is slightly toxic to the cells." ;
+    dcterms:references pubmed:7792603 ;
+    prov:wasDerivedFrom pubmed:7792603 ;
+    prov:wasGeneratedBy part:rtTA_claim_dose_response_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "inducer" ;
+    cat:claimValue "{\"cells\": \"HeLa\", \"inducer\": \"doxycycline\", \"maximum\": \"1 \\u00b5g/mL\", \"threshold\": \"10 ng/mL\", \"toxic_above\": \"3 \\u00b5g/mL\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:inducer "doxycycline" ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "doxycycline was apparently ineffective at concentrations below 10 ng/ml" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results, Fig. 4B" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the concentrations to use" .
+
+part:rtTA_claim_dose_response_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:rtTA_claim_four_changes a cat:FunctionalClaim ;
+    rdfs:label "rtTA comes from a random mutant of the Tet repressor with four changed amino acids, E71K, D95N, L101S and G102D, which make it bind DNA with doxycycline instead of without." ;
+    dcterms:references pubmed:7792603 ;
+    prov:wasDerivedFrom pubmed:7792603 ;
+    prov:wasGeneratedBy part:rtTA_claim_four_changes_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "origin" ;
+    cat:claimValue "{\"changes\": [\"E71K\", \"D95N\", \"L101S\", \"G102D\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "One mutant that exhibits a dependence on Tc for repression has four amino acid exchanges in TetR" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "text and Fig. 2" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "says what separates rtTA from tTA" .
+
+part:rtTA_claim_four_changes_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
 part:rtTA_claim_inducer a cat:FunctionalClaim ;
-    rdfs:label "Doxycycline switches rtTA on: in HeLa cells with an integrated reporter it induced expression more than a thousandfold." ;
+    rdfs:label "Doxycycline switches rtTA on: in HeLa cells with an integrated reporter it induced expression more than a thousandfold. Anhydrotetracycline also works well; tetracycline itself is less effective." ;
     dcterms:references pubmed:7792603 ;
     prov:wasDerivedFrom pubmed:7792603 ;
     prov:wasGeneratedBy part:rtTA_claim_inducer_provenance ;
@@ -95853,7 +95947,7 @@ part:rtTA_claim_inducer a cat:FunctionalClaim ;
     cat:confidence "high" ;
     cat:crossChecked true ;
     cat:inducer "doxycycline" ;
-    cat:lastChecked "2026-12-22"^^xsd:date ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
     cat:sourceQuote "addition of doxycycline to HeLa cells that constitutively synthesized the transactivator and that contained an appropriate, stably integrated reporter unit rapidly induced gene expression more than a thousandfold." ;
     cat:sourceQuoteFrom "primary" ;
     cat:sourceSection "abstract" ;
@@ -95861,7 +95955,29 @@ part:rtTA_claim_inducer a cat:FunctionalClaim ;
 
 part:rtTA_claim_inducer_provenance a prov:Activity ;
     cat:agent "add-part" ;
-    cat:fromDoc "abstract" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:rtTA_claim_induction_speed a cat:FunctionalClaim ;
+    rdfs:label "After doxycycline is added, expression rises 100-fold in 5.5 hours and is complete in less than 24 hours (luciferase in HeLa cells)." ;
+    dcterms:references pubmed:7792603 ;
+    prov:wasDerivedFrom pubmed:7792603 ;
+    prov:wasGeneratedBy part:rtTA_claim_induction_speed_provenance ;
+    cat:analysisStatus "verified" ;
+    cat:claimType "induction_kinetics" ;
+    cat:claimValue "{\"cells\": \"HeLa\", \"complete\": \"under 24 h\", \"fold_at_5.5_h\": 100}" ;
+    cat:confidence "high" ;
+    cat:crossChecked true ;
+    cat:lastChecked "2026-12-25"^^xsd:date ;
+    cat:sourceQuote "erase activity was induced 100-fold after 5.5 hours and reached fully induced levels in less than 24 hours" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results, Fig. 4C" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "when to harvest" .
+
+part:rtTA_claim_induction_speed_provenance a prov:Activity ;
+    cat:agent "annotate-part-engine" ;
+    cat:fromDoc "primary" ;
     cat:method "ai-extraction" .
 
 part:rtTA_feature_0 a sbol:SequenceFeature ;

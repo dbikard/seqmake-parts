@@ -329,7 +329,7 @@ def build_agent_index(manifest: dict) -> dict:
     return {
         "schema_version": manifest["schema_version"],
         "release": manifest.get("release"),
-        "title": "SeqMake Parts -- agent discovery index",
+        "title": "Plasmidpedia -- agent discovery index",
         "description": (
             "One compact line per part: enough to find and filter. Fetch full "
             "detail from each part's `record` URL (canonical JSON: sequence, "
@@ -375,7 +375,7 @@ def render_llms_txt(manifest: dict) -> str:
     URLs to start from. Generated, so the counts stay honest."""
     n = manifest
     return f"""\
-# SeqMake Parts
+# Plasmidpedia
 
 > A machine-readable, provenance-tracked knowledge base of standard biological
 > parts -- promoters, CDSs, terminators, RBSs, operators, origins, selection
