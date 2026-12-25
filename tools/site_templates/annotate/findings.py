@@ -222,6 +222,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
                             "score": 66, "title": f"Matches {name}, except for its {_join(lost)} bases",
                             "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
+                if moved := _moved_end(rec, f, a, b, c, seqs.get(slug)):
+                    out[-1] |= {"minor": False, "title": f"{name} with {moved[0]}", "text": moved[1]}
                 # a start codon stands right where the match begins: complete, from a later start
                 first = ring3[n + s - 4:n + s + 2] if f.location.strand != -1 else ring3[n + e - 3:n + e + 3][::-1].translate(str.maketrans("ACGT", "TGCA"))
                 if 30 > a - 1 - 30 and (a - 1) % 3 == 0 and c["bp"] - b < 3 and "ATG" in (first[:3], first[3:]):
@@ -604,7 +606,37 @@ def other_markers(rec, own: list, cards: dict, seqs: dict | None = None) -> list
     return out
 
 
-def broken_markers(rec, cards: dict, own=()) -> list[dict]:
+def _moved_end(rec, f, a: int, b: int, c: dict, held) -> tuple[str, str] | None:
+    """The end of a gene that a piece lacks stands right beside it, a few bases nearer or further than it should:
+    the gene is all there but for the bases lost or put in where the piece begins. (what to call it, what to say)"""
+    prot, n = ((held or ("", ""))[1] or "").rstrip("*"), len(rec.seq)
+    if not c.get("coding") or len(prot) < 30 or f.location.strand not in (1, -1) or a == 1 and c["bp"] - b < 24:
+        return None
+    s, e = bounds(f, n)
+    ring = rec.seq + rec.seq + rec.seq
+    g0, g1 = (n + s - 1, n + e + (n if e < s else 0))
+    if f.location.strand == -1:
+        ring, g0, g1 = ring.reverse_complement(), 3 * n - g1, 3 * n - g0
+    for at, lo, look, off in ((a, g0 - a - 11, prot[1:(a - 1) // 3 - 1], 3), (b, g1 - 12, prot[b // 3 + 2:], 3 * (b // 3 + 2) - b)):
+        if len(look) < 8 or lo < 0:
+            continue
+        window = ring[lo:lo + (g0 - lo if at == a else 3 * len(look) + 40)]
+        for k in range(3):
+            i = str(window[k:len(window) - (len(window) - k) % 3].translate()).find(look)
+            if i < 0:
+                continue
+            start = lo + k + 3 * i
+            more = (g0 - start) - (a - 1 - off) if at == a else (start - g1) - off
+            if not more or abs(more) > 12:
+                continue
+            much = f"{abs(more)} {'base' if abs(more) == 1 else 'bases'}"
+            return (f"{much} {'too many' if more > 0 else 'missing'}",
+                    f"All of the gene is here, but {much} {'is' if abs(more) == 1 else 'are'} {'put in' if more > 0 else 'missing'} near position {at:,}"
+                    + (", which breaks its reading frame." if more % 3 else "."))
+    return None
+
+
+def broken_markers(rec, cards: dict, own=(), seqs: dict | None = None) -> list[dict]:
     """The only resistance gene in sight is incomplete. Published plasmids carry
     many cut-down markers next to a whole one (a site used for cloning, a
     knock-out cassette): those are pieces, not something to check."""
@@ -628,6 +660,8 @@ def broken_markers(rec, cards: dict, own=()) -> list[dict]:
                     "score": 95, "minor": False, "title": f"The only resistance gene found, {c['marker']}, is incomplete",
                     "text": f"Positions {a:,}–{b:,} of {c['bp']:,} were matched ({_pct(frac)}). "
                             "Worth checking if you select with it."})
+        if moved := _moved_end(rec, f, a, b, c, (seqs or {}).get(slug_of(f))):
+            out[-1] |= {"title": f"The only resistance gene found, {c['marker']}, has {moved[0]}", "text": moved[1] + " Worth checking if you select with it."}
     return out
 
 

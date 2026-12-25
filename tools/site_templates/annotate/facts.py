@@ -57,7 +57,8 @@ def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
         return []                       # vectors of fly cells use the same genes
     if own == ["mammalian cells"] and not any("mammalian cells" in _cells(cards[slug_of(g)]) for g in promoters):
         return []                       # trypanosomes, algae and others are selected with the same genes
-    here = {x for g in promoters if _leads_to(g, f, n) for x in _cells(cards[slug_of(g)])}
+    # (no intron parts a gene of bacteria from its promoter; the SV40 promoter may stand between them)
+    here = {x for g in promoters if _leads_to(g, f, n) for x in _cells(cards[slug_of(g)]) if x != "bacteria" or _leads_to(g, f, n, 600)}
     if near and "plants" not in own and all(_cells(cards[slug_of(g)]) == ["plants"] for g in near):
         return ["plants"]
     told = [x for x in own if x in here]

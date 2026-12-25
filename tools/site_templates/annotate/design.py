@@ -360,7 +360,7 @@ def empty_sites(rec, found: list) -> list[dict]:
             for enzyme in m[2].split(" and "):
                 site = _TYPE_IIS.get(enzyme, "-")
                 away = [k.start() + 1 for x in (site, _rc(site)) if site != "-" for k in re.finditer(f"(?={x})", seq) if not any(
-                    bounds(g, len(rec.seq))[0] - 20 <= k.start() + 1 <= bounds(g, len(rec.seq))[1] + 20 for g in found if "cloning site" in str(g.qualifiers["label"][0]))]
+                    (k.start() + 21 - bounds(g, len(rec.seq))[0]) % len(rec.seq) <= (bounds(g, len(rec.seq))[1] - bounds(g, len(rec.seq))[0]) % len(rec.seq) + 40 for g in found if "cloning site" in str(g.qualifiers["label"][0]))]
                 if away:
                     more.append(f" {enzyme} also cuts elsewhere on this plasmid (its site is at {_join([f'{x:,}' for x in sorted(away)[:4]])}{' and other places' if len(away) > 4 else ''}).")
             twins = [bounds(g, len(rec.seq))[0] for g in found if g is not f and str(g.qualifiers["label"][0]) == str(f.qualifiers["label"][0])]
@@ -606,7 +606,7 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
                   and re.match(r"tetO[12]?(_\d+)?( |$)", str(f.qualifiers.get("label", [""])[0]))}.items())
     rows, row = [], []
     for at, f in ops:
-        if row and at - row[-1][0] > 60:
+        if row and at - row[-1][0] > 100:
             rows.append(row)
             row = []
         row.append((at, f))

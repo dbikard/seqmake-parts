@@ -426,11 +426,8 @@ def frame_text(g: dict) -> str:
         return ""
     two_a = re.search(r"\b[PTEF]2A\b", into or "")
     if g["runs_on"]:
-        room = g.get("length", 3 * n) // 3            # the frame may stop inside the stretch, or go on behind it into parts already told
-        inside = min(n, room)
         return (f"The reading frame goes on behind the {into}, for {n:,} codons. The 2A peptide separates what is read there from the protein before it." if two_a
-                else f"The reading frame of {into} goes on into this stretch, "
-                     + (f"to a stop codon after {n:,} codons." if n <= room + 20 else f"through all of its {inside:,} codons and on behind it, to a stop codon after {n:,} codons."))
+                else f"The reading frame of {into} goes on into this stretch.")       # not how far: an intron may end it earlier or later
     if into:
         if two_a:
             return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and the {into}, which separates the proteins on either side of it."

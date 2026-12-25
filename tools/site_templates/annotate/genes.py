@@ -542,6 +542,8 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
         if len(set(hits)) < 0.6 * len(rest) or hits[-1] - hits[0] > len(rest) + 25:
             continue
         gap = side[:hits[0]] if first else side[hits[-1] + 1:]
+        found = _covered_by(rest, side, 4)
+        away = len(rest) - 1 - max(found) if first else min(found)        # residues between the two parts that are nowhere
         if "*" in side[hits[0]:hits[-1] + 1] or "*" in gap or len(gap) > 40:
             continue
         x, y = (0, own + hits[-1] + 1) if first else (hits[0], len(read))
@@ -565,8 +567,9 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
         drawn = slug if any(slug_of(g) == slug and _overlap_span(g, a, b, n) for g in top_parts(rec)) else slug_of(f)     # a finding needs its part on the map
         out.append({"kind": "split", "tone": "found", "minor": False, "slug": drawn, "start": a, "end": b, "score": 72,
                     "title": f"A circularly permuted {_names(cards[slug], slug) if true else 'GFP' if colour(whole) else 'relative of ' + _names(cards[slug], slug)}",
-                    "text": "The second part of the protein comes before the first, joined by a short linker. A fluorescent protein rebuilt this way can "
-                            "still become fluorescent, and many sensors are made with one.",
+                    "text": "The second part of the protein comes before the first, joined by a short linker. " + (
+                        f"About {away} residues of the protein are not in it, so it is only a part of one." if away >= 10 else
+                        "A fluorescent protein rebuilt this way can still become fluorescent, and many sensors are made with one."),
                     "source": "PMID 10500161", "url": "https://pubmed.ncbi.nlm.nih.gov/10500161/"})
     return out
 

@@ -675,6 +675,32 @@ def exact_parent(rec, cards: dict, seqs: dict) -> None:
         rename(rec, f, f"{cards[new].get('name', new)} ({a}-{a + _size(f) - 1})")
 
 
+def same_ten_box(rec, cards: dict, seqs: dict) -> None:
+    """The Anderson promoters differ in a few bases: a changed copy is the one whose end, with the -10 box, it has."""
+    kin = {o: v[0].partition("|")[0].upper() for o, v in (seqs or {}).items() if re.fullmatch(r"J23\d{3}", o) and o in cards}
+    for f in top_parts(rec):
+        slug, raw = slug_of(f), str(f.qualifiers["label"][0])
+        dna = str(f.extract(rec.seq)).upper()
+        if slug not in kin or dna[-20:] == kin[slug][-20:]:
+            continue
+        new = sorted(o for o, q in kin.items() if q[-20:] == dna[-20:])
+        if not new:
+            continue
+        new = min(new, key=lambda o: (sum(x != y for x, y in zip(kin[o][::-1], dna[::-1])), o != "J23119", o))
+        _drop_changes(rec, raw)
+        _free_children(rec, raw)
+        f.qualifiers["db_xref"] = [PART_IRI + new]
+        for k in ("note", "synonym", "citation"):
+            f.qualifiers.pop(k, None)
+        q, row = kin[new], list(range(len(dna) + 1))            # how many bases differ, lost or put in ones too
+        for i, x in enumerate(q, 1):
+            row, last = [i], row
+            for j, y in enumerate(dna, 1):
+                row.append(min(row[-1] + 1, last[j] + 1, last[j - 1] + (x != y)))
+        same = len(q) == len(dna) and row[-1] == sum(x != y for x, y in zip(q, dna))
+        rename(rec, f, cards[new].get("name", new) + ("" if not row[-1] else "".join(f" ({x.lower()}{i}{y.lower()})" for i, (x, y) in enumerate(zip(q, dna), 1) if x != y) if same and row[-1] < 4 else f" ({row[-1]} changes)"))
+
+
 def right_gateway_sites(rec, cards: dict, seqs: dict | None = None) -> None:
     """attL1 and attL2 share most of their length: the bases of the core say which one it is."""
     _other_core(rec, cards, seqs or {})

@@ -2433,7 +2433,7 @@ def test_a_row_of_short_sites_is_told(page):
 def test_a_frame_that_stops_near_the_end_of_the_stretch_is_not_called_open(page):
     s = _part("pUC_ori") + _filler(400, 3021) + _coded(_part("mTurquoise2") + _protein(180, 3022)) + "TAA" + _part("T7_terminator") + _filler(300, 3023)
     told = " ".join(g["frame"] for g in _annotate(page, s)["insights"]["unexplained"])
-    assert "to a stop codon after 180 codons" in told and "through all" not in told, told
+    assert "goes on into this stretch" in told and "stop codon after" not in told, told
 
 
 @engine
@@ -3549,7 +3549,7 @@ def test_the_first_exon_of_tat_beside_rev_is_not_a_shortened_gene(page):
 @engine
 def test_a_cmv_without_its_tata_box_does_not_tell_of_mammalian_cells(page):
     cmv = _part("CMV")
-    told = lambda p: _annotate(page, _part("p15A") + _filler(300, 6461) + p + _filler(20, 6462) + _part("PEM7") + "ACC" + _coded(_part("kanR_Tn5")) + "TAA" + _filler(300, 6463))["insights"]["profile"]["selects"]["NeoR/KanR"]
+    told = lambda p: _annotate(page, _part("p15A") + _filler(300, 6461) + p + _filler(20, 6462) + _part("PEM7") + "ACC" + _coded(_part("kanR_Tn5")) + _filler(300, 6463))["insights"]["profile"]["selects"]["NeoR/KanR"]
     assert told(cmv) == ["bacteria", "mammalian cells"] and told(cmv[:-15]) == ["bacteria"]
 
 
@@ -3561,7 +3561,7 @@ def test_a_marker_behind_a_fly_promoter_selects_fly_cells(page):
 
 @engine
 def test_the_core_of_em7_drives_a_marker_in_bacteria(page):
-    told = _annotate(page, _filler(300, 6481) + _part("mPGK_promoter") + _filler(20, 6482) + _part("PEM7")[:49] + "ACC" + _coded(_part("kanR_Tn5")) + "TAA" + _filler(300, 6483))["insights"]["profile"]["selects"]
+    told = _annotate(page, _filler(300, 6481) + _part("mPGK_promoter") + _filler(20, 6482) + _part("PEM7")[:49] + "ACC" + _coded(_part("kanR_Tn5")) + _filler(300, 6483))["insights"]["profile"]["selects"]
     assert told["NeoR/KanR"] == ["bacteria", "mammalian cells"], told
 
 
@@ -3615,3 +3615,62 @@ def test_the_start_of_a_shortened_mscv_ltr_is_no_mnd_promoter(page, flip):
     assert any("LTR" in x for x in labels) and not any("MND" in x for x in labels), labels
     _, labels = _say(page, _filler(500, 6551) + _part("MND_promoter") + _filler(500, 6552))
     assert "MND promoter" in labels, labels
+
+
+@engine
+def test_the_cloning_sites_of_the_filler_do_not_cut_elsewhere(page):
+    scaffold = _part("sgRNA_scaffold")
+    s = _part("hU6") + "CACCGGAGACG" + _filler(1200, 6601).replace("CGTCTC", "CGTATC").replace("GAGACG", "GATACG") + "CGTCTCTGTTT" + scaffold[4:] + _filler(900, 6603).replace("CGTCTC", "CGTATC").replace("GAGACG", "GATACG")
+    k = len(_part("hU6")) + 600                                 # the filler lies across the first base of the file
+    for seq in (s, s[k:] + s[:k]):
+        told = [f["text"] for f in _annotate(page, seq)["insights"]["findings"] if f["title"] == "No guide is cloned here yet"]
+        assert told and not any("elsewhere" in t for t in told), told
+
+
+@engine
+def test_tet_operators_a_little_apart_are_one_row(page):
+    op = _part("tetO2")
+    s = _filler(300, 6611) + (op + "A" * 3 + _filler(14, 6612)) * 2 + _filler(55, 6613) + (op + "C" + _filler(27, 6614)) * 4 + _filler(300, 6615)
+    told = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if "Tet operators" in f["title"]]
+    assert told and told[0].startswith("A row of 6 "), told
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_changed_anderson_promoter_has_the_name_of_its_ten_box(page, flip):
+    q = _part("J23119")
+    s = _filler(300, 6621) + q[:2] + "T" + q[3:4] + q[5:] + _filler(300, 6622)
+    told, labels = _say(page, _turned(s, flip))
+    assert any("J23119" in x for x in labels) and not any("J23101" in x for x in labels), labels
+    assert any("J23119" in t and "2 " in t for t in told), told
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_gene_that_lost_two_bases_near_its_start_is_all_there(page, flip):
+    q = _coded(_part("kanR_Tn5"))
+    s = _filler(300, 6631) + _part("Pkan") + q[:75] + q[77:] + _filler(300, 6632)
+    told, _ = _say(page, _turned(s, flip))
+    assert not any("except for" in t for t in told), told
+    assert any("2 bases missing" in t for t in told), told
+
+
+@engine
+def test_a_lac_promoter_far_from_the_gene_does_not_make_it_a_marker_of_bacteria(page):
+    q = _coded(_part("kanR_Tn5"))
+    far = lambda k: _annotate(page, _part("pUC_ori") + _coded(_part("blaTEM-116")) + _filler(200, 6640) + _part("Plac") + _filler(k, 6641) + q + _filler(300, 6642))["insights"]["profile"]["selects"]
+    assert "bacteria" not in far(740).get("NeoR/KanR", []) and "bacteria" in far(60).get("NeoR/KanR", [])
+
+
+@engine
+def test_a_part_of_a_turned_round_protein_is_not_said_to_shine(page):
+    q = _changed("mNeonGreen")
+    say = lambda tail: next((f["text"] for f in _annotate(page, _filler(300, 6651) + "ATG" + _coded(q[173:] + "GGSGGS" + q[1:tail]) + "TAA" + _filler(300, 6652))["insights"]["findings"] if "ircularly permuted" in f["title"]), "")
+    assert "only a part of one" in say(142) and "can still become" in say(172), (say(142), say(172))
+
+
+@engine
+def test_the_start_of_sffv_is_no_mnd_promoter(page):
+    m, v = _part("MND_promoter")[:62], _part("SFFV_promoter")
+    _, labels = _say(page, _filler(500, 6661) + m[:27] + v + _filler(500, 6662))
+    assert not any("MND" in x for x in labels), labels
