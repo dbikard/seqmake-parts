@@ -39,8 +39,6 @@ access barrier, and the **exact filename** to save it as in `sourcing/incoming/`
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3502707 --doi 10.1128/JVI.61.5.1639-1646.1987`
 - [ ] **PMID 3806670 / doi:10.1016/0022-2836(86)90257-3** — unblocks: 186_attP/host_integration_locus — barrier: abstract_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 3806670 --doi 10.1016/0022-2836(86)90257-3`
-- [ ] **PMID 12963335 / doi:10.1016/s1046-5928(03)00168-2** — unblocks: FactorXa_site/context_dependence — barrier: abstract_only
-      full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 12963335 --doi 10.1016/s1046-5928(03)00168-2`
 - [ ] **PMID 383387** — unblocks: P2/regulation — barrier: metadata_only
       full-text not machine-accessible; deposit it: `python tools/papers.py add <pdf> --pmid 383387`
 - [ ] **PMID 2549372** — unblocks: GmR/function — barrier: metadata_only

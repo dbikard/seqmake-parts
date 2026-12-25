@@ -3,7 +3,7 @@
 LVPRGS (Leu-Val-Pro-Arg-Gly-Ser) is a six-residue site cut by the protease thrombin after the arginine. It is used to separate a protein from its fusion tag.
 
 ## Origin
-LVPRGS is the thrombin site of the GST fusion vector pGEX-2T, where it is encoded by `CTGGTTCCGCGTGGATCC` (bases 918-935 of [U13850](https://www.ncbi.nlm.nih.gov/nuccore/U13850)). The codons for Gly-Ser hold the BamHI site (`GGATCC`) of the vector. Smith and Johnson described GST fusion vectors in 1988, with thrombin or factor Xa sites to remove the GST ([PMID 3047011](https://pubmed.ncbi.nlm.nih.gov/3047011/)).
+The sequence comes from bovine factor XIII, a clotting protein that thrombin cuts when it activates it ([PMID 12963335](https://pubmed.ncbi.nlm.nih.gov/12963335/)). LVPRGS is the thrombin site of the GST fusion vector pGEX-2T, where it is encoded by `CTGGTTCCGCGTGGATCC` (bases 918-935 of [U13850](https://www.ncbi.nlm.nih.gov/nuccore/U13850)). The codons for Gly-Ser hold the BamHI site (`GGATCC`) of the vector. Smith and Johnson described GST fusion vectors in 1988, with thrombin or factor Xa sites to remove the GST ([PMID 3047011](https://pubmed.ncbi.nlm.nih.gov/3047011/)).
 
 ## Properties
 - **What stays behind:** thrombin cuts between Arg and Gly, so Gly-Ser stays at the start of the released protein.
