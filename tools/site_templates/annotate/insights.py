@@ -268,10 +268,10 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         finds.append({"kind": "no_origin", "tone": "found", "minor": False, "slug": "", "start": 1, "end": len(rec.seq), "score": 41,
                       "title": "No origin of replication found",
                       "text": "None of the catalog's origins is in this sequence. The sequence may be incomplete, or its origin may be one the catalog does not have."})
-    if any(re.match(r"(?:Cre|Flp) switches .* on$", f["title"]) for f in finds):
+    if any(re.match(r"(?:Cre|Flp|Dre) (?:turns .* into the direction|removes a stop)", f["title"]) for f in finds):
         for f in finds:                 # the activator alone makes nothing of a gene that stands the wrong way round
-            if "Tet promoter" in f["title"]:
-                f["text"] += " A gene on this plasmid also has to be turned round by a recombinase first."
+            if "Tet operators" in f["title"]:
+                f["text"] += " A recombinase has to act on this plasmid first, too."
     facts = profile(rec, cards)
     # a copy number measured for an origin is not one for a copy of it that differs in ten places
     far = {_names(cards.get(f["slug"], {}), f["slug"]) for f in finds if f["kind"] == "difference" and (m := re.search(r"with (\d+) ", f["title"])) and int(m[1]) >= 10}

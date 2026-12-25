@@ -50,8 +50,7 @@ def waiting_tags(rec, cards: dict, seqs: dict) -> None:
                     label = f"{name}_{i}"
                 labels.add(label)
                 f.qualifiers = {"label": [label], "db_xref": [PART_IRI + slug],
-                                "note": ["Exact, outside any gene found here: a tag waiting for the gene it will be fused to, "
-                                         "or part of a gene that is not in the catalog.",
+                                "note": ["Exact, outside any gene found here: it ends up on a protein only where a reading frame runs into it.",
                                          *([f"original_label: {name}"] if label != name else [])]}
                 coding.append(f)
                 rec.features.append(f)

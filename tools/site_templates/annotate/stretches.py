@@ -48,8 +48,8 @@ def silencing_hairpin(rec) -> list[dict]:
             if pairs >= 17 and a < n:
                 found[(a if way == 1 else n - b) % n] = (m[1], (b - 1) % n + 1 if way == 1 else (n - a - 1) % n + 1)
     return [{"kind": "design", "tone": "found", "minor": False, "slug": "", "start": a + 1, "end": e, "score": 80,
-             "title": "A short hairpin that silences a gene is cloned here",
-             "text": f"It stands in the backbone of the microRNA miR-30a. The small RNA made from it pairs with {arm} in the target's messenger RNA."}
+             "title": "A short hairpin RNA is cloned here",
+             "text": f"It stands in the backbone of the microRNA miR-30a. The small RNA made from it matches messenger RNAs that contain {arm}. Search that sequence to see what it is aimed at: control hairpins look the same."}
             for a, (arm, e) in sorted(found.items())][:2]
 
 

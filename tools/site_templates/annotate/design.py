@@ -21,7 +21,8 @@ COMPUTED = "Read by this page from the parts on either side; not a catalog part.
 # Enzymes that cut beside their site, used to clone guides without a trace.
 _TYPE_IIS = {"BbsI": "GAAGAC", "BsaI": "GGTCTC", "BsmBI": "CGTCTC", "SapI": "GCTCTTC", "AarI": "CACCTGC", "BfuAI": "ACCTGC"}
 _ITR = re.compile(r"^AAV2_(vector_)?ITR")
-_LOX = re.compile(r"^((?:TATA)?lox|FRT)")
+_LOX = re.compile(r"^((?:TATA)?lox|FRT|rox)")
+_ENZYME = lambda slug: "Dre" if slug.startswith("rox") else "Cre" if "lox" in slug else "Flp"
 
 
 def _rc(s: str) -> str:
@@ -384,6 +385,9 @@ def _coding_names(feats, fr, lo, hi, cards) -> list:
     return out
 
 
+_INTO = "into the direction of its promoter"
+
+
 def switches(rec, cards: dict) -> list[dict]:
     """Two pairs of unlike lox sites, each pair head to head, around a coding sequence: Cre turns it round."""
     fr = Frame(rec)
@@ -431,13 +435,13 @@ def switches(rec, cards: dict) -> list[dict]:
             after = [f for f in parts if f.type == "promoter" and slug_of(f) and _size(f) > 60
                      and 0 <= fr.gap(ends[3][1], fr.ends(f)[0]) <= 1500 and f.location.strand == -1]
             drive = 1 if before and not after else -1 if after and not before else 0
-            enzyme = "Cre" if "lox" in order[0] else "Flp"
+            enzyme = _ENZYME(order[0])
             if not drive or not big.location.strand:
                 continue
             off = big.location.strand != drive
             out.append({"kind": "design", "tone": "found", "minor": False, "slug": slug_of(big), "score": 90,
                         "start": ends[0][0] + 1, "end": (ends[3][1] - 1) % fr.n + 1,
-                        "title": f"{enzyme} switches {name} {'on' if off else 'off'}",
+                        "title": f"{enzyme} turns {name} {_INTO if off else 'out of the direction of its promoter'}",
                         "text": f"{name[0].upper() + name[1:] if name.startswith('a relative') else name} lies {'against' if off else 'along'} the direction of its promoter, between two unlike pairs of "
                                 f"{'lox' if enzyme == 'Cre' else 'FRT'} sites that face each other. {enzyme} turns it round and locks it there "
                                 f"(a {'DIO, or FLEX, ' if enzyme == 'Cre' else ''}switch)."
@@ -449,9 +453,9 @@ def switches(rec, cards: dict) -> list[dict]:
                  "which recombinases the cell has."}]
     # a stop cassette of the other enzyme between the promoter and the switch: the gene needs both
     for v in sites.values() if out else ():
-        other = {"lox": "Cre", "FRT": "Flp"}.get(slug_of(v[0]).removeprefix("TATA")[:3])
-        mine = "Cre" if out[0]["title"].startswith("Cre") else "Flp"
-        if len(v) != 2 or v[0].location.strand != v[1].location.strand or other in (None, mine):
+        other = _ENZYME(slug_of(v[0]))
+        mine = out[0]["title"][:3]
+        if len(v) != 2 or v[0].location.strand != v[1].location.strand or other == mine:
             continue
         a, b = sorted((fr.ends(x) for x in v), key=lambda x: (x[0] - fr.ends(v[0])[0]) % fr.n)
         if (b[0] - a[1]) % fr.n > (a[0] - b[1]) % fr.n:
@@ -460,9 +464,9 @@ def switches(rec, cards: dict) -> list[dict]:
         way = 1 if 0 <= (front - b[1]) % fr.n <= 1500 else -1 if 0 <= (a[0] - back) % fr.n <= 1500 else 0
         stops = [f for f in parts if way and f.location.strand == way and re.search(r"polyA|^SV40_PA", slug_of(f))
                  and (fr.ends(f)[0] - a[1]) % fr.n + _size(f) <= (b[0] - a[1]) % fr.n]
-        if stops and " on" in out[0]["title"][-3:]:
-            gene = out[0]["title"].removeprefix(f"{mine} switches ").removesuffix(" on")
-            out[0] |= {"title": f"{gene[0].upper() + gene[1:] if gene.startswith('a relative') else gene} needs both Cre and Flp",
+        if stops and out[0]["title"].endswith(_INTO):
+            gene = out[0]["title"].removeprefix(f"{mine} turns ").removesuffix(f" {_INTO}")
+            out[0] |= {"title": f"{gene[0].upper() + gene[1:] if gene.startswith('a relative') else gene} needs both {mine} and {other}",
                        "text": out[0]["text"] + f" In front of it, two {slug_of(v[0])} sites in the same direction flank a stop made of poly(A) signals: {other} has to cut that out as well."}
     return out[:1]
 
@@ -491,7 +495,7 @@ def floxed(rec, cards: dict) -> list[dict]:
         lo, hi, start, end = free[0]
         within = lambda f: any(lo <= fr.ends(f)[0] + k and fr.ends(f)[0] + k + _size(f) <= hi for k in (0, fr.n))
         name = str(cards.get(slug, {}).get("name") or slug)
-        enzyme = "Cre" if "lox" in slug else "Flp"
+        enzyme = _ENZYME(slug)
         size = hi - lo
         inside = []
         for f in sorted(_coding_names(whole, fr, lo, hi, cards), key=lambda f: (fr.ends(f)[0] - lo) % fr.n):
@@ -514,11 +518,17 @@ def floxed(rec, cards: dict) -> list[dict]:
             driven = any(f.type == "promoter" and f.location.strand == way and _size(f) > 60 and 0 <= before(f) <= 1500 for f in drawn)
             if behind:
                 g = min(behind, key=lambda x: x[:2])[2]
+                # with a promoter of its own behind the sites the gene does not wait for the recombinase
+                if any(f.type == "promoter" and f.location.strand == way and _size(f) > 60 and 0 <= ahead(f) < ahead(g) for f in drawn):
+                    continue
+                more = any(re.search(r"polyA|^SV40_PA", slug_of(f)) and f.location.strand == way and 0 <= before(f) <= 1500
+                           and any(p.type == "promoter" and p.location.strand == way and before(f) < before(p) <= 4000 for p in drawn) for f in whole)
                 gene = _called(g, cards) if slug_of(g) else _label(g)
                 n = len(stops)
-                told = (f"{enzyme} switches {gene} on" if driven else f"A stop cassette in front of {gene}", slug_of(g),
+                told = (f"{enzyme} removes a stop in front of {gene}" if driven else f"A stop cassette in front of {gene}", slug_of(g),
                         f"{'A poly(A) signal stands' if n == 1 else f'{n} poly(A) signals stand'} between two {name} sites, in front of {gene}. "
-                        f"{enzyme} cuts out these {size:,} bp{f', with {_join(inside)}' if 0 < len(inside) <= 3 else ''}{f', and the promoter in front of them then reads on into {gene}' if driven else ''}.")
+                        f"{enzyme} cuts out these {size:,} bp{f', with {_join(inside)}' if 0 < len(inside) <= 3 else ''}."
+                        + (f" Another stop stands in front of them, so {enzyme} alone does not switch {gene} on." if more else ""))
         if not told:
             what = _join(inside[:3]) if 0 < len(inside) <= 3 else f"{size:,} bp"
             told = (f"{enzyme} removes {what}" if 0 < len(inside) <= 3 else f"{enzyme} removes the {size:,} bp between two {name} sites", "", f"Two {name} sites in the same direction stand on either side of {what if inside and len(inside) <= 3 else 'this stretch'}. "
@@ -527,12 +537,13 @@ def floxed(rec, cards: dict) -> list[dict]:
         out.append({"kind": "design", "tone": "found", "minor": False, "slug": told[1], "score": 85, "start": start + 1, "end": (end - 1) % fr.n + 1,
                     "title": told[0], "text": told[2], "arc": (lo, hi)})
     # a site of one pair inside the other pair: one recombination excludes the other
-    crossed = len(out) == 2 and any((out[1]["start"] - 1 + k > out[0]["arc"][0] and out[1]["start"] - 1 + k < out[0]["arc"][1])
-                                    != (out[1]["end"] + k > out[0]["arc"][0] and out[1]["end"] + k < out[0]["arc"][1]) for k in (0, fr.n))
-    for x in out:
+    over = lambda x, y: any((y["start"] - 1 + k > x["arc"][0] and y["start"] - 1 + k < x["arc"][1])
+                            != (y["end"] + k > x["arc"][0] and y["end"] + k < x["arc"][1]) for k in (0, fr.n))
+    crossed = [any(over(x, y) or over(y, x) for y in out if y is not x) for x in out]
+    for x, cut in zip(out, crossed):
         x.pop("arc")
-        if crossed:
-            x["text"] += " The two pairs of sites overlap, so recombination at one pair removes a site of the other."
+        if cut:
+            x["text"] += " This pair of sites overlaps another pair, and recombination at one removes a site of the other."
     return out
 
 
@@ -591,9 +602,9 @@ def tet_promoters(rec, cards: dict) -> list[dict]:
     if len(rows[0]) > 14:               # an array to mark a place on a chromosome: no promoter
         return []
     return [{"kind": "design", "tone": "found", "minor": False, "slug": "tetO2" if "tetO2" in cards else "", "score": 58, "start": s, "end": e,
-             "title": "A Tet promoter: " + (f"{makers[0]}, the activator it needs, is here too" if makers else "it needs an activator that is not on this plasmid"),
-             "text": f"{len(rows[0])} Tet operators stand in a row here. A gene read from them is made where the activator tTA or rtTA is present: tTA works without "
-                     "tetracycline or doxycycline, rtTA with it.",
+             "title": f"A row of {len(rows[0])} Tet operators" + (f": {makers[0]}, the activator that binds them, is here too" if makers else ""),
+             "text": "The activator tTA binds them without tetracycline or doxycycline, rtTA with it. In front of a minimal promoter, as in TRE vectors, a gene is made "
+                     "only where such an activator is present. In front of a complete promoter it is made without one.",
              "source": "PMID 1319065, PMID 7792603", "url": "https://pubmed.ncbi.nlm.nih.gov/7792603/"}]
 
 
@@ -630,7 +641,7 @@ def needs(rec, cards: dict) -> list[dict]:
     """What a replicon asks of the strain or the incubator, from the parts' sourced notes."""
     out, n = [], len(rec.seq)
     # an origin that keeps the plasmid in any E. coli strain
-    plain = any(re.match(r"pUC_ori|ColE1|p15A|pSC101|CloDF13|RSF_ori", slug_of(f)) for f in top_parts(rec)
+    plain = any(re.match(r"pUC_ori|ColE1|p15A|pSC101|CloDF13|RSF_ori|ColA_ori", slug_of(f)) for f in top_parts(rec)
                 if not is_piece_of_part(f, cards)) \
         or any(need <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
                for need in ({"pBBR1_oriV", "pBBR1_Rep"}, {"ori2", "repE"}, {"RK2_oriV", "trfA"})) \

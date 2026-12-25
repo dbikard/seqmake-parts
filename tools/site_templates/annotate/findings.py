@@ -442,7 +442,7 @@ def broken_promises(rec, own: list, cards: dict, seqs: dict) -> list[dict]:
                     continue
                 got = str(g.extract(rec.seq)[:_size(g) // 3 * 3].translate()).rstrip("*")
                 spots = (67,) if "A67T" in text else (10, 840)
-                if len(got) != len(q) or any(got[i - 1] != q[i - 1] for i in spots):
+                if len(got) != len(q) or any(got[i - 1] != q[i - 1] for i in spots) or "A67T" not in text and got[1:] != q[1:]:
                     continue
                 s, e = bounds(g, n)
                 if not any(x["slug"] == slug_of(g) for x in out):
