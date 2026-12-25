@@ -228,7 +228,6 @@ def _amp(page):
 def test_an_intact_plasmid_gets_no_warning(page):
     x = _annotate(page, PUC19)["insights"]
     assert x["profile"]["markers"] == ["AmpR"] and x["profile"]["replicates_in"] == ["E. coli"]
-    assert not x["profile"]["shuttle"]
     assert not [f for f in x["findings"] if f["tone"] == "check"]
 
 
@@ -455,12 +454,7 @@ def test_a_guide_or_its_empty_cloning_site_is_shown(page):
 
 
 @engine
-def test_the_map_says_what_the_vector_is_and_what_its_origin_needs(page):
-    from Bio.Seq import Seq
-    itr = _part("AAV2_vector_ITR")
-    insert = _filler(1500, 3)
-    r = _annotate(page, itr + insert + str(Seq(itr).reverse_complement()) + _filler(200, 4) + _part("pUC_ori"))
-    assert r["insights"]["profile"]["kind"] == [f"An AAV vector: {2 * len(itr) + 1500:,} bp from ITR to ITR."]
+def test_the_page_says_what_an_origin_needs(page):
     r = _annotate(page, _filler(200, 5) + _part("R6Kgamma_ori") + _filler(200, 6))
     need = next(f for f in r["insights"]["findings"] if f["kind"] == "need")
     assert "pir+" in need["title"] and need["url"].startswith("https://") and need["tone"] == "check"
@@ -522,18 +516,6 @@ def test_the_second_exon_of_a_gene_is_found(flip, turn):
     assert got == ((x + 1, y - 3) if flip else (x + 4, y)) or turn, (got, x, y)
     assert got and (got[1] - got[0] + 1) % n == 3 * (len(prot) - 31)
     assert split_gene(f, prot[:30] + prot[30:][::-1], rec) is None
-
-
-@engine
-@pytest.mark.parametrize("turn", [0, 60, 900, 2500, 4000])
-@pytest.mark.parametrize("flip", [False, True])
-def test_an_aav_is_measured_wherever_its_file_starts(page, turn, flip):
-    itr, ori = _part("AAV2_vector_ITR"), _part("pUC_ori")
-    from Bio.Seq import Seq
-    seq = itr + _filler(1500, 21) + str(Seq(itr).reverse_complement()) + _filler(700, 22) + ori + _filler(300, 23)
-    seq = str(Seq(seq).reverse_complement()) if flip else seq
-    r = _annotate(page, seq[turn:] + seq[:turn])
-    assert r["insights"]["profile"]["kind"] == [f"An AAV vector: {1500 + 2 * len(itr):,} bp from ITR to ITR."]
 
 
 @engine
@@ -646,15 +628,6 @@ def test_a_tag_waiting_for_its_gene_is_drawn(page, flip, turn):
     assert got.get("6xHis") == 18 and got.get("HA") == 27
 
 
-@engine
-def test_a_packaging_plasmid_is_called_that(page):
-    from Bio.Seq import Seq
-    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
-    code = lambda p: "".join(table[x] for x in p) + "TAA"
-    seq = _part("CMV") + code(_part("MoMLV_gag")) + _filler(100, 81) + "ATG" + code(_part("MoMLV_pol")) + _filler(300, 82)
-    assert _annotate(page, seq)["insights"]["profile"]["kind"] == ["A retroviral packaging plasmid: it makes MoMLV Gag and Pol."]
-
-
 def _coded(prot):
     from Bio.Seq import Seq
     table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
@@ -736,28 +709,8 @@ def test_a_gene_behind_a_2a_peptide_is_read_from_there(page):
 def test_a_t7_expression_vector_says_which_strain_it_needs(page):
     seq = _part("pUC_ori") + _filler(200, 106) + _part("T7lac") + _filler(400, 107) + _part("T7_terminator") + _filler(200, 108)
     i = _annotate(page, seq)["insights"]
-    assert i["profile"]["kind"] == ["A T7 expression vector."]
     f = next(f for f in i["findings"] if f["kind"] == "need")
     assert "BL21(DE3)" in f["text"] and f["minor"]
-
-
-@engine
-def test_a_baculovirus_donor_is_called_that(page):
-    seq = _part("pUC_ori") + _part("Tn7R") + _filler(200, 111) + _part("polyhedrin_promoter") + _filler(300, 112) + _part("Tn7L") + _filler(200, 113)
-    kind = _annotate(page, seq)["insights"]["profile"]["kind"]
-    assert len(kind) == 1 and kind[0].startswith("A baculovirus donor plasmid")
-
-
-@engine
-@pytest.mark.parametrize("gene, told", [("EGFP", True), ("HygR", False)])
-@pytest.mark.parametrize("flip", [False, True])
-def test_a_mammalian_expression_plasmid_is_called_that(page, gene, told, flip):
-    from Bio.Seq import Seq
-    seq = _part("pUC_ori") + _filler(200, 121) + _part("CMV") + _filler(40, 122) + _coded(_changed(gene)) + _filler(40, 123) + _part("bGH_polyA") + _filler(300, 124)
-    seq = str(Seq(seq).reverse_complement()) if flip else seq
-    for turn in (0, 1500, 2100):
-        kind = _annotate(page, seq[turn:] + seq[:turn])["insights"]["profile"]["kind"]
-        assert kind == (["It has an expression cassette for mammalian cells (CMV promoter)."] if told else []), (turn, kind)
 
 
 @engine
@@ -833,28 +786,10 @@ def test_short_stretches_are_not_hidden(page):
 
 
 @engine
-@pytest.mark.parametrize("turn", [0, 215, 330])
-def test_a_golden_gate_part_is_called_that(page, turn):
-    seq = _part("pUC_ori") + _filler(150, 167).replace("GGTCTC", "GGTCTA") + "GGTCTCAAATG" + "GCT" * 60 + "GCTTAGAGACC" + _filler(300, 170)
-    n = len(_part("pUC_ori"))
-    s = seq[n + turn:] + seq[:n + turn]
-    assert _annotate(page, s)["insights"]["profile"]["kind"] == ["A Golden Gate part: BsaI cuts out 188 bp with the overhangs AATG and GCTT."]
-
-
-@engine
 def test_cas9_dead_by_its_other_mutation_is_dcas9(page):
     r = _annotate(page, _filler(300, 171) + _coded(_changed("nCas9_D10A", "N863A")) + _filler(300, 172))
     f = next(f for f in r["insights"]["findings"] if f["kind"] == "named")
     assert f["title"].startswith("dCas9 (D10A, N863A),") and f["source"] == "Addgene 61425"
-
-
-@engine
-def test_a_crispr_plasmid_says_what_it_carries(page):
-    guide = _part("hU6") + "GACCTTGACGATTGCAAGCT" + _part("sgRNA_scaffold")
-    kind = lambda s: _annotate(page, s)["insights"]["profile"]["kind"]
-    assert kind(_filler(300, 181) + guide + _filler(300, 182)) == ["A CRISPR plasmid: it carries a guide RNA."]
-    assert kind(_filler(300, 181) + guide + _filler(300, 182) + _coded(_changed("cas9")) + _filler(200, 183)) \
-        == ["A CRISPR plasmid: it carries SpCas9 and a guide RNA."]
 
 
 @engine
@@ -992,7 +927,6 @@ def test_a_cas12a_guide_lies_behind_its_repeat(page, flip):
     seq = str(Seq(seq).reverse_complement()) if flip else seq
     r = _annotate(page, seq)
     assert "guide: GACCTTGACGATTGCAAGCTGAC" in {f["label"] for f in r["molecule"]["features"]}
-    assert "a guide RNA" in r["insights"]["profile"]["kind"][0]
 
 
 @engine
@@ -1037,15 +971,6 @@ def test_a_published_cas9_variant_is_named(page, base, name):
     assert f["title"].endswith(" here is " + name) and "NGN" in f["text"] and not f["minor"]
 
 
-@engine
-def test_what_a_cas9_is_fused_to_says_what_the_plasmid_is(page):
-    kind = lambda seq: " ".join(_annotate(page, seq)["insights"]["profile"]["kind"])
-    joined = lambda a, mid, b: _filler(300, 311) + "ATG" + _coded(_changed(a)[1:])[:-3] + mid + _coded(_changed(b)[1:]) + "TAA" + _filler(300, 312)
-    assert "An adenine base editor: TadA-8e fused to nCas9 D10A." in kind(joined("TadA-8e", "GGTGGTTCT", "nCas9_D10A"))
-    assert "base editor" not in kind(joined("TadA-8e", _coded(_changed("P2A"))[:-3], "nCas9_D10A"))
-    assert "silencing" in kind(joined("dCas9", "GGTGGTTCT", "KRAB")) and "interference" not in kind(joined("cas9", "GGTGGTTCT", "KRAB"))
-
-
 def _open(aa, seed):
     """A made-up protein of this length, coded without a stop."""
     import random
@@ -1082,14 +1007,6 @@ def test_a_guide_with_more_around_it_is_not_cut_to_twenty(page):
     s = "GGCCCGAGGCACCGAGCGAGAATGGGAA"
     seq = _filler(300, 327) + _part("mU6") + s + _part("SaCas9_sgRNA_scaffold") + "TTTTTT" + _filler(300, 328)
     assert f"guide within: {s}" in {f["label"] for f in _annotate(page, seq)["molecule"]["features"]}
-
-
-@engine
-def test_a_regulated_promoter_with_its_regulator_is_an_expression_plasmid(page):
-    kind = lambda s: " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
-    unit = _filler(200, 341) + _part("Ptac") + _filler(40, 342) + _coded(_changed("GST")) + _filler(300, 343)
-    assert "expression cassette for E. coli (tac promoter)" in kind(unit + _coded(_changed("lacI")) + _filler(200, 344))
-    assert "expression" not in kind(unit)
 
 
 @engine
@@ -1142,13 +1059,6 @@ def test_a_frame_does_not_start_inside_its_promoter(page):
     for gap in ("GCTAGCCACC", "GCTAGCCACCG", "GCTAGCCACCGC"):
         r = _annotate(page, _filler(300, 411) + cmv + gap + _open(300, 9) + "TAA" + _filler(300, 412))
         assert max(g["orf_aa"] for g in r["insights"]["unexplained"]) <= 301
-
-
-@engine
-def test_a_promoter_that_drives_only_the_dta_toxin_makes_no_expression_plasmid(page):
-    part = lambda s: json.loads(next((ROOT / "parts").glob(f"*/{s}.json")).read_text())["sequence"].upper()
-    kind = lambda gene: _annotate(page, _filler(400, 421) + part("CMV_pcDNA3_form") + "GCCACC" + _coded(_changed(gene)) + "GCGGCCGC" + part("bGH_polyA") + _filler(400, 422))["insights"]["profile"]["kind"]
-    assert any("cassette for mammalian" in k for k in kind("mCherry")) and not kind("DTA")
 
 
 @engine
@@ -1219,17 +1129,6 @@ def test_a_gfp_in_two_exons_is_named_for_the_relative_that_fits_both(page):
     split = [f for f in r["insights"]["findings"] if f["kind"] == "split"]
     assert [f["slug"] for f in split] == ["EGFP"] and "carries" not in split[0]["text"]
     assert not any(x["label"].startswith("CFP") for x in r["molecule"]["features"])
-
-
-@engine
-def test_the_kind_line_counts_guides_and_names_tet_operators(page):
-    guide = lambda seed: _part("hU6") + _filler(20, seed).replace("TTTT", "ACGA") + _part("sgRNA_scaffold") + "TTTTTT" + _filler(200, seed + 1)
-    kind = lambda s: " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
-    assert "a guide RNA" in kind(_filler(300, 701) + guide(702)) and "two guide RNAs" in kind(_filler(300, 701) + guide(702) + guide(712))
-    cds, end = "GCCACC" + _coded(_changed("EGFP")), _filler(20, 703) + _part("bGH_polyA")
-    ops = _part("tetO2") + "GA" + _part("tetO2")
-    assert "(CMV promoter)." in kind(_filler(300, 704) + _part("CMV") + _filler(20, 705) + cds + end)
-    assert "with Tet operators behind it" in kind(_filler(300, 704) + _part("CMV") + "G" + ops + _filler(20, 705) + cds + end)
 
 
 @engine
@@ -1337,7 +1236,7 @@ def test_the_back_of_a_gene_is_no_fusion_partner(page):
 @engine
 def test_a_staphylococcal_origin_beside_an_e_coli_one_makes_a_shuttle_vector(page):
     p = _annotate(page, _filler(300, 851) + _part("pT181_dso") + _filler(500, 852) + _part("pUC_ori") + _filler(300, 853))["insights"]["profile"]
-    assert p["shuttle"] and "Staphylococcus aureus" in p["replicates_in"]
+    assert "E. coli" in p["replicates_in"] and "Staphylococcus aureus" in p["replicates_in"]
 
 
 @engine
@@ -1386,22 +1285,6 @@ def test_a_changed_scrap_of_a_recombination_site_gets_no_name(page):
         site = site[:i] + ("A" if site[i] != "A" else "C") + site[i + 1:]
     r = _annotate(page, _filler(300, 811) + site + _filler(300, 812))
     assert not any("HK022" in f["label"] for f in r["molecule"]["features"])
-
-
-@engine
-def test_every_expression_cassette_is_named(page):
-    s = _filler(300, 821) + _part("CMV") + "GCCACC" + "ATG" + _coded(_changed("EGFP")[1:]) + "TAA" + _filler(20, 822) + _part("bGH_polyA") + _filler(300, 823) \
-        + _part("PrhaBAD") + _filler(12, 824) + "ATG" + _coded(_changed("mCherry")[1:]) + "TAA" + _filler(300, 825)
-    kind = _annotate(page, s)["insights"]["profile"]["kind"]
-    assert any("mammalian cells (CMV promoter) and E. coli (rhaBAD promoter)" in k for k in kind), kind
-
-
-@engine
-def test_a_provirus_is_no_transfer_vector(page):
-    s = _filler(300, 831) + _part("HIV-1_LTR")
-    s += _part("HIV-1_psi") + _coded(_changed("HIV-1_gag")) + _filler(60, 832) + _coded(_changed("HIV-1_pol")) + _filler(60, 833) + _part("HIV-1_LTR") + _filler(300, 834)
-    kind = " ".join(_annotate(page, s)["insights"]["profile"]["kind"])
-    assert "transfer vector" not in kind and "packaging plasmid" not in kind
 
 
 @engine
@@ -1699,16 +1582,6 @@ def test_a_changed_copy_goes_by_its_closest_relative(page):
 
 
 @engine
-def test_kinds_of_vector_need_what_makes_them_one(page):
-    from Bio.Seq import Seq
-    kind = lambda s: _annotate(page, s)["insights"]["profile"]["kind"]
-    r1, r2 = _part("Gateway_attR1"), str(Seq(_part("Gateway_attR2")).reverse_complement())
-    body = _filler(500, 1303) + _part("pUC_ori") + _filler(500, 1304)
-    assert not any("Gateway destination" in k for k in kind(r1 + _filler(700, 1305) + r2 + body))
-    assert any("Gateway destination" in k for k in kind(r1 + _filler(200, 1305) + "ATG" + _coded(_part("ccdB").rstrip("*")[1:]) + "TAA" + _filler(100, 1306) + r2 + body))
-
-
-@engine
 def test_the_beginning_of_a_gene_that_is_not_here_is_no_row_of_changes(page):
     lacz = "GTGCTCTCGCGGAGG" + _coded(_part("lacZalpha_pUC18").rstrip("*")[5:]) + "TAA"
     r = _annotate(page, _filler(400, 1307) + "TAA" + lacz + _filler(900, 1308))
@@ -1823,12 +1696,6 @@ def test_a_fluorescent_protein_with_tags_inside_is_not_split(page, flip):
         s = str(Seq(s).reverse_complement())
     f = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece"]
     assert not any("BiFC" in x["text"] for x in f) and sum("same reading frame" in x["text"] for x in f) <= 1, f
-
-
-@engine
-def test_a_baculovirus_transfer_vector(page):
-    s = _part("pUC_ori") + _filler(200, 2001) + _part("baculovirus_lef2_ORF603_recombination_region") + _part("polyhedrin_promoter") + _filler(300, 2002) + _part("baculovirus_ORF1629_recombination_region")[100:] + _filler(200, 2003)
-    assert any("baculovirus transfer" in k for k in _annotate(page, s)["insights"]["profile"]["kind"])
 
 
 @engine
@@ -1955,15 +1822,6 @@ def test_a_phage_gene_with_a_stuffer_has_no_introns(page):
     r = _annotate(page, s)
     assert not any("intron" in json.dumps(f) for f in r["insights"]["findings"])
     assert not any("intron" in p["label"] for p in r["parts"])
-
-
-@engine
-def test_plant_and_t7_cassettes_are_named(page):
-    kind = lambda s: " ".join(_annotate(page, _part("pUC_ori") + _filler(300, 2311) + s + _filler(300, 2312))["insights"]["profile"]["kind"])
-    gene = "GCCACCATG" + _coded(_part("EGFP"))[3:]
-    assert "plants (maize Ubi-1 promoter)" in kind(_part("maize_Ubi-1_promoter") + gene + _part("NOS_terminator"))
-    assert "T7 cassette" in kind(_part("PT7") + _filler(40, 2313) + gene + _part("T7_terminator"))
-    assert "T7 cassette" not in kind(_part("PT7") + _filler(40, 2313) + gene)
 
 
 @engine
@@ -2617,13 +2475,6 @@ def test_every_long_frame_of_a_stretch_is_told(page):
 
 
 @engine
-def test_a_reporter_plasmid_is_called_one(page):
-    kind = lambda s: _annotate(page, _part("ColE1") + _filler(400, 3321) + s + _filler(300, 3322))["insights"]["profile"]["kind"]
-    assert kind(_coded(_part("Nluc")) + "TAA") == ["It carries a reporter gene: NanoLuc."]
-    assert kind("") == []
-
-
-@engine
 def test_the_start_behind_a_ribosome_binding_site_is_the_start(page):
     q = _part("mKate2")
     front = _part("pUC_ori") + _filler(300, 3401) + "TAA" + _part("T7_g10_leader")
@@ -2665,16 +2516,6 @@ def test_a_lac_promoter_is_not_called_lacuv5(page):
     slugs = lambda s: {p["slug"] for p in _annotate(page, _part("pUC_ori") + _filler(300, 3501) + s + _filler(400, 3502))["parts"]}
     assert "PlacUV5" not in slugs(lac)
     assert "PlacUV5" in slugs(_part("PlacUV5"))
-
-
-@engine
-def test_viral_vectors_with_a_cut_repeat_are_recognised(page):
-    kind = lambda s: _annotate(page, _part("pUC_ori") + _filler(400, 3511) + s + _filler(400, 3512))["insights"]["profile"]["kind"]
-    lenti = _part("HIV-1_psi") + _filler(200, 3513) + _part("HIV-1_RRE") + _filler(200, 3514) + _part("HIV-1_cPPT_CTS") + _filler(900, 3515)
-    assert "A lentiviral transfer vector." in kind(lenti + _part("HIV-1_SIN-18_LTR")[:140])
-    assert not any("lentiviral" in k for k in kind(lenti))
-    itr = _part("AAV2_ITR")
-    assert "An AAV vector." in kind(itr + _filler(900, 3516) + itr[24:137])
 
 
 @engine
@@ -2895,14 +2736,6 @@ def test_the_table_says_what_is_not_the_same_to_the_base(page):
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4091) + end[:-1] + "C" + _filler(300, 4092) + rre[:784] + _filler(300, 4093))
     said = {p["slug"]: p["unlike"] for p in r["parts"]}
     assert said["pUC_ori"] == "" and said["Tn5_inside_end"] == "t19c" and said["HIV-1_RRE_env_fragment"] == "its bases 1–784 of 858", said
-
-
-@engine
-def test_facing_t7_promoters_are_told(page):
-    from Bio.Seq import Seq
-    t7 = _part("PT7")
-    r = _annotate(page, _part("pUC_ori") + _filler(300, 5001) + t7 + _filler(700, 5002) + str(Seq(t7).reverse_complement()) + _filler(300, 5003))
-    assert any("face each other, 700 bp" in k for k in r["insights"]["profile"]["kind"]), r["insights"]["profile"]["kind"]
 
 
 @engine
@@ -3177,14 +3010,6 @@ def test_operators_of_another_promoter_are_named_for_it(page, flip):
 
 
 @engine
-def test_every_guide_of_a_row_counts_also_one_with_an_enzyme_site(page):
-    front, scaffold = _filler(120, 6171), _part("sgRNA_scaffold")
-    row = "".join(front + g + scaffold for g in ("GTGTGAAAGAAACAATTGAG", "TTGGTAGTAGCGACTCCATG", "TTGATTGTCTTCTCAAGCAG"))
-    r = _annotate(page, _part("CaMV_35S_promoter") + row + _filler(400, 6172) + _part("pUC_ori"))
-    assert "three guide RNAs" in " ".join(r["insights"]["profile"]["kind"])
-
-
-@engine
 def test_repc_starts_where_the_plasmid_s_record_says(page):
     q = _part("RepC_RSF1010")
     r = _annotate(page, _filler(300, 6181) + "ATGGCACATCGCTCGCTGATCGGC" + "GTG" + _coded(q[1:]) + _filler(300, 6182))
@@ -3220,14 +3045,6 @@ def test_the_natural_receptor_is_no_dreadd(page):
     r = _annotate(page, _filler(300, 6221) + _coded(plain[:259] + _part("mCherry") + plain[490:]) + "TAA" + _filler(300, 6222))
     told = [f for f in r["insights"]["findings"] if f["slug"] == "hM3D_Gq"]
     assert not any(f["title"].startswith("A relative of") for f in told), told
-
-
-@engine
-def test_sites_of_two_standards_make_no_golden_gate_part(page):
-    inner = _filler(300, 6231)
-    for left, right, wanted in (("CCAT", "TCAG", False), ("CCAT", "AATG", True)):
-        s = _part("pUC_ori") + _filler(200, 6232) + "GGTCTCA" + left + inner + right + "TGAGACC" + _filler(200, 6233)
-        assert any("Golden Gate part" in k for k in _annotate(page, s)["insights"]["profile"]["kind"]) == wanted
 
 
 @engine
@@ -3296,7 +3113,7 @@ def test_a_leftover_t7_promoter_makes_no_t7_vector(page):
     gene = "ATG" + _coded(_part("mCherry")[1:])
     real = _annotate(page, lead + gene + _part("T7_terminator") + _filler(400, 6311) + _part("pUC_ori"))
     left = _annotate(page, lead + _filler(200, 6312) + _part("CMV_enhancer") + _part("CMV_pcDNA3_form") + gene + _part("T7_terminator") + _filler(400, 6313) + _part("pUC_ori"))
-    t7 = lambda r: any("T7 expression vector" in k for k in r["insights"]["profile"]["kind"]) or any("T7 RNA polymerase" in f["title"] for f in r["insights"]["findings"])
+    t7 = lambda r: any("T7 RNA polymerase" in f["title"] for f in r["insights"]["findings"])
     assert t7(real) and not t7(left)
 
 
@@ -3405,7 +3222,7 @@ def test_nothing_behind_the_last_cas12a_repeat(page):
 def test_a_t7_promoter_with_only_genes_read_away_from_it(page):
     away = (_part("CAG_promoter") + _coded(_part("sfGFP")))[::-1].translate(str.maketrans("ACGT", "TGCA"))
     r = _annotate(page, _filler(300, 6377) + _part("PT7") + _part("lacO") + _part("T7_g10_leader_NcoI") + _filler(200, 6378) + away + _filler(200, 6379) + _part("T7_terminator") + _filler(300, 6380))
-    assert not any("T7 expression" in k for k in r["insights"]["profile"]["kind"]) and not any("T7 RNA polymerase" in f["title"] for f in r["insights"]["findings"])
+    assert not any("T7 RNA polymerase" in f["title"] for f in r["insights"]["findings"])
 
 
 @engine
@@ -3439,19 +3256,6 @@ def test_two_tatalox_sites_are_a_cre_pair(page):
 
 
 @engine
-def test_the_enzyme_that_opens_a_golden_gate_vector(page):
-    """The enzyme whose sites leave with the stuffer opens the vector; the one whose sites stay releases the insert later."""
-    clean = lambda s: s.replace("GGTCTC", "GGTCTA").replace("GAGACC", "GAGACA").replace("GCTCTTC", "GCTCTTA").replace("GAAGAGC", "GAAGAGA")
-    stuffer = "ATGA" + "GAAGAGC" + _filler(60, 6411) + _coded(_part("lacZalpha")) + _filler(60, 6412) + "GCTCTTC" + "AGGT"
-    s = clean(_part("pUC_ori")) + clean(_filler(200, 6413)) + "GGTCTCA" + "AATG" + stuffer + "GCTT" + "TGAGACC" + clean(_filler(300, 6414))
-    kinds = _annotate(page, s)["insights"]["profile"]["kind"]
-    assert any("SapI cuts out" in k and "ATG and GGT" in k for k in kinds) and not any("BsaI" in k for k in kinds), kinds
-    # nothing says which enzyme opens it
-    s = clean(_part("pUC_ori")) + _filler(200, 6415) + "GGTCTCA" + "AATG" + _coded(_part("lacZalpha")) + "GCTT" + "TGAGACC" + _filler(300, 6416)
-    assert not any("Golden Gate" in k for k in _annotate(page, s)["insights"]["profile"]["kind"])
-
-
-@engine
 def test_third_untouched_set(page):
     find = lambda s: _annotate(page, s)["insights"]["findings"]
     # bases lost inside a gene
@@ -3465,12 +3269,6 @@ def test_third_untouched_set(page):
     q = _part("Venus")
     told = find(_filler(300, 6426) + _coded("M" + q[2:174])[:-3] + _filler(300, 6427))
     assert not any("V2M" in f["text"] for f in told)
-    # a relative of the deaminase is not called by its name
-    tad = list(_part("TadA_7_10"))
-    for i in range(20, 160, 9):
-        tad[i] = "A" if tad[i] != "A" else "S"
-    kinds = _annotate(page, _filler(300, 6428) + _coded("".join(tad) + _part("nCas9_D10A")) + _filler(300, 6429))["insights"]["profile"]["kind"]
-    assert not any(re.search(r"editor: TadA", k) for k in kinds), kinds
 
 
 @engine
@@ -3478,17 +3276,6 @@ def test_the_last_guide_of_a_cas12a_array(page):
     rep, trna = _part("LbCas12a_direct_repeat"), "GGCTCGTTGGTCTAGGGGTATGATTCTCGCTTAGGGTGCGAGAGGTCCCGGGTTCAAATCCCGGACGAGCCC"
     s = _filler(300, 6431) + _part("hU6") + rep + "CTGACTGCTCACTAGATGTTGAA" + rep + "CTAGGACCAGCCTGAGAGAGTTG" + trna + "TTTTTTT" + _filler(300, 6432)
     assert sum(f["label"].startswith("guide: ") for f in _annotate(page, s)["molecule"]["features"]) == 2
-
-
-@engine
-def test_adenoviral_vectors_and_gateway_sites_in_a_virus(page):
-    rc = lambda s: s[::-1].translate(str.maketrans("ACGT", "TGCA"))
-    kinds = lambda s: _annotate(page, s)["insights"]["profile"]["kind"]
-    s = _part("Ad5_ITR") + _filler(80, 6441) + _part("Ad5_psi") + _filler(600, 6442) + rc(_part("Ad5_ITR")) + _filler(200, 6443) + _part("ColE1")
-    assert "An adenoviral vector: it carries both ITRs and the packaging signal of adenovirus 5." in kinds(s)
-    sites = _part("Gateway_attL1") + _filler(600, 6444) + rc(_part("Gateway_attL2"))
-    assert any("Gateway entry" in k for k in kinds(_filler(200, 6445) + sites + _filler(200, 6446) + _part("ColE1")))
-    assert not any("Gateway entry" in k for k in kinds(s[:-len(_part("ColE1"))] + sites + _filler(200, 6447) + _part("ColE1")))
 
 
 @engine

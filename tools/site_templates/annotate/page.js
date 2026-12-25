@@ -243,8 +243,8 @@
     }).join("") + (short.length ? `<p class="src">${all.length ? "Shorter stretches" : "Short stretches"}: ${short.map((g) => `${range(g)} (${num(g.length)} bp)`).join(", ")}.</p>` : "");
   }
   function facts(p) {
-    const f = p.kind.map(esc), short = (s) => s.replace(/ \(.*\)$/, "");
-    if (p.replicates_in.length) f.push(`${p.shuttle ? "A shuttle vector: it replicates" : "Replicates"} in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
+    const f = [], short = (s) => s.replace(/ \(.*\)$/, "");
+    if (p.replicates_in.length) f.push(`Replicates in <b>${esc(list(p.replicates_in))}</b> (${esc(list(p.origins))}).`);
     for (const c of p.copies || []) {
       const where = short(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
       f.push(`Copy number with the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
