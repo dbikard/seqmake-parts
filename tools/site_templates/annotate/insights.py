@@ -32,7 +32,7 @@ from findings import (
     broken_markers, differences, hairpin, held_in_the_er, other_replicon, other_markers, said_ts, broken_promises, another_code, pieces, turned_glows, repeats, unfused_tags,
     unread_markers)
 from tidying import (
-    drop_scraps, eight_histidines, without_its_introns, clean_ends, closer_piece, fitting_form, sister_promoter, grow_pieces, read_pieces, joints, other_cloning_site, part_of_another, piece_of_a_neighbour, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, tidy, waiting_tags)
+    drop_scraps, eight_histidines, without_its_introns, clean_ends, closer_piece, fitting_form, sister_promoter, grow_pieces, read_pieces, joints, other_cloning_site, part_of_another, piece_of_a_neighbour, flag_variants, longer_promoter, told_inside, lost_sites, natural_histidines, one_row_of_uas, other_origins, starts_a_protein, tidy, waiting_tags)
 
 
 MAX_FINDINGS = 5
@@ -51,66 +51,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         if span and to and to != slug_of(f) and str(f.extract(rec.seq)).upper() == (seqs.get(to) or ("",))[0].partition("|")[0].upper()[span[0] - 1:span[1]]:
             f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + to if str(x).endswith("/" + slug_of(f)) else x for x in f.qualifiers.get("db_xref", [])]
     near_elements(rec, cards, seqs or {})
-    # a Kozak sequence starts proteins: inside a gene of the other strand it is chance
-    # and inside one of its own strand too, unless it is where a protein of a fusion starts
-    genes = [g for g in [*own, *top_parts(rec)] if g.location is not None and _size(g) >= 300 and (g.type == "CDS" or cards.get(slug_of(g), {}).get("coding"))]
-    n = len(rec.seq)
-    first = lambda g: bounds(g, n)[0] if g.location.strand != -1 else bounds(g, n)[1]
-    rec.features = [f for f in rec.features if not ("kozak" in slug_of(f).lower() and any(
-        _overlap(f, g) == _size(f) and (g.location.strand == -f.location.strand or slug_of(g) and abs(first(f) - first(g)) > 12
-                                           or not slug_of(g) and g.type == "CDS" and not any(h.location.strand == f.location.strand and abs(first(f) - first(h)) <= 12 for h in genes)) for g in genes))]
-    # and one that no protein starts at is chance as well
-    def opens(f):
-        s, e = bounds(f, n)
-        ring = rec.seq + rec.seq + rec.seq
-        text = ring[n + s - 1:n + s + 3000] if f.location.strand != -1 else ring[n + e - 3000:n + e].reverse_complement()
-        read = str(text)
-        at = [i for i in range(_size(f) + 4) if read[i:i + 3].upper() == "ATG"]
-        # a hundred codons open in front of it, and no known part begins there: it lies inside a gene
-        ahead = ring[2 * n + e - 3000:2 * n + e] if f.location.strand != -1 else ring[n + s - 1:n + s + 2999].reverse_complement()
-        edge = len(ahead) - _size(f)
-        if at and n >= 3000 and not any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes if slug_of(g)):
-            stop = edge + at[0]
-            if "*" not in str(ahead[max(stop - 300, 0):stop].translate()):
-                return False
-        return any(len(str(text[i:i + (len(text) - i) // 3 * 3].translate()).partition("*")[0]) >= 60 for i in at) \
-            or any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes)
-    rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or opens(f)]
-    # nor inside a much longer reading frame of the other strand, unless a known protein starts there
-    if any("kozak" in slug_of(f).lower() for f in rec.features):
-        long = [o for o in detect_orfs(rec, min_length_aa=300, start_codons={"ATG"}).orfs]
-        def drowned(f):
-            s, e = bounds(f, n)
-            if s > e or any(g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes if slug_of(g)):
-                return False
-            within = lambda o: any(a <= s - 1 and e <= b for a, b in (o.segments or [(o.start, o.end)]))
-            # CCATGG reads the same on both strands: the longer frame that starts there is the gene
-            within_ = lambda o: within(o) or (s - 1 <= o.start <= e if o.strand == 1 else s - 1 <= o.end <= e)
-            mine = max((o.length_aa for o in long if o.strand == f.location.strand and min(abs((o.start if o.strand == 1 else n - o.end) - (s - 1 if o.strand == 1 else n - e)), n) <= 16), default=300)
-            return any(o.strand != f.location.strand and within_(o) and o.length_aa > 2 * mine for o in long)
-        rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not drowned(f)]
-    # CCATGG reads the same on both strands: of the two start codons, the one with the longer frame behind it counts
-    def other_way(f):
-        if any(slug_of(g) and g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 16 for g in genes):
-            return False
-        s, e = bounds(f, n)
-        ring, m = rec.seq + rec.seq + rec.seq, n + s - 1
-        size = (e - s) % n + 1
-        spots = [i for i in range(m - 3, m + size + 1) if str(ring[i:i + 4]).upper() == "CATG"]
-        open_ = lambda x: len(str(x[:len(x) // 3 * 3].translate()).partition("*")[0])
-        def longer(i):
-            plus, minus = open_(ring[i + 1:i + 1 + min(n, 9000)]), open_(ring[max(0, i + 3 - min(n, 9000)):i + 3].reverse_complement())
-            return minus > 2 * plus if f.location.strand == 1 else plus > 2 * minus
-        return bool(spots) and all(longer(i) for i in spots)
-    rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not other_way(f)]
-    # nor does a protein start well inside an exon the file marks, unless a known one does
-    exons = [x for x in own if x.type == "exon" and x.location is not None]
-    rec.features = [f for f in rec.features if "kozak" not in slug_of(f).lower() or not any(
-        x.location.strand == f.location.strand and _overlap(f, x) == _size(f) and abs(first(f) - first(x)) > 12 for x in exons)
-        or any(slug_of(g) and g.location.strand == f.location.strand and abs(first(f) - first(g)) <= 12 for g in genes)]
-    # the changed bases of one that is gone go with it
-    left = {str(f.qualifiers["label"][0]) for f in rec.features if "kozak" in slug_of(f).lower()}
-    rec.features = [f for f in rec.features if not any("Kozak" in str(x) and str(x) not in left for x in f.qualifiers.get("parent", []))]
+    starts_a_protein(rec, own, cards)
     missed_proteins(rec, cards, seqs or {})
     check.open_fronts(rec, cards, seqs or {})
     proven = check.before_naming(rec, own, cards, seqs or {})

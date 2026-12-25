@@ -3,11 +3,32 @@ from __future__ import annotations
 
 import re
 
+from Bio.Seq import Seq
+
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
     PART_IRI, _covered_by, _label, _overlap, _overlap_span, _rename_in_fusion, _set_span, _size, _translate, bounds, coverage_mask, is_piece_of_part, rename, slug_of, top_parts)
 from naming import _free_children, known_form
+
+
+def starts_a_protein(rec, own: list, cards: dict) -> None:
+    """A Kozak sequence is ten bases: it is one where a known protein or a CDS of the file starts,
+    or outside the genes with a hundred open codons behind it."""
+    n = len(rec.seq)
+    first = lambda g: bounds(g, n)[0] if g.location.strand != -1 else bounds(g, n)[1]
+    genes = [g for g in [*own, *top_parts(rec)] if g.location is not None and (g.type == "CDS" or cards.get(slug_of(g), {}).get("coding"))]
+    gone = set()
+    for f in rec.features:
+        if "kozak" not in slug_of(f).lower() or any(
+                g.location.strand == f.location.strand and min((first(g) - first(f)) % n, (first(f) - first(g)) % n) <= 12 for g in genes):
+            continue
+        at = first(f) - 1
+        text = str((rec.seq + rec.seq)[at:at + 330] if f.location.strand != -1 else (rec.seq + rec.seq)[max(0, at + 1 + n - 330):at + 1 + n].reverse_complement()).upper()
+        start = text.find("ATG", 0, _size(f) + 3)
+        if start < 0 or "*" in str(Seq(text[start:start + 300]).translate()) or any(_overlap(f, g) for g in genes):
+            gone.add(str(f.qualifiers["label"][0]))
+    rec.features = [f for f in rec.features if not {str(x) for k in ("label", "parent") for x in f.qualifiers.get(k, [])} & gone]
 
 
 def waiting_tags(rec, cards: dict, seqs: dict) -> None:
