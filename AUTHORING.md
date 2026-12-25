@@ -240,6 +240,23 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   SnapGene or Benchling file, a local sequence store) is not one: it has no
   accession or version, is often redrawn rather than sequenced, and
   `verify_sources.py` cannot check it. `check_library.py` rejects such sources.
+- **Write the source so the page can read it.** The part page does not open with the
+  text of `sequence_source`: `tools/source_text.py` reads from it one short sentence and
+  a table of the other records, and the text itself stays under "Details". It uses only
+  clauses it understands whole, so write them in this shape:
+  1. First the one record the bases come from, then its span and how well it matches:
+     `S78175 (kanMX module of Wach et al. 1994) 43..386, identical over 344 bp.` In
+     the brackets, what the record is comes first, dates and remarks after it. For the
+     other strand write `complement(43..386)`; for a protein, `UniProt P48431
+     (SOX2_HUMAN), the whole 317 aa` or `residues 25..183, identical over 159 aa`.
+  2. Then, in a sentence of their own, the records that hold the same sequence:
+     `Same bases in AJ002680 (pFA6a-kanMX4) 115..458 and AF298793 (pUG6) 141..484.`
+  3. Then one sentence for each record that differs: `The A. gossypii genome (AE016817
+     complement(58674..59017)) differs at 4 positions: C at 215, ...`
+  4. Anything else (why this record, how the ends were chosen) in sentences after that.
+  Two or three records are enough; a list of every carrier helps nobody. Check the
+  result with `python tools/source_text.py --slug <slug>`; with no slug it lists the
+  parts whose text gives no short sentence.
 - **Evidence for a sub-feature.** A sub-feature (a -35, a -10, a +1, an operator)
   carries `evidence="experimental"` when a primary source gives its position — and
   then cites it — or `evidence="predicted"` when it is the curator's reading of the

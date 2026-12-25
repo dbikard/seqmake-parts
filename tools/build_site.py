@@ -29,6 +29,7 @@ from pathlib import Path
 
 import markdown
 
+import source_text
 from build_catalog import build_molecule_json, load_hosts  # the real widget contract
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
 from part_types import PART_TYPES, chip_label
@@ -297,11 +298,45 @@ def report_url(part: dict) -> str:
     })
 
 
+def _capital(s: str) -> str:
+    return s[:1].upper() + s[1:]
+
+
+def _record_link(r: source_text.Record) -> str:
+    url = {"UniProt": "https://www.uniprot.org/uniprotkb/", "UniParc": "https://www.uniprot.org/uniparc/",
+           "Addgene": "https://www.addgene.org/", "iGEM": "https://parts.igem.org/Part:",
+           "NCBI protein": "https://www.ncbi.nlm.nih.gov/protein/"}.get(r.db, "https://www.ncbi.nlm.nih.gov/nuccore/")
+    return _a(url + r.acc, E(source_text.name(r)))
+
+
+def _sourced_html(part: dict) -> str:
+    """One plain sentence, the other records that carry the sequence, and the full text
+    under Details (tools/source_text.py reads the first two from the third)."""
+    text, protein = part.get("sequence_source", ""), part.get("kind") == "protein"
+    n = part.get("length") or 0
+    s = source_text.read(text, n, protein)
+    if s:
+        say, link = E(source_text.sentence(s, n, protein)), E(source_text.name(s.main))
+        out, whole = f'<p>{say.replace(link, _record_link(s.main), 1)}</p>', s.complete
+    else:
+        first = source_text.first_sentence(text)
+        out, whole = f"<p>{linkify_source(first)}</p>", first == text
+    if s and s.others:
+        same = f"Same {'residues' if protein else 'bases'}"
+        rows = "".join(
+            '<tr><td>' + "<br>".join(x for x in (E(r.about), _record_link(r),
+                                                 E(source_text.where(r, n, protein))) if x) + '</td>'
+            f'<td>{E(_capital(r.differs)) if r.differs else same}</td></tr>' for r in s.others)
+        out += ('<h3>Other records</h3><table class="recs"><thead><tr><th>Record</th>'
+                f'<th>Compared with this part</th></tr></thead><tbody>{rows}</tbody></table>')
+    return out if whole else f'{out}<details class="srcfull"><summary>Details</summary><p>{linkify_source(text)}</p></details>'
+
+
 def _source_html(part: dict) -> str:
     """Where the sequence was taken from, or, for an unsourced part, what is known and an
     invitation to name the record."""
     if part.get("sourced"):
-        return f'<h2>Sequence source</h2><p>{linkify_source(part.get("sequence_source", ""))}</p>'
+        return f'<h2>Sequence source</h2>{_sourced_html(part)}'
     closest = part.get("closest_deposit")
     near = f'<p>Closest record: {linkify_source(closest)}</p>' if closest else ""
     return ('<h2>Sequence source</h2><p>Not yet traced to a source. No public record found so far carries this exact sequence. '
