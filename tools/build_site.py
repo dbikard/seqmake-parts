@@ -117,7 +117,7 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 <link rel="stylesheet" href="{root}assets/site.css">
 <script src="{root}assets/site.js"></script>
 </head>
-<body>
+<body{" data-home" if home else ""}>
 {_header(root, band, home, here)}
 <main>
 {body}

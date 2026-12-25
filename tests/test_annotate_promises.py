@@ -182,3 +182,23 @@ def test_the_end_of_the_sequence_can_be_reached_in_a_low_window(site_copy, heigh
     box = page.locator(".seqv iframe").bounding_box()
     assert box["height"] >= 240 and box["y"] + box["height"] <= height + 1
     page.close()
+
+
+def test_a_plasmid_given_on_the_homepage_is_annotated_there(site_copy):
+    """The engine starts on the homepage: the annotation page opens with the result, and its own engine then
+    answers for the open reading frames. Nothing of the sequence is left in the browser's storage."""
+    root, browser, url = site_copy
+    seq = "".join((root / "annotate" / "example-pUC19.fasta").read_text().splitlines()[1:])
+    page, errors = browser.new_page(), []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    with page.expect_worker(timeout=60000):
+        page.goto(url)
+    page.fill("#q", seq)
+    page.keyboard.press("Enter")
+    page.wait_for_url("**/annotate/**", timeout=90000)
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=8000)      # sooner than an engine can start
+    assert "AmpR" in page.inner_text("#rfacts") and "What this can miss" in page.inner_text("#panel")
+    left = page.evaluate("""() => new Promise((ok) => { const o = indexedDB.open("seqmake-parts-handover", 1);
+        o.onsuccess = () => { const r = o.result.transaction("plasmid").objectStore("plasmid").count(); r.onsuccess = () => ok(r.result); }; })""")
+    page.close()
+    assert left == 0 and not errors

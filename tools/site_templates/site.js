@@ -21,9 +21,9 @@ const Site = (() => {
 
   // ---------------------------------------------------------------- messages, copying
   let live = null;
-  function toast(t) {
+  function toast(t, stay) {
     if (!live) { live = document.createElement("div"); live.className = "toast"; live.setAttribute("role", "status"); document.body.append(live); }
-    live.textContent = t; live.classList.add("on"); clearTimeout(live.t); live.t = setTimeout(() => live.classList.remove("on"), 2600);
+    live.textContent = t; live.classList.add("on"); clearTimeout(live.t); if (!stay) live.t = setTimeout(() => live.classList.remove("on"), 2600);
   }
   async function copy(text, said) {
     try { await navigator.clipboard.writeText(text); }
@@ -116,9 +116,58 @@ const Site = (() => {
   async function give(name, bytes) {
     if (bytes.byteLength > MAX_FILE) return toast(`${name || "This"} is ${(bytes.byteLength / 1e6).toFixed(1)} MB. The annotation takes plasmids of up to 200,000 bp.`);
     if (onPlasmid) return onPlasmid(name, bytes);
-    try { await shelf("readwrite", (s) => { s.put({ name, bytes }, "one"); }); location.href = ROOT + "annotate/?mine"; }
+    if (engine) return engine.annotate(name, bytes);
+    hand({ name, bytes });
+  }
+  // to the annotation page, with the result when this page has it already
+  async function hand(plasmid) {
+    try { await shelf("readwrite", (s) => { s.put(plasmid, "one"); }); location.href = ROOT + "annotate/?mine"; }
     catch (e) { location.href = ROOT + "annotate/"; }     // no storage in this window: give it again there
   }
+
+  // ---------------------------------------------------------------- the engine, started on the homepage
+  // It loads while the visitor looks around, so that a plasmid given here is annotated at once. Anything that goes
+  // wrong only means that the annotation page does the work, as it does for a plasmid given on another page.
+  let engine = null;
+  async function warm() {
+    const net = navigator.connection || {};
+    if (typeof WebAssembly !== "object" || net.saveData || /2g|3g/.test(net.effectiveType || "")) return;
+    if ("serviceWorker" in navigator) await Promise.race([kept(), new Promise((ok) => setTimeout(ok, 2000))]).catch(() => {});
+    let worker, cards = null, last = 0, asked = null, slow = 0;
+    const stop = () => { clearTimeout(slow); worker?.terminate(); engine = null; if (asked) hand(asked); };
+    try { worker = new Worker(ROOT + "annotate/worker.js"); } catch (e) { return; }
+    worker.onerror = stop;
+    worker.onmessage = ({ data: m }) => {
+      if (m.type === "ready") cards = m.info.parts || {};
+      else if (m.type === "error") { if (m.boot || m.id === last) stop(); }
+      else if (m.type === "result" && m.id === last) {
+        clearTimeout(slow);
+        const wrong = JSON.parse(m.json).error, done = asked;
+        asked = null;
+        if (wrong) toast(wrong); else hand({ ...done, json: m.json, cards });
+      }
+    };
+    worker.postMessage({ type: "boot" });
+    engine = { annotate(name, bytes) {
+      asked = { name, bytes };
+      toast(cards ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…", true);
+      clearTimeout(slow); slow = setTimeout(stop, 60000);
+      let orfs = ""; try { orfs = localStorage.getItem("orfs") || ""; } catch (e) { /* the usual settings */ }
+      worker.postMessage({ type: "annotate", id: ++last, name, bytes: bytes.slice(0), circular: true, orfs });
+    } };
+  }
+  // the service worker of the annotation page keeps what is loaded here for that page
+  async function kept() {
+    const r = await navigator.serviceWorker.register(ROOT + "annotate/sw.js"), w = r.installing || r.waiting;
+    if (!r.active && w) await new Promise((ok) => w.addEventListener("statechange", () => { if (w.state === "activated") ok(); }));
+  }
+  addEventListener("load", () => { if (document.body.hasAttribute("data-home")) (window.requestIdleCallback || setTimeout)(warm); });
+  document.addEventListener("click", async (e) => {
+    const a = e.target.closest?.('a[href*="annotate/?example="]');
+    if (!a || !engine || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    try { give("", await (await fetch(ROOT + "annotate/example-pUC19.fasta")).arrayBuffer()); } catch (err) { location.href = a.href; }
+  });
   const giveText = (text) => give("", new TextEncoder().encode(text).buffer);
   const giveFile = async (f) => { if (f.size > MAX_FILE) toast(`${f.name} is ${(f.size / 1e6).toFixed(1)} MB. The annotation takes plasmids of up to 200,000 bp.`); else give(f.name, await f.arrayBuffer()); };
 

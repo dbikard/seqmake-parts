@@ -54,6 +54,7 @@
           setTimeout(() => { start(); if (busy) { busy = false; again = false; run(); } }, 700 * tries);
           return;
         }
+        if (m.id === QUIET || (shown && !busy)) return;         // what is on the page stays there
         busy = false;
         if (again && !m.boot) { again = false; run(); return; }
         again = false; view(false);
@@ -65,6 +66,14 @@
     };
     worker.onerror = () => { busy = false; view(false); say("The annotation engine could not start. Try reloading the page, or another browser.", true); };
     worker.postMessage({ type: "boot" });
+    remind();
+  }
+  // A plasmid that comes with its result (annotated on the homepage) is shown at once. The engine started here
+  // goes over it quietly, so that it can answer for its open reading frames.
+  const QUIET = -1;
+  function remind() {
+    if (!worker || !shown || busy) return;
+    worker.postMessage({ type: "annotate", id: QUIET, name: input.name, bytes: input.bytes.slice(0), circular: input.circular, orfs: JSON.stringify(orfs.set) });
   }
   // "Ready" promises that the page works offline: wait until its files are kept
   const kept = !("serviceWorker" in navigator) ? Promise.resolve()
@@ -97,10 +106,12 @@
   }
   function give(name, bytes) {
     if (!bytes.byteLength) return;
+    take(name, bytes); run();
+  }
+  function take(name, bytes) {
     const head = new Uint8Array(bytes.slice(0, 5));
     // a GenBank or SnapGene file says itself whether it is circular
     input = { name, bytes, circular: true, tells: head[0] === 9 || new TextDecoder().decode(head) === "LOCUS" };
-    run();
   }
   Site.onPlasmid = give;
   async function example() {
@@ -110,7 +121,10 @@
   $("example").onclick = example;
   const asked = Site.params();
   if (asked.has("example")) example();
-  else if (asked.has("mine")) Site.taken().then((p) => { if (p) give(p.name, p.bytes); });
+  else if (asked.has("mine")) Site.taken().then((p) => {
+    if (p?.json) { take(p.name, p.bytes); cards = p.cards; show(JSON.parse(p.json)); remind(); }
+    else if (p) give(p.name, p.bytes);
+  });
   if (asked.has("mine")) history.replaceState(null, "", location.pathname);
 
   // ---------------------------------------------------------------- the result
