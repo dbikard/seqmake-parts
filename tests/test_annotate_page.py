@@ -915,7 +915,7 @@ def test_the_last_residue_of_a_fused_protein_is_no_mutation(page):
 def test_two_copies_of_one_piece_count_once(page):
     dna = _part("WPRE")
     r = _annotate(page, _filler(300, 266) + dna[:250] + _filler(400, 267) + dna[:240] + _filler(300, 268))
-    f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece" and "similar" in f["title"])
+    f = next(f for f in r["insights"]["findings"] if f["kind"] == "piece" and "the same part of" in f["title"])
     assert "42%" in f["text"]
 
 
@@ -1428,7 +1428,7 @@ def test_a_gene_the_file_writes_in_exons_is_the_whole_gene(page):
     SeqIO.write(rec, out, "genbank")
     r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
     assert any(f["title"].endswith("with 1 intron") for f in r["insights"]["findings"]), r["insights"]["findings"]
-    assert not any("without its first" in f["title"] for f in r["insights"]["findings"])
+    assert not any(re.search("without its first|except for its first", f["title"]) for f in r["insights"]["findings"])
 
 
 @engine
@@ -1795,7 +1795,7 @@ def test_lacza_behind_a_cloning_site_is_not_said_to_lack_its_start(page):
     z = _coded(_part("lacZalpha"))
     s = _part("pUC_ori") + _filler(300, 2271) + "TAAGCACACATGACCATGGCTGAATTCGAGCTCGGTACCCGGGGATCC" + z[27:] + _filler(300, 2272)
     texts = [f for f in _annotate(page, s)["insights"]["findings"] if "lacZ" in f["title"]]
-    assert not any("without its first" in f["title"] for f in texts)
+    assert not any(re.search("without its first|except for its first", f["title"]) for f in texts)
 
 
 @engine
@@ -2401,7 +2401,7 @@ def test_a_gene_without_its_middle_is_told_in_pieces(page):
     q = _coded(_part("TetA"))
     s = _part("pUC_ori") + _filler(500, 2911) + q[:360] + _filler(120, 2912) + q[700:] + "TAA" + _filler(500, 2913) + _part("Pbla") + _coded(_part("blaTEM-116")) + "TAA" + _filler(200, 2914)
     titles = [f["title"] for f in _annotate(page, s)["insights"]["findings"] if f["slug"] == "TetA"]
-    assert titles and all("in pieces" in t or "interrupted" in t or "separate" in t for t in titles), titles
+    assert titles and all("in two stretches" in t or "interrupted" in t or "stretches match" in t for t in titles), titles
 
 
 @engine
@@ -2692,7 +2692,7 @@ def test_an_intact_relative_is_not_in_pieces(page):
             q[i] = rnd.choice("ADEGKLNQSTV")
     r = _annotate(page, _part("pUC_ori") + _filler(300, 4042) + _coded("".join(q)) + _filler(300, 4043))
     titles = [f["title"] for f in r["insights"]["findings"] if "cap" in f["title"]]
-    assert titles and not any("in pieces" in t for t in titles), titles
+    assert titles and not any("in two stretches" in t for t in titles), titles
 
 
 @engine
@@ -2926,7 +2926,7 @@ def test_a_cut_itr_is_not_joined_to_the_whole_one(page, turn):
     itr = json.loads((ROOT / "parts" / "candidate" / "AAV2_vector_ITR.json").read_text(encoding="utf-8"))["sequence"].upper()
     seq = itr + PUC19[:2600] + itr[:58] + PUC19[500:2600]
     seq = seq[turn:] + seq[:turn]
-    assert not [f for f in _annotate(page, seq)["insights"]["findings"] if "in pieces" in f["title"]]
+    assert not [f for f in _annotate(page, seq)["insights"]["findings"] if "in two stretches" in f["title"]]
 
 
 @engine
@@ -3186,7 +3186,7 @@ def test_a_turned_round_mapple_and_a_marker_behind_an_intron(page):
     late, early = red[171:236], red[12:75]                      # only these two are close to mApple, as in R-iLACCO
     r = _annotate(page, _filler(300, 6361) + _coded("M" + late + "GGTGGSMVSKGEEDNMAII" + early + "DETRKAPQLDSTVGHKLN") + _filler(300, 6362))
     told = [f["title"] for f in r["insights"]["findings"] if f["slug"] == "mApple"]
-    assert told and not any("in pieces" in t for t in told), told
+    assert told and not any("in two stretches" in t for t in told), told
     gene = _coded(_part("SAT1"))[3:]
     for ahead, silent in (("TAAATGACTGTCATACTAACCCATTTTTATAG", True), ("TAAATGACTGTCATTCAAACCCATTTTTATCG", False)):
         r = _annotate(page, _filler(300, 6363) + ahead + gene + _filler(300, 6364))
@@ -3245,7 +3245,7 @@ def test_second_untouched_set(page):
     cam = _coded(_part("Calmodulin_human"))
     intron = "GTAAGTTTAAACATATATATACTAACTAACCCTGATTATTTAAATTTTCAG"
     r = _annotate(page, _filler(300, 6397) + cam[:120] + intron + cam[120:] + _filler(300, 6398))
-    assert not any("in pieces" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
+    assert not any("in two stretches" in f["title"] for f in r["insights"]["findings"]), [f["title"] for f in r["insights"]["findings"]]
 
 
 @engine
@@ -3285,3 +3285,44 @@ def test_a_domain_is_counted_as_in_its_whole_protein(page):
     q[202] = "G"
     r = _annotate(page, _filler(300, 6451) + "ATG" + _coded("".join(q)) + _filler(300, 6452))
     assert any("E814G" in f["text"] for f in r["insights"]["findings"]), [f["text"] for f in r["insights"]["findings"]]
+
+
+@engine
+def test_an_intron_that_is_open_in_the_frame_is_no_other_form(page):
+    gene, intron = _coded(_part("CRY2PHR").rstrip("*")), "GTAAGTTTAAACATATATATACTAACTAACCCTGATTATTTAAATTTTCAG"
+    at = 3 * 250
+    r = _annotate(page, _filler(400, 9101) + gene[:at] + intron + gene[at:] + _filler(400, 9102))
+    told = [f for f in r["insights"]["findings"] if f.get("slug") == "CRY2PHR"]
+    assert not any("nother form" in f["title"] for f in told), told
+
+
+@engine
+def test_repeats_of_a_promoter_are_not_said_to_be_made_on_purpose(page):
+    promoter = _part("SCMV_IE94_promoter")
+    r = _annotate(page, _filler(500, 9103) + promoter[:148] + promoter[338:] + _filler(500, 9104))
+    assert not [f for f in r["insights"]["findings"] if "bases stand here" in f["title"]]
+
+
+@engine
+def test_a_permuted_venus_is_named_whatever_its_residue_69(page):
+    q = _part("Venus").rstrip("*")
+    q = q.replace("GYGLQC", "GYGLMC")
+    codon = dict(A="GCC", R="CGC", N="AAC", D="GAC", C="TGC", Q="CAG", E="GAG", G="GGC", H="CAC", I="ATC", L="CTG", K="AAG",
+                 M="ATG", F="TTC", P="CCC", S="AGC", T="ACC", W="TGG", Y="TAC", V="GTG")
+    gene = "ATG" + "".join(codon[x] for x in q[194:] + "GGSGG" + q[:194]) + "TAA"
+    r = _annotate(page, _filler(3000, 9107) + gene + _filler(3000, 9108))
+    titles = [f["title"] for f in r["insights"]["findings"] if "ermuted" in f["title"]]
+    assert titles == ["A circularly permuted Venus"], titles
+    from genes import _yellow
+    from naming import colour
+    assert "GYGLMC" in q and _yellow(q) and colour(q) == "Y"          # with Met behind the chromophore it was taken for a cyan one
+
+
+@engine
+def test_the_two_parts_of_a_sensor_are_no_split_protein(page):
+    gene, q = _coded(_part("mApple").rstrip("*")), _part("mApple").rstrip("*")
+    codon = dict(A="GCG", R="CGT", N="AAT", D="GAT", C="TGT", Q="CAA", E="GAA", G="GGA", H="CAT", I="ATA", L="TTA", K="AAA",
+                 M="ATG", F="TTT", P="CCA", S="TCA", T="ACA", W="TGG", Y="TAT", V="GTA")
+    first = "".join(codon[x] for i, x in enumerate(q[:150]) if i % 23 != 22)          # as sensors have it: other codons, a few changes
+    r = _annotate(page, _filler(3000, 9109) + "ATG" + gene[3 * 171:].removesuffix("TAA") + "GGTGGCACCGGCGGCAGC" + first + "TAA" + _filler(3000, 9110))
+    assert not [f for f in r["insights"]["findings"] if "does not glow" in f["text"]]

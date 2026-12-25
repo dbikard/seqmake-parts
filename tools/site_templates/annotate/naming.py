@@ -112,7 +112,7 @@ def name_changes(rec, cards: dict, seqs: dict) -> None:
 def colour(q: str) -> str:
     """The aromatic residue of the chromophore of an Aequorea GFP: with Tyr it is no CFP,
     with Trp no GFP, however few residues differ."""
-    m = re.search(r"T[LF].([YWHF])G[VILA]QC", q)
+    m = re.search(r"T[LF].([YWHF])G[VILA][QM]C", q)       # Met in Citrine and the Venus made from it
     return m[1] if m else ""
 
 
@@ -1081,16 +1081,16 @@ def natural_kin(rec, cards: dict, seqs: dict, finds: list[dict]) -> None:
     text = None
     for x in finds:
         c, q = cards.get(x.get("slug"), {}), (seqs.get(x.get("slug")) or ("", ""))[1].rstrip("*")
-        if not c.get("marks") or not q or not x["title"].startswith(("A relative of", "A piece of")):
+        if not c.get("marks") or not q or not x["title"].startswith(("A relative of", "Matches part of")):
             continue
-        if x["title"].startswith("A piece of"):       # only in the piece itself: a whole copy may be here too
+        if x["title"].startswith("Matches part of"):       # only in the piece itself: a whole copy may be here too
             own = rec.seq[x["start"] - 1:x["end"]] if x["start"] <= x["end"] else rec.seq[x["start"] - 1:] + rec.seq[:x["end"]]
             here = " ".join(_translate(rec, str(s[k:])) for s in (own, own.reverse_complement()) for k in range(3))
         elif text is None:
             ring = rec.seq + rec.seq[:3000]
             text = " ".join(_translate(rec, str(s[k:])) for s in (ring, ring.reverse_complement()) for k in range(3))
         around = lambda at, r: q[max(0, at - 6):at - 1] + r + q[at:at + 5]
-        if not x["title"].startswith("A piece of"):
+        if not x["title"].startswith("Matches part of"):
             here = text
         if all(around(at, old) in here and around(at, new) not in here for at, old, new in c["marks"]):
             made = _join([f"{old}{at}{new}" for at, old, new in c["marks"]][:6])
