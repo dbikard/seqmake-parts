@@ -14,70 +14,8 @@ _HOST = {"e_coli": "E. coli", "bacteria": "other bacteria", "s_cerevisiae": "S. 
          "yeast": "yeast", "mammalian": "mammalian cells", "plants": "plants", "insect": "insect cells"}
 
 
-def _leads_to(promoter, gene, n: int, most: int = 1000) -> bool:
-    """The promoter reads towards the gene and ends at most ``most`` bp before it."""
-    if promoter.location.strand != gene.location.strand:
-        return False
-    (a, b), (c, d) = bounds(promoter, n), bounds(gene, n)
-    return ((c - b if gene.location.strand == 1 else a - d) % n) <= most
-
-
 # origins that work only with their own replication protein
 _HELPED = {"RK2_oriV": "trfA", "pWV01_ori": "repA_pWV01|repA_pSH71", "pBBR1_oriV": "pBBR1_Rep", "pVS1_oriV": "pVS1_RepA", "pJV1_ori": "pJV1_Rep", "RSF1010_oriV": "RSF1010_RepA"}
-
-
-def _has_core(g) -> bool:
-    """A piece that drives the gene as the whole promoter does: the first 46 bases of EM7 hold both boxes and the start
-    of the RNA, and the SV40 promoter works with one of its two 72 bp repeats."""
-    span = piece_range(_label(g)) or (99, 0)
-    return slug_of(g) == "PEM7" and span[0] <= 2 and span[1] >= 46 or slug_of(g).startswith("PSV40") and span[0] <= 150 and span[1] >= 320
-
-
-def _selected(rec, f, c: dict, cards: dict) -> list[str] | None:
-    """The kinds of cell in which this copy of a resistance gene selects; empty when that is
-    not known, None when it is no marker here (cat as a reporter)."""
-    n, own = len(rec.seq), _cells(c)
-    promoters = [g for g in top_parts(rec) if cards.get(slug_of(g), {}).get("feature_type") == "promoter" and (not is_piece_of_part(g, cards) or _has_core(g))
-                 and not re.match(r"P?T7|P?T3|P?SP6", slug_of(g))         # read by a phage's polymerase only
-                 and (slug_of(g) != "CMV" or "TATATAAGCAGAGCT" in str(g.extract(rec.seq)).upper())]     # without its TATA box it is an enhancer
-    near = [g for g in promoters if _leads_to(g, f, n, 300)]
-    if own == ["bacteria"] and re.match("cat|CmR", slug_of(f)) and "bacteria" not in {x for g in near for x in _cells(cards[slug_of(g)])} \
-            and any(re.search("poly_?A|SV40_PA", slug_of(g)) and _leads_to(f, g, n, 1200) for g in top_parts(rec)):
-        return None
-    if own == ["bacteria"] and re.match("cat|CmR", slug_of(f)) and not near:
-        # no promoter of the catalog and no ribosome binding site in front of it: a cassette for other cells (Toxoplasma)
-        s, e = bounds(f, n)
-        ring = str(rec.seq).upper() * 2
-        front = ring[n + s - 26:n + s - 1] if f.location.strand != -1 else ring[e:e + 25][::-1].translate(str.maketrans("ACGT", "TGCA"))
-        if len(front) == 25 and not re.search("AGGA|GGAG|GAGG|AAGG", front):
-            return []
-    if any(slug_of(g) == "PpHIS4" for g in top_parts(rec)) and slug_of(f).startswith("kanR_Tn903"):
-        return []                       # it also selects Pichia with many copies
-    if own == ["mammalian cells"] and any(_cells(cards[slug_of(g)]) == ["insect cells"] for g in promoters):
-        return []                       # vectors of fly cells use the same genes
-    if own == ["mammalian cells"] and not any("mammalian cells" in _cells(cards[slug_of(g)]) for g in promoters):
-        return []                       # trypanosomes, algae and others are selected with the same genes
-    # (no intron parts a gene of bacteria from its promoter; the SV40 promoter may stand between them)
-    here = {x for g in promoters if _leads_to(g, f, n) for x in _cells(cards[slug_of(g)]) if x != "bacteria" or _leads_to(g, f, n, 600)}
-    if near and "plants" not in own and all(_cells(cards[slug_of(g)]) == ["plants"] for g in near):
-        return ["plants"]
-    told = [x for x in own if x in here]
-    if own and "bacteria" not in own and any(slug_of(g) == "PEM7" for g in near):
-        # EM7 is put in front of a resistance gene to select in E. coli as well: when the other promoter is not known, say nothing
-        told = ["bacteria", *told] if told else []
-        if not told:
-            return []
-    if not told:
-        if near and here and "bacteria" not in here:
-            return sorted(here)         # behind a promoter of other cells the gene selects those
-        if near and own != ["bacteria"]:
-            return []                   # a promoter whose cells are not known
-        if len(own) > 1:                # it works in several kinds of cell, and nothing here says in which
-            return ["?"] if "bacteria" in own else []
-        told = own
-    if "plants" in told and len(told) > 1 and _transferred(f, rec, cards) is False:
-        told = [x for x in told if x != "plants"]
-    return told
 
 
 # the stretch of an origin that replicates on its own, as its page gives it
@@ -135,41 +73,18 @@ def profile(rec, cards: dict) -> dict:
                 where = c.get("host_name") if h == "bacteria" and c.get("host_name") else _HOST.get(h)
                 if where and where not in hosts:
                     hosts.append(where)
-        # a gene fused to a Gateway site has lost its own start, and its promoter
-        if c.get("marker") and not is_piece_of_part(f, cards) and any(slug_of(g).startswith("Gateway_att") and _overlap(f, g) >= 10 for g in top_parts(rec)):
-            continue
-        if c.get("marker") and (told := _selected(rec, f, c, cards)) is not None:
-            if c["marker"] not in markers:
-                markers.append(c["marker"])
-                selects[c["marker"]] = told
-            else:                       # a second copy, behind another promoter
-                was = selects[c["marker"]]
-                selects[c["marker"]] = [*was, *(x for x in told if x not in was)] if was and told else []
+        # where a resistance gene is used is told from the gene alone, never from what stands around it
+        if c.get("marker") and c["marker"] not in markers:
+            markers.append(c["marker"])
+            selects[c["marker"]] = _cells(c)
         if c.get("lacks") and name not in markers:
             markers.append(name)
             # the notes name the cells when they are not yeast ("Aspergillus, without uracil")
-            # without its own start codon it is read from the gene in front of it: a reporter, or behind another promoter
-            fused = _size(f) >= 300 and str(f.extract(rec.seq)[:3]).upper() != "ATG"
-            # in a plasmid with nothing else for yeast it is a marker of E. coli mutants (one-hybrid reporters), or for integration
-            if ", without " not in c["lacks"] and not any("yeast" in _cells(d) for g in top_parts(rec) if slug_of(g) != slug and not (d := cards.get(slug_of(g), {})).get("lacks")):
-                fused = True
-            # behind another promoter these two are the reporters of one-hybrid and two-hybrid plasmids
-            own = {"HIS3": "HIS3_promoter", "URA3": "PURA3"}.get(slug)
-            if own and not any(slug_of(g).startswith(own) and _leads_to(g, f, len(rec.seq), 300) for g in top_parts(rec)):
-                fused = True
-            selects[name] = [] if fused else [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
+            selects[name] = [c["lacks"] if ", without " in c["lacks"] else f"yeast, without {c['lacks']}"]
     # each was measured alone: beside an origin that makes more copies the lower number does not hold
     if any(re.match("pUC|ColE1|p15A|CloDF|RSF_ori", m["slug"]) for m in copies):
         both = any(m["slug"].startswith("RSF1010") for m in copies)
         copies = [m for m in copies if not re.match("RK2|pBBR1|RSF1010", m["slug"]) and not (both and re.match("p15A|CloDF|RSF_ori", m["slug"]))]
-    # the only gene that can select the plasmid in E. coli does so
-    open_ = [k for k, v in selects.items() if "?" in v]
-    alone = len(open_) == 1 and "E. coli" in hosts and not any("bacteria" in v for v in selects.values())
-    for k in open_:
-        selects[k] = [x for x in selects[k] if x != "?"] or (["bacteria"] if alone else [])
-    # a plasmid of E. coli is selected there by one of its genes: when none is known to do it, say nothing of cells
-    if "E. coli" in hosts and markers and not any("bacteria" in x for x in selects.values()):
-        selects = {k: (v if v and ", without " in v[0] else []) for k, v in selects.items()}
     return {"replicates_in": hosts, "origins": origins, "copies": copies, "markers": markers, "selects": selects}
 
 
@@ -222,19 +137,3 @@ def stories_for(rec, stories: dict, cards: dict) -> list[dict]:
         head = st["common_name"] if slug in st.get("names", [slug]) else cards.get(slug, {}).get("name") or st["common_name"]
         out.append({**st, "slug": slug, "common_name": head})
     return out
-
-
-def _transferred(f, rec, cards: dict) -> bool | None:
-    """Between the T-DNA borders, on the side without a bacterial origin; None without two borders."""
-    n = len(rec.seq)
-    rb = [bounds(g, n)[0] for g in top_parts(rec) if slug_of(g).startswith("T-DNA_right_border") and not is_piece_of_part(g, cards)]
-    lb = [bounds(g, n)[0] for g in top_parts(rec) if slug_of(g).startswith("T-DNA_left_border") and not is_piece_of_part(g, cards)]
-    origins = [bounds(g, n)[0] for g in top_parts(rec) if g.type == "rep_origin" and "bacteria" in " ".join(cards.get(slug_of(g), {}).get("hosts", []) + ["bacteria"])
-               and not _NOT_A_REPLICON.match(slug_of(g)) and not is_piece_of_part(g, cards)]
-    if len(rb) != 1 or len(lb) != 1 or not origins:
-        return None
-    a, b = min(rb[0], lb[0]), max(rb[0], lb[0])
-    inner = [a < x < b for x in origins]
-    if len(set(inner)) > 1:
-        return None
-    return (a < bounds(f, n)[0] < b) != inner[0]

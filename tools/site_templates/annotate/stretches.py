@@ -437,7 +437,7 @@ def frame_text(g: dict) -> str:
             return ""                   # an open frame that runs into a gene of the backbone by chance
         if g["opens"]:
             return f"{one} leads from this stretch into {into}, which has a start codon of its own."
-        return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and {into}: they are read as one protein."
+        return f"{one} holds {'' if g['whole'] else 'part of '}this stretch and {into}."
     # on real plasmids most frames under 200 codons are no gene, nor are those that leave the stretch or face another
     if g["rival_aa"] or not g.get("yours") and n < 200 or g["beyond"] and n < 300:
         return ""

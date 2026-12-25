@@ -264,8 +264,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                                      "It is read in one frame, about as long as the catalog's. " if abs(len(got) - len(prot)) <= 0.03 * len(prot) else
                                      f"It is read in one frame, {len(got):,} residues against {len(prot):,} in the catalog's part. ")
                                     + ("All but a few of its residues are those of the catalog's." if share > 0.985 else
-                                       f"About {_pct(share)} of the protein is the same as the catalog's."
-                                       + (" It may be another gene of the same family, or an engineered form." if like else ""))})
+                                       f"About {_pct(share)} of the protein is the same as the catalog's.")})
                 if f.location.strand in (1, -1) and (cut := _open_intron(str(f.extract(rec.seq)).upper(), prot)):
                     u, v = (s + cut[0] + 1, s + cut[1]) if f.location.strand == 1 else (e - cut[1] + 1, e - cut[0])
                     out[-1] |= {"title": f"{name} with an intron",
@@ -302,10 +301,10 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
             if other:
                 f.qualifiers["like"] = ["yes"]
             out.append({**row, "kind": "broken" if broken else "spliced", "tone": "check" if broken else "found", "minor": not broken, "score": 92 if broken else 50,
-                        "title": f"{name}{' or a relative' if other else ''}, interrupted",
+                        "title": f"{name}, interrupted",
                         "text": (f"The parts that encode the protein are here, in order, but for its last {gone} residues," if (gone := len(prot) - 1 - max(union)) >= 8 else
                                  "The parts that encode the protein are here, in order," if other else "The parts that encode the protein are all here, in order,") + " with extra bases between them"
-                                + (". Read as it is, it gives no resistance in bacteria: worth checking." if broken else "." if plain else ", as in a gene with introns.")
+                                + (". Worth checking." if broken else ".")
                                 + (" At least three of its residues are not those of the catalog's." if other else "")})
         elif len(set().union(*(m for i, m in reads_of.items() if i != single)) - set(reads[single])) < 10:
             label = f"{c.get('name', slug)} [stop codon]"
@@ -355,7 +354,7 @@ def whole_genes(rec, cards: dict, seqs: dict) -> list[dict]:
                         "title": f"The reading frame of {name} is interrupted",
                         **({"source": known["source"], "url": known["url"]} if known else {}),
                         "text": "All of the gene is here, but bases added or lost inside it split it over more than one reading frame. "
-                                + (known["text"] if known else "It was knocked out on purpose, or it carries a mutation or an error in the sequence: worth checking.")})
+                                + (known["text"] if known else "Worth checking.")})
         f.qualifiers["label"] = [label]
         for g in rec.features:
             if raw in map(str, g.qualifiers.get("parent", [])):
@@ -569,7 +568,7 @@ def permuted(rec, cards: dict, seqs: dict) -> list[dict]:
                     "title": f"A circularly permuted {_names(cards[slug], slug) if true else 'GFP' if colour(whole) else 'relative of ' + _names(cards[slug], slug)}",
                     "text": "The second part of the protein comes before the first, joined by a short linker. " + (
                         f"About {away} residues of the protein are not in it, so it is only a part of one." if away >= 10 else
-                        "A fluorescent protein rebuilt this way can still become fluorescent, and many sensors are made with one."),
+                        "Many fluorescent sensors are built this way."),
                     "source": "PMID 10500161", "url": "https://pubmed.ncbi.nlm.nih.gov/10500161/"})
     return out
 
