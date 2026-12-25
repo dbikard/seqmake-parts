@@ -1,4 +1,4 @@
-# SeqMake Parts
+# Plasmidpedia
 
 **What is on your plasmid?** [Paste a sequence](https://dbikard.github.io/seqmake-parts/annotate/)
 and get a map of its known parts, including pieces your file may not name; what they

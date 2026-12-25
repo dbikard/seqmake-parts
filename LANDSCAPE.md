@@ -83,7 +83,7 @@ That second observation is the gap this project is built around.
 
 ## Where this project sits
 
-**SeqMake Parts** is deliberately **not** another registry platform, federated
+**Plasmidpedia** is deliberately **not** another registry platform, federated
 search portal, or physical repository. It is a **standalone, reusable dataset** —
 a provenance-tracked knowledge base of standard parts — with a few defining
 choices that distinguish it from everything in the table above:
@@ -146,7 +146,7 @@ trust-rated, shipped as standards-based FAIR files.
 
 ### Naming & identity
 
-The project is named **SeqMake Parts** and mints its permanent IRIs under
+The site is named **Plasmidpedia**. The project mints its permanent IRIs under
 `https://w3id.org/seqmake/parts/` — the parts dataset within the **SeqMake**
 house brand (the same brand as the embedded part-view widget). This is a
 deliberate move *away* from the working name "bioparts": JBEI's portal already

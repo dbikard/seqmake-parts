@@ -48,7 +48,7 @@ ANNOTATE_WHEEL = ROOT / "docs" / "assets" / "annotate"
 E = html.escape
 
 
-NAME = "SeqMake Parts"
+NAME = "Plasmidpedia"
 REPO = "https://github.com/dbikard/seqmake-parts"
 SITE_URL = "https://dbikard.github.io/seqmake-parts/"
 

@@ -156,7 +156,7 @@ def tag(version: str | None, commit: str, push: bool) -> str:
         if r["version"] not in {x["version"] for x in listed}:
             sys.exit(f"{sha[:10]} does not list release {r['version']}; merge the release first")
     name = f"v{r['version']}"
-    _git("tag", "-a", name, sha, "-m", f"SeqMake Parts {r['version']} ({r['n_parts']} parts)")
+    _git("tag", "-a", name, sha, "-m", f"Plasmidpedia {r['version']} ({r['n_parts']} parts)")
     if push:
         _git("push", "origin", name)
     return name
