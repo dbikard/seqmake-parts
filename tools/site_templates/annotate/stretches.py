@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from seqmake.annotate.label_format import piece_range
-from seqmake.annotate.orf_detect import detect_orfs
+from seqmake.annotate.orf_detect import detect_orfs, unexplained_orfs
 
 from record import (
     glows,
@@ -347,31 +347,21 @@ def unexplained(rec, own=(), cards: dict | None = None, known=()) -> list[dict]:
     return sorted(out, key=lambda g: (-g["orf_aa"], -g["length"]))
 
 
-ORF_AA = 150                # codons outside every known part: an open reading frame that is drawn; from MIN_ORF_AA on, a minor one
-
-
-def open_frames(rec, cards: dict) -> list[dict]:
-    """The open reading frames (ATG to stop) with MIN_ORF_AA codons or more that lie in nothing already drawn,
-    longest first, each as a row for the page, with its ``location``. One rule for frames over each other: one that has more
-    than a fifth of its bases in a frame longer by a tenth is left out. A frame the engine drew already, as a
-    fusion of known parts and unnamed residues, keeps that feature (``location`` None) and its name.
-    Counted on 201 genes of 240 plasmids, each hidden from the catalog in turn: 92% found, 87% of them drawn from ORF_AA on."""
+def open_frames(rec, cards: dict, least: int = MIN_ORF_AA, starts=("ATG",)) -> list[dict]:
+    """The open reading frames (start codon to stop) with ``least`` codons or more that lie in nothing already drawn,
+    as the engine picks them (``unexplained_orfs``), each as a row for the page, with its ``location``. A frame the engine
+    drew already, as a fusion of known parts and unnamed residues, keeps that feature (``location`` None) and its name."""
     from Bio.SeqFeature import CompoundLocation, SimpleLocation
     n = len(rec.seq)
     drawn = [f for f in rec.features if f.location is not None and f.type != "source" and "minor" not in f.qualifiers.get("tier", [])]
     made = [f for f in drawn if "fusion" in f.qualifiers.get("source", [])]
-    mask = coverage_mask([f for f in drawn if f not in made], n)
-    kept, rows = [], []
-    for o in detect_orfs(rec, min_length_aa=MIN_ORF_AA, start_codons={"ATG"}).orfs:
+    rows = []
+    for o in unexplained_orfs(rec, least, set(starts), [f for f in drawn if f not in made]):
         segs = o.segments or [(o.start, o.end)]
         size = sum(e - s for s, e in segs)
-        free = size - sum(sum(mask[s:e]) for s, e in segs)
-        if free < 3 * MIN_ORF_AA or any(_shared(o, p) > 0.2 * size and p.length_aa >= 1.1 * o.length_aa for p in kept):
-            continue
-        kept.append(o)
         parts = [SimpleLocation(s, e, o.strand) for s, e in segs]
         row = {"label": f"ORF ({o.length_aa:,} codons)", "start": o.start % n + 1, "end": (o.end - 1) % n + 1, "strand": "-" if o.strand == -1 else "+",
-               "minor": free < 3 * ORF_AA, "codons": o.length_aa, "protein": o.protein_seq, "at": [o.start % n + 1, (o.end - 1) % n + 1][::o.strand],
+               "codons": o.length_aa, "protein": o.protein_seq, "at": [o.start % n + 1, (o.end - 1) % n + 1][::o.strand],
                "location": parts[0] if len(parts) == 1 else CompoundLocation(parts)}
         row["seq"] = str(row["location"].extract(rec.seq))
         inside = sorted((f for f in top_parts(rec) if f in drawn and cards.get(slug_of(f), {}).get("coding") and f.location.strand == o.strand and _in_orf(f, segs)
@@ -379,7 +369,7 @@ def open_frames(rec, cards: dict) -> list[dict]:
         row["holds"] = list(dict.fromkeys(_called(f, cards) for f in inside[::o.strand]))
         for f in made:
             if f.location.strand == o.strand and sum(max(0, min(e, y) - max(s, x)) for s, e in segs for x, y in spans(f)) >= 0.8 * size:
-                row |= {"location": None, "label": _label(f), "start": bounds(f, n)[0], "end": bounds(f, n)[1], "minor": False}
+                row |= {"location": None, "label": _label(f), "start": bounds(f, n)[0], "end": bounds(f, n)[1]}
         rows.append(row)
     return rows
 
@@ -388,7 +378,7 @@ def beside_frames(rec, left: list, frames: list) -> list[dict]:
     """The unexplained stretches without the frames drawn in them, which have a card: what is left
     of a stretch beside them counts from MIN_GAP_BP on."""
     n, mask, out = len(rec.seq), bytearray(len(rec.seq)), []
-    for r in (r for r in frames if not r["minor"]):
+    for r in frames:
         for s, e in [(r["start"] - 1, r["end"])] if r["start"] <= r["end"] else [(r["start"] - 1, n), (0, r["end"])]:
             mask[s:e] = b"\x01" * (e - s)
     for g in left:

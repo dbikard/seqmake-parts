@@ -3554,7 +3554,7 @@ def test_what_a_recombinase_does_is_told_without_the_promoter(page, promoter):
 def _orfs(page, seq, name=""):
     r = _annotate(page, seq, name)
     drawn = {(f["start"], f["end"], f["strand"]) for f in r["molecule"]["features"] if f["label"].startswith("ORF (")}
-    return r, [o for o in r["orfs"] if not o["minor"]], drawn
+    return r, r["orfs"], drawn
 
 
 @engine
@@ -3600,12 +3600,25 @@ def test_a_gene_of_the_file_is_not_drawn_twice(page):
 
 
 @engine
-def test_a_short_frame_is_minor_and_not_in_the_download(page):
-    s = _filler(300, 7031) + "TAACTAACTAA" + _open(120, 7032) + "TAA" + _part("pUC_ori") + _filler(300, 7033)
-    r = _annotate(page, s)
-    assert [o["minor"] for o in r["orfs"] if o["codons"] == 120] == [True]
-    f = next(f for f in r["molecule"]["features"] if f["label"] == "ORF (120 codons)")
-    assert f["qualifiers"]["tier"] == ["minor"] and "ORF (120 codons)" not in r["genbank"]
+def test_the_visitor_chooses_which_frames_to_show(page):
+    """Shorter ones, other start codons or none: map, list and download follow, without another annotation."""
+    s = (_filler(300, 7031) + "TAACTAACTAA" + _open(120, 7032) + "TAACTAACTAA" + "GTG" + _open(200, 7034)[3:].replace("ATG", "GCG")
+         + "TAA" + _part("pUC_ori") + _filler(300, 7033))
+    ask = lambda **k: json.loads(page.frames(json.dumps({"shown": True, "least": 150, "alt": False, **k})))
+    def shown(r):
+        rows = {o["label"] for o in r["orfs"]}
+        assert rows == {f["label"] for f in r["molecule"]["features"] if f["label"].startswith("ORF (")}
+        assert all(x in r["genbank"] for x in rows) and r["genbank"].count("open reading frame found") == len(rows)
+        return rows
+    first = shown(_annotate(page, s))
+    assert "ORF (120 codons)" not in first and first == shown(ask())
+    assert shown(ask(least=100)) >= first | {"ORF (120 codons)"}
+    alt = ask(alt=True)
+    assert "ORF (200 codons)" in shown(alt) and "ORF (200 codons)" not in shown(ask(least=100))
+    assert next(o for o in alt["orfs"] if o["codons"] == 200)["protein"][0] == "M" and "/transl_table=11" in alt["genbank"]
+    assert not shown(ask(shown=False)) and shown(ask()) == first
+    # given with the plasmid, the same choice holds
+    assert shown(json.loads(page.annotate(s.encode(), "", True, '{"least": 100}'))) == shown(ask(least=100))
 
 
 @engine

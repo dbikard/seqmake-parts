@@ -1,9 +1,10 @@
 // The annotation page's worker: Pyodide + seqmake-annotate, off the main thread.
 // Everything is fetched from this site (no CDN): Pyodide under ../../pyodide/,
 // the engine wheel, the catalog bundle and the page's Python next to this file.
-// Messages in:  {type: "boot"} | {type: "annotate", id, name, bytes (ArrayBuffer), circular}
+// Messages in:  {type: "boot"} | {type: "annotate", id, name, bytes (ArrayBuffer), circular, orfs} |
+//               {type: "orfs", id, orfs}     orfs: the open reading frames to show, as JSON
 // Messages out: {type: "status", text} | {type: "ready", info} |
-//               {type: "result", id, json} | {type: "error", id?, text}
+//               {type: "result", id, json} | {type: "orfs", id, json} | {type: "error", id?, text}
 "use strict";
 
 const HERE = self.location.href.replace(/[^/]*$/, "");
@@ -56,9 +57,10 @@ self.onmessage = async (ev) => {
     ready = ready || boot();
     const page = await ready;
     up = true;
+    if (msg.type === "orfs") self.postMessage({ type: "orfs", id: msg.id, json: page.frames(msg.orfs) });
     if (msg.type !== "annotate") return;
     const t = performance.now();
-    const json = page.annotate(new Uint8Array(msg.bytes), msg.name || "", !!msg.circular);
+    const json = page.annotate(new Uint8Array(msg.bytes), msg.name || "", !!msg.circular, msg.orfs || "");
     self.postMessage({ type: "result", id: msg.id, json,
                        seconds: +((performance.now() - t) / 1000).toFixed(2) });
   } catch (e) {
