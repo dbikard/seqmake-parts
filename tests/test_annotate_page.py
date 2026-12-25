@@ -3478,3 +3478,88 @@ def test_a_lacz_alpha_with_another_cloning_site_lacks_nothing(page):
     q = _part("lacZ_alpha").rstrip("*")
     r = _annotate(page, _part("Plac") + _filler(30, 6361) + "ATGACC" + _coded("YD" + q[2:18] + q[27:]) + "GGCGCCTGA" + _filler(300, 6362))
     assert any("lacZ" in p["label"] for p in r["parts"]) and not any("without residues" in f["title"] for f in r["insights"]["findings"]), [p["label"] for p in r["parts"]]
+
+
+@engine
+def test_a_t7_promoter_does_not_make_a_marker_select_in_bacteria(page):
+    told = lambda p: _annotate(page, _part("pUC_ori") + _filler(300, 6371) + p + _filler(300, 6372) + _part("PSV40") + _filler(60, 6373) + _coded(_part("kanR_Tn5"))
+                               + "TAA" + _filler(300, 6374) + _part("Pbla") + _coded(_part("blaTEM-116")) + "TAA")["insights"]["profile"]["selects"]
+    alone, behind = told(""), told(_part("PT7"))
+    assert alone == behind and any("mammalian cells" in v and "bacteria" not in v for v in alone.values()), (alone, behind)
+
+
+def _say(page, s):
+    r = _annotate(page, s)
+    return {f["title"]: f["text"] for f in r["insights"]["findings"]}, [p["label"] for p in r["parts"]]
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_lox_site_with_one_arm_changed_is_a_whole_site(page, flip):
+    q = _part("lox2272")
+    s = q[:4] + "CG"[::-1] + q[6:8] + "A" + q[9:]
+    _, labels = _say(page, _turned(_filler(400, 6401) + s + _filler(400, 6402), flip))
+    lox = [x for x in labels if "lox" in x]
+    assert len(lox) == 1 and not re.search(r"\(\d+-\d+\)", lox[0]), labels
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_gene_with_one_codon_changed_is_one_piece(page, flip):
+    q = _changed("CmR")
+    s = _filler(400, 6411) + "ATG" + _coded(q[4:131] + "W" + q[132:214]) + "TAA" + _filler(400, 6412)
+    _, labels = _say(page, _turned(s, flip))
+    assert len([x for x in labels if "catA1" in x]) == 1, labels
+
+
+@engine
+def test_an_intein_with_a_domain_put_in_is_that_intein(page):
+    q = _changed("Sce_VMA1_intein")
+    told, _ = _say(page, _filler(300, 6421) + "ATG" + _coded(q[:270] + _protein(50, 6422) + q[270:]) + "TAA" + _filler(300, 6423))
+    assert any("with 50 other residues put in" in t for t in told) and not any("relative" in t for t in told), told
+
+
+@engine
+def test_bases_missing_inside_a_promoter_are_counted(page):
+    q = _part("mPGK_promoter")
+    told, _ = _say(page, _filler(300, 6431) + q[82:339] + q[386:] + _filler(300, 6432))
+    text = " ".join(told.values())
+    assert "missing inside" in text and "One base differs" not in text, told
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_row_of_ggggs_is_a_linker(page, flip):
+    unit, gap = "GGTGGCGGAGGTAGC", ("GGAGGAGGTTCA", "GGCGGTGGATCT", "GGAGGTGGCTCT")
+    link = unit + "".join(g + unit for g in gap)
+    told, _ = _say(page, _turned(_filler(300, 6441) + _coded(_changed("EGFP")) + link + _coded(_changed("mCherry")) + "TAA" + _filler(300, 6444), flip))
+    assert "A linker of glycines and serines" in told, told
+    assert not any("bases stand here" in t for t in told), told
+
+
+@engine
+def test_the_first_exon_of_tat_beside_rev_is_not_a_shortened_gene(page):
+    ref = json.loads(next((ROOT / "parts").glob("*/HIV-1_Tat.json")).read_text())["sequence"]
+    rev = json.loads(next((ROOT / "parts").glob("*/HIV-1_Rev.json")).read_text())["sequence"]
+    told, labels = _say(page, _filler(300, 6451) + "TAACTGACTAA" + (ref if set(ref) <= set("ACGT") else _coded(ref))[:216] + "TAG" + _filler(900, 6452)
+                        + (rev if set(rev) <= set("ACGT") else _coded(rev))[76:] + "TAG" + _filler(300, 6453))
+    assert not any("shortened gene" in t for t in told.values()), (told, labels)
+
+
+@engine
+def test_a_cmv_without_its_tata_box_does_not_tell_of_mammalian_cells(page):
+    cmv = _part("CMV")
+    told = lambda p: _annotate(page, _part("p15A") + _filler(300, 6461) + p + _filler(20, 6462) + _part("PEM7") + "ACC" + _coded(_part("kanR_Tn5")) + "TAA" + _filler(300, 6463))["insights"]["profile"]["selects"]["NeoR/KanR"]
+    assert told(cmv) == ["bacteria", "mammalian cells"] and told(cmv[:-15]) == ["bacteria"]
+
+
+@engine
+def test_a_marker_behind_a_fly_promoter_selects_fly_cells(page):
+    told = _annotate(page, _part("pUC_ori") + _filler(300, 6471) + _part("Pbla") + _coded(_part("blaTEM-116")) + "TAA" + _filler(300, 6472) + _part("hsp70_promoter") + _filler(60, 6473) + _coded(_part("bsr")) + "TAA" + _filler(300, 6474))["insights"]["profile"]["selects"]
+    assert "insect cells" in told["BlastR"] and "mammalian cells" not in told["BlastR"] and "bacteria" not in told["BlastR"], told
+
+
+@engine
+def test_the_core_of_em7_drives_a_marker_in_bacteria(page):
+    told = _annotate(page, _filler(300, 6481) + _part("mPGK_promoter") + _filler(20, 6482) + _part("PEM7")[:49] + "ACC" + _coded(_part("kanR_Tn5")) + "TAA" + _filler(300, 6483))["insights"]["profile"]["selects"]
+    assert told["NeoR/KanR"] == ["bacteria", "mammalian cells"], told

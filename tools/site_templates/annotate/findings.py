@@ -283,8 +283,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 if k >= 4 and k > 0.04 * _size(f) / 3:
                     title = f"Matches part of {name}, or of a relative"
             elif (m := re.search(r"\(\d+-\d+\) \((?:(\d+) changes|(.+))\)$", re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))):
-                k = int(m[1]) if m[1] else m[2].count(",") + 1
-                text += f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
+                gone = re.findall(r"Δ(\d+)(?:-(\d+))?", m[2] or "")
+                k = int(m[1]) if m[1] else m[2].count(",") + 1 - len(gone)
+                text += "" if not k else f" {'One base differs' if k == 1 else f'It differs in {k} places'}."
+                text += "".join(f" Bases {x}\u2013{y} of the part are missing inside." if y else f" Base {x} of the part is missing inside." for x, y in gone[:3])
             told = f.qualifiers.get("recoded")
             if told:
                 whole_length = len((seqs.get(slug) or ("", ""))[1].rstrip("*"))
@@ -357,7 +359,11 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 title = f"An exon of {name}"
                 text = f"These {_size(f):,} bp are positions {a:,}–{b:,} of {name}. A synthetic intron of the kind used in worm vectors follows, so the gene goes on behind it."
             if c.get("feature_type") == "CDS" and a <= 3 and b < c["bp"] - 30 and _stops_after(f, rec) and not cite and not _runs_in(f, rec):
-                text += " It starts at the start codon and a stop codon follows: a shortened gene."
+                if slug == "HIV-1_Tat" and b >= 210 and any(slug_of(g) == "HIV-1_Rev" and g.location.strand == f.location.strand and piece_range(_label(g)) for g in top_parts(rec)):
+                    title = f"{name} is split by an intron"
+                    text = "This is its first exon, up to the stop codon that is read when the RNA is not spliced. The second exon lies in the same place as that of Rev, in another frame."
+                else:
+                    text += " It starts at the start codon and a stop codon follows: a shortened gene."
             if c.get("coding") and a > 60 and b >= c["bp"] - 3 and _stops_after(f, rec) and (whole_frame := _frame_before(f, rec)) >= 60:
                 text += f" It is the end of a reading frame of {whole_frame + _size(f) // 3:,} residues."
                 ring3, far = rec.seq + rec.seq + rec.seq, 3 * whole_frame
