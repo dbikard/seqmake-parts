@@ -139,6 +139,7 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 </main>
 <footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}about/">About</a><a href="{root}parts/">All parts</a>
 <a href="{root}downloads/">Download</a><a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
+<script src="{root}assets/count.js"></script>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
 </html>
@@ -948,7 +949,7 @@ def main() -> int:
     (assets / "site.css").write_text(site_css(), encoding="utf-8")
     (assets / "signs.svg").write_text(signs_svg(), encoding="utf-8")
     (assets / "search.json").write_text(json.dumps(search_index(manifest["parts"]), separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-    for name in ("site.js", "browse.js", "part.js", "suggest.js"):
+    for name in ("site.js", "count.js", "browse.js", "part.js", "suggest.js"):
         shutil.copyfile(TEMPLATES / name, assets / name)
     if WIDGET.exists():
         shutil.copyfile(WIDGET, assets / "seqmake-part-view.js")

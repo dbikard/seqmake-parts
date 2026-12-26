@@ -117,8 +117,9 @@
     worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular, orfs: JSON.stringify(orfs.set) }, [bytes]);
   }
   function give(name, bytes) {
-    take(name, bytes); run();
+    take(name, bytes); run(); happened("plasmid-annotated");
   }
+  const happened = (what) => document.dispatchEvent(new Event(what));      // for count.js, which learns only that it happened
   function take(name, bytes) {
     const head = new Uint8Array(bytes.slice(0, 5));
     // a GenBank or SnapGene file says itself whether it is circular
@@ -126,14 +127,14 @@
   }
   Site.onPlasmid = give;
   async function example() {
-    try { give("", await (await fetch("example-pUC19.fasta")).arrayBuffer()); }
+    try { take("", await (await fetch("example-pUC19.fasta")).arrayBuffer()); run(); happened("example-annotated"); }
     catch (e) { say("The example could not be loaded. Check your connection.", true); }
   }
   $("example").onclick = example;
   const asked = Site.params();
   if (asked.has("example")) example();
   else if (asked.has("mine")) Site.taken().then((p) => {
-    if (p?.json) { take(p.name, p.bytes); cards = p.cards; show(JSON.parse(p.json)); remind(); }
+    if (p?.json) { take(p.name, p.bytes); cards = p.cards; show(JSON.parse(p.json)); remind(); happened("plasmid-annotated"); }
     else if (p) give(p.name, p.bytes);
   });
   if (asked.has("mine")) history.replaceState(null, "", location.pathname);
