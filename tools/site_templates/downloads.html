@@ -1,7 +1,9 @@
 <div class="w page">
-  <h1>Use the parts in your own tools</h1>
+  <h1>Download the parts</h1>
   <p>All {{N_PARTS}} parts are free to download and use (CC BY 4.0: say where they come from). Pick the program you already use,
-    or run the annotation from a script.</p>
+    or take the whole catalog.</p>
+  <p class="acts jump"><a href="#snapgene">SnapGene</a> <a href="#benchling">Benchling</a> <a href="#geneious">Geneious</a> <a href="#ape">ApE</a>
+    <a href="#plannotate">pLannotate</a> <a href="#python">Python</a> <a href="#all">The whole catalog</a> <a href="#agents">AI agents</a></p>
   <p>The files for other programs hold less than this site:</p>
   <ul class="plain">
     <li><b>Whole parts only.</b> What lies inside a part, such as the -35 and -10 boxes of a promoter or the operators in it, is not included.
@@ -11,42 +13,41 @@
   </ul>
 
   <h2 id="snapgene">SnapGene</h2>
-  <p class="acts"><a class="btn go" href="../downloads/plasmidpedia-snapgene.gb" download>Download the features (GenBank)</a></p>
+  <p class="acts"><a class="btn go" href="plasmidpedia-snapgene.dna" download>Download the features (SnapGene file)</a></p>
   <ol><li>Open the file in SnapGene. It holds all the parts one after another: it is not a plasmid.</li>
     <li>Go to the Features tab and select all the features.</li>
     <li>In the Features menu, choose Add to Common Features.</li>
     <li>Open your plasmid and choose Detect Common Features in the same menu.</li></ol>
-  <p>The catalog holds genes as proteins, so this file writes them with codons of our choice. We are still checking whether SnapGene
-    recognises a gene written with other codons.</p>
+  <p>Genes are found by their protein, whatever their codons. Where SnapGene knows a feature already, it can offer its own instead.</p>
 
   <h2 id="benchling">Benchling</h2>
-  <p class="acts"><a class="btn go" href="../downloads/plasmidpedia-benchling.csv" download>Download the feature library (CSV)</a></p>
+  <p class="acts"><a class="btn go" href="plasmidpedia-benchling.csv" download>Download the feature library (CSV)</a></p>
   <ol><li>Create a feature library and choose Import CSV.</li><li>Pick the file. Each row says whether to match DNA or protein.</li>
     <li>Open a plasmid and run Auto annotate with this library.</li></ol>
   <p>We have not tried this file in Benchling yet. If it fails, please tell us with the button below.</p>
 
   <h2 id="geneious">Geneious</h2>
-  <p class="acts"><a class="btn go" href="../downloads/plasmidpedia-geneious.zip" download>Download the annotated parts (GenBank)</a></p>
+  <p class="acts"><a class="btn go" href="plasmidpedia-geneious.zip" download>Download the annotated parts (GenBank)</a></p>
   <ol><li>Unzip, and put both files in a new Geneious folder.</li><li>Open a plasmid, then Live Annotate &amp; Predict, Annotate from Database,
     and take that folder as the source.</li><li>Under Advanced, tick Protein Sequences, so that genes are found too.</li></ol>
   <p>We have not tried this file in Geneious yet. If it fails, please tell us with the button below.</p>
 
   <h2 id="ape">ApE</h2>
-  <p class="acts"><a class="btn go" href="../downloads/plasmidpedia-ape.txt" download>Download the feature library (text)</a></p>
+  <p class="acts"><a class="btn go" href="plasmidpedia-ape.txt" download>Download the feature library (text)</a></p>
   <p>Put the file in the folder that Preferences, Files names as Default Feature Directory. Choose it as the feature library, then use
     Features, Annotate Features Using Current Library. ApE looks for DNA only, so the file has
     promoters, origins and terminators, but not the genes, which the catalog holds as proteins.</p>
   <p>We have not tried this file in ApE yet. If it fails, please tell us with the button below.</p>
 
   <h2 id="plannotate">pLannotate</h2>
-  <p class="acts"><a class="btn go" href="../downloads/plasmidpedia-plannotate.zip" download>Download the database files</a></p>
+  <p class="acts"><a class="btn go" href="plasmidpedia-plannotate.zip" download>Download the database files</a></p>
   <p><a href="https://github.com/mmcguffi/pLannotate">pLannotate</a> 2 can search this catalog in place of its own databases. Unzip, then:</p>
   <pre>sh build.sh
 plannotate batch -i my_plasmid.gb -y plasmidpedia/databases.yml -o results</pre>
 
   <h2 id="python">Python</h2>
   <p>The annotation on this site runs on a small Python package, seqmake-annotate (Apache-2.0). It runs on your computer and needs only Biopython.</p>
-  <p class="acts"><a class="btn go" href="../downloads/plasmidpedia-parts.zip" download>Download the parts (GenBank)</a></p>
+  <p class="acts"><a class="btn go" href="plasmidpedia-parts.zip" download>Download the parts (GenBank)</a></p>
   <pre>pip install {{WHEEL}}</pre>
   <pre>from Bio import SeqIO
 from seqmake.annotate import annotate_from_library, load_catalog
@@ -56,6 +57,14 @@ record = SeqIO.read("my_plasmid.gb", "genbank")
 annotate_from_library(record, catalog)
 SeqIO.write(record, "my_plasmid.annotated.gb", "genbank")</pre>
   <p>The site adds more on top: histories, warnings, open reading frames and the names of cloned genes.</p>
+
+  <h2 id="all">The whole catalog</h2>
+  <ul class="plain">
+    <li><a href="plasmidpedia-parts.zip" download>Every part, GenBank</a>, with what lies inside it and its references</li>
+    <li><a href="https://w3id.org/seqmake/parts/catalog.json">Every part, JSON</a>, with the facts, their sources and how each was checked</li>
+    <li><a href="https://w3id.org/seqmake/parts/catalog.ttl">Every part, RDF</a> (SBOL 3 and Sequence Ontology)</li>
+  </ul>
+  <p>To stay on one version, take a <a href="https://github.com/dbikard/seqmake-parts/tags">release</a>.</p>
 
   <h2 id="agents">AI agents</h2>
   <p>Give your agent this address. It explains how to find a part, read its facts and sources, and annotate a plasmid:</p>
