@@ -481,7 +481,7 @@ def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
     (out / "contributors").mkdir()
     li = "".join(f'<li><a href="{E(p["id"])}/">{E(p["name"])}</a><br><span class="src">{count(p)}</span></li>' for p in order)
     (out / "contributors" / "index.html").write_text(page("Contributors", "The people whose work is in Plasmidpedia.",
-        f'<div class="w page"><h1>Contributors</h1><p>The people whose work is in {NAME}. <a href="../about/">How your name gets here</a></p>'
+        f'<div class="w page"><h1>Contributors</h1><p>The people whose work is in {NAME}. <a href="../about/#credit">How your name gets here</a></p>'
         + (f'<ul class="tlist">{li}</ul>' if li else '<p>Nobody is listed yet. Correct or add a part, leave your name in the form, and yours can be the first.</p>'
            f'<p class="acts">{suggest_button("Add a part", cls="btn", suggest="missing")}<a class="btn" href="../parts/">Find a part you know well</a></p>')
         + '</div>', "../"), encoding="utf-8")
