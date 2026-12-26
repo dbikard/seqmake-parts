@@ -542,7 +542,7 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (
         ("Length", _length(part)), ("Also called", E(", ".join(dict.fromkeys(also)))),
         ("Works in", E(", ".join(hosts[h]["label"] for h in part.get("hosts") or [] if h in hosts))),
-        ("Regulated by", linked("regulated_by")), ("Regulates", linked("regulates")), ("Collection", collections)) if v)
+        ("Regulated by", linked("regulated_by")), ("Regulates", linked("regulates")), ("Works with", linked("works_with")), ("Collection", collections)) if v)
     claims = [c for c in current_claims(part) if c.get("type") != "copy_number"]
     replaced = [c for c in part.get("functional_claims") or [] if c.get("superseded_by")]
     old = (f'<details><summary>{len(replaced)} earlier wording{"s" * (len(replaced) > 1)} that a check replaced</summary>'
@@ -587,7 +587,7 @@ def search_index(parts: list[dict]) -> dict:
                      "y": [x for x in p.get("synonyms") or [] if x != p["name"]], "t": p.get("part_type"), "l": p.get("length"),
                      "u": "aa" if p.get("kind") == "protein" else "bp", "o": int(p["slug"] in told), "a": _first_sentence(lede(p)),
                      "x": " ".join([tlabel(p), PART_TYPES[p["part_type"]]["label"], p.get("marker") or "", *(hosts[h]["label"] for h in p.get("hosts") or []),
-                                    *(r["name"] if isinstance(r, dict) else r for k in ("regulated_by", "regulates") for r in p.get(k) or []),
+                                    *(r["name"] if isinstance(r, dict) else r for k in ("regulated_by", "regulates", "works_with") for r in p.get(k) or []),
                                     p.get("source_accession") or ""])})
     # forms that share an everyday name are told apart by their own: "CMV promoter (pEGFP form)"
     shared: dict[str, list[dict]] = {}
