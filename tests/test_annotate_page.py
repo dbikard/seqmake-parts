@@ -3233,3 +3233,16 @@ def test_the_heat_shock_promoter_is_named_for_the_gene_it_drives(page):
     s = _filler(400, 2721) + _part("hsp-16_41_promoter") + "ATG" + _coded(_protein(150, 2722)) + _filler(500, 2723)
     labels = [p["label"] for p in _annotate(page, s)["parts"]]
     assert any(x.startswith("hsp-16.41 promoter") for x in labels) and not any(x.startswith("hsp-16.2 ") for x in labels)
+
+
+@engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_an_origin_split_by_an_insert_is_told(page, flip):
+    q = _part("f1_ori")
+    s = _part("pUC_ori") + _filler(300, 2301) + q[:200] + _filler(314, 2302) + q[200:] + _filler(300, 2303)
+    if flip:
+        from Bio.Seq import Seq
+        s = str(Seq(s).reverse_complement())
+    f = [f for f in _annotate(page, s)["insights"]["findings"] if "in two pieces" in f["title"]]
+    assert len(f) == 1 and f[0]["title"].startswith("f1 ori"), f
+    assert 300 <= int(re.search(r"(\d+) bp apart", f[0]["title"])[1]) <= 330

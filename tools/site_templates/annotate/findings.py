@@ -216,6 +216,15 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             head, tail = (a - 1, c["bp"] - b) if f.location.strand != -1 else (c["bp"] - b, a - 1)
             if re.search("[^ACGT]", ring3[n + s - 1 - head:n + s - 1] + ring3[n + e:n + e + tail]):
                 continue                # bases the file leaves open (N, R, Y...): nothing shows that the end is missing
+            if len(big) == 2 and not c.get("coding") and slug not in whole_slugs:      # all of it is here, in two pieces
+                one, two = sorted(big, key=lambda g: piece_range(str(g.qualifiers["label"][0])))
+                (p, q), (u, v) = (piece_range(str(g.qualifiers["label"][0])) for g in (one, two))
+                (x, y), (w, z) = bounds(one, n), bounds(two, n)
+                gap = (w - y - 1) % n if f.location.strand != -1 else (x - z - 1) % n
+                if v > q and 0 < gap <= 3000:
+                    out.append({"kind": "piece", "tone": "found", "minor": False, "slug": slug, "start": s, "end": e, "score": 50,
+                                "title": f"{name} is in two pieces, {gap:,} bp apart",
+                                "text": f"Positions {p:,}\u2013{q:,} of it are at {x:,}\u2013{y:,} and positions {u:,}\u2013{v:,} at {w:,}\u2013{z:,}."})
             if c.get("coding") and c.get("feature_type") == "CDS" and len(big) == 1 and lost and slug not in whole_slugs:
                 out.append({"kind": "piece", "tone": "found", "slug": slug, "start": s, "end": e,
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
