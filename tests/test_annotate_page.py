@@ -3260,3 +3260,21 @@ def test_a_shortened_promoter_is_told_though_an_origin_lies_in_it(page):
     q = _part("PSV40")
     r = _annotate(page, _part("pUC_ori") + _filler(300, 2321) + q[61:136] + "G" + q[137:] + _filler(300, 2322))
     assert any("without its first 61 bases" in f["title"] for f in r["insights"]["findings"])
+
+
+@engine
+@pytest.mark.parametrize("clip_first", [True, False])
+def test_a_fusion_of_two_forms_names_each_at_its_place(page, clip_first):
+    """CLIPf and SNAPf take different substrates: the fusion's name must not swap or repeat them."""
+    snap = _changed("SNAPf")
+    kin = {r[0]: r[1].split() for r in build_site._NAMED["SNAPf"]}
+    clip = _changed("SNAPf", *kin["CLIPf"])
+    a, b = (clip, snap) if clip_first else (snap, clip)
+    prot = _changed("T7_tag") + _protein(33, 2333) + a + _protein(85, 2334) + b + _changed("Twin_Strep_tag")
+    r = _annotate(page, _filler(300, 2331) + _coded(prot) + _filler(300, 2332))
+    order = ["CLIPf", "SNAPf"] if clip_first else ["SNAPf", "CLIPf"]
+    drawn = sorted((x["start"], x["label"]) for x in r["molecule"]["features"] if x["label"] in order)
+    assert [x[1] for x in drawn] == order
+    fusion, = (x["label"] for x in r["molecule"]["features"] if x["label"].endswith("-Twin Strep tag"))
+    # the first copy is counted in residues, or named; the one before the Twin Strep tag is the second
+    assert re.findall("SNAPf|CLIPf", fusion) in (order, order[1:]), fusion
