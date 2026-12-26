@@ -395,7 +395,8 @@ def doc_html(slug: str, desc: str = "") -> str:
 
 
 _KIND = {"parent": "The original form", "variant": "A variant of this part", "sibling": "Another variant of the same part",
-         "longer": "A longer form", "shorter": "A shorter form", "whole": "Contains this part", "piece": "Is part of it"}
+         "longer": "A longer form", "shorter": "A shorter form", "whole": "Contains this part", "piece": "Is part of it",
+         "relative": "A close natural relative"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -410,7 +411,7 @@ def relations() -> dict[str, dict[str, str]]:
             rel[a].setdefault(b, how)
     for slug in sorted(recs):
         q = recs[slug]["features"][0]["qualifiers"]
-        for key, there, here in (("variant_of", "parent", "variant"), ("sub_region_of", "longer", "shorter"), ("component", "piece", "whole")):
+        for key, there, here in (("variant_of", "parent", "variant"), ("sub_region_of", "longer", "shorter"), ("component", "piece", "whole"), ("related", "relative", "relative")):
             for n in q.get(key, []):
                 o = n if n in recs else named.get(n, "")
                 # a region inside something of another kind is a piece of it, not a shorter form

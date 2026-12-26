@@ -191,7 +191,9 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   that part's name (or a synonym) over the copy, or a `component` /
   `sub_region_of` link. Two parts at >= 98% identity over the shorter are one
   part, or one declares the other a variant with `variant_of="<name>"` on its
-  main feature (`pUC_ori` is a `variant_of` `ColE1`). A non-coding part holds
+  main feature (`pUC_ori` is a `variant_of` `ColE1`). Two natural sequences neither of
+  which was made from the other name each other with `related="<name>"` instead
+  (`pWV01_ori` and `pSH71_ori`), and then share the same ends. A non-coding part holds
   no gene (no >= 300 bp ORF over 80% of it), a DNA part is >= 20 bp unless it is
   a real short element (an RBS, an operator), and a part holds only its element.
   `tools/check_library.py` checks all of this; a part kept on purpose despite a

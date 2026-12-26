@@ -63,7 +63,7 @@ from part_json import is_sourced  # noqa: E402
 from promoter_boxes import predict  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-LINK_KEYS = ("variant_of", "component", "sub_region_of", "cognate")
+LINK_KEYS = ("variant_of", "component", "sub_region_of", "cognate", "related")
 CODING = {"CDS", "gene", "protein_domain", "sig_peptide", "mat_peptide"}
 NEAR_IDENTITY = 0.98
 NEAR_IN_IDENTITY = 0.95   # a shorter part essentially inside a longer one
