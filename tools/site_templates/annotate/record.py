@@ -230,7 +230,21 @@ def _rename_in_fusion(rec, f, old: str, new: str) -> None:
     for g in rec.features:
         raw = str((g.qualifiers.get("label") or [""])[0])
         if g.type == "CDS" and not slug_of(g) and _overlap(f, g) >= 0.9 * _size(f):
-            told = re.sub(rf"(?<![\w(]){re.escape(old)}(?![\w(]| [A-Za-z(])", new, raw, count=1)
+            # the fusion may hold the part twice (CLIPf, SNAPf): each name in the label goes to the first copy
+            # that stands behind the residues the label counts before it
+            n = len(rec.seq)
+            far = {id(h): ((bounds(h, n)[0] - bounds(g, n)[0]) if g.location.strand != -1 else (bounds(g, n)[1] - bounds(h, n)[1])) % n // 3
+                   for h in rec.features if h is f or (h is not g and h.type != "primer_bind" and _overlap(h, g) >= 0.9 * _size(h)
+                                                       and re.fullmatch(rf"{re.escape(old)}(_\d+|[ \[].*)?", str((h.qualifiers.get("label") or [""])[0])))}
+            copies, told = sorted(far, key=far.get), raw
+            for m in re.finditer(rf"(?<![\w(]){re.escape(old)}(?![\w(]| [A-Za-z(])", raw):
+                before = sum(int(x.replace(",", "")) for x in re.findall(r"\[([\d,]+) aa\]", raw[:m.start()]))
+                here = next((h for h in copies if far[h] >= before), None)
+                if here == id(f):
+                    told = raw[:m.start()] + new + raw[m.end():]
+                    break
+                if here is not None:
+                    copies.remove(here)
             if told != raw:
                 for k in rec.features:
                     if raw in map(str, k.qualifiers.get("parent", [])):
