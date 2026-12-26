@@ -11259,6 +11259,37 @@ part:PARS1 a sbol:Component ;
     cat:slug "PARS1" ;
     cat:sourceAccession "GenBank:M11199" .
 
+part:PAmCherry1 a sbol:Component ;
+    rdfs:label "PAmCherry1" ;
+    dcterms:description "Photoactivatable form of mCherry. It is dark until violet light switches it on, then glows red, with excitation at 564 nm and emission at 595 nm. It is used for super-resolution microscopy (PALM) and to follow the proteins activated in one spot of a cell." ;
+    dcterms:references pubmed:19169259,
+        pubmed:19934036 ;
+    dcterms:title "PAmCherry1" ;
+    sbol:displayId "PAmCherry1" ;
+    sbol:hasFeature part:PAmCherry1_feature_0,
+        part:PAmCherry1_feature_1,
+        part:PAmCherry1_feature_2,
+        part:PAmCherry1_feature_3,
+        part:PAmCherry1_feature_4,
+        part:PAmCherry1_feature_5,
+        part:PAmCherry1_feature_6,
+        part:PAmCherry1_feature_7,
+        part:PAmCherry1_feature_8,
+        part:PAmCherry1_feature_9 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:PAmCherry1_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/D1MPT3> ;
+    skos:altLabel "PAmCherry",
+        "photoactivatable mCherry" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "any" ;
+    cat:partType "fluorescent" ;
+    cat:slug "PAmCherry1" ;
+    cat:sourceAccession "UniProt:D1MPT3" .
+
 part:PDC1_terminator a sbol:Component ;
     rdfs:label "PDC1 terminator" ;
     dcterms:description "Terminator for genes expressed in budding yeast, from the pyruvate decarboxylase gene PDC1." ;
@@ -26246,6 +26277,29 @@ part:repA101ts a sbol:Component ;
     cat:slug "repA101ts" ;
     cat:sourceAccession "NCBI:BAA08270.1" .
 
+part:repA101ts_vector_form a sbol:Component ;
+    rdfs:label "repA101ts (vector form)" ;
+    dcterms:description "Temperature-sensitive replication protein of many low-copy E. coli vectors, such as pHSG415s and the pBRINT-Ts series. Grow the cells at 30 °C to keep the plasmid, and at a higher temperature to lose it. It carries the same temperature-sensitive change as repA101ts, and two more differences from the natural pSC101 protein." ;
+    dcterms:references pubmed:10607913,
+        pubmed:6282694 ;
+    dcterms:title "repA101ts (vector form)" ;
+    sbol:displayId "repA101ts_vector_form" ;
+    sbol:hasFeature part:repA101ts_vector_form_feature_0 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:repA101ts_vector_form_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/protein/BAC23911.1> ;
+    skos:altLabel "RepA A56V H257R Y289H" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:repA101ts_vector_form_claim_temperature_sensitive_change,
+        part:repA101ts_vector_form_claim_temperature_sensitive_replication ;
+    cat:host "e_coli" ;
+    cat:partType "replication" ;
+    cat:slug "repA101ts_vector_form" ;
+    cat:sourceAccession "NCBI:BAC23911.1" .
+
 part:repA_IncFII rdfs:label "repA_IncFII" ;
     owl:deprecated true ;
     skos:historyNote "Misnamed: its 545 aa are the RepA of Clostridium difficile plasmid pCD6 (AY350745, protein AAR13707.1), not an IncFII replication protein." ;
@@ -26385,7 +26439,7 @@ part:rep_pSC101 a sbol:Component ;
 
 part:rep_pSC101_pKD46 a sbol:Component ;
     rdfs:label "rep pSC101 (pKD46)" ;
-    dcterms:description "Replication protein of pKD46 and other temperature-sensitive helper plasmids for E. coli, which are easily removed from the cells after use. It differs from the normal pSC101 protein by one amino acid. Whether that change is what makes these plasmids temperature-sensitive is not known." ;
+    dcterms:description "Replication protein of pKD46 and other temperature-sensitive helper plasmids for E. coli, which cells lose when grown at 37 °C. It differs from the normal pSC101 protein by one amino acid. Whether that change is what makes these plasmids temperature-sensitive is not known." ;
     dcterms:references pubmed:10607913,
         pubmed:10829079,
         pubmed:11591683 ;
@@ -26401,10 +26455,33 @@ part:rep_pSC101_pKD46 a sbol:Component ;
         "repA101 (pKD46)" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
+    cat:hasFunctionalClaim part:rep_pSC101_pKD46_claim_temperature_sensitive_plasmids ;
     cat:host "e_coli" ;
     cat:partType "replication" ;
     cat:slug "rep_pSC101_pKD46" ;
     cat:sourceAccession "NCBI:AAL02049.1" .
+
+part:rep_pSC101_vector_form a sbol:Component ;
+    rdfs:label "rep pSC101 (vector form)" ;
+    dcterms:description "Replication protein of many low-copy pSC101 cloning vectors for E. coli, such as pSB4A5. It differs from the protein of natural pSC101 plasmids by two amino acids. What the two changes do is not known." ;
+    dcterms:references pubmed:10607913,
+        pubmed:6096829,
+        pubmed:6282694 ;
+    dcterms:title "rep pSC101 (vector form)" ;
+    sbol:displayId "rep_pSC101_vector_form" ;
+    sbol:hasFeature part:rep_pSC101_vector_form_feature_0,
+        part:rep_pSC101_vector_form_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:rep_pSC101_vector_form_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    skos:altLabel "Rep101 (R257, H289)",
+        "RepA H257R Y289H" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "e_coli" ;
+    cat:partType "replication" ;
+    cat:slug "rep_pSC101_vector_form" .
 
 part:rhaR a sbol:Component ;
     rdfs:label "rhaR" ;
@@ -57538,6 +57615,126 @@ part:PARS1_sequence a sbol:Sequence ;
     sbol:elements "TCGAGATAAGCTGGGGGAACATTCGCGAAAATGAAACAAGTCGGCTGTTATAGTATATTTATTATAATATTGAAAGATCTCAAAAGACTACTTATTTTTGAATGAACCAAGTATGAAATCAACCTATTTGGGGTTGACCAAAATAAGTAAATATTAATTGTCGA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PAmCherry1_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "E31V" ;
+    sbol:displayId "PAmCherry1_feature_0" ;
+    sbol:hasLocation part:PAmCherry1_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_0_range a sbol:Range ;
+    sbol:end 31 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 31 .
+
+part:PAmCherry1_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "A62T" ;
+    sbol:displayId "PAmCherry1_feature_1" ;
+    sbol:hasLocation part:PAmCherry1_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_1_range a sbol:Range ;
+    sbol:end 62 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 62 .
+
+part:PAmCherry1_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "K75N" ;
+    sbol:displayId "PAmCherry1_feature_2" ;
+    sbol:hasLocation part:PAmCherry1_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_2_range a sbol:Range ;
+    sbol:end 75 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 75 .
+
+part:PAmCherry1_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "L88F" ;
+    sbol:displayId "PAmCherry1_feature_3" ;
+    sbol:hasLocation part:PAmCherry1_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_3_range a sbol:Range ;
+    sbol:end 88 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 88 .
+
+part:PAmCherry1_feature_4 a sbol:SequenceFeature ;
+    dcterms:title "N103K" ;
+    sbol:displayId "PAmCherry1_feature_4" ;
+    sbol:hasLocation part:PAmCherry1_feature_4_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_4_range a sbol:Range ;
+    sbol:end 103 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 103 .
+
+part:PAmCherry1_feature_5 a sbol:SequenceFeature ;
+    dcterms:title "S151L" ;
+    sbol:displayId "PAmCherry1_feature_5" ;
+    sbol:hasLocation part:PAmCherry1_feature_5_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_5_range a sbol:Range ;
+    sbol:end 151 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 151 .
+
+part:PAmCherry1_feature_6 a sbol:SequenceFeature ;
+    dcterms:title "I166V" ;
+    sbol:displayId "PAmCherry1_feature_6" ;
+    sbol:hasLocation part:PAmCherry1_feature_6_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_6_range a sbol:Range ;
+    sbol:end 166 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 166 .
+
+part:PAmCherry1_feature_7 a sbol:SequenceFeature ;
+    dcterms:title "Q168P" ;
+    sbol:displayId "PAmCherry1_feature_7" ;
+    sbol:hasLocation part:PAmCherry1_feature_7_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_7_range a sbol:Range ;
+    sbol:end 168 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 168 .
+
+part:PAmCherry1_feature_8 a sbol:SequenceFeature ;
+    dcterms:title "L170V" ;
+    sbol:displayId "PAmCherry1_feature_8" ;
+    sbol:hasLocation part:PAmCherry1_feature_8_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_8_range a sbol:Range ;
+    sbol:end 170 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 170 .
+
+part:PAmCherry1_feature_9 a sbol:SequenceFeature ;
+    dcterms:title "I202R" ;
+    sbol:displayId "PAmCherry1_feature_9" ;
+    sbol:hasLocation part:PAmCherry1_feature_9_range ;
+    sbol:role so:0000110 .
+
+part:PAmCherry1_feature_9_range a sbol:Range ;
+    sbol:end 202 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:PAmCherry1_sequence ;
+    sbol:start 202 .
 
 part:PCV2_Rep_HUH_tag a sbol:Component ;
     rdfs:label "PCV2 Rep HUH tag" ;
@@ -95320,6 +95517,61 @@ part:repA101ts_feature_0_range a sbol:Range ;
     sbol:sequence part:repA101ts_sequence ;
     sbol:start 56 .
 
+part:repA101ts_vector_form_claim_temperature_sensitive_change a cat:FunctionalClaim ;
+    rdfs:label "A56V makes this protein temperature-sensitive: in the temperature-resistant revertant, valine 56 is alanine again." ;
+    dcterms:references pubmed:10607913 ;
+    prov:wasDerivedFrom pubmed:10607913 ;
+    prov:wasGeneratedBy part:repA101ts_vector_form_claim_temperature_sensitive_change_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "sequence_variant" ;
+    cat:claimValue "{\"changes\": [\"A56V\"], \"differs_from\": \"rep pSC101 (vector form)\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The repAtr was found to be the authentic reversion to the wild type" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "results" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "the change that makes the replicon temperature-sensitive" .
+
+part:repA101ts_vector_form_claim_temperature_sensitive_change_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:repA101ts_vector_form_claim_temperature_sensitive_replication a cat:FunctionalClaim ;
+    rdfs:label "pHSG415 stops replicating at high temperature and is rapidly lost from cells grown at 37 °C and above." ;
+    dcterms:references pubmed:6282694 ;
+    prov:wasDerivedFrom pubmed:6282694 ;
+    prov:wasGeneratedBy part:repA101ts_vector_form_claim_temperature_sensitive_replication_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"restrictive\": \"37 \\u00b0C and above\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "their replication ceases at high temperature and they are rapidly lost from host cells grown at temperatures of 37 degrees C and above" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "growth temperature" .
+
+part:repA101ts_vector_form_claim_temperature_sensitive_replication_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "primary" ;
+    cat:method "ai-extraction" .
+
+part:repA101ts_vector_form_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:10607913 ;
+    dcterms:title "A56V" ;
+    sbol:displayId "repA101ts_vector_form_feature_0" ;
+    sbol:hasLocation part:repA101ts_vector_form_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:repA101ts_vector_form_feature_0_range a sbol:Range ;
+    sbol:end 56 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:repA101ts_vector_form_sequence ;
+    sbol:start 56 .
+
 part:repA_claim_works_in_bacillus a cat:FunctionalClaim ;
     rdfs:label "In Bacillus subtilis, the pWV01 derivative pGK12 has about 5 copies." ;
     dcterms:references pubmed:6095756 ;
@@ -95588,6 +95840,27 @@ part:rep_pSC101_claim_copy_number_e93_provenance a prov:Activity ;
     cat:fromDoc "abstract" ;
     cat:method "ai-extraction" .
 
+part:rep_pSC101_pKD46_claim_temperature_sensitive_plasmids a cat:FunctionalClaim ;
+    rdfs:label "The Red helper plasmids, pKD46 among them, are temperature-sensitive replicons and are cured by growth at 37 °C." ;
+    dcterms:references pubmed:10829079 ;
+    prov:wasDerivedFrom pubmed:10829079 ;
+    prov:wasGeneratedBy part:rep_pSC101_pKD46_claim_temperature_sensitive_plasmids_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "conditions" ;
+    cat:claimValue "{\"restrictive\": \"37 \\u00b0C\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The Red and FLP helper plasmids can be simply cured by growth at 37°C because they are temperature-sensitive replicons." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "introduction" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "how to lose the plasmid after use" .
+
+part:rep_pSC101_pKD46_claim_temperature_sensitive_plasmids_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "full text" ;
+    cat:method "ai-extraction" .
+
 part:rep_pSC101_pKD46_feature_0 a sbol:SequenceFeature ;
     dcterms:title "H257R" ;
     sbol:displayId "rep_pSC101_pKD46_feature_0" ;
@@ -95605,6 +95878,30 @@ part:rep_pSC101_sequence a sbol:Sequence ;
     sbol:elements "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYAQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLHNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKYDLNGSFSWLTQKQRTTLENILAKYGRI" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:rep_pSC101_vector_form_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "H257R" ;
+    sbol:displayId "rep_pSC101_vector_form_feature_0" ;
+    sbol:hasLocation part:rep_pSC101_vector_form_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:rep_pSC101_vector_form_feature_0_range a sbol:Range ;
+    sbol:end 257 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:rep_pSC101_vector_form_sequence ;
+    sbol:start 257 .
+
+part:rep_pSC101_vector_form_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Y289H" ;
+    sbol:displayId "rep_pSC101_vector_form_feature_1" ;
+    sbol:hasLocation part:rep_pSC101_vector_form_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:rep_pSC101_vector_form_feature_1_range a sbol:Range ;
+    sbol:end 289 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:rep_pSC101_vector_form_sequence ;
+    sbol:start 289 .
 
 part:rhaR_feature_0 a sbol:SequenceFeature ;
     dcterms:title "HTH araC/xylS-type" ;
@@ -102253,6 +102550,12 @@ part:repA101ts_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:repA101ts_vector_form_sequence a sbol:Sequence ;
+    sbol:displayId "repA101ts_vector_form_sequence" ;
+    sbol:elements "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYVQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLRNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKHDLNGSFSWLTQKQRTTLENILAKYGRI" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:rep_pSC101_pKD46_sequence a sbol:Sequence ;
     sbol:displayId "rep_pSC101_pKD46_sequence" ;
     sbol:elements "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYAQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLRNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKYDLNGSFSWLTQKQRTTLENILAKYGRI" ;
@@ -102943,6 +103246,12 @@ part:rbcS-E9_terminator_long_form_sequence a sbol:Sequence ;
     sbol:displayId "rbcS-E9_terminator_long_form_sequence" ;
     sbol:elements "AGCTTTCGTTCGTATCATCGGTTTCGACAACGTTCGTCAAGTTCAATGCATCAGTTTCATTGCGCACACACCAGAATCCTACTGAGTTTGAGTATTATGGCATTGGGAAAACTGTTTTTCTTGTACCATTTGTTGTGCTTGTAATTTACTGTGTTTTTTATTCGGTTTTCGCTATCGAACTGTGAAATGGAAATGGATGGAGAAGAGTTAATGAATGATATGGTCCTTTTGTTCATTCTCAAATTAATATTATTTGTTTTTTCTCTTATTTGTTGTGTGTTGAATTTGAAATTATAAGAGATATGCAAACATTTTGTTTTGAGTAAAAATGTGTCAAATCGTGGCCTCTAATGACCGAAGTTAATATGAGGAGTAAAACACTTGTAGTTGTACCATTATGCTTATTCACTAGGCAACAAATATATTTTCAGACCTAGAAAAGCTGCAAATGTTACTGAATACAAGTATGTCCTCTTGTGTTTTAGACATTTATGAACTTTCCTTTATGTAATTTTCCAGAATCCTTGTCAGATTCTAATCATTGCTTTATAATTATAGTTATACTCATGGATTTGTAGTTGAGTATGAAAATATTTTTTAATGCATTTTATGACTTGCCAATTGATTGACAACATGCATCAAT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:rep_pSC101_vector_form_sequence a sbol:Sequence ;
+    sbol:displayId "rep_pSC101_vector_form_sequence" ;
+    sbol:elements "MSELVVFKANELAISRYDLTEHETKLILCCVALLNPTIENPTRKERTVSFTYNQYAQMMNISRENAYGVLAKATRELMTRTVEIRNPLVKGFEIFQWTNYAKFSSEKLELVFSEEILPYLFQLKKFIKYNLEHVKSFENKYSMRIYEWLLKELTQKKTHKANIEISLDEFKFMLMLENNYHEFKRLNQWVLKPISKDLNTYSNMKLVVDKRGRPTDTLIFQVELDRQMDLVTELENNQIKMNGDKIPTTITSDSYLRNGLRKTLHDALTAKIQLTSFEAKFLSDMQSKHDLNGSFSWLTQKQRTTLENILAKYGRI" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:rhaR_sequence a sbol:Sequence ;
@@ -104671,6 +104980,12 @@ part:GUS_sequence a sbol:Sequence ;
 part:OCT4_human_sequence a sbol:Sequence ;
     sbol:displayId "OCT4_human_sequence" ;
     sbol:elements "MAGHLASDFAFSPPPGGGGDGPGGPEPGWVDPRTWLSFQGPPGGPGIGPGVGPGSEVWGIPPCPPPYEFCGGMAYCGPQVGVGLVPQGGLETSQPEGEAGVGVESNSDGASPEPCTVTPGAVKLEKEKLEQNPEESQDIKALQKELEQFAKLLKQKRITLGYTQADVGLTLGVLFGKVFSQTTICRFEALQLSFKNMCKLRPLLQKWVEEADNNENLQEICKAETLVQARKRKRTSIENRVRGNLENLFLQCPKPTLQQISHIAQQLGLEKDVVRVWFCNRRQKGKRSSSDYAQREDFEAAGSPFSGGPVSFPLAPGPHFGTPGYGSPHFTALYSSVPFPEGEAFPPVSVTTLGSPMHSN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:PAmCherry1_sequence a sbol:Sequence ;
+    sbol:displayId "PAmCherry1_sequence" ;
+    sbol:elements "MVSKGEEDNMAIIKEFMRFKVHMEGSVNGHVFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFTWDILSPQFMYGSNAYVKHPADIPDYFKLSFPEGFKWERVMKFEDGGVVTVTQDSSLQDGEFIYKVKLRGTNFPSDGPVMQKKTMGWEALSERMYPEDGALKGEVKPRVKLKDGGHYDAEVKTTYKAKKPVQLPGAYNVNRKLDITSHNEDYTIVEQYERAEGRHSTGGMDELYK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

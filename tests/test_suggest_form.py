@@ -89,6 +89,32 @@ def test_the_visitors_sequence_is_sent_only_if_they_tick_it(page):
     assert insert[:20] in sent(page)[1]["body"]
 
 
+def test_a_feature_of_the_file_without_a_part_can_be_added_from_the_list(page):
+    page.goto(page.base + "annotate/")
+    gene = "ATG" + "GCTGAACGTTCTAAA" * 20 + "TAA"
+    whole = "GATTACACCTGAGTCA" * 20 + gene + "CCTGATTACAGAGTCA" * 20
+    rows = "".join(f"{i + 1:>9} {' '.join(whole[i:i + 60][k:k + 10] for k in range(0, 60, 10)).lower()}\n" for i in range(0, len(whole), 60))
+    gb = (f"LOCUS       x {len(whole)} bp DNA circular SYN 01-JAN-2026\nFEATURES             Location/Qualifiers\n"
+          f"     gene            321..{320 + len(gene)}\n                     /label=\"abcX\"\nORIGIN\n{rows}//\n")
+    page.set_input_files("input[type=file]", {"name": "x.gb", "mimeType": "text/plain", "buffer": gb.encode()})
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    row = page.locator("#feats > li", has_text="abcX")
+    row.locator("[data-suggest=missing]").click()
+    assert page.input_value("#sg-name") == "abcX" and gene not in page.inner_text("dialog[open]")
+    page.fill("#sg-ref", "PMID 26443021")
+    page.fill("#sg-in", "Addgene 69669")
+    _, q = sent(page)
+    assert "PMID 26443021" in q["body"] and "Addgene 69669" in q["body"] and gene not in q["body"]
+    page.check("#sg-priv")
+    page.fill("#sg-ref", "")
+    assert gene in sent(page)[1]["body"]
+    page.click("#sg-agent")
+    page.wait_for_function("document.getElementById('sg-note').textContent.startsWith('Copied')")
+    text = page.evaluate("navigator.clipboard.readText()")
+    assert "Look for a paper that describes it, " in text and "Addgene 69669" in text
+    page.keyboard.press("Escape")
+
+
 def test_every_page_has_a_link_to_report_a_mistake(page):
     pages = [p for p in SITE.rglob("index.html") if "pyodide" not in p.parts]
     without = [str(p.relative_to(SITE)) for p in pages if 'data-suggest="mistake"' not in p.read_text(encoding="utf-8")

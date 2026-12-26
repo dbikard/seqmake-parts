@@ -3,7 +3,7 @@
   "slug": "rep_pSC101_pKD46",
   "locus": "rep_pSC101_pKD46",
   "id": "rep_pSC101_pKD46",
-  "description": "Replication protein of pKD46 and other temperature-sensitive helper plasmids for E. coli, which are easily removed from the cells after use. It differs from the normal pSC101 protein by one amino acid. Whether that change is what makes these plasmids temperature-sensitive is not known.",
+  "description": "Replication protein of pKD46 and other temperature-sensitive helper plasmids for E. coli, which cells lose when grown at 37 °C. It differs from the normal pSC101 protein by one amino acid. Whether that change is what makes these plasmids temperature-sensitive is not known.",
   "molecule_type": "protein",
   "part_type": "replication",
   "locus_annotations": {
@@ -52,7 +52,7 @@
           "rep pSC101"
         ],
         "note": [
-          "The RepA protein of the Red and Int helper plasmids of Wanner and colleagues (pKD46, pKD20, pINT-ts and the pAH series). These plasmids are temperature-sensitive for replication (Haldimann & Wanner 2001). The protein differs from wild-type pSC101 RepA (UniProt P22308) only by H257R and lacks A56V, the change of repA101ts. H257R together with Y289H is found in temperature-resistant vectors such as pHSG415r (AB095956). Which change makes pKD46 temperature-sensitive is not established."
+          "The RepA protein of the Red and Int helper plasmids of Wanner and colleagues (pKD46, pKD20, pINT-ts and the pAH series). These plasmids are temperature-sensitive for replication (Haldimann & Wanner 2001). The protein differs from wild-type pSC101 RepA (UniProt P22308) only by H257R and lacks A56V, the change of repA101ts. H257R together with Y289H is found in many pSC101 cloning vectors, such as pSB4A5 (EU496098). Which change makes pKD46 temperature-sensitive is not established."
         ],
         "db_xref": [
           "NCBI:AAL02049.1"
@@ -88,5 +88,35 @@
   "provenance": {
     "sequence_source": "AY048746 (pKD46, Red recombinase plasmid) complement(3496..4446), protein AAL02049.1, identical over 316 aa."
   },
-  "variant_rationale": "The RepA of pKD46 and its relatives, one residue (H257R) from wild type. It is common on helper plasmids, which are temperature-sensitive, so it is kept as its own part."
+  "variant_rationale": "The RepA of pKD46 and its relatives, one residue (H257R) from wild type. It is common on helper plasmids, which are temperature-sensitive, so it is kept as its own part.",
+  "functional_claims": [
+    {
+      "id": "temperature_sensitive_plasmids",
+      "type": "conditions",
+      "label": "The Red helper plasmids, pKD46 among them, are temperature-sensitive replicons and are cured by growth at 37 °C.",
+      "value": {
+        "restrictive": "37 °C"
+      },
+      "confidence": "high",
+      "source": {
+        "pmid": "10829079",
+        "doi": "10.1073/pnas.120163297",
+        "quote": "The Red and FLP helper plasmids can be simply cured by growth at 37°C because they are temperature-sensitive replicons.",
+        "quote_source": "primary",
+        "section": "introduction"
+      },
+      "cross_checked": false,
+      "analysis_status": "pending",
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "full text",
+        "agent": "ai-assistant",
+        "date": "2026-12-26"
+      },
+      "usefulness": "high",
+      "usefulness_rationale": "how to lose the plasmid after use",
+      "supersedes": null,
+      "source_read": "full_text"
+    }
+  ]
 }

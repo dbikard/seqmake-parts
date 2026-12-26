@@ -3312,3 +3312,19 @@ def test_a_protein_found_in_a_part_of_a_frame_is_drawn_where_it_lies(page, flip,
     assert str(Seq(bases).translate()) == prot[50:250]
     whole, = (x for x in got["molecule"]["features"] if x["label"] == f.get("parent"))
     assert re.fullmatch(r"\[\d+ aa\]-abcD \(Escherichia coli\)-\[\d+ aa\]", whole["label"])
+
+
+@engine
+def test_a_gene_the_file_writes_only_as_gene_is_compared_like_the_others(page):
+    """MP6 names dam, seqA and others as "gene" only: dam was drawn twice, and seqA had no row in the list."""
+    dam, mine = _coded(_part("Dam")), _coded("M" + _protein(200, 6811))
+    s = _filler(400, 6812) + dam + _filler(300, 6813) + mine + _filler(400, 6814)
+    b = 700 + len(dam)
+    r = _annotate(page, _file(s, ("gene", 400, 400 + len(dam), 1, {"label": ["dam"]}), ("gene", b, b + len(mine), 1, {"label": ["abcX"]})))
+    assert [f["label"].lower() for f in r["molecule"]["features"] if not f.get("parent") and "minor" not in (f["qualifiers"].get("tier") or [])] == ["dam", "abcx"]
+    c = r["insights"]["map_check"]
+    assert [m["slug"] for m in c["matched"]] == ["Dam"] and [x["yours"] for x in c["only_yours"]] == ["abcX"]
+    assert not [g for g in r["beside"] if g["start"] < b + len(mine) and g["end"] > b], r["beside"]      # in the list, so not told again
+    # one that lies over known parts as well does not hide what is unexplained
+    wide = _annotate(page, _file(s, ("misc_feature", 100, len(s) - 100, 1, {"label": ["backbone"]})))
+    assert wide["insights"]["map_check"]["only_yours"] and wide["beside"]

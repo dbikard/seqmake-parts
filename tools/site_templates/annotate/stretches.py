@@ -376,8 +376,21 @@ def open_frames(rec, cards: dict, least: int = MIN_ORF_AA, starts=("ATG",)) -> l
     return rows
 
 
+def lying_in(yours: list, left: list, n: int) -> list[dict]:
+    """The features only the file has that lie in an unexplained stretch: the list shows them, so the stretch need not.
+    One that covers known parts too (a "backbone") says nothing of the stretch."""
+    def at(r):
+        return r["start"] - 1, (r["end"] - r["start"]) % n + 1
+    out = []
+    for f in yours:
+        a, size = at(f)
+        if any(min(a + size, b + long + d) - max(a, b + d) >= 0.8 * size for b, long in map(at, left) for d in (-n, 0, n)):
+            out.append(f)
+    return out
+
+
 def beside_frames(rec, left: list, frames: list) -> list[dict]:
-    """The unexplained stretches without the frames drawn in them, which have a card: what is left
+    """The unexplained stretches without the frames and the file's own features drawn in them, which are in the list: what is left
     of a stretch beside them counts from MIN_GAP_BP on."""
     n, mask, out = len(rec.seq), bytearray(len(rec.seq)), []
     for r in frames:

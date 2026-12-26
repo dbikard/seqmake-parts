@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 
-SITE = Path(__file__).resolve().parent.parent / "site"
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
 pytestmark = pytest.mark.skipif(
     not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),
     reason="site not built (tools/build_site.py, then tools/fetch_pyodide.py)")
@@ -135,16 +136,16 @@ def test_nothing_is_cut_at_the_edge_of_the_map(viewer):
       return r.width && (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1);
     }).map(t => t.textContent)""")
     assert not cut
-    assert "AmpR" in drawn.evaluate("() => [...document.querySelectorAll('svg text')].map(t => t.textContent)")
+    assert "blaTEM-116 (AmpR)" in drawn.evaluate("() => [...document.querySelectorAll('svg text')].map(t => t.textContent)")
 
 
 def test_map_sequence_and_list_stay_on_one_feature(viewer):
     page = viewer.page
-    row = page.locator("#feats > li", has_text="AmpR promoter").locator("button").first
+    row = page.locator("#feats > li", has_text="Pbla").locator("button").first
     row.click()
     assert page.locator("#feats > li.open").count() == 1
     page.wait_for_timeout(900)
-    assert viewer.selected() and "AmpR promoter" in viewer.frame.evaluate("() => document.body.innerText")
+    assert viewer.selected() and "Pbla" in viewer.frame.evaluate("() => document.body.innerText")
     drawn = page.query_selector(".map iframe").content_frame()
     drawn.locator("svg text", has_text="pUC ori").first.click()
     page.wait_for_function("/pUC ori/.test(document.querySelector('#feats > li.open')?.innerText)", timeout=5000)
@@ -156,7 +157,7 @@ def test_map_sequence_and_list_stay_on_one_feature(viewer):
 
 def test_the_orf_button_changes_map_list_and_download_and_keeps_the_place(viewer):
     page, frame = viewer.page, viewer.frame
-    page.locator("#feats > li", has_text="AmpR promoter").locator("button").first.click()
+    page.locator("#feats > li", has_text="Pbla").locator("button").first.click()
     listed = lambda: page.locator("#feats b", has_text="ORF (").count()
     drawn = lambda: page.query_selector(".map iframe").content_frame().locator("svg text", has_text="ORF (").count()
     before = listed()
@@ -167,7 +168,7 @@ def test_the_orf_button_changes_map_list_and_download_and_keeps_the_place(viewer
     n = listed()
     assert drawn() == n and f"ORFs {n}" in frame.evaluate("() => document.body.innerText")
     assert frame.get_by_role("dialog").count() == 1                              # still open for the next choice
-    assert "AmpR promoter" in page.locator("#feats > li.open").inner_text()
+    assert "Pbla" in page.locator("#feats > li.open").inner_text()
     ready = lambda: page.wait_for_function("document.getElementById('dlgb').hasAttribute('href')", timeout=10000)   # the file comes a moment after the map
     in_file = "() => fetch(document.getElementById('dlgb').href).then(r => r.text()).then(t => t.split('open reading frame found').length - 1)"
     ready()
@@ -179,3 +180,29 @@ def test_the_orf_button_changes_map_list_and_download_and_keeps_the_place(viewer
     assert drawn() == 0 and page.evaluate(in_file) == 0
     frame.get_by_role("button", name="150", exact=True).click()                  # the settings stay for the next plasmid: put them back
     page.wait_for_timeout(800)
+
+
+def test_a_part_goes_by_its_own_name_on_the_map_and_in_the_list(viewer):
+    """Fast-FT, a timer that turns from blue to red, was shown as "mCherry", the everyday name of the closest part."""
+    import json
+    import random
+    code = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
+    prot = list(json.loads(next((ROOT / "parts").glob("*/mCherry.json")).read_text())["sequence"].rstrip("*"))
+    name = "Fast-FT"
+    changes = json.loads((ROOT / "named_proteins.json").read_text(encoding="utf-8"))["proteins"][name]["changes"]
+    for c in changes:
+        assert prot[int(c[1:-1]) - 1] == c[0]
+        prot[int(c[1:-1]) - 1] = c[-1]
+    rnd = random.Random(1)
+    pad = lambda n: "".join(rnd.choice("ACGT") for _ in range(n))
+    page = viewer.page.context.browser.new_page()
+    page.goto(viewer.page.url.split("?")[0])
+    page.fill("#q", pad(400) + "".join(code[x] for x in prot) + "TAA" + pad(400))
+    page.keyboard.press("Enter")
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    row = page.locator("#feats > li", has_text=name)
+    row.locator("button").first.click()
+    assert "The closest part here is mCherry" in row.inner_text() and "Shaner" not in row.inner_text()
+    drawn = page.query_selector(".map iframe").content_frame().evaluate("() => [...document.querySelectorAll('svg text')].map(t => t.textContent)")
+    assert name in drawn and "mCherry" not in drawn
+    page.close()

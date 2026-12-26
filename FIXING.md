@@ -48,7 +48,9 @@ one sentence and a PMID is a complete contribution, and someone else makes the c
    `python tools/new_part.py --help`; `--from` takes the bases from the deposit and records the source:
    `ACCESSION:start..end` for DNA, `UniProt:ACCESSION` or `NCBI:ACCESSION` for a protein (a coding part
    is stored as its protein). If it is nearly identical to a part we have, add `--variant-of <that part>`.
-3. Say in one or two sentences what it is, with a reference; nothing more is required. If several forms
+3. Say in one or two sentences what it is. Look for a paper that describes it or shows that it works, and
+   for other public plasmids that carry it (Addgene numbers, GenBank accessions), and give what you find:
+   they show where the part begins and ends and which form is common. Neither is required. If several forms
    circulate, take the one most deposited plasmids carry and say so in the pull request. [`AUTHORING.md`](AUTHORING.md) has the
    rules on names, variants and overlaps; read "The model" before you choose the ends.
 4. Then steps 5 and 6 above.
