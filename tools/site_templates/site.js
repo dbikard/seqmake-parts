@@ -233,6 +233,16 @@ const Site = (() => {
     return /^#[0-9a-f]{6}$/i.test(c) ? ground(c) : "#94a3b8";
   }
   const MAP = { featureWidth: 30, viewBoxHalf: 290, cropHeight: true, heads: "all", restOpacity: 1, fontSize: 14, labelColor: "#f1f5f9" };
+  // The sequence viewer counts the bases that fit on a line when it starts, often before its font has arrived, and
+  // counts again only when its width changes: with a narrower font in the meantime, the lines end up too long.
+  // So its frame gets one pixel narrower once the font is there. Call it right after mounting the viewer in ``el``.
+  function recount(el) {
+    const f = $("iframe", el);
+    f.addEventListener("load", async () => {
+      await f.contentDocument.fonts.load("12px 'JetBrains Mono'", "ACGT").catch(() => {});
+      f.style.width = "calc(100% - 1px)";
+    }, { once: true });
+  }
   // the frame of a map takes the height of its drawing
   function fit(el, max = 9999, n = 0) {
     const f = $("iframe", el), all = [...(f?.contentDocument?.querySelectorAll("svg[viewBox]") || [])];
@@ -242,5 +252,5 @@ const Site = (() => {
   }
 
   document.addEventListener("DOMContentLoaded", () => { paint(); box(); });
-  return { ROOT, $, $$, esc, num, plural, params, sign, ink, toast, copy, index, search, near, taken, typeColor, MAP, fit, set onPlasmid(f) { onPlasmid = f; } };
+  return { ROOT, $, $$, esc, num, plural, params, sign, ink, toast, copy, index, search, near, taken, typeColor, MAP, fit, recount, set onPlasmid(f) { onPlasmid = f; } };
 })();

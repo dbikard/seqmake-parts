@@ -29,6 +29,7 @@ from pathlib import Path
 
 import markdown
 
+import source_text
 from build_catalog import build_molecule_json, load_hosts  # the real widget contract
 from fetch_proteins import VERSION as PROTEINS_VERSION
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
@@ -298,11 +299,45 @@ def report_url(part: dict) -> str:
     })
 
 
+def _capital(s: str) -> str:
+    return s[:1].upper() + s[1:]
+
+
+def _record_link(r: source_text.Record) -> str:
+    url = {"UniProt": "https://www.uniprot.org/uniprotkb/", "UniParc": "https://www.uniprot.org/uniparc/",
+           "Addgene": "https://www.addgene.org/", "iGEM": "https://parts.igem.org/Part:",
+           "NCBI protein": "https://www.ncbi.nlm.nih.gov/protein/"}.get(r.db, "https://www.ncbi.nlm.nih.gov/nuccore/")
+    return _a(url + r.acc, E(source_text.name(r)))
+
+
+def _sourced_html(part: dict) -> str:
+    """One plain sentence, the other records that carry the sequence, and the full text
+    under Details (tools/source_text.py reads the first two from the third)."""
+    text, protein = part.get("sequence_source", ""), part.get("kind") == "protein"
+    n = part.get("length") or 0
+    s = source_text.read(text, n, protein)
+    if s:
+        say, link = E(source_text.sentence(s, n, protein)), E(source_text.name(s.main))
+        out, whole = f'<p>{say.replace(link, _record_link(s.main), 1)}</p>', s.complete
+    else:
+        first = source_text.first_sentence(text)
+        out, whole = f"<p>{linkify_source(first)}</p>", first == text
+    if s and s.others:
+        same = f"Same {'residues' if protein else 'bases'}"
+        rows = "".join(
+            '<tr><td>' + "<br>".join(x for x in (E(r.about), _record_link(r),
+                                                 E(source_text.where(r, n, protein))) if x) + '</td>'
+            f'<td>{E(_capital(r.differs)) if r.differs else same}</td></tr>' for r in s.others)
+        out += ('<h3>Other records</h3><table class="recs"><thead><tr><th>Record</th>'
+                f'<th>Compared with this part</th></tr></thead><tbody>{rows}</tbody></table>')
+    return out if whole else f'{out}<details class="srcfull"><summary>Details</summary><p>{linkify_source(text)}</p></details>'
+
+
 def _source_html(part: dict) -> str:
     """Where the sequence was taken from, or, for an unsourced part, what is known and an
     invitation to name the record."""
     if part.get("sourced"):
-        return f'<h2>Sequence source</h2><p>{linkify_source(part.get("sequence_source", ""))}</p>'
+        return f'<h2>Sequence source</h2>{_sourced_html(part)}'
     closest = part.get("closest_deposit")
     near = f'<p>Closest record: {linkify_source(closest)}</p>' if closest else ""
     return ('<h2>Sequence source</h2><p>Not yet traced to a source. No public record found so far carries this exact sequence. '
@@ -431,14 +466,15 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
 {suggest_button("Suggest an edit", cls="btn", suggest="text", part=slug, name=name, field="description", file=file, now=desc)}</p>
 </div></div>
 <div class="w pbody">
-<div>{story_html(slug)}{_viewer(part, mol)}{doc_html(slug, part.get("description") or "")}{known}</div>
-<div><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}{_source_html(part)}
-{f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}
+<div>{story_html(slug)}{_viewer(part, mol)}</div>
+<div class="side"><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}
 <h2>Files</h2><p>{files}{", " + _a(f"https://www.uniprot.org/uniprotkb/{uni}", "UniProt") if uni else ""}</p>
 <h2>Something wrong, or missing?</h2>
 <p>One sentence is enough. Every suggestion is checked against its source before it is merged.</p>
 <p class="acts">{suggest_button("Suggest an edit", cls="btn", suggest="part", part=slug, name=name, file=file)}
 <noscript><a class="btn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></p></div>
+<div>{_source_html(part)}{doc_html(slug, part.get("description") or "")}{known}
+{f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}</div>
 </div>"""
     return page(part.get("display_name") or name, desc, body, root, band=t,
                 scripts=f'<script src="{root}assets/seqmake-part-view.js"></script>\n<script src="{root}assets/part.js"></script>\n')

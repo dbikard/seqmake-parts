@@ -7,6 +7,7 @@
   const main = mol.features.find((f) => !f.parent), kids = mol.features.filter((f) => f.parent);
   if (main) main.color = Site.typeColor(box.dataset.t);
   let map = null, seq = null;
+  if (!kids.length) $(".pnote").hidden = true;    // its space is kept for the note of a clicked sub-feature
   const picked = (other) => (f) => {
     other()?.select(f);
     const k = f && kids.find((q) => q.label === f.label && q.start === f.start);
@@ -20,4 +21,5 @@
     Site.fit($(".pmap"), 420);
   }
   seq = SeqmakePartView.mount($(".pseq"), mol, { ...o, height: Math.min(460, 90 + rows * (kids.length ? 46 : 22)), panels: ["sequence"], onSelect: picked(() => map) });
+  Site.recount($(".pseq"));
 })();

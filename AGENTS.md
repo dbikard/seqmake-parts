@@ -62,6 +62,8 @@ Those that use a browser also need `playwright` and the built site; CI has both.
 - `tools/verify_references.py` — compare every reference with PubMed or Crossref (title, authors, year); `--write` corrects.
 - `tools/verify_sources.py` — re-fetch each sourced part's cited records and check they contain it.
 - `tools/import_uniprot_features.py` — import residue-level features of a protein part from UniProt.
+- `tools/source_text.py` — what a part page says first about its sequence source, read from
+  `sequence_source`; `--slug` shows one part, no slug lists the texts it cannot shorten.
 - `tools/papers.py` — local library of papers and their supplements (`add`/`resolve`/`list`/`search`/`render`/`verify`/`coverage`/`request`) for
   verifying claims against paywalled PDFs and figures.
 - `tools/retire_part.py` — retire a part per the SOP (retired.json entry, names folded into the
