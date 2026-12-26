@@ -55,16 +55,22 @@ def test_geneious_and_plannotate_files_hold_the_same_sequences(out, ours):
         assert sorted(str(r.seq) for r in fasta) == want[protein] and [r.id for r in fasta] == [r["sseqid"] for r in about]
 
 
-def test_every_feature_of_the_one_record_reads_as_its_part(ours):
-    r = SeqIO.read(io.StringIO(build_exports.in_a_row(build_exports.parts())), "genbank")
+def test_snapgene_looks_for_genes_by_their_protein(out, ours):
+    """Added from a GenBank file, a gene was found only with the very codons of that file."""
+    import re
+    path = out / "plasmidpedia-snapgene.dna"
+    r = SeqIO.read(path, "snapgene")
+    assert len(r.features) == len(ours)
     for f in r.features:
         seq, protein = ours[f.qualifiers["label"][0]]
-        assert str(f.extract(r.seq).translate() if protein else f.extract(r.seq)) == seq
+        assert str(f.extract(r.seq).translate() if protein else f.extract(r.seq)) == seq and f.location.strand == 1
+    tags = re.findall(r'<Feature [^>]*>', path.read_bytes().decode("utf-8", "replace"))
+    assert sum('detectionMode="exactProteinMatch"' in x for x in tags) == sum(protein for _, protein in ours.values())
 
 
 def test_the_page_offers_files_that_exist(out):
     import re
-    page = (ROOT / "tools" / "site_templates" / "use.html").read_text(encoding="utf-8")
-    linked = set(re.findall(r'\.\./downloads/([^"]+)"', page))
+    page = (ROOT / "tools" / "site_templates" / "downloads.html").read_text(encoding="utf-8")
+    linked = set(re.findall(r'href="(plasmidpedia-[^"]+)"', page))
     assert len(linked) == 6 and all((out / name).exists() for name in linked)
     assert len(list(out.glob("*.whl"))) == 1

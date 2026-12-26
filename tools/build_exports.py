@@ -13,9 +13,11 @@ import csv
 import io
 import json
 import shutil
+import struct
 import sys
 import zipfile
 from pathlib import Path
+from xml.sax.saxutils import escape, quoteattr
 
 from Bio import SeqIO
 from Bio.Seq import Seq
@@ -25,7 +27,7 @@ from Bio.SeqRecord import SeqRecord
 ROOT = Path(__file__).resolve().parent.parent
 MIN_DNA, MIN_PROTEIN = 12, 6
 LICENSE = "Plasmidpedia parts, https://w3id.org/seqmake/parts, CC BY 4.0"
-# one codon for each residue: a gene of the catalog is a protein, and SnapGene opens DNA only
+# one codon for each residue: a gene of the catalog is a protein, and a SnapGene file holds DNA
 CODON = dict(zip("ACDEFGHIKLMNPQRSTVWY*",
                  "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT TAA".split()))
 
@@ -98,24 +100,29 @@ def genbank(ps, protein: bool) -> str:
     return out.getvalue()
 
 
-def in_a_row(ps) -> str:
-    """All parts one after another in one DNA record, each a feature: opened in SnapGene, they are all added to its common features at once."""
+def snapgene(ps) -> bytes:
+    """A SnapGene file with all the parts one after another, each a feature, to be added to its common features at once.
+
+    Only SnapGene's own format says how to look for a feature: a gene is to be found by its protein,
+    whatever its codons. The file is a row of blocks: a type, a length and the content."""
     seq, features, n = [], [], 0
-    for p in ps:
+    for i, p in enumerate(ps):
         dna = "".join(CODON[a] for a in p["seq"]) if p["protein"] else p["seq"]
-        f = _feature(p, n, n + len(dna))
-        if p["protein"]:
-            f.type = "CDS"
-            f.qualifiers.update(codon_start=["1"], translation=[p["seq"]])
-        features.append(f)
+        text = lambda name, value: f'<Q name="{name}"><V text={quoteattr(value)}/></Q>'
+        found = ' detectionMode="exactProteinMatch"' if p["protein"] else ""
+        features.append(
+            f'<Feature recentID="{i}" name={quoteattr(p["name"])} directionality="1" type="{"CDS" if p["protein"] else escape(p["type"])}" '
+            f'allowSegmentOverlaps="0" consecutiveTranslationNumbering="1"{found}>'
+            f'<Segment range="{n + 1}-{n + len(dna)}" color="{p["color"].lower()}" type="standard"{" translated=" + chr(34) + "1" + chr(34) if p["protein"] else ""}/>'
+            + ('<Q name="codon_start"><V int="1"/></Q><Q name="transl_table"><V int="1"/></Q>' + text("translation", p["seq"]) if p["protein"] else "")
+            + text("note", f"{p['about']} https://w3id.org/seqmake/parts/part/{p['slug']}") + "</Feature>")
         seq.append(dna + "N" * 20)
         n += len(dna) + 20
-    r = SeqRecord(Seq("".join(seq)), id="Plasmidpedia", name="Plasmidpedia", description=LICENSE,
-                  annotations={"molecule_type": "DNA", "topology": "linear"})
-    r.features = features
-    out = io.StringIO()
-    SeqIO.write(r, out, "genbank")
-    return out.getvalue()
+    xml = f'<?xml version="1.0"?><Features nextValidID="{len(ps)}">{"".join(features)}</Features>'
+    notes = f"<Notes><Type>Synthetic</Type><Description>{escape(LICENSE)}</Description></Notes>"
+    return b"".join(struct.pack(">BI", kind, len(data)) + data for kind, data in (
+        (9, b"SnapGene" + struct.pack(">HHH", 1, 15, 19)), (0, b"\x00" + "".join(seq).encode()),   # \x00: linear
+        (10, xml.encode()), (6, notes.encode())))
 
 
 def _zip(path: Path, files: dict) -> None:
@@ -131,7 +138,7 @@ def build(out: Path) -> dict[str, int]:
     out.mkdir(parents=True, exist_ok=True)
     ps = parts()
     (out / "plasmidpedia-benchling.csv").write_text(benchling(ps), encoding="utf-8")
-    (out / "plasmidpedia-snapgene.gb").write_text(in_a_row(ps), encoding="utf-8")
+    (out / "plasmidpedia-snapgene.dna").write_bytes(snapgene(ps))
     (out / "plasmidpedia-ape.txt").write_text(ape(ps), encoding="utf-8")
     _zip(out / "plasmidpedia-geneious.zip", {"plasmidpedia-dna.gb": genbank(ps, False), "plasmidpedia-protein.gb": genbank(ps, True)})
     _zip(out / "plasmidpedia-plannotate.zip", plannotate(ps))
