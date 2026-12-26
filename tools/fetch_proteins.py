@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from env import http_headers  # noqa: E402
+from env import download, http_headers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = "2026_04"          # the UniProt release
@@ -35,8 +35,7 @@ def main() -> int:
     cache.mkdir(parents=True, exist_ok=True)
     kept = cache / f"proteins-{VERSION}.tar"
     if not kept.exists() or hashlib.sha256(kept.read_bytes()).hexdigest() != SHA256:
-        with urllib.request.urlopen(urllib.request.Request(URL, headers=http_headers()), timeout=120) as r:
-            data = r.read()
+        data = download(urllib.request.Request(URL, headers=http_headers()))
         if hashlib.sha256(data).hexdigest() != SHA256:
             raise SystemExit(f"{URL}: not the file this version was made with")
         kept.write_bytes(data)

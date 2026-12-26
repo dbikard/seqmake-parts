@@ -56,3 +56,21 @@ def ncbi_params(params: dict | None = None) -> dict:
     if key:
         out["api_key"] = key
     return out
+
+
+def download(req, tries: int = 5, wait: float = 5) -> bytes:
+    """The bytes at an address. A server that is busy (429, 5xx) or does not answer is asked again, a little later each time."""
+    import time
+    import urllib.error
+    import urllib.request
+    for n in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if n == tries or (e.code != 429 and e.code < 500):
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if n == tries:
+                raise
+        time.sleep(wait * n)
