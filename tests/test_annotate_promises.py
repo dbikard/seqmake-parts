@@ -185,16 +185,21 @@ def test_the_end_of_the_sequence_can_be_reached_in_a_low_window(site_copy, heigh
 
 
 def test_a_plasmid_given_on_the_homepage_is_annotated_there(site_copy):
-    """The engine starts on the homepage: the annotation page opens with the result, and its own engine then
-    answers for the open reading frames. Nothing of the sequence is left in the browser's storage."""
+    """The homepage loads nothing of the engine until somebody goes to open a file. The engine then starts there, the
+    annotation page opens with the result, and its own engine answers for the open reading frames. Nothing of the
+    sequence is left in the browser's storage."""
     root, browser, url = site_copy
-    seq = "".join((root / "annotate" / "example-pUC19.fasta").read_text().splitlines()[1:])
-    page, errors = browser.new_page(), []
+    page, errors, asked = browser.new_page(), [], []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    with page.expect_worker(timeout=60000):
-        page.goto(url)
-    page.fill("#q", seq)
-    page.keyboard.press("Enter")
+    page.context.on("request", lambda r: asked.append(r.url) if re.search("/pyodide/|/annotate/", r.url) else None)
+    page.goto(url, wait_until="networkidle")
+    page.click("#q")
+    page.keyboard.type("GFP")
+    page.wait_for_selector("#qlist li")
+    assert not asked and not page.workers
+    with page.expect_worker(timeout=60000), page.expect_file_chooser() as chooser:
+        page.click("#open")
+    chooser.value.set_files(root / "annotate" / "example-pUC19.fasta")
     page.wait_for_url("**/annotate/**", timeout=90000)
     page.wait_for_function("!document.getElementById('result').hidden", timeout=8000)      # sooner than an engine can start
     assert "AmpR" in page.inner_text("#rfacts") and "What this can miss" in page.inner_text("#panel")

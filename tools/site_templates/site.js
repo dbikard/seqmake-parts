@@ -126,8 +126,8 @@ const Site = (() => {
   }
 
   // ---------------------------------------------------------------- the engine, started on the homepage
-  // It loads while the visitor looks around, so that a plasmid given here is annotated at once. Anything that goes
-  // wrong only means that the annotation page does the work, as it does for a plasmid given on another page.
+  // It is 13 MB, so it loads only once somebody goes to open a file or drags one in: choosing a file takes longer
+  // than most of the loading. Anything that goes wrong only means that the annotation page does the work, as it does for a plasmid given on another page.
   let engine = null;
   async function warm() {
     const net = navigator.connection || {};
@@ -161,7 +161,7 @@ const Site = (() => {
     const r = await navigator.serviceWorker.register(ROOT + "annotate/sw.js"), w = r.installing || r.waiting;
     if (!r.active && w) await new Promise((ok) => w.addEventListener("statechange", () => { if (w.state === "activated") ok(); }));
   }
-  addEventListener("load", () => { if (document.body.hasAttribute("data-home")) (window.requestIdleCallback || setTimeout)(warm); });
+  function start() { if (!start.done && document.body.hasAttribute("data-home")) { start.done = true; warm(); } }
   document.addEventListener("click", async (e) => {
     const a = e.target.closest?.('a[href*="annotate/?example="]');
     if (!a || !engine || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -207,10 +207,10 @@ const Site = (() => {
       else if (e.key === "Escape") { e.stopPropagation(); close(); }
     });
     ul.addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); go(+li.dataset.i); } });
-    $("#open").onclick = () => $("#file").click();
+    $("#open").onclick = () => { $("#file").click(); start(); };
     $("#file").addEventListener("change", (e) => { if (e.target.files[0]) giveFile(e.target.files[0]); e.target.value = ""; });
     // a file dropped anywhere is meant for the page, not for the browser
-    ["dragenter", "dragover"].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); document.body.classList.add("drag"); }));
+    ["dragenter", "dragover"].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); document.body.classList.add("drag"); start(); }));
     ["dragleave", "drop"].forEach((t) => document.addEventListener(t, () => document.body.classList.remove("drag")));
     document.addEventListener("drop", (e) => {
       e.preventDefault();
