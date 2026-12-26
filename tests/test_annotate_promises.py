@@ -24,6 +24,64 @@ def test_the_only_way_out_is_the_ncbi_button():
     assert code.count("<form") == 1 and "Search at NCBI (sends this" in code
 
 
+def test_the_counter_reads_nothing_a_visitor_gives():
+    """count.js is the one file that sends on its own: it sees no input, no title, no message of a page."""
+    code = re.sub(r"^\s*//.*$|\s// .*$", "", (PAGE / "../count.js").read_text(encoding="utf-8"), flags=re.M)
+    assert set(re.findall(r"https?://([a-z0-9.-]+)", code)) == {"plasmidpedia.goatcounter.com"}
+    assert not re.search(r"title|\.value|textContent|innerText|innerHTML|detail|indexedDB|localStorage|querySelector|getElementById|location\.(search|hash)|\bSite\b", code)
+    assert "new Event(what)" in (PAGE / "page.js").read_text(encoding="utf-8")      # an event that carries nothing
+
+
+@pytest.mark.skipif(not (SITE / "pyodide").exists() or not (SITE / "annotate").exists(),
+                    reason="site not built (tools/build_site.py, then tools/fetch_pyodide.py)")
+@pytest.mark.parametrize("asks_not_to_be_tracked", [False, True])
+def test_the_public_site_counts_that_a_plasmid_was_annotated_and_nothing_of_it(asks_not_to_be_tracked):
+    import mimetypes
+    from urllib.parse import parse_qs, urlsplit
+    sync_api = pytest.importorskip("playwright.sync_api")
+    seq = "".join((SITE / "annotate" / "example-pUC19.fasta").read_text().splitlines()[1:])
+    counted, elsewhere = [], []
+
+    def answer(route):
+        r, u = route.request, urlsplit(route.request.url)
+        if u.hostname == "plasmidpedia.goatcounter.com":
+            counted.append((r.url, r.post_data or "", r.headers.get("referer", "")))
+            return route.fulfill(status=200, body="")
+        if u.hostname != "plasmidpedia.github.io":
+            elsewhere.append(r.url)
+            return route.abort()
+        f = SITE / u.path.lstrip("/")
+        f = f / "index.html" if f.is_dir() else f
+        return route.fulfill(status=200, body=f.read_bytes(), content_type=mimetypes.guess_type(f.name)[0] or "application/octet-stream") if f.exists() else route.fulfill(status=404)
+    with sync_api.sync_playwright() as p:
+        try:
+            browser = p.chromium.launch()
+        except sync_api.Error:
+            pytest.skip("no browser installed")
+        ctx = browser.new_context(service_workers="block")
+        ctx.add_init_script("Object.defineProperty(Navigator.prototype, 'webdriver', {get: () => false});"
+                            f"Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', {{get: () => {str(asks_not_to_be_tracked).lower()}}});")
+        ctx.route("**/*", answer)
+        page = ctx.new_page()
+        page.goto("https://plasmidpedia.github.io/annotate/?example-of=a-secret")
+        page.set_input_files("#file", {"name": "secretfile.fasta", "mimeType": "text/plain", "buffer": f">secretplasmid\n{seq}\n".encode()})
+        page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+        page.goto("https://plasmidpedia.github.io/downloads/")
+        with page.expect_download():
+            page.click("a[href='plasmidpedia-ape.txt']")
+        page.wait_for_timeout(300)
+        browser.close()
+    assert not elsewhere
+    if asks_not_to_be_tracked:
+        assert not counted
+        return
+    asked = [{k: v[0] for k, v in parse_qs(urlsplit(u).query).items() if k != "rnd"} for u, _, _ in counted]
+    assert asked == [{"p": "/annotate/"}, {"p": "annotated-a-plasmid", "e": "true"}, {"p": "/downloads/"},
+                     {"p": "download/downloads/plasmidpedia-ape.txt", "e": "true"}]
+    said = " ".join(" ".join(x) for x in counted)
+    assert "secret" not in said and seq[:20] not in said
+
+
 def test_nothing_shipped_refers_to_a_lab_registry():
     shipped = [*PAGE.iterdir(), *(f for f in (ROOT / "tools" / "site_templates").iterdir() if f.is_file()), *(ROOT / "stories").glob("*.json"),
                ROOT / "tools" / "build_site.py", ROOT / "tools" / "build_catalog.py"]
