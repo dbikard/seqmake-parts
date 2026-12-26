@@ -78493,7 +78493,7 @@
       "cat:host": "e_coli",
       "cat:partType": "promoter",
       "cat:slug": "P2",
-      "dcterms:description": "Promoter of the tetracycline resistance gene of pBR322. Two of the vector's cloning sites touch it: ClaI cuts inside it and HindIII overlaps its -10 box. Mutations that alter this promoter affect tetracycline resistance.",
+      "dcterms:description": "Drives the tetracycline resistance gene tetA(C) of pBR322. Nothing turns it off there: unlike the tetracycline-inducible Ptet of Tn10, it comes without its repressor gene, tetR. Cloning into the HindIII site usually inactivates it.",
       "dcterms:references": [
         {
           "@id": "https://identifiers.org/pubmed:383387"
@@ -78509,10 +78509,19 @@
         },
         {
           "@id": "https://identifiers.org/pubmed:6178738"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3881391"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6241169"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3916707"
         }
       ],
-      "dcterms:title": "Ptet (pBR322)",
-      "rdfs:label": "Ptet (pBR322)",
+      "dcterms:title": "tetA(C) promoter (pBR322)",
+      "rdfs:label": "tetA(C) promoter (pBR322)",
       "sbol:displayId": "P2",
       "sbol:hasFeature": [
         {
@@ -78520,6 +78529,9 @@
         },
         {
           "@id": "part:P2_feature_1"
+        },
+        {
+          "@id": "part:P2_feature_2"
         }
       ],
       "sbol:hasNamespace": {
@@ -78536,6 +78548,7 @@
       },
       "skos:altLabel": [
         "P2",
+        "Ptet (pBR322)",
         "Ptet2",
         "pBR322 tet promoter"
       ]
@@ -78627,6 +78640,38 @@
       "@type": "sbol:SequenceFeature",
       "dcterms:references": [
         {
+          "@id": "https://identifiers.org/pubmed:3881391"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6241169"
+        }
+      ],
+      "dcterms:title": "tetO1(C)",
+      "sbol:displayId": "P2_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:P2_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      }
+    },
+    {
+      "@id": "part:P2_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 24,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:P2_sequence"
+      },
+      "sbol:start": 6
+    },
+    {
+      "@id": "part:P2_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:references": [
+        {
           "@id": "https://identifiers.org/pubmed:3045754"
         },
         {
@@ -78634,16 +78679,16 @@
         }
       ],
       "dcterms:title": "-10",
-      "sbol:displayId": "P2_feature_1",
+      "sbol:displayId": "P2_feature_2",
       "sbol:hasLocation": {
-        "@id": "part:P2_feature_1_range"
+        "@id": "part:P2_feature_2_range"
       },
       "sbol:role": {
         "@id": "https://identifiers.org/SO:0000175"
       }
     },
     {
-      "@id": "part:P2_feature_1_range",
+      "@id": "part:P2_feature_2_range",
       "@type": "sbol:Range",
       "sbol:end": 29,
       "sbol:orientation": {
@@ -193130,6 +193175,62 @@
         "Tn10 tet operator O1",
         "tet operator O1"
       ]
+    },
+    {
+      "@id": "part:tetO1_C",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:host": "e_coli",
+      "cat:partType": "operator",
+      "cat:slug": "tetO1_C",
+      "cat:sourceAccession": "GenBank:J01749",
+      "dcterms:description": "Binding site for the tetracycline repressor of pSC101, inside the promoter of its resistance gene. pBR322 kept this site but not the repressor gene. The TetR of Tn10, used in most inducible systems, binds it only weakly.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:3881391"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:6241169"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:3916707"
+        }
+      ],
+      "dcterms:title": "tetO1(C)",
+      "rdfs:label": "tetO1(C)",
+      "rdfs:seeAlso": {
+        "@id": "https://www.ncbi.nlm.nih.gov/nuccore/J01749"
+      },
+      "sbol:displayId": "tetO1_C",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:tetO1_C_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000057"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000251"
+      },
+      "skos:altLabel": [
+        "pSC101 tet operator O1",
+        "class C tet operator O1"
+      ]
+    },
+    {
+      "@id": "part:tetO1_C_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "tetO1_C_sequence",
+      "sbol:elements": "AGCTTATCATCGATAAGCT",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
     },
     {
       "@id": "part:tetO1_interaction_tetR",

@@ -3,7 +3,7 @@
   "slug": "P2",
   "locus": "P2",
   "id": "P2",
-  "description": "Promoter of the tetracycline resistance gene of pBR322. Two of the vector's cloning sites touch it: ClaI cuts inside it and HindIII overlaps its -10 box. Mutations that alter this promoter affect tetracycline resistance.",
+  "description": "Drives the tetracycline resistance gene tetA(C) of pBR322. Nothing turns it off there: unlike the tetracycline-inducible Ptet of Tn10, it comes without its repressor gene, tetR. Cloning into the HindIII site usually inactivates it.",
   "molecule_type": "DNA",
   "part_type": "promoter",
   "locus_annotations": {
@@ -45,6 +45,27 @@
       "title": "Precise location of two promoters for the beta-lactamase gene of pBR322. S1 mapping of ribonucleic acid isolated from Escherichia coli or synthesized in vitro.",
       "journal": "J Biol Chem. 1982;257(15):9205-10",
       "pubmed_id": "6178738"
+    },
+    {
+      "authors": "Klock G, Unger B, Gatz C, Hillen W, Altenbuchner J, Schmid K, Schmitt R",
+      "title": "Heterologous repressor-operator recognition among four classes of tetracycline resistance determinants",
+      "journal": "Journal of Bacteriology 1985;161(1):326-332",
+      "pubmed_id": "3881391",
+      "comment": "doi:10.1128/jb.161.1.326-332.1985"
+    },
+    {
+      "authors": "Unger B, Becker J, Hillen W",
+      "title": "Nucleotide sequence of the gene, protein purification and characterization of the pSC101-encoded tetracycline resistance-gene-repressor",
+      "journal": "Gene 1984;31(1-3):103-108",
+      "pubmed_id": "6241169",
+      "comment": "doi:10.1016/0378-1119(84)90199-9"
+    },
+    {
+      "authors": "Brow MA, Pesin R, Sutcliffe JG",
+      "title": "The tetracycline repressor of pSC101",
+      "journal": "Molecular Biology and Evolution 1985;2(1):1-12",
+      "pubmed_id": "3916707",
+      "comment": "doi:10.1093/oxfordjournals.molbev.a040334"
     }
   ],
   "features": [
@@ -55,15 +76,16 @@
       "strand": 1,
       "qualifiers": {
         "label": [
-          "Ptet (pBR322)"
+          "tetA(C) promoter (pBR322)"
         ],
         "synonym": [
           "P2",
+          "Ptet (pBR322)",
           "Ptet2",
           "pBR322 tet promoter"
         ],
         "note": [
-          "Runs from the -35 to the -10 box of the pBR322 tet promoter P2. The ClaI site lies between the two boxes; the HindIII site overlaps the -10 box."
+          "Runs from the -35 to the -10 box of the promoter that Stueber and Bujard 1981 called P2. The operator O1 of the repressor TetR(C) lies between the two boxes; pBR322 does not carry the gene of this repressor, which stands on the other side of the EcoRI site in pSC101. The ClaI site lies between the boxes; the HindIII site overlaps the -10 box."
         ],
         "citation": [
           "[1]",
@@ -71,6 +93,9 @@
         ],
         "db_xref": [
           "SO:0000167"
+        ],
+        "component": [
+          "tetO1(C)"
         ]
       }
     },
@@ -84,7 +109,7 @@
           "-35"
         ],
         "parent": [
-          "Ptet (pBR322)"
+          "tetA(C) promoter (pBR322)"
         ],
         "regulatory_class": [
           "minus_35_signal"
@@ -102,6 +127,30 @@
       }
     },
     {
+      "type": "protein_bind",
+      "start": 5,
+      "end": 24,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "tetO1(C)"
+        ],
+        "parent": [
+          "tetA(C) promoter (pBR322)"
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ],
+        "citation": [
+          "[6]",
+          "[7]"
+        ],
+        "note": [
+          "Operator O1 of the class C tetracycline resistance genes, as the catalog part tetO1(C)."
+        ]
+      }
+    },
+    {
       "type": "regulatory",
       "start": 23,
       "end": 29,
@@ -111,7 +160,7 @@
           "-10"
         ],
         "parent": [
-          "Ptet (pBR322)"
+          "tetA(C) promoter (pBR322)"
         ],
         "regulatory_class": [
           "minus_10_signal"

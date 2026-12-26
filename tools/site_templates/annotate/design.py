@@ -617,7 +617,8 @@ def needs(rec, cards: dict) -> list[dict]:
                 continue                # joined to lacZ alpha, where an insert breaks it, or silent until induced
             if need.get("sole_origin") and plain or slug_of(f) == "T7_terminator" and t7_blocked(rec, cards):
                 continue
-            if need.get("with") and not any(slug_of(g) in need["with"] and not is_piece_of_part(g, cards) for g in top_parts(rec)):
+            if need.get("with") and not any(slug_of(g) in need["with"] and not is_piece_of_part(g, cards)
+                                            and not re.search(r"\[(frame broken|stop codon|interrupted)\]", str(g.qualifiers["label"][0])) for g in top_parts(rec)):
                 continue
             if need.get("and") and not any(slug_of(g) in need["and"] for g in top_parts(rec)):
                 continue
