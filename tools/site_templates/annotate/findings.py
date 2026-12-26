@@ -238,8 +238,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     if (at := max(frames)) >= 0:
                         gap = far - at - (a - 1)
                         x = (s - 1 - far + at) % n + 1 if st != -1 else (e + far - at - (a - 1)) % n + 1
-                        # the beginning of another copy is not the lost one
-                        if not any(g is not f and slug_of(g) == slug and bounds(g, n)[0] <= x + 3 and x + a - 5 <= bounds(g, n)[1] and _size(g) > 1.5 * (a - 1) for g in parts):
+                        # the beginning of another copy, or of a relative that is whole, is not the lost one
+                        if not any(g is not f and slug_of(g) and bounds(g, n)[0] <= x + 3 and x + a - 5 <= bounds(g, n)[1] and _size(g) > 1.5 * (a - 1) for g in parts):
                             out[-1] |= {"title": f"{name} is interrupted", "minor": out[-1]["minor"] or slug.startswith("lacZalpha"),
                                         "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
@@ -918,6 +918,13 @@ def _joined(changes: list, size: int, f, rec, cards: dict) -> list:
     return kept if len(kept) >= 3 else changes
 
 
+def _shift_told(name: str, slug: str, s: int, e: int, at: int, size: int) -> dict:
+    return {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": False, "score": 48,
+            "title": f"{name}: the reading frame shifts near its end",
+            "text": f"A base is missing or added near codon {at} of {size}. From there on, the bases are those of the catalog's part, "
+                    "but they are read in another frame, so the protein ends in other residues."}
+
+
 def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
     """Whole parts whose sequence differs from the catalog's, and which annotated
     element the changes fall in."""
@@ -964,13 +971,16 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         head = 0 if start or not c.get("coding") or re.search("intron|interrupted|broken|codon", raw) else _lost_head(f, rec, both[1])
         if head:
             start = f"The first {head} residues of the catalog's part{f', {both[1][:head]},' if head <= 12 else ''} are not here."
-        tail = rec.annotations.get("tails", {}).get((slug, s, e))
-        if tail and not (tokens and re.match(r"\d+ (?:changes|mutations)", tokens[0])):
-            start = " ".join(x for x in (start, f"The last {tail} residues of the catalog's part are not here." + (" The reading frame goes on with others." if _goes_on(f, rec) else "")) if x)
-            if not tokens:
-                seen[(slug, s, "tail")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
-                                           "title": f"{_names(c, slug)} without its {f'first {head} and its ' if head else ''}last {tail} residues", "text": start}
+        # the engine notes when the residues at an end are not the part's own
+        ends = [m for x in f.qualifiers.get("note", []) if (m := re.match(r"not the part's own: the (first|last) (\d+) residues of (\d+)", str(x)))] if not head else []
+        if ends and not tokens:
+            if at := _shifted_end(rec, f, both[1]):
+                seen[(slug, s, "end")] = _shift_told(_names(c, slug), slug, s, e, at, len(both[1].rstrip("*")))
                 continue
+            seen[(slug, s, "end")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
+                                      "title": f"{_names(c, slug)} {' and '.join('begins' if m[1] == 'first' else 'ends' for m in ends)} in another way",
+                                      "text": f"Its {' and its '.join(f'{m[1]} {m[2]} residues' for m in ends)} are not those of the catalog's part. The rest is the same."}
+            continue
         if head and not tokens:
             rest = str(f.extract(rec.seq).translate()).rstrip("*") == both[1].rstrip("*")[head:]
             seen[(slug, s, "head")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
@@ -1135,6 +1145,8 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             j = next((x for x in range(6) if read[-1 - x:-1 - x + 1 or None] == want[-1 - x:-1 - x + 1 or None]), 6)
             if 2 <= j < 6 and not any(int(re.sub(r"\D", "", t) or 0) > len(want) - j for t in residues):
                 text += f" Its last {j} residues, {want[-j:]} in the catalog's part, are {read[-j:]} here."
+            elif ends:
+                text += f" Its {' and its '.join(f'{m[1]} {m[2]} residues' for m in ends)} are not those of the catalog's part."
         crossover = slug.startswith("phiC31_att") and any("crossover" in x for x in hit)
         if crossover:
             text += (" The two bases where the strands are exchanged decide which sites join, and in which direction (PMID 15009897). "
@@ -1159,7 +1171,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         # several changes nobody has described: it may be a natural relative and not our part, changed
         kin = "Closest to " if not known and not usual and not broken and (k >= 3 if c.get("coding") else k >= 3 and (_size(f) < 300 or k > 0.05 * _size(f))) else ""
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
-                     "title": f"{kin}{name}{',' if kin else ''} with {k} {'difference' if not residues and (count or mixed or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its first {head} residues' if head else f', without its last {tail} residues' if tail and start else ', and another beginning' if start else ''}", "text": text,
+                     "title": f"{kin}{name}{',' if kin else ''} with {k} {'difference' if not residues and (count or mixed or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its first {head} residues' if head else ', and another beginning' if start else ''}", "text": text,
                      "minor": not crossover and (usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit})),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0) + (14 if known and not usual else 0)}    # what a change does comes first
         if cite.get("url"):
@@ -1169,9 +1181,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         f = next((f for f in top_parts(rec) if slug_of(f) == key[0] and bounds(f, len(rec.seq))[0] == x["start"]), None)
         prot = (seqs.get(key[0]) or ("", ""))[1] if f is not None and cards.get(key[0], {}).get("coding") and x["kind"] == "difference" else ""
         if at := prot and _shifted_end(rec, f, prot):
-            x |= {"title": f"{_names(cards[key[0]], key[0])}: the reading frame shifts near its end", "minor": False,
-                  "text": f"A base is missing or added near codon {at} of {len(prot.rstrip('*'))}. From there on, the bases are those of the catalog's part, "
-                          "but they are read in another frame, so the protein ends in other residues."}
+            x |= _shift_told(_names(cards[key[0]], key[0]), key[0], x["start"], x["end"], at, len(prot.rstrip("*")))
             if m := re.fullmatch(r"(.+?) \[[^\]]*\](_\d+)?", str(f.qualifiers["label"][0])):
                 rename(rec, f, f"{m[1]} [end in another frame]")
     return list(seen.values())
