@@ -154,16 +154,16 @@ feed it to the Source phase. Never make the contributor write JSON.
    the curated `.md`, and the regenerated artifacts (`catalog.json`, `catalog.ttl`,
    `catalog.jsonld`, the `.gb`s), and commit with a clear message. Then open the PR with
    `gh`, **detecting the contributor's situation** — don't assume push access to the
-   upstream `dbikard/seqmake-parts`:
+   upstream `plasmidpedia/plasmidpedia.github.io`:
    - **No upstream write access (the common case — an outside contributor):** they cloned
      with `gh repo fork … --clone`, so `origin` is *their fork* and `upstream` is the
      catalog. Create a branch (`add-part/<slug>`), push it to `origin`, and open the PR:
      ```bash
      git switch -c add-part/<slug> && git add -A && git commit -m "feat(parts): <slug> — <one-line>"
      git push -u origin add-part/<slug>
-     gh pr create --repo dbikard/seqmake-parts --fill   # gh routes the cross-fork PR from the fork branch
+     gh pr create --repo plasmidpedia/plasmidpedia.github.io --fill   # gh routes the cross-fork PR from the fork branch
      ```
-     If no fork/remote is set up yet, create one first: `gh repo fork dbikard/seqmake-parts --remote`.
+     If no fork/remote is set up yet, create one first: `gh repo fork plasmidpedia/plasmidpedia.github.io --remote`.
    - **Upstream write access (a maintainer):** commit on a branch and `gh pr create`, or
      push to `main` where the repo policy permits.
    Report the PR URL. The PR description should summarize the sourced sequence + cited

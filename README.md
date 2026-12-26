@@ -1,6 +1,6 @@
 # Plasmidpedia
 
-**What is on your plasmid?** [Paste a sequence](https://dbikard.github.io/seqmake-parts/annotate/)
+**What is on your plasmid?** [Paste a sequence](https://plasmidpedia.github.io/annotate/)
 and get a map of its known parts, including pieces your file may not name; what they
 do and where they came from, with the papers; and how your copy differs. It runs in your browser and the sequence stays on
 your computer, unless you click a BLAST link, which sends that stretch to NCBI.
@@ -12,7 +12,7 @@ with plasmid design.
 
 Behind it is an open knowledge base of standard biological parts, each traced to the
 public record its sequence comes from. Browse it at
-**https://dbikard.github.io/seqmake-parts/**, or take the whole of it as GenBank,
+**https://plasmidpedia.github.io/**, or take the whole of it as GenBank,
 FASTA, JSON or RDF.
 
 **1303 parts** for molecular cloning and synthetic biology (promoters, CDSs,
@@ -34,7 +34,7 @@ annotated record with Sequence Ontology typing and located sub-features.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
 
 **Found a problem, or a part we miss?** Use the *Suggest an improvement* button on
-any part page, or [open an issue](https://github.com/dbikard/seqmake-parts/issues/new/choose).
+any part page, or [open an issue](https://github.com/plasmidpedia/plasmidpedia.github.io/issues/new/choose).
 To make the change yourself, or have your AI agent make it: [`FIXING.md`](FIXING.md), one page.
 
 > [!WARNING]

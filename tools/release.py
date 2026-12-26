@@ -5,7 +5,7 @@ A release is a calendar version (``2026.12.03``; a second one the same day is
 ``2026.12.03.1``) listed in ``releases.json`` and tagged ``v<version>`` on the
 commit of main that carries it. Tools that annotate with the catalog (seqmake)
 pin a tag, e.g.
-``https://github.com/dbikard/seqmake-parts/archive/refs/tags/v2026.12.03.tar.gz``,
+``https://github.com/plasmidpedia/plasmidpedia.github.io/archive/refs/tags/v2026.12.03.tar.gz``,
 and read what changed between two releases from ``changes.json``, where every
 entry names the release it first shipped in.
 
