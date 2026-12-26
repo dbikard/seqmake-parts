@@ -1,7 +1,8 @@
 LOCUS       Plac                      57 bp    DNA              UNK 01-JAN-1980
-DEFINITION  The natural E. coli lac promoter with its operator: the repressor
-            LacI holds it off and IPTG turns it on. The binding site for the
-            activator CAP, just upstream in the genome, is not included..
+DEFINITION  Core of the E. coli lac promoter with its operator: the repressor
+            LacI holds it off and IPTG turns it on. Unlike the full Plac, it
+            lacks the binding site for the activator CAP, which raises
+            expression about 22-fold, so expect it to be weaker..
 ACCESSION   Plac
 VERSION     Plac
 KEYWORDS    .
@@ -40,23 +41,24 @@ COMMENT     Permanent catalog identifier:
             Catalog status: validated, sourced
 FEATURES             Location/Qualifiers
      promoter        1..57
-                     /label="Plac"
-                     /synonym="lac promoter"
+                     /label="Plac core"
+                     /synonym="Plac without the CAP site"
                      /note="Core promoter: -35, -10, +1 and the complete LacI
                      operator O1."
                      /db_xref="SO:0000167"
                      /regulated_by="LacI"
                      /component="lacO"
+                     /sub_region_of="Plac"
      regulatory      1..6
                      /label="-35"
-                     /parent="Plac"
+                     /parent="Plac core"
                      /regulatory_class="minus_35_signal"
                      /note="Wild-type lac -35 hexamer TTTACA."
                      /citation=[1]
                      /db_xref="SO:0000176"
      regulatory      25..30
                      /label="-10"
-                     /parent="Plac"
+                     /parent="Plac core"
                      /regulatory_class="minus_10_signal"
                      /note="Wild-type lac -10 (Pribnow) box TATGTT,
                      weak/non-consensus."
@@ -64,14 +66,14 @@ FEATURES             Location/Qualifiers
                      /db_xref="SO:0000175"
      misc_feature    37
                      /label="+1 TSS"
-                     /parent="Plac"
+                     /parent="Plac core"
                      /note="Transcription start site: the first A of the lac
                      operator, the 7th base after the -10 box."
                      /citation=[1]
                      /db_xref="SO:0000315"
      protein_bind    37..57
                      /label="lacO"
-                     /parent="Plac"
+                     /parent="Plac core"
                      /note="lac operator O1, as the catalog part lacO (21 bp;
                      J01636 1246..1266), overlapping the +1. Gilbert & Maxam
                      1973 published 24 bp of the protected region, the operator

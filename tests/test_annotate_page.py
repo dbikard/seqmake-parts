@@ -138,9 +138,9 @@ def test_bad_input_is_reported_not_raised(page, data, msg):
 def test_puc19_finds_its_parts(page):
     r = _annotate(page, EXAMPLE.read_bytes(), EXAMPLE.name)
     slugs = {p["slug"] for p in r["parts"]}
-    assert {"Plac", "pUC_ori", "Pbla"} <= slugs
+    assert {"Plac_with_CAP_site", "pUC_ori", "Pbla"} <= slugs
     assert r["length"] == 2686 and r["topology"] == "circular"
-    assert r["genbank"].startswith("LOCUS") and "w3id.org/seqmake/parts/part/Plac" in r["genbank"]
+    assert r["genbank"].startswith("LOCUS") and "w3id.org/seqmake/parts/part/Plac_with_CAP_site" in r["genbank"]
     mol = r["molecule"]
     assert mol["length_bp"] == 2686 and len(mol["watson"]) == 2686
     assert all("qualifiers" in f for f in mol["features"])
