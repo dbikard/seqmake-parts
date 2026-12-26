@@ -19,7 +19,7 @@
 
   function say(text, err) { status.textContent = text; status.classList.toggle("err", !!err); }
   function view(result) {
-    $("start").hidden = result; $("result").hidden = !result; $("bar").hidden = !busy;
+    $("start").hidden = result; $("result").hidden = !result;
     document.body.classList.toggle("full", result);
     if (!result) Site.ink("");
   }
@@ -31,11 +31,13 @@
     worker.onmessage = (ev) => {
       if (worker !== mine) return;          // a late word from one that was given up
       const m = ev.data;
-      if (m.type === "status") { if (!busy) say(m.text + " You can give your plasmid already."); }
+      if (m.type === "progress") progress(m.at);
+      else if (m.type === "status") { if (!busy) say(m.text + " You can give your plasmid already."); }
       else if (m.type === "ready") {
         ready = true;
         cards = m.info.parts || {};
-        kept.then(() => { if (!busy && !shown) say(`Ready. ${num(m.info.n_parts)} parts loaded.`); });
+        progress(busy ? .93 : 1);
+        keep(m.info.files).then(() => { if (!busy && !shown) say(`Ready. ${num(m.info.n_parts)} parts loaded.`); });
       } else if (m.type === "result") {
         if (m.id !== lastId) return;
         busy = false;
@@ -44,9 +46,18 @@
         if (r.error) { shown = null; view(false); say(r.error, true); return; }
         say(`Done in ${m.seconds} s, on your computer.`);
         show(r);
+      } else if (m.type === "rest") {
+        if (!shown || busy) return;             // it belongs to a plasmid that is being replaced
+        const r = JSON.parse(m.json);
+        shown.restriction_sites = r.restriction_sites; offer(r.genbank);
+        if (cuts) { views(); if (sel !== null) point(); }
       } else if (m.type === "orfs") {
         if (m.id !== orfs.asked || busy || !shown) return;
         orfs.asked = 0; reframe(JSON.parse(m.json));
+      } else if (m.type === "protein") {
+        if (!shown || busy || m.id !== finding?.id) return;
+        finding = { ...finding, id: 0, error: m.error };
+        if (m.error) paint(false); else reframe(JSON.parse(m.json));
       } else if (m.type === "error") {
         if (m.boot && tries < 2) {          // one dropped download must not end the visit: start again, with a fresh worker
           tries++; worker.terminate(); worker = null;
@@ -54,6 +65,7 @@
           setTimeout(() => { start(); if (busy) { busy = false; again = false; run(); } }, 700 * tries);
           return;
         }
+        if (m.id === QUIET || (shown && !busy)) return;         // what is on the page stays there
         busy = false;
         if (again && !m.boot) { again = false; run(); return; }
         again = false; view(false);
@@ -65,42 +77,52 @@
     };
     worker.onerror = () => { busy = false; view(false); say("The annotation engine could not start. Try reloading the page, or another browser.", true); };
     worker.postMessage({ type: "boot" });
+    remind();
   }
-  // "Ready" promises that the page works offline: wait until its files are kept
-  const kept = !("serviceWorker" in navigator) ? Promise.resolve()
-    : Promise.race([navigator.serviceWorker.ready, new Promise((ok) => setTimeout(ok, 8000))]);
+  // A plasmid that comes with its result (annotated on the homepage) is shown at once. The engine started here
+  // goes over it quietly, so that it can answer for its open reading frames.
+  const QUIET = -1;
+  function remind() {
+    if (!worker || !shown || busy) return;
+    worker.postMessage({ type: "annotate", id: QUIET, name: input.name, bytes: input.bytes.slice(0), circular: input.circular, orfs: JSON.stringify(orfs.set) });
+  }
+  // "Ready" promises that the page works offline: wait until its files are kept. What was loaded before the service
+  // worker was there, it takes from the browser's own cache.
+  function keep(files) {
+    if (!("serviceWorker" in navigator)) return Promise.resolve();
+    return Promise.race([new Promise((ok) => setTimeout(ok, 8000)), navigator.serviceWorker.ready.then((r) => new Promise((ok) => {
+      const c = new MessageChannel(); c.port1.onmessage = ok;
+      r.active.postMessage({ keep: files }, [c.port2]);
+    }))]);
+  }
+  function progress(at) {
+    const b = $("bar"); b.firstElementChild.style.width = `${Math.round(100 * at)}%`; b.setAttribute("aria-valuenow", Math.round(100 * at));
+    b.hidden = $("start").hidden || (at >= 1 && !busy);
+  }
   say("Loading the annotation engine…");
   if (typeof WebAssembly !== "object") {
     say("This browser cannot run the annotation engine. A current Firefox, Chrome, Edge or Safari can.", true);
   } else {
-    // The service worker keeps the engine for the next visit. Give it a moment to take
-    // over, so this visit's downloads are kept; never wait for it longer than that.
-    let started = false;
-    const once = () => { if (!started) { started = true; start(); } };
-    if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) {
-      navigator.serviceWorker.addEventListener("controllerchange", once);
-      navigator.serviceWorker.register("sw.js").catch(once);
-      setTimeout(once, 2000);
-    } else {
-      if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-      once();
-    }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});      // it keeps the engine for the next visit
+    start();
   }
 
   function run() {
     if (!worker) { setTimeout(run, 150); return; }
     if (busy) { again = true; return; }
     busy = true; view(false);
+    if (ready) progress(.93);
     say(ready ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…");
     const bytes = input.bytes.slice(0);
     worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular, orfs: JSON.stringify(orfs.set) }, [bytes]);
   }
   function give(name, bytes) {
-    if (!bytes.byteLength) return;
+    take(name, bytes); run();
+  }
+  function take(name, bytes) {
     const head = new Uint8Array(bytes.slice(0, 5));
     // a GenBank or SnapGene file says itself whether it is circular
     input = { name, bytes, circular: true, tells: head[0] === 9 || new TextDecoder().decode(head) === "LOCUS" };
-    run();
   }
   Site.onPlasmid = give;
   async function example() {
@@ -110,7 +132,10 @@
   $("example").onclick = example;
   const asked = Site.params();
   if (asked.has("example")) example();
-  else if (asked.has("mine")) Site.taken().then((p) => { if (p) give(p.name, p.bytes); });
+  else if (asked.has("mine")) Site.taken().then((p) => {
+    if (p?.json) { take(p.name, p.bytes); cards = p.cards; show(JSON.parse(p.json)); remind(); }
+    else if (p) give(p.name, p.bytes);
+  });
   if (asked.has("mine")) history.replaceState(null, "", location.pathname);
 
   // ---------------------------------------------------------------- the result
@@ -200,13 +225,14 @@
     return [{ ...clean, features: clean.features.map((f) => f.parent ? { ...f, color: "#0b1220" } : f) }, clean];
   }
   function views() {
-    const box = document.querySelector(".map"), sites = cuts ? shown.restriction_sites.filter((e) => e.suppliers >= 6) : undefined;
+    const box = document.querySelector(".map"), sites = cuts ? (shown.restriction_sites || []).filter((e) => e.suppliers >= 6) : undefined;
     const [inMap, clean] = molecules();
     map = SeqmakePartView.mount(box, inMap, { height: Math.round(Math.min(600, box.clientWidth * .86)), panels: ["map"], selectMain: false, bare: true,
       restrictionSites: sites, onSelect: clicked(() => seq), mapConfig: Site.MAP });
     Site.fit(box);
     seq = SeqmakePartView.mount(document.querySelector(".seqv"), clean, { height: 400, panels: ["sequence"], selectMain: false, bare: true,
       restrictionSites: sites, onSelect: clicked(() => map), orfControl: orfControl() });
+    Site.recount(document.querySelector(".seqv"));
   }
   function update() {                      // other features in the same views
     const x = sel === null ? null : items[sel], f = x && (kid === null ? toExact.get(x) : x.kids[kid]), feature = f ? key(f) : null, [inMap, clean] = molecules();
@@ -225,9 +251,30 @@
   const search = (program, query, what) => `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
     + Object.entries({ CMD: "Put", PROGRAM: program, DATABASE: program === "blastn" ? "nt" : "nr", QUERY: query }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
     + `<button class="btn" title="Sends ${what === "protein" ? "this protein sequence" : `these ${num(query.length)} bases`} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${what})</button></form>`;
+  // ---- the protein of an open reading frame, compared here with Swiss-Prot when asked
+  let finding = null, asks = 0;            // {id, protein, error}: the last one asked for; id 0 when answered
+  function find(x) {
+    finding = { id: ++asks, protein: x.protein };
+    worker.postMessage({ type: "protein", id: asks, protein: x.protein, known: JSON.stringify(x.known), orfs: JSON.stringify(orfs.set) });
+    paint(false);
+  }
+  function protein(x) {
+    const h = x.hit, mine = finding?.protein === x.protein, wait = mine && finding.id;
+    if (h?.accession) {
+      const c = h.changes, said = (d) => d.kind === "change" ? `${d.from}${d.at}${d.to}` : d.kind === "missing" ? `${d.at}${d.to > d.at ? `–${d.to}` : ""} missing` : `${plural(d.residues.length, "residue")} more after ${d.at}`;
+      return `<p><b>Closest protein in Swiss-Prot: ${esc(h.name)}</b>${h.gene ? `, ${esc(h.gene)}` : ""}, from ${esc(h.organism)}. ${num(h.same)} of ${num(h.aligned)} aligned residues are identical, over residues ${num(h.from)}–${num(h.to)} of ${num(h.length)}.</p>`
+        + (h.also.length ? `<p>The protein of ${esc(list(h.also))} fits equally well.</p>` : "")
+        + (c.length ? `<p>Differences: ${esc(c.slice(0, 12).map(said).join(", "))}${c.length > 12 ? ` and ${num(c.length - 12)} more` : ""}.</p>` : "")
+        + `<p>${out(`https://www.uniprot.org/uniprotkb/${encodeURIComponent(h.accession)}`, `UniProt ${h.accession}`)}</p>`;
+    }
+    if (h) return "<p>No protein like it in the reviewed proteins this page can search. NCBI compares it with many more.</p>";
+    if (wait) return "<p>Looking for it…</p>";
+    return `<p class="acts"><button class="btn" data-find>Find this protein</button></p><p>${mine && finding.error ? "The search stopped. Check your connection and try again. " : ""}Compares it, on your computer, with 173,000 reviewed proteins from UniProt. The first time this downloads 8 MB.</p>`;
+  }
   function opened(x) {
     if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ${esc(x.seq.slice(0, 3))} at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
       <p>${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
+      ${protein(x)}
       ${search("blastp", x.protein, "protein")}<p>${suggest("Know what this is? Add it", { suggest: "missing", private: x.seq })}</p></div>`;
     if (x.own) return `<div class="in"><p>Named by your file; no part here matches it${x.inside ? `. It lies in ${esc(x.inside)}` : ""}.</p>
       <p>${suggest("Know what this is? Add it", { suggest: "missing" })}</p></div>`;
@@ -298,7 +345,7 @@
   function refill() {                      // the features again, on the same one
     const was = sel === null ? null : items[sel];
     prepare(shown);
-    const i = was ? items.findIndex((x) => x.start === was.start && x.end === was.end && x.exact === was.exact) : -1;
+    const i = was ? items.findIndex((x) => x.start === was.start && x.end === was.end && (x.exact === was.exact || (x.orf && was.orf))) : -1;
     sel = i < 0 ? null : i; kid = null;
   }
   function draw() {
@@ -307,10 +354,13 @@
   }
   function reframe(r) {                    // other open reading frames
     Object.assign(shown, r);
-    refill(); paint(false); update(); gaps(r.beside, shown.insights.short_gaps || []); offer(r.genbank);
+    refill(); paint(false); update(); gaps(r.beside, shown.insights.short_gaps || []); offer(null);
+    if (sel !== null) point();
   }
   function offer(genbank) {
     if (dlUrl) URL.revokeObjectURL(dlUrl);
+    dlUrl = null; $("dlgb").setAttribute("aria-disabled", !genbank);
+    if (!genbank) return $("dlgb").removeAttribute("href");      // it comes a moment after the map
     dlUrl = URL.createObjectURL(new Blob([genbank], { type: "text/plain" }));
     $("dlgb").href = dlUrl; $("dlgb").download = (shown.molecule.name || "annotated") + ".gb";
   }
@@ -332,7 +382,7 @@
     draw();
     const slug = Site.params().get("part"), i = slug ? items.findIndex((q) => q.slug === slug) : -1;
     if (i >= 0) pick(i);
-    offer(r.genbank);
+    offer(null);
     $("panel").scrollTop = 0; scrollTo(0, 0);
     $("rname").focus({ preventScroll: true });
   }
@@ -349,6 +399,7 @@
     map.select(key(f)); seq.select(key(f));
   }
   $("panel").addEventListener("click", (e) => {
+    if (e.target.closest("[data-find]")) return find(items[sel]);
     const k = e.target.closest("[data-kid]"), a = e.target.closest("[data-i]"), f = e.target.closest("[data-f]"), g = e.target.closest("[data-g]");
     if (k) pick(sel, kid === +k.dataset.kid ? null : +k.dataset.kid);
     else if (a) pick(+a.dataset.i === sel ? null : +a.dataset.i);

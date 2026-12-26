@@ -16,11 +16,11 @@ SITE = ROOT / "site"
 def test_the_only_way_out_is_the_ncbi_button():
     """The page's own code posts nothing: no fetch of anything but its own files, and
     one form, submitted by the visitor, that names what it sends."""
-    code = "".join((PAGE / f).read_text(encoding="utf-8") for f in ("page.js", "worker.js", "sw.js", "../site.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py"))
+    code = "".join((PAGE / f).read_text(encoding="utf-8") for f in ("page.js", "worker.js", "sw.js", "../site.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "proteins.py"))
     assert not re.search(r"XMLHttpRequest|sendBeacon|WebSocket|EventSource|pyfetch|import (urllib|requests)", code)
     hosts = set(re.findall(r"https?://([a-z0-9.-]+)", code))
-    # w3id: part identifiers, never fetched; pubmed: a source behind a finding, a link the visitor may follow
-    assert hosts <= {"blast.ncbi.nlm.nih.gov", "w3id.org", "pubmed.ncbi.nlm.nih.gov"}
+    # w3id: part identifiers, never fetched; pubmed: a source behind a finding, a link the visitor may follow, as is uniprot
+    assert hosts <= {"blast.ncbi.nlm.nih.gov", "w3id.org", "pubmed.ncbi.nlm.nih.gov", "www.uniprot.org"}
     assert code.count("<form") == 1 and "Search at NCBI (sends this" in code
 
 
@@ -64,6 +64,10 @@ def test_offline_and_no_request_carries_the_sequence():
         # the viewer loads its own file a second time, inside its frame: offline too
         page.wait_for_function("""() => /Orientation/.test(
             document.querySelector('.seqv iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
+        # an empty file gets an answer, and leaves what is shown
+        page.set_input_files("input[type=file]", {"name": "nothing.gb", "mimeType": "text/plain", "buffer": b""})
+        page.wait_for_function("/nothing.gb is empty/.test(document.querySelector('.toast.on')?.textContent)", timeout=5000)
+        assert page.locator("#result").is_visible()
         browser.close()
     srv.shutdown()
     assert not errors
@@ -182,3 +186,60 @@ def test_the_end_of_the_sequence_can_be_reached_in_a_low_window(site_copy, heigh
     box = page.locator(".seqv iframe").bounding_box()
     assert box["height"] >= 240 and box["y"] + box["height"] <= height + 1
     page.close()
+
+
+def test_a_plasmid_given_on_the_homepage_is_annotated_there(site_copy):
+    """The homepage loads nothing of the engine until somebody goes to open a file. The engine then starts there, the
+    annotation page opens with the result, and its own engine answers for the open reading frames. Nothing of the
+    sequence is left in the browser's storage."""
+    root, browser, url = site_copy
+    page, errors, asked = browser.new_page(), [], []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.context.on("request", lambda r: asked.append(r.url) if re.search("/pyodide/|/annotate/", r.url) else None)
+    page.goto(url, wait_until="networkidle")
+    page.click("#q")
+    page.keyboard.type("GFP")
+    page.wait_for_selector("#qlist li")
+    assert not asked and not page.workers
+    with page.expect_worker(timeout=60000), page.expect_file_chooser() as chooser:
+        page.click("#open")
+    chooser.value.set_files(root / "annotate" / "example-pUC19.fasta")
+    page.wait_for_url("**/annotate/**", timeout=90000)
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=8000)      # sooner than an engine can start
+    assert "AmpR" in page.inner_text("#rfacts") and "What this can miss" in page.inner_text("#panel")
+    left = page.evaluate("""() => new Promise((ok) => { const o = indexedDB.open("seqmake-parts-handover", 1);
+        o.onsuccess = () => { const r = o.result.transaction("plasmid").objectStore("plasmid").count(); r.onsuccess = () => ok(r.result); }; })""")
+    page.close()
+    assert left == 0 and not errors
+
+
+def test_a_reading_frame_is_named_only_when_asked(site_copy):
+    """Nothing of the protein files is loaded before the click, and then no request holds the protein or says which it is."""
+    root, browser, url = site_copy
+    import sys
+    sys.path.insert(0, str(PAGE))
+    import proteins
+    files = SITE / "proteins"
+    if not files.exists():
+        pytest.skip("site not built (tools/fetch_proteins.py)")
+    if not (root / "proteins").exists():
+        (root / "proteins").symlink_to(files)
+    human = next(p for p in proteins.read_bundle(next(files.glob("*/p7.gz")).read_bytes()) if p["organism"] == "Homo sapiens" and 200 < len(p["sequence"]) < 400)
+    codon = dict(zip("ACDEFGHIKLMNPQRSTVWY", "GCG TGC GAT GAA TTT GGC CAT ATT AAA CTG ATG AAC CCG CAG CGT AGC ACC GTG TGG TAT".split()))
+    dna = "TAACTAGCTAATTAG" * 20 + "".join(codon[a] for a in human["sequence"]) + "TAA" + "TAACTAGCTAATTAG" * 20
+    page, asked, errors = browser.new_page(), [], []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.context.on("request", lambda r: asked.append(r.url) if "/proteins/" in r.url else None)
+    page.goto(url + "annotate/")
+    page.fill("#q", dna)
+    page.keyboard.press("Enter")
+    page.wait_for_function("!document.getElementById('result').hidden", timeout=90000)
+    page.locator("#feats li", has_text="ORF (").locator("button").first.click()
+    page.wait_for_selector("[data-find]")
+    assert not asked
+    page.click("[data-find]")
+    page.wait_for_function("/Closest protein in Swiss-Prot/.test(document.getElementById('feats').innerText)", timeout=60000)
+    said = page.inner_text("#feats")
+    page.close()
+    assert human["name"] in said and (human["gene"] or human["name"]) in said
+    assert asked and all(re.search(r"/(fingerprints|p\d+)\.gz$", u) for u in asked) and not errors

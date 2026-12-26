@@ -18,23 +18,34 @@ Usage:  python tools/build_site.py  [--out site]
 from __future__ import annotations
 
 import argparse
+import datetime
 import functools
 import hashlib
 import html
+import io
 import json
+import os
 import re
 import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
 from urllib.parse import urlencode
 from pathlib import Path
 
 import markdown
 
+import contributors
+import source_text
 from build_catalog import build_molecule_json, load_hosts  # the real widget contract
+from fetch_proteins import VERSION as PROTEINS_VERSION
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
 from part_types import PART_TYPES, chip_label
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "tools" / "site_templates"
+PREVIEW = bool(os.environ.get("SITE_PREVIEW"))     # pages that are not decided yet: contributors, and who makes the site
 WIDGET = ROOT / "docs" / "assets" / "seqmake-part-view.js"
 # Self-hosted fonts (SIL OFL 1.1): no page fetches from a font CDN, so visitors'
 # IPs never reach Google.
@@ -117,12 +128,12 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 <link rel="stylesheet" href="{root}assets/site.css">
 <script src="{root}assets/site.js"></script>
 </head>
-<body>
+<body{" data-home" if home else ""}{" data-credit" if PREVIEW else ""}>
 {_header(root, band, home, here)}
 <main>
 {body}
 </main>
-<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}#about">About</a><a href="{root}parts/">All parts</a>
+<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}{"about/" if PREVIEW else "#about"}">About</a><a href="{root}parts/">All parts</a>
 <a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
@@ -297,11 +308,45 @@ def report_url(part: dict) -> str:
     })
 
 
+def _capital(s: str) -> str:
+    return s[:1].upper() + s[1:]
+
+
+def _record_link(r: source_text.Record) -> str:
+    url = {"UniProt": "https://www.uniprot.org/uniprotkb/", "UniParc": "https://www.uniprot.org/uniparc/",
+           "Addgene": "https://www.addgene.org/", "iGEM": "https://parts.igem.org/Part:",
+           "NCBI protein": "https://www.ncbi.nlm.nih.gov/protein/"}.get(r.db, "https://www.ncbi.nlm.nih.gov/nuccore/")
+    return _a(url + r.acc, E(source_text.name(r)))
+
+
+def _sourced_html(part: dict) -> str:
+    """One plain sentence, the other records that carry the sequence, and the full text
+    under Details (tools/source_text.py reads the first two from the third)."""
+    text, protein = part.get("sequence_source", ""), part.get("kind") == "protein"
+    n = part.get("length") or 0
+    s = source_text.read(text, n, protein)
+    if s:
+        say, link = E(source_text.sentence(s, n, protein)), E(source_text.name(s.main))
+        out, whole = f'<p>{say.replace(link, _record_link(s.main), 1)}</p>', s.complete
+    else:
+        first = source_text.first_sentence(text)
+        out, whole = f"<p>{linkify_source(first)}</p>", first == text
+    if s and s.others:
+        same = f"Same {'residues' if protein else 'bases'}"
+        rows = "".join(
+            '<tr><td>' + "<br>".join(x for x in (E(r.about), _record_link(r),
+                                                 E(source_text.where(r, n, protein))) if x) + '</td>'
+            f'<td>{E(_capital(r.differs)) if r.differs else same}</td></tr>' for r in s.others)
+        out += ('<h3>Other records</h3><table class="recs"><thead><tr><th>Record</th>'
+                f'<th>Compared with this part</th></tr></thead><tbody>{rows}</tbody></table>')
+    return out if whole else f'{out}<details class="srcfull"><summary>Details</summary><p>{linkify_source(text)}</p></details>'
+
+
 def _source_html(part: dict) -> str:
     """Where the sequence was taken from, or, for an unsourced part, what is known and an
     invitation to name the record."""
     if part.get("sourced"):
-        return f'<h2>Sequence source</h2><p>{linkify_source(part.get("sequence_source", ""))}</p>'
+        return f'<h2>Sequence source</h2>{_sourced_html(part)}'
     closest = part.get("closest_deposit")
     near = f'<p>Closest record: {linkify_source(closest)}</p>' if closest else ""
     return ('<h2>Sequence source</h2><p>Not yet traced to a source. No public record found so far carries this exact sequence. '
@@ -353,7 +398,8 @@ def doc_html(slug: str, desc: str = "") -> str:
 
 
 _KIND = {"parent": "The original form", "variant": "A variant of this part", "sibling": "Another variant of the same part",
-         "longer": "A longer form", "shorter": "A shorter form", "whole": "Contains this part", "piece": "Is part of it"}
+         "longer": "A longer form", "shorter": "A shorter form", "whole": "Contains this part", "piece": "Is part of it",
+         "relative": "A close natural relative"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -368,7 +414,7 @@ def relations() -> dict[str, dict[str, str]]:
             rel[a].setdefault(b, how)
     for slug in sorted(recs):
         q = recs[slug]["features"][0]["qualifiers"]
-        for key, there, here in (("variant_of", "parent", "variant"), ("sub_region_of", "longer", "shorter"), ("component", "piece", "whole")):
+        for key, there, here in (("variant_of", "parent", "variant"), ("sub_region_of", "longer", "shorter"), ("component", "piece", "whole"), ("related", "relative", "relative")):
             for n in q.get(key, []):
                 o = n if n in recs else named.get(n, "")
                 # a region inside something of another kind is a piece of it, not a shorter form
@@ -390,6 +436,65 @@ def _related_html(slug: str, names: dict[str, str]) -> str:
         return ""
     more = f'<details><summary>{len(li) - 8} more</summary><ul class="tlist">{"".join(li[8:])}</ul></details>' if len(li) > 9 else "".join(li[8:])
     return f'<h2>Variants and related parts</h2><ul class="tlist">{"".join(li[:8])}{"" if len(li) > 9 else more}</ul>{more if len(li) > 9 else ""}'
+
+
+@functools.lru_cache(maxsize=1)
+def people() -> list[dict]:
+    """The contributors: shown only once the site has decided to (PREVIEW)."""
+    return contributors.load(Path(os.environ.get("CONTRIBUTORS") or contributors.FILE)) if PREVIEW else []
+
+
+@functools.lru_cache(maxsize=1)
+def _credits() -> dict:
+    return contributors.by_part(people())
+
+
+def credit_html(slug: str) -> str:
+    rows = _credits().get(slug)
+    if not rows:
+        return ""
+    li = "".join(f'<li><a href="../../contributors/{E(p["id"])}/">{E(p["name"])}</a><br><span class="src">{E(did(w))}</span></li>' for p, w in rows)
+    return f'<h2>Contributors</h2><ul class="tlist">{li}</ul>'
+
+
+def did(w: dict, part: str = "") -> str:
+    """What somebody did, in words: "Corrected the copy number, 26 Dec 2026"."""
+    verb, what = contributors.DID[w["did"]], w.get("what", "")
+    text = verb if w["did"] == "added" else f"{verb} {what or 'this part'}"
+    if w["did"] == "reported":
+        text = f"{verb} {what or 'this part'}"
+    day = datetime.date.fromisoformat(w["date"]) if w.get("date") else None
+    return text + (f", {day.day} {day:%b %Y}" if day else "")
+
+
+def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
+    """contributors/ and a page for each person, to link from a CV. Returns their addresses."""
+    if not people():
+        return []
+    def orcid(p):
+        return f'<a href="https://orcid.org/{E(p["orcid"])}" rel="me">ORCID {E(p["orcid"])}</a>' if p.get("orcid") else ""
+    def count(p):
+        n = len({w["part"] for w in p["work"]})
+        return f"{len(p['work'])} contribution{'s' * (len(p['work']) > 1)} to {n} part{'s' * (n > 1)}"
+    order, urls = sorted(people(), key=lambda p: (-len(p["work"]), p["name"])), ["contributors/"]
+    (out / "contributors").mkdir()
+    li = "".join(f'<li><a href="{E(p["id"])}/">{E(p["name"])}</a><br><span class="src">{count(p)}</span></li>' for p in order)
+    (out / "contributors" / "index.html").write_text(page("Contributors", "The people whose work is in Plasmidpedia.",
+        f'<div class="w page"><h1>Contributors</h1><p>The people whose work is in {NAME}. <a href="../about/">How your name gets here</a></p>'
+        f'<ul class="tlist">{li}</ul></div>', "../"), encoding="utf-8")
+    for p in order:
+        d = out / "contributors" / p["id"]
+        d.mkdir()
+        rows = "".join(f'<li><a href="../../parts/{E(w["part"])}/">{E(names.get(w["part"], w["part"]))}</a><br><span class="src">{E(did(w))}. '
+                       f'<a href="{E(w["link"])}">See the change</a></span></li>' for w in sorted(p["work"], key=lambda w: w.get("date", ""), reverse=True))
+        site = f'<a href="{E(p["url"])}" rel="me">Website</a>' if p.get("url") else ""
+        who = " ".join(x for x in (orcid(p), site) if x)
+        (d / "index.html").write_text(page(p["name"], f"What {p['name']} contributed to {NAME}.",
+            f'<div class="w page"><h1>{E(p["name"])}</h1><p>{count(p)} in {NAME}, a free catalog of the parts found on plasmids.</p>'
+            f'{f"<p>{who}</p>" if who else ""}<h2>Contributions</h2><ul class="tlist">{rows}</ul>'
+            f'<h2>For a CV</h2><p>Contributor to {NAME}, a free catalog of plasmid parts: {count(p)}. {E(SITE_URL)}contributors/{E(p["id"])}/</p></div>', "../../"), encoding="utf-8")
+        urls.append(f"contributors/{p['id']}/")
+    return urls
 
 
 def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None) -> str:
@@ -430,14 +535,15 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
 {suggest_button("Suggest an edit", cls="btn", suggest="text", part=slug, name=name, field="description", file=file, now=desc)}</p>
 </div></div>
 <div class="w pbody">
-<div>{story_html(slug)}{_viewer(part, mol)}{doc_html(slug, part.get("description") or "")}{known}</div>
-<div><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}{_source_html(part)}
-{f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}
+<div>{story_html(slug)}{_viewer(part, mol)}</div>
+<div class="side"><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}
 <h2>Files</h2><p>{files}{", " + _a(f"https://www.uniprot.org/uniprotkb/{uni}", "UniProt") if uni else ""}</p>
 <h2>Something wrong, or missing?</h2>
-<p>One sentence is enough. Every suggestion is checked against its source before it is merged.</p>
+<p>One sentence is enough. Every suggestion is checked against its source before it is merged.{" If yours is used, your name goes on this page." if PREVIEW else ""}</p>
 <p class="acts">{suggest_button("Suggest an edit", cls="btn", suggest="part", part=slug, name=name, file=file)}
-<noscript><a class="btn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></p></div>
+<noscript><a class="btn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></p>{credit_html(slug)}</div>
+<div>{_source_html(part)}{doc_html(slug, part.get("description") or "")}{known}
+{f'<h2>References</h2><ul class="tlist">{"".join(_ref_html(r) for r in refs)}</ul>' if refs else ""}</div>
 </div>"""
     return page(part.get("display_name") or name, desc, body, root, band=t,
                 scripts=f'<script src="{root}assets/seqmake-part-view.js"></script>\n<script src="{root}assets/part.js"></script>\n')
@@ -576,8 +682,8 @@ def collection_page(col: dict, parts: list[dict], description: str) -> str:
 # ---------------------------------------------------------------- annotate page
 
 def catalog_bundle(manifest: dict) -> dict:
-    """The catalog the page annotates against: every part's GenBank file, in one
-    JSON document the worker writes into Pyodide's file system."""
+    """The catalog the page annotates against: every part's GenBank file (stored
+    ready to use, :func:`prepared`), and what the page says of each part."""
     files = {}
     for p in manifest["parts"]:
         sub = "validated" if p.get("status") == "validated" else "candidate"
@@ -588,6 +694,18 @@ def catalog_bundle(manifest: dict) -> dict:
     return {"release": rel.get("version") if isinstance(rel, dict) else rel, "files": files,
             "parts": {p["slug"]: part_card(p) for p in manifest["parts"]},
             "stories": [public_story(s) for s in load_stories()]}
+
+
+def prepared(files: dict[str, str], wheel: Path) -> bytes:
+    """The parts as the engine in ``wheel`` holds them (tools/prepare_catalog.py),
+    made in a process of its own: the wheel is the one the page runs, whatever is installed here."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, text in files.items():
+            Path(tmp, name).write_text(text, encoding="utf-8")
+        done = Path(tmp, "parts.gz")
+        subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "tools" / "prepare_catalog.py"), tmp, str(done)],
+                       check=True, env={**os.environ, "PYTHONPATH": str(wheel)})
+        return done.read_bytes()
 
 
 def _first_sentence(text: str, limit: int = 220) -> str:
@@ -733,7 +851,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     meta = json.loads((ANNOTATE_WHEEL / "seqmake-annotate.version.json").read_text(encoding="utf-8"))
     d = out / "annotate"
     d.mkdir(parents=True)
-    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "example-pUC19.fasta"):
+    for name in ("page.js", "worker.js", "sw.js", "example-pUC19.fasta"):
         shutil.copyfile(ANNOTATE_SRC / name, d / name)
     # The wheel's version moves only at a seqmake release, so its URL names the
     # commit it was built from, and the bundle's names its content: a new build
@@ -743,12 +861,24 @@ def build_annotate(out: Path, manifest: dict) -> int:
     # served compiled: the browser would otherwise compile the source at every visit
     (d / wheel_rel).write_bytes(compile_archive((ANNOTATE_WHEEL / meta["wheel"]).read_bytes()))
     bundle = catalog_bundle(manifest)
-    text = json.dumps(bundle, separators=(",", ":"))
-    bundle_rel = f"catalog-{hashlib.sha256(text.encode()).hexdigest()[:12]}.json"
-    (d / bundle_rel).write_text(text, encoding="utf-8")
+    files, named = bundle.pop("files"), lambda stem, body, ext: f"{stem}-{hashlib.sha256(body).hexdigest()[:12]}.{ext}"
+    text = json.dumps(bundle, separators=(",", ":")).encode()
+    bundle_rel = named("catalog", text, "json")
+    (d / bundle_rel).write_bytes(text)
+    parts = prepared(files, ANNOTATE_WHEEL / meta["wheel"])
+    parts_rel = named("parts", parts, "gz")
+    (d / parts_rel).write_bytes(parts)
+    # the page's own Python, compiled, in one file
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for f in sorted(ANNOTATE_SRC.glob("*.py")):
+            z.writestr(zipfile.ZipInfo(f.name, (1980, 1, 1, 0, 0, 0)), f.read_bytes())
+    code = compile_archive(buf.getvalue())
+    code_rel = named("page", code, "zip")
+    (d / code_rel).write_bytes(code)
     (d / "config.json").write_text(json.dumps({
-        "pyodide_dir": "../pyodide/", "wheel": wheel_rel,
-        "catalog": bundle_rel}, indent=1) + "\n", encoding="utf-8")
+        "pyodide_dir": "../pyodide/", "wheel": wheel_rel, "bytes": 22_000_000,
+        "proteins": f"../proteins/{PROTEINS_VERSION}/", "catalog": bundle_rel, "parts": parts_rel, "code": code_rel}, indent=1) + "\n", encoding="utf-8")
     # the offline cache is per build: anything that changes what it holds renames it
     own = [d / "page.js", d / "worker.js", d / "sw.js", *sorted((out / "assets").glob("*.*"))]
     build = hashlib.sha256(b"".join(f.read_bytes() for f in own) + (d / "config.json").read_bytes() + (ROOT / "tools" / "fetch_pyodide.py").read_bytes()
@@ -759,7 +889,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     engine_version = meta["wheel"].split("-")[1]
     body = (ANNOTATE_SRC / "index.html").read_text(encoding="utf-8")
     for k, v in {
-        "{{N_PARTS}}": str(len(bundle["files"])),
+        "{{N_PARTS}}": str(len(files)),
         "{{WHEEL}}": E(wheel_rel),
         "{{ENGINE_VERSION}}": E(engine_version),
         "{{ENGINE_COMMIT}}": E(meta["commit"][:8]),
@@ -772,7 +902,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     (d / "index.html").write_text(page(
         "Annotate a plasmid", "Annotate your own plasmid in the browser: a map of its parts, what they do and where they came from. "
         "The sequence stays on your computer.", body, "../", here="annotate"), encoding="utf-8")
-    return len(bundle["files"])
+    return len(files)
 
 
 # ---------------------------------------------------------------- assemble
@@ -836,8 +966,13 @@ def main() -> int:
                 f'<meta http-equiv="refresh" content="0; url=../{E(new)}/">'
                 f'<p>This part is now at <a href="../{E(new)}/">{E(names.get(new, new))}</a>.</p></html>\n', encoding="utf-8")
 
+    if PREVIEW:
+        (out / "about").mkdir()
+        (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how its pages are written.",
+                                                       (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
+
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "annotate/", "parts/"] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", *(["about/"] if PREVIEW else []), "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)

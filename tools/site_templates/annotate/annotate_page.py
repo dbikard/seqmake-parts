@@ -13,17 +13,17 @@ site, and the sequence is only ever in the worker's memory.
 from __future__ import annotations
 
 import copy
+import gzip
 import io
 import json
+import pickle
 import re
 
-from Bio import SeqIO
 from Bio.Seq import Seq, UndefinedSequenceError
 from Bio.SeqFeature import CompoundLocation, SeqFeature
 from Bio.SeqRecord import SeqRecord
 
 from seqmake.annotate import annotate_from_library, load_catalog
-from seqmake.annotate import auto_annotate as engine
 from seqmake.annotate.anchor import feature_span
 from seqmake.annotate.qualifiers import feature_label, is_minor
 
@@ -45,12 +45,15 @@ FROM_FILE = "from your file"            # the note on a visitor's own feature
 ORF_NOTE = "open reading frame found by Plasmidpedia in the sequence, from start codon to stop codon"
 
 
-def init(catalog_dir: str, cards_json: str = "", stories_json: str = "") -> str:
-    """Load the catalog once; ``cards_json`` is the bundle's per-part cards
+def init(parts, cards_json: str = "", stories_json: str = "") -> str:
+    """Load the catalog once: ``parts`` is the prepared catalog (its bytes,
+    tools/prepare_catalog.py), or a folder of GenBank files; ``cards_json`` is the bundle's per-part cards
     (names, synonyms), used for the downloaded GenBank. Returns JSON
     {n_parts, engine}."""
     global _catalog, _synonyms, _cards, _stories, _seqs
-    _catalog = load_catalog(catalog_dir)
+    if hasattr(parts, "to_py"):         # a JS Uint8Array from the worker
+        parts = parts.to_py()
+    _catalog = load_catalog(parts) if isinstance(parts, str) else pickle.loads(gzip.decompress(parts))
     # each part's sequence, to say which other parts share a piece
     _seqs = {str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1]:
              (f"{p.dna_seq}|{Seq(p.dna_seq).reverse_complement()}".upper() if p.dna_seq else "",
@@ -68,6 +71,7 @@ def warm_up() -> None:
     """Fill the engine's indexes with a short made-up sequence, so the visitor's
     first annotation is as fast as the next ones."""
     annotate(b"ATGGCTAGCAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTT" * 8, "", True)
+    rest()
 
 
 class InputError(ValueError):
@@ -86,6 +90,7 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
     stem = re.sub(r"\.[A-Za-z0-9]+$", "", filename.rsplit("/", 1)[-1])
     name = stem or "sequence"
     if filename.lower().endswith(".dna") or data[:1] == b"\x09":
+        from Bio import SeqIO           # only now: it brings every format with it, and most visitors paste bases
         try:
             rec = SeqIO.read(io.BytesIO(data), "snapgene")
         except Exception as e:  # noqa: BLE001 - reported to the visitor
@@ -98,6 +103,7 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
     text = data.decode("utf-8", errors="replace").lstrip("﻿")
     stripped = text.lstrip()
     if stripped.startswith("LOCUS"):
+        from Bio import SeqIO
         try:
             recs = list(SeqIO.parse(io.StringIO(stripped), "genbank"))
         except Exception as e:  # noqa: BLE001 - reported to the visitor
@@ -109,9 +115,11 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
             notes.append(f"The file holds {len(recs)} records; the first one is annotated.")
         return _fresh(recs[0], stem or recs[0].name or name, notes), notes, True
     if stripped.startswith(">"):
-        recs = list(SeqIO.parse(io.StringIO(stripped), "fasta"))
-        if not recs:
-            raise InputError("No FASTA record found.")
+        recs = []
+        for entry in re.split(r"(?m)^>", stripped)[1:]:
+            title, _, body = entry.partition("\n")
+            title = title.strip()
+            recs.append(SeqRecord(Seq(re.sub(r"\s", "", body)), id=(title.split() or [""])[0], description=title))
         if len(recs) > 1:
             notes.append(f"The file holds {len(recs)} sequences; the first one is annotated.")
         return _fresh(recs[0], stem or recs[0].id or name, notes), notes, False
@@ -188,10 +196,13 @@ def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
     listed = {(r["start"], r["end"], r["strand"]) for r in rows if r["location"] is None}
     rows += [r for r in stretches.open_frames(rec, _cards) if r["location"] is None and (r["start"], r["end"], r["strand"]) not in listed]
     for row in rows:
+        row["hit"] = hit = _named.get(row["protein"])
         if (where := row.pop("location")) is None:
             continue                    # drawn already
+        if hit:
+            row["label"] = protein_label(hit)
         rec.features.append(SeqFeature(where, type="CDS", qualifiers={
-            "label": [row["label"]], "note": [ORF_NOTE], "codon_start": ["1"], "translation": [row["protein"]],
+            "label": [row["label"]], "note": [protein_note(hit) if hit else ORF_NOTE], **({"db_xref": [f"UniProtKB/Swiss-Prot:{hit['accession']}"]} if hit else {}), "codon_start": ["1"], "translation": [row["protein"]],
             **({} if row["seq"].startswith("ATG") else {"transl_table": ["11"]})}))
     return rows
 
@@ -367,116 +378,65 @@ def for_download(rec: SeqRecord) -> SeqRecord:
     return out
 
 
-def _outranked(rec: SeqRecord) -> set[str]:
-    """The slugs of parts drawn only as an inexact copy or piece where another catalog
-    part of that size lies whole and exact: the engine can call an exact EGFP "sfGFP
-    (7-714)", or PlacUV5 a Plac with changes."""
-    drawn: dict[str, list] = {}
-    for f in rec.features:
-        if slug := _part_slug(f):
-            drawn.setdefault(slug, []).append(f)
-
-    def beaten(slug: str, f) -> bool:
-        size = len(f.location)
-        dna, protein = _seqs.get(slug, ("", ""))
-        if protein:
-            if f.type != "misc_feature" or size % 3 or size < 300:
-                return False
-            around = _in_frame(rec, f, 20)
-            # inside a fusion a protein often lacks its start codon
-            return protein not in around and any(
-                len(q) * 3 >= 0.9 * size and (q[1:] if q[0] == "M" else q) in around
-                for s, (_, q) in _seqs.items() if q and s != slug)
-        if not dna or size < 25 or str(f.extract(rec.seq)).upper() == dna.partition("|")[0]:
-            return False
-        lo, around = _around(rec, f, 60)
-        for s, (q, _) in _seqs.items():
-            fwd, _, rev = q.partition("|")
-            if s == slug or not 0.9 * size <= len(fwd) <= size + 120:
-                continue
-            for x in (fwd, rev):
-                at = around.find(x)
-                if at >= 0 and min(at + len(x), lo + size) - max(at, lo) >= 0.9 * size:
-                    return True
-        return False
-
-    return {slug for slug, feats in drawn.items() if all(beaten(slug, f) for f in feats)}
-
-
-def _around(rec: SeqRecord, f, margin: int) -> tuple[int, str]:
-    """The bases of a feature with ``margin`` more on each side, and where it starts in them."""
-    n = len(rec.seq)
-    lo, hi = bounds(f, n)
-    lo -= 1
-    if hi <= lo:
-        hi += n
-    if rec.annotations.get("topology") == "circular":
-        return margin, "".join(str(rec.seq[i % n]) for i in range(lo - margin, hi + margin)).upper()
-    left = min(margin, lo)
-    return left, str(rec.seq[lo - left:hi + margin]).upper()
-
-
-def _in_frame(rec: SeqRecord, f, codons: int) -> str:
-    """What a coding feature and ``codons`` more on each side of it encode, in its frame."""
-    n = len(rec.seq)
-    lo, hi = bounds(f, n)
-    lo -= 1
-    if hi <= lo:
-        hi += n
-    if rec.annotations.get("topology") == "circular":
-        dna = Seq("".join(str(rec.seq[i % n]) for i in range(lo - 3 * codons, hi + 3 * codons)))
-    else:
-        dna = rec.seq[lo - 3 * min(codons, lo // 3):hi + 3 * min(codons, (n - hi) // 3)]
-    return str((dna.reverse_complement() if f.location.strand == -1 else dna).translate())
-
-
-def _absent_halves(rec: SeqRecord) -> set[str]:
-    """The large pieces of split fluorescent proteins that are not here exactly. A whole
-    protein of the same family holds each of them with a few changes, which says nothing."""
-    halves = {s: _seqs[s][1].rstrip("*") for s in _seqs if s.endswith("1-10")}
-    if not halves:
-        return set()
-    seq = rec.seq + rec.seq[:3000] if rec.annotations.get("topology") == "circular" else rec.seq
-    frames = [str(q[k:len(q) - (len(q) - k) % 3].translate()) for q in (seq, seq.reverse_complement()) for k in range(3)]
-    gone = {s for s, q in halves.items() if not any(q[1:] in t for t in frames)}
-    # DddA cut at G1397 runs through G1333: nothing is split there
-    pair = [_seqs[s][1].rstrip("*") if s in _seqs else "" for s in ("DddA_G1333_N-half", "DddA_G1333_C-half")]
-    joined = lambda t: any(sum(x == y for x, y in zip(t[max(0, m.start() - 12):m.start()], pair[0][-12:])) >= 9
-                           for m in re.finditer(pair[1][:7], t))
-    if all(pair) and any(map(joined, frames)):
-        gone |= {"DddA_G1333_N-half", "DddA_G1333_C-half"}
-    return gone
-
-
-def annotate_record(rec: SeqRecord) -> SeqRecord:
-    """The record annotated against the catalog; where an inexact copy of one part
-    hid another that is there whole, again without the first."""
-    # every GFP matches two halves of the permuted one: that is drawn by insights, where the halves are joined
-    blank, left_out = copy.deepcopy(rec), _absent_halves(rec) | {"cpEGFP"}
-    annotate_from_library(rec, [p for p in _catalog
-                                if str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1] not in left_out])
-    start = len(left_out)
-    while (worse := _outranked(rec)) and len(left_out) < start + 8:
-        left_out |= worse
-        rec = copy.deepcopy(blank)
-        annotate_from_library(rec, [p for p in _catalog
-                                    if str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1] not in left_out])
-    return rec
-
-
 ORFS = {"shown": True, "least": 150, "alt": False}      # until the visitor chooses
 _last: tuple | None = None              # the annotated record without its open frames, and its unexplained stretches
+_shown = None                           # that record with the open reading frames asked for
 
 
 def with_frames(asked: dict | None = None) -> dict:
     """What depends on the open reading frames asked for, of the record annotated last."""
+    global _shown
     bare, left = _last
     rec = copy.copy(bare)
     rec.features = list(bare.features)
     frames = add_open_frames(rec, {**ORFS, **(asked or {})})
+    _shown = rec
+    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames)}
+
+
+def rest() -> str:
+    """What the page can show a moment after the map, of the record shown last, as
+    JSON: its restriction sites and its GenBank file."""
+    from Bio import SeqIO
     out = io.StringIO()
-    SeqIO.write(for_download(rec), out, "genbank")
-    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames), "genbank": out.getvalue()}
+    SeqIO.write(for_download(_shown), out, "genbank")
+    return json.dumps({"restriction_sites": restriction_sites(_shown), "genbank": out.getvalue()})
+
+
+# ---------------------------------------------------------------- the protein of an open reading frame, when asked for
+_named: dict[str, dict] = {}          # protein -> what it is like most ({}: nothing in the set)
+_prints = None
+_COMMON = {"Homo sapiens": "human", "Mus musculus": "mouse", "Rattus norvegicus": "rat"}
+
+
+def protein_label(hit: dict) -> str:
+    """Gene and organism; how alike it is unless every residue is."""
+    alike = "" if hit["same"] == hit["aligned"] and not hit["changes"] else f", {int(hit['identity'] * 1000) / 10:g}% identical"
+    return f"{hit['gene'] or hit['name']} ({_COMMON.get(hit['organism'], hit['organism'].split(' (')[0])}{alike})"
+
+
+def protein_note(hit: dict) -> str:
+    return (f"Closest protein in Swiss-Prot: {hit['name']}, {hit['organism']} ({hit['accession']}). {hit['same']} of {hit['aligned']} aligned residues "
+            f"identical, over residues {hit['from']}-{hit['to']} of {hit['length']}.")
+
+
+def load_proteins(data) -> None:
+    global _prints
+    import proteins
+    _prints = proteins.Fingerprints(bytes(data.to_py() if hasattr(data, "to_py") else data))
+
+
+def protein_bundles(protein: str, known: str) -> str:
+    """The files that hold the likely matches of this protein, as JSON numbers. ``known``: the spans of parts in it."""
+    return json.dumps(_prints.bundles(_prints.leads(protein, json.loads(known))))
+
+
+def name_protein(protein: str, known: str, bundles, asked: str) -> str:
+    """Compare the protein with those of the ``bundles`` (file contents); the frames again, with what was found."""
+    import proteins
+    read = [p for b in bundles for p in proteins.read_bundle(bytes(b.to_py() if hasattr(b, "to_py") else b))]
+    _named[protein] = (proteins.confirm(protein, json.loads(known), read) if read else None) or {}
+    return frames(asked)
 
 
 def frames(asked: str) -> str:
@@ -499,7 +459,7 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
     if _catalog is None:
         return json.dumps({"error": "The catalog is not loaded yet."})
     own = rec.annotations.pop("own_features", [])
-    rec = annotate_record(rec)
+    annotate_from_library(rec, _catalog)
     found = I.insights(rec, own, _cards, _stories, _seqs)
     rows = parts_table(rec)
     # a part a finding tells the differences of has them in the table in the same words
@@ -517,5 +477,4 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
         "topology": rec.annotations["topology"], "notes": notes,
         **with_frames(json.loads(orfs or "{}")), "parts": rows, "insights": found,
         "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features),
-        "restriction_sites": restriction_sites(rec),
     })

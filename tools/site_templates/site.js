@@ -21,9 +21,9 @@ const Site = (() => {
 
   // ---------------------------------------------------------------- messages, copying
   let live = null;
-  function toast(t) {
+  function toast(t, stay) {
     if (!live) { live = document.createElement("div"); live.className = "toast"; live.setAttribute("role", "status"); document.body.append(live); }
-    live.textContent = t; live.classList.add("on"); clearTimeout(live.t); live.t = setTimeout(() => live.classList.remove("on"), 2600);
+    live.textContent = t; live.classList.add("on"); clearTimeout(live.t); if (!stay) live.t = setTimeout(() => live.classList.remove("on"), 2600);
   }
   async function copy(text, said) {
     try { await navigator.clipboard.writeText(text); }
@@ -115,10 +115,54 @@ const Site = (() => {
   let onPlasmid = null;             // the annotation page takes plasmids itself
   async function give(name, bytes) {
     if (bytes.byteLength > MAX_FILE) return toast(`${name || "This"} is ${(bytes.byteLength / 1e6).toFixed(1)} MB. The annotation takes plasmids of up to 200,000 bp.`);
+    if (!bytes.byteLength) return toast(`${name || "This"} is empty.`);
     if (onPlasmid) return onPlasmid(name, bytes);
-    try { await shelf("readwrite", (s) => { s.put({ name, bytes }, "one"); }); location.href = ROOT + "annotate/?mine"; }
+    if (engine) return engine.annotate(name, bytes);
+    hand({ name, bytes });
+  }
+  // to the annotation page, with the result when this page has it already
+  async function hand(plasmid) {
+    try { await shelf("readwrite", (s) => { s.put(plasmid, "one"); }); location.href = ROOT + "annotate/?mine"; }
     catch (e) { location.href = ROOT + "annotate/"; }     // no storage in this window: give it again there
   }
+
+  // ---------------------------------------------------------------- the engine, started on the homepage
+  // It is 13 MB, so it loads only once somebody goes to open a file or drags one in: choosing a file takes longer
+  // than most of the loading. Anything that goes wrong only means that the annotation page does the work, as it does for a plasmid given on another page.
+  let engine = null;
+  function warm() {
+    const net = navigator.connection || {};
+    if (typeof WebAssembly !== "object" || net.saveData || /2g|3g/.test(net.effectiveType || "")) return;
+    let worker, cards = null, last = 0, asked = null, slow = 0;
+    const stop = () => { clearTimeout(slow); worker?.terminate(); engine = null; if (asked) hand(asked); };
+    try { worker = new Worker(ROOT + "annotate/worker.js"); } catch (e) { return; }
+    worker.onerror = stop;
+    worker.onmessage = ({ data: m }) => {
+      if (m.type === "ready") cards = m.info.parts || {};
+      else if (m.type === "error") { if (m.boot || m.id === last) stop(); }
+      else if (m.type === "result" && m.id === last) {
+        clearTimeout(slow);
+        const wrong = JSON.parse(m.json).error, done = asked;
+        asked = null;
+        if (wrong) toast(wrong); else hand({ ...done, json: m.json, cards });
+      }
+    };
+    worker.postMessage({ type: "boot" });
+    engine = { annotate(name, bytes) {
+      asked = { name, bytes };
+      toast(cards ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…", true);
+      clearTimeout(slow); slow = setTimeout(stop, 60000);
+      let orfs = ""; try { orfs = localStorage.getItem("orfs") || ""; } catch (e) { /* the usual settings */ }
+      worker.postMessage({ type: "annotate", id: ++last, name, bytes: bytes.slice(0), circular: true, orfs });
+    } };
+  }
+  function start() { if (!start.done && document.body.hasAttribute("data-home")) { start.done = true; warm(); } }
+  document.addEventListener("click", async (e) => {
+    const a = e.target.closest?.('a[href*="annotate/?example="]');
+    if (!a || !engine || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    try { give("", await (await fetch(ROOT + "annotate/example-pUC19.fasta")).arrayBuffer()); } catch (err) { location.href = a.href; }
+  });
   const giveText = (text) => give("", new TextEncoder().encode(text).buffer);
   const giveFile = async (f) => { if (f.size > MAX_FILE) toast(`${f.name} is ${(f.size / 1e6).toFixed(1)} MB. The annotation takes plasmids of up to 200,000 bp.`); else give(f.name, await f.arrayBuffer()); };
 
@@ -158,10 +202,10 @@ const Site = (() => {
       else if (e.key === "Escape") { e.stopPropagation(); close(); }
     });
     ul.addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); go(+li.dataset.i); } });
-    $("#open").onclick = () => $("#file").click();
+    $("#open").onclick = () => { $("#file").click(); start(); };
     $("#file").addEventListener("change", (e) => { if (e.target.files[0]) giveFile(e.target.files[0]); e.target.value = ""; });
     // a file dropped anywhere is meant for the page, not for the browser
-    ["dragenter", "dragover"].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); document.body.classList.add("drag"); }));
+    ["dragenter", "dragover"].forEach((t) => document.addEventListener(t, (e) => { e.preventDefault(); document.body.classList.add("drag"); start(); }));
     ["dragleave", "drop"].forEach((t) => document.addEventListener(t, () => document.body.classList.remove("drag")));
     document.addEventListener("drop", (e) => {
       e.preventDefault();
@@ -184,6 +228,16 @@ const Site = (() => {
     return /^#[0-9a-f]{6}$/i.test(c) ? ground(c) : "#94a3b8";
   }
   const MAP = { featureWidth: 30, viewBoxHalf: 290, cropHeight: true, heads: "all", restOpacity: 1, fontSize: 14, labelColor: "#f1f5f9" };
+  // The sequence viewer counts the bases that fit on a line when it starts, often before its font has arrived, and
+  // counts again only when its width changes: with a narrower font in the meantime, the lines end up too long.
+  // So its frame gets one pixel narrower once the font is there. Call it right after mounting the viewer in ``el``.
+  function recount(el) {
+    const f = $("iframe", el);
+    f.addEventListener("load", async () => {
+      await f.contentDocument.fonts.load("12px 'JetBrains Mono'", "ACGT").catch(() => {});
+      f.style.width = "calc(100% - 1px)";
+    }, { once: true });
+  }
   // the frame of a map takes the height of its drawing
   function fit(el, max = 9999, n = 0) {
     const f = $("iframe", el), all = [...(f?.contentDocument?.querySelectorAll("svg[viewBox]") || [])];
@@ -193,5 +247,5 @@ const Site = (() => {
   }
 
   document.addEventListener("DOMContentLoaded", () => { paint(); box(); });
-  return { ROOT, $, $$, esc, num, plural, params, sign, ink, toast, copy, index, search, near, taken, typeColor, MAP, fit, set onPlasmid(f) { onPlasmid = f; } };
+  return { ROOT, $, $$, esc, num, plural, params, sign, ink, toast, copy, index, search, near, taken, typeColor, MAP, fit, recount, set onPlasmid(f) { onPlasmid = f; } };
 })();

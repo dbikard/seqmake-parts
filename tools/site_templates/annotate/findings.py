@@ -7,9 +7,8 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 from seqmake.annotate.qualifiers import is_minor
 
 from record import (
-    glows,
-    edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct, _size,
-    _cells, _set_span, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
+    glows, edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct,
+    _size, _set_span, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
 from facts import profile, replicates
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, first_exon, split_gene
@@ -115,10 +114,10 @@ def _open_between(rec, f, a: int, b: int, rest) -> bool:
 def _dark(f, a: int, part, rec) -> str:
     """The three residues of the chromophore, when residue 66 or 67 of GFP is one that makes none."""
     q = (part or ("", ""))[1] or ""
-    at = q.find("VTTL") + 4
-    i = at - (a - 1) // 3
-    here = _translate(rec, str(f.extract(rec.seq))[-(a - 1) % 3:])[i:i + 3] if at > 3 and (a - 1) % 3 == 0 and i >= 0 else ""
-    return here if len(here) == 3 and q[at + 2] == "G" and (here[1] not in "YWHF" or here[2] != "G") else ""
+    m = re.search(r"(?:VTT[LF]|LS[PH].F).[YWHF]G", q)
+    i = m.end() - 3 - (a - 1) // 3 if m else -1
+    here = _translate(rec, str(f.extract(rec.seq))[-(a - 1) % 3:])[i:i + 3] if i >= 0 and (a - 1) % 3 == 0 else ""
+    return here if len(here) == 3 and (here[1] not in "YWHF" or here[2] != "G") else ""
 
 
 def _begins(f, rec) -> bool:
@@ -183,7 +182,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                         "text": f"Its first exon is at {a:,}\u2013{b:,}, its second at {x:,}\u2013{y:,}. Joined, they encode {size} residues, "
                                 + ("all of them those of the catalog's part." if same == size else f"{same} of them the same as in the catalog's part.")})
             continue
-        if not is_piece_of_part(f, cards) or c.get("mcs") or _covered(f, mask) > 0.3 or f.qualifiers.get("split") or slug_of(f) == "bom":
+        if not is_piece_of_part(f, cards) or c.get("mcs") or _covered(f, mask) > (0.3 if c.get("coding") else 0.6) or f.qualifiers.get("split") or slug_of(f) == "bom":
             continue
         s, e = bounds(f, n)
         # the spacer between two lox sites of a Cre switch comes from an intron
@@ -217,6 +216,15 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             head, tail = (a - 1, c["bp"] - b) if f.location.strand != -1 else (c["bp"] - b, a - 1)
             if re.search("[^ACGT]", ring3[n + s - 1 - head:n + s - 1] + ring3[n + e:n + e + tail]):
                 continue                # bases the file leaves open (N, R, Y...): nothing shows that the end is missing
+            if len(big) == 2 and not c.get("coding") and slug not in whole_slugs:      # all of it is here, in two pieces
+                one, two = sorted(big, key=lambda g: piece_range(str(g.qualifiers["label"][0])))
+                (p, q), (u, v) = (piece_range(str(g.qualifiers["label"][0])) for g in (one, two))
+                (x, y), (w, z) = bounds(one, n), bounds(two, n)
+                gap = (w - y - 1) % n if f.location.strand != -1 else (x - z - 1) % n
+                if v > q and 0 < gap <= 3000:
+                    out.append({"kind": "piece", "tone": "found", "minor": False, "slug": slug, "start": s, "end": e, "score": 50,
+                                "title": f"{name} is in two pieces, {gap:,} bp apart",
+                                "text": f"Positions {p:,}\u2013{q:,} of it are at {x:,}\u2013{y:,} and positions {u:,}\u2013{v:,} at {w:,}\u2013{z:,}."})
             if c.get("coding") and c.get("feature_type") == "CDS" and len(big) == 1 and lost and slug not in whole_slugs:
                 out.append({"kind": "piece", "tone": "found", "slug": slug, "start": s, "end": e,
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
@@ -239,8 +247,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     if (at := max(frames)) >= 0:
                         gap = far - at - (a - 1)
                         x = (s - 1 - far + at) % n + 1 if st != -1 else (e + far - at - (a - 1)) % n + 1
-                        # the beginning of another copy is not the lost one
-                        if not any(g is not f and slug_of(g) == slug and bounds(g, n)[0] <= x + 3 and x + a - 5 <= bounds(g, n)[1] and _size(g) > 1.5 * (a - 1) for g in parts):
+                        # the beginning of another copy, or of a relative that is whole, is not the lost one
+                        if not any(g is not f and slug_of(g) and bounds(g, n)[0] <= x + 3 and x + a - 5 <= bounds(g, n)[1] and _size(g) > 1.5 * (a - 1) for g in parts):
                             out[-1] |= {"title": f"{name} is interrupted", "minor": out[-1]["minor"] or slug.startswith("lacZalpha"),
                                         "text": f"Its first {a - 1} bases are at {x:,}\u2013{(x + a - 3) % n + 1:,} and the rest at {s:,}\u2013{e:,}, with {gap:,} bp in between."}
                 if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
@@ -276,6 +284,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             title = f"Matches part of {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}, "
                     f"{_pct(total)} of it.")
+            whole, in_bases = (seqs.get(slug) or ("", ""))[1].rstrip("*"), text
+            in_frame = whole and a % 3 == 1 and _size(f) % 3 == 0 and str(f.extract(rec.seq).translate()).rstrip("*") == whole[a // 3:b // 3]
             if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
                 text += f" It is not the same all along: it carries {changed}."
                 forms = c.get("forms") or {}
@@ -329,6 +339,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     # the part may be the shortened form of an intron whose other half stands further up
                     if "intron" in slug and not slug.startswith(("CAG", "PCAG")):
                         title = f"Matches part of {name}"
+                if in_frame and not more and not rest:       # a piece of a protein is told in its residues
+                    text = text.replace(in_bases, f"These {_size(f):,} bp encode residues {a // 3 + 1:,}–{min(b // 3, len(whole)):,} of the {len(whole):,} of {name}.", 1)
                 text += more
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
@@ -364,11 +376,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                 title = f"An exon of {name}"
                 text = f"These {_size(f):,} bp are positions {a:,}–{b:,} of {name}. A synthetic intron of the kind used in worm vectors follows, so the gene goes on behind it."
             if c.get("feature_type") == "CDS" and a <= 3 and b < c["bp"] - 30 and _stops_after(f, rec) and not cite and not _runs_in(f, rec):
-                if slug == "HIV-1_Tat" and b >= 210 and any(slug_of(g) == "HIV-1_Rev" and g.location.strand == f.location.strand and piece_range(_label(g)) for g in top_parts(rec)):
-                    title = f"{name} is split by an intron"
-                    text = "This is its first exon, up to the stop codon that is read when the RNA is not spliced. The second exon lies in the same place as that of Rev, in another frame."
-                else:
-                    text += " It starts at the start codon and a stop codon follows: a shortened gene."
+                text += " It starts at the start codon and a stop codon follows."
             if c.get("coding") and a > 60 and b >= c["bp"] - 3 and _stops_after(f, rec) and (whole_frame := _frame_before(f, rec)) >= 60:
                 text += f" It is the end of a reading frame of {whole_frame + _size(f) // 3:,} residues."
                 ring3, far = rec.seq + rec.seq + rec.seq, 3 * whole_frame
@@ -392,6 +400,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                                                    f"together make up {_pct(total)} of the part.")
                     + (" A complete copy is also on this plasmid." if slug in whole_slugs else ""))
             spots = sorted(bounds(g, n) for g in big)
+            if len(big) == 2 and not twice and big[0].location.strand == big[1].location.strand:
+                (_, q), (r, _) = sorted(piece_range(str(g.qualifiers["label"][0])) or (0, 0) for g in big)
+                if q and r - q > 20 and spots[1][0] - spots[0][1] <= 10:        # side by side here, apart in the part
+                    text += f" In the part they are apart: the {r - q - 1:,} bp between them are missing here."
             if c.get("coding") and not twice and all(u <= v for u, v in spots) and spots[-1][1] - spots[0][0] < 1.3 * c["bp"]:
                 lo, hi = spots[0][0], spots[-1][1]
                 end = min(big, key=lambda g: bounds(g, n)[0] if f.location.strand != -1 else -bounds(g, n)[1])      # the one read first
@@ -545,8 +557,8 @@ def unread_markers(rec, cards: dict) -> list[dict]:
         if not c.get("marker") or not c.get("coding") or is_piece_of_part(f, cards) or s > e or "[" in str(f.qualifiers["label"][0]) or D._is_read(f, rec):
             continue
         name, st = _names(c, slug_of(f)), f.location.strand
-        # what stands right before it by design: a recombination site, a splice acceptor, a 2A peptide behind one
-        door = next((g for g in parts if re.search(r"^FRT|^(?:TATA)?lox|att[BP]|splice_acceptor|^[PTEF]2A", slug_of(g))
+        # what stands right before it by design: a recombination site, a splice acceptor
+        door = next((g for g in parts if re.search(r"^FRT|^(?:TATA)?lox|att[BP]|splice_acceptor", slug_of(g))
                      and ((s - bounds(g, n)[1] if st == 1 else bounds(g, n)[0] - e) - 1) % n <= 60), None)
         frt = door is not None
         if intron and not (frt and re.match("FRT|(TATA)?lox|att", slug_of(door))):
@@ -803,12 +815,20 @@ def beyond_piece(f, a: int, b: int, rec, part, cards: dict) -> str:
             if run >= 12:
                 return f" Behind {i} residue{'s' * (i > 1)} that the part does not have, it goes on to residue {r + run:,} of {len(q):,}."
         # behind a base lost or added the gene goes on in another frame
-        ahead = {i for shift in range(3) for i in _covered_by(q[r:], _translate(rec, right[shift:shift + 3 * (len(q) - r) + 12]), 12)}
-        if ahead and min(ahead) <= 6:
+        same = (3 - cut) % 3
+        for shift in (same, (same + 1) % 3, (same + 2) % 3):
+            ahead = _covered_by(q[r:], _translate(rec, right[shift:shift + 3 * (len(q) - r) + 12]), 12)
+            if not ahead or min(ahead) > 6:
+                continue
             last = min(ahead)
             while last + 1 in ahead:
                 last += 1
-            return f" Behind a few bases more or less than in the part, the gene goes on in another frame, to residue {r + last + 1:,} of {len(q):,}."
+            to = f"to residue {r + last + 1:,} of {len(q):,}"
+            if shift != same:
+                return f" Behind a few bases more or less than in the part, the gene goes on in another frame, {to}."
+            if down == "":                      # read in the part's own frame, the next codon is a stop
+                return f" A stop codon stands where the part has {q[r]}{r + 1}. The residues behind it are the part's again, {to}."
+            return ""
         return ""
     for side, want, back in ((right, dna[b:], False), (left[::-1], dna[:a - 1][::-1], True)):
         for i, j in ((1, 0), (0, 1), (2, 0), (0, 2), (3, 0), (0, 3), (1, 1)):
@@ -911,6 +931,13 @@ def _joined(changes: list, size: int, f, rec, cards: dict) -> list:
     return kept if len(kept) >= 3 else changes
 
 
+def _shift_told(name: str, slug: str, s: int, e: int, at: int, size: int) -> dict:
+    return {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e, "minor": False, "score": 48,
+            "title": f"{name}: the reading frame shifts near its end",
+            "text": f"A base is missing or added near codon {at} of {size}. From there on, the bases are those of the catalog's part, "
+                    "but they are read in another frame, so the protein ends in other residues."}
+
+
 def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
     """Whole parts whose sequence differs from the catalog's, and which annotated
     element the changes fall in."""
@@ -957,13 +984,16 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         head = 0 if start or not c.get("coding") or re.search("intron|interrupted|broken|codon", raw) else _lost_head(f, rec, both[1])
         if head:
             start = f"The first {head} residues of the catalog's part{f', {both[1][:head]},' if head <= 12 else ''} are not here."
-        tail = rec.annotations.get("tails", {}).get((slug, s, e))
-        if tail and not (tokens and re.match(r"\d+ (?:changes|mutations)", tokens[0])):
-            start = " ".join(x for x in (start, f"The last {tail} residues of the catalog's part are not here." + (" The reading frame goes on with others." if _goes_on(f, rec) else "")) if x)
-            if not tokens:
-                seen[(slug, s, "tail")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
-                                           "title": f"{_names(c, slug)} without its {f'first {head} and its ' if head else ''}last {tail} residues", "text": start}
+        # the engine notes when the residues at an end are not the part's own
+        ends = [m for x in f.qualifiers.get("note", []) if (m := re.match(r"not the part's own: the (first|last) (\d+) residues of (\d+)", str(x)))] if not head else []
+        if ends and not tokens:
+            if at := _shifted_end(rec, f, both[1]):
+                seen[(slug, s, "end")] = _shift_told(_names(c, slug), slug, s, e, at, len(both[1].rstrip("*")))
                 continue
+            seen[(slug, s, "end")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
+                                      "title": f"{_names(c, slug)} {' and '.join('begins' if m[1] == 'first' else 'ends' for m in ends)} in another way",
+                                      "text": f"Its {' and its '.join(f'{m[1]} {m[2]} residues' for m in ends)} are not those of the catalog's part. The rest is the same."}
+            continue
         if head and not tokens:
             rest = str(f.extract(rec.seq).translate()).rstrip("*") == both[1].rstrip("*")[head:]
             seen[(slug, s, "head")] = {"kind": "difference", "tone": "found", "minor": True, "slug": slug, "start": s, "end": e, "score": 30,
@@ -995,6 +1025,18 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 base, cd, cr = change_tokens(lab)
                 if (cd or cr) and base and base not in hit:
                     hit.append(base)
+        # a stretch of ten residues or more left out or put in is no "residue change"
+        lost = [(int(a), int(b)) for t in residues for a, b in re.findall(r"^Δ(\d+)-(\d+)$", t) if int(b) - int(a) >= 9]
+        more = [(int(a), int(k)) for t in residues for a, k in re.findall(r"^(\d+)ins(\d+)aa$", t) if int(k) >= 10]
+        if (lost or more) and not count_label(tokens):
+            s, e = bounds(f, n)
+            stretch = _join([f"{a}\u2013{b}" for a, b in lost]) if lost else ""
+            told = [f"Residues {stretch} of the catalog's part are not here."] * bool(lost) + [f"{k} residues that the catalog's part does not have follow its residue {a}." for a, k in more]
+            other = [t for t in residues if not re.match(r"Δ\d+-|\d+ins\d+aa", t)]
+            seen[key] = {"kind": "broken" if lost else "difference", "tone": "check" if lost and c.get("marker") else "found", "slug": slug, "start": s, "end": e, "minor": False, "score": 88 if lost and c.get("marker") else 55,
+                         "title": f"{name} without residues {stretch}" if lost else f"{name} with {_join([str(k) for _, k in more])} residues put in",
+                         "text": " ".join(told) + (f" It also carries {_join(other)}." if other else "") + " The reading frame stays open to the end."}
+            continue
         broken = any(re.search(r"^[A-Z]\d+\*$|^fs@|start lost", t) for t in residues)
         forms = dict(c.get("forms") or {})
         for pair in [k for k in forms if "+" in k]:
@@ -1045,6 +1087,10 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
                 else f"Your copy differs from the catalog's {name} at {k} places.")
         if short:
             text += f" It also lacks {_ends_text(short)}."
+        elif c.get("coding") and (span := piece_range(raw)):
+            for side, lost in (("first", (span[0] - 1) // 3), ("last", (int(c.get("bp") or 0) - span[1]) // 3)):
+                if lost >= 5:
+                    text += f" The {side} {lost} residues of {name} are not here."
         elif count and not residues and not beside and abs(gap := _size(f) - int(c.get("bp") or _size(f))) >= 5:
             text = text.rstrip(".") + (f", {abs(gap)} of them because it is {'longer' if gap > 0 else 'shorter'}." if k > abs(gap) and "at least" in text
                                         else f". It is {abs(gap)} bp {'longer' if gap > 0 else 'shorter'}.")
@@ -1105,13 +1151,15 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
             text += f" {'The change is in' if k == 1 else 'At least one of them is in'} its {_join([h for h in hit if "crossover" in h] or hit[:3])}.".replace(" / 7 bp overlap", "")
         if slug == "loxP" and any("spacer" in x for x in hit):
             text += " Cre joins two sites whose spacers match, so this one may not recombine with a loxP (PMID 9714735)."
-        if c.get("coding") and both[1] and _size(f) - 3 * len(both[1].rstrip("*")) in (0, 3):
+        if c.get("coding") and both[1] and _size(f) - 3 * len(both[1].rstrip("*")) in (0, 3) and not re.search("Δ|ins", raw):
             # other residues at the very end belong to what follows, but the protein's own are gone
             want = both[1].rstrip("*")
             read = _translate(rec, str(f.extract(rec.seq)))[:len(want)]
             j = next((x for x in range(6) if read[-1 - x:-1 - x + 1 or None] == want[-1 - x:-1 - x + 1 or None]), 6)
             if 2 <= j < 6 and not any(int(re.sub(r"\D", "", t) or 0) > len(want) - j for t in residues):
                 text += f" Its last {j} residues, {want[-j:]} in the catalog's part, are {read[-j:]} here."
+            elif ends:
+                text += f" Its {' and its '.join(f'{m[1]} {m[2]} residues' for m in ends)} are not those of the catalog's part."
         crossover = slug.startswith("phiC31_att") and any("crossover" in x for x in hit)
         if crossover:
             text += (" The two bases where the strands are exchanged decide which sites join, and in which direction (PMID 15009897). "
@@ -1136,7 +1184,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         # several changes nobody has described: it may be a natural relative and not our part, changed
         kin = "Closest to " if not known and not usual and not broken and (k >= 3 if c.get("coding") else k >= 3 and (_size(f) < 300 or k > 0.05 * _size(f))) else ""
         seen[key] = {"kind": "difference", "tone": "found", "slug": slug, "start": s, "end": e,
-                     "title": f"{kin}{name}{',' if kin else ''} with {k} {'difference' if not residues and (count or mixed or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its first {head} residues' if head else f', without its last {tail} residues' if tail and start else ', and another beginning' if start else ''}", "text": text,
+                     "title": f"{kin}{name}{',' if kin else ''} with {k} {'difference' if not residues and (count or mixed or any(re.search("ins|del|Δ|dup", t) for t in tokens)) else what + ' change'}{'s' if k != 1 else ''}{', without ' + _ends_text(short) if short else f', without its first {head} residues' if head else ', and another beginning' if start else ''}", "text": text,
                      "minor": not crossover and (usual or at_start or within or slug.startswith("lacZalpha") or not (residues or {"-35", "-10"} & {h[-3:] for h in hit})),
                      "score": 34 + (16 if hit else 0) + (14 if residues else 0) - (6 if k > 5 else 0) + (14 if known and not usual else 0)}    # what a change does comes first
         if cite.get("url"):
@@ -1146,9 +1194,7 @@ def differences(rec, cards: dict, seqs: dict | None = None) -> list[dict]:
         f = next((f for f in top_parts(rec) if slug_of(f) == key[0] and bounds(f, len(rec.seq))[0] == x["start"]), None)
         prot = (seqs.get(key[0]) or ("", ""))[1] if f is not None and cards.get(key[0], {}).get("coding") and x["kind"] == "difference" else ""
         if at := prot and _shifted_end(rec, f, prot):
-            x |= {"title": f"{_names(cards[key[0]], key[0])}: the reading frame shifts near its end", "minor": False,
-                  "text": f"A base is missing or added near codon {at} of {len(prot.rstrip('*'))}. From there on, the bases are those of the catalog's part, "
-                          "but they are read in another frame, so the protein ends in other residues."}
+            x |= _shift_told(_names(cards[key[0]], key[0]), key[0], x["start"], x["end"], at, len(prot.rstrip("*")))
             if m := re.fullmatch(r"(.+?) \[[^\]]*\](_\d+)?", str(f.qualifiers["label"][0])):
                 rename(rec, f, f"{m[1]} [end in another frame]")
     return list(seen.values())
@@ -1469,8 +1515,10 @@ def held_in_the_er(rec, cards: dict) -> list[dict]:
     ring = {1: str(rec.seq).upper() * 2, -1: str(rec.seq.reverse_complement()).upper() * 2}
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
-        if not c.get("coding") or c.get("marker") or f.location.strand not in (1, -1) or is_piece_of_part(f, cards) or _size(f) < 60 or _size(f) % 3:
+        if not c.get("coding") or c.get("marker") or f.location.strand not in (1, -1) or _size(f) < 60 or _size(f) % 3:
             continue
+        if is_piece_of_part(f, cards) and ((piece_range(str(f.qualifiers["label"][0])) or (0, 0))[0] - 1) % 3:
+            continue                    # a piece whose reading frame is not known
         s, e = bounds(f, n)
         strand = f.location.strand
         at, text = (s - 1 if strand == 1 else (n - e) % n), ring[strand]

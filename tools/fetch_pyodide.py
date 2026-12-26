@@ -40,10 +40,10 @@ CORE_URL = (f"https://github.com/pyodide/pyodide/releases/download/{VERSION}/"
             f"pyodide-core-{VERSION}.tar.bz2")
 CORE_SHA256 = "9bc8f127db6c590b191b9aee754022cb41b1a36c7bac233776c11c5ecb541be8"
 PACKAGE_BASE = f"https://cdn.jsdelivr.net/pyodide/v{VERSION}/full/"
-# What the page loads (worker.js): biopython and pydantic, with their
-# dependencies from the lock file. micropip is not needed: the engine wheel
+# What the page loads (worker.js): biopython, with its dependencies from the
+# lock file. micropip is not needed: the engine wheel
 # is loaded with loadPackage(url).
-WANTED = ("biopython", "pydantic")
+WANTED = ("biopython",)
 CORE_FILES = ("pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm",
               "python_stdlib.zip", "pyodide-lock.json", "package.json")
 
@@ -78,7 +78,7 @@ UNUSED = (
     "Bio/Pathway/", "Bio/SCOP/", "Bio/CAPS/", "Bio/ExPASy/", "Bio/Medline/", "Bio/UniGene/",
     "Bio/Emboss/", "Bio/Geo/", "Bio/Compass/", "Bio/Affy/", "Bio/SVDSuperimposer/", "BioSQL/",
     "numpy/random/", "numpy/f2py/", "numpy/fft/", "numpy/polynomial/", "numpy/testing/",
-    "numpy/distutils/", "numpy/typing/", "numpy/doc/", "pydantic/v1/", "pydantic/mypy.py",
+    "numpy/distutils/", "numpy/typing/", "numpy/doc/", "Bio/codonalign/", "Bio/pairwise2.py",
     # the standard library
     "idlelib/", "tkinter/", "turtledemo/", "turtle.py", "lib2to3/", "ensurepip/", "distutils/",
     "pydoc_data/", "pydoc.py", "unittest/", "doctest.py", "test/", "venv/", "wsgiref/", "xmlrpc/",
@@ -186,6 +186,11 @@ def main() -> None:
         total += len(data)
     lock["packages"] = {k: v for k, v in lock["packages"].items() if k in names}
     (out / "pyodide-lock.json").write_text(json.dumps(lock, separators=(",", ":")), encoding="utf-8")
+    config = out.parent / "annotate" / "config.json"
+    if config.exists():                 # what the page downloads in all, for its progress bar
+        cfg = json.loads(config.read_text(encoding="utf-8"))
+        cfg["bytes"] = total + sum((config.parent / cfg[k]).stat().st_size for k in ("wheel", "catalog", "parts", "code"))
+        config.write_text(json.dumps(cfg, indent=1) + "\n", encoding="utf-8")
     print(f"pyodide {VERSION} + {len(names)} packages ({', '.join(names)}) -> "
           f"{out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({total / 1e6:.1f} MB)")
 

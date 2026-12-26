@@ -63,7 +63,7 @@ from part_json import is_sourced  # noqa: E402
 from promoter_boxes import predict  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-LINK_KEYS = ("variant_of", "component", "sub_region_of", "cognate")
+LINK_KEYS = ("variant_of", "component", "sub_region_of", "cognate", "related")
 CODING = {"CDS", "gene", "protein_domain", "sig_peptide", "mat_peptide"}
 NEAR_IDENTITY = 0.98
 NEAR_IN_IDENTITY = 0.95   # a shorter part essentially inside a longer one
@@ -207,7 +207,7 @@ _ATT_PRODUCT = ("a Gateway attL/attR is a BP recombination product (attB x attP)
                 "inside every lambda-derived attP without being a variant or component of one")
 ALLOW_PAIRS.update({
     frozenset((site, attp)): _ATT_PRODUCT
-    for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2",
+    for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2", "Gateway attL2 (ORFeome)",
                  "Gateway attR1", "Gateway attR2", "Gateway attL3", "Gateway attL4",
                  "Gateway attR3", "Gateway attR4", "Gateway attL5", "Gateway attR5")
     for attp in ("Gateway attP1", "Gateway attP2", "lambda attP")

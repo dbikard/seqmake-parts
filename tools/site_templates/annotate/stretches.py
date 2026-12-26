@@ -367,6 +367,8 @@ def open_frames(rec, cards: dict, least: int = MIN_ORF_AA, starts=("ATG",)) -> l
         inside = sorted((f for f in top_parts(rec) if f in drawn and cards.get(slug_of(f), {}).get("coding") and f.location.strand == o.strand and _in_orf(f, segs)
                          and str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*") in o.protein_seq), key=lambda f: (bounds(f, n)[0] - o.start) % n)
         row["holds"] = list(dict.fromkeys(_called(f, cards) for f in inside[::o.strand]))
+        # where they lie in the protein, so that a search for the rest leaves them out
+        row["known"] = [[at, at + _size(f) // 3] for f in inside for at in [o.protein_seq.find(str(f.extract(rec.seq)[:_size(f) // 3 * 3].translate()).rstrip("*"))]]
         for f in made:
             if f.location.strand == o.strand and sum(max(0, min(e, y) - max(s, x)) for s, e in segs for x, y in spans(f)) >= 0.8 * size:
                 row |= {"location": None, "label": _label(f), "start": bounds(f, n)[0], "end": bounds(f, n)[1]}

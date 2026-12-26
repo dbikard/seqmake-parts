@@ -20,9 +20,6 @@ K = 40                      # seed length of the repeat search
 # the SV40 origin and oriP (which need T antigen or EBNA1 from the host cell) are not
 # here: carrying one does not by itself say where the plasmid replicates.
 _NOT_A_REPLICON = re.compile(r"^(f1_ori|SV40_ori|oriP|SV40)")
-_CENTRAL = {"rep_origin"}
-
-
 def slug_of(f) -> str:
     for x in f.qualifiers.get("db_xref", []):
         if str(x).startswith(PART_IRI):

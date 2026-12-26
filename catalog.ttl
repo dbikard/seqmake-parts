@@ -113,12 +113,14 @@ collection:gateway-att-sites a sbol:Collection ;
     sbol:member part:Gateway_attB1,
         part:Gateway_attB1_ORFeome,
         part:Gateway_attB2,
+        part:Gateway_attB2_ORFeome,
         part:Gateway_attB3,
         part:Gateway_attB4,
         part:Gateway_attB5,
         part:Gateway_attL1,
         part:Gateway_attL1_ORFeome,
         part:Gateway_attL2,
+        part:Gateway_attL2_ORFeome,
         part:Gateway_attL3,
         part:Gateway_attL4,
         part:Gateway_attL5,
@@ -6831,7 +6833,7 @@ part:HIV-1_Nef a sbol:Component ;
 
 part:HIV-1_PPT a sbol:Component ;
     rdfs:label "HIV-1 PPT" ;
-    dcterms:description "Short HIV-1 sequence that lentiviral transfer vectors carry just before the 3' LTR. Synthesis of the second DNA strand starts here during reverse transcription." ;
+    dcterms:description "Short HIV-1 sequence where synthesis of the second DNA strand starts during reverse transcription. HIV-1 has two copies: one just before the 3' LTR, and a central one at the start of the cPPT/CTS element. Lentiviral vectors use both." ;
     dcterms:references pubmed:1560526,
         pubmed:2016765 ;
     dcterms:title "HIV-1 PPT" ;
@@ -20424,6 +20426,32 @@ part:hsp-16_2_promoter a sbol:Component ;
     cat:slug "hsp-16_2_promoter" ;
     cat:sourceAccession "GenBank:M14334.1" .
 
+part:hsp-16_41_promoter a sbol:Component ;
+    rdfs:label "hsp-16.41 promoter (C. elegans)" ;
+    dcterms:description "Heat-inducible promoter of a C. elegans small heat shock gene, used to switch on a gene in the worm by a heat shock, best in the intestine and the pharynx. It shares its DNA with the hsp-16.2 promoter, which points the other way. It does not respond to heat in early embryos or in developing germ cells." ;
+    dcterms:references pubmed:1550963,
+        pubmed:3017958 ;
+    dcterms:title "hsp-16.41 promoter (C. elegans)" ;
+    sbol:displayId "hsp-16_41_promoter" ;
+    sbol:hasFeature part:hsp-16_41_promoter_feature_0,
+        part:hsp-16_41_promoter_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:hsp-16_41_promoter_sequence ;
+    sbol:role so:0000167 ;
+    sbol:type sbo:0000251 ;
+    rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/M14334.1> ;
+    skos:altLabel "Phsp-16.41",
+        "hsp-16.41 promoter",
+        "hsp-16.41p",
+        "hsp16-41 promoter" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:hsp-16_41_promoter_claim_no_early_embryo,
+        part:hsp-16_41_promoter_claim_tissues ;
+    cat:partType "promoter" ;
+    cat:slug "hsp-16_41_promoter" ;
+    cat:sourceAccession "GenBank:M14334.1" .
+
 part:hsp60_promoter_BCG a sbol:Component ;
     rdfs:label "hsp60 promoter (M. bovis BCG)" ;
     dcterms:description "Promoter of the mycobacterial heat-shock gene hsp60, used to express proteins in mycobacteria. The pMV261 and pMV361 vectors carry it together with its ribosome binding site and the first codons of hsp60, which add a few residues to a protein fused to them." ;
@@ -21452,8 +21480,7 @@ part:lacZalpha_pUC18 a sbol:Component ;
     dcterms:title "lacZα (pUC18)" ;
     sbol:displayId "lacZalpha_pUC18" ;
     sbol:hasFeature part:lacZalpha_pUC18_feature_0,
-        part:lacZalpha_pUC18_feature_1,
-        part:lacZalpha_pUC18_feature_2 ;
+        part:lacZalpha_pUC18_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lacZalpha_pUC18_sequence ;
     sbol:role so:0000316 ;
@@ -21482,8 +21509,7 @@ part:lacZalpha_pUC19 a sbol:Component ;
     dcterms:title "lacZα (pUC19)" ;
     sbol:displayId "lacZalpha_pUC19" ;
     sbol:hasFeature part:lacZalpha_pUC19_feature_0,
-        part:lacZalpha_pUC19_feature_1,
-        part:lacZalpha_pUC19_feature_2 ;
+        part:lacZalpha_pUC19_feature_1 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:lacZalpha_pUC19_sequence ;
     sbol:role so:0000316 ;
@@ -25195,18 +25221,12 @@ part:pWH1266_ori a sbol:Component ;
 
 part:pWV01_ori a sbol:Component ;
     rdfs:label "pWV01 ori" ;
-    dcterms:description "Broad-host-range origin of replication from a Lactococcus plasmid, closely related to the pSH71 origin. It needs the initiator protein RepA, whose gene is not included. pBAV1K carries it whole; pIMAY and the pSET vectors carry only the end next to that gene." ;
+    dcterms:description "Broad-host-range origin of replication from a Lactococcus plasmid, used in the pGK12 and pG+host vectors. It is nearly identical to the pSH71 origin of the pNZ vectors, which comes from another natural plasmid. It needs the initiator protein RepA, whose gene is not included." ;
     dcterms:references pubmed:1840693,
         pubmed:6095756 ;
     dcterms:title "pWV01 ori" ;
     sbol:displayId "pWV01_ori" ;
-    sbol:hasFeature part:pWV01_ori_feature_0,
-        part:pWV01_ori_feature_1,
-        part:pWV01_ori_feature_2,
-        part:pWV01_ori_feature_3,
-        part:pWV01_ori_feature_4,
-        part:pWV01_ori_feature_5,
-        part:pWV01_ori_feature_6 ;
+    sbol:hasFeature part:pWV01_ori_feature_0 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:pWV01_ori_sequence ;
     sbol:role so:0000296 ;
@@ -25214,7 +25234,8 @@ part:pWV01_ori a sbol:Component ;
     rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/nuccore/X56954> ;
     skos:altLabel "pGhost ori",
         "pWV01 origin",
-        "pWV01 origin of replication" ;
+        "pWV01 origin of replication",
+        "pWVO1 ori" ;
     cat:curationStatus "candidate" ;
     cat:documented false ;
     cat:hasFunctionalClaim part:pWV01_ori_claim_copy_number_measured,
@@ -42780,6 +42801,63 @@ part:Gateway_attB2 a sbol:Component ;
     cat:partType "recombination_site" ;
     cat:slug "Gateway_attB2" .
 
+part:Gateway_attB2_ORFeome a sbol:Component ;
+    rdfs:label "Gateway attB2 (ORFeome)" ;
+    dcterms:description "An attB2 site found in expression clones. Three bases near one end differ from the usual attB2, and match those of the ORFeome version of attB1. Remember this when you design primers or check the sequence." ;
+    dcterms:references pubmed:11076863 ;
+    dcterms:title "Gateway attB2 (ORFeome)" ;
+    sbol:displayId "Gateway_attB2_ORFeome" ;
+    sbol:hasFeature part:Gateway_attB2_ORFeome_feature_0,
+        part:Gateway_attB2_ORFeome_feature_1,
+        part:Gateway_attB2_ORFeome_feature_2 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attB2_ORFeome_sequence ;
+    sbol:role so:0000943 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "Gateway_attB2_ORFeome",
+        "attB2 (ORFeome)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "in_vitro" ;
+    cat:partType "recombination_site" ;
+    cat:slug "Gateway_attB2_ORFeome" .
+
+part:Gateway_attB2_ORFeome_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "c20t" ;
+    sbol:displayId "Gateway_attB2_ORFeome_feature_0" ;
+    sbol:hasLocation part:Gateway_attB2_ORFeome_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:Gateway_attB2_ORFeome_feature_0_range a sbol:Range ;
+    sbol:end 20 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attB2_ORFeome_sequence ;
+    sbol:start 20 .
+
+part:Gateway_attB2_ORFeome_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "g24c" ;
+    sbol:displayId "Gateway_attB2_ORFeome_feature_1" ;
+    sbol:hasLocation part:Gateway_attB2_ORFeome_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:Gateway_attB2_ORFeome_feature_1_range a sbol:Range ;
+    sbol:end 24 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attB2_ORFeome_sequence ;
+    sbol:start 24 .
+
+part:Gateway_attB2_ORFeome_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "t25a" ;
+    sbol:displayId "Gateway_attB2_ORFeome_feature_2" ;
+    sbol:hasLocation part:Gateway_attB2_ORFeome_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:Gateway_attB2_ORFeome_feature_2_range a sbol:Range ;
+    sbol:end 25 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attB2_ORFeome_sequence ;
+    sbol:start 25 .
+
 part:Gateway_attB2_claim_application a cat:FunctionalClaim ;
     rdfs:label "attB2 can be added to a PCR product with a primer tail, GGGGACCACTTTGTACAAGAAAGCTGGGT, placed 5' of the gene-specific bases." ;
     dcterms:references pubmed:17880697 ;
@@ -43196,6 +43274,78 @@ part:Gateway_attL2 a sbol:Component ;
     cat:partType "recombination_site" ;
     cat:slug "Gateway_attL2" ;
     cat:sourceAccession "GenBank:BD263230" .
+
+part:Gateway_attL2_ORFeome a sbol:Component ;
+    rdfs:label "Gateway attL2 (ORFeome)" ;
+    dcterms:description "An attL2 site found in many entry clones of human genes. Three bases at the insert end differ from the usual attL2. The LR reaction recombines it with attR2, and the expression clone then carries the ORFeome version of attB2." ;
+    dcterms:references pubmed:11076863,
+        pubmed:2528323 ;
+    dcterms:title "Gateway attL2 (ORFeome)" ;
+    sbol:displayId "Gateway_attL2_ORFeome" ;
+    sbol:hasFeature part:Gateway_attL2_ORFeome_feature_0,
+        part:Gateway_attL2_ORFeome_feature_1,
+        part:Gateway_attL2_ORFeome_feature_2,
+        part:Gateway_attL2_ORFeome_feature_3 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:Gateway_attL2_ORFeome_sequence ;
+    sbol:role so:0000944 ;
+    sbol:type sbo:0000251 ;
+    skos:altLabel "Gateway_attL2_ORFeome",
+        "attL2 (ORFeome)" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:host "in_vitro" ;
+    cat:partType "recombination_site" ;
+    cat:slug "Gateway_attL2_ORFeome" .
+
+part:Gateway_attL2_ORFeome_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:11076863 ;
+    dcterms:title "att core / 7 bp overlap (specificity 2)" ;
+    sbol:displayId "Gateway_attL2_ORFeome_feature_0" ;
+    sbol:hasLocation part:Gateway_attL2_ORFeome_feature_0_range ;
+    sbol:role so:0000342 .
+
+part:Gateway_attL2_ORFeome_feature_0_range a sbol:Range ;
+    sbol:end 95 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attL2_ORFeome_sequence ;
+    sbol:start 81 .
+
+part:Gateway_attL2_ORFeome_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "c95t" ;
+    sbol:displayId "Gateway_attL2_ORFeome_feature_1" ;
+    sbol:hasLocation part:Gateway_attL2_ORFeome_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:Gateway_attL2_ORFeome_feature_1_range a sbol:Range ;
+    sbol:end 95 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attL2_ORFeome_sequence ;
+    sbol:start 95 .
+
+part:Gateway_attL2_ORFeome_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "g99c" ;
+    sbol:displayId "Gateway_attL2_ORFeome_feature_2" ;
+    sbol:hasLocation part:Gateway_attL2_ORFeome_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:Gateway_attL2_ORFeome_feature_2_range a sbol:Range ;
+    sbol:end 99 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attL2_ORFeome_sequence ;
+    sbol:start 99 .
+
+part:Gateway_attL2_ORFeome_feature_3 a sbol:SequenceFeature ;
+    dcterms:title "t100a" ;
+    sbol:displayId "Gateway_attL2_ORFeome_feature_3" ;
+    sbol:hasLocation part:Gateway_attL2_ORFeome_feature_3_range ;
+    sbol:role so:0000110 .
+
+part:Gateway_attL2_ORFeome_feature_3_range a sbol:Range ;
+    sbol:end 100 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:Gateway_attL2_ORFeome_sequence ;
+    sbol:start 100 .
 
 part:Gateway_attL2_claim_mechanism a cat:FunctionalClaim ;
     rdfs:label "In the LR reaction, Int, IHF and Xis recombine attL2 of an entry clone with attR2 of a destination vector, leaving attB2 beside the insert." ;
@@ -82235,6 +82385,74 @@ part:hsp-16_2_promoter_feature_1_range a sbol:Range ;
     sbol:sequence part:hsp-16_2_promoter_sequence ;
     sbol:start 287 .
 
+part:hsp-16_41_promoter_claim_no_early_embryo a cat:FunctionalClaim ;
+    rdfs:label "The hsp16 genes are not heat inducible during gametogenesis or early embryogenesis." ;
+    dcterms:references pubmed:1550963 ;
+    prov:wasDerivedFrom pubmed:1550963 ;
+    prov:wasGeneratedBy part:hsp-16_41_promoter_claim_no_early_embryo_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "caveat" ;
+    cat:claimValue "{\"host\": \"C. elegans\", \"not_inducible_in\": [\"gametogenesis\", \"early embryogenesis\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "their heat inducibility is developmentally restricted; they are not heat inducible during gametogenesis or early embryogenesis" ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "stages where a heat shock will not switch it on" .
+
+part:hsp-16_41_promoter_claim_no_early_embryo_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hsp-16_41_promoter_claim_tissues a cat:FunctionalClaim ;
+    rdfs:label "The hsp16-41 promoter works better in intestine and pharynx than the hsp16-48 promoter, which works better in muscle and hypodermis." ;
+    dcterms:references pubmed:1550963 ;
+    prov:wasDerivedFrom pubmed:1550963 ;
+    prov:wasGeneratedBy part:hsp-16_41_promoter_claim_tissues_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "application" ;
+    cat:claimValue "{\"host\": \"C. elegans\", \"stronger_in\": [\"intestine\", \"pharynx\"]}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The hsp16-48 promoter was shown to direct greater expression of beta-galactosidase in muscle and hypodermis, whereas the hsp16-41 promoter was more efficient in intestine and pharyngeal tissue." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "which tissues respond best" .
+
+part:hsp-16_41_promoter_claim_tissues_provenance a prov:Activity ;
+    cat:agent "add-part" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:hsp-16_41_promoter_feature_0 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3017958 ;
+    dcterms:title "heat shock element 2" ;
+    sbol:displayId "hsp-16_41_promoter_feature_0" ;
+    sbol:hasLocation part:hsp-16_41_promoter_feature_0_range ;
+    sbol:role so:0002205 .
+
+part:hsp-16_41_promoter_feature_0_range a sbol:Range ;
+    sbol:end 106 ;
+    sbol:orientation sbol:reverseComplement ;
+    sbol:sequence part:hsp-16_41_promoter_sequence ;
+    sbol:start 93 .
+
+part:hsp-16_41_promoter_feature_1 a sbol:SequenceFeature ;
+    dcterms:references pubmed:3017958 ;
+    dcterms:title "heat shock element 1" ;
+    sbol:displayId "hsp-16_41_promoter_feature_1" ;
+    sbol:hasLocation part:hsp-16_41_promoter_feature_1_range ;
+    sbol:role so:0002205 .
+
+part:hsp-16_41_promoter_feature_1_range a sbol:Range ;
+    sbol:end 260 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:hsp-16_41_promoter_sequence ;
+    sbol:start 247 .
+
 part:hsp60_promoter_BCG_claim_expression_yield a cat:FunctionalClaim ;
     rdfs:label "Vectors using the BCG hsp60 and hsp70 promoters gave E. coli beta-galactosidase at more than 10% of total cell protein." ;
     dcterms:references pubmed:1845119 ;
@@ -84383,7 +84601,7 @@ part:lacZalpha_claim_structure_provenance a prov:Activity ;
 
 part:lacZalpha_pGEX_sequence a sbol:Sequence ;
     sbol:displayId "lacZalpha_pGEX_sequence" ;
-    sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGVGISLSTARCTNASGVRQPSEAVVWLCRS" ;
+    sbol:elements "MTMITDSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRFAWFPAPEAVPESWLECDLPEADTVVVPSNWQMHGYDAPIYTNVTYPITVNPPFVPTENPTGCYSLTFNVDESWLQEGQTRIIFDGV" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
@@ -84457,18 +84675,6 @@ part:lacZalpha_pUC18_feature_1_range a sbol:Range ;
     sbol:sequence part:lacZalpha_pUC18_sequence ;
     sbol:start 26 .
 
-part:lacZalpha_pUC18_feature_2 a sbol:SequenceFeature ;
-    dcterms:title "vector-encoded C-terminus" ;
-    sbol:displayId "lacZalpha_pUC18_feature_2" ;
-    sbol:hasLocation part:lacZalpha_pUC18_feature_2_range ;
-    sbol:role so:0000110 .
-
-part:lacZalpha_pUC18_feature_2_range a sbol:Range ;
-    sbol:end 107 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:lacZalpha_pUC18_sequence ;
-    sbol:start 79 .
-
 part:lacZalpha_pUC19_claim_mechanism a cat:FunctionalClaim ;
     rdfs:label "In alpha-complementation, the alpha-donor peptide restores the region that the M15 acceptor protein lacks, beta-galactosidase residues 11-41." ;
     dcterms:references pubmed:1093175 ;
@@ -84538,18 +84744,6 @@ part:lacZalpha_pUC19_feature_1_range a sbol:Range ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:lacZalpha_pUC19_sequence ;
     sbol:start 25 .
-
-part:lacZalpha_pUC19_feature_2 a sbol:SequenceFeature ;
-    dcterms:title "vector-encoded C-terminus" ;
-    sbol:displayId "lacZalpha_pUC19_feature_2" ;
-    sbol:hasLocation part:lacZalpha_pUC19_feature_2_range ;
-    sbol:role so:0000110 .
-
-part:lacZalpha_pUC19_feature_2_range a sbol:Range ;
-    sbol:end 107 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:lacZalpha_pUC19_sequence ;
-    sbol:start 79 .
 
 part:lacZalpha_sequence a sbol:Sequence ;
     sbol:displayId "lacZalpha_sequence" ;
@@ -92028,7 +92222,7 @@ part:pSG5_Rep_sequence a sbol:Sequence ;
 
 part:pSH71_ori a sbol:Component ;
     rdfs:label "pSH71 ori" ;
-    dcterms:description "Origin of replication for lactic acid bacteria that also works in E. coli, found in the pNZ8048 family of vectors. It comes from a Lactococcus lactis plasmid and needs the initiator protein RepA, whose gene is not included." ;
+    dcterms:description "Origin of replication for lactic acid bacteria that also works in E. coli, found in the pNZ8048 family of vectors. It is nearly identical to the pWV01 origin of the pGK12 and pG+host vectors, which comes from another natural plasmid. It needs the initiator protein RepA, whose gene is not included." ;
     dcterms:references pubmed:1840693,
         pubmed:2198265,
         pubmed:29717009,
@@ -92877,82 +93071,10 @@ part:pWV01_ori_feature_0 a sbol:SequenceFeature ;
     sbol:role so:0000316 .
 
 part:pWV01_ori_feature_0_range a sbol:Range ;
-    sbol:end 746 ;
+    sbol:end 723 ;
     sbol:orientation sbol:inline ;
     sbol:sequence part:pWV01_ori_sequence ;
-    sbol:start 585 .
-
-part:pWV01_ori_feature_1 a sbol:SequenceFeature ;
-    dcterms:title "insG" ;
-    sbol:displayId "pWV01_ori_feature_1" ;
-    sbol:hasLocation part:pWV01_ori_feature_1_range ;
-    sbol:role so:0000110 .
-
-part:pWV01_ori_feature_1_range a sbol:Range ;
-    sbol:end 123 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pWV01_ori_sequence ;
-    sbol:start 123 .
-
-part:pWV01_ori_feature_2 a sbol:SequenceFeature ;
-    dcterms:title "t193c" ;
-    sbol:displayId "pWV01_ori_feature_2" ;
-    sbol:hasLocation part:pWV01_ori_feature_2_range ;
-    sbol:role so:0000110 .
-
-part:pWV01_ori_feature_2_range a sbol:Range ;
-    sbol:end 193 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pWV01_ori_sequence ;
-    sbol:start 193 .
-
-part:pWV01_ori_feature_3 a sbol:SequenceFeature ;
-    dcterms:title "t228a" ;
-    sbol:displayId "pWV01_ori_feature_3" ;
-    sbol:hasLocation part:pWV01_ori_feature_3_range ;
-    sbol:role so:0000110 .
-
-part:pWV01_ori_feature_3_range a sbol:Range ;
-    sbol:end 228 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pWV01_ori_sequence ;
-    sbol:start 228 .
-
-part:pWV01_ori_feature_4 a sbol:SequenceFeature ;
-    dcterms:title "g442a" ;
-    sbol:displayId "pWV01_ori_feature_4" ;
-    sbol:hasLocation part:pWV01_ori_feature_4_range ;
-    sbol:role so:0000110 .
-
-part:pWV01_ori_feature_4_range a sbol:Range ;
-    sbol:end 442 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pWV01_ori_sequence ;
-    sbol:start 442 .
-
-part:pWV01_ori_feature_5 a sbol:SequenceFeature ;
-    dcterms:title "t553c" ;
-    sbol:displayId "pWV01_ori_feature_5" ;
-    sbol:hasLocation part:pWV01_ori_feature_5_range ;
-    sbol:role so:0000110 .
-
-part:pWV01_ori_feature_5_range a sbol:Range ;
-    sbol:end 553 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pWV01_ori_sequence ;
-    sbol:start 553 .
-
-part:pWV01_ori_feature_6 a sbol:SequenceFeature ;
-    dcterms:title "insT" ;
-    sbol:displayId "pWV01_ori_feature_6" ;
-    sbol:hasLocation part:pWV01_ori_feature_6_range ;
-    sbol:role so:0000110 .
-
-part:pWV01_ori_feature_6_range a sbol:Range ;
-    sbol:end 806 ;
-    sbol:orientation sbol:inline ;
-    sbol:sequence part:pWV01_ori_sequence ;
-    sbol:start 806 .
+    sbol:start 562 .
 
 part:pZMOB06_ori_claim_expression a cat:FunctionalClaim ;
     rdfs:label "Among the Z. mobilis shuttle vectors compared, the one with this replicon gave the strongest mCherry expression." ;
@@ -102000,6 +102122,12 @@ part:pVS1_RepA_pAGM4723_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:pWV01_ori_sequence a sbol:Sequence ;
+    sbol:displayId "pWV01_ori_sequence" ;
+    sbol:elements "AAATCGTTTCTGAGACGTTTTAGCGTTTATTTCGTTTAGTTATCGGCATAATCGTTAAAACAGGCGTTATCGTAGCGTAAAAGCCCTTGAGCGTAGCGTGGCTTTGCAGCGAAGATGTTGTCTGTTAGATTATGAAAGCCGATGACTGAATGAAATAATAAGCGCAGCGCCCTTCTATTTCGGTTGGAGGAGGCTCAAGGGAGTATGAGGGAATGAAATTCCCTCATGGGTTTGATTTTAAAAATTGCTTGCAATTTTGCCGAGCGGTAGCGCTGGAAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTAAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAACTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATTATATC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:pZMOB06_ori_sequence a sbol:Sequence ;
     sbol:displayId "pZMOB06_ori_sequence" ;
     sbol:elements "CCTGCCTTATCTCTTTCCCCAGTAGCTAAAAATAGGGTGGCTTTGCCCGTGTATATAACCAACAGCTTTCTCATGGTTTTTCCGAGGCAGGATTCAACGAATTTCCCCACTAGGAAGAACTAAGAAAGGGAATCGTGAAAATATCCCTAAAATAGGGAAGTCGATTTTCAGAATCTGTGAAGGGGTCTATCAATATTGATTAAACCGTCTATCAAAAAAAGGGGTAAAATTGATAGACCTTGCCTCATTCGATGAATAGGTATAATCAAAAAATGTGGTTTTTTTGATTAAAGGTTTATCAAATATGGCGACAAAATTGAGAAAGCAGCCAATCAGATATGACGAGAATCCTTTCATCGAAGGTATGGTTGTGCCAGTTAAAAGTCAGAGGGTTCAGTTATCTCGATTAGGACGAGATGATAACATTCTGGTCAATCAAGCCACTGGTGAGATGCAAGGCACTCATGTGACGACTTACAGACGTGTTGATAGTGAAGAATTTGTAAAATTATTTAGCACCAATATCGCGCTAACTTTTGAACTAGGAGCCGCTGGAATAAAAGCTTTCAGCGTTCTGGTTTGGATACTTCAAGACAAAGGCATCAGCAAAGACCTCGTCCCTTTAGACAAATTCGTTTTAGAGGACTTTCTTAACGCACAAGAAAAAAAACTGGCACTATCTCAAGCTACCTTTGCAAGAGGTCTAGCCGAATTAGAAAAAGCTAAAATCATTGCAAAGCATGTTCGCCAAGGATGGTATTTTATTAATCCTAATTTCGTTTTCAATGGCGACCGCGTAGCTTTCACAACAGTTATAGAACGCAAAAAGACGCTCCAAAAGCAAGACGAATCAGAATAAATTCAGTACTCACTACGGAATTGCTT" ;
@@ -102632,10 +102760,28 @@ part:hsp-16_2_promoter_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:hsp-16_41_promoter_sequence a sbol:Sequence ;
+    sbol:displayId "hsp-16_41_promoter_sequence" ;
+    sbol:elements "GATTATAGTTTGAAGATTTCTAATTTCACAATTAGAGCAAATGTTGTTCGGTATTTATTTTCAACGGTATTTATACTATTTTCCACCTTTTTCTAGAACATTCGAGCTGCTTGTTGCAAAAGGAGGGCGACTCACATTCGGTACATGGAAAAGTAGTGTACACAATAAAGAGACCCAGATACATTTTCCGTCTGCGTCTCTTTGCACCCACCGGGAGTATTTTCAAACGAATGCATCTAGGACCTTCTAGAACATTCTGTAAGGCTGCAGAATGCGGGTATATAAGGAAAGCGGGCTCAGAGGAAGCCAACACGCTTTGTTCTAGTGCATCTAAAAAACTTCGAAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:ie1_promoter_AcMNPV_sequence a sbol:Sequence ;
     sbol:displayId "ie1_promoter_AcMNPV_sequence" ;
     sbol:elements "TCGATGTCTTTGTGATGCGCGCGACATTTTTGTAGGTTATTGATAAAATGAACGGATACGTTGCCCGACATTATCATTAAATCCTTGGCGTAGAATTTGTCGGGTCCATTGTCCGTGTGCGCTAGCATGCCCGTAACGGACCTCGTACTTTTGGCTTCAAAGGTTTTGCGCACAGACAAAATGTGCCACACTTGCAGCTCTGCATGTGTGCGCGTTACCACAAATCCCAACGGCGCAGTGTACTTGTTGTATGCAAATAAATCTCGATAAAGGCGCGGCGCGCGAATGCAGCTGATCACGTACGCTCCTCGTGTTCCGTTCAAGGACGGTGTTATCGACCTCAGATTAATGTTTATCGGCCGACTGTTTTCGTATCCGCTCACCAAACGCGTTTTTGCATTAACATTGTATGTCGGCGGATGTTCTATATCTAATTTGAATAAATAAACGATAACCGCGTTGGTTTTAGAGGGCATAATAAAAGAAATATTGTTATCGTGTTCGCCATTAGGGCAGTATAAATTGACGTTCATGTTGGATATTGTTTCAGTTGCAAGTTGACACTGGCGGCGACAA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:lacZalpha_pUC18_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pUC18_sequence" ;
+    sbol:elements "MTMITNSSSVPGDPLESTCRHASLALAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:lacZalpha_pUC19_sequence a sbol:Sequence ;
+    sbol:displayId "lacZalpha_pUC19_sequence" ;
+    sbol:elements "MTMITPSLHACRSTLEDPRVPSSNSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:mU6_sequence a sbol:Sequence ;
@@ -102894,6 +103040,12 @@ part:FKBP12_sequence a sbol:Sequence ;
     sbol:displayId "FKBP12_sequence" ;
     sbol:elements "MGVQVETISPGDGRTFPKRGQTCVVHYTGMLEDGKKFDSSRDRNKPFKFMLGKQEVIRGWEEGVAQMSVGQRAKLTISPDYAYGATGHPGIIPPHATLVFDVELLKLE" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Gateway_attB2_ORFeome_sequence a sbol:Sequence ;
+    sbol:displayId "Gateway_attB2_ORFeome_sequence" ;
+    sbol:elements "ACCACTTTGTACAAGAAAGTTGGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:Gateway_attL1_ORFeome_sequence a sbol:Sequence ;
@@ -103230,18 +103382,6 @@ part:kanR_Tn5_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
-part:lacZalpha_pUC18_sequence a sbol:Sequence ;
-    sbol:displayId "lacZalpha_pUC18_sequence" ;
-    sbol:elements "MTMITNSSSVPGDPLESTCRHASLALAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRLMRYFLLTHLCGISHRIWCTLSTICSDAA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:lacZalpha_pUC19_sequence a sbol:Sequence ;
-    sbol:displayId "lacZalpha_pUC19_sequence" ;
-    sbol:elements "MTMITPSLHACRSTLEDPRVPSSNSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRLMRYFLLTHLCGISHRIWCTLSTICSDAA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
 part:loxP_sequence a sbol:Sequence ;
     sbol:displayId "loxP_sequence" ;
     sbol:elements "ATAACTTCGTATAATGTATGCTATACGAAGTTAT" ;
@@ -103438,6 +103578,12 @@ part:GCaMP6s_sequence a sbol:Sequence ;
     sbol:displayId "GCaMP6s_sequence" ;
     sbol:elements "MGSHHHHHHGMASMTGGQQMGRDLYDDDDKDLATMVDSSRRKWNKTGHAVRAIGRLSSLENVYIKADKQKNGIKANFHIRHNIEDGGVQLAYHYQQNTPIGDGPVLLPDNHYLSVQSKLSKDPNEKRDHMVLLEFVTAAGITLGMDELYKGGTGGSMVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTLTYGVQCFSRYPDHMKQHDFFKSAMPEGYIQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNLPDQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGDGTIDFPEFLTMMARKMKYRDTEEEIREAFGVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:Gateway_attL2_ORFeome_sequence a sbol:Sequence ;
+    sbol:displayId "Gateway_attL2_ORFeome_sequence" ;
+    sbol:elements "CAAATAATGATTTTATTTTGACTGATAGTGACCTGTTCGTTGCAACAAATTGATAAGCAATGCTTTCTTATAATGCCAACTTTGTACAAGAAAGTTGGCA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:IgG1_heavy_constant_region_human_sequence a sbol:Sequence ;
@@ -104278,12 +104424,6 @@ part:hyPBase_sequence a sbol:Sequence ;
 part:pUC_ori_sequence a sbol:Sequence ;
     sbol:displayId "pUC_ori_sequence" ;
     sbol:elements "TTGAGATCCTTTTTTTCTGCGCGTAATCTGCTGCTTGCAAACAAAAAAACCACCGCTACCAGCGGTGGTTTGTTTGCCGGATCAAGAGCTACCAACTCTTTTTCCGAAGGTAACTGGCTTCAGCAGAGCGCAGATACCAAATACTGTTCTTCTAGTGTAGCCGTAGTTAGGCCACCACTTCAAGAACTCTGTAGCACCGCCTACATACCTCGCTCTGCTAATCCTGTTACCAGTGGCTGCTGCCAGTGGCGATAAGTCGTGTCTTACCGGGTTGGACTCAAGACGATAGTTACCGGATAAGGCGCAGCGGTCGGGCTGAACGGGGGGTTCGTGCACACAGCCCAGCTTGGAGCGAACGACCTACACCGAACTGAGATACCTACAGCGTGAGCTATGAGAAAGCGCCACGCTTCCCGAAGGGAGAAAGGCGGACAGGTATCCGGTAAGCGGCAGGGTCGGAACAGGAGAGCGCACGAGGGAGCTTCCAGGGGGAAACGCCTGGTATCTTTATAGTCCTGTCGGGTTTCGCCACCTCTGACTTGAGCGTCGATTTTTGTGATGCTCGTCAGGGGGGCGGAGCCTATGGAAAAACGCCAGCAACGCGGCCTTTTTACGGTTCCTGGCCTTTTGCTGGCCTTTTGCTCACATGTTCTTTCCTGCGTTATCCCCTGATTCTGTGGATAACCGTATTACCGCCTTTGAGTGAGCTGATACCGCTCGCCGCAGCCGAACGACCGAGCGCAGCGAGTCAGTGAGCGAGGAAGCGGAAGA" ;
-    sbol:encoding <https://identifiers.org/edam:format_1207> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:pWV01_ori_sequence a sbol:Sequence ;
-    sbol:displayId "pWV01_ori_sequence" ;
-    sbol:elements "CGATTTTTTATTAAAACGTCTCAAAATCGTTTCTGAGACGTTTTAGCGTTTATTTCGTTTAGTTATCGGCATAATCGTTAAAACAGGCGTTATCGTAGCGTAAAAGCCCTTGAGCGTAGCGTGGCTTTGCAGCGAAGATGTTGTCTGTTAGATTATGAAAGCCGATGACTGAATGAAATAATAAGCGCAGCGCCCTTCTATTTCGGTTGGAGGAGGCTCAAGGGAGTATGAGGGAATGAAATTCCCTCATGGGTTTGATTTTAAAAATTGCTTGCAATTTTGCCGAGCGGTAGCGCTGGAAAATTTTTGAAAAAAATTTGGAATTTGGAAAAAAATGGGGGGAAAGGAAGCGAATTTTGCTTCCGTACTACGACCCCCCATTAAGTGCCGAGTGCCAATTTTTGTGCCAAAAACGCTCTATCCCAACTGGCTCAAGGGTTTAAGGGGTTTTTCAATCGCCAACGAATCGCCAACGTTTTCGCCAACGTTTTTTATAAATCTATATTTAAGTAGCTTTATTGTTGTTTTTATGATTACAAAGTGATACACTAACTTTATAAAATTATTTGATTGGAGTTTTTTAAATGGTGATTTCAGAATCGAAAAAAAGAGTTATGATTTCTCTGACAAAAGAGCAAGATAAAAAATTAACAGATATGGCGAAACAAAAAGGTTTTTCAAAATCTGCGGTTGCGGCGTTAGCTATAGAAGAATATGCAAGAAAGGAATCAGAACAAAAAAAATAAGCGAAAGCTCGCGTTTTTAGAAGGATACGAGTTTTCGCTACTTGTTTTTGATAAGGTAATTATATC" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 

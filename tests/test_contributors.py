@@ -1,0 +1,43 @@
+"""Credit to contributors: the records (contributors.json) and the pages made from them."""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import contributors as C  # noqa: E402
+
+JANE = {"id": "example", "name": "Example Contributor", "orcid": "0000-0002-1825-0097",
+        "work": [{"part": "ColE1", "did": "corrected", "what": "the copy number", "date": "2026-12-26", "link": "https://example.org/1"},
+                 {"part": "PT7", "did": "added", "date": "2026-12-20", "link": "https://example.org/2"}]}
+
+
+def test_the_records_are_sound():
+    assert C.problems(C.load(), {f.stem for f in (ROOT / "parts").glob("*/*.json")}) == []
+
+
+def test_what_is_wrong_is_told():
+    assert C.orcid_ok("0000-0002-1825-0097") and not C.orcid_ok("0000-0002-1825-0098")
+    assert C.problems([JANE], {"ColE1", "PT7"}) == []
+    bad = C.problems([{**JANE, "orcid": "123", "work": [{"part": "nope", "did": "made", "link": ""}]}], {"ColE1"})
+    assert len(bad) == 4
+
+
+def test_authors_for_the_citation():
+    assert C.cite([JANE]).splitlines() == ["  - family-names: Contributor", "    given-names: Example", "    orcid: https://orcid.org/0000-0002-1825-0097"]
+
+
+def test_pages_name_people_only_in_the_preview(tmp_path):
+    (tmp_path / "people.json").write_text(json.dumps({"people": [JANE]}))
+    code = ("import sys; sys.path.insert(0, 'tools'); import build_site as B; from pathlib import Path; o = Path(sys.argv[1]); o.mkdir();"
+            "print(B.contributor_pages(o, {'PT7': 'T7 promoter'})); print(B.credit_html('ColE1')); print('data-credit' in B.page('x', 'y', 'z', ''))")
+    def run(out, **env):
+        return subprocess.run([sys.executable, "-c", code, str(tmp_path / out)], cwd=ROOT, text=True, capture_output=True, check=True,
+                              env={**{k: v for k, v in os.environ.items() if k != "SITE_PREVIEW"}, "CONTRIBUTORS": str(tmp_path / "people.json"), **env}).stdout
+    assert run("live").split() == ["[]", "False"]
+    shown = run("preview", SITE_PREVIEW="1")
+    assert "Example Contributor" in shown and "Corrected the copy number, 26 Dec 2026" in shown and "True" in shown
+    own = (tmp_path / "preview" / "contributors" / "example" / "index.html").read_text()
+    assert "T7 promoter" in own and "orcid.org/0000-0002-1825-0097" in own and "2 contributions to 2 parts" in own

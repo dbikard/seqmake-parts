@@ -32,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import changes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-LINKS = ("variant_of", "component", "sub_region_of", "cognate", "regulated_by", "parent")
+LINKS = ("variant_of", "component", "sub_region_of", "cognate", "related", "regulated_by", "parent")
 
 
 def _find(slug: str, root: Path) -> Path:
