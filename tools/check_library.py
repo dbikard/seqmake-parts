@@ -207,7 +207,7 @@ _ATT_PRODUCT = ("a Gateway attL/attR is a BP recombination product (attB x attP)
                 "inside every lambda-derived attP without being a variant or component of one")
 ALLOW_PAIRS.update({
     frozenset((site, attp)): _ATT_PRODUCT
-    for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2",
+    for site in ("Gateway attL1", "Gateway attL1 (ORFeome)", "Gateway attL2", "Gateway attL2 (ORFeome)",
                  "Gateway attR1", "Gateway attR2", "Gateway attL3", "Gateway attL4",
                  "Gateway attR3", "Gateway attR4", "Gateway attL5", "Gateway attR5")
     for attp in ("Gateway attP1", "Gateway attP2", "lambda attP")

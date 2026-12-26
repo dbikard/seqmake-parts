@@ -3246,3 +3246,17 @@ def test_an_origin_split_by_an_insert_is_told(page, flip):
     f = [f for f in _annotate(page, s)["insights"]["findings"] if "in two pieces" in f["title"]]
     assert len(f) == 1 and f[0]["title"].startswith("f1 ori"), f
     assert 300 <= int(re.search(r"(\d+) bp apart", f[0]["title"])[1]) <= 330
+
+
+@engine
+def test_the_other_form_of_a_gateway_site_keeps_its_number(page):
+    """The ORFeome form of attL2 is as far from attL2 as from the ORFeome form of attL1."""
+    r = _annotate(page, _filler(300, 2311) + _part("Gateway_attL2_ORFeome") + _filler(300, 2312))
+    assert [f["label"] for f in r["molecule"]["features"] if "att" in f["label"] and not f.get("parent")] == ["Gateway attL2 (ORFeome)"]
+
+
+@engine
+def test_a_shortened_promoter_is_told_though_an_origin_lies_in_it(page):
+    q = _part("PSV40")
+    r = _annotate(page, _part("pUC_ori") + _filler(300, 2321) + q[61:136] + "G" + q[137:] + _filler(300, 2322))
+    assert any("without its first 61 bases" in f["title"] for f in r["insights"]["findings"])

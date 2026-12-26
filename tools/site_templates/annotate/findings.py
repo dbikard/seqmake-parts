@@ -182,7 +182,7 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                         "text": f"Its first exon is at {a:,}\u2013{b:,}, its second at {x:,}\u2013{y:,}. Joined, they encode {size} residues, "
                                 + ("all of them those of the catalog's part." if same == size else f"{same} of them the same as in the catalog's part.")})
             continue
-        if not is_piece_of_part(f, cards) or c.get("mcs") or _covered(f, mask) > 0.3 or f.qualifiers.get("split") or slug_of(f) == "bom":
+        if not is_piece_of_part(f, cards) or c.get("mcs") or _covered(f, mask) > (0.3 if c.get("coding") else 0.6) or f.qualifiers.get("split") or slug_of(f) == "bom":
             continue
         s, e = bounds(f, n)
         # the spacer between two lox sites of a Cre switch comes from an intron
