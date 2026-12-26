@@ -8,7 +8,7 @@ import re
 from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
-    _drop_changes, _is_whole, _join, _names, _overlap, _rename_in_fusion, _size, _translate, bounds, is_piece_of_part, paper_numbers, rename, slug_of,
+    _drop_changes, _is_whole, _join, _label, _names, _overlap, _rename_in_fusion, _size, _translate, bounds, is_piece_of_part, own_label, paper_numbers, rename, slug_of,
     top_parts)
 
 
@@ -103,6 +103,47 @@ def full_names(rec, cards: dict) -> None:
             if m and _overlap(f, g) >= 0.9 * _size(g):
                 new = re.sub(rf"(?<![\w]){re.escape(m[1])}(?![\w(])", m[0], new)
         new = _front(rec, f, cards) + new
+        if new != raw:
+            for g in rec.features:
+                if raw in map(str, g.qualifiers.get("parent", [])):
+                    g.qualifiers["parent"] = [new]
+            f.qualifiers["label"] = [new]
+
+
+def name_stretches(rec, own: list, cards: dict) -> None:
+    """The engine writes a stretch of a fusion that no part explains as its length: "EGFP-[678 aa]". It knows neither
+    the names in the visitor's file nor the genes the page recognised after it: one that fills the stretch names it."""
+    n = len(rec.seq)
+    for f in [f for f in rec.features if "fusion" in f.qualifiers.get("source", []) and f.location.strand in (1, -1)]:
+        raw = str(f.qualifiers["label"][0])
+        s, e = bounds(f, n)
+        aa = _size(f) // 3 - 1          # without the stop codon
+
+        def codons(g) -> tuple[int, int]:
+            a, b = bounds(g, n)
+            at = (a - s if f.location.strand == 1 else e - b) % n
+            return at // 3, min(aa, (at + _size(g) + 2) // 3)
+
+        inside = [g for g in rec.features if raw in map(str, g.qualifiers.get("parent", []))
+                  and cards.get(slug_of(g), {}).get("coding") and g.location.strand == f.location.strand]
+        free = bytearray(b"-" * aa)
+        for g in inside:
+            if re.search(rf"(?<![\w]){re.escape(re.sub(r' [(\[].*$', '', _label(g)))}(?![\w])", raw):
+                a, b = codons(g)
+                free[a:b] = b"x" * (b - a)
+        empty = [m.span() for m in re.finditer(r"-{50,}", free.decode())]
+        theirs = [g for g in own if g.type in ("CDS", "gene", "mat_peptide", "misc_feature") and g.location is not None and g.location.strand == f.location.strand
+                  and own_label(g) != g.type and len(own_label(g)) <= 40 and _overlap(f, g) == _size(g) and codons(g)[0] * 3 == ((bounds(g, n)[0] - s if f.location.strand == 1 else e - bounds(g, n)[1]) % n)]
+        new = raw
+        for a, b in empty:
+            token = f"[{b - a} aa]"
+            if raw.count(token) != 1 or [y - x for x, y in empty].count(b - a) != 1:
+                continue
+            fills = {name for g, name in [(g, re.sub(r" \[[^]]*\]$", "", _label(g))) for g in inside if not is_piece_of_part(g, cards) and "[a relative]" not in _label(g)]
+                     + [(g, re.sub(r"_\d$", "", own_label(g))) for g in theirs]        # the number of a copy is no name
+                     for x, y in [codons(g)] if min(b, y) - max(a, x) >= 0.8 * max(b - a, y - x)}
+            if len(fills) == 1:
+                new = new.replace(token, fills.pop())
         if new != raw:
             for g in rec.features:
                 if raw in map(str, g.qualifiers.get("parent", [])):

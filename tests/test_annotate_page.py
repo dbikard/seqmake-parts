@@ -1416,6 +1416,29 @@ def test_a_gene_of_the_file_in_the_frame_makes_a_fusion(page):
 
 
 @engine
+def test_a_gene_of_the_file_names_its_stretch_of_a_fusion(page):
+    """EGFP-[678 aa], in a file that draws ATF6 there."""
+    import io
+    from Bio import SeqIO
+    from Bio.Seq import Seq
+    from Bio.SeqFeature import SeqFeature, SimpleLocation
+    from Bio.SeqRecord import SeqRecord
+    egfp, rest = _part("EGFP").rstrip("*"), _protein(300, 1501)
+    seq = _filler(300, 1502) + _coded(egfp + "SGLRS" + rest) + _filler(900, 1503)
+    start = 300 + 3 * (len(egfp) + 5)
+    # the gene that fills the stretch; one in another frame; one that is only a small piece of it
+    for at, size, name in ((start, 903, "EGFP-ATF6"), (start + 1, 900, "EGFP-[305 aa]"), (start, 300, "EGFP-[305 aa]")):
+        rec = SeqRecord(Seq(seq), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
+        rec.features = [SeqFeature(SimpleLocation(at, at + size, 1), type="CDS", qualifiers={"label": ["ATF6_1"]})]
+        out = io.StringIO()
+        SeqIO.write(rec, out, "genbank")
+        r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))
+        fusion, = (f["label"] for f in r["molecule"]["features"] if f["label"].startswith("EGFP-"))
+        assert fusion == name, (at, size)
+        assert any(f["label"] == "EGFP" and f["parent"] == name for f in r["molecule"]["features"])
+
+
+@engine
 def test_an_origin_whose_core_is_whole_is_an_origin(page):
     r = _annotate(page, _filler(300, 997) + _part("R6Kgamma_ori")[4:317] + _filler(1800, 998))
     assert r["insights"]["profile"]["origins"]

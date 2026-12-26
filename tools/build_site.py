@@ -111,7 +111,9 @@ def _header(root: str, band: str = "", home: bool = False, here: str = "") -> st
             f'<a href="{root}annotate/?example=pUC19">the plasmid pUC19</a>.</span>'
             '<span>GenBank, FASTA and SnapGene files.</span><span>Your sequence stays on your computer.</span></p>') if home else ""
     return (f'<header class="band{" i-" + band if band else ""}"><div class="w top"><a class="home" href="{root or "./"}">{NAME}</a>'
-            f'<nav aria-label="Site">{menu}<button type="button" data-theme-toggle>Dark</button></nav></div>'
+            f'<nav aria-label="Site">{menu}</nav><button type="button" class="theme" data-theme-toggle aria-label="Dark theme" title="Dark theme">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'
+            '<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg></button></div>'
             f'<div class="w {"ask" if home else "slim"}">{"<h1>Annotate a plasmid, or look up a part</h1>" if home else ""}{box}{hint}</div></header>')
 
 

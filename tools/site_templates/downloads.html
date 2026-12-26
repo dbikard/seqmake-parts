@@ -3,7 +3,7 @@
   <p>All {{N_PARTS}} parts are free to download and use (CC BY 4.0: say where they come from). Pick the program you already use,
     or take the whole catalog.</p>
   <p class="acts jump"><a href="#snapgene">SnapGene</a> <a href="#benchling">Benchling</a> <a href="#geneious">Geneious</a> <a href="#ape">ApE</a>
-    <a href="#plannotate">pLannotate</a> <a href="#python">Python</a> <a href="#all">The whole catalog</a> <a href="#agents">AI agents</a></p>
+    <a href="#plannotate">pLannotate</a> <a href="#python">Python</a> <a href="#all">The whole catalog</a> <a href="#sparql">SPARQL</a> <a href="#cite">Citing</a> <a href="#agents">AI agents</a></p>
   <p>The files for other programs hold less than this site:</p>
   <ul class="plain">
     <li><b>Whole parts only.</b> What lies inside a part, such as the -35 and -10 boxes of a promoter or the operators in it, is not included.
@@ -22,9 +22,11 @@
 
   <h2 id="benchling">Benchling</h2>
   <p class="acts"><a class="btn go" href="plasmidpedia-benchling.csv" download>Download the feature library (CSV)</a></p>
-  <ol><li>Create a feature library and choose Import CSV.</li><li>Pick the file. Each row says whether to match DNA or protein.</li>
-    <li>Open a plasmid and run Auto annotate with this library.</li></ol>
-  <p>We have not tried this file in Benchling yet. If it fails, please tell us with the button below.</p>
+  <ol>
+    <li>Open your Benchling settings (your account's, not the feature settings of a sequence) and go to Feature libraries.</li>
+    <li>Create a feature library, choose Import CSV and pick the file. Each row says whether to match DNA or protein, so genes are found whatever their codons.</li>
+    <li>Open a plasmid and run Auto annotate with this library.</li>
+  </ol>
 
   <h2 id="geneious">Geneious</h2>
   <p class="acts"><a class="btn go" href="plasmidpedia-geneious.zip" download>Download the annotated parts (GenBank)</a></p>
@@ -64,7 +66,28 @@ SeqIO.write(record, "my_plasmid.annotated.gb", "genbank")</pre>
     <li><a href="https://w3id.org/seqmake/parts/catalog.json">Every part, JSON</a>, with the facts, their sources and how each was checked</li>
     <li><a href="https://w3id.org/seqmake/parts/catalog.ttl">Every part, RDF</a> (SBOL 3 and Sequence Ontology)</li>
   </ul>
-  <p>To stay on one version, take a <a href="https://github.com/dbikard/seqmake-parts/tags">release</a>.</p>
+  <p>For one part, use the download button on <a href="../parts/">its page</a>.</p>
+  <p>Everything is on <a href="https://github.com/dbikard/seqmake-parts">GitHub</a>: the parts, the code of this site and all past changes.
+    To stay on one version, take a <a href="https://github.com/dbikard/seqmake-parts/tags">release</a>;
+    <a href="https://github.com/dbikard/seqmake-parts/blob/main/changes.json">changes.json</a> lists the parts renamed, changed or withdrawn.</p>
+
+  <h2 id="sparql">Queries (RDF and SPARQL)</h2>
+  <p>The RDF file answers questions across the whole catalog, such as which promoters IPTG induces, or which source supports a statement.
+    There is no query server: load the file in your own tool, for example with rdflib in Python.</p>
+  <pre>import rdflib
+g = rdflib.Graph().parse("catalog.ttl")
+for part, in g.query("""
+    PREFIX cat: &lt;https://w3id.org/seqmake/parts/ns#&gt;
+    SELECT DISTINCT ?part WHERE {
+      ?part cat:hasFunctionalClaim ?c . ?c cat:inducer ?i .
+      FILTER(CONTAINS(?i, "IPTG")) }"""):
+    print(part)</pre>
+  <p><a href="https://github.com/dbikard/seqmake-parts/blob/main/QUERIES.md">More queries to copy</a>, one of them joined with UniProt.</p>
+
+  <h2 id="cite">Citing</h2>
+  <p>For one part, give its permanent address, such as <a href="https://w3id.org/seqmake/parts/part/ColE1">w3id.org/seqmake/parts/part/ColE1</a>,
+    and the paper it comes from, listed on its page. For the catalog, give
+    <a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a> and the release you used.</p>
 
   <h2 id="agents">AI agents</h2>
   <p>Give your agent this address. It explains how to find a part, read its facts and sources, and annotate a plasmid:</p>

@@ -19,7 +19,7 @@ from findings import _changes_of_piece
 from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
-from naming import full_names, lead_with_the_protein, lox_inside, plain_children, published_names, reverse_tet, without_its_change
+from naming import full_names, lead_with_the_protein, lox_inside, name_stretches, plain_children, published_names, reverse_tet, without_its_change
 from genes import exon_chains, spliced_genes, whole_genes
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from findings import (
@@ -122,6 +122,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             if old in map(str, g.qualifiers.get("parent", [])):
                 g.qualifiers["parent"] = [new]
         f.qualifiers["label"] = [new]
+    name_stretches(rec, own, cards)
     check, unmatched = map_check(rec, own, cards)
     for g in left:
         at = g.get("opens") or 0        # an ATG inside a promoter or an origin starts nothing

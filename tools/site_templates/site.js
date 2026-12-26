@@ -42,7 +42,7 @@ const Site = (() => {
 
   // ---------------------------------------------------------------- light or dark (set before the page is drawn, see build_site.py)
   const KEY = "seqmake-parts-theme", root = document.documentElement;
-  const paint = () => $$("[data-theme-toggle]").forEach((b) => { b.textContent = root.dataset.theme === "dark" ? "Light" : "Dark"; });
+  const paint = () => $$("[data-theme-toggle]").forEach((b) => { b.title = root.dataset.theme === "dark" ? "Light theme" : "Dark theme"; b.setAttribute("aria-label", b.title); });
   document.addEventListener("click", (e) => {
     if (!e.target.closest("[data-theme-toggle]")) return;
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; paint();
