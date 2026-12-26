@@ -29,8 +29,13 @@ code{font-size:.92em}
 .top{display:flex;align-items:center;gap:8px 22px;padding-block:16px;flex-wrap:wrap}
 .home{font:700 22px var(--head);text-decoration:none;margin-right:auto}
 .top nav{display:flex;gap:4px 20px;flex-wrap:wrap}
-.top nav a,.top nav button{border:0;background:none;padding:4px 0;text-decoration:none}
-.top nav a:hover,.top nav button:hover,.top nav [aria-current]{text-decoration:underline}
+.top nav a{padding:4px 0;text-decoration:none}
+.top nav a:hover,.top nav [aria-current]{text-decoration:underline}
+/* a setting, not a page: it shows the theme it switches to */
+.top .theme{border:0;background:none;padding:6px;margin-right:-6px;line-height:0;border-radius:6px;opacity:.75}
+.top .theme:hover,.top .theme:focus-visible{opacity:1}
+.theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme=dark] .moon,html:not([data-theme=dark]) .sun{display:none}
 .ask h1{font-size:clamp(38px,5.6vw,68px);padding-top:34px}
 .box{position:relative;display:flex;gap:8px;background:var(--panel);color:var(--ink);border-radius:var(--r);padding:6px}
 .ask .box{margin-top:22px}
@@ -230,7 +235,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   .bench,.pbody,.about,.contribute .ways{grid-template-columns:minmax(0,1fr)}
   .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wall a{height:126px}
-  .top nav{gap:2px 16px;font-size:16px}
+  .top nav{gap:2px 16px;font-size:16px;order:3;width:100%}
   .ask h1{padding-top:16px}
   .ask .box input[type=search]{padding-inline:8px;font-size:17px}
   .box .btn{padding-inline:10px}
@@ -240,7 +245,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
   .feats .in{padding-left:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:3s!important}}
-@media print{.box,.top nav,.acts,.tools,footer{display:none}}
+@media print{.box,.top nav,.theme,.acts,.tools,footer{display:none}}
 
 /* filters never wider than the page */
 #filters label,#filters select,#filters input{max-width:100%;min-width:0}
