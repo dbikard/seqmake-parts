@@ -64,8 +64,12 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
     when it differs), and the ones we do not. None when the file had none. Second,
     the file's features to keep on the map: everything of theirs we do not place."""
     n = len(rec.seq)
+    # a gene the file writes as "gene" and as CDS is one thing, told by its CDS; one written only as "gene" is compared like a CDS
+    coded = [f for f in own if f.type == "CDS" and f.location is not None and own_label(f) != f.type]
+    own = [f for f in own if f.type != "gene" or f.location is None or not any(
+        f.location.strand == g.location.strand and _overlap(f, g) >= 0.75 * _size(f) for g in coded)]
     everything = own
-    own = [f for f in own if f.type not in _SKIP_OWN and f.location is not None
+    own = [f for f in own if f.type not in _SKIP_OWN - {"gene"} and f.location is not None
            and _size(f) >= 10 and _size(f) < 0.95 * n]
     if not own:
         return None, everything
@@ -76,7 +80,7 @@ def map_check(rec, own: list, cards: dict) -> tuple[dict | None, list]:
         best, score = None, 0.0
         for g in ours:
             ov = _overlap(f, g)
-            if f.type == "CDS" and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and f.location.strand != g.location.strand:
+            if f.type in ("CDS", "gene") and slug_of(g) and cards.get(slug_of(g), {}).get("coding") and f.location.strand != g.location.strand:
                 continue                # a gene read on the other strand is another gene
             # the core of an element under its own name (CEN4, of which our part is longer)
             mine = str(cards.get(slug_of(g), {}).get("name", "")).lower()

@@ -406,12 +406,12 @@ _shown = None                           # that record with the open reading fram
 def with_frames(asked: dict | None = None) -> dict:
     """What depends on the open reading frames asked for, of the record annotated last."""
     global _shown
-    bare, left = _last
+    bare, left, yours = _last
     rec = copy.copy(bare)
     rec.features = list(bare.features)
     frames = add_open_frames(rec, {**ORFS, **(asked or {})})
     _shown = rec
-    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames)}
+    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames + stretches.lying_in(yours, left, len(rec.seq)))}
 
 
 def rest() -> str:
@@ -491,7 +491,7 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
     n_ours = sum(f.type != "source" for f in rec.features)
     rec.features += found.pop("guides")
     add_own_features(rec, found.pop("unmatched"))
-    _last = rec, found["unexplained"]
+    _last = rec, found["unexplained"], (found["map_check"] or {}).get("only_yours", [])
     return json.dumps({
         "name": rec.description or rec.name, "length": len(rec.seq),
         "topology": rec.annotations["topology"], "notes": notes,

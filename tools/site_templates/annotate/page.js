@@ -162,19 +162,21 @@
   const isMinor = (f) => (f.qualifiers?.tier || []).includes("minor");
   const bare = (label) => label.replace(/_\d+$/, "");
 
-  // the everyday name of a part where only one feature here would carry it, else its exact name
-  function everyday(parts) {
-    const names = new Map(), used = new Map();
+  // a resistance gene by its own name and what it gives: "blaTEM-1 (AmpR)". Not for a piece, a broken copy or a relative under its own name.
+  function marked(parts) {
+    const names = new Map();
     for (const p of parts) {
-      const common = p.piece ? "" : (cards[p.slug]?.common || "").replace(/ \([^()]*\)$/, "");
-      if (common) used.set(common, (used.get(common) || new Set()).add(p.label));
+      const c = cards[p.slug], own = c && (p.label === c.name || p.label.startsWith(c.name + " ["));
+      if (own && c.marker && !p.piece && !/stop codon|frame broken/.test(p.label)) names.set(p.label, `${p.label} (${c.marker})`);
     }
-    for (const [common, labels] of used) if (labels.size === 1 && !parts.some((p) => p.label === common)) names.set([...labels][0], common);
     return names;
   }
 
+  // a relative the page names itself (PAmCherry1) is not the part it was found with (mCherry); a His tag of another length is one
+  const relative = (x) => { const n = cards[x.slug]?.name; return !!n && !x.exact.startsWith(n) && !/^\d+xHis/.test(n); };
+
   function prepare(r) {
-    const names = everyday(r.parts), name = (l) => names.get(l) || names.get(bare(l)) || l;
+    const names = marked(r.parts), name = (l) => names.get(l) || names.get(bare(l)) || l;
     const told = new Set(r.insights.stories.map((s) => s.slug)), seen = new Set();
     items = r.parts.filter((p) => minor || !p.minor || (told.has(p.slug) && !r.parts.some((q) => q.slug === p.slug && !q.minor)))
       .map((p) => ({ ...p, exact: p.label, label: name(p.label), type: cards[p.slug]?.part_type }));
@@ -182,7 +184,7 @@
     for (const x of r.orfs) items.push({ ...x, orf: true, exact: x.label });
     items.sort((a, b) => a.start - b.start || b.end - a.end);
     for (const x of items) {
-      const s = x.slug && r.insights.stories.find((q) => q.slug === x.slug);
+      const s = x.slug && !relative(x) && r.insights.stories.find((q) => q.slug === x.slug);
       if (s) { x.story = s; x.first = !seen.has(s.key); seen.add(s.key); }
     }
     const color = {};
@@ -247,6 +249,20 @@
   // ---- the list: every feature once, in map order; the picked one opens in place
   const sources = (s) => `<p class="src">${s.original ? `Original paper: ${esc(s.original.citation)}. ` : ""}Sources: ${s.sources.map((x) => out(x.url, x.label)).join(", ")}</p>`;
   const DIFFERS = new Set(["difference", "piece", "named"]);
+  // ---- a feature that is no part yet: the form to add it, filled in with what is known here
+  const COMP = { A: "T", T: "A", G: "C", C: "G", R: "Y", Y: "R", K: "M", M: "K", B: "V", V: "B", D: "H", H: "D" };
+  function bases(x) {
+    if (x.seq) return x.seq;
+    const all = shown.molecule.watson.toUpperCase(), s = x.start <= x.end ? all.slice(x.start - 1, x.end) : all.slice(x.start - 1) + all.slice(0, x.end);
+    return toExact.get(x)?.strand === -1 ? [...s].reverse().map((c) => COMP[c] || c).join("") : s;
+  }
+  function addPart(x) {
+    const h = x.hit?.accession ? x.hit : null;
+    return suggest("Add part", { suggest: "missing", private: bases(x), name: x.own ? x.label : h ? h.gene || h.name : "",
+      what: h ? `${h.name}, from ${h.organism}` : "", source: h ? `${h.same === h.aligned && !h.changes.length ? "" : "Closest protein: "}UniProt ${h.accession}` : "" }, "btn");
+  }
+  // the protein of an open reading frame that lies in the feature
+  const proteinIn = (x) => shown.insights.unexplained.find((g) => g.orf_aa > 0 && !g.rival_aa && g.orf && Math.min(...g.orf) >= x.start - 3 && Math.max(...g.orf) <= x.end + 3)?.protein;
   // sends a sequence to NCBI, and only when pressed
   const search = (program, query, what) => `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
     + Object.entries({ CMD: "Put", PROGRAM: program, DATABASE: program === "blastn" ? "nt" : "nr", QUERY: query }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
@@ -275,12 +291,15 @@
     if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ${esc(x.seq.slice(0, 3))} at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
       <p>${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
       ${protein(x)}
-      ${search("blastp", x.protein, "protein")}<p>${suggest("Know what this is? Add it", { suggest: "missing", private: x.seq })}</p></div>`;
-    if (x.own) return `<div class="in"><p>Named by your file; no part here matches it${x.inside ? `. It lies in ${esc(x.inside)}` : ""}.</p>
-      <p>${suggest("Know what this is? Add it", { suggest: "missing" })}</p></div>`;
+      ${search("blastp", x.protein, "protein")}</div>`;
+    if (x.own) {
+      const p = proteinIn(x);
+      return `<div class="in"><p>Named by your file; no part here matches it${x.inside ? `. It lies in ${esc(x.inside)}` : ""}.</p>
+        ${p ? search("blastp", p, "protein") : search("blastn", bases(x), "stretch")}</div>`;
+    }
     const c = cards[x.slug] || {}, s = x.story, own = shown.insights.findings.filter((q) => q.slug === x.slug);
     const block = (title, fs) => fs.length ? `<h2>${title}</h2>` + fs.map((q) => `<p><b>${esc(q.title)}.</b> ${esc(q.text)}${q.url ? ` (${out(q.url, q.source)})` : ""}</p>`).join("") : "";
-    return `<div class="in"><p>${esc(c.type || "")}${x.label !== c.name ? `, ${esc(c.name || x.exact)}` : ""}</p>`
+    return `<div class="in"><p>${esc(c.type || "")}${relative(x) ? `. The closest part here is ${esc(c.name)}:` : ""}</p>`
       + (c.about ? `<p>${esc(c.about)}</p>` : "")
       + (s ? `<h3>${esc(s.hook)}</h3><p>${esc(s.text)}</p>${sources(s)}` : "")
       + block("Differences from the reference sequence", own.filter((q) => DIFFERS.has(q.kind)))
@@ -296,7 +315,7 @@
     $("nfeats").textContent = `Features (${items.length})`;
     $("feats").innerHTML = items.map((x, i) => { const on = i === sel; return `<li class="${x.type ? "i-" + x.type : ""}${on ? " open" : ""}"><button data-i="${i}" aria-expanded="${on}">`
       + `${x.type || x.orf ? sign(x.type || "protein") : ""}<b>${esc(x.label)}</b><small>${range(x)}</small>`
-      + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${on ? opened(x) : ""}</li>`; }).join("");
+      + (x.first && !on ? `<span>${esc(x.story.hook)}</span>` : "") + `</button>${x.slug ? "" : addPart(x)}${on ? opened(x) : ""}</li>`; }).join("");
     if (!scroll || sel === null) return;
     const li = $("feats").querySelector(".open"), panel = $("panel");
     if (getComputedStyle(panel).overflowY === "auto") panel.scrollTop += li.getBoundingClientRect().top - panel.getBoundingClientRect().top;

@@ -3,6 +3,7 @@
 // instructions for the visitor's own AI agent. Buttons carry what they are about:
 //   data-suggest="text|part|missing|finding|mistake"  data-part  data-file  data-field
 //   data-now       the statement, shown and sent
+//   data-name, data-what, data-source   what the page knows already of a part to add
 //   data-private   text that describes the visitor's own plasmid: sent only if ticked
 "use strict";
 (function () {
@@ -18,8 +19,13 @@
       <blockquote id="sg-now"></blockquote>
       <label id="sg-namel">Name of the part<input id="sg-name" autocomplete="off"></label>
       <label><span id="sg-newl"></span><textarea id="sg-new" rows="3"></textarea></label>
-      <label>How do we know? <small>A paper (PMID or DOI), an accession or a link. Leave empty if you are not sure.</small>
-        <input id="sg-src" autocomplete="off" placeholder="e.g. PMID 1093175"></label>
+      <label><span id="sg-srcl"></span><small id="sg-srch"></small>
+        <input id="sg-src" autocomplete="off"></label>
+      <label class="sg-new">A paper about it (optional) <small>One that describes it or shows that it works: a PMID, a DOI or a link.</small>
+        <input id="sg-ref" autocomplete="off" placeholder="e.g. PMID 1093175"></label>
+      <label class="sg-new">Other plasmids that carry it (optional) <small>Public ones: Addgene numbers or GenBank accessions. They show where the part begins and ends, and which form is common.</small>
+        <input id="sg-in" autocomplete="off" placeholder="e.g. Addgene 69669, GenBank L09137"></label>
+      <label id="sg-seql">Its sequence (optional) <small>It will be public.</small><textarea id="sg-seq" rows="2" spellcheck="false"></textarea></label>
       <label id="sg-whol">Your name, if you want to be credited <small>On the part's page. Add your ORCID if you have one. It will be public.</small>
         <input id="sg-who" autocomplete="name"></label>
       <label class="sg-chk" id="sg-privl"><input type="checkbox" id="sg-priv"> <span></span></label>
@@ -61,7 +67,8 @@
   const priv = () => about.private && box.querySelector("#sg-priv").checked ? about.private : "";
   function fields() {
     if (missing()) return { title: `[new part] ${val("sg-name")}`, name: val("sg-name"),
-                            what: val("sg-new"), source: val("sg-src"), sequence: priv(), who: val("sg-who") };
+                            what: val("sg-new"), source: val("sg-src"), paper: val("sg-ref"), plasmids: val("sg-in"),
+                            sequence: about.private ? priv() : val("sg-seq"), who: val("sg-who") };
     return { title: `[${about.part}] ${about.field || ""}`.trim(), part: about.part || "", where: about.field || "",
              now: [about.now, priv()].filter(Boolean).join("\n\n"), proposed: val("sg-new"), evidence: val("sg-src"), who: val("sg-who") };
   }
@@ -72,7 +79,8 @@
     const quote = (t) => t.split("\n").map((l) => `> ${l}`).join("\n");
     const fence = (t) => t && "```\n" + t + "\n```";
     return ((missing()
-      ? row("Part", f.name) + row("What is it?", f.what) + row("How do we know?", f.source) + row("Sequence", fence(f.sequence))
+      ? row("Part", f.name) + row("What is it?", f.what) + row("Where does its sequence come from?", f.source) + row("A paper about it", f.paper)
+        + row("Other plasmids that carry it", f.plasmids) + row("Sequence", fence(f.sequence))
       : row("Part", f.part) + row("Where", f.where) + row("What it says now", f.now && quote(f.now))
         + row("What it should say, or what is wrong", f.proposed) + row("How do we know?", f.evidence))
     + row("Credit", f.who)).trim();
@@ -85,7 +93,8 @@
     const f = fields(), row = (k, v) => v ? `${k}: ${v}\n` : "";
     return missing()
       ? `Missing part for Plasmidpedia (${REPO})\n\n` + row("Name", f.name) + row("What it is", f.what)
-        + row("Source", f.source) + row("Sequence", f.sequence) + row("Credit", f.who)
+        + row("Its sequence comes from", f.source) + row("Paper", f.paper) + row("Other plasmids that carry it", f.plasmids)
+        + row("Sequence", f.sequence) + row("Credit", f.who)
       : `Suggestion for Plasmidpedia (${REPO})\n\n` + row("Part", f.part) + row("Where", f.where)
         + row("Now", f.now) + row("Should say", f.proposed) + row("Evidence", f.evidence) + row("Credit", f.who);
   }
@@ -93,10 +102,13 @@
     const f = fields(), row = (k, v) => v ? `- ${k}: ${v}\n` : "";
     const head = missing()
       ? "Help me propose a missing part to an open catalog of DNA parts.\n\n" + row("Repository", REPO)
-        + row("Part name", f.name) + row("What it is", f.what) + row("Source I know of", f.source) + row("Sequence I have", f.sequence)
+        + row("Part name", f.name) + row("What it is", f.what) + row("Source I know of", f.source) + row("Paper I know of", f.paper)
+        + row("Other plasmids that carry it", f.plasmids) + row("Sequence I have", f.sequence) + row("Credit me as", f.who)
+        + (f.paper && f.plasmids ? "" : `\nLook for ${[!f.paper && "a paper that describes it", !f.plasmids && "other public plasmids that carry it (Addgene, GenBank)"].filter(Boolean).join(" and ")}, `
+          + "show me what you find and ask me whether I know better ones. Both are optional: go on without them if there are none.\n")
       : "Help me propose a correction to an open catalog of DNA parts.\n\n" + row("Repository", REPO)
         + row("Part", f.part) + row("File", about.file) + row("Where in it", f.where) + row("It says now", f.now)
-        + row("What I think it should say", f.proposed) + row("My evidence", f.evidence);
+        + row("What I think it should say", f.proposed) + row("My evidence", f.evidence) + row("Credit me as", f.who);
     return `${head}\nFollow ${RAW}FIXING.md${missing() ? ' (section "Add a missing part")' : ""}. In short: check it against a source `
       + "you open yourself, never from memory; I may be wrong, so tell me if the source says otherwise. "
       + "Change as little as possible, run the checks, and show me the change and the source's own words "
@@ -112,13 +124,19 @@
     $("sg-now").textContent = about.now || ""; $("sg-now").hidden = !about.now;
     $("sg-namel").hidden = !missing();
     $("sg-newl").textContent = missing() ? "What is it?" : about.now ? "What should it say, or what is wrong with it?" : "What is wrong, or missing?";
-    ["sg-name", "sg-new", "sg-src"].forEach((i) => { $(i).value = ""; });
+    ["sg-name", "sg-new", "sg-src", "sg-ref", "sg-in", "sg-seq"].forEach((i) => { $(i).value = ""; });
+    box.querySelectorAll(".sg-new").forEach((x) => { x.hidden = !missing(); });
+    $("sg-seql").hidden = !missing() || !!about.private;
+    $("sg-srcl").textContent = missing() ? "Where does its sequence come from? (optional)" : "How do we know?";
+    $("sg-srch").textContent = missing() ? "A GenBank or UniProt accession is best." : "A paper (PMID or DOI), an accession or a link. Leave empty if you are not sure.";
+    $("sg-src").placeholder = missing() ? "e.g. UniProt P0AEE8" : "e.g. PMID 1093175";
+    if (missing()) { $("sg-name").value = about.name || ""; $("sg-new").value = about.what || ""; $("sg-src").value = about.source || ""; }
     $("sg-priv").checked = false; $("sg-privt").hidden = true; $("sg-privt").textContent = about.private || "";
     $("sg-privl").hidden = !about.private;
     $("sg-privl").querySelector("span").textContent = missing()
       ? "Include this stretch of my sequence (GitHub issues are public)" : "Include the text of this result, which describes my plasmid (GitHub issues are public)";
     note("");
-    box.showModal(); $(missing() ? "sg-name" : "sg-new").focus();
+    box.showModal(); $(missing() && !about.name ? "sg-name" : "sg-new").focus();
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-suggest]");
