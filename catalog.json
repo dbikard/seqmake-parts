@@ -2412,7 +2412,7 @@
       "collections": [
         "conjugation-tags"
       ],
-      "description": "Short tag that the enzyme AcpS labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The S6 tag, labelled by the enzyme Sfp, can be used beside it to label a second protein.",
+      "description": "Short tag that the enzyme AcpS labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein, and has been used in cell lysates and on the surface of live cells. The S6 tag, labelled by the enzyme Sfp, can be used beside it to label a second protein.",
       "length": 12,
       "protein_length_aa": 12,
       "regulated_by": [],
@@ -4009,7 +4009,7 @@
         "AAV2 inverted terminal repeat"
       ],
       "collections": [],
-      "description": "The repeat found at each end of the adeno-associated virus 2 genome, at its full natural length. AAV vector plasmids usually carry a shorter form, the AAV2 vector ITR, which lacks 15 bases.",
+      "description": "The repeat found at each end of the adeno-associated virus 2 genome, at its full natural length. The viral Rep proteins act on it to copy the genome. AAV vector plasmids usually carry a shorter form, the AAV2 vector ITR, which lacks 15 bases.",
       "length": 145,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -4331,7 +4331,7 @@
         "truncated AAV2 ITR"
       ],
       "collections": [],
-      "description": "Repeat placed at both ends of the cargo in AAV vector plasmids; the two copies and the DNA between them are what gets packaged into the virus. It is the natural AAV2 repeat without its outermost 15 bases.",
+      "description": "Repeat placed at both ends of the cargo in AAV vector plasmids; the two copies and the DNA between them are what gets packaged into the virus. E. coli tends to delete parts of it, so check both copies after growing the plasmid; strains lacking SbcC keep it better. It is the natural AAV2 repeat without its outermost 15 bases.",
       "length": 130,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -7567,7 +7567,7 @@
       "collections": [
         "epitope-tags"
       ],
-      "description": "Small tag bound extremely tightly by a nanobody, NbALFA. Use it to purify a protein, to image it, or to bring another protein to it in living cells. It can sit at either end of a protein or between two domains.",
+      "description": "Small tag bound extremely tightly by a nanobody, NbALFA. Use it to purify a protein, to image it, or to bring another protein to it in living cells; it can sit at either end of a protein or between two domains. To elute a native protein with free ALFA peptide, choose a resin with a nanobody variant made for that, such as NbALFA-PE.",
       "length": 13,
       "protein_length_aa": 13,
       "regulated_by": [],
@@ -14582,7 +14582,18 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "polyA signal",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000551",
+          "so_name": "polyA_signal_sequence",
+          "start": 107,
+          "end": 113,
+          "strand": 1,
+          "citations": []
+        }
+      ],
       "references": [
         {
           "authors": "Lawn RM, Efstratiadis A, O'Connell C, Maniatis T",
@@ -15376,7 +15387,7 @@
         "promiscuous biotin ligase"
       ],
       "collections": [],
-      "description": "Promiscuous form of the E. coli biotin ligase BirA, for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. TurboID, a later version, works much faster.",
+      "description": "Promiscuous form of the E. coli biotin ligase BirA, for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. Add biotin to the medium and allow about a day for labeling; TurboID, a later version, needs only minutes.",
       "length": 321,
       "protein_length_aa": 321,
       "regulated_by": [],
@@ -15508,7 +15519,7 @@
         "A. aeolicus BirA R40G"
       ],
       "collections": [],
-      "description": "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin.",
+      "description": "Biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to proteins nearby, which are then captured and identified. It is smaller than BioID and needs less added biotin, but labeling still takes many hours.",
       "length": 232,
       "protein_length_aa": 232,
       "regulated_by": [],
@@ -18373,7 +18384,7 @@
         "C1C2 channelrhodopsin"
       ],
       "collections": [],
-      "description": "Light-gated channel for making neurons fire, joined from two channels of the alga Chlamydomonas: the first five helices of ChR1 and the last two of ChR2. Blue light opens it. The same chimera is also called ChRWR or ChEF.",
+      "description": "Light-gated channel for making neurons fire, joined from two channels of the alga Chlamydomonas: the first five helices of ChR1 and the last two of ChR2. Blue light opens it, and it needs the cofactor all-trans retinal. The same chimera is also called ChRWR or ChEF.",
       "length": 348,
       "protein_length_aa": 348,
       "regulated_by": [],
@@ -18538,7 +18549,7 @@
         "chimeric channelrhodopsin C1V1"
       ],
       "collections": [],
-      "description": "Light-gated channel that lets green light, rather than blue, make neurons fire. It joins the channels of two algae, Chlamydomonas (ChR1) and Volvox (VChR1). It closes slowly; the E122T and E162T changes make it faster.",
+      "description": "Light-gated channel that lets green light, rather than blue, make neurons fire. It joins the channels of two algae, Chlamydomonas (ChR1) and Volvox (VChR1). It needs the cofactor all-trans retinal and closes slowly; the E122T and E162T changes make it faster.",
       "length": 344,
       "protein_length_aa": 344,
       "regulated_by": [],
@@ -21168,7 +21179,7 @@
       ],
       "synonyms": [],
       "collections": [],
-      "description": "Chloramphenicol resistance gene used on shuttle vectors between Clostridium and E. coli, such as pMTL83151. It comes from Clostridium perfringens and is quite different from the usual E. coli marker, CmR.",
+      "description": "Chloramphenicol resistance gene used on shuttle vectors between Clostridium and E. coli, such as pMTL83151. In Clostridium it is often selected with the related drug thiamphenicol. It comes from Clostridium perfringens and is quite different from the usual E. coli marker, CmR.",
       "length": 207,
       "protein_length_aa": 207,
       "regulated_by": [],
@@ -23244,7 +23255,7 @@
         "oChIEF"
       ],
       "collections": [],
-      "description": "Light-gated channel for making neurons fire, a form of C1C2 that closes faster. It follows light pulses faster than 25 per second more reliably than ChR2 and loses less of its current under steady light.",
+      "description": "Light-gated channel for making neurons fire, a form of C1C2 that closes faster. It follows light pulses faster than 25 per second more reliably than ChR2 and loses less of its current under steady light. Like ChR2, it needs the cofactor all-trans retinal.",
       "length": 349,
       "protein_length_aa": 349,
       "regulated_by": [],
@@ -23654,7 +23665,7 @@
         "channelopsin-2"
       ],
       "collections": [],
-      "description": "Light-gated ion channel from the alga Chlamydomonas, used in optogenetics: blue light opens it and makes neurons fire. It is the wild-type channel domain, often fused to a fluorescent protein; mutants such as H134R are used as well.",
+      "description": "Light-gated ion channel from the alga Chlamydomonas, used in optogenetics: blue light opens it and makes neurons fire. It needs the cofactor all-trans retinal, which must be added in animals that have too little of it, such as C. elegans. This is the wild-type channel domain; mutants such as H134R are used as well.",
       "length": 309,
       "protein_length_aa": 309,
       "regulated_by": [],
@@ -23718,7 +23729,7 @@
         "channelrhodopsin-2 H134R"
       ],
       "collections": [],
-      "description": "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely.",
+      "description": "Light-gated channel that lets blue light switch on neurons and other excitable cells. The change H134R about doubles the steady current of channelrhodopsin-2, but the channel closes more slowly, so spikes are timed less precisely. Like ChR2, it needs the cofactor all-trans retinal.",
       "length": 309,
       "protein_length_aa": 309,
       "regulated_by": [],
@@ -28188,7 +28199,7 @@
         "Cascade crRNA repeat"
       ],
       "collections": [],
-      "description": "Repeat of the E. coli K-12 CRISPR arrays, the type I-E system of the Cascade complex. A spacer between two copies becomes a guide for Cascade, and new spacers are added by Cas1 and Cas2. Cas9 plasmids carry a different repeat.",
+      "description": "Repeat of the E. coli K-12 CRISPR arrays (type I-E): a spacer between two copies becomes a guide for the Cascade complex, which works with Cas3. Ordinary K-12 represses its Cascade genes, so an added spacer against phage lambda gave no detectable protection. Cas9 plasmids carry a different repeat.",
       "length": 29,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -28531,7 +28542,7 @@
         "cryptochrome 2 PHR"
       ],
       "collections": [],
-      "description": "Light-controlled binding domain from the plant photoreceptor cryptochrome 2. In blue light it grabs its partner CIB1, or the shorter CIBN, and lets go within minutes in the dark. Use the pair to bring two proteins together with light.",
+      "description": "Light-controlled binding domain from the plant photoreceptor cryptochrome 2. In blue light it grabs its partner CIB1, or the shorter CIBN, and lets go within minutes in the dark. Blue light also makes it cluster with itself, above all at a membrane.",
       "length": 498,
       "protein_length_aa": 498,
       "regulated_by": [],
@@ -30035,7 +30046,7 @@
         "E2A 72K protein"
       ],
       "collections": [],
-      "description": "Adenovirus DNA-binding protein, made from the E2A region. Helper plasmids for AAV production carry its gene together with E4 and VA RNA, so that AAV vectors can be made without live adenovirus.",
+      "description": "Adenovirus DNA-binding protein, made from the E2A region. Helper plasmids for AAV production carry its gene together with E4 and VA RNA, so that AAV vectors can be made without live adenovirus. The adenovirus E1 region is needed too, and comes from the producer cells, such as HEK293.",
       "length": 529,
       "protein_length_aa": 529,
       "regulated_by": [],
@@ -33725,7 +33736,7 @@
         "34 kDa E4 protein"
       ],
       "collections": [],
-      "description": "Adenovirus early protein, also called E4 34K. Helper plasmids for AAV production carry its gene together with E2A and VA RNA, so that AAV vectors can be made without live adenovirus.",
+      "description": "Adenovirus early protein, also called E4 34K. Helper plasmids for AAV production carry its gene together with E2A and VA RNA, so that AAV vectors can be made without live adenovirus. The adenovirus E1 region is needed too, and comes from the producer cells, such as HEK293.",
       "length": 294,
       "protein_length_aa": 294,
       "regulated_by": [],
@@ -35220,7 +35231,18 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "polyA signal",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000551",
+          "so_name": "polyA_signal_sequence",
+          "start": 271,
+          "end": 277,
+          "strand": 1,
+          "citations": []
+        }
+      ],
       "references": [
         {
           "authors": "Uetsuki T, Naito A, Nagata S, Kaziro Y",
@@ -39108,7 +39130,7 @@
         "FKBP-12"
       ],
       "collections": [],
-      "description": "Human protein used as a fusion domain to bring two proteins together with a drug. Rapamycin links it to an FRB domain, and two-sided ligands link two copies of it. The mutant F36V is the tag of the dTAG degradation system.",
+      "description": "Human protein used as a fusion domain to bring two proteins together with a drug: rapamycin links it to an FRB domain. Some two-sided ligands link two copies of it, but AP1903 is made for the mutant F36V, not for this natural form. F36V is also the tag of the dTAG degradation system.",
       "length": 108,
       "protein_length_aa": 108,
       "regulated_by": [],
@@ -55022,7 +55044,7 @@
         "hM3Dq DREADD"
       ],
       "collections": [],
-      "description": "Designer receptor (DREADD) that switches neurons on when the drug clozapine-N-oxide (CNO) is given. It is the human M3 muscarinic receptor with two amino acids changed. Its counterpart hM4D(Gi) silences neurons.",
+      "description": "Designer receptor (DREADD) that switches neurons on when clozapine-N-oxide (CNO) is given: the human M3 muscarinic receptor with two amino acids changed. In animals CNO turns into clozapine, which enters the brain and acts on the receptor. Its counterpart hM4D(Gi) silences neurons.",
       "length": 590,
       "protein_length_aa": 590,
       "regulated_by": [],
@@ -55190,7 +55212,7 @@
         "hM4Di DREADD"
       ],
       "collections": [],
-      "description": "Designer receptor (DREADD) that silences neurons when the drug clozapine-N-oxide (CNO) is given. It is the human M4 muscarinic receptor with two amino acids changed. Its counterpart hM3D(Gq) switches neurons on.",
+      "description": "Designer receptor (DREADD) that silences neurons when clozapine-N-oxide (CNO) is given: the human M4 muscarinic receptor with two amino acids changed. In animals CNO turns into clozapine, which enters the brain and acts on the receptor. Its counterpart hM3D(Gq) switches neurons on.",
       "length": 479,
       "protein_length_aa": 479,
       "regulated_by": [],
@@ -57687,7 +57709,18 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "polyA signal",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000551",
+          "so_name": "polyA_signal_sequence",
+          "start": 4,
+          "end": 10,
+          "strand": 1,
+          "citations": []
+        }
+      ],
       "references": [
         {
           "authors": "McKnight SL",
@@ -57729,6 +57762,16 @@
       "documented": false,
       "status": "candidate",
       "children": [
+        {
+          "label": "polyA signal",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000551",
+          "so_name": "polyA_signal_sequence",
+          "start": 4,
+          "end": 10,
+          "strand": 1,
+          "citations": []
+        },
         {
           "label": "insG",
           "feature_type": "misc_feature",
@@ -72038,7 +72081,7 @@
       "collections": [
         "conjugation-tags"
       ],
-      "description": "Tag for sortase A, an enzyme from Staphylococcus aureus that cuts this sequence and joins your protein to a partner starting with glycine. Keep it accessible, usually near the C-terminus, with at least one residue after its final glycine.",
+      "description": "Tag for sortase A, an enzyme from Staphylococcus aureus that cuts this sequence and joins your protein to a partner starting with glycine. The ordinary enzyme needs calcium, so avoid phosphate buffers. Keep the tag accessible, usually near the C-terminus, with at least one residue after its final glycine.",
       "length": 5,
       "protein_length_aa": 5,
       "regulated_by": [],
@@ -81139,7 +81182,7 @@
         "long terminal repeat from Moloney murine leukemia virus"
       ],
       "collections": [],
-      "description": "Long terminal repeat of a mouse leukemia virus (MoMLV), found at both ends of retroviral vectors based on it. The copy at the 5' end drives transcription of the vector genome, and the copy at the 3' end finishes it.",
+      "description": "Long terminal repeat of a mouse leukemia virus (MoMLV), found at both ends of retroviral vectors based on it. The copy at the 5' end drives transcription of the vector genome, and the copy at the 3' end finishes it. It is poorly expressed in undifferentiated mouse embryonic stem cells.",
       "length": 594,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -81712,7 +81755,18 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "polyA signal",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000551",
+          "so_name": "polyA_signal_sequence",
+          "start": 25,
+          "end": 31,
+          "strand": 1,
+          "citations": []
+        }
+      ],
       "references": [
         {
           "authors": "Adra CN, Boer PH, McBurney MW",
@@ -82628,9 +82682,7 @@
       "hosts": [
         "mammalian"
       ],
-      "synonyms": [
-        "MSCV 5' LTR (MoMLV U5)"
-      ],
+      "synonyms": [],
       "collections": [],
       "description": "3' LTR of the MSCV retroviral vectors, found behind the cloned gene. It starts like their 5' LTR, with the enhancer active in embryonic stem cells and blood-forming cells, and its end comes from Moloney murine leukemia virus.",
       "length": 516,
@@ -84770,7 +84822,7 @@
         "attN1 G-2C"
       ],
       "collections": [],
-      "description": "Form of the NBU1 attachment site carried by pNBU1-type integration vectors for Bacteroides. One base in the recombination site was changed, which raises the integration frequency.",
+      "description": "Attachment site of pNBU1-type integration vectors for Bacteroides. The NBU1 integrase, IntN1, must be present: it recombines this site with one at the end of a leucine tRNA gene in the chromosome. One base differs from the natural site, which raises the integration frequency.",
       "length": 330,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -84998,7 +85050,7 @@
         "NBU2 attN"
       ],
       "collections": [],
-      "description": "Plasmid half of the NBU2 integration system for Bacteroides. The NBU2 integrase, usually on the same plasmid, recombines it with a site at the end of a serine tRNA gene in the chromosome.",
+      "description": "Plasmid half of the NBU2 integration system for Bacteroides. The NBU2 integrase, usually on the same plasmid, recombines it with a site at the end of a serine tRNA gene in the chromosome. In Bacteroides thetaiotaomicron the plasmid can go into either of two sites.",
       "length": 241,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -85091,7 +85143,7 @@
         "attN (pNBU2)"
       ],
       "collections": [],
-      "description": "Form of the NBU2 attachment site carried by many pNBU2-type integration vectors for Bacteroides. It differs from the natural site at two bases outside the recombination site, and the difference is not known to matter.",
+      "description": "Attachment site of many pNBU2-type integration vectors for Bacteroides. The NBU2 integrase, encoded on pNBU2, recombines it with one of two sites in the chromosome of Bacteroides thetaiotaomicron. It differs from the natural site at two bases outside the recombination site, and the difference is not known to matter.",
       "length": 241,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -88294,7 +88346,18 @@
       "regulates": [],
       "documented": false,
       "status": "candidate",
-      "children": [],
+      "children": [
+        {
+          "label": "polyA signal",
+          "feature_type": "regulatory",
+          "so_term": "SO:0000551",
+          "so_name": "polyA_signal_sequence",
+          "start": 161,
+          "end": 167,
+          "strand": 1,
+          "citations": []
+        }
+      ],
       "references": [
         {
           "authors": "De Greve H, Dhaese P, Seurinck J, Lemmers M, Van Montagu M, Schell J",
@@ -94326,7 +94389,7 @@
       "status": "candidate",
       "children": [
         {
-          "label": "repH",
+          "label": "repH (pCB102)",
           "feature_type": "CDS",
           "so_term": "SO:0000316",
           "so_name": "CDS",
@@ -95064,7 +95127,7 @@
       "collections": [
         "conjugation-tags"
       ],
-      "description": "Protein tag that binds itself covalently to single-stranded DNA carrying a short recognition sequence, within minutes at room temperature. Fused to Cas9, it holds the DNA repair template at the cut site.",
+      "description": "Protein tag that binds itself covalently to single-stranded DNA carrying a short recognition sequence, within minutes at room temperature. The buffer must contain magnesium or manganese, and no EDTA. Fused to Cas9, it holds the DNA repair template at the cut site.",
       "length": 115,
       "protein_length_aa": 115,
       "regulated_by": [],
@@ -96265,7 +96328,7 @@
         "pE194 replication protein"
       ],
       "collections": [],
-      "description": "Protein that starts replication of pE194, a Staphylococcus aureus plasmid used in vectors for Gram-positive bacteria. Replication is naturally sensitive to heat, which helps when a delivery vector has to be lost afterwards. The mutant pE194ts carries a changed version.",
+      "description": "Protein that starts replication of pE194, a Staphylococcus aureus plasmid used in vectors for Gram-positive bacteria. Replication is naturally sensitive to heat, but at 37 \u00b0C the plasmid is still kept in Bacillus subtilis, at about 10 copies per cell. The mutant pE194ts carries a changed version.",
       "length": 199,
       "protein_length_aa": 199,
       "regulated_by": [],
@@ -99926,7 +99989,7 @@
         "minimal piggyBac 5' end"
       ],
       "collections": [],
-      "description": "The 5' end of the piggyBac transposon as most piggyBac vectors carry it, with the inner sequence needed for efficient insertion into a genome. The DNA to be moved goes between it and the 3' end. It has some promoter activity in mammalian cells.",
+      "description": "The 5' end of the piggyBac transposon as most piggyBac vectors carry it, with the inner sequence needed for efficient insertion into a genome. The DNA to be moved goes between it and the 3' end, and piggyBac transposase must be supplied, for example from a second plasmid. It has some promoter activity in mammalian cells.",
       "length": 309,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -100102,7 +100165,7 @@
       ],
       "synonyms": [],
       "collections": [],
-      "description": "The 3' end of the piggyBac transposon, in a form that many piggyBac vectors carry. The DNA to be moved goes between it and the 5' end. It differs from the natural transposon by one missing T and one changed base.",
+      "description": "The 3' end of the piggyBac transposon, in a form that many piggyBac vectors carry. The DNA to be moved goes between it and the 5' end, and piggyBac transposase must be supplied, for example from a second plasmid. It differs from the natural transposon by one missing T and one changed base.",
       "length": 237,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -100218,7 +100281,7 @@
         "minimal piggyBac 3' end"
       ],
       "collections": [],
-      "description": "The 3' end of the piggyBac transposon as many piggyBac vectors carry it, with the inner sequence needed for efficient insertion into a genome. The DNA to be moved goes between it and the 5' end.",
+      "description": "The 3' end of the piggyBac transposon as many piggyBac vectors carry it, with the inner sequence needed for efficient insertion into a genome. The DNA to be moved goes between it and the 5' end, and piggyBac transposase must be supplied, for example from a second plasmid.",
       "length": 238,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -107919,7 +107982,7 @@
         "rep (pSG5)"
       ],
       "collections": [],
-      "description": "Replication protein of the Streptomyces plasmid pSG5. Replication from it is temperature-sensitive, so it is used in vectors that must be lost again after a gene deletion or genome editing.",
+      "description": "Replication protein of the Streptomyces plasmid pSG5. The plasmid stops replicating at 37 to 39 \u00b0C, so it is used in vectors that must be lost again after a gene deletion or genome editing.",
       "length": 480,
       "protein_length_aa": 480,
       "regulated_by": [],
@@ -114218,7 +114281,7 @@
         "VCOMET-ReaChR"
       ],
       "collections": [],
-      "description": "Light-gated channel that makes neurons fire in orange to red light, which passes through tissue better than blue light. It is built from Volvox and Chlamydomonas channels and reaches the plasma membrane well.",
+      "description": "Light-gated channel that makes neurons fire in orange to red light, which passes through tissue better than blue light. It is built from Volvox and Chlamydomonas channels and reaches the plasma membrane well. Like ChR2, it needs the cofactor all-trans retinal.",
       "length": 350,
       "protein_length_aa": 350,
       "regulated_by": [],
@@ -114786,8 +114849,8 @@
       "functional_claims": []
     },
     {
-      "name": "repA",
-      "display_name": "repA",
+      "name": "repA (pWV01)",
+      "display_name": "repA (pWV01)",
       "marker": null,
       "slug": "repA",
       "feature_type": "CDS",
@@ -115409,8 +115472,8 @@
       ]
     },
     {
-      "name": "RepC",
-      "display_name": "RepC",
+      "name": "RepC (pT181)",
+      "display_name": "RepC (pT181)",
       "marker": null,
       "slug": "RepC",
       "feature_type": "CDS",
@@ -115789,8 +115852,8 @@
       ]
     },
     {
-      "name": "repH",
-      "display_name": "repH",
+      "name": "repH (pCB102)",
+      "display_name": "repH (pCB102)",
       "marker": null,
       "slug": "repH",
       "feature_type": "CDS",
@@ -116022,7 +116085,7 @@
         "ISDge10 TnpB guide RNA scaffold"
       ],
       "collections": [],
-      "description": "Constant part of the guide RNA for the TnpB nuclease of ISDge10. The bases that match your target go right after it. The scaffold for the ISDra2 nuclease has a different sequence.",
+      "description": "Constant part of the guide RNA for the TnpB nuclease of ISDge10. The bases that match your target go right after it, and the target must lie next to the motif TTAT. The scaffold for the ISDra2 nuclease has a different sequence.",
       "length": 183,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -116109,7 +116172,7 @@
         "ISDra2 TnpB guide RNA scaffold"
       ],
       "collections": [],
-      "description": "Constant part of the guide RNA for the TnpB nuclease of ISDra2. The 16 to 20 bases that match your target go right after it. This is a shortened form, which edited human cells as well as the full-length RNA or better.",
+      "description": "Constant part of the guide RNA for the TnpB nuclease of ISDra2, in a shortened form that edited human cells as well as the full-length RNA or better. The 16 to 20 bases that match your target go right after it. The target must lie next to the motif TTGAT, on its 5' side.",
       "length": 116,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -116796,7 +116859,7 @@
         "RiboJ ribozyme insulator"
       ],
       "collections": [],
-      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA, so the mRNA begins the same way whichever promoter drives it. A hairpin keeps the ribosome binding site exposed.",
+      "description": "Insulator for bacterial gene circuits, placed between a promoter and the ribosome binding site. Its ribozyme cuts off the start of the mRNA, so the mRNA begins the same way whichever promoter drives it; a hairpin keeps the ribosome binding site exposed. In E. coli that hairpin also holds a strong promoter pointing backwards, which can reduce transcription.",
       "length": 75,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -123138,7 +123201,7 @@
       "collections": [
         "conjugation-tags"
       ],
-      "description": "Short tag that the enzyme Sfp labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein. The A1 tag, labelled by the enzyme AcpS, can be used beside it to label a second protein.",
+      "description": "Short tag that the enzyme Sfp labels with a small molecule, such as a dye, supplied as a coenzyme A conjugate. It works at either end of a protein, and has been used in cell lysates and on the surface of live cells. The A1 tag, labelled by the enzyme AcpS, can be used beside it to label a second protein.",
       "length": 12,
       "protein_length_aa": 12,
       "regulated_by": [],
@@ -125354,7 +125417,7 @@
         "a-secY"
       ],
       "collections": [],
-      "description": "Counter-selection element for Staphylococcus aureus: an antisense copy of the start of the essential gene secY. When anhydrotetracycline switches it on, cells that still hold the plasmid stop growing, so those that lost it can be picked.",
+      "description": "Counter-selection element for Staphylococcus aureus: an antisense copy of the start of the essential gene secY. It has no promoter of its own: in pKOR1 the Pxyl/tetO promoter in front of it is switched on with anhydrotetracycline. Cells that still hold the plasmid then stop growing, so those that lost it can be picked.",
       "length": 561,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -132527,7 +132590,7 @@
       "collections": [
         "solubility-tags"
       ],
-      "description": "Yeast protein Smt3, fused in front of a protein of interest to improve its expression and solubility in E. coli. The protease Ulp1 then removes it without leaving any extra amino acid, provided your protein does not start with proline.",
+      "description": "Yeast protein Smt3, fused in front of a protein of interest to improve its expression and solubility in E. coli. The protease Ulp1 then removes it without leaving any extra amino acid, provided your protein does not start with proline. In eukaryotic cells the cell's own enzymes can cut the tag off too early; SUMOstar is made to resist them.",
       "length": 98,
       "protein_length_aa": 98,
       "regulated_by": [],
@@ -134549,7 +134612,7 @@
         "synthetic poly(A) site"
       ],
       "collections": [],
-      "description": "Very short synthetic poly(A) signal, modelled on that of the rabbit beta-globin gene and holding the minimum needed for efficient polyadenylation. The pGL3 and pGL4 luciferase reporter vectors carry it.",
+      "description": "Very short synthetic poly(A) signal, modelled on that of the rabbit beta-globin gene and holding the minimum needed for efficient polyadenylation. In the luciferase reporter vector pGL3-Basic it sits in front of the cloning site, not behind the luciferase gene, which has an SV40 poly(A) signal.",
       "length": 49,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -144274,7 +144337,7 @@
         "relaxosome protein TraJ"
       ],
       "collections": [],
-      "description": "Protein that helps start the conjugative transfer of plasmid RP4: it binds the origin of transfer (oriT) and is needed, with TraI, to nick it. Mobilizable vectors carry its gene next to the RP4 oriT.",
+      "description": "Protein that helps start the conjugative transfer of plasmid RP4: it binds the origin of transfer (oriT) and is needed, with TraI, to nick it. Some mobilizable vectors carry its gene next to the RP4 oriT. The rest of the transfer machinery must come from the donor strain, for example from a helper plasmid.",
       "length": 123,
       "protein_length_aa": 123,
       "regulated_by": [],
@@ -145523,7 +145586,7 @@
         "tRNATyr promoter"
       ],
       "collections": [],
-      "description": "Yeast tyrosine tRNA gene. Placed in front of a guide RNA it serves as the promoter, because RNA polymerase III recognises signals inside the tRNA itself. The yeast CRISPR plasmid pCAS uses it this way.",
+      "description": "Yeast tyrosine tRNA gene, placed in front of a guide RNA so that RNA polymerase III transcribes both. The tRNA gene alone is not the whole promoter: the yeast DNA just before it is needed for good expression and is not included here. Plasmids of the pCAS type carry 43 bases of it.",
       "length": 89,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -146157,7 +146220,7 @@
         "pTRV2 3' viral sequence"
       ],
       "collections": [],
-      "description": "End of tobacco rattle virus RNA2, as in the plant gene silencing vector pTRV2. The piece of the plant gene to silence is cloned just in front of it.",
+      "description": "End of tobacco rattle virus RNA2, as in the plant gene silencing vector pTRV2. The piece of the plant gene to silence is cloned just in front of it. The virus also needs its RNA1, which comes from a second plasmid such as pTRV1.",
       "length": 395,
       "protein_length_aa": null,
       "regulated_by": [],
@@ -147407,7 +147470,7 @@
         "Turbo ID"
       ],
       "collections": [],
-      "description": "Engineered biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to nearby proteins within about 10 minutes of adding biotin, much faster than BioID.",
+      "description": "Engineered biotin ligase for finding the neighbors of a protein in living cells. Fused to your protein, it attaches biotin to nearby proteins within about 10 minutes of adding biotin, much faster than BioID. It also labels to some extent before biotin is added; miniTurbo and ultraID do so less.",
       "length": 319,
       "protein_length_aa": 319,
       "regulated_by": [],
