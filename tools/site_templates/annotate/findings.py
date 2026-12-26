@@ -802,12 +802,20 @@ def beyond_piece(f, a: int, b: int, rec, part, cards: dict) -> str:
             if run >= 12:
                 return f" Behind {i} residue{'s' * (i > 1)} that the part does not have, it goes on to residue {r + run:,} of {len(q):,}."
         # behind a base lost or added the gene goes on in another frame
-        ahead = {i for shift in range(3) for i in _covered_by(q[r:], _translate(rec, right[shift:shift + 3 * (len(q) - r) + 12]), 12)}
-        if ahead and min(ahead) <= 6:
+        same = (3 - cut) % 3
+        for shift in (same, (same + 1) % 3, (same + 2) % 3):
+            ahead = _covered_by(q[r:], _translate(rec, right[shift:shift + 3 * (len(q) - r) + 12]), 12)
+            if not ahead or min(ahead) > 6:
+                continue
             last = min(ahead)
             while last + 1 in ahead:
                 last += 1
-            return f" Behind a few bases more or less than in the part, the gene goes on in another frame, to residue {r + last + 1:,} of {len(q):,}."
+            to = f"to residue {r + last + 1:,} of {len(q):,}"
+            if shift != same:
+                return f" Behind a few bases more or less than in the part, the gene goes on in another frame, {to}."
+            if down == "":                      # read in the part's own frame, the next codon is a stop
+                return f" A stop codon stands where the part has {q[r]}{r + 1}. The residues behind it are the part's again, {to}."
+            return ""
         return ""
     for side, want, back in ((right, dna[b:], False), (left[::-1], dna[:a - 1][::-1], True)):
         for i, j in ((1, 0), (0, 1), (2, 0), (0, 2), (3, 0), (0, 3), (1, 1)):

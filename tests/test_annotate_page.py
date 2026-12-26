@@ -209,6 +209,17 @@ def test_puc19_restriction_sites(page):
 
 
 @engine
+@pytest.mark.parametrize("flip", [False, True])
+def test_a_stop_codon_in_a_gene_is_no_frame_shift(page, flip):
+    """The Tn5 transposase left on many vectors has a stop codon near its end, in the gene's own frame."""
+    q = _part("Tn5_transposase").rstrip("*")
+    told = lambda mid, k: " ".join(x["text"] for x in _annotate(page, _turned(_filler(300, 7101) + _coded(q[386:450]) + mid + _coded(q[450 + k:470]) + _filler(300, 7102), flip))["insights"]["findings"])
+    stop = told("TAA", 1)
+    assert f"A stop codon stands where the part has {q[450]}451" in stop and "another frame" not in stop, stop
+    assert "goes on in another frame" in told("G", 0)
+
+
+@engine
 def test_fasta_is_read_without_biopythons_file_formats(page):
     """They take a while to load in the browser, and most visitors bring FASTA or bare bases."""
     r = lambda t: page.read_input(t.encode(), "")
