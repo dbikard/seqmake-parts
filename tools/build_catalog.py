@@ -417,6 +417,10 @@ candidate) carrying {n['n_functional_claims']} functional claims.
      {REPO_URL}/blob/main/QUERIES.md
 7. Part-record JSON Schema:
      {BASE_IRI}/schema/part.schema.json
+8. Annotate a plasmid from a script -- the engine of the site as a Python package,
+   the parts as GenBank, and feature libraries for SnapGene, Benchling, Geneious,
+   ApE and pLannotate (commands and code on the page):
+     {SITE_URL}/use/
 
 ## Part type and hosts
 

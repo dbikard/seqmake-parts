@@ -32,7 +32,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from env import http_headers  # noqa: E402
+from env import download, http_headers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = "0.27.7"
@@ -60,8 +60,7 @@ def _fetch(url: str, sha256: str, name: str) -> bytes:
     if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == sha256:
         return path.read_bytes()
     req = urllib.request.Request(url, headers=http_headers())
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = r.read()
+    data = download(req)
     got = hashlib.sha256(data).hexdigest()
     if got != sha256:
         raise SystemExit(f"{name}: sha256 {got} does not match the pinned {sha256}")
