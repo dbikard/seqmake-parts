@@ -2,7 +2,8 @@ LOCUS       BCD2                      85 bp    DNA     linear   UNK 01-JAN-1980
 DEFINITION  Translation start element for bacteria that gives strong expression
             with little influence from the gene placed behind it. Ribosomes
             first translate a short leader peptide whose stop codon overlaps the
-            start codon of your gene..
+            start codon of your gene. Put the ATG of your gene directly behind
+            it, with no bases in between..
 ACCESSION   BCD2
 VERSION     BCD2
 KEYWORDS    .
@@ -17,6 +18,13 @@ REFERENCE   1
   JOURNAL   Nat Methods. 2013;10(4):354-60
    PUBMED   23474465
   REMARK    doi:10.1038/nmeth.2404
+REFERENCE   2
+  AUTHORS   Jang SH, Cha JW, Han NS, Jeong KJ
+  TITLE     Development of bicistronic expression system for the enhanced and
+            reliable production of recombinant proteins in Leuconostoc citreum.
+  JOURNAL   Sci Rep 2018;8(1):8852
+   PUBMED   29891982
+  REMARK    doi:10.1038/s41598-018-27091-z
 COMMENT     Permanent catalog identifier:
             https://w3id.org/seqmake/parts/part/BCD2
             Catalog status: candidate, sourced
@@ -47,6 +55,21 @@ FEATURES             Location/Qualifiers
                      /note="The second Shine-Dalgarno sequence, inside the
                      leader ORF, which initiates translation of the downstream
                      gene."
+     RBS             21..25
+                     /label="leader Shine-Dalgarno"
+                     /parent="BCD2"
+                     /note="The first Shine-Dalgarno sequence, which starts
+                     translation of the leader peptide."
+                     /db_xref="SO:0000139"
+                     /citation=[2]
+     misc_feature    33..85
+                     /label="leader peptide"
+                     /parent="BCD2"
+                     /note="Encodes the 17-residue leader peptide
+                     MKAIFVLKHLNHAKEVF. Its TAA stop codon is completed by the A
+                     of the ATG placed behind."
+                     /db_xref="SO:0000236"
+                     /citation=[2]
 ORIGIN
         1 gggcccaagt tcacttaaaa aggagatcaa caatgaaagc aattttcgta ctgaaacatc
        61 ttaatcatgc taaggaggtt ttcta
