@@ -111,6 +111,12 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
     for f in finds:
         if f["kind"] == "broken" and f["tone"] == "check" and re.match(r"tra[A-Z]|.*[Mm]ob", f["slug"]):
             f |= {"tone": "found", "minor": True, "score": 30, "text": f["text"].replace(" Worth checking.", "")}
+    ring = str(rec.seq).upper() * 2
+    for f in finds:                     # a stop codon beside unread letters may be a fault of the sequence, not of the gene
+        if f["kind"] == "broken" and f.get("start") and f.get("end"):
+            letters = len(re.findall("[^ACGT]", ring[f["start"] - 1:f["end"] + (len(rec.seq) if f["end"] < f["start"] else 0)]))
+            if letters:
+                f |= {"minor": False, "text": f["text"] + f" The sequence has {letters} unclear {'letter' if letters == 1 else 'letters'} (not A, C, G or T) in this gene, so the fault may be in the sequence and not in the plasmid."}
     for f in finds:                     # what a base change does to an origin is told only with a source
         if f["kind"] == "difference" and cards.get(f["slug"], {}).get("feature_type") == "rep_origin" and not f.get("source") and f["tone"] != "check":
             f |= {"minor": True, "score": min(f["score"], 30)}

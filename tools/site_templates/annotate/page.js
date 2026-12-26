@@ -358,7 +358,9 @@
       const where = short(c.plasmid) + (c.host ? ` in ${c.host}` : "") + (c.condition ? `, ${c.condition}` : "");
       f.push(`Copy number with the ${esc(short(c.origin))}: <b>${esc(c.copies)}</b> ${esc(c.unit)}, measured for ${esc(where)} (${out(c.url, c.source)}).`);
     }
-    if (p.markers.length) f.push(`Selection genes: ${p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length ? `, used in ${esc(list(p.selects[m]))}` : ""}`).join("; ")}.`);
+    if (p.markers.length) f.push(`Selection genes: ${p.markers.map((m) => `<b>${esc(m)}</b>${(p.selects[m] || []).length ? ` (${esc(list(p.selects[m]))})` : ""}`).join(", ")}.`
+      // told of the gene alone: which of these cells apply here is for the reader to judge
+      + (p.markers.some((m) => (p.selects[m] || []).length) ? " In brackets: where such a gene is used in general. Here it works only in cells that read the promoter in front of it." : ""));
     return f.join(" ");
   }
 

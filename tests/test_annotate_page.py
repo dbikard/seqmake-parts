@@ -2913,6 +2913,20 @@ def test_undetermined_residues_are_no_differences(page):
 
 
 @engine
+def test_a_broken_ebna1_does_not_replicate_and_unclear_letters_are_told(page):
+    gene, orip = _coded(_part("EBNA1").rstrip("*")), _part("oriP")
+    r = lambda g: _annotate(page, _filler(1500, 9130) + orip + _filler(300, 9131) + g + _filler(1500, 9132))["insights"]["findings"]
+    here = lambda fs: any("outside the chromosomes" in f["title"] for f in fs)
+    assert here(r(gene))
+    stop = gene[:798] + "TGA" + gene[801:]
+    cut = r(stop)
+    assert not here(cut) and not any("unclear" in f["text"] for f in cut)
+    unread = r(stop[:900] + "N" + stop[901:930] + "N" + stop[931:])
+    assert not here(unread)
+    assert any("2 unclear letters" in f["text"] and not f["minor"] for f in unread if f["slug"] == "EBNA1"), unread
+
+
+@engine
 def test_a_gene_from_a_later_start_codon_lacks_nothing(page):
     r = _annotate(page, _filler(1500, 9122) + _coded("M" + _part("aac3-IVa").rstrip("*")[10:]) + _filler(1500, 9123))
     titles = [f["title"] for f in r["insights"]["findings"] if f.get("slug") == "aac3-IVa"]

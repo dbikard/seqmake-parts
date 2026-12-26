@@ -1,8 +1,8 @@
 LOCUS       P2                        29 bp    DNA              UNK 01-JAN-1980
-DEFINITION  Promoter of the tetracycline resistance gene of pBR322. Two of the
-            vector's cloning sites touch it: ClaI cuts inside it and HindIII
-            overlaps its -10 box. Mutations that alter this promoter affect
-            tetracycline resistance..
+DEFINITION  Drives the tetracycline resistance gene tetA(C) of pBR322. Nothing
+            turns it off there: unlike the tetracycline-inducible Ptet of Tn10,
+            it comes without its repressor gene, tetR. Cloning into the HindIII
+            site usually inactivates it..
 ACCESSION   P2
 VERSION     P2
 KEYWORDS    .
@@ -43,31 +43,67 @@ REFERENCE   5
             coli or synthesized in vitro.
   JOURNAL   J Biol Chem. 1982;257(15):9205-10
    PUBMED   6178738
+REFERENCE   6
+  AUTHORS   Klock G, Unger B, Gatz C, Hillen W, Altenbuchner J, Schmid K,
+            Schmitt R
+  TITLE     Heterologous repressor-operator recognition among four classes of
+            tetracycline resistance determinants
+  JOURNAL   Journal of Bacteriology 1985;161(1):326-332
+   PUBMED   3881391
+  REMARK    doi:10.1128/jb.161.1.326-332.1985
+REFERENCE   7
+  AUTHORS   Unger B, Becker J, Hillen W
+  TITLE     Nucleotide sequence of the gene, protein purification and
+            characterization of the pSC101-encoded tetracycline
+            resistance-gene-repressor
+  JOURNAL   Gene 1984;31(1-3):103-108
+   PUBMED   6241169
+  REMARK    doi:10.1016/0378-1119(84)90199-9
+REFERENCE   8
+  AUTHORS   Brow MA, Pesin R, Sutcliffe JG
+  TITLE     The tetracycline repressor of pSC101
+  JOURNAL   Molecular Biology and Evolution 1985;2(1):1-12
+   PUBMED   3916707
+  REMARK    doi:10.1093/oxfordjournals.molbev.a040334
 COMMENT     Permanent catalog identifier: https://w3id.org/seqmake/parts/part/P2
             Catalog status: validated, sourced
 FEATURES             Location/Qualifiers
      promoter        1..29
-                     /label="Ptet (pBR322)"
+                     /label="tetA(C) promoter (pBR322)"
                      /synonym="P2"
+                     /synonym="Ptet (pBR322)"
                      /synonym="Ptet2"
                      /synonym="pBR322 tet promoter"
-                     /note="Runs from the -35 to the -10 box of the pBR322 tet
-                     promoter P2. The ClaI site lies between the two boxes; the
-                     HindIII site overlaps the -10 box."
+                     /note="Runs from the -35 to the -10 box of the promoter
+                     that Stueber and Bujard 1981 called P2. The operator O1 of
+                     the repressor TetR(C) lies between the two boxes; pBR322
+                     does not carry the gene of this repressor, which stands on
+                     the other side of the EcoRI site in pSC101. The ClaI site
+                     lies between the boxes; the HindIII site overlaps the -10
+                     box."
                      /citation=[1]
                      /citation=[2]
                      /db_xref="SO:0000167"
+                     /component="tetO1(C)"
      regulatory      1..6
                      /label="-35"
-                     /parent="Ptet (pBR322)"
+                     /parent="tetA(C) promoter (pBR322)"
                      /regulatory_class="minus_35_signal"
                      /note="TTGACA, identical to the sigma70 -35 consensus."
                      /citation=[3]
                      /citation=[4]
                      /db_xref="SO:0000176"
+     protein_bind    6..24
+                     /label="tetO1(C)"
+                     /parent="tetA(C) promoter (pBR322)"
+                     /db_xref="SO:0000057"
+                     /citation=[6]
+                     /citation=[7]
+                     /note="Operator O1 of the class C tetracycline resistance
+                     genes, as the catalog part tetO1(C)."
      regulatory      24..29
                      /label="-10"
-                     /parent="Ptet (pBR322)"
+                     /parent="tetA(C) promoter (pBR322)"
                      /regulatory_class="minus_10_signal"
                      /note="TTTAAT, 5 of 6 bases of the sigma70 consensus
                      TATAAT; 17 bp after the -35."
