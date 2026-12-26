@@ -387,6 +387,10 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                                                    f"together make up {_pct(total)} of the part.")
                     + (" A complete copy is also on this plasmid." if slug in whole_slugs else ""))
             spots = sorted(bounds(g, n) for g in big)
+            if len(big) == 2 and not twice and big[0].location.strand == big[1].location.strand:
+                (_, q), (r, _) = sorted(piece_range(str(g.qualifiers["label"][0])) or (0, 0) for g in big)
+                if q and r - q > 20 and spots[1][0] - spots[0][1] <= 10:        # side by side here, apart in the part
+                    text += f" In the part they are apart: the {r - q - 1:,} bp between them are missing here."
             if c.get("coding") and not twice and all(u <= v for u, v in spots) and spots[-1][1] - spots[0][0] < 1.3 * c["bp"]:
                 lo, hi = spots[0][0], spots[-1][1]
                 end = min(big, key=lambda g: bounds(g, n)[0] if f.location.strand != -1 else -bounds(g, n)[1])      # the one read first

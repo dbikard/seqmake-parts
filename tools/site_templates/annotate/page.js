@@ -46,9 +46,10 @@
         if (r.error) { shown = null; view(false); say(r.error, true); return; }
         say(`Done in ${m.seconds} s, on your computer.`);
         show(r);
-      } else if (m.type === "sites") {
-        if (!shown || busy || (m.id !== lastId && m.id !== QUIET)) return;
-        shown.restriction_sites = JSON.parse(m.json);
+      } else if (m.type === "rest") {
+        if (!shown || busy) return;             // it belongs to a plasmid that is being replaced
+        const r = JSON.parse(m.json);
+        shown.restriction_sites = r.restriction_sites; offer(r.genbank);
         if (cuts) { views(); if (sel !== null) point(); }
       } else if (m.type === "orfs") {
         if (m.id !== orfs.asked || busy || !shown) return;
@@ -116,7 +117,6 @@
     worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular, orfs: JSON.stringify(orfs.set) }, [bytes]);
   }
   function give(name, bytes) {
-    if (!bytes.byteLength) return;
     take(name, bytes); run();
   }
   function take(name, bytes) {
@@ -354,11 +354,13 @@
   }
   function reframe(r) {                    // other open reading frames
     Object.assign(shown, r);
-    refill(); paint(false); update(); gaps(r.beside, shown.insights.short_gaps || []); offer(r.genbank);
+    refill(); paint(false); update(); gaps(r.beside, shown.insights.short_gaps || []); offer(null);
     if (sel !== null) point();
   }
   function offer(genbank) {
     if (dlUrl) URL.revokeObjectURL(dlUrl);
+    dlUrl = null; $("dlgb").setAttribute("aria-disabled", !genbank);
+    if (!genbank) return $("dlgb").removeAttribute("href");      // it comes a moment after the map
     dlUrl = URL.createObjectURL(new Blob([genbank], { type: "text/plain" }));
     $("dlgb").href = dlUrl; $("dlgb").download = (shown.molecule.name || "annotated") + ".gb";
   }
@@ -380,7 +382,7 @@
     draw();
     const slug = Site.params().get("part"), i = slug ? items.findIndex((q) => q.slug === slug) : -1;
     if (i >= 0) pick(i);
-    offer(r.genbank);
+    offer(null);
     $("panel").scrollTop = 0; scrollTo(0, 0);
     $("rname").focus({ preventScroll: true });
   }

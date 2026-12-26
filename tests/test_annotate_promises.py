@@ -64,6 +64,10 @@ def test_offline_and_no_request_carries_the_sequence():
         # the viewer loads its own file a second time, inside its frame: offline too
         page.wait_for_function("""() => /Orientation/.test(
             document.querySelector('.seqv iframe')?.contentDocument?.body?.innerText)""", timeout=15000)
+        # an empty file gets an answer, and leaves what is shown
+        page.set_input_files("input[type=file]", {"name": "nothing.gb", "mimeType": "text/plain", "buffer": b""})
+        page.wait_for_function("/nothing.gb is empty/.test(document.querySelector('.toast.on')?.textContent)", timeout=5000)
+        assert page.locator("#result").is_visible()
         browser.close()
     srv.shutdown()
     assert not errors

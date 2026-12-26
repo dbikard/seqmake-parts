@@ -168,11 +168,14 @@ def test_the_orf_button_changes_map_list_and_download_and_keeps_the_place(viewer
     assert drawn() == n and f"ORFs {n}" in frame.evaluate("() => document.body.innerText")
     assert frame.get_by_role("dialog").count() == 1                              # still open for the next choice
     assert "AmpR promoter" in page.locator("#feats > li.open").inner_text()
+    ready = lambda: page.wait_for_function("document.getElementById('dlgb').hasAttribute('href')", timeout=10000)   # the file comes a moment after the map
     in_file = "() => fetch(document.getElementById('dlgb').href).then(r => r.text()).then(t => t.split('open reading frame found').length - 1)"
+    ready()
     assert page.evaluate(in_file) == n
     frame.get_by_role("button", name="Shown", exact=True).click()
     page.wait_for_function("![...document.querySelectorAll('#feats b')].some(b => /^ORF [(]/.test(b.textContent))", timeout=10000)
     page.wait_for_timeout(300)
+    ready()
     assert drawn() == 0 and page.evaluate(in_file) == 0
     frame.get_by_role("button", name="150", exact=True).click()                  # the settings stay for the next plasmid: put them back
     page.wait_for_timeout(800)

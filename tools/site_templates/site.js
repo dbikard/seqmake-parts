@@ -115,6 +115,7 @@ const Site = (() => {
   let onPlasmid = null;             // the annotation page takes plasmids itself
   async function give(name, bytes) {
     if (bytes.byteLength > MAX_FILE) return toast(`${name || "This"} is ${(bytes.byteLength / 1e6).toFixed(1)} MB. The annotation takes plasmids of up to 200,000 bp.`);
+    if (!bytes.byteLength) return toast(`${name || "This"} is empty.`);
     if (onPlasmid) return onPlasmid(name, bytes);
     if (engine) return engine.annotate(name, bytes);
     hand({ name, bytes });

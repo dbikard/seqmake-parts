@@ -5,7 +5,7 @@
 //               {type: "protein", id, protein, known, orfs}   name the protein of one open reading frame
 //               {type: "orfs", id, orfs}     orfs: the open reading frames to show, as JSON
 // Messages out: {type: "status", text} | {type: "progress", at} | {type: "ready", info} |
-//               {type: "result", id, json} | {type: "sites", id, json} | {type: "orfs", id, json} | {type: "error", id?, text}
+//               {type: "result", id, json} | {type: "rest", id, json} | {type: "orfs", id, json} | {type: "error", id?, text}
 "use strict";
 
 const HERE = self.location.href.replace(/[^/]*$/, "");
@@ -41,7 +41,7 @@ async function boot() {
   rest.catch(() => {});
   importScripts(new URL(cfg.pyodide_dir + "pyodide.js", HERE).href);
   const pyodide = await loadPyodide({ indexURL: new URL(cfg.pyodide_dir, HERE).href,
-                                      packages: ["biopython", "pydantic", new URL(cfg.wheel, HERE).href] });
+                                      packages: ["biopython", new URL(cfg.wheel, HERE).href] });
   step(.7);
   const [bundle, parts, code] = await rest;
   pyodide.FS.writeFile("/home/pyodide/page.zip", code);
@@ -74,6 +74,14 @@ async function protein(page, msg) {
   } catch (e) { return { type: "protein", id: msg.id, error: String(e.message || e) }; }
 }
 
+// The restriction sites and the GenBank file follow: nobody waits for them to see the map. When something else is asked
+// meanwhile, that comes first.
+let later = 0;
+function more(page, id) {
+  clearTimeout(later);
+  later = setTimeout(() => { try { self.postMessage({ type: "rest", id, json: page.rest() }); } catch (e) { /* they come with the next plasmid */ } }, 30);
+}
+
 self.onmessage = async (ev) => {
   const msg = ev.data;
   if (msg.type === "annotate") used = true;
@@ -81,15 +89,14 @@ self.onmessage = async (ev) => {
     ready = ready || boot();
     const page = await ready;
     up = true;
-    if (msg.type === "orfs") self.postMessage({ type: "orfs", id: msg.id, json: page.frames(msg.orfs) });
-    if (msg.type === "protein") return void self.postMessage(await protein(page, msg));
+    if (msg.type === "orfs") { self.postMessage({ type: "orfs", id: msg.id, json: page.frames(msg.orfs) }); more(page, msg.id); }
+    if (msg.type === "protein") { self.postMessage(await protein(page, msg)); return more(page, msg.id); }
     if (msg.type !== "annotate") return;
     const t = performance.now();
     const json = page.annotate(new Uint8Array(msg.bytes), msg.name || "", !!msg.circular, msg.orfs || "");
     self.postMessage({ type: "result", id: msg.id, json,
                        seconds: +((performance.now() - t) / 1000).toFixed(2) });
-    // the restriction sites follow: nobody waits for them to see the map
-    setTimeout(() => { try { self.postMessage({ type: "sites", id: msg.id, json: page.cut_sites() }); } catch (e) { /* asked again with the next plasmid */ } });
+    more(page, msg.id);
   } catch (e) {
     // an annotation asked for while the engine loads fails with it: that is no fault of the file
     if (!up) ready = null;                // let the next try start again

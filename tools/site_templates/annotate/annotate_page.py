@@ -19,7 +19,6 @@ import json
 import pickle
 import re
 
-from Bio import SeqIO
 from Bio.Seq import Seq, UndefinedSequenceError
 from Bio.SeqFeature import CompoundLocation, SeqFeature
 from Bio.SeqRecord import SeqRecord
@@ -72,7 +71,7 @@ def warm_up() -> None:
     """Fill the engine's indexes with a short made-up sequence, so the visitor's
     first annotation is as fast as the next ones."""
     annotate(b"ATGGCTAGCAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTT" * 8, "", True)
-    cut_sites()
+    rest()
 
 
 class InputError(ValueError):
@@ -91,6 +90,7 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
     stem = re.sub(r"\.[A-Za-z0-9]+$", "", filename.rsplit("/", 1)[-1])
     name = stem or "sequence"
     if filename.lower().endswith(".dna") or data[:1] == b"\x09":
+        from Bio import SeqIO           # only now: it brings every format with it, and most visitors paste bases
         try:
             rec = SeqIO.read(io.BytesIO(data), "snapgene")
         except Exception as e:  # noqa: BLE001 - reported to the visitor
@@ -103,6 +103,7 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
     text = data.decode("utf-8", errors="replace").lstrip("﻿")
     stripped = text.lstrip()
     if stripped.startswith("LOCUS"):
+        from Bio import SeqIO
         try:
             recs = list(SeqIO.parse(io.StringIO(stripped), "genbank"))
         except Exception as e:  # noqa: BLE001 - reported to the visitor
@@ -114,9 +115,11 @@ def read_input(data: bytes, filename: str = "") -> tuple[SeqRecord, list[str], b
             notes.append(f"The file holds {len(recs)} records; the first one is annotated.")
         return _fresh(recs[0], stem or recs[0].name or name, notes), notes, True
     if stripped.startswith(">"):
-        recs = list(SeqIO.parse(io.StringIO(stripped), "fasta"))
-        if not recs:
-            raise InputError("No FASTA record found.")
+        recs = []
+        for entry in re.split(r"(?m)^>", stripped)[1:]:
+            title, _, body = entry.partition("\n")
+            title = title.strip()
+            recs.append(SeqRecord(Seq(re.sub(r"\s", "", body)), id=(title.split() or [""])[0], description=title))
         if len(recs) > 1:
             notes.append(f"The file holds {len(recs)} sequences; the first one is annotated.")
         return _fresh(recs[0], stem or recs[0].id or name, notes), notes, False
@@ -377,17 +380,27 @@ def for_download(rec: SeqRecord) -> SeqRecord:
 
 ORFS = {"shown": True, "least": 150, "alt": False}      # until the visitor chooses
 _last: tuple | None = None              # the annotated record without its open frames, and its unexplained stretches
+_shown = None                           # that record with the open reading frames asked for
 
 
 def with_frames(asked: dict | None = None) -> dict:
     """What depends on the open reading frames asked for, of the record annotated last."""
+    global _shown
     bare, left = _last
     rec = copy.copy(bare)
     rec.features = list(bare.features)
     frames = add_open_frames(rec, {**ORFS, **(asked or {})})
+    _shown = rec
+    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames)}
+
+
+def rest() -> str:
+    """What the page can show a moment after the map, of the record shown last, as
+    JSON: its restriction sites and its GenBank file."""
+    from Bio import SeqIO
     out = io.StringIO()
-    SeqIO.write(for_download(rec), out, "genbank")
-    return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames), "genbank": out.getvalue()}
+    SeqIO.write(for_download(_shown), out, "genbank")
+    return json.dumps({"restriction_sites": restriction_sites(_shown), "genbank": out.getvalue()})
 
 
 # ---------------------------------------------------------------- the protein of an open reading frame, when asked for
@@ -465,9 +478,3 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
         **with_frames(json.loads(orfs or "{}")), "parts": rows, "insights": found,
         "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features),
     })
-
-
-def cut_sites() -> str:
-    """The restriction sites of the plasmid annotated last, as JSON. Apart from
-    the annotation, which is shown without waiting for them."""
-    return json.dumps(restriction_sites(_last[0]))
