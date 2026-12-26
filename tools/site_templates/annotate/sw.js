@@ -4,7 +4,7 @@
 "use strict";
 const CACHE = "annotate-{{BUILD}}";
 const ENGINE = "engine-{{PYODIDE}}";      // the 20 MB that a new build of the page does not change
-const HEAVY = /\/(pyodide|wheels|fonts)\/|\/catalog-[0-9a-f]+\.json$/;   // named by content or version
+const HEAVY = /\/(pyodide|wheels|fonts|proteins)\/|\/catalog-[0-9a-f]+\.json$/;   // named by content or version
 
 // what the page needs besides the engine: kept before the page says it is ready
 const PAGE = ["./", "page.js", "worker.js", "../assets/site.css", "../assets/site.js", "../assets/signs.svg", "../assets/search.json",

@@ -187,10 +187,13 @@ def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
     listed = {(r["start"], r["end"], r["strand"]) for r in rows if r["location"] is None}
     rows += [r for r in stretches.open_frames(rec, _cards) if r["location"] is None and (r["start"], r["end"], r["strand"]) not in listed]
     for row in rows:
+        row["hit"] = hit = _named.get(row["protein"])
         if (where := row.pop("location")) is None:
             continue                    # drawn already
+        if hit:
+            row["label"] = protein_label(hit)
         rec.features.append(SeqFeature(where, type="CDS", qualifiers={
-            "label": [row["label"]], "note": [ORF_NOTE], "codon_start": ["1"], "translation": [row["protein"]],
+            "label": [row["label"]], "note": [protein_note(hit) if hit else ORF_NOTE], **({"db_xref": [f"UniProtKB/Swiss-Prot:{hit['accession']}"]} if hit else {}), "codon_start": ["1"], "translation": [row["protein"]],
             **({} if row["seq"].startswith("ATG") else {"transl_table": ["11"]})}))
     return rows
 
@@ -379,6 +382,42 @@ def with_frames(asked: dict | None = None) -> dict:
     out = io.StringIO()
     SeqIO.write(for_download(rec), out, "genbank")
     return {"molecule": molecule_info(rec), "orfs": frames, "beside": stretches.beside_frames(rec, left, frames), "genbank": out.getvalue()}
+
+
+# ---------------------------------------------------------------- the protein of an open reading frame, when asked for
+_named: dict[str, dict] = {}          # protein -> what it is like most ({}: nothing in the set)
+_prints = None
+_COMMON = {"Homo sapiens": "human", "Mus musculus": "mouse", "Rattus norvegicus": "rat"}
+
+
+def protein_label(hit: dict) -> str:
+    """Gene and organism; how alike it is unless every residue is."""
+    alike = "" if hit["same"] == hit["aligned"] and not hit["changes"] else f", {int(hit['identity'] * 1000) / 10:g}% identical"
+    return f"{hit['gene'] or hit['name']} ({_COMMON.get(hit['organism'], hit['organism'].split(' (')[0])}{alike})"
+
+
+def protein_note(hit: dict) -> str:
+    return (f"Closest protein in Swiss-Prot: {hit['name']}, {hit['organism']} ({hit['accession']}). {hit['same']} of {hit['aligned']} aligned residues "
+            f"identical, over residues {hit['from']}-{hit['to']} of {hit['length']}.")
+
+
+def load_proteins(data) -> None:
+    global _prints
+    import proteins
+    _prints = proteins.Fingerprints(bytes(data.to_py() if hasattr(data, "to_py") else data))
+
+
+def protein_bundles(protein: str, known: str) -> str:
+    """The files that hold the likely matches of this protein, as JSON numbers. ``known``: the spans of parts in it."""
+    return json.dumps(_prints.bundles(_prints.leads(protein, json.loads(known))))
+
+
+def name_protein(protein: str, known: str, bundles, asked: str) -> str:
+    """Compare the protein with those of the ``bundles`` (file contents); the frames again, with what was found."""
+    import proteins
+    read = [p for b in bundles for p in proteins.read_bundle(bytes(b.to_py() if hasattr(b, "to_py") else b))]
+    _named[protein] = (proteins.confirm(protein, json.loads(known), read) if read else None) or {}
+    return frames(asked)
 
 
 def frames(asked: str) -> str:

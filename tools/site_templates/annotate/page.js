@@ -47,6 +47,10 @@
       } else if (m.type === "orfs") {
         if (m.id !== orfs.asked || busy || !shown) return;
         orfs.asked = 0; reframe(JSON.parse(m.json));
+      } else if (m.type === "protein") {
+        if (!shown || busy || m.id !== finding?.id) return;
+        finding = { ...finding, id: 0, error: m.error };
+        if (m.error) paint(false); else reframe(JSON.parse(m.json));
       } else if (m.type === "error") {
         if (m.boot && tries < 2) {          // one dropped download must not end the visit: start again, with a fresh worker
           tries++; worker.terminate(); worker = null;
@@ -239,9 +243,30 @@
   const search = (program, query, what) => `<form method="post" action="https://blast.ncbi.nlm.nih.gov/Blast.cgi" target="_blank" rel="noopener">`
     + Object.entries({ CMD: "Put", PROGRAM: program, DATABASE: program === "blastn" ? "nt" : "nr", QUERY: query }).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join("")
     + `<button class="btn" title="Sends ${what === "protein" ? "this protein sequence" : `these ${num(query.length)} bases`} to NCBI and opens the results in a new tab">Search at NCBI (sends this ${what})</button></form>`;
+  // ---- the protein of an open reading frame, compared here with Swiss-Prot when asked
+  let finding = null, asks = 0;            // {id, protein, error}: the last one asked for; id 0 when answered
+  function find(x) {
+    finding = { id: ++asks, protein: x.protein };
+    worker.postMessage({ type: "protein", id: asks, protein: x.protein, known: JSON.stringify(x.known), orfs: JSON.stringify(orfs.set) });
+    paint(false);
+  }
+  function protein(x) {
+    const h = x.hit, mine = finding?.protein === x.protein, wait = mine && finding.id;
+    if (h?.accession) {
+      const c = h.changes, said = (d) => d.kind === "change" ? `${d.from}${d.at}${d.to}` : d.kind === "missing" ? `${d.at}${d.to > d.at ? `–${d.to}` : ""} missing` : `${plural(d.residues.length, "residue")} more after ${d.at}`;
+      return `<p><b>Closest protein in Swiss-Prot: ${esc(h.name)}</b>${h.gene ? `, ${esc(h.gene)}` : ""}, from ${esc(h.organism)}. ${num(h.same)} of ${num(h.aligned)} aligned residues are identical, over residues ${num(h.from)}–${num(h.to)} of ${num(h.length)}.</p>`
+        + (h.also.length ? `<p>The protein of ${esc(list(h.also))} fits equally well.</p>` : "")
+        + (c.length ? `<p>Differences: ${esc(c.slice(0, 12).map(said).join(", "))}${c.length > 12 ? ` and ${num(c.length - 12)} more` : ""}.</p>` : "")
+        + `<p>${out(`https://www.uniprot.org/uniprotkb/${encodeURIComponent(h.accession)}`, `UniProt ${h.accession}`)}</p>`;
+    }
+    if (h) return "<p>No protein like it in the reviewed proteins this page can search. NCBI compares it with many more.</p>";
+    if (wait) return "<p>Looking for it…</p>";
+    return `<p class="acts"><button class="btn" data-find>Find this protein</button></p><p>${mine && finding.error ? "The search stopped. Check your connection and try again. " : ""}Compares it, on your computer, with 173,000 reviewed proteins from UniProt. The first time this downloads 8 MB.</p>`;
+  }
   function opened(x) {
     if (x.orf) return `<div class="in"><p>Open reading frame, ${num(x.codons)} codons, on the ${x.strand === "-" ? "reverse" : "forward"} strand: from the ${esc(x.seq.slice(0, 3))} at ${num(x.at[0])} to the stop codon that ends at ${num(x.at[1])}.</p>
       <p>${x.holds.length ? `The same frame holds ${esc(list(x.holds))}. No part here matches the rest.` : "No part here matches it."}</p>
+      ${protein(x)}
       ${search("blastp", x.protein, "protein")}<p>${suggest("Know what this is? Add it", { suggest: "missing", private: x.seq })}</p></div>`;
     if (x.own) return `<div class="in"><p>Named by your file; no part here matches it${x.inside ? `. It lies in ${esc(x.inside)}` : ""}.</p>
       <p>${suggest("Know what this is? Add it", { suggest: "missing" })}</p></div>`;
@@ -312,7 +337,7 @@
   function refill() {                      // the features again, on the same one
     const was = sel === null ? null : items[sel];
     prepare(shown);
-    const i = was ? items.findIndex((x) => x.start === was.start && x.end === was.end && x.exact === was.exact) : -1;
+    const i = was ? items.findIndex((x) => x.start === was.start && x.end === was.end && (x.exact === was.exact || (x.orf && was.orf))) : -1;
     sel = i < 0 ? null : i; kid = null;
   }
   function draw() {
@@ -322,6 +347,7 @@
   function reframe(r) {                    // other open reading frames
     Object.assign(shown, r);
     refill(); paint(false); update(); gaps(r.beside, shown.insights.short_gaps || []); offer(r.genbank);
+    if (sel !== null) point();
   }
   function offer(genbank) {
     if (dlUrl) URL.revokeObjectURL(dlUrl);
@@ -363,6 +389,7 @@
     map.select(key(f)); seq.select(key(f));
   }
   $("panel").addEventListener("click", (e) => {
+    if (e.target.closest("[data-find]")) return find(items[sel]);
     const k = e.target.closest("[data-kid]"), a = e.target.closest("[data-i]"), f = e.target.closest("[data-f]"), g = e.target.closest("[data-g]");
     if (k) pick(sel, kid === +k.dataset.kid ? null : +k.dataset.kid);
     else if (a) pick(+a.dataset.i === sel ? null : +a.dataset.i);

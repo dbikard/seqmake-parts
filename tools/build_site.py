@@ -30,6 +30,7 @@ from pathlib import Path
 import markdown
 
 from build_catalog import build_molecule_json, load_hosts  # the real widget contract
+from fetch_proteins import VERSION as PROTEINS_VERSION
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
 from part_types import PART_TYPES, chip_label
 
@@ -122,7 +123,7 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 <main>
 {body}
 </main>
-<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}#about">About</a><a href="{root}parts/">All parts</a>
+<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}about/">About</a><a href="{root}parts/">All parts</a>
 <a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
@@ -733,7 +734,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     meta = json.loads((ANNOTATE_WHEEL / "seqmake-annotate.version.json").read_text(encoding="utf-8"))
     d = out / "annotate"
     d.mkdir(parents=True)
-    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "example-pUC19.fasta"):
+    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "proteins.py", "example-pUC19.fasta"):
         shutil.copyfile(ANNOTATE_SRC / name, d / name)
     # The wheel's version moves only at a seqmake release, so its URL names the
     # commit it was built from, and the bundle's names its content: a new build
@@ -748,7 +749,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     (d / bundle_rel).write_text(text, encoding="utf-8")
     (d / "config.json").write_text(json.dumps({
         "pyodide_dir": "../pyodide/", "wheel": wheel_rel,
-        "catalog": bundle_rel}, indent=1) + "\n", encoding="utf-8")
+        "proteins": f"../proteins/{PROTEINS_VERSION}/", "catalog": bundle_rel}, indent=1) + "\n", encoding="utf-8")
     # the offline cache is per build: anything that changes what it holds renames it
     own = [d / "page.js", d / "worker.js", d / "sw.js", *sorted((out / "assets").glob("*.*"))]
     build = hashlib.sha256(b"".join(f.read_bytes() for f in own) + (d / "config.json").read_bytes() + (ROOT / "tools" / "fetch_pyodide.py").read_bytes()
@@ -836,8 +837,12 @@ def main() -> int:
                 f'<meta http-equiv="refresh" content="0; url=../{E(new)}/">'
                 f'<p>This part is now at <a href="../{E(new)}/">{E(names.get(new, new))}</a>.</p></html>\n', encoding="utf-8")
 
+    (out / "about").mkdir()
+    (out / "about" / "index.html").write_text(page("Who made this, and why", "Who makes Plasmidpedia, why, and how its pages are written and checked.",
+                                                   (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
+
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "annotate/", "parts/"] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "annotate/", "parts/"] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)

@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt pytest playwright docs/assets/annotate/seqmake_annotate-*.whl
       - run: python -m playwright install --with-deps chromium
-      - run: python tools/build_site.py && python tools/fetch_pyodide.py
+      - run: python tools/build_site.py && python tools/fetch_pyodide.py && python tools/fetch_proteins.py
       - name: Browser tests (a skipped one fails the job)
         run: |
           pytest -q -rs tests/test_annotate_promises.py tests/test_suggest_form.py tests/test_viewer_in_page.py tests/test_readable.py | tee out.txt

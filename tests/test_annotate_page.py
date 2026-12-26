@@ -67,7 +67,7 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())
     page = (d / "index.html").read_text(encoding="utf-8")
     assert "{{" not in page and f"{n} parts" in page
-    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "example-pUC19.fasta"):
+    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "proteins.py", "example-pUC19.fasta"):
         assert (d / f).exists()
     assert "{{" not in (d / "sw.js").read_text(encoding="utf-8")
     assert 'href="../annotate/"' in page   # the masthead links the page from the site root

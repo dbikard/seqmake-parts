@@ -34,6 +34,7 @@ jobs:
       - run: python tools/build_rdf.py       # catalog.ttl / catalog.jsonld
       - run: python tools/build_site.py      # static site: home, browse, part and annotate pages
       - run: python tools/fetch_pyodide.py   # pinned Pyodide + the engine's packages into site/pyodide/ (hash-checked)
+      - run: python tools/fetch_proteins.py  # reviewed proteins, to name open reading frames (hash-checked)
       - name: Publish machine artifacts + schema next to the site
         run: |
           cp catalog.ttl catalog.jsonld catalog.json index.json llms.txt site/

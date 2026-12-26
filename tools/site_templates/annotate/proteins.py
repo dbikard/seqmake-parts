@@ -63,8 +63,8 @@ class Fingerprints:
         self.info = json.loads(data[:cut])
         n, w = self.info["proteins"], self.info["words"]
         at = cut + 1
-        self.count = np.frombuffer(data, "<u2", n, at).astype(np.int64)
-        self.length = np.frombuffer(data, "<u2", n, at + 2 * n).astype(np.int64)
+        self.count = np.frombuffer(data, "<u2", n, at).astype(np.intp)
+        self.length = np.frombuffer(data, "<u2", n, at + 2 * n).astype(np.intp)
         raw = np.frombuffer(data, np.uint8, 3 * w, at + 4 * n).reshape(3, w).astype(np.uint32)
         self.stored = raw[0] | raw[1] << np.uint32(8) | raw[2] << np.uint32(16)
         self.owner = np.repeat(np.arange(n, dtype=np.int32), self.count)
