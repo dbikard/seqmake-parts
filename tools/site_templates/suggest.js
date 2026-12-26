@@ -110,7 +110,7 @@
     opener = btn; about = { ...btn.dataset };
     $("sg-t").textContent = TITLES[about.suggest] || `Suggest an edit: ${about.name || about.part}`;
     $("sg-now").textContent = about.now || ""; $("sg-now").hidden = !about.now;
-    $("sg-namel").hidden = !missing(); $("sg-whol").hidden = !document.body.hasAttribute("data-credit");
+    $("sg-namel").hidden = !missing();
     $("sg-newl").textContent = missing() ? "What is it?" : about.now ? "What should it say, or what is wrong with it?" : "What is wrong, or missing?";
     ["sg-name", "sg-new", "sg-src"].forEach((i) => { $(i).value = ""; });
     $("sg-priv").checked = false; $("sg-privt").hidden = true; $("sg-privt").textContent = about.private || "";

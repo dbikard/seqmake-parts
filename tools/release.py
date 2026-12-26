@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -32,10 +33,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import changes  # noqa: E402
+import contributors  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RELEASES = ROOT / "releases.json"
 CITATION = ROOT / "CITATION.cff"
+PARTS = ROOT / "release_parts.json"      # the parts of the last release and their sequences, for the citation on each part page
 
 
 def _git(*args: str) -> str:
@@ -77,8 +80,25 @@ def stamp(entries: list[dict], version: str) -> int:
     return n
 
 
+def fingerprint(part: dict) -> str:
+    return hashlib.sha256((part.get("sequence") or "").upper().encode()).hexdigest()[:12]
+
+
+def released_parts() -> dict[str, str]:
+    return json.loads(PARTS.read_text(encoding="utf-8")) if PARTS.exists() else {}
+
+
+def with_authors(cff: str, people: list[dict]) -> str:
+    """CITATION.cff with the contributors after the first author, who started the project."""
+    head, block, tail = re.fullmatch(r"(.*?^authors:\n)((?: [^\n]*\n)+)(.*)", cff, flags=re.M | re.S).groups()
+    first = re.match(r"  - .*\n(?:    .*\n)*", block).group()
+    family, given = (re.search(rf"{k}: (.*)", first).group(1) for k in ("family-names", "given-names"))
+    more = contributors.cite([p for p in people if p["name"] != f"{given} {family}"])
+    return head + first + (more + "\n" if more else "") + tail
+
+
 def _cite(version: str, date: str) -> None:
-    t = CITATION.read_text(encoding="utf-8")
+    t = with_authors(CITATION.read_text(encoding="utf-8"), contributors.load())
     t = re.sub(r'^date-released: .*$', f'date-released: "{date}"', t, flags=re.M)
     if re.search(r"^version: ", t, flags=re.M):
         t = re.sub(r"^version: .*$", f'version: "{version}"', t, flags=re.M)
@@ -96,7 +116,9 @@ def prepare(version: str | None = None, today: str | None = None) -> str:
     log = changes.load()
     n = stamp(log, v)
     changes.save(log)
-    n_parts = len(list(ROOT.glob("parts/*/*.json")))
+    parts = [json.loads(f.read_text(encoding="utf-8")) for f in ROOT.glob("parts/*/*.json")]
+    n_parts = len(parts)
+    PARTS.write_text(json.dumps({p["slug"]: fingerprint(p) for p in sorted(parts, key=lambda p: p["slug"])}, indent=0) + "\n", encoding="utf-8")
     rel.append({"version": v, "date": day, "previous": rel[-1]["version"] if rel else None,
                 "n_parts": n_parts, "n_changes": n})
     save(rel)
