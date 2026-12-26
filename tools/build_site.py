@@ -993,6 +993,13 @@ def main() -> int:
     (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how its pages are written.",
                                                    (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
 
+    rules = re.sub(r"\A# .*\n", "", (ROOT / "docs" / "assets" / "annotate" / "RULES.md").read_text(encoding="utf-8"))
+    (out / "annotation-rules").mkdir()
+    (out / "annotation-rules" / "index.html").write_text(page(
+        "Annotation rules", "How the annotation finds and names the features of a plasmid, and how to read a label.",
+        (TEMPLATES / "annotation-rules.html").read_text(encoding="utf-8").replace(
+            "{{RULES}}", markdown.markdown(rules, extensions=["tables", "sane_lists", "toc"])), "../"), encoding="utf-8")
+
     wheel = next(name for name in build_exports.build(out / "downloads") if name.endswith(".whl"))
     (out / "downloads" / "index.html").write_text(page(
         "Download the parts", "The parts of Plasmidpedia as feature libraries for SnapGene, Benchling, Geneious, ApE and pLannotate, and from Python.",
@@ -1000,7 +1007,7 @@ def main() -> int:
         .replace("{{WHEEL}}", f"{SITE_URL}downloads/{wheel}"), "../", here="downloads"), encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "about/", "downloads/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "downloads/", "annotation-rules/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)
