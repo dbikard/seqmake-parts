@@ -3,11 +3,14 @@ the Pyodide fetcher, and the page's Python side run natively.
 
 The page's Python side needs seqmake-annotate; CI installs the vendored wheel,
 so those tests run there. Without it they are skipped."""
+import gzip
 import hashlib
 import importlib.util
 import json
+import pickle
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -42,7 +45,6 @@ def test_wheel_sidecar_has_provenance_and_matches_the_wheel():
 @engine
 def test_the_installed_engine_is_the_one_the_page_ships():
     """These tests mean nothing on another engine: pip install --force-reinstall --no-deps docs/assets/annotate/*.whl"""
-    import zipfile
     import seqmake.annotate as installed
     root = Path(installed.__file__).parents[2]
     with zipfile.ZipFile(next(WHEEL_DIR.glob("*.whl"))) as z:
@@ -63,11 +65,14 @@ def test_build_annotate_writes_a_complete_page(tmp_path):
     assert cfg["wheel"] == f"wheels/{meta['commit'][:12]}/{meta['wheel']}"
     assert re.fullmatch(r"catalog-[0-9a-f]{12}\.json", cfg["catalog"])
     bundle = json.loads((d / cfg["catalog"]).read_text(encoding="utf-8"))
-    assert len(bundle["files"]) == n == manifest["n_parts"]
-    assert all(k.endswith(".gb") and v.startswith("LOCUS") for k, v in bundle["files"].items())
+    assert len(bundle["parts"]) == n == manifest["n_parts"] and "files" not in bundle
+    # the parts, ready to use, and the page's compiled Python: also named by their content
+    assert re.fullmatch(r"parts-[0-9a-f]{12}\.gz", cfg["parts"]) and re.fullmatch(r"page-[0-9a-f]{12}\.zip", cfg["code"])
+    code = set(zipfile.ZipFile(d / cfg["code"]).namelist())
+    assert code == {f.name + "c" for f in build_site.ANNOTATE_SRC.glob("*.py")} and "annotate_page.pyc" in code
     page = (d / "index.html").read_text(encoding="utf-8")
     assert "{{" not in page and f"{n} parts" in page
-    for f in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "proteins.py", "example-pUC19.fasta"):
+    for f in ("page.js", "worker.js", "sw.js", "example-pUC19.fasta"):
         assert (d / f).exists()
     assert "{{" not in (d / "sw.js").read_text(encoding="utf-8")
     assert 'href="../annotate/"' in page   # the masthead links the page from the site root
@@ -157,14 +162,23 @@ _IUPAC_RE = {"A": "A", "C": "C", "G": "G", "T": "T", "R": "[AG]", "Y": "[CT]", "
 
 
 @engine
+def test_the_prepared_catalog_is_the_catalog(page):
+    """What the browser reads back is what the engine reads from the part files, to the last field."""
+    files = build_site.catalog_bundle(json.loads((ROOT / "catalog.json").read_text(encoding="utf-8")))["files"]
+    meta = json.loads(SIDECAR.read_text(encoding="utf-8"))
+    parts = pickle.loads(gzip.decompress(build_site.prepared(files, SIDECAR.parent / meta["wheel"])))
+    assert parts == page._catalog and len(parts) == len(files)
+
+
+@engine
 def test_puc19_restriction_sites(page):
     """The page passes seqmake's scan (the app's sites) to the widget, less
     enzymes with too many sites; each recognition span real, cuts as Biopython
     places them."""
     from Bio.Restriction import AllEnzymes, Analysis, RestrictionBatch
     from Bio.Seq import Seq
-    r = json.loads(page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True))
-    sites = r["restriction_sites"]
+    page.annotate(EXAMPLE.read_bytes(), EXAMPLE.name, True)
+    sites = json.loads(page.cut_sites())
     by = {}
     for d in sites:
         by.setdefault(d["enzyme"], []).append(d)

@@ -19,7 +19,7 @@
 
   function say(text, err) { status.textContent = text; status.classList.toggle("err", !!err); }
   function view(result) {
-    $("start").hidden = result; $("result").hidden = !result; $("bar").hidden = !busy;
+    $("start").hidden = result; $("result").hidden = !result;
     document.body.classList.toggle("full", result);
     if (!result) Site.ink("");
   }
@@ -31,11 +31,13 @@
     worker.onmessage = (ev) => {
       if (worker !== mine) return;          // a late word from one that was given up
       const m = ev.data;
-      if (m.type === "status") { if (!busy) say(m.text + " You can give your plasmid already."); }
+      if (m.type === "progress") progress(m.at);
+      else if (m.type === "status") { if (!busy) say(m.text + " You can give your plasmid already."); }
       else if (m.type === "ready") {
         ready = true;
         cards = m.info.parts || {};
-        kept.then(() => { if (!busy && !shown) say(`Ready. ${num(m.info.n_parts)} parts loaded.`); });
+        progress(busy ? .93 : 1);
+        keep(m.info.files).then(() => { if (!busy && !shown) say(`Ready. ${num(m.info.n_parts)} parts loaded.`); });
       } else if (m.type === "result") {
         if (m.id !== lastId) return;
         busy = false;
@@ -44,6 +46,10 @@
         if (r.error) { shown = null; view(false); say(r.error, true); return; }
         say(`Done in ${m.seconds} s, on your computer.`);
         show(r);
+      } else if (m.type === "sites") {
+        if (!shown || busy || (m.id !== lastId && m.id !== QUIET)) return;
+        shown.restriction_sites = JSON.parse(m.json);
+        if (cuts) { views(); if (sel !== null) point(); }
       } else if (m.type === "orfs") {
         if (m.id !== orfs.asked || busy || !shown) return;
         orfs.asked = 0; reframe(JSON.parse(m.json));
@@ -79,31 +85,32 @@
     if (!worker || !shown || busy) return;
     worker.postMessage({ type: "annotate", id: QUIET, name: input.name, bytes: input.bytes.slice(0), circular: input.circular, orfs: JSON.stringify(orfs.set) });
   }
-  // "Ready" promises that the page works offline: wait until its files are kept
-  const kept = !("serviceWorker" in navigator) ? Promise.resolve()
-    : Promise.race([navigator.serviceWorker.ready, new Promise((ok) => setTimeout(ok, 8000))]);
+  // "Ready" promises that the page works offline: wait until its files are kept. What was loaded before the service
+  // worker was there, it takes from the browser's own cache.
+  function keep(files) {
+    if (!("serviceWorker" in navigator)) return Promise.resolve();
+    return Promise.race([new Promise((ok) => setTimeout(ok, 8000)), navigator.serviceWorker.ready.then((r) => new Promise((ok) => {
+      const c = new MessageChannel(); c.port1.onmessage = ok;
+      r.active.postMessage({ keep: files }, [c.port2]);
+    }))]);
+  }
+  function progress(at) {
+    const b = $("bar"); b.firstElementChild.style.width = `${Math.round(100 * at)}%`; b.setAttribute("aria-valuenow", Math.round(100 * at));
+    b.hidden = $("start").hidden || (at >= 1 && !busy);
+  }
   say("Loading the annotation engine…");
   if (typeof WebAssembly !== "object") {
     say("This browser cannot run the annotation engine. A current Firefox, Chrome, Edge or Safari can.", true);
   } else {
-    // The service worker keeps the engine for the next visit. Give it a moment to take
-    // over, so this visit's downloads are kept; never wait for it longer than that.
-    let started = false;
-    const once = () => { if (!started) { started = true; start(); } };
-    if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) {
-      navigator.serviceWorker.addEventListener("controllerchange", once);
-      navigator.serviceWorker.register("sw.js").catch(once);
-      setTimeout(once, 2000);
-    } else {
-      if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-      once();
-    }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});      // it keeps the engine for the next visit
+    start();
   }
 
   function run() {
     if (!worker) { setTimeout(run, 150); return; }
     if (busy) { again = true; return; }
     busy = true; view(false);
+    if (ready) progress(.93);
     say(ready ? "Annotating…" : "Got it. Annotating as soon as the engine has loaded…");
     const bytes = input.bytes.slice(0);
     worker.postMessage({ type: "annotate", id: ++lastId, name: input.name, bytes, circular: input.circular, orfs: JSON.stringify(orfs.set) }, [bytes]);
@@ -218,7 +225,7 @@
     return [{ ...clean, features: clean.features.map((f) => f.parent ? { ...f, color: "#0b1220" } : f) }, clean];
   }
   function views() {
-    const box = document.querySelector(".map"), sites = cuts ? shown.restriction_sites.filter((e) => e.suppliers >= 6) : undefined;
+    const box = document.querySelector(".map"), sites = cuts ? (shown.restriction_sites || []).filter((e) => e.suppliers >= 6) : undefined;
     const [inMap, clean] = molecules();
     map = SeqmakePartView.mount(box, inMap, { height: Math.round(Math.min(600, box.clientWidth * .86)), panels: ["map"], selectMain: false, bare: true,
       restrictionSites: sites, onSelect: clicked(() => seq), mapConfig: Site.MAP });

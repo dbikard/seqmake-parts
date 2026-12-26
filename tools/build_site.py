@@ -21,9 +21,15 @@ import argparse
 import functools
 import hashlib
 import html
+import io
 import json
+import os
 import re
 import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
 from urllib.parse import urlencode
 from pathlib import Path
 
@@ -613,8 +619,8 @@ def collection_page(col: dict, parts: list[dict], description: str) -> str:
 # ---------------------------------------------------------------- annotate page
 
 def catalog_bundle(manifest: dict) -> dict:
-    """The catalog the page annotates against: every part's GenBank file, in one
-    JSON document the worker writes into Pyodide's file system."""
+    """The catalog the page annotates against: every part's GenBank file (stored
+    ready to use, :func:`prepared`), and what the page says of each part."""
     files = {}
     for p in manifest["parts"]:
         sub = "validated" if p.get("status") == "validated" else "candidate"
@@ -625,6 +631,18 @@ def catalog_bundle(manifest: dict) -> dict:
     return {"release": rel.get("version") if isinstance(rel, dict) else rel, "files": files,
             "parts": {p["slug"]: part_card(p) for p in manifest["parts"]},
             "stories": [public_story(s) for s in load_stories()]}
+
+
+def prepared(files: dict[str, str], wheel: Path) -> bytes:
+    """The parts as the engine in ``wheel`` holds them (tools/prepare_catalog.py),
+    made in a process of its own: the wheel is the one the page runs, whatever is installed here."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, text in files.items():
+            Path(tmp, name).write_text(text, encoding="utf-8")
+        done = Path(tmp, "parts.gz")
+        subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "tools" / "prepare_catalog.py"), tmp, str(done)],
+                       check=True, env={**os.environ, "PYTHONPATH": str(wheel)})
+        return done.read_bytes()
 
 
 def _first_sentence(text: str, limit: int = 220) -> str:
@@ -770,7 +788,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     meta = json.loads((ANNOTATE_WHEEL / "seqmake-annotate.version.json").read_text(encoding="utf-8"))
     d = out / "annotate"
     d.mkdir(parents=True)
-    for name in ("page.js", "worker.js", "sw.js", "annotate_page.py", "record.py", "compare.py", "facts.py", "naming.py", "genes.py", "stretches.py", "findings.py", "tidying.py", "insights.py", "design.py", "check.py", "proteins.py", "example-pUC19.fasta"):
+    for name in ("page.js", "worker.js", "sw.js", "example-pUC19.fasta"):
         shutil.copyfile(ANNOTATE_SRC / name, d / name)
     # The wheel's version moves only at a seqmake release, so its URL names the
     # commit it was built from, and the bundle's names its content: a new build
@@ -780,12 +798,24 @@ def build_annotate(out: Path, manifest: dict) -> int:
     # served compiled: the browser would otherwise compile the source at every visit
     (d / wheel_rel).write_bytes(compile_archive((ANNOTATE_WHEEL / meta["wheel"]).read_bytes()))
     bundle = catalog_bundle(manifest)
-    text = json.dumps(bundle, separators=(",", ":"))
-    bundle_rel = f"catalog-{hashlib.sha256(text.encode()).hexdigest()[:12]}.json"
-    (d / bundle_rel).write_text(text, encoding="utf-8")
+    files, named = bundle.pop("files"), lambda stem, body, ext: f"{stem}-{hashlib.sha256(body).hexdigest()[:12]}.{ext}"
+    text = json.dumps(bundle, separators=(",", ":")).encode()
+    bundle_rel = named("catalog", text, "json")
+    (d / bundle_rel).write_bytes(text)
+    parts = prepared(files, ANNOTATE_WHEEL / meta["wheel"])
+    parts_rel = named("parts", parts, "gz")
+    (d / parts_rel).write_bytes(parts)
+    # the page's own Python, compiled, in one file
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for f in sorted(ANNOTATE_SRC.glob("*.py")):
+            z.writestr(zipfile.ZipInfo(f.name, (1980, 1, 1, 0, 0, 0)), f.read_bytes())
+    code = compile_archive(buf.getvalue())
+    code_rel = named("page", code, "zip")
+    (d / code_rel).write_bytes(code)
     (d / "config.json").write_text(json.dumps({
-        "pyodide_dir": "../pyodide/", "wheel": wheel_rel,
-        "proteins": f"../proteins/{PROTEINS_VERSION}/", "catalog": bundle_rel}, indent=1) + "\n", encoding="utf-8")
+        "pyodide_dir": "../pyodide/", "wheel": wheel_rel, "bytes": 22_000_000,
+        "proteins": f"../proteins/{PROTEINS_VERSION}/", "catalog": bundle_rel, "parts": parts_rel, "code": code_rel}, indent=1) + "\n", encoding="utf-8")
     # the offline cache is per build: anything that changes what it holds renames it
     own = [d / "page.js", d / "worker.js", d / "sw.js", *sorted((out / "assets").glob("*.*"))]
     build = hashlib.sha256(b"".join(f.read_bytes() for f in own) + (d / "config.json").read_bytes() + (ROOT / "tools" / "fetch_pyodide.py").read_bytes()
@@ -796,7 +826,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     engine_version = meta["wheel"].split("-")[1]
     body = (ANNOTATE_SRC / "index.html").read_text(encoding="utf-8")
     for k, v in {
-        "{{N_PARTS}}": str(len(bundle["files"])),
+        "{{N_PARTS}}": str(len(files)),
         "{{WHEEL}}": E(wheel_rel),
         "{{ENGINE_VERSION}}": E(engine_version),
         "{{ENGINE_COMMIT}}": E(meta["commit"][:8]),
@@ -809,7 +839,7 @@ def build_annotate(out: Path, manifest: dict) -> int:
     (d / "index.html").write_text(page(
         "Annotate a plasmid", "Annotate your own plasmid in the browser: a map of its parts, what they do and where they came from. "
         "The sequence stays on your computer.", body, "../", here="annotate"), encoding="utf-8")
-    return len(bundle["files"])
+    return len(files)
 
 
 # ---------------------------------------------------------------- assemble

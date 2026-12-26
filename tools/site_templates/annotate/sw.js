@@ -4,7 +4,7 @@
 "use strict";
 const CACHE = "annotate-{{BUILD}}";
 const ENGINE = "engine-{{PYODIDE}}";      // the 20 MB that a new build of the page does not change
-const HEAVY = /\/(pyodide|wheels|fonts|proteins)\/|\/catalog-[0-9a-f]+\.json$/;   // named by content or version
+const HEAVY = /\/(pyodide|wheels|fonts|proteins)\/|\/(catalog|parts|page)-[0-9a-f]+\.(json|gz|zip)$/;   // named by content or version
 
 // what the page needs besides the engine: kept before the page says it is ready
 const PAGE = ["./", "page.js", "worker.js", "../assets/site.css", "../assets/site.js", "../assets/signs.svg", "../assets/search.json",
@@ -19,16 +19,31 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   await self.clients.claim();
 })()));
 
-// one wheel and one catalog are kept: a new one takes the place of the old
+// one wheel, one catalog and one build of the page's code are kept: a new one takes the place of the old
 async function keep(cache, request, response) {
   await cache.put(request, response);
-  const path = new URL(request.url).pathname, kind = [/\/wheels\//, /\/catalog-[0-9a-f]+\.json$/].find((x) => x.test(path));
+  const path = new URL(request.url).pathname, kind = [/\/wheels\//, /\/catalog-[0-9a-f]+\.json$/, /\/parts-[0-9a-f]+\.gz$/, /\/page-[0-9a-f]+\.zip$/].find((x) => x.test(path));
   if (!kind) return;
   for (const old of await cache.keys()) {
     const p = new URL(old.url).pathname;
     if (kind.test(p) && p !== path) await cache.delete(old);
   }
 }
+
+// what the page loaded before this worker was there
+self.addEventListener("message", (e) => {
+  if (!e.data?.keep) return;
+  e.waitUntil((async () => {
+    const c = await caches.open(ENGINE).catch(() => null);
+    for (const u of c ? e.data.keep : []) {
+      const url = new URL(u);
+      if (url.origin !== self.location.origin || !HEAVY.test(url.pathname) || await c.match(u, { ignoreVary: true })) continue;
+      const r = await fetch(u, { cache: "force-cache" }).catch(() => null);
+      if (r?.ok) await keep(c, new Request(u), r).catch(() => {});
+    }
+    e.ports[0]?.postMessage("kept");
+  })());
+});
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);

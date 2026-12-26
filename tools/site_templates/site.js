@@ -129,10 +129,9 @@ const Site = (() => {
   // It is 13 MB, so it loads only once somebody goes to open a file or drags one in: choosing a file takes longer
   // than most of the loading. Anything that goes wrong only means that the annotation page does the work, as it does for a plasmid given on another page.
   let engine = null;
-  async function warm() {
+  function warm() {
     const net = navigator.connection || {};
     if (typeof WebAssembly !== "object" || net.saveData || /2g|3g/.test(net.effectiveType || "")) return;
-    if ("serviceWorker" in navigator) await Promise.race([kept(), new Promise((ok) => setTimeout(ok, 2000))]).catch(() => {});
     let worker, cards = null, last = 0, asked = null, slow = 0;
     const stop = () => { clearTimeout(slow); worker?.terminate(); engine = null; if (asked) hand(asked); };
     try { worker = new Worker(ROOT + "annotate/worker.js"); } catch (e) { return; }
@@ -155,11 +154,6 @@ const Site = (() => {
       let orfs = ""; try { orfs = localStorage.getItem("orfs") || ""; } catch (e) { /* the usual settings */ }
       worker.postMessage({ type: "annotate", id: ++last, name, bytes: bytes.slice(0), circular: true, orfs });
     } };
-  }
-  // the service worker of the annotation page keeps what is loaded here for that page
-  async function kept() {
-    const r = await navigator.serviceWorker.register(ROOT + "annotate/sw.js"), w = r.installing || r.waiting;
-    if (!r.active && w) await new Promise((ok) => w.addEventListener("statechange", () => { if (w.state === "activated") ok(); }));
   }
   function start() { if (!start.done && document.body.hasAttribute("data-home")) { start.done = true; warm(); } }
   document.addEventListener("click", async (e) => {

@@ -186,6 +186,11 @@ def main() -> None:
         total += len(data)
     lock["packages"] = {k: v for k, v in lock["packages"].items() if k in names}
     (out / "pyodide-lock.json").write_text(json.dumps(lock, separators=(",", ":")), encoding="utf-8")
+    config = out.parent / "annotate" / "config.json"
+    if config.exists():                 # what the page downloads in all, for its progress bar
+        cfg = json.loads(config.read_text(encoding="utf-8"))
+        cfg["bytes"] = total + sum((config.parent / cfg[k]).stat().st_size for k in ("wheel", "catalog", "parts", "code"))
+        config.write_text(json.dumps(cfg, indent=1) + "\n", encoding="utf-8")
     print(f"pyodide {VERSION} + {len(names)} packages ({', '.join(names)}) -> "
           f"{out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} ({total / 1e6:.1f} MB)")
 

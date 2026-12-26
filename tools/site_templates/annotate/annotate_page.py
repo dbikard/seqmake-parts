@@ -13,8 +13,10 @@ site, and the sequence is only ever in the worker's memory.
 from __future__ import annotations
 
 import copy
+import gzip
 import io
 import json
+import pickle
 import re
 
 from Bio import SeqIO
@@ -44,12 +46,15 @@ FROM_FILE = "from your file"            # the note on a visitor's own feature
 ORF_NOTE = "open reading frame found by Plasmidpedia in the sequence, from start codon to stop codon"
 
 
-def init(catalog_dir: str, cards_json: str = "", stories_json: str = "") -> str:
-    """Load the catalog once; ``cards_json`` is the bundle's per-part cards
+def init(parts, cards_json: str = "", stories_json: str = "") -> str:
+    """Load the catalog once: ``parts`` is the prepared catalog (its bytes,
+    tools/prepare_catalog.py), or a folder of GenBank files; ``cards_json`` is the bundle's per-part cards
     (names, synonyms), used for the downloaded GenBank. Returns JSON
     {n_parts, engine}."""
     global _catalog, _synonyms, _cards, _stories, _seqs
-    _catalog = load_catalog(catalog_dir)
+    if hasattr(parts, "to_py"):         # a JS Uint8Array from the worker
+        parts = parts.to_py()
+    _catalog = load_catalog(parts) if isinstance(parts, str) else pickle.loads(gzip.decompress(parts))
     # each part's sequence, to say which other parts share a piece
     _seqs = {str(p.permanent_id).rstrip("/").rsplit("/", 1)[-1]:
              (f"{p.dna_seq}|{Seq(p.dna_seq).reverse_complement()}".upper() if p.dna_seq else "",
@@ -67,6 +72,7 @@ def warm_up() -> None:
     """Fill the engine's indexes with a short made-up sequence, so the visitor's
     first annotation is as fast as the next ones."""
     annotate(b"ATGGCTAGCAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTT" * 8, "", True)
+    cut_sites()
 
 
 class InputError(ValueError):
@@ -458,5 +464,10 @@ def annotate(data: bytes, filename: str = "", circular: bool = True, orfs: str =
         "topology": rec.annotations["topology"], "notes": notes,
         **with_frames(json.loads(orfs or "{}")), "parts": rows, "insights": found,
         "n_features": n_ours, "n_minor": sum(is_minor(f) for f in rec.features),
-        "restriction_sites": restriction_sites(rec),
     })
+
+
+def cut_sites() -> str:
+    """The restriction sites of the plasmid annotated last, as JSON. Apart from
+    the annotation, which is shown without waiting for them."""
+    return json.dumps(restriction_sites(_last[0]))
