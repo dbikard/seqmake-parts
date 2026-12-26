@@ -1429,7 +1429,7 @@ def test_a_gene_of_the_file_names_its_stretch_of_a_fusion(page):
     # the gene that fills the stretch; one in another frame; one that is only a small piece of it
     for at, size, name in ((start, 903, "EGFP-ATF6"), (start + 1, 900, "EGFP-[305 aa]"), (start, 300, "EGFP-[305 aa]")):
         rec = SeqRecord(Seq(seq), id="x", name="x", annotations={"molecule_type": "DNA", "topology": "circular"})
-        rec.features = [SeqFeature(SimpleLocation(at, at + size, 1), type="CDS", qualifiers={"label": ["ATF6"]})]
+        rec.features = [SeqFeature(SimpleLocation(at, at + size, 1), type="CDS", qualifiers={"label": ["ATF6_1"]})]
         out = io.StringIO()
         SeqIO.write(rec, out, "genbank")
         r = json.loads(page.annotate(out.getvalue().encode(), "x.gb", True))

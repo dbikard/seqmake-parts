@@ -140,7 +140,7 @@ def name_stretches(rec, own: list, cards: dict) -> None:
             if raw.count(token) != 1 or [y - x for x, y in empty].count(b - a) != 1:
                 continue
             fills = {name for g, name in [(g, re.sub(r" \[[^]]*\]$", "", _label(g))) for g in inside if not is_piece_of_part(g, cards) and "[a relative]" not in _label(g)]
-                     + [(g, own_label(g)) for g in theirs]
+                     + [(g, re.sub(r"_\d$", "", own_label(g))) for g in theirs]        # the number of a copy is no name
                      for x, y in [codons(g)] if min(b, y) - max(a, x) >= 0.8 * max(b - a, y - x)}
             if len(fills) == 1:
                 new = new.replace(token, fills.pop())
