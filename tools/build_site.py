@@ -36,6 +36,7 @@ from pathlib import Path
 
 import markdown
 
+import build_exports
 import contributors
 import release
 import source_text
@@ -134,7 +135,7 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 {body}
 </main>
 <footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}about/">About</a><a href="{root}parts/">All parts</a>
-<a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
+<a href="{root}use/">Use the parts in your own tools</a><a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
 </html>
@@ -991,8 +992,15 @@ def main() -> int:
     (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how its pages are written.",
                                                    (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
 
+    wheel = next(name for name in build_exports.build(out / "downloads") if name.endswith(".whl"))
+    (out / "use").mkdir()
+    (out / "use" / "index.html").write_text(page(
+        "Use the parts in your own tools", "The parts of Plasmidpedia as feature libraries for Benchling, Geneious, ApE and pLannotate, and from Python.",
+        (TEMPLATES / "use.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}")
+        .replace("{{WHEEL}}", f"{SITE_URL}downloads/{wheel}"), "../"), encoding="utf-8")
+
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "about/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "use/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)
