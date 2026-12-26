@@ -99,7 +99,8 @@ def _header(root: str, band: str = "", home: bool = False, here: str = "") -> st
     def item(key, href, text):
         return f'<a href="{root}{href}"{" aria-current=" + chr(34) + "page" + chr(34) if key == here else ""}>{text}</a>'
     menu = (item("annotate", "annotate/", "Annotate") + item("browse", "parts/", "Browse parts")
-            + item("example", "annotate/?example=pUC19", "Example plasmid") + item("contribute", "#contribute", "Contribute"))
+            + item("example", "annotate/?example=pUC19", "Example plasmid") + item("downloads", "downloads/", "Download")
+            + item("contribute", "#contribute", "Contribute"))
     ph = "Paste a sequence, or type the name of a part"
     box = (f'<div class="box"><div class="picker"><label class="vh" for="q">{ph}</label>'
            f'<input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" '
@@ -135,7 +136,7 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 {body}
 </main>
 <footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}about/">About</a><a href="{root}parts/">All parts</a>
-<a href="{root}use/">Use the parts in your own tools</a><a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
+<a href="{root}downloads/">Download</a><a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
 </html>
@@ -993,14 +994,13 @@ def main() -> int:
                                                    (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
 
     wheel = next(name for name in build_exports.build(out / "downloads") if name.endswith(".whl"))
-    (out / "use").mkdir()
-    (out / "use" / "index.html").write_text(page(
-        "Use the parts in your own tools", "The parts of Plasmidpedia as feature libraries for SnapGene, Benchling, Geneious, ApE and pLannotate, and from Python.",
-        (TEMPLATES / "use.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}")
-        .replace("{{WHEEL}}", f"{SITE_URL}downloads/{wheel}"), "../"), encoding="utf-8")
+    (out / "downloads" / "index.html").write_text(page(
+        "Download the parts", "The parts of Plasmidpedia as feature libraries for SnapGene, Benchling, Geneious, ApE and pLannotate, and from Python.",
+        (TEMPLATES / "downloads.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}")
+        .replace("{{WHEEL}}", f"{SITE_URL}downloads/{wheel}"), "../", here="downloads"), encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", "about/", "use/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "downloads/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)

@@ -420,7 +420,7 @@ candidate) carrying {n['n_functional_claims']} functional claims.
 8. Annotate a plasmid from a script -- the engine of the site as a Python package,
    the parts as GenBank, and feature libraries for SnapGene, Benchling, Geneious,
    ApE and pLannotate (commands and code on the page):
-     {SITE_URL}/use/
+     {SITE_URL}/downloads/
 
 ## Part type and hosts
 
