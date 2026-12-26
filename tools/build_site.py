@@ -61,8 +61,8 @@ E = html.escape
 
 
 NAME = "Plasmidpedia"
-REPO = "https://github.com/dbikard/seqmake-parts"
-SITE_URL = "https://dbikard.github.io/seqmake-parts/"
+REPO = "https://github.com/plasmidpedia/plasmidpedia.github.io"
+SITE_URL = "https://plasmidpedia.github.io/"
 
 
 def tlabel(part: dict) -> str:
@@ -727,9 +727,10 @@ def prepared(files: dict[str, str], wheel: Path) -> bytes:
     with tempfile.TemporaryDirectory() as tmp:
         for name, text in files.items():
             Path(tmp, name).write_text(text, encoding="utf-8")
-        done = Path(tmp, "parts.gz")
+        done, engine = Path(tmp, "parts.gz"), Path(tmp, "engine")
+        zipfile.ZipFile(wheel).extractall(engine)       # a wheel is not importable as it is: Python would quietly take an installed engine
         subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "tools" / "prepare_catalog.py"), tmp, str(done)],
-                       check=True, env={**os.environ, "PYTHONPATH": str(wheel)})
+                       check=True, env={**os.environ, "PYTHONPATH": str(engine)})
         return done.read_bytes()
 
 

@@ -81,7 +81,7 @@ Those that use a browser also need `playwright` and the built site; CI has both.
 
 ## Contribution loop
 
-1. Fork + clone (`gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`), branch, and
+1. Fork + clone (`gh repo fork plasmidpedia/plasmidpedia.github.io --clone && cd plasmidpedia.github.io`), branch, and
    run `python tools/setup_git.py` once (generated files then never conflict on a local merge;
    `tools/check_all.py` rebuilds them).
 2. Author/edit `parts/<status>/<slug>.json` per [`AUTHORING.md`](AUTHORING.md) (and the `.md` prose for

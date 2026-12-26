@@ -1,12 +1,12 @@
 # Fix a statement, or add a missing part
 
 For anyone, with or without an AI agent. **Not a programmer?** Use the "Suggest an improvement"
-button on the site, or [open an issue](https://github.com/dbikard/seqmake-parts/issues/new/choose):
+button on the site, or [open an issue](https://github.com/plasmidpedia/plasmidpedia.github.io/issues/new/choose):
 one sentence and a PMID is a complete contribution, and someone else makes the change.
 
 ## Fix a statement
 
-1. **Get your own copy.** `gh repo fork dbikard/seqmake-parts --clone && cd seqmake-parts`, then
+1. **Get your own copy.** `gh repo fork plasmidpedia/plasmidpedia.github.io --clone && cd plasmidpedia.github.io`, then
    `git switch -c fix-<part>`. In a Python 3.12 environment (the version the checks use):
    `pip install -r requirements.txt pytest docs/assets/annotate/seqmake_annotate-*.whl`.
 2. **Find the text.** `grep -rl "<some words of it>" parts stories`

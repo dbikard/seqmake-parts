@@ -48,8 +48,8 @@ COLLECTIONS_FILE = ROOT / "collections.json"
 RETIRED_FILE = ROOT / "retired.json"
 # The host vocabulary of a part's optional ``hosts`` field (schema/hosts.json).
 HOSTS_FILE = ROOT / "schema" / "hosts.json"
-REPO_URL = "https://github.com/dbikard/seqmake-parts"
-SITE_URL = "https://dbikard.github.io/seqmake-parts"   # GitHub Pages: bytes served here
+REPO_URL = "https://github.com/plasmidpedia/plasmidpedia.github.io"
+SITE_URL = "https://plasmidpedia.github.io"   # GitHub Pages: bytes served here
 BASE_IRI = "https://w3id.org/seqmake/parts"            # stable, host-independent IRIs
 
 # SO accession -> name, for reverse lookup when a feature carries an explicit

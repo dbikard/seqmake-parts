@@ -23,7 +23,7 @@ from env import download, http_headers  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = "2026_04"          # the UniProt release
-URL = f"https://raw.githubusercontent.com/dbikard/seqmake-parts/proteins/proteins-{VERSION}.tar"
+URL = f"https://raw.githubusercontent.com/plasmidpedia/plasmidpedia.github.io/proteins/proteins-{VERSION}.tar"
 SHA256 = "4e63887a20c9ad9fc774635e4c489df3dee1f7db9cdea3e6d63131d7c28e1944"
 
 
