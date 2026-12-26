@@ -275,6 +275,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             title = f"Matches part of {name}"
             text = (f"These {_size(f):,} bp match positions {a:,}–{b:,} of {name}, "
                     f"{_pct(total)} of it.")
+            whole, in_bases = (seqs.get(slug) or ("", ""))[1].rstrip("*"), text
+            in_frame = whole and a % 3 == 1 and _size(f) % 3 == 0 and str(f.extract(rec.seq).translate()).rstrip("*") == whole[a // 3:b // 3]
             if changed := _changes_of_piece(f, a, b, seqs.get(slug), rec):
                 text += f" It is not the same all along: it carries {changed}."
                 forms = c.get("forms") or {}
@@ -328,6 +330,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
                     # the part may be the shortened form of an intron whose other half stands further up
                     if "intron" in slug and not slug.startswith(("CAG", "PCAG")):
                         title = f"Matches part of {name}"
+                if in_frame and not more and not rest:       # a piece of a protein is told in its residues
+                    text = text.replace(in_bases, f"These {_size(f):,} bp encode residues {a // 3 + 1:,}–{min(b // 3, len(whole)):,} of the {len(whole):,} of {name}.", 1)
                 text += more
             # a fluorescent protein cut in two at one of its loops is made so (BiFC): the halves
             # end or start at residue 155 to 173, and the match may run a few residues into a linker
@@ -1502,8 +1506,10 @@ def held_in_the_er(rec, cards: dict) -> list[dict]:
     ring = {1: str(rec.seq).upper() * 2, -1: str(rec.seq.reverse_complement()).upper() * 2}
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
-        if not c.get("coding") or c.get("marker") or f.location.strand not in (1, -1) or is_piece_of_part(f, cards) or _size(f) < 60 or _size(f) % 3:
+        if not c.get("coding") or c.get("marker") or f.location.strand not in (1, -1) or _size(f) < 60 or _size(f) % 3:
             continue
+        if is_piece_of_part(f, cards) and ((piece_range(str(f.qualifiers["label"][0])) or (0, 0))[0] - 1) % 3:
+            continue                    # a piece whose reading frame is not known
         s, e = bounds(f, n)
         strand = f.location.strand
         at, text = (s - 1 if strand == 1 else (n - e) % n), ring[strand]

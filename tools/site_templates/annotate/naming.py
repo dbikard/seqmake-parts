@@ -132,6 +132,18 @@ def lox_inside(rec, cards: dict, finds: list[dict]) -> None:
                 break
 
 
+def _nearest_relative(core: str, own: str, table: dict) -> tuple[str, list] | None:
+    """The published relative with one or two other residues, when the part itself has more. ``core`` is
+    the protein without its first three residues. (its sequence, [(index, residue here)])"""
+    def off(q):
+        return [(i, x) for i, (x, y) in enumerate(zip(core, q[3:]), 3) if x != y] if len(q) == len(core) + 3 else None
+    mine = off(own)
+    if not mine or len(mine) < 2:
+        return None
+    found = sorted(((len(d), min(x[0].lower() for x in table[q]), q, d) for q in table if (d := off(q)) and len(d) <= 2), key=lambda x: x[:2])
+    return (found[0][2], found[0][3]) if found and found[0][0] < len(mine) else None
+
+
 def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
     """A protein drawn as a changed copy of a part, whose residues behind the first three are those of a
     published relative (mEYFP, SpG, dCas9 by D839A): it goes by the name it was published under."""
@@ -153,6 +165,23 @@ def published_names(rec, cards: dict, seqs: dict) -> list[dict]:
                     q[int(t[1:-1]) - 1] = t[-1]
                 table.setdefault("".join(q), []).append((name, url, s, diff.split(), "".join(what)))
         fits = [x for q, them in table.items() if 0 <= (j := q.find(core)) <= 8 and len(q) - j - len(core) <= 3 for x in them]
+        if not fits and not span and (near := _nearest_relative(core, (seqs.get(slug) or ("", ""))[1].rstrip("*"), table)):
+            q, off = near
+            name, url, base, diff, _ = min(table[q], key=lambda x: x[0].lower())
+            c = cards[base]
+            changed = [f"{q[i]}{i + 1}{x}" for i, x in off]
+            changed = paper_numbers(changed, c) or changed
+            f.qualifiers["db_xref"] = [str(x).rpartition("/")[0] + "/" + base if str(x).endswith("/" + slug) else x for x in f.qualifiers.get("db_xref", [])]
+            _is_whole(f)
+            _drop_changes(rec, raw)
+            s, e = bounds(f, len(rec.seq))
+            finds.append({"kind": "named", "tone": "found", "slug": base, "start": s, "end": e, "minor": False, "score": 48,
+                          "title": f"Closest to {name}, with {_join(changed)}",
+                          "text": f"{name} is a published relative of {_names(c, base)}. Of all the forms compared, it has the fewest residues that differ from your copy.",
+                          "source": "FPbase" if "fpbase" in url else "", "url": url})
+            _rename_in_fusion(rec, f, plain, name)
+            rename(rec, f, f"{name} {' '.join(changed)}")
+            continue
         if not fits:
             continue
         name, url, base, diff, what = min(fits, key=lambda x: x[0].lower())

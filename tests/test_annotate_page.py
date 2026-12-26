@@ -1130,6 +1130,25 @@ def test_a_protein_that_ends_in_kdel_stays_in_the_er(page):
     f, = told(gfp + "GSGSKDEL")
     assert f["end"] - f["start"] == 11 and f["url"].endswith("3545499/")
     assert not told(gfp + "GSGSKDELAS") and not told(gfp)
+    f, = told("MV" + gfp[8:] + "GSGSKDEL")      # a copy that lacks the first residues of the part
+    assert f["title"].startswith("This protein ends in KDEL")
+
+
+@engine
+def test_a_protein_is_named_after_its_nearest_published_relative(page):
+    """GFPmut3 with five changes is Sapphire with one: the name says how it is excited."""
+    def named(prot):
+        r = _annotate(page, _filler(300, 783) + _coded(prot) + _filler(300, 784))
+        return [f["title"] for f in r["insights"]["findings"] if f["kind"] in ("named", "difference")]
+    prot = _changed("GFPmut3", "G65S", "Y145F", "T203I", "H231L", "M233I")
+    assert named(prot) == ["Closest to Sapphire, with M233I"]
+
+
+@engine
+def test_a_piece_of_a_protein_is_told_in_residues(page):
+    prot = _changed("lacZalpha")
+    r = _annotate(page, _filler(300, 785) + _coded(prot)[18:177] + _filler(300, 786))
+    assert any("encode residues 7–59 of the 60 of" in f["text"] or "residues in a row" in f["text"] for f in r["insights"]["findings"])
 
 
 @engine
@@ -1580,7 +1599,7 @@ def test_a_piece_of_a_gene_goes_as_far_as_its_match(page, flip):
         from Bio.Seq import Seq
         s = str(Seq(s).reverse_complement())
     f = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "piece" and "Turbo" in f["title"]]
-    assert f and "These 420 bp match positions 1\u2013420" in f[0]["text"], f
+    assert f and "These 420 bp encode residues 1\u2013140 of the 319" in f[0]["text"], f
 
 
 @engine
