@@ -129,3 +129,14 @@ def test_every_page_has_a_link_to_report_a_mistake(page):
     # an annotated plasmid fills the window and has no footer: the link is under its feature list
     page.goto(page.base + "annotate/")
     assert page.locator(".acts [data-suggest=mistake]").count() == 1
+
+
+def test_the_copied_prompt_is_the_one_shown(page):
+    page.goto(page.base)
+    assert not page.locator("#agent-prompt").is_visible()
+    page.click("[data-copyfrom=agent-prompt]")
+    page.wait_for_function("document.querySelector('.toast.on')?.textContent.startsWith('Copied the prompt')")
+    copied = page.evaluate("navigator.clipboard.readText()")
+    page.click(".prompt summary")
+    assert page.locator("#agent-prompt").is_visible() and copied.split() == page.inner_text("#agent-prompt").split()
+    assert "main/FIXING.md" in copied and "GitHub issue" in copied

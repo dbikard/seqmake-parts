@@ -31,6 +31,7 @@ const Site = (() => {
     toast(said);
   }
   document.addEventListener("click", async (e) => {
+    const from = e.target.closest("[data-copyfrom]"); if (from) return copy($("#" + from.dataset.copyfrom).textContent, from.dataset.said);
     const t = e.target.closest("[data-copytext]"); if (t) return copy(t.dataset.copytext, "Copied the citation");
     const b = e.target.closest("[data-copy]"); if (!b) return;
     try {
