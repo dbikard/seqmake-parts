@@ -20,7 +20,7 @@ import pickle
 import re
 
 from Bio.Seq import Seq, UndefinedSequenceError
-from Bio.SeqFeature import CompoundLocation, SeqFeature
+from Bio.SeqFeature import CompoundLocation, SeqFeature, SimpleLocation
 from Bio.SeqRecord import SeqRecord
 
 from seqmake.annotate import annotate_from_library, load_catalog
@@ -29,7 +29,7 @@ from seqmake.annotate.qualifiers import feature_label, is_minor
 
 import insights as I
 import stretches
-from record import _overlap, bounds, edits, is_piece_of_part, own_label, whole_circle
+from record import _overlap, _set_span, bounds, edits, is_piece_of_part, own_label, whole_circle
 
 PART_IRI = "https://w3id.org/seqmake/parts/part/"
 IUPAC_DNA = set("ACGTURYSWKMBDHVN")
@@ -197,14 +197,34 @@ def add_open_frames(rec: SeqRecord, asked: dict) -> list[dict]:
     rows += [r for r in stretches.open_frames(rec, _cards) if r["location"] is None and (r["start"], r["end"], r["strand"]) not in listed]
     for row in rows:
         row["hit"] = hit = _named.get(row["protein"])
-        if (where := row.pop("location")) is None:
-            continue                    # drawn already
+        where, within = row.pop("location"), None
+        if hit:
+            before, behind = hit["start"] - 1, len(row["protein"].rstrip("*")) - hit["end"]
+            if max(before, behind) >= 10:       # only a part of the frame is this protein: drawn where it lies
+                within = _inside(rec, row, hit)
+        if where is None:
+            rec.features += [within] if within else []
+            continue                    # the frame is drawn already
         if hit:
             row["label"] = protein_label(hit)
+        if within:
+            row["label"] = "-".join([f"[{before} aa]"] * (before > 0) + [row["label"]] + [f"[{behind} aa]"] * (behind > 0))
+            within.qualifiers["parent"] = [row["label"]]
+            rec.features.append(within)
         rec.features.append(SeqFeature(where, type="CDS", qualifiers={
             "label": [row["label"]], "note": [protein_note(hit) if hit else ORF_NOTE], **({"db_xref": [f"UniProtKB/Swiss-Prot:{hit['accession']}"]} if hit else {}), "codon_start": ["1"], "translation": [row["protein"]],
             **({} if row["seq"].startswith("ATG") else {"transl_table": ["11"]})}))
     return rows
+
+
+def _inside(rec: SeqRecord, row: dict, hit: dict) -> SeqFeature:
+    """The stretch of an open reading frame that is the protein found."""
+    n, forward = len(rec.seq), row["strand"] in ("+", 1)
+    lo = row["start"] - 1 + 3 * (hit["start"] - 1) if forward else row["end"] - 3 * hit["end"]
+    f = SeqFeature(SimpleLocation(0, 1, 1 if forward else -1), type="CDS", qualifiers={
+        "label": [protein_label(hit)], "note": [protein_note(hit)], "db_xref": [f"UniProtKB/Swiss-Prot:{hit['accession']}"], "parent": [row["label"]]})
+    _set_span(f, lo, lo + 3 * (hit["end"] - hit["start"] + 1), n)
+    return f
 
 
 def _is_own(f) -> bool:

@@ -3278,3 +3278,37 @@ def test_a_fusion_of_two_forms_names_each_at_its_place(page, clip_first):
     fusion, = (x["label"] for x in r["molecule"]["features"] if x["label"].endswith("-Twin Strep tag"))
     # the first copy is counted in residues, or named; the one before the Twin Strep tag is the second
     assert re.findall("SNAPf|CLIPf", fusion) in (order, order[1:]), fusion
+
+
+@engine
+@pytest.mark.parametrize("flip, cut", [(False, 0), (True, 0), (False, 900), (True, 900)])
+def test_a_protein_found_in_a_part_of_a_frame_is_drawn_where_it_lies(page, flip, cut):
+    """Swiss-Prot names 200 of 300 residues: the name must not stand over the whole frame, also across the origin."""
+    prot = "M" + _protein(299, 2341)
+    dna = _coded(prot)
+    s = _part("pUC_ori") + _filler(300, 2342) + dna + _filler(300, 2343)
+    if flip:
+        from Bio.Seq import Seq
+        s = str(Seq(s).reverse_complement())
+    s = s[cut + 600:] + s[:cut + 600]
+    r = _annotate(page, s)
+    row, = (x for x in r["orfs"] if prot[40:260] in x["protein"])
+    k = row["protein"].index(prot[50:60])
+    hit = {"accession": "P00000", "entry": "X", "gene": "abcD", "name": "Test protein", "organism": "Escherichia coli", "same": 200, "aligned": 200,
+           "identity": 1.0, "changes": [], "start": k + 1, "end": k + 200, "from": 1, "to": 200, "length": 200, "also": []}
+    page._named[row["protein"]] = hit
+    try:
+        got = json.loads(page.frames("{}"))
+    finally:
+        del page._named[row["protein"]]
+    f, = (x for x in got["molecule"]["features"] if x["label"] == "abcD (Escherichia coli)")
+    ring = s + s
+    end = f["end"] if f["end"] > f["start"] else f["end"] + len(s)
+    bases = ring[f["start"]:end]
+    if f["strand"] == -1:
+        from Bio.Seq import Seq
+        bases = str(Seq(bases).reverse_complement())
+    from Bio.Seq import Seq
+    assert str(Seq(bases).translate()) == prot[50:250]
+    whole, = (x for x in got["molecule"]["features"] if x["label"] == f.get("parent"))
+    assert re.fullmatch(r"\[\d+ aa\]-abcD \(Escherichia coli\)-\[\d+ aa\]", whole["label"])
