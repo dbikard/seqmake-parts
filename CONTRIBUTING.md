@@ -191,3 +191,15 @@ members.
 Keep parts **lab-agnostic** and generally useful. By contributing you agree to
 release your contribution under **CC BY 4.0** (the catalog's license). Only
 contribute sequences/annotations you have the right to share.
+
+## Crediting a contributor
+
+When a suggestion or pull request is merged and its author left a name, record it in the same change:
+
+```bash
+python tools/contributors.py add --id jdoe --name "Jane Doe" --orcid 0000-0002-1825-0097 \
+  --part ColE1 --did corrected --what "the copy number" --link <the issue or pull request>
+```
+
+The name then shows on the part's page and on a page of its own, and the next release
+(`tools/release.py prepare`) adds it to the authors in `CITATION.cff`. List only people who asked for it.

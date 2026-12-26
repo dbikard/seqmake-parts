@@ -31,6 +31,7 @@ const Site = (() => {
     toast(said);
   }
   document.addEventListener("click", async (e) => {
+    const t = e.target.closest("[data-copytext]"); if (t) return copy(t.dataset.copytext, "Copied the citation");
     const b = e.target.closest("[data-copy]"); if (!b) return;
     try {
       const r = await fetch(`${ROOT}parts/files/${encodeURIComponent(b.dataset.copy)}.fasta`); if (!r.ok) throw new Error(r.status);

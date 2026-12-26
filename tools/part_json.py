@@ -137,6 +137,9 @@ def json_to_record(data: dict) -> SeqRecord:
             type=f["type"],
             qualifiers=_with_so_dbxref(
                 f["type"], {k: list(v) for k, v in f["qualifiers"].items()})))
+    # the resistance a gene gives, for tools that read only the .gb
+    if data.get("marker") and (main := next((g for g in rec.features if "parent" not in g.qualifiers), None)):
+        main.qualifiers["marker"] = [data["marker"]]
     # Cached UniProt-imported protein features are baked into the .gb as
     # sub-features of the main feature (so GenBank consumers get them), tagged
     # with their source. They are a projection of UniProt, not authored here.

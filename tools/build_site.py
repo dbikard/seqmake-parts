@@ -37,15 +37,15 @@ from pathlib import Path
 import markdown
 
 import contributors
+import release
 import source_text
-from build_catalog import build_molecule_json, load_hosts  # the real widget contract
+from build_catalog import BASE_IRI, build_molecule_json, load_hosts  # the real widget contract
 from fetch_proteins import VERSION as PROTEINS_VERSION
 from fetch_pyodide import VERSION as PYODIDE_VERSION, compile_archive
 from part_types import PART_TYPES, chip_label
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "tools" / "site_templates"
-PREVIEW = bool(os.environ.get("SITE_PREVIEW"))     # pages that are not decided yet: contributors, and who makes the site
 WIDGET = ROOT / "docs" / "assets" / "seqmake-part-view.js"
 # Self-hosted fonts (SIL OFL 1.1): no page fetches from a font CDN, so visitors'
 # IPs never reach Google.
@@ -128,12 +128,12 @@ def page(title: str, desc: str, body: str, root: str, *, band: str = "", home: b
 <link rel="stylesheet" href="{root}assets/site.css">
 <script src="{root}assets/site.js"></script>
 </head>
-<body{" data-home" if home else ""}{" data-credit" if PREVIEW else ""}>
+<body{" data-home" if home else ""}>
 {_header(root, band, home, here)}
 <main>
 {body}
 </main>
-<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}{"about/" if PREVIEW else "#about"}">About</a><a href="{root}parts/">All parts</a>
+<footer><div class="w"><span>{NAME}, CC BY 4.0</span><a href="{root}about/">About</a><a href="{root}parts/">All parts</a>
 <a href="{REPO}">GitHub</a>{suggest_button("Report a mistake", suggest="mistake", part=title)}<a href="{REPO}/blob/main/QUERIES.md">SPARQL</a><a href="https://w3id.org/seqmake/parts">w3id.org/seqmake/parts</a></div></footer>
 <script src="{root}assets/suggest.js"></script>
 {scripts}</body>
@@ -440,8 +440,7 @@ def _related_html(slug: str, names: dict[str, str]) -> str:
 
 @functools.lru_cache(maxsize=1)
 def people() -> list[dict]:
-    """The contributors: shown only once the site has decided to (PREVIEW)."""
-    return contributors.load(Path(os.environ.get("CONTRIBUTORS") or contributors.FILE)) if PREVIEW else []
+    return contributors.load(Path(os.environ.get("CONTRIBUTORS") or contributors.FILE))
 
 
 @functools.lru_cache(maxsize=1)
@@ -469,8 +468,6 @@ def did(w: dict, part: str = "") -> str:
 
 def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
     """contributors/ and a page for each person, to link from a CV. Returns their addresses."""
-    if not people():
-        return []
     def orcid(p):
         return f'<a href="https://orcid.org/{E(p["orcid"])}" rel="me">ORCID {E(p["orcid"])}</a>' if p.get("orcid") else ""
     def count(p):
@@ -481,20 +478,43 @@ def contributor_pages(out: Path, names: dict[str, str]) -> list[str]:
     li = "".join(f'<li><a href="{E(p["id"])}/">{E(p["name"])}</a><br><span class="src">{count(p)}</span></li>' for p in order)
     (out / "contributors" / "index.html").write_text(page("Contributors", "The people whose work is in Plasmidpedia.",
         f'<div class="w page"><h1>Contributors</h1><p>The people whose work is in {NAME}. <a href="../about/">How your name gets here</a></p>'
-        f'<ul class="tlist">{li}</ul></div>', "../"), encoding="utf-8")
+        + (f'<ul class="tlist">{li}</ul>' if li else '<p>Nobody is listed yet. Correct or add a part, leave your name in the form, and yours can be the first.</p>'
+           f'<p class="acts">{suggest_button("Add a part", cls="btn", suggest="missing")}<a class="btn" href="../parts/">Find a part you know well</a></p>')
+        + '</div>', "../"), encoding="utf-8")
     for p in order:
         d = out / "contributors" / p["id"]
         d.mkdir()
         rows = "".join(f'<li><a href="../../parts/{E(w["part"])}/">{E(names.get(w["part"], w["part"]))}</a><br><span class="src">{E(did(w))}. '
-                       f'<a href="{E(w["link"])}">See the change</a></span></li>' for w in sorted(p["work"], key=lambda w: w.get("date", ""), reverse=True))
+                       f'<a href="{E(w["link"])}">See the change</a><br>{BASE_IRI}/part/{E(w["part"])}</span></li>' for w in sorted(p["work"], key=lambda w: w.get("date", ""), reverse=True))
         site = f'<a href="{E(p["url"])}" rel="me">Website</a>' if p.get("url") else ""
         who = " ".join(x for x in (orcid(p), site) if x)
         (d / "index.html").write_text(page(p["name"], f"What {p['name']} contributed to {NAME}.",
             f'<div class="w page"><h1>{E(p["name"])}</h1><p>{count(p)} in {NAME}, a free catalog of the parts found on plasmids.</p>'
             f'{f"<p>{who}</p>" if who else ""}<h2>Contributions</h2><ul class="tlist">{rows}</ul>'
-            f'<h2>For a CV</h2><p>Contributor to {NAME}, a free catalog of plasmid parts: {count(p)}. {E(SITE_URL)}contributors/{E(p["id"])}/</p></div>', "../../"), encoding="utf-8")
+            f'<h2>For a CV</h2><p>Contributor to {NAME}, a free catalog of plasmid parts: {count(p)}. {BASE_IRI}/contributors/{E(p["id"])}/</p></div>', "../../"), encoding="utf-8")
         urls.append(f"contributors/{p['id']}/")
     return urls
+
+
+@functools.lru_cache(maxsize=1)
+def _released() -> tuple[str, dict[str, str]]:
+    """The last release, and the parts in it with a fingerprint of their sequences (tools/release.py)."""
+    rel = release.latest()
+    return (rel or {}).get("version", ""), release.released_parts()
+
+
+def citation(part: dict) -> str:
+    """How to cite a part: the release that holds this very sequence, or the day of this page if none does yet."""
+    version, held = _released()
+    today = datetime.date.today()
+    when = f"release {version}" if version and held.get(part["slug"]) == release.fingerprint(part) else f"{today.day} {today:%B %Y}"
+    return f"{part['name']}. {NAME}, {when}. {BASE_IRI}/part/{part['slug']}"
+
+
+def _cite_html(part: dict) -> str:
+    text = citation(part)
+    return (f'<h2>Cite this part</h2><p class="cite">{E(text)}</p><p class="acts"><button type="button" class="btn" data-copytext="{E(text)}">Copy citation</button></p>'
+            f'<p class="src">This address is permanent: it will lead here even if the site moves.</p>')
 
 
 def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None) -> str:
@@ -538,8 +558,9 @@ def part_page(part: dict, mol: dict | None, names: dict[str, str] | None = None)
 <div>{story_html(slug)}{_viewer(part, mol)}</div>
 <div class="side"><dl class="facts">{facts}</dl>{_copy_html(part)}{_related_html(slug, names)}
 <h2>Files</h2><p>{files}{", " + _a(f"https://www.uniprot.org/uniprotkb/{uni}", "UniProt") if uni else ""}</p>
+{_cite_html(part)}
 <h2>Something wrong, or missing?</h2>
-<p>One sentence is enough. Every suggestion is checked against its source before it is merged.{" If yours is used, your name goes on this page." if PREVIEW else ""}</p>
+<p>One sentence is enough. Every suggestion is checked against its source before it is merged. If yours is used, your name goes on this page if you wish.</p>
 <p class="acts">{suggest_button("Suggest an edit", cls="btn", suggest="part", part=slug, name=name, file=file)}
 <noscript><a class="btn" href="{E(report_url(part))}">Open an issue on GitHub</a></noscript></p>{credit_html(slug)}</div>
 <div>{_source_html(part)}{doc_html(slug, part.get("description") or "")}{known}
@@ -966,13 +987,12 @@ def main() -> int:
                 f'<meta http-equiv="refresh" content="0; url=../{E(new)}/">'
                 f'<p>This part is now at <a href="../{E(new)}/">{E(names.get(new, new))}</a>.</p></html>\n', encoding="utf-8")
 
-    if PREVIEW:
-        (out / "about").mkdir()
-        (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how its pages are written.",
-                                                       (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
+    (out / "about").mkdir()
+    (out / "about" / "index.html").write_text(page("Who makes Plasmidpedia", "Who makes Plasmidpedia, how contributors are named, and how its pages are written.",
+                                                   (TEMPLATES / "about.html").read_text(encoding="utf-8"), "../"), encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
-    pages = ["", *(["about/"] if PREVIEW else []), "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
+    pages = ["", "about/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
     for c in manifest.get("collections", []):
         d = out / "collections" / c["id"]
         d.mkdir(parents=True, exist_ok=True)
