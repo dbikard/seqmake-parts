@@ -5,7 +5,7 @@ The page (site/annotate/) loads the engine as a wheel served from this site.
 The wheel is built from a named seqmake commit (the one seqmake gives for a
 release of the engine), never from a working tree: the commit is exported with
 ``git archive``, built with ``uv build``, and copied into ``docs/assets/annotate/``
-with the rules it follows (RULES.md, the page annotation-rules/) and a provenance sidecar (source, version, commit, built, sha256) that
+with a provenance sidecar (source, version, commit, built, sha256) that
 tests/test_annotate_page.py checks against the committed file.
 
 Usage:  python tools/vendor_annotate_wheel.py --seqmake ~/seqmake --commit <sha>
@@ -59,7 +59,6 @@ def main() -> None:
             old.unlink()
         wheel = DEST / wheels[0].name
         shutil.copyfile(wheels[0], wheel)
-        shutil.copyfile(src / PACKAGE / "RULES.md", DEST / "RULES.md")
 
     meta = {
         "source": source,
