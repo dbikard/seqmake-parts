@@ -20,6 +20,8 @@
       <label><span id="sg-newl"></span><textarea id="sg-new" rows="3"></textarea></label>
       <label>How do we know? <small>A paper (PMID or DOI), an accession or a link. Leave empty if you are not sure.</small>
         <input id="sg-src" autocomplete="off" placeholder="e.g. PMID 1093175"></label>
+      <label id="sg-whol">Your name, if you want to be credited <small>On the part's page. Add your ORCID if you have one. It will be public.</small>
+        <input id="sg-who" autocomplete="name"></label>
       <label class="sg-chk" id="sg-privl"><input type="checkbox" id="sg-priv"> <span></span></label>
       <pre id="sg-privt" hidden></pre>
       <div class="sg-act"><button type="button" class="btn go" id="sg-gh">Continue on GitHub</button>
@@ -59,9 +61,9 @@
   const priv = () => about.private && box.querySelector("#sg-priv").checked ? about.private : "";
   function fields() {
     if (missing()) return { title: `[new part] ${val("sg-name")}`, name: val("sg-name"),
-                            what: val("sg-new"), source: val("sg-src"), sequence: priv() };
+                            what: val("sg-new"), source: val("sg-src"), sequence: priv(), who: val("sg-who") };
     return { title: `[${about.part}] ${about.field || ""}`.trim(), part: about.part || "", where: about.field || "",
-             now: [about.now, priv()].filter(Boolean).join("\n\n"), proposed: val("sg-new"), evidence: val("sg-src") };
+             now: [about.now, priv()].filter(Boolean).join("\n\n"), proposed: val("sg-new"), evidence: val("sg-src"), who: val("sg-who") };
   }
   // The whole report goes in the issue's text. GitHub's own forms (.github/ISSUE_TEMPLATE) can be filled
   // from a link too, but drop every field without a word when a name in the link and the form disagree.
@@ -69,10 +71,11 @@
     const f = fields(), row = (k, v) => v ? `### ${k}\n\n${v}\n\n` : "";
     const quote = (t) => t.split("\n").map((l) => `> ${l}`).join("\n");
     const fence = (t) => t && "```\n" + t + "\n```";
-    return (missing()
+    return ((missing()
       ? row("Part", f.name) + row("What is it?", f.what) + row("How do we know?", f.source) + row("Sequence", fence(f.sequence))
       : row("Part", f.part) + row("Where", f.where) + row("What it says now", f.now && quote(f.now))
-        + row("What it should say, or what is wrong", f.proposed) + row("How do we know?", f.evidence)).trim();
+        + row("What it should say, or what is wrong", f.proposed) + row("How do we know?", f.evidence))
+    + row("Credit", f.who)).trim();
   }
   function issueUrl() {
     const url = `${REPO}/issues/new?${new URLSearchParams({ title: fields().title, body: issueBody() })}`;
@@ -82,9 +85,9 @@
     const f = fields(), row = (k, v) => v ? `${k}: ${v}\n` : "";
     return missing()
       ? `Missing part for Plasmidpedia (${REPO})\n\n` + row("Name", f.name) + row("What it is", f.what)
-        + row("Source", f.source) + row("Sequence", f.sequence)
+        + row("Source", f.source) + row("Sequence", f.sequence) + row("Credit", f.who)
       : `Suggestion for Plasmidpedia (${REPO})\n\n` + row("Part", f.part) + row("Where", f.where)
-        + row("Now", f.now) + row("Should say", f.proposed) + row("Evidence", f.evidence);
+        + row("Now", f.now) + row("Should say", f.proposed) + row("Evidence", f.evidence) + row("Credit", f.who);
   }
   function forAgent() {
     const f = fields(), row = (k, v) => v ? `- ${k}: ${v}\n` : "";
@@ -107,7 +110,7 @@
     opener = btn; about = { ...btn.dataset };
     $("sg-t").textContent = TITLES[about.suggest] || `Suggest an edit: ${about.name || about.part}`;
     $("sg-now").textContent = about.now || ""; $("sg-now").hidden = !about.now;
-    $("sg-namel").hidden = !missing();
+    $("sg-namel").hidden = !missing(); $("sg-whol").hidden = !document.body.hasAttribute("data-credit");
     $("sg-newl").textContent = missing() ? "What is it?" : about.now ? "What should it say, or what is wrong with it?" : "What is wrong, or missing?";
     ["sg-name", "sg-new", "sg-src"].forEach((i) => { $(i).value = ""; });
     $("sg-priv").checked = false; $("sg-privt").hidden = true; $("sg-privt").textContent = about.private || "";
