@@ -19,7 +19,7 @@ from findings import _changes_of_piece
 from record import _label, _names, piece_range, _overlap, _size, bounds, own_label, rename, slug_of, top_parts
 from compare import map_check
 from facts import profile, stories_for
-from naming import changes_in_fusions, full_names, lead_with_the_protein, lox_inside, name_by_what_fills_it, name_stretches, plain_children, published_names, reverse_tet, without_its_change
+from naming import changes_in_fusions, counted_changes, full_names, lox_inside, name_by_what_fills_it, name_stretches, plain_children, published_names, reverse_tet, without_its_change
 from genes import exon_chains, same_colour_in_exons, spliced_genes, whole_genes
 from stretches import coat_hairpins, rows_of_sites, short_gaps, silencing_hairpin, unexplained
 from findings import (
@@ -101,7 +101,6 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
             if f.qualifiers.get(k):
                 f.qualifiers[k] = [re.sub(r"-?\.{3}\(\d+ dropped\)\.{3}-?", "-…-", re.sub(r"( \([^()]+\))\1$", r"\1", str(x))) for x in f.qualifiers[k]]
     marks_that_hold(rec)
-    lead_with_the_protein(rec, cards)
     guides = D.guides(rec, cards)
     for x in whole:                     # where the two parts of a gene are, as far as they reach now
         two = [(piece_range(_label(f)), bounds(f, len(rec.seq))) for f in top_parts(rec) if x["kind"] == "split" and slug_of(f) == x["slug"] and piece_range(_label(f))]
@@ -170,6 +169,7 @@ def insights(rec, own: list, cards: dict, stories: dict, seqs: dict | None = Non
         f.qualifiers["label"] = [new]
     name_by_what_fills_it(rec, cards)
     name_stretches(rec, own, cards)
+    counted_changes(rec, seqs or {})
     changes_in_fusions(rec)
     check, unmatched = map_check(rec, own, cards)
     ahead = kozak_starts(rec, cards)

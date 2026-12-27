@@ -821,11 +821,11 @@ def test_a_tag_behind_the_stop_codon_is_said_to_be_off_the_protein(page, flip):
 
 
 @engine
-def test_a_long_fusion_name_leads_with_the_protein(page):
+def test_a_long_fusion_name_keeps_the_tag_in_front(page):
     nls, cas = _changed("NLS_nucleoplasmin"), _changed("dCas9")
     r = _annotate(page, _filler(300, 211) + "ATG" + _coded(nls + cas + _changed("VP64")) + _filler(300, 212))
     top = [f for f in r["molecule"]["features"] if f["type"] == "CDS" and "VP64" in f["label"]]
-    assert [f["label"] for f in top] == ["dCas9-VP64"]
+    assert [f["label"] for f in top] == ["NLS (nucleoplasmin)-dCas9-VP64"]
     assert any(f["label"].startswith("NLS (nucleoplasmin)") for f in r["molecule"]["features"])
     r = _annotate(page, _filler(300, 213) + "ATG" + "CATCAC" * 3 + _coded(_changed("MBP") + _changed("EGFP")) + _filler(300, 214))
     assert any(f["label"].startswith("6xHis-") for f in r["molecule"]["features"])
@@ -1075,7 +1075,7 @@ def test_a_changed_protein_in_a_fusion_is_named_there(page):
     prot = _changed("TadA-8e") + "SGGSSGGSSGSETPGTSESATPESSGGSSGGS" + "".join(cas)[1:] + "GGSG" + "PKKKRKV"
     r = _annotate(page, _filler(300, 721) + _coded(prot) + _filler(300, 722))
     names = [f["label"] for f in r["molecule"]["features"] if "TadA-8e" in f["label"]]
-    assert any("nCas9 D10A" in x for x in names) and not any(re.search(r"\[1\d{3} aa\]", x) for x in names), names
+    assert any("nCas9 D10A" in x for x in names) and not any(re.search(r"\[1\d{3} aa\]", x) for x in names), " | ".join(names)
 
 
 @WAITS
@@ -1532,6 +1532,29 @@ def test_a_piece_of_a_gene_goes_as_far_as_its_match(page, flip):
 
 
 @engine
+def test_the_name_says_how_much_differs_and_hides_no_tag(page):
+    """A gene with many changes says how many; a fusion keeps the tags in front of its protein in its name."""
+    q = _part("mRFP1")
+    put = {i: ("A" if q[i] != "A" else "G") for i in range(8, len(q) - 8, 12)}
+    other = "".join(put.get(i, x) for i, x in enumerate(q))
+    s = _part("pUC_ori") + _filler(300, 2131) + "ATG" + _coded(_part("DsbA_signal_peptide").removeprefix("M") + _part("mScarlet-I")) + "TGA" + _filler(300, 2132) + _coded(other) + "TGA" + _filler(300, 2133)
+    names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert f"mRFP1 [{len(put)} changes]" in names, names
+    assert "DsbA signal peptide-mScarlet-I" in names, " | ".join(names)
+    assert not any("another form" in x or "a relative" in x for x in names), " | ".join(names)
+
+
+def test_changes_are_counted_over_what_is_there():
+    sys.path.insert(0, str(Path(build_site.__file__).parent / "site_templates" / "annotate"))
+    from record import count_changes
+    q = "MSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTL"
+    assert count_changes(q, q) == 0
+    assert count_changes(q, "V" + q[1:]) == 0                       # GTG as a start codon
+    assert count_changes(q, "V" + q[1:], start=False) == 1
+    assert count_changes(q, q[:20] + "W" + q[21:40] + q[46:]) == 2  # a residue, and a stretch left out
+
+
+@engine
 def test_a_gene_of_the_same_family_is_a_relative(page):
     q = _part("IgG1_heavy_constant_region_human")
     s = _part("pUC_ori") + _filler(300, 2121) + "ATG" + _coded(q[:110] + "ELKTPLGDTTHTCPRCPEPKSCDTPPPCPRCPEPKSCDTPPPCPRCP" + q[110:]) + "TGA" + _filler(300, 2122)
@@ -1874,10 +1897,10 @@ def test_a_protein_cut_short_keeps_its_name(page):
     """Vectors for pseudotyped virus carry the spike without its last 18 residues; its one whole domain does not name it."""
     s = _filler(400, 6811) + _coded(_part("SARS-CoV-2_spike")[:1255]) + _filler(400, 6812)
     names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
-    assert "SARS-CoV-2 spike (aa 1-1255)" in names and not any(re.search(r"\[\d+ aa\]", x) for x in names), names
+    assert "SARS-CoV-2 spike (aa 1-1255)" in names and not any(re.search(r"\[\d+ aa\]", x) for x in names), " | ".join(names)
     s = _filler(400, 6811) + _coded(_part("SARS-CoV-2_spike")[:1208] + "GSG" + _part("T4_foldon") + _part("Twin_Strep_tag")) + _filler(400, 6812)
     names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
-    assert any("foldon" in x and "Twin" in x for x in names), names
+    assert any("foldon" in x and "Twin" in x for x in names), " | ".join(names)
 
 
 @engine
@@ -1896,7 +1919,7 @@ def test_two_exons_of_yfp_have_one_name(page, turned):
     first = gene[:159]
     s = _filler(400, 6831) + (str(Seq(first).reverse_complement()) if turned else first) + _filler(900, 6832) + gene[159:] + _filler(400, 6833)
     names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
-    assert not any("CFP" in x or "GFP" in x for x in names) and any("YFP" in x for x in names), names
+    assert not any("CFP" in x or "GFP" in x for x in names) and any("YFP" in x for x in names), " | ".join(names)
 
 
 @engine
@@ -2008,7 +2031,7 @@ def test_a_shortened_rtta_is_no_changed_tta(page):
     s = _part("pUC_ori") + _filler(400, 3201) + _coded(q[:234]) + "GGATCCGGA" + _coded(_part("P2A")) + _coded(_part("PuroR")[1:]) + "TAA" + _filler(400, 3202)
     r = _annotate(page, s)
     names = [f["label"] for f in r["molecule"]["features"]]
-    assert any(x.startswith("rtTA3") for x in names) and not any("tTA-Advanced" in x or x.startswith("tetR") for x in names), names
+    assert any(x.startswith("rtTA3") for x in names) and not any("tTA-Advanced" in x or x.startswith("tetR") for x in names), " | ".join(names)
 
 
 @engine
@@ -2082,7 +2105,7 @@ def test_both_halves_of_a_split_protein_have_its_name(page):
     q = _part("sfGFP")
     s = _part("pUC_ori") + _filler(300, 3601) + "ATG" + _coded(q[1:65]) + "TAACTATAA" + _filler(500, 3602) + _coded(q[66:]) + "TAA" + _filler(300, 3603)
     names = [p["label"] for p in _annotate(page, s)["parts"] if "GFP" in p["label"]]
-    assert names and all("sfGFP" in x for x in names), names
+    assert names and all("sfGFP" in x for x in names), " | ".join(names)
 
 
 @engine
@@ -2417,7 +2440,7 @@ def test_a_frame_through_worm_introns_is_not_read(page):
 def test_a_long_histidine_tag_keeps_its_length_in_the_fusion_name(page):
     r = _annotate(page, _filler(300, 6131) + "ATG" + "CATCAC" * 5 + "GGATCC" + _coded(_changed("EGFP")) + _filler(300, 6132))
     names = [f["label"] for f in r["molecule"]["features"] if f["type"] == "CDS"]
-    assert any(x.startswith("10xHis") for x in names) and not any(x.startswith("6xHis") for x in names), names
+    assert any(x.startswith("10xHis") for x in names) and not any(x.startswith("6xHis") for x in names), " | ".join(names)
 
 
 @engine
@@ -2707,7 +2730,7 @@ def test_attl5_is_not_attl4_with_a_change(page):
     site = _part("Gateway_attL5")
     r = _annotate(page, _filler(3000, 9111) + site[:54] + "a".upper() + site[55:] + _filler(1000, 9112))
     names = [p["label"] for p in r["parts"] if "attL" in p["label"]]
-    assert names and all("attL5" in x for x in names), names
+    assert names and all("attL5" in x for x in names), " | ".join(names)
 
 
 @engine

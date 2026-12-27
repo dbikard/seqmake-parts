@@ -9,7 +9,7 @@ from seqmake.annotate.label_format import change_tokens, piece_range
 
 from record import (
     _drop_changes, _is_whole, _join, _label, _names, _overlap, _rename_in_fusion, _size, _translate, bounds, is_piece_of_part, own_label, paper_numbers, rename, slug_of,
-    top_parts)
+    count_changes, open_intron, top_parts)
 
 
 def known_form(f, rec, c: dict) -> dict | None:
@@ -40,34 +40,6 @@ def plain_children(rec, cards: dict, seqs: dict) -> None:
         slug = by_name.get(m[1]) if m and f.qualifiers.get("parent") else None
         if slug and str(f.extract(rec.seq)).upper() == (seqs.get(slug) or ("",))[0].partition("|")[0].upper():
             f.qualifiers["label"] = [m[1]]
-
-
-def lead_with_the_protein(rec, cards: dict) -> None:
-    """The map cuts long names: "NLS (nucleoplasmin)-dCas9-VP64" would read "NLS (nucleopl...".
-    A long fusion is called by its proteins; its small tags are drawn on their own, and the
-    note keeps the whole order."""
-    small = {c.get("name") for c in cards.values() if c.get("feature_type") == "protein_domain" and 0 < (c.get("bp") or 0) <= 100}
-    small |= {f"{k}xHis" for k in range(6, 20)}
-    for f in rec.features:
-        raw = str((f.qualifiers.get("label") or [""])[0])
-        if f.type != "CDS" or slug_of(f) or len(raw) <= 20 or not any(raw.startswith(f"{x}-") for x in small if x):
-            continue
-        rest = raw
-        while hit := next((x for x in sorted(filter(None, small), key=len, reverse=True) if rest.startswith(f"{x}-")), None) \
-                or (m := re.match(r"(\[[1-5]?\d aa\]|…)-", rest)) and m[1]:
-            rest = rest[len(hit) + 1:]
-        if rest in small or rest.startswith("[") or len(raw) - len(rest) <= 10:      # short enough to leave the protein in sight
-            continue
-        labels = {str(g.qualifiers["label"][0]) for g in rec.features if g.qualifiers.get("label")}
-        if rest in labels:                          # the protein alone has that name on this map
-            rest += " fusion"
-        if rest in labels:
-            continue
-        for g in rec.features:
-            if raw in map(str, g.qualifiers.get("parent", [])):
-                g.qualifiers["parent"] = [rest]
-        f.qualifiers["label"] = [rest]
-        f.qualifiers["note"] = [*f.qualifiers.get("note", []), f"In order: {raw}"]
 
 
 def _front(rec, f, cards: dict) -> str:
@@ -108,6 +80,29 @@ def full_names(rec, cards: dict) -> None:
                 if raw in map(str, g.qualifiers.get("parent", [])):
                     g.qualifiers["parent"] = [new]
             f.qualifiers["label"] = [new]
+
+
+def counted_changes(rec, seqs: dict) -> None:
+    """A gene that was recognised whole although much of it differs says how many changes it has. A stretch
+    left out or put in is one change."""
+    vague = re.compile(r" \[(another form|a relative)\]")
+    for f in [f for f in rec.features if vague.search(str((f.qualifiers.get("label") or [""])[0]))]:
+        raw = re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]))
+        dna, there = str(f.extract(rec.seq)).upper(), (seqs.get(slug_of(f)) or ("", ""))[1].rstrip("*")
+        if span := piece_range(vague.sub("", raw)):            # only the residues the piece holds
+            skip = (1 - span[0]) % 3
+            dna, there = dna[skip:], there[(span[0] - 1 + skip) // 3:span[1] // 3]
+        here = _translate(rec, dna).partition("*")[0]
+        if "(with introns)" in raw:             # ``whole_genes`` marks it when three residues or more are not the part's
+            put = " [at least 3 changes]"
+        elif not span and open_intron(dna, there):
+            put = " (with an intron)"
+        elif re.search(r"\[[^]]+\]", vague.sub("", raw)) or not there or not here:
+            put = ""                            # its changes are in the name already
+        else:
+            k = count_changes(there, here, span[0] <= 1 if span else True)
+            put = f" [{k} change{'s' if k != 1 else ''}]" if k else ""
+        rename(rec, f, vague.sub(put, raw))
 
 
 def changes_in_fusions(rec) -> None:

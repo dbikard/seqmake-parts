@@ -8,7 +8,7 @@ from seqmake.annotate.qualifiers import is_minor
 
 from record import (
     glows, edits, _called, K, MIN_PIECE_BP, MIN_REPEAT_BP, _covered, _covered_by, _join, _label, _names, _overlap, _overlap_span, _pct,
-    _size, _set_span, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
+    _size, _translate, followed, bounds, coverage_mask, is_piece_of_part, own_label, paper_numbers, rename, slug_of, top_parts)
 from naming import known_form
 from genes import _frame_before, _runs_in, _stops_after, first_exon, split_gene
 
@@ -181,8 +181,6 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             a, b, x, y, same = two
             size = len(seqs[slug_of(f)][1].rstrip("*"))
             f.qualifiers["split"] = ["yes"]
-            _set_span(f, x - 1, x + (y - x) % n, n)     # drawn as far as the exon goes
-            rename(rec, f, f"{c.get('name', slug_of(f))} ({3 * size - _size(f) + 1}-{3 * size})")
             out.append({"kind": "piece", "tone": "found", "minor": True, "slug": slug_of(f), "start": min(a, x), "end": max(b, y), "score": 40,
                         "title": f"{_names(c, slug_of(f))} is split by an intron",
                         "text": f"Its first exon is at {a:,}\u2013{b:,}, its second at {x:,}\u2013{y:,}. Joined, they encode {size} residues, "
