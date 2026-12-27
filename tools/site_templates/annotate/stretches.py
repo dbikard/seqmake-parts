@@ -149,8 +149,16 @@ def rows_of_sites(rec, left: list, seqs: dict | None = None) -> list[dict]:
             words = {unit[i:i + k]: len(re.findall(unit[i:i + k], span)) for i in range(len(unit) - k + 1)}
             word = max(words, key=words.get)
             if words[word] > len(best) and len(set(word)) >= 3:
-                best, unit = [m.start() for m in re.finditer(word, span)], word
-                x, y = x + best[0], x + best[-1] + k
+                # and it may stand once more beside the longer repeat
+                every = [m.start() for m in re.finditer(word, ring[a:b])]
+                first = next(i for i, v in enumerate(every) if a + v >= x)
+                last = max(i for i, v in enumerate(every) if a + v + k <= y)
+                while first and every[first] - every[first - 1] <= 100:
+                    first -= 1
+                while last + 1 < len(every) and every[last + 1] - every[last] <= 100:
+                    last += 1
+                best, unit = every[first:last + 1], word
+                x, y = a + best[0], a + best[-1] + k
                 break
         other = whole[::-1].translate(str.maketrans("ACGT", "TGCA"))
         if any(whole in (d := v[0].upper()) or other in d for v in (seqs or {}).values()):

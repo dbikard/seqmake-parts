@@ -441,6 +441,10 @@ def switches(rec, cards: dict) -> list[dict]:
     return out[:1]
 
 
+# the sites by which a plasmid integrates; those of Gateway integrate nothing
+_PHAGE_ATT = re.compile(r"^(?!Gateway).*att[BP]")
+
+
 def floxed(rec, cards: dict) -> list[dict]:
     """Two like lox or FRT sites in the same direction: the recombinase cuts out what lies between.
     With poly(A) signals there and a protein behind, that is a stop cassette."""
@@ -483,6 +487,14 @@ def floxed(rec, cards: dict) -> list[dict]:
                 f"{enzyme} cuts out the {size:,} bp between them, and one {name} stays."
                 + (f" {'A poly(A) signal goes' if stops == 1 else f'{stops} poly(A) signals go'} with them." if stops else "")
                 + (f" Another copy of {_join(stay)} lies outside the sites and stays too." if stay else ""))
+        # integration opens the circle at the att site: with that site between the two, the other side goes
+        # (two copies of one att site exchange a cassette instead)
+        att = [f for f in whole if _PHAGE_ATT.search(slug_of(f)) and within(f)]
+        if fr.circular and len(att) == 1 and sum(slug_of(f) == slug_of(att[0]) for f in whole) == 1:
+            at = _called(att[0], cards)
+            told = (f"What {enzyme} removes changes once the plasmid has integrated", "",
+                    f"Two {name} sites in the same direction, with {at} between them. From the circular plasmid, {enzyme} cuts out the {size:,} bp that hold {at}"
+                    + (f" and {what}" if 0 < len(inside) <= 3 else "") + f". From the plasmid integrated through {at}, it cuts out the other side, with the origin.")
         out.append({"kind": "design", "tone": "found", "minor": False, "slug": told[1], "score": 85, "start": start + 1, "end": (end - 1) % fr.n + 1,
                     "title": told[0], "text": told[2], "arc": (lo, hi)})
     # a site of one pair inside the other pair: one recombination excludes the other

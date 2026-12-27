@@ -1967,6 +1967,17 @@ def test_cre_leaves_the_copy_outside_its_sites(page):
 
 
 @engine
+def test_an_att_site_between_lox_sites_turns_the_cut_round(page):
+    lox, pac = _part("loxP"), _coded(_part("PuroR"))
+    s = _part("pUC_ori") + _filler(200, 2587) + lox + _filler(100, 2589) + pac + _filler(100, 2590) + _part("L5_attP") + _filler(100, 2596) + lox + _filler(200, 2591)
+    found = [f for f in _annotate(page, s)["insights"]["findings"] if f["kind"] == "design"]
+    assert not any(f["title"].startswith("Cre removes") for f in found), found
+    assert any("integrated through L5 attP, it cuts out the other side" in f["text"] for f in found), found
+    again = _annotate(page, s + _part("HK022_attP") + _filler(200, 2597))["insights"]["findings"]
+    assert any("integrated through L5 attP" in f["text"] for f in again), "an att site elsewhere changes nothing"
+
+
+@engine
 def test_another_beginning_is_no_list_of_point_changes(page):
     blue = _part("mTagBFP2")
     s = _filler(400, 2592) + "ATG" + _coded("GSAGSAMSEL" + blue[7:]) + _filler(400, 2593)
@@ -2247,6 +2258,17 @@ def test_a_row_of_short_sites_is_told(page):
     told = finds(row)
     assert len(told) == 1 and "stand here 4 times" in told[0]["title"] and site in told[0]["text"], told
     assert not finds(_filler(96, 3004))
+
+
+@engine
+def test_the_last_site_of_a_row_is_counted(page):
+    """Two sites in each longer repeat, and the last one beside it: found through the longer repeat, counted by the site."""
+    site, x, y = "AGAGTGAGGAC", "TACCTATAGAAGTAAC", "ATTCGTATGCATGCAAT"      # unlike at both ends
+    row = "".join(site + x + site + y for _ in range(4))[:-17] + "G" + _filler(16, 3007)
+    text = _part("pUC_ori") + _filler(80, 3002) + row + _filler(70, 3003)
+    told = [f for f in _annotate(page, text)["insights"]["findings"] if f["kind"] == "repeat"]
+    assert len(told) == 1 and "stand here 8 times" in told[0]["title"], told
+    assert text[told[0]["start"] - 1:told[0]["end"]].count(site) == 8
 
 
 @engine
