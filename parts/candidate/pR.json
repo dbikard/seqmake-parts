@@ -3,7 +3,7 @@
   "slug": "pR",
   "locus": "pR",
   "id": "pR",
-  "description": "Core of the early rightward promoter of phage lambda. With its full operator it works as a heat switch: above 37 °C the repressor cI857 releases it, and at low temperature holds it off. Only one repressor site, OR1, is complete here; the repressor normally binds OR1 and OR2 together.",
+  "description": "Core of the early rightward promoter of phage lambda. Only one repressor site, OR1, is complete here, while the repressor normally binds OR1 and OR2 together. The longer pR has both sites; choose that one for a heat switch with the repressor cI857.",
   "molecule_type": "DNA",
   "part_type": "promoter",
   "locus_annotations": {
@@ -18,6 +18,13 @@
       "journal": "J Mol Biol. 1982;162(4):729-773",
       "pubmed_id": "6221115",
       "comment": "doi:10.1016/0022-2836(82)90546-0"
+    },
+    {
+      "authors": "Johnson AD, Meyer BJ, Ptashne M",
+      "title": "Interactions between DNA-bound repressors govern regulation by the lambda phage repressor.",
+      "journal": "Proc Natl Acad Sci U S A 1979;76(10):5061-5",
+      "pubmed_id": "159452",
+      "comment": "doi:10.1073/pnas.76.10.5061"
     }
   ],
   "features": [
@@ -28,20 +35,107 @@
       "strand": 1,
       "qualifiers": {
         "label": [
-          "pR"
+          "pR core"
         ],
         "synonym": [
-          "pR",
-          "pR promoter"
+          "pR without OR2"
         ],
         "db_xref": [
           "GenBank:J02459"
         ],
         "citation": [
-          "[1]"
+          "[1]",
+          "[2]"
         ],
         "note": [
           "Runs from the -35 to the -10 box of pR, which transcribes cro. It holds operator OR1 but only the edge of OR2."
+        ],
+        "sub_region_of": [
+          "pR"
+        ],
+        "component": [
+          "lambda OR1"
+        ],
+        "regulated_by": [
+          "cI"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 0,
+      "end": 6,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-35 (predicted)"
+        ],
+        "parent": [
+          "pR core"
+        ],
+        "note": [
+          "TTGACT, 5 of 6 consensus bases."
+        ],
+        "db_xref": [
+          "SO:0000176"
+        ],
+        "regulatory_class": [
+          "minus_35_signal"
+        ],
+        "evidence": [
+          "predicted"
+        ]
+      }
+    },
+    {
+      "type": "regulatory",
+      "start": 23,
+      "end": 29,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "-10 (predicted)"
+        ],
+        "parent": [
+          "pR core"
+        ],
+        "note": [
+          "GATAAT, 5 of 6 consensus bases, 17 bp after the -35."
+        ],
+        "db_xref": [
+          "SO:0000175"
+        ],
+        "regulatory_class": [
+          "minus_10_signal"
+        ],
+        "evidence": [
+          "predicted"
+        ]
+      }
+    },
+    {
+      "type": "protein_bind",
+      "start": 10,
+      "end": 27,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "lambda OR1"
+        ],
+        "parent": [
+          "pR core"
+        ],
+        "note": [
+          "Binding site of the lambda repressor, as the part lambda OR1 (17 bp)."
+        ],
+        "db_xref": [
+          "SO:0000057"
+        ],
+        "bound_moiety": [
+          "lambda repressor cI"
+        ],
+        "citation": [
+          "[1]"
         ]
       }
     }

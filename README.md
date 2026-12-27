@@ -15,20 +15,20 @@ public record its sequence comes from. Browse it at
 **https://plasmidpedia.github.io/**, or take the whole of it as GenBank,
 FASTA, JSON or RDF.
 
-**1303 parts** for molecular cloning and synthetic biology (promoters, CDSs,
+**1318 parts** for molecular cloning and synthetic biology (promoters, CDSs,
 terminators, RBSs, operators, origins, markers, tags, regulators), each an
 annotated record with Sequence Ontology typing and located sub-features.
 
-- **1302 of 1303 sequences are traced to a named public source**, with the record
-  and coordinates written on the part: for 1283 a database deposit (a GenBank or
+- **1317 of 1318 sequences are traced to a named public source**, with the record
+  and coordinates written on the part: for 1298 a database deposit (a GenBank or
   UniProt record, an Addgene plasmid, an iGEM part, an FPbase or PDB entry), for the others a paper's
   supplement or a patent, and `tools/verify_sources.py` re-fetches the cited records
   to check they carry the part's sequence. Where a lab variant drifted from the
   published form, the catalog carries the published form.
-- **1659 functional claims** (inducer, repressor, strength, host range, …), each
-  cited to a paper, 1659 of them with the supporting passage quoted. A second agent
-  re-reads the cited source to cross-check a claim; 1219 have been cross-checked so
-  far (1219 confirmed, 0 flagged).
+- **1666 functional claims** (inducer, repressor, strength, host range, …), each
+  cited to a paper, 1666 of them with the supporting passage quoted. A second agent
+  re-reads the cited source to cross-check a claim; 1221 have been cross-checked so
+  far (1221 confirmed, 0 flagged).
 - **Parts that were wrong are retired, not deleted**: 31 retired parts keep a page
   at their permanent IRI saying why, and what replaced them.
 - **Free to use** under CC BY 4.0, as GenBank, FASTA, JSON and RDF.
