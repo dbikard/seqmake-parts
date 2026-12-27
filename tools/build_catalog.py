@@ -18,6 +18,7 @@ import json
 import re
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 
 from Bio import SeqIO
@@ -364,7 +365,7 @@ def build_agent_index(manifest: dict) -> dict:
         "site": SITE_URL,
         "catalog": f"{SITE_URL}/catalog.json",
         "rdf": f"{SITE_URL}/catalog.ttl",
-        "schema": f"{BASE_IRI}/schema/part.schema.json",
+        "schema": f"{SITE_URL}/schema/part.schema.json",
         "queries": f"{REPO_URL}/blob/main/QUERIES.md",
         "url_templates": {
             "iri": f"{BASE_IRI}/part/{{slug}}",
@@ -394,77 +395,82 @@ def render_llms_txt(manifest: dict) -> str:
     orientation for LLM agents -- what this is, the trust caveat, and the few
     URLs to start from. Generated, so the counts stay honest."""
     n = manifest
+    status = Counter(c.get("analysis_status") for p in n["parts"] for c in p.get("functional_claims", []))
+    release = (n.get("release") or {}).get("version", "")
     return f"""\
 # Plasmidpedia
 
-> A machine-readable, provenance-tracked knowledge base of standard biological
-> parts -- promoters, CDSs, terminators, RBSs, operators, origins, selection
-> markers, regulators, and more. Each part is an annotated record with Sequence
-> Ontology typing, located sub-features, literature references, and
-> prose-derived functional claims. Every functional claim carries its source
-> (PMID + verbatim quote / figure), a confidence, a usefulness score, and a
-> verification status (analysis_status), so an agent can weigh and cite it
-> rather than assert it.
+> A free catalog of the DNA and protein parts found in plasmids: promoters, genes,
+> terminators, origins, resistance markers, tags, recombination sites and more. Each
+> part has a sequence with its source, the elements inside it, references, and
+> statements about how it works, each with its source.
 
-CAVEAT: this is an AI-generated knowledge base under active development. Each
-claim has an analysis_status: "verified" (a second agent confirmed it against the
-cited paper), "flagged" (corrected or doubted), "sources-pending" (the paper could
-not be read) or "pending" (not checked yet). Prefer "verified" claims, and VERIFY
-against the cited primary literature before relying on any of them.
+AI agents wrote the records and programs checked them. Read the cited paper before you
+rely on a statement.
 
-Contents: {n['n_parts']} parts ({n['n_validated']} validated, {n['n_candidate']} \
-candidate) carrying {n['n_functional_claims']} functional claims.
+{n['n_parts']} parts, {n['n_functional_claims']} statements ("functional claims"): {status['verified']} verified, \
+{n['n_functional_claims'] - status['verified']} not yet. Latest release: {release}.
 
-## For agents: where to start
+## Find a part and read it
 
-1. Discovery index -- one compact line per part (slug, name, synonyms, type, SO
-   role, part type, hosts, status, sourced, claim count, cognate TFs). Narrow
-   here first:
-     {BASE_IRI}/index.json
-2. Full manifest -- every part with its sub-features, functional claims, and
-   references (no nucleotide sequence; large):
-     {BASE_IRI}/catalog.json
-3. Per-part canonical record -- sequence + located sub-features + functional
-   claims + provenance + references (substitute the slug):
+1. Search the index, one compact entry per part (slug, name, synonyms, part type, hosts, what
+   regulates it, what it works with):
+     {SITE_URL}/index.json
+2. Fetch the record of the part: sequence, elements inside it with positions (0-based, end not
+   included), claims, provenance, references:
      {SITE_URL}/parts/files/{{slug}}.json
-   GenBank / FASTA / per-part RDF: same path with .gb / .fasta / .ttl
-4. Stable citation IRI for a part (resolves to its page):
-     {BASE_IRI}/part/{{slug}}
-5. RDF graph -- SBOL3 + Sequence Ontology + SBO; promoter<->TF regulation as
-   typed interactions; federates with UniProt:
-     {BASE_IRI}/catalog.ttl   (also catalog.jsonld)
-6. SPARQL cookbook (inducer queries, the regulation graph, claims-with-evidence):
-     {REPO_URL}/blob/main/QUERIES.md
-7. Part-record JSON Schema:
-     {BASE_IRI}/schema/part.schema.json
-8. Annotate a plasmid from a script -- the engine of the site as a Python package,
-   the parts as GenBank, and feature libraries for SnapGene, Benchling, Geneious,
-   ApE and pLannotate (commands and code on the page):
+   The same path with .gb, .fasta or .ttl gives GenBank, FASTA and RDF.
+3. Its page for people:
+     {SITE_URL}/parts/{{slug}}/
+
+Never write a sequence from memory: copy it from the record.
+
+## Annotate a plasmid
+
+Do not match parts by hand. The package behind the site does it, and names every difference
+from the reference part (Python 3.12 or later):
+     pip install seqmake-annotate
+     seqmake-annotate plasmid.gb -o annotated.gb
+A FASTA file also needs --circular or --linear. The first run downloads the latest release of
+the parts; the sequence is never sent anywhere. More, with feature libraries for SnapGene,
+Benchling, Geneious, ApE and pLannotate:
      {SITE_URL}/downloads/
+A name on the map means that the sequence matches the part, not that it works in this
+plasmid. A part the catalog lacks is not reported.
 
-## Part type and hosts
+## Read a claim
 
-`part_type` is what a bench biologist calls the part (promoter, origin, resistance,
-fluorescent, tag, ...); the top-level `part_types` list defines each value. `hosts`
-lists the organisms or host groups the part is meant to work in, from a small
-vocabulary (e_coli, bacteria, bacterial groups such as pseudomonas, bacillus or
-streptomyces, s_cerevisiae, yeast, mammalian, insect, zebrafish, plants, in_vitro,
-any = organism-independent); the top-level `hosts` list gives each value's label and
-broader group (e_coli and pseudomonas narrow bacteria, so a search for parts that work
-in bacteria takes the narrower values too). A part lists every
-group it is used in.
+Each entry of `functional_claims` has a `type`, a `value`, a `source` (PMID or DOI, with a
+quote or a figure), a `confidence`, a `usefulness` (low, medium, high) and an `analysis_status`:
+  verified         a second agent confirmed it against the cited source
+  pending          not checked yet
+  sources-pending  the source could not be read
+  flagged          corrected or doubted
+Prefer verified claims. When you use one, give its source and its status, and VERIFY it in the paper.
 
-## How to read a functional claim
+## Part types and hosts
 
-Each claim has: a `type` (inducer / induction_dynamic_range /
-repression_dynamic_range / strength_class / host_range / mechanism / ...), a
-structured `value`, a `source` (pmid/doi + a verbatim quote and/or figure), a
-`confidence` (low | medium | high), a `usefulness` (low | medium | high), and an
-`analysis_status` (pending | verified | sources-pending | flagged) with a
-`cross_checked` flag. Prefer verified, higher-confidence claims, and surface the
-source + status whenever you use a claim.
+`part_type` is what a bench biologist calls the part (promoter, origin, resistance, fluorescent,
+tag, ...). `hosts` lists where the part is meant to work. The index defines the values of both in
+`part_types` and `hosts`, and gives each host its broader group (e_coli lies within bacteria), so
+a search for a group should take the narrower values too.
 
-Repository: {REPO_URL}
+## The whole catalog
+
+- Every part without its sequence, JSON, large: {SITE_URL}/catalog.json
+- Every part, GenBank: {SITE_URL}/downloads/plasmidpedia-parts.zip
+- RDF (SBOL 3, Sequence Ontology): {SITE_URL}/catalog.ttl or {SITE_URL}/catalog.jsonld
+- SPARQL queries to copy; there is no query server: {REPO_URL}/blob/main/QUERIES.md
+- JSON Schema of a part: {SITE_URL}/schema/part.schema.json
+- Releases, for the same result later: {REPO_URL}/blob/main/releases.json
+- Parts renamed, changed or withdrawn: {REPO_URL}/blob/main/changes.json
+
+## Cite, correct, add
+
+- Permanent identifier of a part, for citing: {BASE_IRI}/part/{{slug}}
+- Licence: CC BY 4.0
+- Correct a statement or add a part: {REPO_URL}/blob/main/FIXING.md
+- Repository: {REPO_URL}
 """
 
 

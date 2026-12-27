@@ -27,7 +27,7 @@ def test_the_homepage_counts_checked_claims_and_claims_no_more():
     page = build_site.home_page(manifest)
     claims = [c for p in manifest["parts"] for c in build_site.current_claims(p)]
     page = " ".join(page.split())
-    assert f"Of {len(claims)} statements, <b>{sum(map(build_site.is_confirmed, claims))} were confirmed</b>" in page
+    assert f"<b>{sum(map(build_site.is_confirmed, claims)):,} of {len(claims):,} are confirmed</b>" in page
     assert "{{" not in page.replace("${{", "")
     assert "Validated" not in page
 
