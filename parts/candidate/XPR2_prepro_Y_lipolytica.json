@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "slug": "XPR2_prepro_Y_lipolytica",
+  "locus": "XPR2_prepro_Y_lipolytica",
+  "id": "XPR2_prepro_Y_lipolytica",
+  "description": "Secretion signal for making proteins in the yeast Yarrowia lipolytica, from its protease XPR2. Placed in front of a protein, it sends it into the medium. It may be cut too early, which leaves extra residues at the start of the protein.",
+  "molecule_type": "protein",
+  "part_type": "localization",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MKLATAFTILTAVLAAPLAAPAPAPDAAPAAVPEGPAAAAYSSILSVVAKQSKKFKHHKRDLDEKDQFIVVFDSSATVDQIASEIQKLDSLVDEDSSNGITSALDLPVYTDGSGFLGFVGKFNSTIVDKLKESSVLTVEPDTIVSLPEIPASSNAKR",
+  "references": [
+    {
+      "authors": "Park CS, Chang CC, Kim JY, Ogrydziak DM, Ryu DD",
+      "title": "Expression, secretion, and processing of rice alpha-amylase in the yeast Yarrowia lipolytica.",
+      "journal": "J Biol Chem. 1997;272(11):6876-81",
+      "pubmed_id": "9054373",
+      "comment": "doi:10.1074/jbc.272.11.6876"
+    }
+  ],
+  "features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 157,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "XPR2 prepro (Y. lipolytica)"
+        ],
+        "synonym": [
+          "XPR2 prepro region (Y. lipolytica)",
+          "AEP prepro (Y. lipolytica)",
+          "preproXPR2"
+        ],
+        "note": [
+          "Signal peptide, a stretch of dipeptides and the pro-region, ending at the Lys-Arg before the mature protease. Some vectors carry only the signal peptide with the dipeptides."
+        ],
+        "db_xref": [
+          "SO:0000417",
+          "UniProt:P09230"
+        ],
+        "citation": [
+          "[1]"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "yeast"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt P09230 (AEP_YARLI, alkaline extracellular protease), residues 1..157, identical over 157 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "secretion",
+      "type": "application",
+      "label": "With the XPR2 prepro-region, Yarrowia lipolytica secreted active rice alpha-amylase; the signal peptide alone was not enough.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "9054373",
+        "quote": "demonstrating that the XPR2 signal peptide is not sufficient to direct the secretion of heterologous protein",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1074/jbc.272.11.6876"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "needs the pro-region",
+      "source_read": "abstract"
+    },
+    {
+      "id": "processing",
+      "type": "caveat",
+      "label": "In front of rice alpha-amylase, the XPR2 prepro-region was cut too early in Yarrowia lipolytica.",
+      "value": {},
+      "ontology": {},
+      "source": {
+        "pmid": "9054373",
+        "quote": "the XPR2 prepro-region causes imprecise processing (after Pro150-Ala151 or Val135-Leu136 instead of Lys156-Arg157)",
+        "quote_source": "primary",
+        "section": "abstract",
+        "doi": "10.1074/jbc.272.11.6876"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "usefulness": "high",
+      "usefulness_rationale": "wrong start of the protein",
+      "source_read": "abstract"
+    }
+  ]
+}

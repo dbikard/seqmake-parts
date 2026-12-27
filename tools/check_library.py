@@ -112,6 +112,8 @@ ALLOW_ORF = {
     "p10 3' UTR (AcMNPV)": "the baculovirus genes p10 and p74 end tail to tail; the frame is the end of p74 (UniProt P15963), on the other strand",
     "ie1 promoter (AcMNPV)": "its other strand holds most of the neighbouring viral gene Ac146",
     "ie1 promoter (AcMNPV, vector form)": "its other strand holds most of the neighbouring viral gene Ac146",
+    "NS2 right homology arm (S. elongatus)": "homology arm: a piece of the genome it recombines with, not expressed",
+    "slr0168 right homology arm (Synechocystis)": "homology arm: the end of the slr0168 gene it recombines with, not expressed",
     "amyE front homology arm (Bacillus subtilis)": "homology arm: the start of the amyE gene it recombines with, not expressed",
     "pNG2 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",
     "pBL1 ori (Corynebacterium)": "replicon: the origin with the gene of the Rep protein it needs, which fills most of it",

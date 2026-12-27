@@ -186,6 +186,9 @@ def tidy(rec, cards: dict) -> None:
     for f in [f for f in top_parts(rec) if slug_of(f) == "Pneo" and "t30g" in change_tokens(str(f.qualifiers["label"][0]))[1]]:
         _free_children(rec, str(f.qualifiers["label"][0]))
         rec.features = [g for g in rec.features if g is not f]
+    # a run of TATATA is found by chance in many genomes and tells nothing about where it came from
+    rec.features = [f for f in rec.features if not (slug_of(f) and _size(f) < 40 and is_piece_of_part(f, cards)
+                                                    and len(set(re.findall("(?=(...))", str(f.extract(rec.seq)).upper()))) <= 6)]
     parts = top_parts(rec)
     origins = [f for f in parts if f.type == "rep_origin"]
     for f in origins:

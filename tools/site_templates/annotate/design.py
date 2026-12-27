@@ -166,10 +166,9 @@ def guides(rec, cards: dict) -> list[SeqFeature]:
             near = [(sp[1] - sp[0], sp) for p in promoters if p.location.strand == g.location.strand
                     and (sp := fr.between(p, g)) and 17 <= sp[1] - sp[0] <= 3000]
             size, (lo, hi) = min(near, default=(0, (0, 0)))
-            if not near or not _has_site(fr.text(lo, hi, 1)):
-                if own := _processed_guide(fr, g, whole):
-                    out.append(own)
-                    continue
+            if own := _processed_guide(fr, g, whole):       # before any promoter: the tRNA right in front says more
+                out.append(own)
+                continue
             if not near:
                 continue
             s = fr.text(lo, hi, g.location.strand)

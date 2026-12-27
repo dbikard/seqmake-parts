@@ -776,6 +776,34 @@ def test_a_relative_that_lost_its_first_codons_still_gets_its_name(page):
 
 
 @engine
+def test_the_name_of_a_fusion_shows_what_differs_in_its_parts(page):
+    """TadA-8e with N46L no longer edits adenine: a fusion called "TadA-8e-nCas9 D10A" would hide it."""
+    q = list(_part("TadA-8e"))
+    q[45] = "L"
+    r = _annotate(page, _filler(300, 6401) + _coded("".join(q) + _part("EGFP")) + _filler(300, 6402))
+    labels = [f["label"] for f in r["molecule"]["features"]]
+    assert "TadA-8e [N46L]-EGFP" in labels, labels
+    inside = [f for f in r["molecule"]["features"] if f["label"].startswith(("TadA-8e [N46L]", "EGFP")) and f["label"] != "TadA-8e [N46L]-EGFP"]
+    assert inside and all(f["qualifiers"]["parent"] == ["TadA-8e [N46L]-EGFP"] for f in inside), inside
+
+
+@engine
+@pytest.mark.parametrize("turned", (False, True))
+def test_a_protein_in_front_of_a_gene_with_its_own_start_is_told(page, turned):
+    """A signal peptide ahead of EGFP, or a cloned protein, starts at the ATG somebody put a Kozak sequence before."""
+    from Bio.Seq import Seq
+    front = _coded("MRCALALSALLLLLSTPPLLPS")[:-3]
+    for kozak, told in (("GCCACC", True), ("GTTGTT", False)):
+        dna = _filler(400, 6411) + "TAA" + kozak + front + _coded(_part("EGFP")) + _filler(400, 6412)
+        r = _annotate(page, str(Seq(dna).reverse_complement()) if turned else dna)
+        hits = [f for f in r["insights"]["findings"] if f["kind"] == "kozak_start"]
+        assert bool(hits) == told, r["insights"]["findings"]
+        if told:
+            at = len(dna) + 1 - 410 if turned else 410
+            assert hits[0]["title"] == "22 more residues in front of EGFP" and f"at {at:,}," in hits[0]["text"] and not hits[0]["minor"], hits
+
+
+@engine
 def test_a_fusion_keeps_the_full_names_of_its_parts(page):
     r = _annotate(page, _filler(300, 143) + _coded(_changed("ChR2_H134R"))[:-3] + _coded(_changed("YFP")) + _filler(300, 144))
     assert any(f["label"].startswith("ChR2(H134R)-") for f in r["molecule"]["features"])
@@ -2065,6 +2093,31 @@ def test_the_uracil_marker_of_aspergillus_is_not_said_to_be_for_yeast(page):
     s = _part("ColE1") + _filler(300, 2731) + _part("Pbla") + _coded(_part("blaTEM-116")) + _filler(300, 2732) + _part("pyrG_A_nidulans") + _filler(300, 2733)
     told = _annotate(page, s)["insights"]["profile"]["selects"]
     assert ["Aspergillus, without uracil"] in told.values(), told
+
+
+@engine
+def test_a_protein_cut_short_keeps_its_name(page):
+    """Vectors for pseudotyped virus carry the spike without its last 18 residues; its one whole domain does not name it."""
+    s = _filler(400, 6811) + _coded(_part("SARS-CoV-2_spike")[:1255]) + _filler(400, 6812)
+    names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert "SARS-CoV-2 spike (aa 1-1255)" in names and not any(re.search(r"\[\d+ aa\]", x) for x in names), names
+    s = _filler(400, 6811) + _coded(_part("SARS-CoV-2_spike")[:1208] + "GSG" + _part("T4_foldon") + _part("Twin_Strep_tag")) + _filler(400, 6812)
+    names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert any("foldon" in x and "Twin" in x for x in names), names
+
+
+@engine
+def test_a_run_of_tatata_is_no_piece_of_a_terminator(page):
+    d = _part("GAL7_terminator")
+    r = _annotate(page, _filler(400, 6821) + d[96:116] + _filler(400, 6822))
+    assert not any("GAL7" in f["label"] for f in r["molecule"]["features"])
+
+
+@engine
+def test_a_yarrowia_plasmid_names_its_yeast(page):
+    """Baker's yeast does not keep this replicon, so "yeast" alone would mislead."""
+    p = _annotate(page, _filler(400, 6801) + _part("YlARS1_replicon") + _filler(400, 6802) + _coded(_part("URA3_Y_lipolytica")) + _filler(300, 6803))["insights"]["profile"]
+    assert p["replicates_in"] == ["Yarrowia lipolytica"] and ["Yarrowia, without uracil"] in p["selects"].values(), p
 
 
 def test_only_replicons_name_the_cells_a_plasmid_replicates_in():

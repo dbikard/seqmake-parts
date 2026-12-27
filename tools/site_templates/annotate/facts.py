@@ -68,7 +68,7 @@ def profile(rec, cards: dict) -> dict:
             for h in c.get("hosts", []):
                 if slug == "pSa_ori":
                     continue            # only with the RepA of a helper plasmid, as ``needs`` tells
-                where = c.get("host_name") if h == "bacteria" and c.get("host_name") else _HOST.get(h)
+                where = c.get("host_name") if h in ("bacteria", "yeast") and c.get("host_name") else _HOST.get(h)
                 if where and where not in hosts:
                     hosts.append(where)
         # where a resistance gene is used is told from the gene alone, never from what stands around it
