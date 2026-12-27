@@ -136,6 +136,24 @@ def changes_in_fusions(rec) -> None:
             f.qualifiers["label"] = [told]
 
 
+def name_by_what_fills_it(rec, cards: dict) -> None:
+    """A viral spike without its last 18 residues, whose one whole domain is known, is that spike, not
+    "[318 aa]-RBD-[714 aa]"."""
+    n = len(rec.seq)
+    for f in [f for f in rec.features if "fusion" in f.qualifiers.get("source", [])]:
+        raw = re.sub(r"_\d+$", "", str(f.qualifiers["label"][0]))
+        if not re.fullmatch(r"(?:\[[\d,]+ aa\]-)?[^\[\]]+(?:-\[[\d,]+ aa\])?", raw) or "[" not in raw:
+            continue
+        for g in rec.features:
+            c, span = cards.get(slug_of(g), {}), piece_range(str((g.qualifiers.get("label") or [""])[0]))
+            if g is f or not span or not c.get("coding") or g.location.strand != f.location.strand or _overlap(f, g) < _size(g) \
+                    or _size(g) < 0.85 * _size(f) or span[1] - span[0] + 1 < 0.85 * c.get("bp", 0) or span[0] % 3 != 1:
+                continue
+            change = re.search(r" \[[^\]]+\]", _label(g))
+            rename(rec, f, f"{c['name']} (aa {span[0] // 3 + 1}-{span[1] // 3}){change[0] if change else ''}")
+            break
+
+
 def name_stretches(rec, own: list, cards: dict) -> None:
     """The engine writes a stretch of a fusion that no part explains as its length: "EGFP-[678 aa]". It knows neither
     the names in the visitor's file nor the genes the page recognised after it: one that fills the stretch names it."""

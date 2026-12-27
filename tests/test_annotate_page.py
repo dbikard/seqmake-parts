@@ -2095,6 +2095,28 @@ def test_the_uracil_marker_of_aspergillus_is_not_said_to_be_for_yeast(page):
     assert ["Aspergillus, without uracil"] in told.values(), told
 
 
+@engine
+def test_a_protein_cut_short_keeps_its_name(page):
+    """Vectors for pseudotyped virus carry the spike without its last 18 residues; its one whole domain does not name it."""
+    s = _filler(400, 6811) + _coded(_part("SARS-CoV-2_spike")[:1255]) + _filler(400, 6812)
+    names = [f["label"] for f in _annotate(page, s)["molecule"]["features"]]
+    assert "SARS-CoV-2 spike (aa 1-1255)" in names and not any(re.search(r"\[\d+ aa\]", x) for x in names), names
+
+
+@engine
+def test_a_run_of_tatata_is_no_piece_of_a_terminator(page):
+    d = _part("GAL7_terminator")
+    r = _annotate(page, _filler(400, 6821) + d[96:116] + _filler(400, 6822))
+    assert not any("GAL7" in f["label"] for f in r["molecule"]["features"])
+
+
+@engine
+def test_a_yarrowia_plasmid_names_its_yeast(page):
+    """Baker's yeast does not keep this replicon, so "yeast" alone would mislead."""
+    p = _annotate(page, _filler(400, 6801) + _part("YlARS1_replicon") + _filler(400, 6802) + _coded(_part("URA3_Y_lipolytica")) + _filler(300, 6803))["insights"]["profile"]
+    assert p["replicates_in"] == ["Yarrowia lipolytica"] and ["Yarrowia, without uracil"] in p["selects"].values(), p
+
+
 def test_only_replicons_name_the_cells_a_plasmid_replicates_in():
     """``host_names`` is read as "replicates in": a promoter or a marker there would make the page say something false."""
     import json
