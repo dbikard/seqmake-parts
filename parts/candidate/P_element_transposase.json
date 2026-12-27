@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "slug": "P_element_transposase",
+  "locus": "P_element_transp",
+  "id": "P_element_transp",
+  "description": "Transposase that moves the DNA between two P element ends into the genome of the fly Drosophila. The natural gene makes it only in the germline, because other cells leave one intron in its messenger RNA. Both P element ends are needed.",
+  "molecule_type": "protein",
+  "part_type": "recombinase",
+  "locus_annotations": {
+    "topology": "linear"
+  },
+  "sequence": "MKYCKFCCKAVTGVKLIHVPKCAIKRKLWEQSLGCSLGENSQICDTHFNDSQWKAAPAKGQTFKRRRLNADAVPSKVIEPEPEKIKEGYTSGSTQTESCSLFNENKSLREKIRTLEYEMRRLEQQLRESQQLEESLRKIFTDTQIRILKNGGQRATFNSDDISTAICLHTAGPRAYNHLYKKGFPLPSRTTLYRWLSDVDIKRGCLDVVIDLMDSDGVDDADKLCVLAFDEMKVAAAFEYDSSADIVYEPSDYVQLAIVRGLKKSWKQPVFFDFNTRMDPDTLNNILRKLHRKGYLVVAIVSDLGTGNQKLWTELGISESKTWFSHPADDHLKIFVFSDTPHLIKLVRNHYVDSGLTINGKKLTKKTIQEALHLCNKSDLSILFKINENHINVRSLAKQKVKLATQLFSNTTASSIRRCYSLGYDIENATETADFFKLMNDWFDIFNSKLSTSNCIECSQPYGKQLDIQNDILNRMSEIMRTGILDKPKRLPFQKGIIVNNASLDGLYKYLQENFSMQYILTSRLNQDIVEHFFGSMRSRGGQFDHPTPLQFKYRLRKYIIGMTNLKECVNKNVIPDNSESWLNLDFSSKENENKSKDDEPVDDEPVDEMLSNIDFTEMDELTEDAMEYIAGYVIKKLRISDKVKENLTFTYVDEVSHGGLIKPSEKFQEKLKELECIFLHYTNNNNFEITNNVKEKLILAARNVDVDKQVKSFYFKIRIYFRIKYFNKKIEIKNQKQKLIGNSKLLKIKL",
+  "references": [
+    {
+      "authors": "Beall EL, Rio DC",
+      "title": "Drosophila P-element transposase is a novel site-specific endonuclease.",
+      "journal": "Genes Dev. 1997;11(16):2137-51",
+      "pubmed_id": "9284052",
+      "comment": "doi:10.1101/gad.11.16.2137"
+    },
+    {
+      "authors": "Laski FA, Rio DC, Rubin GM",
+      "title": "Tissue specificity of Drosophila P element transposition is regulated at the level of mRNA splicing.",
+      "journal": "Cell. 1986;44(1):7-19",
+      "pubmed_id": "3000622",
+      "comment": "doi:10.1016/0092-8674(86)90480-0"
+    },
+    {
+      "authors": "Kaufman PD, Doll RF, Rio DC",
+      "title": "Drosophila P element transposase recognizes internal P element DNA sequences.",
+      "journal": "Cell. 1989;59(2):359-71",
+      "pubmed_id": "2553268",
+      "comment": "doi:10.1016/0092-8674(89)90297-3"
+    }
+  ],
+  "features": [
+    {
+      "type": "CDS",
+      "start": 0,
+      "end": 751,
+      "strand": 1,
+      "qualifiers": {
+        "label": [
+          "P element transposase"
+        ],
+        "synonym": [
+          "P transposase",
+          "TPase (P element)"
+        ],
+        "note": [
+          "87 kDa protein. It binds an internal 10 bp consensus near each P element end, not the 31 bp terminal inverted repeats (Kaufman et al. 1989)."
+        ],
+        "db_xref": [
+          "SO:0000316",
+          "UniProt:Q7M3K2"
+        ],
+        "citation": [
+          "[1]",
+          "[2]",
+          "[3]"
+        ],
+        "cognate": [
+          "P element 5' end",
+          "P element 3' end"
+        ]
+      }
+    }
+  ],
+  "hosts": [
+    "insect"
+  ],
+  "provenance": {
+    "created_by": "add-part",
+    "sequence_source": "UniProt Q7M3K2 (PELET_DROME, transposable element P transposase), the whole 751 aa."
+  },
+  "functional_claims": [
+    {
+      "id": "ends",
+      "type": "mechanism",
+      "label": "The transposase needs both the 5' and the 3' end of the P element to cut the DNA efficiently.",
+      "value": {
+        "requires": "both ends"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "9284052",
+        "doi": "10.1101/gad.11.16.2137",
+        "quote": "We found that P-element transposase required both 5' and 3' P-element termini for efficient DNA cleavage to occur, suggesting that a synaptic complex forms prior to cleavage.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract"
+    },
+    {
+      "id": "germline",
+      "type": "caveat",
+      "label": "The natural gene has a third intron that must be removed to make transposase; the authors propose that this happens only in the germline.",
+      "value": {
+        "tissue": "germline"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "3000622",
+        "doi": "10.1016/0092-8674(86)90480-0",
+        "quote": "We propose that this intron is only removed in the germline and that its removal is the sole basis for the germline restriction of P element transposition.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract"
+    },
+    {
+      "id": "binding",
+      "type": "recognition_specificity",
+      "label": "It binds a 10 bp consensus inside both ends rather than the terminal inverted repeats.",
+      "value": {
+        "site": "internal 10 bp consensus"
+      },
+      "ontology": {},
+      "source": {
+        "pmid": "2553268",
+        "doi": "10.1016/0092-8674(89)90297-3",
+        "quote": "P element transposase does not interact with the terminal 31 bp inverted repeats but instead interacts specifically with an internal 10 bp consensus sequence present at both the 5' and 3' ends of P element DNA.",
+        "quote_source": "primary",
+        "section": "abstract"
+      },
+      "provenance": {
+        "method": "ai-extraction",
+        "from": "abstract",
+        "agent": "add-part",
+        "date": "2026-12-27"
+      },
+      "confidence": "high",
+      "analysis_status": "pending",
+      "cross_checked": false,
+      "supersedes": null,
+      "source_read": "abstract"
+    }
+  ],
+  "uniprot_features": [
+    {
+      "type": "protein_domain",
+      "start": 0,
+      "end": 77,
+      "label": "Zinc finger: THAP-type",
+      "so_term": "SO:0000417",
+      "description": "THAP-type",
+      "uniprot_type": "Zinc finger"
+    }
+  ],
+  "uniprot_import": {
+    "fetched": "2026-12-27",
+    "accession": "UniProt:Q7M3K2",
+    "status": "match",
+    "identity": 1.0,
+    "sequence_match": true,
+    "uniprot_entry_version": 57
+  }
+}
