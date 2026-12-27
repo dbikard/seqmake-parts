@@ -625,8 +625,8 @@ def home_page(manifest: dict) -> str:
                        f'<span>{counts[t]}</span></a>' for t, x in PART_TYPES.items() if x["level"] == level and counts[t])
     claims = [c for p in parts for c in current_claims(p)]
     body = (TEMPLATES / "index.html").read_text(encoding="utf-8")
-    for k, v in {"N_PARTS": f"{len(parts):,}", "DNA_TYPES": wall("dna"), "PROTEIN_TYPES": wall("protein"), "N_CLAIMS": str(len(claims)),
-                 "N_CONFIRMED": str(sum(map(is_confirmed, claims)))}.items():
+    for k, v in {"N_PARTS": f"{len(parts):,}", "DNA_TYPES": wall("dna"), "PROTEIN_TYPES": wall("protein"), "N_CLAIMS": f"{len(claims):,}",
+                 "N_CONFIRMED": f"{sum(map(is_confirmed, claims)):,}"}.items():
         body = body.replace("{{" + k + "}}", v)
     return page(f"{NAME}: annotate a plasmid, or look up a part",
                 "Annotate your plasmid in the browser, and learn what its parts do and where they came from.", body, "", home=True)
