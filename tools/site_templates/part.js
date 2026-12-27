@@ -15,8 +15,9 @@
     $(".pnote").innerHTML = k ? `<b>${esc(k.label)}</b>, ${unit} ${num(k.start + 1)}–${num(k.end)}${note ? `. ${esc(note)}` : ""}` : "";
   };
   const o = { selectMain: true, bare: true, mapConfig: Site.MAP }, n = mol.length_bp || mol.watson.length, rows = Math.ceil(n / 70);
-  // on a short part the sequence shows every sub-feature at once; a map would only repeat it
-  if (kids.length && n > 600) {
+  // on a short part the sequence shows every sub-feature at once; a map would only repeat it.
+  // The viewer has no map of a protein: it would draw the residues as single-stranded DNA.
+  if (kids.length && n > 600 && mol.kind !== "protein") {
     map = SeqmakePartView.mount($(".pmap"), mol, { ...o, height: 200, panels: ["map"], onSelect: picked(() => seq) });
     Site.fit($(".pmap"), 420);
   }
