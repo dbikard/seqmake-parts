@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import build_site as b  # noqa: E402
 
-SLUGS = ["ADH1_terminator_pFA6a", "lacI", "ColE1"]             # a short part, a protein, a map and many sub-features
+SLUGS = ["ADH1_terminator_pFA6a", "lacI", "ColE1", "AsCas12a"]  # a short part, a protein, a map and many sub-features, a long protein
 WIDTHS = [390, 1024, 1300, 1440, 1920]
 
 # A slow start: for half a second the viewer's own font is not there, and what it measures is the visitor's
@@ -108,3 +108,11 @@ def test_the_facts_stand_beside_the_sequence_and_the_reading_under_it(page, widt
         assert reading["top"] - main["bottom"] < 60          # however long the facts are
     else:
         assert main["bottom"] <= side["top"] and side["bottom"] <= reading["top"]
+
+
+def test_a_long_protein_is_shown_once_and_never_as_dna(page):
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(f"{page.base}AsCas12a/")
+    page.wait_for_function(f"({ROWS})().rows.length > 0", timeout=60000)
+    frames = page.evaluate("() => [...document.querySelectorAll('#viewer iframe')].map(f => f.contentDocument.body.innerText)")
+    assert len(frames) == 1 and "ssDNA" not in "".join(frames)
