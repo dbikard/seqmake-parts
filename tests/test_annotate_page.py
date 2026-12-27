@@ -508,6 +508,20 @@ def test_the_page_says_what_an_origin_needs(page):
 
 
 @engine
+def test_an_origin_with_its_own_replication_gene_needs_no_helper(page):
+    from Bio.Seq import Seq
+    table = {str(Seq(a + b + c).translate()): a + b + c for a in "ACGT" for b in "ACGT" for c in "ACGT"}
+    alone = _annotate(page, _filler(300, 71) + _part("pUC_ori") + _filler(300, 72) + _part("pSa_ori") + _filler(300, 73))
+    assert any("pSoup" in f["title"] for f in alone["insights"]["findings"])
+    assert not any("pSa" in o for o in alone["insights"]["profile"]["origins"])      # it does nothing by itself
+    for origin, protein in (("pSa_ori", "pSa_RepA"), ("R6Kgamma_ori", "pi_protein_R6K")):
+        gene = "".join(table[x] for x in _part(protein)) + "TAA"
+        both = _annotate(page, _filler(300, 74) + gene + _filler(120, 75) + _part(origin) + _filler(900, 76))
+        assert not [f["title"] for f in both["insights"]["findings"] if f["kind"] == "need"]
+        assert len(both["insights"]["profile"]["origins"]) == 1
+
+
+@engine
 def test_cre_switch_is_read_from_its_four_sites(page):
     from Bio.Seq import Seq
     rc = lambda s: str(Seq(s).reverse_complement())
