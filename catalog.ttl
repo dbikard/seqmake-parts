@@ -2068,6 +2068,9 @@ part:BRIL a sbol:Component ;
         pubmed:22798613 ;
     dcterms:title "BRIL" ;
     sbol:displayId "BRIL" ;
+    sbol:hasFeature part:BRIL_feature_0,
+        part:BRIL_feature_1,
+        part:BRIL_feature_2 ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
     sbol:hasSequence part:BRIL_sequence ;
     sbol:role so:0000417 ;
@@ -17557,6 +17560,29 @@ part:beta-actin_promoter_with_intron_1_chicken a sbol:Component ;
     cat:slug "beta-actin_promoter_with_intron_1_chicken" ;
     cat:sourceAccession "NCBI:NC_052545.1" .
 
+part:beta-catenin_human a sbol:Component ;
+    rdfs:label "beta-catenin (human)" ;
+    dcterms:description "Protein of the Wnt pathway that enters the nucleus and turns on genes together with TCF factors. Many plasmids carry a point mutant, such as S33Y or S45Y, that stays active." ;
+    dcterms:references pubmed:30794807 ;
+    dcterms:title "beta-catenin (human)" ;
+    sbol:displayId "beta-catenin_human" ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:beta-catenin_human_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P35222> ;
+    skos:altLabel "CTNNB1",
+        "CTNNB1 (human)",
+        "catenin beta-1",
+        "human beta-catenin" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:beta-catenin_human_claim_active_mutants ;
+    cat:host "mammalian" ;
+    cat:partType "regulator" ;
+    cat:slug "beta-catenin_human" ;
+    cat:sourceAccession "UniProt:P35222" .
+
 part:beta-globin_3_UTR_human a sbol:Component ;
     rdfs:label "beta-globin 3' UTR (human)" ;
     dcterms:description "End of the human beta-globin mRNA, placed between a coding sequence and the poly(A) tail in templates for synthetic mRNA. Two copies in a row made the mRNA more stable and better translated." ;
@@ -18431,6 +18457,31 @@ part:cryaa_promoter a sbol:Component ;
     cat:partType "promoter" ;
     cat:slug "cryaa_promoter" ;
     cat:sourceAccession "GenBank:OL604232" .
+
+part:cytochrome_b562 a sbol:Component ;
+    rdfs:label "cytochrome b562" ;
+    dcterms:description "Small heme-binding protein of E. coli, a bundle of four helices. It is shown without the signal peptide that takes it to the periplasm. Its mutant BRIL, used to crystallize receptors, has lost both residues that hold the heme iron." ;
+    dcterms:references pubmed:7723042,
+        pubmed:9405047 ;
+    dcterms:title "cytochrome b562" ;
+    sbol:displayId "cytochrome_b562" ;
+    sbol:hasFeature part:cytochrome_b562_feature_0,
+        part:cytochrome_b562_feature_1 ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
+    sbol:hasSequence part:cytochrome_b562_sequence ;
+    sbol:role so:0000316 ;
+    sbol:type sbo:0000252 ;
+    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P0ABE7> ;
+    skos:altLabel "cybC",
+        "cytochrome b-562",
+        "soluble cytochrome b562" ;
+    cat:curationStatus "candidate" ;
+    cat:documented false ;
+    cat:hasFunctionalClaim part:cytochrome_b562_claim_heme_affinity ;
+    cat:host "any" ;
+    cat:partType "protein" ;
+    cat:slug "cytochrome_b562" ;
+    cat:sourceAccession "UniProt:P0ABE7" .
 
 part:dBroccoli_aptamer a sbol:Component ;
     rdfs:label "dBroccoli aptamer" ;
@@ -34442,11 +34493,41 @@ part:BRIL_claim_signal_provenance a prov:Activity ;
     cat:fromDoc "full text" ;
     cat:method "ai-extraction" .
 
-part:BRIL_sequence a sbol:Sequence ;
-    sbol:displayId "BRIL_sequence" ;
-    sbol:elements "ADLEDNWETLNDNLKVIEKADNAAQVKDALTKMRAAALDAQKATPPKLEDKSPDSPEMKDFRHGFDILVGQIDDALKLANEGKVKEAQAAAEQLKTTRNAYIQKYL" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+part:BRIL_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "M7W" ;
+    sbol:displayId "BRIL_feature_0" ;
+    sbol:hasLocation part:BRIL_feature_0_range ;
+    sbol:role so:0000110 .
+
+part:BRIL_feature_0_range a sbol:Range ;
+    sbol:end 7 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:BRIL_sequence ;
+    sbol:start 7 .
+
+part:BRIL_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "H102I" ;
+    sbol:displayId "BRIL_feature_1" ;
+    sbol:hasLocation part:BRIL_feature_1_range ;
+    sbol:role so:0000110 .
+
+part:BRIL_feature_1_range a sbol:Range ;
+    sbol:end 102 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:BRIL_sequence ;
+    sbol:start 102 .
+
+part:BRIL_feature_2 a sbol:SequenceFeature ;
+    dcterms:title "R106L" ;
+    sbol:displayId "BRIL_feature_2" ;
+    sbol:hasLocation part:BRIL_feature_2_range ;
+    sbol:role so:0000110 .
+
+part:BRIL_feature_2_range a sbol:Range ;
+    sbol:end 106 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:BRIL_sequence ;
+    sbol:start 106 .
 
 part:BcLOV4_claim_application-2 a cat:FunctionalClaim ;
     rdfs:label "In mammalian HEK cells it goes to the plasma membrane in blue light." ;
@@ -105890,6 +105971,33 @@ part:beta-actin_promoter_with_intron_1_chicken_feature_1_range a sbol:Range ;
     sbol:sequence part:beta-actin_promoter_with_intron_1_chicken_sequence ;
     sbol:start 2163 .
 
+part:beta-catenin_human_claim_active_mutants a cat:FunctionalClaim ;
+    rdfs:label "With active YAP1, the S33Y and S45Y mutants turn on Wnt signaling and cause liver tumors (hepatoblastoma) in mice." ;
+    dcterms:references pubmed:30794807 ;
+    prov:wasDerivedFrom pubmed:30794807 ;
+    prov:wasGeneratedBy part:beta-catenin_human_claim_active_mutants_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "mechanism" ;
+    cat:claimValue "{\"mutants\": [\"S33Y\", \"S45Y\"], \"partner\": \"YAP1 S127A\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "Co-expression of S33Y/S45Y-β-catenin and S127A-YAP1 led to activation of Yap and Wnt signaling and development of HB, with 100% mortality by 13 to 14 weeks." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "tells what the mutants on plasmids do" .
+
+part:beta-catenin_human_claim_active_mutants_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:beta-catenin_human_sequence a sbol:Sequence ;
+    sbol:displayId "beta-catenin_human_sequence" ;
+    sbol:elements "MATQADLMELDMAMEPDRKAAVSHWQQQSYLDSGIHSGATTTAPSLSGKGNPEEEDVDTSQVLYEWEQGFSQSFTQEQVADIDGQYAMTRAQRVRAAMFPETLDEGMQIPSTQFDAAHPTNVQRLAEPSQMLKHAVVNLINYQDDAELATRAIPELTKLLNDEDQVVVNKAAVMVHQLSKKEASRHAIMRSPQMVSAIVRTMQNTNDVETARCTAGTLHNLSHHREGLLAIFKSGGIPALVKMLGSPVDSVLFYAITTLHNLLLHQEGAKMAVRLAGGLQKMVALLNKTNVKFLAITTDCLQILAYGNQESKLIILASGGPQALVNIMRTYTYEKLLWTTSRVLKVLSVCSSNKPAIVEAGGMQALGLHLTDPSQRLVQNCLWTLRNLSDAATKQEGMEGLLGTLVQLLGSDDINVVTCAAGILSNLTCNNYKNKMMVCQVGGIEALVRTVLRAGDREDITEPAICALRHLTSRHQEAEMAQNAVRLHYGLPVVVKLLHPPSHWPLIKATVGLIRNLALCPANHAPLREQGAIPRLVQLLVRAHQDTQRRTSMGGTQQQFVEGVRMEEIVEGCTGALHILARDVHNRIVIRGLNTIPLFVQLLYSPIENIQRVAAGVLCELAQDKEAAEAIEAEGATAPLTELLHSRNEGVATYAAAVLFRMSEDKPQDYKKRLSVELTSSLFRTEPMAWNETADLGLDIGAQGEPLGYRQDDPSYRSFHSGGYGQDALGMDPMMEHEMGGHHPGADYPVDGLPDLGHAQDLMDGLPPGDSNQLAWFDTDL" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:beta-globin_3_UTR_human_claim_stability a cat:FunctionalClaim ;
     rdfs:label "In dendritic cells, two beta-globin 3' UTRs in a row before the poly(A) tail raised the stability and translation of in vitro-transcribed mRNA." ;
     dcterms:references pubmed:16940422 ;
@@ -109153,6 +109261,51 @@ part:cryaa_promoter_sequence a sbol:Sequence ;
     sbol:elements "AAAATTGTGAAATGCACAGAATGTACATATACAATACATTTCCTACAATAATGCTCTCTTTTCTATTAATAGTGTGCATTCAGTGCAGGATGTTATGTATTTATTTTCTGTAGTGCAAACTTTTTCAAAGAATTTTCCAGTCTAAGCTTTTCAGTCAAGAAAAAAAAAAGCGATTGATTATCTGTGATATTTAAAAAAATTAGCTCTTAAATCTGGTGAACCAAGTGGCCACAACACATTAAATACTGACGTTCTACAGCCATGTAGCTTCATCTGGTCTGGTTTGTTTTGGCAGGCACTTATTTTCCGGTGATAGTTGGCCACAAGAGTATTGTCTGAGCCATTCAGTGCTAGACTGTCATTCTCAGGTCAGAGTCCACCCCGCTGATTCTGCTGACAACACTGTTCCCACCATGAGATAATGCCATTCCAGAGAGATCCATTTGTAAGCCCCTCTTTCTGCAGCACAGGTATATAACCAGGGGTCTGCCTCCACTAAGGCCGGCACACATCATTTGGGGATCTTTGTACTGT" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:cytochrome_b562_claim_heme_affinity a cat:FunctionalClaim ;
+    rdfs:label "The protein without heme binds heme with a dissociation constant of about 9 nM at 25 °C." ;
+    dcterms:references pubmed:9405047 ;
+    prov:wasDerivedFrom pubmed:9405047 ;
+    prov:wasGeneratedBy part:cytochrome_b562_claim_heme_affinity_provenance ;
+    cat:analysisStatus "pending" ;
+    cat:claimType "binding_affinity" ;
+    cat:claimValue "{\"Kd\": \"~9 nM\", \"binder\": \"heme\", \"measurement_method\": \"isothermal titration calorimetry\"}" ;
+    cat:confidence "high" ;
+    cat:crossChecked false ;
+    cat:sourceQuote "The heme is tightly bound to native apocytochrome b562, with a dissociation constant (Kd) of approximately 9 nM (DeltaG degrees = 11 kcal mol-1) at 25 degrees C." ;
+    cat:sourceQuoteFrom "primary" ;
+    cat:sourceSection "abstract" ;
+    cat:usefulness "high" ;
+    cat:usefulnessRationale "heme binding is what the protein does" .
+
+part:cytochrome_b562_claim_heme_affinity_provenance a prov:Activity ;
+    cat:agent "ai-assistant" ;
+    cat:fromDoc "abstract" ;
+    cat:method "ai-extraction" .
+
+part:cytochrome_b562_feature_0 a sbol:SequenceFeature ;
+    dcterms:title "Heme ligand (M7)" ;
+    sbol:displayId "cytochrome_b562_feature_0" ;
+    sbol:hasLocation part:cytochrome_b562_feature_0_range ;
+    sbol:role so:0001093 .
+
+part:cytochrome_b562_feature_0_range a sbol:Range ;
+    sbol:end 7 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cytochrome_b562_sequence ;
+    sbol:start 7 .
+
+part:cytochrome_b562_feature_1 a sbol:SequenceFeature ;
+    dcterms:title "Heme ligand (H102)" ;
+    sbol:displayId "cytochrome_b562_feature_1" ;
+    sbol:hasLocation part:cytochrome_b562_feature_1_range ;
+    sbol:role so:0001093 .
+
+part:cytochrome_b562_feature_1_range a sbol:Range ;
+    sbol:end 102 ;
+    sbol:orientation sbol:inline ;
+    sbol:sequence part:cytochrome_b562_sequence ;
+    sbol:start 102 .
 
 part:dBroccoli_aptamer_claim_bacteria a cat:FunctionalClaim ;
     rdfs:label "In a tRNA scaffold, it makes E. coli cells more than twice as fluorescent as a single Broccoli in the same scaffold." ;
@@ -149892,6 +150045,12 @@ part:cat_promoter_pC194_sequence a sbol:Sequence ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
+part:cytochrome_b562_sequence a sbol:Sequence ;
+    sbol:displayId "cytochrome_b562_sequence" ;
+    sbol:elements "ADLEDNMETLNDNLKVIEKADNAAQVKDALTKMRAAALDAQKATPPKLEDKSPDSPEMKDFRHGFDILVGQIDDALKLANEGKVKEAQAAAEQLKTTRNAYHQKYR" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
 part:enOsCas12f1_sequence a sbol:Sequence ;
     sbol:displayId "enOsCas12f1_sequence" ;
     sbol:elements "MGKGVLAKVMKYELRYLDGCGDFSNMQEQVWALQRQTREILNRSIQIAFQWRCANSEHHRKTGEYLDLKTETGYKRLDGHIYNCLKGQYEDMATSNLNATIQKAWKKYNSSKKEILRGSMSIPSYKMNQPLRLDKNTVKLSEGERNPIVTLTLFSDKFKRAQGVSNVKFSMPLHDGTQRAIFANLMNGTYQLGECQLVYKRPKWFLFVTYKFPPVEHPLDPDKILGVDMGEACALYASTFGEHGYLKIDGGEITKYAKKMEARIRSMQKQAAHCGEGRIGHGTKTRVSVVYQAKDKVARFRDTINHRYSKALIDYALKNQCGTIQMEDLTGIKEDTGFPKFLRHWTYYDLQSKIEAKAAEHGIQVVKINPRHTSQRCSRCGHIDKANRTSQADFCCTKCGFSANADFNASQNISIRNIDKIIAKAIGANRKQT" ;
@@ -150795,6 +150954,12 @@ part:BCD2_sequence a sbol:Sequence ;
     sbol:displayId "BCD2_sequence" ;
     sbol:elements "GGGCCCAAGTTCACTTAAAAAGGAGATCAACAATGAAAGCAATTTTCGTACTGAAACATCTTAATCATGCTAAGGAGGTTTTCTA" ;
     sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
+
+part:BRIL_sequence a sbol:Sequence ;
+    sbol:displayId "BRIL_sequence" ;
+    sbol:elements "ADLEDNWETLNDNLKVIEKADNAAQVKDALTKMRAAALDAQKATPPKLEDKSPDSPEMKDFRHGFDILVGQIDDALKLANEGKVKEAQAAAEQLKTTRNAYIQKYL" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
 part:Bxb1_attB a sbol:Component ;
