@@ -295,6 +295,10 @@ def test_a_reading_frame_is_named_only_when_asked(site_copy):
     page.locator("#feats li", has_text="ORF (").locator("button").first.click()
     page.wait_for_selector("[data-find]")
     assert not asked
+    # the note belongs to the button above it: it stands closer to that one than to the next
+    top = lambda s: page.locator(s).first.bounding_box()
+    note, own, following = top("#findnote"), top("[data-find]"), top("#feats form button")
+    assert 0 <= note["y"] - own["y"] - own["height"] < 10 and following["y"] - note["y"] - note["height"] >= 20
     page.click("[data-find]")
     page.wait_for_function("/Closest protein in Swiss-Prot/.test(document.getElementById('feats').innerText)", timeout=60000)
     said = page.inner_text("#feats")
