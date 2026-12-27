@@ -3,7 +3,7 @@
   "slug": "FnCas12a",
   "locus": "FnCas12a",
   "id": "FnCas12a",
-  "description": "CRISPR nuclease guided by a single short RNA, with the FnCas12a direct repeat. It needs only TTN next to the target, a shorter PAM than AsCas12a and LbCas12a. It is often weak in human cells.",
+  "description": "CRISPR nuclease guided by a single short RNA, with the FnCas12a direct repeat. It accepts a shorter PAM than AsCas12a and LbCas12a: in human cells YTV, such as TTC or CTA. It is often weak in human cells.",
   "molecule_type": "protein",
   "part_type": "editing",
   "locus_annotations": {
@@ -77,17 +77,16 @@
     {
       "id": "pam",
       "type": "recognition_specificity",
-      "label": "FnCas12a needs only 5'-TTN-3' as a PAM, where AsCpf1 and LbCpf1 need TTTN.",
+      "label": "In human cells FnCas12a cut efficiently next to YTV (TTA, TTC, TTG, CTA, CTC or CTG); TTT and CTT worked poorly.",
       "value": {
-        "pam": "TTN"
+        "pam": "YTV"
       },
       "ontology": {},
       "source": {
         "pmid": "28977650",
         "doi": "10.1093/nar/gkx783",
-        "quote": "one reported Cpf1 nuclease (FnCpf1) only requires 5'-TTN-3' as a PAM",
-        "quote_source": "primary",
-        "section": "abstract"
+        "quote": "Taken together, our study clearly demonstrates that to achieve high cleavage efficiency, FnCpf1 requires a PAM defined as 5′-YTV-3′, where Y represents C or T, and V represents A or C or G.",
+        "quote_source": "primary"
       },
       "provenance": {
         "method": "ai-extraction",
@@ -96,10 +95,13 @@
         "date": "2026-12-27"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "source_read": "abstract"
+      "source_read": "full_text",
+      "usefulness": "high",
+      "usefulness_rationale": "decides which targets can be cut",
+      "last_checked": "2026-12-27"
     },
     {
       "id": "weak",
@@ -112,7 +114,7 @@
       "source": {
         "pmid": "33346706",
         "doi": "10.1089/crispr.2020.0073",
-        "quote": "the activity of FnCas12a nuclease is relatively low or undetectable in human cells, limiting its application as desirable genome engineering tools",
+        "quote": "However, the activity of FnCas12a nuclease is relatively low or undetectable in human cells, limiting its application as desirable genome engineering tools.",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -122,11 +124,14 @@
         "agent": "add-part",
         "date": "2026-12-27"
       },
-      "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "confidence": "medium",
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "source_read": "abstract"
+      "source_read": "abstract",
+      "usefulness": "high",
+      "usefulness_rationale": "warns against using it as it is in human cells",
+      "last_checked": "2026-12-27"
     },
     {
       "id": "bacteria",
@@ -139,7 +144,7 @@
       "source": {
         "pmid": "36626407",
         "doi": "10.1371/journal.ppat.1010961",
-        "quote": "by employing the heterologous CRISPR/Cas12a from Francisella novicida and NHEJ proteins from Mycobacterium tuberculosis",
+        "quote": "As a result, 41 out of 44 colonies (93.18% editing efficiency) were confirmed with bidirectional deletions ranging in size from 23 bp to 8,808 bp",
         "quote_source": "primary",
         "section": "abstract"
       },
@@ -150,10 +155,13 @@
         "date": "2026-12-27"
       },
       "confidence": "high",
-      "analysis_status": "pending",
-      "cross_checked": false,
+      "analysis_status": "verified",
+      "cross_checked": true,
       "supersedes": null,
-      "source_read": "abstract"
+      "source_read": "full_text",
+      "usefulness": "medium",
+      "usefulness_rationale": "Shows what else must be supplied for knockouts in this bacterium.",
+      "last_checked": "2026-12-27"
     }
   ],
   "uniprot_features": [

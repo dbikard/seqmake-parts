@@ -15,7 +15,7 @@ _HOST = {"e_coli": "E. coli", "bacteria": "other bacteria", "s_cerevisiae": "S. 
 
 
 # origins that work only with their own replication protein
-_HELPED = {"RK2_oriV": "trfA", "pWV01_ori": "repA_pWV01|repA_pSH71", "pBBR1_oriV": "pBBR1_Rep", "pVS1_oriV": "pVS1_RepA", "pJV1_ori": "pJV1_Rep", "RSF1010_oriV": "RSF1010_RepA"}
+_HELPED = {"RK2_oriV": "trfA", "pWV01_ori": "repA_pWV01|repA_pSH71", "pBBR1_oriV": "pBBR1_Rep", "pVS1_oriV": "pVS1_RepA", "pJV1_ori": "pJV1_Rep", "RSF1010_oriV": "RSF1010_RepA", "pSa_ori": "pSa_RepA"}
 
 
 # the stretch of an origin that replicates on its own, as its page gives it
@@ -58,8 +58,6 @@ def profile(rec, cards: dict) -> dict:
                 and not _NOT_A_REPLICON.match(slug):
             if name not in origins:
                 origins.append(name)
-                if slug == "pSa_ori":
-                    continue            # measured with its own repA, which the catalog does not have
                 # a value measured with rop is not one for a plasmid that lost it
                 fits = [m for m in c.get("copies") or [] if not related and present.issuperset(m["with"]) and present.isdisjoint(m["without"])]
                 copies += [{**m, "origin": name, "slug": slug} for m in fits[:1]]

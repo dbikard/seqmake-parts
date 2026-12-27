@@ -600,7 +600,7 @@ def needs(rec, cards: dict) -> list[dict]:
     plain = any(re.match(r"pUC_ori|ColE1|p15A|pSC101|CloDF13|RSF_ori|ColA_ori", slug_of(f)) for f in top_parts(rec)
                 if not is_piece_of_part(f, cards)) \
         or any(need <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
-               for need in ({"pBBR1_oriV", "pBBR1_Rep"}, {"ori2", "repE"}, {"RK2_oriV", "trfA"})) \
+               for need in ({"pBBR1_oriV", "pBBR1_Rep"}, {"pSa_ori", "pSa_RepA"}, {"ori2", "repE"}, {"RK2_oriV", "trfA"})) \
         or {"RSF1010_oriV", "RSF1010_RepA", "RSF1010_RepB", "RepC_RSF1010"} <= {slug_of(f) for f in top_parts(rec) if not is_piece_of_part(f, cards)}
     for f in top_parts(rec):
         c = cards.get(slug_of(f), {})
