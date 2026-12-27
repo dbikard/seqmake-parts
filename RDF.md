@@ -131,6 +131,9 @@ catalog part). The inhibition-vs-stimulation polarity is, in Phase 1, a
 /…), logged at build time. In Phase 2 it becomes a provenance-bearing functional
 claim.
 
+`cat:worksWith` links two parts that only work together, such as a transposon end and its
+transposase, or an att site and its integrase. It is emitted on both.
+
 ### Worked example — PphlF
 
 ```turtle

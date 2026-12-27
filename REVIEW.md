@@ -43,7 +43,7 @@ Agreed (2026-12-03):
   `tools/check_descriptions.py` is the gate for what a machine can see of it.
 
 Proposed (for the owner to accept or reject):
-`text-matches-record`, `sequence-source-complete`, `no-lab-or-person`,
+`page-does-not-mislead`, `text-matches-record`, `sequence-source-complete`, `no-lab-or-person`,
 `no-curation-log`, `md-sections`, `cited-in-references`, `claims-sourced`,
 `note-concise`. Their rules and examples are in the criteria file.
 

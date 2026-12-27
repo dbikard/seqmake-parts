@@ -178,7 +178,10 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
   part(s) with a repeatable `regulated_by="<TF>"` qualifier on its main feature
   (use a name/synonym already in the catalog); the build resolves it and derives
   the inverse ("regulates") on the TF's page, so the link is authored once and
-  shown both ways. Composition cross-links (`component` ↔ `sub_region_of`, step 4)
+  shown both ways. Parts that only work together (a transposon end and its transposase,
+  an att site and its integrase, a degron and the receptor it needs, an intein half and
+  the other half) name each other with `cognate="<part>"`; one side is enough, and both
+  pages show "Works with". Composition cross-links (`component` ↔ `sub_region_of`, step 4)
   work the same way.
 - **One name, one part; declare every overlap.** Parts are matched against
   plasmids, so a library defect becomes a wrong name on every plasmid that
@@ -392,7 +395,7 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    attB carries "phiC31 attB").
 
    **Entry bar for a new element: used, or shown to work.** An element that is not a
-   form of an existing part becomes a part in either of two ways.
+   form of an existing part becomes a part in any of three ways.
 
    *Used.* At least 5 plasmids from at least 2 independent groups (different depositing
    labs) carry it, or at least 3 public deposits from different submitters do.
@@ -410,9 +413,15 @@ cross-checked). See [`proposals/cross-check/CLAIM-MODEL.md`](proposals/cross-che
    claims go no further than the paper. From a library, take the members its authors
    recommend or distribute, not all of them. An element under 20 bp can match by chance:
    it needs an exact match or its proper context to be drawn on a plasmid, and if the
-   engine cannot ensure that, it waits. An element that neither route admits is one
+   engine cannot ensure that, it waits. An element that no route admits is one
    group's lineage, not a part. (Owner's decision, 2026-12-22; it also replaces the
    2026-12-10 definition of a common form above.)
+
+   *Completes a set.* A part that others in the catalog need in order to work, or a missing
+   member of a short published series, is added even when it meets neither route above: a
+   reader who finds the piggyBac ends needs the transposase. It still needs a public
+   sequence and a source for what it does. A set is what works together, not everything of
+   a similar type. (Owner's decision, 2026-12-26.)
 
    **A part no plasmid carries.** An existing part whose exact form has no public
    deposit and no carrier in the sample is re-sourced to the most common carried form,
@@ -629,9 +638,13 @@ for me, is there something I should know?
    their place on the page. A mutation that defines the part (`V84I`) may be named.
 6. **Explain a term or do without it.** "Its copy number is held down by a small antisense RNA" rather than "controlled
    by the divergent RNA I / RNA II antisense system".
-7. **Only what a source on the page supports.** Easier words must not say more than the source: no "strong",
+7. **Ask what a reader could get wrong.** What must they supply (inducer, ligand, partner protein, host, the next
+   residue)? What can a shortened or changed form no longer do? Does the name promise something the sequence cannot
+   do, as a tet promoter without its operator? Then read the page as a whole: each sentence can be true and the
+   page still mislead by what it leaves out.
+8. **Only what a source on the page supports.** Easier words must not say more than the source: no "strong",
    "most used" or "tightly regulated" without one. When little is known, say little.
-8. **Details move, they are not lost.** Boundaries, base differences, deposits and doubts go to the main feature's
+9. **Details move, they are not lost.** Boundaries, base differences, deposits and doubts go to the main feature's
    `note` or to `provenance.sequence_source`.
 
 | Instead of | Write |
