@@ -2571,8 +2571,8 @@ def test_no_name_in_the_page_code_is_undefined():
 
 
 @engine
-def test_a_changed_operator_inside_a_gene_is_chance(page):
-    """tetO with two bases put in, in the middle of an open frame and far from any promoter."""
+def test_a_changed_operator_inside_a_gene_is_named_with_its_change(page):
+    """tetO with two bases put in, in the middle of an open frame: the page works, and the name tells the change."""
     site = _part("tetO")
     q = "MDKKPLDVLISATGLWMSRTGTLHKIKHHEVSRSKIYIEMACGDHLVVNNSRSCRTARAFRHHKYRKTCKRCRVSDEDINNFLTRSTESKNSVKVRVVSAPKVKKAMPKSVSRAPKPLENSVSAKASTNTSRSVPSPAKSTPNSSVPA"
     one = _coded(q)[:-3]
@@ -2580,7 +2580,7 @@ def test_a_changed_operator_inside_a_gene_is_chance(page):
         mid = "GCC"[:k] + site[:12] + "GT" + site[12:]
         mid += "GCC"[:(3 - len(mid)) % 3]
         r = _annotate(page, _filler(300, 6351) + one + mid + one + "TAA" + _filler(300, 6352))
-        assert "genbank" in r and not any(p["slug"] == "tetO" and "ins" in p["label"] for p in r["parts"] if "*" not in mid), r["parts"]
+        assert "genbank" in r and all("ins" in p["label"] for p in r["parts"] if p["slug"].startswith("tetO")), r["parts"]
 
 
 @engine
@@ -3154,3 +3154,13 @@ def test_the_page_infers_no_function(page):
     assert set(r["profile"]) == {"origins", "copies", "markers"}
     said = " ".join(f"{f['title']} {f['text']}" for f in r["findings"])
     assert not re.search(r"Cre |removes|strain|pSoup|pir\+|Replicates|[Ww]orth checking|[Gg]row|is cloned", said), said
+
+
+@engine
+def test_a_changed_base_stays_in_the_name(page):
+    """A copy that differs from the part says so on the map, also when no gene reads the base."""
+    ori = _part("pUC_ori")
+    other = {"A": "C", "C": "A", "G": "T", "T": "G"}[ori[300].upper()]
+    named = lambda s: [p["label"] for p in _annotate(page, _filler(400, 9601) + s + _filler(400, 9602))["parts"] if p["slug"] == "pUC_ori"]
+    assert named(ori) == ["pUC ori"]
+    assert named(ori[:300] + other + ori[301:]) == [f"pUC ori ({ori[300].lower()}301{other.lower()})"]
