@@ -3164,3 +3164,13 @@ def test_a_changed_base_stays_in_the_name(page):
     named = lambda s: [p["label"] for p in _annotate(page, _filler(400, 9601) + s + _filler(400, 9602))["parts"] if p["slug"] == "pUC_ori"]
     assert named(ori) == ["pUC ori"]
     assert named(ori[:300] + other + ori[301:]) == [f"pUC ori ({ori[300].lower()}301{other.lower()})"]
+
+
+@engine
+def test_a_gene_without_its_end_tells_its_changes_too(page):
+    """"Matches the spike, except for its last bases" was false for a gene with 38 changes."""
+    q = _part("SARS-CoV-2_spike")[:-18]
+    swap = {"K": "R", "L": "I", "S": "T", "V": "I", "N": "D"}
+    changed = "".join(swap.get(a, a) if 100 <= i < 900 and i % 40 == 0 else a for i, a in enumerate(q))
+    told = [f for f in _annotate(page, _filler(300, 9701) + _coded(changed) + _filler(300, 9702))["insights"]["findings"] if f["slug"] == "SARS-CoV-2_spike" and "without its last" in f["title"]]
+    assert told and all("change" in f["text"] for f in told), told

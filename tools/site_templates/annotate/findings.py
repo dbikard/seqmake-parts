@@ -158,6 +158,13 @@ def turned_glows(rec, cards: dict, finds: list[dict]) -> None:
             return
 
 
+def _with_changes(f) -> str:
+    """How the copy differs, in the words of its name: ", with 38 changes"."""
+    _, dna, residues = change_tokens(re.sub(r"_\d+$", "", str(f.qualifiers["label"][0])))
+    told = [x for x in [*dna, *residues] if not re.fullmatch(r"\d+-\d+", x)]
+    return f", with {_join(told)}" if told else ""
+
+
 def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
     """A piece of a part, where nothing whole explains the same bases."""
     n = len(rec.seq)
@@ -227,8 +234,8 @@ def pieces(rec, cards: dict, seqs: dict) -> list[dict]:
             if c.get("coding") and c.get("feature_type") == "CDS" and len(big) == 1 and lost and slug not in whole_slugs:
                 out.append({"kind": "piece", "tone": "found", "slug": slug, "start": s, "end": e,
                             "minor": max(a - 1, c["bp"] - b) < 30 or (a > 1 and b == c["bp"] and a <= 151 and _runs_in(f, rec)),
-                            "score": 66, "title": f"Matches {name}, except for its {_join(lost)} bases",
-                            "text": f"The rest of the gene, positions {a:,}\u2013{b:,} of {c['bp']:,}, is here."})
+                            "score": 66, "title": f"{name} without its {_join(lost)} bases",
+                            "text": f"Positions {a:,}\u2013{b:,} of the {c['bp']:,} are here{_with_changes(f)}."})
                 if moved := _moved_end(rec, f, a, b, c, seqs.get(slug)):
                     out[-1] |= {"minor": False, "title": f"{name} with {moved[0]}", "text": moved[1]}
                 # a start codon stands right where the match begins: complete, from a later start

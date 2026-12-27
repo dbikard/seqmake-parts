@@ -20482,6 +20482,17 @@
       "dcterms:title": "BRIL",
       "rdfs:label": "BRIL",
       "sbol:displayId": "BRIL",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:BRIL_feature_0"
+        },
+        {
+          "@id": "part:BRIL_feature_1"
+        },
+        {
+          "@id": "part:BRIL_feature_2"
+        }
+      ],
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
       },
@@ -20589,6 +20600,78 @@
       "cat:agent": "add-part",
       "cat:fromDoc": "full text",
       "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:BRIL_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "M7W",
+      "sbol:displayId": "BRIL_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:BRIL_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:BRIL_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 7,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:BRIL_sequence"
+      },
+      "sbol:start": 7
+    },
+    {
+      "@id": "part:BRIL_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "H102I",
+      "sbol:displayId": "BRIL_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:BRIL_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:BRIL_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 102,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:BRIL_sequence"
+      },
+      "sbol:start": 102
+    },
+    {
+      "@id": "part:BRIL_feature_2",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "R106L",
+      "sbol:displayId": "BRIL_feature_2",
+      "sbol:hasLocation": {
+        "@id": "part:BRIL_feature_2_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000110"
+      }
+    },
+    {
+      "@id": "part:BRIL_feature_2_range",
+      "@type": "sbol:Range",
+      "sbol:end": 106,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:BRIL_sequence"
+      },
+      "sbol:start": 106
     },
     {
       "@id": "part:BRIL_sequence",
@@ -200295,6 +200378,90 @@
       }
     },
     {
+      "@id": "part:beta-catenin_human",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:beta-catenin_human_claim_active_mutants"
+      },
+      "cat:host": "mammalian",
+      "cat:partType": "regulator",
+      "cat:slug": "beta-catenin_human",
+      "cat:sourceAccession": "UniProt:P35222",
+      "dcterms:description": "Protein of the Wnt pathway that enters the nucleus and turns on genes together with TCF factors. Many plasmids carry a point mutant, such as S33Y or S45Y, that stays active.",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30794807"
+      },
+      "dcterms:title": "beta-catenin (human)",
+      "rdfs:label": "beta-catenin (human)",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P35222"
+      },
+      "sbol:displayId": "beta-catenin_human",
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:beta-catenin_human_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "CTNNB1",
+        "CTNNB1 (human)",
+        "human beta-catenin",
+        "catenin beta-1"
+      ]
+    },
+    {
+      "@id": "part:beta-catenin_human_claim_active_mutants",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "mechanism",
+      "cat:claimValue": "{\"mutants\": [\"S33Y\", \"S45Y\"], \"partner\": \"YAP1 S127A\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "Co-expression of S33Y/S45Y-\u03b2-catenin and S127A-YAP1 led to activation of Yap and Wnt signaling and development of HB, with 100% mortality by 13 to 14 weeks.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "tells what the mutants on plasmids do",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:30794807"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:30794807"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:beta-catenin_human_claim_active_mutants_provenance"
+      },
+      "rdfs:label": "With active YAP1, the S33Y and S45Y mutants turn on Wnt signaling and cause liver tumors (hepatoblastoma) in mice."
+    },
+    {
+      "@id": "part:beta-catenin_human_claim_active_mutants_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:beta-catenin_human_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "beta-catenin_human_sequence",
+      "sbol:elements": "MATQADLMELDMAMEPDRKAAVSHWQQQSYLDSGIHSGATTTAPSLSGKGNPEEEDVDTSQVLYEWEQGFSQSFTQEQVADIDGQYAMTRAQRVRAAMFPETLDEGMQIPSTQFDAAHPTNVQRLAEPSQMLKHAVVNLINYQDDAELATRAIPELTKLLNDEDQVVVNKAAVMVHQLSKKEASRHAIMRSPQMVSAIVRTMQNTNDVETARCTAGTLHNLSHHREGLLAIFKSGGIPALVKMLGSPVDSVLFYAITTLHNLLLHQEGAKMAVRLAGGLQKMVALLNKTNVKFLAITTDCLQILAYGNQESKLIILASGGPQALVNIMRTYTYEKLLWTTSRVLKVLSVCSSNKPAIVEAGGMQALGLHLTDPSQRLVQNCLWTLRNLSDAATKQEGMEGLLGTLVQLLGSDDINVVTCAAGILSNLTCNNYKNKMMVCQVGGIEALVRTVLRAGDREDITEPAICALRHLTSRHQEAEMAQNAVRLHYGLPVVVKLLHPPSHWPLIKATVGLIRNLALCPANHAPLREQGAIPRLVQLLVRAHQDTQRRTSMGGTQQQFVEGVRMEEIVEGCTGALHILARDVHNRIVIRGLNTIPLFVQLLYSPIENIQRVAAGVLCELAQDKEAAEAIEAEGATAPLTELLHSRNEGVATYAAAVLFRMSEDKPQDYKKRLSVELTSSLFRTEPMAWNETADLGLDIGAQGEPLGYRQDDPSYRSFHSGGYGQDALGMDPMMEHEMGGHHPGADYPVDGLPDLGHAQDLMDGLPPGDSNQLAWFDTDL",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
       "@id": "part:beta-globin_3_UTR_human",
       "@type": "sbol:Component",
       "cat:curationStatus": "candidate",
@@ -208888,6 +209055,150 @@
       "sbol:elements": "AAAATTGTGAAATGCACAGAATGTACATATACAATACATTTCCTACAATAATGCTCTCTTTTCTATTAATAGTGTGCATTCAGTGCAGGATGTTATGTATTTATTTTCTGTAGTGCAAACTTTTTCAAAGAATTTTCCAGTCTAAGCTTTTCAGTCAAGAAAAAAAAAAGCGATTGATTATCTGTGATATTTAAAAAAATTAGCTCTTAAATCTGGTGAACCAAGTGGCCACAACACATTAAATACTGACGTTCTACAGCCATGTAGCTTCATCTGGTCTGGTTTGTTTTGGCAGGCACTTATTTTCCGGTGATAGTTGGCCACAAGAGTATTGTCTGAGCCATTCAGTGCTAGACTGTCATTCTCAGGTCAGAGTCCACCCCGCTGATTCTGCTGACAACACTGTTCCCACCATGAGATAATGCCATTCCAGAGAGATCCATTTGTAAGCCCCTCTTTCTGCAGCACAGGTATATAACCAGGGGTCTGCCTCCACTAAGGCCGGCACACATCATTTGGGGATCTTTGTACTGT",
       "sbol:encoding": {
         "@id": "https://identifiers.org/edam:format_1207"
+      },
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      }
+    },
+    {
+      "@id": "part:cytochrome_b562",
+      "@type": "sbol:Component",
+      "cat:curationStatus": "candidate",
+      "cat:documented": false,
+      "cat:hasFunctionalClaim": {
+        "@id": "part:cytochrome_b562_claim_heme_affinity"
+      },
+      "cat:host": "any",
+      "cat:partType": "protein",
+      "cat:slug": "cytochrome_b562",
+      "cat:sourceAccession": "UniProt:P0ABE7",
+      "dcterms:description": "Small heme-binding protein of E. coli, a bundle of four helices. It is shown without the signal peptide that takes it to the periplasm. Its mutant BRIL, used to crystallize receptors, has lost both residues that hold the heme iron.",
+      "dcterms:references": [
+        {
+          "@id": "https://identifiers.org/pubmed:7723042"
+        },
+        {
+          "@id": "https://identifiers.org/pubmed:9405047"
+        }
+      ],
+      "dcterms:title": "cytochrome b562",
+      "rdfs:label": "cytochrome b562",
+      "rdfs:seeAlso": {
+        "@id": "http://purl.uniprot.org/uniprot/P0ABE7"
+      },
+      "sbol:displayId": "cytochrome_b562",
+      "sbol:hasFeature": [
+        {
+          "@id": "part:cytochrome_b562_feature_0"
+        },
+        {
+          "@id": "part:cytochrome_b562_feature_1"
+        }
+      ],
+      "sbol:hasNamespace": {
+        "@id": "https://w3id.org/seqmake/parts/"
+      },
+      "sbol:hasSequence": {
+        "@id": "part:cytochrome_b562_sequence"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0000316"
+      },
+      "sbol:type": {
+        "@id": "https://identifiers.org/SBO:0000252"
+      },
+      "skos:altLabel": [
+        "cybC",
+        "cytochrome b-562",
+        "soluble cytochrome b562"
+      ]
+    },
+    {
+      "@id": "part:cytochrome_b562_claim_heme_affinity",
+      "@type": "cat:FunctionalClaim",
+      "cat:analysisStatus": "pending",
+      "cat:claimType": "binding_affinity",
+      "cat:claimValue": "{\"Kd\": \"~9 nM\", \"binder\": \"heme\", \"measurement_method\": \"isothermal titration calorimetry\"}",
+      "cat:confidence": "high",
+      "cat:crossChecked": false,
+      "cat:sourceQuote": "The heme is tightly bound to native apocytochrome b562, with a dissociation constant (Kd) of approximately 9 nM (DeltaG degrees = 11 kcal mol-1) at 25 degrees C.",
+      "cat:sourceQuoteFrom": "primary",
+      "cat:sourceSection": "abstract",
+      "cat:usefulness": "high",
+      "cat:usefulnessRationale": "heme binding is what the protein does",
+      "dcterms:references": {
+        "@id": "https://identifiers.org/pubmed:9405047"
+      },
+      "prov:wasDerivedFrom": {
+        "@id": "https://identifiers.org/pubmed:9405047"
+      },
+      "prov:wasGeneratedBy": {
+        "@id": "part:cytochrome_b562_claim_heme_affinity_provenance"
+      },
+      "rdfs:label": "The protein without heme binds heme with a dissociation constant of about 9 nM at 25 \u00b0C."
+    },
+    {
+      "@id": "part:cytochrome_b562_claim_heme_affinity_provenance",
+      "@type": "prov:Activity",
+      "cat:agent": "ai-assistant",
+      "cat:fromDoc": "abstract",
+      "cat:method": "ai-extraction"
+    },
+    {
+      "@id": "part:cytochrome_b562_feature_0",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Heme ligand (M7)",
+      "sbol:displayId": "cytochrome_b562_feature_0",
+      "sbol:hasLocation": {
+        "@id": "part:cytochrome_b562_feature_0_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001093"
+      }
+    },
+    {
+      "@id": "part:cytochrome_b562_feature_0_range",
+      "@type": "sbol:Range",
+      "sbol:end": 7,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:cytochrome_b562_sequence"
+      },
+      "sbol:start": 7
+    },
+    {
+      "@id": "part:cytochrome_b562_feature_1",
+      "@type": "sbol:SequenceFeature",
+      "dcterms:title": "Heme ligand (H102)",
+      "sbol:displayId": "cytochrome_b562_feature_1",
+      "sbol:hasLocation": {
+        "@id": "part:cytochrome_b562_feature_1_range"
+      },
+      "sbol:role": {
+        "@id": "https://identifiers.org/SO:0001093"
+      }
+    },
+    {
+      "@id": "part:cytochrome_b562_feature_1_range",
+      "@type": "sbol:Range",
+      "sbol:end": 102,
+      "sbol:orientation": {
+        "@id": "sbol:inline"
+      },
+      "sbol:sequence": {
+        "@id": "part:cytochrome_b562_sequence"
+      },
+      "sbol:start": 102
+    },
+    {
+      "@id": "part:cytochrome_b562_sequence",
+      "@type": "sbol:Sequence",
+      "sbol:displayId": "cytochrome_b562_sequence",
+      "sbol:elements": "ADLEDNMETLNDNLKVIEKADNAAQVKDALTKMRAAALDAQKATPPKLEDKSPDSPEMKDFRHGFDILVGQIDDALKLANEGKVKEAQAAAEQLKTTRNAYHQKYR",
+      "sbol:encoding": {
+        "@id": "https://identifiers.org/edam:format_1208"
       },
       "sbol:hasNamespace": {
         "@id": "https://w3id.org/seqmake/parts/"
