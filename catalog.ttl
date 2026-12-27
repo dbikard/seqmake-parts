@@ -2594,29 +2594,6 @@ part:CaURA3 a sbol:Component ;
     cat:slug "CaURA3" ;
     cat:sourceAccession "NCBI:AAF00226.1" .
 
-part:CcdA a sbol:Component ;
-    rdfs:label "CcdA" ;
-    dcterms:description "Antidote to the toxin CcdB, from the E. coli F plasmid. Cells that make it survive ccdB, so it lets you grow vectors that carry this toxin gene. For the same reason, ccdB does not select against empty vectors in such cells." ;
-    dcterms:references pubmed:11454201,
-        pubmed:8078480 ;
-    dcterms:title "CcdA" ;
-    sbol:displayId "CcdA" ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> ;
-    sbol:hasSequence part:CcdA_sequence ;
-    sbol:role so:0000316 ;
-    sbol:type sbo:0000252 ;
-    rdfs:seeAlso <http://purl.uniprot.org/uniprot/P62552> ;
-    skos:altLabel "CcdA antitoxin",
-        "ccdA (F plasmid)" ;
-    cat:curationStatus "candidate" ;
-    cat:documented false ;
-    cat:hasFunctionalClaim part:CcdA_claim_antidote,
-        part:CcdA_claim_unstable ;
-    cat:host "e_coli" ;
-    cat:partType "protein" ;
-    cat:slug "CcdA" ;
-    cat:sourceAccession "UniProt:P62552" .
-
 part:ChIEF a sbol:Component ;
     rdfs:label "ChIEF" ;
     dcterms:description "Light-gated channel for making neurons fire, a form of C1C2 that closes faster. It follows light pulses faster than 25 per second more reliably than ChR2 and loses less of its current under steady light. Like ChR2, it needs the cofactor all-trans retinal." ;
@@ -28519,50 +28496,6 @@ part:Calmodulin_human_claim_calcium_sensing_provenance a prov:Activity ;
 part:Calmodulin_human_sequence a sbol:Sequence ;
     sbol:displayId "Calmodulin_human_sequence" ;
     sbol:elements "MADQLTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGNGTIDFPEFLTMMARKMKDTDSEEEIREAFRVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTAK" ;
-    sbol:encoding <https://identifiers.org/edam:format_1208> ;
-    sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
-
-part:CcdA_claim_antidote a cat:FunctionalClaim ;
-    rdfs:label "CcdA counters the killing of cells by CcdB, which poisons DNA gyrase." ;
-    dcterms:references pubmed:8078480 ;
-    prov:wasDerivedFrom pubmed:8078480 ;
-    prov:wasGeneratedBy part:CcdA_claim_antidote_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "function" ;
-    cat:claimValue "{\"blocks\": \"CcdB\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "The CcdB protein is cytotoxic, poisoning DNA-gyrase complexes, while CcdA antagonizes this activity." ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:CcdA_claim_antidote_provenance a prov:Activity ;
-    cat:agent "add-part" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
-part:CcdA_claim_unstable a cat:FunctionalClaim ;
-    rdfs:label "CcdA is unstable, and neutralizes CcdB by binding it." ;
-    dcterms:references pubmed:11454201 ;
-    prov:wasDerivedFrom pubmed:11454201 ;
-    prov:wasGeneratedBy part:CcdA_claim_unstable_provenance ;
-    cat:analysisStatus "pending" ;
-    cat:claimType "mechanism" ;
-    cat:claimValue "{\"stability\": \"unstable\"}" ;
-    cat:confidence "high" ;
-    cat:crossChecked false ;
-    cat:sourceQuote "CcdA, the unstable antidote that interacts with CcdB to neutralize its toxicity" ;
-    cat:sourceQuoteFrom "primary" ;
-    cat:sourceSection "abstract" .
-
-part:CcdA_claim_unstable_provenance a prov:Activity ;
-    cat:agent "add-part" ;
-    cat:fromDoc "abstract" ;
-    cat:method "ai-extraction" .
-
-part:CcdA_sequence a sbol:Sequence ;
-    sbol:displayId "CcdA_sequence" ;
-    sbol:elements "MKQRITVTVDSDSYQLLKAYDVNISGLVSTTMQNEARRLRAERWKAENQEGMAEVARFIEMNGSFADENRDW" ;
     sbol:encoding <https://identifiers.org/edam:format_1208> ;
     sbol:hasNamespace <https://w3id.org/seqmake/parts/> .
 
