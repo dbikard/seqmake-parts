@@ -1943,11 +1943,11 @@ def test_frames_that_are_seldom_genes_are_not_told(page):
 
 
 @engine
-def test_a_base_that_belongs_to_the_neighbour_is_no_change(page):
+def test_a_changed_last_base_shows_in_the_name(page):
     p = _part("PT7")
     other = lambda x: "A" if x != "A" else "C"
     names = lambda s: [f["label"] for f in _annotate(page, _part("pUC_ori") + _filler(500, 2901) + s + _filler(600, 2902))["molecule"]["features"] if "T7 promoter" in f["label"] or f["label"].startswith("PT7")]
-    assert names(p[:-1] + other(p[-1])) == names(p)
+    assert names(p[:-1] + other(p[-1])) == [f"PT7 ({p[-1].lower()}{len(p)}{other(p[-1]).lower()})"]
     assert names(p[:9] + other(p[9]) + p[10:]) != names(p)
 
 

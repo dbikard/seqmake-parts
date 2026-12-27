@@ -1022,11 +1022,10 @@ def main() -> int:
         (TEMPLATES / "annotation-rules.html").read_text(encoding="utf-8").replace(
             "{{RULES}}", markdown.markdown(rules, extensions=["tables", "sane_lists", "toc"])), "../"), encoding="utf-8")
 
-    wheel = next(name for name in build_exports.build(out / "downloads") if name.endswith(".whl"))
+    build_exports.build(out / "downloads")
     (out / "downloads" / "index.html").write_text(page(
         "Download the parts", "The parts of Plasmidpedia as feature libraries for SnapGene, Benchling, Geneious, ApE and pLannotate, and from Python.",
-        (TEMPLATES / "downloads.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}")
-        .replace("{{WHEEL}}", f"{SITE_URL}downloads/{wheel}"), "../", here="downloads"), encoding="utf-8")
+        (TEMPLATES / "downloads.html").read_text(encoding="utf-8").replace("{{N_PARTS}}", f"{len(manifest['parts']):,}"), "../", here="downloads"), encoding="utf-8")
 
     by_slug = {p["slug"]: p for p in manifest["parts"]}
     pages = ["", "about/", "downloads/", "annotation-rules/", "annotate/", "parts/", *contributor_pages(out, names)] + [f"parts/{s}/" for s in by_slug]
